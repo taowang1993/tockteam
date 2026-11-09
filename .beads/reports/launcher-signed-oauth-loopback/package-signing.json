@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "head": "5899d2b7a906a46444573825b7d48cbca4c354ed",
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-nGGQpX/output/mac-arm64/TockTeam Desktop.app",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-nGGQpX/output/mac-arm64/TockTeam Desktop.app",
+    "dev": 16777234,
+    "ino": 549025968,
+    "uid": 501,
+    "mode": 16877
+  },
+  "build": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-nGGQpX/build-result.json",
+    "bytes": 2778,
+    "sha256": "47f6cf4f90d64695f4aa9ff4295a3704f243eb86809c476bc766499076690ab4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549319990",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2778",
+      "mtimeNs": "1794208370778294016",
+      "ctimeNs": "1794208370778294016"
+    }
+  },
+  "inspection": {
+    "name": "package-static.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-oauth-loopback.noindex-djid6Q/package-static.json",
+    "bytes": 7595,
+    "sha256": "5807c9e6025d7c46abe08949cc031d3ee3825efa84fad343ef39fb4c1801fc6e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549320160",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7595",
+      "mtimeNs": "1794208532374701299",
+      "ctimeNs": "1794208532374701299"
+    }
+  },
+  "signing": {
+    "label": "ad-hoc-sign-private-product-app",
+    "tool": "/usr/bin/codesign",
+    "args": [
+      "--force",
+      "--deep",
+      "--sign",
+      "-",
+      "--timestamp=none",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-nGGQpX/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-nGGQpX/output/mac-arm64/TockTeam Desktop.app: replacing existing signature\n",
+    "ownedProcessTreeStopped": true
+  },
+  "verification": {
+    "label": "verify-private-product-signature",
+    "tool": "/usr/bin/codesign",
+    "args": [
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-nGGQpX/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "ownedProcessTreeStopped": true
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "a658c123ba9bd634f17ead444dad00f273a36f161f2ba0f7a45a6235c04106ba",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102085040
+  },
+  "payloadUnchanged": true,
+  "containedAliases": 18845,
+  "noExternalHardlinks": true,
+  "homePreserved": true,
+  "appLaunched": false,
+  "installed": false,
+  "wholeGoalComplete": false
+}

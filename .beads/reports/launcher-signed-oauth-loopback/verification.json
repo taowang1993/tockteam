@@ -1,0 +1,148 @@
+{
+  "schema": "launcher-signed-oauth-loopback-verification/v1",
+  "checkout": "5899d2b7a906a46444573825b7d48cbca4c354ed",
+  "product": "7a68bb6a7e2a044e7d1f34024c632d1776da8b16",
+  "baselineProduct": "c99eb1f71bffef3904138639e47a4fcbe879bb05",
+  "signedReceipt": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-nGGQpX/result.json",
+    "bytes": 3156,
+    "sha256": "25921fc9cc5534df57f39fb70cf139dbd54c9381b39e7208f8ab1998c8c70bd8"
+  },
+  "archiveFiles": {
+    "changed": 7,
+    "unchanged": 3888
+  },
+  "sourceBuildOutputs": {
+    "changed": 7,
+    "unchanged": 61
+  },
+  "control": {
+    "proofSHA": "d890a4c2921161cdfc8b12a4be54ca279016681c39f4e56bc80ba61d6253c3ec",
+    "payloadShas": [
+      "f596bdd8696db005d01aebbe40992b17ea470b57f8bcf34fe3fd7a010e17b0d6",
+      "0601836652044e6d5090fa568bb661b8a0cddf4e167121d8c96f40e3eec90792",
+      "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    ],
+    "wrongPathStatus": 404,
+    "exactPathStatus": 400,
+    "sdkProjection": "Rejected",
+    "presenterCount": 1,
+    "listenerClosed": true,
+    "processGroup": 16492,
+    "processGroupRetired": true,
+    "fixtureRootRemoved": true,
+    "packagedPayloadUnchanged": true
+  },
+  "candidate": {
+    "proofSHA": "25921fc9cc5534df57f39fb70cf139dbd54c9381b39e7208f8ab1998c8c70bd8",
+    "payloadShas": [
+      "99d2a6b0c54acf46e01075e642773127783c73041c4e722178d7d5c8101d3352",
+      "0601836652044e6d5090fa568bb661b8a0cddf4e167121d8c96f40e3eec90792",
+      "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    ],
+    "wrongPathStatus": 404,
+    "exactPathStatus": 200,
+    "sdkProjection": "Code Matched",
+    "presenterCount": 1,
+    "listenerClosed": true,
+    "processGroup": 17103,
+    "processGroupRetired": true,
+    "fixtureRootRemoved": true,
+    "packagedPayloadUnchanged": true
+  },
+  "firstCandidateRuntime": {
+    "readinessTimedOut": true,
+    "processGroup": 17002,
+    "processGroupRetired": true,
+    "fixtureRootRemoved": true,
+    "packagedPayloadUnchanged": true,
+    "nodeBoot": {
+      "pid": 17058,
+      "elapsedMs": 116,
+      "close": {
+        "code": 0,
+        "signal": null
+      },
+      "stdout": "v24.20.0\n",
+      "stderr": "",
+      "retired": true
+    }
+  },
+  "buildRetries": {
+    "firstCloneStoppedBeforeBuilder": "Expected 0755, observed 0700",
+    "firstUnsignedAssembly": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Sgj5Xg/build-result.json",
+      "bytes": 2770,
+      "sha256": "5e47d9f31efda36ed3af09e9174f6f73b657db9e7d2753be00317bb5e66ae193"
+    },
+    "unsignedAssemblyStoppedBeforeSigning": "Expected 0755, observed 0700",
+    "successfulBuilderUmask": "022"
+  },
+  "liveProviderChecked": false,
+  "desktopLaunched": false,
+  "finalReleaseAcceptanceComplete": false,
+  "files": [
+    {
+      "name": "package-proof.json",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-nGGQpX/result.json",
+      "bytes": 3156,
+      "sha256": "25921fc9cc5534df57f39fb70cf139dbd54c9381b39e7208f8ab1998c8c70bd8"
+    },
+    {
+      "name": "compiled-inputs.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-oauth-loopback.noindex-djid6Q/compiled-inputs.json",
+      "bytes": 18464,
+      "sha256": "915d0c389f1b9225650a91d65326c68e37be1e31c46df35a4032f177139819c4"
+    },
+    {
+      "name": "package-build.json",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-nGGQpX/build-result.json",
+      "bytes": 2778,
+      "sha256": "47f6cf4f90d64695f4aa9ff4295a3704f243eb86809c476bc766499076690ab4"
+    },
+    {
+      "name": "package-static.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-oauth-loopback.noindex-djid6Q/package-static.json",
+      "bytes": 7595,
+      "sha256": "5807c9e6025d7c46abe08949cc031d3ee3825efa84fad343ef39fb4c1801fc6e"
+    },
+    {
+      "name": "package-signing.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-oauth-loopback.noindex-djid6Q/package-signing.json",
+      "bytes": 2821,
+      "sha256": "95b8c62c58fc86c5ae144263fbe0236dd3b3c3214a7decb460b07602402a34fb"
+    },
+    {
+      "name": "run-signed-oauth.test.ts",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-oauth-loopback.noindex-djid6Q/run-signed-oauth.test.ts",
+      "bytes": 11011,
+      "sha256": "80517db5e7f66192cc9d4225638bd49a16d8c5b519a3e350e89e2cddad422bec"
+    },
+    {
+      "name": "baseline-runtime.tap",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-oauth-loopback.noindex-djid6Q/baseline-oauth-022-test.log",
+      "bytes": 916,
+      "sha256": "d8f909f312a4d1cc8380f43de7b2290e8be8316e88d27d97d71e1a7843ad07dc"
+    },
+    {
+      "name": "candidate-runtime.tap",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-oauth-loopback.noindex-djid6Q/candidate-oauth-retry-test.log",
+      "bytes": 920,
+      "sha256": "eebf3e0e9cd069bf270f4af27b91b8f0e8373881f5f91b975949fdba83a53a77"
+    },
+    {
+      "name": "candidate-startup-timeout.tap",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-oauth-loopback.noindex-djid6Q/candidate-oauth-022-test.log",
+      "bytes": 1094,
+      "sha256": "8a4485c9000ec58ba03688f83e11bf94e4821c232f1d83e4189a10852fa58d7f"
+    },
+    {
+      "name": "node-version-probe.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-oauth-loopback.noindex-djid6Q/node-version-probe.json",
+      "bytes": 112,
+      "sha256": "313ff694a811f9c3e7906133015a1b9cfaba68c7a0094bad4136142ffae62e96"
+    }
+  ]
+}

@@ -1,0 +1,458 @@
+{
+  "schema": "launcher-private-oauth-loopback-compiled-inputs/v1",
+  "head": "5899d2b7a906a46444573825b7d48cbca4c354ed",
+  "productBaseline": "c99eb1f71bffef3904138639e47a4fcbe879bb05",
+  "baselineHead": "2d58a442becb829032f53652708d5f3991ac6bf2",
+  "baselineScope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-trust-revision-retry.noindex-T9RQTi/package-build-scope.json",
+    "bytes": 41604,
+    "sha256": "e7d093ff3c70682dfc72eda42f811d9270dc0161fcb4cbd135f7b2fa05a33193",
+    "identity": {
+      "dev": "16777234",
+      "ino": "548069146",
+      "uid": "501",
+      "mode": "33152",
+      "size": "41604",
+      "mtimeNs": "1794200214689782747",
+      "ctimeNs": "1794200214689782747"
+    }
+  },
+  "compiler": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild",
+    "bytes": 9934834,
+    "sha256": "3e030ee2aa86ad3c33e5e95ae0e53bb03de40e0da35c9b1180a67de4a497cae5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482745675",
+      "uid": "501",
+      "mode": "33261",
+      "size": "9934834",
+      "mtimeNs": "1788208892964740628",
+      "ctimeNs": "1792706569408967215"
+    }
+  },
+  "buildScripts": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-build.mjs",
+      "bytes": 6358,
+      "sha256": "3ae3238c82eb6fa1cc72ea00f002422c51501e064abfb01f36119d5099bac212",
+      "identity": {
+        "dev": "16777234",
+        "ino": "281698877",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6358",
+        "mtimeNs": "1793401172923050594",
+        "ctimeNs": "1793401172923050594"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/trusted-raycast-build.mjs",
+      "bytes": 5800,
+      "sha256": "c000be359276a81f1bea91ffa20bb9fe5e2e3637333b338827a8b70c72a0468b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "234882328",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5800",
+        "mtimeNs": "1790157451169572229",
+        "ctimeNs": "1790157451169572229"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/trusted-raycast-can-i-use-aliases.mjs",
+      "bytes": 1120,
+      "sha256": "15d1e5766c84d85f744fe2bc5d16b700b514c899df5dab0ab9dd3b4d3b72db83",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496053",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1120",
+        "mtimeNs": "1789243414204815514",
+        "ctimeNs": "1789243414204815514"
+      }
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-oauth.ts",
+      "bytes": 15381,
+      "sha256": "dd9d329eaf8a03e35101d6c24ceba915f8d0b330643b3e7e4d46ba6972471c06",
+      "identity": {
+        "dev": "16777234",
+        "ino": "290121757",
+        "uid": "501",
+        "mode": "33188",
+        "size": "15381",
+        "mtimeNs": "1794207237028626595",
+        "ctimeNs": "1794207237028626595"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "extension": "google-translate",
+      "artifact": "google-translate",
+      "directory": "trusted-raycast",
+      "input": {
+        "path": "/Users/taowang/projects/tockteam/plugins/trusted-raycast/vendor/google-translate.tar",
+        "bytes": 9031680,
+        "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "identity": {
+          "dev": "16777234",
+          "ino": "176496030",
+          "uid": "501",
+          "mode": "33188",
+          "size": "9031680",
+          "mtimeNs": "1789243414189008850",
+          "ctimeNs": "1789243414189008850"
+        }
+      }
+    },
+    {
+      "extension": "kaomoji-search",
+      "artifact": "kaomoji-search",
+      "directory": "trusted-raycast-kaomoji",
+      "input": {
+        "path": "/Users/taowang/projects/tockteam/plugins/trusted-raycast/vendor/kaomoji-search.tar",
+        "bytes": 5118976,
+        "sha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "176496031",
+          "uid": "501",
+          "mode": "33188",
+          "size": "5118976",
+          "mtimeNs": "1789243414197969014",
+          "ctimeNs": "1789243414197969014"
+        }
+      }
+    },
+    {
+      "extension": "can-i-use",
+      "artifact": "can-i-use",
+      "directory": "trusted-raycast-can-i-use",
+      "input": {
+        "path": "/Users/taowang/projects/tockteam/plugins/trusted-raycast/vendor/can-i-use.tar",
+        "bytes": 5954048,
+        "sha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+        "identity": {
+          "dev": "16777234",
+          "ino": "176496029",
+          "uid": "501",
+          "mode": "33188",
+          "size": "5954048",
+          "mtimeNs": "1789243414179472342",
+          "ctimeNs": "1789243414179472342"
+        }
+      }
+    }
+  ],
+  "emitted": [
+    "dist/trusted-raycast-can-i-use/artifact.tar",
+    "dist/trusted-raycast-can-i-use/build.json",
+    "dist/trusted-raycast-can-i-use/can-i-use.png",
+    "dist/trusted-raycast-can-i-use/child.mjs",
+    "dist/trusted-raycast-can-i-use/resolution.mjs",
+    "dist/trusted-raycast-kaomoji/artifact.tar",
+    "dist/trusted-raycast-kaomoji/build.json",
+    "dist/trusted-raycast-kaomoji/child.mjs",
+    "dist/trusted-raycast-kaomoji/kaomoji-search.png",
+    "dist/trusted-raycast-kaomoji/resolution.mjs",
+    "dist/trusted-raycast/artifact.tar",
+    "dist/trusted-raycast/build.json",
+    "dist/trusted-raycast/child.mjs",
+    "dist/trusted-raycast/google-translate.png",
+    "dist/trusted-raycast/resolution.mjs",
+    "dist/user-raycast/api.mjs",
+    "dist/user-raycast/build-recovery-worker.mjs",
+    "dist/user-raycast/build-storage-worker.mjs",
+    "dist/user-raycast/child.mjs",
+    "dist/user-raycast/third-party-notices/_nodable_entities.LICENSE",
+    "dist/user-raycast/third-party-notices/character-entities@2.0.2.LICENSE",
+    "dist/user-raycast/third-party-notices/color-convert@2.0.1.LICENSE",
+    "dist/user-raycast/third-party-notices/color-name@1.1.4.LICENSE",
+    "dist/user-raycast/third-party-notices/color-string@1.9.1.LICENSE",
+    "dist/user-raycast/third-party-notices/color@4.2.3.LICENSE",
+    "dist/user-raycast/third-party-notices/decode-named-character-reference@1.3.0.LICENSE",
+    "dist/user-raycast/third-party-notices/devlop@1.1.0.LICENSE",
+    "dist/user-raycast/third-party-notices/fast-xml-builder.LICENSE",
+    "dist/user-raycast/third-party-notices/fast-xml-parser.LICENSE",
+    "dist/user-raycast/third-party-notices/inventory.json",
+    "dist/user-raycast/third-party-notices/is-arrayish@0.3.4.LICENSE",
+    "dist/user-raycast/third-party-notices/longest-streak@3.1.0.LICENSE",
+    "dist/user-raycast/third-party-notices/lucide.LICENSE",
+    "dist/user-raycast/third-party-notices/markdown-table@3.0.4.LICENSE",
+    "dist/user-raycast/third-party-notices/mdast-util-from-markdown@2.0.3.LICENSE",
+    "dist/user-raycast/third-party-notices/mdast-util-gfm-table@2.0.0.LICENSE",
+    "dist/user-raycast/third-party-notices/mdast-util-phrasing@4.1.0.LICENSE",
+    "dist/user-raycast/third-party-notices/mdast-util-to-markdown@2.1.2.LICENSE",
+    "dist/user-raycast/third-party-notices/mdast-util-to-string@4.0.0.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-core-commonmark@2.0.3.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-extension-gfm-table@2.1.1.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-factory-destination@2.0.1.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-factory-label@2.0.1.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-factory-space@2.0.1.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-factory-title@2.0.1.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-factory-whitespace@2.0.1.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-util-character@2.1.1.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-util-chunked@2.0.1.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-util-classify-character@2.0.1.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-util-combine-extensions@2.0.1.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-util-decode-numeric-character-reference@2.0.2.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-util-decode-string@2.0.1.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-util-encode@2.0.1.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-util-html-tag-name@2.0.1.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-util-normalize-identifier@2.0.1.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-util-resolve-all@2.0.1.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-util-sanitize-uri@2.0.1.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark-util-subtokenize@2.1.0.LICENSE",
+    "dist/user-raycast/third-party-notices/micromark@4.0.2.LICENSE",
+    "dist/user-raycast/third-party-notices/path-expression-matcher.LICENSE",
+    "dist/user-raycast/third-party-notices/raycast-builtin-image-provenance.json",
+    "dist/user-raycast/third-party-notices/simple-swizzle@0.2.4.LICENSE",
+    "dist/user-raycast/third-party-notices/strnum.LICENSE",
+    "dist/user-raycast/third-party-notices/unist-util-is@6.0.1.LICENSE",
+    "dist/user-raycast/third-party-notices/unist-util-stringify-position@4.0.0.LICENSE",
+    "dist/user-raycast/third-party-notices/unist-util-visit-parents@6.0.2.LICENSE",
+    "dist/user-raycast/third-party-notices/unist-util-visit@5.1.0.LICENSE",
+    "dist/user-raycast/third-party-notices/zwitch@2.0.4.LICENSE"
+  ],
+  "expected": [
+    "dist/trusted-raycast-can-i-use/build.json",
+    "dist/trusted-raycast-can-i-use/child.mjs",
+    "dist/trusted-raycast-kaomoji/build.json",
+    "dist/trusted-raycast-kaomoji/child.mjs",
+    "dist/trusted-raycast/build.json",
+    "dist/trusted-raycast/child.mjs",
+    "dist/user-raycast/api.mjs"
+  ],
+  "compiled": [
+    {
+      "path": "dist/trusted-raycast-can-i-use/build.json",
+      "previous": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-trust-revision-retry.noindex-T9RQTi/app/dist/trusted-raycast-can-i-use/build.json",
+        "bytes": 505,
+        "sha256": "4001135758d2f8ab4c8f0953deff113f5c6845829d2169f635a4eeb2fb1abaad",
+        "identity": {
+          "dev": "16777234",
+          "ino": "548069020",
+          "uid": "501",
+          "mode": "33188",
+          "size": "505",
+          "mtimeNs": "1794200214592973466",
+          "ctimeNs": "1794200214592996091"
+        }
+      },
+      "output": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-oauth-loopback.noindex-djid6Q/compiled/dist/trusted-raycast-can-i-use/build.json",
+        "bytes": 505,
+        "sha256": "ed4981b003166abc76b3b41a0c155ead0430ef03e036f32a71d32bd75c6d4786",
+        "identity": {
+          "dev": "16777234",
+          "ino": "548730959",
+          "uid": "501",
+          "mode": "33152",
+          "size": "505",
+          "mtimeNs": "1794207973699668825",
+          "ctimeNs": "1794207973699668825"
+        }
+      },
+      "expected": true
+    },
+    {
+      "path": "dist/trusted-raycast-can-i-use/child.mjs",
+      "previous": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-trust-revision-retry.noindex-T9RQTi/app/dist/trusted-raycast-can-i-use/child.mjs",
+        "bytes": 265331,
+        "sha256": "152e1305b4f760291d0386fc57ff816efaa536f6666b114f6b9eaf065a433d54",
+        "identity": {
+          "dev": "16777234",
+          "ino": "548069022",
+          "uid": "501",
+          "mode": "33188",
+          "size": "265331",
+          "mtimeNs": "1794200214594543690",
+          "ctimeNs": "1794200214594577231"
+        }
+      },
+      "output": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-oauth-loopback.noindex-djid6Q/compiled/dist/trusted-raycast-can-i-use/child.mjs",
+        "bytes": 265418,
+        "sha256": "66de8223090d665f7e5f779efc9c2d2d330e973ac38dddd7c5aaf663d3282154",
+        "identity": {
+          "dev": "16777234",
+          "ino": "548730955",
+          "uid": "501",
+          "mode": "33152",
+          "size": "265418",
+          "mtimeNs": "1794207973698528878",
+          "ctimeNs": "1794207973698528878"
+        }
+      },
+      "expected": true
+    },
+    {
+      "path": "dist/trusted-raycast-kaomoji/build.json",
+      "previous": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-trust-revision-retry.noindex-T9RQTi/app/dist/trusted-raycast-kaomoji/build.json",
+        "bytes": 510,
+        "sha256": "c8c92cf5b3c9914443819e16334b693cc1663fc6e74ef0d16b94ad8e147e5840",
+        "identity": {
+          "dev": "16777234",
+          "ino": "548069025",
+          "uid": "501",
+          "mode": "33188",
+          "size": "510",
+          "mtimeNs": "1794200214603240900",
+          "ctimeNs": "1794200214603254733"
+        }
+      },
+      "output": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-oauth-loopback.noindex-djid6Q/compiled/dist/trusted-raycast-kaomoji/build.json",
+        "bytes": 510,
+        "sha256": "3a222e40a6e73014ccf4b44b07011860a3479eda99f2332833fa3ec423b44797",
+        "identity": {
+          "dev": "16777234",
+          "ino": "548730850",
+          "uid": "501",
+          "mode": "33152",
+          "size": "510",
+          "mtimeNs": "1794207973659337651",
+          "ctimeNs": "1794207973659337651"
+        }
+      },
+      "expected": true
+    },
+    {
+      "path": "dist/trusted-raycast-kaomoji/child.mjs",
+      "previous": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-trust-revision-retry.noindex-T9RQTi/app/dist/trusted-raycast-kaomoji/child.mjs",
+        "bytes": 337975,
+        "sha256": "39b03d5e54c531c26ae463f9b601c539239658f303640ac40f915054d21d441f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "548069026",
+          "uid": "501",
+          "mode": "33188",
+          "size": "337975",
+          "mtimeNs": "1794200214603691279",
+          "ctimeNs": "1794200214603873072"
+        }
+      },
+      "output": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-oauth-loopback.noindex-djid6Q/compiled/dist/trusted-raycast-kaomoji/child.mjs",
+        "bytes": 338062,
+        "sha256": "57f3ea4d8d787af8a366cc1b7d4f3533cfb60ab23b3876fcc890d5a81ca5480b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "548730846",
+          "uid": "501",
+          "mode": "33152",
+          "size": "338062",
+          "mtimeNs": "1794207973658421461",
+          "ctimeNs": "1794207973658421461"
+        }
+      },
+      "expected": true
+    },
+    {
+      "path": "dist/trusted-raycast/build.json",
+      "previous": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-trust-revision-retry.noindex-T9RQTi/app/dist/trusted-raycast/build.json",
+        "bytes": 516,
+        "sha256": "c1bc48d6b17df63d3c50f8de1fc1f5760dd01b61390f412f93a394835eaabce7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "548069030",
+          "uid": "501",
+          "mode": "33188",
+          "size": "516",
+          "mtimeNs": "1794200214620564444",
+          "ctimeNs": "1794200214620576986"
+        }
+      },
+      "output": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-oauth-loopback.noindex-djid6Q/compiled/dist/trusted-raycast/build.json",
+        "bytes": 516,
+        "sha256": "dbc145d0ca57896a64eb07613ebe5f4d121dbf73b970bcbb271cbca2e9bcdd2c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "548730726",
+          "uid": "501",
+          "mode": "33152",
+          "size": "516",
+          "mtimeNs": "1794207973579160859",
+          "ctimeNs": "1794207973579160859"
+        }
+      },
+      "expected": true
+    },
+    {
+      "path": "dist/trusted-raycast/child.mjs",
+      "previous": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-trust-revision-retry.noindex-T9RQTi/app/dist/trusted-raycast/child.mjs",
+        "bytes": 423777,
+        "sha256": "75cd58a6df1ccf0122f07319d8206b5e95c800597ccc6ae1901c953d3c51ce2c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "548069031",
+          "uid": "501",
+          "mode": "33188",
+          "size": "423777",
+          "mtimeNs": "1794200214621084449",
+          "ctimeNs": "1794200214621358577"
+        }
+      },
+      "output": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-oauth-loopback.noindex-djid6Q/compiled/dist/trusted-raycast/child.mjs",
+        "bytes": 423865,
+        "sha256": "e402271ac57e47e169f487cf9e162813fb67f78068af46356250e04527e7bd4c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "548730722",
+          "uid": "501",
+          "mode": "33152",
+          "size": "423865",
+          "mtimeNs": "1794207973577732322",
+          "ctimeNs": "1794207973577732322"
+        }
+      },
+      "expected": true
+    },
+    {
+      "path": "dist/user-raycast/api.mjs",
+      "previous": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-trust-revision-retry.noindex-T9RQTi/app/dist/user-raycast/api.mjs",
+        "bytes": 199435,
+        "sha256": "f596bdd8696db005d01aebbe40992b17ea470b57f8bcf34fe3fd7a010e17b0d6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "548069034",
+          "uid": "501",
+          "mode": "33188",
+          "size": "199435",
+          "mtimeNs": "1794200214622886925",
+          "ctimeNs": "1794200214622907676"
+        }
+      },
+      "output": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-oauth-loopback.noindex-djid6Q/compiled/dist/user-raycast/api.mjs",
+        "bytes": 199522,
+        "sha256": "99d2a6b0c54acf46e01075e642773127783c73041c4e722178d7d5c8101d3352",
+        "identity": {
+          "dev": "16777234",
+          "ino": "548729842",
+          "uid": "501",
+          "mode": "33152",
+          "size": "199522",
+          "mtimeNs": "1794207973431768112",
+          "ctimeNs": "1794207973431768112"
+        }
+      },
+      "expected": true
+    }
+  ]
+}

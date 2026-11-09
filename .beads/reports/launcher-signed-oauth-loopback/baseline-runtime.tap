@@ -1,0 +1,18 @@
+TAP version 13
+# Subtest: signed packaged SDK honors the exact independent OAuth callback path
+ok 1 - signed packaged SDK honors the exact independent OAuth callback path
+  ---
+  duration_ms: 423.139958
+  type: 'test'
+  ...
+# {"proofSHA":"d890a4c2921161cdfc8b12a4be54ca279016681c39f4e56bc80ba61d6253c3ec","payloadShas":["f596bdd8696db005d01aebbe40992b17ea470b57f8bcf34fe3fd7a010e17b0d6","0601836652044e6d5090fa568bb661b8a0cddf4e167121d8c96f40e3eec90792","9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a","7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"],"wrongPathStatus":404,"exactPathStatus":400,"sdkProjection":"Rejected","presenterCount":1,"listenerClosed":true}
+# {"processGroup":16492,"processGroupRetired":true,"fixtureRootRemoved":true,"packagedPayloadUnchanged":true}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 729.689917
