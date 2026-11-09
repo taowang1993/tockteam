@@ -76,6 +76,7 @@ async function fixture(t: TestContext, options: { arguments?: boolean; mode?: 'v
   const chosen = [{ installationId: installed.id, command: 'run', accelerator: 'Command+Alt+T' }]
   const ipcMain = { handle: (key: string, handler: (...args: any[]) => any) => { handlers.set(key, handler) }, removeHandler: (key: string) => { handlers.delete(key) } }
   const context: Record<string, any> = { process: { platform: 'darwin' }, quitting: false, trustedRaycastDenyEffectsProofEnabled: false, launcherProofMode: { installedFirstUse: false },
+    launcherHiddenVisualProofEnabled: false, assertDesktopPresentationAllowed: () => {},
     userRaycastCatalog: catalog, userRaycastIconAssets: undefined, userRaycastSelection: { busy: false, preferencesOpen: false }, userRaycastSourceBusy: false,
     commandFallbacks: { read: () => [], write: () => { throw Error('must not write settings') } }, commandShortcutItemIds: new Set<string>(),
     commandShortcutRecordingIndexRevision: {}, commandShortcutRecording: undefined,

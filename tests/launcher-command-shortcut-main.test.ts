@@ -24,6 +24,7 @@ test('Main consumes a shortcut intent before transferring its inputs to the exis
   const target = { install, command: 'show', digest: 'a'.repeat(64) }
   const execute = binding('execute', {
     USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, USER_RAYCAST_SHORTCUT_HANDLER, launcherActionCompletion,
+    assertDesktopPresentationAllowed: () => calls.push('authorize'),
     quitting: false, userRaycastSourceBusy: false, userRaycastSelection: { busy: false, preferencesOpen: false },
     commandShortcutsAvailable: () => true,
     userRaycastSearch: { isRefreshAction: () => false, isRefreshNowAction: () => false },
@@ -32,12 +33,13 @@ test('Main consumes a shortcut intent before transferring its inputs to the exis
     restoreUserRaycastMenus: () => calls.push('restore'),
   })
   assert.deepEqual(await execute(record, input), launcherActionCompletion(true))
-  assert.deepEqual(calls, ['claim', 'start', 'restore'])
+  assert.deepEqual(calls, ['authorize', 'claim', 'start', 'restore'])
 })
 
 test('Main refuses unavailable shortcuts before consuming any pending input', async () => {
   let claims = 0, starts = 0
   const execute = binding('execute', { USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, USER_RAYCAST_SHORTCUT_HANDLER,
+    assertDesktopPresentationAllowed: () => {},
     commandShortcutsAvailable: () => false, commandShortcutIntents: { claim: () => { claims++; throw Error('must not claim') } },
     userRaycast: { startInstalledCommand: async () => { starts++ } } })
   await assert.rejects(execute({ handlerKey: USER_RAYCAST_SHORTCUT_HANDLER }, { arguments: {} }), /unavailable/u)
@@ -224,7 +226,7 @@ test('a hidden shortcut failure uses generic owned feedback, with an owned dialo
         constructor(options: unknown) { notices.push(options) }
         show() { if (route === 'notification-failed') throw Error('inert notification failure') }
       },
-      dialog: { showMessageBox: async (window: unknown, options: unknown) => { assert.equal(window, f.window); dialogs.push(options) } },
+      showDesktopMessageBox: async (window: unknown, options: unknown) => { assert.equal(window, f.window); dialogs.push(options) },
       nextController: { ...f.context.nextController, retainForDialog: () => { f.calls.push('retain'); return () => { f.calls.push('release') } } } }
     const notify = binding('shortcut-failure', context)
     await notify({ owner, resultSetId: 'launcher-results:1', argument: 'Private Synthetic Input Must Not Be Copied' })
@@ -241,7 +243,7 @@ test('failure notices cannot target a replaced frame, unrelated window, visible 
     const context = { ...f.context, trustedRaycastDenyEffectsProofEnabled: stale === 'proof', launcherProofMode: { installedFirstUse: false },
       actions: { currentResultSet: () => stale === 'nonce' ? 'launcher-results:2' : 'launcher-results:1' },
       Notification: class { static isSupported() { throw Error('must not inspect OS notification support') } },
-      dialog: { showMessageBox: async () => { throw Error('must not show a dialog') } } }
+      showDesktopMessageBox: async () => { throw Error('must not show a dialog') } }
     if (stale === 'role') context.launcherWindowRegistry.roleOf = () => 'workbench'
     if (stale === 'session') f.contents.session = {}
     if (stale === 'url') f.contents.getURL = () => 'https://untrusted.invalid/'

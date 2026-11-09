@@ -10,7 +10,7 @@ test("Desktop workspace picker requests Electron's current-user home", () => {
   const chooser = main.match(/async function selectWorkspacePaths\(\): Promise<string\[\]> \{[\s\S]*?\n\}/u)?.[0]
   assert.ok(chooser)
   assert.match(chooser, /defaultPath: app\.getPath\('home'\)/u, 'Electron resolves the current user home on macOS, Linux, and Windows')
-  assert.match(chooser, /dialog\.showOpenDialog\(parent, options\)/u, 'the native dialog receives the starting folder')
+  assert.match(chooser, /showDesktopOpenDialog\(parent, options\)/u, 'the guarded native dialog receives the starting folder')
   assert.match(main, /ipcMain\.handle\('desktop:choose-workspace',[\s\S]*?return await selectWorkspacePaths\(\)/u)
 })
 

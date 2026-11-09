@@ -42,7 +42,7 @@ async function evaluateConfig(env: Record<string, string | undefined> = {}, patc
   const source = await sourcePromise
   const extracted = statementsBetween(source, 'launcherOsFixtureEnabled', 'launcherProofMode')
   const fakeProcess = { argv: patch.argv ?? ['electron'], env: { ...env }, connected: patch.connected ?? true, send: () => true, platform: 'linux' }
-  const app = { isPackaged: patch.packaged ?? false }
+  const app = { isPackaged: patch.packaged ?? false, commandLine: { appendSwitch: () => {}, hasSwitch: () => false, getSwitchValue: () => '' } }
   const context = { app, process: fakeProcess, launcherPackagedSmokeEnabled: false,
     resolveLauncherProofMode: proofResolver }
   const prefix = `const launcherPackagedSmokeEnabled = ${patch.packagedSmoke ?? false};\n`
