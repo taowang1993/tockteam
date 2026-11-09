@@ -8,6 +8,7 @@ import { stop } from 'esbuild'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
 
 // A selector only; the supported native owner must verify membership before execution.
 const ownedRoot = process.env.TOCKTEAM_OWNED_CHECK_ROOT
@@ -25,6 +26,7 @@ async function fixture(t: TestContext, mode: Mode) {
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
     appearanceForSession: (actual, actualMode) => { captured.push({ owner: actual.webContentsId, mode: actualMode }); return appearance as 'light' | 'dark' | undefined },
     onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message), copyText: () => { throw Error('Native effects prohibited') },
+    presentHud: inertUserRaycastHudPresenter,
   })
   t.after(async () => { await manager.close(); t.diagnostic(`Private fixture retained at ${root}; supported owner supplies whole-tree cleanup.`) })
   await buildUserRaycast(runtime); mkdirSync(source)

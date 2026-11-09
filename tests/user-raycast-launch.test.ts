@@ -8,6 +8,7 @@ import { stop } from 'esbuild'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
 
 const owner = { webContentsId: 17 }, artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 const ownedRoot = process.env.TOCKTEAM_OWNED_CHECK_ROOT
@@ -20,6 +21,7 @@ for (const mode of ['view', 'no-view', 'menu-bar'] as const) test(`selected ${mo
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact,
     onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
     copyText: async () => { throw Error('Native effects prohibited') },
+    presentHud: inertUserRaycastHudPresenter,
   })
   t.after(async () => {
     await manager.close()
@@ -105,7 +107,10 @@ test('SDK launch metadata rejects unsupported and malformed providers without re
 for (const mode of ['view', 'no-view', 'menu-bar'] as const) test(`${mode} launch inputs survive the approved snapshot and reach import-time context and immutable command props`, controlled, async t => {
   const root = mkdtempSync(join(ownedRoot!, 'launch-input-')), runtime = join(root, 'runtime'), source = join(root, 'source'), importedPath = join(root, 'imported.json'), propsPath = join(root, 'props.json')
   const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = []
-  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message), copyText: () => { throw Error('Native effects prohibited') } })
+  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact,
+    onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message),
+    copyText: () => { throw Error('Native effects prohibited') }, presentHud: inertUserRaycastHudPresenter,
+  })
   t.after(async () => { await manager.close(); t.diagnostic(`Private fixture retained at ${root}; supported owner supplies whole-tree cleanup.`) })
   await buildUserRaycast(runtime); mkdirSync(source)
   const manifest = { name: 'launch-input', title: 'Offline Launch Inputs', commands: [{ name: 'show', mode, arguments: [
