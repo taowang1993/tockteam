@@ -590,6 +590,33 @@ test('packaged Form presentation requires an exclusive signed disposable install
   assert.match(rejected.stderr, /Private package proof requires a verified signature/u)
 })
 
+test('packaged Preferences Editor requires an exclusive signed disposable installation', t => {
+  assert.equal(packagedProofScene({ preferencesEditorOnly: true }), 'preferences-editor')
+  for (const other of ['iconEditorOnly', 'formPresentationOnly', 'reviewedInstalledOnly']) {
+    assert.throws(() => packagedProofScene({ preferencesEditorOnly: true, [other]: true }), /exclusive proof scene/u)
+  }
+  if (process.platform !== 'darwin') return
+
+  const root = realpathSync(mkdtempSync(join(repo, '.cache', 'raycast-private-mac-package.noindex-')))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const proof = join(root, 'result.json')
+  const unsigned = JSON.stringify({ built: true, signatureVerified: false })
+  writeFileSync(proof, unsigned, { flag: 'wx', mode: 0o600 })
+  const digest = createHash('sha256').update(unsigned).digest('hex')
+  const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--preferences-editor-only', '--package-proof=' + proof, '--package-proof-sha256=' + digest,
+    ...args], { encoding: 'utf8', timeout: 5000 })
+
+  for (const args of [[], ['--disposable-installed']]) {
+    const result = run(...args)
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /Preferences editor verification requires --disposable-installed and --single-install/u)
+  }
+  const rejected = run('--disposable-installed', '--single-install')
+  assert.equal(rejected.status, 1)
+  assert.match(rejected.stderr, /Private package proof requires a verified signature/u)
+})
+
 test('packaged date appearance options are scoped, allowlisted, and admit a direct signed app or one disposable installation', t => {
   if (process.platform !== 'darwin') return
   const root = realpathSync(mkdtempSync(join(repo, '.cache', 'raycast-private-mac-package.noindex-')))
