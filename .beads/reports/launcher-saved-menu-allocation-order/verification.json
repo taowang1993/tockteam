@@ -1,0 +1,198 @@
+{
+  "sourceRevision": "33c43a42035f4d7d73a23789317232f993dee58b",
+  "signedProduct": "d6464f4f1d62f415a5ef9efb8352df2c403dabe2",
+  "gate": {
+    "schema": "launcher-saved-menu-allocation-order-gate/v1",
+    "itemsPerPass": 16,
+    "pairs": 8,
+    "durationMs": 500,
+    "stepMs": 8,
+    "hostMinBytes": 9126805504,
+    "inAppInitialBytes": 6710886400,
+    "inAppFloorBytes": 4294967296,
+    "gate": {
+      "minimumMedianLargestGapSavingMs": 2.5,
+      "minimumPairsWithImprovement": 6,
+      "minimumMedianCpuSavingMs": 0
+    }
+  },
+  "gatePin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-allocation-order.noindex-hXlnAC/gate.json",
+    "bytes": 366,
+    "sha256": "fc332036cb28d4646fde8734aa6744bf3e8d83df5eaa00aa6650fb7d1ff5f2c7"
+  },
+  "inert": {
+    "controlMatches": true,
+    "groupingBeforeConfiguration": true,
+    "sameTurn": [
+      16,
+      16
+    ],
+    "releasedPerPass": [
+      16,
+      16,
+      16
+    ],
+    "completionFailurePreserved": true,
+    "nativeBindingWasInert": true,
+    "realAppKitTimingSamples": 0
+  },
+  "inertPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-allocation-order.noindex-hXlnAC/inert-order-checks.json",
+    "bytes": 258,
+    "sha256": "c876067869dccb5efecd1d5bd096acc82a183ed6e420fd6e85d9a9ee4b55b792"
+  },
+  "ordinary": {
+    "app": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-allocation-order.noindex-hXlnAC/archived-allocation/app.json",
+      "bytes": 15323,
+      "sha256": "88bb8fdf0f2ed10df474a2170c2e32b0ac2e1617eb34b179e12c8d83b9c07f27"
+    },
+    "admission": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-allocation-order.noindex-hXlnAC/archived-allocation/host-admission.json",
+      "bytes": 345,
+      "sha256": "296a7e6948bc04ffdbef19a4533cdd1c5c42d49b5fd12af6d5a8ad33bb96f874"
+    },
+    "hostFreeBytes": [
+      9363652608,
+      9407627264,
+      9452339200
+    ],
+    "failedCheck": "Initial in-app memory 5627068416 bytes below 6.25 GiB",
+    "processesRetired": 56,
+    "protectedFiles": 16314,
+    "rootsRemoved": 2,
+    "acceptedTimings": 0,
+    "retirement": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-allocation-order.noindex-hXlnAC/archived-allocation/retirement.json",
+      "bytes": 2565,
+      "sha256": "8fbe33f4e6621f8c04d0f1c4b698d3babb3cb50d27b724e20feed9790bfa344f"
+    }
+  },
+  "scoped": {
+    "app": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-allocation-order.noindex-hXlnAC/archived-scoped-allocation/app.json",
+      "bytes": 19688,
+      "sha256": "9977231d622119be53c44fc624099ef9474c9b85cace4ffd39d0d8ec7ad7ceac"
+    },
+    "admission": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-allocation-order.noindex-hXlnAC/archived-scoped-allocation/host-admission.json",
+      "bytes": 348,
+      "sha256": "2d14d8a619fda272440447bf17d017f4c52ddd299417597c9403bb443e49b0f4"
+    },
+    "hostFreeBytes": [
+      11192254464,
+      11201495040,
+      11233361920
+    ],
+    "failedCheck": "After pass 11 (allocate-first): 2805497856 bytes available",
+    "processesRetired": 44,
+    "protectedFiles": 16314,
+    "rootsRemoved": 2,
+    "acceptedTimings": 0,
+    "retirement": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-allocation-order.noindex-hXlnAC/archived-scoped-allocation/retirement.json",
+      "bytes": 3491,
+      "sha256": "e7d76548466f74f276f32a40753b50ce9d3df7b80c8225eb2741a1c29e9af93e"
+    },
+    "seals": [
+      {
+        "receipt": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-allocation-order.noindex-hXlnAC/archived-scoped-allocation/outer-bundle-seal-1.json",
+          "bytes": 1062,
+          "sha256": "39ed9849035cbcbd7206134fd620d5e313bf78c0eefb0983daef2f347daba2cc"
+        },
+        "phase": "admission",
+        "before": {
+          "freeBytes": 11227873280,
+          "availableBytes": 34832384000,
+          "rssBytes": 56016896,
+          "fileBackedBytes": 15558098944
+        },
+        "after": {
+          "freeBytes": 7541014528,
+          "availableBytes": 32532889600,
+          "rssBytes": 102514688,
+          "fileBackedBytes": 15457042432
+        },
+        "elapsedMs": 40244.256708
+      },
+      {
+        "receipt": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-allocation-order.noindex-hXlnAC/archived-scoped-allocation/outer-bundle-seal-2.json",
+          "bytes": 1083,
+          "sha256": "4374a17441dfa48e42f69fae99ef26c541a7830d3529ddbf907fa3debe37cf58"
+        },
+        "phase": "immediately-before-launch",
+        "before": {
+          "freeBytes": 6112116736,
+          "availableBytes": 33219428352,
+          "rssBytes": 56082432,
+          "fileBackedBytes": 17735843840
+        },
+        "after": {
+          "freeBytes": 6309609472,
+          "availableBytes": 33174126592,
+          "rssBytes": 102662144,
+          "fileBackedBytes": 17225580544
+        },
+        "elapsedMs": 29087.950917000002
+      },
+      {
+        "receipt": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-allocation-order.noindex-hXlnAC/archived-scoped-allocation/outer-bundle-seal-3.json",
+          "bytes": 1062,
+          "sha256": "3232fd18918b04f8a8562b46087a65d72943b4db7290b411bd458f30864b15b2"
+        },
+        "phase": "source-cleanup",
+        "before": {
+          "freeBytes": 4249272320,
+          "availableBytes": 32110477312,
+          "rssBytes": 56131584,
+          "fileBackedBytes": 16830038016
+        },
+        "after": {
+          "freeBytes": 8371650560,
+          "availableBytes": 33138966528,
+          "rssBytes": 102678528,
+          "fileBackedBytes": 15062892544
+        },
+        "elapsedMs": 39169.47
+      }
+    ]
+  },
+  "scopedReader": {
+    "bundlePin": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-allocation-order.noindex-hXlnAC/scoped-package.json",
+      "bytes": 1037,
+      "sha256": "51b191a819f9a3099e655f84a257d7a46e72c3e87d5ffa8efedccd189bf84255"
+    },
+    "fixturePin": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-allocation-order.noindex-hXlnAC/scoped-fixture.json",
+      "bytes": 1100,
+      "sha256": "af34a81b1ea0804fbb97bc7240c09fc437d85924056cc9b715f0d37876b7bea6"
+    },
+    "seal": {
+      "schemaVersion": 1,
+      "sha256": "a35abcd1fba24d2fdd76e69a7615646ee879349238bca927b635528da8a9d841",
+      "files": 233157,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102090332
+    },
+    "hintedFiles": 383,
+    "hintedBytes": 1706592233,
+    "standaloneElapsedMs": 36946.470457999996,
+    "adapterSha256": "ce9c9a043bda4379536253dba8ce4c30938b53ce0b7628da14a20aedfbf90037"
+  },
+  "scopedAdmissionRefusal": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-allocation-order.noindex-hXlnAC/host-admission-scoped.json",
+      "bytes": 6466,
+      "sha256": "896d64e6a5661013c193ecc3638d16a0be669215d0360deb63c2dbf9e359ebee"
+    },
+    "samples": 75,
+    "maxFreeBytes": 8105213952
+  },
+  "productChanged": false
+}
