@@ -1,0 +1,122 @@
+{
+  "head": "49f5cb37d982e759f1a14e150b4a0e98b0435a48",
+  "packageProofSha256": "fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d",
+  "flow": {
+    "engine": "fuzzysort",
+    "originalTitle": "Read the Archive",
+    "aliasSaved": true,
+    "matchingCommandOpened": true,
+    "children": [
+      "82366:Mon Nov  9 11:29:26 2026"
+    ]
+  },
+  "reopened": {
+    "engine": "Fuse.js",
+    "aliasRestored": true,
+    "aliasCleared": true,
+    "originalTitleFound": true,
+    "children": []
+  },
+  "fixture": {
+    "id": "e9f07172ff56e3f66e9f2356d413c4ae01320f2869876927343b4ddfc430370f",
+    "digest": "fcf35714fd38d4e0e8494616b4118538ac7b53940a705037f44f41811ac7df29",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "b3669215b08369283f887d18afd6a8ff016da47763c0824ddab3a15fd2a79a9b",
+      "files": 3,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 677
+    },
+    "target": "show",
+    "peer": "peer"
+  },
+  "sourceFixtureMatched": true,
+  "retirement": {
+    "app": "/private/tmp/raycast-packaged-desktop.noindex-1qr49G",
+    "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-nicknames.noindex-LTIOBH/supervisor.noindex-x86keH",
+    "allObservedAbsent": 96,
+    "removed": true
+  },
+  "appObserved": 68,
+  "supervisorObserved": 45,
+  "supervisorCorroboratedChild": false,
+  "protectedFiles": {
+    "count": 16168,
+    "bytes": 3766604,
+    "sha256": "312b9145346818866e6dd011db1f129635bea2db5ead39ae638d116272ebbec4"
+  },
+  "copied": [
+    {
+      "file": "app.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-nicknames.noindex-LTIOBH/evidence/app.json",
+      "sha256": "f4f7bfea262b1441c98ea0bcd7f357377572755592cc425b0e6009398229dd77",
+      "bytes": 47018
+    },
+    {
+      "file": "supervisor.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-nicknames.noindex-LTIOBH/evidence/supervisor.json",
+      "sha256": "d95cb32fe06b2effcb9d52a741fc38530de8c9ad00ebcb421782a02c1fb968cb",
+      "bytes": 25802
+    },
+    {
+      "file": "scope.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-nicknames.noindex-LTIOBH/evidence/scope.json",
+      "sha256": "4ca6f6c7e309de2a0b9f6a293c81ba63f5669133e7218fba79e36bf7a0d37578",
+      "bytes": 19964
+    },
+    {
+      "file": "packaged-nickname-editor.png",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-nicknames.noindex-LTIOBH/evidence/packaged-nickname-editor.png",
+      "sha256": "4b3159f760ad2ae6fb929ef0219aec0c9068d6258a58df8d6769e91a0058ef64",
+      "bytes": 637711
+    },
+    {
+      "file": "packaged-nickname-after-restart.png",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-nicknames.noindex-LTIOBH/evidence/packaged-nickname-after-restart.png",
+      "sha256": "93184b26456a0da3bfb3865aa3bf305b33d651016645364083f54302cfb448ff",
+      "bytes": 455864
+    }
+  ],
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "sessions": 2,
+  "signedAppWasDisposableSystemInstall": false,
+  "tests": [
+    {
+      "exitCode": 1,
+      "pass": 0,
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-nicknames.noindex-LTIOBH/scene-red.tap",
+      "bytes": 1065,
+      "sha256": "3f38c7aaead2cc3e611ea519aee5cd4498ebf76de22c828786868027d77b31c2"
+    },
+    {
+      "exitCode": 0,
+      "pass": 98,
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-nicknames.noindex-LTIOBH/focused-final.tap",
+      "bytes": 9396,
+      "sha256": "20fd3d246a5219b15d0e79f5ee100574b6060989dd5b0ecf66d32e5abaf3c8af"
+    },
+    {
+      "exitCode": 0,
+      "pass": 45,
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-nicknames.noindex-LTIOBH/alias-suite.tap",
+      "bytes": 4223,
+      "sha256": "bef9c935df3ea9aaec8b15bcc3d84145aab78936f0aae1b54b72356cbfd4f76c"
+    },
+    {
+      "exitCode": 0,
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-nicknames.noindex-LTIOBH/types.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "product": "5f4d5be5e29d7d400c4ba99a5f4b6417e87b2143",
+  "session": 22885,
+  "scope": "direct private signed macOS app",
+  "archiveReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-nicknames.noindex-LTIOBH/evidence/verification.json",
+    "bytes": 3102,
+    "sha256": "f4f9f74f51b4de5f3ca64dbd5768fe00fba2ec24ea33f877129fad83e325662e"
+  }
+}
