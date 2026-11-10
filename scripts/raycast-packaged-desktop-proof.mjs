@@ -704,6 +704,8 @@ async function main(){
         launched.assertRendererCdp()
         await launched.workbench.evaluate('(async()=>await window.dshDesktop.launcher.show())()')
         await launched.focus.checkpoint('window-options-reopened')
+        await cdp.send('Emulation.setDeviceMetricsOverride',{width:1512,height:949,deviceScaleFactor:2,mobile:false})
+        await page.waitForFunction(()=>innerWidth===1512&&innerHeight===949&&devicePixelRatio===2)
         signal.throwIfAborted()
       }:undefined
       commandReport.flow=await proof.run(page,{fixtures,phase,shot,activeChildren,cdp,evaluateMain,applyLightAppearance,showOwnedLauncher,signal,

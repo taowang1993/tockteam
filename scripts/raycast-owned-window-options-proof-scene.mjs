@@ -183,7 +183,7 @@ export async function runOwnedWindowOptionsProof(page, { fixtures, phase, shot, 
   phase('window-options-suspended')
   const suspended = await openDraft('Suspended Draft 李')
   const retained = await suspended.input.elementHandle()
-  let suspendedBefore, suspendedAfter, suspendedContinuationAt, draft
+  let suspendedBefore, suspendedAfter, suspendedContinuationAt, draft, hiddenDraft
   try {
     await suspended.input.evaluate(input => { input.focus(); input.setSelectionRange(3, 10) })
     const before = await suspended.input.evaluate(input => ({
@@ -204,6 +204,12 @@ export async function runOwnedWindowOptionsProof(page, { fixtures, phase, shot, 
     assert.ok(Number.isSafeInteger(suspendedContinuationAt) && suspendedContinuationAt >= suspendedAfter.hiddenAt)
     assert.equal(await search.inputValue(), '')
     assert.deepEqual(activeChildren(), [suspended.child])
+    await waitFor(() => suspended.input.isEnabled(), Boolean, 15000)
+    hiddenDraft = await retained.evaluate(input => ({ value: input.value, start: input.selectionStart, end: input.selectionEnd }))
+    assert.deepEqual(hiddenDraft, { value: before.value, start: before.start, end: before.end })
+    // The action temporarily disables the field. Prepare its existing DOM focus
+    // while hidden so reopening separately verifies the suspended focus policy.
+    await suspended.input.evaluate(input => input.focus())
     await showOwnedLauncher()
     await suspended.input.waitFor()
     draft = await retained.evaluate(input => ({
@@ -219,5 +225,6 @@ export async function runOwnedWindowOptionsProof(page, { fixtures, phase, shot, 
   assert.deepEqual(fingerprintMacBundle(fixture), identity.sourceSeal)
   return { children: [guard, defaults.child, suspended.child], guardRefused: true,
     defaults: { before: defaultBefore, after: defaultAfter, continuationAt: defaultContinuationAt, queryPreserved: true },
-    suspended: { before: suspendedBefore, after: suspendedAfter, continuationAt: suspendedContinuationAt, draft, rootQueryCleared: true } }
+    suspended: { before: suspendedBefore, after: suspendedAfter, continuationAt: suspendedContinuationAt, draft, hiddenDraft,
+      focusPreparedWhileHidden: true, rootQueryCleared: true } }
 }
