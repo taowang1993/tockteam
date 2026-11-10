@@ -191,7 +191,9 @@ export async function runOwnedWindowOptionsProof(page, { fixtures, phase, shot, 
     }))
     assert.equal(before.focused, true)
     suspendedBefore = await observe('arm', 'window-options-suspended-arm')
-    await suspended.input.press('Control+h')
+    // Invoke the visible form action without moving DOM focus away from the draft.
+    // Control+H belongs to macOS text editing while an input is focused.
+    await page.getByRole('button', { name: 'Hide Suspended', exact: true }).evaluate(control => control.click())
     const subtitle = await waitFor(() => install.launchInfo('show')?.subtitle, value => value?.startsWith('Suspended Continued '), 15000)
     suspendedContinuationAt = Number(subtitle.slice('Suspended Continued '.length))
     suspendedAfter = await observe('finish', 'window-options-suspended-hidden')
