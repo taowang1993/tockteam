@@ -580,6 +580,8 @@ for (const { title, label, scene, flag, otherScenes } of [
     otherScenes: ['sdkEnvironmentOnly', 'noViewLifecycleOnly', 'extensionActionsOnly', 'reviewedInstalledOnly'] },
   { title: 'SDK Toast Expiry', label: 'SDK Toast Expiry', scene: 'sdk-toast-expiry', flag: 'sdkToastExpiryOnly',
     otherScenes: ['sdkToastOnly', 'noViewLifecycleOnly', 'reviewedInstalledOnly'] },
+  { title: 'Installed Command Arguments', label: 'Installed Command Arguments', scene: 'command-arguments', flag: 'commandArgumentsOnly',
+    otherScenes: ['sdkEnvironmentOnly', 'searchFallbacksOnly', 'ownedWindowCloseOnly'] },
 ]) {
   test('packaged ' + title + ' requires an exclusive signed disposable installation', t => {
     assert.equal(packagedProofScene({ [flag]: true }), scene)
