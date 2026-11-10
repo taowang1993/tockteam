@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict'
-import { spawn, spawnSync } from 'node:child_process'
-import { EventEmitter } from 'node:events'
+import { spawn, spawnSync, type ChildProcess } from 'node:child_process'
+import { EventEmitter, once } from 'node:events'
 import test from 'node:test'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { stopChildProcess } from '../scripts/process-cleanup.mjs'
+// @ts-expect-error The proof-runner observation helpers are implemented in JavaScript.
+import { hasOwnedChildRetired, observeOwnedChild, spawnOwnedChild, stopTrackedChild } from '../scripts/trusted-raycast-process.mjs'
 import { LauncherOverlayController, resolveLauncherBounds } from '../src/launcher-window-controller.ts'
 
 test('owned inspector arms a real private Node child before its first entry side effect', {timeout:15000}, async context => {
@@ -19,6 +21,37 @@ test('owned inspector arms a real private Node child before its first entry side
   assert.equal(await armInstalledBeforeEntry(child,port,"globalThis.beforeEntry = 'armed'; 'armed'",{signal:context.signal,onFailure:()=>stopChildProcess(child)}),'armed')
   assert.deepEqual(await closed,{code:0,signal:null})
   assert.equal(readFileSync(marker,'utf8'),'armed')
+})
+
+test('pre-entry arming accepts the owned inspector announcement buffered during observation', { timeout: 15000 }, async context => {
+  const { armInstalledBeforeEntry } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
+  const root = mkdtempSync(join(tmpdir(), 'tocktutor-pre-entry-buffered-'))
+  const entry = join(root, 'entry.cjs'), marker = join(root, 'marker')
+  writeFileSync(entry, `require('node:fs').writeFileSync(${JSON.stringify(marker)}, String(globalThis.beforeEntry));`)
+  const child: ChildProcess = spawnOwnedChild(process.execPath, ['--inspect-brk=127.0.0.1:0', entry], { detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+  context.after(async () => {
+    await stopTrackedChild(child)
+    assert.ok(hasOwnedChildRetired(child, { group: true }))
+    rmSync(root, { recursive: true, force: true })
+  })
+  const closed = new Promise(resolve => child.once('close', (code, signal) => resolve({ code, signal })))
+  assert.ok(child.stderr)
+  let bufferedStderr = ''
+  while (!/Debugger listening on ws:\/\/127\.0\.0\.1:\d+\/[-a-f0-9]+\n/u.test(bufferedStderr)) {
+    const [chunk] = await once(child.stderr, 'data', { signal: context.signal })
+    bufferedStderr = (bufferedStderr + chunk).slice(-16000)
+  }
+  await observeOwnedChild(child)
+  assert.equal(existsSync(marker), false)
+  const signal = AbortSignal.any([context.signal, AbortSignal.timeout(3000)])
+  const result = await armInstalledBeforeEntry(child, 0, "globalThis.beforeEntry = 'armed'; 'armed'", {
+    signal, bufferedStderr, onFailure: () => stopTrackedChild(child),
+  }).catch((error: unknown) => {
+    throw new Error(`Buffered inspector arming failed: ${String(error)}`, { cause: error })
+  })
+  assert.equal(result, 'armed')
+  assert.deepEqual(await closed, { code: 0, signal: null })
+  assert.equal(readFileSync(marker, 'utf8'), 'armed')
 })
 
 test('a rejected pre-entry hook stops the paused child before disconnect can run the entry', {timeout:15000}, async context => {

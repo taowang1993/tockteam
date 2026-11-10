@@ -586,7 +586,8 @@ async function main(){
         const proof={armedBeforeWindows:true,windows:[]};
         process.getBuiltinModule('fs').writeFileSync(${JSON.stringify(placementPath)},JSON.stringify(proof),{mode:0o600,flag:'wx'});
         return proof})()`
-      await armInstalledBeforeEntry(sender,0,armSender,{signal,onFailure:stop})
+      // The sender can announce its inspector while the owned-process census is pending.
+      await armInstalledBeforeEntry(sender,0,armSender,{signal,onFailure:stop,bufferedStderr:stderr})
       senderReport.normalExit=await waitForAppExit(sender,signal)
       await stopTrackedChild(sender)
       senderReport.placement=read(placementPath)

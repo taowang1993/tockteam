@@ -24,7 +24,7 @@ const census = () => execFileSync('/bin/ps', ['-axo', 'pid=,ppid=,pgid=,lstart=,
 })
 const identity = row => `${row.pid}:${row.birth}`
 
-export async function armInstalledBeforeEntry(child, port, expression, { signal, onFailure, excludedPorts = [] } = {}) {
+export async function armInstalledBeforeEntry(child, port, expression, { signal, onFailure, excludedPorts = [], bufferedStderr = '' } = {}) {
   assert.equal(typeof onFailure,'function','Pre-entry failure requires owned-child cleanup before debugger disconnect')
   const controller = new AbortController(), budget = AbortSignal.any([controller.signal, AbortSignal.timeout(60000), ...(signal ? [signal] : [])])
   let client, abort, listener, stopPromise, stopped = false, resumed = false
@@ -44,6 +44,7 @@ export async function armInstalledBeforeEntry(child, port, expression, { signal,
         if (match) resolve(match[1])
       }
       child.stderr.on('data', listener)
+      listener(bufferedStderr)
     })
     budget.throwIfAborted()
     const actualPort = Number(new URL(endpoint).port)
