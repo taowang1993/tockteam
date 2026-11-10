@@ -129,7 +129,7 @@ test('accepted menu callbacks finish after a null render without restoring a sta
 test('production native tracking exempts an open settled menu and closure expires its overdue action', { timeout: 20000 }, async t => {
   const f = await commandOwnerFixture(t, `exports.default=()=>React.createElement(api.MenuBarExtra,{title:'Open'},React.createElement(api.MenuBarExtra.Item,{title:'Wait',onAction:()=>new Promise(()=>{})}))`, 'menu-bar')
   await f.open(); await f.ready()
-  const initial = f.menuSnapshots.at(-1)!, pid = f.managers[0]!.childPid!
+  const initial = f.menuSnapshots.at(-1)!, child = f.captureChild(f.managers[0]!)
   let now = 0
   t.mock.method(performance, 'now', () => now)
   t.mock.timers.enable({ apis: ['setTimeout'] })
@@ -144,7 +144,7 @@ test('production native tracking exempts an open settled menu and closure expire
   } finally { t.mock.timers.reset(); t.mock.restoreAll() }
   await f.owner.close()
   assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.menusClosed(), 1)
-  assert.equal(f.managers[0]!.childPid, undefined); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+  assert.equal(f.managers[0]!.childPid, undefined); child.assertRetired()
   const retired = f.runtimeMessages.length
   f.menuTracking(true); f.menuClick(initial.generation, initial.rows[0]!.eventId, 'left-click')
   assert.equal(f.runtimeMessages.length, retired); assert.equal(f.nativeCalls(), 0)

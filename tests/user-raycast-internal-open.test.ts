@@ -23,10 +23,10 @@ test('SDK open keeps palette URLs internal and waits for the current Host acknow
 test('SDK command URLs use the existing foreground handoff without resuming the retired source', { timeout: 20000 }, async t => {
   const target = link('owner-fixture')
   const source = `exports.default=props=>React.createElement(api.List,null,React.createElement(api.List.Item,{title:props.fallbackText||'Initial Source',actions:React.createElement(api.ActionPanel,null,${sourceAction('Open Link', `await api.open(${JSON.stringify(target)});throw Error('Retired caller resumed')`)})}));`
-  const f = await commandOwnerFixture(t, source); await f.open(); const original = await f.ready(), pid = f.managers[0]!.childPid!
+  const f = await commandOwnerFixture(t, source); await f.open(); const original = await f.ready(), child = f.captureChild(f.managers[0]!)
   await f.invoke('Open Link'); const next = await f.wait(message => message.type === 'ready' && message.sessionId !== original.sessionId)
   assert.match(JSON.stringify(next.root), /Internal Target/); assert.equal(f.owner.liveCommandCount, 1)
-  assert.throws(() => process.kill(-pid, 0), /ESRCH/); assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
+  child.assertRetired(); assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
 })
 
 test('unknown Raycast routes and missing installed targets reopen the palette without dispatching another command', { timeout: 20000 }, async t => {

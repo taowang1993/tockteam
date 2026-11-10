@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { commandOwnerFixture, sourceAction } from './fixtures/user-raycast-command-owner.ts'
+import type { CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 import type { UserRaycastHudPresentation, UserRaycastHudPresenter } from '../src/user-raycast-hud-contract.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 
@@ -47,9 +48,9 @@ function closeReceipt(frame: UserRaycastMessage, overrides: Record<string, unkno
   } as const
 }
 
-async function stopAndCheck(f: Awaited<ReturnType<typeof commandOwnerFixture>>, pid: number) {
+async function stopAndCheck(f: Awaited<ReturnType<typeof commandOwnerFixture>>, child: CapturedChildRetirement) {
   await f.owner.close()
-  assert.throws(() => process.kill(-pid, 0), /ESRCH/u, 'the real offline child process group must stop')
+  assert.doesNotThrow(() => child.assertRetired(), 'the real offline child process group must stop')
 }
 
 test('HUD options require the captured receipt identity and accept their captured older screen revision', { timeout: 15000 }, async t => {
@@ -59,8 +60,8 @@ test('HUD options require the captured receipt identity and accept their capture
     'view', {}, 'hud-close-receipt-runtime', { hud: hud.presentHud })
   try {
     await f.open()
-    const pid = f.managers[0]!.childPid!
-    assert.ok(pid)
+    const child = f.captureChild(f.managers[0]!)
+    assert.ok(child.pid)
     void f.invoke('Show HUD').catch(() => {})
     const frame = await f.waitRuntime(message => message.type === 'hud-close')
     const call = hud.calls[0]!
@@ -85,7 +86,7 @@ test('HUD options require the captured receipt identity and accept their capture
     const outcome = await f.waitRuntime(message => message.type === 'outcome' && message.eventId === 'action-0')
     assert.equal(outcome.succeeded, true)
     call.closed.resolve()
-    await stopAndCheck(f, pid)
+    await stopAndCheck(f, child)
     assert.equal(f.nativeCalls(), 0)
   } finally { for (const call of hud.calls) { call.shown.resolve(); call.closed.resolve() }; await f.owner.close() }
 })
@@ -98,8 +99,8 @@ for (const popToRootType of ['default', 'immediate'] as const) test(`${popToRoot
   f.holdApplications(() => { lookupStarted.resolve(); return applications.promise })
   try {
     await f.open()
-    const pid = f.managers[0]!.childPid!
-    assert.ok(pid)
+    const child = f.captureChild(f.managers[0]!)
+    assert.ok(child.pid)
     void f.invoke('Show HUD').catch(() => {})
     const frame = await f.waitRuntime(message => message.type === 'hud-close')
     const call = hud.calls[0]!
@@ -110,7 +111,7 @@ for (const popToRootType of ['default', 'immediate'] as const) test(`${popToRoot
     call.closed.resolve()
     await new Promise<void>(resolve => setImmediate(resolve))
     assert.equal(f.runtimeMessages.some(message => message.type === 'retired'), false, 'the root return cannot retire a child while its accepted action is still running')
-    assert.doesNotThrow(() => process.kill(-pid, 0), 'the native window closing must leave the accepted action child alive')
+    assert.doesNotThrow(() => child.assertRunning(), 'the native window closing must leave the accepted action child alive')
     assert.equal(f.messages.some(message => message.type === 'metadata' && message.subtitle === 'Original Action Finished'), false)
 
     applications.resolve([])
@@ -120,7 +121,7 @@ for (const popToRootType of ['default', 'immediate'] as const) test(`${popToRoot
     assert.equal(metadata.subtitle, 'Original Action Finished')
     assert.equal(outcome.succeeded, true)
     assert.ok(metadata.revision <= outcome.revision && outcome.revision <= retired.revision)
-    await stopAndCheck(f, pid)
+    await stopAndCheck(f, child)
     assert.equal(f.nativeCalls(), 0)
   } finally { applications.resolve([]); for (const call of hud.calls) { call.shown.resolve(); call.closed.resolve() }; await f.owner.close() }
 })
@@ -132,8 +133,8 @@ test('Suspended keeps the same view child alive after the HUD closes and its act
     'view', {}, 'hud-close-suspended', { hud: hud.presentHud })
   try {
     await f.open()
-    const pid = f.managers[0]!.childPid!
-    assert.ok(pid)
+    const child = f.captureChild(f.managers[0]!)
+    assert.ok(child.pid)
     void f.invoke('Show HUD').catch(() => {})
     const frame = await f.waitRuntime(message => message.type === 'hud-close')
     const call = hud.calls[0]!
@@ -146,14 +147,14 @@ test('Suspended keeps the same view child alive after the HUD closes and its act
     call.closed.resolve()
     await new Promise<void>(resolve => setImmediate(resolve))
     assert.equal(f.runtimeMessages.some(message => message.type === 'retired'), false)
-    assert.doesNotThrow(() => process.kill(-pid, 0), 'Suspended keeps the original view child available')
+    assert.doesNotThrow(() => child.assertRunning(), 'Suspended keeps the original view child available')
 
     void f.invoke('Another Action').catch(() => {})
     await f.wait(message => message.type === 'metadata' && message.subtitle === 'Another Owned Action')
     const nextOutcome = await f.waitRuntime(message => message.type === 'outcome' && message.eventId === 'action-1')
     assert.equal(nextOutcome.succeeded, true)
     assert.equal(f.managers.length, 1)
-    await stopAndCheck(f, pid)
+    await stopAndCheck(f, child)
     assert.equal(f.nativeCalls(), 0)
   } finally { for (const call of hud.calls) { call.shown.resolve(); call.closed.resolve() }; await f.owner.close() }
 })
@@ -165,8 +166,8 @@ test('a discarded options receipt rejects showHUD, remains catchable, and confir
     'no-view', {}, 'hud-close-discarded', { hud: hud.presentHud })
   try {
     await f.open()
-    const pid = f.managers[0]!.childPid!
-    assert.ok(pid)
+    const child = f.captureChild(f.managers[0]!)
+    assert.ok(child.pid)
     const frame = await f.waitRuntime(message => message.type === 'hud-close').catch(error => { t.diagnostic(JSON.stringify({ messages: f.messages, runtimeMessages: f.runtimeMessages, errors: f.errors })); throw error })
     const call = hud.calls[0]!
     f.owner.send({ webContentsId: 61 }, closeReceipt(frame, { disposition: 'discarded' }))
@@ -177,7 +178,7 @@ test('a discarded options receipt rejects showHUD, remains catchable, and confir
     assert.equal(call.closeCalls(), 1, 'the refused native presentation is cleaned through its owned handle')
     await call.closed.promise
     assert.equal(f.messages.some(message => message.type === 'metadata' && message.subtitle === 'Must Not Run'), false)
-    await stopAndCheck(f, pid)
+    await stopAndCheck(f, child)
     assert.equal(f.nativeCalls(), 0)
     assert.deepEqual(f.errors, [])
   } finally { for (const call of hud.calls) { call.shown.resolve(); call.closed.resolve() }; await f.owner.close() }
@@ -190,8 +191,8 @@ test('a Default HUD root pop discards passive Toasts from the detached screen an
     'view', {}, 'hud-close-toast-retirement', { hud: hud.presentHud })
   try {
     await f.open()
-    const pid = f.managers[0]!.childPid!
-    assert.ok(pid)
+    const child = f.captureChild(f.managers[0]!)
+    assert.ok(child.pid)
     void f.invoke('Show HUD').catch(() => {})
     const beforeToast = await f.wait(message => message.type === 'toast' && message.feedbackKind === 'toast' && message.title === 'Before HUD')
     assert.equal(beforeToast.title, 'Before HUD')
@@ -208,7 +209,7 @@ test('a Default HUD root pop discards passive Toasts from the detached screen an
     const visibleToasts = f.messages.filter(message => message.type === 'toast' && message.feedbackKind === 'toast')
     assert.deepEqual(visibleToasts.map(message => message.title), ['Before HUD'], 'the popped screen must not retain its passive Toast or show later Toasts')
     assert.ok(f.runtimeMessages.some(message => message.type === 'retired'), 'clearing detached-screen Toast state must allow Host retirement')
-    await stopAndCheck(f, pid)
+    await stopAndCheck(f, child)
     assert.equal(f.nativeCalls(), 0)
   } finally { for (const call of hud.calls) { call.shown.resolve(); call.closed.resolve() }; await f.owner.close() }
 })
@@ -220,8 +221,8 @@ test('closing during an options receipt cancels the presenter, stops the child, 
     'no-view', {}, 'hud-close-cancel', { hud: hud.presentHud })
   try {
     await f.open()
-    const pid = f.managers[0]!.childPid!
-    assert.ok(pid)
+    const child = f.captureChild(f.managers[0]!)
+    assert.ok(child.pid)
     const frame = await f.waitRuntime(message => message.type === 'hud-close')
     const call = hud.calls[0]!
     const aborted = Promise.withResolvers<void>()
@@ -230,7 +231,7 @@ test('closing during an options receipt cancels the presenter, stops the child, 
     await aborted.promise
     assert.equal(call.closeCalls(), 1)
     assert.throws(() => f.owner.send({ webContentsId: 61 }, closeReceipt(frame)), /stale/u)
-    assert.throws(() => process.kill(-pid, 0), /ESRCH/u)
+    assert.doesNotThrow(() => child.assertRetired())
     assert.equal(f.messages.some(message => message.type === 'metadata' && message.subtitle === 'Must Not Run'), false)
     assert.equal(f.nativeCalls(), 0)
   } finally { for (const call of hud.calls) { call.shown.resolve(); call.closed.resolve() }; await f.owner.close() }
@@ -243,8 +244,8 @@ test('40 sequential Toasts after an Immediate HUD pop stay suppressed and let th
     'view', {}, 'hud-close-toast-map-pruning', { hud: hud.presentHud })
   try {
     await f.open()
-    const pid = f.managers[0]!.childPid!
-    assert.ok(pid)
+    const child = f.captureChild(f.managers[0]!)
+    assert.ok(child.pid)
     void f.invoke('Show HUD').catch(() => {})
     await f.wait(message => message.type === 'toast' && message.feedbackKind === 'toast' && message.title === 'Before HUD')
     const frame = await f.waitRuntime(message => message.type === 'hud-close')
@@ -260,7 +261,7 @@ test('40 sequential Toasts after an Immediate HUD pop stay suppressed and let th
     assert.deepEqual(visibleToasts.map(message => message.title), ['Before HUD'])
     call.closed.resolve()
     await f.waitRuntime(message => message.type === 'retired')
-    await stopAndCheck(f, pid)
+    await stopAndCheck(f, child)
     assert.deepEqual(f.errors, [])
     assert.equal(f.nativeCalls(), 0)
   } finally { for (const call of hud.calls) { call.shown.resolve(); call.closed.resolve() }; await f.owner.close() }
@@ -274,8 +275,8 @@ test('an accepted Toast callback remains owned while the main action pops to roo
   f.holdApplications(() => { lookupStarted.resolve(); return applications.promise })
   try {
     await f.open()
-    const pid = f.managers[0]!.childPid!
-    assert.ok(pid)
+    const child = f.captureChild(f.managers[0]!)
+    assert.ok(child.pid)
     void f.invoke('Create Toast').catch(() => {})
     const toast = await f.waitRuntime(message => message.type === 'toast' && Boolean(message.primaryAction))
     f.owner.send({ webContentsId: 61 }, {
@@ -301,7 +302,7 @@ test('an accepted Toast callback remains owned while the main action pops to roo
     call.closed.resolve()
     await new Promise<void>(resolve => setImmediate(resolve))
     assert.equal(f.runtimeMessages.some(message => message.type === 'retired'), false, 'root pop must preserve the accepted Toast callback')
-    assert.doesNotThrow(() => process.kill(-pid, 0), 'the callback still owns the view child')
+    assert.doesNotThrow(() => child.assertRunning(), 'the callback still owns the view child')
 
     applications.resolve([])
     await f.wait(message => message.type === 'metadata' && message.subtitle === 'Callback Finished')
@@ -309,7 +310,7 @@ test('an accepted Toast callback remains owned while the main action pops to roo
     assert.equal(callbackOutcome.succeeded, true)
     assert.deepEqual(copied, ['Callback Owned Effect'])
     await f.waitRuntime(message => message.type === 'retired')
-    await stopAndCheck(f, pid)
+    await stopAndCheck(f, child)
     assert.deepEqual(f.errors, [])
   } finally { applications.resolve([]); for (const call of hud.calls) { call.shown.resolve(); call.closed.resolve() }; await f.owner.close() }
 })

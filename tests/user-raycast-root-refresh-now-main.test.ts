@@ -58,7 +58,7 @@ for (const choice of ['default', 'off', 'on'] as const) test(`actual root Refres
     assert.equal(main.catalog.selected().id, peer.id)
     assert.equal(f.owner.liveCommandCount, 1); assert.equal(clock.timers.size, 1)
     assert.equal(f.windowVisible(), true); assert.deepEqual(f.messages, []); assert.equal(f.nativeCalls(), 0)
-    const admitted = f.install.noViewRefresh('source', f.selected.digest).record!, pid = f.managers[0]!.childPid!
+    const admitted = f.install.noViewRefresh('source', f.selected.digest).record!, child = f.captureChild(f.managers[0]!)
     assert.equal(admitted.enabled, choice === 'on'); assert.equal(admitted.defaultChoice, choice === 'default' ? true : undefined)
     await assert.rejects(main.store.invoke({ actionId: action.actionId, owner }), /unknown|consumed/i)
     const busy = await main.action()
@@ -66,7 +66,7 @@ for (const choice of ['default', 'off', 'on'] as const) test(`actual root Refres
     assert.equal(f.managers.length, 1); assert.equal(f.install.noViewRefresh('source', f.selected.digest).record!.revision, admitted.revision)
     main.loseOwner(); gate.resolve([])
     await untilUserRaycastRefresh(() => f.owner.liveCommandCount === 0 && clock.timers.size === (choice === 'on' ? 1 : 0), 'accepted root one-shot retirement')
-    assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    child.assertRetired()
     assert.equal(f.install.noViewRefresh('source', f.selected.digest).record!.enabled, choice === 'on')
     assert.equal(f.install.noViewRefresh('source', f.selected.digest).record!.failures, 0)
   } finally { gate.resolve([]); await f.refreshScheduler.stop(); await f.owner.close() }

@@ -14,7 +14,7 @@ test('a scheduled menu keeps its saved activation while an opening adopts its ba
   const pending = f.owner.refreshSavedMenu({ webContentsId: -1 }, f.install, saved, undefined, () => { starts++ }).then(() => { finished = true })
   void pending.catch(() => {})
   try {
-    const ready = await f.waitRuntime(message => message.type === 'ready'), pid = f.managers[0]!.childPid!
+    const ready = await f.waitRuntime(message => message.type === 'ready'), child = f.captureChild(f.managers[0]!)
     await f.waitRuntime(message => message.type === 'metadata' && message.subtitle === JSON.stringify({ type: 'background', environment: 'background', context: input.launchContext, fallback: input.fallbackText }))
     await f.owner.startSavedMenu({ webContentsId: 61 }, f.install, saved)
     assert.equal(f.managers.length, 1); assert.equal(starts, 1); assert.equal(finished, false)
@@ -24,7 +24,7 @@ test('a scheduled menu keeps its saved activation while an opening adopts its ba
     gate.resolve([]); await f.waitRuntime(message => message.type === 'patch' && (message.root as any).children[0]?.props.isLoading === false)
     await delay(180); assert.equal(finished, false, 'An open adopted menu keeps the scheduled runtime alive')
     f.menuTracking(false); await pending
-    assert.equal(f.owner.liveCommandCount, 0); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    assert.equal(f.owner.liveCommandCount, 0); child.assertRetired()
     assert.deepEqual(f.install.menuRecords()[0]!.launch, saved.launch)
     assert.equal(f.install.menuRecords()[0]!.button!.title, 'Refresh')
     assert.equal(f.menusClosed(), 0); assert.ok(ready.sessionId); assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
@@ -46,9 +46,9 @@ test('a refresh failure after readiness rejects only after its child group stops
   const pending = f.owner.refreshSavedMenu({ webContentsId: -1 }, f.install, f.install.menuRecords()[0]!)
   void pending.catch(() => {})
   try {
-    await f.waitRuntime(message => message.type === 'ready'); const pid = f.managers[0]!.childPid!
+    await f.waitRuntime(message => message.type === 'ready'); const child = f.captureChild(f.managers[0]!)
     gate.resolve([]); await assert.rejects(pending, /Controlled Refresh Failure/)
-    assert.equal(f.owner.liveCommandCount, 0); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    assert.equal(f.owner.liveCommandCount, 0); child.assertRetired()
   } finally { gate.resolve([]); await f.owner.close(); await pending.catch(() => {}) }
 })
 
@@ -59,9 +59,9 @@ test('revoking an active scheduled refresh cancels its full runtime without chan
   const pending = f.owner.refreshSavedMenu({ webContentsId: -1 }, f.install, saved, controller.signal)
   void pending.catch(() => {})
   try {
-    await f.waitRuntime(message => message.type === 'ready'); const pid = f.managers[0]!.childPid!
+    await f.waitRuntime(message => message.type === 'ready'); const child = f.captureChild(f.managers[0]!)
     controller.abort(); await assert.rejects(pending, error => (error as { code?: string }).code === 'cancelled')
-    assert.equal(f.owner.liveCommandCount, 0); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    assert.equal(f.owner.liveCommandCount, 0); child.assertRetired()
     assert.deepEqual(f.install.menuRecords()[0]!.launch, saved.launch)
   } finally { controller.abort(); await f.owner.close(); await pending.catch(() => {}) }
 })

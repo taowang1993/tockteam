@@ -22,7 +22,7 @@ test('actual Desktop ownership acknowledges an approved background start before 
 
 test('actual Desktop foreground handoff retires the caller and announces the target without altering saved primary or private state', { timeout: 20000 }, async t => {
   const f = await commandOwnerFixture(t, actionSource(sourceAction('Open View', `await api.launchCommand(${commandIntent('view', 'api.LaunchType.Background')});throw Error('Retired caller must not resume')`)))
-  await f.open(); const source = await f.ready(), sourcePid = f.managers[0]!.childPid!
+  await f.open(); const source = await f.ready(), sourceChild = f.captureChild(f.managers[0]!), sourcePid = f.managers[0]!.childPid!
   const selection = readFileSync(join(f.root, 'installed', 'current', 'selection.json')), trust = readFileSync(join(f.root, 'installed', 'trust.json'))
   const state = f.install.statePath(f.selected.extensionId); writeFileSync(state, '{"preserved":"source"}')
   await f.invoke('Open View')
@@ -31,7 +31,7 @@ test('actual Desktop foreground handoff retires the caller and announces the tar
   assert.equal(handoff.mode, 'view'); assert.equal(handoff.launch!.title, 'view'); assert.equal(handoff.launch!.arguments[0]!.name, 'query')
   assert.equal(handoff.sessionId, target.sessionId, 'Handoff must name the actual owned target, not an invented runtime')
   assert.match(JSON.stringify(target.root), /Target View/); assert.equal(f.owner.liveCommandCount, 1)
-  assert.throws(() => process.kill(-sourcePid, 0), /ESRCH/)
+  sourceChild.assertRetired()
   assert.equal(f.install.launchInfo()!.command, 'source'); assert.deepEqual(readFileSync(join(f.root, 'installed', 'current', 'selection.json')), selection); assert.deepEqual(readFileSync(join(f.root, 'installed', 'trust.json')), trust); assert.equal(readFileSync(state, 'utf8'), '{"preserved":"source"}')
   assert.throws(() => f.owner.send({ webContentsId: 61 }, { sessionId: source.sessionId, revision: source.revision, eventId: 'action-0', kind: 'action' }), /stale/)
   assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
@@ -62,12 +62,12 @@ test('the shared two-command ceiling rejects a second background and still permi
   const second = sourceAction('Try Second Background', `let busy=false;try{await api.launchCommand(${commandIntent('background', 'api.LaunchType.Background')})}catch(error){busy=error.message==='Command launching is busy. Try again.'}if(!busy)throw Error('Third command admitted')`)
   const foreground = sourceAction('Replace Foreground', `await api.launchCommand(${commandIntent('view')})`)
   const f = await commandOwnerFixture(t, actionSource([backgroundAction, second, foreground].join(','))), lookup = Promise.withResolvers<void>(), release = Promise.withResolvers<unknown>()
-  f.holdApplications(() => { lookup.resolve(); return release.promise }); await f.open(); const source = await f.ready(), sourcePid = f.managers[0]!.childPid!
+  f.holdApplications(() => { lookup.resolve(); return release.promise }); await f.open(); const source = await f.ready(), sourceChild = f.captureChild(f.managers[0]!), sourcePid = f.managers[0]!.childPid!
   await f.invoke('Start Background'); await lookup.promise; await f.wait(message => message.type === 'outcome' && message.eventId === 'action-0')
   await f.invoke('Try Second Background'); assert.equal((await f.wait(message => message.type === 'outcome' && message.eventId === 'action-1')).succeeded, true)
   assert.equal(f.owner.liveCommandCount, 2); assert.equal(f.managers.length, 2)
   await f.invoke('Replace Foreground'); await f.wait(message => message.type === 'ready' && message.sessionId !== source.sessionId)
-  assert.equal(f.owner.liveCommandCount, 2); assert.equal(f.managers.length, 3); assert.throws(() => process.kill(-sourcePid, 0), /ESRCH/)
+  assert.equal(f.owner.liveCommandCount, 2); assert.equal(f.managers.length, 3); sourceChild.assertRetired()
   release.resolve([]); await f.wait(message => message.type === 'metadata' && message.command === 'background')
   await f.owner.close(); assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
 })
@@ -158,10 +158,10 @@ test('failed Desktop resource cleanup still stops the real child and retains com
   let refused = true; const retired: unknown[][] = []
   const overrides = { onRetire: (...args: unknown[]) => { retired.push(args); if (refused) throw Error('Owned menu cleanup refused') } }
   const f = await commandOwnerFixture(t, actionSource(backgroundAction), 'view', overrides)
-  await f.open(); const ready = await f.ready(), pid = f.managers[0]!.childPid!
+  await f.open(); const ready = await f.ready(), child = f.captureChild(f.managers[0]!)
   try {
     await assert.rejects(f.owner.close(), /teardown/)
-    assert.equal(f.owner.liveCommandCount, 1); assert.throws(() => process.kill(-pid, 0), /ESRCH/, 'Native refusal must not skip owned child cleanup')
+    assert.equal(f.owner.liveCommandCount, 1); assert.doesNotThrow(() => child.assertRetired(), 'Native refusal must not skip owned child cleanup')
     await assert.rejects(f.open(), /busy/)
     assert.equal(retired.length, 1); assert.equal(retired[0]![1], ready.sessionId); assert.deepEqual(retired[0]![0], { webContentsId: 61 })
   } finally { refused = false; await f.owner.close() }

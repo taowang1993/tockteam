@@ -45,14 +45,14 @@ test('opening another saved menu queues its exact launch until current action an
   const f = await menus(t), gate = Promise.withResolvers<unknown>(), started = Promise.withResolvers<void>()
   f.holdApplications(() => { started.resolve(); return gate.promise })
   try {
-    f.first.tracking(true); const first = await f.waitRuntime(message => message.type === 'ready' && JSON.stringify(message.root).includes('First')), pid = f.managers[0]!.childPid!
+    f.first.tracking(true); const first = await f.waitRuntime(message => message.type === 'ready' && JSON.stringify(message.root).includes('First')), child = f.captureChild(f.managers[0]!)
     const frame = f.first.snapshots.at(-1)!
     f.first.click(frame.generation, frame.rows[0]!.eventId, 'left-click'); await started.promise
     f.first.tracking(false); f.second.tracking(true); f.second.tracking(true)
     await delay(180); assert.equal(f.managers.length, 1); assert.equal(f.owner.liveCommandCount, 1); assert.deepEqual(f.errors, [])
     gate.resolve([])
     const second = await f.waitRuntime(message => message.type === 'ready' && message.sessionId !== first.sessionId)
-    assert.equal(f.managers.length, 2); assert.equal(f.owner.liveCommandCount, 1); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    assert.equal(f.managers.length, 2); assert.equal(f.owner.liveCommandCount, 1); child.assertRetired()
     const firstLive = f.first.snapshots.find(snapshot => snapshot.title === 'First' && snapshot.rows.some((row: { title: string }) => row.title === 'Wait'))!
     const firstPrepared = f.first.snapshots.at(-1)!
     assert.notEqual(firstPrepared.generation, firstLive.generation); assert.equal(firstPrepared.placeholder, false)
@@ -117,16 +117,16 @@ test('the Host queue admits at most 64 pending requests and close cancels every 
 })
 
 test('saved menu openings run in arrival order and each prior child group stops before the next starts', { timeout: 20000 }, async t => {
-  const f = await menus(t), gate = await holdFirst(f), firstPid = f.managers[0]!.childPid!
+  const f = await menus(t), gate = await holdFirst(f), firstChild = f.captureChild(f.managers[0]!)
   const records = f.install.menuRecords(), pending = ['second', 'third'].map(command => f.owner.startSavedMenu({ webContentsId: -1 }, f.install, records.find(saved => saved.command === command)!))
   try {
     await delay(60); assert.equal(f.managers.length, 1); gate.resolve([])
-    await pending[0]; const secondPid = f.managers[1]!.childPid!
-    assert.ok(secondPid); assert.throws(() => process.kill(-firstPid, 0), /ESRCH/)
+    await pending[0]; const secondPid = f.managers[1]!.childPid!, secondChild = f.captureChild(f.managers[1]!)
+    assert.ok(secondPid); firstChild.assertRetired()
     await pending[1]
     const titles = f.runtimeMessages.filter(message => message.type === 'ready').map(message => (message.root as any).children[0]?.props.title)
     assert.deepEqual(titles, ['First', 'Second', 'Third']); assert.equal(f.managers.length, 3)
-    assert.throws(() => process.kill(-secondPid, 0), /ESRCH/)
+    secondChild.assertRetired()
     assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
   } finally { gate.resolve([]); await f.owner.close(); await Promise.allSettled(pending) }
 })
@@ -143,13 +143,13 @@ test('Disable cancels a different queued menu and removes its native handle afte
 })
 
 test('failed cleanup refuses queued work and retains the prior slot until a successful teardown retry', { timeout: 20000 }, async t => {
-  const f = await menus(t), gate = await holdFirst(f), pid = f.managers[0]!.childPid!, saved = f.install.menuRecords().find(saved => saved.command === 'second')!
+  const f = await menus(t), gate = await holdFirst(f), child = f.captureChild(f.managers[0]!), saved = f.install.menuRecords().find(saved => saved.command === 'second')!
   const pending = f.owner.startSavedMenu({ webContentsId: -1 }, f.install, saved).then(() => 'Started', (error: unknown) => (error as { code?: string }).code)
   try {
     f.failNextClose(); gate.resolve([]); assert.equal(await pending, 'busy')
-    assert.equal(f.managers.length, 1); assert.equal(f.owner.liveCommandCount, 1); assert.doesNotThrow(() => process.kill(-pid, 0))
+    assert.equal(f.managers.length, 1); assert.equal(f.owner.liveCommandCount, 1); assert.doesNotThrow(() => child.assertRunning())
     assert.ok(f.errors.length > 0); await f.owner.close(); f.destroyMenus()
-    assert.equal(f.owner.busy, false); assert.throws(() => process.kill(-pid, 0), /ESRCH/); assert.equal(f.nativeCalls(), 0)
+    assert.equal(f.owner.busy, false); child.assertRetired(); assert.equal(f.nativeCalls(), 0)
   } finally { gate.resolve([]); await f.owner.close(); await pending }
 })
 

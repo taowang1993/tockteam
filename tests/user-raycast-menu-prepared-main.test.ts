@@ -11,7 +11,7 @@ async function until(predicate: () => boolean): Promise<void> {
 test('prepared rows survive idle release and a click during cleanup waits for a fresh callback after ordinary menu closure', { timeout: 20000 }, async t => {
   const f = await commandOwnerFixture(t, `exports.default=props=>React.createElement(api.MenuBarExtra,{title:'Prepared',tooltip:'Prepared Help'},React.createElement(api.MenuBarExtra.Section,{title:'Tools'},React.createElement(api.MenuBarExtra.Item,{title:'Run',subtitle:'Saved Row',shortcut:{modifiers:['cmd'],key:'r'},onAction:async event=>api.updateCommandMetadata({subtitle:process.pid+':'+props.launchType+':'+event.type})})))`, 'menu-bar')
   const cleanup = Promise.withResolvers<void>()
-  await f.open(); const original = await f.ready(), oldPid = f.managers[0]!.childPid!, originalFrame = f.menuSnapshots.at(-1)!
+  await f.open(); const original = await f.ready(), oldPid = f.managers[0]!.childPid!, oldChild = f.captureChild(f.managers[0]!), originalFrame = f.menuSnapshots.at(-1)!
   f.menuTracking(true); f.delayNextClose(() => cleanup.promise); f.menuTracking(false)
   try {
     await until(() => f.menuSnapshots.at(-1)!.generation !== originalFrame.generation)
@@ -25,7 +25,7 @@ test('prepared rows survive idle release and a click during cleanup waits for a 
     assert.equal(f.runtimeMessages.some(message => message.type === 'metadata'), false, 'No retired callback runs while cleanup is held')
     cleanup.resolve()
     const fresh = await f.waitRuntime(message => message.type === 'ready' && message.sessionId !== original.sessionId), freshPid = f.managers[1]!.childPid!
-    assert.ok(freshPid); assert.notEqual(freshPid, oldPid); assert.throws(() => process.kill(-oldPid, 0), /ESRCH/)
+    assert.ok(freshPid); assert.notEqual(freshPid, oldPid); oldChild.assertRetired()
     await f.waitRuntime(message => message.type === 'metadata' && message.sessionId === fresh.sessionId && message.subtitle === freshPid+':userInitiated:right-click')
     await f.waitRuntime(message => message.type === 'outcome' && message.sessionId === fresh.sessionId)
     assert.equal(f.runtimeMessages.filter(message => message.type === 'metadata').length, 1)

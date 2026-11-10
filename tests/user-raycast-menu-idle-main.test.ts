@@ -11,10 +11,10 @@ const source = `exports.default=props=>React.createElement(api.MenuBarExtra,{tit
 
 test('a settled closed menu releases its whole child group and reopens a fresh session on its retained button', { timeout: 20000 }, async t => {
   const f = await commandOwnerFixture(t, source, 'menu-bar')
-  await f.open(); const first = await f.ready(), pid = f.managers[0]!.childPid!, original = f.menuSnapshots.at(-1)!
+  await f.open(); const first = await f.ready(), pid = f.managers[0]!.childPid!, child = f.captureChild(f.managers[0]!), original = f.menuSnapshots.at(-1)!
   f.menuTracking(true); await delay(180); assert.equal(f.owner.liveCommandCount, 1, 'An open settled menu stays alive')
   f.menuTracking(false); await until(() => f.owner.liveCommandCount === 0, 'idle child cleanup')
-  assert.equal(f.managers[0]!.childPid, undefined); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+  assert.equal(f.managers[0]!.childPid, undefined); child.assertRetired()
   assert.equal(f.menusClosed(), 0); const idle = f.menuSnapshots.at(-1)!
   assert.notEqual(idle.generation, original.generation); assert.equal(idle.title, original.title); assert.equal(idle.tooltip, 'Owned Help')
   assert.equal(idle.placeholder, false); assert.deepEqual(idle.rows.map(row => row.title), original.rows.map(row => row.title))
@@ -82,14 +82,14 @@ test('an opening during idle cleanup waits for the full retired slot and Disable
 
 test('an opening held by idle cleanup starts once after the old group stops and inherits native tracking', { timeout: 20000 }, async t => {
   const f = await commandOwnerFixture(t, source, 'menu-bar'), gate = Promise.withResolvers<void>()
-  await f.open(); const first = await f.ready(), pid = f.managers[0]!.childPid!
+  await f.open(); const first = await f.ready(), pid = f.managers[0]!.childPid!, child = f.captureChild(f.managers[0]!)
   f.menuTracking(true); f.delayNextClose(() => gate.promise); const beforeClose = f.menuSnapshots.at(-1)!; f.menuTracking(false)
   try {
     await until(() => f.menuSnapshots.at(-1)!.generation !== beforeClose.generation, 'native suspension before queued open')
     f.menuTracking(true); f.menuTracking(false); f.menuTracking(true); await delay(60)
     assert.equal(f.managers.length, 1); assert.equal(f.owner.liveCommandCount, 1)
     gate.resolve(); await f.waitRuntime(message => message.type === 'ready' && message.sessionId !== first.sessionId)
-    assert.equal(f.managers.length, 2); assert.equal(f.owner.liveCommandCount, 1); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    assert.equal(f.managers.length, 2); assert.equal(f.owner.liveCommandCount, 1); child.assertRetired()
     await delay(180); assert.equal(f.owner.liveCommandCount, 1, 'The new session inherits the currently open native menu')
     assert.equal(f.menusClosed(), 0); assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
   } finally { gate.resolve() }
@@ -97,10 +97,10 @@ test('an opening held by idle cleanup starts once after the old group stops and 
 
 test('failed idle cleanup retains custody and a retry stops the group before the old native handle is removed', { timeout: 20000 }, async t => {
   const f = await commandOwnerFixture(t, source, 'menu-bar')
-  await f.open(); await f.ready(); const pid = f.managers[0]!.childPid!
+  await f.open(); await f.ready(); const child = f.captureChild(f.managers[0]!)
   f.failNextClose(); await until(() => f.errors.length > 0, 'injected idle stop failure')
   assert.equal(f.owner.liveCommandCount, 1); assert.equal(f.managers.length, 1)
   f.menuTracking(true); await delay(60); assert.equal(f.managers.length, 1)
   await f.owner.close(); assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.menusClosed(), 1)
-  assert.throws(() => process.kill(-pid, 0), /ESRCH/); assert.equal(f.nativeCalls(), 0)
+  child.assertRetired(); assert.equal(f.nativeCalls(), 0)
 })

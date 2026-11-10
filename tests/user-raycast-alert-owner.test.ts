@@ -57,14 +57,14 @@ test('closing the owner cancels its pending confirmation and rejects a late posi
   })
   try {
     await f.open(); await f.invoke('Ask'); await started.promise
-    const pid = f.managers[0]!.childPid!
+    const child = f.captureChild(f.managers[0]!)
     await f.owner.close()
     assert.equal(closes, 1, 'owner teardown closes the exact outstanding presentation once')
     assert.equal(aborted, true, 'owner teardown cancels the pending answer')
     answer.resolve({ confirmed: true, remember: false })
     await new Promise<void>(resolve => setImmediate(resolve))
     assert.equal(f.messages.some(message => message.type === 'metadata' && message.subtitle === 'Late Callback'), false)
-    assert.throws(() => process.kill(-pid, 0), /ESRCH/, 'the actual command child group must be stopped')
+    assert.doesNotThrow(() => child.assertRetired(), 'the actual command child group must be stopped')
     assert.equal(f.owner.liveCommandCount, 0)
   } finally { answer.resolve({ confirmed: false, remember: false }); closed.resolve(); await f.owner.close() }
 })
@@ -77,12 +77,12 @@ test('failed confirmation cleanup stops the real child and retains custody until
   })
   try {
     await f.open(); await started.promise
-    const pid = f.managers[0]!.childPid!
+    const child = f.captureChild(f.managers[0]!)
     answer.resolve({ confirmed: true, remember: false })
     await firstClose.promise
     await assert.rejects(f.owner.close(), /Command teardown could not be completed/)
     assert.equal(f.owner.liveCommandCount, 1)
-    assert.throws(() => process.kill(-pid, 0), /ESRCH/, 'a failed dialog close cannot skip independent child cleanup')
+    assert.doesNotThrow(() => child.assertRetired(), 'a failed dialog close cannot skip independent child cleanup')
     await assert.rejects(f.open(), /busy|cleanup|closed/i)
     assert.equal(f.managers.length, 1, 'a replacement cannot take custody while the failed close is retained')
     await f.owner.close()

@@ -20,10 +20,10 @@ for (const choice of ['default', 'off', 'on'] as const) test(`actual Main runs R
     assert.equal(f.owner.liveCommandCount, 1, 'the request acknowledges admission while the scheduler retains the runtime')
     assert.equal(clock.timers.size, 1, 'the shared timer owns the one-shot deadline')
     assert.equal(f.windowVisible(), true); assert.deepEqual(f.messages, [])
-    const pid = f.managers[0]!.childPid!
+    const child = f.captureChild(f.managers[0]!)
     f.loseWindow(); gate.resolve([])
     await untilUserRaycastRefresh(() => f.owner.liveCommandCount === 0 && clock.timers.size === (choice === 'on' ? 1 : 0), 'one-shot full retirement and schedule restoration')
-    assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    child.assertRetired()
     const finished = f.install.noViewRefresh('source', f.selected.digest).record!
     assert.equal(finished.enabled, choice === 'on'); assert.equal(finished.failures, 0)
     assert.equal(finished.defaultChoice, choice === 'default' ? true : undefined)

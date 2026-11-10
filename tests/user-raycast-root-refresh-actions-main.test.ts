@@ -75,12 +75,12 @@ for (const loseOwner of [false, true]) test(`actual Main result Disable waits fo
     f.install.setNoViewRefresh('source', f.selected.digest, true); await f.restoreMenus()
     const due = Math.min(...[...clock.timers.values()].map(timer => timer.at)); await clock.advance(due - clock.now())
     await f.waitRuntime(message => message.subtitle === 'Held Root Refresh')
-    const before = f.install.noViewRefresh('source', f.selected.digest).record!, pid = f.managers[0]!.childPid!
+    const before = f.install.noViewRefresh('source', f.selected.digest).record!, child = f.captureChild(f.managers[0]!)
     f.delayNextClose(() => { entered.resolve(); return close.promise })
     const pending = main.choose('Disable Background Refresh'); void pending.catch(() => {})
     try {
       await Promise.race([entered.promise, pending.then(() => { throw Error('Disable did not wait for the child') })])
-      assert.equal(f.owner.liveCommandCount, 1); assert.doesNotThrow(() => process.kill(-pid, 0))
+      assert.equal(f.owner.liveCommandCount, 1); assert.doesNotThrow(() => child.assertRunning())
       assert.deepEqual(f.install.noViewRefresh('source', f.selected.digest).record, before)
       if (loseOwner) main.loseOwner()
       close.resolve()
@@ -95,7 +95,7 @@ for (const loseOwner of [false, true]) test(`actual Main result Disable waits fo
         assert.equal(f.install.noViewRefresh('source', f.selected.digest).record!.enabled, false)
         assert.equal(clock.timers.size, 0); assert.equal(main.rescans(), 1)
       }
-      assert.equal(f.owner.liveCommandCount, 0); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+      assert.equal(f.owner.liveCommandCount, 0); child.assertRetired()
       assert.equal(f.nativeCalls(), 0)
     } finally { close.resolve(); await pending.catch(() => {}) }
   } finally { read.resolve([]); close.resolve(); await f.refreshScheduler.stop(); await f.owner.close() }

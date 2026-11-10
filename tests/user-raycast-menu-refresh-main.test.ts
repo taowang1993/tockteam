@@ -25,7 +25,7 @@ test('actual Main schedules only an activated interval menu and its native openi
   const gate = Promise.withResolvers<unknown>(); f.holdApplications(() => gate.promise)
   try {
     await time.advance(11_000)
-    const next = await f.waitRuntime(message => message.type === 'ready' && message.sessionId !== first.sessionId), pid = f.managers[1]!.childPid!
+    const next = await f.waitRuntime(message => message.type === 'ready' && message.sessionId !== first.sessionId), child = f.captureChild(f.managers[1]!)
     assert.equal(f.managers.length, 2); assert.equal(f.install.menuRecords()[0]!.refresh!.lastRun, 211_000)
     assert.equal(f.install.menuRecords()[0]!.launch.launchType, 'userInitiated')
     f.menuTracking(true); const frame = f.menuSnapshots.at(-1)!
@@ -36,7 +36,7 @@ test('actual Main schedules only an activated interval menu and its native openi
     await f.waitRuntime(message => message.type === 'metadata' && message.subtitle === 'background:background')
     await delay(180); assert.equal(f.owner.liveCommandCount, 1)
     f.menuTracking(false); await until(() => f.owner.liveCommandCount === 0 && time.timers.size === 1, 'scheduled cleanup and next timer')
-    assert.throws(() => process.kill(-pid, 0), /ESRCH/); assert.ok(next.sessionId)
+    child.assertRetired(); assert.ok(next.sessionId)
     assert.deepEqual(f.install.menuRecords()[0]!.refresh, { lastRun: 211_000, failures: 0 })
     await f.mutate('disable'); assert.equal(time.timers.size, 0); await time.advance(1_000_000); assert.equal(f.managers.length, 2)
     assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
@@ -69,10 +69,10 @@ test('actual Main disabling a running scheduled refresh stops its child before c
   const time = clock(), f = await commandOwnerFixture(t, `exports.default=props=>React.createElement(api.MenuBarExtra,{title:'Held Refresh',isLoading:props.launchType==='background'})`, 'menu-bar', {}, 'disable-refresh-main', { interval: '10s', clock: time })
   await f.open(); const first = await f.ready(); await until(() => f.owner.liveCommandCount === 0 && time.timers.size === 1, 'manual release and discovery before active disable')
   await time.advance(11_000); await f.waitRuntime(message => message.type === 'ready' && message.sessionId !== first.sessionId)
-  const pid = f.managers[1]!.childPid!
+  const child = f.captureChild(f.managers[1]!)
   await f.mutate('disable')
   assert.equal(f.install.status().enabled, false); assert.equal(f.owner.liveCommandCount, 0); assert.equal(time.timers.size, 0)
-  assert.throws(() => process.kill(-pid, 0), /ESRCH/); await time.advance(1_000_000); assert.equal(f.managers.length, 2)
+  child.assertRetired(); await time.advance(1_000_000); assert.equal(f.managers.length, 2)
   assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
 })
 
