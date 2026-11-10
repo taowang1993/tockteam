@@ -273,6 +273,7 @@ async function main(){
   const coldCommandLinkOnly=scene==='cold-command-link'
   const warmCommandLinkOnly=scene==='warm-command-link'
   const openUrlCommandLinkOnly=scene==='open-url-command-link'
+  const ownedWindowCloseOnly=scene==='owned-window-close'
   const dateAppearance = values['date-appearance'] ?? 'default-dark'
   assert.ok(values['date-appearance'] === undefined || scene === 'date-controls', '--date-appearance requires --date-controls-only')
   assert.ok(Object.hasOwn(dateProofAppearances, dateAppearance), 'Unknown date proof appearance')
