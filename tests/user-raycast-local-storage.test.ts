@@ -8,6 +8,7 @@ import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
 
 test('LocalStorage enumerates detached legacy string values without leaking named caches or writing state', async t => {
@@ -45,8 +46,9 @@ test('LocalStorage enumerates detached legacy string values without leaking name
 const owner = { webContentsId: 17 }
 async function commandFixture(t: TestContext) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-storage-command-'))
+  const children = observeSpawnedChildren(t)
   const runtime = join(root, 'host'), install = new UserRaycastInstall(join(root, 'installed'))
-  const messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = [], copies: string[] = []
+  const messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = [], retirements: CapturedChildRetirement[] = [], copies: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath,
     presentHud: inertUserRaycastHudPresenter,
     artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
@@ -54,11 +56,17 @@ async function commandFixture(t: TestContext) {
     copyText: (_owner, value) => { copies.push(value) },
   })
   t.after(async () => {
+    let retired = false
     try {
       await manager.close()
-      for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+      assert.equal(retirements.length, pids.length, 'Every admitted launch requires an original child receipt')
+      for (const retirement of retirements) retirement.assertRetired()
       t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`)
-    } finally { rmSync(root, { recursive: true, force: true }) }
+      retired = true
+    } finally {
+      if (retired) rmSync(root, { recursive: true, force: true })
+      else t.diagnostic(`Retained local storage fixture root because child retirement did not complete: ${root}`)
+    }
   })
   await buildUserRaycast(runtime)
   const prepare = (extensionId: string, mode: 'view' | 'no-view', body: string) => {
@@ -78,7 +86,12 @@ async function commandFixture(t: TestContext) {
   }
   const run = async (mode: 'view' | 'no-view') => {
     messages.length = 0; errors.length = 0
-    const opening = manager.start(owner); if (manager.childPid) pids.push(manager.childPid); await opening
+    const opening = manager.start(owner), pid = manager.childPid
+    if (pid) {
+      pids.push(pid)
+      retirements.push(children.capture(pid))
+    }
+    await opening
     const titles = (node: any): string[] => node && typeof node === 'object' && Array.isArray(node.children)
       ? [...(node.type === 'raycast-list-item' ? [String(node.props.title)] : []), ...node.children.flatMap(titles)] : []
     const report = () => messages.flatMap(message => mode === 'view' ? titles(message.root) : [message.title ?? '']).find(title => title.startsWith('Snapshot ') || title.startsWith('ERROR '))

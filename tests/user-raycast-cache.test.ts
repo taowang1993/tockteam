@@ -2,26 +2,47 @@ import assert from 'node:assert/strict'
 import { lstatSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { test } from 'node:test'
+import { test, type TestContext } from 'node:test'
 // @ts-expect-error First-party build helper is JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
 import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const owner = { webContentsId: 17 }
+
+function observeCacheCommands(t: TestContext, root: string, manager: UserRaycastManager) {
+  const children = observeSpawnedChildren(t)
+  const pids: number[] = [], retirements: CapturedChildRetirement[] = []
+  t.after(async () => {
+    try {
+      await manager.close()
+      assert.equal(retirements.length, pids.length, 'Every admitted launch requires an original child receipt')
+      for (const receipt of retirements) receipt.assertRetired()
+    } catch (error) {
+      t.diagnostic(`Preserved cache fixture root because child retirement was unverified: ${root}`)
+      throw error
+    }
+    t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`)
+    rmSync(root, { recursive: true, force: true })
+  })
+  return (pid: number | undefined): void => {
+    if (pid) {
+      pids.push(pid)
+      retirements.push(children.capture(pid))
+    }
+  }
+}
 
 for (const [name, expected] of [['DEFAULT_CAPACITY', 10 * 1024 * 1024], ['STORAGE_DIRECTORY_NAME', 'tockteam-cache-v1']] as const) {
   test(`Cache ${name} is a configuration-independent read-only distribution default`, async t => {
     const root = mkdtempSync(join(tmpdir(), 'tockteam-cache-default-')), runtime = join(root, 'host'), source = join(root, 'source')
-    const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = []
+    const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = []
     const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
       onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message) })
-    t.after(async () => {
-      try { await manager.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`) }
-      finally { rmSync(root, { recursive: true, force: true }) }
-    })
+    const capture = observeCacheCommands(t, root, manager)
     await buildUserRaycast(runtime); mkdirSync(source)
     writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'cache-default', title: 'Offline Cache Defaults', commands: [{ name: 'run', mode: 'view' }] }))
     writeFileSync(join(source, 'run.js'), `
@@ -33,7 +54,7 @@ for (const [name, expected] of [['DEFAULT_CAPACITY', 10 * 1024 * 1024], ['STORAG
       exports.default = () => React.createElement(List, null, React.createElement(List.Item, { title: JSON.stringify(result) }));
     `)
     const selected = install.prepare(source, 'run'); install.approve(selected.digest); install.enable()
-    const opening = manager.start(owner); if (manager.childPid) pids.push(manager.childPid); await opening
+    const opening = manager.start(owner); capture(manager.childPid); await opening
     const titles = (node: any): string[] => node && typeof node === 'object' && Array.isArray(node.children) ? [...(node.type === 'raycast-list-item' ? [String(node.props.title)] : []), ...node.children.flatMap(titles)] : []
     assert.deepEqual(errors, [])
     const title = messages.flatMap(message => titles(message.root)).at(-1); assert.ok(title)
@@ -46,13 +67,10 @@ for (const [name, expected] of [['DEFAULT_CAPACITY', 10 * 1024 * 1024], ['STORAG
 
 test('Cache validates new controls before provider calls and keeps unsupported providers explicit', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-cache-controls-')), runtime = join(root, 'host'), source = join(root, 'source')
-  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = []
+  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
     onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message) })
-  t.after(async () => {
-    try { await manager.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`) }
-    finally { rmSync(root, { recursive: true, force: true }) }
-  })
+  const capture = observeCacheCommands(t, root, manager)
   await buildUserRaycast(runtime); mkdirSync(source)
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'cache-controls', title: 'Offline Cache Controls', commands: [{ name: 'run', mode: 'view' }] }))
   writeFileSync(join(source, 'run.js'), `
@@ -80,7 +98,7 @@ test('Cache validates new controls before provider calls and keeps unsupported p
     exports.default = () => React.createElement(List, null, React.createElement(List.Item, { title: JSON.stringify(result) }));
   `)
   const selected = install.prepare(source, 'run'); install.approve(selected.digest); install.enable()
-  const opening = manager.start(owner); if (manager.childPid) pids.push(manager.childPid); await opening
+  const opening = manager.start(owner); capture(manager.childPid); await opening
   const titles = (node: any): string[] => node && typeof node === 'object' && Array.isArray(node.children) ? [...(node.type === 'raycast-list-item' ? [String(node.props.title)] : []), ...node.children.flatMap(titles)] : []
   assert.deepEqual(errors, [])
   const title = messages.flatMap(message => titles(message.root)).at(-1); assert.ok(title)
@@ -252,15 +270,9 @@ test('offline view and no-view commands share persistent Cache only within their
   const root = mkdtempSync(join(tmpdir(), 'tockteam-user-cache-'))
   const runtime = join(root, 'host')
   const install = new UserRaycastInstall(join(root, 'installed'))
-  const messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = []
+  const messages: UserRaycastMessage[] = [], errors: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), presentHud: inertUserRaycastHudPresenter, onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message) })
-  t.after(async () => {
-    try {
-      await manager.close()
-      for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-      t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`)
-    } finally { rmSync(root, { recursive: true, force: true }) }
-  })
+  const capture = observeCacheCommands(t, root, manager)
   await buildUserRaycast(runtime)
   for (const extensionId of ['cache-first', 'cache-second']) {
     for (const mode of ['view', 'no-view'] as const) {
@@ -322,7 +334,7 @@ test('offline view and no-view commands share persistent Cache only within their
       for (const expected of mode === 'view' ? [1, 2] : [3, 4]) {
         messages.length = 0; errors.length = 0
         const started = manager.start(owner)
-        if (manager.childPid) pids.push(manager.childPid)
+        capture(manager.childPid)
         await started
         const deadline = Date.now() + 5000
         const finished = () => mode === 'view'
@@ -343,14 +355,11 @@ test('offline view and no-view commands share persistent Cache only within their
 
 test('Cache existence APIs fail explicitly for older providers without affecting their reads', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-cache-provider-')), runtime = join(root, 'host'), source = join(root, 'source')
-  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = []
+  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
     onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message),
   })
-  t.after(async () => {
-    try { await manager.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`) }
-    finally { rmSync(root, { recursive: true, force: true }) }
-  })
+  const capture = observeCacheCommands(t, root, manager)
   await buildUserRaycast(runtime); mkdirSync(source)
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'legacy-cache', title: 'Offline Cache Provider', commands: [{ name: 'run', mode: 'view' }] }))
   writeFileSync(join(source, 'run.js'), `
@@ -363,7 +372,7 @@ test('Cache existence APIs fail explicitly for older providers without affecting
     };
   `)
   const selected = install.prepare(source, 'run'); install.approve(selected.digest); install.enable()
-  const opening = manager.start(owner); if (manager.childPid) pids.push(manager.childPid); await opening
+  const opening = manager.start(owner); capture(manager.childPid); await opening
   const titles = (node: any): string[] => node && typeof node === 'object' && Array.isArray(node.children) ? [...(node.type === 'raycast-list-item' ? [String(node.props.title)] : []), ...node.children.flatMap(titles)] : []
   const value = messages.flatMap(message => titles(message.root)).at(-1)
   assert.ok(value)
