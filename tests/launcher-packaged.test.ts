@@ -196,6 +196,9 @@ for(const slow of [false,true]) test(`workbench-only launch returns the current 
   if (mac) mockPackagedProcessCensus(t)
   const endpoint = 'ws://127.0.0.1:43210/devtools/page/workbench'
   const evaluations: string[] = []
+  const cdpEvents: string[] = []
+  let lsofChecks = 0
+  let wildcardListener = false
   const workbench = { evaluate: async (expression: string) => {
     evaluations.push(expression)
     if (expression.includes('getRuntimeSnapshot')) return 'ready'
@@ -207,17 +210,26 @@ for(const slow of [false,true]) test(`workbench-only launch returns the current 
     state.nonce = options.env.TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE!
     return child
   }) as unknown as typeof childProcess.spawn)
-  t.mock.method(childProcess, 'spawnSync', ((_command: string, args: string[]) => {
+  t.mock.method(childProcess, 'spawnSync', ((command: string, args: string[]) => {
     if (process.platform === 'win32') return { status: 0, stdout: 'TCP 127.0.0.1:43210 0.0.0.0:0 LISTENING 424242\n' }
+    if (mac && command === '/usr/sbin/lsof') {
+      assert.deepEqual(args, ['-nP', '-a', '-p', '424242', '-iTCP:43210', '-sTCP:LISTEN', '-Fpn'])
+      lsofChecks += 1
+      const owned = lsofChecks > 1
+      cdpEvents.push(`lsof:${owned ? 'owned' : 'foreign'}`)
+      return { status: 0, stdout: `p${owned ? 424242 : 424241}\nf7\nn${wildcardListener ? '*' : '127.0.0.1'}:43210\n` }
+    }
     assert.deepEqual(args, ['-p', '424242', '-o', 'command='])
+    cdpEvents.push('process:ps')
     return { status: 0, stdout: 'inert --remote-debugging-address=127.0.0.1 --remote-debugging-port=43210' }
   }) as unknown as typeof childProcess.spawnSync)
   const signalMock = t.mock.method(process, 'kill', () => { throw new Error('Inert launch test must not signal or probe a process') })
   t.mock.method(globalThis, 'fetch', (async (url: unknown) => {
+    cdpEvents.push('fetch')
     assert.equal(url, 'http://127.0.0.1:43210/json/list')
     return { ok: true, json: async () => [{ title: 'TockCoder', webSocketDebuggerUrl: endpoint }] }
   }) as typeof fetch)
-  t.mock.method(CdpPage, 'connect', async (url: string) => { assert.equal(url, endpoint); return workbench })
+  t.mock.method(CdpPage, 'connect', async (url: string) => { cdpEvents.push('connect'); assert.equal(url, endpoint); return workbench })
   syncBuiltinESMExports()
   let launched: any
   try {
@@ -226,6 +238,19 @@ for(const slow of [false,true]) test(`workbench-only launch returns the current 
       onSpawn: actual => { assert.equal(actual, child) },
       ...(slow?{focusProofTimeoutMs:60000}:{}),
     })
+    if (mac) {
+      const firstFetch = cdpEvents.indexOf('fetch')
+      const firstOwnedCheck = cdpEvents.indexOf('lsof:owned')
+      const connect = cdpEvents.indexOf('connect')
+      assert.ok(lsofChecks >= 2, 'guarded Mac CDP must verify listener ownership before contacting loopback')
+      assert.equal(cdpEvents[0], 'lsof:foreign', 'the initial guarded listener probe must fail closed for a foreign PID')
+      assert.ok(firstOwnedCheck >= 0 && firstOwnedCheck < firstFetch, 'CDP page listing must wait until lsof reports the launched PID owns the listener')
+      assert.ok(connect > 0 && cdpEvents[connect - 1] === 'lsof:owned', 'listener ownership must be rechecked immediately before the CDP socket connects')
+      launched.assertRendererCdp()
+      assert.equal(cdpEvents.at(-1), 'lsof:owned', 'callers must be able to recheck renderer CDP ownership after launch')
+      wildcardListener = true
+      assert.throws(launched.assertRendererCdp, /requires one loopback listener/u)
+    }
     assert.equal(launched.workbench, workbench)
     assert.equal(launched.launcher, undefined)
     assert.equal(evaluations.length, 2)

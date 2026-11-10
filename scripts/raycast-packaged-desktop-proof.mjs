@@ -424,6 +424,7 @@ async function main(){
     assert.equal(session.args[0],'--use-mock-keychain');assert.equal(session.args.includes('--toggle'),false)
     if(savedMenuRestoreOnly){phase(`launch-${index}-ready`);return session}
     if(!coldCommandLinkOnly)await launched.workbench.evaluate('(async()=>await window.dshDesktop.launcher.show())()')
+    launched.assertRendererCdp();session.rendererListenerOwned=true
     browser=await binding.chromium.connectOverCDP(`http://127.0.0.1:${port}/`,{timeout:10000})
     await waitFor(()=>browser.contexts().flatMap(context=>context.pages()).find(page=>page.url().endsWith('/dist/launcher.html')),Boolean,30000)
     page=browser.contexts().flatMap(context=>context.pages()).find(page=>page.url().endsWith('/dist/launcher.html'));assert.ok(page);page.setDefaultTimeout(15000)

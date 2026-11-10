@@ -1111,8 +1111,13 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
       if (debug) console.error(`[packaged-smoke] ${name}`)
       return await operation()
     }
+    const assertRendererCdp = () => assertCdpProcess(child, port)
+    const readPages = () => {
+      if (guardedMac) assertRendererCdp()
+      return listPages(port)
+    }
     const workbenchPages = await step('wait for TockCoder', () => waitForPackagedState(
-      () => listPages(port),
+      readPages,
       pages => selectCdpDescriptor(pages, 'TockCoder', port) !== undefined,
       child,
       {
@@ -1122,15 +1127,16 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
         diagnostics: () => collectPackagedProcessDiagnostics({ child, command: executable, args: childArgs, userData, stdout, stderr }),
       },
     ))
-    assertCdpProcess(child, port)
     const workbenchDescriptor = selectCdpDescriptor(workbenchPages, 'TockCoder', port)
     assert.ok(workbenchDescriptor?.webSocketDebuggerUrl, 'TockCoder CDP page is missing its loopback debugger endpoint')
+    assertRendererCdp()
     const workbench = await step('connect to TockCoder', () => CdpPage.connect(workbenchDescriptor.webSocketDebuggerUrl))
     if (!workbenchOnly) await step('clear startup dialogs', () => clearStartupDialogs(workbench, inactiveVisualProof ? clickExactTextInactive : clickExactText))
     await step('wait for runtime ready', () => waitFor(() => workbench.evaluate('(async () => (await window.dshDesktop?.getRuntimeSnapshot())?.status)()'), status => status === 'ready', 120_000))
     await step('wait for Desktop browser client', () => waitFor(() => workbench.evaluate('document.documentElement.dataset.tockteamDesktop'), ready => ready === 'true', 60_000))
     if (workbenchOnly) return Object.freeze({
       child,
+      assertRendererCdp,
       diagnostics: () => collectPackagedProcessDiagnostics({ child, command: executable, args: childArgs, userData, stdout, stderr }),
       focus,
       launcher: undefined,
@@ -1140,14 +1146,16 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
       launchTiming: { spawnedAt: new Date(spawnedAt).toISOString(), focusReadyAfterMs: focusReadyAt === undefined ? null : focusReadyAt - spawnedAt, requestedReadyTimeoutMs: launchOptions.focusProofTimeoutMs ?? 10000 },
     })
     await step('mark and show launcher', () => workbench.evaluate(`(async () => { window.__tockteamPackagedSmoke = { href: location.href, marker: 'workbench-alive' }; return await window.dshDesktop?.launcher?.show() })()`))
-    const launcherPages = await step('wait for TockLauncher', () => waitFor(() => listPages(port), pages => selectCdpDescriptor(pages, 'TockLauncher', port) !== undefined))
+    const launcherPages = await step('wait for TockLauncher', () => waitFor(readPages, pages => selectCdpDescriptor(pages, 'TockLauncher', port) !== undefined))
     const launcherDescriptor = selectCdpDescriptor(launcherPages, 'TockLauncher', port)
     assert.ok(launcherDescriptor?.webSocketDebuggerUrl, 'TockLauncher CDP page is missing its loopback debugger endpoint')
+    if (guardedMac) assertRendererCdp()
     const launcher = await step('connect to TockLauncher', () => CdpPage.connect(launcherDescriptor.webSocketDebuggerUrl))
     await step('wait for launcher ready', () => waitFor(() => launcher.evaluate('document.documentElement.dataset.launcherReady'), ready => ready === 'true'))
     await step('wait for launcher visible', () => waitFor(() => workbench.evaluate('(async () => (await window.dshDesktop?.launcher?.getState())?.visible)()'), visible => visible === true))
     return Object.freeze({
       child,
+      assertRendererCdp,
       diagnostics: () => collectPackagedProcessDiagnostics({ child, command: executable, args: childArgs, userData, stdout, stderr }),
       focus,
       launcher,
@@ -1201,6 +1209,18 @@ export function windowsCdpListenerOwned(output, pid, port) {
 
 function assertCdpProcess(child, port) {
   if (!Number.isSafeInteger(child.pid)) throw new Error('packaged smoke process has no observable PID')
+  if (guardedPackagedChildren.has(child)) {
+    assert.ok(child.pid > 1 && child.exitCode === null && child.signalCode === null, 'Guarded Mac CDP requires a live owned child')
+    assert.ok(Number.isSafeInteger(port) && port > 0 && port <= 65535, 'Invalid guarded Mac CDP port')
+    const result = spawnSync('/usr/sbin/lsof', ['-nP', '-a', '-p', String(child.pid), `-iTCP:${port}`, '-sTCP:LISTEN', '-Fpn'], {
+      encoding: 'utf8', timeout: 4000, maxBuffer: 32768, env: { PATH: '/usr/bin:/bin', LANG: 'C', LC_ALL: 'C' },
+    })
+    assert.equal(result.status, 0, 'Guarded Mac CDP listener is unavailable')
+    const fields = result.stdout.split('\n')
+    assert.deepEqual(fields.filter(field => field.startsWith('p')), [`p${child.pid}`], 'Guarded Mac CDP listener belongs to a different process')
+    assert.deepEqual(fields.filter(field => field.startsWith('n')), [`n127.0.0.1:${port}`], 'Guarded Mac CDP requires one loopback listener')
+    return
+  }
   if (process.platform === 'win32') {
     const result = spawnSync(trustedWindowsTool('netstat.exe'), ['-ano', '-p', 'tcp'], { encoding: 'utf8', windowsHide: true })
     assert.equal(result.status, 0, 'Windows netstat could not inspect the packaged smoke listener')
