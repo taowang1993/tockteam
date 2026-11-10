@@ -574,6 +574,8 @@ for (const { title, label, scene, flag, otherScenes } of [
     otherScenes: ['collectionViewportOnly', 'formPresentationOnly', 'reviewedInstalledOnly'] },
   { title: 'SDK Storage', label: 'SDK Storage', scene: 'sdk-storage', flag: 'sdkStorageOnly',
     otherScenes: ['storageOnly', 'imageOnly', 'extensionActionsOnly', 'reviewedInstalledOnly'] },
+  { title: 'SDK Environment', label: 'SDK Environment', scene: 'sdk-environment', flag: 'sdkEnvironmentOnly',
+    otherScenes: ['sdkStorageOnly', 'dateControlsOnly', 'extensionActionsOnly', 'reviewedInstalledOnly'] },
 ]) {
   test('packaged ' + title + ' requires an exclusive signed disposable installation', t => {
     assert.equal(packagedProofScene({ [flag]: true }), scene)
