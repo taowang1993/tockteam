@@ -7,6 +7,7 @@ import { createRequire } from 'node:module'
 import { test } from 'node:test'
 // @ts-expect-error Existing first-party builder uses JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
+import { USER_RAYCAST_IMAGE_BYTES } from '../src/user-raycast-grid-content.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager } from '../src/user-raycast-manager.ts'
 import { userRaycastItemIconContent } from '../src/user-raycast-item-icon.ts'
@@ -27,10 +28,11 @@ for (const surface of ['Grid', 'List'] as const) test(`${surface} uses an approv
   const install = new UserRaycastInstall(join(root, 'installed')), messages: any[] = []
   const children = observeSpawnedChildren(t)
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message) })
-  let original: CapturedChildRetirement | undefined, rejectedPending = false
+  let original: CapturedChildRetirement | undefined, unavailablePending = false
   try {
     mkdirSync(folder); mkdirSync(join(folder, 'assets'))
     writeFileSync(join(folder, 'assets', 'fallback.png'), png)
+    if (surface === 'Grid') writeFileSync(join(folder, 'assets', 'oversized.png'), Buffer.concat([png, Buffer.alloc(USER_RAYCAST_IMAGE_BYTES + 1 - png.length)]))
     writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'resource-fallback', title: 'Resource Fallback', commands: [
       { name: 'browse', title: 'Browse', mode: 'view' }, { name: 'unavailable', title: 'Unavailable Images', mode: 'view' },
     ] }))
@@ -46,10 +48,18 @@ for (const surface of ['Grid', 'List'] as const) test(`${surface} uses an approv
       }));`
     new Script(source)
     writeFileSync(join(folder, 'browse.js'), source)
-    const unavailableSource = `const React = require('react'); const { ${surface} } = require('@raycast/api');
-      exports.default = () => React.createElement(${surface}, null, React.createElement(${surface}.Item, {
-        id:'unavailable', title:'Unavailable', ${surface === 'Grid' ? 'content' : 'icon'}:{source:'missing-primary.png',fallback:'missing-fallback.png'}
-      }));`
+    const unavailableSource = surface === 'Grid'
+      ? `const React = require('react'); const { Grid } = require('@raycast/api');
+        exports.default = () => React.createElement(Grid, null,
+          React.createElement(Grid.Item, { id:'available-sibling', title:'Available Sibling', content:'fallback.png' }),
+          React.createElement(Grid.Item, { id:'unavailable', title:'Unavailable', content:{source:'missing-primary.png',fallback:'missing-fallback.png'} }),
+          React.createElement(Grid.Item, { id:'oversized', title:'Oversized', content:'oversized.png' }),
+          React.createElement(Grid.Item, { id:'half-available', title:'Half Available', content:{source:{light:'fallback.png',dark:'missing-dark.png'}} }),
+        );`
+      : `const React = require('react'); const { List } = require('@raycast/api');
+        exports.default = () => React.createElement(List, null, React.createElement(List.Item, {
+          id:'unavailable', title:'Unavailable', icon:{source:'missing-primary.png',fallback:'missing-fallback.png'}
+        }));`
     new Script(unavailableSource)
     writeFileSync(join(folder, 'unavailable.js'), unavailableSource)
     await buildUserRaycast(runtime)
@@ -58,9 +68,16 @@ for (const surface of ['Grid', 'List'] as const) test(`${surface} uses an approv
     await start
     const ready = messages.find(message => message.type === 'ready')
     assert.ok(ready, 'A missing primary with an approved fallback must still produce the view')
-    const rows: Node[] = []
-    const collect = (node: Node): void => { if (node.type === `raycast-${surface.toLowerCase()}-item`) rows.push(node); for (const child of node.children) if (typeof child !== 'string') collect(child) }
-    collect(ready.root)
+    const collectRows = (root: Node): Node[] => {
+      const rows: Node[] = []
+      const collect = (node: Node): void => {
+        if (node.type === `raycast-${surface.toLowerCase()}-item`) rows.push(node)
+        for (const child of node.children) if (typeof child !== 'string') collect(child)
+      }
+      collect(root)
+      return rows
+    }
+    const rows = collectRows(ready.root)
     assert.equal(rows.length, 4)
     const props = surface === 'List' ? userRaycastItemIconContent(rows[0]!.props) : rows[0]!.props
     assert.equal(props.contentLight, data); assert.equal(props.contentDark, data)
@@ -107,25 +124,55 @@ for (const surface of ['Grid', 'List'] as const) test(`${surface} uses an approv
       assert.equal(template.querySelector('img')!.src, data); assert.equal(template.querySelector('[data-grid-image-tint]'), null)
     } finally { dom.window.close() }
     await manager.close()
-    const rejectedMessages: any[] = []
-    const unavailable = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => rejectedMessages.push(message) })
-    let rejectedOriginal: CapturedChildRetirement | undefined
-    rejectedPending = true
+    const unavailableMessages: any[] = []
+    const unavailable = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => unavailableMessages.push(message) })
+    let unavailableOriginal: CapturedChildRetirement | undefined
+    unavailablePending = true
     try {
-      const start = unavailable.start({ webContentsId: surface === 'Grid' ? 93 : 94 }, undefined, undefined, 'unavailable'); rejectedOriginal = children.capture(unavailable.childPid)
-      await assert.rejects(start, /ENOENT.*missing-primary\.png/u)
-      assert.equal(rejectedMessages.some(message => message.type === 'ready' || message.type === 'patch'), false)
+      const start = unavailable.start({ webContentsId: surface === 'Grid' ? 93 : 94 }, undefined, undefined, 'unavailable')
+      unavailableOriginal = children.capture(unavailable.childPid)
+      if (surface === 'Grid') {
+        await start
+        const ready = unavailableMessages.find(message => message.type === 'ready')
+        assert.ok(ready, 'Unavailable local Grid art must preserve the view and its good sibling')
+        const unavailableRows = collectRows(ready.root)
+        assert.equal(unavailableRows.length, 4)
+        const byId = new Map(unavailableRows.map(row => [row.props.id, row.props]))
+        const good = byId.get('available-sibling')!
+        assert.equal(good.contentLight, data); assert.equal(good.contentDark, data)
+        for (const id of ['unavailable', 'oversized']) {
+          const props = byId.get(id)!
+          assert.deepEqual([props.contentStateLight, props.contentStateDark], ['unavailable', 'unavailable'], id)
+          assert.equal(Object.hasOwn(props, 'contentLight'), false, id)
+          assert.equal(Object.hasOwn(props, 'contentDark'), false, id)
+        }
+        const half = byId.get('half-available')!
+        assert.equal(half.contentLight, data); assert.equal(half.contentStateDark, 'unavailable')
+        assert.equal(Object.hasOwn(half, 'contentDark'), false)
+        assert.equal(JSON.stringify(ready.root).includes(root), false)
+        const dom = new JSDOM('<!doctype html><html><body></body></html>')
+        try {
+          const document = dom.window.document as Document
+          document.documentElement.style.colorScheme = 'light'
+          const painted = createUserRaycastGridImage(document, good, 'contain', () => true, () => assert.fail('Available sibling failed to paint'))
+          document.body.append(painted)
+          assert.equal(painted.querySelector('img')?.src, data)
+        } finally { dom.window.close() }
+      } else {
+        await assert.rejects(start, /ENOENT.*missing-primary\.png/u)
+        assert.equal(unavailableMessages.some(message => message.type === 'ready' || message.type === 'patch'), false)
+      }
     } finally {
       await unavailable.close()
-      assert.ok(rejectedOriginal, 'The rejected command has an original child receipt')
-      rejectedOriginal.assertRetired()
-      rejectedPending = false
-      t.diagnostic(`Retired SDK fixture child: ${rejectedOriginal.pid}`)
+      assert.ok(unavailableOriginal, 'The unavailable-assets command has an original child receipt')
+      unavailableOriginal.assertRetired()
+      unavailablePending = false
+      t.diagnostic(`Retired SDK fixture child: ${unavailableOriginal.pid}`)
     }
   } finally {
     await manager.close()
     if (original) { original.assertRetired(); t.diagnostic(`Retired SDK fixture child: ${original.pid}`) }
-    if (!rejectedPending) {
+    if (!unavailablePending) {
       rmSync(root, { recursive: true })
       assert.equal(existsSync(root), false, 'Owned image resource fixture root must be removed')
       t.diagnostic(`Removed SDK fixture root: ${basename(root)}`)

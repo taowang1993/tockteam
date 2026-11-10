@@ -276,7 +276,15 @@ const serialize = (value: Node | string, depth = 0): unknown => {
       continue
     }
     if (typeof source !== 'string' || alternative !== undefined && typeof alternative !== 'string') throw Error('Invalid local image source projection')
-    const resolved = resolveUserRaycastImagePair(source, alternative, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!)
+    let resolved: ReturnType<typeof resolveUserRaycastImagePair>
+    try {
+      resolved = resolveUserRaycastImagePair(source, alternative, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!)
+    } catch (error) {
+      if (value.type !== 'raycast-grid-item') throw error
+      // Keep the rest of the Grid visible when a tile cannot load this appearance.
+      props[imageStates![primary]!] = 'unavailable'
+      continue
+    }
     // Stop resource work before building an image packet the receiving text budget cannot admit.
     resolvedImageBytes += Buffer.byteLength(resolved.primary.source) + (resolved.fallback ? Buffer.byteLength(resolved.fallback.source) : 0)
     if (resolvedImageBytes > USER_RAYCAST_PROJECTION_TEXT_BYTES) throw Error('Extension image projection exceeds limit')
