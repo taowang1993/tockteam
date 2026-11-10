@@ -76,7 +76,11 @@ function harness(options: {
   }
   const context = { module, exports: module.exports, require: fakeRequire, process: { platform: options.platform ?? 'darwin', type: options.processType ?? 'browser' }, Buffer, console, setImmediate }
   runInNewContext(adapterCode, context)
-  const api = module.exports as { createLauncherMacSymbolRenderer(path: string): Readonly<{ render(appearance: unknown, isCurrent: () => boolean): Promise<string> }> }
+  const api = module.exports as { createLauncherMacSymbolRenderer(path: string): Readonly<{
+    render(appearance: unknown, isCurrent: () => boolean): Promise<string>
+    renderArtwork(png: Buffer, isCurrent: () => boolean): Promise<string>
+    close?(): void
+  }> }
   let nativeRenderer: ReturnType<typeof api.createLauncherMacSymbolRenderer> | undefined, creationError: unknown
   try { nativeRenderer = api.createLauncherMacSymbolRenderer(options.path ?? nativePath) } catch (error) { creationError = error }
   const renderer = {
@@ -84,6 +88,11 @@ function harness(options: {
       if (creationError !== undefined) return Promise.reject(creationError)
       return nativeRenderer!.render(appearance, isCurrent)
     },
+    renderArtwork(png: Buffer, isCurrent: () => boolean): Promise<string> {
+      if (creationError !== undefined) return Promise.reject(creationError)
+      return nativeRenderer!.renderArtwork(png, isCurrent)
+    },
+    close(): void { nativeRenderer?.close?.() },
   }
   const makeAppearance = (value: unknown): unknown => runInNewContext(`JSON.parse(${JSON.stringify(JSON.stringify(value))})`, context)
   return { context, renderer, calls, makeAppearance }
@@ -173,4 +182,62 @@ test('invalid native image results are rejected with a fixed generic error', asy
   }
   const rejected = harness({ native: { abiVersion: 6, launcherSymbolAbiVersion: 1, renderLauncherSymbol: async () => { throw Error('/private native detail') } } })
   await assert.rejects(rejected.renderer.render(rejected.makeAppearance({ symbol: 'sparkles', tint: 'blue' }), () => true), messageWithoutPrivateDetails)
+})
+
+test('closing a renderer cancels only its own pending symbol and artwork requests', async () => {
+  const symbol = Promise.withResolvers<Buffer>(), artwork = Promise.withResolvers<Buffer>(), peer = Promise.withResolvers<Buffer>()
+  const canceled: unknown[] = []
+  const settled = Promise.resolve(validPNG)
+  const requests = [settled, symbol.promise, peer.promise]
+  const native = {
+    abiVersion: 6, launcherSymbolAbiVersion: 1, launcherArtworkAbiVersion: 1,
+    renderLauncherSymbol: () => { assert.ok(requests.length > 0); return requests.shift() },
+    renderLauncherArtwork: () => artwork.promise,
+    cancelLauncherIconJob: (job: unknown) => {
+      canceled.push(job)
+      if (job === symbol.promise) { symbol.reject(Error('Native cancellation')); return true }
+      return false
+    },
+  }
+  const owner = harness({ native }), other = harness({ native })
+  const icon = { symbol: 'sparkles', tint: 'blue' }
+  const choice = owner.makeAppearance(icon)
+  assert.equal(await owner.renderer.render(choice, () => true), validData)
+  const symbolResult = owner.renderer.render(choice, () => true)
+  const artworkResult = owner.renderer.renderArtwork(validPNG, () => true)
+  const peerResult = other.renderer.render(other.makeAppearance(icon), () => true)
+  const results = Promise.allSettled([symbolResult, artworkResult, peerResult])
+  try {
+    owner.renderer.close()
+    owner.renderer.close()
+    assert.equal(canceled.length, 2)
+    assert.ok(canceled.includes(symbol.promise))
+    assert.ok(canceled.includes(artwork.promise))
+    await assert.rejects(owner.renderer.render(choice, () => true), /no longer current/u)
+    artwork.resolve(validPNG)
+    peer.resolve(validPNG)
+    await assert.rejects(symbolResult, /no longer current/u)
+    await assert.rejects(artworkResult, /no longer current/u)
+    assert.equal(await peerResult, validData)
+  } finally {
+    symbol.resolve(validPNG)
+    artwork.resolve(validPNG)
+    peer.resolve(validPNG)
+    await results
+  }
+})
+
+test('renderer closure during native submission still cancels the returned job', async () => {
+  const job = Promise.withResolvers<Buffer>()
+  let close = () => {}, canceled: unknown
+  const f = harness({ native: {
+    abiVersion: 6, launcherSymbolAbiVersion: 1,
+    renderLauncherSymbol: () => { close(); return job.promise },
+    cancelLauncherIconJob: (promise: unknown) => { canceled = promise },
+  } })
+  close = f.renderer.close
+  const pending = f.renderer.render(f.makeAppearance({ symbol: 'sparkles', tint: 'blue' }), () => true)
+  job.resolve(validPNG)
+  await assert.rejects(pending, /no longer current/u)
+  assert.equal(canceled, job.promise)
 })

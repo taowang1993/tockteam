@@ -8,6 +8,7 @@ type Options = Readonly<{
   renderer: () => Readonly<{
     render: (appearance: LauncherExtensionAppearance, isCurrent: () => boolean) => Promise<string>
     renderArtwork: (png: Buffer, isCurrent: () => boolean) => Promise<string>
+    close?: () => void
   }>
   catalog: (signal: AbortSignal) => Promise<LauncherSymbolCatalog>
   readAppearances: () => unknown
@@ -191,7 +192,12 @@ export function createLauncherExtensionIconAssets(options: Options): Readonly<{
     synchronize,
     icons: () => visible,
     close: async (): Promise<void> => {
-      closed = true; ++sequence; catalogController.abort()
+      const firstClose = !closed
+      closed = true; ++sequence
+      if (firstClose) {
+        try { native?.close?.() } catch { /* Keep waiting for every started job. */ }
+      }
+      catalogController.abort()
       cache.clear(); cacheBytes = 0; activeSymbols.clear()
       try { publish(Object.freeze([])) } finally {
         visible = Object.freeze([])

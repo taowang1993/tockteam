@@ -2,6 +2,7 @@
 #include <node_api.h>
 #import <AppKit/AppKit.h>
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstring>
 #include <memory>
@@ -10,16 +11,30 @@
 
 namespace TockTeamLauncherSymbol {
 static constexpr size_t Canvas = 80, MaxPending = 8, MaxPNGBytes = 65536;
-static size_t pending = 0; // Admission and completion run on Desktop Main only.
+enum class JobState { Preparing, Submitted, CancelRequested };
 struct Job {
+  explicit Job(napi_env environment) : env(environment) {}
+  ~Job() { retire(); }
+  Job(const Job &) = delete;
+  Job &operator=(const Job &) = delete;
+  void retire() {
+    if (slot) { *slot = nullptr; slot = nullptr; }
+    if (work) { napi_delete_async_work(env, work); work = nullptr; }
+    if (promise) { napi_delete_reference(env, promise); promise = nullptr; }
+  }
+  const napi_env env;
+  Job **slot = nullptr;
+  napi_ref promise = nullptr;
   napi_deferred deferred = nullptr;
   napi_async_work work = nullptr;
+  JobState state = JobState::Preparing;
   std::string name, color;
   std::vector<unsigned char> input, png;
   size_t width = 0, height = 0;
   bool artwork = false;
   bool success = false;
 };
+static std::array<Job *, MaxPending> pending{}; // Admission, cancellation and completion run on Desktop Main only.
 struct Surface {
   CGContextRef value = nullptr;
   explicit Surface(size_t width = Canvas, size_t height = Canvas) {
@@ -48,9 +63,10 @@ static napi_value fail(napi_env env, const char *message) {
   napi_throw_error(env, nullptr, message);
   return nullptr;
 }
-static void reject(napi_env env, napi_deferred deferred) {
+static constexpr const char *DrawFailed = "The extension icon could not be drawn.";
+static void reject(napi_env env, napi_deferred deferred, const char *text = DrawFailed) {
   napi_value message, error;
-  if (napi_create_string_utf8(env, "The extension icon could not be drawn.", NAPI_AUTO_LENGTH, &message) == napi_ok
+  if (napi_create_string_utf8(env, text, NAPI_AUTO_LENGTH, &message) == napi_ok
     && napi_create_error(env, nullptr, message, &error) == napi_ok) napi_reject_deferred(env, deferred, error);
   else {
     napi_value empty;
@@ -182,31 +198,60 @@ static void execute(napi_env, void *data) {
 }
 static void complete(napi_env env, napi_status status, void *data) {
   std::unique_ptr<Job> job(static_cast<Job *>(data));
-  if (pending) --pending;
-  napi_delete_async_work(env, job->work);
+  job->retire();
   napi_value bytes;
   if (status == napi_ok && job->success && !job->png.empty()
     && napi_create_buffer_copy(env, job->png.size(), job->png.data(), nullptr, &bytes) == napi_ok) napi_resolve_deferred(env, job->deferred, bytes);
-  else reject(env, job->deferred);
+  else reject(env, job->deferred, status == napi_cancelled ? "The extension icon drawing was canceled." : DrawFailed);
 }
-static napi_value queue(napi_env env, std::unique_ptr<Job> job) {
+static napi_value queue(napi_env env, std::unique_ptr<Job> job, Job *&slot) {
+  // Reserve before Promise and async work initialization can invoke JavaScript hooks.
+  job->slot = &slot;
+  slot = job.get();
   napi_value promise, resource;
   if (napi_create_promise(env, &job->deferred, &promise) != napi_ok) return fail(env, "Extension icons are unavailable.");
-  if (napi_create_string_utf8(env, "TockTeam Launcher Icon", NAPI_AUTO_LENGTH, &resource) != napi_ok) { reject(env, job->deferred); return promise; }
-  if (napi_create_async_work(env, nullptr, resource, execute, complete, job.get(), &job->work) != napi_ok) { reject(env, job->deferred); return promise; }
-  if (napi_queue_async_work(env, job->work) != napi_ok) { napi_delete_async_work(env, job->work); reject(env, job->deferred); return promise; }
-  ++pending; job.release(); return promise;
+  if (napi_create_reference(env, promise, 1, &job->promise) != napi_ok
+    || napi_create_string_utf8(env, "TockTeam Launcher Icon", NAPI_AUTO_LENGTH, &resource) != napi_ok
+    || napi_create_async_work(env, nullptr, resource, execute, complete, job.get(), &job->work) != napi_ok
+    || napi_queue_async_work(env, job->work) != napi_ok) {
+    job->retire();
+    reject(env, job->deferred);
+    return promise;
+  }
+  job->state = JobState::Submitted;
+  job.release();
+  return promise;
+}
+static napi_value cancel(napi_env env, napi_callback_info info) {
+  if (!NSThread.isMainThread || !NSApp) return fail(env, "Extension icons require an existing Desktop application.");
+  size_t count = 2;
+  napi_value args[2], result;
+  bool isPromise = false, canceled = false;
+  if (napi_get_cb_info(env, info, &count, args, nullptr, nullptr) != napi_ok || count != 1
+    || napi_is_promise(env, args[0], &isPromise) != napi_ok || !isPromise) return fail(env, "Invalid extension icon job.");
+  for (Job *job : pending) {
+    if (!job || job->env != env || job->state != JobState::Submitted) continue;
+    napi_value promise;
+    bool matches = false;
+    if (napi_get_reference_value(env, job->promise, &promise) != napi_ok
+      || napi_strict_equals(env, promise, args[0], &matches) != napi_ok || !matches) continue;
+    canceled = napi_cancel_async_work(env, job->work) == napi_ok;
+    if (canceled) job->state = JobState::CancelRequested;
+    break;
+  }
+  return napi_get_boolean(env, canceled, &result) == napi_ok ? result : fail(env, "Extension icon cancellation is unavailable.");
 }
 static napi_value render(napi_env env, napi_callback_info info) {
   try { @autoreleasepool { @try {
     if (!NSThread.isMainThread || !NSApp) return fail(env, "Extension symbols require an existing Desktop application.");
-    if (pending >= MaxPending) return fail(env, "Extension symbol rendering is busy.");
+    auto slot = std::find(pending.begin(), pending.end(), nullptr);
+    if (slot == pending.end()) return fail(env, "Extension symbol rendering is busy.");
     size_t count = 3; napi_value args[3];
-    auto job = std::make_unique<Job>();
+    auto job = std::make_unique<Job>(env);
     if (napi_get_cb_info(env, info, &count, args, nullptr, nullptr) != napi_ok || count != 2
       || !string(env, args[0], 128, job->name) || !string(env, args[1], 7, job->color)) return fail(env, "Invalid extension symbol.");
     if (!validName(job->name) || !validColor(job->color)) return fail(env, "Invalid extension symbol.");
-    return queue(env, std::move(job));
+    return queue(env, std::move(job), *slot);
   } @catch (NSException *) { return fail(env, "Extension symbols are unavailable."); } } }
   catch (...) { return fail(env, "Extension symbols are unavailable."); }
 }
@@ -217,7 +262,8 @@ static size_t pngDimension(const unsigned char *bytes) {
 static napi_value renderArtwork(napi_env env, napi_callback_info info) {
   try { @autoreleasepool { @try {
     if (!NSThread.isMainThread || !NSApp) return fail(env, "Extension icons require an existing Desktop application.");
-    if (pending >= MaxPending) return fail(env, "Extension icon rendering is busy.");
+    auto slot = std::find(pending.begin(), pending.end(), nullptr);
+    if (slot == pending.end()) return fail(env, "Extension icon rendering is busy.");
     size_t count = 2; napi_value args[2];
     bool buffer = false; void *data = nullptr; size_t length = 0;
     if (napi_get_cb_info(env, info, &count, args, nullptr, nullptr) != napi_ok || count != 1
@@ -227,11 +273,11 @@ static napi_value renderArtwork(napi_env env, napi_callback_info info) {
     static constexpr unsigned char signature[] = {137, 80, 78, 71, 13, 10, 26, 10};
     if (std::memcmp(bytes, signature, sizeof(signature)) || pngDimension(bytes + 8) != 13
       || std::memcmp(bytes + 12, "IHDR", 4)) return fail(env, "Invalid extension artwork.");
-    auto job = std::make_unique<Job>();
+    auto job = std::make_unique<Job>(env);
     job->width = pngDimension(bytes + 16); job->height = pngDimension(bytes + 20);
     if (!job->width || !job->height || job->width > 1024 || job->height > 1024) return fail(env, "Invalid extension artwork.");
     job->artwork = true; job->input.assign(bytes, bytes + length);
-    return queue(env, std::move(job));
+    return queue(env, std::move(job), *slot);
   } @catch (NSException *) { return fail(env, "Extension artwork is unavailable."); } } }
   catch (...) { return fail(env, "Extension artwork is unavailable."); }
 }
@@ -242,6 +288,8 @@ static bool install(napi_env env, napi_value exports) {
     && napi_create_int32(env, 1, &version) == napi_ok && napi_set_named_property(env, exports, "launcherSymbolAbiVersion", version) == napi_ok
     && napi_create_function(env, "renderLauncherArtwork", NAPI_AUTO_LENGTH, renderArtwork, nullptr, &factory) == napi_ok
     && napi_set_named_property(env, exports, "renderLauncherArtwork", factory) == napi_ok
-    && napi_create_int32(env, 1, &version) == napi_ok && napi_set_named_property(env, exports, "launcherArtworkAbiVersion", version) == napi_ok;
+    && napi_create_int32(env, 1, &version) == napi_ok && napi_set_named_property(env, exports, "launcherArtworkAbiVersion", version) == napi_ok
+    && napi_create_function(env, "cancelLauncherIconJob", NAPI_AUTO_LENGTH, cancel, nullptr, &factory) == napi_ok
+    && napi_set_named_property(env, exports, "cancelLauncherIconJob", factory) == napi_ok;
 }
 }

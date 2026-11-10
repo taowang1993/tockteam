@@ -411,3 +411,50 @@ test('reset publishes synchronously before asynchronous catalog work and close d
     assert.deepEqual(service.icons(), [])
   } finally { release(); await service.close() }
 })
+
+test('close signals the created renderer once and drains uncancelable artwork work', async () => {
+  const entered = Promise.withResolvers<void>(), gate = Promise.withResolvers<string>()
+  let firstCurrent = true, rendererCurrent: (() => boolean) | undefined
+  let artworkReleased = false, closeCalls = 0, closeSawPendingArtwork = false
+  let firstCloseSettled = false, secondCloseSettled = false
+  const nativeRenderer = {
+    render: async () => renderedURL,
+    renderArtwork: async (_bytes: Buffer, isCurrent: () => boolean) => {
+      rendererCurrent = isCurrent
+      entered.resolve()
+      return await gate.promise
+    },
+    close: () => { closeCalls++; closeSawPendingArtwork = !artworkReleased },
+  }
+  const service = createLauncherExtensionIconAssets({
+    renderer: () => nativeRenderer,
+    catalog: async () => fakeCatalog(), readAppearances: () => [], publish: () => undefined,
+  })
+  const scan = service.createScan()
+  const running = scan.image(sourcePNG, () => firstCurrent)
+  try {
+    await entered.promise
+    const firstClose = service.close().then(() => { firstCloseSettled = true })
+    assert.equal(closeCalls, 1, 'close signals the renderer before returning its drain promise')
+    assert.equal(closeSawPendingArtwork, true, 'renderer close runs before pending work is drained')
+    assert.equal(rendererCurrent?.(), false, 'the in-flight renderer receives cancellation immediately')
+
+    const secondClose = service.close().then(() => { secondCloseSettled = true })
+    assert.equal(closeCalls, 1, 'concurrent close does not request renderer close again')
+    await assert.rejects(scan.image(sourcePNG, () => true), /canceled/u, 'new consumers are rejected after close')
+    firstCurrent = false
+
+    await new Promise<void>(resolve => setImmediate(resolve))
+    assert.equal(firstCloseSettled, false, 'close keeps awaiting renderer work that cancellation cannot stop')
+    assert.equal(secondCloseSettled, false, 'every close caller waits for the shared drain')
+
+    artworkReleased = true
+    gate.resolve(renderedURL)
+    await assert.rejects(running, /canceled/u, 'the retired in-flight consumer is rejected after artwork returns')
+    await Promise.all([firstClose, secondClose])
+  } finally {
+    artworkReleased = true
+    gate.resolve(renderedURL)
+    await Promise.allSettled([running, service.close()])
+  }
+})
