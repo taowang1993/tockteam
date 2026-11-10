@@ -2935,16 +2935,17 @@ function initializeLauncher(): void {
         formats: () => clipboard.availableFormats(), text: () => clipboard.readText(), html: () => clipboard.readHTML(),
         fileURL: () => clipboard.read('public.file-url'),
       }),
-      chooseFiles: (owner, options, fieldIsCurrent, signal) => requestUserRaycastFileSelection(options, {
-        signal,
-        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && fieldIsCurrent()
-          && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId),
-        choose: async options => {
-          const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
-          if (!window || !fieldIsCurrent() || signal.aborted || trustedRaycastDenyEffectsProofEnabled) throw new Error('File selection is unavailable')
-          return showDesktopOpenDialog(window, options)
-        },
-      }),
+      chooseFiles: async (owner, options, fieldIsCurrent, signal) => {
+        const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
+        if (!window) throw new Error('File selection is unavailable')
+        return requestUserRaycastFileSelection(options, {
+          signal,
+          dialogOwner: window,
+          isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && fieldIsCurrent()
+            && !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId,
+          choose: options => showDesktopOpenDialog(window, options),
+        })
+      },
       ...callbacks,
       writeClipboard: (owner, request, actionIsCurrent) => requestUserRaycastClipboardWrite(request, {
         isCurrent: () => !quitting && !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (command.mode === 'menu-bar'

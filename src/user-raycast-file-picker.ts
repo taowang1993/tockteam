@@ -2,11 +2,13 @@ import { snapshotUserRaycastFilePaths, snapshotUserRaycastFilePickerOptions } fr
 import { isUserRaycastApplication, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo } from './user-raycast-contract.ts'
 
 type FileDialogOptions = { title: string; properties: Array<'openFile' | 'openDirectory' | 'showHiddenFiles' | 'multiSelections' | 'dontAddToRecent'> }
+const openDialogOwners = new WeakSet<object>()
 
 /** Finite user-triggered selection only; no renderer-provided path, filter or executable. */
 export async function requestUserRaycastFileSelection(options: unknown, deps: Readonly<{
   isCurrent: () => boolean
   signal: AbortSignal
+  dialogOwner?: object
   choose: (options: FileDialogOptions) => Promise<unknown>
 }>): Promise<readonly string[] | null> {
   const flags = snapshotUserRaycastFilePickerOptions(options)
@@ -24,7 +26,16 @@ export async function requestUserRaycastFileSelection(options: unknown, deps: Re
   let abort!: () => void
   const cancelled = new Promise<never>((_resolve, reject) => { abort = () => reject(new Error('File selection was cancelled')); deps.signal.addEventListener('abort', abort, { once: true }) })
   try {
-    const result = await Promise.race([Promise.resolve().then(() => { current(); return deps.choose({ title, properties }) }), cancelled])
+    const result = await Promise.race([Promise.resolve().then(async () => {
+      current()
+      const owner = deps.dialogOwner
+      if (!owner) return deps.choose({ title, properties })
+      if (openDialogOwners.has(owner)) throw new Error('File selection is unavailable while another dialog is open')
+      openDialogOwners.add(owner)
+      // An abort revokes the result immediately. The native sheet keeps its slot until it settles.
+      try { return await deps.choose({ title, properties }) }
+      finally { openDialogOwners.delete(owner) }
+    }), cancelled])
     current()
     if (!result || typeof result !== 'object' || ![Object.prototype, null].includes(Object.getPrototypeOf(result))) throw new Error('Invalid file selection result')
     const canceled = Object.getOwnPropertyDescriptor(result, 'canceled'), files = Object.getOwnPropertyDescriptor(result, 'filePaths')

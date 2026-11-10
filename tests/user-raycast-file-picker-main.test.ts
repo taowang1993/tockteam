@@ -38,3 +38,42 @@ test('production file selection is bound to the current launcher window and fini
   context.trustedRaycastDenyEffectsProofEnabled = true; await assert.rejects(choose({ webContentsId: 17 }, {}, () => true, signal), /unavailable/i)
   assert.equal(calls.length, 1, 'Invalid, stale and verification-denied owners never open a dialog')
 })
+
+test('production file selection keeps dialog custody until an aborted native dialog settles', async () => {
+  const window = { isDestroyed: () => false, webContents: { id: 17, isDestroyed: () => false } }
+  const firstDialogDeferred = Promise.withResolvers<{ canceled: boolean; filePaths: string[] }>()
+  const firstDialogStarted = Promise.withResolvers<void>()
+  let dialogCalls = 0
+  const context = {
+    trustedRaycastDenyEffectsProofEnabled: false,
+    BrowserWindow: { getAllWindows: () => [window] },
+    showDesktopOpenDialog: async (actual: unknown, _options: unknown) => {
+      assert.equal(actual, window)
+      dialogCalls++
+      if (dialogCalls === 1) { firstDialogStarted.resolve(); return firstDialogDeferred.promise }
+      return { canceled: true, filePaths: [] }
+    },
+    requestUserRaycastFileSelection,
+  }
+  const choose = runInNewContext(binding(), context)
+  const firstController = new AbortController()
+  const firstChoice = choose({ webContentsId: 17 }, { canChooseFiles: true }, () => true, firstController.signal)
+  try {
+    await firstDialogStarted.promise
+    firstController.abort()
+    await assert.rejects(firstChoice, /cancelled/i, 'Abort must revoke the result promptly while the dialog remains open')
+
+    await assert.rejects(
+      choose({ webContentsId: 17 }, { canChooseFiles: true }, () => true, new AbortController().signal),
+      /unavailable/i,
+      'A replacement Form request must be refused while the first owned window dialog is still open',
+    )
+    assert.equal(dialogCalls, 1, 'A refused replacement must not call the dialog provider')
+  } finally {
+    firstDialogDeferred.resolve({ canceled: false, filePaths: ['/private/late-file.txt'] })
+    await new Promise(resolve => setImmediate(resolve))
+  }
+
+  assert.equal(await choose({ webContentsId: 17 }, { canChooseFiles: true }, () => true, new AbortController().signal), null)
+  assert.equal(dialogCalls, 2, 'A new Form request is allowed after the original dialog settles')
+})
