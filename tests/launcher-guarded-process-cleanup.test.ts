@@ -109,7 +109,7 @@ test('guarded Mac startup failure retires the exact app without using its closed
   }
 
   // @ts-expect-error This is a proof-only process helper.
-  const { observeOwnedChild, stopTrackedChild } = await import('../scripts/trusted-raycast-process.mjs')
+  const { observeOwnedChild, stopTrackedChild, watchTrackedChild } = await import('../scripts/trusted-raycast-process.mjs')
   const birth = 'Mon Nov 9 18:16:00 2026'
   const ownerUid = process.getuid!()
   const orphan = 45124
@@ -126,6 +126,54 @@ test('guarded Mac startup failure retires the exact app without using its closed
     await stopTrackedChild(owned)
     assert.deepEqual(processSignals, [[orphan, 'SIGTERM']])
     assert.deepEqual(child.signals, [])
+    assert.equal(hasOwnedChildRetired(owned, { group: true }), true)
+  })
+
+  await t.test('a watched app retires a descendant observed between startup and normal close', async () => {
+    child = new FixtureChild()
+    processSignals.length = 0
+    const owned = trackOwnedChild(child as unknown as ChildProcess, { detached: true })
+    descendants.set(child.pid, [child.pid, process.pid, child.pid, ownerUid, birth, 10].join(' '))
+    const retire = watchTrackedChild(owned)
+    try {
+      await new Promise<void>(resolve => setImmediate(resolve))
+      const initialQueries = queries.length
+      descendants.set(orphan, [orphan, child.pid, orphan, ownerUid, birth, 11].join(' '))
+      const deadline = Date.now() + 2000
+      while (queries.length === initialQueries && Date.now() < deadline) {
+        await new Promise(resolve => setTimeout(resolve, 20))
+      }
+      assert.ok(queries.length > initialQueries, 'watch should sample the still-running app again')
+      child.close(0)
+      descendants.delete(child.pid)
+      descendants.set(orphan, [orphan, 1, orphan, ownerUid, birth, 11].join(' '))
+      await retire(0)
+      assert.deepEqual(processSignals, [[orphan, 'SIGTERM']])
+      assert.deepEqual(child.signals, [])
+      assert.equal(hasOwnedChildRetired(owned, { group: true }), true)
+      const completedQueries = queries.length
+      await retire(0)
+      assert.equal(queries.length, completedQueries, 'a second cleanup reuses the completed receipt')
+    } finally { descendants.clear(); await retire(0) }
+  })
+
+  await t.test('a watched app refuses a replacement group and keeps the original owner for a retry', async () => {
+    child = new FixtureChild()
+    processSignals.length = 0
+    const owned = trackOwnedChild(child as unknown as ChildProcess, { detached: true })
+    const retire = watchTrackedChild(owned)
+    try {
+      await new Promise<void>(resolve => setImmediate(resolve))
+      child.close(0)
+      descendants.set(orphan, [orphan, 1, child.pid, ownerUid, birth, 12].join(' '))
+      await assert.rejects(retire(0), /cleanup did not finish/u)
+      assert.deepEqual(processSignals, [])
+      assert.equal(hasOwnedChildRetired(owned, { group: true }), false)
+      assert.equal(descendants.has(orphan), true)
+    } finally {
+      descendants.clear()
+      await retire(0)
+    }
     assert.equal(hasOwnedChildRetired(owned, { group: true }), true)
   })
 

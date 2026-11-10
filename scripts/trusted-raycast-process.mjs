@@ -47,6 +47,37 @@ export async function stopTrackedChild(child, graceMs = 500) {
   await stopOwnedChild(child, graceMs, true)
 }
 
+/** Sample a registered child until it closes so detached survivors can still be identified. */
+export function watchTrackedChild(child) {
+  const state = children.get(child)
+  if (!state?.detached) throw Error('Detached child ownership was not registered at spawn')
+  if (state.closed) return graceMs => stopTrackedChild(child, graceMs)
+  let sampling, samplingFailure
+  const sample = () => {
+    sampling ??= observeOwnedChild(child)
+      .catch(error => { samplingFailure ??= error })
+      .finally(() => { sampling = undefined })
+  }
+  const timer = setInterval(sample, 250)
+  timer.unref()
+  const stopWatching = () => {
+    clearInterval(timer)
+    child.off('close', stopWatching)
+  }
+  child.once('close', stopWatching)
+  sample()
+  return async graceMs => {
+    stopWatching()
+    await sampling
+    try { await stopTrackedChild(child, graceMs) }
+    catch (error) {
+      if (samplingFailure !== undefined) throw new AggregateError([samplingFailure, error], 'Owned child observation and cleanup failed')
+      throw error
+    }
+    if (samplingFailure !== undefined) throw samplingFailure
+  }
+}
+
 const live = (child, state) => !state.closed && child.exitCode === null && child.signalCode === null
 const same = (a, b) => !!a.birth && a.pid === b.pid && a.uid === b.uid && a.birth === b.birth && a.pgid === b.pgid
   && (!a.session || !b.session || a.session === b.session)

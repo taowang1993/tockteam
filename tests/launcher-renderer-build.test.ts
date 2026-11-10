@@ -277,7 +277,11 @@ test('launcher Electron smoke covers the opening-screen lifecycle', () => {
   assert.match(smoke, /Confirm Reset/u)
 })
 
-test('launcher smoke stops its Electron child on every host platform', () => {
+test('launcher smoke retires its original Electron children before reusing or removing fixtures', () => {
+  assert.match(smoke, /spawnOwnedChild as spawn/u)
+  for (const child of ['child', 'restartedChild', 'toggle']) assert.ok(smoke.includes('watchTrackedChild(' + child + ')'))
+  assert.match(smoke, /await retireInitial\?\.\(1_000\)\s+await writeFile\(join\(userData, 'launcher', 'settings.json'\), '\{corrupt-primary'/u)
+  assert.match(smoke, /if \(cleanupErrors\.length\)[\s\S]*await rm\(userData/u)
   assert.match(smoke, /process\.platform === 'win32'[\s\S]*stopChildProcess\(child/u)
-  assert.match(smoke, /process\.kill\(-child\.pid/u)
+  assert.doesNotMatch(smoke, /process\.kill\(-/u)
 })

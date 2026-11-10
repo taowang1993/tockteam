@@ -6,9 +6,9 @@ import { chmod, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/
 import { homedir, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { spawn } from 'node:child_process'
 import { ensureElectronInstalled } from './electron-runtime.mjs'
 import { stopChildProcess } from './process-cleanup.mjs'
+import { observeOwnedChild, spawnOwnedChild as spawn, watchTrackedChild } from './trusted-raycast-process.mjs'
 import { proveTrustedRaycast } from './trusted-raycast-electron-proof.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -318,6 +318,8 @@ const child = spawn(electron, [
   env: fixtureEnvironment,
   stdio: ['ignore', 'pipe', 'pipe'],
 })
+const retireInitial = process.platform === 'win32' ? undefined : watchTrackedChild(child)
+const pendingToggleRetirements = new Set()
 let output = ''
 child.stdout?.on('data', chunk => { output = `${output}${String(chunk)}`.slice(-8_000) })
 child.stderr?.on('data', chunk => { output = `${output}${String(chunk)}`.slice(-8_000) })
@@ -326,11 +328,13 @@ let launcher
 let workbenchConnection
 let launcherConnection
 let restartedChild
+let retireRestarted
 let restartedWorkbenchConnection
 let restartedLauncherConnection
 let resetWorkbenchConnection
 let resetLauncherConnection
 async function runSmoke() {
+let smokeFailure
 try {
   let pages = await waitFor(
     () => electronPages(port),
@@ -2452,8 +2456,11 @@ try {
   const invokeSecondInstanceToggle = async (visible, extraArguments = []) => {
     const toggle = spawn(electron, [...(process.platform === 'darwin' ? ['--use-mock-keychain'] : []), '.', '--toggle', ...extraArguments, `--user-data-dir=${userData}`], {
       cwd: root,
+      detached: process.platform !== 'win32',
       stdio: 'ignore',
     })
+    const retireToggle = process.platform === 'win32' ? undefined : watchTrackedChild(toggle)
+    if (retireToggle) pendingToggleRetirements.add(retireToggle)
     try {
       await waitFor(
         () => workbenchConnection.evaluate('(async () => (await window.dshDesktop?.launcher?.getState())?.visible)()'),
@@ -2461,7 +2468,10 @@ try {
         10_000,
       )
     } finally {
-      if (toggle.exitCode === null && toggle.pid !== undefined) {
+      if (retireToggle) {
+        await retireToggle(1_000)
+        pendingToggleRetirements.delete(retireToggle)
+      } else if (toggle.exitCode === null && toggle.pid !== undefined) {
         await stopChildProcess(toggle, 1_000, 1_000).catch(() => {})
       }
     }
@@ -2489,12 +2499,15 @@ try {
   )
   assert.equal(await workbenchConnection.evaluate('(async () => (await window.dshDesktop?.launcher?.settings?.getSnapshot())?.values?.["general.searchHistory.enabled"] ?? null)()'), false)
   await launcherConnection.evaluate('window.tockteamLauncher?.dismiss()')
+  if (retireInitial) await observeOwnedChild(child)
   await workbenchConnection.call('Browser.close').catch(() => {})
   await waitFor(
     () => Promise.resolve(child.exitCode),
     exitCode => exitCode !== null,
     5_000,
   )
+
+  await retireInitial?.(1_000)
 
   await writeFile(join(userData, 'launcher', 'settings.json'), '{corrupt-primary', 'utf8')
   const restartPort = await freePort()
@@ -2504,6 +2517,7 @@ try {
     env: fixtureEnvironment,
     stdio: ['ignore', 'ignore', 'ignore'],
   })
+  retireRestarted = process.platform === 'win32' ? undefined : watchTrackedChild(restartedChild)
   const restartedPages = await waitFor(() => electronPages(restartPort), pages => pages.some(page => page.title === 'TockCoder'))
   const restartedWorkbench = restartedPages.find(page => page.title === 'TockCoder')
   assert.ok(restartedWorkbench)
@@ -2635,6 +2649,7 @@ try {
     () => resetWorkbenchConnection.evaluate('(async () => (await window.dshDesktop?.launcher?.getState())?.visible)()'),
     visible => visible === false,
   )
+  if (retireRestarted) await observeOwnedChild(restartedChild)
   await resetWorkbenchConnection.call('Browser.close').catch(() => {})
   resetLauncherConnection.close()
   resetLauncherConnection = undefined
@@ -2645,47 +2660,47 @@ try {
     pages => pages.length === 0,
     15_000,
   )
-  await stopChildProcess(restartedChild, 1_000, 1_000)
-  console.log('launcher Electron smoke passed: fresh-toggle/opening-sections/sandbox/preload/CSP/geometry/focus/reuse/search/typed-search/invoke/recent-ranking/pinning/exclusion/reset/provider-families/file-search-tool/simple-file-search-action/revalidation/history/routes/reload/session/theme/skin/settings/locale/shortcuts/zoom/reduced-motion/popup-dismissal/updater/second-instance-intents/restart-persistence/graceful-quit')
+  if (retireRestarted) await retireRestarted(1_000)
+  else await stopChildProcess(restartedChild, 1_000, 1_000)
 } catch (error) {
-  throw new Error(`${error instanceof Error ? error.stack ?? error.message : String(error)}\nElectron output:\n${output}`)
+  smokeFailure = new Error((error instanceof Error ? error.stack ?? error.message : String(error)) + '\nElectron output:\n' + output, { cause: error })
+  throw smokeFailure
 } finally {
-  if (process.argv.includes('--trusted-raycast')) {
-    await stopChildProcess(child, 1000, 1000)
-    console.log(`Trusted Raycast Electron process group ${child.pid} stopped`)
-  }
-  launcherConnection?.close()
-  workbenchConnection?.close()
-  restartedLauncherConnection?.close()
-  restartedWorkbenchConnection?.close()
-  if (child.pid !== undefined && child.exitCode === null) {
+  const trusted = process.argv.includes('--trusted-raycast')
+  const stopInitial = async () => {
     if (process.platform === 'win32') {
-      await stopChildProcess(child, 1_000, 1_000).catch(() => {})
+      if (trusted) await stopChildProcess(child, 1_000, 1_000)
+      else if (child.pid !== undefined && child.exitCode === null) await stopChildProcess(child, 1_000, 1_000).catch(() => {})
     } else {
-      try { process.kill(-child.pid, 'SIGTERM') } catch {}
-      const deadline = Date.now() + 3_000
-      while (child.exitCode === null && Date.now() < deadline) await sleep(100)
-      if (child.exitCode === null) {
-        try { process.kill(-child.pid, 'SIGKILL') } catch {}
-      }
+      await retireInitial(1_000)
+    }
+    if (trusted) console.log('Trusted Raycast Electron process group ' + child.pid + ' stopped')
+  }
+  const stopRestarted = async () => {
+    if (restartedChild === undefined) return
+    if (process.platform === 'win32') {
+      if (restartedChild.pid !== undefined && restartedChild.exitCode === null) await stopChildProcess(restartedChild, 1_000, 1_000).catch(() => {})
+    } else {
+      await retireRestarted(1_000)
     }
   }
-  if (restartedChild?.pid !== undefined && restartedChild.exitCode === null) {
-    if (process.platform === 'win32') {
-      await stopChildProcess(restartedChild, 1_000, 1_000).catch(() => {})
-    } else {
-      try { process.kill(-restartedChild.pid, 'SIGTERM') } catch {}
-      const deadline = Date.now() + 3_000
-      while (restartedChild.exitCode === null && Date.now() < deadline) await sleep(100)
-      if (restartedChild.exitCode === null) {
-        try { process.kill(-restartedChild.pid, 'SIGKILL') } catch {}
-      }
-    }
+  const connections = [launcherConnection, workbenchConnection, restartedLauncherConnection, restartedWorkbenchConnection, resetLauncherConnection, resetWorkbenchConnection]
+  const cleanup = await Promise.allSettled([
+    ...connections.map(async connection => connection?.close()),
+    stopInitial(),
+    stopRestarted(),
+    ...Array.from(pendingToggleRetirements, retire => retire(1_000)),
+  ])
+  const cleanupErrors = cleanup.filter(result => result.status === 'rejected').map(result => result.reason)
+  if (cleanupErrors.length) {
+    if (smokeFailure !== undefined) cleanupErrors.unshift(smokeFailure)
+    throw new AggregateError(cleanupErrors, 'Launcher smoke cleanup did not finish')
   }
   await rm(userData, { recursive: true, force: true })
   await rm(discoveryFixture, { recursive: true, force: true })
   await rm(simpleSearchFixture, { recursive: true, force: true })
 }
-
+  console.log('launcher Electron smoke passed: fresh-toggle/opening-sections/sandbox/preload/CSP/geometry/focus/reuse/search/typed-search/invoke/recent-ranking/pinning/exclusion/reset/provider-families/file-search-tool/simple-file-search-action/revalidation/history/routes/reload/session/theme/skin/settings/locale/shortcuts/zoom/reduced-motion/popup-dismissal/updater/second-instance-intents/restart-persistence/graceful-quit')
 }
+
 await runSmoke()
