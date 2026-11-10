@@ -389,6 +389,7 @@ async function installedFirstUseSession(executable, userData, inventory, options
     assert.ok(launched.focus !== undefined, 'installed first-use proof must authenticate inherited focus IPC')
     assert.ok(launched.child.pid !== undefined, 'installed first-use proof must expose a root PID')
     const startupCheckpoint = await launched.focus.checkpoint('installed-first-use-ready')
+    launched.assertRendererCdp()
     browser = await options.chromium.connectOverCDP(`http://127.0.0.1:${port}`, { timeout: 15_000 })
     const context = browser.contexts()[0]
     context.setDefaultTimeout(10_000)

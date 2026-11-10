@@ -183,6 +183,7 @@ test('installed first-use harness is inactive, authenticated, direct, and first-
   assert.match(packaged, /LAUNCHER_INSTALLED_FIRST_USE_FLAG/u)
   assert.match(installed, /installedFirstUseSession[\s\S]*runCanIUseInstalledSmoke[\s\S]*firstUseOnly: true/u)
   assert.match(installed, /evidence = process\.argv\.includes\(LAUNCHER_INSTALLED_FIRST_USE_FLAG\)\s*\n\s*\? await runInstalledFirstUseSmoke\(artifact, chromium\)\s*\n\s*: process\.platform/u)
+  assert.match(installed, /launched\.assertRendererCdp\(\)\s+browser = await options\.chromium\.connectOverCDP\(/u)
   assert.match(installed, /directExecutable: identity\.executable/u)
   assert.match(installed, /findFocusProofResidue[\s\S]*observedProcesses/u)
   assert.match(installed, /focusProofDescendants[\s\S]*pathMarkers/u)
