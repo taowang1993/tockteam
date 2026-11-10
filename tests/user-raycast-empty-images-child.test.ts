@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { Script } from 'node:vm'
 import { test } from 'node:test'
+import { observeSpawnedChildren } from './fixtures/user-raycast-child-retirement.ts'
 // @ts-expect-error Existing first-party builder uses JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
@@ -23,6 +24,7 @@ function nodes(root: Node, type: string): Node[] {
 }
 
 test('public List and Grid EmptyView icons project safely and retain owned actions', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-empty-images-public-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
   try {
@@ -73,26 +75,26 @@ test('public List and Grid EmptyView icons project safely and retain owned actio
       assert.equal(nodes(latest.root, 'raycast-list-item')[0]?.props.title, 'Action called', 'The owned action updates visible extension content')
       assert.equal(custom.messages.some(message => message.type === 'native'), false, 'The EmptyView action invokes no native callback')
       assert.equal(JSON.stringify(custom.ready.root).includes(root), false)
-    } finally { await custom.manager.close(); assert.throws(() => process.kill(-custom.pid!, 0), /ESRCH/); t.diagnostic(`Stopped custom EmptyView process group: ${custom.pid}`) }
+    } finally { await custom.manager.close(); children.capture(custom.pid!).assertRetired(); t.diagnostic(`Stopped custom EmptyView process group: ${custom.pid}`) }
 
     const emoji = await open('grid-emoji', 312)
     try { const empty = nodes(emoji.ready.root, 'raycast-empty')[0]!; assert.match(Buffer.from(String(empty.props.iconLight).split(',')[1]!, 'base64').toString(), /🌱/u); assert.equal(empty.props.iconLight, empty.props.iconDark) }
-    finally { await emoji.manager.close(); assert.throws(() => process.kill(-emoji.pid!, 0), /ESRCH/); t.diagnostic(`Stopped emoji Grid EmptyView process group: ${emoji.pid}`) }
+    finally { await emoji.manager.close(); children.capture(emoji.pid!).assertRetired(); t.diagnostic(`Stopped emoji Grid EmptyView process group: ${emoji.pid}`) }
 
     const builtin = await open('grid-builtin', 313)
     try { const empty = nodes(builtin.ready.root, 'raycast-empty')[0]!; assert.match(String(empty.props.iconLight), /^data:image\/svg\+xml;base64,/u); assert.equal(empty.props.iconRenderingLight, 'template'); assert.equal(empty.props.iconLight, empty.props.iconDark) }
-    finally { await builtin.manager.close(); assert.throws(() => process.kill(-builtin.pid!, 0), /ESRCH/); t.diagnostic(`Stopped built-in Grid EmptyView process group: ${builtin.pid}`) }
+    finally { await builtin.manager.close(); children.capture(builtin.pid!).assertRetired(); t.diagnostic(`Stopped built-in Grid EmptyView process group: ${builtin.pid}`) }
 
     const defaultView = await open('list-default', 314)
     try { const empty = nodes(defaultView.ready.root, 'raycast-empty')[0]!; assert.match(String(empty.props.iconLight), /^data:image\/svg\+xml;base64,/u); assert.equal(empty.props.iconRenderingLight, 'template') }
-    finally { await defaultView.manager.close(); assert.throws(() => process.kill(-defaultView.pid!, 0), /ESRCH/); t.diagnostic(`Stopped default List EmptyView process group: ${defaultView.pid}`) }
+    finally { await defaultView.manager.close(); children.capture(defaultView.pid!).assertRetired(); t.diagnostic(`Stopped default List EmptyView process group: ${defaultView.pid}`) }
 
     const explicit = await open('grid-explicit', 315), implicit = defaultView.ready.root
     try { const defaultIcon = nodes(implicit, 'raycast-empty')[0]!, explicitIcon = nodes(explicit.ready.root, 'raycast-empty')[0]!; assert.equal(defaultIcon.props.iconLight, explicitIcon.props.iconLight); assert.equal(defaultIcon.props.iconDark, explicitIcon.props.iconDark) }
-    finally { await explicit.manager.close(); assert.throws(() => process.kill(-explicit.pid!, 0), /ESRCH/); t.diagnostic(`Stopped explicit Grid EmptyView process group: ${explicit.pid}`) }
+    finally { await explicit.manager.close(); children.capture(explicit.pid!).assertRetired(); t.diagnostic(`Stopped explicit Grid EmptyView process group: ${explicit.pid}`) }
 
     const nullView = await open('grid-null', 316)
     try { const empty = nodes(nullView.ready.root, 'raycast-empty')[0]!; assert.equal(Object.hasOwn(empty.props, 'iconLight'), false); assert.equal(Object.hasOwn(empty.props, 'iconDark'), false) }
-    finally { await nullView.manager.close(); assert.throws(() => process.kill(-nullView.pid!, 0), /ESRCH/); t.diagnostic(`Stopped null Grid EmptyView process group: ${nullView.pid}`) }
+    finally { await nullView.manager.close(); children.capture(nullView.pid!).assertRetired(); t.diagnostic(`Stopped null Grid EmptyView process group: ${nullView.pid}`) }
   } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed EmptyView fixture root: ${root}`) }
 })

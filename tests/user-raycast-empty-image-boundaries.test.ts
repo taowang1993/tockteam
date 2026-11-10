@@ -8,6 +8,7 @@ import { test } from 'node:test'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren } from './fixtures/user-raycast-child-retirement.ts'
 
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 const nodePath = resolve('.stage/node-runtime/bin/node')
@@ -75,6 +76,7 @@ function forgedHost(kind: HostCase): string {
 }
 
 test('EmptyView public and Host projections admit only safe icons and one ActionPanel', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-empty-image-boundary-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
   const publicCases: PublicCase[] = ['valid', 'public-extra', 'raw-private-flags', 'raw-unknown-fields', 'illegal-metadata', 'arbitrary-children', 'multiple-panels', 'wrong-parent', 'duplicate-empty', 'unsafe-svg', 'unsupported-protocol', 'missing-resource']
@@ -99,33 +101,34 @@ test('EmptyView public and Host projections admit only safe icons and one Action
 
     const valid = await start('valid', 321)
     try { assert.equal(valid.error, undefined); const ready = valid.messages.find(message => message.type === 'ready'); assert.ok(ready); const empty = ready.root.children[0].children[0]; assert.equal(empty.type, 'raycast-empty'); assert.equal(empty.props.iconLight, data); assert.equal(empty.props.iconDark, data) }
-    finally { await valid.manager.close(); assert.throws(() => process.kill(-valid.pid!, 0), /ESRCH/); t.diagnostic(`Stopped valid EmptyView boundary process group: ${valid.pid}`) }
+    finally { await valid.manager.close(); children.capture(valid.pid!).assertRetired(); t.diagnostic(`Stopped valid EmptyView boundary process group: ${valid.pid}`) }
 
     const publicExtra = await start('public-extra', 322)
     try { assert.equal(publicExtra.error, undefined); const ready = publicExtra.messages.find(message => message.type === 'ready'); assert.ok(ready); const empty = ready.root.children[0].children[0]; assert.equal(Object.hasOwn(empty.props, 'unknownCallerField'), false) }
-    finally { await publicExtra.manager.close(); assert.throws(() => process.kill(-publicExtra.pid!, 0), /ESRCH/); t.diagnostic(`Stopped public EmptyView extra-prop process group: ${publicExtra.pid}`) }
+    finally { await publicExtra.manager.close(); children.capture(publicExtra.pid!).assertRetired(); t.diagnostic(`Stopped public EmptyView extra-prop process group: ${publicExtra.pid}`) }
 
     const hostTemplate = await start('host-template', 323)
     try { assert.equal(hostTemplate.error, undefined); const ready = hostTemplate.messages.find(message => message.type === 'ready'); assert.ok(ready); const empty = ready.root.children[0].children[0]; assert.equal(empty.props.iconRenderingLight, 'template'); assert.equal(empty.children[0].type, 'raycast-action-panel'); assert.equal(empty.children[0].children[0].props.actionEventId, 'action-0') }
-    finally { await hostTemplate.manager.close(); assert.throws(() => process.kill(-hostTemplate.pid!, 0), /ESRCH/); t.diagnostic(`Stopped legal Host EmptyView process group: ${hostTemplate.pid}`) }
+    finally { await hostTemplate.manager.close(); children.capture(hostTemplate.pid!).assertRetired(); t.diagnostic(`Stopped legal Host EmptyView process group: ${hostTemplate.pid}`) }
 
     const publicRejected: PublicCase[] = ['raw-private-flags', 'raw-unknown-fields', 'illegal-metadata', 'arbitrary-children', 'multiple-panels', 'wrong-parent', 'duplicate-empty', 'unsafe-svg', 'unsupported-protocol', 'missing-resource']
     for (const [index, command] of publicRejected.entries()) {
       const result = await start(command, 324 + index)
       try { assert.ok(result.error, `${command} rejects`); assert.equal(result.messages.some(message => message.type === 'ready' || message.type === 'patch'), false) }
-      finally { await result.manager.close(); assert.throws(() => process.kill(-result.pid!, 0), /ESRCH/); t.diagnostic(`Stopped ${command} EmptyView boundary process group: ${result.pid}`) }
+      finally { await result.manager.close(); children.capture(result.pid!).assertRetired(); t.diagnostic(`Stopped ${command} EmptyView boundary process group: ${result.pid}`) }
     }
 
     const hostRejected: HostCase[] = ['unsafe-svg', 'http', 'incomplete-pair', 'unknown-field', 'invalid-image-mode', 'illegal-metadata', 'multiple-panels', 'wrong-parent', 'duplicate-empty', 'arbitrary-child']
     for (const [index, kind] of hostRejected.entries()) {
       const command = `host-${kind}`, result = await start(command, 340 + index)
       try { assert.ok(result.error, `${command} rejects`); assert.ok(result.messages.some(message => message.type === 'error')); assert.equal(result.messages.some(message => message.type === 'ready' || message.type === 'patch'), false) }
-      finally { await result.manager.close(); assert.throws(() => process.kill(-result.pid!, 0), /ESRCH/); t.diagnostic(`Stopped ${command} EmptyView boundary process group: ${result.pid}`) }
+      finally { await result.manager.close(); children.capture(result.pid!).assertRetired(); t.diagnostic(`Stopped ${command} EmptyView boundary process group: ${result.pid}`) }
     }
   } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed EmptyView boundary fixture root: ${root}`) }
 })
 
 test('EmptyView image budget admits two 32 KiB pairs through an action refresh and rejects four', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-empty-image-budget-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
   try {
@@ -157,7 +160,7 @@ test('EmptyView image budget admits two 32 KiB pairs through an action refresh a
       for (let attempt = 0; attempt < 100 && !within.messages.some(message => message.type === 'patch'); attempt++) await new Promise(resolve => setTimeout(resolve, 10))
       const patch = within.messages.findLast(message => message.type === 'patch'); assert.ok(patch, 'An EmptyView action refreshes the image-bearing tree')
       assert.equal(collect(patch.root).length, 2); assert.ok(collect(patch.root).every(node => node.props.iconLight === expected && node.props.iconDark === expected))
-    } finally { await within.manager.close(); assert.throws(() => process.kill(-within.pid!, 0), /ESRCH/); t.diagnostic(`Stopped within-budget EmptyView process group: ${within.pid}`) }
+    } finally { await within.manager.close(); children.capture(within.pid!).assertRetired(); t.diagnostic(`Stopped within-budget EmptyView process group: ${within.pid}`) }
 
     const over = start('over', 371)
     try {
@@ -165,6 +168,6 @@ test('EmptyView image budget admits two 32 KiB pairs through an action refresh a
       assert.ok(error, 'Four 32 KiB EmptyView image pairs exceed the aggregate projection budget')
       assert.ok(over.messages.some(message => message.type === 'error'))
       assert.equal(over.messages.some(message => message.type === 'ready' || message.type === 'patch'), false)
-    } finally { await over.manager.close(); assert.throws(() => process.kill(-over.pid!, 0), /ESRCH/); t.diagnostic(`Stopped over-budget EmptyView process group: ${over.pid}`) }
+    } finally { await over.manager.close(); children.capture(over.pid!).assertRetired(); t.diagnostic(`Stopped over-budget EmptyView process group: ${over.pid}`) }
   } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed EmptyView image budget fixture root: ${root}`) }
 })

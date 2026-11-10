@@ -8,6 +8,7 @@ import { test } from 'node:test'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren } from './fixtures/user-raycast-child-retirement.ts'
 
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 const nodePath = resolve('.stage/node-runtime/bin/node')
@@ -74,6 +75,7 @@ function forgedHost(kind: HostCase): string {
 }
 
 test('Form choice item admission accepts public icons and a legal Host template, and rejects forged projections', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-form-choice-image-boundary-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
   const publicCases: PublicCase[] = ['valid', 'public-unknown-field', 'raw-unknown-field', 'raw-private-image-flag', 'wrong-parent', 'wrong-section-ancestor', 'collection-dropdown', 'child-node', 'incomplete-pair', 'missing-value', 'action-handle', 'unsafe-svg', 'unsupported-protocol']
@@ -108,32 +110,33 @@ test('Form choice item admission accepts public icons and a legal Host template,
       assert.equal(Object.hasOwn(items[3]!.props, 'iconLight'), false)
       assert.equal(Object.hasOwn(items[0]!.props, 'icon'), false); assert.equal(Object.hasOwn(items[0]!.props, 'actionEventId'), false)
       assert.equal(valid.messages.some(message => message.type === 'native'), false)
-    } finally { await valid.manager.close(); assert.throws(() => process.kill(-valid.pid!, 0), /ESRCH/); t.diagnostic(`Stopped valid Form choice image boundary process group: ${valid.pid}`) }
+    } finally { await valid.manager.close(); children.capture(valid.pid!).assertRetired(); t.diagnostic(`Stopped valid Form choice image boundary process group: ${valid.pid}`) }
 
     const publicDropped = await start('public-unknown-field', 252)
     try { assert.equal(publicDropped.error, undefined); const ready = publicDropped.messages.find(message => message.type === 'ready'); assert.ok(ready); const item = ready.root.children[0].children[0].children[0]; assert.equal(item.type, 'raycast-form-dropdown-item'); assert.equal(Object.hasOwn(item.props, 'extraCallerProperty'), false) }
-    finally { await publicDropped.manager.close(); assert.throws(() => process.kill(-publicDropped.pid!, 0), /ESRCH/); t.diagnostic(`Stopped public caller-prop Form choice process group: ${publicDropped.pid}`) }
+    finally { await publicDropped.manager.close(); children.capture(publicDropped.pid!).assertRetired(); t.diagnostic(`Stopped public caller-prop Form choice process group: ${publicDropped.pid}`) }
 
     const legalHost = await start('host-template', 253)
     try { assert.equal(legalHost.error, undefined); const ready = legalHost.messages.find(message => message.type === 'ready'); assert.ok(ready); assert.equal(ready.root.children[0].children[0].children[0].props.iconRenderingLight, 'template') }
-    finally { await legalHost.manager.close(); assert.throws(() => process.kill(-legalHost.pid!, 0), /ESRCH/); t.diagnostic(`Stopped admitted Host template Form choice process group: ${legalHost.pid}`) }
+    finally { await legalHost.manager.close(); children.capture(legalHost.pid!).assertRetired(); t.diagnostic(`Stopped admitted Host template Form choice process group: ${legalHost.pid}`) }
 
     const publicRejected: PublicCase[] = ['raw-unknown-field', 'raw-private-image-flag', 'wrong-parent', 'wrong-section-ancestor', 'collection-dropdown', 'child-node', 'incomplete-pair', 'missing-value', 'action-handle', 'unsafe-svg', 'unsupported-protocol']
     for (const [index, command] of publicRejected.entries()) {
       const result = await start(command, 254 + index)
       try { assert.ok(result.error, `${command} rejects`); assert.equal(result.messages.some(message => message.type === 'ready' || message.type === 'patch'), false) }
-      finally { await result.manager.close(); assert.throws(() => process.kill(-result.pid!, 0), /ESRCH/); t.diagnostic(`Stopped ${command} Form choice image boundary process group: ${result.pid}`) }
+      finally { await result.manager.close(); children.capture(result.pid!).assertRetired(); t.diagnostic(`Stopped ${command} Form choice image boundary process group: ${result.pid}`) }
     }
     const hostRejected: HostCase[] = ['unsafe-svg', 'http', 'incomplete-pair', 'unknown-field', 'invalid-image-mode', 'action-handle', 'missing-value', 'wrong-parent', 'child-node']
     for (const [index, kind] of hostRejected.entries()) {
       const command = `host-${kind}`, result = await start(command, 270 + index)
       try { assert.ok(result.error, `${command} rejects`); assert.equal(result.messages.find(message => message.type === 'error')?.type, 'error'); assert.equal(result.messages.some(message => message.type === 'ready' || message.type === 'patch'), false) }
-      finally { await result.manager.close(); assert.throws(() => process.kill(-result.pid!, 0), /ESRCH/); t.diagnostic(`Stopped ${command} Form choice image boundary process group: ${result.pid}`) }
+      finally { await result.manager.close(); children.capture(result.pid!).assertRetired(); t.diagnostic(`Stopped ${command} Form choice image boundary process group: ${result.pid}`) }
     }
   } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed Form choice image boundary fixture root: ${root}`) }
 })
 
 test('Form choice image budget admits two 32 KiB pairs through a field refresh and rejects four', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-form-choice-image-budget-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
   try {
@@ -164,7 +167,7 @@ test('Form choice image budget admits two 32 KiB pairs through a field refresh a
       for (let attempt = 0; attempt < 100 && !within.messages.some(message => message.type === 'patch'); attempt++) await new Promise(resolve => setTimeout(resolve, 10))
       const patch = within.messages.findLast(message => message.type === 'patch'); assert.ok(patch, 'Changing a Form filter refreshes both resolved image pairs')
       assert.equal(collect(patch.root).length, 2); assert.ok(collect(patch.root).every(item => item.props.iconLight === item.props.iconDark))
-    } finally { await within.manager.close(); assert.throws(() => process.kill(-within.pid!, 0), /ESRCH/); t.diagnostic(`Stopped within-budget Form choice process group: ${within.pid}`) }
+    } finally { await within.manager.close(); children.capture(within.pid!).assertRetired(); t.diagnostic(`Stopped within-budget Form choice process group: ${within.pid}`) }
 
     const over = start('over', 291)
     try {
@@ -172,6 +175,6 @@ test('Form choice image budget admits two 32 KiB pairs through a field refresh a
       assert.ok(error, 'Four 32 KiB Form choice pairs exceed the aggregate child projection budget')
       assert.ok(over.messages.some(message => message.type === 'error'))
       assert.equal(over.messages.some(message => message.type === 'ready' || message.type === 'patch'), false)
-    } finally { await over.manager.close(); assert.throws(() => process.kill(-over.pid!, 0), /ESRCH/); t.diagnostic(`Stopped over-budget Form choice process group: ${over.pid}`) }
+    } finally { await over.manager.close(); children.capture(over.pid!).assertRetired(); t.diagnostic(`Stopped over-budget Form choice process group: ${over.pid}`) }
   } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed Form choice image budget fixture root: ${root}`) }
 })

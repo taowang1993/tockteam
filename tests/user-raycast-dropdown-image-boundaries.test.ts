@@ -8,6 +8,7 @@ import { test } from 'node:test'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren } from './fixtures/user-raycast-child-retirement.ts'
 
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 const nodePath = resolve('.stage/node-runtime/bin/node')
@@ -70,6 +71,7 @@ function forgedHost(kind: HostCase): string {
 }
 
 test('Dropdown image boundary accepts public icons and a legal Host template image, and rejects forged projections', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-dropdown-image-boundary-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
   const names = ['valid', 'unknown-fields', 'unknown-intrinsic-fields', 'wrong-parent', 'wrong-section-ancestor', 'child-node', 'incomplete-icon-pair', 'caller-private-image-flag', 'forged-action-handle', 'unsafe-svg', 'unsupported-protocol', 'invalid-keywords', 'host-template', 'host-unsafe-svg', 'host-http', 'host-incomplete-pair', 'host-unknown-fields', 'host-action-handle']
@@ -107,32 +109,33 @@ test('Dropdown image boundary accepts public icons and a legal Host template ima
       for (const item of items) { assert.equal(Object.hasOwn(item.props, 'icon'), false); assert.equal(Object.hasOwn(item.props, 'actionEventId'), false) }
       assert.equal(valid.messages.some(message => message.type === 'native'), false)
       assert.equal(JSON.stringify(ready.root).includes(root), false)
-    } finally { await valid.manager.close(); assert.throws(() => process.kill(-valid.pid!, 0), /ESRCH/); t.diagnostic(`Stopped valid dropdown icon boundary process group: ${valid.pid}`) }
+    } finally { await valid.manager.close(); children.capture(valid.pid!).assertRetired(); t.diagnostic(`Stopped valid dropdown icon boundary process group: ${valid.pid}`) }
 
     const unknown = await start('unknown-fields', 204)
     try { assert.equal(unknown.error, undefined); const ready = unknown.messages.find(message => message.type === 'ready'); assert.ok(ready); const item = ready.root.children[0].children[0].children[0]; assert.equal(item.type, 'raycast-dropdown-item'); assert.equal(Object.hasOwn(item.props, 'unknownField'), false) }
-    finally { await unknown.manager.close(); assert.throws(() => process.kill(-unknown.pid!, 0), /ESRCH/); t.diagnostic(`Stopped public unknown-prop projection process group: ${unknown.pid}`) }
+    finally { await unknown.manager.close(); children.capture(unknown.pid!).assertRetired(); t.diagnostic(`Stopped public unknown-prop projection process group: ${unknown.pid}`) }
 
     const template = await start('host-template', 202)
     try { assert.equal(template.error, undefined); const ready = template.messages.find(message => message.type === 'ready'); assert.ok(ready); assert.equal(ready.root.children[0].children[0].children[0].props.iconRenderingLight, 'template') }
-    finally { await template.manager.close(); assert.throws(() => process.kill(-template.pid!, 0), /ESRCH/); t.diagnostic(`Stopped admitted Host template dropdown process group: ${template.pid}`) }
+    finally { await template.manager.close(); children.capture(template.pid!).assertRetired(); t.diagnostic(`Stopped admitted Host template dropdown process group: ${template.pid}`) }
 
     const publicRejected = ['unknown-intrinsic-fields', 'wrong-parent', 'wrong-section-ancestor', 'child-node', 'incomplete-icon-pair', 'caller-private-image-flag', 'forged-action-handle', 'unsafe-svg', 'unsupported-protocol', 'invalid-keywords']
     for (const [index, command] of publicRejected.entries()) {
       const result = await start(command, 203 + index)
       try { assert.ok(result.error, `${command} rejects`); assert.equal(result.messages.some(message => message.type === 'ready' || message.type === 'patch'), false) }
-      finally { await result.manager.close(); assert.throws(() => process.kill(-result.pid!, 0), /ESRCH/); t.diagnostic(`Stopped ${command} dropdown icon boundary process group: ${result.pid}`) }
+      finally { await result.manager.close(); children.capture(result.pid!).assertRetired(); t.diagnostic(`Stopped ${command} dropdown icon boundary process group: ${result.pid}`) }
     }
     const hostRejected = ['host-unsafe-svg', 'host-http', 'host-incomplete-pair', 'host-unknown-fields', 'host-action-handle']
     for (const [index, command] of hostRejected.entries()) {
       const result = await start(command, 220 + index)
       try { assert.ok(result.error, `${command} rejects`); assert.equal(result.messages.find(message => message.type === 'error')?.message, 'Invalid extension projection'); assert.equal(result.messages.some(message => message.type === 'ready' || message.type === 'patch'), false) }
-      finally { await result.manager.close(); assert.throws(() => process.kill(-result.pid!, 0), /ESRCH/); t.diagnostic(`Stopped ${command} dropdown icon boundary process group: ${result.pid}`) }
+      finally { await result.manager.close(); children.capture(result.pid!).assertRetired(); t.diagnostic(`Stopped ${command} dropdown icon boundary process group: ${result.pid}`) }
     }
   } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed dropdown icon boundary fixture root: ${root}`) }
 })
 
 test('Dropdown images share the resolved byte budget across items and reset it after filter refresh', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-dropdown-image-budget-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
   try {
@@ -161,7 +164,7 @@ test('Dropdown images share the resolved byte budget across items and reset it a
       collectPatched(patch.root); assert.equal(patchedItems.length, 2)
       const expectedLarge = `data:image/png;base64,${pngWithTextChunk(32768).toString('base64')}`
       assert.ok(patchedItems.every(item => item.props.iconLight === expectedLarge && item.props.iconDark === expectedLarge), 'The filter update preserves each resolved image pair')
-    } finally { await manager.close(); if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped within-budget dropdown icon process group: ${pid}`) } }
+    } finally { await manager.close(); if (pid) { children.capture(pid!).assertRetired(); t.diagnostic(`Stopped within-budget dropdown icon process group: ${pid}`) } }
 
     const rejected: any[] = [], overManager = new UserRaycastManager({ install, runtime, nodePath, artifact, onMessage: (_owner, message) => rejected.push(message) })
     let overPid: number | undefined
@@ -171,6 +174,6 @@ test('Dropdown images share the resolved byte budget across items and reset it a
       assert.ok(error, 'Four image pairs exceed the aggregate child projection budget')
       assert.equal(rejected.find(message => message.type === 'error')?.message, 'Error: Extension image projection exceeds limit')
       assert.equal(rejected.some(message => message.type === 'ready' || message.type === 'patch'), false)
-    } finally { await overManager.close(); if (overPid) { assert.throws(() => process.kill(-overPid!, 0), /ESRCH/); t.diagnostic(`Stopped over-budget dropdown icon process group: ${overPid}`) } }
+    } finally { await overManager.close(); if (overPid) { children.capture(overPid!).assertRetired(); t.diagnostic(`Stopped over-budget dropdown icon process group: ${overPid}`) } }
   } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed dropdown icon budget fixture root: ${root}`) }
 })

@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { Script } from 'node:vm'
 import { test } from 'node:test'
+import { observeSpawnedChildren } from './fixtures/user-raycast-child-retirement.ts'
 // @ts-expect-error Existing first-party builder uses JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
@@ -16,6 +17,7 @@ const nodePath = resolve('.stage/node-runtime/bin/node')
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 
 test('public Form dropdown and tag picker items preserve image icons in the child projection', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-form-choice-images-public-red-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime')
   const install = new UserRaycastInstall(join(root, 'installed')), messages: any[] = []
@@ -102,7 +104,7 @@ test('public Form dropdown and tag picker items preserve image icons in the chil
     assert.equal(JSON.stringify(ready.root).includes(root), false, 'Form choice projection does not expose fixture paths')
   } finally {
     await manager.close()
-    if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped public Form choice image fixture process group: ${pid}`) }
+    if (pid) { children.capture(pid!).assertRetired(); t.diagnostic(`Stopped public Form choice image fixture process group: ${pid}`) }
     rmSync(root, { recursive: true, force: true })
     t.diagnostic(`Removed public Form choice image fixture root: ${root}`)
   }
@@ -124,7 +126,7 @@ test('public Form dropdown and tag picker items preserve image icons in the chil
     assert.equal(aliasItems.length, 2); assert.ok(aliasItems.every(item => item.props.iconLight === data && item.props.iconDark === data))
   } finally {
     await aliasManager.close()
-    if (aliasPid) { assert.throws(() => process.kill(-aliasPid!, 0), /ESRCH/); t.diagnostic(`Stopped public Form choice aliases process group: ${aliasPid}`) }
+    if (aliasPid) { children.capture(aliasPid!).assertRetired(); t.diagnostic(`Stopped public Form choice aliases process group: ${aliasPid}`) }
     rmSync(aliasRoot, { recursive: true, force: true }); t.diagnostic(`Removed public Form choice alias fixture root: ${aliasRoot}`)
   }
 })

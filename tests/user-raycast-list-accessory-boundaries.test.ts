@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { Script } from 'node:vm'
 import { test } from 'node:test'
+import { observeSpawnedChildren } from './fixtures/user-raycast-child-retirement.ts'
 // @ts-expect-error Existing first-party builder uses JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
@@ -50,6 +51,7 @@ exports.default=()=>React.createElement(List,null,React.createElement('raycast-l
 const leaf = (props: Record<string, unknown>, children: string[] = []): string => `React.createElement('raycast-list-accessory',${JSON.stringify(props)}${children.length ? `,${JSON.stringify(children)}` : ''})`
 
 test('direct accessory boundary packets admit valid leaves and reject malformed placements in one approved snapshot', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-list-accessory-boundary-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime')
   const install = new UserRaycastInstall(join(root, 'installed'))
@@ -99,7 +101,7 @@ test('direct accessory boundary packets admit valid leaves and reject malformed 
       ])
     } finally {
       await valid.manager.close()
-      if (valid.pid) { assert.throws(() => process.kill(-valid.pid!, 0), /ESRCH/); t.diagnostic(`Stopped valid control process group: ${valid.pid}`) }
+      if (valid.pid) { children.capture(valid.pid!).assertRetired(); t.diagnostic(`Stopped valid control process group: ${valid.pid}`) }
     }
     for (const [index, [command, errorText]] of ([
       ['forged-rendering', 'Error: Invalid caller-supplied item icon image rendering mode'],
@@ -115,7 +117,7 @@ test('direct accessory boundary packets admit valid leaves and reject malformed 
         assert.equal(result.messages.some(message => message.type === 'ready' || message.type === 'patch'), false)
       } finally {
         await result.manager.close()
-        if (result.pid) { assert.throws(() => process.kill(-result.pid!, 0), /ESRCH/); t.diagnostic(`Stopped ${command} process group: ${result.pid}`) }
+        if (result.pid) { children.capture(result.pid!).assertRetired(); t.diagnostic(`Stopped ${command} process group: ${result.pid}`) }
       }
     }
   } finally {
@@ -125,6 +127,7 @@ test('direct accessory boundary packets admit valid leaves and reject malformed 
 })
 
 test('accessory image byte budget rejects a projection before generic Host size validation', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-list-accessory-boundary-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime')
   const install = new UserRaycastInstall(join(root, 'installed')), messages: any[] = []
@@ -161,7 +164,7 @@ test('accessory image byte budget rejects a projection before generic Host size 
     assert.ok(JSON.stringify(patch.root).includes('Row 1'))
     assert.equal(messages.some(message => message.type === 'error'), false)
     await manager.close()
-    assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped image budget valid-control process group: ${pid}`)
+    children.capture(pid!).assertRetired(); t.diagnostic(`Stopped image budget valid-control process group: ${pid}`)
     const rejected: any[] = []
     const overManager = new UserRaycastManager({ install, runtime, nodePath, artifact, onMessage: (_owner, message) => rejected.push(message) })
     let overPid: number | undefined
@@ -176,17 +179,18 @@ test('accessory image byte budget rejects a projection before generic Host size 
       assert.equal(rejected.some(message => message.type === 'ready' || message.type === 'patch'), false)
     } finally {
       await overManager.close()
-      if (overPid) { assert.throws(() => process.kill(-overPid!, 0), /ESRCH/); t.diagnostic(`Stopped image budget over-limit process group: ${overPid}`) }
+      if (overPid) { children.capture(overPid!).assertRetired(); t.diagnostic(`Stopped image budget over-limit process group: ${overPid}`) }
     }
   } finally {
     await manager.close()
-    if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Confirmed image budget control process group stopped: ${pid}`) }
+    if (pid) { children.capture(pid!).assertRetired(); t.diagnostic(`Confirmed image budget control process group stopped: ${pid}`) }
     rmSync(root, { recursive: true, force: true })
     t.diagnostic(`Removed image budget fixture root: ${root}`)
   }
 })
 
 test('aggregate accessory text, node and encoded frame limits reject before publishing a projection', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-list-accessory-boundary-')), folder = join(root, 'source'), runtime = join(root, 'runtime')
   const install = new UserRaycastInstall(join(root, 'installed'))
   try {
@@ -228,7 +232,7 @@ test('aggregate accessory text, node and encoded frame limits reject before publ
           }
         } finally {
           await manager.close()
-          if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped aggregate ${command} process group: ${pid}`) }
+          if (pid) { children.capture(pid!).assertRetired(); t.diagnostic(`Stopped aggregate ${command} process group: ${pid}`) }
         }
       })
     }

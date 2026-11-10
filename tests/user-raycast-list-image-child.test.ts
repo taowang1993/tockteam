@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
+import { observeSpawnedChildren } from './fixtures/user-raycast-child-retirement.ts'
 import { createRequire } from 'node:module'
 import { Script } from 'node:vm'
 // @ts-expect-error Existing first-party builder uses JavaScript.
@@ -32,6 +33,7 @@ const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-
 }
 
 test('approved List item icons cross the child and Host as inert image packets and reach the shared renderer', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-list-icon-child-')), folder = join(root, 'source'), runtime = join(root, 'runtime')
   const install = new UserRaycastInstall(join(root, 'installed')), messages: any[] = []
   const nodePath = resolve('.stage/node-runtime/bin/node')
@@ -157,12 +159,13 @@ test('approved List item icons cross the child and Host as inert image packets a
     } finally { dom.window.close() }
   } finally {
     await manager.close()
-    if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped List fixture process group: ${pid}`) }
+    if (pid) { children.capture(pid!).assertRetired(); t.diagnostic(`Stopped List fixture process group: ${pid}`) }
     rmSync(root, { recursive: true, force: true })
   }
 })
 
 test('direct List host icon packets are rejected by the child serializer or Host projection guard', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-list-icon-rejection-')), folder = join(root, 'source'), runtime = join(root, 'runtime')
   const install = new UserRaycastInstall(join(root, 'installed'))
   const nodePath = resolve('.stage/node-runtime/bin/node')
@@ -202,7 +205,7 @@ test('direct List host icon packets are rejected by the child serializer or Host
       assert.equal(JSON.stringify(ready.root).includes(root), false)
     } finally {
       await validManager.close()
-      if (validPid) { assert.throws(() => process.kill(-validPid!, 0), /ESRCH/); t.diagnostic(`Stopped direct-valid fixture process group: ${validPid}`) }
+      if (validPid) { children.capture(validPid!).assertRetired(); t.diagnostic(`Stopped direct-valid fixture process group: ${validPid}`) }
     }
     for (const [command, expected] of [
       ['forged-rendering', /Invalid caller-supplied item icon image rendering mode/u],
@@ -226,7 +229,7 @@ test('direct List host icon packets are rejected by the child serializer or Host
         assert.match(rejection.message, expected)
       } finally {
         await manager.close()
-        if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped ${command} fixture process group: ${pid}`) }
+        if (pid) { children.capture(pid!).assertRetired(); t.diagnostic(`Stopped ${command} fixture process group: ${pid}`) }
       }
     }
   } finally { rmSync(root, { recursive: true, force: true }) }
