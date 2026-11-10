@@ -4,8 +4,10 @@ import { readdirSync, lstatSync, writeFileSync, mkdirSync, realpathSync } from '
 import { createServer } from 'node:http'
 import { join } from 'node:path'
 import { crc32, deflateSync } from 'node:zlib'
+import { waitFor } from './launcher-packaged-smoke.mjs'
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+const loopbackColor = Object.freeze([232, 145, 24, 255])
 function pngChunk(type, data) {
   const name = Buffer.from(type, 'ascii'), checksumInput = Buffer.concat([name, data])
   const result = Buffer.allocUnsafe(12 + data.length)
@@ -78,8 +80,18 @@ function BackAction() {
 }
 function ListScene() {
   const { pop } = useNavigation()
+  const [calls, setCalls] = React.useState(0)
   return React.createElement(List, null,
-    React.createElement(List.Item, { id: 'list-pair', title: 'Pair Image', icon: pair, accessories: [{ icon: pair, text: 'Pair Accessory' }], actions: React.createElement(ActionPanel, null, React.createElement(Action, { title: 'Pair Action', icon: pair, onAction: () => {} }), React.createElement(Action, { title: 'Back to Images', onAction: pop })) }))
+    React.createElement(List.Item, { id: 'list-pair', title: 'Pair Image', subtitle: 'Image Action Calls ' + calls,
+      icon: pair, accessories: [{ icon: pair, text: 'Pair Accessory' }], actions: React.createElement(ActionPanel, null,
+        React.createElement(Action, { title: 'Pair Action', icon: pair, onAction: () => {} }),
+        React.createElement(Action, { title: 'Fallback Action', icon: { source: { light: 'missing-owned.png', dark: blue }, fallback: green }, onAction: () => setCalls(n => n + 1) }),
+        React.createElement(Action, { title: 'Dark Fallback Action', icon: { source: { light: 'owned-red.png', dark: 'missing-owned.png' }, fallback: green }, onAction: () => {} }),
+        React.createElement(Action, { title: 'Loopback Action', icon: remoteURL, onAction: () => {} }),
+        React.createElement(Action, { title: 'Tinted Action', icon: { source: white, tintColor: { light: '#ff0000', dark: '#0000ff', adjustContrast: false } }, onAction: () => {} }),
+        React.createElement(Action, { title: 'Circle Action', icon: { source: 'owned-red.png', mask: Image.Mask.Circle }, onAction: () => {} }),
+        React.createElement(Action, { title: 'Rounded Action', icon: { source: 'owned-red.png', mask: Image.Mask.RoundedRectangle }, onAction: () => {} }),
+        React.createElement(Action, { title: 'Back to Images', onAction: pop })) }))
 }
 function DetailScene() {
   return React.createElement(Detail, { markdown: '![Owned Red](owned-red.png?raycast-width=32&raycast-height=32)', metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.Label, { title: 'Pair Image', icon: pair })), actions: React.createElement(BackAction) })
@@ -111,7 +123,7 @@ exports.default = Root
   mkdirSync(join(directory, 'assets'), { mode: 0o700 })
   writeFileSync(join(directory, 'assets/owned-red.png'), redPNG, { mode: 0o600, flag: 'wx' })
   return Object.freeze({
-    command: 'show', title: 'Image Fidelity Proof', remoteURL: url,
+    command: 'show', title: 'Image Fidelity Proof', remoteURL: url, remoteBytes: solidPng(loopbackColor),
     asset: Object.freeze({ name: 'owned-red.png', sha256: hash(redPNG), dimensions: [32, 32], rgba: colors.red }),
     expectedColors: colors,
     items: Object.freeze(['pair', 'fallback', 'asset', 'data', 'url', 'tint', 'circle', 'rounded']),
@@ -176,13 +188,15 @@ export async function screenshotSamples(page, bytes, points) {
   }, { png: bytes.toString('base64'), points })
 }
 
-export async function runImageProof(page, { phase, shot, theme }) {
+export async function runImageProof(page, { phase, shot, theme, activeChildren }) {
   assert.ok(theme === 'light' || theme === 'dark')
-  const pairColor = theme === 'light' ? [240, 16, 32, 255] : [24, 48, 232, 255], maskColor = [240, 16, 32, 255]
+  const light = theme === 'light', red = [240, 16, 32, 255], blue = [24, 48, 232, 255]
+  const pairColor = light ? red : blue, tintColor = light ? [255, 0, 0, 255] : [0, 0, 255, 255]
   const result = { theme, scenes: [], actualBrowserDecode: true, actualScreenshotPixels: true }
   const gridFrame = id => '[data-item-id="' + id + '"] [data-slot="grid-content"] [data-grid-image-light]'
+  const dialog = page.getByRole('dialog', { name: 'Extension Actions', exact: true })
+  const actionIcon = title => '[role="dialog"][aria-label="Extension Actions"] [role="option"][aria-label="' + title + '"] [data-slot="action-icon"] [data-grid-image-light]'
   const action = async name => {
-    const dialog = page.getByRole('dialog', { name: 'Extension Actions', exact: true })
     if (!await dialog.isVisible()) await page.getByRole('button', { name: 'Actions', exact: true }).click()
     await dialog.getByRole('option', { name, exact: true }).click()
   }
@@ -198,10 +212,15 @@ export async function runImageProof(page, { phase, shot, theme }) {
     const elements = await page.evaluate(specifications => specifications.map(specification => {
       const element = document.querySelector(specification.selector), image = element.querySelector('img'), bounds = element.getBoundingClientRect()
       if (bounds.width < 8 || bounds.height < 8) throw Error('Image frame too small to sample')
+      const actionIcon = element.closest('[data-slot="action-icon"]')
+      if (actionIcon && (actionIcon.getAttribute('aria-hidden') !== 'true' || !image.currentSrc.startsWith('data:image/png;base64,'))) {
+        throw Error('Action icons must remain decorative and receive inert PNG data')
+      }
       let backdrop
-      if (specification.name === 'circle' || specification.name === 'rounded') {
+      if (specification.mask) {
         backdrop = { x: bounds.x - 4, y: bounds.y + bounds.height * 0.02 }
-        if (document.elementFromPoint(backdrop.x, backdrop.y) !== element.parentElement) throw Error('Mask backdrop sample must belong to the adjacent empty padded canvas')
+        const backdropOwner = actionIcon?.parentElement ?? element.parentElement
+        if (document.elementFromPoint(backdrop.x, backdrop.y) !== backdropOwner) throw Error('Mask backdrop sample must belong to the adjacent empty padding')
       }
       return { name: specification.name, selector: specification.selector, bounds: { x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height }, backdrop, natural: [image.naturalWidth, image.naturalHeight], sourceShaInput: image.currentSrc }
     }), specifications)
@@ -210,36 +229,39 @@ export async function runImageProof(page, { phase, shot, theme }) {
       element.currentSrcSha256 = hash(element.sourceShaInput); delete element.sourceShaInput
     }
     const points = elements.map(element => ({ name: element.name, x: element.bounds.x + element.bounds.width / 2, y: element.bounds.y + element.bounds.height / 2 }))
-    if (scene === 'grid') for (const id of ['circle', 'rounded']) {
-      const element = elements.find(element => element.name === id), bounds = element.bounds
-      points.push({ name: id + '-clipped', x: bounds.x + bounds.width * 0.02, y: bounds.y + bounds.height * 0.02 })
-      points.push({ name: id + '-backdrop', ...element.backdrop })
-      if (id === 'rounded') points.push({ name: id + '-interior', x: bounds.x + bounds.width * 0.1, y: bounds.y + bounds.height * 0.1 })
+    const masks = specifications.filter(specification => specification.mask)
+    for (const { name, mask } of masks) {
+      const { bounds, backdrop } = elements.find(element => element.name === name)
+      points.push({ name: name + '-clipped', x: bounds.x + bounds.width * 0.02, y: bounds.y + bounds.height * 0.02 })
+      points.push({ name: name + '-backdrop', ...backdrop })
+      if (mask === 'rounded') points.push({ name: name + '-interior', x: bounds.x + bounds.width * 0.1, y: bounds.y + bounds.height * 0.1 })
     }
     const bytes = await shot('packaged-images-' + theme + '-' + scene + '.png', theme)
     const pixels = await screenshotSamples(page, bytes, points)
     for (const specification of specifications) assertPixel(pixels.find(pixel => pixel.name === specification.name).rgba, specification.expected, theme + ' ' + specification.name)
-    if (scene === 'grid') {
-      for (const id of ['circle', 'rounded']) {
-        const backdrop = pixels.find(pixel => pixel.name === id + '-backdrop').rgba
-        assert.ok(backdrop.some((value, index) => index < 3 && Math.abs(value - maskColor[index]) > 20), 'The adjacent mask backdrop differs from the mask source')
-        assertPixel(pixels.find(pixel => pixel.name === id + '-clipped').rgba, backdrop, id + ' clipped corner reveals the adjacent backdrop')
-      }
-      assertPixel(pixels.find(pixel => pixel.name === 'rounded-interior').rgba, maskColor, 'Rounded rectangle preserves its interior corner')
+    for (const { name, mask, expected } of masks) {
+      const backdrop = pixels.find(pixel => pixel.name === name + '-backdrop').rgba
+      assert.ok(backdrop.some((value, index) => index < 3 && Math.abs(value - expected[index]) > 20), 'The adjacent mask backdrop differs from the mask source')
+      assertPixel(pixels.find(pixel => pixel.name === name + '-clipped').rgba, backdrop, name + ' clipped corner reveals the adjacent backdrop')
+      if (mask === 'rounded') assertPixel(pixels.find(pixel => pixel.name === name + '-interior').rgba, expected, name + ' preserves its interior corner')
     }
     result.scenes.push({ scene, elements, pixels, screenshotSha256: hash(bytes) })
   }
 
+  assert.deepEqual(activeChildren(), [])
+  await page.waitForFunction(theme => document.documentElement.style.colorScheme === theme, theme)
   await page.locator('#launcher-search').fill('Show Images')
   await page.getByRole('option').filter({ hasText: 'Show Images' }).first().waitFor()
   await page.locator('#launcher-search').press('Enter')
   await page.locator(gridFrame('pair')).waitFor({ state: 'visible' })
+  const [child] = await waitFor(activeChildren, children => children.length === 1, 15000)
   await capture('grid', [
     { name: 'pair', selector: gridFrame('pair'), expected: pairColor },
-    { name: 'fallback', selector: gridFrame('fallback'), expected: theme === 'light' ? [24, 216, 48, 255] : [24, 48, 232, 255] },
-    ...['asset', 'data', 'url'].map(name => ({ name, selector: gridFrame(name), expected: [240, 16, 32, 255] })),
-    { name: 'tint', selector: gridFrame('tint'), expected: theme === 'light' ? [255, 0, 0, 255] : [0, 0, 255, 255] },
-    ...['circle', 'rounded'].map(name => ({ name, selector: gridFrame(name), expected: maskColor })),
+    { name: 'fallback', selector: gridFrame('fallback'), expected: light ? [24, 216, 48, 255] : blue },
+    ...['asset', 'data'].map(name => ({ name, selector: gridFrame(name), expected: red })),
+    { name: 'url', selector: gridFrame('url'), expected: loopbackColor },
+    { name: 'tint', selector: gridFrame('tint'), expected: tintColor },
+    ...['circle', 'rounded'].map(name => ({ name, selector: gridFrame(name), expected: red, mask: name })),
   ])
 
   await action('Show List Images')
@@ -248,8 +270,16 @@ export async function runImageProof(page, { phase, shot, theme }) {
   await capture('list-actions', [
     { name: 'list-icon', selector: '[data-item-id="list-pair"] [data-slot="item-icon"] [data-grid-image-light]', expected: pairColor },
     { name: 'list-accessory', selector: '[data-item-id="list-pair"] [data-slot="item-accessories"] [data-grid-image-light]', expected: pairColor },
-    { name: 'action-icon', selector: '[role="dialog"][aria-label="Extension Actions"] [data-slot="action-icon"] [data-grid-image-light]', expected: pairColor },
+    { name: 'action-icon', selector: actionIcon('Pair Action'), expected: pairColor },
+    { name: 'action-fallback-light', selector: actionIcon('Fallback Action'), expected: light ? [24, 216, 48, 255] : blue },
+    { name: 'action-fallback-dark', selector: actionIcon('Dark Fallback Action'), expected: light ? red : [8, 112, 32, 255] },
+    { name: 'action-url', selector: actionIcon('Loopback Action'), expected: loopbackColor },
+    { name: 'action-tint', selector: actionIcon('Tinted Action'), expected: tintColor },
+    { name: 'action-circle', selector: actionIcon('Circle Action'), expected: red, mask: 'circle' },
+    { name: 'action-rounded', selector: actionIcon('Rounded Action'), expected: red, mask: 'rounded' },
   ])
+  await action('Fallback Action')
+  await page.locator('[data-item-id="list-pair"]').getByText('Image Action Calls 1', { exact: true }).waitFor()
   await action('Back to Images')
   await page.locator(gridFrame('pair')).waitFor()
 
@@ -271,7 +301,9 @@ export async function runImageProof(page, { phase, shot, theme }) {
   await picker.press('Escape')
   await action('Back to Images')
   await page.locator(gridFrame('pair')).waitFor()
+  assert.deepEqual(activeChildren(), [child])
   await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
   await page.locator('#launcher-search').waitFor()
-  return result
+  await waitFor(activeChildren, children => children.length === 0, 15000)
+  return { ...result, children: [child], childRetired: true, actionCalls: 1 }
 }

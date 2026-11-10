@@ -37,18 +37,64 @@ test('packaged image fixture rejects outside URLs before creating any files', t 
   }
 })
 
+test('the packaged Action Panel fixture supplies distinct image sources and its own callback', t => {
+  const root = mkdtempSync(join(resolve(import.meta.dirname, '../.cache'), 'raycast-action-images.noindex-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const url = 'http://127.0.0.1:48888/image.png'
+  prepareImageProofFixture(root, url)
+  type Icon = string | { source: string | { light: string, dark: string }, fallback?: { light: string, dark: string }, mask?: string, tintColor?: { light: string, dark: string, adjustContrast: boolean } }
+  type Element = { type: () => Element, props: { title?: string, subtitle?: string, actions: Element, icon?: Icon, onAction(): void }, children: Element[] }
+  const exports = {} as { default(): Element }
+  let screen: Element | undefined
+  let calls = 0
+  const React = {
+    createElement: (type: Element['type'], props: Element['props'], ...children: Element[]) => ({ type, props, children }),
+    useState: () => [calls, (update: (current: number) => number) => { calls = update(calls) }],
+  }
+  const api = { Action: 'action', ActionPanel: 'panel', List: { Item: 'row' }, Grid: { Item: 'tile' }, Detail: {}, Form: {},
+    Image: { Mask: { Circle: 'circle', RoundedRectangle: 'roundedRectangle' } }, useNavigation: () => ({ push: (next: Element) => { screen = next }, pop() {} }) }
+  new Script(readFileSync(join(root, 'show.js'), 'utf8')).runInNewContext({
+    exports, global: {}, Atomics: { wait() {} }, require: (name: string) => name === 'react' ? React : api,
+  }, { timeout: 1000 })
+  const open = exports.default().props.actions.children.find(action => action.props.title === 'Show List Images')
+  assert.ok(open)
+  open.props.onAction()
+  assert.ok(screen)
+  const row = () => screen!.type().children[0]!
+  const actions = new Map(row().props.actions.children.map(action => [action.props.title, action.props]))
+  assert.deepEqual([...actions.keys()], ['Pair Action', 'Fallback Action', 'Dark Fallback Action', 'Loopback Action',
+    'Tinted Action', 'Circle Action', 'Rounded Action', 'Back to Images'])
+  assert.equal(actions.get('Loopback Action')?.icon, url)
+  for (const [title, appearance] of [['Fallback Action', 'light'], ['Dark Fallback Action', 'dark']] as const) {
+    const icon = actions.get(title)?.icon
+    assert.ok(icon && typeof icon !== 'string' && typeof icon.source !== 'string')
+    assert.equal(icon.source[appearance], 'missing-owned.png')
+    assert.match(icon.fallback?.[appearance] ?? '', /^data:image\/png;base64,/u)
+  }
+  const tinted = actions.get('Tinted Action')?.icon
+  assert.ok(tinted && typeof tinted !== 'string' && tinted.tintColor)
+  assert.deepEqual([tinted.tintColor.light, tinted.tintColor.dark, tinted.tintColor.adjustContrast], ['#ff0000', '#0000ff', false])
+  for (const [title, mask] of [['Circle Action', 'circle'], ['Rounded Action', 'roundedRectangle']]) {
+    const icon = actions.get(title)?.icon
+    assert.ok(icon && typeof icon !== 'string')
+    assert.equal(icon.mask, mask)
+  }
+  actions.get('Fallback Action')?.onAction()
+  assert.equal(row().props.subtitle, 'Image Action Calls 1')
+})
+
 test('packaged image server serves only the declared PNG and closes its own connections', async t => {
   const root = mkdtempSync(join(resolve(import.meta.dirname, '../.cache'), 'raycast-image-server.noindex-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const url = `http://127.0.0.1:${await freePort()}/image.png`
   const fixture = prepareImageProofFixture(root, url)
-  const bytes = readFileSync(join(root, 'assets/owned-red.png'))
+  const bytes = fixture.remoteBytes as Buffer
+  assert.notEqual(createHash('sha256').update(bytes).digest('hex'), fixture.asset.sha256)
   const server = await startImageProofServer(url, bytes)
   t.after(() => server.close())
   const response = await fetch(url)
   assert.equal(response.status, 200)
   assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes)
-  assert.equal(createHash('sha256').update(bytes).digest('hex'), fixture.asset.sha256)
   const rejected = await fetch(url.replace('/image.png', '/other.png'))
   assert.equal(rejected.status, 404); await rejected.arrayBuffer()
   assert.deepEqual(server.requests.map((request: { status: number }) => request.status), [200, 404])
