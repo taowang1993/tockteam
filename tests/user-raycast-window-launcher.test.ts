@@ -69,11 +69,19 @@ for (const behavior of ['default', 'immediate'] as const) test(`${behavior} wind
 test('suspended preserves the mounted command and its draft when the launcher reopens', async () => {
   const f = await launcher()
   try {
+    f.draft.focus()
+    f.draft.setSelectionRange(2, 7)
     f.close('suspended', true); await drain()
     assert.equal(f.search.value, ''); assert.equal(f.results.scrollTop, 0)
     assert.equal(f.view.isConnected, true); assert.equal(f.draft.value, 'Draft 李'); assert.equal(f.closes(), 0)
     f.document.dispatchEvent(new f.dom.window.Event('tockteam-launcher-focus-search')); await drain()
     assert.equal(f.view.isConnected, true); assert.equal(f.draft.value, 'Draft 李')
+    assert.equal(f.document.activeElement, f.draft)
+    assert.deepEqual([f.draft.selectionStart, f.draft.selectionEnd], [2, 7])
+    f.draft.blur()
+    f.document.dispatchEvent(new f.dom.window.Event('tockteam-launcher-focus-search')); await drain()
+    assert.equal(f.view.contains(f.document.activeElement), true)
+    assert.equal(f.document.activeElement?.textContent, 'Back to Search')
     assert.equal(f.events.at(-1)?.kind, 'windowApplied')
   } finally { f.dom.window.close() }
 })

@@ -796,7 +796,10 @@ async function bootstrap(): Promise<void> {
 
   focusSearchHandler = (): void => {
     if (commandShortcut) { restoreSearchFocus(); return }
-    if (userView && userHudOwner?.suspended) { userView.focus(); return }
+    if (userView && userHudOwner?.suspended) {
+      if (!userView.element.contains(document.activeElement)) userView.focus()
+      return
+    }
     // Hiding revoked the main-owned child; its old view cannot be resumed.
     if (trustedView || trustedOpening || trustedInvocation || firstUseView || userView) { closeLocalTool(); return }
     actionMenuOpen = false
