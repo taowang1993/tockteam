@@ -1,33 +1,43 @@
 import assert from 'node:assert/strict'
 import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { buildUserRaycastSource } from '../src/user-raycast-source-build.ts'
 import { readUserRaycastBuildOutput } from '../src/user-raycast-build-output.ts'
 import { digestFiles, readFiles, UserRaycastInstall } from '../src/user-raycast-install.ts'
 import type { UserRaycastSourceCandidate } from '../src/user-raycast-registry.ts'
+import { observePrivateBuildChildren } from './fixtures/user-raycast-source-tool-children.ts'
 
 function fixture(t: TestContext, options: { sdkTail?: string; npmTail?: string; manifest?: Record<string, unknown> } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-source-output-'))
+  const workspace = join(root, 'workspace'), tools = observePrivateBuildChildren(t, workspace)
   const controller = new AbortController()
   let active: Promise<string> | undefined
   const previousToken = process.env.NPM_TOKEN
   process.env.NPM_TOKEN = 'test-only-source-output-token'
   t.after(async () => {
-    controller.abort()
-    await active?.catch(() => {})
-    if (previousToken === undefined) delete process.env.NPM_TOKEN; else process.env.NPM_TOKEN = previousToken
     try {
+      controller.abort()
+      await active?.catch(() => {})
+      const retired = tools.assertRetired()
       for (const name of ['npm', 'ray']) {
         const file = join(root, 'workspace/source', `${name}-process.json`)
         if (!existsSync(file)) continue
         const { pid, ppid } = JSON.parse(readFileSync(file, 'utf8')) as { pid: number; ppid: number }
-        assert.throws(() => process.kill(pid, 0), { code: 'ESRCH' })
-        assert.throws(() => process.kill(-pid, 0), { code: 'ESRCH' })
-        t.diagnostic(`fake ${name} pid=${pid} ppid=${ppid}; process and group exited`)
+        assert.equal(ppid, process.pid)
+        assert.ok(retired.includes(tools.capture(pid)), 'The tool marker matches its original retired child')
       }
-    } finally { rmSync(root, { recursive: true, force: true }) }
+      for (const child of retired) {
+        t.diagnostic(`Retired source build tool child: ${child.pid}`)
+      }
+      rmSync(root, { recursive: true })
+      assert.equal(existsSync(root), false)
+      t.diagnostic(`Removed source build fixture root: ${basename(root)}`)
+    } finally {
+      tools.restore()
+      if (previousToken === undefined) delete process.env.NPM_TOKEN; else process.env.NPM_TOKEN = previousToken
+    }
   })
 
   const source = join(root, 'source')
@@ -93,10 +103,9 @@ ${options.npmTail ?? ''}
 `)
   chmodSync(npm, 0o700)
 
-  const workspace = join(root, 'workspace')
   mkdirSync(workspace)
   const build = (signal?: AbortSignal) => active = buildUserRaycastSource({ source, candidate, workspace, nodePath: process.execPath, npmPath: npm, signal: AbortSignal.any([controller.signal, ...(signal ? [signal] : [])]) })
-  return { root, source, candidate, workspace, npm, assetBytes, originalAsset, sourceCommands, generatedHelper, build }
+  return { root, source, candidate, workspace, npm, assetBytes, originalAsset, sourceCommands, generatedHelper, build, tools }
 }
 
 test('source build retains every declared command and approved assets through review and snapshot', async t => {
@@ -306,7 +315,18 @@ test('canceling a build waits for the SDK and its helper process group and publi
   const worker = `const fs=require('node:fs');fs.writeFileSync(process.argv[1],JSON.stringify({pid:process.pid,ppid:process.ppid}));setInterval(()=>fs.appendFileSync(process.argv[2],'x'),10);`
   const f = fixture(t, { sdkTail: `
 const child=require('node:child_process').spawn(process.execPath,['-e',${JSON.stringify(worker)},path.join(out,'worker.json'),path.join(out,'heartbeat')],{stdio:'ignore'});
-process.on('SIGTERM',()=>{if(child.exitCode!==null||child.signalCode!==null)process.exit(0);child.once('close',()=>process.exit(0));child.kill('SIGTERM');});
+let closing = false, closed = false;
+child.once('close', (code, signal) => {
+  fs.writeFileSync(path.join(out, 'worker-closed.json'), JSON.stringify({ pid: child.pid, code, signal }));
+  closed = true;
+  if (closing) process.exit(0);
+});
+process.on('SIGTERM', () => {
+  if (closed) process.exit(0);
+  if (closing) return;
+  closing = true;
+  if (child.exitCode === null && child.signalCode === null) child.kill('SIGTERM');
+});
 setInterval(()=>{},1000);
 ` })
   const retained = installedVersions(f)
@@ -320,17 +340,21 @@ setInterval(()=>{},1000);
   const { pid, ppid } = JSON.parse(readFileSync(ready, 'utf8')) as { pid: number; ppid: number }
   const sdk = JSON.parse(readFileSync(join(f.workspace, 'source/ray-process.json'), 'utf8')) as { pid: number }
   assert.equal(ppid, sdk.pid)
+  const sdkChild = f.tools.capture(sdk.pid)
+  assert.equal(sdkChild.exitCode, null)
+  assert.equal(sdkChild.signalCode, null)
   controller.abort()
   const result = await outcome
   assert.ok('error' in result)
   assert.match(String(result.error), /canceled/i)
-  assert.throws(() => process.kill(pid, 0), { code: 'ESRCH' })
-  assert.throws(() => process.kill(-sdk.pid, 0), { code: 'ESRCH' })
+  assert.ok(f.tools.assertRetired().includes(sdkChild))
+  const helperClose = JSON.parse(readFileSync(join(f.workspace, 'output/worker-closed.json'), 'utf8'))
+  assert.deepEqual(helperClose, { pid, code: null, signal: 'SIGTERM' })
   const heartbeat = join(f.workspace, 'output/heartbeat'), bytes = existsSync(heartbeat) ? readFileSync(heartbeat) : undefined
   await new Promise(resolve => setTimeout(resolve, 60))
   assert.deepEqual(existsSync(heartbeat) ? readFileSync(heartbeat) : undefined, bytes)
   assert.equal(existsSync(join(f.workspace, 'built')), false)
   assert.equal(digestFiles(readFiles(f.source)), f.candidate.digest)
   retained()
-  t.diagnostic(`SDK descendant pid=${pid} ppid=${ppid}; worker and complete SDK group exited without later writes`)
+  t.diagnostic(`SDK observed helper close: ${pid}`)
 })

@@ -3,18 +3,20 @@ import { createHash } from 'node:crypto'
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { test } from 'node:test'
 import { isUserRaycastSourceCandidate, isUserRaycastSourceSelection } from '../src/user-raycast-contract.ts'
 import { UserRaycastRegistry } from '../src/user-raycast-registry.ts'
 import { buildUserRaycastSource } from '../src/user-raycast-source-build.ts'
 import { digestFiles, readFiles, UserRaycastInstall } from '../src/user-raycast-install.ts'
+import { observePrivateBuildChildren } from './fixtures/user-raycast-source-tool-children.ts'
 
 const revision = 'a'.repeat(40), tree = 'b'.repeat(40)
 const hash = (bytes: Buffer) => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')
 
 test('a selected source folder preserves its distinct package identity through review and a fake build', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-source-identity-'))
+  const workspace = join(root, 'workspace'), children = observePrivateBuildChildren(t, workspace)
   const folder = 'reviewed-source-folder', name = 'reviewed-package'
   const files = new Map([
     ['package.json', Buffer.from(JSON.stringify({ name, title: 'Reviewed Package', license: 'MIT', commands: [{ name: 'browse', mode: 'view' }] }))],
@@ -36,9 +38,13 @@ test('a selected source folder preserves its distinct package identity through r
     }
   })
   t.after(async () => {
-    await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()))
-    rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false)
-    t.diagnostic(`Removed source identity fixture ${root}`)
+    try {
+      await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()))
+      for (const child of children.assertRetired()) t.diagnostic(`Retired source build tool child: ${child.pid}`)
+      rmSync(root, { recursive: true })
+      assert.equal(existsSync(root), false)
+      t.diagnostic(`Removed source build fixture root: ${basename(root)}`)
+    } finally { children.restore() }
   })
   await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
   const address = server.address(); assert.ok(address && typeof address !== 'string')
@@ -82,7 +88,7 @@ fs.copyFileSync('package.json', path.join(out, 'package.json'));
 fs.writeFileSync(path.join(out, 'browse.js'), 'module.exports={default:()=>{throw Error("Built extension is never executed")}}');`)});
 `)
   chmodSync(npm, 0o700)
-  const workspace = join(root, 'workspace'); mkdirSync(workspace)
+  mkdirSync(workspace)
   const source = registry.sourceDirectory(candidate.digest)
   for (const patch of [{ extensionId: folder }, { source: candidate.source + '/extra' }, { source: candidate.source.replace(revision, 'f'.repeat(40)) }]) {
     await assert.rejects(buildUserRaycastSource({ source, candidate: { ...candidate, ...patch }, workspace, nodePath: process.execPath, npmPath: npm }), /changed|manifest/i)
@@ -94,12 +100,15 @@ fs.writeFileSync(path.join(out, 'browse.js'), 'module.exports={default:()=>{thro
   assert.equal(existsSync(join(workspace, 'source')), false, 'A mismatched lock identity is rejected before tools or workspace publication')
   writeFileSync(lockPath, originalLock)
   const built = await buildUserRaycastSource({ source, candidate, workspace, nodePath: process.execPath, npmPath: npm })
-  for (const tool of ['npm', 'sdk']) {
+  const originals = ['npm', 'sdk'].map(tool => {
     const proof = JSON.parse(readFileSync(join(workspace, 'source', `${tool}-proof.json`), 'utf8')) as { pid: number; args: string[] }
     assert.ok(proof.args.includes(tool === 'npm' ? '--ignore-scripts' : '-o'))
-    for (const pid of [proof.pid, -proof.pid]) assert.throws(() => process.kill(pid, 0), { code: 'ESRCH' })
-    t.diagnostic(`${tool} fixture process and group ${proof.pid} stopped`)
-  }
+    return children.capture(proof.pid)
+  })
+  const retired = children.assertRetired()
+  assert.equal(retired.length, 2, 'Exactly the npm and SDK original handles must retire')
+  assert.equal(new Set(originals).size, 2)
+  assert.ok(originals.every(child => retired.includes(child)))
   const manifest = JSON.parse(readFileSync(join(built, 'package.json'), 'utf8'))
   assert.equal(manifest.name, name); assert.equal(manifest.repository, candidate.source)
   const install = new UserRaycastInstall(join(root, 'install'))
