@@ -3,27 +3,19 @@ import { createHash } from 'node:crypto'
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { test } from 'node:test'
 import { UserRaycastInstall, readFiles } from '../src/user-raycast-install.ts'
 import { UserRaycastRegistry } from '../src/user-raycast-registry.ts'
 import { buildUserRaycastSource } from '../src/user-raycast-source-build.ts'
 import { isUserRaycastSourceCandidate } from '../src/user-raycast-contract.ts'
+import { observePrivateBuildChildren } from './fixtures/user-raycast-source-tool-children.ts'
 
 const revision = 'a'.repeat(40)
 const rootTree = 'b'.repeat(40)
 const extensionsTree = 'c'.repeat(40)
 const selectedTree = 'd'.repeat(40)
 const blobSha = (bytes: Buffer): string => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')
-
-function assertProcessAndGroupStopped(pid: number): void {
-  let processCode: string | undefined
-  let groupCode: string | undefined
-  try { process.kill(pid, 0) } catch (error) { processCode = (error as NodeJS.ErrnoException).code }
-  try { process.kill(-pid, 0) } catch (error) { groupCode = (error as NodeJS.ErrnoException).code }
-  assert.equal(processCode, 'ESRCH', `Owned fake tool process ${pid} should have exited`)
-  assert.equal(groupCode, 'ESRCH', `Owned fake tool group -${pid} should have exited`)
-}
 
 function sourceFiles(count: number, nested = false): Map<string, Buffer> {
   const files = new Map<string, Buffer>([
@@ -42,6 +34,7 @@ function sourceFiles(count: number, nested = false): Map<string, Buffer> {
 test('public source review admits 512 files and preserves its last review across capacity failures and a private fake build', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-source-capacity-'))
   const normal = sourceFiles(512)
+  let tools: ReturnType<typeof observePrivateBuildChildren> | undefined
   let mode: 'normal' | 'files' | 'entries' | 'implicit-directories' | 'bytes' = 'normal'
   const server = createServer((request, response) => {
     const path = request.url ?? ''
@@ -72,9 +65,19 @@ test('public source review admits 512 files and preserves its last review across
   })
   await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
   t.after(async () => {
-    await new Promise<void>(resolve => server.close(() => resolve()))
-    rmSync(root, { recursive: true, force: true })
-    assert.equal(existsSync(root), false, 'owned source-capacity fixture is removed')
+    try {
+      await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()))
+      if (tools) {
+        const retired = tools.assertRetired()
+        for (const child of retired) t.diagnostic(`Retired source build tool child: ${child.pid}`)
+        t.diagnostic(`Observed and retired ${retired.length} source build tool child handle(s)`)
+      }
+      rmSync(root, { recursive: true })
+      assert.equal(existsSync(root), false, 'owned source-capacity fixture is removed')
+      t.diagnostic(`Removed source-capacity fixture root: ${basename(root)}`)
+    } finally {
+      tools?.restore()
+    }
   })
   const address = server.address()
   assert.ok(address && typeof address !== 'string')
@@ -103,6 +106,7 @@ test('public source review admits 512 files and preserves its last review across
 
   mode = 'normal'
   const workspace = join(root, 'workspace'); mkdirSync(workspace)
+  tools = observePrivateBuildChildren(t, workspace)
   const npm = join(root, 'fake-npm')
   const fakeSdk = `#!/usr/bin/env node
 const fs = require('node:fs'); const path = require('node:path');
@@ -128,8 +132,7 @@ fs.writeFileSync(path.join(sdk, 'bin/run.js'), ${JSON.stringify(fakeSdk)});
   const sdkProof = JSON.parse(readFileSync(join(workspace, 'source/capacity-sdk-proof.json'), 'utf8')) as { pid: number; args: string[] }
   assert.deepEqual(npmProof.args, ['ci', '--ignore-scripts', '--no-audit', '--no-fund'])
   assert.deepEqual(sdkProof.args, ['build', '-e', 'dev', '-o', join(workspace, 'output')])
-  assertProcessAndGroupStopped(npmProof.pid)
-  assertProcessAndGroupStopped(sdkProof.pid)
+  assert.deepEqual(tools.assertRetired(), [tools.capture(npmProof.pid), tools.capture(sdkProof.pid)], 'Exactly the npm and SDK proof markers match the original children in launch order, and both process groups retired')
   assert.equal(readFiles(built).size, 2, 'the fake SDK yields only the command and manifest in the built candidate')
   const install = new UserRaycastInstall(join(root, 'install'))
   assert.equal(install.prepare(built, 'generate').source, candidate.source)

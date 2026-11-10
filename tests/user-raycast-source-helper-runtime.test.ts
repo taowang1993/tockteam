@@ -11,6 +11,8 @@ import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { digestFiles, readFiles } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import type { UserRaycastSourceCandidate } from '../src/user-raycast-registry.ts'
+import { observePrivateBuildChildren } from './fixtures/user-raycast-source-tool-children.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const require = createRequire(import.meta.url)
 const esbuild = require('esbuild')
@@ -18,21 +20,6 @@ const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 const nodePath = resolve('.stage/node-runtime/bin/node')
 const owner = { webContentsId: 17 }
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
-
-function processExists(pid: number): boolean {
-  try { process.kill(pid, 0); return true }
-  catch (error) { if ((error as NodeJS.ErrnoException).code === 'ESRCH') return false; throw error }
-}
-
-async function waitForGone(pid: number, group = false, timeout = 5000): Promise<void> {
-  const target = group ? -pid : pid, deadline = Date.now() + timeout
-  while (Date.now() < deadline) {
-    try { process.kill(target, 0) }
-    catch (error) { if ((error as NodeJS.ErrnoException).code === 'ESRCH') return; throw error }
-    await delay(10)
-  }
-  assert.fail(`Owned ${group ? 'process group' : 'process'} ${pid} is still running`)
-}
 
 async function waitUntil(predicate: () => boolean, label: string, timeout = 5000): Promise<void> {
   const deadline = Date.now() + timeout
@@ -44,29 +31,26 @@ test('a generated executable helper stays inert through source review and runs o
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-source-helper-runtime-'))
   const runtime = join(root, 'host'), source = join(root, 'source'), workspace = join(root, 'build-workspace')
   const catalog = new UserRaycastInstallCatalog({ root: join(root, 'catalog'), legacyRoot: join(root, 'legacy') })
-  const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>(), helperPids = new Set<number>()
+  const messages: UserRaycastMessage[] = [], errors: string[] = []
   let manager: UserRaycastManager | undefined
-
+  let managerRetirement: CapturedChildRetirement | undefined
+  let buildChildren: ReturnType<typeof observePrivateBuildChildren> | undefined
+  let launchAttempted = false
   t.after(async () => {
-    let closeError: unknown
-    let allGone = false
     try {
-      try { await manager?.close() } catch (error) { closeError = error }
-      const survivors = [...groups].filter(pid => processExists(-pid))
-      if (survivors.length) for (const pid of survivors) { try { process.kill(-pid, 'SIGKILL') } catch {} }
-      const liveHelpers = [...helperPids].filter(processExists)
-      if (liveHelpers.length) for (const pid of liveHelpers) { try { process.kill(pid, 'SIGKILL') } catch {} }
-      for (const pid of groups) await waitForGone(pid, true)
-      for (const pid of helperPids) await waitForGone(pid)
-      allGone = ![...groups].some(pid => processExists(-pid)) && ![...helperPids].some(processExists)
-      t.diagnostic(`Owned manager groups: ${[...groups].join(', ')}; generated helper PIDs: ${[...helperPids].join(', ')}`)
-      assert.equal(closeError, undefined, 'Normal manager cleanup must succeed')
-      assert.deepEqual(survivors, [], 'Normal cleanup stops every owned manager group without escalation')
-      assert.equal(allGone, true, 'Every owned runtime and helper process exits')
+      await manager?.close()
+      if (launchAttempted) {
+        assert.ok(managerRetirement, 'An attempted Manager launch needs a retirement receipt before fixture removal')
+        managerRetirement.assertRetired({ group: true })
+        t.diagnostic(`Retired Manager child group: ${managerRetirement.pid}`)
+      }
+      for (const child of buildChildren?.assertRetired() ?? []) t.diagnostic(`Retired source build child: ${child.pid}`)
     } finally {
       esbuild.stop()
-      if (allGone) rmSync(root, { recursive: true, force: true })
     }
+    rmSync(root, { recursive: true, force: true })
+    assert.equal(existsSync(root), false, 'Owned source-helper fixture root is removed after retirement')
+    t.diagnostic('Removed source-helper fixture root after child retirement')
   })
 
   await buildUserRaycast(runtime)
@@ -147,7 +131,13 @@ fs.writeFileSync(path.join(sdk, 'bin/run.js'), ${JSON.stringify(sdkSource)});
 `)
   chmodSync(npm, 0o700)
 
-  const built = await buildUserRaycastSource({ source, candidate: sourceCandidate, workspace, nodePath, npmPath: npm })
+  buildChildren = observePrivateBuildChildren(t, workspace)
+  let built: string
+  try {
+    built = await buildUserRaycastSource({ source, candidate: sourceCandidate, workspace, nodePath, npmPath: npm })
+  } finally {
+    buildChildren.restore()
+  }
   assert.equal(existsSync(proof), false, 'Source build does not execute the generated helper')
   assert.equal(existsSync(effect), false, 'Source build does not execute the command')
   assert.deepEqual(readFileSync(join(built, 'assets', 'nested', 'payload.bin')), assetBytes)
@@ -155,15 +145,16 @@ fs.writeFileSync(path.join(sdk, 'bin/run.js'), ${JSON.stringify(sdkSource)});
   assert.deepEqual(readFileSync(join(source, 'assets', 'nested', 'payload.bin')), assetBytes, 'Source assets remain unchanged')
   const npmProof = JSON.parse(readFileSync(join(workspace, 'source', 'npm-proof.json'), 'utf8')) as { args: string[]; pid: number; ppid: number; token?: string; userconfig: string; globalconfig: string }
   const sdkProof = JSON.parse(readFileSync(join(workspace, 'source', 'sdk-proof.json'), 'utf8')) as { args: string[]; pid: number; ppid: number }
+  const npmReceipt = buildChildren.capture(npmProof.pid), sdkReceipt = buildChildren.capture(sdkProof.pid)
+  const buildRetired = buildChildren.assertRetired()
+  assert.deepEqual(buildRetired, [npmReceipt, sdkReceipt], 'Ordered proof markers bind to the exact original npm and SDK handles')
+  assert.equal(npmProof.ppid, process.pid, 'The fake npm proof identifies the test process as its parent')
+  assert.equal(sdkProof.ppid, process.pid, 'The fake SDK proof identifies the test process as its parent')
   assert.ok(npmProof.args.includes('--ignore-scripts'))
   assert.equal(npmProof.token, undefined)
   assert.equal(readFileSync(npmProof.userconfig, 'utf8'), '')
   assert.equal(readFileSync(npmProof.globalconfig, 'utf8'), '')
   assert.deepEqual(sdkProof.args, ['build', '-e', 'dev', '-o', join(workspace, 'output')])
-  for (const pid of [npmProof.pid, sdkProof.pid]) {
-    await waitForGone(pid)
-    await waitForGone(pid, true)
-  }
 
   const review = await catalog.prepare(built, 'run')
   assert.equal(catalog.pending()?.digest, review.digest)
@@ -182,9 +173,11 @@ fs.writeFileSync(path.join(sdk, 'bin/run.js'), ${JSON.stringify(sdkSource)});
   writeFileSync(install.statePath(extensionId), privateState, { mode: 0o600 })
   chmodSync(install.statePath(extensionId), 0o600)
 
+  const managerChildren = observeSpawnedChildren(t)
   const activeManager = new UserRaycastManager({
     install, runtime, nodePath, artifact,
-    onMessage: (_owner, message) => { if (manager?.childPid) groups.add(manager.childPid); messages.push(message) },
+    onSession: () => { managerRetirement = managerChildren.capture(activeManager.childPid) },
+    onMessage: (_owner, message) => { messages.push(message) },
     onError: (_owner, error) => errors.push(error.message),
     copyText: async () => { throw Error('Native effects prohibited') },
     openWebURL: async () => { throw Error('Native effects prohibited') },
@@ -194,26 +187,21 @@ fs.writeFileSync(path.join(sdk, 'bin/run.js'), ${JSON.stringify(sdkSource)});
     trashPaths: async () => { throw Error('Native effects prohibited') },
   })
   manager = activeManager
-  const opening = activeManager.start(owner)
-  const managerPid = activeManager.childPid
-  assert.ok(managerPid, 'Catalog-selected command runs in an owned manager process group')
-  groups.add(managerPid)
-  await opening
+  launchAttempted = true
+  await activeManager.start(owner)
+  assert.ok(managerRetirement, 'Manager launch captures the actual original child')
+  const managerPid = managerRetirement.pid
   await waitUntil(() => messages.some(message => message.type === 'outcome' && message.eventId === 'run') || errors.length > 0, 'helper-backed command outcome')
   assert.equal(messages.find(message => message.type === 'outcome' && message.eventId === 'run')?.succeeded, true, JSON.stringify({ errors, messages }))
   const helperProof = JSON.parse(readFileSync(proof, 'utf8')) as { argument: string; input: string; pid: number; ppid: number; mode: number }
-  helperPids.add(helperProof.pid)
   assert.deepEqual(helperProof, { argument: unicodeArgument, input: unicodeInput, pid: helperProof.pid, ppid: managerPid, mode: 0o700 })
-  assert.equal(helperProof.ppid, managerPid, 'The generated helper is a child of the actual selected-command manager')
+  assert.equal(helperProof.ppid, managerPid, 'The generated helper is a child of the original Manager-owned command')
   assert.equal(readFileSync(effect, 'utf8'), 'command completed')
   assert.equal(digestFiles(readFiles(source)), sourceCandidate.digest, 'The reviewed source digest stays unchanged')
   assert.equal(install.status().digest, review.digest)
   assert.equal(install.status().enabled, true)
   assert.deepEqual(readFileSync(install.statePath(extensionId)), privateState, 'Private catalog state survives command execution')
-  t.diagnostic(`fake npm pid=${npmProof.pid} ppid=${npmProof.ppid}; fake SDK pid=${sdkProof.pid} ppid=${sdkProof.ppid}; runtime group=${managerPid}; helper pid=${helperProof.pid} ppid=${helperProof.ppid}`)
+  t.diagnostic(`Retired fake npm and SDK build children; runtime group=${managerPid}; generated helper pid=${helperProof.pid} ppid=${helperProof.ppid}`)
 
-  await activeManager.close()
-  await waitForGone(helperProof.pid)
-  await waitForGone(managerPid, true)
   assert.deepEqual(errors, [])
 })
