@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { setTimeout as delay } from 'node:timers/promises'
 import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
+import { observeSpawnedChildren } from './fixtures/user-raycast-child-retirement.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
 
@@ -17,18 +18,22 @@ async function stopped(f: Awaited<ReturnType<typeof commandOwnerFixture>>) {
   assert.equal(f.owner.liveCommandCount, 0)
 }
 for (const failure of [false, true]) test(`completed no-view Toast action retains its original ${failure ? 'failed' : 'successful'} run result and stops after hide`, { timeout: 15000 }, async t => {
+  const children = observeSpawnedChildren(t)
   const f = await commandOwnerFixture(t, source(failure), 'no-view')
-  await f.open(); const run = await f.waitRuntime(message => message.type === 'outcome' && message.eventId === 'run')
+  await f.open()
+  const original = children.capture(f.managers[0]!.childPid)
+  const run = await f.waitRuntime(message => message.type === 'outcome' && message.eventId === 'run')
   assert.equal(run.feedbackPending, true, 'An actionable Toast retains this completed runtime')
   assert.equal(run.succeeded, !failure); if (failure) assert.match(run.message!, /Original Run Failure/)
   assert.equal(f.owner.liveCommandCount, 1)
-  const toast = await f.waitRuntime(message => message.type === 'toast'), pid = f.managers[0]!.childPid!
+  const toast = await f.waitRuntime(message => message.type === 'toast')
   await f.owner.send({ webContentsId: 61 }, toastAction(toast))
   assert.equal((await f.wait(message => message.type === 'metadata')).subtitle, 'Callback: Completed Work')
   const action = await f.waitRuntime(message => message.type === 'outcome' && message.eventId === toast.primaryAction!.eventId)
   assert.equal(action.succeeded, true); await retired(f)
+  original.assertRetired()
   assert.equal(f.runtimeMessages.filter(message => message.type === 'outcome' && message.eventId === 'run').length, 1, 'Retirement does not replay the command result')
-  assert.throws(() => process.kill(-pid, 0), /ESRCH/); assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
+  assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
 })
 
 test('background no-view feedback remains silent and does not retain a Toast action runtime', { timeout: 15000 }, async t => {

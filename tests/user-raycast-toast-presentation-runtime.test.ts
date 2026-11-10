@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 import { USER_RAYCAST_TOAST_PRESENTATION_MS } from '../src/user-raycast-toast-contract.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { join, resolve } from 'node:path'
@@ -106,13 +107,18 @@ test('a rejected property-update presentation is reported and revokes the owned 
 })
 
 test('a headless owner receives policy suppression rather than waiting for a nonexistent renderer', { timeout: 15000 }, async t => {
+  const children = observeSpawnedChildren(t)
   const timers = clock()
   const f = await commandOwnerFixture(t, `exports.default=async()=>{await api.showToast({title:'Headless',primaryAction:{title:'Unused',onAction:()=>{throw Error('Must remain unavailable')}}})}`, 'no-view', {}, 'toast-presentation-headless', { feedbackClock: timers })
-  const messages: UserRaycastMessage[] = [], errors: Error[] = [], groups = new Set<number>()
+  const messages: UserRaycastMessage[] = [], errors: Error[] = []
   const manager = new UserRaycastManager({ install: f.install, runtime: join(f.root, 'user-raycast'), nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), feedbackClock: timers,
-    onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => { errors.push(error) } })
+    onMessage: (_owner, message) => { messages.push(message) }, onError: (_owner, error) => { errors.push(error) } })
+  let original: CapturedChildRetirement | undefined
   try {
-    await manager.start({ webContentsId: -1 })
+    const opening = manager.start({ webContentsId: -1 })
+    void opening.catch(() => {})
+    original = children.capture(manager.childPid)
+    await opening
     const until = performance.now() + 3000
     while (!messages.some(message => message.type === 'outcome') && !errors.length && performance.now() < until) await new Promise(resolve => setTimeout(resolve, 5))
     const run = messages.find(message => message.type === 'outcome' && message.eventId === 'run')
@@ -123,7 +129,6 @@ test('a headless owner receives policy suppression rather than waiting for a non
     assert.deepEqual(errors, []); assert.equal(f.nativeCalls(), 0)
   } finally {
     await manager.close()
-    for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-    t.diagnostic('Stopped headless groups: ' + [...groups].join(','))
+    original?.assertRetired()
   }
 })

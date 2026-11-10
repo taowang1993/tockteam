@@ -33,14 +33,17 @@ import { TrustedRaycastOrigin } from '../../src/trusted-raycast-native.ts'
 import type { LauncherSecretCodec } from '../../src/launcher-persistence.ts'
 import { createUserRaycastOAuthRegistrations, type UserRaycastOAuthHostIdentity } from '../../src/user-raycast-oauth-host.ts'
 import { isUserRaycastPkceAuthorizationUrl } from '../../src/user-raycast-oauth.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './user-raycast-child-retirement.ts'
 
 type OwnerOptions = ConstructorParameters<typeof UserRaycastCommandOwner>[0]
 export async function commandOwnerFixture(t: TestContext, code: string | { module: string }, sourceMode = 'view', overrides: Pick<OwnerOptions, 'resolveInstall' | 'approveLaunch' | 'onRetire' | 'foregroundOwner'> = {}, extensionId = 'owner-fixture', refreshOptions: { oauthRegistrations?: (identity: UserRaycastOAuthHostIdentity) => string | undefined; openOAuthURL?: (url: string, options: { activate: boolean }) => Promise<void>; presentOAuth?: ConstructorParameters<typeof UserRaycastManager>[0]['presentOAuth']; oauthRegistration?: ConstructorParameters<typeof UserRaycastManager>[0]['oauthRegistration']; oauthSecretCodec?: LauncherSecretCodec; interval?: string; clock?: Pick<ConstructorParameters<typeof UserRaycastMenuRefreshScheduler>[0], 'now' | 'setTimer' | 'clearTimer'>; feedbackClock?: ConstructorParameters<typeof UserRaycastManager>[0]['feedbackClock']; clipboardWrite?: (wire: string) => boolean; clipboardPrepare?: (wire: string) => Promise<void>; clipboardDiscard?: (wire: string) => void; pasteOrigin?: TrustedRaycastOrigin; pasteTargetForSession?: (mode: 'view' | 'no-view' | 'menu-bar', launchType?: 'userInitiated' | 'background') => UserRaycastSelectionTargetReader; paste?: (request: UserRaycastClipboardWrite, target: UserRaycastSelectionTargetReader, current: () => boolean, hide: () => void) => Promise<void>; selectionRead?: (isCurrent: () => boolean, signal: AbortSignal, request: unknown) => unknown; native?: Pick<ConstructorParameters<typeof UserRaycastManager>[0], 'copyText' | 'openWebURL' | 'pasteClipboardForSession'>; autoApplyToasts?: boolean; hud?: UserRaycastHudPresenter; alert?: UserRaycastAlertPresenter; assets?: Readonly<Record<string, string>>; rescan?: () => Promise<void> } = {}) {
+  const children = observeSpawnedChildren(t), childReceipts: CapturedChildRetirement[] = []
+  let admittedChildren = 0
   const root = mkdtempSync(join(tmpdir(), 'tockteam-command-owner-'))
   let runtimeCleanupRegistered = false
   // Retire failed setup before the full runtime cleanup owner is available.
   t.after(() => { if (!runtimeCleanupRegistered) rmSync(root, { recursive: true, force: true }) })
-  const rootStat = lstatSync(root), source = join(root, 'source'), install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], runtimeMessages: UserRaycastMessage[] = [], errors: string[] = [], pids = new Set<number>(), managers: UserRaycastManager[] = []
+  const rootStat = lstatSync(root), source = join(root, 'source'), install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], runtimeMessages: UserRaycastMessage[] = [], errors: string[] = [], managers: UserRaycastManager[] = []
   t.diagnostic(`Owned command-owner fixture root: ${root} dev=${rootStat.dev} ino=${rootStat.ino}`)
   const waiting = new Set<{ predicate: (message: UserRaycastMessage) => boolean; runtime: boolean; resolve: (message: UserRaycastMessage) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>()
   const receive = (message: UserRaycastMessage, runtime = false): void => { (runtime ? runtimeMessages : messages).push(message); for (const entry of waiting) if (entry.runtime === runtime && entry.predicate(message)) { clearTimeout(entry.timer); waiting.delete(entry); entry.resolve(message) } }
@@ -69,7 +72,6 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
   const clipboardWrites: unknown[] = []
   let windowCurrent = true, windowVisible = true, nativeCalls = 0, lookups: (() => Promise<unknown>) | undefined, beforeClose: (() => Promise<void>) | undefined, failClose = false
   class TrackedManager extends UserRaycastManager {
-    override start(...args: Parameters<UserRaycastManager['start']>): Promise<void> { const pending = super.start(...args); if (this.childPid) pids.add(this.childPid); return pending }
     override close(): Promise<void> { if (beforeClose) { const wait = beforeClose; beforeClose = undefined; return wait().then(() => super.close()) }; if (failClose) { failClose = false; return Promise.reject(Error('Injected owned stop failure')) } return super.close() }
   }
   let applyToast!: (frame: UserRaycastMessage, disposition?: UserRaycastToastAppliedEvent['disposition']) => void
@@ -82,7 +84,7 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
   const menuSnapshots: UserRaycastMacMenuSnapshot[] = []; let menuClick: UserRaycastMacMenuClick | undefined, menuTracking: UserRaycastMacMenuTracking | undefined, menusClosed = 0
   const nativeMenus: Array<{ click: UserRaycastMacMenuClick; tracking: UserRaycastMacMenuTracking; snapshots: UserRaycastMacMenuSnapshot[]; closed: boolean }> = []
   const colorMenus: Array<EventEmitter & { template: ReturnType<typeof colorPickerMenu> }> = []
-  const context = { UserRaycastCommandOwner: ConfiguredOwner, UserRaycastMenuRefreshScheduler: class extends UserRaycastMenuRefreshScheduler { constructor(options: ConstructorParameters<typeof UserRaycastMenuRefreshScheduler>[0]) { super({ ...options, ...refreshOptions.clock }) } }, userRaycastRefresh: undefined as UserRaycastMenuRefreshScheduler | undefined, UserRaycastManager: class extends TrackedManager { constructor(options: ConstructorParameters<typeof UserRaycastManager>[0]) { const configured: ConstructorParameters<typeof UserRaycastManager>[0] = { ...options, ...refreshOptions.native, ...(refreshOptions.oauthRegistration ? { oauthRegistration: refreshOptions.oauthRegistration } : {}), ...(refreshOptions.presentOAuth ? { presentOAuth: refreshOptions.presentOAuth } : {}), presentHud: refreshOptions.hud ?? inertUserRaycastHudPresenter, ...(refreshOptions.alert ? { presentAlert: refreshOptions.alert } : {}),  ...(refreshOptions.feedbackClock ? { feedbackClock: refreshOptions.feedbackClock } : {}), onMessage: (actual, message) => { receive(message, true); options.onMessage(actual, message) } }; const { presentOAuth: _mainPresenter, ...registrationOnly } = configured; super(refreshOptions.oauthRegistration && !refreshOptions.presentOAuth ? registrationOnly : configured); managers.push(this) } },
+  const context = { UserRaycastCommandOwner: ConfiguredOwner, UserRaycastMenuRefreshScheduler: class extends UserRaycastMenuRefreshScheduler { constructor(options: ConstructorParameters<typeof UserRaycastMenuRefreshScheduler>[0]) { super({ ...options, ...refreshOptions.clock }) } }, userRaycastRefresh: undefined as UserRaycastMenuRefreshScheduler | undefined, UserRaycastManager: class extends TrackedManager { constructor(options: ConstructorParameters<typeof UserRaycastManager>[0]) { let manager!: TrackedManager; const configured: ConstructorParameters<typeof UserRaycastManager>[0] = { ...options, ...refreshOptions.native, ...(refreshOptions.oauthRegistration ? { oauthRegistration: refreshOptions.oauthRegistration } : {}), ...(refreshOptions.presentOAuth ? { presentOAuth: refreshOptions.presentOAuth } : {}), presentHud: refreshOptions.hud ?? inertUserRaycastHudPresenter, ...(refreshOptions.alert ? { presentAlert: refreshOptions.alert } : {}),  ...(refreshOptions.feedbackClock ? { feedbackClock: refreshOptions.feedbackClock } : {}), onSession: (actual, sessionId) => { admittedChildren++; childReceipts.push(children.capture(manager.childPid)); options.onSession?.(actual, sessionId) }, onMessage: (actual, message) => { receive(message, true); options.onMessage(actual, message) } }; const { presentOAuth: _mainPresenter, ...registrationOnly } = configured; super(refreshOptions.oauthRegistration && !refreshOptions.presentOAuth ? registrationOnly : configured); manager = this; managers.push(this) } },
     userRaycast: undefined as UserRaycastCommandOwner | undefined, userRaycastCatalog: catalog, userRaycastSelection: selection, userRaycastSourceBusy: false, userRaycastRegistry: undefined, userRaycastState: undefined as (() => unknown) | undefined, trustedCandidateRoot: root, runtimePaths: () => ({ nodeBinary: process.execPath }), join, app: { isPackaged: true }, process: { env: {} }, quitting: false, launcherOwnerGeneration: 0, rescan: async () => {}, launcherRescan: refreshOptions.rescan,
     userRaycastMutationReady: Promise.resolve(), presentCommandShortcuts: (state: UserRaycastStatus) => state,
     userRaycastOAuthRegistrations: createUserRaycastOAuthRegistrations(refreshOptions.oauthRegistrations?.({ installationId: catalog.idOf(install), extensionId: selected.extensionId, digest: selected.digest })), isUserRaycastPkceAuthorizationUrl,
@@ -147,7 +149,31 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
     owner.send({ webContentsId: 61 }, receipt)
   }
   const mutateMain = evaluate(bindings.mutate), mutate = (action: string, command?: string): Promise<unknown> => mutateMain(action, { id: catalog.selected().id, digest: selection.install.status().digest }, { webContentsId: 61 }, command), openMain = evaluate(bindings.open) as (owner: { webContentsId: number }) => Promise<void>
-  t.after(async () => { try { for (const entry of waiting) { clearTimeout(entry.timer); entry.reject(Error('Fixture closed')) }; waiting.clear(); await context.userRaycastRefresh!.stop(); await owner.close(); context.destroyUserRaycastMenu!(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic('Stopped command-owner groups: ' + [...pids].join(',')) } finally { rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false, 'Owned command-owner fixture root must be removed'); t.diagnostic(`Removed owned command-owner fixture root: ${root} dev=${rootStat.dev} ino=${rootStat.ino}`) } })
+  t.after(async () => {
+    for (const entry of waiting) {
+      clearTimeout(entry.timer)
+      entry.reject(Error('Fixture closed'))
+    }
+    waiting.clear()
+    try {
+      try { await context.userRaycastRefresh!.stop() }
+      finally {
+        try { await owner.close() }
+        finally { context.destroyUserRaycastMenu!() }
+      }
+      assert.equal(childReceipts.length, admittedChildren)
+      for (const receipt of childReceipts) receipt.assertRetired()
+      t.diagnostic('Stopped command-owner groups: ' + childReceipts.map(receipt => receipt.pid).join(','))
+    } catch (error) {
+      t.diagnostic(`Preserved command-owner fixture root because retirement was unverified: ${root}`)
+      throw error
+    }
+    const current = lstatSync(root)
+    assert.ok(current.isDirectory() && current.dev === rootStat.dev && current.ino === rootStat.ino)
+    rmSync(root, { recursive: true, force: true })
+    assert.equal(existsSync(root), false, 'Owned command-owner fixture root must be removed')
+    t.diagnostic(`Removed owned command-owner fixture root: ${root} dev=${rootStat.dev} ino=${rootStat.ino}`)
+  })
   runtimeCleanupRegistered = true
   await buildUserRaycast(join(root, 'user-raycast')); await context.userRaycastRefresh!.sync()
   const open = () => openMain({ webContentsId: 61 })
