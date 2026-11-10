@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import { LAUNCHER_COMMAND_FALLBACK_SETTING } from '../src/launcher-command-fallbacks.ts'
 import { LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING } from '../src/launcher-installed-command-visibility.ts'
 import { LauncherPersistenceRepository } from '../src/launcher-persistence.ts'
@@ -64,11 +65,22 @@ export async function prepareSearchFallbacksProof(fixture, userData) {
   return { launcher, catalog, target, other, identity: { target: describe(target, fixture), peer: describe(other, peerFolder) } }
 }
 
-export async function runSearchFallbacksProof(page, { fixtures, phase, shot, activeChildren }) {
+const choice = ({ id, command }) => ({ installationId: id, command })
+const readSettings = launcher => JSON.parse(readFileSync(join(launcher, 'settings.json'), 'utf8'))
+
+export function verifySearchFallbacksBeforeReopen({ launcher, catalog, target, other }) {
+  const settings = readSettings(launcher)
+  assert.deepEqual(settings[LAUNCHER_COMMAND_FALLBACK_SETTING], [choice(other), choice(target)])
+  assert.equal(settings[LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING], false)
+  assert.equal(catalog.selected().id, other.id)
+  assert.equal(other.install.status().enabled, false)
+  assert.equal(target.install.status().enabled, true)
+}
+
+export async function runSearchFallbacksProof(page, { fixtures, phase, shot, activeChildren, signal, withRestart = false, reopened = false }) {
   const { launcher, catalog, target, other } = fixtures
   const settingFile = join(launcher, 'settings.json')
-  const settings = () => JSON.parse(readFileSync(settingFile, 'utf8'))
-  const choice = ({ id, command }) => ({ installationId: id, command })
+  const settings = () => readSettings(launcher)
   const storedChoices = () => settings()[LAUNCHER_COMMAND_FALLBACK_SETTING] ?? []
   const waitForChoices = (...entries) => waitFor(storedChoices,
     actual => JSON.stringify(actual) === JSON.stringify(entries.map(choice)), 10000)
@@ -141,6 +153,72 @@ export async function runSearchFallbacksProof(page, { fixtures, phase, shot, act
     await fallbackGroup.waitFor({ state: 'hidden' })
   }
 
+  const saved = page.getByRole('region', { name: 'Saved Text Actions', exact: true })
+  const remove = entry => page.getByRole('button', { name: 'Remove ' + entry.title, exact: true })
+  const inspectSavedChoices = async () => {
+    await remove(other).waitFor()
+    await saved.getByRole('listitem').filter({ has: remove(other) }).getByText('Unavailable', { exact: true }).waitFor()
+    await remove(target).waitFor()
+    assert.equal(await saved.getByRole('listitem').filter({ has: remove(target) })
+      .getByText('Unavailable', { exact: true }).isVisible(), false)
+    const names = await saved.getByRole('listitem').getByRole('button').evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-label')))
+    assert.deepEqual(names, [other, target].map(entry => 'Remove ' + entry.title))
+    await saved.scrollIntoViewIfNeeded()
+  }
+  const removeSavedChoices = async () => {
+    await remove(target).focus()
+    await remove(target).click()
+    await waitForChoices(other)
+    await remove(target).waitFor({ state: 'hidden' })
+    await remove(other).waitFor()
+    await waitFor(() => remove(other).evaluate(element => element === document.activeElement), Boolean, 10000)
+    assertIdle()
+    await setVisibility(true)
+    await leaveTool()
+    await typeSearch(query)
+    await assertOrder(other)
+    await selectRow(fallback(other))
+    await page.getByRole('button', { name: 'Remove From Fallbacks', exact: true }).click()
+    const finalChoices = await waitForChoices()
+    await waitForSearchFocus()
+    await assertNoFallbacks('TockCoder')
+    await assertPeer()
+    await assertSearchPrivacy()
+    assertIdle()
+    return finalChoices
+  }
+
+  if (reopened) {
+    phase('search-fallbacks-reopened-hidden')
+    await waitForSearchFocus()
+    await assertPeer()
+    const state = await selected()
+    assert.deepEqual([state.enabled, state.launcherCommandsVisible], [false, false])
+    const restoredChoices = await waitForChoices(other, target)
+    await assertSearchPrivacy()
+    await assertNoFallbacks('TockTutor')
+    await openSettings()
+    assert.equal(await visibility.isChecked(), false)
+    await inspectSavedChoices()
+    await shot('packaged-search-fallback-reopened.png')
+    assertIdle()
+
+    phase('search-fallbacks-reopened-order-and-removal')
+    await setVisibility(true)
+    await leaveTool()
+    await typeSearch(target.title)
+    await ordinary(target).waitFor()
+    await assertOrder(other, target)
+    await fallback(other).getByText('peer (Unavailable)', { exact: true }).waitFor()
+    assertIdle()
+    await openSettings()
+    await setVisibility(false)
+    await inspectSavedChoices()
+    const finalChoices = await removeSavedChoices()
+    return { children: [], restoredChoices, finalChoices, hiddenAndUnavailableSurvivedRestart: true,
+      searchOrderRestored: true, removedFromSettingsAndLauncher: true, peerSelectionPreserved: true, historyEnabledAndInputsAbsent: true }
+  }
+
   phase('search-fallbacks-add-and-order')
   assert.equal((await surface()).singleClickBehavior, 'selectSearchResultItem')
   await assertPeer()
@@ -177,17 +255,41 @@ export async function runSearchFallbacksProof(page, { fixtures, phase, shot, act
   assertIdle()
 
   phase('search-fallbacks-transient-inputs')
+  if (withRestart) {
+    await typeSearch('')
+    await fallbackGroup.waitFor({ state: 'hidden' })
+    assertIdle()
+  }
   await typeSearch(query)
   await assertOrder(other, target)
   assert.equal(await search.inputValue(), query)
   await selectRow(fallback(target))
-  await page.getByPlaceholder(noteLabel, { exact: true }).fill(note)
-  await page.getByRole('button', { name: 'Use Search Text', exact: true }).click()
+  const noteField = page.getByPlaceholder(noteLabel, { exact: true })
+  const useSearchText = page.getByRole('button', { name: 'Use Search Text', exact: true })
+  if (withRestart) {
+    assert.equal(await noteField.inputValue(), '')
+    await useSearchText.click()
+    await page.getByText('Enter a value for this argument.', { exact: true }).waitFor()
+    assert.equal(await noteField.getAttribute('aria-invalid'), 'true')
+    assert.equal(await search.inputValue(), query)
+    await waitForChoices(other, target)
+    await assertPeer()
+    assertIdle()
+  }
+  await noteField.fill(note)
+  await useSearchText.click()
   const [child] = await waitFor(activeChildren, children => children.length === 1, 10000)
   const commandSearch = page.getByRole('searchbox', { name: 'Search Extension', exact: true })
   await commandSearch.waitFor()
   assert.equal(await commandSearch.inputValue(), query)
-  await page.getByText(seedMarker, { exact: true }).waitFor()
+  const seed = page.getByText(seedMarker, { exact: true })
+  await seed.waitFor()
+  if (withRestart) {
+    // Keep the exact view alive long enough for the separate supervisor census.
+    await delay(750, undefined, { signal })
+    assert.deepEqual(activeChildren(), [child])
+    assert.equal(await seed.isVisible(), true)
+  }
   await assertPeer()
   await shot('packaged-search-fallback-prefill.png')
   await leaveTool()
@@ -217,34 +319,16 @@ export async function runSearchFallbacksProof(page, { fixtures, phase, shot, act
   await assertNoFallbacks('TockTutor')
   await waitForChoices(other, target)
   await openSettings()
-  const saved = page.getByRole('region', { name: 'Saved Text Actions', exact: true })
-  const remove = entry => page.getByRole('button', { name: 'Remove ' + entry.title, exact: true })
-  await remove(other).waitFor()
-  await saved.getByRole('listitem').filter({ has: remove(other) }).getByText('Unavailable', { exact: true }).waitFor()
-  await remove(target).waitFor()
-  await saved.scrollIntoViewIfNeeded()
+  await inspectSavedChoices()
   await shot('packaged-search-fallback-saved-actions.png')
-  await remove(target).focus()
-  await remove(target).click()
-  await waitForChoices(other)
-  await remove(target).waitFor({ state: 'hidden' })
-  await remove(other).waitFor()
-  await waitFor(() => remove(other).evaluate(element => element === document.activeElement), Boolean, 10000)
-  assertIdle()
-  await setVisibility(true)
-  await leaveTool()
-  await typeSearch(query)
-  await assertOrder(other)
-  await selectRow(fallback(other))
-  await page.getByRole('button', { name: 'Remove From Fallbacks', exact: true }).click()
-  const finalChoices = await waitForChoices()
-  await waitForSearchFocus()
-  await assertNoFallbacks('TockCoder')
-  await assertPeer()
-  await assertSearchPrivacy()
-  assertIdle()
-  return { children: [child], addedChoices: added.map(choice), reorderedChoices, finalChoices,
+  const result = { children: [child], addedChoices: added.map(choice), reorderedChoices,
     ordinaryResultsFirst: true, queryAndSeparateArgumentVerified: true, seedCallbackVerified: true,
-    historyEnabledAndInputsAbsent: true, peerSelectionPreserved: true, hiddenAvailableAndUnavailable: true,
-    removedFromSettingsAndLauncher: true }
+    historyEnabledAndInputsAbsent: true, peerSelectionPreserved: true, hiddenAvailableAndUnavailable: true }
+  if (withRestart) {
+    await assertSearchPrivacy()
+    assertIdle()
+    return { ...result, blankSearchHidden: true, requiredInputRefused: true }
+  }
+  const finalChoices = await removeSavedChoices()
+  return { ...result, finalChoices, removedFromSettingsAndLauncher: true }
 }

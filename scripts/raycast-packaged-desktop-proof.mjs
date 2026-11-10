@@ -325,8 +325,12 @@ async function main(){
       load:()=>import('./raycast-command-visibility-proof-scene.mjs').then(({prepareCommandVisibilityProof:prepare,runCommandVisibilityProof:run,prepareCommandVisibilityReopen:prepareReopen})=>({prepare,run,prepareReopen}))},
     'command-arguments': {label:'Installed Command Arguments',reportKey:'commandArguments',checkpoint:'afterCommandArguments',singleDisposableInstall:true,
       load:()=>import('./raycast-command-arguments-proof-scene.mjs').then(({prepareCommandArgumentsProof:prepare,runCommandArgumentsProof:run})=>({prepare,run}))},
-    'search-fallbacks': {label:'Search fallbacks',reportKey:'searchFallbacks',checkpoint:'afterSearchFallbacks',
-      load:()=>import('./raycast-search-fallbacks-proof-scene.mjs').then(({prepareSearchFallbacksProof:prepare,runSearchFallbacksProof:run})=>({prepare,run}))},
+    'search-fallbacks': {label:'Search fallbacks',reportKey:'searchFallbacks',checkpoint:'afterSearchFallbacks',singleDisposableInstall:true,
+      load:()=>import('./raycast-search-fallbacks-proof-scene.mjs').then(({prepareSearchFallbacksProof:prepare,runSearchFallbacksProof,verifySearchFallbacksBeforeReopen})=>({
+        prepare,
+        run:(page, options)=>runSearchFallbacksProof(page,{...options,withRestart:disposableInstalled}),
+        ...(disposableInstalled?{prepareReopen:verifySearchFallbacksBeforeReopen}:{}),
+      }))},
     'no-view-lifecycle': {label:'No-view lifecycle',reportKey:'noViewLifecycle',checkpoint:'afterNoViewLifecycle',singleDisposableInstall:true,
       load:()=>import('./raycast-no-view-lifecycle-proof-scene.mjs').then(({prepareNoViewLifecycleProof:prepare,runNoViewLifecycleProof,prepareNoViewLifecycleReopen})=>({
         prepare,
