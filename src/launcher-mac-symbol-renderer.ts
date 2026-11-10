@@ -1,7 +1,7 @@
 import { lstatSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { basename, isAbsolute } from 'node:path'
-import { types } from 'node:util'
+import { types as nativeValueTypes } from 'node:util'
 import { LAUNCHER_EXTENSION_TINTS, snapshotLauncherExtensionAppearance, type LauncherExtensionAppearance } from './launcher-extension-appearances.ts'
 import { snapshotUserRaycastLauncherPNG } from './user-raycast-launcher-artwork.ts'
 
@@ -57,7 +57,7 @@ export function createLauncherMacSymbolRenderer(path: string): Readonly<{
     let owned: Promise<unknown> | undefined, result: unknown
     try {
       const job = start()
-      if (cancel && types.isPromise(job)) {
+      if (cancel && nativeValueTypes.isPromise(job)) {
         owned = job
         pending.add(job)
         // Native async initialization can run hooks that close the renderer before the call returns.
