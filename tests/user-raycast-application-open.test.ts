@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { Script, runInNewContext } from 'node:vm'
 import ts from 'typescript'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { after, test, type TestContext } from 'node:test'
 import { stop } from 'esbuild'
 // @ts-expect-error First-party private runtime builder.
@@ -13,6 +13,7 @@ import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast
 import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
 import { requestUserRaycastApplicationOpen } from '../src/user-raycast-application-open.ts'
 import { isUserRaycastApplication, isUserRaycastApplicationOpenTarget } from '../src/user-raycast-contract.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 type Application = Readonly<{ kind: 'name' | 'bundleId' | 'path'; value: string }>
 type ApplicationOpen = (target: string, application: Application, isCurrent: () => boolean) => void | Promise<void>
@@ -22,20 +23,32 @@ after(() => stop())
 async function fixture(t: TestContext, source: string, opening?: ApplicationOpen | false, mode: 'view' | 'no-view' = 'view') {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-application-open-')), runtime = join(root, 'runtime'), folder = join(root, 'command'), fixturePath = join(root, 'Private Note #1.txt'), appPath = join(root, 'Fake Application.app')
   const owner = { webContentsId: 29 }, install = new UserRaycastInstall(join(root, 'installed'))
-  const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>(), requests: Array<{ target: string; application: Application }> = [], otherEffects: string[] = []
+  const children = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
+  const messages: UserRaycastMessage[] = [], errors: string[] = [], requests: Array<{ target: string; application: Application }> = [], otherEffects: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
     presentHud: inertUserRaycastHudPresenter,
-    onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
+    onMessage: (_owner, message) => { messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
+    onSession: () => { if (manager.childPid) retirements.add(children.capture(manager.childPid)) },
     ...(opening === false ? {} : { openApplication: async (actualOwner: { webContentsId: number }, target: string, application: Application, isCurrent: () => boolean) => { assert.deepEqual(actualOwner, owner); assert.equal(isCurrent(), true); requests.push({ target, application: { ...application } }); await opening?.(target, application, isCurrent) } }),
     copyText: (_owner, text) => { otherEffects.push(text) }, openWebURL: (_owner, url) => { otherEffects.push(url) }, showInFinder: (_owner, path) => { otherEffects.push(path) }, openFile: (_owner, path) => { otherEffects.push(path) }, trashPaths: (_owner, paths) => { otherEffects.push(...paths) },
   })
-  t.after(async () => { try { await manager.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); assert.deepEqual(otherEffects, []); t.diagnostic(`Stopped owned process groups: ${[...groups].join(', ')}`) } finally { rmSync(root, { recursive: true, force: true }) } })
+  t.after(async () => {
+    await manager.close()
+    for (const receipt of retirements) {
+      receipt.assertRetired()
+      t.diagnostic(`Retired owned effect fixture child: ${receipt.pid}`)
+    }
+    assert.deepEqual(otherEffects, [])
+    rmSync(root, { recursive: true })
+    assert.equal(existsSync(root), false)
+    t.diagnostic(`Removed owned effect fixture root: ${basename(root)}`)
+  })
   await buildUserRaycast(runtime); mkdirSync(folder); mkdirSync(appPath); writeFileSync(fixturePath, 'Private fixture only')
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'application-open-fixture', title: 'Offline Application Open Requests', commands: [{ name: 'run', mode }] }))
   const code = `const React=require('react');const api=require('@raycast/api');const {List,Detail,Action,ActionPanel,open,showHUD,Clipboard,Form}=api;global.fetch=()=>{throw Error('Network prohibited')};const fixturePath=${JSON.stringify(fixturePath)},appPath=${JSON.stringify(appPath)};\n${source}`
   new Script(code, { filename: 'first-party-application-open-fixture.js' }); writeFileSync(join(folder, 'run.js'), code)
   const selected = install.prepare(folder, 'run'); install.approve(selected.digest); install.enable()
-  const starting = manager.start(owner); if (manager.childPid) groups.add(manager.childPid); await starting
+  await manager.start(owner)
   const latest = () => messages.findLast(message => message.type === 'ready' || message.type === 'patch')!
   const wait = async (check: () => boolean, expectedError?: RegExp) => { const end = performance.now() + 3000; while (!check() && (!errors.length || expectedError) && performance.now() < end) await new Promise(resolve => setTimeout(resolve, 5)); if (!expectedError) assert.deepEqual(errors, []); else for (const error of errors) assert.match(error, expectedError); assert.ok(check(), `Expected application-open state; actual ${JSON.stringify(messages)}`) }
   const begin = (label: string) => { const frame = latest(), eventId = String(nodes(frame.root as ViewNode).find(node => node.type === 'raycast-action' && node.props.title === label)?.props.actionEventId), after = messages.length; assert.notEqual(eventId, 'undefined'); manager.send(owner, { sessionId: frame.sessionId, revision: frame.revision, eventId, kind: 'action' }); return { frame, eventId, after } }

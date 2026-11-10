@@ -3,7 +3,7 @@ import { EventEmitter } from 'node:events'
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
 import { buildSync, stop } from 'esbuild'
@@ -27,6 +27,7 @@ import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER } from '..
 import { USER_RAYCAST_SHORTCUT_HANDLER } from '../src/launcher-command-shortcut-intents.ts'
 // @ts-expect-error First-party Main command binding extractor.
 import { rootSearchMainBindings } from '../scripts/user-raycast-root-search-proof.mjs'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 const drain = async () => { for (let index = 0; index < 12; index++) await new Promise(resolve => setImmediate(resolve)) }
@@ -45,7 +46,8 @@ const nodes = (node: Projected): Projected[] => [node, ...node.children.flatMap(
 for (const [mode, pop] of [['no-view', 'immediate'], ['view', 'immediate'], ['view', 'suspended']] as const) {
   test(`${mode} ${pop} close crosses the real child, Main, IPC, preload and launcher before caller continuation`, { timeout: 30000 }, async t => {
     const root = mkdtempSync(join(tmpdir(), 'tockteam-window-proof-')), source = join(root, 'source'), marker = join(root, 'continued')
-    const groups = new Set<number>(), messages: UserRaycastMessage[] = [], errors: string[] = [], copies: string[] = [], receipts: UserRaycastEvent[] = []
+    const children = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
+    const messages: UserRaycastMessage[] = [], errors: string[] = [], copies: string[] = [], receipts: UserRaycastEvent[] = []
     const searchGate = Promise.withResolvers<void>()
     const handlers = new Map<string, (...args: any[]) => unknown>(), listeners = new Map<string, Set<(...args: any[]) => void>>()
     let armed = false, searchEntered = false, disposedIpc: (() => void) | undefined, owner: UserRaycastCommandOwner | undefined
@@ -63,8 +65,10 @@ for (const [mode, pop] of [['no-view', 'immediate'], ['view', 'immediate'], ['vi
       searchGate.resolve()
       try {
         await owner?.close(); disposedIpc?.(); dom.window.close()
-        for (const pid of groups) { assert.throws(() => process.kill(-pid, 0), /ESRCH/u); t.diagnostic(`Stopped window proof child group: ${pid}`) }
+        for (const receipt of retirements) receipt.assertRetired()
         rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false)
+        for (const receipt of retirements) t.diagnostic(`Retired owned effect fixture child: ${receipt.pid}`)
+        t.diagnostic(`Removed owned effect fixture root: ${basename(root)}`)
       } finally { await stop() }
     })
     mkdirSync(source); mkdirSync(join(root, 'trusted-raycast'))
@@ -81,7 +85,7 @@ for (const [mode, pop] of [['no-view', 'immediate'], ['view', 'immediate'], ['vi
     const evaluate = (expression: string) => runInNewContext(ts.transpileModule(`(${expression})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, context)
     class TrackedManager extends UserRaycastManager {
       constructor(options: ConstructorParameters<typeof UserRaycastManager>[0]) {
-        super({ ...options, onSession: (actual, id) => { if (this.childPid) groups.add(this.childPid); options.onSession?.(actual, id) },
+        super({ ...options, onSession: (actual, id) => { if (this.childPid) retirements.add(children.capture(this.childPid)); options.onSession?.(actual, id) },
           onMessage: (actual, message) => { messages.push(message); options.onMessage(actual, message) } })
       }
     }
@@ -161,7 +165,8 @@ for (const [mode, pop] of [['no-view', 'immediate'], ['view', 'immediate'], ['vi
 
 test('root search applies a real no-view close while startup confirmation is delayed', { timeout: 30000 }, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-window-root-action-proof-')), source = join(root, 'source'), marker = join(root, 'continued')
-  const groups = new Set<number>(), messages: UserRaycastMessage[] = [], errors: string[] = [], receipts: UserRaycastEvent[] = []
+  const children = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
+  const messages: UserRaycastMessage[] = [], errors: string[] = [], receipts: UserRaycastEvent[] = []
   const searchGate = Promise.withResolvers<void>(), startupGate = Promise.withResolvers<void>(), handlers = new Map<string, (...args: any[]) => unknown>(), listeners = new Map<string, Set<(...args: any[]) => void>>()
   let armed = false, searchEntered = false, published = 0, commandInfoCalls = 0, invokeCalls = 0, invocationFailure = '', disposedUserIpc: (() => void) | undefined, disposedLauncherIpc: (() => void) | undefined, owner: UserRaycastCommandOwner | undefined
   const dom = new JSDOM(readFileSync(resolve('src/launcher.html'), 'utf8'), { pretendToBeVisual: true, runScripts: 'outside-only' })
@@ -178,10 +183,11 @@ test('root search applies a real no-view close while startup confirmation is del
   t.after(async () => {
     searchGate.resolve(); startupGate.resolve()
     try {
-      if (owner?.childPid) groups.add(owner.childPid)
       await owner?.close(); disposedUserIpc?.(); disposedLauncherIpc?.(); dom.window.close()
-      for (const pid of groups) { assert.throws(() => process.kill(-pid, 0), /ESRCH/u); t.diagnostic(`Stopped root action proof child group: ${pid}`) }
+      for (const receipt of retirements) receipt.assertRetired()
       rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false)
+      for (const receipt of retirements) t.diagnostic(`Retired owned effect fixture child: ${receipt.pid}`)
+      t.diagnostic(`Removed owned effect fixture root: ${basename(root)}`)
     } finally { await stop() }
   })
 
@@ -196,7 +202,7 @@ test('root search applies a real no-view close while startup confirmation is del
   const evaluate = (expression: string) => runInNewContext(ts.transpileModule(`(${expression})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, context)
   class TrackedManager extends UserRaycastManager {
     constructor(options: ConstructorParameters<typeof UserRaycastManager>[0]) {
-      super({ ...options, onSession: (actual, id) => { if (this.childPid) groups.add(this.childPid); options.onSession?.(actual, id) },
+      super({ ...options, onSession: (actual, id) => { if (this.childPid) retirements.add(children.capture(this.childPid)); options.onSession?.(actual, id) },
         onMessage: (actual, message) => { messages.push(message); options.onMessage(actual, message) } })
     }
     // Preserve the real child and transport; delay only the caller's startup confirmation.

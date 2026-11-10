@@ -1,30 +1,42 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
 // @ts-expect-error First-party build helper is JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
 async function fixture(t: TestContext, source: string, mode: 'view' | 'no-view' = 'view') {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-native-context-')), runtime = join(root, 'runtime'), folder = join(root, 'command')
   const owner = { webContentsId: 17 }, install = new UserRaycastInstall(join(root, 'installed'))
-  const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>(), effects: string[] = []
+  const children = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
+  const messages: UserRaycastMessage[] = [], errors: string[] = [], effects: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
-    onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
+    onMessage: (_owner, message) => { messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
+    onSession: () => { if (manager.childPid) retirements.add(children.capture(manager.childPid)) },
     // Acknowledged inert receipts only: never read or mutate the actual clipboard or browser.
     copyText: async (_owner, text) => { effects.push(text); await new Promise(resolve => setTimeout(resolve, 10)) }, openWebURL: async () => { throw Error('Browser prohibited') },
   })
-  t.after(async () => { await manager.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${[...groups].join(', ')}`); rmSync(root, { recursive: true, force: true }) })
+  t.after(async () => {
+    await manager.close()
+    for (const receipt of retirements) {
+      receipt.assertRetired()
+      t.diagnostic(`Retired owned effect fixture child: ${receipt.pid}`)
+    }
+    rmSync(root, { recursive: true })
+    assert.equal(existsSync(root), false)
+    t.diagnostic(`Removed owned effect fixture root: ${basename(root)}`)
+  })
   await buildUserRaycast(runtime); mkdirSync(folder)
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'native-context-fixture', title: 'Offline Native Context', commands: [{ name: 'run', mode }] }))
   writeFileSync(join(folder, 'run.js'), `const React = require('react'); const { List, Action, ActionPanel, Clipboard } = require('@raycast/api'); global.fetch = () => { throw Error('Network prohibited') };\n${source}`)
   const selected = install.prepare(folder, 'run'); install.approve(selected.digest); install.enable()
-  const opening = manager.start(owner); if (manager.childPid) groups.add(manager.childPid); await opening
+  await manager.start(owner)
   const latest = () => messages.findLast(message => message.type === 'ready' || message.type === 'patch')!
   const title = () => nodes(latest().root as Node).find(node => node.type === 'raycast-list-item')!.props.title
   const wait = async (check: () => boolean) => {

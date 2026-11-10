@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { stop } from 'esbuild'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 // @ts-expect-error First-party private runtime builder.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
@@ -17,14 +18,17 @@ const options = Object.freeze({ clearRootSearch: true, popToRootType: 'immediate
 async function fixture(t: TestContext, mode: 'view' | 'no-view' | 'menu-bar', code: (root: string) => string, closeMainWindow?: UserRaycastWindowCloseProvider) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-window-child-'))
   const source = join(root, 'source'), runtime = join(root, 'runtime')
-  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: Error[] = [], pids = new Set<number>()
+  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: Error[] = []
+  const children = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
   let manager!: UserRaycastManager
   t.after(async () => {
     try {
       await manager?.close()
-      for (const pid of pids) { assert.throws(() => process.kill(-pid, 0), /ESRCH/u); t.diagnostic(`Stopped owned window child process group: ${pid}`) }
+      for (const receipt of retirements) receipt.assertRetired()
       rmSync(root, { recursive: true, force: true })
       assert.equal(existsSync(root), false, 'The exact temporary fixture root is removed')
+      for (const receipt of retirements) t.diagnostic(`Retired owned effect fixture child: ${receipt.pid}`)
+      t.diagnostic(`Removed owned effect fixture root: ${basename(root)}`)
     } finally { await stop() }
   })
   await buildUserRaycast(runtime)
@@ -36,11 +40,11 @@ async function fixture(t: TestContext, mode: 'view' | 'no-view' | 'menu-bar', co
   manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact,
     onMessage: (_actualOwner, message) => { messages.push(message) },
     onError: (_actualOwner, error) => errors.push(error),
-    onSession: () => { if (manager.childPid) pids.add(manager.childPid) },
+    onSession: () => { if (manager.childPid) retirements.add(children.capture(manager.childPid)) },
     presentHud: async () => ({ closed: Promise.resolve(), close: () => {} }),
     ...(closeMainWindow ? { closeMainWindow } : {}),
   })
-  return { root, source, runtime, install, candidate, manager, messages, errors, pids }
+  return { root, source, runtime, install, candidate, manager, messages, errors }
 }
 
 const closeCode = (root: string, requested = options, name = 'continued') => `const fs=require('node:fs'),api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};exports.default=async()=>{try{await api.closeMainWindow(${JSON.stringify(requested)});fs.writeFileSync(${JSON.stringify(join(root, name))},'continued');await api.showHUD('Close Accepted')}catch(error){fs.writeFileSync(${JSON.stringify(join(root, name))},'error:'+error.message);await api.showHUD('Close Failed')}}`
@@ -65,7 +69,6 @@ test('the real child awaits the exact host acknowledgement and close provider be
   t.after(() => closeProvider.resolve())
   const manager = f.manager
   const opening = manager.start(owner)
-  if (manager.childPid) f.pids.add(manager.childPid)
   await opening
   await until(f, () => f.messages.some(message => message.type === 'window-close' || message.type === 'outcome'), 'The SDK close request or outcome arrives')
   const first = f.messages.find(message => message.type === 'window-close' || message.type === 'outcome')!
@@ -100,7 +103,7 @@ test('a suspended caller resumes its view action after the close acknowledgement
       await apply(); applied.resolve(); await gate.promise
     })
   t.after(() => gate.resolve())
-  await f.manager.start(owner); if (f.manager.childPid) f.pids.add(f.manager.childPid)
+  await f.manager.start(owner)
   const ready = f.messages.find(message => message.type === 'ready')!
   const action = findAction(ready.root, 'Close Window')
   assert.ok(action, 'The real view child publishes its user action')
@@ -123,7 +126,7 @@ test('a provider rejection reaches the child as a caught failure instead of a su
   const f = await fixture(t, 'no-view', root => closeCode(root, options, marker), async (_owner, _origin, _request, _current, _signal, apply) => {
     await apply(); throw Error('Controlled window close failure')
   })
-  await f.manager.start(owner); if (f.manager.childPid) f.pids.add(f.manager.childPid)
+  await f.manager.start(owner)
   await until(f, () => f.messages.some(message => message.type === 'window-close' || message.type === 'outcome'), 'The child requests a window close')
   const frame = f.messages.find(message => message.type === 'window-close')!
   assert.ok(frame)
@@ -137,7 +140,7 @@ test('background no-view commands cannot reach the close provider or publish a c
   let providerCalls = 0
   const marker = 'background-result'
   const f = await fixture(t, 'no-view', root => closeCode(root, options, marker), async () => { providerCalls++ })
-  await f.manager.start(owner, { launchType: 'background' }); if (f.manager.childPid) f.pids.add(f.manager.childPid)
+  await f.manager.start(owner, { launchType: 'background' })
   await until(f, () => f.messages.some(message => message.type === 'outcome'), 'Background command rejects window close and completes')
   assert.equal(providerCalls, 0)
   assert.equal(f.messages.some(message => message.type === 'window-close'), false)
@@ -148,7 +151,7 @@ test('menu-bar commands cannot close the main window through the native provider
   let providerCalls = 0
   const marker = join('menu-bar-rejection')
   const f = await fixture(t, 'menu-bar', root => `const React=require('react'),api=require('@raycast/api'),fs=require('node:fs');global.fetch=()=>{throw Error('Network prohibited')};exports.default=()=>{React.useEffect(()=>{api.closeMainWindow(${JSON.stringify(options)}).then(()=>fs.writeFileSync(${JSON.stringify(join(root, marker))},'success'),error=>fs.writeFileSync(${JSON.stringify(join(root, marker))},'error:'+error.message))},[]);return React.createElement(api.MenuBarExtra,{title:'Menu Fixture'})}`, async () => { providerCalls++ })
-  await f.manager.start(owner); if (f.manager.childPid) f.pids.add(f.manager.childPid)
+  await f.manager.start(owner)
   await until(f, () => existsSync(join(f.root, marker)), 'Menu-bar close request is refused')
   assert.match(await (await import('node:fs/promises')).readFile(join(f.root, marker), 'utf8'), /^error:/u)
   assert.equal(providerCalls, 0)
@@ -161,7 +164,7 @@ test('owner close aborts a pending close handshake and a late acknowledgement ca
   const f = await fixture(t, 'no-view', root => closeCode(root, options, marker), async (_owner, _origin, _request, _current, currentSignal, apply) => {
     signal = currentSignal; started.resolve(); await apply()
   })
-  await f.manager.start(owner); if (f.manager.childPid) f.pids.add(f.manager.childPid)
+  await f.manager.start(owner)
   await until(f, () => f.messages.some(message => message.type === 'window-close'), 'Pending close request is captured')
   const frame = f.messages.find(message => message.type === 'window-close')!
   await started.promise

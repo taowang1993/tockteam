@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { stop } from 'esbuild'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 // @ts-expect-error First-party private runtime builder.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
@@ -19,13 +20,16 @@ type PipeMode = 'early-result-ack' | 'wrong-result-revision' | 'future-result-re
 async function fixture(t: TestContext, code: (root: string) => string, closeMainWindow: UserRaycastWindowCloseProvider, withClock = false, pipeMode?: PipeMode) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-window-custody-'))
   const source = join(root, 'source'), runtime = join(root, 'runtime')
-  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: Error[] = [], pids = new Set<number>(), timers: Timer[] = []
+  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: Error[] = [], timers: Timer[] = []
+  const children = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
   let manager!: UserRaycastManager
   t.after(async () => {
     try {
       await manager?.close()
-      for (const pid of pids) { assert.throws(() => process.kill(-pid, 0), /ESRCH/u); t.diagnostic(`Stopped owned window child process group: ${pid}`) }
+      for (const receipt of retirements) receipt.assertRetired()
       rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false)
+      for (const receipt of retirements) t.diagnostic(`Retired owned effect fixture child: ${receipt.pid}`)
+      t.diagnostic(`Removed owned effect fixture root: ${basename(root)}`)
     } finally { await stop() }
   })
   await buildUserRaycast(runtime); mkdirSync(source)
@@ -58,11 +62,11 @@ child.stderr.pipe(process.stderr);child.on('exit',(code,signal)=>process.exit(si
   }
   manager = new UserRaycastManager({ install, runtime, nodePath, artifact,
     onMessage: (_actual, message) => { messages.push(message) }, onError: (_actual, error) => errors.push(error),
-    onSession: () => { if (manager.childPid) pids.add(manager.childPid) },
+    onSession: () => { if (manager.childPid) retirements.add(children.capture(manager.childPid)) },
     presentHud: async () => ({ closed: Promise.resolve(), close: () => {} }), closeMainWindow,
     ...(withClock ? { feedbackClock } : {}),
   })
-  return { root, candidate, manager, messages, errors, pids, timers, droppedAck }
+  return { root, candidate, manager, messages, errors, timers, droppedAck }
 }
 const until = async (f: Awaited<ReturnType<typeof fixture>>, predicate: () => boolean, message: string) => {
   const deadline = Date.now() + 5000
@@ -79,7 +83,7 @@ test('a failed close provider does not retire the child before the pending rende
   const providerStarted = Promise.withResolvers<void>(), pendingApply = Promise.withResolvers<unknown>()
   const f = await fixture(t, () => `const api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};exports.default=async()=>{try{await api.closeMainWindow(${JSON.stringify(options)})}catch{}await api.showHUD('Caught close refusal')}`,
     async (_owner, _origin, _request, _current, _signal, apply) => { pendingApply.resolve(apply().then(() => undefined, error => error)); providerStarted.resolve(); throw Error('Controlled Desktop provider failure') })
-  await f.manager.start(owner); if (f.manager.childPid) f.pids.add(f.manager.childPid)
+  await f.manager.start(owner)
   await until(f, () => f.messages.some(message => message.type === 'window-close'), 'The child emits a retained close request')
   const frame = requestFrame(f)
   await providerStarted.promise; const applyFailure = await pendingApply.promise
@@ -101,7 +105,7 @@ test('an unconfirmed window close hits its exact deadline and revokes the retain
   let hidden = 0
   const f = await fixture(t, () => `const api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};exports.default=async()=>{try{await api.closeMainWindow(${JSON.stringify(options)})}catch{}}`,
     async (_owner, _origin, _request, _current, _signal, apply) => { await apply(); await applyGate.promise; hidden++ }, true)
-  await f.manager.start(owner); if (f.manager.childPid) f.pids.add(f.manager.childPid)
+  await f.manager.start(owner)
   await until(f, () => f.messages.some(message => message.type === 'window-close'), 'Window receipt deadline is installed')
   const deadline = f.timers.find(timer => !timer.cleared && timer.delay <= 10_000)
   assert.ok(deadline, 'The pending receipt owns a finite deadline no longer than ten seconds')
@@ -119,7 +123,7 @@ test('an unawaited no-view request holds through renderer receipt and provider c
   const marker = 'unawaited-close-complete'
   const f = await fixture(t, root => `const fs=require('node:fs'),api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};exports.default=()=>{void api.closeMainWindow(${JSON.stringify(options)}).then(()=>fs.writeFileSync(${JSON.stringify(join(root, marker))},'done'),()=>fs.writeFileSync(${JSON.stringify(join(root, marker))},'failed'))}`,
     async (_owner, _origin, _request, _current, _signal, apply) => { providerStarted.resolve(); await apply(); applied.resolve(); await providerDone.promise; providerFinished = true })
-  await f.manager.start(owner); if (f.manager.childPid) f.pids.add(f.manager.childPid)
+  await f.manager.start(owner)
   await until(f, () => f.messages.some(message => message.type === 'window-close' || message.type === 'outcome'), 'The unawaited request or terminal outcome arrives')
   const frame = requestFrame(f)
   assert.ok(frame, 'The window request precedes no-view completion')
@@ -144,7 +148,7 @@ test('repeated applyCloseOptions calls reuse the exact transition after its rend
   const f = await fixture(t, root => `const fs=require('node:fs'),api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};exports.default=async()=>{try{await api.closeMainWindow(${JSON.stringify(options)});fs.writeFileSync(${JSON.stringify(join(root, 'repeat-close-done'))},'done')}catch(error){fs.writeFileSync(${JSON.stringify(join(root, 'repeat-close-done'))},'error:'+error.message)}}`,
     async (_owner, _origin, _request, _current, _signal, apply) => { applyCloseOptions = apply; providerStarted.resolve(); await providerDone.promise })
   t.after(() => providerDone.resolve())
-  await f.manager.start(owner); if (f.manager.childPid) f.pids.add(f.manager.childPid)
+  await f.manager.start(owner)
   await providerStarted.promise
   const first = applyCloseOptions()
   await until(f, () => f.messages.some(message => message.type === 'window-close'), 'The child starts its close transition')
@@ -169,7 +173,7 @@ test('a window result acknowledgement cannot arrive before the private read comp
       const abort = () => reject(signal.reason ?? Error('Aborted'))
       if (signal.aborted) abort(); else signal.addEventListener('abort', abort, { once: true })
     }), false, 'early-result-ack')
-  await f.manager.start(owner); if (f.manager.childPid) f.pids.add(f.manager.childPid)
+  await f.manager.start(owner)
   await until(f, () => f.errors.some(error => /Unowned window result acknowledgement/i.test(error.message)), 'The early private acknowledgement is rejected')
   await until(f, () => f.manager.childPid === undefined, 'Malformed early acknowledgement revokes its child')
   assert.equal(f.errors.some(error => /Unowned window result acknowledgement/i.test(error.message)), true)
@@ -178,7 +182,7 @@ test('a window result acknowledgement cannot arrive before the private read comp
 for (const mode of ['wrong-result-revision', 'future-result-request'] as const) test(`${mode} cannot settle a completed window result`, { timeout: 30000 }, async t => {
   const f = await fixture(t, () => `const api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};exports.default=()=>{void api.closeMainWindow(${JSON.stringify(options)}).catch(()=>{})}`,
     async (_owner, _origin, _request, _current, _signal, apply) => { await apply() }, false, mode)
-  await f.manager.start(owner); if (f.manager.childPid) f.pids.add(f.manager.childPid)
+  await f.manager.start(owner)
   await until(f, () => f.messages.some(message => message.type === 'window-close'), 'The child publishes a window close request')
   const frame = requestFrame(f)
   await acknowledge(f, frame)
@@ -204,7 +208,7 @@ test('a missing result acknowledgement retains the source until its finite deadl
     if (entry) entry.cleared = true; else realClear(handle)
   }) as typeof clearTimeout
   try {
-    await f.manager.start(owner); if (f.manager.childPid) f.pids.add(f.manager.childPid)
+    await f.manager.start(owner)
     await until(f, () => f.messages.some(message => message.type === 'window-close'), 'The exact window request is pending')
     const frame = requestFrame(f)
     await acknowledge(f, frame)

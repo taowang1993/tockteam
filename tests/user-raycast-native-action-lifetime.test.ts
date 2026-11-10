@@ -1,33 +1,47 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
 // @ts-expect-error First-party build helper is JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
 async function fixture(t: TestContext, source: string, holdCopy = false) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-native-action-lifetime-')), runtime = join(root, 'runtime'), folder = join(root, 'command'), signalPath = join(root, 'release')
   const owner = { webContentsId: 23 }, install = new UserRaycastInstall(join(root, 'installed'))
-  const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>(), copies: string[] = [], browsers: string[] = []
+  const children = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
+  const messages: UserRaycastMessage[] = [], errors: string[] = [], copies: string[] = [], browsers: string[] = []
   let acknowledgeCopy = () => {}
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
     presentHud: inertUserRaycastHudPresenter,
-    onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
+    onMessage: (_owner, message) => { messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
+    onSession: () => { if (manager.childPid) retirements.add(children.capture(manager.childPid)) },
     copyText: async (_owner, text) => { copies.push(text); if (holdCopy) await new Promise<void>(resolve => { acknowledgeCopy = resolve }) }, openWebURL: async (_owner, url) => { browsers.push(url) },
   })
-  t.after(async () => { acknowledgeCopy(); await manager.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); assert.deepEqual(browsers, []); t.diagnostic(`Stopped owned process groups: ${[...groups].join(', ')}`); rmSync(root, { recursive: true, force: true }) })
+  t.after(async () => {
+    acknowledgeCopy()
+    await manager.close()
+    for (const receipt of retirements) {
+      receipt.assertRetired()
+      t.diagnostic(`Retired owned effect fixture child: ${receipt.pid}`)
+    }
+    assert.deepEqual(browsers, [])
+    rmSync(root, { recursive: true })
+    assert.equal(existsSync(root), false)
+    t.diagnostic(`Removed owned effect fixture root: ${basename(root)}`)
+  })
   await buildUserRaycast(runtime); mkdirSync(folder)
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'native-action-lifetime', title: 'Offline Native Ownership', commands: [{ name: 'run', mode: 'view' }] }))
   writeFileSync(join(folder, 'run.js'), `const React=require('react');const {List,Form,Action,ActionPanel,useNavigation,showHUD,Clipboard,open}=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};
     const signalPath=${JSON.stringify(signalPath)},waitForRelease=()=>new Promise(resolve=>{const timer=setInterval(()=>{if(require('node:fs').existsSync(signalPath)){clearInterval(timer);resolve()}},5)});\n${source}`)
   const selected = install.prepare(folder, 'run'); install.approve(selected.digest); install.enable()
-  const opening = manager.start(owner); if (manager.childPid) groups.add(manager.childPid); await opening
+  await manager.start(owner)
   const latest = () => messages.findLast(message => message.type === 'ready' || message.type === 'patch')!
   const title = () => nodes(latest().root as Node).find(node => node.type === 'raycast-list-item')?.props.title
   const wait = async (check: () => boolean, expectedError?: RegExp) => { const end = performance.now() + 3000; while (!check() && (!errors.length || expectedError) && performance.now() < end) await new Promise(resolve => setTimeout(resolve, 5)); if (!expectedError) assert.deepEqual(errors, []); else for (const error of errors) assert.match(error, expectedError); assert.ok(check(), `Expected native action state; actual ${JSON.stringify(messages)}`) }

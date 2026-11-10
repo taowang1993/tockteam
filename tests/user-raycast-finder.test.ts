@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { runInNewContext } from 'node:vm'
 import ts from 'typescript'
@@ -12,6 +12,7 @@ import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast
 import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
 import { isUserRaycastFilePath } from '../src/user-raycast-contract.ts'
 import { requestUserRaycastFinderReveal } from '../src/user-raycast-finder.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 type ViewNode = { type: string; props: Record<string, unknown>; children: Array<ViewNode | string> }
 const nodes = (node: ViewNode): ViewNode[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
@@ -19,19 +20,31 @@ type Finder = (path: string, isCurrent: () => boolean) => void | Promise<void>
 async function fixture(t: TestContext, source: string, finder?: Finder | false) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-finder-')), runtime = join(root, 'runtime'), folder = join(root, 'command'), fixturePath = join(root, 'Private Note #1.txt')
   const owner = { webContentsId: 23 }, install = new UserRaycastInstall(join(root, 'installed'))
-  const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>(), reveals: string[] = [], otherEffects: string[] = []
+  const observer = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
+  const messages: UserRaycastMessage[] = [], errors: string[] = [], reveals: string[] = [], otherEffects: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
     presentHud: inertUserRaycastHudPresenter,
-    onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
+    onSession: () => { if (manager.childPid) retirements.add(observer.capture(manager.childPid)) },
+    onMessage: (_owner, message) => { messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
     ...(finder === false ? {} : { showInFinder: async (actualOwner: { webContentsId: number }, path: string, isCurrent: () => boolean) => { assert.deepEqual(actualOwner, owner); assert.equal(isCurrent(), true); reveals.push(path); await finder?.(path, isCurrent) } }),
     copyText: (_owner, text) => { otherEffects.push(text) }, openWebURL: (_owner, url) => { otherEffects.push(url) },
   })
-  t.after(async () => { await manager.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); assert.deepEqual(otherEffects, []); t.diagnostic(`Stopped owned process groups: ${[...groups].join(', ')}`); rmSync(root, { recursive: true, force: true }) })
+  t.after(async () => {
+    await manager.close()
+    for (const receipt of retirements) {
+      receipt.assertRetired()
+      t.diagnostic(`Retired owned effect fixture child: ${receipt.pid}`)
+    }
+    assert.deepEqual(otherEffects, [])
+    rmSync(root, { recursive: true })
+    assert.equal(existsSync(root), false)
+    t.diagnostic(`Removed owned effect fixture root: ${basename(root)}`)
+  })
   await buildUserRaycast(runtime); mkdirSync(folder); writeFileSync(fixturePath, 'Private fixture only')
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'finder-fixture', title: 'Offline Finder Requests', commands: [{ name: 'run', mode: 'view' }] }))
   writeFileSync(join(folder, 'run.js'), `const React=require('react');const api=require('@raycast/api');const {List,Action,ActionPanel,showHUD,showInFinder,Clipboard,Form}=api;global.fetch=()=>{throw Error('Network prohibited')};const fixturePath=${JSON.stringify(fixturePath)};\n${source}`)
   const selected = install.prepare(folder, 'run'); install.approve(selected.digest); install.enable()
-  const opening = manager.start(owner); if (manager.childPid) groups.add(manager.childPid); await opening
+  await manager.start(owner)
   const latest = () => messages.findLast(message => message.type === 'ready' || message.type === 'patch')!
   const wait = async (check: () => boolean, expectedError?: RegExp) => { const end = performance.now() + 3000; while (!check() && (!errors.length || expectedError) && performance.now() < end) await new Promise(resolve => setTimeout(resolve, 5)); if (!expectedError) assert.deepEqual(errors, []); else for (const error of errors) assert.match(error, expectedError); assert.ok(check(), `Expected Finder request state; actual ${JSON.stringify(messages)}`) }
   const begin = (label: string) => { const frame = latest(), eventId = String(nodes(frame.root as ViewNode).find(node => node.type === 'raycast-action' && node.props.title === label)?.props.actionEventId), after = messages.length; assert.notEqual(eventId, 'undefined'); manager.send(owner, { sessionId: frame.sessionId, revision: frame.revision, eventId, kind: 'action' }); return { frame, eventId, after } }
