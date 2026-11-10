@@ -49,8 +49,10 @@ test('Translate preference reads use bounded no-follow regular-file admission', 
       assert.equal(spawnSync('/usr/bin/mkfifo', [fifo]).status, 0)
       const module = pathToFileURL(resolve('src/trusted-raycast-preferences.ts')).href
       const child = spawnSync(process.execPath, ['--input-type=module', '-e', `import { loadTrustedRaycastPreferenceState } from ${JSON.stringify(module)}; if (loadTrustedRaycastPreferenceState(process.argv[1]).configured) process.exit(2)`, fifo], { timeout: 1500, killSignal: 'SIGKILL' })
-      assert.throws(() => process.kill(child.pid, 0), { code: 'ESRCH' })
       assert.equal(child.status, 0, child.error?.message ?? child.stderr.toString())
+      assert.ok(child.pid > 0)
+      assert.equal(child.error, undefined)
+      assert.equal(child.signal, null)
     }
   } finally { rmSync(root, { recursive: true, force: true }) }
 })

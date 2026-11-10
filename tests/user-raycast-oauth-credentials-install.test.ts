@@ -80,7 +80,9 @@ test('a separate first-party Node process restores encrypted tokens without exec
   `
   const child = spawnSync(process.execPath, ['--input-type=module', '-e', source], { encoding: 'utf8', timeout: 10000, env: { ...process.env, NODE_DISABLE_COMPILE_CACHE: '1' } })
   assert.equal(child.status, 0, child.stderr); assert.equal(child.signal, null); assert.equal(child.stdout, 'Owned credential reopen passed')
-  assert.ok(child.pid > 0); assert.throws(() => process.kill(child.pid, 0), /ESRCH/); t.diagnostic('Stopped OAuth credential child: '+child.pid)
+  assert.ok(child.pid > 0)
+  assert.equal(child.error, undefined)
+  t.diagnostic('Joined OAuth credential child: ' + child.pid)
   assert.deepEqual(readFileSync(file), before)
   const after = lstatSync(file, { bigint: true })
   assert.equal(after.ino, stat.ino); assert.equal(after.mtimeNs, stat.mtimeNs); assert.equal(after.ctimeNs, stat.ctimeNs)

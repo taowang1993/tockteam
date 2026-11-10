@@ -12,7 +12,9 @@ test('bounded file admission rejects FIFOs without waiting for a writer', { skip
     assert.equal(spawnSync('/usr/bin/mkfifo', [fifo]).status, 0)
     const module = pathToFileURL(resolve('src/trusted-raycast-bounded-file.ts')).href
     const child = spawnSync(process.execPath, ['--input-type=module', '-e', `import { readBoundedRegularFile } from ${JSON.stringify(module)}; try { readBoundedRegularFile(process.argv[1], 128); process.exit(2) } catch { process.exit(0) }`, fifo], { timeout: 1500, killSignal: 'SIGKILL' })
-    assert.throws(() => process.kill(child.pid, 0), { code: 'ESRCH' })
     assert.equal(child.status, 0, child.error?.message ?? child.stderr.toString())
+    assert.ok(child.pid > 0)
+    assert.equal(child.error, undefined)
+    assert.equal(child.signal, null)
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
