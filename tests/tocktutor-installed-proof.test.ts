@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, realpat
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { stopChildProcess } from '../scripts/process-cleanup.mjs'
+import { LauncherOverlayController, resolveLauncherBounds } from '../src/launcher-window-controller.ts'
 
 test('owned inspector arms a real private Node child before its first entry side effect', {timeout:15000}, async context => {
   const { armInstalledBeforeEntry } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
@@ -53,7 +54,7 @@ test('inspector bind failure rejects immediately and requests owned cleanup', as
 test('primary placement is installed before windows and moves a hidden window before show', async () => {
   const { installInstalledPrimaryPlacement } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
   const app=new EventEmitter(),bounds={x:1600,y:0,width:1280,height:840},primary={id:1,workArea:{x:0,y:33,width:1512,height:949}};let visible=false
-  const window=Object.assign(new EventEmitter(),{id:7,setFocusable:()=>{},isFocusable:()=>false,isVisible:()=>visible,setPosition:(x:number,y:number)=>Object.assign(bounds,{x,y}),getBounds:()=>bounds,hide:()=>{visible=false},destroy:()=>{},show:()=>{visible=true},showInactive:()=>{visible=true}})
+  const window=Object.assign(new EventEmitter(),{id:7,setFocusable:()=>{},isFocusable:()=>false,isVisible:()=>visible,setPosition:(x:number,y:number)=>Object.assign(bounds,{x,y}),setBounds:(next:Partial<typeof bounds>)=>Object.assign(bounds,next),getBounds:()=>bounds,hide:()=>{visible=false},destroy:()=>{},show:()=>{visible=true},showInactive:()=>{visible=true}})
   const electron={app,BrowserWindow:{getAllWindows:()=>[]},screen:{getPrimaryDisplay:()=>primary,getDisplayMatching:()=>({id:bounds.x===0?1:2})}}
   try {
     let proof:any
@@ -81,7 +82,7 @@ test('secondary native proof windows cannot take focus when the app shows them',
     for(const id of [1,2]) {
       let focusable=true,visible=false,focused=false
       const bounds={x:0,y:33,width:840,height:720}
-      const window=Object.assign(new EventEmitter(),{id,setFocusable:(value:boolean)=>{focusable=value},isFocusable:()=>focusable,isVisible:()=>visible,setPosition:()=>{},getBounds:()=>bounds,hide:()=>{},destroy:()=>{},show:()=>{visible=true;focused=focusable},showInactive:()=>{visible=true}})
+      const window=Object.assign(new EventEmitter(),{id,setFocusable:(value:boolean)=>{focusable=value},isFocusable:()=>focusable,isVisible:()=>visible,setPosition:()=>{},setBounds:(next:Partial<typeof bounds>)=>Object.assign(bounds,next),getBounds:()=>bounds,hide:()=>{},destroy:()=>{},show:()=>{visible=true;focused=focusable},showInactive:()=>{visible=true}})
       app.emit('browser-window-created',{},window);window.show()
       assert.equal(focusable,false);assert.equal(focused,false)
     }
@@ -92,7 +93,7 @@ test('primary placement accepts a late ready event after a verified inactive sho
   const { installInstalledPrimaryPlacement } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
   const app=new EventEmitter(),primary={id:1,workArea:{x:0,y:33,width:1512,height:949}},bounds={x:0,y:33,width:840,height:720}
   let visible=false,destroyed=false,moves=0,proof:any
-  const window=Object.assign(new EventEmitter(),{id:7,setFocusable:()=>{},isFocusable:()=>false,isVisible:()=>visible,setPosition:()=>{moves++},getBounds:()=>bounds,hide:()=>{visible=false},destroy:()=>{destroyed=true},show:()=>{visible=true},showInactive:()=>{visible=true}})
+  const window=Object.assign(new EventEmitter(),{id:7,setFocusable:()=>{},isFocusable:()=>false,isVisible:()=>visible,setPosition:()=>{moves++},setBounds:(next:Partial<typeof bounds>)=>Object.assign(bounds,next),getBounds:()=>bounds,hide:()=>{visible=false},destroy:()=>{destroyed=true},show:()=>{visible=true},showInactive:()=>{visible=true}})
   const electron={app,BrowserWindow:{getAllWindows:()=>[]},screen:{getPrimaryDisplay:()=>primary,getDisplayMatching:()=>primary}}
   try {
     installInstalledPrimaryPlacement(electron,(value:any)=>{proof=structuredClone(value)})
@@ -104,6 +105,56 @@ test('primary placement accepts a late ready event after a verified inactive sho
     assert.throws(()=>window.showInactive(),/primary display/u)
     assert.equal(destroyed,true)
   } finally {delete (globalThis as Record<string,unknown>).__tocktutorInstalledPlacement}
+})
+
+test('primary placement keeps a visible Launcher on the authorized display when shown again', async () => {
+  const { installInstalledPrimaryPlacement } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
+  const app = new EventEmitter()
+  const primary = { id: 1, workArea: { x: 0, y: 33, width: 1512, height: 949 } }
+  const secondary = { id: 2, workArea: { x: 1512, y: 33, width: 1920, height: 1047 } }
+  let workArea = primary.workArea
+  let bounds = { x: 0, y: 33, width: 750, height: 475 }
+  let visible = false, destroyed = false
+  const applied: (typeof bounds)[] = []
+  const events = new EventEmitter()
+  const window = Object.assign(events, {
+    id: 7, webContents: Object.assign(new EventEmitter(), { id: 7, send: () => {} }),
+    setFocusable: () => {}, isFocusable: () => false, isFocused: () => false, isVisible: () => visible,
+    isDestroyed: () => destroyed, destroy: () => { destroyed = true; events.emit('closed') },
+    setPosition: (x: number, y: number) => { bounds = { ...bounds, x, y } },
+    setBounds: (next: Partial<typeof bounds>) => { bounds = { ...bounds, ...next }; applied.push(bounds) },
+    getBounds: () => ({ ...bounds }), setAlwaysOnTop: () => {}, setVisibleOnAllWorkspaces: () => {},
+    hide: () => { visible = false }, show: () => assert.fail('proof window should show inactive'),
+    focus: () => assert.fail('proof window must stay inactive'),
+    showInactive: () => { visible = true }, loadURL: async () => {},
+  })
+  const electron = { app, BrowserWindow: { getAllWindows: () => [] }, screen: {
+    getPrimaryDisplay: () => primary, getDisplayMatching: (frame: typeof bounds) => frame.x >= secondary.workArea.x ? secondary : primary,
+  } }
+  const controller = new LauncherOverlayController({
+    createWindow: () => { app.emit('browser-window-created', {}, window); return window },
+    getDisplayWorkArea: () => workArea, globalShortcut: { register: () => false, unregister: () => {} },
+    loadWindow: async () => {}, platform: 'darwin', showInactive: true, registerWindow: () => {},
+  })
+  let proof: any
+  try {
+    installInstalledPrimaryPlacement(electron, (value: any) => { proof = structuredClone(value) })
+    await controller.show()
+    const first = window.getBounds()
+    workArea = secondary.workArea
+    await controller.show()
+    assert.equal(controller.getState().visible, true)
+    assert.equal(destroyed, false)
+    assert.deepEqual(applied, [resolveLauncherBounds(primary.workArea), first])
+    assert.deepEqual(proof.windows[0].firstShow, { displayId: primary.id, bounds: first })
+    assert.deepEqual(proof.windows[0].constrainedBounds, { requested: resolveLauncherBounds(secondary.workArea), applied: first })
+    assert.throws(() => window.setBounds({ width: primary.workArea.width + 1 }), /frame does not fit the primary work area/u)
+    assert.equal(destroyed, true)
+    assert.equal(applied.length, 2, 'oversized bounds must never reach the native window')
+  } finally {
+    controller.dispose()
+    delete (globalThis as Record<string, unknown>).__tocktutorInstalledPlacement
+  }
 })
 
 test('installed placement accepts only a complete window and available screen inside the primary display', async () => {

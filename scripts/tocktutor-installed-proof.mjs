@@ -84,20 +84,42 @@ export function installInstalledPrimaryPlacement(electron, writeProof) {
   writeProof?.(proof)
   electron.app.prependListener('browser-window-created',(_event,window)=>{
     const primary = electron.screen.getPrimaryDisplay()
-    const inside = bounds => bounds.x>=primary.workArea.x && bounds.y>=primary.workArea.y && bounds.width>0 && bounds.height>0 && bounds.x+bounds.width<=primary.workArea.x+primary.workArea.width && bounds.y+bounds.height<=primary.workArea.y+primary.workArea.height
+    const area = primary.workArea
+    const inside = bounds => bounds.x>=area.x && bounds.y>=area.y && bounds.width>0 && bounds.height>0 && bounds.x+bounds.width<=area.x+area.width && bounds.y+bounds.height<=area.y+area.height
+    const onPrimary = bounds => inside(bounds) && electron.screen.getDisplayMatching(bounds).id===primary.id
     const refuse = message => {window.hide();window.destroy();throw Error(message)}
     const place = () => {
       if(window.isVisible())refuse('Window became visible before primary placement')
-      window.setPosition(primary.workArea.x,primary.workArea.y)
-      if(!inside(window.getBounds()) || electron.screen.getDisplayMatching(window.getBounds()).id!==primary.id)refuse('Complete window frame does not fit the primary work area')
+      window.setPosition(area.x,area.y)
+      if(!onPrimary(window.getBounds()))refuse('Complete window frame does not fit the primary work area')
     }
     place()
     window.setFocusable(false)
     if(window.isFocusable())refuse('Private proof window can take focus')
     const record={id:window.id,visibleBeforePlacement:false,focusable:window.isFocusable(),primaryDisplayId:primary.id,displayId:primary.id,bounds:window.getBounds()}
+    const setBounds = window.setBounds.bind(window)
+    window.setBounds = (bounds, ...options) => {
+      const current = window.getBounds()
+      const requested = { ...current, ...bounds }
+      // The Launcher recalculates its bounds from the pointer display on every show.
+      const permitted = inside(requested) ? requested : {
+        ...requested,
+        x: Math.min(Math.max(current.x, area.x), area.x + area.width - requested.width),
+        y: Math.min(Math.max(current.y, area.y), area.y + area.height - requested.height),
+      }
+      if (!onPrimary(permitted)) refuse('Requested window frame does not fit the primary work area')
+      const result = setBounds(permitted, ...options)
+      const applied = window.getBounds()
+      if (!onPrimary(applied)) refuse('Window bounds left the verified primary display')
+      if (permitted !== requested) {
+        record.constrainedBounds = { requested, applied }
+        writeProof?.(proof)
+      }
+      return result
+    }
     window.prependOnceListener('ready-to-show',()=>{
       if(window.isVisible()) {
-        if(!record.firstShow || !inside(window.getBounds()) || electron.screen.getDisplayMatching(window.getBounds()).id!==primary.id)refuse('Ready window left the verified primary display')
+        if(!record.firstShow || !onPrimary(window.getBounds()))refuse('Ready window left the verified primary display')
       } else place()
       record.readyToShow=true;writeProof?.(proof)
     })
@@ -107,9 +129,11 @@ export function installInstalledPrimaryPlacement(electron, writeProof) {
     const observeShown = () => {
       if(!window.isVisible())return
       clearInterval(visibilityTimer)
-      const shown = electron.screen.getDisplayMatching(window.getBounds())
-      record.firstShow={displayId:shown.id,bounds:window.getBounds()};writeProof?.(proof)
-      if(shown.id!==primary.id || !inside(window.getBounds()))refuse('First show left the primary display')
+      const bounds = window.getBounds()
+      if(!onPrimary(bounds))refuse('Shown window left the primary display')
+      if(!record.firstShow) {
+        record.firstShow={displayId:primary.id,bounds};writeProof?.(proof)
+      }
     }
     const inactiveShow=window.showInactive.bind(window)
     for(const method of ['show','showInactive']) {
