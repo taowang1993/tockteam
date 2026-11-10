@@ -1,0 +1,293 @@
+{
+  "head": "905a1a7c9147436faa46e1d9c02eff738c161fe2",
+  "build": "5457546e20a1bb6a7db2466a2d42a965f98872e1",
+  "packageProof": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-s3XVPK/result.json",
+  "packageSha": "c19d7aec7f8dc4f9c1d81cbb6d0b50ec3185372f301dd7f9fedd09decc81ee68",
+  "bundleSha": "2422feecfc87c8566ee13daa4ada7f8aa74773897ea9420796e12f2a33de6727",
+  "asarSha": "67ac50ed24e8d5e1cc15cd194f1befba2f90027080995b40ad4dbdbd25d12e12",
+  "nativeSha": "52313c56c766fd3904d9b777b0989779273ec5841ac34a488d512f561ff7479d",
+  "executableSha": "1b353fb10e18b7693beec04e40b71240f0981ee4efd1284f33dbdf2282c342f3",
+  "witnessSha": "37af39247bd26fb7b930233dff98b6df364474876886f4b7e70aea29826d4a4c",
+  "artworkSha": "cc4cba8ffb093e4959757ec762f1f6ee2a3e33a4e50791c929077843ff6f0ceb",
+  "resources": [
+    {
+      "stage": "preflight",
+      "availableMemory": 37980766208,
+      "constrainedMemory": 0,
+      "freeMemory": 7631601664,
+      "totalMemory": 68719476736,
+      "rss": 211779584,
+      "heapTotal": 73121792,
+      "heapUsed": 48474160,
+      "external": 40472006,
+      "arrayBuffers": 10399801,
+      "diskFreeBytes": 308803678208,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "prelaunch",
+      "availableMemory": 36387848192,
+      "constrainedMemory": 0,
+      "freeMemory": 7798636544,
+      "totalMemory": 68719476736,
+      "rss": 304152576,
+      "heapTotal": 111984640,
+      "heapUsed": 46627800,
+      "external": 63414624,
+      "arrayBuffers": 33319011,
+      "diskFreeBytes": 309022773248,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "owned-app-ready",
+      "availableMemory": 34273820672,
+      "constrainedMemory": 0,
+      "freeMemory": 5336956928,
+      "totalMemory": 68719476736,
+      "rss": 320782336,
+      "heapTotal": 117407744,
+      "heapUsed": 60917376,
+      "external": 33670098,
+      "arrayBuffers": 3420127,
+      "diskFreeBytes": 308979253248,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "retired",
+      "availableMemory": 37312462848,
+      "constrainedMemory": 0,
+      "freeMemory": 6840713216,
+      "totalMemory": 68719476736,
+      "rss": 380928000,
+      "heapTotal": 184123392,
+      "heapUsed": 53897528,
+      "external": 74047251,
+      "arrayBuffers": 43798656,
+      "diskFreeBytes": 308977582080,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    }
+  ],
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-teardown.noindex-sw5NzE/signed-run.noindex-oKa3w0",
+  "protectedFiles": 16351,
+  "protectedDigest": "9e3b130bdda0415df7bb469b936d67e3189314532c6e6c6eda41a43a58f797ab",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "rendererPortOwnedBeforeConnection": true,
+  "focus": {
+    "checkpoint": "before-direct-native-exit",
+    "focusedWindowCount": 0,
+    "windows": [
+      {
+        "focused": false,
+        "id": 1
+      }
+    ]
+  },
+  "armed": {
+    "pid": 31279,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-s3XVPK/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "nativeSha": "52313c56c766fd3904d9b777b0989779273ec5841ac34a488d512f561ff7479d",
+    "witnessSha": "37af39247bd26fb7b930233dff98b6df364474876886f4b7e70aea29826d4a4c",
+    "settled": {
+      "init": 2,
+      "before": 2,
+      "after": 2
+    },
+    "pixels": [
+      {
+        "sha256": "34435973107f1cf3d63382b75754cc84ef6aacbdd3035a4225625f4b2945dc77",
+        "bytes": 2463,
+        "width": 80,
+        "height": 80
+      },
+      {
+        "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+        "bytes": 657,
+        "width": 80,
+        "height": 80
+      }
+    ]
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "assessment": {
+    "versions": {
+      "electron": "42.3.0",
+      "node": "24.15.0",
+      "uv": "1.51.0"
+    },
+    "positiveControl": [
+      {
+        "sha256": "34435973107f1cf3d63382b75754cc84ef6aacbdd3035a4225625f4b2945dc77",
+        "bytes": 2463,
+        "width": 80,
+        "height": 80
+      },
+      {
+        "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+        "bytes": 657,
+        "width": 80,
+        "height": 80
+      }
+    ],
+    "admitted": 8,
+    "pendingAtQuit": 8,
+    "nativePoolTailReached": true,
+    "environmentCleanupHookRan": true,
+    "perProductJobCompletionStatusObserved": false,
+    "perProductJobCancelledStatusObserved": false
+  },
+  "eventsSha": "816ae373639c3f566581b10d4557026609025934a006cc0f556457f7aabcf1e2",
+  "events": [
+    {
+      "event": "settled-control",
+      "pid": 31279,
+      "hooks": {
+        "init": 2,
+        "before": 2,
+        "after": 2
+      },
+      "pixels": [
+        {
+          "sha256": "34435973107f1cf3d63382b75754cc84ef6aacbdd3035a4225625f4b2945dc77",
+          "bytes": 2463,
+          "width": 80,
+          "height": 80
+        },
+        {
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "bytes": 657,
+          "width": 80,
+          "height": 80
+        }
+      ],
+      "versions": {
+        "electron": "42.3.0",
+        "node": "24.15.0",
+        "uv": "1.51.0"
+      }
+    },
+    {
+      "event": "armed",
+      "pid": 31279
+    },
+    {
+      "event": "native-blocker-start",
+      "pid": 31279,
+      "status": 0
+    },
+    {
+      "event": "exit-request",
+      "pid": 31279,
+      "hooks": {
+        "init": 8,
+        "before": 0,
+        "after": 0
+      },
+      "fulfilled": 0,
+      "rejected": 0,
+      "symbolJobs": 4,
+      "artworkJobs": 4,
+      "bothBusy": true
+    },
+    {
+      "event": "app-quit",
+      "pid": 31279,
+      "code": 0,
+      "hooks": {
+        "init": 8,
+        "before": 0,
+        "after": 0
+      },
+      "fulfilled": 0,
+      "rejected": 0
+    },
+    {
+      "event": "native-blocker-finish",
+      "pid": 31279,
+      "status": 0
+    },
+    {
+      "event": "native-blocker-complete",
+      "pid": 31279,
+      "status": 0
+    },
+    {
+      "event": "native-pool-tail",
+      "pid": 31279,
+      "status": 0
+    },
+    {
+      "event": "native-tail-complete",
+      "pid": 31279,
+      "status": 0
+    },
+    {
+      "event": "native-environment-cleanup",
+      "pid": 31279,
+      "status": 0
+    }
+  ],
+  "placement": {
+    "armedBeforeWindows": true,
+    "windows": [
+      {
+        "id": 1,
+        "visibleBeforePlacement": false,
+        "focusable": false,
+        "primaryDisplayId": 1,
+        "displayId": 1,
+        "bounds": {
+          "x": 0,
+          "y": 33,
+          "width": 1280,
+          "height": 840
+        },
+        "readyToShow": true,
+        "showAttempt": {
+          "method": "showInactive",
+          "requestedMethod": "showInactive",
+          "visibleAfterReturn": true,
+          "bounds": {
+            "x": 0,
+            "y": 33,
+            "width": 1280,
+            "height": 840
+          }
+        },
+        "firstShow": {
+          "displayId": 1,
+          "bounds": {
+            "x": 0,
+            "y": 33,
+            "width": 1280,
+            "height": 840
+          }
+        },
+        "closed": true
+      }
+    ]
+  },
+  "retirementRetries": [
+    {
+      "witnessed": 0,
+      "group": 0,
+      "runMarkers": 0
+    }
+  ],
+  "observed": 53
+}
