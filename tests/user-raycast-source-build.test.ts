@@ -3,21 +3,19 @@ import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync,
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
+import { observeSpawnedChildren } from './fixtures/user-raycast-child-retirement.ts'
 import { buildUserRaycastSource } from '../src/user-raycast-source-build.ts'
 import { digestFiles, readFiles, UserRaycastInstall } from '../src/user-raycast-install.ts'
 import type { UserRaycastSourceCandidate } from '../src/user-raycast-registry.ts'
 
-function assertProcessGroupStopped(pid: number): void {
-  for (const target of [pid, -pid]) {
-    let failure: unknown
-    try { process.kill(target, 0) } catch (error) { failure = error }
-    assert.equal((failure as NodeJS.ErrnoException | undefined)?.code, 'ESRCH', `Owned process or group ${target} should be gone`)
-  }
-}
-
 test('approved source builds accept both exact SDK CLI paths and reject other entries before execution', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-sdk-entry-'))
-  t.after(() => rmSync(root, { recursive: true, force: true }))
+  t.after(() => {
+    for (const child of children.matching(args => args.some(arg => arg.startsWith(root + '/')))) child.assertRetired()
+    rmSync(root, { recursive: true, force: true })
+    assert.equal(existsSync(root), false)
+  })
   const source = join(root, 'source'); mkdirSync(join(source, 'src'), { recursive: true })
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'entry-test', title: 'Entry Test', license: 'MIT', commands: [{ name: 'index', mode: 'no-view' }] }))
   writeFileSync(join(source, 'package-lock.json'), JSON.stringify({ name: 'entry-test', lockfileVersion: 3 }))
@@ -34,18 +32,23 @@ test('approved source builds accept both exact SDK CLI paths and reject other en
     if (index < 2) {
       const built = await build
       assert.equal(readFileSync(join(built, 'index.js'), 'utf8'), 'module.exports.default = () => 42')
-      assertProcessGroupStopped(Number(readFileSync(join(workspace, 'source/sdk-pid'), 'utf8')))
+      children.capture(Number(readFileSync(join(workspace, 'source/sdk-pid'), 'utf8'))).assertRetired({ group: true })
     } else {
       await assert.rejects(build, /supported Raycast build tool/)
       assert.equal(existsSync(join(workspace, 'source/sdk-pid')), false, `${entry} must not launch the SDK`)
     }
-    assertProcessGroupStopped(Number(readFileSync(join(workspace, 'source/npm-pid'), 'utf8')))
+    children.capture(Number(readFileSync(join(workspace, 'source/npm-pid'), 'utf8'))).assertRetired({ group: true })
   }
 })
 
 test('approved source build uses the pinned SDK without lifecycle scripts and retains all commands and assets', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-build-'))
-  t.after(() => rmSync(root, { recursive: true, force: true }))
+  t.after(() => {
+    for (const child of children.matching(args => args.some(arg => arg.startsWith(root + '/')))) child.assertRetired()
+    rmSync(root, { recursive: true, force: true })
+    assert.equal(existsSync(root), false)
+  })
   const source = join(root, 'source'); mkdirSync(join(source, 'src'), { recursive: true }); mkdirSync(join(source, 'vendor', '@scope', 'utility'), { recursive: true })
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'uuid-generator', title: 'UUID Generator', license: 'MIT', icon: 'icon.png', commands: [{ name: 'generate', mode: 'no-view' }, { name: 'menu-bar', mode: 'menu-bar' }], scripts: { preinstall: 'exit 80' } }))
   writeFileSync(join(source, 'package-lock.json'), JSON.stringify({ name: 'uuid-generator', lockfileVersion: 3, packages: { '': { name: 'uuid-generator' } } }))
@@ -121,8 +124,8 @@ fs.writeFileSync(path.join(sdk, 'bin/run.js'), ${JSON.stringify(sdkSource)});
     assert.deepEqual(sdkProof.args, ['build', '-e', 'dev', '-o', join(workspace, 'output')])
     assert.ok(Number.isSafeInteger(proof.ppid) && proof.ppid > 0)
     assert.ok(Number.isSafeInteger(sdkProof.ppid) && sdkProof.ppid > 0)
-    assertProcessGroupStopped(proof.pid)
-    assertProcessGroupStopped(sdkProof.pid)
+    children.capture(proof.pid).assertRetired({ group: true })
+    children.capture(sdkProof.pid).assertRetired({ group: true })
     t.diagnostic(`fake npm pid=${proof.pid} ppid=${proof.ppid}; fake SDK pid=${sdkProof.pid} ppid=${sdkProof.ppid}; both process groups exited`)
     assert.equal(readFileSync(join(built, 'generate.js'), 'utf8'), 'module.exports={default:()=>42}')
     assert.equal(readFileSync(join(built, 'menu-bar.js'), 'utf8'), 'module.exports={default:()=>42}')
@@ -146,8 +149,8 @@ fs.writeFileSync(path.join(sdk, 'bin/run.js'), ${JSON.stringify(sdkSource)});
     assert.equal(install.prepare(menuBuilt, 'menu-bar').mode, 'menu-bar')
     const menuProof = JSON.parse(readFileSync(join(menuWorkspace, 'source', 'npm-proof.json'), 'utf8')) as { pid: number; ppid: number }
     const menuSdkProof = JSON.parse(readFileSync(join(menuWorkspace, 'source', 'sdk-proof.json'), 'utf8')) as { pid: number; ppid: number }
-    assertProcessGroupStopped(menuProof.pid)
-    assertProcessGroupStopped(menuSdkProof.pid)
+    children.capture(menuProof.pid).assertRetired({ group: true })
+    children.capture(menuSdkProof.pid).assertRetired({ group: true })
     t.diagnostic(`menu fake npm pid=${menuProof.pid} ppid=${menuProof.ppid}; fake SDK pid=${menuSdkProof.pid} ppid=${menuSdkProof.ppid}; both process groups exited`)
   } finally { if (previousToken === undefined) delete process.env.NPM_TOKEN; else process.env.NPM_TOKEN = previousToken }
 })
