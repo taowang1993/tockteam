@@ -6,10 +6,10 @@ import { replaceMacBundle, validateMacBundle } from './install-mac.mjs'
 import { fingerprintMacBundle, fingerprintMacBundleFile } from './raycast-private-bundle.mjs'
 
 const repo = resolve(import.meta.dirname, '..')
-const identity = path => {
+const identity = (path, canonical = true) => {
   const stat = lstatSync(path)
   assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === process.getuid(), 'Private install directory is unavailable')
-  assert.equal(realpathSync(path), path, 'Private install directory must not traverse links')
+  if (canonical) assert.equal(realpathSync(path), path, 'Private install directory must not traverse links')
   return { dev: stat.dev, ino: stat.ino, uid: stat.uid, mode: stat.mode }
 }
 const asarDigest = app => {
@@ -46,7 +46,15 @@ export function createPrivateMacInstallation(options) {
     return active
   }
   const validate = options.validateBundle ?? validateMacBundle
-  const assertParents = () => { for (const [path, expected] of parents) assert.deepEqual(identity(path), expected, 'Private install directory changed') }
+  const assertParents = (entry = false) => {
+    let outer = true
+    for (const [path, expected] of parents) {
+      // Every descendant is a direct owned child. A canonical outer root plus each
+      // non-symlink directory identity establishes the same ancestry on every entry.
+      assert.deepEqual(identity(path, !entry || outer), expected, 'Private install directory changed')
+      outer = false
+    }
+  }
   const assertSource = () => { assert.deepEqual(identity(source), sourceIdentity, 'Source package identity changed'); assert.equal(asarDigest(source), options.asarSha256, 'Source package changed') }
   const assertBundle = (path, expected) => { assert.deepEqual(identity(path), expected, 'Owned installed bundle changed'); assert.equal(asarDigest(path), options.asarSha256, 'Owned installed payload changed'); if (options.bundle) assert.deepEqual(fingerprintMacBundle(path), options.bundle, 'Owned installed bundle differs from its producer seal') }
   const assertInventory = () => {
@@ -58,7 +66,7 @@ export function createPrivateMacInstallation(options) {
   }
   const copy = options.copyBundle ?? (async (from, pending, signal) => {
     await cp(from, pending, { recursive: true, dereference: false, verbatimSymlinks: true, force: false, errorOnExist: true,
-      mode: constants.COPYFILE_FICLONE, filter: () => { signal?.throwIfAborted(); assertParents(); return true } })
+      mode: constants.COPYFILE_FICLONE, filter: () => { signal?.throwIfAborted(); assertParents(true); return true } })
   })
   const replace = async (forceFailure, signal) => {
     signal?.throwIfAborted(); assertInventory()
