@@ -2013,6 +2013,7 @@ function initializeLauncher(): void {
   resetLauncherWorkflowFixtureMarker()
   resetLauncherBrowserFixtureMarker()
   const repository = requireLauncherPersistence()
+  let userRaycastMutationReady: Promise<void> = Promise.resolve()
   let commandShortcutRegistrations: ReturnType<typeof createLauncherCommandShortcutRegistrations> | undefined
   let commandShortcutIntents: ReturnType<typeof createLauncherCommandShortcutIntents> | undefined
   let commandShortcutRecording: ReturnType<typeof createLauncherCommandShortcutRecording> | undefined
@@ -3362,7 +3363,9 @@ function initializeLauncher(): void {
     const rescanSignal = preserveSignal === undefined
       ? invalidationSignal
       : AbortSignal.any([invalidationSignal, preserveSignal])
-    return await coreSearch.rescan(rescanSignal, preserveSignal)
+    const refreshing = coreSearch.rescan(rescanSignal, preserveSignal)
+    if (reason === 'installed-command-metadata') userRaycastMutationReady = Promise.allSettled([userRaycastMutationReady, refreshing]).then(() => undefined)
+    return await refreshing
   }
   launcherRescan = rescan
   const onWindowCleared = (window: { webContents: { id: number } }, webContentsId: number): void => {
@@ -3698,7 +3701,6 @@ function initializeLauncher(): void {
       for (const release of remove.reverse()) release()
     }
   }
-  let userRaycastMutationReady: Promise<void> = Promise.resolve()
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,
     buildStorageList: (owner, request, isCurrent) => runUserRaycastBuildStorageRequest(owner, isCurrent, (controller, context) => controller.list(context, request.after)),
@@ -3984,7 +3986,7 @@ function initializeLauncher(): void {
       },
       search: async (searchTerm) => {
         await launcherOwnerReady
-        // Back can leave management after its write but before its index refresh finishes.
+        // A command or management view can close after its write while search indexing is still pending.
         let mutation: Promise<void>
         do { mutation = userRaycastMutationReady; await mutation }
         while (mutation !== userRaycastMutationReady)

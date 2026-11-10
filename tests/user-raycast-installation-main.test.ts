@@ -38,6 +38,7 @@ function productionBindings() {
     if (ts.isNewExpression(node) && ['UserRaycastInstallCatalog', 'UserRaycastInstallSelection', 'UserRaycastCommandOwner'].includes(node.expression.getText(source))) {
       const name = node.expression.getText(source), values = constructors.get(name) ?? []; values.push(node.getText(source)); constructors.set(name, values)
     }
+    if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'rescan') callbacks.set('rescan', node.initializer!.getText(source))
     if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'userRaycastState') states.push(node.initializer!.getText(source))
     if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'presentCommandShortcuts') presentations.push(node.initializer!.getText(source))
     if (ts.isCallExpression(node) && node.expression.getText(source) === 'registerUserRaycastIpcHandlers') {
@@ -68,14 +69,14 @@ function fixture(t: TestContext) {
   const commandFallbacks = createLauncherCommandFallbackStore(repository as any, commandSettingsOperations)
   const syncCommandShortcuts = () => {}
   let closes = 0, current = true, chooseCount = 0, reply = async (_options: any) => ({ response: 0 }), stop = async () => {}
-  const owner = { webContentsId: 31 }, window = { isDestroyed: () => !current, webContents: { id: 31, isDestroyed: () => !current } }, warnings: any[] = [], starts: unknown[] = []
+  const owner = { webContentsId: 31 }, window = { isDestroyed: () => !current, webContents: { id: 31, isDestroyed: () => !current, send: () => {} } }, warnings: any[] = [], starts: unknown[] = []
   const dialog = { showOpenDialog: async () => { chooseCount++; return { canceled: false, filePaths: [secondSource] } }, showMessageBox: async (actual: unknown, options: any) => { assert.equal(actual, window); warnings.push(options); return reply(options) } }
   const context = { join, UserRaycastInstallCatalog, UserRaycastInstallSelection, UserRaycastCommandOwner: class { constructor(options: object) { return options } },
     repository, commandSettingsOperations, commandFallbacks, syncCommandShortcuts, clearCommandShortcutAvailability: () => {},
     runLauncherSettingsOperation: (operation: () => Promise<void>) => operation(), launcherInvalidationController: new AbortController(),
     launcherPersistentSetsSync: () => {}, commandShortcutRegistrations: { states: (): readonly LauncherCommandShortcutRegistration[] => [] }, projectUserRaycastCommandShortcutState,
     presentCommandShortcuts: undefined as ((state: UserRaycastStatus) => UserRaycastStatus) | undefined, commandShortcutInventoryRevision: {},
-    LAUNCHER_COMMAND_SHORTCUT_SETTING,
+    LAUNCHER_COMMAND_SHORTCUT_SETTING, USER_RAYCAST_IPC,
     createLauncherCommandShortcutStore, createLauncherCommandAliasStore, createLauncherCommandVisibilityStore,
     createLauncherCommandSettingsRetirement, createLauncherInstalledCommandVisibilityStore, createLauncherExtensionAppearanceStore,
     app: { getPath: (name: string) => { assert.equal(name, 'userData'); return root } }, quitting: false, launcherOwnerGeneration: 0, trustedRaycastDenyEffectsProofEnabled: false, userRaycastSourceBusy: false, userRaycastRegistry: undefined,
@@ -84,7 +85,9 @@ function fixture(t: TestContext) {
     userRaycast: { busy: false, menuActive: false, close: async () => { closes++; await stop() }, start: async (...args: unknown[]) => { starts.push(args) } },
     BrowserWindow: { getAllWindows: () => current ? [window] : [] }, destroyUserRaycastMenu: () => {}, userRaycastDesktopMenu: undefined as { restore: (current?: () => boolean) => Promise<boolean> } | undefined,
     restoreUserRaycastMenus: undefined as (() => Promise<void>) | undefined, userRaycastRefresh: undefined as { sync: () => void } | undefined, appendLog: () => {}, rescan: async () => {},
-    userRaycastMutationReady: Promise.resolve(), launcherOwnerReady: Promise.resolve(), coreSearch: undefined as ReturnType<typeof createLauncherCoreSearch> | undefined,
+    userRaycastMutationReady: Promise.resolve(), launcherOwnerReady: Promise.resolve(),
+    launcherRescan: undefined as ((owner?: unknown, preserveSignal?: AbortSignal, reason?: string) => Promise<unknown>) | undefined,
+    invalidateAllLauncherProviders: (_reason: string) => new AbortController().signal, coreSearch: undefined as ReturnType<typeof createLauncherCoreSearch> | undefined,
     launcherSurfaceSettings: () => ({ fuzziness: 0.5, maxSearchResultItems: 10, searchEngineId: 'fuzzysort' as const }),
     dialog, showDesktopOpenDialog: dialog.showOpenDialog, showDesktopMessageBox: dialog.showMessageBox,
   }
@@ -442,6 +445,53 @@ for (const navigation of ['button', 'Escape', 'Backspace'] as const) test(`root 
   assert.deepEqual(result.sections.flatMap(section => section.items).map(item => item.id), ['user-raycast:legacy:run'])
   assert.deepEqual(readFileSync(f.privatePath), original)
   assert.deepEqual(f.starts, []); assert.equal(existsSync(f.marker), false)
+})
+
+test('root search waits for the executing command’s saved subtitle to reach the index', async t => {
+  const f = fixture(t)
+  const installedSearch = createUserRaycastLauncherSearch(() => f.catalog)
+  const release = Promise.withResolvers<void>()
+  let delayNextScan = false
+  const core = createLauncherCoreSearch({
+    async loadIndexedItems(signal) {
+      if (delayNextScan) await release.promise
+      return await installedSearch.loadIndexedItems(signal)
+    },
+    platform: 'macOS',
+  })
+  t.after(async () => await core.close())
+  await core.rescan()
+  f.context.coreSearch = core
+  const resultItem = (result: Awaited<ReturnType<typeof core.search>>) => result.sections.flatMap(section => section.items)
+    .find(item => item.id === 'user-raycast:legacy:run')
+  const rootSearch = () => f.call('rootSearch')('run') as ReturnType<typeof core.search>
+  assert.equal(resultItem(await rootSearch())?.description, 'first-extension')
+
+  delayNextScan = true
+  let refreshing: Promise<unknown> | undefined
+  const rescan = f.call('rescan') as NonNullable<typeof f.context.launcherRescan>
+  f.context.invalidateAllLauncherProviders = reason => {
+    assert.equal(reason, 'installed-command-metadata')
+    core.invalidate(reason)
+    return new AbortController().signal
+  }
+  f.context.launcherRescan = (...args) => refreshing = rescan(...args)
+  const subtitle = 'Saved Command Subtitle'
+  assert.equal(f.legacy.updateCommandMetadata(f.first.extensionId, 'run', f.first.digest, { subtitle }), subtitle)
+  f.ownerOptions().onMessage(f.owner, { type: 'metadata', extensionId: f.first.extensionId, sessionId: 'owned',
+    revision: 0, digest: f.first.digest, command: 'run', subtitle }, { mode: 'view' })
+  assert.ok(refreshing)
+  let published = false
+  const searching = rootSearch().then(result => { published = true; return result })
+  try {
+    await flush()
+    assert.equal(published, false, 'Search must wait for the saved subtitle to reach the index')
+  } finally {
+    release.resolve()
+    await refreshing
+  }
+  assert.equal(resultItem(await searching)?.description, subtitle)
+  assert.equal(existsSync(f.marker), false)
 })
 
 test('a rejected overlapping mutation cannot release the committed Enable refresh', async t => {
