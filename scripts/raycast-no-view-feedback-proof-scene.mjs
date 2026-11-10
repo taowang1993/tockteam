@@ -12,6 +12,7 @@ export async function runNoViewFeedbackProof(page, { fixtures, phase, shot, acti
   const search = page.locator('#launcher-search')
   const feedback = page.locator('[data-user-raycast-feedback]')
   const section = page.getByRole('region', { name: 'Background Refresh', exact: true })
+  const backToSearch = page.getByRole('button', { name: 'Back to Search', exact: true })
   const searchFocus = () => page.waitForFunction(() => document.activeElement?.id === 'launcher-search', null, { timeout: observationTimeout })
   const clock = () => { signal.throwIfAborted(); return performance.now() }
   const observe = async (label, sample, timeout = observationTimeout) => {
@@ -37,13 +38,10 @@ export async function runNoViewFeedbackProof(page, { fixtures, phase, shot, acti
   const openSettings = async () => {
     await page.locator('#launcher-local-extensions').click()
     await section.waitFor({ timeout: observationTimeout })
-    await assertSettingsSelected()
   }
   const assertSettingsFocus = async () => {
-    const settings = page.locator('[data-user-raycast]')
-    await settings.waitFor({ timeout: observationTimeout })
-    assert.equal(await settings.evaluate(element => element === document.activeElement), true,
-      'The installed-extension Settings view lost focus')
+    assert.equal(await backToSearch.evaluate(button => button === document.activeElement, undefined, { timeout: observationTimeout }), true,
+      'The Back to Search button lost focus in installed-extension Settings')
   }
   const selectedForeground = async () => {
     await search.fill(commands.foreground.title)
@@ -67,7 +65,7 @@ export async function runNoViewFeedbackProof(page, { fixtures, phase, shot, acti
     if (active === undefined && install.launchInfo(commands.foreground.name)?.subtitle === markers.foregroundFinished) return true
   })
   const returnToSearch = async query => {
-    await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
+    await backToSearch.click()
     await search.waitFor({ timeout: observationTimeout })
     await searchFocus()
     assert.equal(await search.inputValue(), query)
@@ -92,6 +90,7 @@ export async function runNoViewFeedbackProof(page, { fixtures, phase, shot, acti
   await openSettings()
   await assertSettingsFocus()
   await feedback.waitFor({ state: 'detached', timeout: observationTimeout })
+  await assertSettingsSelected()
   assert.equal(install.launchInfo(commands.foreground.name)?.subtitle, markers.foregroundFinished)
   await shot('packaged-no-view-feedback-settings.png')
   await returnToSearch(commands.foreground.title)
@@ -108,6 +107,7 @@ export async function runNoViewFeedbackProof(page, { fixtures, phase, shot, acti
   await finishForeground(second)
   await feedback.waitFor({ state: 'detached', timeout: observationTimeout })
   await assertSettingsFocus()
+  await assertSettingsSelected()
   await shot('packaged-no-view-feedback-late-settings.png')
   await returnToSearch(commands.foreground.title)
 
