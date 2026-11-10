@@ -9,18 +9,42 @@ import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { createUserRaycastCache } from '../src/user-raycast-cache.ts'
 import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const owner = { webContentsId: 17 }
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 async function fixture(t: TestContext) {
  const root=mkdtempSync(join(tmpdir(),'tockteam-form-store-')),runtime=join(root,'host'),install=new UserRaycastInstall(join(root,'installed'))
- const messages:UserRaycastMessage[]=[],errors:string[]=[],pids:number[]=[]
+ const rootIdentity=lstatSync(root)
+ t.diagnostic(`Owned form fixture root: ${root} dev=${rootIdentity.dev} ino=${rootIdentity.ino}`)
+ const children = observeSpawnedChildren(t), retirements: CapturedChildRetirement[] = []
+ const messages: UserRaycastMessage[] = [], errors: string[] = []
+ let started = 0
  const manager=new UserRaycastManager({install,runtime,nodePath:process.execPath,artifact,onMessage:(_owner,message)=>messages.push(message),onError:(_owner,error)=>errors.push(error.message)})
- t.after(async()=>{try{await manager.close();for(const pid of pids)assert.throws(()=>process.kill(-pid,0),/ESRCH/);t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`)}finally{rmSync(root,{recursive:true,force:true})}})
+ t.after(async()=>{
+  await manager.close()
+  assert.equal(retirements.length, started, 'Every launched child needs an original retirement receipt')
+  for(const receipt of retirements)receipt.assertRetired({group:true})
+  t.diagnostic(`Stopped owned process groups: ${retirements.map(receipt=>receipt.pid).join(', ')}`)
+  const currentRoot=lstatSync(root)
+  assert.ok(currentRoot.isDirectory() && currentRoot.dev === rootIdentity.dev && currentRoot.ino === rootIdentity.ino && currentRoot.uid === rootIdentity.uid,'Only the original form fixture root can be removed')
+  rmSync(root,{recursive:true,force:false})
+  t.diagnostic(`Removed owned form fixture root: ${root} dev=${rootIdentity.dev} ino=${rootIdentity.ino}`)
+ })
  await buildUserRaycast(runtime)
  let sourceSequence=0,requestSequence=0
  const select=(name:string,source:string,command='edit')=>{const folder=join(root,`source-${++sourceSequence}`);mkdirSync(folder);writeFileSync(join(folder,'package.json'),JSON.stringify({name,title:'Offline Stored Forms',commands:[{name:'edit',mode:'view'},{name:'other',mode:'view'}]}));for(const file of ['edit','other'])writeFileSync(join(folder,`${file}.js`),source);const selected=install.prepare(folder,command);install.approve(selected.digest);install.enable()}
- const open=async()=>{await manager.close();messages.length=0;errors.length=0;const opening=manager.start(owner);if(manager.childPid)pids.push(manager.childPid);await opening;assert.deepEqual(errors,[])}
+ const open = async () => {
+  await manager.close()
+  messages.length = 0; errors.length = 0
+  const opening = manager.start(owner)
+  if (manager.childPid) {
+   started++
+   retirements.push(children.capture(manager.childPid))
+  }
+  await opening
+  assert.deepEqual(errors, [])
+ }
  const latest=()=>messages.filter(m=>m.root).at(-1)!
  const nodes=(type:string):any[]=>{const found:any[]=[];const walk=(node:any):void=>{if(!node||typeof node==='string')return;if(node.type===type)found.push(node);for(const child of node.children??[])walk(child)};walk(latest().root);return found}
  const field=(id:string,index=0)=>{const node=nodes('raycast-text-field').filter(n=>n.props.id===id)[index];assert.ok(node,`Missing field ${id}`);return node}
@@ -28,7 +52,7 @@ async function fixture(t: TestContext) {
  const act=async(title='Submit Form')=>{const action=nodes('raycast-action').find(n=>n.props.title===title);assert.ok(action);const before=messages.length;manager.send(owner,{sessionId:latest().sessionId,revision:latest().revision,eventId:action.props.actionEventId,kind:'action'});const deadline=Date.now()+3000;while(!messages.slice(before).some(m=>m.type==='outcome')&&!errors.length&&Date.now()<deadline)await new Promise(r=>setTimeout(r,10));const outcome=messages.slice(before).find(m=>m.type==='outcome');assert.ok(outcome,JSON.stringify({errors,messages}));return outcome}
  const cache=(name:string,command='edit')=>{const selected=install.status();assert.ok(selected.installed&&selected.enabled);return createUserRaycastCache(install.cacheLocators(name,selected.digest),createUserRaycastStorage(install.statePath(name)).legacyCache)(`form:${command}`)}
  const payloads=(name:string)=>{const directory=cache(name).storageDirectory;return Object.fromEntries(readdirSync(directory).sort().map(file=>[file,readFileSync(join(directory,file))]))}
- return{root,install,manager,messages,errors,pids,select,open,latest,nodes,field,edit,act,cache,payloads}
+ return{root,install,manager,messages,errors,select,open,latest,nodes,field,edit,act,cache,payloads}
 }
 const shell=(fields:string,body='',submit='setAnswer(JSON.stringify(values))',actions='')=>`
  const React=require('react');const {Form,Action,ActionPanel,List,LocalStorage,Cache}=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};

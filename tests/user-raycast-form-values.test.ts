@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { lstatSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
@@ -7,6 +7,7 @@ import { test } from 'node:test'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const owner = { webContentsId: 17 }
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
@@ -14,6 +15,8 @@ const cases = ['text-default', 'typed-defaults', 'controlled-lifecycle', 'strict
 
 for (const behavior of cases) test(`approved Form API: ${behavior}`, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-form-values-'))
+  const rootIdentity = lstatSync(root)
+  t.diagnostic(`Owned form fixture root: ${root} dev=${rootIdentity.dev} ino=${rootIdentity.ino}`)
   const source = join(root, 'source'), runtime = join(root, 'host')
   mkdirSync(source)
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'form-values', title: 'Offline Form Values', commands: [{ name: 'edit', mode: 'view' }] }))
@@ -35,20 +38,29 @@ for (const behavior of cases) test(`approved Form API: ${behavior}`, async t => 
     }
   `)
   const install = new UserRaycastInstall(join(root, 'installed'))
-  const messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = []
+  const children = observeSpawnedChildren(t), retirements: CapturedChildRetirement[] = []
+  const messages: UserRaycastMessage[] = [], errors: string[] = []
+  let started = 0
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact,
     onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message),
   })
   t.after(async () => {
     await manager.close()
-    for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-    t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`)
-    rmSync(root, { recursive: true, force: true })
+    assert.equal(retirements.length, started, 'Every launched child needs an original retirement receipt')
+    for (const receipt of retirements) receipt.assertRetired({ group: true })
+    t.diagnostic(`Stopped owned process groups: ${retirements.map(receipt => receipt.pid).join(', ')}`)
+    const currentRoot = lstatSync(root)
+    assert.ok(currentRoot.isDirectory() && currentRoot.dev === rootIdentity.dev && currentRoot.ino === rootIdentity.ino && currentRoot.uid === rootIdentity.uid, 'Only the original form fixture root can be removed')
+    rmSync(root, { recursive: true, force: false })
+    t.diagnostic(`Removed owned form fixture root: ${root} dev=${rootIdentity.dev} ino=${rootIdentity.ino}`)
   })
   await buildUserRaycast(runtime)
   const selected = install.prepare(source); install.approve(selected.digest); install.enable()
   const opening = manager.start(owner)
-  if (manager.childPid) pids.push(manager.childPid)
+  if (manager.childPid) {
+    started++
+    retirements.push(children.capture(manager.childPid))
+  }
   if (behavior === 'invalid-id' || behavior === 'invalid-value') {
     await opening.catch(error => assert.match(error.message, /Invalid form field ID or value/))
     // React can commit an empty ready frame before delivering the render error.
