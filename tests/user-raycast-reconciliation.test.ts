@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test } from 'node:test'
 // @ts-expect-error First-party private-runtime builder.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 type ViewNode = { type: string; props: Record<string, unknown>; children: Array<ViewNode | string> }
 const visit = (node: ViewNode): ViewNode[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : visit(child))]
@@ -15,18 +16,23 @@ const visit = (node: ViewNode): ViewNode[] => [node, ...node.children.flatMap(ch
 for (const layout of ['rows', 'root-lists'] as const) {
   test(`approved commands move keyed ${layout} without duplicating results or their actions`, async t => {
     const root = mkdtempSync(join(tmpdir(), 'tockteam-reconciliation-'))
+    const children = observeSpawnedChildren(t), receipts = new Set<CapturedChildRetirement>()
     const source = join(root, 'source'), runtime = join(root, 'runtime')
     const install = new UserRaycastInstall(join(root, 'installed'))
-    const owner = { webContentsId: 51 }, messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = []
+    const owner = { webContentsId: 51 }, messages: UserRaycastMessage[] = [], errors: string[] = []
     const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath,
       artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
       onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message),
     })
     t.after(async () => {
       await manager.close()
-      for (const pid of pids) assert.throws(() => process.kill(-pid, 0), { code: 'ESRCH' })
-      t.diagnostic(`Stopped reconciliation process groups: ${pids.join(', ')}`)
-      rmSync(root, { recursive: true, force: true })
+      for (const receipt of receipts) {
+        receipt.assertRetired()
+        t.diagnostic(`Retired SDK fixture child: ${receipt.pid}`)
+      }
+      rmSync(root, { recursive: true })
+      assert.equal(existsSync(root), false)
+      t.diagnostic(`Removed SDK fixture root: ${basename(root)}`)
     })
     mkdirSync(source)
     writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'offline-order', title: 'Offline Order', commands: [{ name: 'browse', mode: 'view' }] }))
@@ -50,7 +56,7 @@ for (const layout of ['rows', 'root-lists'] as const) {
     const candidate = install.prepare(source)
     install.approve(candidate.digest); install.enable()
     const opening = manager.start(owner)
-    if (manager.childPid) pids.push(manager.childPid)
+    if (manager.childPid) receipts.add(children.capture(manager.childPid))
     await opening
     const latest = (): UserRaycastMessage => messages.findLast(message => message.root !== undefined)!
     const rows = (): ViewNode[] => visit(latest().root as ViewNode).filter(node => node.type === 'raycast-list-item')

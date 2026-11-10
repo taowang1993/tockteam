@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { Script } from 'node:vm'
 import { createRequire } from 'node:module'
 import { test } from 'node:test'
@@ -14,6 +14,7 @@ import { createUserRaycastGridImage, paintUserRaycastGridImage } from '../src/us
 import { isUserRaycastSVGSource } from '../src/user-raycast-svg.ts'
 import { launcherOriginalThemeTokens } from '../src/launcher-theme.ts'
 import { userRaycastImageTint } from '../src/user-raycast-image-tint.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64')
 const data = `data:image/png;base64,${png.toString('base64')}`
@@ -24,8 +25,9 @@ type Node = { type: string; props: Record<string, unknown>; children: Array<Node
 for (const surface of ['Grid', 'List'] as const) test(`${surface} uses an approved fallback when the primary asset cannot resolve`, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-image-resource-fallback-')), folder = join(root, 'source'), runtime = join(root, 'runtime')
   const install = new UserRaycastInstall(join(root, 'installed')), messages: any[] = []
+  const children = observeSpawnedChildren(t)
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message) })
-  let pid: number | undefined
+  let original: CapturedChildRetirement | undefined, rejectedPending = false
   try {
     mkdirSync(folder); mkdirSync(join(folder, 'assets'))
     writeFileSync(join(folder, 'assets', 'fallback.png'), png)
@@ -52,7 +54,7 @@ for (const surface of ['Grid', 'List'] as const) test(`${surface} uses an approv
     writeFileSync(join(folder, 'unavailable.js'), unavailableSource)
     await buildUserRaycast(runtime)
     const selected = install.prepare(folder, 'browse'); install.approve(selected.digest); install.enable()
-    const start = manager.start({ webContentsId: surface === 'Grid' ? 91 : 92 }); pid = manager.childPid
+    const start = manager.start({ webContentsId: surface === 'Grid' ? 91 : 92 }); original = children.capture(manager.childPid)
     await start
     const ready = messages.find(message => message.type === 'ready')
     assert.ok(ready, 'A missing primary with an approved fallback must still produce the view')
@@ -107,18 +109,26 @@ for (const surface of ['Grid', 'List'] as const) test(`${surface} uses an approv
     await manager.close()
     const rejectedMessages: any[] = []
     const unavailable = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => rejectedMessages.push(message) })
-    let rejectedPid: number | undefined
+    let rejectedOriginal: CapturedChildRetirement | undefined
+    rejectedPending = true
     try {
-      const start = unavailable.start({ webContentsId: surface === 'Grid' ? 93 : 94 }, undefined, undefined, 'unavailable'); rejectedPid = unavailable.childPid
+      const start = unavailable.start({ webContentsId: surface === 'Grid' ? 93 : 94 }, undefined, undefined, 'unavailable'); rejectedOriginal = children.capture(unavailable.childPid)
       await assert.rejects(start, /ENOENT.*missing-primary\.png/u)
       assert.equal(rejectedMessages.some(message => message.type === 'ready' || message.type === 'patch'), false)
     } finally {
       await unavailable.close()
-      if (rejectedPid) { assert.throws(() => process.kill(-rejectedPid!, 0), /ESRCH/); t.diagnostic(`Stopped image resource failure fixture process group: ${rejectedPid}`) }
+      assert.ok(rejectedOriginal, 'The rejected command has an original child receipt')
+      rejectedOriginal.assertRetired()
+      rejectedPending = false
+      t.diagnostic(`Retired SDK fixture child: ${rejectedOriginal.pid}`)
     }
   } finally {
     await manager.close()
-    if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped image resource fixture process group: ${pid}`) }
-    rmSync(root, { recursive: true, force: true })
+    if (original) { original.assertRetired(); t.diagnostic(`Retired SDK fixture child: ${original.pid}`) }
+    if (!rejectedPending) {
+      rmSync(root, { recursive: true })
+      assert.equal(existsSync(root), false, 'Owned image resource fixture root must be removed')
+      t.diagnostic(`Removed SDK fixture root: ${basename(root)}`)
+    }
   }
 })

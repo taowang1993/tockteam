@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test } from 'node:test'
 // @ts-expect-error First-party build helper is JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const owner = { webContentsId: 17 }
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
@@ -16,9 +17,10 @@ for (const behavior of ['view-storage', 'declared-preferences'] as const) {
     ? 'approved view commands save and reopen private data after owned fake HUD presentation'
     : 'selected commands receive only their declared preferences, including bundled-name collisions', async t => {
     const root = mkdtempSync(join(tmpdir(), 'tockteam-user-view-data-'))
+    const children = observeSpawnedChildren(t), receipts = new Set<CapturedChildRetirement>()
     const install = new UserRaycastInstall(join(root, 'installed'))
     const runtime = join(root, 'host')
-    const messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = []
+    const messages: UserRaycastMessage[] = [], errors: string[] = []
     const hudTitles: string[] = []
     let hudAllowed = Promise.withResolvers<void>(), hudCloses = 0
     const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact,
@@ -36,9 +38,13 @@ for (const behavior of ['view-storage', 'declared-preferences'] as const) {
     t.after(async () => {
       hudAllowed.resolve()
       await manager.close()
-      for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-      t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`)
-      rmSync(root, { recursive: true, force: true })
+      for (const receipt of receipts) {
+        receipt.assertRetired()
+        t.diagnostic(`Retired SDK fixture child: ${receipt.pid}`)
+      }
+      rmSync(root, { recursive: true })
+      assert.equal(existsSync(root), false)
+      t.diagnostic(`Removed SDK fixture root: ${basename(root)}`)
     })
     await buildUserRaycast(runtime)
     for (const extensionId of behavior === 'view-storage' ? ['first-view', 'second-view'] : ['declared-view', 'google-translate', 'kaomoji-search']) {
@@ -65,7 +71,7 @@ for (const behavior of ['view-storage', 'declared-preferences'] as const) {
         messages.length = 0; errors.length = 0; hudTitles.length = 0; hudCloses = 0
         hudAllowed = Promise.withResolvers<void>()
         const opening = manager.start(owner)
-        if (manager.childPid) pids.push(manager.childPid)
+        if (manager.childPid) receipts.add(children.capture(manager.childPid))
         await opening
         assert.ok(manager.childPid, 'A view owns a live child until it is closed')
         const expected = behavior === 'view-storage' ? `Saved View ${run}` : '{"flag":false,"prefix":"command"}'

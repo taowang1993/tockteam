@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { Script } from 'node:vm'
 import { test } from 'node:test'
+import { observeSpawnedChildren } from './fixtures/user-raycast-child-retirement.ts'
 // @ts-expect-error Existing first-party builder uses JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
@@ -21,6 +22,8 @@ test('approved public Grid.Item accessories arrive as normalized inert image lea
   const nodePath = resolve('.stage/node-runtime/bin/node')
   const manager = new UserRaycastManager({ install, runtime, nodePath, artifact, onMessage: (_owner, message) => messages.push(message) })
   let pid: number | undefined
+  const children = observeSpawnedChildren(t)
+  let receipt: ReturnType<typeof children.capture> | undefined
   try {
     mkdirSync(folder); mkdirSync(join(folder, 'assets'))
     writeFileSync(join(folder, 'assets', 'pixel.png'), png)
@@ -38,7 +41,7 @@ test('approved public Grid.Item accessories arrive as normalized inert image lea
     writeFileSync(join(folder, 'browse.js'), source)
     await buildUserRaycast(runtime)
     const selected = install.prepare(folder, 'browse'); install.approve(selected.digest); install.enable()
-    const startup = manager.start({ webContentsId: 87 }); pid = manager.childPid
+    const startup = manager.start({ webContentsId: 87 }); pid = manager.childPid; if (pid) receipt = children.capture(pid)
     assert.ok(pid, 'The fixture child starts before projection assertions')
     t.diagnostic(`Owned Grid accessory fixture process group: ${pid}`)
     await startup
@@ -88,8 +91,9 @@ test('approved public Grid.Item accessories arrive as normalized inert image lea
     assert.equal(JSON.stringify(ready.root).includes(root), false)
   } finally {
     await manager.close()
-    if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped Grid accessory fixture process group: ${pid}`) }
+    if (receipt) { receipt.assertRetired(); t.diagnostic(`Retired SDK fixture child: ${receipt.pid}`) }
     rmSync(root, { recursive: true, force: true })
-    t.diagnostic(`Removed Grid accessory fixture root: ${root}`)
+    assert.equal(existsSync(root), false, 'The exact temporary fixture root is removed')
+    t.diagnostic(`Removed SDK fixture root: ${basename(root)}`)
   }
 })

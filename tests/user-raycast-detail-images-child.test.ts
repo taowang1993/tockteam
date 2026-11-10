@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { Script } from 'node:vm'
 import { test } from 'node:test'
+import { observeSpawnedChildren } from './fixtures/user-raycast-child-retirement.ts'
 // @ts-expect-error Existing first-party builder uses JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
@@ -21,6 +22,8 @@ async function runPublicFixture(t: import('node:test').TestContext, command: str
   const install = new UserRaycastInstall(join(root, 'installed')), messages: any[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath, artifact, onMessage: (_owner, message) => messages.push(message) })
   let pid: number | undefined
+  const children = observeSpawnedChildren(t)
+  let receipt: ReturnType<typeof children.capture> | undefined
   const owner = { webContentsId: command === 'label' ? 141 : 142 }
   try {
     mkdirSync(folder); mkdirSync(join(folder, 'assets'))
@@ -32,7 +35,7 @@ async function runPublicFixture(t: import('node:test').TestContext, command: str
     writeFileSync(join(folder, `${command}.js`), source)
     await buildUserRaycast(runtime)
     const selected = install.prepare(folder, command); install.approve(selected.digest); install.enable()
-    const startup = manager.start(owner); pid = manager.childPid
+    const startup = manager.start(owner); pid = manager.childPid; if (pid) receipt = children.capture(pid)
     assert.ok(pid, 'The public detail metadata command starts in its owned first-party process group')
     t.diagnostic(`Owned ${command} detail image fixture process group: ${pid}`)
     await startup
@@ -43,9 +46,10 @@ async function runPublicFixture(t: import('node:test').TestContext, command: str
     assert.equal(JSON.stringify(ready.root).includes(root), false, 'Detail projection does not expose fixture paths')
   } finally {
     await manager.close()
-    if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped ${command} detail image fixture process group: ${pid}`) }
+    if (receipt) { receipt.assertRetired(); t.diagnostic(`Retired SDK fixture child: ${receipt.pid}`) }
     rmSync(root, { recursive: true, force: true })
-    t.diagnostic(`Removed ${command} detail image fixture root: ${root}`)
+    assert.equal(existsSync(root), false, 'The exact temporary fixture root is removed')
+    t.diagnostic(`Removed SDK fixture root: ${basename(root)}`)
   }
 }
 

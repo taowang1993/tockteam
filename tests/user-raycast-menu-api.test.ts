@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { after, test, type TestContext } from 'node:test'
 import { stop } from 'esbuild'
 // @ts-expect-error First-party private runtime builder.
@@ -10,11 +10,13 @@ import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
 import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
 after(() => stop())
 async function fixture(t: TestContext, source: string, mode: 'view' | 'menu-bar' = 'menu-bar', options: Pick<ConstructorParameters<typeof UserRaycastManager>[0], 'copyText' | 'applicationLookup'> & { delayMenuClickUntilRender?: boolean; delayToastActionUntilRender?: boolean; beforeStart?: () => void } = {}) {
+  const children = observeSpawnedChildren(t), receipts: CapturedChildRetirement[] = []
   const root = mkdtempSync(join(tmpdir(), 'tockteam-menu-api-')), runtime = join(root, 'runtime'), folder = join(root, 'source'), owner = { webContentsId: 73 }, install = new UserRaycastInstall(join(root, 'installed'))
   const { delayMenuClickUntilRender, delayToastActionUntilRender, beforeStart, ...providers } = options
   // A real pipe wrapper delays a previously admitted click until the child has rendered again.
@@ -32,10 +34,9 @@ if(${!!delayToastActionUntilRender}&&held){queued.push(line);return}
 if(held&&message.type==='menu-projection-ack'&&message.revision>held.revision){child.stdin.write(JSON.stringify(held)+'\\n');held=undefined}
 child.stdin.write(line+'\\n')}).on('close',()=>child.stdin.end());
 `, { mode: 0o700 })
-  const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>()
+  const messages: UserRaycastMessage[] = [], errors: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
     onMessage: (_owner, message) => {
-      if (manager.childPid) groups.add(manager.childPid)
       messages.push(message)
       if (message.type === 'toast' && message.feedbackKind === 'toast' && typeof message.sessionId === 'string' && typeof message.toastId === 'string' && Number.isSafeInteger(message.toastRevision) && (message.toastOperation === 'show' || message.toastOperation === 'update' || message.toastOperation === 'hide')) {
         manager.send(owner, { sessionId: message.sessionId, revision: message.revision, eventId: 'toast-presentation', kind: 'toastApplied', toastId: message.toastId, toastRevision: message.toastRevision!, toastOperation: message.toastOperation, disposition: 'applied' })
@@ -44,14 +45,23 @@ child.stdin.write(line+'\\n')}).on('close',()=>child.stdin.end());
     copyText: () => { throw Error('Native effects prohibited') }, openWebURL: () => { throw Error('Native effects prohibited') },
     ...providers,
   })
-  t.after(async () => { try { await manager.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic('Stopped menu API fixture groups: ' + [...groups].join(', ')) } finally { rmSync(root, { recursive: true, force: true }) } })
+  t.after(async () => {
+    await manager.close()
+    for (const receipt of receipts) {
+      receipt.assertRetired()
+      t.diagnostic(`Retired SDK fixture child: ${receipt.pid}`)
+    }
+    rmSync(root, { recursive: true })
+    assert.equal(existsSync(root), false)
+    t.diagnostic(`Removed SDK fixture root: ${basename(root)}`)
+  })
   await buildUserRaycast(runtime); mkdirSync(folder)
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'menu-api-fixture', title: 'Menu API Fixture', commands: [{ name: 'run', mode }] }))
   if (mode === 'menu-bar') writeFileSync(join(folder, 'icon.png'), readFileSync(resolve('assets/icon.png')))
   writeFileSync(join(folder, 'run.js'), `const React=require('react'),api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};\n${source}`)
   const selected = install.prepare(folder, 'run'); install.approve(selected.digest); install.enable()
   beforeStart?.()
-  await manager.start(owner); if (manager.childPid) groups.add(manager.childPid)
+  const opening = manager.start(owner); if (manager.childPid) receipts.push(children.capture(manager.childPid)); await opening
   const latest = () => messages.findLast(message => message.type === 'ready' || message.type === 'patch')!
   const wait = async (predicate: () => boolean) => { const deadline = performance.now() + 4000; while (!predicate() && !errors.length && performance.now() < deadline) await new Promise(resolve => setTimeout(resolve, 5)); assert.deepEqual(errors, []); assert.ok(predicate(), 'Menu fixture did not settle') }
   const send = (event: unknown) => manager.send(owner, event as UserRaycastEvent)
@@ -140,7 +150,7 @@ test('a rejected queued callback releases only its own action and later accepted
 
 test('a hung closed-menu action loses its authority after sixty seconds and stops its owned child', { timeout: 15000 }, async t => {
   const f = await fixture(t, `exports.default=()=>React.createElement(api.MenuBarExtra,{title:'Deadline'},React.createElement(api.MenuBarExtra.Item,{title:'Wait',onAction:()=>new Promise(()=>{})}))`)
-  const frame = f.latest(), pid = f.manager.childPid!
+  const frame = f.latest(), receipt = observeSpawnedChildren(t).capture(f.manager.childPid!)
   t.mock.timers.enable({ apis: ['setTimeout'] })
   try {
     f.send({ sessionId: frame.sessionId, revision: frame.revision, eventId: f.item('Wait').props.actionEventId, kind: 'menuAction', clickType: 'left-click' })
@@ -152,7 +162,7 @@ test('a hung closed-menu action loses its authority after sixty seconds and stop
     assert.throws(() => f.send({ sessionId: frame.sessionId, revision: frame.revision, eventId: f.item('Wait').props.actionEventId, kind: 'menuAction', clickType: 'left-click' }), /stale/)
   } finally { t.mock.timers.reset() }
   await f.manager.close()
-  assert.equal(f.manager.childPid, undefined); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+  assert.equal(f.manager.childPid, undefined); receipt.assertRetired({ group: true })
 })
 
 test('a loading public menu expires even when open, while a settled idle public menu has no work deadline', { timeout: 15000 }, async t => {

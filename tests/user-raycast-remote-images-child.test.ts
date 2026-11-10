@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
-import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { after, test, type TestContext } from 'node:test'
 import { stop } from 'esbuild'
 // @ts-expect-error First-party private build helper is JavaScript.
@@ -10,6 +10,7 @@ import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
@@ -27,10 +28,10 @@ after(() => stop())
 
 async function fixture(t: TestContext, makeSource: (base: string, otherBase: string) => string, options: FixtureOptions = {}) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-remote-images-child-'))
-  const rootStat = statSync(root)
   const folder = join(root, 'source'), runtime = join(root, 'runtime')
   const install = new UserRaycastInstall(join(root, 'installed'))
-  const owner = { webContentsId: 83 }, messages: UserRaycastMessage[] = [], groups = new Set<number>(), requests: string[] = [], otherRequests: string[] = [], errors: string[] = []
+  const children = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
+  const owner = { webContentsId: 83 }, messages: UserRaycastMessage[] = [], requests: string[] = [], otherRequests: string[] = [], errors: string[] = []
   let manager: UserRaycastManager | undefined
   let heldAborts = 0
   let otherBase = ''
@@ -69,14 +70,16 @@ async function fixture(t: TestContext, makeSource: (base: string, otherBase: str
   t.after(async () => {
     try {
       await manager?.close()
-      for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-      t.diagnostic(`Stopped remote-image child groups: ${[...groups].join(', ')}`)
+      for (const receipt of retirements) {
+        receipt.assertRetired()
+        t.diagnostic(`Retired SDK fixture child: ${receipt.pid}`)
+      }
     } finally {
       await Promise.all([server, otherServer].map(value => new Promise<void>(resolve => value.close(() => resolve()))))
-      rmSync(root, { recursive: true, force: true })
-      assert.equal(existsSync(root), false, 'Owned remote-image fixture root must be removed')
-      t.diagnostic(`Removed remote-image fixture root: ${root} dev=${rootStat.dev} ino=${rootStat.ino}`)
     }
+    rmSync(root, { recursive: true })
+    assert.equal(existsSync(root), false, 'Owned remote-image fixture root must be removed')
+    t.diagnostic(`Removed SDK fixture root: ${basename(root)}`)
   })
   await new Promise<void>((resolve, reject) => {
     server.once('error', reject)
@@ -98,12 +101,14 @@ async function fixture(t: TestContext, makeSource: (base: string, otherBase: str
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'remote-image-child', title: 'Remote Image Child', commands: [{ name: 'show', title: 'Show', mode: 'view' }] }))
   const source = makeSource(base, otherBase)
   writeFileSync(join(folder, 'show.js'), source)
-  manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact,
-    ...options, onMessage: (_owner, message) => { const pid = manager?.childPid; if (pid) groups.add(pid); messages.push(message) }, onError: (_owner, error) => { const pid = manager?.childPid; if (pid) groups.add(pid); errors.push(error.message) } })
+  manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, ...options,
+    onSession: () => { if (manager?.childPid) retirements.add(children.capture(manager.childPid)) },
+    onMessage: (_owner, message) => { messages.push(message) },
+    onError: (_owner, error) => { errors.push(error.message) },
+  })
   const chosen = install.prepare(folder, 'show'); install.approve(chosen.digest); install.enable()
   let startError: unknown
   try { await manager.start(owner) } catch (error) { startError = error }
-  if (manager.childPid) groups.add(manager.childPid)
   const latest = () => messages.findLast(message => message.type === 'ready' || message.type === 'patch')!
   await waitFor(() => Boolean(latest() || messages.some(message => message.type === 'error') || errors.length), 'Selected first-party child did not publish its initial tree or an owned validation error')
   return { errors, heldAborts: () => heldAborts, latest, manager, messages, otherRequests, requests, startError, url: (path: string) => `${base}${path}`, otherURL: (path: string) => `${otherBase}${path}` }

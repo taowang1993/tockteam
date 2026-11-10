@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test } from 'node:test'
 import { pathToFileURL } from 'node:url'
 import { createRequire } from 'node:module'
@@ -18,6 +18,7 @@ import { createUserRaycastGridColor, paintUserRaycastGridColor } from '../src/us
 import { isUserRaycastGridColorProjection } from '../src/user-raycast-grid-content.ts'
 import { launcherOriginalThemeTokens, type LauncherThemeProjection } from '../src/launcher-theme.ts'
 import { userRaycastImageTint } from '../src/user-raycast-image-tint.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64')
 const data = `data:image/png;base64,${png.toString('base64')}`
@@ -55,8 +56,9 @@ test('approved raster assets resolve without browser paths and reject traversal,
 test('a selected approved command sends inert artwork from snapshot assets through the real child and Host admission', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-grid-command-')), folder = join(root, 'source'), runtime = join(root, 'runtime')
   const install = new UserRaycastInstall(join(root, 'installed')), messages: any[] = []
+  const children = observeSpawnedChildren(t)
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message) })
-  let pid: number | undefined
+  let original: CapturedChildRetirement | undefined
   try {
     mkdirSync(folder); mkdirSync(join(folder, 'assets'))
     writeFileSync(join(folder, 'assets', 'pixel.png'), png)
@@ -90,8 +92,10 @@ test('a selected approved command sends inert artwork from snapshot assets throu
     `)
     await buildUserRaycast(runtime)
     const selected = install.prepare(folder, 'browse'); install.approve(selected.digest); install.enable()
-    await manager.start(owner); pid = manager.childPid
-    assert.ok(pid); t.diagnostic(`Owned Grid fixture process group: ${pid}`)
+    const start = manager.start(owner), pid = manager.childPid
+    if (pid) original = children.capture(pid)
+    await start
+    assert.ok(pid)
     const ready = messages.find(message => message.type === 'ready')
     assert.ok(ready, JSON.stringify(messages))
     const nodes: any[] = []
@@ -284,7 +288,9 @@ test('a selected approved command sends inert artwork from snapshot assets throu
     assert.equal(JSON.stringify(ready.root).includes(root), false)
   } finally {
     await manager.close()
-    if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped Grid fixture process group: ${pid}`) }
+    if (original) { original.assertRetired(); t.diagnostic(`Retired SDK fixture child: ${original.pid}`) }
     rmSync(root, { recursive: true, force: true })
+    assert.equal(existsSync(root), false, 'Owned Grid fixture root must be removed')
+    t.diagnostic(`Removed SDK fixture root: ${basename(root)}`)
   }
 })

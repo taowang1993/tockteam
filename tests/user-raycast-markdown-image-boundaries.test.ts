@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { Script } from 'node:vm'
 import { after, test } from 'node:test'
 import { stop } from 'esbuild'
@@ -9,6 +9,7 @@ import { stop } from 'esbuild'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
@@ -57,6 +58,8 @@ function hostSource(kind: ImageCase): string {
 test('the Host admits only exact, safe, source-ordered private Markdown-image rows', { timeout: 45000 }, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-markdown-image-host-boundary-')), folder = join(root, 'source'), runtime = join(root, 'runtime')
   const install = new UserRaycastInstall(join(root, 'installed'))
+  const children = observeSpawnedChildren(t)
+  let childPending = false
   const cases: ImageCase[] = ['legal-png', 'legal-svg', 'legal-loading', 'legal-unavailable', 'missing-row', 'extra-row', 'wrong-index', 'duplicate-index',
     'extra-url', 'extra-handle', 'invalid-status', 'ready-http', 'ready-missing-source', 'loading-source', 'unavailable-source', 'unsafe-svg-image-href', 'unsafe-svg-tag', 'wrong-ancestry', 'nested-action']
   const names = cases.map(kind => `host-${kind}`)
@@ -73,9 +76,13 @@ test('the Host admits only exact, safe, source-ordered private Markdown-image ro
       const command = `host-${kind}`, chosen = install.prepare(folder, command)
       install.approve(chosen.digest); install.enable()
       const messages: UserRaycastMessage[] = [], manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message) })
-      const startup = manager.start({ webContentsId: 101 + index }, undefined, undefined, command), pid = manager.childPid
-      assert.ok(pid, `${command} child starts for Host boundary validation`); t.diagnostic(`Owned ${command} process group: ${pid}`)
+      let receipt: CapturedChildRetirement | undefined
+      childPending = true
       try {
+        const startup = manager.start({ webContentsId: 101 + index }, undefined, undefined, command), pid = manager.childPid
+        assert.ok(pid, `${command} child starts for Host boundary validation`)
+        receipt = children.capture(pid)
+        t.diagnostic(`Owned ${command} process group: ${pid}`)
         if (kind.startsWith('legal-')) {
           await startup
           const ready = messages.find(message => message.type === 'ready'); assert.ok(ready, JSON.stringify(messages))
@@ -89,7 +96,19 @@ test('the Host admits only exact, safe, source-ordered private Markdown-image ro
           assert.ok(messages.some(message => message.type === 'error'), `${command} emits a Host rejection`)
           assert.equal(messages.some(message => message.type === 'ready' || message.type === 'patch'), false)
         }
-      } finally { await manager.close(); assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped ${command} process group: ${pid}`) }
+      } finally {
+        await manager.close()
+        assert.ok(receipt, 'The original child has a retirement receipt')
+        receipt.assertRetired()
+        childPending = false
+        t.diagnostic(`Retired SDK fixture child: ${receipt.pid}`)
+      }
     }
-  } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed Host Markdown-image boundary root: ${root}`) }
+  } finally {
+    if (!childPending) {
+      rmSync(root, { recursive: true })
+      assert.equal(existsSync(root), false)
+      t.diagnostic(`Removed SDK fixture root: ${basename(root)}`)
+    }
+  }
 })

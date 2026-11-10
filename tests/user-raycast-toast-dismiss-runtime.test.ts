@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
+import type { CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { writeFileSync } from 'node:fs'
@@ -42,7 +43,8 @@ async function withDelayedDismiss(t: TestContext, mode: 'cross' | 'hold', run: (
   wait: (predicate: (message: UserRaycastMessage) => boolean) => Promise<UserRaycastMessage>;
 }) => Promise<void>, feedbackClock?: UserRaycastFeedbackClock, code = `exports.default=()=>React.createElement(api.List,null,React.createElement(api.List.Item,{title:'Notification',actions:React.createElement(api.ActionPanel,null,React.createElement(api.Action,{title:'Show Toast',onAction:async()=>{const toast=await api.showToast({title:'Original',primaryAction:{title:'Continue',onAction:async()=>{await api.updateCommandMetadata({subtitle:'Replacement Callback'})}}});await api.getApplications();toast.title='Replacement';await api.updateCommandMetadata({subtitle:'Replacement Ready'})}}))}))`) {
   const f = await commandOwnerFixture(t, code, 'view', {}, 'toast-dismiss-pipe')
-  const wrapper = join(f.root, 'delayed-dismiss.cjs'), read = Promise.withResolvers<unknown>(), messages: UserRaycastMessage[] = [], errors: Error[] = [], groups = new Set<number>()
+  let original: CapturedChildRetirement | undefined
+  const wrapper = join(f.root, 'delayed-dismiss.cjs'), read = Promise.withResolvers<unknown>(), messages: UserRaycastMessage[] = [], errors: Error[] = []
   // The real child inherits this wrapper's owned process group. Hold only the dismissal input.
   writeFileSync(wrapper, `#!${process.execPath}
 const {spawn}=require('node:child_process'),readline=require('node:readline');
@@ -52,8 +54,8 @@ readline.createInterface({input:child.stdout}).on('line',line=>{process.stdout.w
 child.stderr.pipe(process.stderr);process.stdin.on('end',()=>child.stdin.end());child.on('error',error=>{process.stderr.write(String(error));process.exit(1)});child.on('exit',code=>process.exit(code??1));
 `, { mode: 0o700 })
   const manager = new UserRaycastManager({ install: f.install, runtime: join(f.root, 'user-raycast'), nodePath: wrapper, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), applicationLookup: () => read.promise, ...(feedbackClock ? { feedbackClock } : {}),
+    onSession: () => { original = f.registerChild(manager) },
     onMessage: (_owner, message) => {
-      if (manager.childPid) groups.add(manager.childPid)
       messages.push(message)
       if (message.type === 'toast' && message.toastId) manager.send({ webContentsId: 61 }, { sessionId: message.sessionId, revision: message.revision, eventId: 'toast-presentation', kind: 'toastApplied', toastId: message.toastId, toastRevision: message.toastRevision!, toastOperation: message.toastOperation!, disposition: 'applied' })
     }, onError: (_owner, error) => { errors.push(error) } })
@@ -68,10 +70,11 @@ child.stderr.pipe(process.stderr);process.stdin.on('end',()=>child.stdin.end());
     assert.ok(eventId); manager.send({ webContentsId: 61 }, { sessionId: ready.sessionId, revision: ready.revision, eventId, kind: 'action' })
     await run({ manager, messages, errors, wait, release: () => read.resolve([]) })
   } finally {
-    if (manager.childPid) groups.add(manager.childPid)
     await manager.close()
-    for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-    t.diagnostic('Stopped dismissal-pipe groups: ' + [...groups].join(','))
+    if (original) {
+      original.assertRetired()
+      t.diagnostic(`Retired SDK fixture child: ${original.pid}`)
+    }
   }
 }
 

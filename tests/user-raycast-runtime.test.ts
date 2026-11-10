@@ -3,7 +3,7 @@ import childProcess, { type ChildProcess, type SpawnOptions } from 'node:child_p
 import { existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs'
 import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test } from 'node:test'
 // @ts-expect-error First-party build helper is JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
@@ -12,6 +12,7 @@ import { UserRaycastManager } from '../src/user-raycast-manager.ts'
 import { hasOwnedChildRetired } from '../src/user-raycast-process.ts'
 import { colorPickerMenu } from '../src/user-raycast-menu.ts'
 import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 const manifest = { name: 'example-list', title: 'Example List', commands: [{ name: 'browse', title: 'Browse', mode: 'view' }] }
@@ -153,8 +154,9 @@ test('an unconfigured no-view Paste fails visibly and cancellation stops the own
   const runtime = join(root, 'host')
   const install = new UserRaycastInstall(join(root, 'installed'))
   const messages: any[] = []
-  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message) })
-  t.after(async () => manager.close())
+  const children = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
+  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message),
+    onSession: () => { if (manager.childPid) retirements.add(children.capture(manager.childPid)) } })
   try {
     await buildUserRaycast(runtime)
     for (const [extensionId, script] of [
@@ -170,6 +172,7 @@ test('an unconfigured no-view Paste fails visibly and cancellation stops the own
       await manager.start(owner)
       const pid = manager.childPid
       assert.ok(pid)
+      const receipt = children.capture(pid)
       if (extensionId === 'unsupported-api') {
         const deadline = Date.now() + 5000
         while (!messages.some(message => message.type === 'outcome') && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))
@@ -179,9 +182,18 @@ test('an unconfigured no-view Paste fails visibly and cancellation stops the own
       }
       await manager.closeOwner(owner)
       assert.equal(manager.childPid, undefined)
-      assert.throws(() => process.kill(pid, 0), /ESRCH/)
+      receipt.assertRetired()
     }
-  } finally { rmSync(root, { recursive: true, force: true }) }
+  } finally {
+    await manager.close()
+    for (const receipt of retirements) {
+      receipt.assertRetired()
+      t.diagnostic(`Retired SDK fixture child: ${receipt.pid}`)
+    }
+    rmSync(root, { recursive: true })
+    assert.equal(existsSync(root), false)
+    t.diagnostic(`Removed SDK fixture root: ${basename(root)}`)
+  }
 })
 
 test('an approved menu command projects saved colors, refreshes and copies only after an owned action', async t => {
@@ -193,8 +205,10 @@ test('an approved menu command projects saved colors, refreshes and copies only 
   writeFileSync(join(folder, 'menu-bar.js'), `const React=require('react');const {MenuBarExtra,Clipboard,Cache}=require('@raycast/api');exports.default=function Command(){const cache=React.useMemo(()=>new Cache(),[]);const saved=React.useSyncExternalStore(cache.subscribe,()=>cache.get('history')??'[]');const changed=JSON.parse(saved).length>0;return React.createElement(MenuBarExtra,{icon:'EyeDropper'},React.createElement(MenuBarExtra.Item,{title:'Pick Color',onAction:()=>{throw Error('unsupported native picker')}}),React.createElement(MenuBarExtra.Section,{title:'Favorites'},React.createElement(MenuBarExtra.Item,{title:'#FF6363',onAction:()=>Clipboard.copy('#FF6363')})),React.createElement(MenuBarExtra.Section,{title:'Recent Colors'},React.createElement(MenuBarExtra.Item,{title:changed?'#334455':'#112233',onAction:async event=>{if(event?.type!=='left-click')throw Error('Menu action was not a left click');cache.set('history',JSON.stringify(['#334455']));await new Promise(resolve=>setTimeout(resolve,50))}})))}`)
   const install = new UserRaycastInstall(join(root, 'installed'))
   const copied: string[] = [], messages: any[] = []
-  let pid: number | undefined
-  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message), copyText: (_owner, text) => { copied.push(text) } })
+  const children = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
+  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact,
+    onMessage: (_owner, message) => messages.push(message), copyText: (_owner, text) => { copied.push(text) },
+    onSession: () => { if (manager.childPid) retirements.add(children.capture(manager.childPid)) } })
   try {
     await buildUserRaycast(runtime)
     const selected = install.prepare(folder, 'menu-bar')
@@ -202,7 +216,8 @@ test('an approved menu command projects saved colors, refreshes and copies only 
     install.approve(selected.digest)
     await assert.rejects(manager.start(owner), /not enabled/i)
     install.enable()
-    await manager.start(owner); pid = manager.childPid
+    await manager.start(owner)
+    const first = children.capture(manager.childPid)
     const ready = messages.find(message => message.type === 'ready')
     assert.ok(ready)
     assert.match(JSON.stringify(ready.root), /#112233/, `Menu render failed: ${JSON.stringify(messages)}`)
@@ -230,18 +245,22 @@ test('an approved menu command projects saved colors, refreshes and copies only 
     await manager.close()
     assert.equal(manager.childPid, undefined)
     assert.throws(() => manager.menuIcon(), /menu|active/i)
-    assert.throws(() => process.kill(-pid!, 0), /ESRCH/)
-    t.diagnostic(`Stopped owned fixture process group: ${pid}`)
+    first.assertRetired()
     // Cache now owns a separate durable backend; prove persistence through a cold command, not legacy private JSON.
     const reopenedAt = messages.length
-    await manager.start(owner); pid = manager.childPid
+    await manager.start(owner)
     const reopened = messages.slice(reopenedAt).find(message => message.type === 'ready')
     assert.ok(reopened); assert.match(JSON.stringify(reopened.root), /#334455/)
     await manager.close(); assert.equal(manager.childPid, undefined)
   } finally {
     await manager.close()
-    if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped owned fixture process group: ${pid}`) }
-    rmSync(root, { recursive: true, force: true })
+    for (const receipt of retirements) {
+      receipt.assertRetired()
+      t.diagnostic(`Retired SDK fixture child: ${receipt.pid}`)
+    }
+    rmSync(root, { recursive: true })
+    assert.equal(existsSync(root), false)
+    t.diagnostic(`Removed SDK fixture root: ${basename(root)}`)
   }
 })
 
@@ -252,14 +271,17 @@ test('a selected local List stays inert until approved and enabled, then runs in
   writeFileSync(join(folder, 'package.json'), JSON.stringify(manifest))
   writeFileSync(join(folder, 'browse.js'), source)
   const runtime = join(root, 'built-host')
+  const children = observeSpawnedChildren(t)
+  let manager: UserRaycastManager | undefined, retirement: CapturedChildRetirement | undefined
   try {
     await buildUserRaycast(runtime)
     const install = new UserRaycastInstall(join(root, 'installed'))
     const candidate = install.prepare(folder, 'browse')
     const messages: unknown[] = []
     const copied: string[] = []
-    const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message), copyText: (_owner, text) => { copied.push(text) } })
-    t.after(async () => manager.close())
+    manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact,
+      onMessage: (_owner, message) => messages.push(message), copyText: (_owner, text) => { copied.push(text) },
+      onSession: () => { if (manager?.childPid) retirement = children.capture(manager.childPid) } })
     await assert.rejects(manager.start(owner), /not enabled|not approved/i)
     assert.equal(manager.childPid, undefined)
     install.approve(candidate.digest)
@@ -271,16 +293,26 @@ test('a selected local List stays inert until approved and enabled, then runs in
     assert.match(JSON.stringify(ready.root), /Pinned Item/)
     const action = JSON.stringify(ready.root).match(/"actionEventId":"([^"]+)"/)
     assert.ok(action)
-    assert.throws(() => manager.send({ webContentsId: 18 }, { revision: ready.revision, eventId: action[1]!, kind: 'action' }), /owner/i)
+    const activeManager = manager
+    assert.throws(() => activeManager.send({ webContentsId: 18 }, { revision: ready.revision, eventId: action[1]!, kind: 'action' }), /owner/i)
     manager.send(owner, { revision: ready.revision, eventId: action[1]!, kind: 'action' })
     await new Promise<void>((yes, no) => { const until = setTimeout(() => no(new Error('No action outcome')), 2000); const check = setInterval(() => { if (messages.some((message: any) => message.type === 'outcome')) { clearInterval(check); clearTimeout(until); yes() } }, 10) })
     assert.equal((messages.find((message: any) => message.type === 'outcome') as any).succeeded, true)
     assert.deepEqual(copied, ['Pinned Item'])
-    const pid = manager.childPid
     await manager.closeOwner(owner)
     assert.equal(manager.childPid, undefined)
-    if (pid) assert.throws(() => process.kill(pid, 0), /ESRCH/)
+    assert.ok(retirement)
+    retirement.assertRetired()
     install.disable()
     await assert.rejects(manager.start(owner), /not enabled/i)
-  } finally { rmSync(root, { recursive: true, force: true }) }
+  } finally {
+    await manager?.close()
+    if (retirement) {
+      retirement.assertRetired()
+      t.diagnostic(`Retired SDK fixture child: ${retirement.pid}`)
+    }
+    rmSync(root, { recursive: true })
+    assert.equal(existsSync(root), false)
+    t.diagnostic(`Removed SDK fixture root: ${basename(root)}`)
+  }
 })
