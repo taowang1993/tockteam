@@ -66,17 +66,23 @@ test('packaged saved menu restore refuses disposable installation before reading
   assert.match(result.stderr, /requires the direct private signed app/u)
 })
 
-test('packaged background refresh is exclusive and requires the direct private signed app', () => {
+test('packaged background refresh admits a direct signed app or one disposable installation', () => {
   assert.equal(packagedProofScene({ backgroundRefreshOnly: true }), 'background-refresh')
   for (const other of ['storageOnly', 'imageOnly', 'nativeOnly', 'iconEditorOnly', 'artworkOnly', 'nativeOwnerOnly', 'nativeQuitOnly', 'savedMenuRestoreOnly']) {
     assert.throws(() => packagedProofScene({ backgroundRefreshOnly: true, [other]: true }), /one.*scene|exclusive/iu)
   }
   if (process.platform !== 'darwin') return
-  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--background-refresh-only', '--disposable-installed',
-    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
-  assert.equal(result.status, 1)
-  assert.match(result.stderr, /requires the direct private signed app/u)
+  const run = (...flags: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--background-refresh-only', '--package-proof=/absent/result.json', ...flags],
+  { encoding: 'utf8', timeout: 5000 })
+  for (const result of [run(), run('--disposable-installed', '--single-install')]) {
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /Require a private package proof/u)
+  }
+  const multiple = run('--disposable-installed')
+  assert.equal(multiple.status, 1)
+  assert.match(multiple.stderr, /Background refresh disposable installation requires --single-install/u)
+  assert.doesNotMatch(multiple.stderr, /Require a private package proof/u)
 })
 
 test('packaged background refresh keeps the child witness if ps replaces its command line', () => {
