@@ -8,6 +8,7 @@ import { stop } from 'esbuild'
 // @ts-expect-error First-party private build helper is JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
+import { menuGIF, menuJPEG, menuWebP } from './fixtures/user-raycast-menu-rasters.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
@@ -19,6 +20,11 @@ type ManagerOptions = ConstructorParameters<typeof UserRaycastManager>[0]
 type FixtureOptions = Pick<ManagerOptions, 'applicationLookup'>
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64')
 const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><rect width="24" height="24" fill="#3078b0"/></svg>'
+const menuRasterRoutes = new Map<string, readonly [string, string]>([
+  ['/menu.jpeg', ['image/jpeg', menuJPEG]],
+  ['/menu.gif', ['image/gif', menuGIF]],
+  ['/menu.webp', ['image/webp', menuWebP]],
+])
 const waitFor = async (check: () => boolean, label: string, timeout = 10000): Promise<void> => {
   const deadline = performance.now() + timeout
   while (!check() && performance.now() < deadline) await new Promise(resolve => setTimeout(resolve, 5))
@@ -56,6 +62,13 @@ async function fixture(t: TestContext, makeSource: (base: string, otherBase: str
     if (route === '/redirect.png') { response.writeHead(302, { location: `${otherBase}/pixel.png` }); response.end(); return }
     if (route === '/invalid-redirect.png') { response.writeHead(302, { location: `${otherBase.replace('http://', 'http://user:pass@')}/never.png` }); response.end(); return }
     if (route === '/vector.svg') { response.writeHead(200, { 'content-type': 'image/svg+xml' }); response.end(svg); return }
+    const raster = menuRasterRoutes.get(route)
+    if (raster) {
+      const [contentType, dataURI] = raster
+      const data = Buffer.from(dataURI.slice(dataURI.indexOf(',') + 1), 'base64')
+      response.writeHead(200, { 'content-type': contentType, 'content-length': String(data.byteLength) })
+      response.end(data); return
+    }
     if (/^\/target-\d+\.png$/.test(route)) { respondWithPNG(response); return }
     if (/^\/large-\d+\.png$/.test(route)) {
       const large = Buffer.alloc(50 * 1024); png.copy(large, 0, 0, 33)
@@ -258,6 +271,34 @@ test('a loopback Grid SVG resolves as passive data without publishing its URL', 
   assert.match(decoded, /<rect\b[^>]*\bfill="#3078b0"/u)
   assert.deepEqual(f.requests, ['/vector.svg'])
   assert.ok(!JSON.stringify(f.latest().root).includes(f.url('/vector.svg')))
+})
+
+test('JPEG, GIF and WebP ImageLike targets become inert bytes shared across appearances and consumers', { timeout: 20000 }, async t => {
+  const f = await fixture(t, base => {
+    const jpeg = `${base}/menu.jpeg`, gif = `${base}/menu.gif`, webp = `${base}/menu.webp`
+    return `const React=require('react');const{Grid,List}=require('@raycast/api');exports.default=()=>React.createElement(React.Fragment,null,
+      React.createElement(Grid,null,React.createElement(Grid.Item,{id:'raster-variants',title:'Raster Variants',content:{source:{light:${JSON.stringify(jpeg)},dark:${JSON.stringify(gif)}},fallback:${JSON.stringify(webp)}}}),
+        React.createElement(Grid.Item,{id:'same-raster',title:'Same Raster',content:${JSON.stringify(jpeg)}})),
+      React.createElement(List,null,React.createElement(List.Item,{id:'raster-icon',title:'Raster Icon',icon:${JSON.stringify(gif)}})))`
+  })
+  assert.ifError(f.startError)
+  await waitFor(() => {
+    const all = nodes(f.latest().root as Node)
+    const variants = all.find(node => node.props.id === 'raster-variants')
+    const same = all.find(node => node.props.id === 'same-raster')
+    const icon = all.find(node => node.props.id === 'raster-icon')
+    return variants?.props.contentLight === menuJPEG && variants.props.contentDark === menuGIF
+      && variants.props.contentFallbackLight === menuWebP && variants.props.contentFallbackDark === menuWebP
+      && same?.props.contentLight === menuJPEG && same.props.contentDark === menuJPEG
+      && icon?.props.iconLight === menuGIF && icon.props.iconDark === menuGIF
+  }, 'Raster bytes did not resolve exactly for each appearance and consumer')
+  const tree = f.latest().root as Node, all = nodes(tree)
+  assert.deepEqual(f.requests.map(value => new URL(value, 'http://127.0.0.1').pathname).sort(), ['/menu.gif', '/menu.jpeg', '/menu.webp'])
+  const imageFields = all.flatMap(node => Object.entries(node.props)
+    .filter(([key]) => /^(?:content|icon)(?:Light|Dark|FallbackLight|FallbackDark)$|^source$/.test(key))
+    .map(([, value]) => value))
+  assert.ok(!imageFields.some(value => typeof value === 'string' && /^https?:/u.test(value)), 'Raw remote URLs never reach image projection fields')
+  assert.ok(!JSON.stringify(tree).includes(f.url('/menu.')), 'Raw raster URLs never reach the child projection')
 })
 
 test('one private pool deduplicates ImageLike URLs across collection icons, actions, Detail metadata and Markdown', { timeout: 20000 }, async t => {
