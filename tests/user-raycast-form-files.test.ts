@@ -5,11 +5,14 @@ import { join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { createRequire, registerHooks } from 'node:module'
 import { pathToFileURL } from 'node:url'
+import type { BrowserWindow } from 'electron'
 // @ts-expect-error First-party private runtime builder.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import type { UserRaycastFilePickerOptions } from '../src/user-raycast-files.ts'
+import { requestUserRaycastFileSelection } from '../src/user-raycast-file-picker.ts'
+import { runUserRaycastMacFileDialog } from '../src/user-raycast-file-picker-mac.ts'
 import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const require = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))
@@ -111,15 +114,60 @@ test('malformed or foreign file choices cannot borrow fields or native action au
 })
 
 test('closing a pending file choice aborts its lease and late paths cannot enter a replacement command', { timeout: 20000 }, async t => {
-  const started = Promise.withResolvers<void>(), result = Promise.withResolvers<readonly string[] | null>()
-  let current: (() => boolean) | undefined, signal: AbortSignal | undefined, calls = 0
-  const f = await fixture(t, `exports.default=function Edit(){return React.createElement(Form,null,React.createElement(Form.FilePicker,{id:'files',defaultValue:['/private/default.md']}))}`, { chooseFiles: async (_owner, _options, isCurrent, ownedSignal) => { calls++; current = isCurrent; signal = ownedSignal; started.resolve(); return result.promise } })
-  const pending = f.choose(); await started.promise
-  await assert.rejects(async () => f.choose(), /busy/); assert.equal(calls, 1); assert.equal(current!(), true)
-  const rejected = assert.rejects(Promise.resolve(pending), /closed/); await f.manager.close(); await rejected
-  assert.equal(signal!.aborted, true); assert.equal(current!(), false)
-  await f.open(); const session = f.latest().sessionId; result.resolve(['/private/late.md']); await new Promise(resolve => setImmediate(resolve))
-  assert.equal(f.latest().sessionId, session); assert.deepEqual(JSON.parse(f.field().props.fileNames), ['default.md']); assert.deepEqual(f.errors, [])
+  const nativeStarted = Promise.withResolvers<void>()
+  const window: Pick<BrowserWindow, 'getNativeWindowHandle'> = { getNativeWindowHandle: () => Buffer.from([1, 2, 3]) }
+  let complete: ((result?: unknown) => void) | undefined
+  let current: (() => boolean) | undefined, signal: AbortSignal | undefined, calls = 0, cancelCalls = 0
+  const f = await fixture(t, `exports.default=function Edit(){return React.createElement(Form,null,React.createElement(Form.FilePicker,{id:'files',defaultValue:['/private/default.md']}))}`, {
+    chooseFiles: async (_owner, options, isCurrent, ownedSignal) => {
+      calls++
+      current = isCurrent
+      signal = ownedSignal
+      return requestUserRaycastFileSelection(options, {
+        isCurrent,
+        signal: ownedSignal,
+        dialogOwner: window,
+        choose: dialogOptions => runUserRaycastMacFileDialog(
+          window,
+          dialogOptions.properties,
+          ownedSignal,
+          (_handle, _flags, done) => {
+            complete = done
+            nativeStarted.resolve()
+            return () => { cancelCalls++ }
+          },
+          () => {},
+        ),
+      })
+    },
+  })
+  try {
+    const pending = Promise.resolve(f.choose())
+    void pending.catch(() => {})
+    await nativeStarted.promise
+    await assert.rejects(async () => f.choose(), /busy/)
+    assert.equal(calls, 1)
+    assert.equal(current!(), true)
+
+    const rejected = assert.rejects(pending, /closed/)
+    await f.manager.close()
+    await rejected
+    assert.equal(signal!.aborted, true)
+    assert.equal(current!(), false)
+    assert.equal(cancelCalls, 1)
+
+    await f.open()
+    const session = f.latest().sessionId
+    complete!({ canceled: false, filePaths: ['/private/late.md'] })
+    complete = undefined
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(f.latest().sessionId, session)
+    assert.deepEqual(JSON.parse(f.field().props.fileNames), ['default.md'])
+    assert.deepEqual(f.errors, [])
+    assert.equal(cancelCalls, 1)
+  } finally {
+    complete?.({ canceled: true, filePaths: [] })
+  }
 })
 
 test('explicit stored file values restore privately only after accepted submission', { timeout: 20000 }, async t => {

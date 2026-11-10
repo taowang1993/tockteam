@@ -11,6 +11,7 @@
 namespace {
 constexpr uint32_t OpenFiles = 1, OpenDirectories = 2, ShowHidden = 4, AllowMultiple = 8;
 constexpr size_t MaxPaths = 64, MaxPathBytes = 4096, MaxSelectionBytes = 16384;
+constexpr unsigned MaxDismissRetries = 3;
 constexpr const char *Unavailable = "File selection is unavailable";
 
 struct Selection {
@@ -116,15 +117,24 @@ void finish(const SheetRef &sheet, std::unique_ptr<Selection> selection) {
   if (status != napi_closing) napi_release_threadsafe_function(dispatch, napi_tsfn_release);
 }
 
-void complete(const SheetRef &sheet, NSModalResponse response) {
+void complete(const SheetRef &sheet, NSModalResponse response, unsigned retry = 0) {
   NSOpenPanel *panel = sheet->panel;
   if (!panel || sheet->completing) return;
   sheet->completing = true;
+  bool hidden = false;
   @try {
     // AppKit can run completion while the sheet is still on screen.
-    [panel orderOut:nil];
-  } @catch (NSException *) {
+    if (panel.isVisible) [panel orderOut:nil];
+    hidden = !panel.isVisible;
+  } @catch (NSException *) { /* A later turn can recheck the original panel. */ }
+  if (!hidden) {
     sheet->completing = false;
+    // Do not release the window's slot while dismissal remains uncertain.
+    if (retry < MaxDismissRetries) {
+      dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 30 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
+        complete(sheet, response, retry + 1);
+      });
+    }
     return;
   }
   auto selection = std::make_unique<Selection>();
