@@ -24,5 +24,5 @@ test('native artwork CLI rejects installation before reading a package or launch
   })
   assert.equal(result.status, 1)
   assert.equal(result.signal, null)
-  assert.match(result.stderr, /--artwork-only cannot be combined with --disposable-installed/u)
+  assert.match(result.stderr, /Native-only scenes require the direct private signed app/u)
 })
