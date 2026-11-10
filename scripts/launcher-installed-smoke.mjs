@@ -374,7 +374,8 @@ export async function createInstalledFirstUseProcessEvidence(child, processBasel
 async function installedFirstUseSession(executable, userData, inventory, options = {}) {
   const port = await freePort()
   const processBaseline = await readFocusProofProcessSnapshot()
-  const launched = await launchPackaged(
+  const launch = options.launch ?? launchPackaged
+  const launched = await launch(
     executable,
     userData,
     port,
@@ -383,12 +384,15 @@ async function installedFirstUseSession(executable, userData, inventory, options
   )
   let browser
   let browserErrors
+  let processEvidence
   const pathMarkers = [userData, options.installRoot].filter(marker => typeof marker === 'string' && marker !== '')
-  const processEvidence = await createInstalledFirstUseProcessEvidence(launched.child, processBaseline, pathMarkers)
   try {
     assert.ok(launched.focus !== undefined, 'installed first-use proof must authenticate inherited focus IPC')
     assert.ok(launched.child.pid !== undefined, 'installed first-use proof must expose a root PID')
+    processEvidence = await createInstalledFirstUseProcessEvidence(launched.child, processBaseline, pathMarkers)
+    const workbenchOnly = launched.launcher === undefined
     const startupCheckpoint = await launched.focus.checkpoint('installed-first-use-ready')
+    if (workbenchOnly) await launched.workbench.evaluate('(async () => await window.dshDesktop.launcher.show())()')
     launched.assertRendererCdp()
     browser = await options.chromium.connectOverCDP(`http://127.0.0.1:${port}`, { timeout: 15_000 })
     const context = browser.contexts()[0]
@@ -402,6 +406,7 @@ async function installedFirstUseSession(executable, userData, inventory, options
     }
     await workbench.evaluate(() => window.dshDesktop.syncLauncherTheme({ mode: 'dark', skinId: null }))
     const cdp = await context.newCDPSession(page)
+    if (workbenchOnly) await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true })
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1512, height: 949, deviceScaleFactor: 2, mobile: false })
     const geometry = () => page.evaluate(() => ({ width: innerWidth, height: innerHeight, dpr: devicePixelRatio, colorScheme: document.documentElement.style.colorScheme, skin: document.documentElement.dataset.tockteamSkin ?? null }))
     const expectedGeometry = { width: 1512, height: 949, dpr: 2, colorScheme: 'dark', skin: null }
@@ -456,7 +461,7 @@ async function closeInstalledSession(session, executable = undefined, installRoo
   try { if (session.processEvidence !== undefined) await session.processEvidence.observe() } catch (error) { errors.push(error) }
   try { session.browserErrors?.beginShutdown() } catch (error) { errors.push(error) }
   try { if (session.launched.focus !== undefined && !session.launched.focus.closed) await session.launched.focus.shutdownAndWait() } catch (error) { errors.push(error) }
-  try { session.launched.launcher.close() } catch (error) { errors.push(error) }
+  try { session.launched.launcher?.close() } catch (error) { errors.push(error) }
   try { session.launched.workbench.close() } catch (error) { errors.push(error) }
   try { await stopPackagedChild(session.launched.child) } catch (error) { errors.push(error) }
   // Closing the app first also disconnects the secondary Playwright transport.
@@ -663,7 +668,7 @@ async function runPlatformOutcomeSmoke(workbench, launcher, target) {
   return Object.freeze({ controlPanel: statuses.WindowsControlPanel, destructiveEffects: 'not-invoked', elevation: 'confirmation-required-not-invoked', providerCount: settings.providerStatuses.length, terminal: statuses.TerminalLauncher })
 }
 
-async function runInstalledFirstUseSmoke(artifact, chromium) {
+export async function runInstalledFirstUseSmoke(artifact, chromium, { launch = launchPackaged } = {}) {
   assert.equal(process.platform, 'darwin', 'installed first-use proof currently targets macOS')
   const sourceApp = artifact.inventory.executable.split('/Contents/MacOS/')[0]
   const installRoot = join(artifact.rootPath, 'first-use-installed')
@@ -685,7 +690,7 @@ async function runInstalledFirstUseSmoke(artifact, chromium) {
   assertPackageParity(artifact.inventory, inventory)
   await mkdir(artifact.userData, { recursive: true })
   await writeFile(join(artifact.userData, 'skins.json'), JSON.stringify({ activeId: null, fallbackTheme: 'dark' }), { flag: 'wx' })
-  const first = await installedFirstUseSession(identity.executable, artifact.userData, inventory, { installRoot: destination, chromium })
+  const first = await installedFirstUseSession(identity.executable, artifact.userData, inventory, { installRoot: destination, chromium, launch })
   let cleanup
   const firstProof = await withInstalledSession(first, async session => ({ canIUse: session.canIUse, bundled: session.bundled }), async session => { cleanup = await closeInstalledSession(session, identity.executable, destination); return cleanup })
   assert.ok(cleanup?.processEvidence !== undefined, 'installed first-use proof is missing process evidence')
@@ -693,6 +698,7 @@ async function runInstalledFirstUseSmoke(artifact, chromium) {
   const restarted = await installedFirstUseSession(identity.executable, artifact.userData, inventory, {
     installRoot: destination,
     chromium,
+    launch,
     proof: async launcher => await runTrustedRaycastInstalledRestartSmoke(launcher, artifact.userData, { waitFor }),
   })
   let restartCleanup

@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { LAUNCHER_COLD_COMMAND_LINK_FIXTURE, LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG, resolveLauncherProofMode } from '../src/launcher-proof-mode.ts'
 import { parseUserRaycastDeepLink } from '../src/user-raycast-deep-link.ts'
 import { findFocusProofResidue } from '../scripts/trusted-raycast-focus-proof-client.ts'
+import { runInstalledFirstUseSmoke } from '../scripts/launcher-installed-smoke.mjs'
 // @ts-expect-error JavaScript harness helper is directly exercised here.
 import { createInstalledBrowserErrorProof, installedPlaywrightPackagePath, shouldRemoveInstalledSmokeRoot } from '../scripts/launcher-installed-smoke.mjs'
 
@@ -198,6 +199,19 @@ test('installed first-use harness is inactive, authenticated, direct, and first-
   assert.doesNotMatch(firstUse, /processTreesGone: true/u)
   assert.doesNotMatch(installed, /finalCheckpoint\.focusInconclusiveCount/u)
   assert.doesNotMatch(installed, /runSecondInstanceSmoke\([^)]*firstUse/iu)
+})
+
+test('private first-use and restart can use the same pre-entry guarded app launch', async () => {
+  const installed = await readFile(new URL('../scripts/launcher-installed-smoke.mjs', import.meta.url), 'utf8')
+  const transaction = installed.slice(installed.indexOf('async function runInstalledFirstUseSmoke'), installed.indexOf('async function runMacInstalledSmoke'))
+  const session = installed.slice(installed.indexOf('async function installedFirstUseSession'), installed.indexOf('async function closeInstalledSession'))
+  assert.equal(typeof runInstalledFirstUseSmoke, 'function')
+  assert.match(transaction, /const first = await installedFirstUseSession\([^;\n]*\{\s*installRoot: destination, chromium, launch \}/u)
+  assert.match(transaction, /const restarted = await installedFirstUseSession\([\s\S]*?\{\s*installRoot: destination,\s*chromium,\s*launch,/u)
+  assert.match(session, /const launched = await launch\(/u)
+  assert.match(session, /installed-first-use-ready[\s\S]*if \(workbenchOnly\) await launched\.workbench\.evaluate[\s\S]*launched\.assertRendererCdp\(\)[\s\S]*connectOverCDP/u)
+  assert.match(session, /if \(workbenchOnly\) await cdp\.send\('Emulation\.setFocusEmulationEnabled', \{ enabled: true \}\)/u)
+  assert.match(installed, /session\.launched\.launcher\?\.close\(\)/u)
 })
 
 test('first-use cleanup failure preserves the disposable root', () => {

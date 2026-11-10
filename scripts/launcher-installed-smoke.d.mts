@@ -38,6 +38,17 @@ export function withInstalledSession<T>(
   cleanup: (session: unknown) => void | Promise<void>,
 ): Promise<T>
 
+export function runInstalledFirstUseSmoke(
+  artifact: Readonly<{
+    inventory: Readonly<{ executable: string }>
+    rootPath: string
+    target: unknown
+    userData: string
+  }>,
+  chromium: Readonly<{ connectOverCDP: (endpoint: string, options: Readonly<{ timeout: number }>) => Promise<unknown> }>,
+  options?: Readonly<{ launch?: typeof import('./launcher-packaged-smoke.mjs').launchPackaged }>,
+): Promise<unknown>
+
 export function writeInstalledSmokeDiagnostics(
   path: string,
   options: Readonly<{
