@@ -8,6 +8,7 @@ import { test } from 'node:test'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren } from './fixtures/user-raycast-child-retirement.ts'
 
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 const nodePath = resolve('.stage/node-runtime/bin/node')
@@ -73,6 +74,7 @@ function forgedHost(kind: 'template' | 'unsafe-svg' | 'http' | 'unknown-fields' 
 }
 
 test('Detail image boundary accepts public data and legal template packets, and rejects malformed projections', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-detail-images-boundary-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
   const names = ['valid', 'wrong-label-parent', 'wrong-tag-parent', 'child-node', 'missing-text-icon', 'incomplete-icon-pair', 'partial-color', 'raw-label-color', 'dynamic-label-color', 'unknown-fields', 'caller-private-image-flag', 'forged-action-handle', 'host-template', 'host-unsafe-svg', 'host-http', 'host-unknown-fields', 'host-action-handle', 'host-label-raw-color', 'host-label-dynamic-color']
@@ -107,12 +109,12 @@ test('Detail image boundary accepts public data and legal template packets, and 
       assert.ok(valid.messages.some(message => message.type === 'patch'), 'The real Tag callback refreshes the projection')
       assert.equal(valid.messages.some(message => message.type === 'native'), false)
       assert.equal(JSON.stringify(ready.root).includes(root), false)
-    } finally { await valid.manager.close(); assert.throws(() => process.kill(-valid.pid!, 0), /ESRCH/); t.diagnostic(`Stopped valid public Detail image group: ${valid.pid}`) }
+    } finally { await valid.manager.close(); children.capture(valid.pid).assertRetired(); t.diagnostic(`Stopped valid public Detail image group: ${valid.pid}`) }
 
     const template = await start('host-template', 202)
     t.diagnostic(`Owned admitted Host template control group: ${template.pid}`)
     try { assert.equal(template.error, undefined); const ready = template.messages.find(message => message.type === 'ready'); assert.ok(ready); assert.equal(ready.root.children[0].children[0].children[0].props.iconRenderingLight, 'template') }
-    finally { await template.manager.close(); assert.throws(() => process.kill(-template.pid!, 0), /ESRCH/); t.diagnostic(`Stopped admitted Host template control group: ${template.pid}`) }
+    finally { await template.manager.close(); children.capture(template.pid).assertRetired(); t.diagnostic(`Stopped admitted Host template control group: ${template.pid}`) }
 
     const expected = [
       ['wrong-label-parent', 'Invalid extension projection'], ['wrong-tag-parent', 'Invalid extension projection'], ['child-node', 'Invalid extension projection'],
@@ -126,12 +128,13 @@ test('Detail image boundary accepts public data and legal template packets, and 
       const result = await start(command, 203 + index)
       t.diagnostic(`Owned ${command} Detail boundary group: ${result.pid}`)
       try { assert.ok(result.error, `${command} rejects`); assert.equal(result.messages.find(message => message.type === 'error')?.message, expectedError); assert.equal(result.messages.some(message => message.type === 'ready' || message.type === 'patch'), false) }
-      finally { await result.manager.close(); assert.throws(() => process.kill(-result.pid!, 0), /ESRCH/); t.diagnostic(`Stopped ${command} Detail boundary group: ${result.pid}`) }
+      finally { await result.manager.close(); children.capture(result.pid).assertRetired(); t.diagnostic(`Stopped ${command} Detail boundary group: ${result.pid}`) }
     }
   } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed Detail boundary fixture root: ${root}`) }
 })
 
 test('Detail images share the resolved byte budget and reset it on tag refresh', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-detail-images-budget-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
   try {
@@ -153,7 +156,7 @@ test('Detail images share the resolved byte budget and reset it on tag refresh',
       const tag = leaves.find(node => node.type === 'raycast-detail-tag')!; await manager.send({ webContentsId: 220 }, { kind: 'action', revision: ready.revision, eventId: String(tag.props.actionEventId), sessionId: ready.sessionId })
       for (let attempt = 0; attempt < 100 && !messages.some(message => message.type === 'patch'); attempt++) await new Promise(resolve => setTimeout(resolve, 10))
       assert.ok(messages.some(message => message.type === 'patch'), 'A Tag callback rerender resets the aggregate image budget')
-    } finally { await manager.close(); if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped one-label/one-tag budget control group: ${pid}`) } }
+    } finally { await manager.close(); if (pid) { children.capture(pid).assertRetired(); t.diagnostic(`Stopped one-label/one-tag budget control group: ${pid}`) } }
     const rejected: any[] = [], overManager = new UserRaycastManager({ install, runtime, nodePath, artifact, onMessage: (_owner, message) => rejected.push(message) })
     let overPid: number | undefined
     try {
@@ -162,6 +165,6 @@ test('Detail images share the resolved byte budget and reset it on tag refresh',
       assert.ok(error, 'The larger Detail image projection exceeds the aggregate child budget')
       assert.equal(rejected.find(message => message.type === 'error')?.message, 'Error: Extension image projection exceeds limit')
       assert.equal(rejected.some(message => message.type === 'ready' || message.type === 'patch'), false)
-    } finally { await overManager.close(); if (overPid) { assert.throws(() => process.kill(-overPid!, 0), /ESRCH/); t.diagnostic(`Stopped two-label/two-tag over-budget group: ${overPid}`) } }
+    } finally { await overManager.close(); if (overPid) { children.capture(overPid).assertRetired(); t.diagnostic(`Stopped two-label/two-tag over-budget group: ${overPid}`) } }
   } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed Detail image-budget fixture root: ${root}`) }
 })

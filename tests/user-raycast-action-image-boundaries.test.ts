@@ -8,6 +8,7 @@ import { test } from 'node:test'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren } from './fixtures/user-raycast-child-retirement.ts'
 
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 const nodePath = resolve('.stage/node-runtime/bin/node')
@@ -46,6 +47,7 @@ process.stdout.write=()=>true;
 const React=require('react');exports.default=()=>React.createElement('raycast-list');`
 
 test('direct Action image packets reject forged rendering, orphan tint, and incomplete sources', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-action-images-boundary-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
   try {
@@ -85,7 +87,7 @@ test('direct Action image packets reject forged rendering, orphan tint, and inco
       collect(accepted.messages.find(message => message.type === 'ready').root)
       assert.equal(actions.length, 1)
       assert.equal(actions[0]!.props.iconLight, data); assert.equal(actions[0]!.props.iconDark, data)
-    } finally { await accepted.manager.close(); if (accepted.pid) { assert.throws(() => process.kill(-accepted.pid!, 0), /ESRCH/); t.diagnostic(`Stopped valid action-image process group: ${accepted.pid}`) } }
+    } finally { await accepted.manager.close(); if (accepted.pid) { children.capture(accepted.pid).assertRetired(); t.diagnostic(`Stopped valid action-image process group: ${accepted.pid}`) } }
     const template = await start('host-template-valid', 102)
     t.diagnostic(`Owned template packet control process group: ${template.pid}`)
     try {
@@ -93,7 +95,7 @@ test('direct Action image packets reject forged rendering, orphan tint, and inco
       const ready = template.messages.find(message => message.type === 'ready')
       assert.ok(ready, 'The existing private packet permits masking a bounded raster as a template')
       assert.equal(ready.root.children[0].children[0].children[0].children[0].props.iconRenderingLight, 'template')
-    } finally { await template.manager.close(); assert.throws(() => process.kill(-template.pid!, 0), /ESRCH/); t.diagnostic(`Stopped template packet control process group: ${template.pid}`) }
+    } finally { await template.manager.close(); children.capture(template.pid).assertRetired(); t.diagnostic(`Stopped template packet control process group: ${template.pid}`) }
     const expected = [
       ['private-rendering', 'Error: Invalid caller-supplied item icon image rendering mode'],
       ['orphan-tint', 'Invalid extension projection'], ['incomplete-source', 'Error: Invalid image source projection'],
@@ -106,12 +108,13 @@ test('direct Action image packets reject forged rendering, orphan tint, and inco
         assert.ok(result.error, `${command} must reject before ready`)
         assert.equal(result.messages.find(message => message.type === 'error')?.message, expectedError)
         assert.equal(result.messages.some(message => message.type === 'ready' || message.type === 'patch'), false)
-      } finally { await result.manager.close(); if (result.pid) { assert.throws(() => process.kill(-result.pid!, 0), /ESRCH/); t.diagnostic(`Stopped ${command} action-image process group: ${result.pid}`) } }
+      } finally { await result.manager.close(); if (result.pid) { children.capture(result.pid).assertRetired(); t.diagnostic(`Stopped ${command} action-image process group: ${result.pid}`) } }
     }
   } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed action boundary fixture root: ${root}`) }
 })
 
 test('public Action icons enforce the resolved image budget across rerenders', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-action-images-boundary-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
   try {
@@ -139,7 +142,7 @@ return React.createElement(List,null,React.createElement(List.Item,{id:'row',tit
       await manager.send({ webContentsId: 110 }, { kind: 'action', revision: 0, eventId: String(actionNode[0]!.props.actionEventId), sessionId: ready.sessionId })
       for (let attempt = 0; attempt < 100 && !messages.some(message => message.type === 'patch'); attempt++) await new Promise(resolve => setTimeout(resolve, 10))
       assert.ok(messages.some(message => message.type === 'patch'), 'Action callback rerenders the same two-image projection')
-    } finally { await manager.close(); if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped two-action budget control process group: ${pid}`) } }
+    } finally { await manager.close(); if (pid) { children.capture(pid).assertRetired(); t.diagnostic(`Stopped two-action budget control process group: ${pid}`) } }
     const rejected: any[] = [], overManager = new UserRaycastManager({ install, runtime, nodePath, artifact, onMessage: (_owner, message) => rejected.push(message) })
     let overPid: number | undefined
     try {
@@ -150,6 +153,6 @@ return React.createElement(List,null,React.createElement(List.Item,{id:'row',tit
       assert.ok(error, 'Four Action images must reject during child projection')
       assert.equal(rejected.find(message => message.type === 'error')?.message, 'Error: Extension image projection exceeds limit')
       assert.equal(rejected.some(message => message.type === 'ready' || message.type === 'patch'), false)
-    } finally { await overManager.close(); if (overPid) { assert.throws(() => process.kill(-overPid!, 0), /ESRCH/); t.diagnostic(`Stopped four-action over-budget process group: ${overPid}`) } }
+    } finally { await overManager.close(); if (overPid) { children.capture(overPid).assertRetired(); t.diagnostic(`Stopped four-action over-budget process group: ${overPid}`) } }
   } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed action image-budget fixture root: ${root}`) }
 })

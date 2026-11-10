@@ -8,6 +8,7 @@ import { test } from 'node:test'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren } from './fixtures/user-raycast-child-retirement.ts'
 
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 const nodePath = resolve('.stage/node-runtime/bin/node')
@@ -36,6 +37,7 @@ const rawGrid = (accessory: string, itemChildren = true): string => `const React
 exports.default=()=>React.createElement(Grid,null,React.createElement('raycast-grid-item',{id:'row',title:'Row'},${itemChildren ? accessory : ''}));`
 
 test('public Grid accessories and forged Host packets enforce the direct leaf boundary', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-grid-accessory-boundary-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
   try {
@@ -76,25 +78,26 @@ test('public Grid accessories and forged Host packets enforce the direct leaf bo
       const collect = (node: Node): void => { if (node.type === 'raycast-grid-item') items.push(node); if (node.type === 'raycast-grid-accessory') accessories.push(node); for (const child of node.children ?? []) if (typeof child !== 'string') collect(child) }
       collect(ready.root); assert.equal(items.length, 1); assert.equal(accessories.length, 1)
       assert.deepEqual(accessories[0]!.props, { kind: 'icon', iconLight: accessories[0]!.props.iconLight, iconDark: accessories[0]!.props.iconDark, iconRenderingLight: 'template', iconRenderingDark: 'template', tooltip: 'Valid accessory' })
-    } finally { await valid.manager.close(); if (valid.pid) { assert.throws(() => process.kill(-valid.pid!, 0), /ESRCH/); t.diagnostic(`Stopped public valid Grid accessory process group: ${valid.pid}`) } }
+    } finally { await valid.manager.close(); if (valid.pid) { children.capture(valid.pid).assertRetired(); t.diagnostic(`Stopped public valid Grid accessory process group: ${valid.pid}`) } }
     const hostTemplate = await start('host-template-valid', 122)
     t.diagnostic(`Owned Host template PNG control process group: ${hostTemplate.pid}`)
     try {
       assert.equal(hostTemplate.error, undefined)
       assert.ok(hostTemplate.messages.some(message => message.type === 'ready'), 'Host admits the established template mode for an otherwise valid raster packet')
-    } finally { await hostTemplate.manager.close(); assert.throws(() => process.kill(-hostTemplate.pid!, 0), /ESRCH/); t.diagnostic(`Stopped Host template PNG control process group: ${hostTemplate.pid}`) }
+    } finally { await hostTemplate.manager.close(); children.capture(hostTemplate.pid).assertRetired(); t.diagnostic(`Stopped Host template PNG control process group: ${hostTemplate.pid}`) }
     for (const [index, command] of ['wrong-parent', 'multiple', 'nested', 'text-kind', 'private-flag', 'orphan-tint', 'host-svg', 'host-http'].entries()) {
       const rejected = await start(command, 123 + index)
       t.diagnostic(`Owned ${command} Grid accessory process group: ${rejected.pid}`)
       try {
         assert.ok(rejected.error, `${command} should reject before ready`)
         assert.equal(rejected.messages.some(message => message.type === 'ready' || message.type === 'patch'), false)
-      } finally { await rejected.manager.close(); if (rejected.pid) { assert.throws(() => process.kill(-rejected.pid!, 0), /ESRCH/); t.diagnostic(`Stopped ${command} Grid accessory process group: ${rejected.pid}`) } }
+      } finally { await rejected.manager.close(); if (rejected.pid) { children.capture(rejected.pid).assertRetired(); t.diagnostic(`Stopped ${command} Grid accessory process group: ${rejected.pid}`) } }
     }
   } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed Grid accessory boundary fixture root: ${root}`) }
 })
 
 test('Grid accessory image quota resets on refresh and rejects four resolved icons before ready', async t => {
+  const children = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-grid-accessory-boundary-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
   try {
@@ -120,7 +123,7 @@ exports.default=()=>{const[n,setN]=React.useState(0);const count=process.env.TOC
       await manager.send({ webContentsId: 130 }, { kind: 'action', revision: 0, eventId: String(actions[0]!.props.actionEventId), sessionId: ready.sessionId })
       for (let attempt = 0; attempt < 100 && !messages.some(message => message.type === 'patch'); attempt++) await new Promise(resolve => setTimeout(resolve, 10))
       assert.ok(messages.some(message => message.type === 'patch'), 'The two-image budget resets for the refreshed projection')
-    } finally { await manager.close(); if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped two-accessory quota control process group: ${pid}`) } }
+    } finally { await manager.close(); if (pid) { children.capture(pid).assertRetired(); t.diagnostic(`Stopped two-accessory quota control process group: ${pid}`) } }
     const rejected: any[] = [], over = new UserRaycastManager({ install, runtime, nodePath, artifact, onMessage: (_owner, message) => rejected.push(message) })
     let overPid: number | undefined
     try {
@@ -130,6 +133,6 @@ exports.default=()=>{const[n,setN]=React.useState(0);const count=process.env.TOC
       assert.ok(error)
       assert.equal(rejected.find(message => message.type === 'error')?.message, 'Error: Extension image projection exceeds limit')
       assert.equal(rejected.some(message => message.type === 'ready' || message.type === 'patch'), false)
-    } finally { await over.close(); if (overPid) { assert.throws(() => process.kill(-overPid!, 0), /ESRCH/); t.diagnostic(`Stopped four-accessory over-budget process group: ${overPid}`) } }
+    } finally { await over.close(); if (overPid) { children.capture(overPid).assertRetired(); t.diagnostic(`Stopped four-accessory over-budget process group: ${overPid}`) } }
   } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed Grid accessory image-budget fixture root: ${root}`) }
 })
