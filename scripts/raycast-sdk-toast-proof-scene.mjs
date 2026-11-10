@@ -2,8 +2,10 @@ import assert from 'node:assert/strict'
 import { hash } from 'node:crypto'
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import { Script } from 'node:vm'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
+import { USER_RAYCAST_TOAST_AFTER_RUN_MS, USER_RAYCAST_TOAST_VISIBLE_MS } from '../src/user-raycast-toast-contract.ts'
 import { waitFor } from './launcher-packaged-smoke.mjs'
 import { fingerprintMacBundle, fingerprintMacBundleFile } from './raycast-private-bundle.mjs'
 
@@ -196,6 +198,16 @@ async function witness(support, name, body) {
   return seal
 }
 
+async function openSdkToastCommand(page, fixtures, activeChildren, command) {
+  assert.deepEqual(activeChildren(), [])
+  const search = page.locator('#launcher-search')
+  await search.fill(command.title)
+  await page.locator(`[data-result-id="user-raycast:${fixtures.identity.id}:${command.name}"][aria-selected="true"]`).waitFor()
+  await search.press('Enter')
+  const [child] = await waitFor(activeChildren, rows => rows.length === 1, 15000)
+  return child
+}
+
 export async function runSdkToastProof(page, { fixtures, phase, shot, activeChildren }) {
   const search = page.locator('#launcher-search')
   const detail = page.getByRole('region', { name: 'Extension Detail', exact: true })
@@ -208,14 +220,7 @@ export async function runSdkToastProof(page, { fixtures, phase, shot, activeChil
     await control.and(page.locator(':enabled')).waitFor()
     await control.press('Enter')
   }
-  const open = async command => {
-    assert.deepEqual(activeChildren(), [])
-    await search.fill(command.title)
-    await page.locator(`[data-result-id="user-raycast:${fixtures.identity.id}:${command.name}"][aria-selected="true"]`).waitFor()
-    await search.press('Enter')
-    const [child] = await waitFor(activeChildren, rows => rows.length === 1, 15000)
-    return child
-  }
+  const open = command => openSdkToastCommand(page, fixtures, activeChildren, command)
   const note = async (style, title, message) => {
     const card = region.locator(`[data-toast-style="${style}"]`)
     await card.getByText(title, { exact: true }).waitFor()
@@ -320,4 +325,81 @@ export async function runSdkToastProof(page, { fixtures, phase, shot, activeChil
   return { children: [foreground, other, retained], styles: ['animated', 'success', 'failure'],
     keptCardAndFocusOnUpdate: true, hidOriginalHandle: true, dismissedFailure: true, completedNoViewRetired: true,
     renderedBackgroundToasts, viewReceipt, backgroundReceipt, retainedReceipt }
+}
+
+export async function runSdkToastExpiryProof(page, { fixtures, phase, shot, activeChildren }) {
+  const search = page.locator('#launcher-search')
+  const detail = page.getByRole('region', { name: 'Extension Detail', exact: true })
+  const ready = detail.getByRole('heading', { name: labels.ready, exact: true })
+  const trigger = detail.getByRole('button', { name: labels.failure, exact: true })
+  const region = page.getByRole('region', { name: 'Extension Notifications', exact: true })
+  const cards = page.locator('[data-toast-id]')
+  const idle = () => waitFor(activeChildren, rows => rows.length === 0, 15000)
+  const toleranceMs = 250
+
+  phase('sdk-toast-expiry-view-focus')
+  const foreground = await openSdkToastCommand(page, fixtures, activeChildren, view)
+  await ready.waitFor()
+  await trigger.and(page.locator(':enabled')).waitFor()
+  const requestedAt = performance.now()
+  await trigger.press('Enter')
+  const failure = region.locator('[data-toast-style="failure"]')
+  await failure.getByText(labels.failureTitle, { exact: true }).waitFor()
+  assert.equal(await cards.count(), 1)
+  const dismiss = await failure.getByRole('button', { name: 'Dismiss Notification', exact: true }).elementHandle()
+  await dismiss.focus()
+  const focusedAt = performance.now()
+  const beforeFocusMs = focusedAt - requestedAt
+  assert.ok(beforeFocusMs < USER_RAYCAST_TOAST_VISIBLE_MS / 2, 'Acquire DOM focus before half the visible dwell')
+  assert.equal(await dismiss.evaluate(button => button === document.activeElement && !document.hidden), true)
+  await delay(USER_RAYCAST_TOAST_VISIBLE_MS + toleranceMs)
+  await shot('packaged-sdk-toast-expiry-view-paused.png')
+  assert.equal(await dismiss.evaluate(button => button.isConnected && button === document.activeElement && !button.disabled), true)
+  const focusedMs = performance.now() - focusedAt
+
+  phase('sdk-toast-expiry-view-resume')
+  const releasingAt = performance.now()
+  await trigger.focus()
+  await failure.waitFor({ state: 'detached' })
+  const afterBlurMs = performance.now() - releasingAt
+  assert.ok(afterBlurMs >= USER_RAYCAST_TOAST_VISIBLE_MS - beforeFocusMs - toleranceMs, 'The visible dwell must pause while the Toast owns focus')
+  assert.equal(await dismiss.evaluate(button => !button.isConnected && button.disabled), true)
+  assert.equal(await trigger.evaluate(button => button === document.activeElement), true)
+  assert.equal(await cards.count(), 0)
+  assert.deepEqual(activeChildren(), [foreground])
+  await ready.waitFor()
+  await shot('packaged-sdk-toast-expiry-view-cleared.png')
+  await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
+  await search.waitFor()
+  await idle()
+
+  phase('sdk-toast-expiry-completed-no-view')
+  const openingAt = performance.now()
+  const retained = await openSdkToastCommand(page, fixtures, activeChildren, retain)
+  const animated = region.locator('[data-toast-style="animated"]')
+  await animated.getByText(labels.retainedTitle, { exact: true }).waitFor()
+  const retainedReady = await witness(fixtures.support, marks.retainedReady, marker)
+  await page.getByText('Command Complete', { exact: true }).waitFor()
+  const completedAt = performance.now()
+  const beforeCompletionMs = completedAt - openingAt
+  assert.ok(beforeCompletionMs < USER_RAYCAST_TOAST_AFTER_RUN_MS / 2, 'Observe Command Complete with time left on the Host deadline')
+  assert.deepEqual(activeChildren(), [retained])
+  assert.equal(await cards.count(), 1)
+  const retainedAction = await animated.getByRole('button', { name: labels.retainedAction, exact: true }).elementHandle()
+  await retainedAction.focus()
+  await shot('packaged-sdk-toast-expiry-completed-pending.png')
+  assert.equal(await retainedAction.evaluate(button => button === document.activeElement && !button.disabled), true)
+  await animated.waitFor({ state: 'detached', timeout: USER_RAYCAST_TOAST_AFTER_RUN_MS + USER_RAYCAST_TOAST_VISIBLE_MS })
+  const afterCompletionMs = performance.now() - completedAt
+  assert.ok(afterCompletionMs >= USER_RAYCAST_TOAST_AFTER_RUN_MS - beforeCompletionMs - toleranceMs, 'The original no-view Toast remains until the Host deadline')
+  assert.equal(await retainedAction.evaluate(button => !button.isConnected && button.disabled), true)
+  await idle()
+  await search.waitFor()
+  assert.equal(await cards.count(), 0)
+  assert.equal(existsSync(join(fixtures.support, marks.retainedDone)), false)
+  await shot('packaged-sdk-toast-expiry-completed-retired.png')
+  assert.deepEqual(fingerprintMacBundle(fixtures.fixture), fixtures.identity.sourceSeal)
+  assert.notEqual(foreground, retained)
+  return { children: [foreground, retained], retainedReady, viewStayedActive: true, noViewRetiredWithoutAction: true,
+    viewExpiry: { beforeFocusMs, focusedMs, afterBlurMs }, noViewExpiry: { beforeCompletionMs, afterCompletionMs } }
 }
