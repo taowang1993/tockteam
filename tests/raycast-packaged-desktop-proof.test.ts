@@ -529,40 +529,10 @@ test('reviewed installed proof recognizes only the recorded Search Tabs fetch de
   assert.throws(() => reviewedUnexpectedDenials(chrome, 42, [fetch]), /journal identity/u)
 })
 
-test('packaged cold command links select one exclusive signed private scene', () => {
-  assert.equal(packagedProofScene({ coldCommandLinkOnly: true }), 'cold-command-link')
-  for (const other of ['storageOnly', 'imageOnly', 'nativeOnly', 'iconEditorOnly', 'artworkOnly', 'nativeOwnerOnly', 'nativeQuitOnly', 'savedMenuRestoreOnly', 'backgroundRefreshOnly', 'searchFallbacksOnly', 'noViewLifecycleOnly', 'bundledInstalledOnly']) {
-    assert.throws(() => packagedProofScene({ coldCommandLinkOnly: true, [other]: true }), /one.*scene|exclusive/iu)
-  }
-  if (process.platform !== 'darwin') return
-  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--cold-command-link-only', '--disposable-installed',
-    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
-  assert.equal(result.status, 1)
-  assert.match(result.stderr, /Cold command link requires the direct private signed app/u)
-})
-
-test('packaged warm command links select one exclusive signed private scene', () => {
-  assert.equal(packagedProofScene({ warmCommandLinkOnly: true }), 'warm-command-link')
-  for (const other of ['coldCommandLinkOnly', 'storageOnly', 'nativeOwnerOnly', 'bundledInstalledOnly']) {
-    assert.throws(() => packagedProofScene({ warmCommandLinkOnly: true, [other]: true }), /one.*scene|exclusive/iu)
-  }
-  if (process.platform !== 'darwin') return
-  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--warm-command-link-only', '--disposable-installed',
-    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
-  assert.equal(result.status, 1)
-  assert.match(result.stderr, /requires the direct private signed app/u)
-})
-
-test('packaged open-url command links admit a direct signed app or one disposable installation', () => {
-  assert.equal(packagedProofScene({ openUrlCommandLinkOnly: true }), 'open-url-command-link')
-  for (const other of ['coldCommandLinkOnly', 'warmCommandLinkOnly', 'reviewedInstalledOnly', 'storageOnly']) {
-    assert.throws(() => packagedProofScene({ openUrlCommandLinkOnly: true, [other]: true }), /one.*scene|exclusive/iu)
-  }
+function assertCommandLinkInstallAdmission(scene: string, label: string): void {
   if (process.platform !== 'darwin') return
   const run = (...flags: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--open-url-command-link-only', '--package-proof=/absent/result.json', ...flags],
+    '--main-display-authorized', `--${scene}-only`, '--package-proof=/absent/result.json', ...flags],
   { encoding: 'utf8', timeout: 5000 })
   for (const result of [run(), run('--disposable-installed', '--single-install')]) {
     assert.equal(result.status, 1)
@@ -570,7 +540,31 @@ test('packaged open-url command links admit a direct signed app or one disposabl
   }
   const multiple = run('--disposable-installed')
   assert.equal(multiple.status, 1)
-  assert.match(multiple.stderr, /Open URL command link disposable installation requires --single-install/u)
+  assert.ok(multiple.stderr.includes(`${label} disposable installation requires --single-install`), multiple.stderr)
+}
+
+test('packaged cold command links select one exclusive signed private scene', () => {
+  assert.equal(packagedProofScene({ coldCommandLinkOnly: true }), 'cold-command-link')
+  for (const other of ['storageOnly', 'imageOnly', 'nativeOnly', 'iconEditorOnly', 'artworkOnly', 'nativeOwnerOnly', 'nativeQuitOnly', 'savedMenuRestoreOnly', 'backgroundRefreshOnly', 'searchFallbacksOnly', 'noViewLifecycleOnly', 'bundledInstalledOnly']) {
+    assert.throws(() => packagedProofScene({ coldCommandLinkOnly: true, [other]: true }), /one.*scene|exclusive/iu)
+  }
+  assertCommandLinkInstallAdmission('cold-command-link', 'Cold command link')
+})
+
+test('packaged warm command links select one exclusive signed private scene', () => {
+  assert.equal(packagedProofScene({ warmCommandLinkOnly: true }), 'warm-command-link')
+  for (const other of ['coldCommandLinkOnly', 'storageOnly', 'nativeOwnerOnly', 'bundledInstalledOnly']) {
+    assert.throws(() => packagedProofScene({ warmCommandLinkOnly: true, [other]: true }), /one.*scene|exclusive/iu)
+  }
+  assertCommandLinkInstallAdmission('warm-command-link', 'Warm command link')
+})
+
+test('packaged open-url command links admit a direct signed app or one disposable installation', () => {
+  assert.equal(packagedProofScene({ openUrlCommandLinkOnly: true }), 'open-url-command-link')
+  for (const other of ['coldCommandLinkOnly', 'warmCommandLinkOnly', 'reviewedInstalledOnly', 'storageOnly']) {
+    assert.throws(() => packagedProofScene({ openUrlCommandLinkOnly: true, [other]: true }), /one.*scene|exclusive/iu)
+  }
+  assertCommandLinkInstallAdmission('open-url-command-link', 'Open URL command link')
 })
 
 test('packaged date controls select an exclusive signed private scene', () => {
