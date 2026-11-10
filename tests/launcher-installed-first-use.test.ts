@@ -164,6 +164,30 @@ test('owned window close proof admits one exact command in an inactive private p
   }
 })
 
+test('owned preferences proof admits only its dedicated inactive installed profile', () => {
+  const flag = '--tockteam-launcher-owned-preferences-proof'
+  const userDataDir = '/private/tmp/raycast-packaged-desktop.noindex-Preferences1/user-data'
+  const options = { ...base, explicitUserDataDir: true, userDataDir, argv: [...base.argv, '--user-data-dir=' + userDataDir, flag] }
+  const proof = resolveLauncherProofMode(options)
+  assert.equal(proof.ownedPreferences?.extensionId, 'owned-preferences-proof')
+  assert.equal(proof.ownedPreferences?.command, 'open')
+  assert.match(proof.ownedPreferences?.digest ?? '', /^[a-f0-9]{64}$/u)
+  assert.ok(Object.isFrozen(proof.ownedPreferences))
+  assert.equal(proof.installedFirstUse && proof.inactive && !proof.hidden, true)
+  assert.equal(resolveLauncherProofMode(base).ownedPreferences, undefined)
+
+  for (const patch of [{ argv: ['electron', flag] }, { explicitUserDataDir: false }, { userDataDir: '/private/tmp/ordinary-profile' },
+    { isPackaged: false }, { packagedSmokeEnabled: false }, { ipcConnected: false }, { denyEffectsRequested: false },
+    { nonce: undefined }, { inactiveRequested: false }]) {
+    assert.throws(() => resolveLauncherProofMode({ ...options, ...patch }), /proof/u)
+  }
+  for (const extra of [flag, '--toggle', '/foreign-vault', '--user-data-dir', '--user-data-dir=' + userDataDir,
+    '--tockteam-launcher-owned-window-close-proof', '--tockteam-launcher-cold-command-link-proof',
+    '--tockteam-launcher-open-url-command-link-proof', LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG]) {
+    assert.throws(() => resolveLauncherProofMode({ ...options, argv: [...options.argv, extra] }), /proof|select one/u)
+  }
+})
+
 test('installed first-use harness is inactive, authenticated, direct, and first-use-only', async () => {
   const main = await readFile(new URL('../src/main.ts', import.meta.url), 'utf8')
   const packaged = await readFile(new URL('../scripts/launcher-packaged-smoke.mjs', import.meta.url), 'utf8')

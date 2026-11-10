@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
 import ts from 'typescript'
+import type { UserRaycastCommandLaunchOrigin } from '../src/user-raycast-manager.ts'
 // @ts-expect-error First-party source extractor is JavaScript.
 import { argumentMainBindings } from '../scripts/user-raycast-argument-proof.mjs'
 
@@ -73,6 +74,7 @@ test('Main refuses preference publication for stale source, denied native effect
       UserRaycastCommandOwner: FakeCommandOwner,
       userRaycastSelection: { busy: false, openPreferences: async () => { calls++ } },
       userRaycastSourceBusy: failure === 'source-busy', trustedRaycastDenyEffectsProofEnabled: failure === 'denied', quitting: false,
+      launcherProofMode: {},
       BrowserWindow: { getAllWindows: () => [window] }, launcherWindowRegistry: { roleOf: () => failure === 'wrong-role' ? 'workspace' : 'launcher' },
       randomBytes: () => ({ toString: () => 'e'.repeat(32) }), USER_RAYCAST_PREFERENCE_IPC: { view: 'prefs:view' },
     }
@@ -80,9 +82,39 @@ test('Main refuses preference publication for stale source, denied native effect
     runInNewContext(ts.transpileModule(`(${binding})`, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText, context)
     const signal = new AbortController().signal
     const opener = options?.openPreferences as (owner: { webContentsId: number }, install: unknown, origin: { command: string; digest: string }, isCurrent: () => boolean, signal: AbortSignal) => Promise<void>
-    await assert.rejects(opener({ webContentsId: 71 }, {}, { command: 'run', digest: 'd'.repeat(64) }, () => failure !== 'stale', signal))
+    await assert.rejects(opener({ webContentsId: 71 }, {}, { command: 'run', digest: 'd'.repeat(64) }, () => failure !== 'stale', signal), /no longer current/u)
     assert.equal(calls, 0, `${failure} must be rejected before selection publication`)
   }
+})
+
+test('inactive Main permits only the exact owned preferences fixture to open its editor', async () => {
+  let options: Record<string, unknown> | undefined
+  class FakeCommandOwner { constructor(value: Record<string, unknown>) { options = value } }
+  const fixture = { extensionId: 'owned-preferences-proof', command: 'open', digest: 'a'.repeat(64) }
+  const origin: UserRaycastCommandLaunchOrigin = { ...fixture, sessionId: 'fixture-session', mode: 'no-view', launchType: 'userInitiated' }
+  const launcher = { webContents: { id: 71, isDestroyed: () => false }, isDestroyed: () => false }
+  const calls: unknown[][] = []
+  const context = {
+    UserRaycastCommandOwner: FakeCommandOwner,
+    userRaycastSelection: { openPreferences: async (...args: unknown[]) => { calls.push(args.slice(0, 3)) } },
+    launcherController: { retainForDialog: () => () => {} }, syncCommandShortcuts: () => {},
+    userRaycastSourceBusy: false, trustedRaycastDenyEffectsProofEnabled: true, quitting: false,
+    launcherProofMode: { installedFirstUse: true, ownedPreferences: fixture as typeof fixture | undefined },
+    BrowserWindow: { getAllWindows: () => [launcher] }, launcherWindowRegistry: { roleOf: () => 'launcher' },
+    randomBytes: () => ({ toString: () => 'e'.repeat(32) }), USER_RAYCAST_PREFERENCE_IPC: { view: 'prefs:view' },
+  }
+  const binding = argumentMainBindings({ commandOwner: true }).owner as string
+  runInNewContext(ts.transpileModule(`(${binding})`, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText, context)
+  const open = options?.openPreferences as (owner: { webContentsId: number }, install: unknown, origin: UserRaycastCommandLaunchOrigin, isCurrent: () => boolean, signal: AbortSignal) => Promise<void>
+  const signal = new AbortController().signal, install = { id: 'source-install' }, owner = { webContentsId: 71 }
+  await open(owner, install, origin, () => true, signal)
+  for (const patch of [{ command: 'refuse' }, { digest: 'b'.repeat(64) }, { extensionId: 'other' }, { mode: 'view' }, { launchType: 'background' }] as const) {
+    await assert.rejects(open(owner, install, { ...origin, ...patch }, () => true, signal), /no longer current/u)
+  }
+  await assert.rejects(open(owner, install, origin, () => false, signal), /no longer current/u)
+  context.launcherProofMode.ownedPreferences = undefined
+  await assert.rejects(open(owner, install, origin, () => true, signal), /no longer current/u)
+  assert.deepEqual(calls, [[install, 'open', fixture.digest]])
 })
 
 

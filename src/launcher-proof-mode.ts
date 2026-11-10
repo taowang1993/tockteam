@@ -6,10 +6,16 @@ export const LAUNCHER_COLD_COMMAND_LINK_PROOF_FLAG = '--tockteam-launcher-cold-c
 export const LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG = '--tockteam-launcher-warm-command-link-proof'
 export const LAUNCHER_OPEN_URL_COMMAND_LINK_PROOF_FLAG = '--tockteam-launcher-open-url-command-link-proof'
 export const LAUNCHER_OWNED_WINDOW_CLOSE_PROOF_FLAG = '--tockteam-launcher-owned-window-close-proof'
+export const LAUNCHER_OWNED_PREFERENCES_PROOF_FLAG = '--tockteam-launcher-owned-preferences-proof'
 export const LAUNCHER_OWNED_WINDOW_CLOSE_FIXTURE = Object.freeze({
   extensionId: 'owned-window-close-proof',
   command: 'show',
   digest: 'b44c86d036244fce4190d4dfd88002e430dbf56ca69a66b146f4d5df996b06be',
+})
+export const LAUNCHER_OWNED_PREFERENCES_FIXTURE = Object.freeze({
+  extensionId: 'owned-preferences-proof',
+  command: 'open',
+  digest: 'e2fee41f4ce7897e118dfb38471dad155547636b1c89cde5de2ada578fcf7375',
 })
 export const LAUNCHER_COLD_COMMAND_LINK_FIXTURE = Object.freeze({
   // The offline command-owner fixture previously exercised through SDK internal links.
@@ -43,6 +49,7 @@ export type LauncherProofMode = Readonly<{
   warmCommandLink?: LauncherWarmCommandLinkProof
   openUrlCommandLink?: LauncherColdCommandLinkProof
   ownedWindowClose?: typeof LAUNCHER_OWNED_WINDOW_CLOSE_FIXTURE
+  ownedPreferences?: typeof LAUNCHER_OWNED_PREFERENCES_FIXTURE
 }>
 
 const validNonce = (value: string | undefined): boolean => typeof value === 'string' && /^[0-9a-f]{64}$/u.test(value)
@@ -53,9 +60,11 @@ export function resolveLauncherProofMode(options: LauncherProofModeOptions): Lau
   const warmCommandLinkRequested = options.argv.includes(LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG)
   const openUrlCommandLinkRequested = options.argv.includes(LAUNCHER_OPEN_URL_COMMAND_LINK_PROOF_FLAG)
   const ownedWindowCloseRequested = options.argv.includes(LAUNCHER_OWNED_WINDOW_CLOSE_PROOF_FLAG)
-  if ([coldCommandLinkRequested, warmCommandLinkRequested, openUrlCommandLinkRequested, ownedWindowCloseRequested].filter(Boolean).length > 1) throw new Error('select one Launcher proof mode')
+  const ownedPreferencesRequested = options.argv.includes(LAUNCHER_OWNED_PREFERENCES_PROOF_FLAG)
+  if ([coldCommandLinkRequested, warmCommandLinkRequested, openUrlCommandLinkRequested, ownedWindowCloseRequested, ownedPreferencesRequested].filter(Boolean).length > 1) throw new Error('select one Launcher proof mode')
   if (coldCommandLinkRequested && !installedFirstUse) throw new Error('cold command-link proof requires installed first-use')
   if (ownedWindowCloseRequested && !installedFirstUse) throw new Error('owned window close proof requires installed first-use')
+  if (ownedPreferencesRequested && !installedFirstUse) throw new Error('owned preferences proof requires installed first-use')
   const receiverProof = warmCommandLinkRequested ? 'warm' : openUrlCommandLinkRequested ? 'open-url' : undefined
   if (receiverProof && (!installedFirstUse || options.explicitUserDataDir !== true)) {
     throw new Error(`${receiverProof} command-link proof requires installed first-use and an explicit user-data directory`)
@@ -75,16 +84,18 @@ export function resolveLauncherProofMode(options: LauncherProofModeOptions): Lau
     throw new Error('installed first-use proof requires packaged smoke, inactive mode, denied effects, authenticated IPC, and a valid nonce')
   }
   const installed = { installedFirstUse: true, inactive: true, hidden: false } as const
-  if (ownedWindowCloseRequested) {
+  if (ownedWindowCloseRequested || ownedPreferencesRequested) {
+    const flag = ownedWindowCloseRequested ? LAUNCHER_OWNED_WINDOW_CLOSE_PROOF_FLAG : LAUNCHER_OWNED_PREFERENCES_PROOF_FLAG
     const dataArgs = options.argv.filter(argument => argument === '--user-data-dir' || argument.startsWith('--user-data-dir='))
     if (options.explicitUserDataDir !== true || typeof options.userDataDir !== 'string'
       || !/^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/user-data$/u.test(options.userDataDir)
       || dataArgs.length !== 1 || dataArgs[0] !== '--user-data-dir=' + options.userDataDir
-      || options.argv.filter(argument => argument === LAUNCHER_OWNED_WINDOW_CLOSE_PROOF_FLAG).length !== 1
+      || options.argv.filter(argument => argument === flag).length !== 1
       || options.argv.slice(1).some(argument => argument === '--toggle' || !argument.startsWith('-'))) {
-      throw new Error('owned window close proof requires one dedicated flag and an isolated proof profile')
+      throw new Error('owned command proof requires one dedicated flag and an isolated proof profile')
     }
-    return Object.freeze({ ...installed, ownedWindowClose: LAUNCHER_OWNED_WINDOW_CLOSE_FIXTURE })
+    return Object.freeze(ownedWindowCloseRequested ? { ...installed, ownedWindowClose: LAUNCHER_OWNED_WINDOW_CLOSE_FIXTURE }
+      : { ...installed, ownedPreferences: LAUNCHER_OWNED_PREFERENCES_FIXTURE })
   }
   if (!coldCommandLinkRequested && !receiverProof) return Object.freeze(installed)
   const links = options.argv.filter(isUserRaycastDeepLinkProtocol)

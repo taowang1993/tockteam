@@ -112,6 +112,21 @@ test('packaged owned window close admits a direct signed app or one disposable i
   assert.match(multiple.stderr, /Owned window close disposable installation requires --single-install/u)
 })
 
+test('packaged command preferences requires one disposable installation and an exclusive scene', () => {
+  assert.equal(packagedProofScene({ commandPreferencesOnly: true }), 'command-preferences')
+  for (const other of ['preferencesEditorOnly', 'ownedWindowCloseOnly', 'reviewedInstalledOnly']) {
+    assert.throws(() => packagedProofScene({ commandPreferencesOnly: true, [other]: true }), /exclusive proof scene/u)
+  }
+  if (process.platform !== 'darwin') return
+  for (const flags of [[], ['--disposable-installed']]) {
+    const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+      '--main-display-authorized', '--command-preferences-only', ...flags, '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /Command preferences requires --disposable-installed and --single-install/u)
+    assert.doesNotMatch(result.stderr, /ENOENT|\/absent\/result\.json/u)
+  }
+})
+
 test('packaged install approval selects an exclusive direct signed proof scene', () => {
   assert.equal(packagedProofScene({ installApprovalOnly: true }), 'install-approval')
   for (const other of ['storageOnly', 'nativeOnly', 'reviewedInstalledOnly', 'ownedWindowCloseOnly']) {
