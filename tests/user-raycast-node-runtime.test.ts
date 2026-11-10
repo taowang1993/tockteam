@@ -10,6 +10,7 @@ import { test } from 'node:test'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const owner = { webContentsId: 829 }
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
@@ -41,28 +42,6 @@ async function closeServer(server: HttpServer | NetServer, sockets: Set<Socket>)
   for (const socket of sockets) socket.destroy()
   if (!server.listening) return
   await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()))
-}
-
-async function waitGroupGone(pid: number | undefined, timeout = 5_000): Promise<boolean> {
-  if (!pid) return true
-  const deadline = Date.now() + timeout
-  while (Date.now() < deadline) {
-    try { process.kill(-pid, 0) } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === 'ESRCH') return true
-      throw error
-    }
-    await wait(20)
-  }
-  return false
-}
-
-async function emergencyStopGroup(pid: number | undefined): Promise<boolean> {
-  if (!pid) return true
-  try { process.kill(-pid, 'SIGKILL') } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ESRCH') return true
-    throw error
-  }
-  return waitGroupGone(pid)
 }
 
 function privateRoot(): { path: string; dev: number; ino: number } {
@@ -138,11 +117,12 @@ test('a selected command can use bounded Node file, HTTP, TCP and WebAssembly AP
   let httpPort = 0, tcpPort = 0
   const install = new UserRaycastInstall(installed)
   const nativeEffects: string[] = [], errors: string[] = [], messages: UserRaycastMessage[] = []
-  let pid: number | undefined
-  let rootCanBeRemoved = true, normalCloseConfirmed = false
+  const children = observeSpawnedChildren(t)
+  let launchAttempted = false, retirement: CapturedChildRetirement | undefined
   const denyNative = (name: string): never => { nativeEffects.push(name); throw new Error(`Native effect prohibited: ${name}`) }
   const manager = new UserRaycastManager({
     install, runtime, nodePath, artifact,
+    onSession: () => { retirement = children.capture(manager.childPid) },
     onMessage: (_owner, message) => messages.push(message),
     onError: (_owner, error) => errors.push(error.message),
     copyText: () => denyNative('copy'),
@@ -204,16 +184,14 @@ test('a selected command can use bounded Node file, HTTP, TCP and WebAssembly AP
     await buildUserRaycast(runtime)
     const selected = install.prepare(source, 'exercise')
     install.approve(selected.digest); install.enable()
+    launchAttempted = true
     await manager.start(owner)
-    pid = manager.childPid
     const result = await until(() => messages.find(message => message.type === 'outcome'), 'command outcome')
     assert.equal(result.type, 'outcome')
     assert.equal(result.succeeded, true, result.message)
     const detail = await until(() => existsSync(marker) ? JSON.parse(readFileSync(marker, 'utf8')) as Record<string, unknown> : undefined, 'private I/O result marker')
-    if (pid !== undefined) assert.equal(detail.pid, pid, 'the command receipt identifies the Manager-owned process')
-    else if (typeof detail.pid === 'number') pid = detail.pid
-    assert.ok(pid, 'the process receipt identifies the selected child even if it finished before Manager state was read')
-    t.diagnostic(`Owned fixture process group: ${pid}`)
+    assert.ok(retirement)
+    assert.equal(detail.pid, retirement.pid, 'the command receipt identifies the original Manager-owned child')
     const hex = payload.toString('hex')
     assert.equal(detail.fileBytes, hex)
     assert.equal(detail.httpBytes, hex)
@@ -230,22 +208,17 @@ test('a selected command can use bounded Node file, HTTP, TCP and WebAssembly AP
     assert.deepEqual(errors, [])
     await manager.close()
     assert.equal(manager.childPid, undefined)
-    normalCloseConfirmed = true
-    const closedPid = pid
-    assert.ok(await waitGroupGone(pid), 'normal Manager close removes the complete no-view process group')
-    t.diagnostic(`Confirmed Manager child process group ${closedPid} stopped (ESRCH)`)
-    pid = undefined
+    retirement.assertRetired()
   } finally {
-    pid ??= manager.childPid
-    let closeError: unknown
-    try { await manager.close(); normalCloseConfirmed = true } catch (error) { closeError = error; rootCanBeRemoved = false }
-    const groupGone = await waitGroupGone(pid)
-    if (!groupGone) { await emergencyStopGroup(pid); rootCanBeRemoved = false }
-    await Promise.all([closeServer(httpServer, httpSockets), closeServer(tcpServer, tcpSockets)])
-    if (rootCanBeRemoved && normalCloseConfirmed && groupGone) rootCanBeRemoved = removePrivateRoot(rootIdentity)
-    if (!rootCanBeRemoved) t.diagnostic(`Preserved private fixture root because normal cleanup, process identity, or process-group shutdown was not confirmed: ${root}`)
-    if (closeError) throw closeError
-    assert.ok(rootCanBeRemoved, 'normal cleanup and unchanged private root identity must be confirmed')
+    try {
+      await manager.close()
+      if (launchAttempted) {
+        assert.ok(retirement, 'The launched command needs a retirement receipt before fixture removal')
+        retirement.assertRetired()
+        t.diagnostic(`Retired Node command child: ${retirement.pid}`)
+      }
+    } finally { await Promise.all([closeServer(httpServer, httpSockets), closeServer(tcpServer, tcpSockets)]) }
+    assert.ok(removePrivateRoot(rootIdentity), 'normal cleanup and unchanged private root identity must be confirmed')
     assert.equal(existsSync(root), false)
     t.diagnostic(`Removed owned Node fixture root: ${root}`)
   }
@@ -256,15 +229,15 @@ test('closing a selected command stops its exchanged-stdin descendant in the own
   t.diagnostic(`Owned Node fixture root: ${JSON.stringify(rootIdentity)}`)
   const source = join(root, 'source'), runtime = join(root, 'runtime'), installed = join(root, 'installed')
   mkdirSync(source)
-  const marker = join(root, 'descendant.json'), heartbeat = join(root, 'descendant-heartbeat.bin')
+  const marker = join(root, 'descendant.json'), heartbeat = join(root, 'descendant-heartbeat.bin'), shutdown = join(root, 'descendant-stopped.json')
   const install = new UserRaycastInstall(installed)
   const nativeEffects: string[] = [], errors: string[] = [], messages: UserRaycastMessage[] = []
-  let pid: number | undefined
-  let descendantPid: number | undefined
-  let rootCanBeRemoved = true, normalCloseConfirmed = false
+  const children = observeSpawnedChildren(t)
+  let launchAttempted = false, retirement: CapturedChildRetirement | undefined
   const denyNative = (name: string): never => { nativeEffects.push(name); throw new Error(`Native effect prohibited: ${name}`) }
   const manager = new UserRaycastManager({
     install, runtime, nodePath, artifact,
+    onSession: () => { retirement = children.capture(manager.childPid) },
     onMessage: (_owner, message) => messages.push(message),
     onError: (_owner, error) => errors.push(error.message),
     copyText: () => denyNative('copy'),
@@ -277,10 +250,18 @@ test('closing a selected command stops its exchanged-stdin descendant in the own
   try {
     const descendant = `
       const fs=require('node:fs');let input='',steps=0;
-      const groupAlive=(()=>{try{process.kill(-process.ppid,0);return true}catch{return false}})();
-      process.stdout.write(JSON.stringify({pid:process.pid,parentPid:process.ppid,groupAlive})+'\\n');
+      process.stdout.write(JSON.stringify({pid:process.pid,parentPid:process.ppid})+'\\n');
       process.stdin.setEncoding('utf8');process.stdin.on('data',value=>{input+=value;for(;;){const split=input.indexOf('\\n');if(split<0)break;const line=input.slice(0,split);input=input.slice(split+1);if(line==='fixture-ping-one')process.stdout.write('ACK:one\\n');else if(line==='fixture-ping-two')process.stdout.write('ACK:two\\n')}});
       const timer=setInterval(()=>{if(steps>=40){clearInterval(timer);return}steps++;fs.appendFileSync(${JSON.stringify(heartbeat)},'x')},40);
+      process.once('SIGTERM', () => {
+        clearInterval(timer);
+        fs.writeFileSync(${JSON.stringify(shutdown)}, JSON.stringify({
+          pid: process.pid,
+          signal: 'SIGTERM',
+          bytes: fs.statSync(${JSON.stringify(heartbeat)}).size,
+        }), { flag: 'wx' });
+        process.exit(0);
+      });
     `
     const command = `
       const React=require('react'),{List}=require('@raycast/api'),{spawn}=require('node:child_process'),fs=require('node:fs');
@@ -300,59 +281,42 @@ test('closing a selected command stops its exchanged-stdin descendant in the own
     await buildUserRaycast(runtime)
     const selected = install.prepare(source, 'run')
     install.approve(selected.digest); install.enable()
+    launchAttempted = true
     await manager.start(owner)
-    pid = manager.childPid
-    assert.ok(pid, 'the selected view command has an owned process group')
-    t.diagnostic(`Owned fixture process group: ${pid}`)
+    assert.ok(retirement, 'the selected view command has an original child handle')
     await until(() => existsSync(marker) ? JSON.parse(readFileSync(marker, 'utf8')) as Record<string, unknown> : undefined, 'descendant stdin exchange receipt')
-    const receipt = JSON.parse(readFileSync(marker, 'utf8')) as { rootPid: number; pid: number; parentPid: number; groupAlive: boolean; acknowledgements: string[] }
-    descendantPid = receipt.pid
-    t.diagnostic(`Owned fixture descendant: ${descendantPid}`)
-    assert.equal(receipt.rootPid, pid)
-    assert.equal(receipt.parentPid, pid)
-    assert.notEqual(receipt.pid, pid)
-    assert.equal(receipt.groupAlive, true, 'the descendant observes its parent process group')
+    const receipt = JSON.parse(readFileSync(marker, 'utf8')) as { rootPid: number; pid: number; parentPid: number; acknowledgements: string[] }
+    assert.equal(receipt.rootPid, retirement.pid)
+    assert.equal(receipt.parentPid, retirement.pid)
+    assert.ok(Number.isSafeInteger(receipt.pid) && receipt.pid > 1)
+    assert.notEqual(receipt.pid, retirement.pid)
     assert.deepEqual(receipt.acknowledgements, ['ACK:one', 'ACK:two'])
-    const ps = execFileSync('/bin/ps', ['-o', 'pid=,ppid=,pgid=', '-p', String(descendantPid)], { encoding: 'utf8', timeout: 2_000 }).trim().split(/\s+/).map(Number)
-    assert.deepEqual(ps, [descendantPid, pid, pid], 'the descendant shares the Manager child process group')
     await until(() => existsSync(heartbeat) && readFileSync(heartbeat).length >= 2 ? true : undefined, 'active descendant heartbeat')
+    retirement.assertRunning()
+    const ps = execFileSync('/bin/ps', ['-o', 'pid=,ppid=,pgid=', '-p', String(receipt.pid)], { encoding: 'utf8', timeout: 2_000 }).trim().split(/\s+/).map(Number)
+    assert.deepEqual(ps, [receipt.pid, retirement.pid, retirement.pid], 'the live descendant shares the original Manager child process group')
     assert.ok(messages.some(message => message.type === 'ready'), 'view command published a normal ready projection')
     assert.deepEqual(nativeEffects, [])
     assert.deepEqual(errors, [])
     await manager.close()
     assert.equal(manager.childPid, undefined)
-    normalCloseConfirmed = true
-    const closedPid = pid
-    assert.ok(await waitGroupGone(pid), 'normal Manager close removes the owned process group including the descendant')
-    pid = undefined
-    const deadline = Date.now() + deadlineMs
-    while (Date.now() < deadline) {
-      try { process.kill(descendantPid, 0) } catch (error) {
-        if ((error as NodeJS.ErrnoException).code === 'ESRCH') break
-        throw error
-      }
-      await wait(20)
-    }
-    assert.throws(() => process.kill(descendantPid!, 0), /ESRCH/)
-    t.diagnostic(`Confirmed Manager child ${closedPid} and descendant ${descendantPid} stopped; process group returned ESRCH`)
+    retirement.assertRetired()
+    const stopped = JSON.parse(readFileSync(shutdown, 'utf8')) as { pid: number; signal: string; bytes: number }
+    assert.equal(stopped.pid, receipt.pid)
+    assert.equal(stopped.signal, 'SIGTERM')
     const stoppedLength = readFileSync(heartbeat).length
+    assert.equal(stoppedLength, stopped.bytes, 'the helper heartbeat ended at its shutdown receipt')
     await wait(100)
     assert.equal(readFileSync(heartbeat).length, stoppedLength, 'the descendant cannot append after its process group stops')
+    t.diagnostic(`Observed Node helper shutdown: ${receipt.pid}`)
   } finally {
-    pid ??= manager.childPid
-    let closeError: unknown
-    try { await manager.close(); normalCloseConfirmed = true } catch (error) { closeError = error; rootCanBeRemoved = false }
-    const groupGone = await waitGroupGone(pid)
-    if (!groupGone) { await emergencyStopGroup(pid); rootCanBeRemoved = false }
-    if (groupGone && descendantPid !== undefined) {
-      try { process.kill(descendantPid, 0); rootCanBeRemoved = false } catch (error) {
-        if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error
-      }
+    await manager.close()
+    if (launchAttempted) {
+      assert.ok(retirement, 'The launched command needs a retirement receipt before fixture removal')
+      retirement.assertRetired()
+      t.diagnostic(`Retired Node command child: ${retirement.pid}`)
     }
-    if (rootCanBeRemoved && normalCloseConfirmed && groupGone) rootCanBeRemoved = removePrivateRoot(rootIdentity)
-    if (!rootCanBeRemoved) t.diagnostic(`Preserved private fixture root because normal cleanup, process identity, or process-group shutdown was not confirmed: ${root}`)
-    if (closeError) throw closeError
-    assert.ok(rootCanBeRemoved, 'normal cleanup and unchanged private root identity must be confirmed')
+    assert.ok(removePrivateRoot(rootIdentity), 'normal cleanup and unchanged private root identity must be confirmed')
     assert.equal(existsSync(root), false)
     t.diagnostic(`Removed owned Node fixture root: ${root}`)
   }
