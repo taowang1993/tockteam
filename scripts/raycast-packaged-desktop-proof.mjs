@@ -311,7 +311,7 @@ async function main(){
       load:()=>import('./raycast-extension-actions-proof-scene.mjs').then(({prepareExtensionActionsProof:prepare,runExtensionActionsProof:run})=>({prepare,run}))},
     'date-controls': {label:'Date controls',reportKey:'dateControls',checkpoint:'afterDateControls',singleDisposableInstall:true,
       load:()=>import('./raycast-date-controls-proof-scene.mjs').then(({prepareDateControlsProof:prepare,runDateControlsProof:run})=>({prepare,run}))},
-    'open-url-command-link': {label:'Open URL command link',reportKey:'openUrlCommandLink',checkpoint:'afterOpenUrlCommandLink',
+    'open-url-command-link': {label:'Open URL command link',reportKey:'openUrlCommandLink',checkpoint:'afterOpenUrlCommandLink',singleDisposableInstall:true,
       load:()=>import('./raycast-cold-command-link-proof-scene.mjs').then(({prepareOpenUrlCommandLinkProof:prepare,runOpenUrlCommandLinkProof:run,emitPackagedOpenUrlCommandLink:emit})=>({prepare,run,emit}))},
     'warm-command-link': {label:'Warm command link',reportKey:'warmCommandLink',checkpoint:'afterWarmCommandLink',
       load:()=>import('./raycast-cold-command-link-proof-scene.mjs').then(({prepareWarmCommandLinkProof:prepare,runWarmCommandLinkProof:run})=>({prepare,run}))},
