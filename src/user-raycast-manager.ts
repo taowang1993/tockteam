@@ -308,7 +308,7 @@ export class UserRaycastManager {
         send: frame => { if (child.stdin.writableLength > frameBytes) throw Error('Extension input is busy'); child.stdin.write(`${JSON.stringify(frame)}\n`) },
         begin: () => { readiness.begin(); session.menuLifetime?.beginAction() },
         end: () => { readiness.end(); session.menuLifetime?.endAction(); this.finishFeedback(session) },
-        onError: () => this.failFeedbackSession(session, 'Confirmation cleanup could not be confirmed'),
+        onError: () => this.failSession(session, 'Confirmation cleanup could not be confirmed'),
       })
       session.hud = createUserRaycastHudSession({
         extensionId: chosen.extensionId, sessionId: id, owner, revision: () => session.revision, current: () => this.session === session,
@@ -318,7 +318,7 @@ export class UserRaycastManager {
         emit: message => this.options.onMessage(owner, message), begin: () => session.menuLifetime?.beginAction(),
         end: () => { session.menuLifetime?.endAction(); this.finishFeedback(session) },
         menu: chosen.mode === 'menu-bar', onPopToRoot: () => this.popSessionToRoot(session),
-        onError: () => this.failFeedbackSession(session, 'HUD cleanup could not be confirmed'),
+        onError: () => this.failSession(session, 'HUD cleanup could not be confirmed'),
       })
       const readLines = createTrustedRaycastLineReader(frameBytes)
       session.oauth = createUserRaycastOAuthCredentialSession({
@@ -413,7 +413,7 @@ export class UserRaycastManager {
                 if (channel === 'window') {
                   // Keep a finished no-view actor until the child has received this result and drained its Promise continuations.
                   waiting.completed = true
-                  waiting.timer = setTimeout(() => this.failFeedbackSession(session, 'Window close result was not confirmed'), 10000)
+                  waiting.timer = setTimeout(() => this.failSession(session, 'Window close result was not confirmed'), 10000)
                 } else session.reads.delete(message.requestId)
                 if (!succeeded) controller.abort(new Error(error))
                 respond(succeeded, result, error)
@@ -610,7 +610,7 @@ export class UserRaycastManager {
                 const pending: PendingToastPresentation = { toastId: message.toastId, revision: message.revision, operation: message.toastOperation! }
                 session.toastPresentations.set(message.toastRevision!, pending)
                 if (visible) pending.timer = this.setFeedbackTimer(() => {
-                  if (this.session === session && session.toastPresentations.get(message.toastRevision!) === pending) this.failFeedbackSession(session, 'Toast presentation timed out')
+                  if (this.session === session && session.toastPresentations.get(message.toastRevision!) === pending) this.failSession(session, 'Toast presentation timed out')
                 }, USER_RAYCAST_TOAST_PRESENTATION_MS)
                 else { pending.disposition = 'suppressed'; this.flushToastPresentations(session) }
               }
@@ -680,7 +680,7 @@ export class UserRaycastManager {
       const pending = session.toastPresentations.get(event.toastRevision)
       if (!isUserRaycastEvent(event) || event.sessionId !== session.id || !pending || pending.disposition !== undefined || pending.toastId !== event.toastId
         || pending.revision !== event.revision || pending.operation !== event.toastOperation) throw new Error('Toast presentation receipt is stale or invalid')
-      if (event.disposition === 'discarded') { this.failFeedbackSession(session, 'Toast presentation was discarded'); return }
+      if (event.disposition === 'discarded') { this.failSession(session, 'Toast presentation was discarded'); return }
       this.clearFeedbackTimer(pending.timer); delete pending.timer
       pending.disposition = 'applied'; this.flushToastPresentations(session); return
     }
@@ -692,7 +692,7 @@ export class UserRaycastManager {
       const pending: PendingToastDismissal = { toastRevision: event.toastRevision }
       session.toastDismissals.set(event.toastId, pending)
       pending.timer = this.setFeedbackTimer(() => {
-        if (this.session === session && session.toastDismissals.get(event.toastId) === pending) this.failFeedbackSession(session, 'Toast dismissal timed out')
+        if (this.session === session && session.toastDismissals.get(event.toastId) === pending) this.failSession(session, 'Toast dismissal timed out')
       }, USER_RAYCAST_TOAST_PRESENTATION_MS)
       session.child.stdin.write(`${JSON.stringify({ type: 'toast-dismiss', sessionId: session.id, toastId: event.toastId, toastRevision: event.toastRevision })}\n`)
       return
@@ -768,7 +768,7 @@ export class UserRaycastManager {
   private popSessionToRoot(session: Session): void {
     if (this.session !== session || session.hudPopped) return
     session.hudPopped = true; session.toasts.clear()
-    if (session.child.stdin.writableLength > frameBytes) { this.failFeedbackSession(session, 'Extension input is busy'); return }
+    if (session.child.stdin.writableLength > frameBytes) { this.failSession(session, 'Extension input is busy'); return }
     // Already accepted controls precede this frame. Their original actors remain owned until their outcomes.
     session.child.stdin.write(`${JSON.stringify({ type: 'feedback-popped', sessionId: session.id })}\n`)
     for (const pending of session.toastPresentations.values()) {
@@ -784,7 +784,7 @@ export class UserRaycastManager {
       onApplied: applied => { if (applied.popToRootType !== 'suspended') this.popSessionToRoot(session) },
     })
     const pending = { receipt, timer: this.setFeedbackTimer(() => {
-      if (this.session === session && session.windowReceipts.get(identity.requestId)?.receipt === receipt) this.failFeedbackSession(session, 'Window close state was not confirmed')
+      if (this.session === session && session.windowReceipts.get(identity.requestId)?.receipt === receipt) this.failSession(session, 'Window close state was not confirmed')
     }, Math.max(1, deadline - performance.now())) }
     // Cancellation rejects the caller, but an emitted transition remains owned until its receipt or source revocation.
     session.windowReceipts.set(identity.requestId, pending)
@@ -792,7 +792,7 @@ export class UserRaycastManager {
       revision: identity.revision, windowRequestId: identity.requestId, windowOptions: options })
     return receipt.promise
   }
-  private failFeedbackSession(session: Session, message: string): void {
+  private failSession(session: Session, message: string): void {
     if (this.session !== session) return
     this.options.onError?.(session.owner, new Error(message))
     this.options.onMessage(session.owner, { type: 'error', extensionId: session.candidate.extensionId, sessionId: session.id, revision: session.revision, message })
@@ -803,7 +803,7 @@ export class UserRaycastManager {
       const entry = session.toastPresentations.entries().next().value
       if (!entry || !entry[1].disposition) break
       const [toastRevision, pending] = entry
-      if (session.child.stdin.writableLength > frameBytes) { this.failFeedbackSession(session, 'Extension input is busy'); return }
+      if (session.child.stdin.writableLength > frameBytes) { this.failSession(session, 'Extension input is busy'); return }
       this.clearFeedbackTimer(pending.timer); session.toastPresentations.delete(toastRevision)
       session.child.stdin.write(`${JSON.stringify({ type: 'toast-ack', sessionId: session.id, toastId: pending.toastId, toastRevision, toastOperation: pending.operation, disposition: pending.disposition })}\n`)
     }
@@ -834,8 +834,10 @@ export class UserRaycastManager {
       if (error) reject(error); else resolve()
     }
     const waiting: PendingField = { requestId: event.requestId, eventId: event.eventId, resolve, reject, controller, timer: setTimeout(() => {
-      finish(new Error('File selection timed out'))
-      if (this.session === session) void this.close().catch(error => this.options.onError?.(session.owner, error))
+      if (!live()) return
+      const error = new Error('File selection timed out')
+      finish(error)
+      this.failSession(session, error.message)
     }, 60000) }
     session.field = waiting
     void Promise.resolve().then(() => {

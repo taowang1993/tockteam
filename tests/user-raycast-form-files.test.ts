@@ -9,6 +9,7 @@ import type { BrowserWindow } from 'electron'
 // @ts-expect-error First-party private runtime builder.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
+import { UserRaycastCommandOwner } from '../src/user-raycast-command-owner.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import type { UserRaycastFilePickerOptions } from '../src/user-raycast-files.ts'
 import { requestUserRaycastFileSelection } from '../src/user-raycast-file-picker.ts'
@@ -30,10 +31,16 @@ async function fixture(t: TestContext, body: string, options: { chooseFiles?: (o
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'offline-file-fields', title: 'Offline File Fields', commands: [{ name: 'edit', mode: 'view' }] }))
   writeFileSync(join(source, 'edit.js'), `const React=require('react');const{Form,Action,ActionPanel,List}=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};if(typeof Form.FilePicker!=='function')throw Error('Public Form.FilePicker is missing');${body}`)
   const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = []
-  const manager = new UserRaycastManager({ ...options, install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message) })
+  const commandOwner = new UserRaycastCommandOwner({
+    install,
+    createManager: (_command, callbacks) => new UserRaycastManager({ ...options, ...callbacks, install, runtime, nodePath: process.execPath, artifact }),
+    isOwnerCurrent: actual => actual.webContentsId === owner.webContentsId,
+    onMessage: (_owner, message) => messages.push(message),
+    onError: (_owner, error) => errors.push(error.message),
+  })
   t.after(async () => {
     try {
-      await manager.close()
+      await commandOwner.close()
       for (const retirement of retirements) retirement.assertRetired({ group: true })
       t.diagnostic(`Stopped owned file-field groups: ${retirements.map(retirement => retirement.pid).join(', ')}`)
     } finally {
@@ -43,11 +50,11 @@ async function fixture(t: TestContext, body: string, options: { chooseFiles?: (o
   await buildUserRaycast(runtime)
   const chosen = install.prepare(source, 'edit'); install.approve(chosen.digest); install.enable()
   const open = async () => {
-    await manager.close()
+    await commandOwner.close()
     messages.length = 0
     errors.length = 0
-    const opening = manager.start(owner)
-    const pid = manager.childPid
+    const opening = commandOwner.start(owner)
+    const pid = commandOwner.childPid
     try { await opening }
     finally { retirements.push(childObserver.capture(pid)) }
   }
@@ -57,15 +64,15 @@ async function fixture(t: TestContext, body: string, options: { chooseFiles?: (o
   const act = async (title: string) => {
     const action = nodes('raycast-action').find(node => node.props.title === title); assert.ok(action)
     const current = latest(), start = messages.length
-    manager.send(owner, { sessionId: current.sessionId, revision: current.revision, eventId: action.props.actionEventId, kind: 'action' })
+    commandOwner.send(owner, { sessionId: current.sessionId, revision: current.revision, eventId: action.props.actionEventId, kind: 'action' })
     const outcome = () => messages.slice(start).find(message => message.type === 'outcome' && message.eventId === action.props.actionEventId && message.revision === current.revision)
     const deadline = Date.now() + 3000; while (!outcome() && !errors.length && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))
     assert.ok(outcome(), JSON.stringify({ errors, messages })); return outcome()!
   }
   let sequence = 0
   const field = (id = 'files') => { const found = nodes('raycast-text-field').find(node => node.props.id === id); assert.ok(found); return found }
-  const choose = (id = 'files') => manager.send(owner, { sessionId: latest().sessionId, revision: latest().revision, eventId: field(id).props.fieldEventId, requestId: `files-${++sequence}`, kind: 'fileRequested' } as any)
-  return { manager, messages, errors, latest, nodes, field, act, choose, open }
+  const choose = (id = 'files') => commandOwner.send(owner, { sessionId: latest().sessionId, revision: latest().revision, eventId: field(id).props.fieldEventId, requestId: `files-${++sequence}`, kind: 'fileRequested' } as any)
+  return { commandOwner, messages, errors, latest, nodes, field, act, choose, open }
 }
 
 test('FilePicker submits private typed path arrays while the inert field exposes only display names', { timeout: 20000 }, async t => {
@@ -91,8 +98,8 @@ test('only an owned file request chooses private paths; cancellation keeps the f
   assert.deepEqual(JSON.parse(f.field().props.fileNames), ['new.md']); selected[0] = '/private/provider-mutated.md'
   assert.equal((await f.act('Submit Files')).succeeded, true)
   const revision = f.latest().revision; cancel = true; await f.choose(); assert.equal(f.latest().revision, revision, 'Cancel neither clears the field nor invokes change')
-  for (const kind of ['fieldFocused', 'fieldBlurred']) await f.manager.send(owner, { sessionId: f.latest().sessionId, revision: f.latest().revision, eventId: f.field().props.fieldEventId, requestId: `focus-${kind}`, kind, value: null } as any)
-  for (const value of [selected, [], null, '/private/injected.md']) await assert.rejects(async () => f.manager.send(owner, { sessionId: f.latest().sessionId, revision: f.latest().revision, eventId: f.field().props.fieldEventId, requestId: 'forged', kind: 'fieldChanged', value } as any), /field|stale|invalid/i)
+  for (const kind of ['fieldFocused', 'fieldBlurred']) await f.commandOwner.send(owner, { sessionId: f.latest().sessionId, revision: f.latest().revision, eventId: f.field().props.fieldEventId, requestId: `focus-${kind}`, kind, value: null } as any)
+  for (const value of [selected, [], null, '/private/injected.md']) await assert.rejects(async () => f.commandOwner.send(owner, { sessionId: f.latest().sessionId, revision: f.latest().revision, eventId: f.field().props.fieldEventId, requestId: 'forged', kind: 'fieldChanged', value } as any), /field|stale|invalid/i)
   assert.equal((await f.act('Submit Files')).succeeded, true)
   const before = f.field().props.focusRequest; assert.equal((await f.act('Reset Files')).succeeded, true)
   assert.deepEqual(JSON.parse(f.field().props.fileNames), ['default.md']); assert.ok(f.field().props.focusRequest > before)
@@ -104,8 +111,8 @@ test('malformed or foreign file choices cannot borrow fields or native action au
   const f = await fixture(t, `const{Clipboard}=require('@raycast/api');exports.default=function Edit(){return React.createElement(Form,{actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Submit Files',onSubmit:values=>{if(values.files[0]!=='/private/good.md')throw Error('Unexpected file')}}))},React.createElement(Form.FilePicker,{id:'files',defaultValue:['/private/default.md'],allowMultipleSelection:false,onChange:paths=>{if(paths[0]==='/private/blocked.md')return Clipboard.copy('must-not-copy')}}),React.createElement(Form.TextField,{id:'text',defaultValue:'Keep'}))}`, { chooseFiles: async () => { calls++; if (result instanceof Error) throw result; return result as readonly string[] } })
   await assert.rejects(async () => f.choose('text'), /unavailable/)
   const event = { sessionId: f.latest().sessionId, revision: f.latest().revision, eventId: f.field().props.fieldEventId, requestId: 'invalid', kind: 'fileRequested' }
-  for (const patch of [{ sessionId: 'foreign' }, { revision: -1 }, { eventId: 'unknown' }, { value: ['/private/injected.md'] }, { path: '/private/injected.md' }, { options: { showHiddenFiles: true } }]) await assert.rejects(async () => f.manager.send(owner, { ...event, ...patch } as any), /stale|invalid|unavailable/i)
-  await assert.rejects(async () => f.manager.send({ webContentsId: 99 }, event as any), /owner/); assert.equal(calls, 0)
+  for (const patch of [{ sessionId: 'foreign' }, { revision: -1 }, { eventId: 'unknown' }, { value: ['/private/injected.md'] }, { path: '/private/injected.md' }, { options: { showHiddenFiles: true } }]) await assert.rejects(async () => f.commandOwner.send(owner, { ...event, ...patch } as any), /stale|invalid|unavailable/i)
+  await assert.rejects(async () => f.commandOwner.send({ webContentsId: 99 }, event as any), /owner/); assert.equal(calls, 0)
   for (const value of [['/private/a.md', '/private/b.md'], ['relative'], Array(1), ['/' + '字'.repeat(1366)]]) { result = value; await assert.rejects(async () => f.choose(), /unavailable/); assert.deepEqual(JSON.parse(f.field().props.fileNames), ['default.md']) }
   result = ['/private/blocked.md']; await assert.rejects(async () => f.choose(), /current approved action/)
   result = ['/private/good.md']; await f.choose(); assert.equal((await f.act('Submit Files')).succeeded, true)
@@ -150,7 +157,7 @@ test('closing a pending file choice aborts its lease and late paths cannot enter
     assert.equal(current!(), true)
 
     const rejected = assert.rejects(pending, /closed/)
-    await f.manager.close()
+    await f.commandOwner.close()
     await rejected
     assert.equal(signal!.aborted, true)
     assert.equal(current!(), false)
@@ -164,6 +171,59 @@ test('closing a pending file choice aborts its lease and late paths cannot enter
     assert.equal(f.latest().sessionId, session)
     assert.deepEqual(JSON.parse(f.field().props.fileNames), ['default.md'])
     assert.deepEqual(f.errors, [])
+    assert.equal(cancelCalls, 1)
+  } finally {
+    complete?.({ canceled: true, filePaths: [] })
+  }
+})
+
+test('a pending file choice times out with a renderer error and ignores late native results', { timeout: 20000 }, async t => {
+  const nativeStarted = Promise.withResolvers<void>()
+  const window: Pick<BrowserWindow, 'getNativeWindowHandle'> = { getNativeWindowHandle: () => Buffer.from([1, 2, 3]) }
+  let complete: ((result?: unknown) => void) | undefined
+  let presentations = 0, cancelCalls = 0
+  const f = await fixture(t, `exports.default=function Edit(){return React.createElement(Form,null,React.createElement(Form.FilePicker,{id:'files',defaultValue:['/private/default.md']}))}`, {
+    chooseFiles: async (_owner, options, isCurrent, signal) => requestUserRaycastFileSelection(options, { isCurrent, signal, dialogOwner: window,
+      choose: dialogOptions => runUserRaycastMacFileDialog(window, dialogOptions.properties, signal, (_handle, _flags, done) => {
+        if (++presentations === 1) { complete = done; nativeStarted.resolve() }
+        else done({ canceled: true, filePaths: [] })
+        return () => { cancelCalls++ }
+      }, () => {}) }),
+  })
+  try {
+    const { extensionId, sessionId, revision } = f.latest()
+    const schedule = t.mock.method(globalThis, 'setTimeout')
+    let pending: Promise<void>
+    try { pending = Promise.resolve(f.choose()) }
+    finally { schedule.mock.restore() }
+    const rejected = assert.rejects(pending, /File selection timed out/)
+    void rejected.catch(() => {})
+    await nativeStarted.promise
+    assert.equal(schedule.mock.calls.length, 1)
+    const [deadline, delay] = schedule.mock.calls[0]!.arguments
+    assert.equal(delay, 60_000)
+    deadline()
+    await rejected
+    assert.deepEqual(f.messages.filter(message => message.type === 'error' || message.type === 'retired'), [
+      { type: 'error', extensionId, sessionId, revision, message: 'File selection timed out' },
+    ])
+    assert.equal(cancelCalls, 1, 'Timeout should cancel the native dialog once')
+    const retirementDeadline = Date.now() + 3000
+    while (f.commandOwner.liveCommandCount && Date.now() < retirementDeadline) await new Promise(resolve => setTimeout(resolve, 10))
+    assert.equal(f.commandOwner.liveCommandCount, 0, 'The original command must retire without manual close')
+
+    await f.open()
+    const replacement = f.latest().sessionId
+    assert.notEqual(replacement, sessionId)
+    await assert.rejects(async () => f.choose(), /File selection is unavailable/)
+    assert.equal(presentations, 1, 'The original panel must keep its slot until it settles')
+    complete!({ canceled: false, filePaths: ['/private/late.md'] })
+    complete = undefined
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(f.latest().sessionId, replacement)
+    assert.deepEqual(JSON.parse(f.field().props.fileNames), ['default.md'])
+    await f.choose()
+    assert.equal(presentations, 2, 'The replacement may open its own panel after the original settles')
     assert.equal(cancelCalls, 1)
   } finally {
     complete?.({ canceled: true, filePaths: [] })
