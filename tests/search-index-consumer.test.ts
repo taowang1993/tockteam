@@ -1,56 +1,76 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { spawn } from 'node:child_process'
+import { once } from 'node:events'
 import { existsSync } from 'node:fs'
-import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { lstat, mkdtemp, mkdir, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { setTimeout as delay } from 'node:timers/promises'
+import { basename, dirname, join } from 'node:path'
+import { createInterface } from 'node:readline'
 import { stopChildProcess } from '../scripts/process-cleanup.mjs'
+// @ts-expect-error The verification script exposes these observation helpers to proof tests.
+import { observeOwnedChild, watchTrackedChild } from '../scripts/trusted-raycast-process.mjs'
+import { hasOwnedChildRetired, spawnOwnedChild } from '../src/user-raycast-process.ts'
 
-for (const signal of ['SIGINT', 'SIGTERM'] as const) test(`${signal} drains the detached consumer command and removes its credential copy`, { skip: process.platform !== 'darwin' }, async () => {
-  const root = await mkdtemp(join(tmpdir(), 'consumer-interrupt-test-'))
+for (const signal of ['SIGINT', 'SIGTERM'] as const) test(`${signal} drains the detached consumer command and removes its credential copy`, { skip: process.platform !== 'darwin' }, async t => {
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'consumer-interrupt-test-')))
+  const identity = await lstat(root)
   const home = join(root, 'source'), temporary = join(root, 'temporary'), receipt = join(root, 'proof.json')
+  const credential = 'NON_SECRET_TEST_FIXTURE=1\n'
   await mkdir(home); await mkdir(temporary)
-  await writeFile(join(home, '.env'), 'NON_SECRET_TEST_FIXTURE=1\n', { mode: 0o600 })
-  const child = spawn(process.execPath, ['scripts/test-search-index-consumer.mjs', receipt, '--interrupt-control'], {
+  await writeFile(join(home, '.env'), credential, { mode: 0o600 })
+  const child = spawnOwnedChild(process.execPath, ['scripts/test-search-index-consumer.mjs', receipt, '--interrupt-control'], {
     env: { ...process.env, DSH_HOME: home, TMPDIR: temporary }, stdio: ['ignore', 'pipe', 'pipe'], detached: true,
   })
-  const pids: number[] = []
-  let stdout = '', stderr = ''
-  child.stdout.on('data', chunk => {
-    stdout += chunk
-    for (const line of stdout.split('\n').slice(0, -1)) {
-      const entry = JSON.parse(line)
-      if (entry.phase && !pids.includes(entry.pid)) { assert.ok(Number.isSafeInteger(entry.pid) && entry.pid > 1); pids.push(entry.pid); child.kill(signal) }
-    }
-  })
+  const retire = watchTrackedChild(child)
+  const lines = createInterface({ input: child.stdout })
+  let observedControl = false, stderr = ''
   child.stderr.on('data', chunk => { stderr += chunk })
-  const timeout = setTimeout(() => child.kill('SIGKILL'), 15000)
+  const completion = new Promise<{ code: number | null, signal: NodeJS.Signals | null }>((resolve, reject) => {
+    child.once('error', reject); child.once('close', (code, signal) => resolve({ code, signal }))
+  })
+  const deadline = Promise.withResolvers<never>()
+  const timer = setTimeout(() => deadline.reject(new Error('Interrupt control timed out')), 15000)
   try {
-    const result = await new Promise<{ code: number | null, signal: NodeJS.Signals | null }>((resolve, reject) => {
-      child.once('error', reject); child.once('close', (code, signal) => resolve({ code, signal }))
-    })
+    const [line] = await Promise.race([
+      once(lines, 'line'),
+      completion.then(() => { throw new Error('Interrupt control exited before announcing its child') }),
+      deadline.promise,
+    ])
+    const phase = JSON.parse(line)
+    assert.equal(phase.phase, 'interrupt-control')
+    assert.ok(Number.isSafeInteger(phase.pid) && phase.pid > 1 && phase.pid !== child.pid)
+    assert.equal(dirname(phase.fixture), temporary)
+    assert.match(basename(phase.fixture), /^tockteam-index-consumer-/u)
+    assert.deepEqual(await readdir(temporary), [basename(phase.fixture)])
+    assert.equal(await readFile(join(phase.fixture, 'home', '.env'), 'utf8'), credential)
+    await observeOwnedChild(child)
+    assert.equal(child.exitCode, null)
+    assert.equal(child.signalCode, null)
+    observedControl = true
+    assert.equal(child.kill(signal), true)
+    const result = await Promise.race([completion, deadline.promise])
     assert.deepEqual(result, { code: 1, signal: null }, stderr)
-    assert.equal(pids.length, 1)
     const proof = JSON.parse(await readFile(receipt, 'utf8'))
     assert.equal(proof.accepted, false)
     assert.equal(proof.credentialCopyRemoved, true)
     assert.equal(proof.emergencyCleanup, false)
-    for (const directory of await readdir(temporary)) assert.equal(existsSync(join(temporary, directory, 'home')), false)
-    for (const pid of pids) assert.throws(() => process.kill(-pid, 0), { code: 'ESRCH' })
+    assert.equal(existsSync(join(phase.fixture, 'home')), false)
+    assert.deepEqual(proof.roots, [{ label: phase.phase, pid: phase.pid, retired: true }], 'The original detached helper must publish its retirement')
+    t.diagnostic(`Retired offline consumer helper: ${phase.pid}`)
   } finally {
-    clearTimeout(timeout)
-    // Also clean the intentional RED version, where default SIGTERM bypasses finally.
-    for (const pid of [...pids, child.pid!]) { try { process.kill(-pid, 'SIGKILL') } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error } }
-    for (const pid of pids) {
-      for (let check = 0; check < 50; check++) {
-        try { process.kill(-pid, 0) } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ESRCH') break }
-        await delay(20)
-      }
-      assert.throws(() => process.kill(-pid, 0), { code: 'ESRCH' })
+    clearTimeout(timer); lines.close()
+    await retire()
+    assert.ok(hasOwnedChildRetired(child, { group: true }), 'The original interrupt control wrapper must retire')
+    t.diagnostic(`Retired offline consumer wrapper: ${child.pid}`)
+    if (observedControl) {
+      const current = await lstat(root)
+      assert.ok(current.isDirectory() && current.dev === identity.dev && current.ino === identity.ino)
+      await rm(root, { recursive: true })
+      t.diagnostic(`Removed owned offline consumer fixture: ${root}`)
+    } else {
+      t.diagnostic(`Preserved unverified offline consumer fixture: ${root}`)
     }
-    await rm(root, { recursive: true, force: true })
   }
 })
 

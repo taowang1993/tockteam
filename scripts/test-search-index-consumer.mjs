@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { setTimeout as delay } from 'node:timers/promises'
 import { stopChildProcess } from './process-cleanup.mjs'
+import { hasOwnedChildRetired, spawnOwnedChild, watchTrackedChild } from './trusted-raycast-process.mjs'
 
 // Verification only: fresh installed packages, real model/tools, no user profile changes.
 assert.equal(process.platform, 'darwin', 'This consumer cleanup proof currently requires macOS')
@@ -53,11 +54,14 @@ async function run(label, command, args, cwd = repo, timeout = 120000) {
   assert.ok(timeout > 0, 'Consumer exceeded its total execution budget')
   const outcome = Promise.withResolvers()
   rejectActive = outcome.reject
-  const child = spawn(command, args, { cwd, env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+  const launch = interruptControl ? spawnOwnedChild : spawn
+  const child = launch(command, args, { cwd, env, detached: true, stdio: [interruptControl ? 'pipe' : 'ignore', 'pipe', 'pipe'] })
+  const retire = interruptControl ? watchTrackedChild(child) : undefined
   child.once('error', outcome.reject); child.once('close', outcome.resolve)
-  if (child.pid) {
-    receipt.roots.push({ label, pid: child.pid })
-    console.log(JSON.stringify({ phase: label, pid: child.pid, fixture: root }))
+  const launched = child.pid ? { label, pid: child.pid } : undefined
+  if (launched) {
+    receipt.roots.push(launched)
+    console.log(JSON.stringify({ phase: label, pid: launched.pid, fixture: root }))
   }
   let bytes = 0, exceeded = false, timedOut = false
   const stdout = [], stderr = []
@@ -74,14 +78,27 @@ async function run(label, command, args, cwd = repo, timeout = 120000) {
     assert.ok(!exceeded && !timedOut, `${label} exceeded its output/time bound`)
     assert.equal(code, 0, `${label} failed; private logs: ${root}`)
     return Buffer.concat(stdout).toString('utf8')
-  } finally { clearTimeout(timer); rejectActive = undefined; await stopChildProcess(child) }
+  } finally {
+    clearTimeout(timer); rejectActive = undefined
+    if (retire) {
+      await retire()
+      assert.ok(hasOwnedChildRetired(child, { group: true }), 'The original interrupt control child must retire')
+      if (launched) launched.retired = true
+    } else await stopChildProcess(child)
+  }
 }
 try {
   for (const dir of [home, vault, packs]) await mkdir(dir, { mode: 0o700 })
   await copyFile(credentials, join(home, '.env')); await chmod(join(home, '.env'), 0o600)
   // Signal regression uses a harmless child, never package builds, installs, or the model.
   if (interruptControl) {
-    await run('interrupt-control', process.execPath, ['-e', 'setInterval(() => {}, 1000)'])
+    // Keep the detached helper tied to the wrapper even if it exits before cleanup starts.
+    const control = `
+const hold = setInterval(() => {}, 1000)
+process.stdin.resume()
+process.stdin.once('end', () => clearInterval(hold))
+`
+    await run('interrupt-control', process.execPath, ['-e', control, root])
     throw new Error('Interruption control unexpectedly completed')
   }
   const canary = randomBytes(16).toString('hex'), tag = 'indexproof' + randomBytes(8).toString('hex')
@@ -156,6 +173,7 @@ export async function apply(ctx) {
   try {
     const survivors = await inventory()
     if (survivors.length) receipt.emergencyCleanup = true
+    if (interruptControl) assert.deepEqual(survivors, [], 'No synthetic interrupt control process may retain the fixture')
     for (const { pid, group } of survivors) {
       try { process.kill(pid === group ? -pid : pid, 'SIGKILL') } catch (error) { if (error.code !== 'ESRCH') throw error }
     }
