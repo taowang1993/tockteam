@@ -219,11 +219,15 @@ export async function runOwnedWindowOptionsProof(page, { fixtures, phase, shot, 
     assert.deepEqual(activeChildren(), [suspended.child])
     await shot('packaged-window-suspended-reopened.png')
   } finally { await retained.dispose() }
+  phase('window-options-back-to-search')
+  await page.getByRole('button', { name: 'Back', exact: true }).click()
+  await page.getByRole('searchbox', { name: 'Search Extension', exact: true }).waitFor()
+  assert.deepEqual(activeChildren(), [suspended.child])
   await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
   await search.waitFor()
   await waitFor(activeChildren, rows => rows.length === 0, 15000)
   assert.deepEqual(fingerprintMacBundle(fixture), identity.sourceSeal)
-  return { children: [guard, defaults.child, suspended.child], guardRefused: true,
+  return { children: [guard, defaults.child, suspended.child], guardRefused: true, returnedToSearch: true,
     defaults: { before: defaultBefore, after: defaultAfter, continuationAt: defaultContinuationAt, queryPreserved: true },
     suspended: { before: suspendedBefore, after: suspendedAfter, continuationAt: suspendedContinuationAt, draft, hiddenDraft,
       focusPreparedWhileHidden: true, rootQueryCleared: true } }
