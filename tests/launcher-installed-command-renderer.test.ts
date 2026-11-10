@@ -56,6 +56,33 @@ async function launcher(onInvoke: (actionId: string, input?: UserRaycastRootInpu
   return { dom, document, search, actions, recorded, events, emit, get searches() { return searches }, get commandInfoCalls() { return commandInfoCalls } }
 }
 
+async function startForegroundNoView(f: Awaited<ReturnType<typeof launcher>>): Promise<void> {
+  f.search.value = 'Run'; f.search.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+  await drain()
+  f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }))
+  await drain()
+  const argument = f.document.querySelector<HTMLInputElement>('[data-launcher-command-panel] [name="query"]')!
+  argument.value = 'Foreground'; argument.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+  argument.focus()
+  argument.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+  assert.equal(f.actions.length, 1, 'The normal foreground search row invokes the installed command')
+}
+
+async function invokeForegroundNoView(f: Awaited<ReturnType<typeof launcher>>, sessionId: string, outcome?: Readonly<{ succeeded: boolean; message: string }>, feedbackPending = false): Promise<void> {
+  await startForegroundNoView(f)
+  f.emit({ type: 'launching', extensionId: 'fixture', sessionId, revision: 0, mode: 'no-view', launch: info.launch })
+  f.emit({ type: 'ready', extensionId: 'fixture', sessionId, revision: 0, root: { type: 'root', props: {}, children: [] } })
+  if (outcome) f.emit({ type: 'outcome', extensionId: 'fixture', sessionId, revision: 0, eventId: 'run', ...outcome, ...(feedbackPending ? { feedbackPending: true as const } : {}) })
+  await drain()
+}
+
+function openLocalExtensions(f: Awaited<ReturnType<typeof launcher>>): HTMLButtonElement {
+  const button = f.document.querySelector<HTMLButtonElement>('#launcher-local-extensions')!
+  assert.ok(button && !button.hidden, 'The real Local Extensions control is available in the launcher')
+  button.click()
+  return button
+}
+
 test('a fallback sends the original search text transiently without adding it to enabled history', async () => {
   const f = await launcher(undefined, true)
   try {
@@ -257,4 +284,119 @@ test('a no-view search command presents its toast and acknowledges it while root
     assert.equal(f.document.querySelector<HTMLElement>('#launcher-search-form')!.hidden, false)
     assert.equal(f.document.querySelector('[data-user-raycast]'), null)
   } finally { gate.resolve(); await drain(); f.dom.window.close() }
+})
+
+test('terminal no-view outcomes stay on Search, then Local Extensions clears passive feedback without losing the draft', async () => {
+  const stalePanels: string[] = []
+  for (const outcome of [
+    { succeeded: true, message: '' },
+    { succeeded: false, message: 'Run Failed' },
+  ] as const) {
+    const invocation = Promise.withResolvers<unknown>()
+    const f = await launcher(() => invocation.promise)
+    try {
+      await invokeForegroundNoView(f, outcome.succeeded ? 'terminal-success' : 'terminal-failure', outcome)
+      invocation.resolve({ ok: true }); await drain()
+      const feedback = f.document.querySelector<HTMLElement>('[data-user-raycast-feedback]')
+      assert.ok(feedback, 'A terminal foreground result is visible on Search before opening Settings')
+      assert.match(feedback.textContent!, outcome.succeeded ? /Command Complete/ : /Run Failed/)
+      assert.equal(f.search.value, 'Run')
+
+      openLocalExtensions(f)
+      assert.ok(f.document.querySelector('[data-user-raycast]'), 'The real Local Extensions click opens its settings panel')
+      assert.ok(f.document.querySelector('[data-user-raycast] button'), 'The real Settings panel retains its Back control')
+      if (f.document.querySelector('[data-user-raycast-feedback]')) stalePanels.push('feedback remained while Settings was open')
+      f.document.querySelector<HTMLButtonElement>('[data-user-raycast] button')!.click()
+      await drain()
+      assert.equal(f.document.querySelector('[data-user-raycast]'), null, 'Back returns from the actual settings panel')
+      if (f.document.querySelector('[data-user-raycast-feedback]')) stalePanels.push('feedback remained after Back')
+      assert.equal(f.search.value, 'Run', 'Navigation preserves the search draft')
+      assert.equal(f.document.activeElement, f.search, 'Back restores search focus')
+    } finally { invocation.resolve({ ok: true }); await drain(); f.dom.window.close() }
+  }
+  assert.deepEqual(stalePanels, [], 'Passive run feedback is removed on Settings navigation and does not return on Back')
+})
+
+test('a live no-view run finishing after Local Extensions opens does not restore its passive panel', async () => {
+  const invocation = Promise.withResolvers<unknown>()
+  const f = await launcher(() => invocation.promise)
+  let staleAfterOutcome = false
+  try {
+    await startForegroundNoView(f)
+    f.emit({ type: 'launching', extensionId: 'fixture', sessionId: 'settings-open-run', revision: 0, mode: 'no-view', launch: info.launch })
+    f.emit({ type: 'ready', extensionId: 'fixture', sessionId: 'settings-open-run', revision: 0, root: { type: 'root', props: {}, children: [] } })
+    invocation.resolve({ ok: true })
+    await drain()
+    openLocalExtensions(f)
+    assert.ok(f.document.querySelector('[data-user-raycast]'), 'Settings is open while the run remains live')
+    f.emit({ type: 'outcome', extensionId: 'fixture', sessionId: 'settings-open-run', revision: 0, eventId: 'run', succeeded: true, message: '' })
+    invocation.resolve({ ok: true })
+    await drain()
+    assert.ok(f.document.querySelector('[data-user-raycast]'), 'The live outcome does not close Settings')
+    assert.ok(f.document.querySelector('[data-user-raycast] button'), 'Settings remains navigable after the run outcome')
+    staleAfterOutcome = f.document.querySelector('[data-user-raycast-feedback]') !== null
+  } finally { invocation.resolve({ ok: true }); await drain(); f.dom.window.close() }
+  assert.equal(staleAfterOutcome, false, 'A late run outcome cannot remount the passive feedback panel')
+})
+
+test('a no-view startup error stays owned and ignores a foreign same-session error', async () => {
+  const invocation = Promise.withResolvers<unknown>()
+  const f = await launcher(() => invocation.promise)
+  try {
+    await startForegroundNoView(f)
+    const identity = { extensionId: 'fixture', sessionId: 'startup-error', revision: 0 }
+    f.emit({ type: 'launching', ...identity, mode: 'no-view', launch: info.launch })
+    f.emit({ type: 'error', ...identity, extensionId: 'other-extension', message: 'Foreign Error' })
+    await drain()
+    const feedback = f.document.querySelector<HTMLElement>('[data-user-raycast-feedback]')
+    assert.ok(feedback, 'A foreign same-session error does not retire the owned startup feedback')
+    assert.doesNotMatch(feedback.textContent!, /Foreign Error/)
+    f.emit({ type: 'error', ...identity, message: 'Startup Failed' })
+    await drain()
+    assert.match(feedback.textContent!, /Startup Failed/, 'An owned startup error at revision zero updates its feedback')
+  } finally { invocation.resolve({ ok: true }); await drain(); f.dom.window.close() }
+})
+
+test('owned live Toast actions survive Settings navigation and only matching retirement clears feedback', async () => {
+  const invocation = Promise.withResolvers<unknown>()
+  const f = await launcher(() => invocation.promise)
+  let staleAfterRetirement = false
+  try {
+    await startForegroundNoView(f)
+    const identity = { extensionId: 'fixture', sessionId: 'toast-owner', revision: 0 }
+    f.emit({ type: 'launching', ...identity, mode: 'no-view', launch: info.launch })
+    f.emit({ type: 'ready', ...identity, root: { type: 'root', props: {}, children: [] } })
+    f.emit({ type: 'outcome', ...identity, eventId: 'run', succeeded: true, message: '', feedbackPending: true })
+    f.emit({ type: 'toast', ...identity, feedbackKind: 'toast', toastId: 'toast-1', toastRevision: 1, toastOperation: 'show', title: 'Saved From Search', message: 'Complete', style: 'success', primaryAction: { title: 'Open Result', eventId: 'toast-action-1' } })
+    await drain()
+    invocation.resolve({ ok: true }); await drain()
+    assert.ok(f.events.some(event => event.kind === 'toastApplied' && event.toastId === 'toast-1' && event.disposition === 'applied'))
+
+    openLocalExtensions(f)
+    assert.ok(f.document.querySelector('[data-user-raycast]'), 'Settings opens through the mounted launcher')
+    const liveToast = f.document.querySelector<HTMLElement>('[data-toast-id="toast-1"]')
+    assert.ok(liveToast, 'The owned actionable Toast remains available during navigation')
+    const actionButton = liveToast.querySelector<HTMLButtonElement>('[data-toast-action]')!
+    actionButton.click()
+    await drain()
+    assert.deepEqual(f.events.find(event => event.kind === 'toastAction'), {
+      sessionId: 'toast-owner', revision: 0, eventId: 'toast-action-1', kind: 'toastAction', toastId: 'toast-1', toastRevision: 1,
+    }, 'The Toast invokes the exact accepted host event with its owner identity')
+    assert.equal(actionButton.disabled, true, 'The Toast action stays disabled until its callback settles')
+
+    f.emit({ type: 'retired', extensionId: 'other-extension', sessionId: 'toast-owner', revision: 0 })
+    await drain()
+    assert.ok(f.document.querySelector('[data-user-raycast-feedback]'), 'A foreign retirement cannot clear the owned passive feedback panel')
+    assert.ok(f.document.querySelector('[data-toast-id="toast-1"]'), 'A foreign retirement leaves the owned Toast mounted')
+    f.emit({ type: 'retired', extensionId: 'fixture', sessionId: 'stale-session', revision: 0 })
+    await drain()
+    assert.ok(f.document.querySelector('[data-toast-id="toast-1"]'), 'A stale retirement leaves the owned Toast mounted')
+    f.emit({ type: 'outcome', ...identity, eventId: 'toast-action-1', succeeded: true, message: '' })
+    await drain()
+    assert.equal(actionButton.disabled, false, 'The exact callback outcome settles the accepted Toast action')
+    f.emit({ type: 'retired', ...identity })
+    await drain()
+    staleAfterRetirement = f.document.querySelector('[data-user-raycast-feedback]') !== null
+  } finally { invocation.resolve({ ok: true }); await drain(); f.dom.window.close() }
+  assert.equal(staleAfterRetirement, false, 'Exact owner retirement clears passive feedback')
 })

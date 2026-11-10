@@ -290,6 +290,11 @@ async function bootstrap(): Promise<void> {
   let installedInvocationView: ReturnType<typeof createUserRaycastView> | undefined
   let installedInvocationSession: string | undefined
   let userFeedback: ReturnType<typeof createUserRaycastView> | undefined
+  const clearUserFeedback = (): void => {
+    userFeedback?.dispose()
+    userFeedback?.element.remove()
+    userFeedback = undefined
+  }
   const currentInstalledInvocationView = (): ReturnType<typeof createUserRaycastView> | undefined => userView && userView === installedInvocationView ? userView : undefined
   let cancellationPending = false
   let cancellationRequested = false
@@ -579,6 +584,7 @@ async function bootstrap(): Promise<void> {
   })
   const openUserRaycastTool = (hostHandoff = false): ReturnType<typeof createUserRaycastView> | undefined => {
     if (!isMac || activeLocalTool !== undefined || !hostHandoff && workflowInteractionBlocked()) return
+    if (!hostHandoff) userFeedback?.dismissWhenSettled()
     userHudOwner = undefined
     userView = createUserRaycastView(document, bridge, closeLocalTool, hostHandoff ? { presentation: 'command' } : {})
     activeLocalTool = userView.element
@@ -627,10 +633,13 @@ async function bootstrap(): Promise<void> {
       return
     }
     if (message.type === 'launching') {
-      userFeedback?.dispose(); userFeedback?.element.remove(); userFeedback = undefined
+      clearUserFeedback()
       if (message.mode === 'no-view' && (!userView || invokingInstalledCommand)) {
-        userFeedback = createUserRaycastView(document, bridge, () => {}, { presentation: 'feedback' })
-        root.append(userFeedback.element); userFeedback.update(message)
+        const feedback = createUserRaycastView(document, bridge, () => {
+          if (userFeedback === feedback) clearUserFeedback()
+        }, { presentation: 'feedback' })
+        userFeedback = feedback
+        root.append(feedback.element); feedback.update(message)
         userHudOwner = { extensionId: message.extensionId, sessionId: message.sessionId, revision: 0, suspended: false, popped: true }
         installedInvocationSession = message.sessionId
         return
@@ -646,7 +655,7 @@ async function bootstrap(): Promise<void> {
       if (message.type === 'ready' || message.type === 'patch') userHudOwner.revision = Math.max(userHudOwner.revision, message.revision)
       else if (message.type === 'retired' || message.type === 'error') {
         userHudOwner = undefined
-        if (message.type === 'retired') { userFeedback?.dispose(); userFeedback?.element.remove(); userFeedback = undefined }
+        if (message.type === 'retired') clearUserFeedback()
       }
     }
   })

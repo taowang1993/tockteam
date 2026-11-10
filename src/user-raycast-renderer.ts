@@ -336,6 +336,15 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   let removing = false
   let active: { extensionId: string; sessionId: string; revision: number } | undefined
   let completedRun: { text: string; role: 'status' | 'alert' } | undefined
+  let dismissFeedbackOnSettlement = false
+  const dismissSettledFeedback = (): void => {
+    if (!disposed && !active && dismissFeedbackOnSettlement) onClose()
+  }
+  const dismissWhenSettled = (): void => {
+    if (options.presentation !== 'feedback') return
+    dismissFeedbackOnSettlement = true
+    dismissSettledFeedback()
+  }
   let searchText = ''
   let collectionPage = 0
   let navigationEventId: string | undefined, navigationKey = 0, navigationDepth = 0, searchRequest = 0
@@ -1346,7 +1355,14 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (state.launch?.command === message.command && state.digest === message.digest) state = { ...state, launch }
       paintSubtitle(); return
     }
-    if (message.type === 'error') { retireView(); active = undefined; setFeedback(message.message ?? 'Extension failed', 'alert'); return }
+    if (message.type === 'error') {
+      if (options.presentation === 'feedback' && (!active || message.extensionId !== active.extensionId || message.revision < active.revision)) return
+      retireView()
+      active = undefined
+      setFeedback(message.message ?? 'Extension failed', 'alert')
+      dismissSettledFeedback()
+      return
+    }
     if (message.type === 'feedback-expired') {
       if (isUserRaycastViewMessage(message) && active && message.extensionId === active.extensionId && message.sessionId === active.sessionId && message.revision === active.revision) toasts.expire()
       return
@@ -1359,6 +1375,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (!isUserRaycastViewMessage(message) || !active || message.extensionId !== active.extensionId || message.sessionId !== active.sessionId || message.revision !== active.revision) return
       stopAccessoryClock(); active = undefined; actionRoot = undefined; actionsMenu?.update([], ''); toasts.clear(); setActionPending(false)
       if (completedRun) setFeedback(completedRun.text, completedRun.role)
+      dismissSettledFeedback()
       return
     }
     if (message.type === 'outcome') {
@@ -1367,7 +1384,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       const text = message.succeeded ? message.eventId === 'run' ? 'Command Complete' : 'Action Complete' : message.message ?? 'Action failed', role = message.succeeded ? 'status' : 'alert'
       if (message.eventId === 'run' && runtimeMode() === 'no-view') { completedRun = { text, role }; if (!message.feedbackPending) active = undefined }
       if (!toastOutcome && (message.eventId !== 'run' || !message.feedbackPending)) setActionPending(false)
-      applyFocusRequests(); setFeedback(text, role); return
+      applyFocusRequests(); setFeedback(text, role)
+      dismissSettledFeedback()
+      return
     }
     if (message.type === 'toast') {
       setFeedback(message.title ?? ''); return
@@ -1845,5 +1864,5 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   element.addEventListener('keydown', keydown)
   paint()
   if (!options.presentation) void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
-  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; buildStorage.dispose(); savedTextActions.dispose(); launcherVisibility.dispose(); extensionVisibility.dispose(); commandVisibility.dispose(); commandAliases.dispose(); commandShortcuts.dispose(); extensionAppearance.dispose(); refreshSettings.dispose(); preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
+  return { element, update, dismissWhenSettled, focus: () => close.focus(), dispose: () => { disposed = true; buildStorage.dispose(); savedTextActions.dispose(); launcherVisibility.dispose(); extensionVisibility.dispose(); commandVisibility.dispose(); commandAliases.dispose(); commandShortcuts.dispose(); extensionAppearance.dispose(); refreshSettings.dispose(); preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
 }

@@ -612,6 +612,8 @@ for (const { title, label, scene, flag, otherScenes } of [
     otherScenes: ['sdkToastOnly', 'noViewLifecycleOnly', 'reviewedInstalledOnly'] },
   { title: 'Installed Command Arguments', label: 'Installed Command Arguments', scene: 'command-arguments', flag: 'commandArgumentsOnly',
     otherScenes: ['sdkEnvironmentOnly', 'searchFallbacksOnly', 'ownedWindowCloseOnly'] },
+  { title: 'No-View Feedback', label: 'No-View Feedback', scene: 'no-view-feedback', flag: 'noViewFeedbackOnly',
+    otherScenes: ['noViewSchedulerOnly', 'backgroundRefreshOnly', 'sdkToastOnly'] },
   { title: 'No-View Scheduler', label: 'No-View Scheduler', scene: 'no-view-scheduler', flag: 'noViewSchedulerOnly',
     otherScenes: ['noViewLifecycleOnly', 'backgroundRefreshOnly', 'reviewedInstalledOnly'] },
   { title: 'Installed Form Editing', label: 'Installed Form Editing', scene: 'form-editing', flag: 'formEditingOnly',
