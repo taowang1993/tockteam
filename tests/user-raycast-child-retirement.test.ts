@@ -76,7 +76,8 @@ test('spawn retirement receipts require the exact observed child, actual close a
     const firstReceipt = observer.capture(first.pid)
     assert.strictEqual(observer.capture(first.pid), firstReceipt, 'Repeated matching reuses the immutable proof')
     assert.ok(Object.isFrozen(firstReceipt))
-    assert.deepEqual(Object.keys(firstReceipt).sort(), ['assertRetired', 'pid'])
+    assert.deepEqual(Object.keys(firstReceipt).sort(), ['assertRetired', 'assertRunning', 'pid'])
+    firstReceipt.assertRunning()
     assert.throws(() => observer.capture(undefined), /valid child PID/u)
     assert.throws(() => observer.capture(0), /valid child PID/u)
     assert.throws(() => observer.capture(Number.NaN), /valid child PID/u)
@@ -84,7 +85,9 @@ test('spawn retirement receipts require the exact observed child, actual close a
 
     exitCodeOnly.exitCode = 0
     const second = spawnOwnedChild('/fixture-exit-code-only', ['two'], firstOptions)
-    assert.throws(() => observer.capture(second.pid).assertRetired({ group: false }), /not emitted close/u)
+    const secondReceipt = observer.capture(second.pid)
+    assert.throws(() => secondReceipt.assertRunning(), /has exited/u)
+    assert.throws(() => secondReceipt.assertRetired({ group: false }), /not emitted close/u)
 
     const third = spawnOwnedChild('/fixture-close-without-stop', ['three'], firstOptions)
     closedButUnstopped.close()
@@ -100,6 +103,7 @@ test('spawn retirement receipts require the exact observed child, actual close a
     assert.throws(() => observer.capture(504), /Multiple observed children/u)
 
     rootOnly.close()
+    assert.throws(() => firstReceipt.assertRunning(), /has exited/u)
     await stopOwnedChild(first, 0, false)
     firstReceipt.assertRetired({ group: false })
     assert.throws(() => firstReceipt.assertRetired(), /lacks the requested retirement proof/u)

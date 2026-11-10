@@ -2,13 +2,14 @@ import assert from 'node:assert/strict'
 import fs, { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { stop } from 'esbuild'
 // @ts-expect-error First-party build helper is JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const preferenceDefinitions = [
   { name: 'flag', type: 'checkbox', default: false },
@@ -22,16 +23,21 @@ const preferenceDefinitions = [
 
 async function fixture(t: TestContext, preferences: unknown[], code: (root: string) => string) {
   let root: string | undefined
-  const managers: UserRaycastManager[] = [], pids: number[] = []
+  const children = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
+  const managers: UserRaycastManager[] = []
   t.after(async () => {
     try {
       for (const manager of managers) await manager.close()
-      for (const pid of pids) {
-        assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-        t.diagnostic(`Stopped owned preference child process group: ${pid}`)
+      for (const receipt of retirements) {
+        receipt.assertRetired()
+        t.diagnostic(`Retired preference fixture child: ${receipt.pid}`)
+      }
+      if (root) {
+        rmSync(root, { recursive: true })
+        assert.equal(existsSync(root), false)
+        t.diagnostic(`Removed preference fixture root: ${basename(root)}`)
       }
     } finally {
-      if (root) rmSync(root, { recursive: true, force: true })
       await stop()
     }
   })
@@ -62,7 +68,7 @@ async function fixture(t: TestContext, preferences: unknown[], code: (root: stri
     managers.push(manager)
     return manager
   }
-  return { root, installRoot, install, candidate, messages, errors, pids, makeManager }
+  return { root, installRoot, install, candidate, messages, errors, children, retirements, makeManager }
 }
 
 async function runCommand(f: Awaited<ReturnType<typeof fixture>>, manager: UserRaycastManager, ownerId = 901) {
@@ -70,7 +76,7 @@ async function runCommand(f: Awaited<ReturnType<typeof fixture>>, manager: UserR
   f.errors.length = 0
   const opening = manager.start({ webContentsId: ownerId }), pid = manager.childPid
   assert.ok(pid, 'The approved command starts in its own child process group')
-  f.pids.push(pid)
+  f.retirements.add(f.children.capture(pid))
   await opening
   const deadline = Date.now() + 5000
   while (!f.messages.some(message => message.type === 'outcome') && !f.errors.length && Date.now() < deadline) {
@@ -139,7 +145,7 @@ test('required preferences block import until saved and then allow a child launc
   syncBuiltinESMExports()
   try {
     const opening = manager.start({ webContentsId: 901 })
-    if (manager.childPid) f.pids.push(manager.childPid)
+    if (manager.childPid) f.retirements.add(f.children.capture(manager.childPid))
     await assert.rejects(opening, /required extension preferences/i)
   }
   finally { mocked.mock.restore(); syncBuiltinESMExports() }
@@ -167,7 +173,7 @@ test('saved values made invalid by an update block import until their settings a
   const newer = f.install.prepare(join(f.root, 'source'), 'run')
   f.install.approve(newer.digest); f.install.enable()
   const manager = f.makeManager(), opening = manager.start({ webContentsId: 901 })
-  if (manager.childPid) f.pids.push(manager.childPid)
+  if (manager.childPid) f.retirements.add(f.children.capture(manager.childPid))
   await assert.rejects(opening, /saved extension preferences/u)
   assert.equal(manager.childPid, undefined)
   assert.equal(existsSync(join(f.root, 'imported')), false)

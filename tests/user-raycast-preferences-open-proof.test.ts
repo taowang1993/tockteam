@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { runInNewContext } from 'node:vm'
 import ts from 'typescript'
@@ -21,6 +21,7 @@ import { registerUserRaycastIpcHandlers } from '../src/user-raycast-ipc.ts'
 import { createLauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import { USER_RAYCAST_PREFERENCE_IPC } from '../src/user-raycast-preference-contract.ts'
 import * as dialogModule from '../src/launcher-user-raycast-preferences.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 type NodeValue = { type: string; props: Record<string, unknown>; children: Array<NodeValue | string> }
@@ -52,7 +53,8 @@ test('saved caller settings flow through the real menu child, Host, IPC, preload
   const root = mkdtempSync(join(tmpdir(), 'tockteam-preferences-open-proof-'))
   const runtime = join(root, 'runtime'), primarySource = join(root, 'primary-source'), callerSource = join(root, 'caller-source')
   mkdirSync(primarySource); mkdirSync(callerSource)
-  const managers: UserRaycastManager[] = [], groups = new Set<number>(), messages: UserRaycastMessage[] = [], errors: Error[] = []
+  const children = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
+  const managers: UserRaycastManager[] = [], messages: UserRaycastMessage[] = [], errors: Error[] = []
   const getGate = Promise.withResolvers<void>(), getStarted = Promise.withResolvers<void>(), updateStarted = Promise.withResolvers<void>(), updateDone = Promise.withResolvers<void>()
   const handlers = new Map<string, (...args: unknown[]) => unknown>(), listeners = new Map<string, Set<(...args: unknown[]) => void>>()
   const launcherSends: Array<{ channel: string; value: unknown }> = []
@@ -71,8 +73,13 @@ test('saved caller settings flow through the real menu child, Host, IPC, preload
       disposeIpc?.()
       await owner?.close()
       for (const manager of managers) await manager.close()
-      for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/u)
-      rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false)
+      for (const receipt of retirements) {
+        receipt.assertRetired()
+        t.diagnostic(`Retired preference fixture child: ${receipt.pid}`)
+      }
+      rmSync(root, { recursive: true })
+      assert.equal(existsSync(root), false)
+      t.diagnostic(`Removed preference fixture root: ${basename(root)}`)
     } finally { await stop() }
   })
   await buildUserRaycast(runtime)
@@ -123,9 +130,13 @@ test('saved caller settings flow through the real menu child, Host, IPC, preload
       descriptors.createManager = { configurable: true, enumerable: true, writable: true, value: (command: unknown, callbacks: any, install: UserRaycastInstall) => {
         let manager!: UserRaycastManager
         manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
-          onMessage: (actual, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message); callbacks.onMessage(actual, message) },
+          onMessage: (actual, message) => { messages.push(message); callbacks.onMessage(actual, message) },
           onError: (actual, error) => { errors.push(error); callbacks.onError(actual, error) },
-          onSession: callbacks.onSession, onMenuIdle: callbacks.onMenuIdle,
+          onSession: (actual, sessionId) => {
+            retirements.add(children.capture(manager.childPid))
+            callbacks.onSession?.(actual, sessionId)
+          },
+          onMenuIdle: callbacks.onMenuIdle,
           openPreferences: async (...args: Parameters<NonNullable<ConstructorParameters<typeof UserRaycastManager>[0]['openPreferences']>>) => {
             try { await callbacks.openPreferences(...args) } catch (error) { errors.push(error instanceof Error ? error : Error(String(error))); throw error }
           }, launchCommand: callbacks.launchCommand,
@@ -183,8 +194,9 @@ test('saved caller settings flow through the real menu child, Host, IPC, preload
   assert.equal(existsSync(marker), false, 'The caller waits while the settings form is loading')
   assert.equal(catalog.selected().id, 'legacy', 'Opening caller settings does not select the caller installation')
   const childPid = managers[0]?.childPid
-  assert.ok(childPid && groups.has(childPid), 'The actual menu child is running while GET is held')
-  process.kill(childPid, 0)
+  const receipt = children.capture(childPid)
+  assert.ok(retirements.has(receipt), 'The actual menu child is running while GET is held')
+  receipt.assertRunning()
   getGate.resolve()
   await until(() => existsSync(marker), 'caller continuation after presentation acknowledgement')
   await until(() => messages.some(message => message.type === 'outcome' && message.eventId === actionEventId && message.succeeded === true), 'caller menu action completion')
@@ -206,7 +218,8 @@ test('saved caller settings flow through the real menu child, Host, IPC, preload
   assert.deepEqual(primary.preferences('primary', primaryCandidate.digest), baselinePrimary, 'Saving the caller never changes primary settings')
   assert.equal(catalog.selected().id, 'legacy')
   assert.equal(owner.liveCommandCount, 0, 'Saving tears down the original caller runtime before completing')
-  assert.deepEqual([...groups].map(pid => { try { process.kill(-pid, 0); return 'alive' } catch { return 'stopped' } }), ['stopped'])
+  assert.deepEqual([...retirements], [receipt])
+  receipt.assertRetired()
   assert.equal(dialog.element.querySelector<HTMLInputElement>('input[name="secret"]')!.value, '', 'Saved password content is cleared from the renderer')
   assert.equal(dialog.element.textContent?.includes('Changed Secret'), false)
   assert.deepEqual(errors, [])

@@ -2,13 +2,14 @@ import assert from 'node:assert/strict'
 import fs, { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test } from 'node:test'
 import { stop } from 'esbuild'
 // @ts-expect-error First-party build helper is JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 const selected = Object.freeze({ name: 'Fixture Editor', path: '/Applications/Fixture Editor.app', bundleId: 'test.fixture.editor' })
@@ -17,13 +18,20 @@ type FixtureOptions = { mode?: 'no-view' | 'menu-bar'; code?: string; applicatio
 async function fixture(t: import('node:test').TestContext, provider: (owner: { webContentsId: number }, path: string, isCurrent: () => boolean, signal: AbortSignal) => Promise<unknown>, saved = true, defaultApplication: boolean | string = false, options: FixtureOptions = {}) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-preference-application-child-'))
   const source = join(root, 'source'), runtime = join(root, 'runtime'), imported = join(root, 'imported')
-  const install = new UserRaycastInstall(join(root, 'installed')), messages: any[] = [], errors: Error[] = [], pids = new Set<number>()
+  const children = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
+  const install = new UserRaycastInstall(join(root, 'installed')), messages: any[] = [], errors: Error[] = []
   const managers: UserRaycastManager[] = []
   t.after(async () => {
     try {
       for (const manager of managers) await manager.close()
-      for (const pid of pids) { assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned preference child process group: ${pid}`) }
-    } finally { rmSync(root, { recursive: true, force: true }); await stop() }
+      for (const receipt of retirements) {
+        receipt.assertRetired()
+        t.diagnostic(`Retired preference fixture child: ${receipt.pid}`)
+      }
+      rmSync(root, { recursive: true })
+      assert.equal(existsSync(root), false)
+      t.diagnostic(`Removed preference fixture root: ${basename(root)}`)
+    } finally { await stop() }
   })
   mkdirSync(source)
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'application-preference-fixture', title: 'Application Preference Fixture',
@@ -37,11 +45,11 @@ async function fixture(t: import('node:test').TestContext, provider: (owner: { w
   const manager = new UserRaycastManager({ install, runtime, nodePath: resolve('.stage/node-runtime/bin/node'), artifact,
     onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error),
     presentHud: async () => ({ closed: Promise.resolve(), close: () => {} }),
-    onSession: () => { if (manager.childPid) pids.add(manager.childPid) }, preferenceApplication: provider,
+    onSession: () => { retirements.add(children.capture(manager.childPid)) }, preferenceApplication: provider,
     ...(options.applicationLookupForSession ? { applicationLookupForSession: options.applicationLookupForSession } : {}),
   })
   managers.push(manager)
-  return { root, imported, install, candidate, manager, messages, errors, pids }
+  return { root, imported, install, candidate, manager, messages, errors, retirements }
 }
 
 const tick = () => new Promise(resolve => setTimeout(resolve, 10))
@@ -87,7 +95,7 @@ test('closing the appPicker owner cancels and drains its lookup before returning
     release(selected)
     await Promise.all([assert.rejects(opening), closing])
     assert.equal(existsSync(f.imported), false, 'A late result cannot import extension code')
-    assert.equal(f.pids.size, 0)
+    assert.equal(f.retirements.size, 0)
   } finally { release(selected) }
 })
 
@@ -121,7 +129,7 @@ test('the five-second appPicker deadline aborts and close waits for the held pro
     await Promise.resolve()
     assert.equal(closeFinished, false, 'Close retains preflight ownership until the provider settles')
     release(selected); await Promise.all([assert.rejects(opening), closing])
-    assert.equal(existsSync(f.imported), false); assert.equal(f.pids.size, 0)
+    assert.equal(existsSync(f.imported), false); assert.equal(f.retirements.size, 0)
   } finally { release(selected); t.mock.timers.reset() }
 })
 
@@ -140,7 +148,7 @@ test('menu owner close preserves pending preparation while manager close cancels
     assert.equal(signal.aborted, true)
     await Promise.resolve(); assert.equal(closeFinished, false)
     release(selected); await Promise.all([assert.rejects(opening), closing])
-    assert.equal(existsSync(f.imported), false); assert.equal(f.pids.size, 0)
+    assert.equal(existsSync(f.imported), false); assert.equal(f.retirements.size, 0)
   } finally { release(selected) }
 })
 
