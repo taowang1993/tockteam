@@ -181,6 +181,40 @@ test('packaged collection grid accepts an exclusive signed app or one disposable
   assert.match(other.stderr, /requires the direct private signed app/u)
 })
 
+test('packaged Grid artwork selects a dedicated direct signed proof for its sealed fixture', () => {
+  assert.equal(packagedProofScene({ collectionGridArtworkOnly: true }), 'collection-grid-artwork')
+  assert.throws(() => packagedProofScene({ collectionGridArtworkOnly: true, collectionGridOnly: true }), /exclusive proof scene/u)
+  if (process.platform !== 'darwin') return
+  const run = (...flags: string[]) => spawnSync(process.execPath,
+    [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), '--main-display-authorized',
+      '--collection-grid-artwork-source=/absent/fixture', '--package-proof=/absent/result.json', ...flags],
+    { encoding: 'utf8', timeout: 5000 })
+  const direct = run()
+  assert.equal(direct.status, 1)
+  assert.match(direct.stderr, /Require a private package proof/u)
+  const installed = run('--disposable-installed', '--single-install')
+  assert.equal(installed.status, 1)
+  assert.match(installed.stderr, /Grid artwork requires the direct private signed app/u)
+})
+
+test('packaged Grid artwork refuses changed source bytes before staging a command', async t => {
+  // @ts-expect-error First-party signed Grid proof fixture admission.
+  const { prepareCollectionGridArtworkProof } = await import('../scripts/raycast-collection-grid-artwork-proof-scene.mjs')
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'raycast-grid-artwork-fixture-')))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const source = join(root, 'source'), assets = join(source, 'assets')
+  const target = join(root, 'target'), userData = join(root, 'user-data')
+  mkdirSync(source, { mode: 0o700 })
+  mkdirSync(assets, { mode: 0o700 })
+  mkdirSync(target, { mode: 0o700 })
+  mkdirSync(userData, { mode: 0o700 })
+  for (const name of ['package.json', 'show.js', 'assets/artwork-dark.png', 'assets/artwork-light.png', 'assets/oversized-owned.png']) {
+    writeFileSync(join(source, name), 'changed fixture', { mode: 0o600 })
+  }
+  assert.throws(() => prepareCollectionGridArtworkProof(target, userData, source), /Grid artwork source seal changed/u)
+  assert.deepEqual([readdirSync(target), readdirSync(userData)], [[], []])
+})
+
 test('packaged search fallbacks select one exclusive signed private scene', () => {
   assert.equal(packagedProofScene({ searchFallbacksOnly: true }), 'search-fallbacks')
   for (const other of ['storageOnly', 'imageOnly', 'nativeOnly', 'iconEditorOnly', 'artworkOnly', 'nativeOwnerOnly', 'nativeQuitOnly', 'savedMenuRestoreOnly', 'backgroundRefreshOnly']) {
