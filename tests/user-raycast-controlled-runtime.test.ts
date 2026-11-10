@@ -1,17 +1,16 @@
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
+import type { ChildProcess } from 'node:child_process'
 import { createServer } from 'node:http'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
-import { test } from 'node:test'
-import { stopChildProcess } from '../scripts/process-cleanup.mjs'
+import { basename, join, resolve } from 'node:path'
+import { test, type TestContext } from 'node:test'
+import { hasOwnedChildRetired, spawnOwnedChild, stopOwnedChild } from '../src/user-raycast-process.ts'
 
 const controls = resolve('scripts/user-raycast-controlled-runtime.cjs')
 
 test('approved HTTP fixtures reach a captured Undici caller without enabling other network calls', async t => {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-http-controls-'))
-  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const { root, probe } = fixture(t, 'tockteam-raycast-http-controls-')
   const journal = join(root, 'journal.jsonl')
   const httpResponses = [{ url: 'https://fixture.invalid/result?q=hello', body: '{"translated":"你好"}', contentType: 'application/json', ignoreToken: true }]
   const code = `const originalFetch=globalThis.fetch;require(${JSON.stringify(controls)}).installControlledRuntime(${JSON.stringify({ journal, httpResponses })});(async()=>{const response=await originalFetch('https://fixture.invalid/result?q=hello&tk=123.456');const body=await response.json();let refused=0;for(const url of ['https://fixture.invalid/result?q=other&tk=123.456','https://elsewhere.invalid/result?q=hello&tk=123.456','https://fixture.invalid/result?q=hello&tk=invalid','https://fixture.invalid/result?q=hello','https://fixture.invalid/result?q=hello&tk=1.2&tk=3.4','https://fixture.invalid/result?q=hello&extra=1&tk=123.456'])try{await originalFetch(url)}catch{refused++}try{await originalFetch('https://fixture.invalid/result?q=hello&tk=123.456',{method:'POST',body:'fixture'})}catch{refused++}console.log(JSON.stringify({status:response.status,body,refused}));})()`
@@ -23,35 +22,46 @@ test('approved HTTP fixtures reach a captured Undici caller without enabling oth
 })
 
 test('a declared token prefix is exact and is never a wildcard for other request data', async t => {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-token-controls-'))
-  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const { root, probe } = fixture(t, 'tockteam-raycast-token-controls-')
   const journal = join(root, 'journal.jsonl')
   const httpResponses = [{ url: 'https://fixture.invalid/result?q=hello', body: 'Fixture Response', contentType: 'text/plain', ignoreToken: true, tokenPrefix: 'hello104101108108111' }]
   const code = `const originalFetch=globalThis.fetch;require(${JSON.stringify(controls)}).installControlledRuntime(${JSON.stringify({ journal, httpResponses })});(async()=>{const body=await(await originalFetch('https://fixture.invalid/result?q=hello&tk=hello104101108108111.123')).text();let refused=false;try{await originalFetch('https://fixture.invalid/result?q=hello&tk=other.123')}catch{refused=true}console.log(JSON.stringify({body,refused}));})()`
   assert.deepEqual(await probe(['-e', code]), { body: 'Fixture Response', refused: true })
 })
 
-async function probe(args: string[]): Promise<any> {
-  const child = spawn(process.execPath, args, { detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
-  let stdout = '', stderr = '', timer: ReturnType<typeof setTimeout> | undefined
-  const completed = new Promise<void>((resolve, reject) => {
-    child.stdout.on('data', chunk => { if (stdout.length + chunk.length > 65536) reject(Error('Probe output limit')); else stdout += chunk })
-    child.stderr.on('data', chunk => { if (stderr.length + chunk.length > 65536) reject(Error('Probe diagnostics limit')); else stderr += chunk })
-    child.once('error', reject)
-    child.once('close', code => code === 0 ? resolve() : reject(Error(`Probe failed (${code}): ${stderr}`)))
-    timer = setTimeout(() => reject(Error('Probe deadline')), 5000)
+function fixture(t: TestContext, prefix = 'tockteam-raycast-controls-') {
+  const root = mkdtempSync(join(tmpdir(), prefix)), children: ChildProcess[] = []
+  t.after(() => {
+    for (const child of children) {
+      assert.equal(hasOwnedChildRetired(child, { group: true }), true, 'The original probe must retire before fixture cleanup')
+      t.diagnostic(`Retired owned runtime fixture child: ${child.pid}`)
+    }
+    rmSync(root, { recursive: true })
+    assert.equal(existsSync(root), false)
+    t.diagnostic(`Removed owned runtime fixture root: ${basename(root)}`)
   })
-  try { await completed; return JSON.parse(stdout) }
-  finally {
-    clearTimeout(timer)
-    await stopChildProcess(child, 250, 1000)
-    if (child.pid) for (const pid of [child.pid, -child.pid]) assert.throws(() => process.kill(pid, 0), /ESRCH/)
+  async function probe(args: string[]): Promise<any> {
+    const child = spawnOwnedChild(process.execPath, args, { detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+    children.push(child)
+    let stdout = '', stderr = '', timer: ReturnType<typeof setTimeout> | undefined
+    const completed = new Promise<void>((resolve, reject) => {
+      child.stdout.on('data', chunk => { if (stdout.length + chunk.length > 65536) reject(Error('Probe output limit')); else stdout += chunk })
+      child.stderr.on('data', chunk => { if (stderr.length + chunk.length > 65536) reject(Error('Probe diagnostics limit')); else stderr += chunk })
+      child.once('error', reject)
+      child.once('close', code => code === 0 ? resolve() : reject(Error(`Probe failed (${code}): ${stderr}`)))
+      timer = setTimeout(() => reject(Error('Probe deadline')), 5000)
+    })
+    try { await completed; return JSON.parse(stdout) }
+    finally {
+      clearTimeout(timer)
+      await stopOwnedChild(child, 250, true)
+    }
   }
+  return { root, probe }
 }
 
 test('controlled command process calls cannot execute a program', async t => {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-controls-'))
-  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const { root, probe } = fixture(t)
   const marker = join(root, 'should-not-run'), journal = join(root, 'journal.jsonl'), preload = join(root, 'preload.cjs')
   writeFileSync(preload, `require(${JSON.stringify(controls)}).installControlledRuntime(${JSON.stringify({ journal, processes: [] })})`)
   const code = `const {execFileSync}=require('node:child_process');let refused=false;try{execFileSync(process.execPath,['-e',${JSON.stringify(`require('node:fs').writeFileSync(${JSON.stringify(marker)},'executed')`)}])}catch(error){refused=/Controlled process/.test(error.message)};console.log(JSON.stringify({pid:process.pid,refused}))`
@@ -64,8 +74,7 @@ test('controlled command process calls cannot execute a program', async t => {
 })
 
 test('controlled process results reach callback and promisified ESM callers without spawning', async t => {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-controls-'))
-  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const { root, probe } = fixture(t)
   const journal = join(root, 'journal.jsonl'), preload = join(root, 'preload.cjs')
   const processes = [{ method: 'execFile', file: 'fixture-process-list', args: ['--rows'], stdout: '900001 1 0.0 64 FixtureProcess\n' }]
   writeFileSync(preload, `require(${JSON.stringify(controls)}).installControlledRuntime(${JSON.stringify({ journal, processes })})`)
@@ -81,11 +90,14 @@ console.log(JSON.stringify({pid:process.pid,callback,promised,refused}));`
 })
 
 test('controlled network calls cannot reach even a local test server', async t => {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-controls-'))
+  const { root, probe } = fixture(t)
   let requests = 0
   const server = createServer((_request, response) => { requests++; response.end('Owned Test Response') })
   await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
-  t.after(async () => { server.closeAllConnections(); await new Promise<void>(resolve => server.close(() => resolve())); rmSync(root, { recursive: true, force: true }) })
+  t.after(async () => {
+    server.closeAllConnections()
+    await new Promise<void>(resolve => server.close(() => resolve()))
+  })
   const address = server.address()
   assert.ok(address && typeof address === 'object')
   const preload = join(root, 'preload.cjs'), journal = join(root, 'journal.jsonl')
@@ -97,8 +109,7 @@ test('controlled network calls cannot reach even a local test server', async t =
 })
 
 test('fixed responses support synchronous commands and streamed helper output', async t => {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-controls-'))
-  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const { root, probe } = fixture(t)
   const journal = join(root, 'journal.jsonl'), preload = join(root, 'preload.cjs')
   const methods = ['execSync', 'execFileSync', 'exec', 'spawn', 'spawnSync']
   const processes = methods.map(method => ({ method, file: 'fixture-only', args: method.includes('File') || method.startsWith('spawn') ? ['data'] : [], stdout: 'Synthetic Output\n' }))
@@ -116,8 +127,7 @@ const spawned=cp.spawnSync('fixture-only',['data'],{encoding:'utf8'});console.lo
 })
 
 test('direct builtin network, process and native entrypoints refuse effects and keep a bounded journal', async t => {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-controls-'))
-  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const { root, probe } = fixture(t)
   const journal = join(root, 'journal.jsonl'), preload = join(root, 'preload.cjs')
   writeFileSync(preload, `require(${JSON.stringify(controls)}).installControlledRuntime(${JSON.stringify({ journal, processes: [] })})`)
   const code = `const cp=require('node:child_process'),checks=[];

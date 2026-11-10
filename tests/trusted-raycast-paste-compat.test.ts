@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
-import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import type { ChildProcessWithoutNullStreams } from 'node:child_process'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test } from 'node:test'
 import { build, stop } from 'esbuild'
+import { hasOwnedChildRetired, spawnOwnedChild, stopOwnedChild } from '../src/user-raycast-process.ts'
 
 const repository = resolve('.')
 const timeoutMs = 5000
@@ -12,7 +13,6 @@ const timeoutMs = 5000
 test('the trusted child keeps Action.Paste on its plain-text legacy native wire', { timeout: 20000 }, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-trusted-paste-compat-'))
   let child: ChildProcessWithoutNullStreams | undefined
-  let groupStopped = true
   try {
     const childEntry = join(root, 'trusted-child.mjs')
     const copiedSource = join(root, 'child.ts')
@@ -93,12 +93,11 @@ export default function FixtureCommand() {
     writeFileSync(childEntry, built.outputFiles![0]!.contents, { mode: 0o600, flag: 'wx' })
 
     const extensionId = 'google-translate', sessionId = 'first-party-paste-session', generation = 'first-party-paste-generation'
-    child = spawn(process.execPath, [childEntry], { cwd: root, detached: true, env: {
+    child = spawnOwnedChild(process.execPath, [childEntry], { cwd: root, detached: true, env: {
       PATH: '/usr/bin:/bin', HOME: root, TMPDIR: root, TMP: root, TEMP: root,
       TRUSTED_RAYCAST_EXTENSION_ID: extensionId, TRUSTED_RAYCAST_SESSION_ID: sessionId, TRUSTED_RAYCAST_GENERATION: generation,
       TRUSTED_RAYCAST_PREFERENCES: '{}', TRUSTED_RAYCAST_PREFERENCES_CONFIGURED: '1',
     }, stdio: ['pipe', 'pipe', 'pipe'] })
-    if (child.pid !== undefined) groupStopped = false
     const messages: Array<Record<string, any>> = []
     let pending = '', stderr = '', outputBytes = 0, failure: Error | undefined
     child.on('error', error => { failure = error })
@@ -179,34 +178,18 @@ export default function FixtureCommand() {
       const timer = setTimeout(() => reject(Error('Trusted child did not exit after stdin closed')), timeoutMs)
       child!.once('close', (code, signal) => { clearTimeout(timer); code === 0 && signal === null ? resolve() : reject(Error(`Trusted child close status ${code}/${signal}; stderr=${stderr.slice(0, 1000)}`)) })
     })
-    const pid = child.pid!
-    assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-    groupStopped = true
-    t.diagnostic(`Stopped first-party trusted child process group: ${pid}`)
+    await stopOwnedChild(child, 1000, true)
+    assert.equal(hasOwnedChildRetired(child, { group: true }), true, 'the first-party trusted child process group must retire after graceful close')
   } finally {
     try {
-      if (child?.pid && child.exitCode === null && child.signalCode === null) {
-        try { process.kill(-child.pid, 'SIGTERM') } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error }
-        const until = Date.now() + 1000
-        while (Date.now() < until) {
-          try { process.kill(-child.pid, 0) } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ESRCH') { groupStopped = true; break }; throw error }
-          await new Promise(resolve => setTimeout(resolve, 10))
-        }
-        if (!groupStopped) {
-          try { process.kill(-child.pid, 'SIGKILL') } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error }
-          const killDeadline = Date.now() + 1000
-          while (Date.now() < killDeadline) {
-            try { process.kill(-child.pid, 0) } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ESRCH') { groupStopped = true; break }; throw error }
-            await new Promise(resolve => setTimeout(resolve, 10))
-          }
-        }
+      if (child) {
+        await stopOwnedChild(child, 1000, true)
+        assert.equal(hasOwnedChildRetired(child, { group: true }), true, 'the first-party trusted child process group must retire before fixture cleanup')
+        t.diagnostic(`Retired owned runtime fixture child: ${child.pid}`)
       }
-      const childPid = child?.pid
-      if (childPid && groupStopped) assert.throws(() => process.kill(-childPid, 0), /ESRCH/)
-      assert.equal(groupStopped, true, 'the first-party trusted child process group must stop before fixture cleanup')
-    } finally {
-      stop()
-      rmSync(root, { recursive: true, force: true })
-    }
+      rmSync(root, { recursive: true })
+      assert.equal(existsSync(root), false, 'the owned runtime fixture root must be removed')
+      t.diagnostic(`Removed owned runtime fixture root: ${basename(root)}`)
+    } finally { await stop() }
   }
 })

@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { test } from 'node:test'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 // @ts-expect-error First-party build helper is JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
@@ -71,12 +72,17 @@ test('an approved local fixture signs in by PKCE without exposing a token to the
 
 test('mocked shutdown rejection or timeout stays visible and stops every owned process', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-linear-cleanup-runtime-'))
-  const runtime = join(root, 'host'), pids: number[] = []
+  const runtime = join(root, 'host'), children = observeSpawnedChildren(t), receipts: CapturedChildRetirement[] = []
+  let pending = false
   t.after(() => {
-    try {
-      for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-      t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`)
-    } finally { rmSync(root, { recursive: true, force: true }) }
+    assert.equal(pending, false, 'The original cleanup command needs a retirement receipt before fixture removal')
+    for (const receipt of receipts) {
+      receipt.assertRetired()
+      t.diagnostic(`Retired owned runtime fixture child: ${receipt.pid}`)
+    }
+    rmSync(root, { recursive: true })
+    assert.equal(existsSync(root), false)
+    t.diagnostic(`Removed owned runtime fixture root: ${basename(root)}`)
   })
   await buildUserRaycast(runtime)
   for (const scenario of ['http', 'unauthorized', 'mixed-unauthorized', 'all-unauthorized', 'unconfirmed-success', 'transport', 'timeout', 'fragmented', 'extra-field', 'inconsistent-counts', 'legacy-frame', 'stale-session', 'no-frame', 'early-frame', 'interrupted'] as const) {
@@ -119,11 +125,14 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
     const install = new UserRaycastInstall(join(root, `installed-${scenario}`))
     const messages: any[] = [], errors: string[] = [], causes: unknown[] = [], counts: unknown[] = []
     const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => { errors.push(error.message); causes.push(error.cause); counts.push('cleanupCounts' in error ? error.cleanupCounts : undefined) } })
+    let receipt: CapturedChildRetirement | undefined
     try {
       const candidate = install.prepare(folder, 'search-issues')
       install.approve(candidate.digest); install.enable()
+      pending = true
       const started = manager.start({ webContentsId: 17 })
-      if (manager.childPid) { pids.push(manager.childPid); t.diagnostic(`Owned process group: ${manager.childPid}`) }
+      receipt = children.capture(manager.childPid)
+      receipts.push(receipt)
       await started
       const deadline = Date.now() + 5000
       while (!JSON.stringify(messages).includes('Cleanup Fixture Ready') && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))
@@ -140,7 +149,13 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
       assert.equal(messages.some(message => ['reasons', 'cause', 'counts', 'cleanupCounts'].some(key => Object.hasOwn(message, key))), false)
       assert.equal(messages.some(message => message.type === 'auth-url'), false)
       assert.equal(manager.childPid, undefined)
-    } finally { await manager.close() }
+    } finally {
+      await manager.close()
+      if (receipt) {
+        receipt.assertRetired()
+        pending = false
+      }
+    }
   }
 })
 
