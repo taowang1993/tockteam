@@ -1,7 +1,7 @@
 import { snapshotUserRaycastFilePaths, snapshotUserRaycastFilePickerOptions } from './user-raycast-files.ts'
 import { isUserRaycastApplication, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo } from './user-raycast-contract.ts'
 
-type FileDialogOptions = { title: string; properties: Array<'openFile' | 'openDirectory' | 'showHiddenFiles' | 'multiSelections' | 'dontAddToRecent'> }
+export type FileDialogOptions = { title: string; properties: Array<'openFile' | 'openDirectory' | 'showHiddenFiles' | 'multiSelections' | 'dontAddToRecent'> }
 const openDialogOwners = new WeakSet<object>()
 
 /** Finite user-triggered selection only; no renderer-provided path, filter or executable. */

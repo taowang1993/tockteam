@@ -52,7 +52,8 @@ import { createUserRaycastApplicationReader } from './user-raycast-applications.
 import { createUserRaycastApplicationHelper } from './user-raycast-application-helper.ts'
 import { createUserRaycastSelectedTextReader } from './user-raycast-selected-text.ts'
 import { readUserRaycastClipboard } from './user-raycast-clipboard.ts'
-import { requestUserRaycastFileSelection, requestUserRaycastPreferenceSelection } from './user-raycast-file-picker.ts'
+import { requestUserRaycastFileSelection, requestUserRaycastPreferenceSelection, type FileDialogOptions } from './user-raycast-file-picker.ts'
+import { showUserRaycastMacFileDialog } from './user-raycast-file-picker-mac.ts'
 import { LAUNCHER_DISCOVERY_DEFAULTS } from './launcher-discovery-extensions.ts'
 import { colorPickerMenu } from './user-raycast-menu.ts'
 import { createUserRaycastDesktopMenus } from './user-raycast-desktop-menus.ts'
@@ -2579,6 +2580,12 @@ function initializeLauncher(): void {
   })
   launcherOs = os
   const trustedCandidateRoot = trustedRaycastCandidateRoot(app.getAppPath(), app.isPackaged)
+  const showUserRaycastFormOpenDialog = (owner: BrowserWindow, options: FileDialogOptions, signal: AbortSignal): Promise<unknown> => {
+    if (process.platform !== 'darwin') return showDesktopOpenDialog(owner, options)
+    assertDesktopPresentationAllowed()
+    return showUserRaycastMacFileDialog(join(trustedCandidateRoot, 'user-raycast', 'file-dialog-native.node'), owner, options.properties, signal,
+      () => appendLog('desktop', 'The extension file dialog could not be dismissed.'))
+  }
   const userRaycastWindowCloser = createUserRaycastDesktopWindowCloser({
     captureOwner: (owner, origin) => {
       const fixture = trustedRaycastDenyEffectsProofEnabled ? launcherProofMode.ownedWindowClose : undefined
@@ -2941,9 +2948,9 @@ function initializeLauncher(): void {
         return requestUserRaycastFileSelection(options, {
           signal,
           dialogOwner: window,
-          isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && fieldIsCurrent()
+          isCurrent: () => !quitting && !trustedRaycastDenyEffectsProofEnabled && fieldIsCurrent()
             && !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId,
-          choose: options => showDesktopOpenDialog(window, options),
+          choose: options => showUserRaycastFormOpenDialog(window, options, signal),
         })
       },
       ...callbacks,
