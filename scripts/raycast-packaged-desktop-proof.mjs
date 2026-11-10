@@ -764,7 +764,8 @@ async function main(){
       const themeFile=join(userData,'skins.json'),themeStat=lstatSync(themeFile)
       assert.ok(themeStat.isFile()&&!themeStat.isSymbolicLink()&&themeStat.uid===process.getuid())
       assert.equal(read(themeFile).activeId,null)
-      writeFileSync(themeFile,JSON.stringify({activeId:null,fallbackTheme:'light',version:2})+'\n',{mode:0o600})
+      // The disposable profile uses the migration path to apply this appearance to the DSH theme service.
+      writeFileSync(themeFile,JSON.stringify({activeId:null,fallbackTheme:'light'})+'\n',{mode:0o600})
       report.reopened={...await run(2,'light'),commandDidNotAutoRun:true}
       report.imageChildWitnesses=[...commandSceneChildren.values()]
       const children=[...report.firstRun.children,...report.reopened.children]
