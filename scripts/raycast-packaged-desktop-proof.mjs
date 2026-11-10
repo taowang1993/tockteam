@@ -273,7 +273,6 @@ async function main(){
   const coldCommandLinkOnly=scene==='cold-command-link'
   const warmCommandLinkOnly=scene==='warm-command-link'
   const openUrlCommandLinkOnly=scene==='open-url-command-link'
-  const ownedWindowCloseOnly=scene==='owned-window-close'
   const dateAppearance = values['date-appearance'] ?? 'default-dark'
   assert.ok(values['date-appearance'] === undefined || scene === 'date-controls', '--date-appearance requires --date-controls-only')
   assert.ok(Object.hasOwn(dateProofAppearances, dateAppearance), 'Unknown date proof appearance')
@@ -432,7 +431,8 @@ async function main(){
     assert.equal(Boolean(beforeEntryReviewed),reviewedInstalled)
     phase(`launch-${index}-starting`)
     const appArgs=['--inspect-brk=127.0.0.1:0','--lang=en-US',...startupArgs]
-    if(imageOnly||bundledInstalledOnly||reviewedInstalled||installedIconEditor||coldCommandLinkOnly||warmCommandLinkOnly||openUrlCommandLinkOnly||ownedWindowCloseOnly||scene==='date-controls'||scene==='form-presentation'||scene==='preferences-editor'||scene==='extension-actions'||scene==='sdk-storage'||scene==='sdk-environment'||scene==='sdk-toast'||scene==='collection-viewport'||scene==='collection-grid'||scene==='detail'||scene==='detail-media'||scene==='install-approval'||scene==='command-nicknames'||scene==='command-visibility')appArgs.push('--no-proxy-server')
+    if(imageOnly||bundledInstalledOnly||reviewedInstalled||installedIconEditor||coldCommandLinkOnly||warmCommandLinkOnly||openUrlCommandLinkOnly
+      ||signedProof?.singleDisposableInstall||scene==='collection-viewport'||scene==='detail'||scene==='install-approval')appArgs.push('--no-proxy-server')
     launched=await launchPackaged(executable,userData,port,appArgs,{authorization:'user-approved-main-display',inactiveVisualProof:true,preserveHome:true,workbenchOnly:true,focusProofTimeoutMs:60000,onSpawn:async actual=>{child=actual;observeAppSpawn(child);await armInstalledBeforeEntry(child,0,`(()=>{(${recordPackagedMainFaults.toString()})(process,${writeFault});const electron=process.getBuiltinModule('module').createRequire(process.execPath)('electron');const placement=(${installInstalledPrimaryPlacement.toString()})(electron,${writePlacement});${beforeEntryNative}${beforeEntryReviewed}${beforeEntrySigned}return placement})()`,{signal,onFailure:stop,excludedPorts:[port]})}})
     await observeOwnedChild(child)
     const session={index,rootPid:child.pid,args:child.spawnargs.slice(1),launchTiming:launched.launchTiming,placementPath,focus:await launched.focus.checkpoint('ready-'+index)};if(!skipNativeLoad){session.nativeLoad=read(nativeProofPath);assert.equal(session.nativeLoad.succeeded,true);assert.equal(session.nativeLoad.constructorClosed,true);assert.equal(session.nativeLoad.sha256,nativeSha256)}else session.nativeLoad={performed:false,reason:signedProof?signedProof.label+' scene':reviewedInstalled?'Reviewed installed command scene':bundledInstalledOnly?'Bundled command scene':savedMenuRestoreOnly?'Saved-menu restore scene':imageOnly?'Image-only scene':'Storage-only scene'};report.sessions.push(session)
