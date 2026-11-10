@@ -11,6 +11,7 @@ export const LAUNCHER_WINDOW_IPC_CHANNELS = Object.freeze({
   show: 'launcher-window:show',
   syncLocale: 'launcher:locale-sync',
   locale: 'launcher-window:locale',
+  refreshSearch: 'launcher-window:refresh-search',
   syncTheme: 'launcher:theme-sync',
   theme: 'launcher-window:theme',
   getThemeSource: 'launcher-window:get-theme',

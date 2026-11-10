@@ -33,7 +33,7 @@ export class UserRaycastMenuRefreshScheduler {
     runNoView?: (install: UserRaycastInstall, saved: UserRaycastNoViewRefresh, signal: AbortSignal, started: () => void) => Promise<void>
     runNoViewOnce?: (install: UserRaycastInstall, target: UserRaycastNoViewRefreshTarget, signal: AbortSignal, started: () => void) => Promise<void>
     onError?: (error: unknown) => void
-    onNoViewChange?: () => void
+    onNoViewChange?: (settled: boolean) => void
     now?: () => number
     setTimer?: (callback: () => void, delay: number) => unknown
     clearTimer?: (timer: unknown) => void
@@ -51,7 +51,7 @@ export class UserRaycastMenuRefreshScheduler {
     return now
   }
   private report(error: unknown): void { try { this.options.onError?.(error) } catch { /* A diagnostic cannot restart work or escape a timer callback. */ } }
-  private notifyNoViewChange(): void { try { this.options.onNoViewChange?.() } catch (error) { this.report(error) } }
+  private notifyNoViewChange(settled = false): void { try { this.options.onNoViewChange?.(settled) } catch (error) { this.report(error) } }
   private clear(): void {
     if (!this.timer) return
     if (this.options.clearTimer) this.options.clearTimer(this.timer.token); else clearTimeout(this.timer.token as ReturnType<typeof setTimeout>)
@@ -210,7 +210,7 @@ export class UserRaycastMenuRefreshScheduler {
       if (finished) return
       finished = true
       try { if (!cancelled(error)) target.install.finishNoViewRefresh(saved.command, saved.digest, saved.revision, error !== undefined) }
-      finally { this.reconcile(); this.notifyNoViewChange() }
+      finally { this.reconcile(); this.notifyNoViewChange(true) }
     }
   }
   /** A one-shot bypasses the due time, never the shared flight, deadline or exact saved-input admission. */
@@ -255,7 +255,7 @@ export class UserRaycastMenuRefreshScheduler {
       if (current && current.due <= this.now()) current.due = this.now() + userRaycastRefreshDelay(current.interval, history(current).failures) + current.phase
       this.arm()
     }).catch(error => this.report(error))
-    if (flight.origin === 'once' || flight.entry.kind === 'no-view') this.notifyNoViewChange()
+    if (flight.origin === 'once' || flight.entry.kind === 'no-view') this.notifyNoViewChange(flight.revision !== undefined)
   }
   private wake(expected: number): void {
     if (!this.active || this.flight) return

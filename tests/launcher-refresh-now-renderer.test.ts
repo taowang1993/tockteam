@@ -76,3 +76,78 @@ for (const outcome of ['success', 'failure'] as const) test(`Refresh Now keeps t
     assert.equal(calls.length, 1)
   } finally { gate.resolve({ ok: true }); dom.window.close() }
 })
+
+for (const outcome of ['success', 'failure'] as const) test(`a background refresh updates the visible search row after ${outcome}`, async () => {
+  const dom = new JSDOM(readFileSync(new URL('../src/launcher.html', import.meta.url), 'utf8'), { pretendToBeVisual: true, runScripts: 'outside-only' })
+  const document = dom.window.document as Document
+  let refreshListener: (() => void) | undefined
+  let revision = 0
+  const settings = parseLauncherSurfaceSettings({ fuzziness: 0.5, preserveUserInput: false, history: [], historyEnabled: false, historyLimit: 10, maxSearchResultItems: 50, searchEngineId: 'fuzzysort' })
+  const peer = { id: 'peer', name: 'Peer Result', description: 'Unchanged', sourceExtension: 'User Extensions', defaultAction: { actionId: 'launcher-action:peer', description: 'Open Peer' } }
+  const olderSearch = Promise.withResolvers<void>()
+  let holdNextSearch = false
+  let settled = false
+  let persistedDescription = 'Old Saved Inputs'
+  Object.defineProperty(dom.window.navigator, 'platform', { value: 'MacIntel' })
+  Object.defineProperty(dom.window, 'TextEncoder', { value: TextEncoder })
+  dom.window.tockteamLauncher = {
+    onTheme() {}, onLocale() {}, onTrustedRaycastView() {}, onUserRaycastView() { return () => {} }, onUserRaycastPreferencesView() { return () => {} },
+    onRefreshSearch(listener: () => void) { refreshListener = listener; return () => { refreshListener = undefined } },
+    getTheme: async () => ({ mode: 'dark', skinId: null, revision: 0 }), getSurfaceSettings: async () => settings, recordSearch: async () => settings,
+    search: async () => {
+      const current = { ...row, description: persistedDescription, defaultAction: { actionId: 'launcher-action:open', description: 'Open Command' },
+        backgroundRefresh: { state: 'off', ...(settled && outcome === 'failure' ? { error: 'The background refresh failed. Try again later.' } : {}) } }
+      const items = settled ? [peer, current] : [current, peer]
+      const response = { before: [], after: items, sections: [{ id: 'results', items }], resultSetId: `launcher-results:${++revision}`, status: { indexedItemCount: 2, rescanStatus: 'idle' } }
+      if (holdNextSearch) { holdNextSearch = false; await olderSearch.promise }
+      return response
+    },
+    commandInfo: async () => dom.window.JSON.parse(JSON.stringify({ installationId: 'legacy', fallback: false, launch: { digest: 'a'.repeat(64), command: 'source', title: 'Refresh Fixture', arguments: [{ name: 'query', type: 'text', placeholder: 'Query', required: true }] } })),
+  }
+  const drain = async () => { for (let i = 0; i < 20; i++) await new Promise(resolve => setImmediate(resolve)) }
+  try {
+    dom.window.eval(renderer); await drain()
+    const search = document.querySelector<HTMLInputElement>('#launcher-search')!
+    search.value = 'Keep My Search'; search.dispatchEvent(new dom.window.Event('input', { bubbles: true })); await drain()
+    const draft = document.querySelector<HTMLInputElement>('[name="query"]')!
+    draft.value = 'Keep My Draft'; draft.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
+    draft.focus()
+    const results = document.querySelector<HTMLUListElement>('#launcher-results')!
+    const selectedBefore = results.querySelector<HTMLElement>('[aria-selected="true"]')
+    assert.ok(selectedBefore)
+    assert.equal(results.textContent?.includes('Old Saved Inputs'), true)
+    assert.equal(typeof refreshListener, 'function', 'renderer subscribes to persisted search refresh notifications')
+
+    let menuItem: HTMLElement | null = null
+    if (outcome === 'success') {
+      holdNextSearch = true
+      search.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
+      await drain()
+      assert.equal(holdNextSearch, false, 'the old query response is in flight')
+    } else {
+      document.querySelector<HTMLButtonElement>('[aria-controls="launcher-actions-menu"]')!.click()
+      menuItem = document.querySelector<HTMLElement>('#launcher-actions-menu [role="menuitem"]')
+      assert.ok(menuItem)
+      assert.equal(document.activeElement, menuItem)
+    }
+    settled = true
+    persistedDescription = 'New Saved Inputs'
+    refreshListener!()
+    await drain()
+
+    if (menuItem) {
+      assert.equal(results.textContent?.includes('Old Saved Inputs'), true)
+      assert.equal(document.activeElement, menuItem, 'a background refresh leaves the open menu alone')
+      menuItem.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+      await drain()
+    }
+    olderSearch.resolve()
+    await drain()
+    assert.equal(results.textContent?.includes('New Saved Inputs'), true)
+    assert.equal(search.value, 'Keep My Search')
+    assert.equal(results.querySelector('[aria-selected="true"]')?.getAttribute('data-result-id'), selectedBefore.getAttribute('data-result-id'))
+    assert.equal(document.querySelector<HTMLInputElement>('[name="query"]')?.value, 'Keep My Draft')
+    assert.equal(document.activeElement, menuItem ? search : draft)
+    if (outcome === 'failure') assert.ok(results.querySelector('[aria-label="Background Refresh Off: The background refresh failed. Try again later."]'))
+  } finally { olderSearch.resolve(); dom.window.close() }
+})

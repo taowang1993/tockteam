@@ -18,6 +18,30 @@ test('launcher preload forwards validated theme events and ignores stale revisio
   remove()
 })
 
+test('launcher preload exposes refresh search as a payload-free notification', () => {
+  let receive: ((event: unknown, value?: unknown) => void) | undefined
+  const bridge = createLauncherPreloadBridge({
+    invoke: async () => ({ ok: true }),
+    on: (channel, listener) => {
+      if (channel === 'launcher-window:refresh-search') receive = listener as typeof receive
+    },
+  })
+  const received: unknown[][] = []
+  const remove = bridge.onRefreshSearch((...args) => { received.push(args) })
+
+  receive?.({ sender: 'main' })
+  receive?.({ sender: 'main' }, 'unexpected payload')
+  receive?.({ sender: 'main' }, { unexpected: true })
+  receive?.({ sender: 'main' }, undefined)
+  assert.deepEqual(received, [[]])
+
+  remove()
+  receive?.({ sender: 'main' })
+  assert.deepEqual(received, [[]])
+  assert.equal('send' in bridge, false)
+  assert.equal('invoke' in bridge, false)
+})
+
 test('launcher preload exposes only the finite renderer operations still used by the launcher', async () => {
   const calls: Array<{ channel: string; input?: unknown }> = []
   const bridge = createLauncherPreloadBridge({
@@ -42,7 +66,7 @@ test('launcher preload exposes only the finite renderer operations still used by
       return { ok: true }
     },
   })
-  assert.deepEqual(Object.keys(bridge).sort(), ['cancelAction', 'commandInfo', 'commandShortcutDismiss', 'commandShortcutRefresh', 'dismiss', 'getLocalExtensionSettings', 'getSurfaceSettings', 'getTheme', 'getTrustedRaycastTrust', 'invokeAction', 'onCommandShortcutView', 'onLocale', 'onResultImages', 'onTheme', 'onTrustedRaycastView', 'onUserRaycastCommandShortcutRecordingView', 'onUserRaycastPreferencesView', 'onUserRaycastView', 'openSettings', 'recordSearch', 'search', 'trustedRaycastClose', 'trustedRaycastEvent', 'trustedRaycastFirstUse', 'trustedRaycastTrustAction', 'userRaycastApprove', 'userRaycastBuildStorageList', 'userRaycastBuildStorageMeasure', 'userRaycastBuildStorageRemove', 'userRaycastChoose', 'userRaycastClose', 'userRaycastCommandAliasUpdate', 'userRaycastCommandShortcutRecordingAck', 'userRaycastCommandShortcutRecordingBegin', 'userRaycastCommandShortcutRecordingEnd', 'userRaycastCommandShortcutUpdate', 'userRaycastCommandVisibilityUpdate', 'userRaycastEvent', 'userRaycastExtensionAppearanceUpdate', 'userRaycastExtensionVisibilityUpdate', 'userRaycastLauncherVisibilityUpdate', 'userRaycastMutate', 'userRaycastOpen', 'userRaycastPreferencesDismiss', 'userRaycastPreferencesGet', 'userRaycastPreferencesPick', 'userRaycastPreferencesPresented', 'userRaycastPreferencesUpdate', 'userRaycastSavedTextActionRemove', 'userRaycastSelect', 'userRaycastSourceBuild', 'userRaycastSourcePrepare', 'userRaycastState', 'userRaycastSymbolCatalog', 'userRaycastSymbolPreview'])
+  assert.deepEqual(Object.keys(bridge).sort(), ['cancelAction', 'commandInfo', 'commandShortcutDismiss', 'commandShortcutRefresh', 'dismiss', 'getLocalExtensionSettings', 'getSurfaceSettings', 'getTheme', 'getTrustedRaycastTrust', 'invokeAction', 'onCommandShortcutView', 'onLocale', 'onRefreshSearch', 'onResultImages', 'onTheme', 'onTrustedRaycastView', 'onUserRaycastCommandShortcutRecordingView', 'onUserRaycastPreferencesView', 'onUserRaycastView', 'openSettings', 'recordSearch', 'search', 'trustedRaycastClose', 'trustedRaycastEvent', 'trustedRaycastFirstUse', 'trustedRaycastTrustAction', 'userRaycastApprove', 'userRaycastBuildStorageList', 'userRaycastBuildStorageMeasure', 'userRaycastBuildStorageRemove', 'userRaycastChoose', 'userRaycastClose', 'userRaycastCommandAliasUpdate', 'userRaycastCommandShortcutRecordingAck', 'userRaycastCommandShortcutRecordingBegin', 'userRaycastCommandShortcutRecordingEnd', 'userRaycastCommandShortcutUpdate', 'userRaycastCommandVisibilityUpdate', 'userRaycastEvent', 'userRaycastExtensionAppearanceUpdate', 'userRaycastExtensionVisibilityUpdate', 'userRaycastLauncherVisibilityUpdate', 'userRaycastMutate', 'userRaycastOpen', 'userRaycastPreferencesDismiss', 'userRaycastPreferencesGet', 'userRaycastPreferencesPick', 'userRaycastPreferencesPresented', 'userRaycastPreferencesUpdate', 'userRaycastSavedTextActionRemove', 'userRaycastSelect', 'userRaycastSourceBuild', 'userRaycastSourcePrepare', 'userRaycastState', 'userRaycastSymbolCatalog', 'userRaycastSymbolPreview'])
   assert.equal(bridge.getLocalExtensionSettings.length, 0)
   assert.equal(bridge.getSurfaceSettings.length, 0)
   assert.equal(bridge.getTheme.length, 0)

@@ -272,6 +272,7 @@ async function bootstrap(): Promise<void> {
     && !event.altKey && !event.shiftKey
   )
   let revision = 0
+  let refreshSearchPending = false
   let selectedItemId = ''
   let displayedTerm = ''
   let currentItems: RenderedLauncherItem[] = []
@@ -549,6 +550,13 @@ async function bootstrap(): Promise<void> {
   root.append(preferencesDialog.element)
   window.addEventListener('pagehide', () => preferencesDialog.dispose(), { once: true })
 
+  const canRefreshSearch = (): boolean => !invoking && !workflowInteractionBlocked() && !searchForm.hidden
+    && !commandShortcut && !historyOpen && !actionMenuOpen && !preferencesDialog.element.open
+    && !details.contains(document.activeElement) && !results.contains(document.activeElement)
+  const refreshSearchWhenReady = (): void => {
+    if (refreshSearchPending && canRefreshSearch()) void renderSearch(search.value, 'background')
+  }
+
   const hideLauncherControls = (): void => {
     historyOpen = false
     historyPanel.hidden = true
@@ -592,7 +600,7 @@ async function bootstrap(): Promise<void> {
         const options = message.type === 'window-close' ? message.windowOptions! : message.hudOptions!
         if (options.clearRootSearch) {
           search.value = ''; results.scrollTop = 0
-          const rendered = renderSearch('', true)
+          const rendered = renderSearch('', 'owned-command')
           if (message.type === 'window-close') {
             if (!await rendered || !owned()) return 'discarded'
           } else void rendered
@@ -797,6 +805,7 @@ async function bootstrap(): Promise<void> {
     }).catch(() => { renderHistory() })
     renderDetails()
     restoreSearchFocus()
+    refreshSearchWhenReady()
   }
 
   const rememberSearch = async (): Promise<void> => {
@@ -1008,6 +1017,7 @@ async function bootstrap(): Promise<void> {
         setWorkflowBusy(false)
         renderDetails()
         if (invocationShortcut && !commandShortcut && currentResultSetId === '') void renderSearch(search.value)
+        else refreshSearchWhenReady()
       }
     }
   }
@@ -1392,24 +1402,34 @@ async function bootstrap(): Promise<void> {
     updateSelection()
   }
 
-  async function renderSearch(term: string, ownedCommandUpdate = false): Promise<boolean> {
-    const blocked = () => workflowInteractionBlocked() && !(ownedCommandUpdate && invokingInstalledCommand && !invokingWorkflow && activeCancellation === undefined && !cancellationPending)
-    if (blocked()) return false
+  async function renderSearch(term: string, mode: 'interactive' | 'owned-command' | 'background' = 'interactive'): Promise<boolean> {
+    const passive = mode === 'background'
+    const blocked = () => workflowInteractionBlocked() && !(mode === 'owned-command' && invokingInstalledCommand && !invokingWorkflow && activeCancellation === undefined && !cancellationPending)
+    if (blocked() || passive && !canRefreshSearch()) return false
     if (commandShortcut) {
       try { await closeCommandShortcut(true) } catch { return false }
       if (blocked() || commandShortcut) return false
     }
+    refreshSearchPending = false
     const currentRevision = ++revision
     pendingImageSearchRevision = currentRevision
     pendingResultImagePatches.clear()
-    setStatus(messages().searching, 'muted')
+    if (!passive) setStatus(messages().searching, 'muted')
+    const preserveSearch = (): false => {
+      refreshSearchPending = true
+      pendingImageSearchRevision = 0
+      pendingResultImagePatches.clear()
+      return false
+    }
     try {
       const response = await bridge.search(term, {
         fuzziness: surfaceSettings.fuzziness,
         maxSearchResultItems: surfaceSettings.maxSearchResultItems,
         searchEngineId: surfaceSettings.searchEngineId,
       })
-      if (currentRevision !== revision || blocked()) return false
+      if (currentRevision !== revision) return false
+      if (passive && !canRefreshSearch()) return preserveSearch()
+      if (blocked()) return false
       const previous = selectedItemId
       currentSections = response.sections.map(section => ({ id: section.id, items: section.items.map(item => ({ ...item })) }))
       currentItems = currentSections.flatMap(section => section.items)
@@ -1430,7 +1450,9 @@ async function bootstrap(): Promise<void> {
       document.documentElement.dataset.launcherResultRevision = String(currentRevision)
       return error === undefined
     } catch {
-      if (currentRevision !== revision || blocked()) return false
+      if (currentRevision !== revision) return false
+      if (passive) return preserveSearch()
+      if (blocked()) return false
       currentItems = []
       currentSections = []
       currentResultSetId = ''
@@ -1667,7 +1689,16 @@ async function bootstrap(): Promise<void> {
       })
     }
   })
-  window.addEventListener('pagehide', () => { stopShortcutView?.(); void closeCommandShortcut(false) }, { once: true })
+  const stopRefreshSearch = bridge.onRefreshSearch?.(() => {
+    refreshSearchPending = true
+    refreshSearchWhenReady()
+  })
+  root.addEventListener('focusin', refreshSearchWhenReady)
+  window.addEventListener('pagehide', () => {
+    stopRefreshSearch?.(); stopShortcutView?.()
+    root.removeEventListener('focusin', refreshSearchWhenReady)
+    void closeCommandShortcut(false)
+  }, { once: true })
   if (!commandShortcut) await renderSearch('')
   setReady(true)
   if (!commandShortcut) search.focus()

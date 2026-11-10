@@ -222,7 +222,7 @@ import { LauncherCustomBrowserController } from './launcher-custom-browser.ts'
 import { resolveLauncherSettingDefault } from './launcher-settings-defaults.ts'
 import { createLauncherSettingsOperations } from './launcher-settings-operations.ts'
 import { launcherSettingRequiresProviderRescan } from './launcher-setting-keys.ts'
-import { assertNoLauncherIpcArguments } from './launcher-window-contract.ts'
+import { assertNoLauncherIpcArguments, LAUNCHER_WINDOW_IPC_CHANNELS } from './launcher-window-contract.ts'
 import { createLauncherCoreSearch } from './launcher-core-search.ts'
 import { createLauncherCommandAliasStore } from './launcher-command-alias-store.ts'
 import { createLauncherCommandVisibilityStore } from './launcher-command-visibility-store.ts'
@@ -3036,7 +3036,10 @@ function initializeLauncher(): void {
         if (!userRaycast || quitting || userRaycastSourceBusy || userRaycastSelection?.busy) throw new UserRaycastCommandLaunchError('cancelled')
         return userRaycast.refreshNoViewCommandOnce(Object.freeze({ webContentsId: -1 }), install, target, signal, started)
       },
-      onNoViewChange: () => { if (!quitting) void launcherRescan?.(undefined, undefined, 'installed-command-refresh').catch(() => appendLog('desktop', 'Installed command refresh status could not be refreshed')) },
+      onNoViewChange: settled => {
+        if (!quitting) void launcherRescan?.(undefined, undefined, settled ? 'installed-command-refresh-completed' : 'installed-command-refresh')
+          .catch(() => appendLog('desktop', 'Installed command refresh status could not be refreshed'))
+      },
       onError: () => appendLog('desktop', 'An extension command could not refresh. Review the installed extension and try again.'),
     })
     restoreUserRaycastMenus()
@@ -3369,14 +3372,33 @@ function initializeLauncher(): void {
     workflow,
     ...(launcherCustomBrowser === undefined ? {} : { browser: launcherCustomBrowser }),
   })
+  let pendingRefreshSearchGeneration: number | undefined
   const rescan = async (owner?: LauncherActionOwner, preserveSignal?: AbortSignal, reason = 'launcher-rescan') => {
+    // A later rescan can supersede this one. Its publication should still wake this document.
+    if (reason === 'installed-command-refresh-completed') pendingRefreshSearchGeneration = launcherOwnerGeneration
     const invalidationSignal = invalidateAllLauncherProviders(reason, owner, preserveSignal)
     const rescanSignal = preserveSignal === undefined
       ? invalidationSignal
       : AbortSignal.any([invalidationSignal, preserveSignal])
     const refreshing = coreSearch.rescan(rescanSignal, preserveSignal)
     if (reason === 'installed-command-metadata') userRaycastMutationReady = Promise.allSettled([userRaycastMutationReady, refreshing]).then(() => undefined)
-    return await refreshing
+    const status = await refreshing
+    if (!rescanSignal.aborted && status.rescanStatus === 'idle' && pendingRefreshSearchGeneration !== undefined) {
+      const generation = pendingRefreshSearchGeneration
+      pendingRefreshSearchGeneration = undefined
+      if (!quitting && generation === launcherOwnerGeneration) {
+        for (const window of BrowserWindow.getAllWindows()) {
+          if (window.isDestroyed() || !window.isVisible() || launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) !== 'launcher') continue
+          const contents = window.webContents
+          if (contents.isDestroyed() || contents.session !== launcherSession) continue
+          const url = contents.getURL(), frame = contents.mainFrame
+          if (frame.detached || frame.url !== url || !urlPolicy.isAllowed('launcher', url)) continue
+          try { frame.send(LAUNCHER_WINDOW_IPC_CHANNELS.refreshSearch) }
+          catch { appendLog('desktop', 'Launcher search refresh could not be delivered') }
+        }
+      }
+    }
+    return status
   }
   launcherRescan = rescan
   const onWindowCleared = (window: { webContents: { id: number } }, webContentsId: number): void => {

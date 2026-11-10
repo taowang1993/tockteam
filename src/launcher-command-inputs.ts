@@ -76,10 +76,8 @@ export function createLauncherCommandInputs(options: Options) {
     saveDraft()
     const token = ++epoch
     const previous = sameRow ? metadata : undefined
-    if (sameRow && metadata) {
-      argumentsForm.update(metadata.launch, true)
-      status.textContent = 'Refreshing command inputs…'
-    } else {
+    if (previous) status.textContent = 'Refreshing command inputs…'
+    else {
       argumentsForm.update(undefined, true)
       metadata = undefined; targetKey = undefined
       status.textContent = ''
@@ -93,9 +91,10 @@ export function createLauncherCommandInputs(options: Options) {
     }
     const target: SelectedCommand = Object.freeze({ actionId: item.defaultAction.actionId, resultSetId, itemId: item.id, mode: item.commandInput })
     selected = target; loading = true
-    if (previous) argumentsForm.update(previous.launch, true)
-    else argumentsForm.update(undefined, true, 'Loading command inputs…')
-    if (!previous) element.hidden = false
+    if (!previous) {
+      argumentsForm.update(undefined, true, 'Loading command inputs…')
+      element.hidden = false
+    }
     void (async () => {
       try {
         const raw = seedInfo === undefined
@@ -110,6 +109,7 @@ export function createLauncherCommandInputs(options: Options) {
           return
         }
         const nextKey = definitionKey(info), sameMetadata = previous !== undefined && targetKey === nextKey
+        if (previous && !sameMetadata) saveDraft()
         metadata = info; targetKey = nextKey; loading = false
         argumentsForm.update(info.launch, busy)
         if (!sameMetadata) restoreDraft(nextKey)

@@ -63,6 +63,7 @@ export type LauncherPreloadBridge = Readonly<{
   invokeAction: (actionId: string, commandInput?: UserRaycastRootInput) => Promise<LauncherInvokeResult>
   commandInfo: (actionId: string, resultSetId: string) => Promise<UserRaycastRootCommandInfo>
   onLocale: (listener: (locale: import('./launcher-contract.ts').LauncherLocale) => void) => () => void
+  onRefreshSearch: (listener: () => void) => () => void
   onTheme: (listener: (projection: LauncherThemeProjection) => void) => () => void
   onResultImages: (listener: (patch: LauncherResultImagePatch) => void) => () => void
   openSettings: (...args: unknown[]) => Promise<void>
@@ -123,6 +124,7 @@ function assertArity(method: string, args: readonly unknown[], expected: number)
 export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPreloadBridge {
   const localeListeners = new Set<(locale: import('./launcher-contract.ts').LauncherLocale) => void>()
   const themeListeners = new Set<(projection: LauncherThemeProjection) => void>()
+  const refreshSearchListeners = new Set<() => void>()
   const resultImageListeners = new Set<(patch: LauncherResultImagePatch) => void>()
   const trustedRaycastListeners = new Set<(message: TrustedRaycastViewMessage) => void>()
   const userRaycastListeners = new Set<(message: UserRaycastMessage) => void>()
@@ -153,6 +155,12 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
   }
   ipcRenderer.on?.(LAUNCHER_WINDOW_IPC_CHANNELS.locale, receiveLocale)
   ipcRenderer.on?.(LAUNCHER_WINDOW_IPC_CHANNELS.theme, receiveTheme)
+  ipcRenderer.on?.(LAUNCHER_WINDOW_IPC_CHANNELS.refreshSearch, (_event: unknown, ...args: unknown[]) => {
+    if (args.length !== 0) return
+    for (const listener of refreshSearchListeners) {
+      try { listener() } catch { /* Keep other listeners available. */ }
+    }
+  })
   ipcRenderer.on?.(LAUNCHER_RESULT_IMAGES_IPC, (_event: unknown, raw: unknown, ...extra: unknown[]) => {
     if (extra.length !== 0) return
     const patch = snapshotLauncherResultImagePatch(raw)
@@ -240,6 +248,11 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
       themeListeners.add(listener)
       if (latestTheme !== undefined) listener(latestTheme)
       return () => { themeListeners.delete(listener) }
+    },
+    onRefreshSearch: (listener: () => void): (() => void) => {
+      if (typeof listener !== 'function') throw new Error('TockLauncher search refresh listener is invalid')
+      refreshSearchListeners.add(listener)
+      return () => { refreshSearchListeners.delete(listener) }
     },
     onResultImages: (listener: (patch: LauncherResultImagePatch) => void): (() => void) => {
       if (typeof listener !== 'function') throw new Error('TockLauncher result image listener is invalid')

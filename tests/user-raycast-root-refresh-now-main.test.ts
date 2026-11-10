@@ -14,6 +14,43 @@ import { untilUserRaycastRefresh, userRaycastRefreshClock } from './fixtures/use
 import { rootSearchMainBindings } from '../scripts/user-raycast-root-search-proof.mjs'
 
 const owner = { role: 'launcher' as const, webContentsId: 61 }
+
+test('only the current Launcher receives the completed refresh after the latest index is published', async () => {
+  const messages: Array<{ id: number; args: unknown[] }> = []
+  const partition = {}, entry = 'file:///private/launcher.html'
+  const channel = 'launcher-window:refresh-search'
+  const window = (id: number, session = partition, frameUrl = entry) => ({ isDestroyed: () => false, isVisible: () => id !== 5,
+    webContents: { isDestroyed: () => false, session, getURL: () => entry, mainFrame: { url: frameUrl,
+      send: (...args: unknown[]) => { messages.push({ id, args }) } } } })
+  const windows = [window(1), window(2, {}), window(3, partition, 'file:///other.html'), window(4), window(5)]
+  const scans: Array<ReturnType<typeof Promise.withResolvers<{ rescanStatus: 'idle' }>>> = []
+  let invalidation = new AbortController()
+  const context = {
+    launcherOwnerGeneration: 0, pendingRefreshSearchGeneration: undefined as number | undefined, quitting: false,
+    launcherSession: partition, LAUNCHER_WINDOW_IPC_CHANNELS: { refreshSearch: channel },
+    BrowserWindow: { getAllWindows: () => windows },
+    launcherWindowRegistry: { roleOf: (candidate: unknown) => candidate === windows[3] ? 'workbench' : 'launcher' },
+    urlPolicy: { isAllowed: (role: string, url: string) => role === 'launcher' && url === entry },
+    invalidateAllLauncherProviders: () => { invalidation.abort(); invalidation = new AbortController(); return invalidation.signal },
+    coreSearch: { rescan: () => { const scan = Promise.withResolvers<{ rescanStatus: 'idle' }>(); scans.push(scan); return scan.promise } },
+  }
+  const rescan: (owner?: unknown, signal?: AbortSignal, reason?: string) => Promise<unknown> = runInNewContext(
+    ts.transpileModule(`(${rootSearchMainBindings('rescan')})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, context)
+  const complete = () => rescan(undefined, undefined, 'installed-command-refresh-completed')
+  const publish = (index: number) => scans[index]!.resolve({ rescanStatus: 'idle' })
+
+  const old = complete(), latest = rescan()
+  publish(0); await old
+  assert.deepEqual(messages, [], 'the superseded index cannot notify the current search')
+  publish(1); await latest
+  assert.deepEqual(messages, [{ id: 1, args: [channel] }])
+
+  const staleDocument = complete()
+  context.launcherOwnerGeneration++
+  publish(2); await staleDocument
+  assert.equal(messages.length, 1, 'a replaced document cannot receive the old refresh')
+})
+
 function mainActions(f: Awaited<ReturnType<typeof commandOwnerFixture>>) {
   const catalog = new UserRaycastInstallCatalog({ root: join(f.root, 'catalog'), legacyRoot: join(f.root, 'installed') })
   const provider = createUserRaycastLauncherSearch(() => catalog)
