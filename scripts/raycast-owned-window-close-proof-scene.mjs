@@ -85,7 +85,7 @@ export function prepareOwnedWindowCloseProof(fixture, userData) {
 }
 
 // Runs in the already authenticated inspector of the exact owned Main process.
-function observeLauncherWindow(userData, flag, stage) {
+export function observeLauncherWindow(userData, flag, stage) {
   const assert = process.getBuiltinModule('node:assert/strict')
   const { createRequire } = process.getBuiltinModule('node:module')
   const { join } = process.getBuiltinModule('node:path')

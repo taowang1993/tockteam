@@ -188,6 +188,27 @@ test('owned preferences proof admits only its dedicated inactive installed profi
   }
 })
 
+test('owned window options proof admits its pinned command with the same private profile gates', () => {
+  const flag = '--tockteam-launcher-owned-window-options-proof'
+  const userDataDir = '/private/tmp/raycast-packaged-desktop.noindex-Options1/user-data'
+  const options = { ...base, explicitUserDataDir: true, userDataDir, argv: [...base.argv, '--user-data-dir=' + userDataDir, flag] }
+  const proof = resolveLauncherProofMode(options)
+  assert.equal(proof.ownedWindowClose?.extensionId, 'owned-window-options-proof')
+  assert.equal(proof.ownedWindowClose?.command, 'show')
+  assert.ok(Object.isFrozen(proof.ownedWindowClose))
+  assert.equal(proof.inactive && proof.installedFirstUse, true)
+  for (const patch of [{ argv: ['electron', flag] }, { explicitUserDataDir: false }, { userDataDir: '/private/tmp/ordinary-profile' },
+    { isPackaged: false }, { packagedSmokeEnabled: false }, { ipcConnected: false }, { denyEffectsRequested: false },
+    { nonce: undefined }, { inactiveRequested: false }]) {
+    assert.throws(() => resolveLauncherProofMode({ ...options, ...patch }), /proof/u)
+  }
+  for (const extra of [flag, '--toggle', '/foreign-vault', '--user-data-dir=' + userDataDir,
+    '--tockteam-launcher-owned-window-close-proof', '--tockteam-launcher-owned-preferences-proof',
+    '--tockteam-launcher-cold-command-link-proof', '--tockteam-launcher-open-url-command-link-proof', LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG]) {
+    assert.throws(() => resolveLauncherProofMode({ ...options, argv: [...options.argv, extra] }), /proof|select one/u)
+  }
+})
+
 test('installed first-use harness is inactive, authenticated, direct, and first-use-only', async () => {
   const main = await readFile(new URL('../src/main.ts', import.meta.url), 'utf8')
   const packaged = await readFile(new URL('../scripts/launcher-packaged-smoke.mjs', import.meta.url), 'utf8')

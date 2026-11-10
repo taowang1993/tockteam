@@ -158,6 +158,22 @@ test('packaged collection viewport requires an exclusive direct signed proof sce
   assert.doesNotMatch(result.stderr, /ENOENT|absent\/result\.json/u)
 })
 
+test('packaged window options select an exclusive signed scene with a single-install route', () => {
+  assert.equal(packagedProofScene({ ownedWindowOptionsOnly: true }), 'owned-window-options')
+  assert.throws(() => packagedProofScene({ ownedWindowOptionsOnly: true, ownedWindowCloseOnly: true }), /exclusive proof scene/u)
+  if (process.platform !== 'darwin') return
+  const run = (...flags: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--owned-window-options-only', '--package-proof=/absent/result.json', ...flags],
+    { encoding: 'utf8', timeout: 5000 })
+  for (const result of [run(), run('--disposable-installed', '--single-install')]) {
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /Require a private package proof/u)
+  }
+  const multiple = run('--disposable-installed')
+  assert.equal(multiple.status, 1)
+  assert.match(multiple.stderr, /requires --single-install/u)
+})
+
 test('packaged collection grid accepts an exclusive signed app or one disposable installation', () => {
   assert.equal(packagedProofScene({ collectionGridOnly: true }), 'collection-grid')
   for (const other of ['collectionViewportOnly', 'ownedWindowCloseOnly']) {
