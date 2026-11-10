@@ -98,6 +98,9 @@ export async function runNoViewFeedbackProof(page, { fixtures, phase, shot, acti
   phase('no-view-feedback-late-settings-dismissal')
   const second = await runForeground()
   assert.notEqual(second, first, 'A fresh foreground invocation must own a distinct child')
+  // The child appears before the Launcher acknowledges startup and enables navigation.
+  await search.and(page.locator(':enabled')).waitFor({ timeout: observationTimeout })
+  assert.deepEqual(children(), [second], 'The command must still be active after startup acknowledgement')
   await openSettings()
   await assertSettingsFocus()
   assert.deepEqual(children(), [second], 'Opening Settings must leave the still-running foreground child alive')
