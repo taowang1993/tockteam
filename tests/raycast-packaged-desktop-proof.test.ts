@@ -576,6 +576,8 @@ for (const { title, label, scene, flag, otherScenes } of [
     otherScenes: ['storageOnly', 'imageOnly', 'extensionActionsOnly', 'reviewedInstalledOnly'] },
   { title: 'SDK Environment', label: 'SDK Environment', scene: 'sdk-environment', flag: 'sdkEnvironmentOnly',
     otherScenes: ['sdkStorageOnly', 'dateControlsOnly', 'extensionActionsOnly', 'reviewedInstalledOnly'] },
+  { title: 'SDK Toast', label: 'SDK Toast', scene: 'sdk-toast', flag: 'sdkToastOnly',
+    otherScenes: ['sdkEnvironmentOnly', 'noViewLifecycleOnly', 'extensionActionsOnly', 'reviewedInstalledOnly'] },
 ]) {
   test('packaged ' + title + ' requires an exclusive signed disposable installation', t => {
     assert.equal(packagedProofScene({ [flag]: true }), scene)
