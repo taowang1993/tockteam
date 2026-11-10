@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { lstatSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
@@ -9,11 +9,15 @@ import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import type { UserRaycastLaunchInput } from '../src/user-raycast-launch.ts'
 import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const owner = { webContentsId: 31 }, text = '  Target 李  '
 const inputs = () => ({ launchType: 'background' as const, arguments: { query: text }, launchContext: { source: 'first-party', nested: [false, '文'] }, fallbackText: 'Fallback 文' })
 async function fixture(t: TestContext) {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-target-runtime-')), source = join(root, 'source'), runtime = join(root, 'runtime'), installed = join(root, 'installed'), install = new UserRaycastInstall(installed)
+  const children = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-target-runtime-')), rootIdentity = lstatSync(root)
+  t.diagnostic(`Owned runtime fixture root: ${root} dev=${rootIdentity.dev} ino=${rootIdentity.ino}`)
+  const source = join(root, 'source'), runtime = join(root, 'runtime'), installed = join(root, 'installed'), install = new UserRaycastInstall(installed)
   mkdirSync(source)
   const query = [{ name: 'query', type: 'text', required: true }]
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'target-runtime-fixture', title: 'Offline Command Targets', preferences: [{ name: 'shared', default: false }, { name: 'scope', default: 'Extension' }], commands: [{ name: 'primary', mode: 'view', arguments: query }, { name: 'sibling', mode: 'no-view', arguments: query, preferences: [{ name: 'scope', default: 'Sibling' }] }, { name: 'view-target', mode: 'view', arguments: query, preferences: [{ name: 'scope', default: 'View' }] }] }))
@@ -23,13 +27,21 @@ async function fixture(t: TestContext) {
   writeFileSync(join(source, 'view-target.js'), `const React=require('react'),api=require('@raycast/api');${check}exports.default=function Target(props){check(props,'view-target','view','userInitiated','View');return React.createElement(api.List,null,React.createElement(api.List.Item,{id:'target',title:'View Target',subtitle:props.arguments.query}))}`)
   const selected = install.prepare(source, 'primary'); install.approve(selected.digest); install.enable(); install.updateCommandMetadata(selected.extensionId, 'primary', selected.digest, { subtitle: 'Primary Saved' })
   const storage = createUserRaycastStorage(install.statePath(selected.extensionId)); await storage.setItem('Keep', 'Private Value')
-  const messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = [], done = Promise.withResolvers<UserRaycastMessage>(); let nativeCalls = 0
+  const messages: UserRaycastMessage[] = [], errors: string[] = [], done = Promise.withResolvers<UserRaycastMessage>(); let nativeCalls = 0
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), copyText: () => { nativeCalls++ }, onMessage: (_owner, message) => { messages.push(message); if (message.type === 'outcome') done.resolve(message) }, onError: (_owner, error) => errors.push(error.message) })
-  t.after(async () => { try { await manager.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic('Stopped target groups: ' + pids.join(',')) } finally { rmSync(root, { recursive: true, force: true }) } })
+  t.after(async () => {
+    await manager.close()
+    for (const retirement of retirements) retirement.assertRetired({ group: true })
+    t.diagnostic(`Retired owned runtime children: ${[...retirements].map(retirement => retirement.pid).join(',')}`)
+    const currentRoot = lstatSync(root)
+    assert.ok(currentRoot.isDirectory() && currentRoot.dev === rootIdentity.dev && currentRoot.ino === rootIdentity.ino && currentRoot.uid === rootIdentity.uid, 'Only the original runtime fixture root can be removed')
+    rmSync(root, { recursive: true, force: false })
+    t.diagnostic(`Removed owned runtime fixture root: ${root} dev=${rootIdentity.dev} ino=${rootIdentity.ino}`)
+  })
   await buildUserRaycast(runtime)
   const start = (command: string, input: UserRaycastLaunchInput = inputs(), digest = selected.digest) => {
     const pending = manager.start(owner, input, digest, command)
-    if (manager.childPid && !pids.includes(manager.childPid)) pids.push(manager.childPid)
+    if (manager.childPid) retirements.add(children.capture(manager.childPid))
     return pending
   }
   return { root, installed, install, manager, selected, messages, errors, start, done: done.promise, nativeCalls: () => nativeCalls }

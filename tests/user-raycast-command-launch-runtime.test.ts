@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { lstatSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
@@ -8,29 +8,41 @@ import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage, type UserRaycastOwner } from '../src/user-raycast-manager.ts'
 import type { UserRaycastCommandLaunch } from '../src/user-raycast-launch.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 type Provider = (owner: UserRaycastOwner, origin: any, request: UserRaycastCommandLaunch, current: () => boolean, signal: AbortSignal) => unknown
 const owner = { webContentsId: 51 }
 async function fixture(t: TestContext, code: string, provider?: Provider, mode = 'no-view') {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-launch-runtime-')), source = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
+  const children = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-launch-runtime-')), rootIdentity = lstatSync(root)
+  t.diagnostic(`Owned runtime fixture root: ${root} dev=${rootIdentity.dev} ino=${rootIdentity.ino}`)
+  const source = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
   mkdirSync(source)
   if (mode === 'menu-bar') writeFileSync(join(source, 'icon.png'), Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64'))
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'launch-fixture', title: 'Offline Launches', author: 'Fixture Author', commands: [{ name: 'source', mode, subtitle: 'Source Default' }, { name: 'target', mode: 'no-view', subtitle: 'Target Default', arguments: [{ name: 'query', type: 'text', required: true }] }] }))
   writeFileSync(join(source, 'source.js'), `const React=require('react'),api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};${code}`)
   writeFileSync(join(source, 'target.js'), `const api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};exports.default=async props=>{if(api.environment.commandName!=='target'||api.environment.commandMode!=='no-view'||props.launchType!=='background'||api.environment.launchType!=='background'||props.arguments.query!=='  Owned 李  '||props.fallbackText!=='Fallback 文'||JSON.stringify(props.launchContext)!==JSON.stringify({when:'2026-10-17T14:25:00.000Z',bytes:{type:'Buffer',data:[0,255]}})||!Object.isFrozen(props.launchContext.bytes.data))throw Error('Target launch inputs changed');await api.getApplications();await api.updateCommandMetadata({subtitle:'Target Finished'})}`)
   const selected = install.prepare(source, 'source'); install.approve(selected.digest); install.enable()
-  const messages: UserRaycastMessage[] = [], targets: UserRaycastMessage[] = [], errors: string[] = [], pids = new Set<number>(), done = Promise.withResolvers<UserRaycastMessage>(), targetDone = Promise.withResolvers<UserRaycastMessage>(), lookup = Promise.withResolvers<void>(), applications = Promise.withResolvers<unknown>()
+  const messages: UserRaycastMessage[] = [], targets: UserRaycastMessage[] = [], errors: string[] = [], done = Promise.withResolvers<UserRaycastMessage>(), targetDone = Promise.withResolvers<UserRaycastMessage>(), lookup = Promise.withResolvers<void>(), applications = Promise.withResolvers<unknown>()
   let nativeCalls = 0
   const options = { install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), copyText: () => { nativeCalls++ }, onError: (_owner: UserRaycastOwner, error: Error) => errors.push(error.message) }
   const target = new UserRaycastManager({ ...options, applicationLookup: () => { lookup.resolve(); return applications.promise }, onMessage: (_owner, message) => { targets.push(message); if (message.type === 'outcome') targetDone.resolve(message) } })
   const configuration = { ...options, ...(provider ? { launchCommand: provider } : {}), onMessage: (_owner: UserRaycastOwner, message: UserRaycastMessage) => { messages.push(message); if (message.type === 'outcome') done.resolve(message) } }
   const manager = new UserRaycastManager(configuration as any)
-  t.after(async () => { try { await manager.close(); await target.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic('Stopped launch groups: ' + [...pids].join(',')) } finally { rmSync(root, { recursive: true, force: true }) } })
+  t.after(async () => {
+    try { await manager.close() } finally { await target.close() }
+    for (const retirement of retirements) retirement.assertRetired({ group: true })
+    t.diagnostic(`Retired owned runtime children: ${[...retirements].map(retirement => retirement.pid).join(',')}`)
+    const currentRoot = lstatSync(root)
+    assert.ok(currentRoot.isDirectory() && currentRoot.dev === rootIdentity.dev && currentRoot.ino === rootIdentity.ino && currentRoot.uid === rootIdentity.uid, 'Only the original runtime fixture root can be removed')
+    rmSync(root, { recursive: true, force: false })
+    t.diagnostic(`Removed owned runtime fixture root: ${root} dev=${rootIdentity.dev} ino=${rootIdentity.ino}`)
+  })
   await buildUserRaycast(runtime)
-  const open = async () => { const opening = manager.start(owner); if (manager.childPid) pids.add(manager.childPid); await opening }
+  const open = async () => { const opening = manager.start(owner); if (manager.childPid) retirements.add(children.capture(manager.childPid)); await opening }
   const openTarget = async (request: UserRaycastCommandLaunch) => {
     const opening = target.start(owner, { launchType: request.type, ...(request.arguments ? { arguments: request.arguments } : {}), ...(request.context ? { launchContext: request.context } : {}), ...(request.fallbackText === undefined ? {} : { fallbackText: request.fallbackText }) }, selected.digest, request.name)
-    if (target.childPid) pids.add(target.childPid)
+    if (target.childPid) retirements.add(children.capture(target.childPid))
     await opening
   }
   return { root, install, selected, manager, target, configuration, messages, targets, errors, open, openTarget, outcome: done.promise, targetOutcome: targetDone.promise, lookup: lookup.promise, applications, nativeCalls: () => nativeCalls }

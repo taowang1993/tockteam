@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { lstatSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
@@ -8,25 +8,37 @@ import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
 async function fixture(t: TestContext, source: string, allowFakeCopy = false) {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-navigation-callbacks-')), runtime = join(root, 'runtime'), folder = join(root, 'command'), signalPath = join(root, 'release')
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-navigation-callbacks-')), rootIdentity = lstatSync(root), runtime = join(root, 'runtime'), folder = join(root, 'command'), signalPath = join(root, 'release')
+  const childObserver = observeSpawnedChildren(t)
+  t.diagnostic(`Owned runtime fixture root: ${root} dev=${rootIdentity.dev} ino=${rootIdentity.ino}`)
   const owner = { webContentsId: 17 }, install = new UserRaycastInstall(join(root, 'installed'))
-  const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>(), effects: string[] = []
+  const messages: UserRaycastMessage[] = [], errors: string[] = [], receipts = new Set<CapturedChildRetirement>(), effects: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
     presentHud: inertUserRaycastHudPresenter,
-    onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
+    onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message),
     copyText: async (_owner, text) => { effects.push(text); if (!allowFakeCopy) throw Error('Native effects prohibited') }, openWebURL: async () => { effects.push('browser'); throw Error('Native effects prohibited') },
   })
-  t.after(async () => { try { await manager.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); assert.deepEqual(effects, allowFakeCopy ? ['Owned Return Copy'] : []) } finally { t.diagnostic(`Stopped owned process groups: ${[...groups].join(', ')}`); rmSync(root, { recursive: true, force: true }) } })
+  t.after(async () => {
+    await manager.close()
+    for (const receipt of receipts) receipt.assertRetired()
+    t.diagnostic(`Retired owned runtime children: ${[...receipts].map(receipt => receipt.pid).join(', ')}`)
+    const currentRoot = lstatSync(root)
+    assert.ok(currentRoot.isDirectory() && currentRoot.dev === rootIdentity.dev && currentRoot.ino === rootIdentity.ino && currentRoot.uid === rootIdentity.uid, 'Only the original runtime fixture root can be removed')
+    rmSync(root, { recursive: true, force: false })
+    t.diagnostic(`Removed owned runtime fixture root: ${root} dev=${rootIdentity.dev} ino=${rootIdentity.ino}`)
+    assert.deepEqual(effects, allowFakeCopy ? ['Owned Return Copy'] : [])
+  })
   await buildUserRaycast(runtime); mkdirSync(folder)
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'navigation-callback-fixture', title: 'Offline Return Callbacks', commands: [{ name: 'run', mode: 'view' }] }))
   writeFileSync(join(folder, 'run.js'), `const React = require('react'); const { List, Form, Action, ActionPanel, PushAction, useNavigation, popToRoot, showHUD, Clipboard } = require('@raycast/api'); global.fetch = () => { throw Error('Network prohibited') };
     const signalPath=${JSON.stringify(signalPath)},waitForRelease=(suffix='')=>new Promise(resolve=>{const timer=setInterval(()=>{if(require('node:fs').existsSync(signalPath+suffix)){clearInterval(timer);resolve()}},5)});\n${source}`)
   const selected = install.prepare(folder, 'run'); install.approve(selected.digest); install.enable()
-  const opening = manager.start(owner); if (manager.childPid) groups.add(manager.childPid); await opening
+  const opening = manager.start(owner); if (manager.childPid) receipts.add(childObserver.capture(manager.childPid)); await opening
   const latest = () => messages.findLast(message => message.type === 'ready' || message.type === 'patch')!
   const title = () => nodes(latest().root as Node).find(node => node.type === 'raycast-list-item')?.props.title
   const wait = async (check: () => boolean, expectedError?: RegExp) => { const end = performance.now() + 3000; while (!check() && (!errors.length || expectedError) && performance.now() < end) await new Promise(resolve => setTimeout(resolve, 5)); if (!expectedError) assert.deepEqual(errors, []); else for (const error of errors) assert.match(error, expectedError); assert.ok(check(), `Expected navigation callback state; actual ${JSON.stringify(messages)}`) }

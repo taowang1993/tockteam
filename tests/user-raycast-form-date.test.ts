@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, lstatSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
@@ -10,23 +10,33 @@ import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { createUserRaycastCache } from '../src/user-raycast-cache.ts'
 import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const owner={webContentsId:17},artifact=resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 async function fixture(t:TestContext,command:string){
- const root=mkdtempSync(join(tmpdir(),'tockteam-form-date-')),runtime=join(root,'host'),install=new UserRaycastInstall(join(root,'installed')),source=join(root,'source');mkdirSync(source)
- t.diagnostic(`Owned fixture root: ${root}`)
+ const root=mkdtempSync(join(tmpdir(),'tockteam-form-date-')),rootIdentity=lstatSync(root),runtime=join(root,'host'),install=new UserRaycastInstall(join(root,'installed')),source=join(root,'source'),childObserver=observeSpawnedChildren(t);mkdirSync(source)
+ t.diagnostic(`Owned runtime fixture root: ${root} dev=${rootIdentity.dev} ino=${rootIdentity.ino}`)
  writeFileSync(join(source,'package.json'),JSON.stringify({name:'offline-date-fields',title:'Offline Date Fields',commands:[{name:'edit',mode:'view'}]}));writeFileSync(join(source,'edit.js'),command)
- const messages:UserRaycastMessage[]=[],errors:string[]=[],pids:number[]=[];let copies=0
+ const messages:UserRaycastMessage[]=[],errors:string[]=[],receipts=new Set<CapturedChildRetirement>();let copies=0
  const manager=new UserRaycastManager({install,runtime,nodePath:process.execPath,artifact,onMessage:(_owner,message)=>messages.push(message),onError:(_owner,error)=>errors.push(error.message),copyText:async()=>{copies++}})
- t.after(async()=>{try{await manager.close();for(const pid of pids)assert.throws(()=>process.kill(-pid,0),/ESRCH/);t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`)}finally{rmSync(root,{recursive:true,force:true});assert.equal(existsSync(root),false);t.diagnostic(`Removed fixture root: ${root}`)}})
+ t.after(async()=>{
+  await manager.close()
+  for(const receipt of receipts)receipt.assertRetired()
+  t.diagnostic(`Retired owned runtime children: ${[...receipts].map(receipt=>receipt.pid).join(', ')}`)
+  const currentRoot=lstatSync(root)
+  assert.ok(currentRoot.isDirectory()&&currentRoot.dev===rootIdentity.dev&&currentRoot.ino===rootIdentity.ino&&currentRoot.uid===rootIdentity.uid,'Only the original runtime fixture root can be removed')
+  rmSync(root,{recursive:true,force:false})
+  assert.equal(existsSync(root),false)
+  t.diagnostic(`Removed owned runtime fixture root: ${root} dev=${rootIdentity.dev} ino=${rootIdentity.ino}`)
+ })
  await buildUserRaycast(runtime);const chosen=install.prepare(source);install.approve(chosen.digest);install.enable()
- const open=async()=>{await manager.close();messages.length=0;errors.length=0;const pending=manager.start(owner);if(manager.childPid)pids.push(manager.childPid);await pending;assert.deepEqual(errors,[])}
+ const open=async()=>{await manager.close();messages.length=0;errors.length=0;const pending=manager.start(owner);if(manager.childPid)receipts.add(childObserver.capture(manager.childPid));await pending;assert.deepEqual(errors,[])}
  const latest=()=>messages.filter(m=>m.root).at(-1)!,nodes=(type:string):any[]=>{const result:any[]=[];const walk=(node:any):void=>{if(!node||typeof node==='string')return;if(node.type===type)result.push(node);for(const child of node.children??[])walk(child)};walk(latest().root);return result},field=(id:string)=>{const node=nodes('raycast-text-field').find(n=>n.props.id===id);assert.ok(node,`Missing field ${id}`);return node}
  let requests=0,lastActionStart=0
  const edit=(id:string,value:unknown,kind='fieldChanged')=>manager.send(owner,{sessionId:latest().sessionId,revision:latest().revision,eventId:field(id).props.fieldEventId,requestId:`date-${++requests}`,kind,value}as any)
  const act=async(title='Submit Form')=>{const action=nodes('raycast-action').find(n=>n.props.title===title);assert.ok(action);const current=latest(),before=messages.length;lastActionStart=before;const ownOutcome=(m:UserRaycastMessage)=>m.type==='outcome'&&m.extensionId===current.extensionId&&m.sessionId===current.sessionId&&m.revision===current.revision&&m.eventId===action.props.actionEventId;manager.send(owner,{sessionId:current.sessionId,revision:current.revision,eventId:action.props.actionEventId,kind:'action'});const deadline=Date.now()+3000;while(!messages.slice(before).some(ownOutcome)&&!errors.length&&Date.now()<deadline)await new Promise(r=>setTimeout(r,10));const outcome=messages.slice(before).find(ownOutcome);assert.ok(outcome,JSON.stringify({errors,messages}));return outcome}
  const answer=async(expected?:unknown)=>{const arrived=()=>{if(expected===undefined)return messages.slice(lastActionStart).some(m=>m.root);try{return isDeepStrictEqual(JSON.parse(nodes('raycast-list-item')[0]?.props.title),expected)}catch{return false}};const deadline=Date.now()+2500;while(!arrived()&&!errors.length&&Date.now()<deadline)await new Promise(r=>setTimeout(r,10));assert.ok(arrived(),JSON.stringify({message:'Wait for the owned callback result to become visible',expected,actual:nodes('raycast-list-item')[0]?.props.title,errors}));return JSON.parse(nodes('raycast-list-item')[0].props.title)}
- await open();const cache=()=>createUserRaycastCache(install.cacheLocators(chosen.extensionId,chosen.digest),createUserRaycastStorage(install.statePath(chosen.extensionId)).legacyCache)('form:edit');return{root,install,manager,messages,errors,pids,open,latest,nodes,field,edit,act,copies:()=>copies,answer,cache}
+ await open();const cache=()=>createUserRaycastCache(install.cacheLocators(chosen.extensionId,chosen.digest),createUserRaycastStorage(install.statePath(chosen.extensionId)).legacyCache)('form:edit');return{root,install,manager,messages,errors,open,latest,nodes,field,edit,act,copies:()=>copies,answer,cache}
 }
 const shell=(fields:string,body='',submit='setAnswer(JSON.stringify(Object.fromEntries(Object.entries(values).map(([id,value])=>[id,value===null?null:{isDate:value instanceof Date,iso:value.toISOString()}]))))',actions='null')=>`
  const React=require('react');const {Form,FormDatePicker,Action,ActionPanel,List}=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};
