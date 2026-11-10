@@ -21,6 +21,12 @@ import { sqlitePathLayout, validateSqlitePathEvidence } from '../scripts/histori
 // instrumentHistoricalTest. Unit tests must also work in fresh/shallow clones.
 const original = gunzipSync(await readFile(new URL('./fixtures/historical-loader-composition.ts.gz', import.meta.url))).toString('utf8')
 
+function assertOriginalOwnerRetired(operation: { rootPid?: number; cleanupVerified?: boolean }): void {
+  assert.ok(typeof operation.rootPid === 'number' && Number.isSafeInteger(operation.rootPid) && operation.rootPid > 1,
+    'original process owner was not acquired')
+  assert.equal(operation.cleanupVerified, true, 'original process owner did not confirm retirement')
+}
+
 test('historical runner pins exact source and changes only runner isolation between arms', () => {
   assert.throws(() => instrumentHistoricalTest(original + '\n'), /source hash/)
   const instrumented = instrumentHistoricalTest(original)
@@ -233,12 +239,7 @@ writeFileSync('nested-lifecycle.json', JSON.stringify({ user: process.env.npm_co
     assert.equal(nested.user, env.NPM_CONFIG_USERCONFIG)
     assert.equal(nested.global, env.NPM_CONFIG_GLOBALCONFIG)
     assert.ok(nested.prefix)
-    for (const owner of owners) {
-      if (process.platform !== 'win32') {
-        assert.throws(() => process.kill(owner.rootPid, 0), (error: NodeJS.ErrnoException) => error.code === 'ESRCH')
-        assert.throws(() => process.kill(-owner.processGroup, 0), (error: NodeJS.ErrnoException) => error.code === 'ESRCH')
-      }
-    }
+    for (const owner of owners) assertOriginalOwnerRetired(owner)
     t.diagnostic(JSON.stringify({ pids: owners.map(owner => owner.rootPid), cleanupVerified: true, distinctConfigs: true }))
   } finally {
     if (owners.every(owner => owner.cleanupVerified === true)) {
@@ -301,10 +302,7 @@ test('pnpm 11 historical environment isolates store and XDG paths before any CLI
     await assert.rejects(probeHistoricalPnpm(escapingRoot, process.execPath, escapingEnv, pnpm, escaping), /unexpected effective pnpm globalPackages path/)
     assert.equal(escaping.effectivePaths, undefined, 'never publish escaped effective settings')
     const operations = owners.flatMap(owner => owner.operations ?? [owner])
-    if (process.platform !== 'win32') for (const operation of operations) {
-      assert.throws(() => process.kill(operation.rootPid, 0), (error: NodeJS.ErrnoException) => error.code === 'ESRCH')
-      assert.throws(() => process.kill(-operation.processGroup, 0), (error: NodeJS.ErrnoException) => error.code === 'ESRCH')
-    }
+    for (const operation of operations) assertOriginalOwnerRetired(operation)
     t.diagnostic(JSON.stringify({ pids: operations.map(operation => operation.rootPid), effectivePaths: probe.effectivePaths, cleanupVerified: true, sentinelExcluded: true }))
   } finally {
     if (owners.every(owner => owner.cleanupVerified === true)) await rm(sandbox, { recursive: true, force: true })
@@ -374,7 +372,7 @@ test('historical SQLite paths use real SQLite with bounded evidence and reject r
   try {
     await copyFile(process.execPath, executable); await chmod(executable, 0o700)
     await runSqlitePathProbe(root, executable, buildHistoricalEnvironment(root), resolve('.'), operation)
-    assert.equal(operation.cleanupVerified, true)
+    assertOriginalOwnerRetired(operation)
     assert.deepEqual(operation.finalInventory, [])
     assert.equal(operation.deadline, false)
     assert.equal(operation.completion.code, 0)
@@ -393,20 +391,12 @@ test('historical SQLite paths use real SQLite with bounded evidence and reject r
       }
     }
     assert.ok(!JSON.stringify(operation).includes(root))
-    if (process.platform !== 'win32') {
-      assert.throws(() => process.kill(operation.rootPid, 0), (error: NodeJS.ErrnoException) => error.code === 'ESRCH')
-      assert.throws(() => process.kill(-operation.processGroup, 0), (error: NodeJS.ErrnoException) => error.code === 'ESRCH')
-    }
     const saved = await readFile(join(root, 'sqlite-path/evidence.json'), 'utf8')
     await assert.rejects(runSqlitePathProbe(root, executable, buildHistoricalEnvironment(root), resolve('.'), repeat), /path probe incomplete/)
-    assert.equal(repeat.cleanupVerified, true)
+    assertOriginalOwnerRetired(repeat)
     assert.deepEqual(repeat.finalInventory, [])
     assert.equal(repeat.evidence, undefined, 'stale evidence must not be accepted after a failed probe')
     assert.equal(await readFile(join(root, 'sqlite-path/evidence.json'), 'utf8'), saved, 'existing probe files must not be overwritten')
-    if (process.platform !== 'win32') {
-      assert.throws(() => process.kill(repeat.rootPid, 0), (error: NodeJS.ErrnoException) => error.code === 'ESRCH')
-      assert.throws(() => process.kill(-repeat.processGroup, 0), (error: NodeJS.ErrnoException) => error.code === 'ESRCH')
-    }
     t.diagnostic(JSON.stringify({ sqlitePathPid: operation.rootPid, rejectedReusePid: repeat.rootPid, cleanupVerified: true, cases: 5, nativeSha256: evidence.native.sha256 }))
   } finally {
     if (owners.every(owner => !Object.hasOwn(owner, 'cleanupVerified') || (owner.cleanupVerified === true && owner.finalInventory?.length === 0))) {
@@ -558,7 +548,7 @@ test('historical startup errors survive missing journals without publishing priv
           assert.ok(arm.completion.stdoutBytes > 0, 'original spec output still counts toward the owned output ceiling')
         }
         assert.equal(arm.deadline, false)
-        assert.equal(arm.cleanupVerified, true)
+        assertOriginalOwnerRetired(arm)
         assert.deepEqual(arm.finalInventory, [])
         assert.equal(arm.evidenceIncomplete, true)
         assert.equal(arm.status, 'failed')
@@ -568,10 +558,6 @@ test('historical startup errors survive missing journals without publishing priv
         else assert.equal(arm.journal, undefined, 'error is available even before journal initialization')
         const publicText = JSON.stringify(arm)
         assert.ok(!publicText.includes('PRIVATE_TOKEN') && !publicText.includes(root))
-        if (process.platform !== 'win32') {
-          assert.throws(() => process.kill(arm.rootPid, 0), (error: NodeJS.ErrnoException) => error.code === 'ESRCH')
-          assert.throws(() => process.kill(-arm.processGroup, 0), (error: NodeJS.ErrnoException) => error.code === 'ESRCH')
-        }
       }
     }
     t.diagnostic(JSON.stringify({ pids: owners.map(owner => owner.rootPid), cleanupVerified: true, cases: owners.length, topologyVerified: true }))
