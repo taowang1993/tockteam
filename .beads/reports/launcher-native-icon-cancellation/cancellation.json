@@ -1,0 +1,420 @@
+{
+  "head": "1a3dad957ff4f7f7d58adc1fda4ba6fd31265fbe",
+  "build": "1a3dad957ff4f7f7d58adc1fda4ba6fd31265fbe",
+  "packageProof": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-cSwA6C/result.json",
+  "packageSha": "ecabfeffb1fd17bd4aa00bb18b41c44ac78ecbb554e4e92220f8152eee197c8a",
+  "bundleSha": "e88fb70b81812c92c9aceb3cd81b85b42af9a481dca062abd7a74eed89bd6f6a",
+  "asarSha": "0f7f752477964e7af6abaff19d83ab7c1759f8d7a3928c0478304e1daee6ba4e",
+  "nativeSha": "b1f8a614c68b5075f644927e44459bd7f9c6c7243056d81761d387e14bc0947c",
+  "executableSha": "515ec9421311c576af28aee698dd87d1a001d2e6482e79751f45162b6b0a556c",
+  "witnessSha": "37af39247bd26fb7b930233dff98b6df364474876886f4b7e70aea29826d4a4c",
+  "artworkSha": "cc4cba8ffb093e4959757ec762f1f6ee2a3e33a4e50791c929077843ff6f0ceb",
+  "resources": [
+    {
+      "stage": "preflight",
+      "availableMemory": 35525312512,
+      "constrainedMemory": 0,
+      "freeMemory": 6676037632,
+      "totalMemory": 68719476736,
+      "rss": 212090880,
+      "heapTotal": 72597504,
+      "heapUsed": 48925576,
+      "external": 40361284,
+      "arrayBuffers": 10289079,
+      "diskFreeBytes": 304819662848,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "prelaunch",
+      "availableMemory": 36569366528,
+      "constrainedMemory": 0,
+      "freeMemory": 7926906880,
+      "totalMemory": 68719476736,
+      "rss": 303202304,
+      "heapTotal": 112771072,
+      "heapUsed": 44066176,
+      "external": 51029480,
+      "arrayBuffers": 20933867,
+      "diskFreeBytes": 305038245888,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "owned-app-ready",
+      "availableMemory": 33875165184,
+      "constrainedMemory": 0,
+      "freeMemory": 3951853568,
+      "totalMemory": 68719476736,
+      "rss": 316063744,
+      "heapTotal": 117850112,
+      "heapUsed": 65143880,
+      "external": 34322006,
+      "arrayBuffers": 4072035,
+      "diskFreeBytes": 304766799872,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "retired",
+      "availableMemory": 36811112448,
+      "constrainedMemory": 0,
+      "freeMemory": 7500857344,
+      "totalMemory": 68719476736,
+      "rss": 379338752,
+      "heapTotal": 184188928,
+      "heapUsed": 53589264,
+      "external": 72539923,
+      "arrayBuffers": 42291328,
+      "diskFreeBytes": 304762503168,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    }
+  ],
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-icon-cancellation.noindex-U9wKnN/cancellation-run.noindex-vF4tr2",
+  "protectedFiles": 16353,
+  "protectedDigest": "ba407cbeefd35521a7039c7e76a12d293c188852f69703c771dc622631c5df0c",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "rendererPortOwnedBeforeConnection": true,
+  "focus": {
+    "checkpoint": "before-native-cancellation",
+    "focusedWindowCount": 0,
+    "windows": [
+      {
+        "focused": false,
+        "id": 1
+      }
+    ]
+  },
+  "armed": {
+    "pid": 34298,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-cSwA6C/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "nativeSha": "b1f8a614c68b5075f644927e44459bd7f9c6c7243056d81761d387e14bc0947c",
+    "witnessSha": "37af39247bd26fb7b930233dff98b6df364474876886f4b7e70aea29826d4a4c",
+    "settled": {
+      "init": 2,
+      "before": 2,
+      "after": 2
+    },
+    "pixels": [
+      {
+        "sha256": "34435973107f1cf3d63382b75754cc84ef6aacbdd3035a4225625f4b2945dc77",
+        "bytes": 2463,
+        "width": 80,
+        "height": 80
+      },
+      {
+        "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+        "bytes": 657,
+        "width": 80,
+        "height": 80
+      }
+    ]
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "assessment": {
+    "versions": {
+      "electron": "42.3.0",
+      "node": "24.15.0",
+      "uv": "1.51.0"
+    },
+    "mixedJobsAdmitted": 8,
+    "perJobStatuses": [
+      {
+        "status": "canceled"
+      },
+      {
+        "status": "fulfilled",
+        "output": {
+          "sha256": "34435973107f1cf3d63382b75754cc84ef6aacbdd3035a4225625f4b2945dc77",
+          "bytes": 2463,
+          "width": 80,
+          "height": 80
+        }
+      },
+      {
+        "status": "canceled"
+      },
+      {
+        "status": "fulfilled",
+        "output": {
+          "sha256": "34435973107f1cf3d63382b75754cc84ef6aacbdd3035a4225625f4b2945dc77",
+          "bytes": 2463,
+          "width": 80,
+          "height": 80
+        }
+      },
+      {
+        "status": "canceled"
+      },
+      {
+        "status": "fulfilled",
+        "output": {
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "bytes": 657,
+          "width": 80,
+          "height": 80
+        }
+      },
+      {
+        "status": "canceled"
+      },
+      {
+        "status": "fulfilled",
+        "output": {
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "bytes": 657,
+          "width": 80,
+          "height": 80
+        }
+      }
+    ],
+    "canceled": 4,
+    "fulfilled": 4,
+    "slotsRecovered": 8,
+    "nativeEnvironmentCleanup": true,
+    "normalQuit": true
+  },
+  "eventsSha": "48fa5c51728d0c4819c25e4e2cc76019513de1f88aa13e345f2c9c6f99926de8",
+  "events": [
+    {
+      "event": "settled-control",
+      "pid": 34298,
+      "hooks": {
+        "init": 2,
+        "before": 2,
+        "after": 2
+      },
+      "pixels": [
+        {
+          "sha256": "34435973107f1cf3d63382b75754cc84ef6aacbdd3035a4225625f4b2945dc77",
+          "bytes": 2463,
+          "width": 80,
+          "height": 80
+        },
+        {
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "bytes": 657,
+          "width": 80,
+          "height": 80
+        }
+      ],
+      "versions": {
+        "electron": "42.3.0",
+        "node": "24.15.0",
+        "uv": "1.51.0"
+      }
+    },
+    {
+      "event": "armed",
+      "pid": 34298
+    },
+    {
+      "event": "native-blocker-start",
+      "pid": 34298,
+      "status": 0
+    },
+    {
+      "event": "cancel-request",
+      "pid": 34298,
+      "hooks": {
+        "init": 8,
+        "before": 0,
+        "after": 0
+      },
+      "targets": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "busyBeforeAndAfter": true,
+      "duplicateRefused": true
+    },
+    {
+      "event": "native-blocker-finish",
+      "pid": 34298,
+      "status": 0
+    },
+    {
+      "event": "native-blocker-complete",
+      "pid": 34298,
+      "status": 0
+    },
+    {
+      "event": "native-pool-tail",
+      "pid": 34298,
+      "status": 0
+    },
+    {
+      "event": "job-results",
+      "pid": 34298,
+      "statuses": [
+        {
+          "status": "canceled"
+        },
+        {
+          "status": "fulfilled",
+          "output": {
+            "sha256": "34435973107f1cf3d63382b75754cc84ef6aacbdd3035a4225625f4b2945dc77",
+            "bytes": 2463,
+            "width": 80,
+            "height": 80
+          }
+        },
+        {
+          "status": "canceled"
+        },
+        {
+          "status": "fulfilled",
+          "output": {
+            "sha256": "34435973107f1cf3d63382b75754cc84ef6aacbdd3035a4225625f4b2945dc77",
+            "bytes": 2463,
+            "width": 80,
+            "height": 80
+          }
+        },
+        {
+          "status": "canceled"
+        },
+        {
+          "status": "fulfilled",
+          "output": {
+            "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+            "bytes": 657,
+            "width": 80,
+            "height": 80
+          }
+        },
+        {
+          "status": "canceled"
+        },
+        {
+          "status": "fulfilled",
+          "output": {
+            "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+            "bytes": 657,
+            "width": 80,
+            "height": 80
+          }
+        }
+      ],
+      "hooks": {
+        "init": 8,
+        "before": 8,
+        "after": 8
+      }
+    },
+    {
+      "event": "native-tail-complete",
+      "pid": 34298,
+      "status": 0
+    },
+    {
+      "event": "slots-recovered",
+      "pid": 34298,
+      "count": 8,
+      "hooks": {
+        "init": 8,
+        "before": 8,
+        "after": 8
+      },
+      "busyAtCapacity": true
+    },
+    {
+      "event": "before-quit",
+      "pid": 34298,
+      "hooks": {
+        "init": 8,
+        "before": 8,
+        "after": 8
+      }
+    },
+    {
+      "event": "before-quit",
+      "pid": 34298,
+      "hooks": {
+        "init": 8,
+        "before": 8,
+        "after": 8
+      }
+    },
+    {
+      "event": "will-quit",
+      "pid": 34298,
+      "hooks": {
+        "init": 8,
+        "before": 8,
+        "after": 8
+      }
+    },
+    {
+      "event": "app-quit",
+      "pid": 34298,
+      "code": 0,
+      "hooks": {
+        "init": 8,
+        "before": 8,
+        "after": 8
+      }
+    },
+    {
+      "event": "native-environment-cleanup",
+      "pid": 34298,
+      "status": 0
+    }
+  ],
+  "placement": {
+    "armedBeforeWindows": true,
+    "windows": [
+      {
+        "id": 1,
+        "visibleBeforePlacement": false,
+        "focusable": false,
+        "primaryDisplayId": 1,
+        "displayId": 1,
+        "bounds": {
+          "x": 0,
+          "y": 33,
+          "width": 1280,
+          "height": 840
+        },
+        "readyToShow": true,
+        "showAttempt": {
+          "method": "showInactive",
+          "requestedMethod": "showInactive",
+          "visibleAfterReturn": true,
+          "bounds": {
+            "x": 0,
+            "y": 33,
+            "width": 1280,
+            "height": 840
+          }
+        },
+        "firstShow": {
+          "displayId": 1,
+          "bounds": {
+            "x": 0,
+            "y": 33,
+            "width": 1280,
+            "height": 840
+          }
+        },
+        "closed": true
+      }
+    ]
+  },
+  "observed": 46
+}

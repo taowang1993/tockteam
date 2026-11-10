@@ -1,0 +1,2096 @@
+{
+  "head": "1a3dad957ff4f7f7d58adc1fda4ba6fd31265fbe",
+  "build": "1a3dad957ff4f7f7d58adc1fda4ba6fd31265fbe",
+  "packageProof": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-cSwA6C/result.json",
+  "packageSha": "ecabfeffb1fd17bd4aa00bb18b41c44ac78ecbb554e4e92220f8152eee197c8a",
+  "bundleSha": "e88fb70b81812c92c9aceb3cd81b85b42af9a481dca062abd7a74eed89bd6f6a",
+  "asarSha": "0f7f752477964e7af6abaff19d83ab7c1759f8d7a3928c0478304e1daee6ba4e",
+  "nativeSha": "b1f8a614c68b5075f644927e44459bd7f9c6c7243056d81761d387e14bc0947c",
+  "executableSha": "515ec9421311c576af28aee698dd87d1a001d2e6482e79751f45162b6b0a556c",
+  "playwright": {
+    "requested": "/Users/taowang/Library/pnpm/store/v11/links/@playwright/cli/0.1.23/a4b36c5189e958916fbcb33a8a1a079310085d463dfa5f423e04dc63ff907422/node_modules/@playwright/cli/package.json",
+    "physicalInput": "/Users/taowang/Library/pnpm/store/v11/links/@playwright/cli/0.1.23/a4b36c5189e958916fbcb33a8a1a079310085d463dfa5f423e04dc63ff907422/node_modules/@playwright/cli/package.json",
+    "manifestPath": "/Users/taowang/Library/pnpm/store/v11/links/@playwright/cli/0.1.23/a4b36c5189e958916fbcb33a8a1a079310085d463dfa5f423e04dc63ff907422/node_modules/@playwright/cli/package.json",
+    "packageName": "@playwright/cli",
+    "bindings": [
+      {
+        "name": "playwright",
+        "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+        "version": "1.65.0-alpha-2026-10-30",
+        "sha256": "fe3c6792e66cbf7277d6da6d744afe78db8cfa12138129b6eaa3a83cc1d2da37"
+      },
+      {
+        "name": "playwright-core",
+        "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright-core/1.65.0-alpha-2026-10-30/b247dbe3d0ec2f7b8bca774ffbbf3ebe0d504be8e4f4bd9639d3fc51c3b24263/node_modules/playwright-core/package.json",
+        "version": "1.65.0-alpha-2026-10-30",
+        "sha256": "29b0cb546167aafa439b2a62e4af8caad9f61fce428d34a43b144ce07d69070f"
+      }
+    ],
+    "packageVersion": "0.1.23",
+    "manifestSha256": "9a1c812beb461e49868a66e828064aafc8478d4c7c5223de662c846306999f8a",
+    "modulePath": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/index.js",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "connectOnlyApiVerified": true
+  },
+  "resources": [
+    {
+      "stage": "preflight",
+      "availableMemory": 38270763008,
+      "constrainedMemory": 0,
+      "freeMemory": 8344846336,
+      "totalMemory": 68719476736,
+      "rss": 211714048,
+      "heapTotal": 72597504,
+      "heapUsed": 48647320,
+      "external": 40361316,
+      "arrayBuffers": 10289111,
+      "diskFreeBytes": 305024892928,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "prelaunch",
+      "availableMemory": 38651084800,
+      "constrainedMemory": 0,
+      "freeMemory": 9820438528,
+      "totalMemory": 68719476736,
+      "rss": 381108224,
+      "heapTotal": 215662592,
+      "heapUsed": 83556712,
+      "external": 73755275,
+      "arrayBuffers": 43609206,
+      "diskFreeBytes": 305024749568,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "owned-app-ready",
+      "availableMemory": 34446884864,
+      "constrainedMemory": 0,
+      "freeMemory": 5665013760,
+      "totalMemory": 68719476736,
+      "rss": 393969664,
+      "heapTotal": 221315072,
+      "heapUsed": 96677384,
+      "external": 33927774,
+      "arrayBuffers": 3627347,
+      "diskFreeBytes": 304982487040,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "retired",
+      "availableMemory": 36447076352,
+      "constrainedMemory": 0,
+      "freeMemory": 8267415552,
+      "totalMemory": 68719476736,
+      "rss": 434880512,
+      "heapTotal": 231325696,
+      "heapUsed": 95684600,
+      "external": 62314775,
+      "arrayBuffers": 32011648,
+      "diskFreeBytes": 304986517504,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    }
+  ],
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-icon-cancellation.noindex-U9wKnN/artwork-run.noindex-9qrhaA",
+  "protectedFiles": 16353,
+  "protectedDigest": "ba407cbeefd35521a7039c7e76a12d293c188852f69703c771dc622631c5df0c",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "rendererPortOwnedBeforeConnection": true,
+  "focus": {
+    "checkpoint": "before-native-artwork",
+    "focusedWindowCount": 0,
+    "windows": [
+      {
+        "focused": false,
+        "id": 1
+      }
+    ]
+  },
+  "constructorProof": {
+    "succeeded": true,
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-cSwA6C/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "sha256": "b1f8a614c68b5075f644927e44459bd7f9c6c7243056d81761d387e14bc0947c",
+    "abiVersion": 6,
+    "constructorClosed": true,
+    "visibleMenuCreated": false,
+    "globalInputPosted": false
+  },
+  "launcherFocus": {
+    "checkpoint": "artwork-launcher-ready",
+    "focusedWindowCount": 0,
+    "windows": [
+      {
+        "focused": false,
+        "id": 2
+      },
+      {
+        "focused": false,
+        "id": 1
+      }
+    ]
+  },
+  "artwork": {
+    "succeeded": true,
+    "pid": 36496,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-cSwA6C/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "sha256": "b1f8a614c68b5075f644927e44459bd7f9c6c7243056d81761d387e14bc0947c",
+    "abiVersion": 6,
+    "inputs": [
+      {
+        "id": "asymmetric-tight",
+        "width": 12,
+        "height": 20,
+        "sha256": "cc4cba8ffb093e4959757ec762f1f6ee2a3e33a4e50791c929077843ff6f0ceb"
+      },
+      {
+        "id": "asymmetric-padded",
+        "width": 30,
+        "height": 40,
+        "sha256": "3635550154654415a7ac66da43e645750d3abe4764da21f5bba23de7385e67a8"
+      },
+      {
+        "id": "transparent-blank",
+        "width": 8,
+        "height": 8,
+        "sha256": "25acce418126bf46a067ae33dbc0478cd4298edb5cb0aeffa33e6f648dd1bc2c"
+      },
+      {
+        "id": "malformed-decode",
+        "width": 12,
+        "height": 20,
+        "sha256": "ae702abca7c69f32367011752d86bd9e7487ab9b487361ec58cef915c14b7c7c"
+      }
+    ],
+    "mixed": {
+      "admitted": 8,
+      "symbolJobs": 4,
+      "artworkJobs": 4,
+      "symbolBusy": true,
+      "artworkBusy": true,
+      "outputs": [
+        {
+          "id": "initial-mixed-0",
+          "bytes": 1910,
+          "sha256": "63bf4985042215fb36b751080f9578dfd2d92b75076e004dc649c88edb3ab523",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-1",
+          "bytes": 1908,
+          "sha256": "4a60f2156eb0882d1ef65a2ebf68c2e3de684699be320f418e7b332218e4c207",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-2",
+          "bytes": 1882,
+          "sha256": "6a9501393f20e914020678ff66317593b059d1eb28b614b31afa20e3eb810482",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-3",
+          "bytes": 1907,
+          "sha256": "106394a7d83f8f85bafbf514416e3b6bfacf05137a27e655e678e5345ffb0aab",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-4",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-5",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-6",
+          "bytes": 286,
+          "sha256": "15f3bd26fbea007df1d6438f722641af9e17a6c8bcd544b8e572d07aa33bbbb4",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-7",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        }
+      ]
+    },
+    "afterFailures": {
+      "admitted": 8,
+      "symbolJobs": 4,
+      "artworkJobs": 4,
+      "symbolBusy": true,
+      "artworkBusy": true,
+      "outputs": [
+        {
+          "id": "after-failures-0",
+          "bytes": 1910,
+          "sha256": "63bf4985042215fb36b751080f9578dfd2d92b75076e004dc649c88edb3ab523",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-1",
+          "bytes": 1908,
+          "sha256": "4a60f2156eb0882d1ef65a2ebf68c2e3de684699be320f418e7b332218e4c207",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-2",
+          "bytes": 1882,
+          "sha256": "6a9501393f20e914020678ff66317593b059d1eb28b614b31afa20e3eb810482",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-3",
+          "bytes": 1907,
+          "sha256": "106394a7d83f8f85bafbf514416e3b6bfacf05137a27e655e678e5345ffb0aab",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-4",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-5",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-6",
+          "bytes": 286,
+          "sha256": "15f3bd26fbea007df1d6438f722641af9e17a6c8bcd544b8e572d07aa33bbbb4",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-7",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        }
+      ]
+    },
+    "queuedJobs": 43,
+    "malformedDecodeRejected": true,
+    "missingSymbolRejected": true,
+    "invalidArgumentsRejected": true,
+    "recoveredArtwork": {
+      "id": "recovered-artwork",
+      "bytes": 657,
+      "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+      "pixels": [
+        80,
+        80
+      ]
+    },
+    "allQueuedJobsSettled": true,
+    "symbolGlyphIdentityVerified": true,
+    "cancellationVerified": false,
+    "pendingEnvironmentTeardownVerified": false,
+    "fullNativeArtworkMatrix": false,
+    "visibleMenuCreated": false,
+    "globalInputPosted": false,
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-cSwA6C/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "inputPngs": [
+      {
+        "id": "asymmetric-tight",
+        "file": "native-input-asymmetric-tight.png",
+        "bytes": 111,
+        "sha256": "cc4cba8ffb093e4959757ec762f1f6ee2a3e33a4e50791c929077843ff6f0ceb"
+      },
+      {
+        "id": "asymmetric-padded",
+        "file": "native-input-asymmetric-padded.png",
+        "bytes": 135,
+        "sha256": "3635550154654415a7ac66da43e645750d3abe4764da21f5bba23de7385e67a8"
+      },
+      {
+        "id": "transparent-blank",
+        "file": "native-input-transparent-blank.png",
+        "bytes": 83,
+        "sha256": "25acce418126bf46a067ae33dbc0478cd4298edb5cb0aeffa33e6f648dd1bc2c"
+      },
+      {
+        "id": "malformed-decode",
+        "file": "native-input-malformed-decode.png",
+        "bytes": 58,
+        "sha256": "ae702abca7c69f32367011752d86bd9e7487ab9b487361ec58cef915c14b7c7c"
+      }
+    ],
+    "outputPngs": [
+      {
+        "id": "asymmetric-tight",
+        "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+        "file": "native-output-asymmetric-tight.png",
+        "bytes": 657
+      },
+      {
+        "id": "asymmetric-padded",
+        "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+        "file": "native-output-asymmetric-padded.png",
+        "bytes": 657
+      },
+      {
+        "id": "transparent-blank",
+        "sha256": "15f3bd26fbea007df1d6438f722641af9e17a6c8bcd544b8e572d07aa33bbbb4",
+        "file": "native-output-transparent-blank.png",
+        "bytes": 286
+      },
+      {
+        "id": "symbol-slate",
+        "sha256": "63bf4985042215fb36b751080f9578dfd2d92b75076e004dc649c88edb3ab523",
+        "file": "native-output-symbol-slate.png",
+        "bytes": 1910
+      },
+      {
+        "id": "symbol-gray",
+        "sha256": "4a60f2156eb0882d1ef65a2ebf68c2e3de684699be320f418e7b332218e4c207",
+        "file": "native-output-symbol-gray.png",
+        "bytes": 1908
+      },
+      {
+        "id": "symbol-zinc",
+        "sha256": "6a9501393f20e914020678ff66317593b059d1eb28b614b31afa20e3eb810482",
+        "file": "native-output-symbol-zinc.png",
+        "bytes": 1882
+      },
+      {
+        "id": "symbol-brown",
+        "sha256": "106394a7d83f8f85bafbf514416e3b6bfacf05137a27e655e678e5345ffb0aab",
+        "file": "native-output-symbol-brown.png",
+        "bytes": 1907
+      },
+      {
+        "id": "symbol-red",
+        "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+        "file": "native-output-symbol-red.png",
+        "bytes": 1847
+      },
+      {
+        "id": "symbol-orange",
+        "sha256": "59fd6c2cc96ffd4464c11750f0638c4725da42acfd009fbebfb317631282d511",
+        "file": "native-output-symbol-orange.png",
+        "bytes": 1881
+      },
+      {
+        "id": "symbol-amber",
+        "sha256": "5dcfa5c8305ef0a76269d612f49673325edde544c88c3fd2d3f100848f3060e1",
+        "file": "native-output-symbol-amber.png",
+        "bytes": 1874
+      },
+      {
+        "id": "symbol-yellow",
+        "sha256": "f0c3165cd2398fc5cb4ee8ed631451ca02a75b51a42cd589adf062d322b1b5a2",
+        "file": "native-output-symbol-yellow.png",
+        "bytes": 1883
+      },
+      {
+        "id": "symbol-lime",
+        "sha256": "7c42aabfb740ee8200c45f9cf0fe2758db9c89891541448a0d2c8620b6f105d5",
+        "file": "native-output-symbol-lime.png",
+        "bytes": 1929
+      },
+      {
+        "id": "symbol-green",
+        "sha256": "d19d7cd2e57b5270928803925451aff6f3b2fb25ca8cea9b2bc2f43719c662a6",
+        "file": "native-output-symbol-green.png",
+        "bytes": 1897
+      },
+      {
+        "id": "symbol-mint",
+        "sha256": "b194189e4fc7360417f4efafb2476d443712a5e08d2f82662f785699a8622eb8",
+        "file": "native-output-symbol-mint.png",
+        "bytes": 1902
+      },
+      {
+        "id": "symbol-teal",
+        "sha256": "19d7343a55928a564bb07ee7b1854ff31ad532b09ffc15e9f62fef5a0c248050",
+        "file": "native-output-symbol-teal.png",
+        "bytes": 1898
+      },
+      {
+        "id": "symbol-cyan",
+        "sha256": "e8c28079f81dc0c55b6c2c743c031114f647e79af184b92841a25e6055eeee7f",
+        "file": "native-output-symbol-cyan.png",
+        "bytes": 1901
+      },
+      {
+        "id": "symbol-blue",
+        "sha256": "3995d66fddecbeab22227a7319fb17b50e87b164b0228a71c6f5e77b9dc82574",
+        "file": "native-output-symbol-blue.png",
+        "bytes": 1860
+      },
+      {
+        "id": "symbol-indigo",
+        "sha256": "68488656d88cfd42d3929d8e0a61f5073d2a9ee6ada1d34bfd8eac882ff181e7",
+        "file": "native-output-symbol-indigo.png",
+        "bytes": 1882
+      },
+      {
+        "id": "symbol-violet",
+        "sha256": "c86ba327ec2b01ec542882d6828911f95a65c3e5cba539652bea27cb8665861e",
+        "file": "native-output-symbol-violet.png",
+        "bytes": 1840
+      },
+      {
+        "id": "symbol-purple",
+        "sha256": "03aa5d97386841e9ddea7cd00714bffad072115431fe29da383658de7391af98",
+        "file": "native-output-symbol-purple.png",
+        "bytes": 1831
+      },
+      {
+        "id": "symbol-pink",
+        "sha256": "815419c82f18e515e3247f017a5214fea24b22168d3af9ca1dc52bf507fc4e0f",
+        "file": "native-output-symbol-pink.png",
+        "bytes": 1860
+      },
+      {
+        "id": "glyph-circle",
+        "sha256": "d0a60e89f65ec420922354834687449d0c4ec2f62030b2519a8eb1f89b3e1334",
+        "file": "native-output-glyph-circle.png",
+        "bytes": 2416
+      },
+      {
+        "id": "glyph-circle-fill",
+        "sha256": "091ae1bcd51099c841651709a3bafe92ad363acf29545461330816b6e7e9ea6e",
+        "file": "native-output-glyph-circle-fill.png",
+        "bytes": 1816
+      },
+      {
+        "id": "glyph-square-fill",
+        "sha256": "c1f665d623f62315f9ef758c93c046e8065e826ae36d5b84c6a774260d29e271",
+        "file": "native-output-glyph-square-fill.png",
+        "bytes": 1356
+      }
+    ],
+    "imageAnalysis": [
+      {
+        "id": "asymmetric-tight",
+        "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 21,
+          "top": 9,
+          "right": 58,
+          "bottom": 70
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            240,
+            16,
+            32,
+            255
+          ],
+          "topRight": [
+            16,
+            32,
+            240,
+            255
+          ],
+          "bottomLeft": [
+            24,
+            216,
+            48,
+            255
+          ],
+          "bottomRight": [
+            240,
+            216,
+            16,
+            255
+          ],
+          "tile": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "center": [
+            157,
+            169,
+            65,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "asymmetric-padded",
+        "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 21,
+          "top": 9,
+          "right": 58,
+          "bottom": 70
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            240,
+            16,
+            32,
+            255
+          ],
+          "topRight": [
+            16,
+            32,
+            240,
+            255
+          ],
+          "bottomLeft": [
+            24,
+            216,
+            48,
+            255
+          ],
+          "bottomRight": [
+            240,
+            216,
+            16,
+            255
+          ],
+          "tile": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "center": [
+            157,
+            169,
+            65,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "transparent-blank",
+        "sha256": "15f3bd26fbea007df1d6438f722641af9e17a6c8bcd544b8e572d07aa33bbbb4",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": null,
+        "allTransparent": true,
+        "samples": {
+          "topLeft": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "topRight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "bottomLeft": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "bottomRight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "tile": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "center": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-slate",
+        "sha256": "63bf4985042215fb36b751080f9578dfd2d92b75076e004dc649c88edb3ab523",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "topRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "tile": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-gray",
+        "sha256": "4a60f2156eb0882d1ef65a2ebf68c2e3de684699be320f418e7b332218e4c207",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            75,
+            85,
+            99,
+            255
+          ],
+          "topRight": [
+            75,
+            85,
+            99,
+            255
+          ],
+          "bottomLeft": [
+            75,
+            85,
+            99,
+            255
+          ],
+          "bottomRight": [
+            75,
+            85,
+            99,
+            255
+          ],
+          "tile": [
+            75,
+            85,
+            99,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-zinc",
+        "sha256": "6a9501393f20e914020678ff66317593b059d1eb28b614b31afa20e3eb810482",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            82,
+            82,
+            91,
+            255
+          ],
+          "topRight": [
+            82,
+            82,
+            91,
+            255
+          ],
+          "bottomLeft": [
+            82,
+            82,
+            91,
+            255
+          ],
+          "bottomRight": [
+            82,
+            82,
+            91,
+            255
+          ],
+          "tile": [
+            82,
+            82,
+            91,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-brown",
+        "sha256": "106394a7d83f8f85bafbf514416e3b6bfacf05137a27e655e678e5345ffb0aab",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            146,
+            64,
+            14,
+            255
+          ],
+          "topRight": [
+            146,
+            64,
+            14,
+            255
+          ],
+          "bottomLeft": [
+            146,
+            64,
+            14,
+            255
+          ],
+          "bottomRight": [
+            146,
+            64,
+            14,
+            255
+          ],
+          "tile": [
+            146,
+            64,
+            14,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-red",
+        "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            220,
+            38,
+            38,
+            255
+          ],
+          "topRight": [
+            220,
+            38,
+            38,
+            255
+          ],
+          "bottomLeft": [
+            220,
+            38,
+            38,
+            255
+          ],
+          "bottomRight": [
+            220,
+            38,
+            38,
+            255
+          ],
+          "tile": [
+            220,
+            38,
+            38,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-orange",
+        "sha256": "59fd6c2cc96ffd4464c11750f0638c4725da42acfd009fbebfb317631282d511",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            194,
+            65,
+            12,
+            255
+          ],
+          "topRight": [
+            194,
+            65,
+            12,
+            255
+          ],
+          "bottomLeft": [
+            194,
+            65,
+            12,
+            255
+          ],
+          "bottomRight": [
+            194,
+            65,
+            12,
+            255
+          ],
+          "tile": [
+            194,
+            65,
+            12,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-amber",
+        "sha256": "5dcfa5c8305ef0a76269d612f49673325edde544c88c3fd2d3f100848f3060e1",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            180,
+            83,
+            9,
+            255
+          ],
+          "topRight": [
+            180,
+            83,
+            9,
+            255
+          ],
+          "bottomLeft": [
+            180,
+            83,
+            9,
+            255
+          ],
+          "bottomRight": [
+            180,
+            83,
+            9,
+            255
+          ],
+          "tile": [
+            180,
+            83,
+            9,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-yellow",
+        "sha256": "f0c3165cd2398fc5cb4ee8ed631451ca02a75b51a42cd589adf062d322b1b5a2",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            161,
+            98,
+            7,
+            255
+          ],
+          "topRight": [
+            161,
+            98,
+            7,
+            255
+          ],
+          "bottomLeft": [
+            161,
+            98,
+            7,
+            255
+          ],
+          "bottomRight": [
+            161,
+            98,
+            7,
+            255
+          ],
+          "tile": [
+            161,
+            98,
+            7,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-lime",
+        "sha256": "7c42aabfb740ee8200c45f9cf0fe2758db9c89891541448a0d2c8620b6f105d5",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            77,
+            124,
+            15,
+            255
+          ],
+          "topRight": [
+            77,
+            124,
+            15,
+            255
+          ],
+          "bottomLeft": [
+            77,
+            124,
+            15,
+            255
+          ],
+          "bottomRight": [
+            77,
+            124,
+            15,
+            255
+          ],
+          "tile": [
+            77,
+            124,
+            15,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-green",
+        "sha256": "d19d7cd2e57b5270928803925451aff6f3b2fb25ca8cea9b2bc2f43719c662a6",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            21,
+            128,
+            61,
+            255
+          ],
+          "topRight": [
+            21,
+            128,
+            61,
+            255
+          ],
+          "bottomLeft": [
+            21,
+            128,
+            61,
+            255
+          ],
+          "bottomRight": [
+            21,
+            128,
+            61,
+            255
+          ],
+          "tile": [
+            21,
+            128,
+            61,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-mint",
+        "sha256": "b194189e4fc7360417f4efafb2476d443712a5e08d2f82662f785699a8622eb8",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            4,
+            120,
+            87,
+            255
+          ],
+          "topRight": [
+            4,
+            120,
+            87,
+            255
+          ],
+          "bottomLeft": [
+            4,
+            120,
+            87,
+            255
+          ],
+          "bottomRight": [
+            4,
+            120,
+            87,
+            255
+          ],
+          "tile": [
+            4,
+            120,
+            87,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-teal",
+        "sha256": "19d7343a55928a564bb07ee7b1854ff31ad532b09ffc15e9f62fef5a0c248050",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            15,
+            118,
+            110,
+            255
+          ],
+          "topRight": [
+            15,
+            118,
+            110,
+            255
+          ],
+          "bottomLeft": [
+            15,
+            118,
+            110,
+            255
+          ],
+          "bottomRight": [
+            15,
+            118,
+            110,
+            255
+          ],
+          "tile": [
+            15,
+            118,
+            110,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-cyan",
+        "sha256": "e8c28079f81dc0c55b6c2c743c031114f647e79af184b92841a25e6055eeee7f",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            14,
+            116,
+            144,
+            255
+          ],
+          "topRight": [
+            14,
+            116,
+            144,
+            255
+          ],
+          "bottomLeft": [
+            14,
+            116,
+            144,
+            255
+          ],
+          "bottomRight": [
+            14,
+            116,
+            144,
+            255
+          ],
+          "tile": [
+            14,
+            116,
+            144,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-blue",
+        "sha256": "3995d66fddecbeab22227a7319fb17b50e87b164b0228a71c6f5e77b9dc82574",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            37,
+            99,
+            235,
+            255
+          ],
+          "topRight": [
+            37,
+            99,
+            235,
+            255
+          ],
+          "bottomLeft": [
+            37,
+            99,
+            235,
+            255
+          ],
+          "bottomRight": [
+            37,
+            99,
+            235,
+            255
+          ],
+          "tile": [
+            37,
+            99,
+            235,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-indigo",
+        "sha256": "68488656d88cfd42d3929d8e0a61f5073d2a9ee6ada1d34bfd8eac882ff181e7",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            79,
+            70,
+            229,
+            255
+          ],
+          "topRight": [
+            79,
+            70,
+            229,
+            255
+          ],
+          "bottomLeft": [
+            79,
+            70,
+            229,
+            255
+          ],
+          "bottomRight": [
+            79,
+            70,
+            229,
+            255
+          ],
+          "tile": [
+            79,
+            70,
+            229,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-violet",
+        "sha256": "c86ba327ec2b01ec542882d6828911f95a65c3e5cba539652bea27cb8665861e",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            124,
+            58,
+            237,
+            255
+          ],
+          "topRight": [
+            124,
+            58,
+            237,
+            255
+          ],
+          "bottomLeft": [
+            124,
+            58,
+            237,
+            255
+          ],
+          "bottomRight": [
+            124,
+            58,
+            237,
+            255
+          ],
+          "tile": [
+            124,
+            58,
+            237,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-purple",
+        "sha256": "03aa5d97386841e9ddea7cd00714bffad072115431fe29da383658de7391af98",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            147,
+            51,
+            234,
+            255
+          ],
+          "topRight": [
+            147,
+            51,
+            234,
+            255
+          ],
+          "bottomLeft": [
+            147,
+            51,
+            234,
+            255
+          ],
+          "bottomRight": [
+            147,
+            51,
+            234,
+            255
+          ],
+          "tile": [
+            147,
+            51,
+            234,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-pink",
+        "sha256": "815419c82f18e515e3247f017a5214fea24b22168d3af9ca1dc52bf507fc4e0f",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            190,
+            24,
+            93,
+            255
+          ],
+          "topRight": [
+            190,
+            24,
+            93,
+            255
+          ],
+          "bottomLeft": [
+            190,
+            24,
+            93,
+            255
+          ],
+          "bottomRight": [
+            190,
+            24,
+            93,
+            255
+          ],
+          "tile": [
+            190,
+            24,
+            93,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "glyph-circle",
+        "sha256": "d0a60e89f65ec420922354834687449d0c4ec2f62030b2519a8eb1f89b3e1334",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "glyph": {
+          "whitePixels": 175,
+          "bounds": {
+            "left": 23,
+            "top": 24,
+            "right": 55,
+            "bottom": 56
+          }
+        },
+        "samples": {
+          "topLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "topRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "tile": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "center": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "glyph-circle-fill",
+        "sha256": "091ae1bcd51099c841651709a3bafe92ad363acf29545461330816b6e7e9ea6e",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "glyph": {
+          "whitePixels": 819,
+          "bounds": {
+            "left": 23,
+            "top": 24,
+            "right": 55,
+            "bottom": 56
+          }
+        },
+        "samples": {
+          "topLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "topRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "tile": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "glyph-square-fill",
+        "sha256": "c1f665d623f62315f9ef758c93c046e8065e826ae36d5b84c6a774260d29e271",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "glyph": {
+          "whitePixels": 850,
+          "bounds": {
+            "left": 24,
+            "top": 27,
+            "right": 54,
+            "bottom": 54
+          }
+        },
+        "samples": {
+          "topLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "topRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "tile": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "pixels": {
+      "passed": true,
+      "paletteCount": 18,
+      "artworkBounds": {
+        "asymmetric-tight": {
+          "left": 21,
+          "top": 9,
+          "right": 58,
+          "bottom": 70
+        },
+        "asymmetric-padded": {
+          "left": 21,
+          "top": 9,
+          "right": 58,
+          "bottom": 70
+        }
+      },
+      "symbolExtentRange": {
+        "min": 68,
+        "max": 68
+      },
+      "glyphs": [
+        {
+          "id": "glyph-circle",
+          "whitePixels": 175,
+          "whiteArea": 0.16069788797061524,
+          "centerFilled": false
+        },
+        {
+          "id": "glyph-circle-fill",
+          "whitePixels": 819,
+          "whiteArea": 0.7520661157024794,
+          "centerFilled": true
+        },
+        {
+          "id": "glyph-square-fill",
+          "whitePixels": 850,
+          "whiteArea": 0.9792626728110599,
+          "centerFilled": true
+        }
+      ],
+      "tolerance": 2
+    },
+    "pixelCasesPassed": true
+  },
+  "rendererErrors": [],
+  "failedRequests": [],
+  "phases": [
+    "native-artwork-input-fixtures",
+    "native-artwork-output-pixels"
+  ],
+  "afterArtworkFocus": {
+    "checkpoint": "artwork-rendered",
+    "focusedWindowCount": 0,
+    "windows": [
+      {
+        "focused": false,
+        "id": 2
+      },
+      {
+        "focused": false,
+        "id": 1
+      }
+    ]
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "placement": {
+    "armedBeforeWindows": true,
+    "windows": [
+      {
+        "id": 1,
+        "visibleBeforePlacement": false,
+        "focusable": false,
+        "primaryDisplayId": 1,
+        "displayId": 1,
+        "bounds": {
+          "x": 0,
+          "y": 33,
+          "width": 1280,
+          "height": 840
+        },
+        "readyToShow": true,
+        "showAttempt": {
+          "method": "showInactive",
+          "requestedMethod": "showInactive",
+          "visibleAfterReturn": true,
+          "bounds": {
+            "x": 0,
+            "y": 33,
+            "width": 1280,
+            "height": 840
+          }
+        },
+        "firstShow": {
+          "displayId": 1,
+          "bounds": {
+            "x": 0,
+            "y": 33,
+            "width": 1280,
+            "height": 840
+          }
+        },
+        "closed": true
+      },
+      {
+        "id": 2,
+        "visibleBeforePlacement": false,
+        "focusable": false,
+        "primaryDisplayId": 1,
+        "displayId": 1,
+        "bounds": {
+          "x": 0,
+          "y": 33,
+          "width": 750,
+          "height": 475
+        },
+        "showAttempt": {
+          "method": "showInactive",
+          "requestedMethod": "showInactive",
+          "visibleAfterReturn": true,
+          "bounds": {
+            "x": 0,
+            "y": 33,
+            "width": 750,
+            "height": 475
+          }
+        },
+        "firstShow": {
+          "displayId": 1,
+          "bounds": {
+            "x": 0,
+            "y": 33,
+            "width": 750,
+            "height": 475
+          }
+        },
+        "readyToShow": true,
+        "closed": true
+      }
+    ]
+  },
+  "observed": 80,
+  "retainedArtwork": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-icon-cancellation.noindex-U9wKnN/accepted-artwork",
+    "pngFiles": 28
+  }
+}
