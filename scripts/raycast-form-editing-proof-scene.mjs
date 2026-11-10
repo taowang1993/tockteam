@@ -162,6 +162,7 @@ export async function runFormEditingProof(page, { fixtures, phase, shot, activeC
   const password = form.getByLabel('Proof Password', { exact: true })
   const notes = form.getByLabel('Draft Notes', { exact: true })
   const enabled = form.getByRole('checkbox', { name: 'Enable Draft', exact: true })
+  const checkboxChanges = form.locator('[data-slot="form-description"]').filter({ hasText: 'Checkbox Changes' })
   const button = label => form.getByRole('button', { name: label, exact: true })
   const text = value => form.getByText(value, { exact: true })
   const event = (type, value) => text(JSON.stringify({ target: { id: 'name', value }, type }))
@@ -231,7 +232,7 @@ export async function runFormEditingProof(page, { fixtures, phase, shot, activeC
   await page.keyboard.down('Enter')
   try {
     await waitFor(() => enabled.isChecked(), Boolean, 5000)
-    await form.locator('[data-slot="form-description"]').filter({ hasText: 'Checkbox Changes' }).getByText('1', { exact: true }).waitFor()
+    await checkboxChanges.getByText('1', { exact: true }).waitFor()
     await enabled.evaluate(control => control.addEventListener('keydown', event => {
       control.dataset.formProofRepeat = String(event.repeat)
     }, { capture: true, once: true }))
@@ -259,8 +260,44 @@ export async function runFormEditingProof(page, { fixtures, phase, shot, activeC
   await shot('packaged-form-editing-reset.png')
   await button(submitTitle).click()
   await text('Accepted Submission 3').waitFor()
-  witnesses.reset = await readWitness(support, 'submit-3.json', { ...accepted, name: resetValue, edits: [...edits, inputs.reset] })
+  const resetSubmission = { ...accepted, name: resetValue, edits: [...edits, inputs.reset] }
+  witnesses.reset = await readWitness(support, 'submit-3.json', resetSubmission)
   assert.equal(attempted(4), false)
+
+  phase('form-editing-keypad-activation')
+  await waitFor(async () => !await enabled.isDisabled(), Boolean, 10000)
+  await enabled.focus()
+  assert.equal(await focused(enabled), true)
+  assert.equal(await enabled.isChecked(), true)
+  await enabled.evaluate(control => {
+    const keys = []
+    function record(event) {
+      keys.push({ key: event.key, code: event.code, location: event.location, repeat: event.repeat, trusted: event.isTrusted })
+      control.dataset.formProofKeypad = JSON.stringify(keys)
+      if (keys.length === 2) control.removeEventListener('keydown', record, true)
+    }
+    control.addEventListener('keydown', record, true)
+  })
+  await page.keyboard.down('NumpadEnter')
+  try {
+    await checkboxChanges.getByText('2', { exact: true }).waitFor()
+    assert.equal(await enabled.isChecked(), false)
+    assert.equal(await focused(enabled), true)
+    await page.keyboard.down('NumpadEnter')
+  } finally {
+    await page.keyboard.up('NumpadEnter')
+  }
+  const keypadKeys = JSON.parse(await enabled.getAttribute('data-form-proof-keypad'))
+  assert.deepEqual(keypadKeys, [false, true].map(repeat => ({
+    key: 'Enter', code: 'NumpadEnter', location: 3, repeat, trusted: true,
+  })))
+  assert.equal(await enabled.isChecked(), false)
+  assert.equal(attempted(4), false)
+  await shot('packaged-form-editing-keypad.png')
+  await button(submitTitle).click()
+  await text('Accepted Submission 4').waitFor()
+  witnesses.keypad = await readWitness(support, 'submit-4.json', { ...resetSubmission, enabled: false, toggles: [true, false] })
+  assert.equal(attempted(5), false)
 
   phase('form-editing-return')
   await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
@@ -272,7 +309,7 @@ export async function runFormEditingProof(page, { fixtures, phase, shot, activeC
     const path = join(launcher, leaf)
     if (existsSync(path)) assert.ok(!readFileSync(path, 'utf8').includes(inputs.password), 'A proof password entered Launcher persistence')
   }
-  return { children: [child], witnesses, fieldTypes: ['text', 'password', 'textarea', 'checkbox'],
+  return { children: [child], witnesses, keypadKeys, fieldTypes: ['text', 'password', 'textarea', 'checkbox'],
     controlledDraftAndCaretPreserved: true, submissionWaited: true, passwordValidation: true,
     typedIndependentSubmissions: true, multilineEnter: true, heldEnterSuppressed: true, resetAndFocus: true, backToSearch: true }
 }
