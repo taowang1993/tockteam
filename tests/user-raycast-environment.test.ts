@@ -2,31 +2,53 @@ import assert from 'node:assert/strict'
 import { existsSync, lstatSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { test } from 'node:test'
+import { test, type TestContext } from 'node:test'
 // @ts-expect-error First-party build helper is JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const owner = { webContentsId: 17 }
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 
+function observeEnvironmentCommands(t: TestContext, root: string, managers: UserRaycastManager[]) {
+  const spawned = observeSpawnedChildren(t), receipts: CapturedChildRetirement[] = []
+  let admitted = 0
+  t.after(async () => {
+    try {
+      const results = await Promise.allSettled(managers.map(manager => manager.close()))
+      const failures = results.flatMap(result => result.status === 'rejected' ? [result.reason] : [])
+      if (failures.length) throw new AggregateError(failures, 'Environment fixture managers did not close')
+      assert.equal(receipts.length, admitted, 'Every admitted launch requires an original child receipt')
+      for (const receipt of receipts) receipt.assertRetired()
+    } catch (error) {
+      t.diagnostic(`Preserved environment fixture root because child retirement was unverified: ${root}`)
+      throw error
+    }
+    t.diagnostic(`Stopped owned process groups: ${receipts.map(receipt => receipt.pid).join(', ')}`)
+    rmSync(root, { recursive: true, force: true })
+  })
+  return (manager: UserRaycastManager): Promise<void> => {
+    const opening = manager.start(owner)
+    void opening.catch(() => {})
+    admitted++
+    receipts.push(spawned.capture(manager.childPid))
+    return opening
+  }
+}
+
 for (const mode of ['view', 'no-view', 'menu-bar'] as const) test(`selected ${mode} commands expose immutable SDK identity at import and namespace Cache by command`, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-command-environment-')), runtime = join(root, 'host')
   const install = new UserRaycastInstall(join(root, 'installed'))
-  const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>()
+  const messages: UserRaycastMessage[] = [], errors: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact,
     presentHud: inertUserRaycastHudPresenter,
-    onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
+    onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message),
     copyText: async () => { throw Error('Native effects prohibited') },
   })
-  t.after(async () => {
-    await manager.close()
-    for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-    t.diagnostic(`Stopped owned process groups: ${[...groups].join(', ')}`)
-    rmSync(root, { recursive: true, force: true })
-  })
+  const start = observeEnvironmentCommands(t, root, [manager])
   await buildUserRaycast(runtime)
   for (const extensionId of ['identity-first', 'identity-second']) {
     const folder = join(root, extensionId)
@@ -58,7 +80,7 @@ for (const mode of ['view', 'no-view', 'menu-bar'] as const) test(`selected ${mo
     for (const [command, count] of [['browse', 1], ['browse', 2], ['other', 1], ['browse', 3]] as const) {
       const selected = install.prepare(folder, command); install.approve(selected.digest); install.enable()
       messages.length = 0; errors.length = 0
-      const opening = manager.start(owner); if (manager.childPid) groups.add(manager.childPid)
+      const opening = start(manager)
       await opening
       const expected = JSON.stringify({ extensionName: extensionId, entryPointName: command, entryPointType: 'command', entryPointMode: mode, commandName: command, commandMode: mode, isDevelopment: false, textSize: 'medium', count })
       if (mode === 'no-view') {
@@ -79,9 +101,9 @@ for (const mode of ['view', 'no-view', 'menu-bar'] as const) test(`selected ${mo
 
 test('owner or author uses the approved declared owner at import without changing its text', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-owner-author-import-')), runtime = join(root, 'host'), folder = join(root, 'source'), proof = join(root, 'import.json')
-  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], groups = new Set<number>()
-  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) } })
-  t.after(async () => { await manager.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${[...groups].join(', ')}`); rmSync(root, { recursive: true, force: true }) })
+  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = []
+  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message) })
+  const start = observeEnvironmentCommands(t, root, [manager])
   await buildUserRaycast(runtime); mkdirSync(folder)
   const declared = '  Étude 李 🙂  '
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'creator-import', title: 'Not the Creator', owner: declared, author: 'Not the Owner', commands: [{ name: 'browse', mode: 'view' }] }))
@@ -93,7 +115,7 @@ test('owner or author uses the approved declared owner at import without changin
     exports.default = () => React.createElement(List, null, React.createElement(List.Item, { title: JSON.stringify({ value: environment.ownerOrAuthorName, frozen: Object.isFrozen(environment), immutable: Reflect.set(environment, 'ownerOrAuthorName', 'Changed') === false, sameAtImport: imported === environment.ownerOrAuthorName }) }));
   `)
   const selected = install.prepare(folder, 'browse'); install.approve(selected.digest); install.enable()
-  const opening = manager.start(owner); if (manager.childPid) groups.add(manager.childPid); await opening
+  const opening = start(manager);; await opening
   assert.deepEqual(JSON.parse(readFileSync(proof, 'utf8')), { value: declared }, 'The declared owner must be available before command import')
   const item = (messages.find(message => message.type === 'ready')!.root as any).children[0].children.find((node: any) => node.type === 'raycast-list-item')
   assert.deepEqual(JSON.parse(item.props.title), { value: declared, frozen: true, immutable: true, sameAtImport: true })
@@ -101,16 +123,11 @@ test('owner or author uses the approved declared owner at import without changin
 
 test('SDK environment rejects missing or malformed providers without replacing a valid snapshot', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-environment-provider-')), runtime = join(root, 'host'), folder = join(root, 'source')
-  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>()
+  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact,
-    onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
+    onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message),
   })
-  t.after(async () => {
-    await manager.close()
-    for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-    t.diagnostic(`Stopped owned process groups: ${[...groups].join(', ')}`)
-    rmSync(root, { recursive: true, force: true })
-  })
+  const start = observeEnvironmentCommands(t, root, [manager])
   await buildUserRaycast(runtime); mkdirSync(folder)
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'environment-provider', title: 'Offline Provider Fixture', commands: [{ name: 'browse', mode: 'view' }] }))
   writeFileSync(join(folder, 'browse.js'), `
@@ -168,15 +185,15 @@ test('SDK environment rejects missing or malformed providers without replacing a
     };
   `)
   const selected = install.prepare(folder, 'browse'); install.approve(selected.digest); install.enable()
-  const opening = manager.start(owner); if (manager.childPid) groups.add(manager.childPid)
+  const opening = start(manager)
   await opening
   assert.ok(JSON.stringify(messages.find(message => message.type === 'ready')?.root).includes('Missing and Invalid Providers Rejected'), JSON.stringify({ errors, messages }))
   assert.deepEqual(errors, [])
 })
 
 test('owner or author admits only valid declared metadata while non-reading commands still start', async t => {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-owner-author-admission-')), runtime = join(root, 'host'), groups = new Set<number>(), managers: UserRaycastManager[] = []
-  t.after(async () => { for (const manager of managers) await manager.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${[...groups].join(', ')}`); rmSync(root, { recursive: true, force: true }) })
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-owner-author-admission-')), runtime = join(root, 'host'), managers: UserRaycastManager[] = []
+  const start = observeEnvironmentCommands(t, root, managers)
   await buildUserRaycast(runtime)
   const cases: Array<{ declared: object; expected?: string }> = [
     { declared: { author: '  Author 李 🙂  ' }, expected: '  Author 李 🙂  ' },
@@ -193,7 +210,7 @@ test('owner or author admits only valid declared metadata while non-reading comm
   for (const [index, entry] of cases.entries()) {
     const folder = join(root, `case-${index}`, 'source'), installed = join(root, `case-${index}`, 'installed'); mkdirSync(folder, { recursive: true })
     const install = new UserRaycastInstall(installed), messages: UserRaycastMessage[] = []
-    const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) } }); managers.push(manager)
+    const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message) }); managers.push(manager)
     writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: `creator-case-${index}`, title: 'Never a Creator Fallback', ...entry.declared, commands: ['browse', 'ignore'].map(name => ({ name, mode: 'view' })) }))
     writeFileSync(join(folder, 'browse.js'), `
       const React = require('react'), { List, environment } = require('@raycast/api'); global.fetch = () => { throw Error('Network prohibited'); };
@@ -203,7 +220,7 @@ test('owner or author admits only valid declared metadata while non-reading comm
     writeFileSync(join(folder, 'ignore.js'), `const React = require('react'), { List, environment } = require('@raycast/api'); global.fetch = () => { throw Error('Network prohibited'); }; const identity = environment.extensionName; exports.default = () => React.createElement(List, null, React.createElement(List.Item, { title: identity }));`)
     for (const command of entry.expected === undefined ? ['browse', 'ignore'] : ['browse']) {
       const selected = install.prepare(folder, command); install.approve(selected.digest); install.enable(); messages.length = 0
-      const opening = manager.start(owner); if (manager.childPid) groups.add(manager.childPid); await opening
+      const opening = start(manager);; await opening
       const item = (messages.find(message => message.type === 'ready')!.root as any).children[0].children.find((node: any) => node.type === 'raycast-list-item')
       if (command === 'ignore') assert.equal(item.props.title, `creator-case-${index}`)
       else assert.deepEqual(JSON.parse(item.props.title), entry.expected === undefined ? { unavailable: true } : { value: entry.expected }, `Manifest creator case ${index}`)
@@ -213,10 +230,10 @@ test('owner or author admits only valid declared metadata while non-reading comm
 })
 
 test('owner or author follows approved snapshot updates and rollback without persisted metadata or storage writes', async t => {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-owner-author-snapshot-')), runtime = join(root, 'host'), folder = join(root, 'source'), installed = join(root, 'installed'), groups = new Set<number>()
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-owner-author-snapshot-')), runtime = join(root, 'host'), folder = join(root, 'source'), installed = join(root, 'installed')
   const install = new UserRaycastInstall(installed), messages: UserRaycastMessage[] = []
-  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) } })
-  t.after(async () => { await manager.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${[...groups].join(', ')}`); rmSync(root, { recursive: true, force: true }) })
+  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message) })
+  const start = observeEnvironmentCommands(t, root, [manager])
   await buildUserRaycast(runtime); mkdirSync(folder)
   const manifest = { name: 'creator-snapshot', title: 'Never the Creator', owner: '  Original 李 🙂  ', author: 'Ignored Author', commands: [{ name: 'browse', mode: 'view' }] }
   writeFileSync(join(folder, 'package.json'), JSON.stringify(manifest))
@@ -241,7 +258,7 @@ test('owner or author follows approved snapshot updates and rollback without per
       const updated = install.prepare(folder, 'browse'); assert.notEqual(updated.digest, original.digest); install.approve(updated.digest); install.enable()
     } else if (step === 'rollback') { install.recoverPrevious(); install.enable(); assert.equal(install.status().digest, original.digest) }
     messages.length = 0
-    const opening = manager.start(owner); if (manager.childPid) groups.add(manager.childPid); await opening
+    const opening = start(manager);; await opening
     const item = (messages.find(message => message.type === 'ready')!.root as any).children[0].children.find((node: any) => node.type === 'raycast-list-item'), answer = JSON.parse(item.props.title)
     assert.equal(answer.imported, expected, step); assert.equal(answer.current, expected, step)
     if (originalAssets) assert.notEqual(answer.assetsPath, originalAssets); originalAssets = answer.assetsPath
@@ -255,17 +272,12 @@ test('owner or author follows approved snapshot updates and rollback without per
 
 test('selected extension reads approved asset files and writes its own stable save folder', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-owned-environment-paths-')), runtime = join(root, 'host'), folder = join(root, 'source'), installed = join(root, 'installed')
-  const install = new UserRaycastInstall(installed), messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>()
+  const install = new UserRaycastInstall(installed), messages: UserRaycastMessage[] = [], errors: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact,
-    onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
+    onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message),
     copyText: async () => { throw Error('Native effects prohibited') },
   })
-  t.after(async () => {
-    await manager.close()
-    for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-    t.diagnostic(`Stopped owned process groups: ${[...groups].join(', ')}`)
-    rmSync(root, { recursive: true, force: true })
-  })
+  const start = observeEnvironmentCommands(t, root, [manager])
   await buildUserRaycast(runtime); mkdirSync(join(folder, 'assets'), { recursive: true })
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'owned-files', title: 'Offline Owned Files Fixture', commands: [{ name: 'browse', mode: 'view' }] }))
   writeFileSync(join(folder, 'assets/reviewed.txt'), 'Included in the approved snapshot')
@@ -299,7 +311,7 @@ test('selected extension reads approved asset files and writes its own stable sa
       const next = install.prepare(folder, 'browse'); assert.notEqual(next.digest, selected.digest); install.approve(next.digest); install.enable()
     } else if (step === 'rollback') { install.recoverPrevious(); install.enable(); assert.equal(install.status().digest, selected.digest) }
     messages.length = 0; errors.length = 0
-    const opening = manager.start(owner); if (manager.childPid) groups.add(manager.childPid); await opening
+    const opening = start(manager);; await opening
     const ready = messages.find(message => message.type === 'ready')!; assert.ok(ready, JSON.stringify({ errors, messages }))
     const eventId = nodes(ready.root).find(node => node.props.title === 'Use Owned Files').props.actionEventId
     manager.send(owner, { kind: 'action', eventId, revision: ready.revision, sessionId: ready.sessionId })
@@ -319,9 +331,9 @@ test('selected extension reads approved asset files and writes its own stable sa
 
 test('a missing assets folder stays an absent absolute locator without changing the approved snapshot', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-missing-assets-')), runtime = join(root, 'host'), folder = join(root, 'source'), installed = join(root, 'installed')
-  const install = new UserRaycastInstall(installed), messages: UserRaycastMessage[] = [], groups = new Set<number>()
-  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) } })
-  t.after(async () => { await manager.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${[...groups].join(', ')}`); rmSync(root, { recursive: true, force: true }) })
+  const install = new UserRaycastInstall(installed), messages: UserRaycastMessage[] = []
+  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message) })
+  const start = observeEnvironmentCommands(t, root, [manager])
   await buildUserRaycast(runtime); mkdirSync(folder)
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'missing-assets', title: 'Offline Missing Assets Fixture', commands: [{ name: 'browse', mode: 'view' }] }))
   writeFileSync(join(folder, 'browse.js'), `
@@ -333,7 +345,7 @@ test('a missing assets folder stays an absent absolute locator without changing 
     exports.default = () => React.createElement(List, null, React.createElement(List.Item, { title: JSON.stringify({ locator, missing, stillAbsent: !fs.existsSync(locator) }) }));
   `)
   const selected = install.prepare(folder, 'browse'); install.approve(selected.digest); install.enable()
-  const before = readFileSync(join(installed, 'current/browse.js')), opening = manager.start(owner); if (manager.childPid) groups.add(manager.childPid); await opening
+  const before = readFileSync(join(installed, 'current/browse.js')), opening = start(manager);; await opening
   const ready = messages.find(message => message.type === 'ready'); assert.ok(ready)
   const item = (ready.root as any).children[0].children.find((node: any) => node.type === 'raycast-list-item'), answer = JSON.parse(item.props.title)
   assert.deepEqual(answer, { locator: answer.locator, missing: true, stillAbsent: true }); assert.equal(existsSync(answer.locator), false)
@@ -343,12 +355,12 @@ test('a missing assets folder stays an absent absolute locator without changing 
 })
 
 test('failed child startup discards only new empty support while preserving existing and newly written data', async t => {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-support-start-failure-')), runtime = join(root, 'host'), groups = new Set<number>(), managers: UserRaycastManager[] = []
-  t.after(async () => { for (const manager of managers) await manager.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${[...groups].join(', ')}`); rmSync(root, { recursive: true, force: true }) })
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-support-start-failure-')), runtime = join(root, 'host'), managers: UserRaycastManager[] = []
+  const start = observeEnvironmentCommands(t, root, managers)
   await buildUserRaycast(runtime)
   for (const kind of ['new-empty', 'new-written', 'existing-empty', 'existing-data'] as const) {
     const folder = join(root, kind, 'source'), installed = join(root, kind, 'installed'); mkdirSync(folder, { recursive: true })
-    const install = new UserRaycastInstall(installed), manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: () => { if (manager.childPid) groups.add(manager.childPid) } }); managers.push(manager)
+    const install = new UserRaycastInstall(installed), manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: () => {} }); managers.push(manager)
     writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: kind, title: 'Offline Startup Failure Fixture', commands: [{ name: 'browse', mode: 'view' }] }))
     writeFileSync(join(folder, 'browse.js'), `
       const { environment } = require('@raycast/api'), fs = require('node:fs'), path = require('node:path');
@@ -362,7 +374,7 @@ test('failed child startup discards only new empty support while preserving exis
     if (kind.startsWith('existing-')) mkdirSync(support, { mode: 0o750 })
     if (kind === 'existing-data') writeFileSync(join(support, 'kept.txt'), 'Existing user data')
     const previous = existsSync(support) ? lstatSync(support) : undefined
-    const opening = manager.start(owner); if (manager.childPid) groups.add(manager.childPid); await assert.rejects(opening, /exited|start|closed/i)
+    const opening = start(manager);; await assert.rejects(opening, /exited|start|closed/i)
     assert.equal(manager.childPid, undefined); assert.deepEqual(readFileSync(state), before)
     if (kind === 'new-empty') assert.equal(existsSync(support), false)
     else {
