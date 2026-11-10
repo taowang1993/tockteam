@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import test from 'node:test'
+import { observeTrustedRaycastChildren } from './fixtures/trusted-raycast-child-retirement.ts'
 import { homedir, tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 // @ts-expect-error Build helper is JavaScript.
@@ -20,10 +21,6 @@ const visit = (node: TrustedRaycastViewNode): TrustedRaycastViewNode[] => [node,
 const digestBuffer = (value: Uint8Array): string => createHash('sha256').update(value).digest('hex')
 const digest = (path: string): string => digestBuffer(readFileSync(path))
 
-function processExists(pid: number, group = false): boolean {
-  try { process.kill(group ? -pid : pid, 0); return true } catch (error) { return (error as NodeJS.ErrnoException).code !== 'ESRCH' }
-}
-
 function liveSnapshot(path: string): string {
   if (!existsSync(path)) return 'absent'
   const rows: string[] = []
@@ -38,7 +35,7 @@ function liveSnapshot(path: string): string {
   return rows.join('\n') || 'no-matching-files'
 }
 
-await test('reviewed Kaomoji default and search projections stay finite in disposable trust', { skip: !enabled, timeout: 120_000 }, async () => {
+await test('reviewed Kaomoji default and search projections stay finite in disposable trust', { skip: !enabled, timeout: 120_000 }, async t => {
   const root = join(tmpdir(), `tockteam-kaomoji-runtime-proof-${process.pid}-${randomUUID()}`)
   const artifact = resolve('plugins/trusted-raycast/vendor/kaomoji-search.tar')
   const evidencePath = process.env.TOCKTEAM_KAOMOJI_EVIDENCE_PATH
@@ -49,7 +46,7 @@ await test('reviewed Kaomoji default and search projections stay finite in dispo
   const violations: string[] = []
   const effects: Array<{ acknowledged: boolean; kind: 'copy' | 'paste'; text: string }> = []
   const owner: TrustedRaycastOwner = { webContentsId: 701 }
-  const childPids: number[] = []
+  const children = observeTrustedRaycastChildren(t)
   let copyMode: 'fail' | 'hold' | 'succeed' = 'succeed'
   let pasteFails = false
   const copyGate: { release?: () => void } = {}
@@ -107,6 +104,8 @@ await test('reviewed Kaomoji default and search projections stay finite in dispo
     store.stage()
     assert.equal(digest(join(kaomojiPaths.installRoot, 'stage/artifact.tar')), expectedArtifact)
     await store.preview()
+    const previewChild = children.started(1)[0]!
+    previewChild.assertRetired()
     store.apply()
     store.enable()
     const trusted = store.status()
@@ -145,8 +144,8 @@ await test('reviewed Kaomoji default and search projections stay finite in dispo
 
     const started = Date.now()
     await manager.start(owner, { extensionId: 'kaomoji-search', sessionId: 'runtime', generation: 'list', command: 'index', preferences: KAOMOJI_PREFERENCE_DEFAULTS })
-    const childPid = ((manager as unknown as { session?: { child?: { pid?: number } } }).session?.child?.pid ?? 0)
-    assert.ok(childPid > 0); childPids.push(childPid)
+    const listChild = children.started(2)[1]!
+    listChild.assertRunning()
     await waitFor(() => currentNodes().some(node => node.type === 'raycast-list-item'), 'default List did not render')
     const initialNodes = currentNodes()
     const initialItems = initialNodes.filter(node => node.type === 'raycast-list-item')
@@ -262,12 +261,12 @@ await test('reviewed Kaomoji default and search projections stay finite in dispo
     assert.deepEqual(loadKaomojiPreferenceState(kaomojiPaths.preferencesFile).values, { displayMode: 'grid', primaryAction: 'copy-to-clipboard' })
 
     await manager.stop('owner-closed')
-    assert.equal(processExists(childPid), false); assert.equal(processExists(childPid, true), false)
+    listChild.assertRetired()
     messages.length = 0; currentSessionId = 'runtime-grid'; currentGeneration = 'grid'
     const gridStarted = Date.now()
     await manager.start(owner, { extensionId: 'kaomoji-search', sessionId: currentSessionId, generation: currentGeneration, command: 'index', preferences: loadKaomojiPreferenceState(kaomojiPaths.preferencesFile).values })
-    const gridPid = ((manager as unknown as { session?: { child?: { pid?: number } } }).session?.child?.pid ?? 0)
-    assert.ok(gridPid > 0); childPids.push(gridPid)
+    const gridChild = children.started(3)[2]!
+    gridChild.assertRunning()
     await waitFor(() => currentNodes().some(node => node.type === 'raycast-grid-item'), 'Grid did not render')
     const gridNodes = currentNodes(); const gridItems = gridNodes.filter(node => node.type === 'raycast-grid-item')
     assert.ok(gridItems.length > 0 && gridItems.length <= 64)
@@ -288,7 +287,7 @@ await test('reviewed Kaomoji default and search projections stay finite in dispo
     assert.deepEqual([digest(googlePaths.preferencesFile), digest(googlePaths.stateFile)], translateBefore)
     assert.equal(liveSnapshot(join(homedir(), 'Library/Application Support/TockTeam')), beforeLive)
     await manager.stop('owner-closed')
-    assert.equal(processExists(gridPid), false); assert.equal(processExists(gridPid, true), false)
+    gridChild.assertRetired()
     if (evidencePath) writeFileSync(evidencePath, `${JSON.stringify({
       artifactSha256: expectedArtifact,
       authentication: { duplicateInFlightDenied: true, replayDenied: true, staleRevisionDenied: true, wrongActionDenied: true, wrongExtensionDenied: true, wrongGenerationDenied: true, wrongOwnerDenied: true, wrongSessionDenied: true },
@@ -312,11 +311,10 @@ await test('reviewed Kaomoji default and search projections stay finite in dispo
       trust: trusted,
     }, null, 2)}\n`)
   } finally {
-    try { await manager?.close() } finally { rmSync(root, { recursive: true, force: true }) }
-    for (const pid of childPids) {
-      assert.equal(processExists(pid), false, `child ${pid} survived cleanup`)
-      assert.equal(processExists(pid, true), false, `process group ${pid} survived cleanup`)
-    }
+    await manager?.close()
+    children.assertRetired()
+    rmSync(root, { recursive: true, force: true })
+    t.diagnostic(`Removed owned trusted fixture: ${root}`)
     assert.deepEqual(readdirSync(tmpdir()).filter(name => name.startsWith('tockteam-trusted-raycast-')).sort(), beforeWorkspaces)
     assert.equal(liveSnapshot(join(homedir(), 'Library/Application Support/TockTeam')), beforeLive)
     assert.equal(existsSync(root), false)
@@ -326,7 +324,8 @@ await test('reviewed Kaomoji default and search projections stay finite in dispo
 test('bundled Kaomoji preferences open and save through the reviewed child', { timeout: 30_000 }, async t => {
   const root = join(tmpdir(), `tockteam-kaomoji-preferences-${process.pid}-${randomUUID()}`)
   const paths = trustedRaycastDataPaths(join(root, 'profile'), 'kaomoji-search')
-  const messages: TrustedRaycastViewMessage[] = [], errors: string[] = [], childPids: number[] = []
+  const messages: TrustedRaycastViewMessage[] = [], errors: string[] = []
+  const children = observeTrustedRaycastChildren(t)
   const owner = { webContentsId: 702 }
   const input = { extensionId: 'kaomoji-search' as const, sessionId: 'preferences', generation: 'preferences', command: 'index' as const, preferences: KAOMOJI_PREFERENCE_DEFAULTS }
   let store: TrustedRaycastTrustStore
@@ -338,9 +337,9 @@ test('bundled Kaomoji preferences open and save through the reviewed child', { t
   })
   t.after(async () => {
     await manager.close()
-    for (const pid of childPids) assert.throws(() => process.kill(-pid, 0), { code: 'ESRCH' })
-    t.diagnostic(`Stopped managed-preferences process groups: ${childPids.join(', ')}`)
+    children.assertRetired()
     rmSync(root, { recursive: true, force: true })
+    t.diagnostic(`Removed owned trusted fixture: ${root}`)
   })
   await buildTrustedRaycast(root, resolve('plugins/trusted-raycast/vendor/kaomoji-search.tar'), 'kaomoji-search')
   store = new TrustedRaycastTrustStore({
@@ -348,10 +347,13 @@ test('bundled Kaomoji preferences open and save through the reviewed child', { t
     candidateDir: join(root, 'trusted-raycast-kaomoji'), stateFile: paths.trustFile,
     preview: staged => manager.previewRuntime(staged, 'kaomoji-search'),
   })
-  store.stage(); await store.preview(); store.apply(); store.enable()
+  store.stage(); await store.preview()
+  const previewChild = children.started(1)[0]!
+  previewChild.assertRetired()
+  store.apply(); store.enable()
   await manager.start(owner, input)
-  const childPid = (manager as unknown as { session?: { child?: { pid?: number } } }).session?.child?.pid
-  assert.ok(childPid); childPids.push(childPid)
+  const sessionChild = children.started(2)[1]!
+  sessionChild.assertRunning()
   const latest = (): TrustedRaycastViewMessage => messages.findLast(message => message.root !== undefined)!
   const waitFor = async (predicate: () => boolean): Promise<void> => {
     const deadline = Date.now() + 3000

@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import test from 'node:test'
+import { observeTrustedRaycastChildren } from './fixtures/trusted-raycast-child-retirement.ts'
 // @ts-expect-error First-party candidate assembler.
 import { assembleTrustedRaycastCanIUseArtifact } from '../scripts/trusted-raycast-can-i-use-artifact.mjs'
 // @ts-expect-error First-party build helper.
@@ -28,11 +29,11 @@ test('Can I Use admits explicit trust management but never child-native effects'
   assert.equal(isTrustedRaycastNativeRequest({ type: 'native', extensionId: 'can-i-use', sessionId: 's', generation: 'g', requestId: 'request', kind: 'selectedText' }), false)
 })
 
-test('Can I Use configures before source import and rejects invalid or replayed preference submissions', { timeout: 30000, skip: process.platform !== 'darwin' }, async () => {
+test('Can I Use configures before source import and rejects invalid or replayed preference submissions', { timeout: 30000, skip: process.platform !== 'darwin' }, async t => {
   const work = mkdtempSync(join(tmpdir(), 'can-i-use-setup-'))
   const messages: TrustedRaycastViewMessage[] = []
   const saved: Readonly<Record<string, boolean | string>>[] = []
-  let pid: number | undefined
+  const children = observeTrustedRaycastChildren(t)
   const manager = new TrustedRaycastManager({ runtimeDir: join(work, 'trusted-raycast-can-i-use'), nodePath: process.execPath,
     onMessage: (_owner, message) => messages.push(message), saveCanIUsePreferences: async (values, canonicalTargets) => {
       await saveTrustedRaycastCanIUsePreferences(join(work, 'preferences.json'), values, { canonicalTargets })
@@ -42,6 +43,7 @@ test('Can I Use configures before source import and rejects invalid or replayed 
     const artifact = join(work, 'candidate.tar'); assembleTrustedRaycastCanIUseArtifact(artifact)
     await buildTrustedRaycast(work, artifact, 'can-i-use')
     await manager.start(owner, { extensionId: 'can-i-use', command: 'index', sessionId: 'setup', generation: 'setup-generation', preferences: {} })
+    children.started(0)
     assert.equal(manager.active, true)
     assert.equal((manager as unknown as { session?: unknown }).session, undefined, 'no source process during setup')
     const form = messages.at(-1)!
@@ -58,6 +60,7 @@ test('Can I Use configures before source import and rejects invalid or replayed 
     assert.equal(messages.at(-1)!.succeeded, false)
     assert.equal(saved.length, 0)
     assert.equal((manager as unknown as { session?: unknown }).session, undefined)
+    children.started(0)
     const longQuery = Array.from({ length: 15 }, (_, index) => `chrome ${100 + index}`).join(',')
     assert.ok(longQuery.length > 128)
     manager.send(owner, { ...event, value: longQuery })
@@ -77,14 +80,15 @@ test('Can I Use configures before source import and rejects invalid or replayed 
     assert.equal(saved[0]!.path, '')
     assert.deepEqual(loadTrustedRaycastCanIUsePreferences(join(work, 'preferences.json')), saved[0])
     assert.throws(() => manager.send(owner, submit), /stale/)
-    pid = (manager as unknown as { session: { child: { pid: number } } }).session.child.pid
+    const firstChild = children.started(1)[0]!
+    firstChild.assertRunning()
     const preferencesEvent = { ...submit, sessionId: ready.sessionId, generation: ready.generation, revision: ready.revision, eventId: String(ready.root!.props.preferencesEventId) }
     manager.send(owner, preferencesEvent)
     const setupUntil = Date.now() + 5000
     while (messages.at(-1)?.root?.props.preferenceSetup !== true && Date.now() < setupUntil) await new Promise(resolve => setTimeout(resolve, 10))
     const editing = messages.at(-1)!
     assert.equal(editing.root!.props.preferenceSetup, true)
-    assert.throws(() => process.kill(pid!, 0), { code: 'ESRCH' })
+    firstChild.assertRetired()
     assert.equal(nodes(editing.root!, 'raycast-text-field')[0]!.props.value, longQuery)
     assert.throws(() => manager.send(owner, preferencesEvent), /stale/)
     const saveAgain = { ...submit, sessionId: editing.sessionId, generation: editing.generation, revision: editing.revision,
@@ -94,15 +98,18 @@ test('Can I Use configures before source import and rejects invalid or replayed 
     await new Promise(resolve => setTimeout(resolve, 30))
     assert.equal(manager.active, false, 'closing during persistence must not reopen the source')
     assert.equal((manager as unknown as { session?: unknown }).session, undefined)
+    children.started(1)
     await manager.start(owner, { extensionId: 'can-i-use', command: 'index', sessionId: 'persisted', generation: 'persisted-generation',
       preferences: loadTrustedRaycastCanIUsePreferences(join(work, 'preferences.json')) })
-    pid = (manager as unknown as { session: { child: { pid: number } } }).session.child.pid
+    const persistedChild = children.started(2)[1]!
+    persistedChild.assertRunning()
     assert.equal(messages.at(-1)!.root!.props.preferenceSetup, false)
     assert.equal(messages.at(-1)!.root!.props.totalCount, 581)
   } finally {
     await manager.close()
-    if (pid) for (const processId of [pid, -pid]) assert.throws(() => process.kill(processId, 0), { code: 'ESRCH' })
+    children.assertRetired()
     rmSync(work, { recursive: true, force: true })
+    t.diagnostic(`Removed owned trusted fixture: ${work}`)
   }
 })
 
@@ -111,7 +118,7 @@ test('real manager searches all Can I Use features and rejects foreign or stale 
   const work = mkdtempSync(join(tmpdir(), 'can-i-use-manager-'))
   const messages: TrustedRaycastViewMessage[] = []
   const errors: string[] = []
-  const pids: number[] = []
+  const children = observeTrustedRaycastChildren(t)
   const opened: string[] = []
   const manager = new TrustedRaycastManager({ runtimeDir: join(work, 'trusted-raycast-can-i-use'), nodePath: process.execPath,
     onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message),
@@ -121,10 +128,12 @@ test('real manager searches all Can I Use features and rejects foreign or stale 
     assert.equal(assembleTrustedRaycastCanIUseArtifact(artifact).sha256, '0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858')
     await buildTrustedRaycast(work, artifact, 'can-i-use')
     await manager.previewRuntime(join(work, 'trusted-raycast-can-i-use'), 'can-i-use')
+    const previewChild = children.started(1)[0]!
+    previewChild.assertRetired()
     assert.equal(manager.active, false)
     await manager.start(owner, { extensionId: 'can-i-use', command: 'index', sessionId: 'can-i-use-manager', generation: 'g1', preferences })
-    const pid = (manager as unknown as { session: { child: { pid: number } } }).session.child.pid
-    pids.push(pid)
+    const firstSessionChild = children.started(2)[1]!
+    firstSessionChild.assertRunning()
     const initial = messages.at(-1)!
     assert.equal(initial.root!.props.visibleCount, 64)
     assert.equal(initial.root!.props.matchCount, 581)
@@ -217,7 +226,9 @@ test('real manager searches all Can I Use features and rejects foreign or stale 
     assert.equal(themeReady.root!.props.matchCount, 0)
     assert.equal(themeReady.root!.props.searchText, 'zzzz-no-match')
     assert.notEqual(themeReady.generation, empty.generation)
-    pids.push((manager as unknown as { session: { child: { pid: number } } }).session.child.pid)
+    const themeChild = children.started(3)[2]!
+    themeChild.assertRunning()
+    firstSessionChild.assertRetired()
     const changedPreferences = { ...preferences, briefMode: true, showReleaseDate: false }
     await assert.rejects(manager.restartCanIUse({ webContentsId: owner.webContentsId + 1 }, changedPreferences), /stale/)
     await manager.restartCanIUse(owner, changedPreferences)
@@ -225,8 +236,9 @@ test('real manager searches all Can I Use features and rejects foreign or stale 
     assert.equal(replaced.type, 'ready')
     assert.notEqual(replaced.generation, initial.generation)
     assert.notEqual(replaced.sessionId, initial.sessionId)
-    assert.throws(() => process.kill(pid, 0), { code: 'ESRCH' })
-    pids.push((manager as unknown as { session: { child: { pid: number } } }).session.child.pid)
+    const preferencesChild = children.started(4)[3]!
+    preferencesChild.assertRunning()
+    themeChild.assertRetired()
     for (const row of nodes(replaced.root!, 'raycast-list-item')) {
       const accessory = JSON.parse(String(row.props.accessories))[0]
       assert.match(accessory.text, /^(LS|REC|PR|CR|WD|OTHER|UNOFF)$/, 'fresh import must use the new brief-mode preference')
@@ -236,24 +248,25 @@ test('real manager searches all Can I Use features and rejects foreign or stale 
     await manager.restartCanIUse(owner)
     const themed = messages.at(-1)!
     assert.notEqual(themed.generation, replaced.generation)
-    pids.push((manager as unknown as { session: { child: { pid: number } } }).session.child.pid)
+    const rethemedChild = children.started(5)[4]!
+    rethemedChild.assertRunning()
+    preferencesChild.assertRetired()
     const interrupted = manager.restartCanIUse(owner)
     const closed = manager.closeOwner(owner)
     await assert.rejects(interrupted, /cancelled/)
     await closed
+    rethemedChild.assertRetired()
     assert.equal(manager.active, false)
     assert.throws(() => manager.send(owner, search), /stale/)
     for (const bad of [TRUSTED_RAYCAST_CAN_I_USE_PREFERENCE_DEFAULTS, { ...preferences, defaultQuery: 'last 2 versions' }, { ...preferences, path: '.' }]) {
       await assert.rejects(manager.start(owner, { extensionId: 'can-i-use', command: 'index', sessionId: 'invalid', generation: 'bad', preferences: bad }), /DATA_UNAVAILABLE|QUERY_UNSUPPORTED|WORKSPACE_UNAVAILABLE/)
       assert.equal(manager.active, false)
     }
+    children.started(5)
   } finally {
     await manager.close()
-    for (const pid of pids) {
-      assert.throws(() => process.kill(pid, 0), { code: 'ESRCH' })
-      assert.throws(() => process.kill(-pid, 0), { code: 'ESRCH' })
-      t.diagnostic(JSON.stringify({ pid, processGroupGone: true }))
-    }
+    children.assertRetired()
     rmSync(work, { recursive: true, force: true })
+    t.diagnostic(`Removed owned trusted fixture: ${work}`)
   }
 })

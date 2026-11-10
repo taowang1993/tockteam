@@ -8,13 +8,15 @@ import { MAX_TRANSLATE_STATE_BYTES } from '../src/trusted-raycast-translate-stat
 import { TRUSTED_RAYCAST_PREFERENCE_DEFAULTS, isTrustedRaycastViewMessage, type TrustedRaycastViewMessage, type TrustedRaycastViewNode } from '../src/trusted-raycast-contract.ts'
 // @ts-expect-error Build helper is JavaScript.
 import { buildTrustedRaycast } from '../scripts/trusted-raycast-build.mjs'
+import { observeTrustedRaycastChildren } from './fixtures/trusted-raycast-child-retirement.ts'
 
 const nodes = (root: TrustedRaycastViewNode, type: string): TrustedRaycastViewNode[] => [
   ...(root.type === type ? [root] : []),
   ...root.children.flatMap(child => typeof child === 'string' ? [] : nodes(child, type)),
 ]
 
-test('reviewed Translate manager admits all 128 sets and supports paging, search, and rejected saves', { timeout: 30000, skip: process.platform === 'win32' }, async () => {
+test('reviewed Translate manager admits all 128 sets and supports paging, search, and rejected saves', { timeout: 30000, skip: process.platform === 'win32' }, async t => {
+  const children = observeTrustedRaycastChildren(t)
   const work = mkdtempSync(join(tmpdir(), 'translate-collections-'))
   const stateFile = join(work, 'state.json')
   const languages = Array.from({ length: 128 }, (_, index) => ({ langFrom: 'en', langTo: Array.from({ length: index + 1 }, () => index === 127 ? 'de' : 'fr') }))
@@ -44,11 +46,10 @@ test('reviewed Translate manager admits all 128 sets and supports paging, search
     await wait(() => messages.some(message => message.type === 'outcome' && message.eventId === eventId))
     return messages.findLast(message => message.type === 'outcome' && message.eventId === eventId)!
   }
-  let pid: number | undefined
   try {
     await buildTrustedRaycast(work, join(resolve('.'), 'plugins/trusted-raycast/vendor/google-translate.tar'))
     await manager.start(owner, { extensionId: 'google-translate', sessionId: 'collections', generation: '1', command: 'translate', preferences: { ...TRUSTED_RAYCAST_PREFERENCE_DEFAULTS, autoInput: false } })
-    pid = Reflect.get(manager, 'session')?.child.pid
+    children.started(1)[0]!.assertRunning()
     await wait(() => !nodes(latest().root!, 'raycast-empty').some(node => node.props.icon === 'Hourglass' || node.props.icon === 'hourglass-16'))
     field('manage')
     await wait(() => latest().root?.props.navigationDepth === 1)
@@ -71,12 +72,14 @@ test('reviewed Translate manager admits all 128 sets and supports paging, search
     assert.ok(messages.every(isTrustedRaycastViewMessage))
   } finally {
     await manager.close()
-    if (pid) assert.throws(() => process.kill(pid!, 0), { code: 'ESRCH' })
+    children.assertRetired()
     rmSync(work, { recursive: true, force: true })
+    t.diagnostic(`Removed owned trusted fixture: ${work}`)
   }
 })
 
-test('near-limit legacy collections stay readable and selectable through normal manager admission', { timeout: 30000, skip: process.platform === 'win32' }, async () => {
+test('near-limit legacy collections stay readable and selectable through normal manager admission', { timeout: 30000, skip: process.platform === 'win32' }, async t => {
+  const children = observeTrustedRaycastChildren(t)
   const work = mkdtempSync(join(tmpdir(), 'translate-large-collections-'))
   const stateFile = join(work, 'state.json')
   const selectedLanguageSet = { langFrom: 'zh-CN', langTo: 'zh-CN' }
@@ -106,11 +109,10 @@ test('near-limit legacy collections stay readable and selectable through normal 
     await wait(() => messages.some(message => message.type === 'outcome' && message.eventId === eventId))
     assert.equal(messages.findLast(message => message.type === 'outcome' && message.eventId === eventId)?.succeeded, true)
   }
-  let pid: number | undefined
   try {
     await buildTrustedRaycast(work, join(resolve('.'), 'plugins/trusted-raycast/vendor/google-translate.tar'))
     await manager.start(owner, { extensionId: 'google-translate', sessionId: 'large', generation: '1', command: 'translate', preferences: { ...TRUSTED_RAYCAST_PREFERENCE_DEFAULTS, autoInput: false } })
-    pid = Reflect.get(manager, 'session')?.child.pid
+    children.started(1)[0]!.assertRunning()
     await wait(() => !nodes(latest().root!, 'raycast-empty').some(node => node.props.icon === 'Hourglass' || node.props.icon === 'hourglass-16'))
     const original = latest()
     const select = nodes(original.root!, 'raycast-dropdown')[0]!
@@ -148,12 +150,14 @@ test('near-limit legacy collections stay readable and selectable through normal 
     assert.deepEqual(errors, [])
   } finally {
     await manager.close()
-    if (pid) assert.throws(() => process.kill(pid!, 0), { code: 'ESRCH' })
+    children.assertRetired()
     rmSync(work, { recursive: true, force: true })
+    t.diagnostic(`Removed owned trusted fixture: ${work}`)
   }
 })
 
-test('oversized successful translation output stays recoverable without changing source or contacting Google', { timeout: 30000, skip: process.platform === 'win32' }, async () => {
+test('oversized successful translation output stays recoverable without changing source or contacting Google', { timeout: 30000, skip: process.platform === 'win32' }, async t => {
+  const children = observeTrustedRaycastChildren(t)
   const work = mkdtempSync(join(tmpdir(), 'translate-result-limit-'))
   const stateFile = join(work, 'state.json')
   const contents = JSON.stringify({ languages: [{ langFrom: 'en', langTo: Array(40000).fill('en') }], selectedLanguageSet: { langFrom: 'en', langTo: Array(37).fill('en') } })
@@ -177,11 +181,10 @@ registerHooks({resolve(specifier,context,next){return specifier==='undici'?{url:
     assert.deepEqual(errors.map(error => error.message), [])
     assert.ok(predicate(), JSON.stringify({ titles: latest()?.root ? nodes(latest().root!, 'raycast-list-item').map(node => node.props.title) : [], empty: latest()?.root ? nodes(latest().root!, 'raycast-empty').map(node => node.props) : [], selected: JSON.parse(readFileSync(stateFile, 'utf8')).selectedLanguageSet, toasts: messages.filter(message => message.type === 'toast') }))
   }
-  let pid: number | undefined
   try {
     await buildTrustedRaycast(work, join(resolve('.'), 'plugins/trusted-raycast/vendor/google-translate.tar'))
     await manager.start(owner, { extensionId: 'google-translate', sessionId: 'results', generation: '1', command: 'translate', preferences: { ...TRUSTED_RAYCAST_PREFERENCE_DEFAULTS, autoInput: false } })
-    pid = Reflect.get(manager, 'session')?.child.pid
+    children.started(1)[0]!.assertRunning()
     await wait(() => !nodes(latest().root!, 'raycast-empty').some(node => node.props.icon === 'Hourglass' || node.props.icon === 'hourglass-16'))
     manager.send(owner, { extensionId: 'google-translate', sessionId: 'results', generation: '1', revision: latest().revision, kind: 'searchChanged', eventId: String(latest().root!.props.searchEventId), value: 'hello' })
     await wait(() => nodes(latest().root!, 'raycast-empty').some(node => node.props.title === 'Translation Results Exceed the Display Limit'))
@@ -193,7 +196,8 @@ registerHooks({resolve(specifier,context,next){return specifier==='undici'?{url:
     assert.ok(messages.every(isTrustedRaycastViewMessage))
   } finally {
     await manager.close()
-    if (pid) assert.throws(() => process.kill(pid!, 0), { code: 'ESRCH' })
+    children.assertRetired()
     rmSync(work, { recursive: true, force: true })
+    t.diagnostic(`Removed owned trusted fixture: ${work}`)
   }
 })

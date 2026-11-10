@@ -8,6 +8,7 @@ import { resolveTrustedTranslateProxy } from '../src/trusted-raycast-translate-p
 import { TRUSTED_RAYCAST_PREFERENCE_DEFAULTS, type TrustedRaycastViewMessage } from '../src/trusted-raycast-contract.ts'
 // @ts-expect-error JavaScript build helper.
 import { buildTrustedRaycast } from '../scripts/trusted-raycast-build.mjs'
+import { observeTrustedRaycastChildren } from './fixtures/trusted-raycast-child-retirement.ts'
 
 test('system proxy resolution is fixed-origin, bounded, and does not bypass unsupported proxy rules', async t => {
   for (const [rule, expected] of [['DIRECT', ''], ['PROXY 127.0.0.1:8080; DIRECT', 'http://127.0.0.1:8080'], ['HTTPS proxy.example:443', 'https://proxy.example'], ['PROXY [::1]:8080', 'http://[::1]:8080']]) {
@@ -35,7 +36,8 @@ test('closing during system proxy lookup cannot launch a late child', async () =
   assert.equal(manager.active, false)
 })
 
-test('Translate routes token and translation requests through the host proxy and recovers from stalled bodies', { skip: process.platform === 'win32', timeout: 40000 }, async () => {
+test('Translate routes token and translation requests through the host proxy and recovers from stalled bodies', { skip: process.platform === 'win32', timeout: 40000 }, async t => {
+  const children = observeTrustedRaycastChildren(t)
   const work = mkdtempSync(join(tmpdir(), 'translate-network-'))
   const requestsFile = join(work, 'requests.json')
   const stateFile = join(work, 'state.json')
@@ -73,11 +75,11 @@ registerHooks({resolve(specifier,context,next){return specifier==='undici'?{url:
     assert.ok(predicate(), JSON.stringify(messages.slice(-2)))
   }
   const search = (value: string) => manager.send({ webContentsId: 1 }, { extensionId: 'google-translate', sessionId: 'network', generation: '1', revision: latest().revision, kind: 'searchChanged', eventId: String(latest().root!.props.searchEventId), value })
-  let pid: number | undefined
   try {
     await buildTrustedRaycast(work, resolve('plugins/trusted-raycast/vendor/google-translate.tar'))
     await manager.start({ webContentsId: 1 }, { extensionId: 'google-translate', sessionId: 'network', generation: '1', command: 'translate', preferences: { ...TRUSTED_RAYCAST_PREFERENCE_DEFAULTS, autoInput: false } })
-    pid = Reflect.get(manager, 'session')?.child.pid
+    const firstChild = children.started(1)[0]!
+    firstChild.assertRunning()
     search('deadlift')
     await wait(() => JSON.stringify(latest().root).includes('硬拉'))
     assert.equal(resolutions, 1)
@@ -92,17 +94,18 @@ registerHooks({resolve(specifier,context,next){return specifier==='undici'?{url:
     await wait(() => JSON.stringify(latest().root).includes('硬拉'))
     assert.equal(manager.active, true)
     await manager.stop()
-    if (pid) assert.throws(() => process.kill(pid!, 0), { code: 'ESRCH' })
+    firstChild.assertRetired()
     messages.length = 0
     await manager.start({ webContentsId: 1 }, { extensionId: 'google-translate', sessionId: 'network', generation: '1', command: 'translate', preferences: { ...TRUSTED_RAYCAST_PREFERENCE_DEFAULTS, autoInput: false, proxy: 'http://127.0.0.1:12345' } })
-    pid = Reflect.get(manager, 'session')?.child.pid
+    children.started(2)[1]!.assertRunning()
     search('deadlift')
     await wait(() => JSON.stringify(latest().root).includes('硬拉'))
     assert.equal(resolutions, 1, 'an explicit extension proxy takes precedence over system settings')
   } finally {
     await manager.close()
-    if (pid) assert.throws(() => process.kill(pid!, 0), { code: 'ESRCH' })
+    children.assertRetired()
     rmSync(work, { recursive: true, force: true })
+    t.diagnostic(`Removed owned trusted fixture: ${work}`)
   }
 })
 
