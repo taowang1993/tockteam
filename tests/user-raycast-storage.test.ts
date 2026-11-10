@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { once } from 'node:events'
 import fs, { lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
@@ -8,6 +7,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { test } from 'node:test'
+import { hasOwnedChildRetired, spawnOwnedChild, stopOwnedChild } from '../src/user-raycast-process.ts'
 import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
 
 test('legacy Cache read-only views preserve bytes and exact default and named membership without writes', t => {
@@ -332,16 +332,18 @@ test('a safety snapshot that cannot be checked never changes raw Cache or report
 for (const phase of ['snapshot', 'Cache'] as const) test(`a real child interrupted before ${phase} publication recovers the exact legacy namespace`, async t => {
   const root = mkdtempSync(join(tmpdir(), 'user-raycast-storage-interrupted-')), path = join(root, 'state.json'), snapshot = `${path}.local-storage.v1.json`, raw = '{ "saved": "false", "number": "0" }\n'
   writeFileSync(path, raw)
-  const child = spawn(process.execPath, ['--input-type=module', '-e', `
+  const child = spawnOwnedChild(process.execPath, ['--input-type=module', '-e', `
     import fs from 'node:fs'; import { syncBuiltinESMExports } from 'node:module';
     import { createUserRaycastStorage } from ${JSON.stringify(pathToFileURL(resolve('src/user-raycast-storage.ts')).href)};
     const rename = fs.renameSync;
     fs.renameSync = (source, target) => { if (String(target) === ${JSON.stringify(phase === 'snapshot' ? snapshot : path)}) { process.stdout.write('publication checkpoint\\n'); Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0); } return rename(source, target); };
     syncBuiltinESMExports(); createUserRaycastStorage(${JSON.stringify(path)}).cache().clear();
   `], { detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
-  const pid = child.pid!; assert.ok(pid)
   const exit = once(child, 'exit')
+  void exit.catch(() => {})
+  const group = process.platform !== 'win32'
   try {
+    assert.ok(child.pid)
     await new Promise<void>((done, reject) => {
       const timer = setTimeout(() => reject(new Error('Missing publication checkpoint')), 3000)
       let output = ''
@@ -349,7 +351,8 @@ for (const phase of ['snapshot', 'Cache'] as const) test(`a real child interrupt
       child.once('error', error => { clearTimeout(timer); reject(error) })
       child.once('exit', () => { clearTimeout(timer); reject(new Error('Child exited before checkpoint')) })
     })
-    process.kill(-pid, 'SIGKILL'); await exit
+    assert.equal(child.kill('SIGKILL'), true)
+    assert.deepEqual(await exit, [null, 'SIGKILL'])
     assert.equal(readFileSync(path, 'utf8'), raw)
     assert.equal(readdirSync(root).includes('state.json.local-storage.v1.json'), phase === 'Cache')
     const cold = createUserRaycastStorage(path)
@@ -359,10 +362,9 @@ for (const phase of ['snapshot', 'Cache'] as const) test(`a real child interrupt
     assert.equal(cold.cache().isEmpty, true)
     assert.deepEqual(await cold.allItems(), { saved: 'false', number: '0' })
   } finally {
-    try { process.kill(-pid, 'SIGKILL') } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error }
-    await exit
-    assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-    t.diagnostic(`Stopped owned process group: ${pid}`)
+    await stopOwnedChild(child, 250, group)
+    assert.equal(hasOwnedChildRetired(child, { group }), true)
+    t.diagnostic('Verified retirement of the storage fixture child')
     rmSync(root, { recursive: true, force: true })
   }
 })

@@ -6,11 +6,13 @@ The inventory also flagged **191** direct retired-identifier assertions in **92*
 
 ## Standard Installed First-Use Review
 
-The standard first-use reconnect review confirmed **one** finding. The review applied the simplification, security and performance references.
+The review confirmed **two** findings. The review applied the simplification, security and performance references.
 
 1. **P2**. After the startup focus checkpoint, the second renderer connection skipped the check that the loopback listener still belonged to the retained app. The verifier now reuses the existing ownership check immediately before the Playwright connection. The first-use harness regression failed on the prior source and passed with the new call. The existing behavioral regression exercises the underlying listener check against a foreign listener and a wildcard binding. The change adds one bounded ownership check per launch. [Verifier](/Users/taowang/projects/tockteam/scripts/launcher-installed-smoke.mjs:391) · [Failing Check](/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-storage-owner-audit.noindex-60R6K6/standard-cdp-red.tap) · [Passing Check](/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-storage-owner-audit.noindex-60R6K6/standard-cdp-green.tap)
 
-All **104** focused tests and TypeScript passed. The focused run used a private temporary directory and removed it after the test processes exited. [Focused Results](/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-storage-owner-audit.noindex-60R6K6/standard-cdp-focused.tap) · [TypeScript Log](/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-storage-owner-audit.noindex-60R6K6/standard-cdp-typecheck.log)
+2. **P2**. The SDK storage interruption fixture used a numeric group for its deliberate hard stop, then signaled and probed that group again after exit. Both cases now hard-stop the retained child at the original publication checkpoint, verify its exit signal and require retirement before removing the fixture root. The source check rejected all three direct process calls before the change. Both live cases preserved the legacy data and removed their private roots. All **44** focused checks and TypeScript passed. [Storage Fixture](/Users/taowang/projects/tockteam/tests/user-raycast-storage.test.ts:332) · [Failing Source Check](/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-storage-owner-audit.noindex-60R6K6/interrupted-storage-red.tap) · [Passing Checks](/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-storage-owner-audit.noindex-60R6K6/interrupted-storage-green.tap)
+
+All **104** first-use and process-owner tests and TypeScript passed. The focused run used a private temporary directory and removed it after the test processes exited. [Focused Results](/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-storage-owner-audit.noindex-60R6K6/standard-cdp-focused.tap) · [TypeScript Log](/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-storage-owner-audit.noindex-60R6K6/standard-cdp-typecheck.log)
 
 ```sh
 cd /Users/taowang/projects/tockteam
