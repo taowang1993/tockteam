@@ -274,11 +274,16 @@ test('packaged no-view lifecycle selects one exclusive signed private scene', ()
     assert.throws(() => packagedProofScene({ noViewLifecycleOnly: true, [other]: true }), /one.*scene|exclusive/iu)
   }
   if (process.platform !== 'darwin') return
-  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--no-view-lifecycle-only', '--disposable-installed',
-    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
-  assert.equal(result.status, 1)
-  assert.match(result.stderr, /requires the direct private signed app/u)
+  const run = (...flags: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--no-view-lifecycle-only', '--package-proof=/absent/result.json', ...flags],
+  { encoding: 'utf8', timeout: 5000 })
+  const multiple = run('--disposable-installed')
+  assert.equal(multiple.status, 1)
+  assert.match(multiple.stderr, /No-view lifecycle disposable installation requires --single-install/u)
+  for (const result of [run(), run('--disposable-installed', '--single-install')]) {
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /Require a private package proof/u)
+  }
 })
 
 test('packaged bundled installed scene is exclusive and requires disposable single-install before package validation', () => {

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import { LAUNCHER_COMMAND_FALLBACK_SETTING } from '../src/launcher-command-fallbacks.ts'
 import { LauncherPersistenceRepository } from '../src/launcher-persistence.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
@@ -67,7 +68,62 @@ export async function prepareNoViewLifecycleProof(fixture, userData) {
     primary: scheduled.name, interval, sourceSeal: fingerprintMacBundle(fixture) } }
 }
 
-export async function runNoViewLifecycleProof(page, { fixtures, phase, shot, activeChildren }) {
+function readSchedule({ install, identity }) {
+  const status = install.noViewRefresh(scheduled.name, identity.digest)
+  assert.equal(status.interval, interval)
+  return status.record
+}
+
+async function pollRefresh(sample, ready, timeout, signal) {
+  const deadline = performance.now() + timeout
+  while (performance.now() < deadline) {
+    signal?.throwIfAborted()
+    const value = sample()
+    if (ready(value)) return value
+    await delay(200, undefined, { signal })
+  }
+  throw Error('Timed out observing the owned refresh')
+}
+
+async function observeAutomaticRun(fixtures, { activeChildren, signal }, previous, since, timeout = 95000) {
+  const children = () => {
+    const active = activeChildren()
+    assert.ok(active.length <= 1, 'Scheduled no-view children overlapped')
+    return active
+  }
+  const read = () => {
+    children()
+    return readSchedule(fixtures)
+  }
+  const [child] = await pollRefresh(children, active => active.length === 1, timeout, signal)
+  const started = await pollRefresh(read, record => Number.isSafeInteger(record?.lastRun) && record.lastRun !== previous.lastRun,
+    10000, signal)
+  assert.equal(started.enabled, true)
+  assert.notEqual(started.revision, previous.revision)
+  assert.ok(started.lastRun - since >= interval, 'Refresh ran before the configured interval')
+  const finished = await pollRefresh(read, record => record?.lastRun === started.lastRun && record.revision !== started.revision,
+    10000, signal)
+  assert.deepEqual([finished.enabled, finished.failures, finished.lastError, finished.launch], [true, 0, undefined, previous.launch])
+  assert.equal(fixtures.install.launchInfo(scheduled.name).subtitle, refreshSubtitle)
+  await pollRefresh(children, active => active.length === 0, 10000, signal)
+  return { child, started, finished, elapsedMs: started.lastRun - since }
+}
+
+const summarize = ({ child, started, finished, elapsedMs }) => ({
+  child, lastRun: started.lastRun, elapsedMs, startedRevision: started.revision, finishedRevision: finished.revision,
+})
+
+export function prepareNoViewLifecycleReopen(fixtures, scope) {
+  const previous = fixtures.restartRecord
+  assert.ok(previous?.enabled && Number.isSafeInteger(previous.lastRun))
+  assert.deepEqual(readSchedule(fixtures), previous, 'The active schedule changed during shutdown')
+  assert.deepEqual(scope.activeChildren(), [])
+  // The saved due time can arrive while the second Launcher is still opening.
+  fixtures.resumedRun = observeAutomaticRun(fixtures, scope, previous, previous.lastRun, 150000)
+  void fixtures.resumedRun.catch(() => {})
+}
+
+export async function runNoViewLifecycleProof(page, { fixtures, phase, shot, activeChildren, signal, recurrence = false, reopened = false }) {
   const { launcher, install, identity } = fixtures
   const search = page.locator('#launcher-search')
   const extensionSearch = page.getByRole('searchbox', { name: 'Search Extension', exact: true })
@@ -75,11 +131,7 @@ export async function runNoViewLifecycleProof(page, { fixtures, phase, shot, act
   const waitForSearchFocus = () => page.waitForFunction(() => document.activeElement?.id === 'launcher-search')
   const assertIdle = () => assert.deepEqual(activeChildren(), [])
   const subtitle = command => install.launchInfo(command.name)?.subtitle
-  const readRefresh = () => {
-    const status = install.noViewRefresh(scheduled.name, identity.digest)
-    assert.equal(status.interval, interval)
-    return status.record
-  }
+  const readRefresh = () => readSchedule(fixtures)
   const assertSelection = async () => {
     const state = await page.evaluate(() => window.tockteamLauncher.userRaycastState())
     assert.equal(state.selectedId, installationId)
@@ -102,6 +154,68 @@ export async function runNoViewLifecycleProof(page, { fixtures, phase, shot, act
   const control = section.getByRole('combobox', { name: 'Background Refresh for ' + scheduled.title, exact: true })
   const refreshRow = control.locator('xpath=../..')
   const openSettings = async () => { await page.locator('#launcher-local-extensions').click(); await control.waitFor() }
+  const scheduledRow = page.locator(`[data-result-id="user-raycast:${installationId}:${scheduled.name}"]`)
+  const showScheduledSearch = async () => {
+    await waitForSearchFocus()
+    await search.fill(scheduled.title)
+    await scheduledRow.waitFor()
+  }
+  const assertScheduledSearch = async () => {
+    await waitForSearchFocus()
+    assert.equal(await search.inputValue(), scheduled.title)
+    assert.equal(await scheduledRow.isVisible(), true)
+    assert.equal(await extensionSearch.count(), 0)
+    await assertSelection()
+  }
+  const captureEnabled = async (record, file) => {
+    await openSettings()
+    const time = refreshRow.locator('time')
+    await time.waitFor()
+    assert.equal(await control.inputValue(), 'on')
+    assert.equal(await time.getAttribute('datetime'), new Date(record.lastRun).toISOString())
+    await refreshRow.scrollIntoViewIfNeeded()
+    await shot(file)
+  }
+  const turnOff = async previous => {
+    await control.selectOption('off')
+    const disabled = await waitFor(readRefresh, record => record?.enabled === false, 10000)
+    assert.equal(disabled.lastRun, previous.lastRun)
+    assert.notEqual(disabled.revision, previous.revision)
+    await waitFor(() => section.getAttribute('aria-busy'), value => value === 'false', 10000)
+    assert.equal(await control.inputValue(), 'off')
+    assertIdle()
+    return disabled
+  }
+
+  if (reopened) {
+    phase('no-view-refresh-resume-after-restart')
+    await assertSearchPrivacy()
+    await showScheduledSearch()
+    const run = await fixtures.resumedRun
+    await assertScheduledSearch()
+    await captureEnabled(run.finished, 'packaged-no-view-refresh-reopened.png')
+    phase('no-view-refresh-off-through-next-interval')
+    const disabled = await turnOff(run.finished)
+    const offAt = Date.now()
+    const through = disabled.lastRun + interval + 2000
+    assert.ok(offAt < disabled.lastRun + interval, 'Disable was observed after the next due window')
+    do {
+      signal?.throwIfAborted()
+      assert.deepEqual(readRefresh(), disabled)
+      assertIdle()
+      await delay(250, undefined, { signal })
+    } while (Date.now() < through)
+    assert.deepEqual(readRefresh(), disabled)
+    assertIdle()
+    assert.equal(await refreshRow.locator('time').getAttribute('datetime'), new Date(disabled.lastRun).toISOString())
+    assert.equal(await control.inputValue(), 'off')
+    await assertSearchPrivacy()
+    assert.equal(install.noViewRefresh(fallback.name, identity.digest).record, undefined)
+    await shot('packaged-no-view-refresh-off.png')
+    return { children: [run.child], beforeRestart: fixtures.restartRecord.revision, run: summarize(run),
+      offAt, offObservedThrough: Date.now(), offLastRun: disabled.lastRun, offRevision: disabled.revision,
+      launcherFocusPreserved: true, fallbackRefreshRecordAbsent: true }
+  }
 
   phase('no-view-fallback-invocation')
   assert.equal((await surface()).singleClickBehavior, 'selectSearchResultItem')
@@ -139,47 +253,32 @@ export async function runNoViewLifecycleProof(page, { fixtures, phase, shot, act
   await waitFor(() => section.getAttribute('aria-busy'), value => value === 'false', 10000)
   assertIdle()
   await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
-  await waitForSearchFocus()
-  await search.fill(scheduled.title)
-  const scheduledRow = page.locator(`[data-result-id="user-raycast:${installationId}:${scheduled.name}"]`)
-  await scheduledRow.waitFor()
+  await showScheduledSearch()
 
   phase('no-view-automatic-refresh-wait')
-  const [refreshChild] = await waitFor(activeChildren, children => children.length === 1, 95000)
-  assert.notEqual(refreshChild, fallbackChild)
-  const started = await waitFor(readRefresh, record => record?.lastRun !== undefined, 10000)
-  assert.equal(started.enabled, true)
-  assert.notEqual(started.revision, configured.revision)
-  assert.ok(started.lastRun - enabledAt >= interval, 'Refresh ran before the configured interval')
-  const finished = await waitFor(readRefresh, record => record?.lastRun === started.lastRun && record.revision !== started.revision, 10000)
-  assert.equal(finished.enabled, true)
-  assert.equal(finished.failures, 0)
-  assert.equal(finished.lastError, undefined)
-  assert.equal(subtitle(scheduled), refreshSubtitle)
-  await waitFor(activeChildren, children => children.length === 0, 10000)
-  await waitForSearchFocus()
-  assert.equal(await search.inputValue(), scheduled.title)
-  assert.equal(await scheduledRow.isVisible(), true)
-  assert.equal(await extensionSearch.count(), 0)
-  await assertSelection()
+  const first = await observeAutomaticRun(fixtures, { activeChildren, signal }, configured, enabledAt)
+  assert.notEqual(first.child, fallbackChild)
+  await assertScheduledSearch()
+  const result = { children: [fallbackChild, first.child], fallbackInputsVerified: true, historyInputsAbsent: true,
+    noCommandView: true, fallbackRefreshRecordAbsent: true, automaticElapsedMs: first.elapsedMs, lastRun: first.finished.lastRun,
+    backgroundInputsVerified: true, launcherFocusPreserved: true }
+
+  if (recurrence) {
+    phase('no-view-automatic-refresh-recurrence')
+    const second = await observeAutomaticRun(fixtures, { activeChildren, signal }, first.finished, first.finished.lastRun)
+    assert.ok(!result.children.includes(second.child))
+    await assertScheduledSearch()
+    await captureEnabled(second.finished, 'packaged-no-view-refresh-recurring.png')
+    await assertSearchPrivacy()
+    assert.equal(install.noViewRefresh(fallback.name, identity.digest).record, undefined)
+    fixtures.restartRecord = second.finished
+    return { ...result, children: [...result.children, second.child], enabledAt, runs: [summarize(first), summarize(second)] }
+  }
 
   phase('no-view-automatic-refresh-disable')
-  await openSettings()
-  const time = refreshRow.locator('time')
-  await time.waitFor()
-  assert.equal(await time.getAttribute('datetime'), new Date(started.lastRun).toISOString())
-  await refreshRow.scrollIntoViewIfNeeded()
-  await shot('packaged-no-view-automatic-refresh.png')
-  await control.selectOption('off')
-  const disabled = await waitFor(readRefresh, record => record?.enabled === false, 10000)
-  assert.equal(disabled.lastRun, started.lastRun)
-  assert.notEqual(disabled.revision, finished.revision)
-  await waitFor(() => section.getAttribute('aria-busy'), value => value === 'false', 10000)
-  assert.equal(await control.inputValue(), 'off')
-  assertIdle()
+  await captureEnabled(first.finished, 'packaged-no-view-automatic-refresh.png')
+  await turnOff(first.finished)
   await assertSearchPrivacy()
   assert.equal(install.noViewRefresh(fallback.name, identity.digest).record, undefined)
-  return { children: [fallbackChild, refreshChild], fallbackInputsVerified: true, historyInputsAbsent: true,
-    noCommandView: true, fallbackRefreshRecordAbsent: true, automaticElapsedMs: started.lastRun - enabledAt, lastRun: started.lastRun,
-    backgroundInputsVerified: true, launcherFocusPreserved: true, explicitOffRetainedLastRun: true }
+  return { ...result, explicitOffRetainedLastRun: true }
 }

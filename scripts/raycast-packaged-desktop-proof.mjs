@@ -327,8 +327,12 @@ async function main(){
       load:()=>import('./raycast-command-arguments-proof-scene.mjs').then(({prepareCommandArgumentsProof:prepare,runCommandArgumentsProof:run})=>({prepare,run}))},
     'search-fallbacks': {label:'Search fallbacks',reportKey:'searchFallbacks',checkpoint:'afterSearchFallbacks',
       load:()=>import('./raycast-search-fallbacks-proof-scene.mjs').then(({prepareSearchFallbacksProof:prepare,runSearchFallbacksProof:run})=>({prepare,run}))},
-    'no-view-lifecycle': {label:'No-view lifecycle',reportKey:'noViewLifecycle',checkpoint:'afterNoViewLifecycle',
-      load:()=>import('./raycast-no-view-lifecycle-proof-scene.mjs').then(({prepareNoViewLifecycleProof:prepare,runNoViewLifecycleProof:run})=>({prepare,run}))},
+    'no-view-lifecycle': {label:'No-view lifecycle',reportKey:'noViewLifecycle',checkpoint:'afterNoViewLifecycle',singleDisposableInstall:true,
+      load:()=>import('./raycast-no-view-lifecycle-proof-scene.mjs').then(({prepareNoViewLifecycleProof:prepare,runNoViewLifecycleProof,prepareNoViewLifecycleReopen})=>({
+        prepare,
+        run:(page, options)=>runNoViewLifecycleProof(page,{...options,recurrence:disposableInstalled}),
+        ...(disposableInstalled?{prepareReopen:prepareNoViewLifecycleReopen}:{}),
+      }))},
   }
   const signedProof=signedScenes[scene]
   const signedCommandScene=signedProof!==undefined
@@ -666,7 +670,7 @@ async function main(){
         assert.equal(acknowledged,true)
         signal.throwIfAborted()
       }:undefined
-      commandReport.flow=await proof.run(page,{fixtures,phase,shot,activeChildren,cdp,evaluateMain,applyLightAppearance,
+      commandReport.flow=await proof.run(page,{fixtures,phase,shot,activeChildren,cdp,evaluateMain,applyLightAppearance,signal,
         verifyCurrentExpressions:scene==='date-controls'&&Boolean(privateInstall)})
       session[signedProof.checkpoint]=await launched.focus.checkpoint('after-'+scene)
       const exit=appExits.get(child)
@@ -675,9 +679,9 @@ async function main(){
       assert.deepEqual(session.normalExit,{code:0,signal:null})
       assert.deepEqual(activeChildren(),[])
       if(proof.prepareReopen){
-        await proof.prepareReopen(fixtures)
+        await proof.prepareReopen(fixtures,{activeChildren,signal})
         const reopened=await start(signal,2)
-        commandReport.reopened=await proof.run(page,{fixtures,phase,shot,activeChildren,cdp,evaluateMain,reopened:true})
+        commandReport.reopened=await proof.run(page,{fixtures,phase,shot,activeChildren,cdp,evaluateMain,reopened:true,signal})
         reopened[signedProof.checkpoint]=await launched.focus.checkpoint('after-'+scene+'-reopen')
         const reopenedExit=appExits.get(child)
         await shutdown(reopened)
