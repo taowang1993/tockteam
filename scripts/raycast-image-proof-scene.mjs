@@ -5,9 +5,13 @@ import { createServer } from 'node:http'
 import { join } from 'node:path'
 import { crc32, deflateSync } from 'node:zlib'
 import { waitFor } from './launcher-packaged-smoke.mjs'
+import { menuGIF, menuJPEG, menuWebP } from '../tests/fixtures/user-raycast-menu-rasters.ts'
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 const loopbackColor = Object.freeze([232, 145, 24, 255])
+const rasters = Object.freeze({ JPEG: menuJPEG, GIF: menuGIF, WebP: menuWebP })
+const rasterTint = Object.freeze({ light: '#2468ac', dark: '#c0ffee', adjustContrast: false })
+const decodeRaster = source => Buffer.from(source.slice(source.indexOf(',') + 1), 'base64')
 function pngChunk(type, data) {
   const name = Buffer.from(type, 'ascii'), checksumInput = Buffer.concat([name, data])
   const result = Buffer.allocUnsafe(12 + data.length)
@@ -32,21 +36,23 @@ export function solidPng(rgba) {
   ])
 }
 
-function requireLoopbackImageURL(value) {
+function requireLoopbackImageURL(value, widerRasters) {
   assert.equal(typeof value, 'string', 'A loopback image URL is required')
-  const match = /^http:\/\/127\.0\.0\.1:(\d{1,5})\/image\.png$/u.exec(value)
-  assert.ok(match, 'Image URL must be exactly http://127.0.0.1:<port>/image.png without credentials, query, or fragment')
+  const match = /^http:\/\/127\.0\.0\.1:(\d{1,5})\/image\.(png|webp)$/u.exec(value)
+  const extension = widerRasters ? 'webp' : 'png'
+  assert.ok(match?.[2] === extension, 'Image URL must be exactly http://127.0.0.1:<port>/image.' + extension + ' without credentials, query, or fragment')
   const port = Number(match[1])
   assert.ok(Number.isInteger(port) && port >= 1 && port <= 65535, 'Loopback image URL port must be valid')
   return value
 }
 
-export function prepareImageProofFixture(directory, remoteURL) {
-  const url = requireLoopbackImageURL(remoteURL), directoryStat = lstatSync(directory)
+export function prepareImageProofFixture(directory, remoteURL, { widerRasters = false } = {}) {
+  const url = requireLoopbackImageURL(remoteURL, widerRasters), directoryStat = lstatSync(directory)
   assert.ok(directoryStat.isDirectory() && !directoryStat.isSymbolicLink(), 'Image fixture root must be a real directory')
   assert.equal(realpathSync(directory), directory)
   assert.ok(directoryStat.uid === process.getuid() && (directoryStat.mode & 0o077) === 0, 'Image fixture root must be private and owned')
   assert.deepEqual(readdirSync(directory), [], 'Image fixture root must be empty')
+  if (widerRasters) return prepareRasterFixture(directory, url)
 
   const colors = Object.freeze({
     red: Object.freeze([240, 16, 32, 255]), blue: Object.freeze([24, 48, 232, 255]),
@@ -130,15 +136,87 @@ exports.default = Root
   })
 }
 
+function prepareRasterFixture(directory, remoteURL) {
+  const asset = 'owned-raster.jpg'
+  const bytes = decodeRaster(menuJPEG)
+  const manifest = {
+    name: 'raster-image-proof', title: 'Raster Image Proof', author: 'Fixture Author',
+    commands: [{ name: 'show', title: 'Show Images', mode: 'view' }],
+  }
+  const command = `Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1500)
+const React = require('react')
+const { Grid, List, Detail, Form, Image, ActionPanel, Action, useNavigation } = require('@raycast/api')
+global.fetch = () => { throw Error('Host owns declared image resources') }
+const h = React.createElement
+const sources = ${JSON.stringify({ JPEG: asset, GIF: menuGIF, WebP: remoteURL })}
+const tintColor = ${JSON.stringify(rasterTint)}
+const names = Object.keys(sources)
+const icon = (name, source = sources[name]) => ({ source, mask: Image.Mask.Circle, tintColor })
+
+function BackAction() {
+  const { pop } = useNavigation()
+  return h(ActionPanel, null, h(Action, { title: 'Back to Images', onAction: pop }))
+}
+function ListScene() {
+  const { pop } = useNavigation()
+  const [calls, setCalls] = React.useState(0)
+  return h(List, null, h(List.Item, {
+    id: 'raster-list', title: 'Raster Actions', subtitle: 'Raster Action Calls ' + calls,
+    actions: h(ActionPanel, null,
+      ...names.map(name => h(Action, {
+        key: name, title: name + ' Action', icon: icon(name), onAction: () => setCalls(value => value + 1),
+      })),
+      h(Action, { title: 'Back to Images', onAction: pop })),
+  }))
+}
+function DetailScene() {
+  return h(Detail, {
+    markdown: 'Owned raster metadata',
+    metadata: h(Detail.Metadata, null, ...names.map(name => h(Detail.Metadata.Label, { key: name, title: name, icon: icon(name) }))),
+    actions: h(BackAction),
+  })
+}
+function PickerScene() {
+  return h(Form, { actions: h(BackAction) }, h(Form.Dropdown, {
+    id: 'image-picker', title: 'Image Picker', value: 'JPEG', onChange: () => {},
+  }, ...names.map(name => h(Form.Dropdown.Item, {
+    key: name, value: name, title: name,
+    icon: name === 'WebP' ? { ...icon(name, 'missing-owned.webp'), fallback: sources.WebP } : icon(name),
+  }))))
+}
+exports.default = function Root() {
+  const { push } = useNavigation()
+  const actions = h(ActionPanel, null,
+    h(Action, { title: 'Show List Images', onAction: () => push(h(ListScene)) }),
+    h(Action, { title: 'Show Detail Images', onAction: () => push(h(DetailScene)) }),
+    h(Action, { title: 'Show Picker Images', onAction: () => push(h(PickerScene)) }))
+  return h(Grid, { columns: 4, inset: 'md', actions }, ...names.map(name => h(Grid.Item, {
+    key: name, id: 'raster-' + name.toLowerCase(), title: name, content: icon(name),
+  })))
+}
+`
+  writeFileSync(join(directory, 'package.json'), JSON.stringify(manifest, null, 2) + '\n', { mode: 0o600, flag: 'wx' })
+  writeFileSync(join(directory, 'show.js'), command, { mode: 0o600, flag: 'wx' })
+  mkdirSync(join(directory, 'assets'), { mode: 0o700 })
+  writeFileSync(join(directory, 'assets', asset), bytes, { mode: 0o600, flag: 'wx' })
+  return Object.freeze({
+    command: 'show', title: manifest.title, remoteURL, remoteBytes: decodeRaster(menuWebP),
+    asset: Object.freeze({ name: asset, sha256: hash(bytes), dimensions: [2, 2] }),
+  })
+}
+
 /** A single owned loopback resource, closed by the existing packaged-proof stop path. */
-export async function startImageProofServer(remoteURL, bytes) {
-  const url = new URL(requireLoopbackImageURL(remoteURL))
-  assert.ok(Buffer.isBuffer(bytes) && bytes.length <= 16384 && bytes.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex')))
+export async function startImageProofServer(remoteURL, bytes, { widerRasters = false } = {}) {
+  const url = new URL(requireLoopbackImageURL(remoteURL, widerRasters))
+  assert.ok(Buffer.isBuffer(bytes) && bytes.length <= 16384)
+  if (widerRasters) assert.ok(bytes.equals(decodeRaster(menuWebP)), 'Unexpected WebP fixture bytes')
+  else assert.ok(bytes.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex')))
+  const mime = widerRasters ? 'image/webp' : 'image/png'
   const requests = [], body = Buffer.from(bytes)
   const server = createServer((request, response) => {
-    const status = requests.length >= 64 ? 429 : request.method === 'GET' && request.url === '/image.png' ? 200 : 404
+    const status = requests.length >= 64 ? 429 : request.method === 'GET' && request.url === url.pathname ? 200 : 404
     if (requests.length <= 64) requests.push({ method: request.method, path: request.url, status, recordedAt: new Date().toISOString() })
-    response.writeHead(status, { 'content-type': 'image/png', 'content-length': status === 200 ? body.length : 0, 'cache-control': 'no-store' })
+    response.writeHead(status, { 'content-type': mime, 'content-length': status === 200 ? body.length : 0, 'cache-control': 'no-store' })
     response.end(status === 200 ? body : undefined)
   })
   server.requestTimeout = server.headersTimeout = 5000
@@ -188,7 +266,7 @@ export async function screenshotSamples(page, bytes, points) {
   }, { png: bytes.toString('base64'), points })
 }
 
-export async function runImageProof(page, { phase, shot, theme, activeChildren }) {
+export async function runImageProof(page, { phase, shot, theme, activeChildren, widerRasters = false }) {
   assert.ok(theme === 'light' || theme === 'dark')
   const light = theme === 'light', red = [240, 16, 32, 255], blue = [24, 48, 232, 255]
   const pairColor = light ? red : blue, tintColor = light ? [255, 0, 0, 255] : [0, 0, 255, 255]
@@ -203,46 +281,57 @@ export async function runImageProof(page, { phase, shot, theme, activeChildren }
   const capture = async (scene, specifications) => {
     phase('image-' + theme + '-' + scene)
     for (const specification of specifications) {
-      await page.locator(specification.selector).waitFor({ state: 'visible' })
-      await page.waitForFunction(selector => {
-        const frame = document.querySelector(selector), image = frame?.querySelector('img')
+      const { selector, index, source } = specification
+      const locator = page.locator(selector)
+      await (index === undefined ? locator : locator.nth(index)).waitFor({ state: 'visible' })
+      await page.waitForFunction(({ selector, index, source }) => {
+        const frame = document.querySelectorAll(selector)[index ?? 0], image = frame?.querySelector('img')
         return image?.complete === true && image.naturalWidth > 0 && image.naturalHeight > 0
-      }, specification.selector)
+          && (source === undefined || image.currentSrc === source)
+      }, { selector, index, source })
     }
     const elements = await page.evaluate(specifications => specifications.map(specification => {
-      const element = document.querySelector(specification.selector), image = element.querySelector('img'), bounds = element.getBoundingClientRect()
+      const element = document.querySelectorAll(specification.selector)[specification.index ?? 0]
+      const image = element.querySelector('img'), bounds = element.getBoundingClientRect()
       if (bounds.width < 8 || bounds.height < 8) throw Error('Image frame too small to sample')
       const actionIcon = element.closest('[data-slot="action-icon"]')
-      if (actionIcon && (actionIcon.getAttribute('aria-hidden') !== 'true' || !image.currentSrc.startsWith('data:image/png;base64,'))) {
-        throw Error('Action icons must remain decorative and receive inert PNG data')
+      if (actionIcon && (actionIcon.getAttribute('aria-hidden') !== 'true' || (specification.source === undefined && !image.currentSrc.startsWith('data:image/png;base64,')))) {
+        throw Error('Action icons must remain decorative and receive inert image data')
       }
       let backdrop
-      if (specification.mask) {
+      if (specification.mask && specification.source === undefined) {
         backdrop = { x: bounds.x - 4, y: bounds.y + bounds.height * 0.02 }
         const backdropOwner = actionIcon?.parentElement ?? element.parentElement
         if (document.elementFromPoint(backdrop.x, backdrop.y) !== backdropOwner) throw Error('Mask backdrop sample must belong to the adjacent empty padding')
-      }
+      } else if (specification.mask && !getComputedStyle(element).clipPath.startsWith('circle(')) throw Error('Raster image lost its Circle mask')
       return { name: specification.name, selector: specification.selector, bounds: { x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height }, backdrop, natural: [image.naturalWidth, image.naturalHeight], sourceShaInput: image.currentSrc }
     }), specifications)
-    for (const element of elements) {
-      assert.deepEqual(element.natural, [32, 32], element.name + ' real decoder dimensions')
+    for (const [index, element] of elements.entries()) {
+      const source = specifications[index].source
+      assert.deepEqual(element.natural, source === undefined ? [32, 32] : [2, 2], element.name + ' real decoder dimensions')
+      if (source !== undefined) assert.equal(element.sourceShaInput, source, element.name + ' exact source bytes')
       element.currentSrcSha256 = hash(element.sourceShaInput); delete element.sourceShaInput
     }
     const points = elements.map(element => ({ name: element.name, x: element.bounds.x + element.bounds.width / 2, y: element.bounds.y + element.bounds.height / 2 }))
     const masks = specifications.filter(specification => specification.mask)
-    for (const { name, mask } of masks) {
+    for (const { name, mask, source } of masks) {
       const { bounds, backdrop } = elements.find(element => element.name === name)
       points.push({ name: name + '-clipped', x: bounds.x + bounds.width * 0.02, y: bounds.y + bounds.height * 0.02 })
-      points.push({ name: name + '-backdrop', ...backdrop })
+      if (source === undefined) points.push({ name: name + '-backdrop', ...backdrop })
       if (mask === 'rounded') points.push({ name: name + '-interior', x: bounds.x + bounds.width * 0.1, y: bounds.y + bounds.height * 0.1 })
     }
     const bytes = await shot('packaged-images-' + theme + '-' + scene + '.png', theme)
     const pixels = await screenshotSamples(page, bytes, points)
     for (const specification of specifications) assertPixel(pixels.find(pixel => pixel.name === specification.name).rgba, specification.expected, theme + ' ' + specification.name)
-    for (const { name, mask, expected } of masks) {
+    for (const { name, mask, expected, source } of masks) {
+      const corner = pixels.find(pixel => pixel.name === name + '-clipped').rgba
+      if (source !== undefined) {
+        assert.ok(corner.slice(0, 3).some((value, index) => Math.abs(value - expected[index]) > 20), name + ' clipped corner differs from its tint')
+        continue
+      }
       const backdrop = pixels.find(pixel => pixel.name === name + '-backdrop').rgba
       assert.ok(backdrop.some((value, index) => index < 3 && Math.abs(value - expected[index]) > 20), 'The adjacent mask backdrop differs from the mask source')
-      assertPixel(pixels.find(pixel => pixel.name === name + '-clipped').rgba, backdrop, name + ' clipped corner reveals the adjacent backdrop')
+      assertPixel(corner, backdrop, name + ' clipped corner reveals the adjacent backdrop')
       if (mask === 'rounded') assertPixel(pixels.find(pixel => pixel.name === name + '-interior').rgba, expected, name + ' preserves its interior corner')
     }
     result.scenes.push({ scene, elements, pixels, screenshotSha256: hash(bytes) })
@@ -253,8 +342,23 @@ export async function runImageProof(page, { phase, shot, theme, activeChildren }
   await page.locator('#launcher-search').fill('Show Images')
   await page.getByRole('option').filter({ hasText: 'Show Images' }).first().waitFor()
   await page.locator('#launcher-search').press('Enter')
-  await page.locator(gridFrame('pair')).waitFor({ state: 'visible' })
+  const firstGrid = gridFrame(widerRasters ? 'raster-jpeg' : 'pair')
+  await page.locator(firstGrid).waitFor({ state: 'visible' })
   const [child] = await waitFor(activeChildren, children => children.length === 1, 15000)
+  if (widerRasters) {
+    await runRasterScenes(page, { action, actionIcon, capture, gridFrame, firstGrid, light })
+    result.widerRasters = true
+  } else {
+    await runPngScenes(page, { action, actionIcon, capture, gridFrame, light, red, blue, pairColor, tintColor })
+  }
+  assert.deepEqual(activeChildren(), [child])
+  await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
+  await page.locator('#launcher-search').waitFor()
+  await waitFor(activeChildren, children => children.length === 0, 15000)
+  return { ...result, children: [child], childRetired: true, actionCalls: 1 }
+}
+
+async function runPngScenes(page, { action, actionIcon, capture, gridFrame, light, red, blue, pairColor, tintColor }) {
   await capture('grid', [
     { name: 'pair', selector: gridFrame('pair'), expected: pairColor },
     { name: 'fallback', selector: gridFrame('fallback'), expected: light ? [24, 216, 48, 255] : blue },
@@ -301,9 +405,37 @@ export async function runImageProof(page, { phase, shot, theme, activeChildren }
   await picker.press('Escape')
   await action('Back to Images')
   await page.locator(gridFrame('pair')).waitFor()
-  assert.deepEqual(activeChildren(), [child])
-  await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
-  await page.locator('#launcher-search').waitFor()
-  await waitFor(activeChildren, children => children.length === 0, 15000)
-  return { ...result, children: [child], childRetired: true, actionCalls: 1 }
+}
+
+async function runRasterScenes(page, { action, actionIcon, capture, gridFrame, firstGrid, light }) {
+  const expected = light ? [36, 104, 172, 255] : [192, 255, 238, 255]
+  const specs = (selector, indexed = false) => Object.entries(rasters).map(([name, source], index) => ({
+    name, source, selector: selector(name), index: indexed ? index : undefined, expected, mask: 'circle',
+  }))
+  const back = async () => {
+    await action('Back to Images')
+    await page.locator(firstGrid).waitFor()
+  }
+  await capture('grid', specs(name => gridFrame('raster-' + name.toLowerCase())))
+
+  await action('Show List Images')
+  const list = page.locator('[data-item-id="raster-list"]')
+  await list.waitFor()
+  await page.getByRole('button', { name: 'Actions', exact: true }).click()
+  await capture('list-actions', specs(name => actionIcon(name + ' Action')))
+  await action('WebP Action')
+  await list.getByText('Raster Action Calls 1', { exact: true }).waitFor()
+  await back()
+
+  await action('Show Detail Images')
+  await page.getByLabel('Extension Detail', { exact: true }).waitFor()
+  await capture('detail', specs(() => '[data-slot="detail-metadata-icon"] [data-grid-image-light]', true))
+  await back()
+
+  await action('Show Picker Images')
+  const picker = page.getByRole('combobox', { name: 'Search Image Picker', exact: true })
+  await picker.click()
+  await capture('picker', specs(() => '[role="listbox"] [role="option"] [data-slot="dropdown-icon"] [data-grid-image-light]', true))
+  await picker.press('Escape')
+  await back()
 }

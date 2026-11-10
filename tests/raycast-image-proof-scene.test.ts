@@ -6,6 +6,7 @@ import { Script } from 'node:vm'
 import test from 'node:test'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { resolveUserRaycastImageAsset } from '../src/user-raycast-image-assets.ts'
+import { menuGIF, menuJPEG, menuWebP } from './fixtures/user-raycast-menu-rasters.ts'
 // @ts-expect-error First-party packaged image verification scene.
 const { prepareImageProofFixture, startImageProofServer } = await import('../scripts/raycast-image-proof-scene.mjs')
 // Existing first-party loopback port helper; no application launch.
@@ -99,4 +100,30 @@ test('packaged image server serves only the declared PNG and closes its own conn
   assert.equal(rejected.status, 404); await rejected.arrayBuffer()
   assert.deepEqual(server.requests.map((request: { status: number }) => request.status), [200, 404])
   await server.close(); await server.close()
+})
+
+test('the wider raster proof uses an owned JPEG, inline GIF, and a fixed WebP endpoint', async t => {
+  const root = mkdtempSync(join(resolve(import.meta.dirname, '../.cache'), 'raycast-raster-fixture.noindex-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const source = join(root, 'source'); mkdirSync(source, { mode: 0o700 })
+  const url = `http://127.0.0.1:${await freePort()}/image.webp`
+  assert.throws(() => prepareImageProofFixture(source, url))
+  assert.deepEqual(readdirSync(source), [])
+  const fixture = prepareImageProofFixture(source, url, { widerRasters: true })
+  const command = readFileSync(join(source, 'show.js'), 'utf8')
+  new Script(command)
+  assert.equal(resolveUserRaycastImageAsset(fixture.asset.name, join(source, 'assets')), menuJPEG)
+  assert.ok(command.includes(menuGIF) && command.includes(url))
+  const install = new UserRaycastInstall(join(root, 'installed'))
+  assert.equal(install.prepare(source, 'show').command, 'show')
+  const server = await startImageProofServer(url, fixture.remoteBytes, { widerRasters: true })
+  t.after(() => server.close())
+  const response = await fetch(url)
+  assert.equal(response.status, 200)
+  assert.equal(response.headers.get('content-type'), 'image/webp')
+  assert.equal(`data:image/webp;base64,${Buffer.from(await response.arrayBuffer()).toString('base64')}`, menuWebP)
+  const rejected = await fetch(url.replace('/image.webp', '/image.png'))
+  assert.equal(rejected.status, 404); await rejected.arrayBuffer()
+  assert.deepEqual(server.requests.map((request: { status: number }) => request.status), [200, 404])
+  await server.close()
 })

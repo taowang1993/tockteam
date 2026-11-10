@@ -254,7 +254,7 @@ const profileInventory = root => {
 }
 
 async function main(){
-  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'command-nicknames-only':{type:'boolean'},'command-visibility-only':{type:'boolean'},'command-arguments-only':{type:'boolean'},'form-editing-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'},'no-view-lifecycle-only':{type:'boolean'},'bundled-installed-only':{type:'boolean'},'reviewed-installed-only':{type:'boolean'},'reviewed-installed-guards-only':{type:'boolean'},'reviewed-installed-color-menu-only':{type:'boolean'},'reviewed-installed-notion-default-only':{type:'boolean'},'reviewed-runtime-approved':{type:'boolean'},'cold-command-link-only':{type:'boolean'},'warm-command-link-only':{type:'boolean'},'open-url-command-link-only':{type:'boolean'},'date-controls-only':{type:'boolean'},'form-presentation-only':{type:'boolean'},'preferences-editor-only':{type:'boolean'},'extension-actions-only':{type:'boolean'},'sdk-storage-only':{type:'boolean'},'sdk-environment-only':{type:'boolean'},'sdk-toast-only':{type:'boolean'},'sdk-toast-expiry-only':{type:'boolean'},'date-appearance':{type:'string'},'owned-window-close-only':{type:'boolean'},'collection-viewport-only':{type:'boolean'},'collection-grid-only':{type:'boolean'},'detail-only':{type:'boolean'},'detail-media-only':{type:'boolean'},'install-approval-only':{type:'boolean'}}})
+  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'wider-raster-images':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'command-nicknames-only':{type:'boolean'},'command-visibility-only':{type:'boolean'},'command-arguments-only':{type:'boolean'},'form-editing-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'},'no-view-lifecycle-only':{type:'boolean'},'bundled-installed-only':{type:'boolean'},'reviewed-installed-only':{type:'boolean'},'reviewed-installed-guards-only':{type:'boolean'},'reviewed-installed-color-menu-only':{type:'boolean'},'reviewed-installed-notion-default-only':{type:'boolean'},'reviewed-runtime-approved':{type:'boolean'},'cold-command-link-only':{type:'boolean'},'warm-command-link-only':{type:'boolean'},'open-url-command-link-only':{type:'boolean'},'date-controls-only':{type:'boolean'},'form-presentation-only':{type:'boolean'},'preferences-editor-only':{type:'boolean'},'extension-actions-only':{type:'boolean'},'sdk-storage-only':{type:'boolean'},'sdk-environment-only':{type:'boolean'},'sdk-toast-only':{type:'boolean'},'sdk-toast-expiry-only':{type:'boolean'},'date-appearance':{type:'string'},'owned-window-close-only':{type:'boolean'},'collection-viewport-only':{type:'boolean'},'collection-grid-only':{type:'boolean'},'detail-only':{type:'boolean'},'detail-media-only':{type:'boolean'},'install-approval-only':{type:'boolean'}}})
   const singleInstall=values['single-install']===true
   const reviewedInstalledOnly=values['reviewed-installed-only']===true
   const reviewedInstalledGuardsOnly=values['reviewed-installed-guards-only']===true
@@ -341,6 +341,9 @@ async function main(){
   const signedProof=signedScenes[scene]
   const signedCommandScene=signedProof!==undefined
   const disposableInstalled=values['disposable-installed']===true
+  const widerRasters=values['wider-raster-images']===true
+  assert.ok(!widerRasters||imageOnly&&disposableInstalled&&singleInstall,
+    'Wider raster image verification requires --image-only, --disposable-installed and --single-install')
   if(scene==='form-presentation'||scene==='preferences-editor'||scene==='extension-actions'||scene==='sdk-storage'||scene==='sdk-environment'||scene==='sdk-toast'||scene==='sdk-toast-expiry'||scene==='command-arguments'||scene==='form-editing')assert.ok(disposableInstalled&&singleInstall,
     signedProof.label+' verification requires --disposable-installed and --single-install')
   const installedIconEditor=iconEditorOnly&&disposableInstalled
@@ -380,7 +383,8 @@ async function main(){
   if(bundledScene)await bundledScene.prepareBundledInstalledProof(userData)
   const storageFixtures=storageOnly?prepareBuildStorageProof(userData):undefined
   const imageScene=imageOnly?await import('./raycast-image-proof-scene.mjs'):undefined
-  const imageFixtures=imageOnly?imageScene.prepareImageProofFixture(fixture,'http://127.0.0.1:'+await freePort()+'/image.png'):undefined
+  const imageFixtures=imageOnly?imageScene.prepareImageProofFixture(fixture,
+    'http://127.0.0.1:'+await freePort()+(widerRasters?'/image.webp':'/image.png'),{widerRasters}):undefined
   const iconScene=iconEditorOnly?await import('./raycast-icon-editor-proof-scene.mjs'):undefined
   const iconFixtures=iconEditorOnly?iconScene.prepareIconEditorProofFixture(fixture):undefined
   const artworkScene=artworkOnly?await import('./raycast-native-artwork-proof-scene.mjs'):undefined
@@ -777,14 +781,15 @@ async function main(){
       return
     }
     if(imageOnly){
-      imageServer=await imageScene.startImageProofServer(imageFixtures.remoteURL,imageFixtures.remoteBytes)
+      if(widerRasters)report.widerRasters=true
+      imageServer=await imageScene.startImageProofServer(imageFixtures.remoteURL,imageFixtures.remoteBytes,{widerRasters})
       report.imageRequests=imageServer.requests
       const run=async(index,theme)=>{
         const session=await start(signal,index)
         const state=await page.evaluate(()=>window.tockteamLauncher.userRaycastState())
         assert.deepEqual([state.installed,state.enabled,state.launch.command,state.digest],[true,true,imageFixtures.command,candidate.digest])
         const priorRequests=imageServer.requests.length
-        const flow=await imageScene.runImageProof(page,{phase,shot,theme,activeChildren})
+        const flow=await imageScene.runImageProof(page,{phase,shot,theme,activeChildren,widerRasters})
         const requests=imageServer.requests.slice(priorRequests)
         assert.ok(requests.length>0&&requests.every(request=>request.status===200),'Image fixture must receive only successful owned loopback requests')
         session.afterImages=await launched.focus.checkpoint(index===1?'after-image-flow':'after-image-reopen')
