@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync, openSync, closeSync } from 'node:fs'
 import { dirname, isAbsolute, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { spawnOwnedChild, watchTrackedChild } from './trusted-raycast-process.mjs'
 
 const self = fileURLToPath(import.meta.url)
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -31,17 +32,56 @@ export async function bootOwnedChecks(path) {
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
   await window.loadURL('data:text/html,<title>Graph Verification</title><p>Waiting for owned-process verification.</p>')
   window.showInactive()
-  const worker = spawn(plan.node, [self, '--worker', path, hash(readFileSync(path)), String(process.pid), electron.app.commandLine.getSwitchValue('remote-debugging-port')], { detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env } })
-  assert.ok(worker.pid)
-  save(join(plan.privateRoot, 'worker-started.json'), { rootPid: process.pid, workerPid: worker.pid, ppid: process.pid, group: worker.pid, manifestSha256: hash(readFileSync(path)), at: new Date().toISOString() })
-  worker.stdout.on('data', bytes => process.stdout.write(bytes)); worker.stderr.on('data', bytes => process.stderr.write(bytes))
-  worker.on('exit', (code, signal) => {
-    save(join(plan.privateRoot, 'worker-exited.json'), { pid: worker.pid, code, signal, at: new Date().toISOString() })
-    void window.webContents.executeJavaScript(`document.body.textContent = ${JSON.stringify('Checks finished. Awaiting explicit owned-tree cleanup.')}`)
+  const worker = spawnOwnedChild(plan.node, [self, '--worker', path, hash(readFileSync(path)), String(process.pid), electron.app.commandLine.getSwitchValue('remote-debugging-port')], { detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env } })
+  const retire = watchTrackedChild(worker)
+  let limit
+  let retirement
+  const retireWorker = () => {
+    retirement ??= retire(1_000).catch(error => {
+      retirement = undefined
+      throw error
+    })
+    return retirement
+  }
+  let quitPending = false
+  let quitReady = false
+  electron.app.on('before-quit', event => {
+    if (quitReady) return
+    event.preventDefault()
+    clearTimeout(limit)
+    if (quitPending) return
+    quitPending = true
+    void retireWorker().then(() => {
+      quitReady = true
+      electron.app.quit()
+    }).catch(error => {
+      quitPending = false
+      console.error(error)
+    })
   })
-  const limit = setTimeout(() => { try { process.kill(-worker.pid, 'SIGTERM') } catch {} }, Math.max(1, Date.parse(plan.workDeadline) - Date.now()))
-  electron.app.on('before-quit', () => { clearTimeout(limit); try { process.kill(-worker.pid, 'SIGTERM') } catch {} })
   electron.app.on('window-all-closed', () => electron.app.quit())
+  try {
+    assert.ok(worker.pid)
+    save(join(plan.privateRoot, 'worker-started.json'), { rootPid: process.pid, workerPid: worker.pid, ppid: process.pid, group: worker.pid, manifestSha256: hash(readFileSync(path)), at: new Date().toISOString() })
+    worker.stdout.on('data', bytes => process.stdout.write(bytes))
+    worker.stderr.on('data', bytes => process.stderr.write(bytes))
+    worker.on('exit', (code, signal) => {
+      try {
+        save(join(plan.privateRoot, 'worker-exited.json'), { pid: worker.pid, code, signal, at: new Date().toISOString() })
+        if (!window.isDestroyed()) {
+          const text = JSON.stringify('Checks finished. Awaiting explicit owned-tree cleanup.')
+          void window.webContents.executeJavaScript('document.body.textContent = ' + text).catch(error => console.error(error))
+        }
+      } catch (error) { console.error(error) }
+    })
+  } catch (error) {
+    try { await retireWorker() }
+    catch (cleanupError) { throw new AggregateError([error, cleanupError], 'Display verification worker startup and cleanup failed') }
+    throw error
+  }
+  limit = setTimeout(() => {
+    void retireWorker().catch(error => console.error(error))
+  }, Math.max(1, Date.parse(plan.workDeadline) - Date.now()))
 }
 
 async function worker(path, expectedHash, parent, port) {
