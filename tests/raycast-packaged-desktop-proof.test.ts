@@ -582,6 +582,8 @@ for (const { title, label, scene, flag, otherScenes } of [
     otherScenes: ['sdkToastOnly', 'noViewLifecycleOnly', 'reviewedInstalledOnly'] },
   { title: 'Installed Command Arguments', label: 'Installed Command Arguments', scene: 'command-arguments', flag: 'commandArgumentsOnly',
     otherScenes: ['sdkEnvironmentOnly', 'searchFallbacksOnly', 'ownedWindowCloseOnly'] },
+  { title: 'Installed Form Editing', label: 'Installed Form Editing', scene: 'form-editing', flag: 'formEditingOnly',
+    otherScenes: ['formPresentationOnly', 'commandArgumentsOnly', 'sdkEnvironmentOnly'] },
 ]) {
   test('packaged ' + title + ' requires an exclusive signed disposable installation', t => {
     assert.equal(packagedProofScene({ [flag]: true }), scene)
