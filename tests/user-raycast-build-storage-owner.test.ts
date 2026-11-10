@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { spawn, type ChildProcess } from 'node:child_process'
+import type { ChildProcess } from 'node:child_process'
 import { EventEmitter } from 'node:events'
 import { lstatSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -10,6 +10,7 @@ import { build, stop } from 'esbuild'
 import { createUserRaycastBuildWorkspaceStore } from '../src/user-raycast-build-workspaces.ts'
 import { createUserRaycastBuildStorageOwner, type UserRaycastBuildStorageOwner } from '../src/user-raycast-build-storage-owner.ts'
 import { decodeUserRaycastBuildStorageFrame, encodeUserRaycastBuildStorageFrame, snapshotUserRaycastBuildStorageRequest, type UserRaycastBuildStorageRequest } from '../src/user-raycast-build-storage-protocol.ts'
+import { hasOwnedChildRetired, spawnOwnedChild } from '../src/user-raycast-process.ts'
 
 after(() => stop())
 const tick = () => new Promise<void>(resolve => setImmediate(resolve))
@@ -39,7 +40,7 @@ function respond(child: ChildProcess, transform: (request: UserRaycastBuildStora
   })
 }
 
-test('the real fixed worker counts a private recorded tree and its actual group is stopped', { timeout: 10_000 }, async t => {
+test('the real fixed worker counts a private recorded tree and retires before returning', { timeout: 10_000 }, async t => {
   const f = fixture(t), file = join(f.lease.workspace, 'file.txt'), nested = join(f.lease.workspace, 'source')
   mkdirSync(nested, { mode: 0o700 }); writeFileSync(file, 'five!'); writeFileSync(join(nested, 'leaf'), 'seven!!')
   await build({ entryPoints: [new URL('../src/user-raycast-build-storage-worker.ts', import.meta.url).pathname], outfile: f.workerPath,
@@ -49,12 +50,12 @@ test('the real fixed worker counts a private recorded tree and its actual group 
     assert.equal(options.env.HOME, process.env.HOME)
     assert.equal(options.env.NODE_OPTIONS, undefined); assert.equal(options.env.DYLD_INSERT_LIBRARIES, undefined)
     assert.equal(options.detached, true); assert.equal(options.shell, false); assert.ok(args.includes('--max-old-space-size=64'))
-    const child = spawn(file, args, options); children.push(child); return child
+    const child = spawnOwnedChild(file, args, options); children.push(child); return child
   } })
   const result = await owner.measure([f.lease.id])
   assert.deepEqual(result, [{ id: f.lease.id, state: 'measured', bytes: lstatSync(join(f.lease.workspace, '.tockteam-build-workspace.json')).size + 12, files: 3, directories: 2 }])
   assert.equal(children.length, 1); assert.equal(children[0]!.exitCode, 0)
-  assert.throws(() => process.kill(-children[0]!.pid!, 0), (error: NodeJS.ErrnoException) => error.code === 'ESRCH')
+  assert.equal(hasOwnedChildRetired(children[0]!), true)
   assert.equal(Object.isFrozen(result), true); assert.equal(Object.isFrozen(result[0]), true)
   await owner.close()
 })
@@ -160,11 +161,11 @@ test('the Host deadline stops an owned unresponsive first-party worker before re
   const f = fixture(t), children: ChildProcess[] = []
   writeFileSync(f.workerPath, 'process.stdin.resume(); setInterval(() => {}, 1000)\n')
   const owner = f.owner({ limits: { depth: 1, entries: 1, bytes: 1, milliseconds: 1 }, launch: (file, args, options) => {
-    const child = spawn(file, args, options); children.push(child); return child
+    const child = spawnOwnedChild(file, args, options); children.push(child); return child
   } })
   await assert.rejects(owner.measure([f.lease.id]), /timed out/u)
   assert.equal(children.length, 1); assert.ok(children[0]!.signalCode !== null || children[0]!.exitCode !== null)
-  assert.throws(() => process.kill(-children[0]!.pid!, 0), (error: NodeJS.ErrnoException) => error.code === 'ESRCH')
+  assert.equal(hasOwnedChildRetired(children[0]!), true)
 })
 
 test('retained storage children keep an error listener alive through failed-stop retries', async t => {
