@@ -12,7 +12,7 @@ test('a scheduled no-view run keeps private inputs, publishes only metadata and 
   void pending.catch(() => {})
   try {
     const metadata = await f.waitRuntime(message => message.type === 'metadata')
-    const pid = f.managers[0]!.childPid!
+    const child = f.captureChild(f.managers[0]!)
     assert.equal(starts, 1); assert.equal(finished, false)
     assert.deepEqual(f.messages, [], 'Headless work never publishes a command window frame')
     assert.equal(metadata.subtitle, JSON.stringify({ context: input.launchContext, fallback: input.fallbackText }))
@@ -22,7 +22,7 @@ test('a scheduled no-view run keeps private inputs, publishes only metadata and 
     assert.equal(outcome.succeeded, true, 'A quiet completion still needs a successful command outcome')
     assert.equal(finished, false, 'Public completion waits for owned cleanup')
     closeGate.resolve(); await pending
-    assert.equal(f.owner.liveCommandCount, 0); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    assert.equal(f.owner.liveCommandCount, 0); child.assertRetired()
     assert.deepEqual(f.install.noViewRefresh('source', f.selected.digest).record, saved)
     assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
   } finally { gate.resolve([]); closeGate.resolve(); await f.owner.close(); await pending.catch(() => {}) }
@@ -48,7 +48,7 @@ test('a foreground command cancels scheduled no-view work and waits for its full
   void pending.catch(() => {})
   let foreground: Promise<void> | undefined
   try {
-    await f.waitRuntime(message => message.type === 'metadata'); const pid = f.managers[0]!.childPid!
+    await f.waitRuntime(message => message.type === 'metadata'); const child = f.captureChild(f.managers[0]!)
     f.delayNextClose(() => closeGate.promise)
     foreground = f.owner.startInstalledCommand({ webContentsId: 61 }, f.install, 'view', {
       arguments: { query: '  Target 李  ' }, launchContext: { source: 'Owned', nested: [false, 0, null] }, fallbackText: 'Fallback 文',
@@ -58,7 +58,7 @@ test('a foreground command cancels scheduled no-view work and waits for its full
     assert.equal(f.managers.length, 1, 'No replacement import before scheduled cleanup')
     closeGate.resolve(); await foreground
     await assert.rejects(pending, error => (error as { code?: string }).code === 'cancelled')
-    assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    child.assertRetired()
     assert.equal(f.managers.length, 2); assert.equal(f.owner.liveCommandCount, 1)
     assert.equal(f.messages.some(message => message.type === 'ready' && message.launch?.command === 'source'), false)
     assert.equal(f.nativeCalls(), 0)
@@ -75,7 +75,7 @@ test('foreground priority also cancels a scheduled command while its module is s
   try {
     await f.waitRuntime(message => message.type === 'metadata' && message.subtitle === 'Scheduled Importing')
     assert.equal(f.runtimeMessages.some(message => message.type === 'ready'), false)
-    const pid = f.managers[0]!.childPid!
+    const child = f.captureChild(f.managers[0]!)
     f.delayNextClose(() => closeGate.promise)
     foreground = f.owner.startInstalledCommand({ webContentsId: 61 }, f.install, 'view', {
       arguments: { query: '  Target 李  ' }, launchContext: { source: 'Owned', nested: [false, 0, null] }, fallbackText: 'Fallback 文',
@@ -84,7 +84,7 @@ test('foreground priority also cancels a scheduled command while its module is s
     await new Promise<void>(resolve => setImmediate(resolve)); assert.equal(f.managers.length, 1)
     closeGate.resolve(); await foreground
     await assert.rejects(pending, error => (error as { code?: string }).code === 'cancelled')
-    assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    child.assertRetired()
     assert.equal(f.managers.length, 2); assert.equal(f.runtimeMessages.some(message => message.subtitle === 'Unexpected Run'), false)
   } finally { gate.resolve([]); closeGate.resolve(); await f.owner.close(); await foreground?.catch(() => {}); await pending.catch(() => {}) }
 })

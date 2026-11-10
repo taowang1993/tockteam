@@ -5,6 +5,7 @@ import { hasOwnedChildRetired } from '../../src/user-raycast-process.ts'
 
 export type CapturedChildRetirement = Readonly<{
   pid: number
+  assertRunning(): void
   assertRetired(options?: Readonly<{ group?: boolean }>): void
 }>
 
@@ -70,6 +71,9 @@ export function observeSpawnedChildren(t: TestContext): Observer {
       if (record.receipt) return record.receipt
       const receipt: CapturedChildRetirement = Object.freeze({
         pid,
+        assertRunning(): void {
+          if (record.closed || child.exitCode !== null || child.signalCode !== null) throw new Error('The exact observed child has exited')
+        },
         assertRetired(options: Readonly<{ group?: boolean }> = { group: true }): void {
           const group = options.group ?? true
           if (!record.closed) throw new Error('The observed child has not emitted close')

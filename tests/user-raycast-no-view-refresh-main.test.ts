@@ -19,14 +19,14 @@ test('actual Main records the first manual no-view run and refreshes headlessly 
     const windowFrames = f.messages.length
     await time.advance(61_000)
     await f.waitRuntime(message => message.type === 'metadata' && message.subtitle === 'background:background')
-    const pid = f.managers[1]!.childPid!
+    const child = f.captureChild(f.managers[1]!)
     assert.equal(f.managers.length, 2); assert.equal(f.owner.liveCommandCount, 1)
     assert.equal(f.install.noViewRefresh('source', f.selected.digest).record!.lastRun, 161_000)
     assert.equal(f.install.noViewRefresh('source', f.selected.digest).record!.launch!.launchType, 'userInitiated')
     await time.advance(50_000); assert.equal(f.managers.length, 2); assert.equal(time.timers.size, 1)
     readGate.resolve([])
     await untilUserRaycastRefresh(() => f.owner.liveCommandCount === 0 && time.timers.size === 1, 'scheduled retirement')
-    assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    child.assertRetired()
     assert.equal(f.messages.length, windowFrames); assert.equal(time.peak(), 1)
     assert.equal(f.install.noViewRefresh('source', f.selected.digest).record!.failures, 0)
     assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
@@ -41,13 +41,13 @@ test('canceling an unfinished manual interval command cannot clear a prior refre
   let foreground: Promise<void> | undefined
   try {
     await f.open(); await f.waitRuntime(message => message.subtitle === 'Manual Held')
-    const held = f.install.noViewRefresh('source', f.selected.digest).record!, pid = f.managers[0]!.childPid!
+    const held = f.install.noViewRefresh('source', f.selected.digest).record!, child = f.captureChild(f.managers[0]!)
     assert.equal(held.failures, 1); assert.ok(held.lastError)
     foreground = f.owner.startInstalledCommand({ webContentsId: 61 }, f.install, 'view', {
       arguments: { query: '  Target 李  ' }, launchContext: { source: 'Owned', nested: [false, 0, null] }, fallbackText: 'Fallback 文',
     }, f.selected.digest)
     await foreground
-    assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    child.assertRetired()
     assert.deepEqual(f.install.noViewRefresh('source', f.selected.digest).record, held, 'Canceled manual work has no successful outcome to publish')
     assert.equal(f.managers.length, 2); assert.equal(f.owner.liveCommandCount, 1)
   } finally { gate.resolve([]); await f.refreshScheduler.stop(); await f.owner.close(); await foreground?.catch(() => {}) }
@@ -60,9 +60,9 @@ for (const method of ['closeOwner', 'close'] as const) test(`unfinished manual r
   const gate = Promise.withResolvers<unknown>(); f.holdApplications(() => gate.promise)
   try {
     await f.open(); await f.waitRuntime(message => message.subtitle === 'Held Before Close')
-    const held = f.install.noViewRefresh('source', f.selected.digest).record!, pid = f.managers[0]!.childPid!
+    const held = f.install.noViewRefresh('source', f.selected.digest).record!, child = f.captureChild(f.managers[0]!)
     await (method === 'closeOwner' ? f.owner.closeOwner({ webContentsId: 61 }) : f.owner.close())
-    assert.equal(f.owner.liveCommandCount, 0); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    assert.equal(f.owner.liveCommandCount, 0); child.assertRetired()
     assert.deepEqual(f.install.noViewRefresh('source', f.selected.digest).record, held)
     assert.equal(held.failures, 1); assert.ok(held.lastError)
   } finally { gate.resolve([]); await f.refreshScheduler.stop(); await f.owner.close() }
@@ -110,9 +110,9 @@ test('a due no-view tick leaves an already open foreground command alone until t
       arguments: { query: '  Target 李  ' }, launchContext: { source: 'Owned', nested: [false, 0, null] }, fallbackText: 'Fallback 文',
     }, f.selected.digest)
     await f.ready(); await f.restoreMenus()
-    const pid = f.managers[0]!.childPid!
+    const child = f.captureChild(f.managers[0]!)
     await time.advance(61_000)
-    assert.equal(f.managers.length, 1); assert.equal(f.owner.liveCommandCount, 1); assert.doesNotThrow(() => process.kill(-pid, 0))
+    assert.equal(f.managers.length, 1); assert.equal(f.owner.liveCommandCount, 1); assert.doesNotThrow(() => child.assertRunning())
     assert.deepEqual(f.install.noViewRefresh('source', f.selected.digest).record, saved, 'A skipped tick is not a run')
     await f.owner.closeOwner({ webContentsId: 61 })
     await time.advance(60_000)

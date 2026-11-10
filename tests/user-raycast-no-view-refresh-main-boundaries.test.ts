@@ -98,7 +98,7 @@ test('disabling a running scheduled default waits for its child group before cha
     await f.restoreMenus()
     await advanceToNextTimer(clock)
     await f.waitRuntime(message => message.type === 'metadata' && message.subtitle === 'Held Scheduled Run')
-    const pid = f.managers[0]!.childPid!
+    const child = f.captureChild(f.managers[0]!)
     assert.equal(f.owner.liveCommandCount, 1)
     assert.equal(f.install.noViewRefresh('source', f.selected.digest).record!.enabled, true)
     const closeGate = Promise.withResolvers<void>(), closeStarted = Promise.withResolvers<void>()
@@ -109,13 +109,13 @@ test('disabling a running scheduled default waits for its child group before cha
       await closeStarted.promise
       assert.equal(f.install.status().enabled, true, 'Disablement waits for full command retirement')
       assert.equal(f.owner.liveCommandCount, 1)
-      assert.doesNotThrow(() => process.kill(-pid, 0), 'The owned group remains alive until the held close completes')
+      assert.doesNotThrow(() => child.assertRunning(), 'The original child remains alive until the held close completes')
       closeGate.resolve()
       await disabling
       assert.equal(f.install.status().enabled, false)
       assert.equal(f.owner.liveCommandCount, 0)
       assert.equal(clock.timers.size, 0)
-      assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+      child.assertRetired()
       assert.notEqual(f.install.noViewRefresh('source', f.selected.digest).record!.revision, saved.revision, 'The started run has its own recorded run revision')
       await clock.advance(600_000)
       assert.equal(f.managers.length, 1, 'A disabled installation does not run again')
@@ -165,19 +165,19 @@ test('a timed-out scheduled default records failure only after its child group s
     await f.restoreMenus()
     await advanceToNextTimer(clock)
     await f.waitRuntime(message => message.type === 'metadata' && message.subtitle === 'Hung Scheduled Run')
-    const pid = f.managers[0]!.childPid!
+    const child = f.captureChild(f.managers[0]!)
     assert.equal(f.owner.liveCommandCount, 1)
     f.delayNextClose(() => closeGate.promise)
     await clock.advance(55_000)
     assert.equal(f.owner.liveCommandCount, 1, 'The timed-out flight retains cleanup custody while close is held')
-    assert.doesNotThrow(() => process.kill(-pid, 0))
+    assert.doesNotThrow(() => child.assertRunning())
     const timedOut = f.install.noViewRefresh('source', f.selected.digest).record!
     assert.equal(timedOut.failures, 0, 'Failure history waits for full retirement')
     assert.equal(timedOut.lastError, undefined)
     assert.equal(f.managers.length, 1, 'No overlap or catch-up run starts during held retirement')
     closeGate.resolve()
     await untilUserRaycastRefresh(() => f.owner.liveCommandCount === 0 && clock.timers.size === 1, 'timed-out group retirement')
-    assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    child.assertRetired()
     const failed = f.install.noViewRefresh('source', f.selected.digest).record!
     assert.equal(failed.enabled, true)
     assert.equal(failed.failures, 1)

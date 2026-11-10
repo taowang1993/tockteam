@@ -105,9 +105,9 @@ for (const kind of ['Toast', 'HUD']) test(`suppressed recurring ${kind} does not
   const pending = f.owner.refreshSavedMenu({ webContentsId: -1 }, f.install, f.install.menuRecords()[0]!)
   void pending.catch(() => {})
   try {
-    await f.waitRuntime(message => message.type === 'ready'); const pid = f.managers[0]!.childPid!
+    await f.waitRuntime(message => message.type === 'ready'); const child = f.captureChild(f.managers[0]!)
     assert.equal(await Promise.race([pending.then(() => true), delay(2000).then(() => false)]), true, 'Hidden feedback is not useful runtime work')
-    assert.equal(f.owner.liveCommandCount, 0); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    assert.equal(f.owner.liveCommandCount, 0); child.assertRetired()
     assert.equal(f.runtimeMessages.some(message => message.type === 'toast'), false); assert.deepEqual(f.errors, [])
   } finally { await f.owner.close(); await pending.catch(() => {}) }
 })

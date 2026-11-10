@@ -88,11 +88,10 @@ test('failed HUD cleanup still stops the real child and retains owner custody un
   })
   try {
     await f.open(); await f.waitRuntime(message => message.type === 'outcome' && message.feedbackPending === true)
-    const pid = f.managers[0]!.childPid!
-    assert.ok(pid)
+    const child = f.captureChild(f.managers[0]!)
     await assert.rejects(f.owner.close(), /Command teardown could not be completed/)
     assert.equal(closes, 1); assert.equal(f.owner.liveCommandCount, 1)
-    assert.throws(() => process.kill(-pid, 0), /ESRCH/, 'failed HUD cleanup must not skip child cleanup')
+    assert.doesNotThrow(() => child.assertRetired(), 'failed HUD cleanup must not skip child cleanup')
     await assert.rejects(f.open(), /busy|cleanup|closed/i)
     assert.equal(f.managers.length, 1, 'failed cleanup cannot admit a replacement child')
     await f.owner.close(); assert.equal(closes, 2); assert.equal(f.owner.liveCommandCount, 0)

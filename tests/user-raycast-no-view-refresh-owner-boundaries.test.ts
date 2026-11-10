@@ -54,18 +54,18 @@ test('scheduled abort does not resolve until the owned child group has stopped',
   void pending.catch(() => {})
   try {
     await f.waitRuntime(message => message.type === 'metadata' && message.subtitle === 'Scheduled Started')
-    const pid = f.managers[0]!.childPid!
+    const child = f.captureChild(f.managers[0]!)
     f.delayNextClose(() => closeGate.promise)
     const stopped = new Promise<void>(resolve => controller.signal.addEventListener('abort', () => resolve(), { once: true }))
     controller.abort(); await stopped
     void pending.finally(() => { finished = true }).catch(() => {})
     await new Promise<void>(resolve => setImmediate(resolve))
     assert.equal(finished, false, 'The refresh remains pending while Manager.close is held')
-    assert.doesNotThrow(() => process.kill(-pid, 0), 'The command group is still alive until the held close completes')
+    assert.doesNotThrow(() => child.assertRunning(), 'The original child is still alive until the held close completes')
     closeGate.resolve()
     await assert.rejects(pending, error => (error as { code?: string }).code === 'cancelled')
     finished = true
-    assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    child.assertRetired()
     assert.equal(f.owner.liveCommandCount, 0)
   } finally { controller.abort(); readGate.resolve([]); closeGate.resolve(); await f.owner.close(); await pending.catch(() => {}) }
 })
