@@ -471,9 +471,11 @@ test('readSavedMenuBatch rechecks the first group after later groups join', asyn
 
 type SavedMenuBatchFile = readonly [path: string, frame: string, dev: bigint, ino: bigint, mode: bigint, size: bigint, mtimeNs: bigint, ctimeNs: bigint, retain: 0 | 1 | 2]
 type SavedMenuBatchJob = readonly [executable: boolean, files: readonly SavedMenuBatchFile[]]
-type SavedMenuBatchResult = (readonly (readonly [digest: string, manifest: Buffer, icon: Buffer] | undefined)[] & Readonly<{
+type SavedMenuBatchOutputs = readonly (readonly [digest: string, manifest: Buffer, icon: Buffer] | undefined)[] & Readonly<{
   verifyRevisions?: () => readonly boolean[]
-}>) | undefined
+}>
+type SavedMenuBatchFinish = (() => SavedMenuBatchOutputs) & Readonly<{ ready?: () => boolean }>
+type SavedMenuBatchResult = SavedMenuBatchOutputs | SavedMenuBatchFinish | undefined
 type SavedMenuBatchPort = Readonly<{ readSavedMenuBatch(jobs: readonly SavedMenuBatchJob[]): SavedMenuBatchResult }>
 
 function batchOutput(job: SavedMenuBatchJob, bundles: readonly Awaited<ReturnType<typeof addInstalled>>[]) {
@@ -490,9 +492,236 @@ function batchOutput(job: SavedMenuBatchJob, bundles: readonly Awaited<ReturnTyp
   return [bundle.candidate.digest, readFileSync(manifest[0]), readFileSync(icon[0])] as const
 }
 
-function verifiedBatchOutputs(jobs: readonly SavedMenuBatchJob[], bundles: readonly Awaited<ReturnType<typeof addInstalled>>[], verifyRevisions: () => readonly boolean[]): NonNullable<SavedMenuBatchResult> {
+function verifiedBatchOutputs(jobs: readonly SavedMenuBatchJob[], bundles: readonly Awaited<ReturnType<typeof addInstalled>>[], verifyRevisions: () => readonly boolean[]): SavedMenuBatchOutputs {
   return Object.assign(jobs.map(job => batchOutput(job, bundles)), { verifyRevisions })
 }
+
+function waitingBatch(outputs: SavedMenuBatchOutputs, onJoin: () => void = () => {}) {
+  let ready = false
+  const finish: SavedMenuBatchFinish = Object.assign(() => { onJoin(); return outputs }, { ready: () => ready })
+  return { finish, release: () => { ready = true } }
+}
+
+test('saved menu restoration keeps Desktop responsive while native file reads are pending', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Pending One' })
+  const second = await addInstalled(first.catalog, first.root, 'menu-pending-second', 'Pending Two')
+  const events: string[] = []
+  let complete = false, privateDuringRead: number | undefined, publishedAfterCheck: number | undefined
+  let view!: ReturnType<typeof roster>
+  view = roster(first.catalog, { readSavedMenuBatch(jobs) {
+    const outputs = verifiedBatchOutputs(jobs, [first, second], () => {
+      events.push('Check Fresh Revisions')
+      assert.equal(view.natives.length, 0)
+      queueMicrotask(() => { publishedAfterCheck = view.natives.length })
+      return jobs.map(() => true)
+    })
+    setImmediate(() => {
+      events.push('Desktop Heartbeat')
+      privateDuringRead = view.natives.length
+      complete = true
+    })
+    return Object.assign(() => {
+      assert.equal(complete, true, 'Main must wait cooperatively for the native file reads')
+      events.push('Join Completed Reads')
+      return outputs
+    }, { ready: () => complete })
+  } })
+  t.after(() => view.menus.close())
+
+  const restored = await view.menus.restore()
+  // The old synchronous path may finish before its heartbeat; retire that tick too.
+  await new Promise<void>(resolve => setImmediate(resolve))
+  assert.equal(restored, true)
+  assert.equal(privateDuringRead, 0, 'Pending file bytes grant no authority to publish a button')
+  assert.equal(publishedAfterCheck, 2, 'Fresh revision checks and the whole roster publish in one turn')
+  assert.deepEqual(events, ['Desktop Heartbeat', 'Join Completed Reads', 'Check Fresh Revisions'])
+  assert.deepEqual(view.natives.map(record => record.snapshots.at(-1)?.title).sort(), ['Saved Pending One', 'Saved Pending Two'])
+  assert.deepEqual(view.errors, [])
+})
+
+test('cooperative restore rechecks a same-size script edit after joining pending native reads', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Pending' })
+  const second = await addInstalled(first.catalog, first.root, 'pending-script-second', 'Second')
+  const bundles = [first, second]
+  const events: string[] = []
+  let changed = false, checks: readonly boolean[] | undefined, changedJob = -1
+  let view!: ReturnType<typeof roster>
+  view = roster(first.catalog, { readSavedMenuBatch(jobs) {
+    const outputs = verifiedBatchOutputs(jobs, bundles, () => {
+      events.push('Late Verify')
+      checks = jobs.map(([, files]) => files.every(([path, , dev, ino, mode, size, mtimeNs, ctimeNs]) => {
+        const current = fs.lstatSync(path, { bigint: true })
+        return current.dev === dev && current.ino === ino && current.mode === mode && current.size === size
+          && current.mtimeNs === mtimeNs && current.ctimeNs === ctimeNs
+      }))
+      return checks
+    })
+    const runPath = join(first.install.runtimeDir()!, 'run.js')
+    changedJob = jobs.findIndex(([, files]) => files.some(([path]) => path === runPath))
+    assert.notEqual(changedJob, -1)
+    const pending = waitingBatch(outputs, () => events.push('Join'))
+    setImmediate(() => {
+      const bytes = readFileSync(runPath)
+      bytes[0] = bytes[0]! ^ 1
+      writeFileSync(runPath, bytes, { flag: 'r+' })
+      changed = true
+      events.push('Edit While Pending')
+      pending.release()
+    })
+    return pending.finish
+  } })
+  t.after(() => view.menus.close())
+
+  assert.equal(await view.menus.restore(), false)
+  assert.equal(changed, true)
+  assert.deepEqual(events, ['Edit While Pending', 'Join', 'Late Verify'])
+  assert.equal(checks?.filter(Boolean).length, 1, 'Fresh revision checks must reject the edited install and accept its peer')
+  assert.equal(checks?.[changedJob], false)
+  assert.equal(view.natives.length, 0, 'Stale native bytes cannot publish any button')
+  assert.deepEqual([view.opens, view.sends, view.errors], [[], [], []])
+})
+
+test('cooperative restore joins pending reads before refusing replaced catalog and member receipts', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Pending' })
+  const second = await addInstalled(first.catalog, first.root, 'pending-receipt-second', 'Second')
+  const bundles = [first, second]
+  let joined = 0, changed = false
+  let view!: ReturnType<typeof roster>
+  view = roster(first.catalog, { readSavedMenuBatch(jobs) {
+    const pending = waitingBatch(jobs.map(job => batchOutput(job, bundles)), () => { joined++ })
+    setImmediate(() => {
+      const token = randomUUID()
+      const paths = [join(first.root, 'catalog', 'catalog.v1.json'), ...bundles.map(bundle => join(first.root, 'catalog', bundle.id, 'member.v1.json'))]
+      for (const path of paths) {
+        const receipt = JSON.parse(readFileSync(path, 'utf8'))
+        writeFileSync(path, JSON.stringify({ ...receipt, token }), { flag: 'r+' })
+      }
+      changed = true
+      pending.release()
+    })
+    return pending.finish
+  } })
+  t.after(() => view.menus.close())
+
+  await assert.rejects(view.menus.restore(), /catalog|owned|installation/i)
+  assert.equal(changed, true)
+  assert.equal(joined, 1, 'The pending native result must be joined so it can be disposed')
+  assert.equal(view.natives.length, 0)
+  assert.deepEqual([view.opens, view.sends, view.errors], [[], [], []])
+})
+
+test('cooperative restore withholds publication when installation is disabled while native reads wait', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Pending' })
+  const second = await addInstalled(first.catalog, first.root, 'pending-disable-second', 'Second')
+  const bundles = [first, second]
+  let joined = 0
+  let view!: ReturnType<typeof roster>
+  view = roster(first.catalog, { readSavedMenuBatch(jobs) {
+    const pending = waitingBatch(jobs.map(job => batchOutput(job, bundles)), () => { joined++ })
+    setImmediate(() => { first.install.disable(); pending.release() })
+    return pending.finish
+  } })
+  t.after(() => view.menus.close())
+
+  assert.equal(await view.menus.restore(), false)
+  assert.equal(joined, 1)
+  assert.equal(view.natives.length, 0)
+  assert.deepEqual([view.opens, view.sends, view.errors], [[], [], []])
+})
+
+test('cooperative restore publishes the latest saved button after native reads finish', async t => {
+  const first = await installed(t, { buttonTitle: 'Old Button' })
+  const second = await addInstalled(first.catalog, first.root, 'pending-button-second', 'Second')
+  const bundles = [first, second]
+  let view!: ReturnType<typeof roster>
+  view = roster(first.catalog, { readSavedMenuBatch(jobs) {
+    const pending = waitingBatch(jobs.map(job => batchOutput(job, bundles)))
+    setImmediate(() => {
+      first.install.updateMenuButton('menu-fixture', 'run', first.candidate.digest,
+        { arguments: { query: 'Saved query 李' } }, button('Latest Button'))
+      pending.release()
+    })
+    return pending.finish
+  } })
+  t.after(() => view.menus.close())
+
+  assert.equal(await view.menus.restore(), true)
+  assert.deepEqual(view.natives.map(record => record.snapshots.at(-1)!.title).sort(), ['Latest Button', 'Saved Second'])
+  assert.deepEqual([view.opens, view.sends, view.errors], [[], [], []])
+})
+
+for (const action of ['close', 'supersede'] as const) test(`cooperative ${action} drains its pending native group before a newer restore begins`, async t => {
+  const first = await installed(t, { buttonTitle: 'Old Button' })
+  const second = await addInstalled(first.catalog, first.root, 'pending-drain-second', 'Second')
+  const bundles = [first, second]
+  let calls = 0, active = 0, maxActive = 0, releaseFirst!: () => void
+  const started = Promise.withResolvers<void>()
+  const secondDiscovery = Promise.withResolvers<void>()
+  const discover = first.catalog.iterateSavedMenuSnapshots.bind(first.catalog)
+  let discoveries = 0
+  t.mock.method(first.catalog, 'iterateSavedMenuSnapshots', function* () {
+    yield* discover()
+    if (++discoveries === 2) secondDiscovery.resolve()
+  })
+  const events: string[] = []
+  let view!: ReturnType<typeof roster>
+  view = roster(first.catalog, { readSavedMenuBatch(jobs) {
+    const group = ++calls
+    active++
+    maxActive = Math.max(maxActive, active)
+    events.push(`Start ${group}`)
+    const outputs = jobs.map(job => batchOutput(job, bundles))
+    const pending = waitingBatch(outputs, () => { active--; events.push(`Join ${group}`) })
+    if (group === 1) { releaseFirst = pending.release; started.resolve() }
+    else pending.release()
+    return pending.finish
+  } })
+  const attempts: Promise<boolean>[] = []
+  t.after(async () => {
+    releaseFirst?.()
+    view.menus.close()
+    await Promise.allSettled(attempts)
+  })
+
+  const old = view.menus.restore()
+  attempts.push(old)
+  await started.promise
+  assert.equal(calls, 1)
+  if (action === 'close') view.menus.close()
+  first.install.updateMenuButton('menu-fixture', 'run', first.candidate.digest,
+    { arguments: { query: 'Saved query 李' } }, button('New Button'))
+  const newer = view.menus.restore()
+  attempts.push(newer)
+  await secondDiscovery.promise
+  assert.equal(calls, 1, 'A second native group cannot start before the first has been joined')
+  releaseFirst()
+
+  assert.deepEqual(await Promise.all([old, newer]), [false, true])
+  assert.equal(maxActive, 1)
+  assert.deepEqual(events, ['Start 1', 'Join 1', 'Start 2', 'Join 2'])
+  assert.deepEqual(view.natives.map(record => record.snapshots.at(-1)!.title).sort(), ['New Button', 'Saved Second'], 'The retired restore must publish no old button')
+  assert.deepEqual([view.opens, view.sends, view.errors], [[], [], []])
+})
+
+test('cooperative restore refuses an accessor ready descriptor without invoking it and still joins', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Pending' })
+  const second = await addInstalled(first.catalog, first.root, 'pending-ready-second', 'Second')
+  const bundles = [first, second]
+  let getterCalls = 0, joined = 0
+  const view = roster(first.catalog, { readSavedMenuBatch(jobs) {
+    const outputs = jobs.map(job => batchOutput(job, bundles))
+    const finish = (() => { joined++; return outputs }) as SavedMenuBatchFinish
+    Object.defineProperty(finish, 'ready', { get() { getterCalls++; throw new Error('ready getter must not run') } })
+    return finish
+  } })
+  t.after(() => view.menus.close())
+
+  assert.equal(await view.menus.restore(), false)
+  assert.equal(getterCalls, 0, 'Readiness must be inspected as an own data property descriptor')
+  assert.equal(joined, 1, 'The malformed readiness result must still join its native work for disposal')
+  assert.equal(view.natives.length, 0)
+  assert.deepEqual([view.opens, view.sends, view.errors], [[], [], []])
+})
 
 async function tenInstalledMenus(t: TestContext) {
   const first = await installed(t, { buttonTitle: 'Saved Batch One' })

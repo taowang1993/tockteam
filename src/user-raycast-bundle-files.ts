@@ -94,7 +94,7 @@ type NativeFilePlan = readonly [path: string, frame: string, dev: bigint, ino: b
 type NativeJob = readonly [executable: boolean, files: readonly NativeFilePlan[]]
 type NativeResult = readonly [digest: string, manifest: Buffer, icon: Buffer]
 type NativeBatchResult = readonly (NativeResult | undefined)[] & Readonly<{ verifyRevisions?: () => readonly boolean[] }>
-type FinishNativeBatch = () => NativeBatchResult
+type FinishNativeBatch = (() => NativeBatchResult) & Readonly<{ ready?: () => boolean }>
 type NativeBatch = NativeBatchResult | FinishNativeBatch | undefined
 /** An absent bridge returns undefined. An individual undefined slot is a failed read. */
 export type UserRaycastSavedMenuBatchReader = (jobs: readonly NativeJob[]) => NativeBatch
@@ -201,6 +201,20 @@ function bindRevisionCheck(verify: () => readonly boolean[], count: number): (in
 }
 
 type ReadBundle = Readonly<{ plan: BundlePlan; bytes: BundleBytes; verifyFiles?: () => boolean }>
+type FinishBundleReads = () => readonly (UserRaycastSavedMenuBundle | undefined)[]
+
+function completeBundleReads(read: readonly (ReadBundle | undefined)[]): ReturnType<FinishBundleReads> {
+  return read.map(entry => {
+    if (!entry) return
+    try {
+      // All bytes are private until the final, full-roster revision and namespace checks.
+      const filesCurrent = entry.verifyFiles ? entry.verifyFiles() : entry.plan.frames.every(currentEntry)
+      if (!filesCurrent) return
+      return completeBundle(entry.plan, entry.bytes)
+    } catch { return }
+  })
+}
+
 function planBundleGroup(directories: readonly (string | undefined)[]) {
   const jobs: NativeJob[] = []
   const entries = directories.map(directory => {
@@ -269,13 +283,82 @@ export function readSavedMenuBundles(directories: readonly (string | undefined)[
     // Join an outstanding group even if planning throws.
     if (pending) try { pending.finish() } catch { /* Preserve the planning error. */ }
   }
-  return read.map(entry => {
-    if (!entry) return
+  return completeBundleReads(read)
+}
+
+/** Fresh byte reads may yield; the returned one-use revision check must run with publication. */
+export function prepareSavedMenuBundles(
+  directories: readonly (string | undefined)[], readBatch: UserRaycastSavedMenuBatchReader, isCurrent: () => boolean,
+): FinishBundleReads | Promise<FinishBundleReads> {
+  if (directories.length > USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT) throw new Error('Too many saved menu bundle reads')
+  const read: (ReadBundle | undefined)[] = []
+  let pending: { group: BundleGroup; finish: FinishNativeBatch } | undefined
+  let offset = 0, consumed = false, cancelled = false
+  const current = (): boolean => { if (!isCurrent()) cancelled = true; return !cancelled }
+  const finish = (): ReturnType<FinishBundleReads> => {
+    if (consumed) throw new Error('Saved menu reads already finished')
+    consumed = true
+    return cancelled ? directories.map(() => undefined) : completeBundleReads(read)
+  }
+  const joinPending = (): void | Promise<void> => {
+    const waiting = pending
+    pending = undefined
+    if (!waiting) return
+    const collect = (): void => { read.push(...finishBundleGroup(waiting.group, waiting.finish)) }
+    const refused = (): void => {
+      // Even a malformed readiness signal must relinquish its native worker before refusal.
+      try { waiting.finish() } catch { /* Keep the entire group refused. */ }
+      read.push(...waiting.group.entries.map(() => undefined))
+    }
+    let ready: PropertyDescriptor | undefined
+    try { ready = Object.getOwnPropertyDescriptor(waiting.finish, 'ready') }
+    catch { refused(); return }
+    if (!ready) { collect(); return }
+    if (typeof ready.value !== 'function') { refused(); return }
+    const readiness = ready.value
+    const available = (): boolean => {
+      const value = readiness()
+      if (typeof value !== 'boolean') throw new Error('Invalid saved menu readiness')
+      return value
+    }
+    try { if (available()) { collect(); return } }
+    catch { refused(); return }
+    return new Promise<void>(resolve => {
+      const poll = (): void => {
+        try {
+          if (!available()) { setTimeout(poll, 1); return }
+          collect()
+        } catch { refused() }
+        resolve()
+      }
+      setTimeout(poll, 1)
+    })
+  }
+  const start = (group: BundleGroup): void => {
+    if (!current()) return
+    let batch: NativeBatch
+    try { if (group.jobs.length > 1) batch = readBatch(group.jobs) }
+    catch { batch = group.jobs.map(() => undefined) }
+    if (typeof batch === 'function') pending = { group, finish: batch }
+    else read.push(...finishBundleGroup(group, batch))
+  }
+  const advance = (): FinishBundleReads | Promise<FinishBundleReads> => {
     try {
-      // An in-place edit during any later group's read leaves its directory unchanged.
-      const filesCurrent = entry.verifyFiles ? entry.verifyFiles() : entry.plan.frames.every(currentEntry)
-      if (!filesCurrent) return
-      return completeBundle(entry.plan, entry.bytes)
-    } catch { return }
-  })
+      while (offset < directories.length && current()) {
+        // Keep the existing one-group read/planning overlap and its eight-job bound.
+        const group = planBundleGroup(directories.slice(offset, offset + nativeBatchLimit))
+        offset += nativeBatchLimit
+        const joined = joinPending()
+        if (joined) return joined.then(() => { start(group); return advance() })
+        start(group)
+      }
+      const joined = joinPending()
+      return joined ? joined.then(() => finish) : finish
+    } catch (error) {
+      const joined = joinPending()
+      if (joined) return joined.then(() => { throw error })
+      throw error
+    }
+  }
+  return advance()
 }

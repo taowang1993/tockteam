@@ -221,6 +221,7 @@ struct BatchWork {
   std::atomic<uint32_t> next{0};
   std::array<std::thread, maximumLanes> threads;
   std::array<bool, maximumLanes> complete{};
+  std::atomic<uint32_t> finished{0};
   const uint32_t lanes;
 
   BatchWork(std::vector<Job>&& input, bool allLarge)
@@ -246,6 +247,8 @@ struct BatchWork {
       }
       complete[lane] = true;
     } catch (...) { /* A lane failed to allocate its scratch buffer. */ }
+    // Readiness reports termination, including failed lanes. Only join + requireCompleted admit bytes.
+    finished.fetch_add(1, std::memory_order_release);
   }
   void start(uint32_t firstLane) {
     for (uint32_t lane = firstLane; lane < lanes; ++lane) {
@@ -293,13 +296,14 @@ napi_value batchResult(napi_env env, std::vector<Job>& jobs, bool recheck) {
 }
 
 using PendingBatch = std::unique_ptr<BatchWork>;
+using BatchOwner = std::shared_ptr<PendingBatch>;
 napi_value finishBatch(napi_env env, napi_callback_info info) {
   try {
     size_t argc = 0;
     void* data = nullptr;
     check(napi_get_cb_info(env, info, &argc, nullptr, nullptr, &data));
     require(data, "Missing saved menu batch");
-    auto work = std::move(*static_cast<PendingBatch*>(data));
+    auto work = std::move(**static_cast<BatchOwner*>(data));
     require(static_cast<bool>(work), "Saved menu batch already finished");
     work->join();
     work->requireCompleted();
@@ -312,15 +316,42 @@ napi_value finishBatch(napi_env env, napi_callback_info info) {
   }
 }
 
+napi_value batchReady(napi_env env, napi_callback_info info) {
+  try {
+    size_t argc = 0;
+    void* data = nullptr;
+    check(napi_get_cb_info(env, info, &argc, nullptr, nullptr, &data));
+    require(data, "Missing saved menu batch");
+    const auto& work = **static_cast<BatchOwner*>(data);
+    require(static_cast<bool>(work), "Saved menu batch already finished");
+    napi_value result;
+    check(napi_get_boolean(env, work->finished.load(std::memory_order_acquire) == work->lanes, &result));
+    return result;
+  } catch (const std::exception& error) {
+    bool pending = false;
+    napi_is_exception_pending(env, &pending);
+    if (!pending) napi_throw_error(env, nullptr, error.what());
+    return nullptr;
+  }
+}
+
 napi_value startBatch(napi_env env, std::vector<Job>&& jobs, bool allLarge) {
-  auto work = std::make_unique<PendingBatch>(std::make_unique<BatchWork>(std::move(jobs), allLarge));
-  napi_value finish;
-  check(napi_create_function(env, "finishSavedMenuBatch", NAPI_AUTO_LENGTH, finishBatch, work.get(), &finish));
-  (*work)->start(0);
-  check(napi_add_finalizer(env, finish, work.get(), [](napi_env, void* data, void*) {
-    delete static_cast<PendingBatch*>(data);
-  }, nullptr, nullptr));
-  work.release();
+  auto work = std::make_shared<PendingBatch>(std::make_unique<BatchWork>(std::move(jobs), allLarge));
+  const auto bind = [&](const char* name, napi_callback callback) {
+    auto owner = std::make_unique<BatchOwner>(work);
+    napi_value function;
+    check(napi_create_function(env, name, NAPI_AUTO_LENGTH, callback, owner.get(), &function));
+    check(napi_add_finalizer(env, function, owner.get(), [](napi_env, void* data, void*) {
+      delete static_cast<BatchOwner*>(data);
+    }, nullptr, nullptr));
+    owner.release();
+    return function;
+  };
+  const auto finish = bind("finishSavedMenuBatch", finishBatch);
+  // An extracted ready function owns the same batch; collecting finish cannot invalidate its data.
+  check(napi_set_named_property(env, finish, "ready", bind("savedMenuBatchReady", batchReady)));
+  try { (*work)->start(0); }
+  catch (...) { (*work)->join(); work->reset(); throw; }
   return finish;
 }
 

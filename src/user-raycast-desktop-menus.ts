@@ -23,6 +23,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
 }>) {
   const entries = new Set<Entry>()
   let restoration = 0
+  let pendingRead: Promise<void> | undefined
   const matches = (entry: Entry, target: UserRaycastMenuCommand) => entry.target.install.sameInstallation(target.install)
     && entry.target.command === target.command && entry.target.digest === target.digest
   const create = (target: UserRaycastMenuCommand, saved?: UserRaycastSavedMenu, preparedIcon?: Buffer): Entry => {
@@ -64,8 +65,8 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
         await new Promise<void>(resolve => setImmediate(resolve))
         if (!current()) return false
       }
-      // Only button-bearing targets need a final fresh read. No await may split
-      // this validation from publication; a live accepted menu wins the dedupe.
+      // Only button-bearing targets need a second fresh byte read. Native workers
+      // may yield while those bytes stay private. Final admission and publication never yield.
       const byInstallation = new Map<string, typeof prepared>()
       const verified: typeof prepared = []
       for (const item of prepared) {
@@ -73,7 +74,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
         if (existing) existing.push(item)
         else byInstallation.set(item.id, [item])
       }
-      const valid = options.catalog.visitFinalSavedMenuSnapshots([...byInstallation.keys()], (id, snapshot) => {
+      const visit = (id: string, snapshot: ReturnType<UserRaycastInstallCatalog['savedMenuSnapshot']>): boolean => {
         if (!snapshot?.enabled) return false
         if (snapshot.error) throw snapshot.error
         for (const item of byInstallation.get(id)!) {
@@ -84,7 +85,23 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
           verified.push({ ...item, saved })
         }
         return true
-      }, options.readSavedMenuBatch)
+      }
+      let valid: boolean
+      if (options.readSavedMenuBatch) {
+        // A superseding restore drains the prior native group before acquiring its slot.
+        if (pendingRead) { await pendingRead; if (!current()) return false }
+        const prepared = options.catalog.prepareFinalSavedMenuSnapshots([...byInstallation.keys()], options.readSavedMenuBatch, current)
+        let finish: Awaited<typeof prepared>
+        if (typeof prepared === 'function') finish = prepared
+        else {
+          const draining = prepared.then(() => {}, () => {})
+          pendingRead = draining
+          try { finish = await prepared }
+          finally { if (pendingRead === draining) pendingRead = undefined }
+        }
+        if (!current()) return false
+        valid = finish(visit)
+      } else valid = options.catalog.visitFinalSavedMenuSnapshots([...byInstallation.keys()], visit)
       if (!valid || !current()) return false
       for (const item of verified) {
         if (!current()) return false

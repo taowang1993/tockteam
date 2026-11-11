@@ -18,6 +18,7 @@ type Pending = Readonly<{ id: string; digest: string }>
 export type UserRaycastCatalogEntry = Readonly<{ id: string; inventory?: UserRaycastInstalledInventory; recoveryAvailable?: true }>
 export type UserRaycastCatalogIdentityEntry = Readonly<{ id: string; identity?: UserRaycastInstallIdentity }>
 type SavedMenuEntry = Readonly<{ id: string; snapshot?: UserRaycastSavedMenuSnapshot }>
+type SavedMenuVisitor = (id: string, snapshot: UserRaycastSavedMenuSnapshot | undefined) => boolean
 const SHA = /^[a-f0-9]{64}$/
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const UUID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/
@@ -189,7 +190,7 @@ export class UserRaycastInstallCatalog {
   /** Keep final reads synchronous and stop at the first rejected snapshot. */
   visitFinalSavedMenuSnapshots(
     ids: readonly string[],
-    visit: (id: string, snapshot: UserRaycastSavedMenuSnapshot | undefined) => boolean,
+    visit: SavedMenuVisitor,
     readBatch?: UserRaycastSavedMenuBatchReader,
   ): boolean {
     if (ids.length > USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT) throw new Error('Too many saved menu installations')
@@ -197,6 +198,20 @@ export class UserRaycastInstallCatalog {
       for (const id of ids) if (!visit(id, this.savedMenuSnapshot(id))) return false
       return true
     }
+    const admission = this.savedMenuReadAdmission(ids)
+    const snapshots = UserRaycastInstall.savedMenuSnapshots(admission.installs, readBatch)
+    return admission.visit(snapshots, visit)
+  }
+  /** Capture ownership before starting private byte reads; validate it again only after joining. */
+  prepareFinalSavedMenuSnapshots(ids: readonly string[], readBatch: UserRaycastSavedMenuBatchReader, isCurrent: () => boolean) {
+    const admission = this.savedMenuReadAdmission(ids)
+    const prepared = UserRaycastInstall.prepareSavedMenuSnapshots(admission.installs, readBatch, isCurrent)
+    const bind = (finish: () => readonly (UserRaycastSavedMenuSnapshot | undefined)[]) =>
+      (visit: SavedMenuVisitor) => admission.visit(finish(), visit)
+    return typeof prepared === 'function' ? bind(prepared) : prepared.then(bind)
+  }
+  private savedMenuReadAdmission(ids: readonly string[]) {
+    if (ids.length > USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT) throw new Error('Too many saved menu installations')
     // Share the opening receipt within each scan. Every member still rechecks it,
     // and the final scan must belong to the installation that supplied the snapshot.
     let base: Base | undefined
@@ -205,15 +220,19 @@ export class UserRaycastInstallCatalog {
       try { return { id, ...this.readInstallation(id, readBase) } }
       catch (error) { return { id, error } }
     })
-    const snapshots = UserRaycastInstall.savedMenuSnapshots(members.map(member => 'error' in member ? undefined : member.install), readBatch)
-    base = undefined // The namespace scan must open a fresh receipt after the native reads.
-    for (const [index, member] of members.entries()) {
-      if ('error' in member) throw member.error
-      const snapshot = snapshots[index]
-      if (snapshot) this.assertNamespace(member.id, snapshot, readBase, member.admission)
-      if (!visit(member.id, snapshot)) return false
+    return {
+      installs: members.map(member => 'error' in member ? undefined : member.install),
+      visit: (snapshots: readonly (UserRaycastSavedMenuSnapshot | undefined)[], visit: SavedMenuVisitor): boolean => {
+        base = undefined // Open a fresh namespace receipt after every native read has joined.
+        for (const [index, member] of members.entries()) {
+          if ('error' in member) throw member.error
+          const snapshot = snapshots[index]
+          if (snapshot) this.assertNamespace(member.id, snapshot, readBase, member.admission)
+          if (!visit(member.id, snapshot)) return false
+        }
+        return true
+      },
     }
-    return true
   }
   private *entryIds(requireOwned = false): Generator<string> {
     const base = this.base(), ids = ['legacy', ...(base ? this.keys(base) : [])]

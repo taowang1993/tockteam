@@ -3,7 +3,7 @@ import { closeSync, existsSync, fchmodSync, fsyncSync, lstatSync, mkdirSync, ope
 import { isAbsolute, join } from 'node:path'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { UserRaycastFiles, writeUserRaycastFiles } from './user-raycast-file-modes.ts'
-import { digestFiles, readFiles, readSavedMenuBundle, readSavedMenuBundles, USER_RAYCAST_BUNDLE_LIMITS, type UserRaycastCandidateFiles,
+import { digestFiles, readFiles, readSavedMenuBundle, readSavedMenuBundles, prepareSavedMenuBundles, USER_RAYCAST_BUNDLE_LIMITS, type UserRaycastCandidateFiles,
   type UserRaycastSavedMenuBatchReader, type UserRaycastSavedMenuBundle } from './user-raycast-bundle-files.ts'
 import { validMenuIcon, userRaycastMenuButton } from './user-raycast-menu.ts'
 import { createUserRaycastMenuState, readUserRaycastMenuState, type UserRaycastMenuRefresh, type UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
@@ -395,6 +395,15 @@ export class UserRaycastInstall {
   static savedMenuSnapshots(installs: readonly (UserRaycastInstall | undefined)[], readBatch: UserRaycastSavedMenuBatchReader): readonly (UserRaycastSavedMenuSnapshot | undefined)[] {
     const bundles = readSavedMenuBundles(installs.map(install => install?.path('current')), readBatch)
     return installs.map((install, index) => install?.snapshotSavedMenu(() => bundles[index]))
+  }
+  /** Read bytes cooperatively, but keep trust and saved-state admission in the final caller's turn. */
+  static prepareSavedMenuSnapshots(installs: readonly (UserRaycastInstall | undefined)[], readBatch: UserRaycastSavedMenuBatchReader, isCurrent: () => boolean) {
+    const reads = prepareSavedMenuBundles(installs.map(install => install?.path('current')), readBatch, isCurrent)
+    const bind = (finish: () => readonly (UserRaycastSavedMenuBundle | undefined)[]) => () => {
+      const bundles = finish()
+      return installs.map((install, index) => install?.snapshotSavedMenu(() => bundles[index]))
+    }
+    return typeof reads === 'function' ? bind(reads) : reads.then(bind)
   }
   private snapshotSavedMenu(readBundle: () => UserRaycastSavedMenuBundle | undefined): UserRaycastSavedMenuSnapshot | undefined {
     const snapshot = this.inspectSavedMenuSnapshot(readBundle), decision = this.readDecision()
