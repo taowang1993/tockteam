@@ -1,0 +1,69 @@
+{
+  "schema": "hud-session-provider-verification/v1",
+  "artifacts": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-manager.ts",
+      "bytes": 102255,
+      "sha256": "ab98b3166d80ec15d286aead6d242814a59602e6bb9142f348df136a244b61a4"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-hud-provider.test.ts",
+      "bytes": 6396,
+      "sha256": "26283d8fa9184f132998b3f5fb73395b873014878431c7f5eec6b2e025a3afc6"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-preparation.noindex-5gZQ7z/hud-fixture.mjs",
+      "bytes": 1081,
+      "sha256": "36809e6a5ae38093da6413527beb4d01a251e10fff62326e9232f34d61690e67"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-preparation.noindex-5gZQ7z/hud-fixture.mjs.initial",
+      "bytes": 1081,
+      "sha256": "056d7c0a382ceeaaa9f50ef5cff14e0ed400dbb07b5e7259f187564cc3d36a04"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-preparation.noindex-5gZQ7z/fixture-digest-observation.json",
+      "bytes": 878,
+      "sha256": "326b2304c65b99f84fb8815654377742fc589b086632225cb7823c3424d5e4b7"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-preparation.noindex-5gZQ7z/hud-binding-red.test.ts",
+      "bytes": 6459,
+      "sha256": "b2f9ec3d4b688291bfd3044d5a57a1a653bc48e0226322245788a20be3ef9ffc"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-preparation.noindex-5gZQ7z/hud-binding-red.test.ts.initial",
+      "bytes": 6459,
+      "sha256": "915f2908975973aec293fdbb5e88fefdf271ac7fed7eb9ee5ac673a239729648"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-preparation.noindex-5gZQ7z/run-binding-check.mjs",
+      "bytes": 2663,
+      "sha256": "a5aec0820cfcdb95c2d2374e7422092c68f2de9be50112d200edf491adc0fb21"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-preparation.noindex-5gZQ7z/red-binding-result.json",
+      "bytes": 2883,
+      "sha256": "3f41ffc8c1c6a6c29348f41cd4c4c886c6cc19793c3e739a9a40216c6ab667bd"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-preparation.noindex-5gZQ7z/focused-binding-result.json",
+      "bytes": 9740,
+      "sha256": "e470cfd77e87952effc988a5b8f4ac7f365b36d4183035baf938006bf2e52ae5"
+    }
+  ],
+  "artifactCount": 10,
+  "behavioralRedTests": 2,
+  "focusedPassed": 18,
+  "focusedFailed": 0,
+  "focusedSkipped": 0,
+  "projectTypecheckPassed": true,
+  "originalTestTreeRetired": true,
+  "independentReview": {
+    "allThreeReferences": true,
+    "confirmedFindings": 0
+  },
+  "visibleHudVerified": false,
+  "mainProofExceptionImplemented": false,
+  "wholeGoalComplete": false
+}
