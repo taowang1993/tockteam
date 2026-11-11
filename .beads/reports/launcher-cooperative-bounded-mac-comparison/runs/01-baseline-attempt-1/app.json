@@ -1,0 +1,1385 @@
+{
+  "startedAt": "2026-11-11T09:44:11.739Z",
+  "sourceRevision": "9776c0522ff2ea61e8ea258a378a3add864c2d7a",
+  "root": "/private/tmp/raycast-packaged-desktop.noindex-wP0bI1",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/result.json",
+    "sha256": "efeb8e5e2fc23498448f2f9e255afe8f86e88bc919973db11f14c1d00ab3fc4f",
+    "sourceAsar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "cf0de5f619446ffee1a4cd043e32825a52dd83b2e4c49f9e2fdbf883c818a1ae",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "b1f8a614c68b5075f644927e44459bd7f9c6c7243056d81761d387e14bc0947c",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "7ac73b27f29f601a00f65dfea736ae3d076fb17c24d82725771be4c7ca60f226",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102173750
+    }
+  },
+  "storageOnly": false,
+  "imageOnly": false,
+  "nativeOnly": false,
+  "iconEditorOnly": false,
+  "artworkOnly": false,
+  "nativeOwnerOnly": false,
+  "nativeQuitOnly": false,
+  "sessions": [
+    {
+      "index": 1,
+      "rootPid": 54011,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--inspect-brk=127.0.0.1:0",
+        "--lang=en-US",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=60178",
+        "--user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/user-data",
+        "--tockteam-launcher-packaged-smoke"
+      ],
+      "launchTiming": {
+        "spawnedAt": "2026-11-11T09:44:45.574Z",
+        "focusReadyAfterMs": 1637,
+        "requestedReadyTimeoutMs": 60000
+      },
+      "placementPath": "/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/placement-1.json",
+      "focus": {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "nativeLoad": {
+        "performed": false,
+        "reason": "Saved-menu restore scene"
+      },
+      "afterSavedMenuRestore": {
+        "checkpoint": "after-saved-menu-restore",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "cleanQuit": true,
+      "output": "\nDebugger listening on ws://127.0.0.1:60179/e1647a2a-5cbb-4994-9dc8-b09a1c9c5d22\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:60179/e1647a2a-5cbb-4994-9dc8-b09a1c9c5d22\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:60178/devtools/browser/b408e333-6c17-455e-83b4-404bb01ce2e8\nDebugger attached.\nDebugger ending on ws://127.0.0.1:60179/e1647a2a-5cbb-4994-9dc8-b09a1c9c5d22\nFor help, see: https://nodejs.org/en/docs/inspector\nError occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:111611:13)\n    at file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:111715:5\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\n",
+      "placement": {
+        "armedBeforeWindows": true,
+        "windows": [
+          {
+            "id": 1,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            },
+            "readyToShow": true,
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "closed": true
+          }
+        ]
+      },
+      "normalExit": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "captures": [],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "publication": false,
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-11-11T09:44:11.780Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/proof-phase-0001.json"
+    },
+    {
+      "phase": "launch-1-bundle-validation",
+      "sequence": 2,
+      "recordedAt": "2026-11-11T09:44:11.810Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/proof-phase-0002.json"
+    },
+    {
+      "phase": "launch-1-starting",
+      "sequence": 3,
+      "recordedAt": "2026-11-11T09:44:45.543Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/proof-phase-0003.json"
+    },
+    {
+      "phase": "launch-1-ready",
+      "sequence": 4,
+      "recordedAt": "2026-11-11T09:44:52.593Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/proof-phase-0004.json"
+    },
+    {
+      "phase": "saved-menu-restore",
+      "sequence": 5,
+      "recordedAt": "2026-11-11T09:44:52.621Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/proof-phase-0005.json"
+    },
+    {
+      "phase": "launch-1-quitting",
+      "sequence": 6,
+      "recordedAt": "2026-11-11T09:44:56.904Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/proof-phase-0006.json"
+    },
+    {
+      "phase": "launch-1-stopped",
+      "sequence": 7,
+      "recordedAt": "2026-11-11T09:44:57.263Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/proof-phase-0007.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 8,
+      "recordedAt": "2026-11-11T09:44:57.317Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/proof-phase-0008.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 9,
+      "recordedAt": "2026-11-11T09:44:57.317Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/proof-phase-0009.json"
+    },
+    {
+      "phase": "cleanup-source-payload-validation",
+      "sequence": 10,
+      "recordedAt": "2026-11-11T09:44:57.356Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/proof-phase-0010.json"
+    },
+    {
+      "phase": "cleanup-source-bundle-validation",
+      "sequence": 11,
+      "recordedAt": "2026-11-11T09:44:57.369Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/proof-phase-0011.json"
+    },
+    {
+      "phase": "cleanup-protected-files",
+      "sequence": 12,
+      "recordedAt": "2026-11-11T09:45:34.549Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/proof-phase-0012.json"
+    }
+  ],
+  "savedMenuRestore": {
+    "succeeded": true,
+    "pid": 54011,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "sha256": "b1f8a614c68b5075f644927e44459bd7f9c6c7243056d81761d387e14bc0947c",
+    "moduleSha256": "7751fa70c71bd9069f4114172f760f948e7e5e0ff595736db66f7bd9bae35db8",
+    "arch": "arm64",
+    "platform": "darwin",
+    "type": "browser",
+    "versions": {
+      "node": "24.15.0",
+      "acorn": "8.16.0",
+      "ada": "3.4.4",
+      "amaro": "1.1.8",
+      "ares": "1.34.6",
+      "brotli": "1.2.0",
+      "cldr": "48.0",
+      "icu": "78.2",
+      "llhttp": "9.3.1",
+      "merve": "1.2.2",
+      "modules": "146",
+      "napi": "10",
+      "nbytes": "0.1.3",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.68.0",
+      "openssl": "0.0.0",
+      "simdjson": "4.5.0",
+      "simdutf": "7.7.0",
+      "sqlite": "3.51.3",
+      "tz": "2025c",
+      "undici": "7.24.4",
+      "unicode": "17.0",
+      "uv": "1.51.0",
+      "uvwasi": "0.0.23",
+      "v8": "14.8.178.22-electron.0",
+      "zlib": "1.3.2.1-motley",
+      "zstd": "1.6.0",
+      "electron": "42.3.0",
+      "chrome": "148.0.7778.180"
+    },
+    "abiVersion": 6,
+    "appProfileHadNoInstallationMarkers": true,
+    "result": {
+      "restored": true,
+      "reader": "joined",
+      "count": 64,
+      "validation": {
+        "ms": 188.84579200000007,
+        "cpuMs": 88.962,
+        "start": 9575.518791,
+        "end": 9764.364583,
+        "reads": [
+          {
+            "jobs": 8,
+            "ms": 17.869958999999653
+          },
+          {
+            "jobs": 8,
+            "ms": 0.5313749999986612
+          },
+          {
+            "jobs": 8,
+            "ms": 0.5767919999998412
+          },
+          {
+            "jobs": 8,
+            "ms": 0.524875000000975
+          },
+          {
+            "jobs": 8,
+            "ms": 0.5775830000002316
+          },
+          {
+            "jobs": 8,
+            "ms": 0.538457999999082
+          },
+          {
+            "jobs": 8,
+            "ms": 0.5058750000007421
+          },
+          {
+            "jobs": 8,
+            "ms": 0.5166250000002037
+          }
+        ],
+        "joins": [
+          {
+            "group": 1,
+            "ms": 10.26141700000153
+          },
+          {
+            "group": 2,
+            "ms": 10.365417000000889
+          },
+          {
+            "group": 3,
+            "ms": 10.14337499999965
+          },
+          {
+            "group": 4,
+            "ms": 10.100624999999127
+          },
+          {
+            "group": 5,
+            "ms": 10.081208999999944
+          },
+          {
+            "group": 6,
+            "ms": 10.11212500000147
+          },
+          {
+            "group": 7,
+            "ms": 9.992624999998952
+          },
+          {
+            "group": 8,
+            "ms": 13.195042000001195
+          }
+        ],
+        "revisions": [
+          {
+            "jobs": 8,
+            "ms": 0.5742919999993319
+          },
+          {
+            "jobs": 8,
+            "ms": 0.5562499999996362
+          },
+          {
+            "jobs": 8,
+            "ms": 0.5487919999995938
+          },
+          {
+            "jobs": 8,
+            "ms": 0.5405420000006416
+          },
+          {
+            "jobs": 8,
+            "ms": 0.5463749999998981
+          },
+          {
+            "jobs": 8,
+            "ms": 0.5533750000013242
+          },
+          {
+            "jobs": 8,
+            "ms": 0.585957999999664
+          },
+          {
+            "jobs": 8,
+            "ms": 0.5195000000003347
+          }
+        ]
+      },
+      "publication": {
+        "start": 9764.765875,
+        "end": 9860.282166,
+        "ms": 95.51629100000173,
+        "cpuMs": 83.921,
+        "guardMs": 0.13216600000123435
+      },
+      "wallMs": 1562.7584580000002,
+      "maxThroughFirstTickMs": 285.1409160000003,
+      "longestThroughFirstTick": {
+        "startMs": 9575.3915,
+        "endMs": 9860.532416
+      },
+      "maxThroughFixedWindowMs": 285.1409160000003,
+      "window": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 178.53870899999856,
+        "firstTickCpuMs": 153.814,
+        "windowElapsedMs": 501.41320899999846,
+        "windowCpuMs": 306.2,
+        "callbackCount": 27,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 178.53870899999856,
+          "durationMs": 178.53870899999856
+        },
+        "maxLaterGap": {
+          "startMs": 374.91183399999863,
+          "endMs": 417.7377919999999,
+          "durationMs": 42.825958000001265
+        }
+      },
+      "closeLoopMs": 22.850916999999754,
+      "buttons": [
+        {
+          "title": "Saved benchmark-005",
+          "wireSha256": "5d1cc911241a897051c4c90b01786d2e663ab507e02141636925af17cfb196d3",
+          "constructorMs": 0.10079199999927368,
+          "updateMs": 3.2189999999991414,
+          "closeMs": 1.0877909999999247,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-062",
+          "wireSha256": "18c4072a93862bfe98fc88f09b19aa78c0b3f19c44d37e0d6951519bf98852db",
+          "constructorMs": 0.05833300000085728,
+          "updateMs": 1.5732500000012806,
+          "closeMs": 0.5417499999985012,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-027",
+          "wireSha256": "285ec3c0ff1e89be6ca3adb37268461f05efc6bda075dd7e5124293d946fba6b",
+          "constructorMs": 0.039624999999432475,
+          "updateMs": 1.2530839999999444,
+          "closeMs": 0.47687500000029104,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-006",
+          "wireSha256": "677cb01797c3468014c40a00526375a3eb8b0f9e82ba17d7721047248b2ab844",
+          "constructorMs": 0.03870900000038091,
+          "updateMs": 1.3654160000005504,
+          "closeMs": 0.43979200000103447,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-016",
+          "wireSha256": "cd73f2cc6254a46866d8339bc81c3d8bb6bbd037721c008c13a076189855804e",
+          "constructorMs": 0.0382499999996071,
+          "updateMs": 1.5993340000004537,
+          "closeMs": 0.3836250000003929,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-034",
+          "wireSha256": "0bf17546c293685f9978cf8d8b05e0307222cfea36f56525eebbed2ce8004f80",
+          "constructorMs": 0.03687499999978172,
+          "updateMs": 1.3410409999996773,
+          "closeMs": 0.36354100000062317,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-059",
+          "wireSha256": "631007a773faa33c6c3cc48f17400f1be9b8fb08587923efac533ee87ddf67bd",
+          "constructorMs": 0.03279199999997218,
+          "updateMs": 1.4679589999996097,
+          "closeMs": 0.3450409999986732,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-057",
+          "wireSha256": "552fc7bf458b71520828b94ac01e35357deb237d76718fc8e9db5ab5e2c856e5",
+          "constructorMs": 0.036458000000493485,
+          "updateMs": 1.4679999999989377,
+          "closeMs": 0.3458749999990687,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-047",
+          "wireSha256": "3e74bb31284b99c1eae457d3f7dfc12a98b2ebee96afb5c769b323f74e8312ad",
+          "constructorMs": 0.04387499999938882,
+          "updateMs": 1.4949579999993148,
+          "closeMs": 0.33608300000014424,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-051",
+          "wireSha256": "98e7c422265ba4e2331d8d1f1d738d7db54643476849fbea6856304c1cb4e20c",
+          "constructorMs": 0.037582999999358435,
+          "updateMs": 1.2696670000004815,
+          "closeMs": 0.34904199999982666,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-003",
+          "wireSha256": "9fb06a2abff3fa5f84772e479a6ee040bedee1cc320fa00ac6a8dafdbd1c58ac",
+          "constructorMs": 0.042999999999665306,
+          "updateMs": 1.3009999999994761,
+          "closeMs": 0.3441670000011072,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-040",
+          "wireSha256": "8f0381e11282738724594cfc69abfa7a7b4ef0ed8580e01e25b6cc464ae8e3d7",
+          "constructorMs": 0.037415999999211635,
+          "updateMs": 1.2641250000015134,
+          "closeMs": 0.3465830000004644,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-028",
+          "wireSha256": "79cb42ed0534eb2e6ec7b504e438ecd1ab3b1bd4de7d0e00bb8f8a178bef6941",
+          "constructorMs": 0.0389580000010028,
+          "updateMs": 1.1677499999987049,
+          "closeMs": 0.34425000000010186,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-036",
+          "wireSha256": "36096fcda4bf28d99d3566c095e13baeef172b1994ad4877c7e7a9cc2837996c",
+          "constructorMs": 0.03520799999932933,
+          "updateMs": 1.1416669999998703,
+          "closeMs": 0.3383749999993597,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-007",
+          "wireSha256": "47145b4b88c9bd8659a3c2f5957773142bb939e96bed734c50592469740f27b1",
+          "constructorMs": 0.03279199999997218,
+          "updateMs": 1.1157920000005106,
+          "closeMs": 0.3203749999993306,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-063",
+          "wireSha256": "984519847a58d2fa16a5db7b6e82d7c0eb7ed3d0166fe1525048173017ae0ac2",
+          "constructorMs": 0.02566599999954633,
+          "updateMs": 1.195958000000246,
+          "closeMs": 0.33520899999894027,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-046",
+          "wireSha256": "55d54a81694a184c6bc10bba251469d7d929376b113938ba64505fe2bc93e818",
+          "constructorMs": 0.03066699999908451,
+          "updateMs": 1.3956670000006852,
+          "closeMs": 0.3441659999989497,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-043",
+          "wireSha256": "bfaffd123a4bcb490a25178ed6727e1ad1d0594e828b663309307d293a10e0f2",
+          "constructorMs": 0.0319580000013957,
+          "updateMs": 1.5720000000001164,
+          "closeMs": 0.32408400000167603,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-018",
+          "wireSha256": "73170c167b6a367402d47f903fde397c851632864851b35eb7e2f9517b1cee83",
+          "constructorMs": 0.032333000001017353,
+          "updateMs": 1.552625000000262,
+          "closeMs": 0.32329200000094716,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-041",
+          "wireSha256": "6fc2f0909cdb3840445a8651c44cf379abcfd66543f637ee24180579da49d4b9",
+          "constructorMs": 0.03508299999884912,
+          "updateMs": 1.2608749999999418,
+          "closeMs": 0.3171669999992446,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-030",
+          "wireSha256": "a9e3402c56be5393b2721e3f13d300d0c2fce79dbf5f59e1e2cfe995fa9dee58",
+          "constructorMs": 0.0375000000003638,
+          "updateMs": 1.1829579999994166,
+          "closeMs": 0.3297920000004524,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-035",
+          "wireSha256": "281fb696b6e685ba95d4e41f2ed02912b0ad7628ed3268f1989a4bc00322d50d",
+          "constructorMs": 0.03745800000069721,
+          "updateMs": 1.1633750000000873,
+          "closeMs": 0.3350830000017595,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-009",
+          "wireSha256": "87050778a5768633f3214b6deee077174f41a713fe73282f2d8bc62b55483df4",
+          "constructorMs": 0.03349999999954889,
+          "updateMs": 1.112542000000758,
+          "closeMs": 0.3339169999999285,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-021",
+          "wireSha256": "b6c4ce697856318f05c87e583280f12803cf629c8ea013131eb6416d1106e409",
+          "constructorMs": 0.02675000000090222,
+          "updateMs": 1.2766670000000886,
+          "closeMs": 0.3206669999999576,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-012",
+          "wireSha256": "31abea8c0e2fa5dea751fb874e701f6e1bf2bd3a338577656e1dd0942288b934",
+          "constructorMs": 0.026708000001235632,
+          "updateMs": 1.1485840000004828,
+          "closeMs": 0.3209999999999127,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-017",
+          "wireSha256": "d2e67afc2aeb80eee8047671063073130b269ad45f228199f61cb40686c21e7e",
+          "constructorMs": 0.03012499999931606,
+          "updateMs": 1.2209160000002157,
+          "closeMs": 0.3160829999997077,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-058",
+          "wireSha256": "6a5f8af98e927f372ed3e3ab6882f61d69a08e76c32429a900fbf43fce90033f",
+          "constructorMs": 0.03229099999953178,
+          "updateMs": 1.2605419999999867,
+          "closeMs": 0.3104170000005979,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-037",
+          "wireSha256": "b5ba3009ed7a19b2b9ef2d051125626eed1adde36332842d215f7b84fbe26d4b",
+          "constructorMs": 0.03795899999931862,
+          "updateMs": 1.4061669999991864,
+          "closeMs": 0.3194999999996071,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-026",
+          "wireSha256": "aa7cffefda31fd29423ee390b2efaa222cd181230f247c10968d750e2a0b78f8",
+          "constructorMs": 0.04316599999947357,
+          "updateMs": 1.2738749999989523,
+          "closeMs": 0.3102920000001177,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-008",
+          "wireSha256": "d368be80c2a2d3fe0fae8c818cc430af3f0dd75c801d09272d6143a7661e01c4",
+          "constructorMs": 0.03320800000074087,
+          "updateMs": 1.4456669999999576,
+          "closeMs": 0.3206669999999576,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-000",
+          "wireSha256": "84d745b13ccaa6672034821b607759217c8c5f3d48c318dac124eb27c9fae6a8",
+          "constructorMs": 0.04362500000024738,
+          "updateMs": 1.3156660000004194,
+          "closeMs": 0.32370799999989686,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-049",
+          "wireSha256": "ffa14e7f5196de1d4d6d704385fea0b751a7962a3fc872789f4eaa2082175b7f",
+          "constructorMs": 0.038124999999126885,
+          "updateMs": 1.3543329999993148,
+          "closeMs": 0.3314589999990858,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-045",
+          "wireSha256": "0a732be828122e6317bb84c5f2c976488a7efa587b7d7b18c823cf6e94ad8d74",
+          "constructorMs": 0.031582999999955064,
+          "updateMs": 1.4477090000000317,
+          "closeMs": 0.30825000000004366,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-056",
+          "wireSha256": "38c42b425b9cd6bf1135e91d8cfaf7e0fbdcdd156cece9817aba5bdc6d99550e",
+          "constructorMs": 0.0477919999993901,
+          "updateMs": 1.4825420000015583,
+          "closeMs": 0.31466700000055425,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-038",
+          "wireSha256": "32feb91f4e25acf2f240bd55f3f7498fc681689e83ee40f9dee17da024320f2e",
+          "constructorMs": 0.038875000000189175,
+          "updateMs": 1.3857500000012806,
+          "closeMs": 0.3138749999998254,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-004",
+          "wireSha256": "0b317610b79c420326f9dda95353f48bdfba98737d12a45036fc4b6f97122333",
+          "constructorMs": 0.05529199999909906,
+          "updateMs": 1.5518339999998716,
+          "closeMs": 0.3196250000000873,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-032",
+          "wireSha256": "a39c099df03ac658bef01db1367d48201a563bb912d9444fd9dcd2b320084fa5",
+          "constructorMs": 0.050790999999662745,
+          "updateMs": 1.5047500000000582,
+          "closeMs": 0.4206670000003214,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-033",
+          "wireSha256": "c35fd9a4aaff59c4f45f4b8846f8731774973443797cd2c268616d4129d2c52e",
+          "constructorMs": 0.04970800000046438,
+          "updateMs": 1.452291999999943,
+          "closeMs": 0.503167000000758,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-019",
+          "wireSha256": "90a517cae659518c7350bb565aeab33698b84d61a2cda355b3a9f6f5e5a7e8d7",
+          "constructorMs": 0.055290999998760526,
+          "updateMs": 1.641750000000684,
+          "closeMs": 0.38400000000001455,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-023",
+          "wireSha256": "11cd6127a1f85234698ee1f0724dcf83ce839db1020b0040fc60a54091fbc549",
+          "constructorMs": 0.06387499999982538,
+          "updateMs": 1.771708000000217,
+          "closeMs": 0.3385000000016589,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-029",
+          "wireSha256": "d6b0c2b0f846b7f0080a8a1f36cdd4343707ea5450de063069dc4966a0c6160c",
+          "constructorMs": 0.061042000001179986,
+          "updateMs": 1.4650409999994736,
+          "closeMs": 0.3257919999996375,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-048",
+          "wireSha256": "c91f19d3e84fc2212c8b037c6f478422fe619b2888e315f971147119155570e2",
+          "constructorMs": 0.05379200000061246,
+          "updateMs": 1.6656660000007832,
+          "closeMs": 0.32633399999940593,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-050",
+          "wireSha256": "443b3ea209656107699176dd72f5e1ced3c0e87a122104502d8db9303a366e88",
+          "constructorMs": 0.06741700000020501,
+          "updateMs": 1.4436249999998836,
+          "closeMs": 0.3580840000013268,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-001",
+          "wireSha256": "37383d504b80e0ed51258039f1a212d3ac4e7c10329e1152c92315eb20dd4fad",
+          "constructorMs": 0.042792000000190455,
+          "updateMs": 1.5267910000002303,
+          "closeMs": 0.3125,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-025",
+          "wireSha256": "701dcdd4f41fd6af9b9665bb7b12ba75d77cb124cd6b660d3d8af729fec39eaa",
+          "constructorMs": 0.04783300000053714,
+          "updateMs": 1.7154159999990952,
+          "closeMs": 0.30816699999923003,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-011",
+          "wireSha256": "2f68b989be501b7f8f41b1fb62486420f051fd345c0c68b50c1d69dc3b17c4b2",
+          "constructorMs": 0.051833999999871594,
+          "updateMs": 1.6151669999999285,
+          "closeMs": 0.31924999999864667,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-054",
+          "wireSha256": "8b3340fe0d60e5c5ea2dc88fd6da4c5e151f8e4c8fa064802b6238a377bd1666",
+          "constructorMs": 0.04725000000144064,
+          "updateMs": 1.5044170000001031,
+          "closeMs": 0.3097909999996773,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-060",
+          "wireSha256": "d8862dc758baa0c37e940e6c30f8c6d716c637bda52080fcd1a9875bb9592150",
+          "constructorMs": 0.04312500000014552,
+          "updateMs": 1.3780409999999392,
+          "closeMs": 0.3081660000007105,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-061",
+          "wireSha256": "b57ce424fe0c8954fb92a0ad193c7b2466e5b9d4b8be3f0da34475724bf174a0",
+          "constructorMs": 0.03225000000020373,
+          "updateMs": 1.2958749999997963,
+          "closeMs": 0.3034590000006574,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-022",
+          "wireSha256": "b78f8157d83892a1e0a9f68f3df1484f5420ac606e625acd5d33f8cdfdc95589",
+          "constructorMs": 0.03612499999871943,
+          "updateMs": 1.4420829999999114,
+          "closeMs": 0.2884169999997539,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-042",
+          "wireSha256": "31583d98f49b96a4d88d548d0014aa0309ee9568cce1e434ca1ae1a8bfff303f",
+          "constructorMs": 0.03670799999963492,
+          "updateMs": 1.4049169999998412,
+          "closeMs": 0.2947910000002594,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-055",
+          "wireSha256": "9e8d56572b245327843879fb797feb20eaacd64edabea0c256964db534e22107",
+          "constructorMs": 0.04287500000100408,
+          "updateMs": 1.447958999999173,
+          "closeMs": 0.2970420000001468,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-010",
+          "wireSha256": "b513722049464bdc99c15afbed10c533196b0690b513a78bc2d3cc1e48af44e7",
+          "constructorMs": 0.035083999999187654,
+          "updateMs": 1.2724170000001322,
+          "closeMs": 0.3037080000012793,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-020",
+          "wireSha256": "91d4e96f66e253e842d4f90b5559734e45ce4f7e352834511fe0de8b2908dc81",
+          "constructorMs": 0.034583000000566244,
+          "updateMs": 1.362209000000803,
+          "closeMs": 0.29891700000007404,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-015",
+          "wireSha256": "8b68d880afed81b56a51079a8ad8508c500f194d1c48ad624b7693ec78e2467d",
+          "constructorMs": 0.031957999999576714,
+          "updateMs": 1.3570419999996375,
+          "closeMs": 0.3378339999999298,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-044",
+          "wireSha256": "8fa6c9f597c026c17b89bc7dcfb75707b97f52346a54922176fe8e33db771397",
+          "constructorMs": 0.03704199999992852,
+          "updateMs": 1.3612499999999272,
+          "closeMs": 0.2982499999998254,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-053",
+          "wireSha256": "d4633114c02f10ae2f9fd0cbf6d860d17d532dc6fa648b166dae7813d1c15a9f",
+          "constructorMs": 0.03554199999962293,
+          "updateMs": 1.2765419999996084,
+          "closeMs": 0.2874580000006972,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-024",
+          "wireSha256": "768368eebe7a1f875043a01b06d279e86bbfa6f3942a6f30498084e4a2e1aaca",
+          "constructorMs": 0.030749999999898137,
+          "updateMs": 1.3304170000010345,
+          "closeMs": 0.29079099999944447,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-013",
+          "wireSha256": "c8b8971b0363afbc104934c78b19e74d3bf3403ca80029b00bdb931ecfd830a3",
+          "constructorMs": 0.043208000000959146,
+          "updateMs": 1.3482920000005834,
+          "closeMs": 0.447042000001602,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-052",
+          "wireSha256": "a8ab85802604411dc7cb6e63bcd8182404db34a7d5b13c1ae1c07130400f9e62",
+          "constructorMs": 0.038500000000567525,
+          "updateMs": 1.4124170000013692,
+          "closeMs": 0.3684590000011667,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-039",
+          "wireSha256": "1a38250f907fbf9cf2304beb4299753fe1db597a2c9aab14318619195236dc71",
+          "constructorMs": 0.051332999999431195,
+          "updateMs": 1.4171670000014274,
+          "closeMs": 0.3251249999993888,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-014",
+          "wireSha256": "c4e7abed28f062cd04cafb1e18cad5a91cc4a896479ff4083aab9c031e85a6cf",
+          "constructorMs": 0.04216599999926984,
+          "updateMs": 1.404791999999361,
+          "closeMs": 0.31879099999969185,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-002",
+          "wireSha256": "184641b1f7af961007f7ab02e0618c0ac06ec0dba63b579a9316d18b68f7e020",
+          "constructorMs": 0.033083000000260654,
+          "updateMs": 1.3796669999992446,
+          "closeMs": 0.33070800000132294,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-031",
+          "wireSha256": "b044ff424ed6b35751fec80d25e182ae26548a96b2c72fdb4045fb78b9580478",
+          "constructorMs": 0.032540999998673215,
+          "updateMs": 1.2817500000001019,
+          "closeMs": 0.47320899999976973,
+          "closeAttempts": 1
+        }
+      ],
+      "callbacks": {
+        "clicks": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      },
+      "admission": {
+        "elapsedMs": 2004.3403749999989,
+        "records": [
+          {
+            "stage": "restore-admission",
+            "availableMemory": 32175570944,
+            "constrainedMemory": 0,
+            "freeMemory": 9846210560,
+            "totalMemory": 68719476736,
+            "rss": 367198208,
+            "heapTotal": 98959360,
+            "heapUsed": 37982832,
+            "external": 11040027,
+            "arrayBuffers": 0,
+            "diskFreeBytes": 277868929024,
+            "constrainedMemoryState": "unknown-zero",
+            "promiseObservation": "not-a-promise",
+            "passed": true,
+            "issues": ""
+          },
+          {
+            "stage": "restore-admission",
+            "availableMemory": 32721108992,
+            "constrainedMemory": 0,
+            "freeMemory": 9969762304,
+            "totalMemory": 68719476736,
+            "rss": 367214592,
+            "heapTotal": 98959360,
+            "heapUsed": 38013408,
+            "external": 11040067,
+            "arrayBuffers": 0,
+            "diskFreeBytes": 277868867584,
+            "constrainedMemoryState": "unknown-zero",
+            "promiseObservation": "not-a-promise",
+            "passed": true,
+            "issues": ""
+          },
+          {
+            "stage": "restore-admission",
+            "availableMemory": 32721010688,
+            "constrainedMemory": 0,
+            "freeMemory": 10024386560,
+            "totalMemory": 68719476736,
+            "rss": 367230976,
+            "heapTotal": 98959360,
+            "heapUsed": 38030436,
+            "external": 11040067,
+            "arrayBuffers": 0,
+            "diskFreeBytes": 277868797952,
+            "constrainedMemoryState": "unknown-zero",
+            "promiseObservation": "not-a-promise",
+            "passed": true,
+            "issues": ""
+          }
+        ]
+      },
+      "readiness": {
+        "readyCalls": 0,
+        "missingReady": 8
+      },
+      "resources": [
+        {
+          "stage": "before-restore",
+          "availableMemory": 32721010688,
+          "constrainedMemory": 0,
+          "freeMemory": 10024386560,
+          "totalMemory": 68719476736,
+          "rss": 367230976,
+          "heapTotal": 98959360,
+          "heapUsed": 38040980,
+          "external": 11040067,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 277868797952,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        {
+          "stage": "before-native-create",
+          "availableMemory": 32698253312,
+          "constrainedMemory": 0,
+          "freeMemory": 8996962304,
+          "totalMemory": 68719476736,
+          "rss": 402079744,
+          "heapTotal": 100712448,
+          "heapUsed": 47060136,
+          "external": 21283400,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 277868740608,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        {
+          "stage": "after-teardown",
+          "availableMemory": 32540672000,
+          "constrainedMemory": 0,
+          "freeMemory": 8875180032,
+          "totalMemory": 68719476736,
+          "rss": 446021632,
+          "heapTotal": 100712448,
+          "heapUsed": 48716552,
+          "external": 21285920,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 277868560384,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        }
+      ],
+      "memoryEstimates": [
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 9846210560,
+          "availableMemory": 32175570944,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 9846210560,
+          "nativeFreeMemory": 9846210560,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 9969762304,
+          "availableMemory": 32721108992,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 9969762304,
+          "nativeFreeMemory": 9969762304,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 10024386560,
+          "availableMemory": 32721010688,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 10024386560,
+          "nativeFreeMemory": 10024386560,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 10024386560,
+          "availableMemory": 32721010688,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 10024386560,
+          "nativeFreeMemory": 10024386560,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 8996962304,
+          "availableMemory": 32698253312,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 8996962304,
+          "nativeFreeMemory": 8996962304,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 8875196416,
+          "availableMemory": 32540672000,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 8875180032,
+          "nativeFreeMemory": 8875180032,
+          "nativeLibuv": "1.51.0"
+        }
+      ]
+    }
+  },
+  "remainingOwned": [],
+  "processTree": [
+    {
+      "pid": 54011,
+      "parent": 53503,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:45 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop --use-mock-keychain --tockteam-launcher-installed-first-use-smoke --inspect-brk=127.0.0.1:0 --lang=en-US --remote-debugging-address=127.0.0.1 --remote-debugging-port=60178 --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/user-data --tockteam-launcher-packaged-smoke"
+    },
+    {
+      "pid": 54032,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:47 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=gpu-process --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,13978608171934020629,8148908668570411453,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,12821580903555413416,2993470814456285781,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=37"
+    },
+    {
+      "pid": 54033,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:47 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/user-data --shared-files --field-trial-handle=1718379636,r,13978608171934020629,8148908668570411453,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,12821580903555413416,2993470814456285781,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=39"
+    },
+    {
+      "pid": 54035,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:47 2026",
+      "command": "(bsdtar)"
+    },
+    {
+      "pid": 54038,
+      "parent": 54011,
+      "group": 54038,
+      "birth": "Wed Nov 11 17:44:47 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --import /private/tmp/raycast-packaged-desktop.noindex-wP0bI1/user-data/tmp/tockteam-trusted-raycast-1Wp2PI/resolution.mjs /private/tmp/raycast-packaged-desktop.noindex-wP0bI1/user-data/tmp/tockteam-trusted-raycast-1Wp2PI/child.mjs"
+    },
+    {
+      "pid": 54040,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:47 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 54042,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:47 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/dsh-runtime/lib/bin.js --profile desktop"
+    },
+    {
+      "pid": 54057,
+      "parent": 54011,
+      "group": 54057,
+      "birth": "Wed Nov 11 17:44:48 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 54059,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:48 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 54112,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "/usr/bin/mdfind kMDItemKind == 'Application'"
+    },
+    {
+      "pid": 54113,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=60178 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1789780663341815 --launch-time-ticks=4609627953620 --shared-files --field-trial-handle=1718379636,r,13978608171934020629,8148908668570411453,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,12821580903555413416,2993470814456285781,4 --trace-process-track-uuid=3190708990997080739 --seatbelt-client=52"
+    },
+    {
+      "pid": 54305,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54306,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54307,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54308,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54309,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54310,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54369,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 54370,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 54371,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 54372,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 54373,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 54374,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 54375,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 54376,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 54381,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-wP0bI1/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --enable-blink-features --disable-blink-features --remote-debugging-port=60178 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=8 --time-ticks-at-unix-epoch=-1789780663341815 --launch-time-ticks=4609628390619 --shared-files --field-trial-handle=1718379636,r,13978608171934020629,8148908668570411453,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,12821580903555413416,2993470814456285781,4 --trace-process-track-uuid=3190708993808206286 --tockteam-web-clip-guest --seatbelt-client=88"
+    },
+    {
+      "pid": 54592,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54593,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54594,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54595,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54596,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54597,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54598,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54599,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:51 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54693,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54698,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54788,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54789,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 54790,
+      "parent": 54011,
+      "group": 54011,
+      "birth": "Wed Nov 11 17:44:52 2026",
+      "command": "(sips)"
+    }
+  ],
+  "unownedGroupMatches": [],
+  "unownedMarkerMatches": [],
+  "asarUnchanged": true,
+  "nativeUnchanged": true,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "sourceBundleMatches": true,
+  "securityAgentAppeared": false,
+  "changedProtectedFiles": [],
+  "endedAt": "2026-11-11T09:45:37.799Z"
+}

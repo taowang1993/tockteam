@@ -1,0 +1,1615 @@
+{
+  "plan": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/runs/plan.json",
+    "bytes": 4155,
+    "sha256": "e9ff4acab99bfa06f5575b36b947c5bfce66ae1fa1bf5e308c09827f9a770bb6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "577786900",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4155",
+      "mtimeNs": "1794390172247649205",
+      "ctimeNs": "1794390172247649205"
+    }
+  },
+  "observations": [
+    {
+      "role": "baseline",
+      "index": 1,
+      "attempt": 1,
+      "memoryEstimates": [
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 9846210560,
+          "availableMemory": 32175570944,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 9846210560,
+          "nativeFreeMemory": 9846210560,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 9969762304,
+          "availableMemory": 32721108992,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 9969762304,
+          "nativeFreeMemory": 9969762304,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 10024386560,
+          "availableMemory": 32721010688,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 10024386560,
+          "nativeFreeMemory": 10024386560,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 10024386560,
+          "availableMemory": 32721010688,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 10024386560,
+          "nativeFreeMemory": 10024386560,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 8996962304,
+          "availableMemory": 32698253312,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 8996962304,
+          "nativeFreeMemory": 8996962304,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 8875196416,
+          "availableMemory": 32540672000,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 8875180032,
+          "nativeFreeMemory": 8875180032,
+          "nativeLibuv": "1.51.0"
+        }
+      ],
+      "app": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/runs/01-baseline-attempt-1/app.json",
+        "bytes": 51242,
+        "sha256": "473222b079be7a935803b210da551979cdeb4914451c0d79a408c0fc30e1ce61",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577789682",
+          "uid": "501",
+          "mode": "33152",
+          "size": "51242",
+          "mtimeNs": "1794390338024018123",
+          "ctimeNs": "1794390338024018123"
+        }
+      },
+      "supervisor": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-O4TmAm/supervisor-result.json",
+        "bytes": 15392,
+        "sha256": "5cbb1ef4c7ac13284576c7a2ea25afbfa40049433ddf158b3d6c1b7728aa7243",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577789678",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15392",
+          "mtimeNs": "1794390338017749202",
+          "ctimeNs": "1794390338017749202"
+        }
+      },
+      "scope": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/runs/01-baseline-attempt-1/scope.json",
+        "bytes": 64485,
+        "sha256": "4f6aa2762aa87bff10e4630ca29380b2145581a41277e8ef4c52cd295439a3b9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577786912",
+          "uid": "501",
+          "mode": "33152",
+          "size": "64485",
+          "mtimeNs": "1794390177323867342",
+          "ctimeNs": "1794390177323867342"
+        }
+      },
+      "retirement": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/runs/01-baseline-attempt-1/retirement.json",
+        "bytes": 428,
+        "sha256": "c21ac8f4700a83c1cd94d64b431f69966c455240002b086a0b89e75acbfac967",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577789686",
+          "uid": "501",
+          "mode": "33152",
+          "size": "428",
+          "mtimeNs": "1794390341707872843",
+          "ctimeNs": "1794390341707872843"
+        }
+      },
+      "protectedCount": 16475,
+      "hostAdmission": {
+        "role": "baseline",
+        "index": 1,
+        "seconds": 2,
+        "freeMemory": 6566608896,
+        "availableMemory": 31843254272,
+        "consecutive": 3,
+        "immediatelyBeforeSpawn": {
+          "freeMemory": 6571769856,
+          "availableMemory": 31844499456
+        }
+      },
+      "inAppAdmission": {
+        "elapsedMs": 2004.3403749999989,
+        "records": [
+          {
+            "stage": "restore-admission",
+            "availableMemory": 32175570944,
+            "constrainedMemory": 0,
+            "freeMemory": 9846210560,
+            "totalMemory": 68719476736,
+            "rss": 367198208,
+            "heapTotal": 98959360,
+            "heapUsed": 37982832,
+            "external": 11040027,
+            "arrayBuffers": 0,
+            "diskFreeBytes": 277868929024,
+            "constrainedMemoryState": "unknown-zero",
+            "promiseObservation": "not-a-promise",
+            "passed": true,
+            "issues": ""
+          },
+          {
+            "stage": "restore-admission",
+            "availableMemory": 32721108992,
+            "constrainedMemory": 0,
+            "freeMemory": 9969762304,
+            "totalMemory": 68719476736,
+            "rss": 367214592,
+            "heapTotal": 98959360,
+            "heapUsed": 38013408,
+            "external": 11040067,
+            "arrayBuffers": 0,
+            "diskFreeBytes": 277868867584,
+            "constrainedMemoryState": "unknown-zero",
+            "promiseObservation": "not-a-promise",
+            "passed": true,
+            "issues": ""
+          },
+          {
+            "stage": "restore-admission",
+            "availableMemory": 32721010688,
+            "constrainedMemory": 0,
+            "freeMemory": 10024386560,
+            "totalMemory": 68719476736,
+            "rss": 367230976,
+            "heapTotal": 98959360,
+            "heapUsed": 38030436,
+            "external": 11040067,
+            "arrayBuffers": 0,
+            "diskFreeBytes": 277868797952,
+            "constrainedMemoryState": "unknown-zero",
+            "promiseObservation": "not-a-promise",
+            "passed": true,
+            "issues": ""
+          }
+        ]
+      },
+      "inAppResourceChecks": [
+        {
+          "stage": "before-restore",
+          "availableMemory": 32721010688,
+          "constrainedMemory": 0,
+          "freeMemory": 10024386560,
+          "totalMemory": 68719476736,
+          "rss": 367230976,
+          "heapTotal": 98959360,
+          "heapUsed": 38040980,
+          "external": 11040067,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 277868797952,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        {
+          "stage": "before-native-create",
+          "availableMemory": 32698253312,
+          "constrainedMemory": 0,
+          "freeMemory": 8996962304,
+          "totalMemory": 68719476736,
+          "rss": 402079744,
+          "heapTotal": 100712448,
+          "heapUsed": 47060136,
+          "external": 21283400,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 277868740608,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        {
+          "stage": "after-teardown",
+          "availableMemory": 32540672000,
+          "constrainedMemory": 0,
+          "freeMemory": 8875180032,
+          "totalMemory": 68719476736,
+          "rss": 446021632,
+          "heapTotal": 100712448,
+          "heapUsed": 48716552,
+          "external": 21285920,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 277868560384,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        }
+      ],
+      "validationMs": 188.84579200000007,
+      "validationCpuMs": 88.962,
+      "publicationMs": 95.51629100000173,
+      "publicationCpuMs": 83.921,
+      "measuredMainCpuMs": 479.08299999999997,
+      "readiness": {
+        "readyCalls": 0,
+        "missingReady": 8
+      },
+      "firstTickMs": 178.53870899999856,
+      "windowMs": 501.41320899999846,
+      "windowMainCpuMs": 306.2,
+      "maximumThroughFirstTickMs": 285.1409160000003,
+      "maximumThroughFixedWindowMs": 285.1409160000003,
+      "maxLaterGapMs": 42.825958000001265,
+      "restoreWallMs": 1562.7584580000002,
+      "closeLoopMs": 22.850916999999754
+    },
+    {
+      "role": "candidate",
+      "index": 2,
+      "attempt": 1,
+      "memoryEstimates": [
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 8824324096,
+          "availableMemory": 32110166016,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 8824061952,
+          "nativeFreeMemory": 8824078336,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 8907390976,
+          "availableMemory": 32420102144,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 8907390976,
+          "nativeFreeMemory": 8907390976,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 8941158400,
+          "availableMemory": 32421511168,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 8941158400,
+          "nativeFreeMemory": 8941158400,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 8941158400,
+          "availableMemory": 32421511168,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 8941158400,
+          "nativeFreeMemory": 8941158400,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 7844511744,
+          "availableMemory": 32387989504,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 7844511744,
+          "nativeFreeMemory": 7844511744,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 7800668160,
+          "availableMemory": 32327385088,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 7800668160,
+          "nativeFreeMemory": 7800668160,
+          "nativeLibuv": "1.51.0"
+        }
+      ],
+      "app": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/runs/02-candidate-attempt-1/app.json",
+        "bytes": 52855,
+        "sha256": "444b0f03ce86b45085866bb2ef3b7ff7322d82e4dae7863763be04466bd0645d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577792458",
+          "uid": "501",
+          "mode": "33152",
+          "size": "52855",
+          "mtimeNs": "1794390503451177021",
+          "ctimeNs": "1794390503451177021"
+        }
+      },
+      "supervisor": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-NXOUPL/supervisor-result.json",
+        "bytes": 14103,
+        "sha256": "a997c065a39af21d22de30032ed29e3890a09ab47b1fd3f4aea04dda006ebdcb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577792454",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14103",
+          "mtimeNs": "1794390503445247271",
+          "ctimeNs": "1794390503445247271"
+        }
+      },
+      "scope": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/runs/02-candidate-attempt-1/scope.json",
+        "bytes": 64487,
+        "sha256": "2d0d53c2606c5b93a15b3d95378b2ca922fd2d2119044f49cd62f942acd04775",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577789690",
+          "uid": "501",
+          "mode": "33152",
+          "size": "64487",
+          "mtimeNs": "1794390346499056571",
+          "ctimeNs": "1794390346499056571"
+        }
+      },
+      "retirement": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/runs/02-candidate-attempt-1/retirement.json",
+        "bytes": 428,
+        "sha256": "590899c00f93346a5d7ae10375450a02318d1c9c850c55b85be77e2ac08580a3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577792459",
+          "uid": "501",
+          "mode": "33152",
+          "size": "428",
+          "mtimeNs": "1794390507160521728",
+          "ctimeNs": "1794390507160521728"
+        }
+      },
+      "protectedCount": 16475,
+      "hostAdmission": {
+        "role": "candidate",
+        "index": 2,
+        "seconds": 2,
+        "freeMemory": 8147058688,
+        "availableMemory": 31683215360,
+        "consecutive": 3,
+        "immediatelyBeforeSpawn": {
+          "freeMemory": 8110964736,
+          "availableMemory": 31686033408
+        }
+      },
+      "inAppAdmission": {
+        "elapsedMs": 2006.3045410000004,
+        "records": [
+          {
+            "stage": "restore-admission",
+            "availableMemory": 32110166016,
+            "constrainedMemory": 0,
+            "freeMemory": 8824078336,
+            "totalMemory": 68719476736,
+            "rss": 368852992,
+            "heapTotal": 99516416,
+            "heapUsed": 44257904,
+            "external": 11039715,
+            "arrayBuffers": 0,
+            "diskFreeBytes": 278084014080,
+            "constrainedMemoryState": "unknown-zero",
+            "promiseObservation": "not-a-promise",
+            "passed": true,
+            "issues": ""
+          },
+          {
+            "stage": "restore-admission",
+            "availableMemory": 32420102144,
+            "constrainedMemory": 0,
+            "freeMemory": 8907390976,
+            "totalMemory": 68719476736,
+            "rss": 368803840,
+            "heapTotal": 99516416,
+            "heapUsed": 44288464,
+            "external": 11039755,
+            "arrayBuffers": 0,
+            "diskFreeBytes": 278083989504,
+            "constrainedMemoryState": "unknown-zero",
+            "promiseObservation": "not-a-promise",
+            "passed": true,
+            "issues": ""
+          },
+          {
+            "stage": "restore-admission",
+            "availableMemory": 32421511168,
+            "constrainedMemory": 0,
+            "freeMemory": 8941158400,
+            "totalMemory": 68719476736,
+            "rss": 368820224,
+            "heapTotal": 99516416,
+            "heapUsed": 44305448,
+            "external": 11039755,
+            "arrayBuffers": 0,
+            "diskFreeBytes": 278083989504,
+            "constrainedMemoryState": "unknown-zero",
+            "promiseObservation": "not-a-promise",
+            "passed": true,
+            "issues": ""
+          }
+        ]
+      },
+      "inAppResourceChecks": [
+        {
+          "stage": "before-restore",
+          "availableMemory": 32421511168,
+          "constrainedMemory": 0,
+          "freeMemory": 8941158400,
+          "totalMemory": 68719476736,
+          "rss": 368820224,
+          "heapTotal": 99516416,
+          "heapUsed": 44315992,
+          "external": 11039755,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 278083989504,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        {
+          "stage": "before-native-create",
+          "availableMemory": 32387989504,
+          "constrainedMemory": 0,
+          "freeMemory": 7844511744,
+          "totalMemory": 68719476736,
+          "rss": 403046400,
+          "heapTotal": 96387072,
+          "heapUsed": 30837904,
+          "external": 21184019,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 278084108288,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        {
+          "stage": "after-teardown",
+          "availableMemory": 32327385088,
+          "constrainedMemory": 0,
+          "freeMemory": 7800668160,
+          "totalMemory": 68719476736,
+          "rss": 454803456,
+          "heapTotal": 96387072,
+          "heapUsed": 32490628,
+          "external": 21186539,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 278083923968,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        }
+      ],
+      "validationMs": 204.71487499999967,
+      "validationCpuMs": 92.665,
+      "publicationMs": 92.15979200000038,
+      "publicationCpuMs": 81.15,
+      "measuredMainCpuMs": 464.799,
+      "readiness": {
+        "readyCalls": 32,
+        "missingReady": 0
+      },
+      "firstTickMs": 96.43024999999943,
+      "windowMs": 500.76616699999977,
+      "windowMainCpuMs": 290.984,
+      "maximumThroughFirstTickMs": 235.72779199999968,
+      "maximumThroughFixedWindowMs": 235.72779199999968,
+      "maxLaterGapMs": 88.62045800000124,
+      "restoreWallMs": 1577.2770420000006,
+      "closeLoopMs": 21.84691699999894
+    },
+    {
+      "role": "candidate",
+      "index": 3,
+      "attempt": 1,
+      "memoryEstimates": [
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 9061433344,
+          "availableMemory": 32222806016,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 9061187584,
+          "nativeFreeMemory": 9061203968,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 9153937408,
+          "availableMemory": 32452116480,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 9153757184,
+          "nativeFreeMemory": 9153789952,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 9194520576,
+          "availableMemory": 32446922752,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 9194389504,
+          "nativeFreeMemory": 9194405888,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 9194799104,
+          "availableMemory": 32447201280,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 9194782720,
+          "nativeFreeMemory": 9194799104,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 8110047232,
+          "availableMemory": 32416497664,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 8109932544,
+          "nativeFreeMemory": 8109948928,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 8139128832,
+          "availableMemory": 32501612544,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 8139128832,
+          "nativeFreeMemory": 8139128832,
+          "nativeLibuv": "1.51.0"
+        }
+      ],
+      "app": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/runs/03-candidate-attempt-1/app.json",
+        "bytes": 51805,
+        "sha256": "b16b4149486a8032ba434839e6e2168a16f34960516c8219ddd81666bd02fff3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577795130",
+          "uid": "501",
+          "mode": "33152",
+          "size": "51805",
+          "mtimeNs": "1794390669879583042",
+          "ctimeNs": "1794390669879583042"
+        }
+      },
+      "supervisor": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-OyZCyk/supervisor-result.json",
+        "bytes": 14506,
+        "sha256": "8fe29eaabcbe1cc75ab4975619b8e28ac8ca8a7063c074db9c2a882c418fcf14",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577795126",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14506",
+          "mtimeNs": "1794390669874299694",
+          "ctimeNs": "1794390669874299694"
+        }
+      },
+      "scope": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/runs/03-candidate-attempt-1/scope.json",
+        "bytes": 64489,
+        "sha256": "4208614f196858df24d75d81a93e7a2108548b45a3300f28f390bfc531bef093",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577792474",
+          "uid": "501",
+          "mode": "33152",
+          "size": "64489",
+          "mtimeNs": "1794390511997556240",
+          "ctimeNs": "1794390511997556240"
+        }
+      },
+      "retirement": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/runs/03-candidate-attempt-1/retirement.json",
+        "bytes": 428,
+        "sha256": "ce648c04823cf26290bff4ed626608970aba426f7c828777a7bc5abcc4836927",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577795132",
+          "uid": "501",
+          "mode": "33152",
+          "size": "428",
+          "mtimeNs": "1794390673586827006",
+          "ctimeNs": "1794390673586827006"
+        }
+      },
+      "protectedCount": 16475,
+      "hostAdmission": {
+        "role": "candidate",
+        "index": 3,
+        "seconds": 2,
+        "freeMemory": 10340990976,
+        "availableMemory": 32811876352,
+        "consecutive": 3,
+        "immediatelyBeforeSpawn": {
+          "freeMemory": 10341433344,
+          "availableMemory": 32812351488
+        }
+      },
+      "inAppAdmission": {
+        "elapsedMs": 2005.424959,
+        "records": [
+          {
+            "stage": "restore-admission",
+            "availableMemory": 32222806016,
+            "constrainedMemory": 0,
+            "freeMemory": 9061203968,
+            "totalMemory": 68719476736,
+            "rss": 367493120,
+            "heapTotal": 97665024,
+            "heapUsed": 36860828,
+            "external": 11032172,
+            "arrayBuffers": 0,
+            "diskFreeBytes": 278098255872,
+            "constrainedMemoryState": "unknown-zero",
+            "promiseObservation": "not-a-promise",
+            "passed": true,
+            "issues": ""
+          },
+          {
+            "stage": "restore-admission",
+            "availableMemory": 32452116480,
+            "constrainedMemory": 0,
+            "freeMemory": 9153789952,
+            "totalMemory": 68719476736,
+            "rss": 367525888,
+            "heapTotal": 97665024,
+            "heapUsed": 36891376,
+            "external": 11032212,
+            "arrayBuffers": 0,
+            "diskFreeBytes": 278098239488,
+            "constrainedMemoryState": "unknown-zero",
+            "promiseObservation": "not-a-promise",
+            "passed": true,
+            "issues": ""
+          },
+          {
+            "stage": "restore-admission",
+            "availableMemory": 32446922752,
+            "constrainedMemory": 0,
+            "freeMemory": 9194405888,
+            "totalMemory": 68719476736,
+            "rss": 367525888,
+            "heapTotal": 97665024,
+            "heapUsed": 36908360,
+            "external": 11032212,
+            "arrayBuffers": 0,
+            "diskFreeBytes": 278098227200,
+            "constrainedMemoryState": "unknown-zero",
+            "promiseObservation": "not-a-promise",
+            "passed": true,
+            "issues": ""
+          }
+        ]
+      },
+      "inAppResourceChecks": [
+        {
+          "stage": "before-restore",
+          "availableMemory": 32447201280,
+          "constrainedMemory": 0,
+          "freeMemory": 9194799104,
+          "totalMemory": 68719476736,
+          "rss": 367525888,
+          "heapTotal": 97665024,
+          "heapUsed": 36918904,
+          "external": 11032212,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 278098227200,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        {
+          "stage": "before-native-create",
+          "availableMemory": 32416497664,
+          "constrainedMemory": 0,
+          "freeMemory": 8109948928,
+          "totalMemory": 68719476736,
+          "rss": 402685952,
+          "heapTotal": 105234432,
+          "heapUsed": 57067128,
+          "external": 21351702,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 278098219008,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        {
+          "stage": "after-teardown",
+          "availableMemory": 32501612544,
+          "constrainedMemory": 0,
+          "freeMemory": 8139128832,
+          "totalMemory": 68719476736,
+          "rss": 446513152,
+          "heapTotal": 105234432,
+          "heapUsed": 58732260,
+          "external": 21354222,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 278096883712,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        }
+      ],
+      "validationMs": 184.3194999999996,
+      "validationCpuMs": 90.424,
+      "publicationMs": 97.48008299999856,
+      "publicationCpuMs": 86.356,
+      "measuredMainCpuMs": 472.97900000000004,
+      "readiness": {
+        "readyCalls": 27,
+        "missingReady": 0
+      },
+      "firstTickMs": 67.70366699999977,
+      "windowMs": 501.31354199999987,
+      "windowMainCpuMs": 296.199,
+      "maximumThroughFirstTickMs": 206.8474580000002,
+      "maximumThroughFixedWindowMs": 206.8474580000002,
+      "maxLaterGapMs": 92.80816600000071,
+      "restoreWallMs": 1552.9092500000006,
+      "closeLoopMs": 23.96062499999971
+    },
+    {
+      "role": "baseline",
+      "index": 4,
+      "attempt": 1,
+      "memoryEstimates": [
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 9088974848,
+          "availableMemory": 32439304192,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 9088974848,
+          "nativeFreeMemory": 9088974848,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 9157623808,
+          "availableMemory": 32684670976,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 9157623808,
+          "nativeFreeMemory": 9157623808,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 9213427712,
+          "availableMemory": 32686817280,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 9213427712,
+          "nativeFreeMemory": 9213427712,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 9213427712,
+          "availableMemory": 32686817280,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 9213427712,
+          "nativeFreeMemory": 9213427712,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 8204025856,
+          "availableMemory": 32666386432,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 8204025856,
+          "nativeFreeMemory": 8204025856,
+          "nativeLibuv": "1.51.0"
+        },
+        {
+          "source": "macOS-host-vm-info-libuv-1.52",
+          "pageSize": 16384,
+          "freeMemory": 8204025856,
+          "availableMemory": 32666386432,
+          "totalMemory": 68719476736,
+          "pressureLevel": 1,
+          "nativeAvailableMemory": 8204025856,
+          "nativeFreeMemory": 8204025856,
+          "nativeLibuv": "1.51.0"
+        }
+      ],
+      "app": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/runs/04-baseline-attempt-1/app.json",
+        "bytes": 52724,
+        "sha256": "f4e080e9ae628cb8e09c81abb68fbc91ca521d12b62cec4e1fd2b353c7d43889",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577797848",
+          "uid": "501",
+          "mode": "33152",
+          "size": "52724",
+          "mtimeNs": "1794390839132477367",
+          "ctimeNs": "1794390839132477367"
+        }
+      },
+      "supervisor": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-4BICbe/supervisor-result.json",
+        "bytes": 15181,
+        "sha256": "9b963f02504ab3ffec588b310c37d2635b1715d7bea46593420584f07fc2fb33",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577797844",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15181",
+          "mtimeNs": "1794390839127922033",
+          "ctimeNs": "1794390839127922033"
+        }
+      },
+      "scope": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/runs/04-baseline-attempt-1/scope.json",
+        "bytes": 64485,
+        "sha256": "9c8f98fc8fe761baf28b256c44f19e92c7fcc7b0640fc4c7d1524015e63a6073",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577795137",
+          "uid": "501",
+          "mode": "33152",
+          "size": "64485",
+          "mtimeNs": "1794390678372371351",
+          "ctimeNs": "1794390678372371351"
+        }
+      },
+      "retirement": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/runs/04-baseline-attempt-1/retirement.json",
+        "bytes": 428,
+        "sha256": "100d4f7b1f246fbc1d421f6b2cee92702b066804b09dc1202f3792f0758ced8e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577797852",
+          "uid": "501",
+          "mode": "33152",
+          "size": "428",
+          "mtimeNs": "1794390842869202541",
+          "ctimeNs": "1794390842869202541"
+        }
+      },
+      "protectedCount": 16475,
+      "hostAdmission": {
+        "role": "baseline",
+        "index": 4,
+        "seconds": 2,
+        "freeMemory": 9855401984,
+        "availableMemory": 32870170624,
+        "consecutive": 3,
+        "immediatelyBeforeSpawn": {
+          "freeMemory": 9822289920,
+          "availableMemory": 32875937792
+        }
+      },
+      "inAppAdmission": {
+        "elapsedMs": 2006.0056249999998,
+        "records": [
+          {
+            "stage": "restore-admission",
+            "availableMemory": 32439304192,
+            "constrainedMemory": 0,
+            "freeMemory": 9088974848,
+            "totalMemory": 68719476736,
+            "rss": 367525888,
+            "heapTotal": 98697216,
+            "heapUsed": 37874912,
+            "external": 11032613,
+            "arrayBuffers": 0,
+            "diskFreeBytes": 278103474176,
+            "constrainedMemoryState": "unknown-zero",
+            "promiseObservation": "not-a-promise",
+            "passed": true,
+            "issues": ""
+          },
+          {
+            "stage": "restore-admission",
+            "availableMemory": 32684670976,
+            "constrainedMemory": 0,
+            "freeMemory": 9157623808,
+            "totalMemory": 68719476736,
+            "rss": 367591424,
+            "heapTotal": 98697216,
+            "heapUsed": 37905416,
+            "external": 11032653,
+            "arrayBuffers": 0,
+            "diskFreeBytes": 278103404544,
+            "constrainedMemoryState": "unknown-zero",
+            "promiseObservation": "not-a-promise",
+            "passed": true,
+            "issues": ""
+          },
+          {
+            "stage": "restore-admission",
+            "availableMemory": 32686817280,
+            "constrainedMemory": 0,
+            "freeMemory": 9213427712,
+            "totalMemory": 68719476736,
+            "rss": 367591424,
+            "heapTotal": 98697216,
+            "heapUsed": 37922400,
+            "external": 11032653,
+            "arrayBuffers": 0,
+            "diskFreeBytes": 278103494656,
+            "constrainedMemoryState": "unknown-zero",
+            "promiseObservation": "not-a-promise",
+            "passed": true,
+            "issues": ""
+          }
+        ]
+      },
+      "inAppResourceChecks": [
+        {
+          "stage": "before-restore",
+          "availableMemory": 32686817280,
+          "constrainedMemory": 0,
+          "freeMemory": 9213427712,
+          "totalMemory": 68719476736,
+          "rss": 367591424,
+          "heapTotal": 98697216,
+          "heapUsed": 37932944,
+          "external": 11032653,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 278103494656,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        {
+          "stage": "before-native-create",
+          "availableMemory": 32666386432,
+          "constrainedMemory": 0,
+          "freeMemory": 8204025856,
+          "totalMemory": 68719476736,
+          "rss": 402194432,
+          "heapTotal": 101236736,
+          "heapUsed": 47049212,
+          "external": 21283400,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 278103453696,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        {
+          "stage": "after-teardown",
+          "availableMemory": 32666386432,
+          "constrainedMemory": 0,
+          "freeMemory": 8204025856,
+          "totalMemory": 68719476736,
+          "rss": 448380928,
+          "heapTotal": 101236736,
+          "heapUsed": 48714940,
+          "external": 21285920,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 278103384064,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        }
+      ],
+      "validationMs": 188.5709999999999,
+      "validationCpuMs": 88.464,
+      "publicationMs": 93.09962500000074,
+      "publicationCpuMs": 82.232,
+      "measuredMainCpuMs": 457.477,
+      "readiness": {
+        "readyCalls": 0,
+        "missingReady": 8
+      },
+      "firstTickMs": 10.689165999998295,
+      "windowMs": 501.0599999999995,
+      "windowMainCpuMs": 286.781,
+      "maximumThroughFirstTickMs": 282.3999169999988,
+      "maximumThroughFixedWindowMs": 282.3999169999988,
+      "maxLaterGapMs": 149.9626670000016,
+      "restoreWallMs": 1715.0920829999995,
+      "closeLoopMs": 23.81816699999945
+    }
+  ],
+  "admissionRefusals": [],
+  "pairs": [
+    {
+      "baseline": 1,
+      "candidate": 2,
+      "validationSavingsMs": -15.869082999999591,
+      "maximumThroughFirstTickSavingsMs": 49.41312400000061,
+      "maximumThroughFixedWindowSavingsMs": 49.41312400000061,
+      "measuredMainCpuRatio": 0.970184707034063
+    },
+    {
+      "baseline": 4,
+      "candidate": 3,
+      "validationSavingsMs": 4.251500000000306,
+      "maximumThroughFirstTickSavingsMs": 75.55245899999863,
+      "maximumThroughFixedWindowSavingsMs": 75.55245899999863,
+      "measuredMainCpuRatio": 1.0338858565567233
+    }
+  ],
+  "validationSavingsMedianMs": -5.808791499999643,
+  "maximumGapSavingsMedianMs": 62.48279149999962,
+  "measuredMainCpuRatioMedian": 1.002035281795393,
+  "gatePassed": true,
+  "fixtureChecks": [
+    {
+      "role": "baseline",
+      "index": 1,
+      "attempt": 1,
+      "boundary": "prelaunch",
+      "before": {
+        "freeMemory": 8049065984,
+        "availableMemory": 32422297600,
+        "rss": 109494272,
+        "fileBacked": 18523684864
+      },
+      "after": {
+        "freeMemory": 6657228800,
+        "availableMemory": 31808897024,
+        "rss": 109559808,
+        "fileBacked": 18741346304
+      },
+      "verification": {
+        "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-d4dcda8d-0cbb-4fb4-be3c-72aaf5eef9eb.noindex",
+        "inventorySha256": "00b3e7f2abf5593d1fd1951ebddef6c17d05b2b2a659d61bcbf17a5f5248732b",
+        "receiptSha256": "4d9f0961c5b4f55b564ada0d507726dad0a08d4bd575f178f6cc0a7a49a4a660",
+        "totals": {
+          "files": 25415,
+          "directories": 329,
+          "bytes": 3292041188,
+          "symlinks": 0
+        },
+        "openedFiles": 25415,
+        "hintedFiles": 196,
+        "before": {
+          "free": 8049065984,
+          "rss": 92749824
+        },
+        "after": {
+          "free": 6657228800,
+          "rss": 238469120
+        },
+        "elapsedMs": 2594.230125,
+        "hooksRestored": true
+      }
+    },
+    {
+      "role": "baseline",
+      "index": 1,
+      "attempt": 1,
+      "boundary": "postflight",
+      "before": {
+        "freeMemory": 8313487360,
+        "availableMemory": 31822233600,
+        "rss": 297140224,
+        "fileBacked": 18735136768
+      },
+      "after": {
+        "freeMemory": 8534867968,
+        "availableMemory": 31722913792,
+        "rss": 297156608,
+        "fileBacked": 18576965632
+      },
+      "verification": {
+        "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-d4dcda8d-0cbb-4fb4-be3c-72aaf5eef9eb.noindex",
+        "inventorySha256": "00b3e7f2abf5593d1fd1951ebddef6c17d05b2b2a659d61bcbf17a5f5248732b",
+        "receiptSha256": "4d9f0961c5b4f55b564ada0d507726dad0a08d4bd575f178f6cc0a7a49a4a660",
+        "totals": {
+          "files": 25415,
+          "directories": 329,
+          "bytes": 3292041188,
+          "symlinks": 0
+        },
+        "openedFiles": 25415,
+        "hintedFiles": 196,
+        "before": {
+          "free": 8313487360,
+          "rss": 92667904
+        },
+        "after": {
+          "free": 8534867968,
+          "rss": 240009216
+        },
+        "elapsedMs": 3499.448125,
+        "hooksRestored": true
+      }
+    },
+    {
+      "role": "candidate",
+      "index": 2,
+      "attempt": 1,
+      "boundary": "prelaunch",
+      "before": {
+        "freeMemory": 8784412672,
+        "availableMemory": 31866634240,
+        "rss": 297369600,
+        "fileBacked": 18557665280
+      },
+      "after": {
+        "freeMemory": 8323956736,
+        "availableMemory": 31855886336,
+        "rss": 297369600,
+        "fileBacked": 18575704064
+      },
+      "verification": {
+        "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-d4dcda8d-0cbb-4fb4-be3c-72aaf5eef9eb.noindex",
+        "inventorySha256": "00b3e7f2abf5593d1fd1951ebddef6c17d05b2b2a659d61bcbf17a5f5248732b",
+        "receiptSha256": "4d9f0961c5b4f55b564ada0d507726dad0a08d4bd575f178f6cc0a7a49a4a660",
+        "totals": {
+          "files": 25415,
+          "directories": 329,
+          "bytes": 3292041188,
+          "symlinks": 0
+        },
+        "openedFiles": 25415,
+        "hintedFiles": 196,
+        "before": {
+          "free": 8727166976,
+          "rss": 92930048
+        },
+        "after": {
+          "free": 8385052672,
+          "rss": 240238592
+        },
+        "elapsedMs": 1952.6178329999998,
+        "hooksRestored": true
+      }
+    },
+    {
+      "role": "candidate",
+      "index": 2,
+      "attempt": 1,
+      "boundary": "postflight",
+      "before": {
+        "freeMemory": 10508288000,
+        "availableMemory": 32652017664,
+        "rss": 326090752,
+        "fileBacked": 18417123328
+      },
+      "after": {
+        "freeMemory": 10548838400,
+        "availableMemory": 32647168000,
+        "rss": 326090752,
+        "fileBacked": 18300387328
+      },
+      "verification": {
+        "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-d4dcda8d-0cbb-4fb4-be3c-72aaf5eef9eb.noindex",
+        "inventorySha256": "00b3e7f2abf5593d1fd1951ebddef6c17d05b2b2a659d61bcbf17a5f5248732b",
+        "receiptSha256": "4d9f0961c5b4f55b564ada0d507726dad0a08d4bd575f178f6cc0a7a49a4a660",
+        "totals": {
+          "files": 25415,
+          "directories": 329,
+          "bytes": 3292041188,
+          "symlinks": 0
+        },
+        "openedFiles": 25415,
+        "hintedFiles": 196,
+        "before": {
+          "free": 10450681856,
+          "rss": 92667904
+        },
+        "after": {
+          "free": 10548838400,
+          "rss": 238567424
+        },
+        "elapsedMs": 3527.149792,
+        "hooksRestored": true
+      }
+    },
+    {
+      "role": "candidate",
+      "index": 3,
+      "attempt": 1,
+      "boundary": "prelaunch",
+      "before": {
+        "freeMemory": 10768154624,
+        "availableMemory": 32813318144,
+        "rss": 321355776,
+        "fileBacked": 18275516416
+      },
+      "after": {
+        "freeMemory": 10330439680,
+        "availableMemory": 32807616512,
+        "rss": 321355776,
+        "fileBacked": 18287771648
+      },
+      "verification": {
+        "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-d4dcda8d-0cbb-4fb4-be3c-72aaf5eef9eb.noindex",
+        "inventorySha256": "00b3e7f2abf5593d1fd1951ebddef6c17d05b2b2a659d61bcbf17a5f5248732b",
+        "receiptSha256": "4d9f0961c5b4f55b564ada0d507726dad0a08d4bd575f178f6cc0a7a49a4a660",
+        "totals": {
+          "files": 25415,
+          "directories": 329,
+          "bytes": 3292041188,
+          "symlinks": 0
+        },
+        "openedFiles": 25415,
+        "hintedFiles": 196,
+        "before": {
+          "free": 10713759744,
+          "rss": 92684288
+        },
+        "after": {
+          "free": 10127523840,
+          "rss": 239976448
+        },
+        "elapsedMs": 1997.634542,
+        "hooksRestored": true
+      }
+    },
+    {
+      "role": "candidate",
+      "index": 3,
+      "attempt": 1,
+      "boundary": "postflight",
+      "before": {
+        "freeMemory": 9938534400,
+        "availableMemory": 32886407168,
+        "rss": 335364096,
+        "fileBacked": 18593398784
+      },
+      "after": {
+        "freeMemory": 10238885888,
+        "availableMemory": 32801751040,
+        "rss": 335380480,
+        "fileBacked": 18448171008
+      },
+      "verification": {
+        "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-d4dcda8d-0cbb-4fb4-be3c-72aaf5eef9eb.noindex",
+        "inventorySha256": "00b3e7f2abf5593d1fd1951ebddef6c17d05b2b2a659d61bcbf17a5f5248732b",
+        "receiptSha256": "4d9f0961c5b4f55b564ada0d507726dad0a08d4bd575f178f6cc0a7a49a4a660",
+        "totals": {
+          "files": 25415,
+          "directories": 329,
+          "bytes": 3292041188,
+          "symlinks": 0
+        },
+        "openedFiles": 25415,
+        "hintedFiles": 196,
+        "before": {
+          "free": 9938534400,
+          "rss": 92831744
+        },
+        "after": {
+          "free": 10238885888,
+          "rss": 238583808
+        },
+        "elapsedMs": 3527.592,
+        "hooksRestored": true
+      }
+    },
+    {
+      "role": "baseline",
+      "index": 4,
+      "attempt": 1,
+      "boundary": "prelaunch",
+      "before": {
+        "freeMemory": 10480402432,
+        "availableMemory": 32984039424,
+        "rss": 329416704,
+        "fileBacked": 18395512832
+      },
+      "after": {
+        "freeMemory": 9845293056,
+        "availableMemory": 32787415040,
+        "rss": 329416704,
+        "fileBacked": 18408849408
+      },
+      "verification": {
+        "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-d4dcda8d-0cbb-4fb4-be3c-72aaf5eef9eb.noindex",
+        "inventorySha256": "00b3e7f2abf5593d1fd1951ebddef6c17d05b2b2a659d61bcbf17a5f5248732b",
+        "receiptSha256": "4d9f0961c5b4f55b564ada0d507726dad0a08d4bd575f178f6cc0a7a49a4a660",
+        "totals": {
+          "files": 25415,
+          "directories": 329,
+          "bytes": 3292041188,
+          "symlinks": 0
+        },
+        "openedFiles": 25415,
+        "hintedFiles": 196,
+        "before": {
+          "free": 10422419456,
+          "rss": 92880896
+        },
+        "after": {
+          "free": 10097344512,
+          "rss": 239255552
+        },
+        "elapsedMs": 1950.819792,
+        "hooksRestored": true
+      }
+    },
+    {
+      "role": "baseline",
+      "index": 4,
+      "attempt": 1,
+      "boundary": "postflight",
+      "before": {
+        "freeMemory": 10844045312,
+        "availableMemory": 33303658496,
+        "rss": 349552640,
+        "fileBacked": 18111643648
+      },
+      "after": {
+        "freeMemory": 10790912000,
+        "availableMemory": 33104904192,
+        "rss": 349585408,
+        "fileBacked": 17965907968
+      },
+      "verification": {
+        "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-d4dcda8d-0cbb-4fb4-be3c-72aaf5eef9eb.noindex",
+        "inventorySha256": "00b3e7f2abf5593d1fd1951ebddef6c17d05b2b2a659d61bcbf17a5f5248732b",
+        "receiptSha256": "4d9f0961c5b4f55b564ada0d507726dad0a08d4bd575f178f6cc0a7a49a4a660",
+        "totals": {
+          "files": 25415,
+          "directories": 329,
+          "bytes": 3292041188,
+          "symlinks": 0
+        },
+        "openedFiles": 25415,
+        "hintedFiles": 196,
+        "before": {
+          "free": 10844045312,
+          "rss": 93011968
+        },
+        "after": {
+          "free": 10790912000,
+          "rss": 239894528
+        },
+        "elapsedMs": 3547.800584,
+        "hooksRestored": true
+      }
+    }
+  ],
+  "fixtureRetirement": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "00b3e7f2abf5593d1fd1951ebddef6c17d05b2b2a659d61bcbf17a5f5248732b",
+    "files": 25415,
+    "directories": 329,
+    "bytes": 3292041188,
+    "symlinks": 0
+  },
+  "moduleRetirements": [
+    {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "ef48f6ba41f0adc0184691f1bd7576297f000f7544a9e2d9335ca0b119ecc3b2",
+      "files": 2,
+      "directories": 1,
+      "bytes": 664807,
+      "symlinks": 0
+    },
+    {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "10c4a0b3b1bf0846ea13db17740b936ed951c9c2b293b0b77b210d1a4c4d12c9",
+      "files": 2,
+      "directories": 1,
+      "bytes": 669982,
+      "symlinks": 0
+    }
+  ],
+  "resources": [
+    {
+      "stage": "before-launch",
+      "availableMemory": 31846268928,
+      "constrainedMemory": 0,
+      "freeMemory": 6573506560,
+      "totalMemory": 68719476736,
+      "rss": 111083520,
+      "heapTotal": 33570816,
+      "heapUsed": 20771744,
+      "external": 22789820,
+      "arrayBuffers": 20305265,
+      "diskFreeBytes": 277891108864,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "after-launch",
+      "availableMemory": 31722913792,
+      "constrainedMemory": 0,
+      "freeMemory": 8534867968,
+      "totalMemory": 68719476736,
+      "rss": 297172992,
+      "heapTotal": 190529536,
+      "heapUsed": 80668176,
+      "external": 60405964,
+      "arrayBuffers": 26481646,
+      "diskFreeBytes": 277912231936,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-launch",
+      "availableMemory": 31683936256,
+      "constrainedMemory": 0,
+      "freeMemory": 8147648512,
+      "totalMemory": 68719476736,
+      "rss": 295239680,
+      "heapTotal": 184238080,
+      "heapUsed": 42926368,
+      "external": 38068476,
+      "arrayBuffers": 7973964,
+      "diskFreeBytes": 277912199168,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "after-launch",
+      "availableMemory": 32647168000,
+      "constrainedMemory": 0,
+      "freeMemory": 10548838400,
+      "totalMemory": 68719476736,
+      "rss": 326107136,
+      "heapTotal": 189808640,
+      "heapUsed": 95265872,
+      "external": 61738448,
+      "arrayBuffers": 27814130,
+      "diskFreeBytes": 278129315840,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-launch",
+      "availableMemory": 32812351488,
+      "constrainedMemory": 0,
+      "freeMemory": 10341433344,
+      "totalMemory": 68719476736,
+      "rss": 321503232,
+      "heapTotal": 183713792,
+      "heapUsed": 43136424,
+      "external": 38067525,
+      "arrayBuffers": 7973013,
+      "diskFreeBytes": 278129520640,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "after-launch",
+      "availableMemory": 32801751040,
+      "constrainedMemory": 0,
+      "freeMemory": 10238885888,
+      "totalMemory": 68719476736,
+      "rss": 335478784,
+      "heapTotal": 191086592,
+      "heapUsed": 110108256,
+      "external": 63042942,
+      "arrayBuffers": 29118624,
+      "diskFreeBytes": 278142595072,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-launch",
+      "availableMemory": 32872857600,
+      "constrainedMemory": 0,
+      "freeMemory": 9857908736,
+      "totalMemory": 68719476736,
+      "rss": 329416704,
+      "heapTotal": 184762368,
+      "heapUsed": 46473960,
+      "external": 47353190,
+      "arrayBuffers": 17258678,
+      "diskFreeBytes": 278142550016,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "after-launch",
+      "availableMemory": 33104904192,
+      "constrainedMemory": 0,
+      "freeMemory": 10790912000,
+      "totalMemory": 68719476736,
+      "rss": 349667328,
+      "heapTotal": 191938560,
+      "heapUsed": 120479440,
+      "external": 63810622,
+      "arrayBuffers": 29886304,
+      "diskFreeBytes": 279155052544,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    }
+  ],
+  "appAcceptanceComplete": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,122 @@
+{
+  "head": "9776c0522ff2ea61e8ea258a378a3add864c2d7a",
+  "order": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "gates": {
+    "minimumMedianPairedMaximumGapSavingsMs": 10,
+    "requireBothMaximumGapPairsFaster": true,
+    "maximumMedianMeasuredMainCpuRatio": 1.15,
+    "eachPassLiveWindowMs": 500,
+    "discoveryYielding": true,
+    "fourDistinctOwnedColdLaunches": true,
+    "macMemoryDefinition": "HOST_VM_INFO.free+inactive+purgeable",
+    "identicalMemoryReaderForBothRoles": true,
+    "normalKernelPressureRequired": true,
+    "nativeMemoryQueryWithoutSubprocesses": true,
+    "minimumFixtureStartFreeBytes": 4294967296,
+    "minimumHostAvailableBeforeLaunchBytes": 11166914970,
+    "minimumImmediateHostAvailableBytes": 9126805504,
+    "minimumHostFreeBytes": 536870912,
+    "minimumAvailableBeforeLaunchBytes": 4294967296,
+    "consecutiveHostReadings": 3,
+    "hostWaitSeconds": 150,
+    "restoreAdmission": {
+      "minimumAvailableBytes": 6710886400,
+      "readings": 16,
+      "intervalMs": 1000,
+      "consecutive": 3
+    },
+    "maxAdmissionRetries": 2,
+    "recoveryDelayMs": 20000
+  },
+  "fixture": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/fixture-setup.json",
+    "bytes": 8429,
+    "sha256": "2820405e55dba13ffafaaf665cc0efba328ea9e68f4941cf93de4379c10929c9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "577786321",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8429",
+      "mtimeNs": "1794389213605051103",
+      "ctimeNs": "1794389213605051103"
+    }
+  },
+  "modules": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/restore-modules.json",
+    "bytes": 172404,
+    "sha256": "4f37569c63472738e19b5911a6d7a569a64f2b78f21c76fb802df3e23d67a196",
+    "identity": {
+      "dev": "16777234",
+      "ino": "577786433",
+      "uid": "501",
+      "mode": "33152",
+      "size": "172404",
+      "mtimeNs": "1794389404594769047",
+      "ctimeNs": "1794389404594769047"
+    }
+  },
+  "fixtureReader": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/verify-fixture.mjs",
+    "bytes": 5580,
+    "sha256": "271ae4b8a34941e580ddbb959675eba29ee20b818c66dc5cb5178c2781226170",
+    "identity": {
+      "dev": "16777234",
+      "ino": "577726553",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5580",
+      "mtimeNs": "1794388274496182203",
+      "ctimeNs": "1794388274496244829"
+    }
+  },
+  "observationModule": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/proof-observation.mjs",
+    "bytes": 5127,
+    "sha256": "e3d2d23c9935dae206f31924771cdee5532e23a9165c51417c550acba06d54e1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "577726555",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5127",
+      "mtimeNs": "1794388274496687377",
+      "ctimeNs": "1794388274496751877"
+    }
+  },
+  "baseline": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/result.json",
+    "bytes": 3700,
+    "sha256": "efeb8e5e2fc23498448f2f9e255afe8f86e88bc919973db11f14c1d00ab3fc4f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "576444807",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3700",
+      "mtimeNs": "1794364839153667041",
+      "ctimeNs": "1794364839153667041"
+    }
+  },
+  "candidate": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/result.json",
+    "bytes": 3674,
+    "sha256": "37ff9a66ec63d480b80ece366e9292498a5d0c19cf7ff1d1d964396310856535",
+    "identity": {
+      "dev": "16777234",
+      "ino": "577712371",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3674",
+      "mtimeNs": "1794384793110812587",
+      "ctimeNs": "1794384793110812587"
+    }
+  },
+  "historicalWireDigest": "ad7c9c6b502b1470b9d1a5e46734044d217c48397a3e91a9897e232a1e870aca",
+  "authority": "User October 26 main-display approval for own inactive Electron only"
+}

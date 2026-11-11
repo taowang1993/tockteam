@@ -1,0 +1,423 @@
+{
+  "schema": "launcher-cooperative-bounded-mac-comparison/v1",
+  "repository": {
+    "path": "/Users/taowang/projects/tockteam",
+    "head": "9776c0522ff2ea61e8ea258a378a3add864c2d7a",
+    "clean": true
+  },
+  "sourceRevisions": {
+    "baseline": "d0375ab430a4c35fd2606fc76fad2de47a1b5063",
+    "candidate": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241"
+  },
+  "signedProducts": [
+    {
+      "role": "baseline",
+      "revision": "d0375ab430a4c35fd2606fc76fad2de47a1b5063",
+      "receiptSha256": "efeb8e5e2fc23498448f2f9e255afe8f86e88bc919973db11f14c1d00ab3fc4f",
+      "archiveSha256": "cf0de5f619446ffee1a4cd043e32825a52dd83b2e4c49f9e2fdbf883c818a1ae",
+      "mainSha256": "7e0feca5b7a6225736c682b62eae62d43b4209981059d0d60c8c8b3a230e627a",
+      "menuNativeSha256": "b1f8a614c68b5075f644927e44459bd7f9c6c7243056d81761d387e14bc0947c"
+    },
+    {
+      "role": "candidate",
+      "revision": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+      "receiptSha256": "37ff9a66ec63d480b80ece366e9292498a5d0c19cf7ff1d1d964396310856535",
+      "archiveSha256": "bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189",
+      "mainSha256": "6f03987a51d2ad00e8a1cd627e3ebb56609c83c0759257a3f4a60acbbbff84f5",
+      "menuNativeSha256": "3b2385202f515399f8e65308a50c12912b5b86831b310ad3db7a0d977a7c3b98"
+    }
+  ],
+  "scope": {
+    "groups": 37,
+    "clauses": 131,
+    "exactExclusions": 3,
+    "adjacentControls": 6,
+    "appAcceptanceComplete": false,
+    "wholeGoalComplete": false
+  },
+  "gates": {
+    "predeclared": {
+      "minimumMedianPairedMaximumGapSavingsMs": 10,
+      "requireBothMaximumGapPairsFaster": true,
+      "maximumMedianMeasuredMainCpuRatio": 1.15,
+      "eachPassLiveWindowMs": 500,
+      "discoveryYielding": true,
+      "fourDistinctOwnedColdLaunches": true,
+      "macMemoryDefinition": "HOST_VM_INFO.free+inactive+purgeable",
+      "identicalMemoryReaderForBothRoles": true,
+      "normalKernelPressureRequired": true,
+      "nativeMemoryQueryWithoutSubprocesses": true,
+      "minimumFixtureStartFreeBytes": 4294967296,
+      "minimumHostAvailableBeforeLaunchBytes": 11166914970,
+      "minimumImmediateHostAvailableBytes": 9126805504,
+      "minimumHostFreeBytes": 536870912,
+      "minimumAvailableBeforeLaunchBytes": 4294967296,
+      "consecutiveHostReadings": 3,
+      "hostWaitSeconds": 150,
+      "restoreAdmission": {
+        "minimumAvailableBytes": 6710886400,
+        "readings": 16,
+        "intervalMs": 1000,
+        "consecutive": 3
+      },
+      "maxAdmissionRetries": 2,
+      "recoveryDelayMs": 20000
+    },
+    "recomputed": {
+      "pairSavingsMs": [
+        49.41312400000061,
+        75.55245899999863
+      ],
+      "medianMaximumGapSavingsMs": 62.48279149999962,
+      "bothPairsFaster": true,
+      "cpuRatios": [
+        0.970184707034063,
+        1.0338858565567233
+      ],
+      "medianMeasuredMainCpuRatio": 1.002035281795393,
+      "validationSavingsMs": [
+        -15.869082999999591,
+        4.251500000000306
+      ],
+      "medianValidationSavingsMs": -5.808791499999643,
+      "validationFaster": false,
+      "passed": true
+    }
+  },
+  "runs": [
+    {
+      "index": 1,
+      "role": "baseline",
+      "sourceRevision": "9776c0522ff2ea61e8ea258a378a3add864c2d7a",
+      "app": {
+        "bytes": 51242,
+        "sha256": "473222b079be7a935803b210da551979cdeb4914451c0d79a408c0fc30e1ce61"
+      },
+      "supervisor": {
+        "bytes": 15392,
+        "sha256": "5cbb1ef4c7ac13284576c7a2ea25afbfa40049433ddf158b3d6c1b7728aa7243"
+      },
+      "scope": {
+        "bytes": 64485,
+        "sha256": "4f6aa2762aa87bff10e4630ca29380b2145581a41277e8ef4c52cd295439a3b9"
+      },
+      "retirement": {
+        "bytes": 428,
+        "sha256": "c21ac8f4700a83c1cd94d64b431f69966c455240002b086a0b89e75acbfac967"
+      },
+      "protectedFiles": 16475,
+      "windowMs": 501.41320899999846,
+      "validationMs": 188.84579200000007,
+      "validationCpuMs": 88.962,
+      "measuredMainCpuMs": 479.08299999999997,
+      "maximumGapMs": 285.1409160000003,
+      "focusCount": 0,
+      "normalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "securityAgentAppeared": false
+    },
+    {
+      "index": 2,
+      "role": "candidate",
+      "sourceRevision": "9776c0522ff2ea61e8ea258a378a3add864c2d7a",
+      "app": {
+        "bytes": 52855,
+        "sha256": "444b0f03ce86b45085866bb2ef3b7ff7322d82e4dae7863763be04466bd0645d"
+      },
+      "supervisor": {
+        "bytes": 14103,
+        "sha256": "a997c065a39af21d22de30032ed29e3890a09ab47b1fd3f4aea04dda006ebdcb"
+      },
+      "scope": {
+        "bytes": 64487,
+        "sha256": "2d0d53c2606c5b93a15b3d95378b2ca922fd2d2119044f49cd62f942acd04775"
+      },
+      "retirement": {
+        "bytes": 428,
+        "sha256": "590899c00f93346a5d7ae10375450a02318d1c9c850c55b85be77e2ac08580a3"
+      },
+      "protectedFiles": 16475,
+      "windowMs": 500.76616699999977,
+      "validationMs": 204.71487499999967,
+      "validationCpuMs": 92.665,
+      "measuredMainCpuMs": 464.799,
+      "maximumGapMs": 235.72779199999968,
+      "focusCount": 0,
+      "normalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "securityAgentAppeared": false
+    },
+    {
+      "index": 3,
+      "role": "candidate",
+      "sourceRevision": "9776c0522ff2ea61e8ea258a378a3add864c2d7a",
+      "app": {
+        "bytes": 51805,
+        "sha256": "b16b4149486a8032ba434839e6e2168a16f34960516c8219ddd81666bd02fff3"
+      },
+      "supervisor": {
+        "bytes": 14506,
+        "sha256": "8fe29eaabcbe1cc75ab4975619b8e28ac8ca8a7063c074db9c2a882c418fcf14"
+      },
+      "scope": {
+        "bytes": 64489,
+        "sha256": "4208614f196858df24d75d81a93e7a2108548b45a3300f28f390bfc531bef093"
+      },
+      "retirement": {
+        "bytes": 428,
+        "sha256": "ce648c04823cf26290bff4ed626608970aba426f7c828777a7bc5abcc4836927"
+      },
+      "protectedFiles": 16475,
+      "windowMs": 501.31354199999987,
+      "validationMs": 184.3194999999996,
+      "validationCpuMs": 90.424,
+      "measuredMainCpuMs": 472.97900000000004,
+      "maximumGapMs": 206.8474580000002,
+      "focusCount": 0,
+      "normalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "securityAgentAppeared": false
+    },
+    {
+      "index": 4,
+      "role": "baseline",
+      "sourceRevision": "9776c0522ff2ea61e8ea258a378a3add864c2d7a",
+      "app": {
+        "bytes": 52724,
+        "sha256": "f4e080e9ae628cb8e09c81abb68fbc91ca521d12b62cec4e1fd2b353c7d43889"
+      },
+      "supervisor": {
+        "bytes": 15181,
+        "sha256": "9b963f02504ab3ffec588b310c37d2635b1715d7bea46593420584f07fc2fb33"
+      },
+      "scope": {
+        "bytes": 64485,
+        "sha256": "9c8f98fc8fe761baf28b256c44f19e92c7fcc7b0640fc4c7d1524015e63a6073"
+      },
+      "retirement": {
+        "bytes": 428,
+        "sha256": "100d4f7b1f246fbc1d421f6b2cee92702b066804b09dc1202f3792f0758ced8e"
+      },
+      "protectedFiles": 16475,
+      "windowMs": 501.0599999999995,
+      "validationMs": 188.5709999999999,
+      "validationCpuMs": 88.464,
+      "measuredMainCpuMs": 457.477,
+      "maximumGapMs": 282.3999169999988,
+      "focusCount": 0,
+      "normalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "securityAgentAppeared": false
+    }
+  ],
+  "cleanup": {
+    "fixture": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "00b3e7f2abf5593d1fd1951ebddef6c17d05b2b2a659d61bcbf17a5f5248732b",
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    "moduleTrees": [
+      {
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "ef48f6ba41f0adc0184691f1bd7576297f000f7544a9e2d9335ca0b119ecc3b2",
+        "files": 2,
+        "directories": 1,
+        "bytes": 664807,
+        "symlinks": 0
+      },
+      {
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "10c4a0b3b1bf0846ea13db17740b936ed951c9c2b293b0b77b210d1a4c4d12c9",
+        "files": 2,
+        "directories": 1,
+        "bytes": 669982,
+        "symlinks": 0
+      }
+    ],
+    "moduleRoots": [
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/tockteam-user-raycast-roster-4cc7c8c3-7a78-4ef1-85ac-0c9cdf2dbaf3.noindex",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-current-bounded.noindex-VoXTz3/tockteam-user-raycast-roster-ec162688-e9cf-4dad-a9cc-59c04344e1e2.noindex"
+    ],
+    "allObservedAppAndSupervisorRootsRemoved": true
+  },
+  "strictValidation": true,
+  "nativeAndFocus": {
+    "memoryReaderSha256": "aa3eba59685297a74e649f6c46e547af0294bd819cd65cc15cd849e626d158f0",
+    "measurementReaderSha256": "3baf81377b7aab1b2c578555ab143c9362e6c2cf927888cb17f10651933b4bf6",
+    "observerResolutionMs": 8,
+    "sameNativeReaderBothRoles": true,
+    "nativeMemoryQueryWithoutSubprocesses": true,
+    "normalPressure": true,
+    "requestedWindowMs": 500,
+    "actualWindowMs": [
+      501.41320899999846,
+      500.76616699999977,
+      501.31354199999987,
+      501.0599999999995
+    ],
+    "focusedWindowsPerRun": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "securityAgentPerRun": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "limitations": [
+    "four distinct cold launches",
+    "500 ms live observation window",
+    "no full human acceptance",
+    "no installed-release acceptance",
+    "whole goal remains incomplete"
+  ],
+  "preservedEarlierEvidence": [
+    "../launcher-cooperative-poll4-mac-comparison/report.md",
+    "../launcher-cooperative-bounded-mac-attempt/report.md",
+    "../launcher-cooperative-direct-mac-comparison/report.md"
+  ],
+  "artifacts": {
+    "runs/paired-result.json": {
+      "bytes": 52338,
+      "sha256": "35b0f5ab9d9b1047e7f08f6af44c1f2eb03b9fa7577f5268f01fbeda2e7ebfbf"
+    },
+    "runs/plan.json": {
+      "bytes": 4155,
+      "sha256": "e9ff4acab99bfa06f5575b36b947c5bfce66ae1fa1bf5e308c09827f9a770bb6"
+    },
+    "fixture-setup.json": {
+      "bytes": 8429,
+      "sha256": "2820405e55dba13ffafaaf665cc0efba328ea9e68f4941cf93de4379c10929c9"
+    },
+    "source-binding.json": {
+      "bytes": 41411,
+      "sha256": "5b896877194f2955804b8ce982ae11cdf35e2beddd846fcd42beb23383089678"
+    },
+    "restore-modules.json": {
+      "bytes": 172404,
+      "sha256": "4f37569c63472738e19b5911a6d7a569a64f2b78f21c76fb802df3e23d67a196"
+    },
+    "staged/restore-entry.mjs": {
+      "bytes": 14346,
+      "sha256": "7ea670a36346837be6275c5b74ed31fdb6c851df9e35ae7d9ef67e9ce6843cc7"
+    },
+    "staged/proof-observation.mjs": {
+      "bytes": 5127,
+      "sha256": "e3d2d23c9935dae206f31924771cdee5532e23a9165c51417c550acba06d54e1"
+    },
+    "staged/prepare-fixture.mjs": {
+      "bytes": 14737,
+      "sha256": "58df66cee4db8c3b46eb00798fb926dd0d177a1258238d6864a14e18df36f68c"
+    },
+    "staged/verify-fixture.mjs": {
+      "bytes": 5580,
+      "sha256": "271ae4b8a34941e580ddbb959675eba29ee20b818c66dc5cb5178c2781226170"
+    },
+    "staged/build-restore-modules.mjs": {
+      "bytes": 14902,
+      "sha256": "dc4d4963562e0d4cb1d2ab04c2425ca2c6e1f31ac0ce57a82edd4e2fff8bc4ba"
+    },
+    "staged/prepare-source-binding.mjs": {
+      "bytes": 9570,
+      "sha256": "d2e16df32625e1e131ae169711a5d4dade38864d5561abfd4bb5b1756dfe6491"
+    },
+    "staged/run-pair.mjs": {
+      "bytes": 32149,
+      "sha256": "711db4a57879370690982ac2c4072e776b20e5b38b3b9149f9a0c9b96a6bd535"
+    },
+    "staged/owned-supervisor.mjs": {
+      "bytes": 8928,
+      "sha256": "efdcc126d9652127f0973c278bed79c41dce6711fc6200895d21c7d3916d96d3"
+    },
+    "runs/01-baseline-attempt-1/app.json": {
+      "bytes": 51242,
+      "sha256": "473222b079be7a935803b210da551979cdeb4914451c0d79a408c0fc30e1ce61"
+    },
+    "runs/01-baseline-attempt-1/supervisor.json": {
+      "bytes": 15392,
+      "sha256": "5cbb1ef4c7ac13284576c7a2ea25afbfa40049433ddf158b3d6c1b7728aa7243"
+    },
+    "runs/01-baseline-attempt-1/scope.json": {
+      "bytes": 64485,
+      "sha256": "4f6aa2762aa87bff10e4630ca29380b2145581a41277e8ef4c52cd295439a3b9"
+    },
+    "runs/01-baseline-attempt-1/retirement.json": {
+      "bytes": 428,
+      "sha256": "c21ac8f4700a83c1cd94d64b431f69966c455240002b086a0b89e75acbfac967"
+    },
+    "runs/02-candidate-attempt-1/app.json": {
+      "bytes": 52855,
+      "sha256": "444b0f03ce86b45085866bb2ef3b7ff7322d82e4dae7863763be04466bd0645d"
+    },
+    "runs/02-candidate-attempt-1/supervisor.json": {
+      "bytes": 14103,
+      "sha256": "a997c065a39af21d22de30032ed29e3890a09ab47b1fd3f4aea04dda006ebdcb"
+    },
+    "runs/02-candidate-attempt-1/scope.json": {
+      "bytes": 64487,
+      "sha256": "2d0d53c2606c5b93a15b3d95378b2ca922fd2d2119044f49cd62f942acd04775"
+    },
+    "runs/02-candidate-attempt-1/retirement.json": {
+      "bytes": 428,
+      "sha256": "590899c00f93346a5d7ae10375450a02318d1c9c850c55b85be77e2ac08580a3"
+    },
+    "runs/03-candidate-attempt-1/app.json": {
+      "bytes": 51805,
+      "sha256": "b16b4149486a8032ba434839e6e2168a16f34960516c8219ddd81666bd02fff3"
+    },
+    "runs/03-candidate-attempt-1/supervisor.json": {
+      "bytes": 14506,
+      "sha256": "8fe29eaabcbe1cc75ab4975619b8e28ac8ca8a7063c074db9c2a882c418fcf14"
+    },
+    "runs/03-candidate-attempt-1/scope.json": {
+      "bytes": 64489,
+      "sha256": "4208614f196858df24d75d81a93e7a2108548b45a3300f28f390bfc531bef093"
+    },
+    "runs/03-candidate-attempt-1/retirement.json": {
+      "bytes": 428,
+      "sha256": "ce648c04823cf26290bff4ed626608970aba426f7c828777a7bc5abcc4836927"
+    },
+    "runs/04-baseline-attempt-1/app.json": {
+      "bytes": 52724,
+      "sha256": "f4e080e9ae628cb8e09c81abb68fbc91ca521d12b62cec4e1fd2b353c7d43889"
+    },
+    "runs/04-baseline-attempt-1/supervisor.json": {
+      "bytes": 15181,
+      "sha256": "9b963f02504ab3ffec588b310c37d2635b1715d7bea46593420584f07fc2fb33"
+    },
+    "runs/04-baseline-attempt-1/scope.json": {
+      "bytes": 64485,
+      "sha256": "9c8f98fc8fe761baf28b256c44f19e92c7fcc7b0640fc4c7d1524015e63a6073"
+    },
+    "runs/04-baseline-attempt-1/retirement.json": {
+      "bytes": 428,
+      "sha256": "100d4f7b1f246fbc1d421f6b2cee92702b066804b09dc1202f3792f0758ced8e"
+    }
+  },
+  "report": {
+    "path": "report.md",
+    "bytes": 1728,
+    "sha256": "1e1eed05a5d46017cd98823a014c9b6af2cdaa15f7c019f84f97a0f49d48a744"
+  }
+}
