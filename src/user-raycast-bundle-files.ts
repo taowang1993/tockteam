@@ -326,12 +326,12 @@ export function prepareSavedMenuBundles(
     return new Promise<void>(resolve => {
       const poll = (): void => {
         try {
-          if (!available()) { setTimeout(poll, 1); return }
+          if (!available()) { setTimeout(poll, 4); return }
           collect()
         } catch { refused() }
         resolve()
       }
-      setTimeout(poll, 1)
+      setTimeout(poll, 4)
     })
   }
   const start = (group: BundleGroup): void => {

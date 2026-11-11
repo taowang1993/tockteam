@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "sourceRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-direct.noindex-Y0RRR1",
+  "head": "6a86e5641edf14c67914d8ac91dec1e051240eb5",
+  "artifacts": [
+    {
+      "path": "runs/paired-result.json",
+      "sha256": "8205c7711840f35615149842a9b081220ae758f51b140d39b492c86c71b9f6a3"
+    },
+    {
+      "path": "runs/plan.json",
+      "sha256": "ef439f37b9b34d4db4df7a4d9eba9fd8d4ebe27bda0adbd294c444abc9da32e3"
+    },
+    {
+      "path": "fixture-setup.json",
+      "sha256": "d672ba93767ddb11c6e2b82bc6ffc8127c0971d971164be7dc173ddb031bbcdc"
+    },
+    {
+      "path": "restore-modules.json",
+      "sha256": "c7c850b593a3cdc13a40e6e4168d2e23116f511b6eef3be39d27b310cade7bbc"
+    },
+    {
+      "path": "source-binding.json",
+      "sha256": "f4cac3503835ea578ff8c6586a8015144ec354a536010c5b9b54004ccfa16d29"
+    },
+    {
+      "path": "runs/01-baseline-attempt-1/app.json",
+      "sha256": "5904c79793fe07c008510609fea15e02281f3b9e8df5f75c6e175c897fcd82db"
+    },
+    {
+      "path": "runs/01-baseline-attempt-1/scope.json",
+      "sha256": "bc288ede8143114e386054761e0ce5dc5413d6de3ad7164d72be9a9f2fa3e454"
+    },
+    {
+      "path": "runs/01-baseline-attempt-1/retirement.json",
+      "sha256": "1092428de85db4d639fb5e1b6a7e3efb93807e08a3902c0a3c45f9c0217706e3"
+    },
+    {
+      "path": "runs/01-baseline-attempt-1/supervisor.json",
+      "sha256": "b5d42d826333a2a1949f0d3583bd555e104733e741d818c8fe62d21559f23537",
+      "provenancePath": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-eb5hBo/supervisor-result.json"
+    },
+    {
+      "path": "runs/02-candidate-attempt-1/app.json",
+      "sha256": "01268d6100ba69f84ae0821348242f901c6e6daa94b4f6aca29074f49ddea8a1"
+    },
+    {
+      "path": "runs/02-candidate-attempt-1/scope.json",
+      "sha256": "6e52dd728635644411f3a9efbb3a0d7fa8dc09eae8ac2bd381b188a36a7a40d9"
+    },
+    {
+      "path": "runs/02-candidate-attempt-1/retirement.json",
+      "sha256": "47e2c940e37c473ac7acb6d81bf48f93fc4d5de0c3d1627ee6a3d3abceda095b"
+    },
+    {
+      "path": "runs/02-candidate-attempt-1/supervisor.json",
+      "sha256": "6979d1dae457cc3a4ec756079775e64d3ff07e06e5bca60dcb07f03fdc757e5a",
+      "provenancePath": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-YET7OF/supervisor-result.json"
+    },
+    {
+      "path": "runs/03-candidate-attempt-1/app.json",
+      "sha256": "0783268268ce28f9715c9978110b43114da4027d98d08f1f82835219eea04300"
+    },
+    {
+      "path": "runs/03-candidate-attempt-1/scope.json",
+      "sha256": "86f4d97df448cf1c9462198b68f2f76ab8aeb1efebe30c99648d9b96f8d0e586"
+    },
+    {
+      "path": "runs/03-candidate-attempt-1/retirement.json",
+      "sha256": "8ebc828bec303baac81ee5d6e21800ab6dbfe069375a9f75afae2836d2ac4258"
+    },
+    {
+      "path": "runs/03-candidate-attempt-1/supervisor.json",
+      "sha256": "21d3a81e2b5cb26c729eb8d39993f44f65079d2d8d291acccb2f77616a7b5d70",
+      "provenancePath": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-Y2u0TO/supervisor-result.json"
+    },
+    {
+      "path": "runs/04-baseline-attempt-1/app.json",
+      "sha256": "5f932b6d1cc52e847355b930c203b30723b2ae47656c717500488fd23fb96f3e"
+    },
+    {
+      "path": "runs/04-baseline-attempt-1/scope.json",
+      "sha256": "e7a60966c415f8adfb8dbb41b06a14dae95fe46341b7592cabddd27fcf18c2c3"
+    },
+    {
+      "path": "runs/04-baseline-attempt-1/retirement.json",
+      "sha256": "636ec4485959b91294144b481a8e3e29f0a4eab94a8079bddbab1bfc511ae6fd"
+    },
+    {
+      "path": "runs/04-baseline-attempt-1/supervisor.json",
+      "sha256": "2fe3892e069d71b46a37dcdb30fbdb0e5ff923c96c21da8e439b7676fd651293",
+      "provenancePath": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-1AEqju/supervisor-result.json"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-direct-mac-memory.noindex-TLSH09/build.json",
+      "sha256": "f34953525c174ad88f413f44ae8d25428d3a12c51f9fc19b9f8614155d5e6b5e"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-direct-mac-memory.noindex-TLSH09/native-probe.json",
+      "sha256": "8363018c205a883e16bd13350ee9a8b52a33a34563068775e546e2798e9b4eac"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-direct-mac-memory.noindex-TLSH09/mac-memory.node",
+      "sha256": "aa3eba59685297a74e649f6c46e547af0294bd819cd65cc15cd849e626d158f0"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-proof-mac-memory.cc",
+      "sha256": "16ec78307b429758b37bcb48828c3a6f61557256acebc069c7981e29acfddb58"
+    }
+  ],
+  "summary": {
+    "gatePassed": false,
+    "measuredMainCpuRatioMedian": 1.1704132528767,
+    "maximumGapSavingsMedianMs": 179.21304149999924,
+    "protectedCountPerObservation": 16440,
+    "fixtureRetirement": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "f7c330389e29515e28763bbb1b8f38f10b94e42246bc8d818db06ee6985b4ddd",
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    "moduleRetirements": [
+      {
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "90fdd6f849a46acc1d429a5baf7c8e3e6db7f843e3a90cac38d8118586971139",
+        "files": 2,
+        "directories": 1,
+        "bytes": 664108,
+        "symlinks": 0
+      },
+      {
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "b7bb3390fc3281c8101ce9545dabf430a9cc0ec704ea1b945630eb302db35c12",
+        "files": 2,
+        "directories": 1,
+        "bytes": 669283,
+        "symlinks": 0
+      }
+    ]
+  },
+  "validation": {
+    "allArtifactHashes": "passed",
+    "jsonReceipts": "parsed successfully",
+    "sourceBinding": "SHA-256 verified",
+    "supervisorCopies": "archived copies match paired-result pins; retired original paths retained as provenance"
+  }
+}
