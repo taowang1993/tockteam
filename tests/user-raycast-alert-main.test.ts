@@ -6,6 +6,7 @@ import { runInNewContext } from 'node:vm'
 import { test } from 'node:test'
 import { build, stop } from 'esbuild'
 import ts from 'typescript'
+import { LAUNCHER_OWNED_FINDER_PRESENTATIONS_FIXTURE, isOwnedFinderPresentationAlert } from '../src/launcher-proof-mode.ts'
 import { userRaycastAlertDocument } from '../src/user-raycast-alert-document.ts'
 import { snapshotUserRaycastAlertOptions } from '../src/user-raycast-alert-contract.ts'
 // @ts-expect-error First-party argument proof helper extracts unchanged Main expressions.
@@ -124,15 +125,46 @@ test('watch invalidates only main-frame navigation and removes all exact pinned 
 
 test('Main passes the captured manager arguments and only menu-bar commands receive menu mode', () => {
   const bindings = argumentMainBindings({ alerts: true }).alertPresenter, observed: unknown[][] = []
-  const invoke = evaluate(bindings, { userRaycastAlerts: { present: (...args: unknown[]) => { observed.push(args); return 'owned' } }, command: { mode: 'menu-bar' } }) as (...args: unknown[]) => unknown
+  const globals = { trustedRaycastDenyEffectsProofEnabled: false, launcherProofMode: {}, isOwnedFinderPresentationAlert }
+  const invoke = evaluate(bindings, { ...globals, userRaycastAlerts: { present: (...args: unknown[]) => { observed.push(args); return 'owned' } }, command: { mode: 'menu-bar' } }) as (...args: unknown[]) => unknown
   const owner = { webContentsId: -1 }, request = { title: 'Question' }, current = () => true, signal = new AbortController().signal
   assert.equal(invoke(owner, request, current, signal), 'owned')
-  assert.deepEqual(observed[0], [owner, request, current, signal, true])
-  const viewInvoke = evaluate(bindings, { userRaycastAlerts: { present: (...args: unknown[]) => args }, command: { mode: 'view' } }) as (...args: unknown[]) => unknown
-  assert.deepEqual(viewInvoke(owner, request, current, signal), [owner, request, current, signal, false])
+  assert.deepEqual(observed[0], [owner, request, current, signal, true, false])
+  const viewInvoke = evaluate(bindings, { ...globals, userRaycastAlerts: { present: (...args: unknown[]) => args }, command: { mode: 'view' } }) as (...args: unknown[]) => unknown
+  assert.deepEqual(viewInvoke(owner, request, current, signal), [owner, request, current, signal, false, false])
   const f = mainContext(), created = evaluate(argumentMainBindings({ alerts: true }).alertSetup, f.context)
   assert.equal((f.capturedOptions as { preloadPath: string }).preloadPath, join(f.context.currentDir, 'user-raycast-alert-preload.cjs'))
   assert.equal(typeof created.present, 'function')
+})
+
+test('Main opts into inactive Finder alerts only for the exact owned presentation proof request', () => {
+  const bindings = argumentMainBindings({ alerts: true }).alertPresenter
+  const fixture = LAUNCHER_OWNED_FINDER_PRESENTATIONS_FIXTURE
+  const request = {
+    origin: { extensionId: fixture.extensionId, command: fixture.command, digest: fixture.digest, sessionId: 'fixture', revision: 1, requestId: 'alert-1' },
+    title: fixture.alertTitle, message: fixture.alertMessage,
+    primaryAction: { title: fixture.confirmTitle, style: 'default' },
+    dismissAction: { title: fixture.dismissTitle, style: 'cancel' }, rememberUserChoice: false,
+    icon: { fileIcon: '/fixture/owned-document.txt' }, resolveArtwork: async () => 'owned',
+  }
+  const owner = { webContentsId: 41 }, current = () => true, signal = new AbortController().signal
+  const invoke = (value: unknown, overrides: { enabled?: boolean; mode?: string; launchType?: string; ownedProof?: boolean } = {}) => {
+    const present = evaluate(bindings, {
+      trustedRaycastDenyEffectsProofEnabled: overrides.enabled ?? true,
+      launcherProofMode: { ownedFinderPresentations: overrides.ownedProof === false ? undefined : fixture },
+      isOwnedFinderPresentationAlert,
+      command: { mode: overrides.mode ?? 'view', launchType: overrides.launchType ?? 'userInitiated' },
+      userRaycastAlerts: { present: (...args: unknown[]) => args },
+    }) as (...args: unknown[]) => unknown
+    return present(owner, value, current, signal)
+  }
+
+  assert.deepEqual(invoke(request), [owner, request, current, signal, false, true])
+  const sibling = { ...request, origin: { ...request.origin, command: 'sibling' } }
+  assert.deepEqual(invoke(sibling), [owner, sibling, current, signal, false, false])
+  assert.deepEqual(invoke(request, { ownedProof: false }), [owner, request, current, signal, false, false])
+  assert.deepEqual(invoke(request, { enabled: false }), [owner, request, current, signal, false, false])
+  assert.deepEqual(invoke(request, { launchType: 'background' }), [owner, request, current, signal, false, false])
 })
 
 test('the isolated alert preload bundle contains only its renderer, image validation, and choice contract, then sends one frozen choice', async () => {

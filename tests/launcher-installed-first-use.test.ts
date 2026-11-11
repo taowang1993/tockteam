@@ -258,6 +258,44 @@ test('owned Finder artwork requires an exclusive inactive proof and the exact fi
   assert.equal(read(document), false)
 })
 
+test('owned Finder presentations require a dedicated inactive profile and exact confirmation', async () => {
+  const flag = '--tockteam-launcher-owned-finder-presentations-proof'
+  const userDataDir = '/private/tmp/raycast-packaged-desktop.noindex-FinderPresentations1/user-data'
+  const argv = [...base.argv, '--user-data-dir=' + userDataDir, flag]
+  const options = { ...base, argv, explicitUserDataDir: true, userDataDir }
+  const fixture = resolveLauncherProofMode(options).ownedFinderPresentations
+  assert.ok(fixture)
+  assert.equal(fixture.extensionId, 'owned-finder-presentations-proof')
+  assert.equal(fixture.command, 'show')
+  assert.equal(fixture.menuCommand, 'menu')
+  assert.ok(Object.isFrozen(fixture))
+  assert.equal(resolveLauncherProofMode(base).ownedFinderPresentations, undefined)
+
+  for (const patch of [{ argv: ['electron', flag] }, { explicitUserDataDir: false }, { userDataDir: '/private/tmp/ordinary-profile' },
+    { isPackaged: false }, { denyEffectsRequested: false }, { inactiveRequested: false }, { ipcConnected: false }, { nonce: undefined }]) {
+    assert.throws(() => resolveLauncherProofMode({ ...options, ...patch }), /proof/u)
+  }
+  for (const extra of [flag, '--toggle', '--tockteam-launcher-owned-finder-artwork-proof', '/foreign-vault', '--user-data-dir=' + userDataDir]) {
+    assert.throws(() => resolveLauncherProofMode({ ...options, argv: [...argv, extra] }), /proof|select one/u)
+  }
+
+  const { isOwnedFinderPresentationAlert } = await import('../src/launcher-proof-mode.ts')
+  const request = {
+    origin: { extensionId: fixture.extensionId, command: fixture.command, digest: fixture.digest, sessionId: 'fixture', revision: 1, requestId: 'alert-1' },
+    title: 'Finder Artwork Confirmation', message: 'Confirm the synthetic Finder artwork.',
+    primaryAction: { title: 'Confirm Finder Artwork', style: 'default' as const },
+    dismissAction: { title: 'Dismiss Finder Artwork', style: 'cancel' as const }, rememberUserChoice: false,
+    icon: { fileIcon: '/fixture/owned-document.txt' }, resolveArtwork: async () => 'owned',
+  }
+  assert.equal(isOwnedFinderPresentationAlert(request), true)
+  const { resolveArtwork: _resolveArtwork, ...withoutArtwork } = request
+  for (const changed of [{ ...request, origin: { ...request.origin, command: 'sibling' } },
+    { ...request, origin: { ...request.origin, digest: '0'.repeat(64) } },
+    { ...request, title: 'Another Alert' }, { ...request, rememberUserChoice: true },
+    { ...request, primaryAction: { ...request.primaryAction, style: 'destructive' as const } },
+    withoutArtwork]) assert.equal(isOwnedFinderPresentationAlert(changed), false)
+})
+
 test('installed first-use harness is inactive, authenticated, direct, and first-use-only', async () => {
   const main = await readFile(new URL('../src/main.ts', import.meta.url), 'utf8')
   const packaged = await readFile(new URL('../scripts/launcher-packaged-smoke.mjs', import.meta.url), 'utf8')

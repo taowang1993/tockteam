@@ -294,7 +294,7 @@ import { createDesktopAppUpdater, type DesktopAppUpdater } from './app-update.ts
 import { migrateLegacyDesktopState } from './data-root.ts'
 import { RuntimeStartCancelledError, RuntimeStartGate } from './runtime-start-gate.ts'
 import { installLauncherFocusProof, type LauncherFocusProofApp, type LauncherFocusProofChannel } from './launcher-focus-proof.ts'
-import { isOwnedFinderArtworkProofLookup, resolveLauncherProofMode } from './launcher-proof-mode.ts'
+import { isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, resolveLauncherProofMode } from './launcher-proof-mode.ts'
 import {
   handleUnexpectedRuntimeExit,
   stopLiveRuntimeForMarketplace,
@@ -2651,18 +2651,19 @@ function initializeLauncher(): void {
     preloadPath: join(currentDir, 'user-raycast-alert-preload.cjs'),
     createWindow: options => new BrowserWindow(options) as unknown as UserRaycastAlertWindow,
     theme: () => launcherThemeProjector.get(),
-    captureOwner: (owner, menu) => {
-      if (quitting || trustedRaycastDenyEffectsProofEnabled || !Number.isSafeInteger(owner.webContentsId) || owner.webContentsId === 0 || owner.webContentsId < -1) throw Error('Confirmation is unavailable for this owner')
+    captureOwner: (owner, menu, inactive = false) => {
+      const allowed = () => !quitting && (!trustedRaycastDenyEffectsProofEnabled || inactive)
+      if (!allowed() || !Number.isSafeInteger(owner.webContentsId) || owner.webContentsId === 0 || owner.webContentsId < -1) throw Error('Confirmation is unavailable for this owner')
       if (menu) return {
         workArea: screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea,
-        current: () => !quitting && !trustedRaycastDenyEffectsProofEnabled, retain: () => () => {},
+        current: allowed, retain: () => () => {},
       }
       const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed()
         && window.webContents.id === owner.webContentsId && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
       if (!window) throw Error('Confirmation launcher owner is unavailable')
       const contents = window.webContents, frame = contents.mainFrame, url = contents.getURL()
       let documentCurrent = true
-      const current = () => documentCurrent && !quitting && !trustedRaycastDenyEffectsProofEnabled && !window.isDestroyed() && !contents.isDestroyed()
+      const current = () => documentCurrent && allowed() && !window.isDestroyed() && !contents.isDestroyed()
         && window.webContents === contents && contents.mainFrame === frame && contents.getURL() === url
         && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
       return {
@@ -2881,20 +2882,29 @@ function initializeLauncher(): void {
       ...(!app.isPackaged && process.env.TOCKTEAM_LINEAR_TEST_CLIENT_ID ? { linearClientId: process.env.TOCKTEAM_LINEAR_TEST_CLIENT_ID } : {}),
       appearanceForSession: () => launcherThemeProjector.get().mode,
       presentHud: (owner, request, current, signal, applyCloseOptions) => userRaycastHud.present(owner, request, current, signal, applyCloseOptions, command.mode === 'menu-bar'),
-      presentAlert: (owner, request, current, signal) => userRaycastAlerts.present(owner, request, current, signal, command.mode === 'menu-bar'),
+      presentAlert: (owner, request, current, signal) => {
+        const inactive = trustedRaycastDenyEffectsProofEnabled && launcherProofMode.ownedFinderPresentations !== undefined
+          && command.mode === 'view' && command.launchType === 'userInitiated' && isOwnedFinderPresentationAlert(request)
+        return userRaycastAlerts.present(owner, request, current, signal, command.mode === 'menu-bar', inactive)
+      },
       preferenceApplication: (owner, path, isCurrent, signal) => userRaycastApplications.application(path, () => !quitting && !trustedRaycastDenyEffectsProofEnabled && isCurrent()
         && (command.mode === 'menu-bar' || command.scheduled === true && command.mode === 'no-view' && command.launchType === 'background'
           || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)), signal),
       applicationLookupForSession: (capturedOwner, mode, candidate, assetsPath) => {
         const read = userRaycastApplications.forSession(mode)
-        const finderProof = launcherProofMode.ownedFinderArtwork !== undefined && mode === 'view' && command.launchType === 'userInitiated'
-        return (owner, request, isCurrent, signal) => read(request, () => !quitting && owner.webContentsId === capturedOwner.webContentsId
-          && isCurrent() && (!trustedRaycastDenyEffectsProofEnabled || finderProof && !signal.aborted && isOwnedFinderArtworkProofLookup(candidate, assetsPath, request))
-          && (command.mode === 'menu-bar'
-            || command.scheduled === true && command.mode === 'no-view' && command.launchType === 'background'
-            || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed()
-              && window.webContents.id === owner.webContentsId
-              && (!finderProof || launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'))), signal)
+        const presentations = launcherProofMode.ownedFinderPresentations
+        const finderFixture = mode === 'view' ? launcherProofMode.ownedFinderArtwork ?? presentations
+          : mode === 'menu-bar' && presentations ? { ...presentations, command: presentations.menuCommand } : undefined
+        return (owner, request, isCurrent, signal) => read(request, () => {
+          if (quitting || owner.webContentsId !== capturedOwner.webContentsId || !isCurrent()) return false
+          const windowCurrent = () => BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed()
+            && window.webContents.id === owner.webContentsId
+            && (!trustedRaycastDenyEffectsProofEnabled || launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'))
+          if (trustedRaycastDenyEffectsProofEnabled) return finderFixture !== undefined && command.launchType === 'userInitiated'
+            && !signal.aborted && windowCurrent() && isOwnedFinderArtworkProofLookup(candidate, assetsPath, request, finderFixture)
+          return command.mode === 'menu-bar'
+            || command.scheduled === true && command.mode === 'no-view' && command.launchType === 'background' || windowCurrent()
+        }, signal)
       },
       selectionReadForSession: (capturedOwner, mode, launchType) => {
         const prior = mode !== 'menu-bar' && launchType !== 'background' ? trustedRaycastOrigin.current : undefined

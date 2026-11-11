@@ -42,6 +42,7 @@ class FakeWindow extends EventEmitter {
   destroyedCalls = 0
   failDestroy = 0
   showCalls = 0
+  inactiveShowCalls = 0
   focusCalls = 0
   removedMenu = false
   constructor(options: Record<string, unknown>) { super(); this.options = options }
@@ -49,6 +50,7 @@ class FakeWindow extends EventEmitter {
   isVisible() { return this.visible }
   loadURL(url: string) { this.url = url; this.loadCalls.push(url); this.webContents.url = url; this.webContents.mainFrame = { url }; return this.load.promise }
   show() { this.visible = true; this.showCalls++ }
+  showInactive() { this.visible = true; this.inactiveShowCalls++ }
   focus() { this.focusCalls++ }
   removeMenu() { this.removedMenu = true }
   destroy() {
@@ -103,6 +105,21 @@ function answer(window: FakeWindow, value: unknown, frame = window.webContents.m
   window.webContents.emit('ipc-message', { senderFrame: frame }, channel, value)
   delete window.webContents.reportedURL
 }
+
+test('an owned inactive confirmation keeps its choice and cleanup while staying nonfocusable', async () => {
+  const f = fixture()
+  const displayed = await f.alert.present({ webContentsId: 11 }, request, () => true, new AbortController().signal, false, true)
+  const window = f.windows[0]!
+  try {
+    assert.equal(window.options.focusable, false)
+    await loaded(window)
+    assert.deepEqual([window.inactiveShowCalls, window.showCalls, window.focusCalls], [1, 0, 0])
+    answer(window, { confirmed: true, remember: false })
+    assert.deepEqual(await displayed.result, { confirmed: true, remember: false })
+    await displayed.closed
+    assert.equal(f.released, 1)
+  } finally { await displayed.close() }
+})
 
 test('artwork resolution stays lazy at the FIFO head while retaining early hidden windows', async () => {
   const f = fixture(), firstArtwork = deferred<unknown>(), secondArtwork = deferred<unknown>()

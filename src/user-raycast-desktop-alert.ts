@@ -12,7 +12,7 @@ import { snapshotUserRaycastAlertArtwork, type UserRaycastAlertArtwork } from '.
 type Listener = (...args: any[]) => void
 type Events = { on: (event: string, listener: Listener) => unknown; removeListener: (event: string, listener: Listener) => unknown }
 export type UserRaycastAlertWindow = Events & {
-  isDestroyed: () => boolean; isVisible: () => boolean; destroy: () => void; show: () => void; focus: () => void;
+  isDestroyed: () => boolean; isVisible: () => boolean; destroy: () => void; show: () => void; showInactive: () => void; focus: () => void;
   loadURL: (url: string) => Promise<unknown>; removeMenu: () => void;
   webContents: Events & { isDestroyed: () => boolean; mainFrame: unknown; getURL: () => string;
     setWindowOpenHandler: (handler: () => { action: 'deny' }) => void; session: Parameters<typeof applyLauncherSessionPolicy>[0] }
@@ -26,14 +26,15 @@ type Owned = UserRaycastAlertPresentation & { start: () => void; started: boolea
 /** One shared Desktop queue, with early cleanup custody and no renderer-facing native API. */
 export function createUserRaycastDesktopAlerts(options: {
   preloadPath: string; theme: () => LauncherThemeProjection; createWindow: (options: BrowserWindowConstructorOptions) => UserRaycastAlertWindow;
-  captureOwner: (owner: Parameters<UserRaycastAlertPresenter>[0], menu: boolean) => UserRaycastAlertDesktopOwner;
+  captureOwner: (owner: Parameters<UserRaycastAlertPresenter>[0], menu: boolean, inactive: boolean) => UserRaycastAlertDesktopOwner;
 }) {
   if (!isAbsolute(options.preloadPath)) throw Error('Confirmation preload must be absolute')
   const queue: Owned[] = []
   const pump = (): void => { const entry = queue[0]; if (entry && !entry.started) { entry.started = true; entry.start() } }
   return {
-    present: async (...[owner, value, isCurrent, signal, menu = false]: [...Parameters<UserRaycastAlertPresenter>, boolean?]): Promise<UserRaycastAlertPresentation> => {
-      const captured = options.captureOwner(owner, menu), current = () => !signal.aborted && isCurrent() && captured.current()
+    present: async (...[owner, value, isCurrent, signal, menu = false, inactive = false]: [...Parameters<UserRaycastAlertPresenter>, boolean?, boolean?]): Promise<UserRaycastAlertPresentation> => {
+      if (menu && inactive) throw Error('An inactive confirmation requires a launcher owner')
+      const captured = options.captureOwner(owner, menu, inactive), current = () => !signal.aborted && isCurrent() && captured.current()
       if (!current()) throw Error('Confirmation owner is no longer current')
       if (queue.some(entry => entry.failedCleanup)) throw Error('Previous confirmation cleanup must be retried')
       if (queue.length >= USER_RAYCAST_ALERT_LIMIT) throw Error('Desktop confirmations are busy')
@@ -52,7 +53,7 @@ export function createUserRaycastDesktopAlerts(options: {
         window = options.createWindow({
           x: Math.round(area.x + (area.width - width) / 2), y: Math.round(area.y + (area.height - height) / 2), width, height,
           title: 'TockLauncher Confirmation', ...(captured.parent ? { parent: captured.parent, modal: true } : {}),
-          show: false, focusable: true, frame: false, transparent: true, alwaysOnTop: true, skipTaskbar: true,
+          show: false, focusable: !inactive, frame: false, transparent: true, alwaysOnTop: true, skipTaskbar: true,
           resizable: false, minimizable: false, maximizable: false, fullscreenable: false, hasShadow: false,
           webPreferences: { preload: options.preloadPath, sandbox: true, contextIsolation: true, nodeIntegration: false, webSecurity: true, webviewTag: false, javascript: true, spellcheck: false, partition: `tockteam-user-raycast-alert-${randomUUID()}` },
         })
@@ -121,7 +122,9 @@ export function createUserRaycastDesktopAlerts(options: {
           frame = window.webContents.mainFrame
           if (!frame || (frame as { url?: unknown }).url !== url) throw Error('Confirmation document is unavailable')
           // The initial about:blank frame may be replaced by the data document.
-          shown = true; window.show(); window.focus()
+          shown = true
+          if (inactive) window.showInactive()
+          else { window.show(); window.focus() }
           if (!window.isVisible() || !current()) throw Error('Confirmation could not be shown')
         }).catch(error => result.reject(error))
       } }

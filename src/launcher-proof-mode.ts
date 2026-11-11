@@ -1,5 +1,6 @@
 import { lstatSync, realpathSync } from 'node:fs'
 import { join } from 'node:path'
+import type { UserRaycastAlertDisplayRequest } from './user-raycast-alert-presentation.ts'
 import type { UserRaycastApplicationLookup } from './user-raycast-contract.ts'
 import { isUserRaycastDeepLinkProtocol, parseUserRaycastDeepLink } from './user-raycast-deep-link.ts'
 import type { UserRaycastCandidate } from './user-raycast-install.ts'
@@ -13,6 +14,7 @@ export const LAUNCHER_OWNED_WINDOW_CLOSE_PROOF_FLAG = '--tockteam-launcher-owned
 export const LAUNCHER_OWNED_WINDOW_OPTIONS_PROOF_FLAG = '--tockteam-launcher-owned-window-options-proof'
 export const LAUNCHER_OWNED_PREFERENCES_PROOF_FLAG = '--tockteam-launcher-owned-preferences-proof'
 export const LAUNCHER_OWNED_FINDER_ARTWORK_PROOF_FLAG = '--tockteam-launcher-owned-finder-artwork-proof'
+export const LAUNCHER_OWNED_FINDER_PRESENTATIONS_PROOF_FLAG = '--tockteam-launcher-owned-finder-presentations-proof'
 export const LAUNCHER_OWNED_WINDOW_CLOSE_FIXTURE = Object.freeze({
   extensionId: 'owned-window-close-proof',
   command: 'show',
@@ -32,6 +34,16 @@ export const LAUNCHER_OWNED_FINDER_ARTWORK_FIXTURE = Object.freeze({
   extensionId: 'owned-finder-artwork-proof',
   command: 'show',
   digest: '74e721e565c04b428d2f3a2e707fcde7e86a9b45b8358b83a9cce1e8faa77f03',
+})
+export const LAUNCHER_OWNED_FINDER_PRESENTATIONS_FIXTURE = Object.freeze({
+  extensionId: 'owned-finder-presentations-proof',
+  command: 'show',
+  menuCommand: 'menu',
+  digest: 'e547e9559fe2c9e75ec5159859638cf2ad7c7c7eb5bb8fefff7f73a1350c02d1',
+  alertTitle: 'Finder Artwork Confirmation',
+  alertMessage: 'Confirm the synthetic Finder artwork.',
+  confirmTitle: 'Confirm Finder Artwork',
+  dismissTitle: 'Dismiss Finder Artwork',
 })
 export const LAUNCHER_COLD_COMMAND_LINK_FIXTURE = Object.freeze({
   // The offline command-owner fixture previously exercised through SDK internal links.
@@ -67,24 +79,28 @@ export type LauncherProofMode = Readonly<{
   ownedWindowClose?: typeof LAUNCHER_OWNED_WINDOW_CLOSE_FIXTURE | typeof LAUNCHER_OWNED_WINDOW_OPTIONS_FIXTURE
   ownedPreferences?: typeof LAUNCHER_OWNED_PREFERENCES_FIXTURE
   ownedFinderArtwork?: typeof LAUNCHER_OWNED_FINDER_ARTWORK_FIXTURE
+  ownedFinderPresentations?: typeof LAUNCHER_OWNED_FINDER_PRESENTATIONS_FIXTURE
 }>
 
 const validNonce = (value: string | undefined): boolean => typeof value === 'string' && /^[0-9a-f]{64}$/u.test(value)
+const ownedCommandProofs = [
+  [LAUNCHER_OWNED_WINDOW_CLOSE_PROOF_FLAG, { ownedWindowClose: LAUNCHER_OWNED_WINDOW_CLOSE_FIXTURE }, 'owned window close'],
+  [LAUNCHER_OWNED_WINDOW_OPTIONS_PROOF_FLAG, { ownedWindowClose: LAUNCHER_OWNED_WINDOW_OPTIONS_FIXTURE }, 'owned window close'],
+  [LAUNCHER_OWNED_PREFERENCES_PROOF_FLAG, { ownedPreferences: LAUNCHER_OWNED_PREFERENCES_FIXTURE }, 'owned preferences'],
+  [LAUNCHER_OWNED_FINDER_ARTWORK_PROOF_FLAG, { ownedFinderArtwork: LAUNCHER_OWNED_FINDER_ARTWORK_FIXTURE }, 'owned Finder artwork'],
+  [LAUNCHER_OWNED_FINDER_PRESENTATIONS_PROOF_FLAG, { ownedFinderPresentations: LAUNCHER_OWNED_FINDER_PRESENTATIONS_FIXTURE }, 'owned Finder presentations'],
+] as const
 
 export function resolveLauncherProofMode(options: LauncherProofModeOptions): LauncherProofMode {
   const installedFirstUse = options.argv.includes(LAUNCHER_INSTALLED_FIRST_USE_FLAG)
   const coldCommandLinkRequested = options.argv.includes(LAUNCHER_COLD_COMMAND_LINK_PROOF_FLAG)
   const warmCommandLinkRequested = options.argv.includes(LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG)
   const openUrlCommandLinkRequested = options.argv.includes(LAUNCHER_OPEN_URL_COMMAND_LINK_PROOF_FLAG)
-  const ownedWindowCloseRequested = options.argv.includes(LAUNCHER_OWNED_WINDOW_CLOSE_PROOF_FLAG)
-  const ownedWindowOptionsRequested = options.argv.includes(LAUNCHER_OWNED_WINDOW_OPTIONS_PROOF_FLAG)
-  const ownedPreferencesRequested = options.argv.includes(LAUNCHER_OWNED_PREFERENCES_PROOF_FLAG)
-  const ownedFinderArtworkRequested = options.argv.includes(LAUNCHER_OWNED_FINDER_ARTWORK_PROOF_FLAG)
-  if ([coldCommandLinkRequested, warmCommandLinkRequested, openUrlCommandLinkRequested, ownedWindowCloseRequested, ownedWindowOptionsRequested, ownedPreferencesRequested, ownedFinderArtworkRequested].filter(Boolean).length > 1) throw new Error('select one Launcher proof mode')
+  const ownedProofs = ownedCommandProofs.filter(([flag]) => options.argv.includes(flag))
+  const [ownedProof] = ownedProofs
+  if ([coldCommandLinkRequested, warmCommandLinkRequested, openUrlCommandLinkRequested].filter(Boolean).length + ownedProofs.length > 1) throw new Error('select one Launcher proof mode')
   if (coldCommandLinkRequested && !installedFirstUse) throw new Error('cold command-link proof requires installed first-use')
-  if ((ownedWindowCloseRequested || ownedWindowOptionsRequested) && !installedFirstUse) throw new Error('owned window close proof requires installed first-use')
-  if (ownedPreferencesRequested && !installedFirstUse) throw new Error('owned preferences proof requires installed first-use')
-  if (ownedFinderArtworkRequested && !installedFirstUse) throw new Error('owned Finder artwork proof requires installed first-use')
+  if (ownedProof && !installedFirstUse) throw new Error(ownedProof[2] + ' proof requires installed first-use')
   const receiverProof = warmCommandLinkRequested ? 'warm' : openUrlCommandLinkRequested ? 'open-url' : undefined
   if (receiverProof && (!installedFirstUse || options.explicitUserDataDir !== true)) {
     throw new Error(`${receiverProof} command-link proof requires installed first-use and an explicit user-data directory`)
@@ -104,9 +120,8 @@ export function resolveLauncherProofMode(options: LauncherProofModeOptions): Lau
     throw new Error('installed first-use proof requires packaged smoke, inactive mode, denied effects, authenticated IPC, and a valid nonce')
   }
   const installed = { installedFirstUse: true, inactive: true, hidden: false } as const
-  if (ownedWindowCloseRequested || ownedWindowOptionsRequested || ownedPreferencesRequested || ownedFinderArtworkRequested) {
-    const windowFlag = ownedWindowOptionsRequested ? LAUNCHER_OWNED_WINDOW_OPTIONS_PROOF_FLAG : LAUNCHER_OWNED_WINDOW_CLOSE_PROOF_FLAG
-    const flag = ownedFinderArtworkRequested ? LAUNCHER_OWNED_FINDER_ARTWORK_PROOF_FLAG : ownedPreferencesRequested ? LAUNCHER_OWNED_PREFERENCES_PROOF_FLAG : windowFlag
+  if (ownedProof) {
+    const [flag, fixture] = ownedProof
     const dataArgs = options.argv.filter(argument => argument === '--user-data-dir' || argument.startsWith('--user-data-dir='))
     if (options.explicitUserDataDir !== true || typeof options.userDataDir !== 'string'
       || !/^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/user-data$/u.test(options.userDataDir)
@@ -115,9 +130,7 @@ export function resolveLauncherProofMode(options: LauncherProofModeOptions): Lau
       || options.argv.slice(1).some(argument => argument === '--toggle' || !argument.startsWith('-'))) {
       throw new Error('owned command proof requires one dedicated flag and an isolated proof profile')
     }
-    if (ownedFinderArtworkRequested) return Object.freeze({ ...installed, ownedFinderArtwork: LAUNCHER_OWNED_FINDER_ARTWORK_FIXTURE })
-    if (ownedPreferencesRequested) return Object.freeze({ ...installed, ownedPreferences: LAUNCHER_OWNED_PREFERENCES_FIXTURE })
-    return Object.freeze({ ...installed, ownedWindowClose: ownedWindowOptionsRequested ? LAUNCHER_OWNED_WINDOW_OPTIONS_FIXTURE : LAUNCHER_OWNED_WINDOW_CLOSE_FIXTURE })
+    return Object.freeze({ ...installed, ...fixture })
   }
   if (!coldCommandLinkRequested && !receiverProof) return Object.freeze(installed)
   const links = options.argv.filter(isUserRaycastDeepLinkProtocol)
@@ -139,11 +152,15 @@ export function resolveLauncherProofMode(options: LauncherProofModeOptions): Lau
   return Object.freeze({ ...installed, coldCommandLink: Object.freeze(fixture) })
 }
 
-export function isOwnedFinderArtworkProofLookup(candidate: Pick<UserRaycastCandidate, 'extensionId' | 'command' | 'digest'>,
-  assetsPath: string, request: UserRaycastApplicationLookup): boolean {
-  const fixture = LAUNCHER_OWNED_FINDER_ARTWORK_FIXTURE
-  if (candidate.extensionId !== fixture.extensionId || candidate.command !== fixture.command || candidate.digest !== fixture.digest
-    || request.kind !== 'file-icon') return false
+type FinderProofCommand = Pick<UserRaycastCandidate, 'extensionId' | 'command' | 'digest'>
+
+function matchesProofCommand(candidate: FinderProofCommand, fixture: FinderProofCommand): boolean {
+  return candidate.extensionId === fixture.extensionId && candidate.command === fixture.command && candidate.digest === fixture.digest
+}
+
+export function isOwnedFinderArtworkProofLookup(candidate: FinderProofCommand, assetsPath: string, request: UserRaycastApplicationLookup,
+  fixture: FinderProofCommand = LAUNCHER_OWNED_FINDER_ARTWORK_FIXTURE): boolean {
+  if (!matchesProofCommand(candidate, fixture) || request.kind !== 'file-icon') return false
   const document = request.path === join(assetsPath, 'owned-document.txt')
   if (!document && request.path !== join(assetsPath, 'owned-folder')) return false
   try {
@@ -152,4 +169,12 @@ export function isOwnedFinderArtworkProofLookup(candidate: Pick<UserRaycastCandi
     const entry = lstatSync(request.path)
     return (document ? entry.isFile() && entry.nlink === 1 : entry.isDirectory()) && realpathSync(request.path) === request.path
   } catch { return false }
+}
+
+export function isOwnedFinderPresentationAlert(request: UserRaycastAlertDisplayRequest): boolean {
+  const fixture = LAUNCHER_OWNED_FINDER_PRESENTATIONS_FIXTURE
+  return matchesProofCommand(request.origin, fixture) && request.title === fixture.alertTitle && request.message === fixture.alertMessage
+    && request.primaryAction.title === fixture.confirmTitle && request.primaryAction.style === 'default'
+    && request.dismissAction.title === fixture.dismissTitle && request.dismissAction.style === 'cancel' && !request.rememberUserChoice
+    && request.icon !== undefined && typeof request.resolveArtwork === 'function'
 }
