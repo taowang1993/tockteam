@@ -13,7 +13,7 @@ const profile = '/private/tmp/raycast-packaged-desktop.noindex-AbC123/user-data'
 const flag = '--tockteam-launcher-owned-hud-proof'
 const key = Symbol.for('tockteam.owned-hud-proof')
 
-function fixture({ captureError, bounds = { x: 436, y: 395, width: 640, height: 160 } } = {}) {
+function fixture({ captureError, representationScale = 2, bounds = { x: 436, y: 395, width: 640, height: 160 } } = {}) {
   let now = 10_000
   const sendCalls = []
   const sendResult = { sent: true }
@@ -44,8 +44,8 @@ function fixture({ captureError, bounds = { x: 436, y: 395, width: 640, height: 
       bytes.writeUInt32BE(320, 20)
       return Promise.resolve({
         isEmpty: () => false,
-        getScaleFactors: () => [2],
-        toPNG: options => { assert.deepEqual(options, { scaleFactor: 2 }); return bytes },
+        getScaleFactors: () => [representationScale],
+        toPNG: options => { assert.deepEqual(options, { scaleFactor: representationScale }); return bytes },
       })
     }
     send(...args) {
@@ -92,9 +92,11 @@ function fixture({ captureError, bounds = { x: 436, y: 395, width: 640, height: 
   const originalDescriptor = { ...Object.getOwnPropertyDescriptor(launcherContents, 'send') }
   const makeHud = () => {
     const hudContents = new Contents('data:text/html;charset=utf-8,' + encodeURIComponent('<!doctype html><title>TockTeam HUD</title><div class="hud__title">Owned HUD Fixture</div><div role="status" aria-live="polite"></div><meta content="script-src &#39;none&#39;"><style>color-scheme:dark</style>'), 22)
+    const showInactiveResult = { nativeShowReturn: true }
     let destroyed = false
     return Object.assign(new EventEmitter(), {
       id: 2, webContents: hudContents,
+      showInactiveResult,
       isDestroyed: () => destroyed,
       isVisible: () => true,
       isFocusable: () => false,
@@ -103,6 +105,11 @@ function fixture({ captureError, bounds = { x: 436, y: 395, width: 640, height: 
       isAlwaysOnTop: () => true,
       getBounds: () => bounds,
       getContentBounds: () => bounds,
+      showInactive(...args) {
+        launcherVisible = false
+        this.showInactiveCall = { receiver: this, args }
+        return showInactiveResult
+      },
       close() { destroyed = true; this.emit('closed') },
     })
   }
@@ -110,6 +117,7 @@ function fixture({ captureError, bounds = { x: 436, y: 395, width: 640, height: 
     windows.push(hud)
     app.emit('browser-window-created', {}, hud)
     launcherVisible = false
+    hud.showInactive()
     hud.emit('show')
   }
   const outcome = (sessionId = 'session-1') => launcherContents.send('user-raycast:view', {
@@ -175,6 +183,53 @@ test('owned HUD observation captures a synthetic show, observes outcome and natu
   f.hooksRestored()
   assert.equal(hud.listenerCount('show'), 0)
   assert.equal(hud.listenerCount('closed'), 0)
+})
+
+test('owned HUD observation captures showInactive without a show event', async () => {
+  const f = fixture()
+  await f.observe(profile, flag, 'arm')
+  const hud = f.makeHud()
+  const originalShowInactive = hud.showInactive
+  const originalDescriptor = Object.getOwnPropertyDescriptor(hud, 'showInactive')
+  f.app.emit('browser-window-created', {}, hud)
+  assert.equal(f.app[key].shown, false, 'An eventless native show has not happened yet')
+
+  const token = 'native-show-return'
+  const result = hud.showInactive(token, { activate: false })
+  assert.equal(result, hud.showInactiveResult, 'The observer must preserve the native method return value')
+  assert.equal(hud.showInactiveCall.receiver, hud, 'The observer must preserve the native method receiver')
+  assert.deepEqual(hud.showInactiveCall.args, [token, { activate: false }], 'The observer must preserve native method arguments')
+  await f.app[key].capture
+  assert.equal(f.app[key].shown, true)
+  assert.deepEqual({ width: f.app[key].bitmap.width, height: f.app[key].bitmap.height }, { width: 1280, height: 320 })
+
+  f.outcome()
+  f.setNow(12_000)
+  hud.close()
+  const finish = await f.observe(profile, flag, 'finish')
+  assert.equal(finish.shown, true)
+  assert.equal(finish.showCalls, 1)
+  assert.equal(finish.showEvents, 0)
+  assert.ok(finish.bitmap)
+  assert.equal(hud.showInactive, originalShowInactive)
+  assert.deepEqual(Object.getOwnPropertyDescriptor(hud, 'showInactive'), originalDescriptor)
+  f.hooksRestored()
+  assert.equal(hud.listenerCount('show'), 0)
+  assert.equal(hud.listenerCount('closed'), 0)
+})
+
+test('owned HUD observation preserves native pixels when representation scale differs from display scale', async () => {
+  const f = fixture({ representationScale: 1 })
+  await f.observe(profile, flag, 'arm')
+  const hud = f.makeHud()
+  f.publishHud(hud)
+  await f.app[key].capture
+  f.outcome()
+  f.setNow(12_000)
+  hud.close()
+  const finish = await f.observe(profile, flag, 'finish')
+  assert.deepEqual([finish.bitmap.width, finish.bitmap.height, finish.bitmap.scaleFactor], [1280, 320, 2])
+  f.hooksRestored()
 })
 
 test('owned HUD observation refuses capture failure and short reading while finish restores hooks', async t => {

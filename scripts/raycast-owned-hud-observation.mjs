@@ -36,6 +36,7 @@ export async function observeOwnedHudWindow(userData, flag, stage) {
       launcher, contents, ownSend: Object.getOwnPropertyDescriptor(contents, 'send'),
       shown: false, closed: false, outcome: null, sessionId: null, hud: null,
       shownAt: null, closedAt: null, bitmap: null, capture: null, failure: null,
+      showCalls: 0, showEvents: 0,
     }
     const fail = error => { witness.failure ??= error.stack ?? String(error) }
     const send = contents.send
@@ -56,8 +57,9 @@ export async function observeOwnedHudWindow(userData, flag, stage) {
       return result
     }
     witness.onCreated = (_event, window) => {
-      const onShow = () => {
-        if (window.isDestroyed() || !window.webContents.getURL().startsWith('data:text/html;charset=utf-8,')) return
+      const observeShown = () => {
+        if (window.isDestroyed() || !window.isVisible() || !window.webContents.getURL().startsWith('data:text/html;charset=utf-8,')) return
+        if (witness.hud === window) return
         try {
           assert.equal(witness.hud, null, 'Only one native HUD may be created')
           const document = decodeURIComponent(window.webContents.getURL().slice('data:text/html;charset=utf-8,'.length))
@@ -88,8 +90,10 @@ export async function observeOwnedHudWindow(userData, flag, stage) {
             assert.equal(window.isDestroyed(), false, 'Native HUD disappeared during capture')
             assert.equal(window.isVisible(), true)
             assert.equal(image.isEmpty(), false)
-            assert.ok(image.getScaleFactors().includes(display.scaleFactor))
-            const bytes = image.toPNG({ scaleFactor: display.scaleFactor })
+            const representations = image.getScaleFactors()
+            assert.ok(representations.length > 0 && representations.length <= 8
+              && representations.every(value => Number.isFinite(value) && value > 0 && value <= 4))
+            const bytes = image.toPNG({ scaleFactor: Math.max(...representations) })
             assert.ok(bytes.length >= 33 && bytes.length <= 1024 * 1024)
             assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
             assert.equal(bytes.toString('ascii', 12, 16), 'IHDR')
@@ -102,7 +106,16 @@ export async function observeOwnedHudWindow(userData, flag, stage) {
           window.once('closed', witness.onClosed)
         } catch (error) { fail(error) }
       }
-      witness.newWindows.push({ window, onShow })
+      const ownShowInactive = Object.getOwnPropertyDescriptor(window, 'showInactive')
+      const showInactive = window.showInactive
+      const observeShowInactive = function (...args) {
+        const result = Reflect.apply(showInactive, this, args)
+        if (this === window) { witness.showCalls++; observeShown() }
+        return result
+      }
+      const onShow = () => { witness.showEvents++ }
+      witness.newWindows.push({ window, onShow, ownShowInactive, observeShowInactive })
+      Object.defineProperty(window, 'showInactive', { value: observeShowInactive, configurable: true })
       window.on('show', onShow)
     }
     witness.onClosed = () => { witness.closed = true; witness.closedAt = Date.now() }
@@ -120,7 +133,10 @@ export async function observeOwnedHudWindow(userData, flag, stage) {
     if (witness.ownSend) Object.defineProperty(contents, 'send', witness.ownSend)
     else delete contents.send
     app.removeListener('browser-window-created', witness.onCreated)
-    for (const { window, onShow } of witness.newWindows) {
+    for (const { window, onShow, ownShowInactive, observeShowInactive } of witness.newWindows) {
+      assert.equal(window.showInactive, observeShowInactive)
+      if (ownShowInactive) Object.defineProperty(window, 'showInactive', ownShowInactive)
+      else delete window.showInactive
       window.removeListener('show', onShow)
       window.removeListener('closed', witness.onClosed)
     }
@@ -144,6 +160,7 @@ export async function observeOwnedHudWindow(userData, flag, stage) {
     shown: witness.shown, closed: witness.closed, outcome: witness.outcome,
     windowId: witness.windowId ?? null, webContentsId: witness.webContentsId ?? null,
     readingMs, launcherHidden: !launcher.isVisible(),
+    showCalls: witness.showCalls, showEvents: witness.showEvents,
     ...(stage === 'finish' ? { bitmap: witness.bitmap, primaryDisplayId: witness.primaryDisplayId } : {}),
   }
 }

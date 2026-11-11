@@ -112,6 +112,7 @@ export async function runOwnedHudProof(page, { fixtures, phase, shot, activeChil
         eventId: observation.outcome.eventId,
       }, windowId: observation.windowId, webContentsId: observation.webContentsId,
       readingMs: observation.readingMs, launcherHidden: observation.launcherHidden,
+      showCalls: observation.showCalls, showEvents: observation.showEvents,
     },
   }
 }
