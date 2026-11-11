@@ -1,0 +1,132 @@
+TAP version 13
+# Subtest: native Clipboard content prepares all representations without an application or pasteboard
+    # Subtest: reference preparation and image attachment preserve the original file, full path and privacy marker together
+    ok 1 - reference preparation and image attachment preserve the original file, full path and privacy marker together
+      ---
+      duration_ms: 7.034917
+      type: 'test'
+      ...
+    # Subtest: clear, text, inert HTML and concealed marker stay in one prepared set
+    ok 2 - clear, text, inert HTML and concealed marker stay in one prepared set
+      ---
+      duration_ms: 0.222417
+      type: 'test'
+      ...
+    # Subtest: file URL and string representation retain the full Unicode path
+    ok 3 - file URL and string representation retain the full Unicode path
+      ---
+      duration_ms: 0.201333
+      type: 'test'
+      ...
+    # Subtest: PNG pixels and a JPEG with no image extension add a TIFF alternative
+    ok 4 - PNG pixels and a JPEG with no image extension add a TIFF alternative
+      ---
+      duration_ms: 1.532458
+      type: 'test'
+      ...
+    # Subtest: ImageIO-advertised GIF and WebP extensionless inputs preserve references and report TIFF conversion
+    ok 5 - ImageIO-advertised GIF and WebP extensionless inputs preserve references and report TIFF conversion
+      ---
+      duration_ms: 189.202708
+      type: 'test'
+      ...
+    # Subtest: a self-generated TIFF round trip retains its extensionless file representations
+    ok 6 - a self-generated TIFF round trip retains its extensionless file representations
+      ---
+      duration_ms: 97.993833
+      type: 'test'
+      ...
+    # Subtest: PDF file bytes add a first-page image while retaining the file and concealed marker
+    ok 7 - PDF file bytes add a first-page image while retaining the file and concealed marker
+      ---
+      duration_ms: 2.966917
+      type: 'test'
+      ...
+# CoreGraphics PDF has logged an error. Set environment variable "CG_PDF_VERBOSE" to learn more.
+    # Subtest: a read-time same-size PDF replacement stays a file copy and preserves target identity
+    ok 8 - a read-time same-size PDF replacement stays a file copy and preserves target identity
+      ---
+      duration_ms: 285.254459
+      type: 'test'
+      ...
+    # Subtest: PDF crops, offset origins and page rotations map the visible page into the image
+    ok 9 - PDF crops, offset origins and page rotations map the visible page into the image
+      ---
+      duration_ms: 11.521125
+      type: 'test'
+      ...
+    # Subtest: invalid, empty and over-limit PDF files keep their file representations
+    ok 10 - invalid, empty and over-limit PDF files keep their file representations
+      ---
+      duration_ms: 4.989041
+      type: 'test'
+      ...
+    # Subtest: PDF edge and area limits admit their exact boundaries before rejecting larger canvases
+    ok 11 - PDF edge and area limits admit their exact boundaries before rejecting larger canvases
+      ---
+      duration_ms: 77.440208
+      type: 'test'
+      ...
+    # Subtest: PDF image preparation also runs through the asynchronous native receipt path
+    ok 12 - PDF image preparation also runs through the asynchronous native receipt path
+      ---
+      duration_ms: 0.798417
+      type: 'test'
+      ...
+    # Subtest: directories, symlinks, undecodable and oversized files remain file copies without decoding
+    ok 13 - directories, symlinks, undecodable and oversized files remain file copies without decoding
+      ---
+      duration_ms: 1.058917
+      type: 'test'
+      ...
+    # Subtest: a FIFO with no writer remains a bounded file copy without image decoding
+    ok 14 - a FIFO with no writer remains a bounded file copy without image decoding
+      ---
+      duration_ms: 163.200916
+      type: 'test'
+      ...
+    # Subtest: a bound unconnected AF_UNIX socket remains a bounded file copy without image decoding
+    ok 15 - a bound unconnected AF_UNIX socket remains a bounded file copy without image decoding
+      ---
+      duration_ms: 93.46225
+      type: 'test'
+      ...
+    # Subtest: native preparation refuses invalid wire shapes independently
+    ok 16 - native preparation refuses invalid wire shapes independently
+      ---
+      duration_ms: 0.40725
+      type: 'test'
+      ...
+    # Subtest: native preparation leaves Main free while two worker jobs are gated, then receipts are consumed once
+    ok 17 - native preparation leaves Main free while two worker jobs are gated, then receipts are consumed once
+      ---
+      duration_ms: 6.79625
+      type: 'test'
+      ...
+    # Subtest: a prepared receipt cannot be consumed or discarded by another native module instance
+    ok 18 - a prepared receipt cannot be consumed or discarded by another native module instance
+      ---
+      duration_ms: 340.433875
+      type: 'test'
+      ...
+    1..18
+ok 1 - native Clipboard content prepares all representations without an application or pasteboard
+  ---
+  duration_ms: 3922.915875
+  type: 'test'
+  ...
+# {"format":"gif","advertised":true,"converted":true,"dimensions":{"width":2,"height":2}}
+# {"format":"webp","advertised":true,"converted":true,"dimensions":{"width":2,"height":2}}
+# {"format":"tiff-self-generated-round-trip","advertised":true,"converted":true,"dimensions":{"width":2,"height":1}}
+# {"mutation":"read-time-same-size-pdf-replacement","targetMatched":true,"mutationCompleted":true,"sameSizeAndInode":true,"changedMtime":true,"bytesRead":481,"replacementBytesMatched":true,"writerClosed":true,"error":null}
+# private root=/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-clipboard-mutation-root.noindex-I9kGxN/run-tmp.noindex-XbsiiH/tockteam-clipboard-content.noindex-1A6rNs; compiler handle PID=76880 publicly retired; no NSApplication/pasteboard; entries=asynchronous.pdf,bad.png,boundary.pdf,dimensions.png,empty-page.pdf,empty.pdf,encrypted.pdf,fixture.node,folder,geometry.pdf,huge.png,image-without-extension,imageio-gif-without-extension,imageio-webp-without-extension,invalid.pdf,large-area.pdf,link.png,maximum-pages.pdf,outside-crop.pdf,owned-mutation-original.pdf,owned-mutation-replacement.pdf,roundtrip-source.png,second-fixture.node,self-generated-tiff-without-extension,tall.pdf,too-many-pages.pdf,two pixels.png,unconnected.fifo,unsupported-rotation.pdf,wide.pdf,原始 图像,文档 without extension
+# Removed Clipboard content root=/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-clipboard-mutation-root.noindex-I9kGxN/run-tmp.noindex-XbsiiH/tockteam-clipboard-content.noindex-1A6rNs after owned compiler retirement
+1..1
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3985.235708

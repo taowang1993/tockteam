@@ -1,0 +1,41 @@
+{
+  "issue": "tockteam-qwzg.8.32.4",
+  "sourceAtStart": "6ac67d04887916f78b64856db9f29819821f8eae",
+  "stage": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-clipboard-mutation-root.noindex-I9kGxN",
+  "report": "/Users/taowang/projects/tockteam/.beads/reports/launcher-clipboard-read-time-mutation",
+  "files": [
+    {
+      "path": "tests/user-raycast-clipboard-content.test.ts",
+      "sha256": "ff25c76abe0cb851f670b1c2d8ac3844d4318402ffd8b39f455f3726a1b9d8fb"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-clipboard-content.mm",
+      "sha256": "7661aee69fd72759688238f6323c83530b562d967c2b3eadd2bada5c6ba47189"
+    }
+  ],
+  "created": "2026-11-11T18:54:22.015Z",
+  "noExecution": false,
+  "adopted": [
+    {
+      "path": "tests/user-raycast-clipboard-content.test.ts",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-qwzg-8.32.4-pdf-mutation.noindex/tests/user-raycast-clipboard-content.test.ts",
+      "sha256": "a7e939a9d0d3ff919f43eea055aa87e90df4e151215e43ca767bb0bb4752c853",
+      "finalBytes": 35379,
+      "finalSha256": "1be6fa0e13ff0ae203aeaa30a0497769086ab8665169dd4e9c9a3444af0e1061"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-clipboard-content.mm",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-clipboard-mutation-cpp.noindex-mA72x6/user-raycast-clipboard-content.mm",
+      "sha256": "dcb779d1ae55e972d505e940797cefd199e0ba5b1a2ccee4e14dd2e53ba8da4c",
+      "finalBytes": 23958,
+      "finalSha256": "dcb779d1ae55e972d505e940797cefd199e0ba5b1a2ccee4e14dd2e53ba8da4c"
+    }
+  ],
+  "tmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-clipboard-mutation-root.noindex-I9kGxN/run-tmp.noindex-XbsiiH",
+  "review": {
+    "preExecutionFindings": 1,
+    "fixed": "Canonicalize mkdtemp root for normal macOS /var symlink",
+    "remainingStaticFindings": 0,
+    "allThreeReferencesApplied": true
+  }
+}

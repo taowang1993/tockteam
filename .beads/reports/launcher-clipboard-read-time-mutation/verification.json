@@ -1,0 +1,124 @@
+{
+  "issue": "tockteam-qwzg.8.32.4",
+  "sourceAtStart": "6ac67d04887916f78b64856db9f29819821f8eae",
+  "originalTestHandle": 88221,
+  "originalTypecheckHandle": 99710,
+  "handlesTerminal": true,
+  "tests": {
+    "total": 19,
+    "newSubtests": 1,
+    "newRuntimeScenarios": 3,
+    "failures": 0,
+    "cancellations": 0,
+    "skips": 0
+  },
+  "initialAttempt": {
+    "exitCode": 1,
+    "nativeCompilationStarted": false,
+    "reason": "Root supplied nonexistent TMPDIR; ENOENT retained"
+  },
+  "finalNativeExitCode": 0,
+  "fullTypecheckExitCode": 0,
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "mutation": {
+    "mutation": "read-time-same-size-pdf-replacement",
+    "targetMatched": true,
+    "mutationCompleted": true,
+    "sameSizeAndInode": true,
+    "changedMtime": true,
+    "bytesRead": 481,
+    "replacementBytesMatched": true,
+    "writerClosed": true,
+    "error": null
+  },
+  "productionChanged": false,
+  "appCreated": false,
+  "systemClipboardAccessed": false,
+  "workerRpcVerifiedByThisRun": false,
+  "allMutationRacesVerified": false,
+  "nativeRssMeasured": false,
+  "fullParentAcceptance": false,
+  "independentReview": {
+    "allThreeReferencesApplied": true,
+    "preExecutionFindings": 1,
+    "fixed": 1,
+    "materialFindingsRemaining": 0
+  },
+  "cleanup": {
+    "originalGroupsRetired": true,
+    "fixtureRootRemoved": true,
+    "runTempRemoved": true,
+    "temporaryIdentity": {
+      "dev": 16777234,
+      "ino": 582403603,
+      "uid": 501,
+      "mode": 448
+    }
+  },
+  "files": [
+    {
+      "path": "tests/user-raycast-clipboard-content.test.ts",
+      "bytes": 35379,
+      "sha256": "1be6fa0e13ff0ae203aeaa30a0497769086ab8665169dd4e9c9a3444af0e1061"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-clipboard-content.mm",
+      "bytes": 23958,
+      "sha256": "dcb779d1ae55e972d505e940797cefd199e0ba5b1a2ccee4e14dd2e53ba8da4c"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-clipboard-pdf.ts",
+      "bytes": 2210,
+      "sha256": "7540e8e9c32301af9d4cd5c58e7631abaa385c75fb0ef61abd7a4f212f0c4561"
+    },
+    {
+      "path": "src/user-raycast-clipboard-content.h",
+      "bytes": 11305,
+      "sha256": "f8f033d31e3579b531d88d82077a039e27c06d95cdc1af5be231713ede040db2"
+    },
+    {
+      "path": "src/user-raycast-clipboard-preparation.h",
+      "bytes": 8512,
+      "sha256": "56c06adbbd04a371a9fb80e59191e22abaa59e9030be4c2eb96f0b93d49a5efe"
+    },
+    {
+      "path": ".beads/reports/launcher-clipboard-read-time-mutation/content-01.tap",
+      "bytes": 1145,
+      "sha256": "917075c711da5f5b9b7627ee1c52fae5810efc3bce555b9c70fbb3b8f5c3ab41"
+    },
+    {
+      "path": ".beads/reports/launcher-clipboard-read-time-mutation/content-02.tap",
+      "bytes": 6701,
+      "sha256": "03bdd3768c0e4324ac1d10b0049c3ab6f5b84a75df095e50820eddc3d206bc5e"
+    },
+    {
+      "path": ".beads/reports/launcher-clipboard-read-time-mutation/fixture-before.mm",
+      "bytes": 9652,
+      "sha256": "7661aee69fd72759688238f6323c83530b562d967c2b3eadd2bada5c6ba47189"
+    },
+    {
+      "path": ".beads/reports/launcher-clipboard-read-time-mutation/report.md",
+      "bytes": 3556,
+      "sha256": "42e7e2d5b01a684c586e5f4c604f68c45f64222870afe057734fe1ad6c843b52"
+    },
+    {
+      "path": ".beads/reports/launcher-clipboard-read-time-mutation/run-input.json",
+      "bytes": 1928,
+      "sha256": "bdc685c8a3907cc7dcf7458e25caf5f49e05926d125a04391af6ab2c030ae2c8"
+    },
+    {
+      "path": ".beads/reports/launcher-clipboard-read-time-mutation/test-before.ts",
+      "bytes": 29853,
+      "sha256": "ff25c76abe0cb851f670b1c2d8ac3844d4318402ffd8b39f455f3726a1b9d8fb"
+    },
+    {
+      "path": ".beads/reports/launcher-clipboard-read-time-mutation/typecheck-01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

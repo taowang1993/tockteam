@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { hasOwnedChildRetired, spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
-import { chmodSync, copyFileSync, existsSync, lstatSync, mkdtempSync, mkdirSync, readdirSync, realpathSync, rmSync, symlinkSync, truncateSync, unlinkSync, writeFileSync } from 'node:fs'
+import { chmodSync, copyFileSync, existsSync, lstatSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, symlinkSync, truncateSync, unlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -15,12 +15,20 @@ const { userRaycastMacToolchain } = await import(new URL('../scripts/user-raycas
 type Prepared = { clear: boolean; types: Record<string, string>; images: Record<string, { width: number; height: number; rgba?: number[] }>; hasApplication: boolean }
 type Fixture = {
   prepare: (wire: string) => string; fixtureJPEG: () => string; fixtureEncryptedPDF: () => string; fixtureImageTypes: () => string
+  prepareMutatingFile: (wire: string, replacement: Buffer) => string
   prepareAsync: (wire: string) => Promise<unknown>; prepareGated: (wire: string) => Promise<unknown>
   prepareReference: (wire: string) => Promise<unknown>; attachPreparedImage: (receipt: unknown, image: Buffer) => void
   openGate: () => void; workerState: () => string; consumePrepared: (prepared: unknown) => string; discard: (prepared: unknown) => void
 }
 
 type ChildResult = { code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }
+type MutatingPrepared = {
+  prepared: { clear: boolean; types: Record<string, string>; hasApplication: boolean }
+  mutation: {
+    targetMatched: boolean; mutationCompleted: boolean; sameSizeAndInode: boolean; changedMtime: boolean
+    bytesRead: number; replacementBytesMatched: boolean; writerClosed: boolean; error: number | null
+  }
+}
 
 async function runBoundedOwnedChild(file: string, args: string[]): Promise<ChildResult> {
   const child = spawn(file, args, { detached: true, shell: false, stdio: ['ignore', 'pipe', 'pipe'] })
@@ -66,6 +74,18 @@ async function prepareFileInChild(fixturePath: string, filePath: string): Promis
   return runBoundedOwnedChild(process.execPath, ['--input-type=module', '-e', worker, fixturePath, filePath])
 }
 
+async function prepareMutatingFileInChild(fixturePath: string, targetPath: string, replacementPath: string): Promise<ChildResult> {
+  const worker = `
+    import { createRequire } from 'node:module';
+    import { readFileSync } from 'node:fs';
+    const fixturePath = process.argv[1], targetPath = process.argv[2], replacementPath = process.argv[3];
+    const fixture = createRequire(fixturePath)(fixturePath), replacement = readFileSync(replacementPath);
+    const wire = JSON.stringify({ kind: 'copy', content: { file: targetPath }, concealed: true });
+    process.stdout.write(fixture.prepareMutatingFile(wire, replacement));
+  `
+  return runBoundedOwnedChild(process.execPath, ['--input-type=module', '-e', worker, fixturePath, targetPath, replacementPath])
+}
+
 function assertNonregularFileCopy(result: ChildResult, filePath: string) {
   assert.equal(result.code, 0, `fixture worker exit status: ${result.code}; stderr=${result.stderr}`)
   assert.equal(result.signal, null)
@@ -92,7 +112,7 @@ function png(width = 2, height = 1) {
 }
 
 test('native Clipboard content prepares all representations without an application or pasteboard', { skip: process.platform !== 'darwin', timeout: 90_000 }, async t => {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-clipboard-content.noindex-'))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'tockteam-clipboard-content.noindex-')))
   const identity = lstatSync(root)
   let compiler: ReturnType<typeof spawn> | undefined, timer: ReturnType<typeof setTimeout> | undefined, proofPassed = false
   try {
@@ -239,6 +259,65 @@ test('native Clipboard content prepares all representations without an applicati
       assert.equal(text(content, 'public.utf8-plain-text'), path)
       assert.equal(content.types['org.nspasteboard.ConcealedType'], '')
       assert.deepEqual(content.images['public.tiff'], { width: 2, height: 1, rgba: [255, 0, 0, 255, 0, 255, 0, 255] })
+    })
+    await subtest('a read-time same-size PDF replacement stays a file copy and preserves target identity', async () => {
+      const targetPath = join(root, 'owned-mutation-original.pdf'), replacementPath = join(root, 'owned-mutation-replacement.pdf')
+      const originalBytes = clipboardPDF({ content: '1 0 0 rg 0 0 1 1 re f\n0 1 0 rg 1 0 1 1 re f' })
+      const replacementBytes = clipboardPDF({ content: '0 0 1 rg 0 0 1 1 re f\n1 0 1 rg 1 0 1 1 re f' })
+      assert.equal(originalBytes.length, replacementBytes.length)
+      assert.notDeepEqual(originalBytes, replacementBytes)
+      const rootStat = lstatSync(root)
+      assert.ok(rootStat.isDirectory() && !rootStat.isSymbolicLink())
+      assert.equal(rootStat.mode & 0o777, 0o700)
+      assert.equal(realpathSync(root), root, 'fixture root must be the canonical temporary directory')
+      writeFileSync(targetPath, originalBytes, { mode: 0o600 }); chmodSync(targetPath, 0o600)
+      writeFileSync(replacementPath, replacementBytes, { mode: 0o600 }); chmodSync(replacementPath, 0o600)
+      const originalStat = lstatSync(targetPath), replacementStat = lstatSync(replacementPath)
+      assert.ok(originalStat.isFile() && !originalStat.isSymbolicLink())
+      assert.ok(replacementStat.isFile() && !replacementStat.isSymbolicLink())
+      assert.equal(originalStat.mode & 0o777, 0o600); assert.equal(replacementStat.mode & 0o777, 0o600)
+
+      const assertPDFBaseline = async (path: string) => {
+        const result = await prepareFileInChild(output, path)
+        assert.equal(result.code, 0, `baseline PDF worker exit status: ${result.code}; stderr=${result.stderr}`)
+        assert.equal(result.signal, null)
+        const prepared = JSON.parse(result.stdout) as Prepared
+        assert.equal(prepared.clear, false)
+        assert.equal(prepared.hasApplication, false)
+        assert.equal(Buffer.from(prepared.types['public.file-url']!, 'base64').toString(), pathToFileURL(path).href)
+        assert.equal(Buffer.from(prepared.types['public.utf8-plain-text']!, 'base64').toString(), path)
+        assert.equal(prepared.types['org.nspasteboard.ConcealedType'], '')
+        const imageBytes = Buffer.from(prepared.types['public.tiff']!, 'base64')
+        assert.ok(imageBytes.length > 0 && imageBytes.length <= 32 * 1024 * 1024)
+        assert.equal(prepared.images['public.tiff']?.width, 2)
+        assert.equal(prepared.images['public.tiff']?.height, 1)
+      }
+      await assertPDFBaseline(targetPath)
+      await assertPDFBaseline(replacementPath)
+
+      const result = await prepareMutatingFileInChild(output, targetPath, replacementPath)
+      assert.equal(result.code, 0, `mutating PDF worker exit status: ${result.code}; stderr=${result.stderr}`)
+      assert.equal(result.signal, null)
+      const { prepared, mutation } = JSON.parse(result.stdout) as MutatingPrepared
+      assert.equal(prepared.clear, false)
+      assert.equal(prepared.hasApplication, false)
+      assert.equal(Buffer.from(prepared.types['public.file-url']!, 'base64').toString(), pathToFileURL(targetPath).href)
+      assert.equal(Buffer.from(prepared.types['public.utf8-plain-text']!, 'base64').toString(), targetPath)
+      assert.equal(prepared.types['org.nspasteboard.ConcealedType'], '')
+      assert.equal(prepared.types['public.tiff'], undefined)
+      assert.deepEqual(mutation, {
+        targetMatched: true, mutationCompleted: true, sameSizeAndInode: true, changedMtime: true,
+        bytesRead: originalBytes.length, replacementBytesMatched: true, writerClosed: true, error: null,
+      })
+
+      const after = lstatSync(targetPath)
+      assert.equal(after.dev, originalStat.dev); assert.equal(after.ino, originalStat.ino); assert.equal(after.size, originalStat.size)
+      assert.ok(after.isFile() && !after.isSymbolicLink())
+      assert.equal(after.mode & 0o777, 0o600)
+      assert.deepEqual(readFileSync(targetPath), replacementBytes)
+      t.diagnostic(JSON.stringify({ mutation: 'read-time-same-size-pdf-replacement', targetMatched: mutation.targetMatched,
+        mutationCompleted: mutation.mutationCompleted, sameSizeAndInode: mutation.sameSizeAndInode, changedMtime: mutation.changedMtime,
+        bytesRead: mutation.bytesRead, replacementBytesMatched: mutation.replacementBytesMatched, writerClosed: mutation.writerClosed, error: mutation.error }))
     })
     await subtest('PDF crops, offset origins and page rotations map the visible page into the image', () => {
       const path = join(root, 'geometry.pdf')
