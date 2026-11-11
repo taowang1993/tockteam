@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "sourceRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-restore-entry.noindex-8Eri12/runs",
+  "candidatePackageCache": "raycast-private-mac-package.noindex-tem4G1",
+  "baselinePackageCache": "raycast-private-mac-package.noindex-H4cR2m",
+  "artifacts": [
+    {
+      "path": "paired-result.json",
+      "sha256": "ac22c2b18d51caab425c2ceffed4a704f6dfe6e9c5e8fb3799d81d077ae6a42e"
+    },
+    {
+      "path": "01-baseline-attempt-1/app.json",
+      "sha256": "5a82637a1a79a96cc313a96f63677c1c64faeeec433dea3bbd22571067f598bb"
+    },
+    {
+      "path": "01-baseline-attempt-1/retirement.json",
+      "sha256": "e803a60d57fda3bbc969164398de1754c3bf61b1db233d5b45b1d2a08724b405"
+    },
+    {
+      "path": "01-baseline-attempt-1/scope.json",
+      "sha256": "46212bbff2cbd861cf05daa007b9a19b63dcf9c40c3e86c8bccbff67f2282eec"
+    },
+    {
+      "path": "01-baseline-attempt-1/supervisor.json",
+      "sha256": "f638f28510d28d176d77cb5a14a914f4957951ef6977db788664a4af944dabac",
+      "provenancePath": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-ru0r5A/supervisor-result.json"
+    },
+    {
+      "path": "02-candidate-attempt-1/app.json",
+      "sha256": "69d15f6c577e29293bda7c33c773a572169e5047352427bf2121a543f53bedcf"
+    },
+    {
+      "path": "02-candidate-attempt-1/retirement.json",
+      "sha256": "b05ea1465cb6a48eb01d98e32c126564d0481854a3daa7130f1741752f291d56"
+    },
+    {
+      "path": "02-candidate-attempt-1/scope.json",
+      "sha256": "8d960cf9962be4fcf8d229ad4bd35fee19f3dcb5a291861a8eb43ab5754fe27a"
+    },
+    {
+      "path": "02-candidate-attempt-1/supervisor.json",
+      "sha256": "b076bf9f124222f5a4cf1014b16f47b8b9b7f6730e8bf30bb647fec69140982c",
+      "provenancePath": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-lF0r2m/supervisor-result.json"
+    },
+    {
+      "path": "02-candidate-attempt-2/app.json",
+      "sha256": "fc01f1e9a101d5bd1c2f608a9bfe1bbd9b5fc410b7a59410315caa0c97d303b1"
+    },
+    {
+      "path": "02-candidate-attempt-2/retirement.json",
+      "sha256": "870b558ca0c586cc13e14ba36f57d6a52128b943f115b142268a55e26ca1ada3"
+    },
+    {
+      "path": "02-candidate-attempt-2/scope.json",
+      "sha256": "dcf2da4d193ba225c26b241155b907446631550f2f62b565b63eb848dc5943af"
+    },
+    {
+      "path": "02-candidate-attempt-2/supervisor.json",
+      "sha256": "5a97ec13d7dfb6f9f13b64fa9cb2bd4261f51e7c9306c6cb476996215d96c8ee",
+      "provenancePath": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-My2NNl/supervisor-result.json"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-restore-entry.noindex-8Eri12/source-binding.json",
+      "sha256": "274a2ba9b72c5fe77a6558adf7776724c7b54ab06bf58d71063a7dfe45d6dc05"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-restore-entry.noindex-8Eri12/restore-modules.json",
+      "sha256": "f39cdf295d21e57b4a729928255e8ac31794ec15d17a618a8ff847aec93e2e38"
+    }
+  ],
+  "retirement": {
+    "fixture": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "0a2f9e62179cea93626613fa455439a82b3b312aa9c38ab420eec23a03007deb",
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    "modules": [
+      {
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "3ec140c1c51fc5e1dd14f10d442d1b876ab7ca9b4ee806117e69513ab4bfd21e",
+        "files": 2,
+        "directories": 1,
+        "bytes": 644954,
+        "symlinks": 0
+      },
+      {
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "010010018bc44ca4fb566189be1113e767bec43a702531dd1e3cb16133df4df5",
+        "files": 2,
+        "directories": 1,
+        "bytes": 650129,
+        "symlinks": 0
+      }
+    ]
+  },
+  "validation": {
+    "jsonParse": "Passed for retained paired/app/retirement/scope/supervisor receipts and this index",
+    "sourceRevisionPins": "Harness checkout and separately bound signed product revisions verified against archived app and launch-scope receipts",
+    "packageCachePins": "passed: baseline H4cR2m; candidate tem4G1",
+    "supervisorResults": "passed: all archived supervisor.json copies match paired-result supervisor SHA-256 pins; original retired paths retained as provenance",
+    "securityAgentEvidence": "All three archived app receipts explicitly record securityAgentAppeared=false"
+  },
+  "harnessRevision": "748a40a1ae90be2ff013c37a1c3739873c8ee98c",
+  "signedProductRevisions": {
+    "baseline": "d0375ab430a4c35fd2606fc76fad2de47a1b5063",
+    "candidate": "37ab9b34047e5b676f02591fa10f72419267a129"
+  }
+}
