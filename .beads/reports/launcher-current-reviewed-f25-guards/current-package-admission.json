@@ -1,0 +1,42 @@
+{
+  "schema": "f25-proof-package-admission/v1",
+  "packageProofSha256": "37ff9a66ec63d480b80ece366e9292498a5d0c19cf7ff1d1d964396310856535",
+  "asarSha256": "bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189",
+  "mainSha256": "6f03987a51d2ad00e8a1cd627e3ebb56609c83c0759257a3f4a60acbbbff84f5",
+  "normalAndNotionResolversAccepted": true,
+  "bundledActualIdentityReadAccepted": true,
+  "children": [
+    {
+      "id": "google-translate",
+      "childSha256": "8dceb3faaea5fefe47d10b19065b577b7e4db56dde80a85ee13b5b919b98f69c",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+    },
+    {
+      "id": "kaomoji-search",
+      "childSha256": "e26e4fd11913a82ffd79b913bf35b28a06ee0f08d4f20780eea5e64763998e76",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+    },
+    {
+      "id": "can-i-use",
+      "childSha256": "bf8f2fb0938da6034045cbe90d420bce74db523bf44569143ef7ba55a2b03bc8",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+    }
+  ],
+  "scriptPins": [
+    {
+      "path": "scripts/raycast-reviewed-installed-proof-scene.mjs",
+      "bytes": 26910,
+      "sha256": "128b186fa4fff71f119bd753f36545a65d6c9946a96122623504df30732bc291"
+    },
+    {
+      "path": "scripts/raycast-bundled-installed-proof-scene.mjs",
+      "bytes": 8173,
+      "sha256": "b7be303b37921855f71e16f0d38de0fd98787b839846e4d3283b45766a811f5b"
+    }
+  ],
+  "staticOnly": true,
+  "appLaunched": false,
+  "extensionExecuted": false,
+  "nativeEffects": false,
+  "packageModified": false
+}

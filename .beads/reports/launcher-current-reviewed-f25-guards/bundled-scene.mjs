@@ -1,0 +1,121 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { LauncherPersistenceRepository } from '../src/launcher-persistence.ts'
+import { readTrustedRaycastBuildIdentity, readTrustedRaycastDerivedFile } from '../src/trusted-raycast-artifact-admission.ts'
+import { trustedRaycastDescriptors } from '../src/trusted-raycast-descriptors.ts'
+import { trustedRaycastDataPaths } from '../src/trusted-raycast-paths.ts'
+import { waitFor } from './launcher-packaged-smoke.mjs'
+import { runBundledTrustedRaycastInstalledSmoke, runCanIUseInstalledSmoke, runTrustedRaycastInstalledRestartSmoke, waitForInstalledCommand } from './trusted-raycast-can-i-use-installed-proof.mjs'
+
+const expected = {
+  'google-translate': ['trusted-raycast', '75cd58a6df1ccf0122f07319d8206b5e95c800597ccc6ae1901c953d3c51ce2c'],
+  'kaomoji-search': ['trusted-raycast-kaomoji', '39b03d5e54c531c26ae463f9b601c539239658f303640ac40f915054d21d441f'],
+  'can-i-use': ['trusted-raycast-can-i-use', '152e1305b4f760291d0386fc57ff816efaa536f6666b114f6b9eaf065a433d54'],
+}
+const expectedResolution = 'e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47'
+const environmentAccessArchive = '1279e9013ab68aca2f524ca237dc8e179bf79602438081d7edb3b8b05a4026e2'
+const environmentAccessArchives = new Set([environmentAccessArchive, 'bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189'])
+const environmentAccessChildren = {
+  'google-translate': '8dceb3faaea5fefe47d10b19065b577b7e4db56dde80a85ee13b5b919b98f69c',
+  'kaomoji-search': 'e26e4fd11913a82ffd79b913bf35b28a06ee0f08d4f20780eea5e64763998e76',
+  'can-i-use': 'bf8f2fb0938da6034045cbe90d420bce74db523bf44569143ef7ba55a2b03bc8',
+}
+// The audited Main in each archive denies the two system actions exercised below.
+const reviewedAsarHashes = new Set([
+  '49f8b47faf8dc53f80c4998acdfce17173cc92cca934ed7b5504d66694d2e3ab',
+  '70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9',
+  '9db1f9aca5d1359f40208b059a16c8d759aaeed34dbe6a24fba49416f4d8b6d6',
+  ...environmentAccessArchives,
+])
+
+export function readBundledInstalledInputs(app, asarSha256) {
+  assert.ok(reviewedAsarHashes.has(asarSha256), 'Bundled command verification requires the reviewed effect guards')
+  return Object.fromEntries(Object.entries(expected).map(([id, [directory, child]]) => {
+    const identity = readTrustedRaycastBuildIdentity(join(app, 'Contents/Resources/app.asar.unpacked/dist', directory), trustedRaycastDescriptors[id])
+    const expectedChild = environmentAccessArchives.has(asarSha256) ? environmentAccessChildren[id] : child
+    assert.equal(identity.childSha256, expectedChild, id)
+    assert.equal(identity.resolutionSha256, expectedResolution, id)
+    return [id, identity]
+  }))
+}
+
+export async function prepareBundledInstalledProof(userData) {
+  const repository = await LauncherPersistenceRepository.open({ userDataPath: userData, secureStorageAvailable: false })
+  try { await repository.updateSettings({ 'keyboardAndMouse.singleClickBehavior': 'selectSearchResultItem' }) }
+  finally { await repository.close() }
+}
+
+export async function runBundledInstalledProof(page, { userData, identities, phase, shot, observeCommand, reopened = false }) {
+  assert.equal(await page.evaluate(async () => (await window.tockteamLauncher.getSurfaceSettings()).singleClickBehavior), 'selectSearchResultItem')
+  assert.deepEqual(await page.evaluate(() => [typeof window.require, typeof window.process]), ['undefined', 'undefined'])
+  const search = page.locator('#launcher-search')
+  const launcher = { evaluate: expression => page.evaluate(expression), pressKey: key => page.keyboard.press(key) }
+  const clickSelector = async selector => { await page.locator(selector).click(); return true }
+  const clickExactText = async (_launcher, text) => {
+    const buttons = page.locator('button, summary').filter({ visible: true })
+    const index = await buttons.evaluateAll((elements, name) => elements.findIndex(element => element.textContent?.trim() === name && !element.matches(':disabled')), text)
+    if (index < 0) return false
+    await buttons.nth(index).click()
+    return true
+  }
+  const openResult = async (query, id) => {
+    await search.fill(query)
+    const row = page.locator(`[data-result-id="trusted-raycast:${id}"]`)
+    await row.click()
+    await row.and(page.locator('[aria-selected="true"]')).waitFor()
+    await search.press('Enter')
+  }
+  const languages = page.getByRole('combobox', { name: 'Language Set', exact: true })
+  const french = JSON.stringify({ langFrom: 'auto', langTo: ['fr'] })
+  const assertFrench = async () => assert.ok(await languages.evaluate((select, value) => [...select.options].some(option => option.value === value), french))
+  const observed = []
+  const onReady = async (id, stage) => {
+    phase(`bundled-${id}-${stage}`)
+    const child = await observeCommand()
+    readTrustedRaycastDerivedFile(join(child.workspace, 'child.mjs'), identities[id].childSha256)
+    readTrustedRaycastDerivedFile(join(child.workspace, 'resolution.mjs'), identities[id].resolutionSha256)
+    observed.push({ id, stage, ...child })
+    if (id === 'google-translate' && stage === 'cold') {
+      const section = page.locator('section[aria-label="Google Translate"]')
+      await languages.selectOption('manage')
+      await section.getByRole('button', { name: 'Add New Language Set…', exact: true }).click()
+      const target = section.getByRole('combobox', { name: 'Target Language 1', exact: true })
+      await target.filter({ has: page.locator('option[value="en"]:checked') }).selectOption('fr')
+      await section.getByRole('button', { name: 'Add Language Set', exact: true }).click()
+      await section.getByText(/Language set was saved/).waitFor()
+      await section.locator('header').getByRole('button', { name: 'Back', exact: true }).click()
+      await waitForInstalledCommand(launcher, waitFor, id)
+      await assertFrench()
+      assert.equal(await section.locator('#trusted-raycast-search').inputValue(), '')
+      await shot('packaged-bundled-google-translate.png')
+    } else if (id === 'google-translate') await assertFrench()
+    if (id === 'kaomoji-search' && stage === 'cold') {
+      const section = page.locator('section[aria-label="Kaomoji Search"]')
+      const query = section.getByRole('searchbox', { name: 'Search Kaomoji', exact: true })
+      await query.fill('Upside Down Lenny')
+      await section.locator('li.launcher-command-row').filter({ hasText: '( ͜。 ͡ʖ ͜。)' }).waitFor()
+      const state = trustedRaycastDataPaths(userData, id).stateFile
+      const readState = () => readFile(state, 'utf8').catch(error => { if (error.code === 'ENOENT') return null; throw error })
+      const before = await readState()
+      await query.press('Meta+k')
+      await section.locator('details[open] .launcher-command-menu').getByRole('button', { name: 'Copy to Clipboard', exact: true }).click()
+      await section.getByRole('alert').filter({ hasText: 'Clipboard Copy is disabled in the bounded visual proof' }).waitFor()
+      assert.equal(await readState(), before, 'Denied Copy changed Kaomoji state')
+      await shot('packaged-bundled-kaomoji.png')
+    }
+    if (id === 'can-i-use' && stage === 'details') await shot('packaged-bundled-can-i-use.png')
+  }
+  const options = { openResult, onReady }
+  if (reopened) {
+    const restart = await runTrustedRaycastInstalledRestartSmoke(launcher, userData, { waitFor }, options)
+    assert.deepEqual(restart.trust.identities, identities)
+    return { restart, observed, translateLanguageSetPersisted: true }
+  }
+  const helpers = { waitFor, clickExactText }
+  const bundled = await runBundledTrustedRaycastInstalledSmoke(launcher, userData, helpers, { ...options, clickSelector })
+  const canIUse = await runCanIUseInstalledSmoke(launcher, userData, helpers, { ...options, clickSelector, firstUseOnly: true })
+  assert.deepEqual(bundled.cold.identities, identities)
+  assert.equal(canIUse.childSha256, identities['can-i-use'].childSha256)
+  return { bundled, canIUse, observed, translateLanguageSetAdded: true, kaomojiSearchAndCopyDenial: true, canIUseBrowserDenial: true }
+}

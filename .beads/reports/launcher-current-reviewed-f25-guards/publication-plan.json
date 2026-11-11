@@ -1,0 +1,73 @@
+{
+  "schema": "launcher-current-reviewed-f25-publication-plan/v1",
+  "scene": "guards",
+  "targetBasename": "launcher-current-reviewed-f25-guards",
+  "productRevision": {
+    "head": "add30a15fa6973fcf3d9ccc140a3e88aed784ca4",
+    "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241"
+  },
+  "productFindings": 0,
+  "toolingFixes": [
+    {
+      "severity": "P2",
+      "file": "launch.mjs:355",
+      "description": "The final metadata assertion equated OS sample count with command count and rejected a valid short-lived command trace. The corrected readback keeps seven original handles separate from four/five OS samples; the original exit 1 is preserved.",
+      "status": "fixed and verified"
+    },
+    {
+      "severity": "P2",
+      "file": "current-readback.mjs",
+      "description": "Historical guard-facts mixed a fixture projection with an action annotation. The corrected reader verifies the five historical items, the exact final inert action, one real action/close and the same fixture calls. An earlier failed readback is retained.",
+      "status": "fixed and verified"
+    },
+    {
+      "severity": "P2",
+      "file": "current-readback.mjs",
+      "description": "Draft block concatenation duplicated a binding and failed syntax preflight. The final reader restores the block and passed before the successful readback.",
+      "status": "fixed and verified"
+    }
+  ],
+  "reportText": "# Reviewed f25 Guards\n\nConfirmed product findings: **0**. Confirmed scene-tooling findings: **3**, all fixed. All three review references were applied.\n\nAll seven guarded command scenarios completed. The original app and supervisor exited 0. Outer run 67591 exited 1 because its metadata assertion required seven OS samples; corrected readback 55538 exited 0 without replaying the app.\n\nThe seven original Main ChildProcess spawn/close traces are retained. OS readers sampled four app children and five supervisor children; Chrome new-window and Spotify were too fast for either reader. No OS birth identity is claimed for those two commands. All 161 sampled actor identities are absent, both owned roots were removed, 1,619 profile entries were preserved before retirement, and all 16,635 protected files matched. The controlled Brew action used only the owned fixture executable. There were no captures.\n\nSigned product: `f25c66a94cc73bd803dc31f2edf862e6cdeb0241`; harness source: `add30a15fa6973fcf3d9ccc140a3e88aed784ca4`. The signed source package is preserved. Current evidence covers these bounded installed scenarios. It does not establish account access, Keychain access, successful real clipboard/browser/native effects, system-wide installation or whole-goal acceptance.\n\n1. **P2 — Fixed:** `launch.mjs:355`: The final metadata assertion equated OS sample count with command count and rejected a valid short-lived command trace. The corrected readback keeps seven original handles separate from four/five OS samples; the original exit 1 is preserved.\n2. **P2 — Fixed:** `current-readback.mjs`: Historical guard-facts mixed a fixture projection with an action annotation. The corrected reader verifies the five historical items, the exact final inert action, one real action/close and the same fixture calls. An earlier failed readback is retained.\n3. **P2 — Fixed:** `current-readback.mjs`: Draft block concatenation duplicated a binding and failed syntax preflight. The final reader restores the block and passed before the successful readback.\n",
+  "sourceArchive": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/accepted-reviewed-f25-guards",
+  "archiveManifestSha256": "083aef17b786dedc95971d5d8711fe479a7464bfbe6fe65fac0efbd3f479d4cd",
+  "retirementSha256": "e0592b9b7080aa89d78307b720083b72e6f526a8049c1f5352ef9b15588728ce",
+  "proofVerificationSha256": "b3ec5c0347f511d37440196c6d4910fb845d48490492e797e6bb7b87cc7e88cd",
+  "extraHelpers": [
+    {
+      "basename": "accepted-archive-retire-guards.mjs",
+      "sourcePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/archive-retire.mjs",
+        "bytes": 31799,
+        "sha256": "4270ba484612cdc1fd362ad39f2ba1cf6abe35cf1b6fce13b1721d17d6866f04",
+        "identity": {
+          "dev": "16777234",
+          "ino": "581764258",
+          "uid": "501",
+          "mode": "33152",
+          "size": "31799",
+          "mtimeNs": "1794411805354818534",
+          "ctimeNs": "1794411805354818534"
+        }
+      }
+    }
+  ],
+  "readerStatus": {
+    "originalOuter": {
+      "session": 67591,
+      "exitCode": 1,
+      "failedAssertion": "app sample count 4 !== command count 7 at launch.mjs:355"
+    },
+    "correctedReadback": {
+      "session": 55538,
+      "exitCode": 0
+    },
+    "mainSpawnAndClose": 7,
+    "appSamples": 4,
+    "supervisorSamples": 5,
+    "unsampledCommands": [
+      "google-chrome/new-window",
+      "spotify-player/nowPlayingMenuBar"
+    ],
+    "totalUniqueActorIdentities": 161
+  }
+}

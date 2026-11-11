@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "evidenceClass": "source-evidence-only; historical accepted run facts for reuse in a separately reviewed current-source driver",
+  "package": {
+    "sourceRevision": "fc9a6af67e9510656537b2b37396ed3c0ebfb2d1",
+    "signedProduct": "5ef65a4c",
+    "proofSha256": "babbbb8d6e20f55303fffafe19e6e77f294fd39be375af04e961619b15967ef7",
+    "asarSha256": "1279e9013ab68aca2f524ca237dc8e179bf79602438081d7edb3b8b05a4026e2",
+    "bundleSha256": "dad5b74b20700e6bf8c31191f10c7527c5c8499a9857e05c8510e9124a0ef803",
+    "mainSha256": "37473440bf568a2a63f7d7b9c828966c7900edf81dec3c91f10bd9e60b186440"
+  },
+  "evidenceFiles": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-reviewed-matrix-5ef65a4c.noindex-3amNoa/guards/launch.mjs",
+      "bytes": 24017,
+      "sha256": "2c1a9858503a921ce251ff984459274d946cb418fc6cde98973b1afc22685a65"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-reviewed-matrix-5ef65a4c.noindex-3amNoa/color-menu/launch.mjs",
+      "bytes": 35058,
+      "sha256": "c4c887c5ab31b16ddda6d57ab389035ebb9622c11815df854df4fa13cf5ecca2"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-reviewed-matrix-5ef65a4c.noindex-3amNoa/guards/guard-trace-review.json",
+      "bytes": 2799,
+      "sha256": "faf8910a7aa3dcd752be6a5e1ab8e2948681ca7422fd6bb7babf474dd45ec7b3"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-reviewed-matrix-5ef65a4c.noindex-3amNoa/color-menu/color-trace-review.json",
+      "bytes": 515,
+      "sha256": "c28a17ad71266c88ee2a5cd8a86ab2c7929970dbedc0baef353d9cc7ce18d4d3"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-reviewed-matrix-5ef65a4c.noindex-3amNoa/guards/launcher-current-reviewed-guards-scope-01.json",
+      "bytes": 21988,
+      "sha256": "375fda7f0f01aaaa1f681b39f3d4d0a22a372f979cdebc7a8d831b826f24f6ec"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-reviewed-matrix-5ef65a4c.noindex-3amNoa/color-menu/launcher-current-reviewed-color-menu-scope-01.json",
+      "bytes": 25263,
+      "sha256": "84cb32dc203089457cd62751ca8fb18be5b1089ada8677f89561a68a57ce94e4"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-reviewed-matrix-5ef65a4c.noindex-3amNoa/guards/launcher-current-reviewed-guards-verification-01.json",
+      "bytes": 2892,
+      "sha256": "2a2c2219da2553e12e018874239083e96cdcc36f21546209bb2685b5733eb8be"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-reviewed-matrix-5ef65a4c.noindex-3amNoa/color-menu/launcher-current-reviewed-color-menu-verification-01.json",
+      "bytes": 3959,
+      "sha256": "fa72afe063850d67a21588f4e4364cfb2a2d49ade1f0b64d231297e583e8540b"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-reviewed-matrix-5ef65a4c.noindex-3amNoa/guards/accepted/app.json",
+      "bytes": 71384,
+      "sha256": "c1acd2a2c7f21874aeff433bce4b1ea6edcaf23e06609c1e1cb16c0c13eeb312"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-reviewed-matrix-5ef65a4c.noindex-3amNoa/color-menu/accepted/app.json",
+      "bytes": 37583,
+      "sha256": "80b29d06d2ed84e4700aa1cb24d594d2dea756cd6e1b01e1d1bcab297494b135"
+    },
+    {
+      "path": "scripts/raycast-reviewed-installed-guards.mjs",
+      "bytes": 21118,
+      "sha256": "ff4d98d11da5ea2800f77e7ca69ae7202960e788d874192a192fd47a817705e0",
+      "pinMeaning": "current helper, not historical 5ef run helper bytes"
+    },
+    {
+      "path": "scripts/raycast-reviewed-installed-color-menu.mjs",
+      "bytes": 9660,
+      "sha256": "44a92733b932a89aaa1da29f62015bc3b0a1517cc8502504482681cd59149bb0",
+      "pinMeaning": "current helper, not historical 5ef run helper bytes"
+    },
+    {
+      "path": "scripts/raycast-reviewed-installed-proof-scene.mjs",
+      "bytes": 26910,
+      "sha256": "128b186fa4fff71f119bd753f36545a65d6c9946a96122623504df30732bc291",
+      "pinMeaning": "current resolver after exact f25 package admission; historical scope pinned 10b5ddf624f5c08d6e85b808a67bb1a43f2003c9adef7329ada92ec0110c4b7f"
+    }
+  ],
+  "guards": {
+    "keys": [
+      {
+        "key": "google-chrome/new-window",
+        "mode": "no-view",
+        "result": "window-close-refused",
+        "denial": "Window closing is unavailable or no longer current",
+        "hud": {
+          "title": "❌ Failed opening a new Google Chrome window",
+          "denial": "HUD is unavailable for this owner"
+        },
+        "outcome": "Error: HUD is unavailable for this owner"
+      },
+      {
+        "key": "color-picker/pick-color",
+        "mode": "no-view",
+        "result": "window-close-refused",
+        "denial": "Window closing is unavailable or no longer current",
+        "outcome": "Error: Window closing is unavailable or no longer current"
+      },
+      {
+        "key": "google-translate/instant-translate-copy",
+        "mode": "no-view",
+        "result": "selection-refused",
+        "denial": "Selection is unavailable for this owner",
+        "hud": [
+          {
+            "title": "No text selected. Please select text to translate.",
+            "denial": "HUD is unavailable for this owner"
+          },
+          {
+            "title": "Translation failed. Please try again.",
+            "denial": "HUD is unavailable for this owner"
+          }
+        ],
+        "outcome": "Error: HUD is unavailable for this owner"
+      },
+      {
+        "key": "slack/search",
+        "mode": "view",
+        "result": "oauth-credentials-refused",
+        "oauthRequest": "get",
+        "denial": "OAuth credentials are unavailable",
+        "ready": false
+      },
+      {
+        "key": "notion/search-page",
+        "mode": "view",
+        "result": "oauth-credentials-refused",
+        "oauthRequest": "get",
+        "denial": "OAuth credentials are unavailable",
+        "ready": false
+      },
+      {
+        "key": "spotify-player/nowPlayingMenuBar",
+        "mode": "menu-bar",
+        "result": "oauth-credentials-refused",
+        "oauthRequest": "get",
+        "denial": "OAuth credentials are unavailable",
+        "ready": false
+      },
+      {
+        "key": "brew/services-menu",
+        "mode": "menu-bar",
+        "result": "brew-fixture-action",
+        "action": {
+          "service": "fixture-service",
+          "title": "Start",
+          "eventId": "action-5"
+        },
+        "hud": {
+          "title": "Started fixture-service",
+          "denial": "HUD is unavailable for this owner"
+        },
+        "outcome": "Error: HUD is unavailable for this owner",
+        "fixtureProjection": [
+          {
+            "tooltip": "Homebrew Services",
+            "title": "",
+            "loading": true
+          },
+          {
+            "tooltip": "Homebrew Services",
+            "title": "",
+            "loading": false,
+            "fixtureStart": "action-5"
+          },
+          {
+            "action": "Start",
+            "service": "fixture-service"
+          },
+          {
+            "tooltip": "Homebrew Services",
+            "title": "1",
+            "loading": false
+          },
+          {
+            "tooltip": "Homebrew Services",
+            "title": "1",
+            "loading": false
+          },
+          {
+            "tooltip": "Homebrew Services",
+            "title": "",
+            "loading": false,
+            "fixtureStart": "action-5"
+          }
+        ],
+        "fixtureProcessCalls": [
+          "brew --prefix",
+          "<fixture-brew> --cache",
+          "<fixture-brew> services list --json",
+          "<fixture-brew> services start fixture-service",
+          "<fixture-brew> services list --json"
+        ]
+      }
+    ],
+    "childWitnessCount": 7,
+    "actorCensus": {
+      "mainSpawnAndClose": 7,
+      "appSamples": 3,
+      "totalUniqueActorIdentities": 138
+    },
+    "passed": {
+      "strictWorker": true,
+      "appChecks": true,
+      "cleanup": true,
+      "installedRootIdentityJoined": true,
+      "allObservedIdentitiesAbsent": true,
+      "nativeUnchanged": true,
+      "sourceNativeUnchanged": true,
+      "securityAgentAppeared": false
+    },
+    "captures": [],
+    "controls": [],
+    "limits": "The three OAuth cases verify only safe credential-read refusal before Ready; they do not establish signed-in provider behavior. The Chrome/Translate/Brew HUD requests were refused; their requested success behavior was not achieved. Brew uses a controlled fixture executable."
+  },
+  "colorMenu": {
+    "scene": "color-picker/menu-bar",
+    "relatedRow": {
+      "key": "color-picker/pick-color",
+      "mode": "no-view",
+      "note": "Listed in the reviewed rows; this one-child run executed menu-bar only."
+    },
+    "savedColor": "#3B82F6",
+    "colorFormat": "hex",
+    "projection": {
+      "pickerEnabled": false,
+      "favorites": [
+        "#3B82F6"
+      ],
+      "recent": []
+    },
+    "traySequence": [
+      "main-script",
+      "admitted",
+      "legacy-ports",
+      "create",
+      "tooltip",
+      "projection",
+      "action",
+      "close"
+    ],
+    "tooltip": "Color Picker",
+    "action": {
+      "type": "action",
+      "color": "#3B82F6",
+      "eventId": "action-1",
+      "revision": 0
+    },
+    "copyRequest": {
+      "kind": "copy",
+      "textMatchesSavedColor": true,
+      "requestId": "native-1",
+      "eventId": "action-1",
+      "revision": 0
+    },
+    "copyResponse": {
+      "succeeded": false,
+      "message": "Copy is unavailable for this owner"
+    },
+    "outcome": {
+      "succeeded": false,
+      "message": "Error: Copy is unavailable for this owner"
+    },
+    "childWitness": {
+      "count": 1,
+      "pid": 72095,
+      "parent": 70906,
+      "processGroup": 72095,
+      "birth": "Mon Nov  9 21:34:09 2026",
+      "sessionId": "6dd1c5f4-e5ae-42ad-98d7-203ee339b754",
+      "workspace": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-lCrHIN/transition.noindex/user-data/tmp/tockteam-user-raycast-Pavueg",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-lCrHIN/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --require /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-lCrHIN/transition.noindex/first-party-command/color-picker.cjs /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-lCrHIN/transition.noindex/user-data/tmp/tockteam-user-raycast-Pavueg/child.mjs"
+    },
+    "actorCensus": {
+      "mainSpawnAndClose": 1,
+      "appSamples": 1,
+      "totalUniqueActorIdentities": 125
+    },
+    "passed": {
+      "strictWorker": true,
+      "appChecks": true,
+      "cleanup": true,
+      "installedRootIdentityJoined": true,
+      "allObservedIdentitiesAbsent": true,
+      "nativeUnchanged": true,
+      "sourceNativeUnchanged": true,
+      "securityAgentAppeared": false
+    },
+    "captures": [],
+    "controls": [],
+    "limits": "This is an inert in-memory tray/menu projection with a refused copy request; it is not a real native Color Picker tray, system clipboard effect, or proof that copying succeeded."
+  },
+  "oldStageAssumptions": {
+    "oldConsumerRootKind": "disposable-private-install",
+    "oldAppArgs": [
+      "--disposable-installed",
+      "--single-install",
+      "--reviewed-installed-guards-only or --reviewed-installed-color-menu-only"
+    ],
+    "oldRuntimeApp": "<consumerRoot>/transition.noindex/Applications/TockTeam Desktop.app",
+    "oldHome": "/Users/taowang",
+    "oldTmpdir": "<supervisorRoot>/tmp",
+    "oldUserData": "<consumerRoot>/transition.noindex/user-data",
+    "newRunnerNote": "Do not carry those old path/flag assumptions into current launch evidence. Current runner creates an isolatedProfileRoot via /tmp/raycast-packaged-desktop.noindex-*, keeps HOME preserved, and uses separate user-data and temporary roots. Bind current receipt paths to observed app.isolatedProfileRoot and app-root/tmp data, rather than the archived disposable-install copy layout."
+  },
+  "historicalRunStatus": {
+    "head": "fc9a6af67e9510656537b2b37396ed3c0ebfb2d1",
+    "signedProduct": "5ef65a4c",
+    "guardsVerification": "strictWorkerPassed=true, childWitnessCount=7, appAndSupervisorStopped=true, allObservedIdentitiesAbsent=true, wholeGoalComplete=false",
+    "colorMenuVerification": "strictWorkerPassed=true, childWitnessCount=1, appAndSupervisorStopped=true, allObservedIdentitiesAbsent=true, wholeGoalComplete=false",
+    "allCaptures": []
+  },
+  "restrictions": {
+    "accounts": false,
+    "globalInput": false,
+    "realNativeEffects": false,
+    "clipboardEffect": false,
+    "keychain": false,
+    "externalNetwork": false,
+    "wholeGoalComplete": false
+  }
+}

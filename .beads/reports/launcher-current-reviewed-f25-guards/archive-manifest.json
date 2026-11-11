@@ -1,0 +1,968 @@
+{
+  "schema": "launcher-reviewed-f25-guards-archive/v1",
+  "head": "add30a15fa6973fcf3d9ccc140a3e88aed784ca4",
+  "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+  "verification": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards.noindex-A6ZhgK/launcher-current-reviewed-guards-verification-01.json",
+    "bytes": 3516,
+    "sha256": "b3ec5c0347f511d37440196c6d4910fb845d48490492e797e6bb7b87cc7e88cd"
+  },
+  "roots": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UMxWQA",
+      "dev": 16777234,
+      "ino": 581140909,
+      "uid": 501,
+      "mode": 16832
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-current-reviewed-guards-supervision.noindex-dTFN9f",
+      "dev": 16777234,
+      "ino": 581140854,
+      "uid": 501,
+      "mode": 16832
+    }
+  ],
+  "transition": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UMxWQA/transition.noindex",
+    "dev": 16777234,
+    "ino": 581140922,
+    "uid": 501,
+    "mode": 16832
+  },
+  "rootSeals": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UMxWQA",
+      "entries": 1682,
+      "files": 542,
+      "bytes": 96813921,
+      "symlinks": 945,
+      "sha256": "a62d11a8625437dfb1db728db684aafbbdd457e437e7d7af2eb985756fbf6f7f"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-current-reviewed-guards-supervision.noindex-dTFN9f",
+      "entries": 9,
+      "files": 5,
+      "bytes": 34039,
+      "symlinks": 0,
+      "sha256": "d8416b3f9b861a774887c5f3c9c190d152b327ae7400e1c074649d541072be31"
+    }
+  ],
+  "actorIdentitiesAbsent": 161,
+  "mainOwnedSpawnCloseTraces": 7,
+  "appCensusSamples": 4,
+  "supervisorCensusSamples": 5,
+  "unsampledCommands": [
+    "google-chrome/new-window",
+    "spotify-player/nowPlayingMenuBar"
+  ],
+  "captureCount": 0,
+  "protectedFiles": 16635,
+  "profile": {
+    "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UMxWQA/transition.noindex",
+    "entries": 1619,
+    "sha256": "c346db750b03015c9bd1adf4eb01273d32f9fdc709eb65f95bac0fbdca4843ac"
+  },
+  "originalOuter": {
+    "exitCode": 1,
+    "failedAssertion": "app sample count 4 !== command count 7 at launch.mjs:355"
+  },
+  "limits": {
+    "starts": 1,
+    "extensionChildren": 7,
+    "deadlineMs": 1800000,
+    "eachLogBytes": 65536,
+    "phaseFiles": 128
+  },
+  "retainedPackage": {
+    "proof": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/result.json",
+      "bytes": 3674,
+      "sha256": "37ff9a66ec63d480b80ece366e9292498a5d0c19cf7ff1d1d964396310856535",
+      "identity": {
+        "dev": "16777234",
+        "ino": "577712371",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3674",
+        "mtimeNs": "1794384793110812587",
+        "ctimeNs": "1794384793110812587"
+      }
+    },
+    "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "de16dc53778829883c69f2508960e48252563984dfc0a5d562c586a656ca7189",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102229903
+    },
+    "sourceRevision": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241"
+  },
+  "limitations": {
+    "accounts": false,
+    "externalNetwork": false,
+    "globalInput": false,
+    "clipboard": false,
+    "keychainInteraction": false,
+    "nativeLoadProbe": false,
+    "systemInstallation": false,
+    "captures": false,
+    "wholeGoalComplete": false,
+    "census": "Seven Main-owned ChildProcess birth/spawn/close(SIGTERM) traces are recorded. OS census joined four app samples and five supervisor samples; two fast commands had no OS sample. No OS birth identity is claimed for those unsampled commands.",
+    "outerRun": "The original outer run exited 1 on app sample count 4 versus command count 7. Its result is preserved as a failed outer wrapper; the corrected readback is the current verification proof.",
+    "controlledFixtureProcessAction": "brew/services-menu only; the action uses the owned fixture brew executable and does not operate a real brew service.",
+    "acceptance": "Seven reviewed installed guard scenarios completed according to their pinned outcomes. This is guarded-command evidence only; no images, account access, native-load probe, system install, real service action, or whole-goal completion is claimed."
+  },
+  "files": [
+    {
+      "file": "verification.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards.noindex-A6ZhgK/launcher-current-reviewed-guards-verification-01.json",
+      "bytes": 3516,
+      "sha256": "b3ec5c0347f511d37440196c6d4910fb845d48490492e797e6bb7b87cc7e88cd",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "581445072",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3516",
+        "mtimeNs": "1794407573328812077",
+        "ctimeNs": "1794407573328812077"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/verification.json",
+        "bytes": 3516,
+        "sha256": "b3ec5c0347f511d37440196c6d4910fb845d48490492e797e6bb7b87cc7e88cd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087018",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3516",
+          "mtimeNs": "1794411866448691796",
+          "ctimeNs": "1794411866448691796"
+        }
+      }
+    },
+    {
+      "file": "scope.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards.noindex-A6ZhgK/launcher-current-reviewed-guards-scope-01.json",
+      "bytes": 29788,
+      "sha256": "a0eb6106f9773c9393332a162741e5f2c668fdd8e389bddc16c0dbc34c6f6354",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "581140857",
+        "uid": "501",
+        "mode": "33152",
+        "size": "29788",
+        "mtimeNs": "1794405731351025687",
+        "ctimeNs": "1794405731351025687"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/scope.json",
+        "bytes": 29788,
+        "sha256": "a0eb6106f9773c9393332a162741e5f2c668fdd8e389bddc16c0dbc34c6f6354",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087019",
+          "uid": "501",
+          "mode": "33152",
+          "size": "29788",
+          "mtimeNs": "1794411866462648408",
+          "ctimeNs": "1794411866462648408"
+        }
+      }
+    },
+    {
+      "file": "closure.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards.noindex-A6ZhgK/launcher-current-reviewed-guards-closure-01.json",
+      "bytes": 57588,
+      "sha256": "9a12c83ce26baae450cc54e4711e09d100460af481931a7820e480b11baecd65",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "581140856",
+        "uid": "501",
+        "mode": "33152",
+        "size": "57588",
+        "mtimeNs": "1794405731350726525",
+        "ctimeNs": "1794405731350726525"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/closure.json",
+        "bytes": 57588,
+        "sha256": "9a12c83ce26baae450cc54e4711e09d100460af481931a7820e480b11baecd65",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087020",
+          "uid": "501",
+          "mode": "33152",
+          "size": "57588",
+          "mtimeNs": "1794411866479112169",
+          "ctimeNs": "1794411866479112169"
+        }
+      }
+    },
+    {
+      "file": "supervisor.json",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-current-reviewed-guards-supervision.noindex-dTFN9f/supervisor-result.json",
+      "bytes": 32110,
+      "sha256": "78ccacff3c6a7fed5103185c03db2d5b90645904cbd30e454a1d6acfab32da7d",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "581443903",
+        "uid": "501",
+        "mode": "33152",
+        "size": "32110",
+        "mtimeNs": "1794406468339446551",
+        "ctimeNs": "1794406468339446551"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/supervisor.json",
+        "bytes": 32110,
+        "sha256": "78ccacff3c6a7fed5103185c03db2d5b90645904cbd30e454a1d6acfab32da7d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087021",
+          "uid": "501",
+          "mode": "33152",
+          "size": "32110",
+          "mtimeNs": "1794411866488517020",
+          "ctimeNs": "1794411866488517020"
+        }
+      }
+    },
+    {
+      "file": "app.json",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UMxWQA/transition.noindex/result.json",
+      "bytes": 74884,
+      "sha256": "9f84472e53607fa80797dbd1627717e730e30c23e02ec7337a77aea849222212",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "581443902",
+        "uid": "501",
+        "mode": "33152",
+        "size": "74884",
+        "mtimeNs": "1794406468086644635",
+        "ctimeNs": "1794406468086644635"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/app.json",
+        "bytes": 74884,
+        "sha256": "9f84472e53607fa80797dbd1627717e730e30c23e02ec7337a77aea849222212",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087022",
+          "uid": "501",
+          "mode": "33152",
+          "size": "74884",
+          "mtimeNs": "1794411866498439534",
+          "ctimeNs": "1794411866498439534"
+        }
+      }
+    },
+    {
+      "file": "protected-files.json",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UMxWQA/transition.noindex/protected-files.json",
+      "bytes": 3865186,
+      "sha256": "7d33a4d4846502268fdcc77b29565bc2acecf7c7882db6ef22f338d9c2f49d91",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "581140931",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3865186",
+        "mtimeNs": "1794405840764456906",
+        "ctimeNs": "1794405840764456906"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/protected-files.json",
+        "bytes": 3865186,
+        "sha256": "7d33a4d4846502268fdcc77b29565bc2acecf7c7882db6ef22f338d9c2f49d91",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087023",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3865186",
+          "mtimeNs": "1794411866505314861",
+          "ctimeNs": "1794411866505314861"
+        }
+      }
+    },
+    {
+      "file": "launch.mjs",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards.noindex-A6ZhgK/launch.mjs",
+      "bytes": 32621,
+      "sha256": "dd3a20c807f30b163968b7edd42cce5974ed8e4c90fe8f12c4eefe8aa6f1e6aa",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "581139718",
+        "uid": "501",
+        "mode": "33152",
+        "size": "32621",
+        "mtimeNs": "1794404616404627886",
+        "ctimeNs": "1794404616404627886"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/launch.mjs",
+        "bytes": 32621,
+        "sha256": "dd3a20c807f30b163968b7edd42cce5974ed8e4c90fe8f12c4eefe8aa6f1e6aa",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087024",
+          "uid": "501",
+          "mode": "33152",
+          "size": "32621",
+          "mtimeNs": "1794411866514756713",
+          "ctimeNs": "1794411866514756713"
+        }
+      }
+    },
+    {
+      "file": "current-readback.mjs",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards.noindex-A6ZhgK/corrected-readback.mjs",
+      "bytes": 32389,
+      "sha256": "d563d2eb4a7d14dfeecbe0c3c402635bb9f49886b4a1b7966e5521e452909333",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "581444205",
+        "uid": "501",
+        "mode": "33152",
+        "size": "32389",
+        "mtimeNs": "1794407474098145635",
+        "ctimeNs": "1794407474098145635"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/current-readback.mjs",
+        "bytes": 32389,
+        "sha256": "d563d2eb4a7d14dfeecbe0c3c402635bb9f49886b4a1b7966e5521e452909333",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087025",
+          "uid": "501",
+          "mode": "33152",
+          "size": "32389",
+          "mtimeNs": "1794411866519181640",
+          "ctimeNs": "1794411866519181640"
+        }
+      }
+    },
+    {
+      "file": "before-final-preflight-readback.mjs",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards.noindex-A6ZhgK/corrected-readback-before-final-preflight.mjs",
+      "bytes": 31991,
+      "sha256": "c29eb9eaabfa230745e1f3a03e6748057d37bb338081bbfdd684c9f90fa28734",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "581444984",
+        "uid": "501",
+        "mode": "33152",
+        "size": "31991",
+        "mtimeNs": "1794407474097813015",
+        "ctimeNs": "1794407474097813015"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/before-final-preflight-readback.mjs",
+        "bytes": 31991,
+        "sha256": "c29eb9eaabfa230745e1f3a03e6748057d37bb338081bbfdd684c9f90fa28734",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087026",
+          "uid": "501",
+          "mode": "33152",
+          "size": "31991",
+          "mtimeNs": "1794411866522980114",
+          "ctimeNs": "1794411866522980114"
+        }
+      }
+    },
+    {
+      "file": "worker.mjs",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards.noindex-A6ZhgK/worker.mjs",
+      "bytes": 6402,
+      "sha256": "50adda2785da395fb380661642c87ff9eaacd394f59ee6989b78692ffdd29061",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "581139717",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6402",
+        "mtimeNs": "1794404376830689935",
+        "ctimeNs": "1794404376830730142"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/worker.mjs",
+        "bytes": 6402,
+        "sha256": "50adda2785da395fb380661642c87ff9eaacd394f59ee6989b78692ffdd29061",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087027",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6402",
+          "mtimeNs": "1794411866528061787",
+          "ctimeNs": "1794411866528061787"
+        }
+      }
+    },
+    {
+      "file": "owned-supervisor.mjs",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-icon-editor-replay.noindex-GHPg97/owned-supervisor.mjs",
+      "bytes": 9048,
+      "sha256": "efaea5d5943423c237a71d51a8dcf3e0327350a1df4f218192439ff5c797be9e",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "561237710",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9048",
+        "mtimeNs": "1794272590296950912",
+        "ctimeNs": "1794272590296950912"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/owned-supervisor.mjs",
+        "bytes": 9048,
+        "sha256": "efaea5d5943423c237a71d51a8dcf3e0327350a1df4f218192439ff5c797be9e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087028",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9048",
+          "mtimeNs": "1794411866534194786",
+          "ctimeNs": "1794411866534194786"
+        }
+      }
+    },
+    {
+      "file": "proof-runner.mjs",
+      "source": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 94091,
+      "sha256": "2303c40d2d3bdb633db0528684d4031bda4b47921d45cca5db42f493a154c13b",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "499576965",
+        "uid": "501",
+        "mode": "33188",
+        "size": "94091",
+        "mtimeNs": "1794383881274046183",
+        "ctimeNs": "1794383881274046183"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/proof-runner.mjs",
+        "bytes": 94091,
+        "sha256": "2303c40d2d3bdb633db0528684d4031bda4b47921d45cca5db42f493a154c13b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087029",
+          "uid": "501",
+          "mode": "33152",
+          "size": "94091",
+          "mtimeNs": "1794411866537705720",
+          "ctimeNs": "1794411866537705720"
+        }
+      }
+    },
+    {
+      "file": "proof-scene.mjs",
+      "source": "/Users/taowang/projects/tockteam/scripts/raycast-reviewed-installed-proof-scene.mjs",
+      "bytes": 26910,
+      "sha256": "128b186fa4fff71f119bd753f36545a65d6c9946a96122623504df30732bc291",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "530817761",
+        "uid": "501",
+        "mode": "33188",
+        "size": "26910",
+        "mtimeNs": "1794401243198638505",
+        "ctimeNs": "1794401243198638505"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/proof-scene.mjs",
+        "bytes": 26910,
+        "sha256": "128b186fa4fff71f119bd753f36545a65d6c9946a96122623504df30732bc291",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087030",
+          "uid": "501",
+          "mode": "33152",
+          "size": "26910",
+          "mtimeNs": "1794411866541930816",
+          "ctimeNs": "1794411866541930816"
+        }
+      }
+    },
+    {
+      "file": "bundled-scene.mjs",
+      "source": "/Users/taowang/projects/tockteam/scripts/raycast-bundled-installed-proof-scene.mjs",
+      "bytes": 8173,
+      "sha256": "b7be303b37921855f71e16f0d38de0fd98787b839846e4d3283b45766a811f5b",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "526682988",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8173",
+        "mtimeNs": "1794401243199257062",
+        "ctimeNs": "1794401243199257062"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/bundled-scene.mjs",
+        "bytes": 8173,
+        "sha256": "b7be303b37921855f71e16f0d38de0fd98787b839846e4d3283b45766a811f5b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087031",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8173",
+          "mtimeNs": "1794411866545776247",
+          "ctimeNs": "1794411866545776247"
+        }
+      }
+    },
+    {
+      "file": "lifecycle-module.mjs",
+      "source": "/Users/taowang/projects/tockteam/scripts/tocktutor-installed-proof.mjs",
+      "bytes": 35465,
+      "sha256": "9ad973ad223fa6adac767f98539e96acd8fe4d794ee8d21a96bab933228df2ff",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "488168614",
+        "uid": "501",
+        "mode": "33188",
+        "size": "35465",
+        "mtimeNs": "1794383024590965169",
+        "ctimeNs": "1794383024590965169"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/lifecycle-module.mjs",
+        "bytes": 35465,
+        "sha256": "9ad973ad223fa6adac767f98539e96acd8fe4d794ee8d21a96bab933228df2ff",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087032",
+          "uid": "501",
+          "mode": "33152",
+          "size": "35465",
+          "mtimeNs": "1794411866550067634",
+          "ctimeNs": "1794411866550067634"
+        }
+      }
+    },
+    {
+      "file": "cleanup-module.mjs",
+      "source": "/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs",
+      "bytes": 13687,
+      "sha256": "0295854fbf849ee2a79c0014a8fe9bff96166137009277b0d9e1d0a0cb8540e5",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "176496063",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13687",
+        "mtimeNs": "1794276608372790637",
+        "ctimeNs": "1794276608372790637"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/cleanup-module.mjs",
+        "bytes": 13687,
+        "sha256": "0295854fbf849ee2a79c0014a8fe9bff96166137009277b0d9e1d0a0cb8540e5",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087033",
+          "uid": "501",
+          "mode": "33152",
+          "size": "13687",
+          "mtimeNs": "1794411866553610610",
+          "ctimeNs": "1794411866553610610"
+        }
+      }
+    },
+    {
+      "file": "package-proof.json",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/result.json",
+      "bytes": 3674,
+      "sha256": "37ff9a66ec63d480b80ece366e9292498a5d0c19cf7ff1d1d964396310856535",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "577712371",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3674",
+        "mtimeNs": "1794384793110812587",
+        "ctimeNs": "1794384793110812587"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/package-proof.json",
+        "bytes": 3674,
+        "sha256": "37ff9a66ec63d480b80ece366e9292498a5d0c19cf7ff1d1d964396310856535",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087034",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3674",
+          "mtimeNs": "1794411866557742581",
+          "ctimeNs": "1794411866557742581"
+        }
+      }
+    },
+    {
+      "file": "matrix-binding-draft.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/f25-matrix-binding-draft.json",
+      "bytes": 9875,
+      "sha256": "aa7c3b47abd66d1b90974e8a9cf05d1fad88d8b573b38b34b4fe630171ff60da",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "580834968",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9875",
+        "mtimeNs": "1794400609732949862",
+        "ctimeNs": "1794400609732949862"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/matrix-binding-draft.json",
+        "bytes": 9875,
+        "sha256": "aa7c3b47abd66d1b90974e8a9cf05d1fad88d8b573b38b34b4fe630171ff60da",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087036",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9875",
+          "mtimeNs": "1794411866561698303",
+          "ctimeNs": "1794411866561698303"
+        }
+      }
+    },
+    {
+      "file": "matrix-binding-root-verification.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/f25-matrix-binding-root-verification.json",
+      "bytes": 861,
+      "sha256": "c0184f6ece5d1ba3f45f0e37426d86f938a5c3934214f0b708240b4375d249bf",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "580835859",
+        "uid": "501",
+        "mode": "33152",
+        "size": "861",
+        "mtimeNs": "1794401025683300916",
+        "ctimeNs": "1794401025683300916"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/matrix-binding-root-verification.json",
+        "bytes": 861,
+        "sha256": "c0184f6ece5d1ba3f45f0e37426d86f938a5c3934214f0b708240b4375d249bf",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087038",
+          "uid": "501",
+          "mode": "33152",
+          "size": "861",
+          "mtimeNs": "1794411866565746817",
+          "ctimeNs": "1794411866565746817"
+        }
+      }
+    },
+    {
+      "file": "current-package-admission.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/f25-current-package-admission.json",
+      "bytes": 1612,
+      "sha256": "d79fc595ce800b4b383bdc27a28347c5cc6ce364d6b69bb1261a345ab12953c8",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "580837103",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1612",
+        "mtimeNs": "1794401342867562434",
+        "ctimeNs": "1794401342867562434"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/current-package-admission.json",
+        "bytes": 1612,
+        "sha256": "d79fc595ce800b4b383bdc27a28347c5cc6ce364d6b69bb1261a345ab12953c8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087039",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1612",
+          "mtimeNs": "1794411866571756483",
+          "ctimeNs": "1794411866571756483"
+        }
+      }
+    },
+    {
+      "file": "approved-input-audit.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-inputs-01.json",
+      "bytes": 10587,
+      "sha256": "2b7d16f7378e7815ccc3881685d8f88e560c4c89da8f059629aaffbad3c275a5",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "539131111",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10587",
+        "mtimeNs": "1794160516029949320",
+        "ctimeNs": "1794160516029949320"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/approved-input-audit.json",
+        "bytes": 10587,
+        "sha256": "2b7d16f7378e7815ccc3881685d8f88e560c4c89da8f059629aaffbad3c275a5",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087040",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10587",
+          "mtimeNs": "1794411866578808685",
+          "ctimeNs": "1794411866578808685"
+        }
+      }
+    },
+    {
+      "file": "guard-facts.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/matrix-guard-color-facts.json",
+      "bytes": 12857,
+      "sha256": "28cbb45f652db1a4b18e062fe5f2cc70df5b86eb56e88603878f70e9d0e91320",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "580837814",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12857",
+        "mtimeNs": "1794402031444601326",
+        "ctimeNs": "1794402031444601326"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/guard-facts.json",
+        "bytes": 12857,
+        "sha256": "28cbb45f652db1a4b18e062fe5f2cc70df5b86eb56e88603878f70e9d0e91320",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087041",
+          "uid": "501",
+          "mode": "33152",
+          "size": "12857",
+          "mtimeNs": "1794411866582683116",
+          "ctimeNs": "1794411866582683116"
+        }
+      }
+    },
+    {
+      "file": "approved-build-receipt.json",
+      "source": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-29-raycast-reviewed-builds.json",
+      "bytes": 5157637,
+      "sha256": "2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "502115596",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5157637",
+        "mtimeNs": "1793204695283416319",
+        "ctimeNs": "1793204695283416319"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/approved-build-receipt.json",
+        "bytes": 5157637,
+        "sha256": "2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087042",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5157637",
+          "mtimeNs": "1794411866589249237",
+          "ctimeNs": "1794411866589249237"
+        }
+      }
+    },
+    {
+      "file": "worker-stdout.log",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-current-reviewed-guards-supervision.noindex-dTFN9f/worker-stdout.log",
+      "bytes": 506,
+      "sha256": "45164a7636028b08d9baf473b0fdd6e16850ee1e2363ad8986fb646df0e7e73f",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "581140865",
+        "uid": "501",
+        "mode": "33152",
+        "size": "506",
+        "mtimeNs": "1794406468087470328",
+        "ctimeNs": "1794406468087470328"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/worker-stdout.log",
+        "bytes": 506,
+        "sha256": "45164a7636028b08d9baf473b0fdd6e16850ee1e2363ad8986fb646df0e7e73f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087043",
+          "uid": "501",
+          "mode": "33152",
+          "size": "506",
+          "mtimeNs": "1794411866600862198",
+          "ctimeNs": "1794411866600862198"
+        }
+      }
+    },
+    {
+      "file": "worker-stderr.log",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-current-reviewed-guards-supervision.noindex-dTFN9f/worker-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "581140866",
+        "uid": "501",
+        "mode": "33152",
+        "size": "0",
+        "mtimeNs": "1794405731689021999",
+        "ctimeNs": "1794405731689034999"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/worker-stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087044",
+          "uid": "501",
+          "mode": "33152",
+          "size": "0",
+          "mtimeNs": "1794411866604537923",
+          "ctimeNs": "1794411866604572381"
+        }
+      }
+    },
+    {
+      "file": "chrome-test-data.json",
+      "source": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-08-raycast-current-release-verification/evidence/chrome-test-data.json",
+      "bytes": 3794,
+      "sha256": "116babd6fb0b0bdea614f0e750c8716a7d2914190403e5e6fd53b634320d4a63",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "527605841",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3794",
+        "mtimeNs": "1794078924033744817",
+        "ctimeNs": "1794078924033744817"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/chrome-test-data.json",
+        "bytes": 3794,
+        "sha256": "116babd6fb0b0bdea614f0e750c8716a7d2914190403e5e6fd53b634320d4a63",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087045",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3794",
+          "mtimeNs": "1794411866608770143",
+          "ctimeNs": "1794411866608770143"
+        }
+      }
+    },
+    {
+      "file": "user-raycast-controlled-runtime.cjs",
+      "source": "/Users/taowang/projects/tockteam/scripts/user-raycast-controlled-runtime.cjs",
+      "bytes": 5193,
+      "sha256": "773d46c8c34704b3309cb6fe29840386b2c825a94f37e3151c55e2017f1b8dc3",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "502196873",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5193",
+        "mtimeNs": "1793236029786792154",
+        "ctimeNs": "1793236029786792154"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/user-raycast-controlled-runtime.cjs",
+        "bytes": 5193,
+        "sha256": "773d46c8c34704b3309cb6fe29840386b2c825a94f37e3151c55e2017f1b8dc3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087047",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5193",
+          "mtimeNs": "1794411866612850281",
+          "ctimeNs": "1794411866612850281"
+        }
+      }
+    },
+    {
+      "file": "user-raycast-controlled-http.cjs",
+      "source": "/Users/taowang/projects/tockteam/scripts/user-raycast-controlled-http.cjs",
+      "bytes": 3485,
+      "sha256": "8235753c427b20c976b2b1a366aefc8879735280c40b4f0b0b2379cab9c65f4f",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "502439892",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3485",
+        "mtimeNs": "1793236143082245066",
+        "ctimeNs": "1793236143082245066"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/user-raycast-controlled-http.cjs",
+        "bytes": 3485,
+        "sha256": "8235753c427b20c976b2b1a366aefc8879735280c40b4f0b0b2379cab9c65f4f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087048",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3485",
+          "mtimeNs": "1794411866616801212",
+          "ctimeNs": "1794411866616801212"
+        }
+      }
+    },
+    {
+      "file": "package-static-receipt.json",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/repack-receipt.json",
+      "bytes": 9272,
+      "sha256": "b79742addbd84c8e211c1ce08e01493e50d5b1951c62e768ae81d2b455faf64b",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "577712370",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9272",
+        "mtimeNs": "1794384793093474812",
+        "ctimeNs": "1794384793093474812"
+      },
+      "archivePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-guards-archive.noindex-final-01/.accepted-reviewed-f25-guards.pending/package-static-receipt.json",
+        "bytes": 9272,
+        "sha256": "b79742addbd84c8e211c1ce08e01493e50d5b1951c62e768ae81d2b455faf64b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582087051",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9272",
+          "mtimeNs": "1794411866620939517",
+          "ctimeNs": "1794411866620939517"
+        }
+      }
+    }
+  ],
+  "archiveIdentity": {
+    "dev": "16777234",
+    "ino": "582087017",
+    "uid": "501",
+    "mode": "16832"
+  },
+  "wholeGoalComplete": false
+}

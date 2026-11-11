@@ -1,0 +1,32 @@
+{
+  "schema": "launcher-reviewed-f25-guards-retirement/v1",
+  "verificationSha256": "b3ec5c0347f511d37440196c6d4910fb845d48490492e797e6bb7b87cc7e88cd",
+  "archiveManifestSha256": "083aef17b786dedc95971d5d8711fe479a7464bfbe6fe65fac0efbd3f479d4cd",
+  "rootsRemoved": [
+    "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UMxWQA",
+    "/Users/taowang/projects/tockteam/.cache/raycast-current-reviewed-guards-supervision.noindex-dTFN9f"
+  ],
+  "transitionRemovedWithConsumerRoot": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UMxWQA/transition.noindex",
+  "actorsAbsent": 161,
+  "packagePreserved": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app",
+  "captures": 0,
+  "protectedFilesUnchanged": 16635,
+  "profileEntriesPreservedBeforeRetirement": 1619,
+  "limitations": {
+    "accounts": false,
+    "externalNetwork": false,
+    "globalInput": false,
+    "clipboard": false,
+    "keychainInteraction": false,
+    "nativeLoadProbe": false,
+    "systemInstallation": false,
+    "captures": false,
+    "wholeGoalComplete": false,
+    "census": "Seven Main-owned ChildProcess birth/spawn/close(SIGTERM) traces are recorded. OS census joined four app samples and five supervisor samples; two fast commands had no OS sample. No OS birth identity is claimed for those unsampled commands.",
+    "outerRun": "The original outer run exited 1 on app sample count 4 versus command count 7. Its result is preserved as a failed outer wrapper; the corrected readback is the current verification proof.",
+    "controlledFixtureProcessAction": "brew/services-menu only; the action uses the owned fixture brew executable and does not operate a real brew service.",
+    "acceptance": "Seven reviewed installed guard scenarios completed according to their pinned outcomes. This is guarded-command evidence only; no images, account access, native-load probe, system install, real service action, or whole-goal completion is claimed."
+  },
+  "retired": true,
+  "wholeGoalComplete": false
+}
