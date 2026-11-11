@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "scene": "current-installed-submenu-form-choices",
+  "head": "409f223be9b57077451513fd9c0a8ad3a21bb25b",
+  "product": "766bae58194fcb238baead419fed974e2ec7c9a1",
+  "checksPassed": true,
+  "appAndSupervisorStopped": true,
+  "ownedRootsRemoved": true,
+  "actors": 123,
+  "protectedFilesUnchanged": 17024,
+  "wholeGoalComplete": false,
+  "fullAcceptance": false,
+  "wrapperVerification": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-form-launch.noindex-xS8rQa/verification.json",
+    "bytes": 5552,
+    "sha256": "ae56a0d4521833ab754b43186162743ee870bea01bd9bfd3b8ea32d37c887a13",
+    "identity": {
+      "dev": "16777234",
+      "ino": "584877398",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5552",
+      "mtimeNs": "1794437173268436481",
+      "ctimeNs": "1794437173268436481"
+    }
+  },
+  "consumerResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-uNYJfg/transition.noindex/result.json",
+    "bytes": 34753,
+    "sha256": "c001f8b8e98a60ce64e0012e84ad2e2285b534dab3bec2fd4d70ebb451b6cb4b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "584877237",
+      "uid": "501",
+      "mode": "33152",
+      "size": "34753",
+      "mtimeNs": "1794437120756224554",
+      "ctimeNs": "1794437120756224554"
+    }
+  },
+  "supervisorResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-submenu-form-supervision.noindex-r0ODQD/supervisor-result.json",
+    "bytes": 26726,
+    "sha256": "98306bf559d37d4e4fda281f17bf09e5e95f68b345f278401e4e97a1bac1b6be",
+    "identity": {
+      "dev": "16777234",
+      "ino": "584877238",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26726",
+      "mtimeNs": "1794437121031485626",
+      "ctimeNs": "1794437121031485626"
+    }
+  },
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-EsvtjU/result.json",
+    "bytes": 3710,
+    "sha256": "74535fcbde11f74746337de88cf675ce7fc37e08113e571f3f9f7d9d2b6e4b88"
+  },
+  "fixture": {
+    "extensionId": "tockteam-offline-raycast-compatibility-proof",
+    "command": "show",
+    "digest": "91eeefb27a439f17ac57f6650024d7ae09256f465538818f0781a75ccc0eb744",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "830fed5126335ed190b1f08e77a9482754518f5a7f639c2cba45041561a07eb2",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 7406
+    }
+  },
+  "profilePreserved": {
+    "entries": 1371,
+    "sha256": "66c358589a900302b72209b9f8f009f137458441bbd40d50116ddf491e8ea90d"
+  },
+  "focusedWindowCount": 0,
+  "securityAgentAppeared": false,
+  "controls": {
+    "controlledDefaults": {
+      "region": "Asia",
+      "colors": [
+        "Blue"
+      ]
+    },
+    "regionFiltering": false,
+    "selectedValues": {
+      "draft": "Preserved Draft 雪",
+      "language": "ja",
+      "colors": [
+        "red",
+        "blue"
+      ],
+      "region": "europe"
+    },
+    "submittedValues": {
+      "language": "ja",
+      "region": "europe",
+      "draft": "Preserved Draft 雪",
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "callbackOrder": [
+      {
+        "kind": "search",
+        "value": "No Matching Region 雪"
+      },
+      {
+        "kind": "change",
+        "value": "europe"
+      },
+      {
+        "kind": "search",
+        "value": ""
+      },
+      {
+        "kind": "submit"
+      }
+    ],
+    "dropdownIcons": 3,
+    "tagIcons": 3,
+    "selectedTagOrder": [
+      "Remove Red",
+      "Remove Blue"
+    ],
+    "childRetiredOnBack": true,
+    "formDraftPreservedOnBack": true,
+    "returnFocusPreserved": true
+  },
+  "captures": [
+    {
+      "file": "packaged-submenu-form-dropdown.png",
+      "bytes": 580231,
+      "sha256": "10494c29026e1343adcca34b1c6ebd9c4e36292baa2083dcce2c2d6acd465d8c",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "canonicalDark": true
+    },
+    {
+      "file": "packaged-submenu-form-tags.png",
+      "bytes": 578398,
+      "sha256": "292eb9a40963415d56f7fe9e133397e60b9f0d2f008f465c7f356449225de84b",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "canonicalDark": true
+    },
+    {
+      "file": "packaged-submenu-form-nested.png",
+      "bytes": 607420,
+      "sha256": "1d901e81ccebe2fa852eafec6ff8b3ddfe113f61449ab22952e0414c6d73149a",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "canonicalDark": true
+    },
+    {
+      "file": "packaged-submenu-form-submitted.png",
+      "bytes": 614240,
+      "sha256": "73af4e7f5ee82ea80e4c039f15080e8c8b5920593a9bd316249c110bb7268315",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "canonicalDark": true
+    }
+  ],
+  "rootPins": {
+    "consumer": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-uNYJfg",
+      "dev": 16777234,
+      "ino": 584580006,
+      "uid": 501,
+      "mode": 16832
+    },
+    "transition": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-uNYJfg/transition.noindex",
+      "dev": 16777234,
+      "ino": 584580020,
+      "uid": 501,
+      "mode": 16832
+    },
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-submenu-form-supervision.noindex-r0ODQD",
+      "dev": 16777234,
+      "ino": 584579923,
+      "uid": 501,
+      "mode": 16832
+    },
+    "rootsRemoved": [
+      "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-uNYJfg",
+      "/Users/taowang/projects/tockteam/.cache/raycast-submenu-form-supervision.noindex-r0ODQD"
+    ]
+  },
+  "privateArchive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-installed-submenu-form-choices-archive.noindex-vG8W6N",
+    "index": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-installed-submenu-form-choices-archive.noindex-vG8W6N/index.json",
+      "bytes": 15515,
+      "sha256": "e5523d25245bc78aef71f0aa05a311377c7a9cab5906503a8bf64d2b29f83eb4"
+    },
+    "retirement": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-installed-submenu-form-choices-archive.noindex-vG8W6N/retirement.json",
+      "bytes": 1114,
+      "sha256": "39e1fc07b59ae69f6b60a3c16a22657c1648ebfa0107b6fa4457de044a89b55f"
+    },
+    "archivedFiles": 50
+  },
+  "visualReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/submenu-form-installed-close.noindex-WSkpv6/root-visual-review.json",
+    "bytes": 1587,
+    "sha256": "1936d39650f630abe41f8f5605576702a6b960152effef5092d092029242025e"
+  },
+  "reviewLimits": [
+    "Root visually inspected all four captures with zero visible findings.",
+    "The CDP accessibility snapshot is not native macOS accessibility or VoiceOver evidence.",
+    "The submenu return-focus observation does not establish suspended Form restoration after a real OS window transition.",
+    "The host log includes a Desktop IPC sender-unavailable diagnostic; harness error and failed-request arrays are empty.",
+    "This bounded scene does not establish whole-goal or final human acceptance."
+  ]
+}

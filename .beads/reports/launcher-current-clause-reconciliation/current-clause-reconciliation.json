@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 77,
-    "clausesWithBoundInstalledScene": 71
+    "clausesWithBoundDesktopScene": 80,
+    "clausesWithBoundInstalledScene": 74
   },
   "sourceGate": {
     "merged": {
@@ -3154,6 +3154,43 @@
       ],
       "observation": "Signed f25 retains the exact corrected CommonMark notice and 3,895 unchanged repack members. The prior 51-path notice audit and current repack are separately pinned; packaging-only launch/install flags do not erase later installed HUD evidence.",
       "limit": "Exact corrected notice retention through the recorded repack chain. Actual OS delivery, wider provider/accessibility/native/human acceptance and final clause sign-off remain separate."
+    },
+    "current-installed-submenu-form-choices": {
+      "tier": "installed",
+      "signedProduct": "766bae58194fcb238baead419fed974e2ec7c9a1",
+      "proofHead": "409f223be9b57077451513fd9c0a8ad3a21bb25b",
+      "clauses": [
+        25,
+        26,
+        27
+      ],
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-form-launch.noindex-xS8rQa/verification.json",
+        "bytes": 5552,
+        "sha256": "ae56a0d4521833ab754b43186162743ee870bea01bd9bfd3b8ea32d37c887a13"
+      },
+      "retirement": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-installed-submenu-form-choices/verification.json",
+        "bytes": 7387,
+        "sha256": "31f8a61af8868a9175e8d3886704d906da37fe72ccc88ed3fba1961b7e054d0d"
+      },
+      "packageProof": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-EsvtjU/result.json",
+        "bytes": 3710,
+        "sha256": "74535fcbde11f74746337de88cf675ce7fc37e08113e571f3f9f7d9d2b6e4b88"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-installed-submenu-form-choices/report.md",
+        "bytes": 1611,
+        "sha256": "de59fb21f0f148ea89ffd77a60eb8c04efd6dd44643089902c2ddd6f703488d6"
+      },
+      "captureReview": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/submenu-form-installed-close.noindex-WSkpv6/root-visual-review.json",
+        "bytes": 1587,
+        "sha256": "1936d39650f630abe41f8f5605576702a6b960152effef5092d092029242025e"
+      },
+      "observation": "One inactive launch of one signed disposable Applications copy exercised Dropdown sections and default initialization; controlled Region and Colors against conflicting defaults; default local search and callback-owned filtering; ordered tag removal/reselection; three icons in each choice popup; exact search/change/clear/submit callback order; closed Japanese/Europe values and textbox/combobox/remove-button roles through the owned renderer CDP Accessibility tree; popup focus return; retained typed values across Detail Back; and exact typed submission. Four canonical dark/no-skin captures were inspected. The app exited normally, its command child retired on Back, all 123 observed actors stopped, 17024 protected files and the source package were unchanged, the private profile was preserved through app-copy removal, and both owned roots were removed after archiving.",
+      "limit": "This is a bounded first-party installed scene. Clause 27 receives evidence for its observed icons and popup interaction only; exhaustive ranking, physical keyboard, IME, native separate-panel fidelity, OS accessibility/VoiceOver, suspended-window Form focus restoration, other installed variants and human/full-parent acceptance remain open. No OS-wide network-confinement claim is made."
     }
   },
   "clauses": [
@@ -4769,12 +4806,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-submenu-form-choices"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-submenu-form-choices"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -4829,12 +4870,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-submenu-form-choices"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-submenu-form-choices"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -4889,12 +4934,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-submenu-form-choices"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-submenu-form-choices"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -13667,5 +13716,43 @@
     "scopeAndExclusionsUnchanged": true,
     "allFourScenesRetired": true,
     "fullAcceptance": false
+  },
+  "installedSubmenuFormChoicesAmendment": {
+    "priorLedger": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+      "bytes": 648744,
+      "sha256": "0fe5e3355521d33a7de605b4984a342d4a2791fb59d8755d9e57ead97443be54"
+    },
+    "receipt": "current-installed-submenu-form-choices",
+    "clauses": [
+      25,
+      26,
+      27
+    ],
+    "proofHead": "409f223be9b57077451513fd9c0a8ad3a21bb25b",
+    "signedProduct": "766bae58194fcb238baead419fed974e2ec7c9a1",
+    "sourceAuditReexecuted": false,
+    "requirementAcceptanceComplete": false,
+    "wholeGoalComplete": false,
+    "dynamicSubmenus": {
+      "beads": "tockteam-qwzg.8.9.32",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-form-launch.noindex-xS8rQa/verification.json",
+        "bytes": 5552,
+        "sha256": "ae56a0d4521833ab754b43186162743ee870bea01bd9bfd3b8ea32d37c887a13"
+      },
+      "retirement": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-installed-submenu-form-choices/verification.json",
+        "bytes": 7387,
+        "sha256": "31f8a61af8868a9175e8d3886704d906da37fe72ccc88ed3fba1961b7e054d0d"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-installed-submenu-form-choices/report.md",
+        "bytes": 1611,
+        "sha256": "de59fb21f0f148ea89ffd77a60eb8c04efd6dd44643089902c2ddd6f703488d6"
+      },
+      "observation": "The same installed child exercised modern lazy onOpen/loading, callback-owned Unicode search, local filtering off/on, a callback-free nested legacy submenu with section and Unicode labels, Back/Escape, an app-scoped Cmd+L container shortcut, retained Form values and four exact action callbacks. This supplements the existing source/browser milestone for owned dynamic submenus.",
+      "limit": "Dynamic submenu behavior is recorded separately from frozen clause 47, which describes static flattened submenus and is unchanged. Native mutations, physical shortcuts, VoiceOver, human and full Action-family acceptance remain open."
+    }
   }
 }
