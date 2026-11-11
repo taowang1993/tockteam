@@ -731,8 +731,10 @@ async function main(){
         await page.waitForFunction(()=>innerWidth===1512&&innerHeight===949&&devicePixelRatio===2)
         signal.throwIfAborted()
       }:undefined
-      commandReport.flow=await proof.run(page,{fixtures,phase,shot,activeChildren,cdp,evaluateMain,applyLightAppearance,showOwnedLauncher,signal,
+      const recordFinderMenu=ownedFinderPresentationsOnly?sample=>{commandReport.menuReadback=sample}:undefined
+      commandReport.flow=await proof.run(page,{fixtures,phase,shot,activeChildren,cdp,evaluateMain,applyLightAppearance,showOwnedLauncher,recordFinderMenu,signal,
         verifyCurrentExpressions:scene==='date-controls'&&Boolean(privateInstall)})
+      if(ownedFinderPresentationsOnly)delete commandReport.menuReadback
       session[signedProof.checkpoint]=await launched.focus.checkpoint('after-'+scene)
       const exit=appExits.get(child)
       await shutdown(session)

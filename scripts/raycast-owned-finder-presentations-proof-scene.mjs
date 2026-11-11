@@ -110,12 +110,35 @@ export async function prepareOwnedFinderPresentationsProof(fixture, userData) {
   }
 }
 
-// Runs against the verified Main inspector of this private app. Return only the exact alert's URL digest.
-function finderConfirmationWindow(title) {
+// Runs in the verified private Main. Inspect the exact owned window and its fixture's child replies.
+function finderConfirmationWindow(title, childPid) {
   const require = process.getBuiltinModule('module').createRequire(process.execPath)
   const { BrowserWindow } = require('electron')
   const sha = text => process.getBuiltinModule('crypto').createHash('sha256').update(text).digest('hex')
-  const receipt = { succeeded: true, pid: process.pid, executable: process.execPath }
+  const probeKey = Symbol.for('tockteam.private-finder-confirmation-readback')
+  if (childPid !== undefined) {
+    if (!Number.isSafeInteger(childPid) || childPid <= 0 || process[probeKey]
+      || !process.argv.includes('--tockteam-launcher-owned-finder-presentations-proof')) throw Error('Invalid confirmation readback owner')
+    const { ChildProcess } = process.getBuiltinModule('child_process')
+    const children = process._getActiveHandles().filter(handle => handle instanceof ChildProcess && handle.pid === childPid
+      && handle.spawnargs.some(path => /\/tockteam-user-raycast-[^/]+\/child\.mjs$/u.test(path)))
+    if (children.length !== 1 || !children[0].stdin?.writable) throw Error('Owned Finder confirmation child is unavailable')
+    const input = children[0].stdin, write = input.write, replies = []
+    input.write = function (chunk, ...args) {
+      const accepted = Reflect.apply(write, this, [chunk, ...args])
+      const prefix = '{"type":"alert-result","extensionId":"owned-finder-presentations-proof",'
+      if (typeof chunk === 'string' && chunk.length <= 1536 && chunk.startsWith(prefix) && replies.length < 8) {
+        try {
+          const frame = JSON.parse(chunk)
+          replies.push({ requestId: frame.requestId, succeeded: frame.succeeded,
+            ...(typeof frame.message === 'string' ? { message: frame.message } : {}) })
+        } catch { /* A failed observation cannot alter the child pipe. */ }
+      }
+      return accepted
+    }
+    process[probeKey] = replies
+  }
+  const receipt = { succeeded: true, pid: process.pid, executable: process.execPath, replies: process[probeKey] ?? [] }
   const prefix = 'data:text/html;charset=utf-8,'
   const matches = BrowserWindow.getAllWindows().filter(window => {
     const url = window.webContents.getURL()
@@ -151,9 +174,13 @@ function menuPixels(sample, appearance) {
 }
 
 async function captureConfirmation(launcher, { inspectConfirmation, shot, appearance, choice, activate }) {
+  const before = await inspectConfirmation('finder-confirmation-before-' + appearance)
   await activate()
-  const native = await waitFor(() => inspectConfirmation('finder-confirmation-window-' + appearance),
-    result => result?.visible === true, 12000)
+  const observed = await waitFor(() => inspectConfirmation('finder-confirmation-window-' + appearance),
+    result => result.window?.visible === true || result.replies.slice(before.replies.length).some(reply => !reply.succeeded), 12000)
+  const refused = observed.replies.slice(before.replies.length).find(reply => !reply.succeeded)
+  assert.equal(refused, undefined, refused?.message)
+  const native = observed.window
   assert.deepEqual([native.focusable, native.focused, native.modal, native.launcherParent, native.frameMatches], [false, false, true, true, true])
   const context = launcher.context()
   const target = await waitFor(() => context.pages().filter(page => page !== launcher && hash(page.url()) === native.urlSha256),
@@ -185,19 +212,19 @@ async function captureConfirmation(launcher, { inspectConfirmation, shot, appear
     const samples = await screenshotSamples(target, png, points)
     assert.ok(samples.some(pixel => tint[appearance].every((value, index) => Math.abs(pixel.rgba[index] - value) <= 5)),
       'The confirmation tint must be present in its captured pixels')
-    const observed = target.waitForEvent('close', { timeout: 10000 })
-    void observed.catch(() => {})
+    const closed = target.waitForEvent('close', { timeout: 10000 })
+    void closed.catch(() => {})
     const button = dialog.getByRole('button', { name: choice ? proofFixture.confirmTitle : proofFixture.dismissTitle, exact: true })
     try { await button.click() }
     catch (error) { if (!target.isClosed()) throw error }
-    await observed
-    assert.equal(await inspectConfirmation('finder-confirmation-closed-' + appearance), null)
+    await closed
+    assert.equal((await inspectConfirmation('finder-confirmation-closed-' + appearance)).window, null)
     return { native, choice, mask: art.mask, tint: art.tint,
       rasterSha256: hash(Buffer.from(art.source.slice('data:image/png;base64,'.length), 'base64')), screenshotSha256: hash(png), samples }
   } finally { if (!target.isClosed()) await cdp.detach() }
 }
 
-export async function runOwnedFinderPresentationsProof(page, { fixtures, phase, shot, activeChildren, evaluateMain, applyLightAppearance, showOwnedLauncher }) {
+export async function runOwnedFinderPresentationsProof(page, { fixtures, phase, shot, activeChildren, evaluateMain, applyLightAppearance, showOwnedLauncher, recordFinderMenu }) {
   const { identity, observer } = fixtures, context = page.context()
   const search = page.locator('#launcher-search'), row = page.locator('[data-item-id="finder-confirmation-status"]')
   const errors = [], requests = [], extraPages = new Set(), children = new Set()
@@ -213,7 +240,7 @@ export async function runOwnedFinderPresentationsProof(page, { fixtures, phase, 
   const observe = () => { const live = activeChildren(); for (const child of live) children.add(child); return live }
   const inspectMenu = async (operation, ...appearance) => (await evaluateMain(inspectFinderMenuObserver,
     [observer.path, observer.sha256, operation, ...appearance], ['finder-menu', operation, ...appearance].join('-'))).snapshot
-  const inspectConfirmation = async name => (await evaluateMain(finderConfirmationWindow, [proofFixture.alertTitle], name)).window
+  const inspectConfirmation = (name, ...childPid) => evaluateMain(finderConfirmationWindow, [proofFixture.alertTitle, ...childPid], name)
   const launch = async (command, title) => {
     await search.fill(title)
     await page.locator('[data-result-id="user-raycast:' + identity.installationId + ':' + command + '"][aria-selected="true"]').waitFor()
@@ -253,6 +280,7 @@ export async function runOwnedFinderPresentationsProof(page, { fixtures, phase, 
     if (samplingError) throw samplingError
     assert.notEqual(darkMenu.rgbaSha256, lightMenu.rgbaSha256)
     assert.ok([darkMenu, lightMenu].every(menu => menu.corners.every(alpha => alpha === 0) && menu.painted > 0))
+    recordFinderMenu({ dark: darkMenu, light: lightMenu })
     await waitFor(observe, rows => rows.length === 0, 15000)
     assert.equal(children.size, 1)
     await showOwnedLauncher()
@@ -260,7 +288,9 @@ export async function runOwnedFinderPresentationsProof(page, { fixtures, phase, 
     phase('finder-confirmation-start')
     await launch('show', viewTitle)
     await row.getByText('Ready to open Finder confirmation.', { exact: true }).waitFor()
-    assert.equal(observe().length, 1)
+    const viewChildren = observe()
+    assert.equal(viewChildren.length, 1)
+    await inspectConfirmation('finder-confirmation-reply-probe', Number.parseInt(viewChildren[0], 10))
     const dark = await captureConfirmation(page, { inspectConfirmation, shot, appearance: 'dark', choice: true, activate })
     await row.getByText('Confirmed Finder artwork.', { exact: true }).waitFor()
     await applyLightAppearance()
@@ -276,7 +306,7 @@ export async function runOwnedFinderPresentationsProof(page, { fixtures, phase, 
     assert.equal(observe().length, 1)
     await activate()
     await row.getByText('Refused Finder artwork confirmation.', { exact: true }).waitFor()
-    assert.equal(await inspectConfirmation('finder-confirmation-sibling-refused'), null)
+    assert.equal((await inspectConfirmation('finder-confirmation-sibling-refused')).window, null)
     await back()
     assert.equal(children.size, 3)
     assert.equal(extraPages.size, 2)
