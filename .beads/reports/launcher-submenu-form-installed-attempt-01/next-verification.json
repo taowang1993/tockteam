@@ -1,0 +1,84 @@
+{
+  "sceneSHA256": "cce53581b89621bf3b0c3965bfef2f4501ad32ec5c6372f0111608f451a62919",
+  "fixtureDigest": "91eeefb27a439f17ac57f6650024d7ae09256f465538818f0781a75ccc0eb744",
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-EsvtjU/result.json",
+    "sha256": "74535fcbde11f74746337de88cf675ce7fc37e08113e571f3f9f7d9d2b6e4b88"
+  },
+  "inputs": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 96742,
+      "sha256": "f6ba8b5bf3073780d8171f31118203e319f5e2542e2089cd475d32cee5ebb010"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-submenu-form-proof-scene.mjs",
+      "bytes": 23667,
+      "sha256": "cce53581b89621bf3b0c3965bfef2f4501ad32ec5c6372f0111608f451a62919"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-submenu-form-proof.test.ts",
+      "bytes": 3109,
+      "sha256": "31136c6aae58b9c85788fc57cf9357bbf4ed2703c51031b96a577549365b7351"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-user-raycast-fields.ts",
+      "bytes": 30733,
+      "sha256": "e81a8816f4b6e843bfe0cce58d479b789b6464f4d4c93ae72aea4a33f660a805"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-action-panel.ts",
+      "bytes": 24445,
+      "sha256": "04946555520c70f65ca42a566b8ffe430e1898de49a308e5d1daedf374efaafb"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-compat-api.ts",
+      "bytes": 85645,
+      "sha256": "12540946346350146448fcb4405f476f873f8fdd2c62a074554b036e1fd70d91"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-child.ts",
+      "bytes": 67172,
+      "sha256": "7c1a50b936c13b8ec22ad4df36c0c18ae5e20afb2344b214b5f37265b937d765"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-manager.ts",
+      "bytes": 104757,
+      "sha256": "63ce83b2d2630ba1cf87ba52c4610d2bc3e9ff81cbdbd02158d6e5864a9cf43a"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+      "bytes": 153748,
+      "sha256": "854828994c2601425aad7be56236513ebe37f230b8adf4eacc7fd04fb203f659"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-form-choice-picker-renderer.test.ts",
+      "bytes": 56650,
+      "sha256": "038102c65b2c631f729a395d8eb633d69c754a68ca5ad606175c72f1ae516ac8"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-action-panel-submenus.test.ts",
+      "bytes": 25114,
+      "sha256": "a0191a8a342965490b96e83ad1740cfbaf6d5f2f1b8bec173c45cbab0d50612a"
+    }
+  ],
+  "checks": {
+    "files": 3,
+    "pass": 42,
+    "fail": 0,
+    "skip": 0,
+    "typecheckExit": 0
+  },
+  "scope": [
+    "Default and controlled field values",
+    "Default and custom filtering",
+    "Ordered tag removal and reselection",
+    "Typed callback sequence and semantic submitted values",
+    "Owned renderer CDP accessibility tree",
+    "Modern and legacy lazy action submenus",
+    "Layered query-clear, Back and Escape"
+  ],
+  "formReturnFocusScope": "Established source/DOM evidence remains separate; this scene checks popup Escape restoration and pushed-form draft/choice retention",
+  "appLaunched": false,
+  "wholeGoalComplete": false
+}
