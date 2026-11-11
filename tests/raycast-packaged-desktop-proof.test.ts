@@ -652,6 +652,13 @@ test('packaged Finder artwork selects an exclusive proof scene', () => {
   }
 })
 
+test('packaged Finder presentations proof selects an exclusive scene', () => {
+  assert.equal(packagedProofScene({ ownedFinderPresentationsOnly: true }), 'owned-finder-presentations')
+  for (const other of ['ownedFinderArtworkOnly', 'nativeOwnerOnly', 'artworkOnly']) {
+    assert.throws(() => packagedProofScene({ ownedFinderPresentationsOnly: true, [other]: true }), /exclusive proof scene/u)
+  }
+})
+
 for (const { title, label, scene, flag, otherScenes } of [
   { title: 'Form presentation', label: 'Form presentation', scene: 'form-presentation', flag: 'formPresentationOnly',
     otherScenes: ['dateControlsOnly'] },

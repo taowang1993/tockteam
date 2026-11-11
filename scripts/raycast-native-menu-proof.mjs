@@ -2,16 +2,105 @@
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { chmodSync, closeSync, constants as fsConstants, fstatSync, lstatSync, mkdirSync, openSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 import { build, stop } from 'esbuild'
 import { userRaycastMacToolchain } from './user-raycast-applications-build.mjs'
+import { hasOwnedChildRetired, spawnOwnedChild, watchTrackedChild } from './trusted-raycast-process.mjs'
 import { resolvePlaywrightBinding, pngDimensions } from './capture-tocktutor.mjs'
 
 const repo=resolve(import.meta.dirname,'..'),hash=b=>createHash('sha256').update(b).digest('hex'),read=p=>JSON.parse(readFileSync(p)),save=(p,x)=>writeFileSync(p,JSON.stringify(x,null,2)+'\n',{mode:0o600,flag:'wx'})
 const exec=promisify(execFile)
+
+export async function buildNativeMenuObserver(root){
+  assert.ok(resolve(root)===root,'Observer build root must be canonical')
+  const rootInfo=lstatSync(root,{bigint:true})
+  assert.ok(rootInfo.isDirectory()&&!rootInfo.isSymbolicLink()&&rootInfo.uid===BigInt(process.getuid())&&(Number(rootInfo.mode)&0o077)===0,
+    'Observer build root must be owned and private')
+  assert.equal(realpathSync(root),root)
+  const source=join(repo,'scripts/raycast-native-menu-observer.mm'),observer=join(root,'native-menu-observer.node')
+  assert.throws(()=>lstatSync(observer,{bigint:true}),{code:'ENOENT'},'Observer output already exists')
+  const sourceBytes=readFileSync(source),sourceSha256=hash(sourceBytes)
+  const [compiler,sdk]=userRaycastMacToolchain(),headers=join(repo,'.stage/node-runtime/include/node')
+  const args=['-arch',process.arch,'-mmacosx-version-min=12.0','-isysroot',sdk,'-std=c++17','-O2','-fobjc-arc','-Wall','-Wextra','-Werror',
+    '-bundle','-undefined','dynamic_lookup','-I',headers,'-framework','AppKit','-framework','CoreGraphics',source,'-o',observer]
+  const child=spawnOwnedChild(compiler+'++',args,{cwd:root,shell:false,detached:true,stdio:['ignore','pipe','pipe'],
+    env:{...process.env,TMPDIR:root,CLANG_MODULE_CACHE_PATH:join(root,'clang-cache')}})
+  const retire=watchTrackedChild(child)
+  let diagnostics='',outputBytes=0,overflowFailure,rejectOverflow
+  const overflow=new Promise((_,reject)=>{rejectOverflow=reject})
+  const collect=chunk=>{
+    outputBytes+=chunk.length
+    if(outputBytes>1024*1024){overflowFailure??=new Error('Native menu observer compiler output exceeded its bound');rejectOverflow(overflowFailure)}
+    else diagnostics+=chunk.toString('utf8')
+  }
+  child.stdout.on('data',collect);child.stderr.on('data',collect)
+  const closed=new Promise((resolveClose,rejectClose)=>{
+    child.once('error',rejectClose)
+    child.once('close',(code,signal)=>resolveClose({code,signal}))
+  })
+  let timer,compileError
+  try{
+    const result=await Promise.race([closed,overflow,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Native menu observer compilation timed out')),60000)})])
+    if(result.code!==0||result.signal!==null)throw new Error(`Native menu observer compiler failed (${result.code}, ${result.signal}): ${diagnostics}`)
+  }catch(error){compileError=overflowFailure??error}
+  finally{
+    clearTimeout(timer)
+    try{await retire(250)}catch(error){compileError=compileError?new AggregateError([compileError,error],'Observer compiler failed and retirement was incomplete'):error}
+  }
+  const compilerRetired=hasOwnedChildRetired(child,{group:true})
+  if(!compilerRetired)compileError=compileError??new Error('Native menu observer compiler retirement was not verified')
+  if(compileError)throw compileError
+  assert.equal(hash(readFileSync(source)),sourceSha256,'Native menu observer source changed during compilation')
+  chmodSync(observer,0o600)
+  const before=lstatSync(observer,{bigint:true})
+  assert.ok(before.isFile()&&!before.isSymbolicLink()&&before.uid===BigInt(process.getuid())&&(Number(before.mode)&0o077)===0,
+    'Compiled observer must be an owned private regular file')
+  assert.equal(realpathSync(observer),observer)
+  const identity=stat=>['dev','ino','uid','mode','size','mtimeNs','ctimeNs'].map(key=>String(stat[key]))
+  const fd=openSync(observer,fsConstants.O_RDONLY|fsConstants.O_NOFOLLOW|fsConstants.O_NONBLOCK)
+  let bytes
+  try{
+    assert.deepEqual(identity(fstatSync(fd,{bigint:true})),identity(before))
+    bytes=readFileSync(fd)
+    assert.deepEqual(identity(fstatSync(fd,{bigint:true})),identity(before))
+  }finally{closeSync(fd)}
+  assert.deepEqual(identity(lstatSync(observer,{bigint:true})),identity(before))
+  assert.ok(bytes.length>0&&bytes.length<=8*1024*1024,'Compiled observer exceeds its bounded size')
+  return {path:observer,sha256:hash(bytes),bytes:bytes.length,sourceSha256,compilerRetired}
+}
+
+export function inspectFinderMenuObserver(path,expectedSha256,operation,appearance){
+  const fs=process.getBuiltinModule('fs'),paths=process.getBuiltinModule('path'),crypto=process.getBuiltinModule('crypto'),modules=process.getBuiltinModule('module')
+  const full=stat=>Object.fromEntries(['dev','ino','uid','mode','size','mtimeNs','ctimeNs'].map(key=>[key,String(stat[key])]))
+  if(typeof path!=='string'||!paths.isAbsolute(path)||paths.basename(path)!=='native-menu-observer.node')
+    throw Error('Invalid private native menu observer path')
+  if(typeof expectedSha256!=='string'||! /^[a-f0-9]{64}$/u.test(expectedSha256))throw Error('Invalid native menu observer digest')
+  if(!['install','sample','inspect','restore'].includes(operation))throw Error('Native menu observer operation is not admitted')
+  if(operation==='sample'&&appearance!=='dark'&&appearance!=='light')throw Error('Native menu sample appearance is not admitted')
+  if(operation!=='sample'&&appearance!==undefined)throw Error('Unexpected native menu observer appearance')
+  const before=fs.lstatSync(path,{bigint:true})
+  if(!before.isFile()||before.isSymbolicLink()||before.uid!==BigInt(process.getuid())||(Number(before.mode)&0o077)!==0||before.size<=0n||before.size>8n*1024n*1024n)
+    throw Error('Native menu observer must be an owned private regular file')
+  if(fs.realpathSync(path)!==path)throw Error('Native menu observer path is not canonical')
+  const fd=fs.openSync(path,fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW|fs.constants.O_NONBLOCK)
+  let bytes
+  try{
+    const opened=fs.fstatSync(fd,{bigint:true});if(JSON.stringify(full(opened))!==JSON.stringify(full(before)))throw Error('Native menu observer identity changed')
+    bytes=fs.readFileSync(fd)
+    if(JSON.stringify(full(fs.fstatSync(fd,{bigint:true})))!==JSON.stringify(full(before)))throw Error('Native menu observer changed while reading')
+  }finally{fs.closeSync(fd)}
+  if(JSON.stringify(full(fs.lstatSync(path,{bigint:true})))!==JSON.stringify(full(before))||crypto.createHash('sha256').update(bytes).digest('hex')!==expectedSha256)
+    throw Error('Native menu observer pin changed')
+  const observer=modules.createRequire(process.execPath)(path)
+  const descriptor=Object.getOwnPropertyDescriptor(observer,operation==='sample'?'sampleFinderArtwork':operation)
+  if(!descriptor||typeof descriptor.value!=='function')throw Error('Pinned native menu observer operation is unavailable')
+  const serialized=operation==='sample'?descriptor.value(appearance):descriptor.value()
+  if(typeof serialized!=='string'||Buffer.byteLength(serialized)>131072)throw Error('Native menu observer result exceeded its bound')
+  return {succeeded:true,pid:process.pid,executable:process.execPath,snapshot:JSON.parse(serialized)}
+}
 export function nativeMenuCases(){return[{name:'Base Command',key:'k',code:40,flags:1,eventId:'action-0'},{name:'Option Alternate',key:'k',code:40,flags:5,eventId:'action-1',alternate:true},...[
   ['Return','enter',36],['Backspace','delete',51],['Forward Delete','deleteforward',117],['Tab','tab',48],['Escape','escape',53],['Home','home',115],['End','end',119],['Page Up','pageup',116],['Page Down','pagedown',121],['Left Arrow','arrowleft',123],['Right Arrow','arrowright',124],['Down Arrow','arrowdown',125],['Up Arrow','arrowup',126],
 ].map(([name,key,code],index)=>({name,key,code,flags:1,eventId:'action-'+(index+2)}))]}
@@ -20,11 +109,10 @@ export async function prepareNativeMenuPreview(root,scope){
   assert.ok(Date.now()+15000<scope.workEnd)
   for(const pin of scope.sourceReadonlyPins)assert.equal(hash(readFileSync(pin.path)),pin.sha256)
   const scene=join(root,'native-menu-scene');mkdirSync(scene,{mode:0o700})
-  const source=join(repo,'scripts/raycast-native-menu-observer.mm'),observer=join(root,'native-menu-observer.node'),nativePath=join(repo,'dist/user-raycast/menu-native.node'),[compiler,sdk]=userRaycastMacToolchain(),headers=join(repo,'.stage/node-runtime/include/node')
-  await exec(compiler+'++',['-arch',process.arch,'-mmacosx-version-min=12.0','-isysroot',sdk,'-std=c++17','-O2','-fobjc-arc','-Wall','-Wextra','-Werror','-bundle','-undefined','dynamic_lookup','-I',headers,'-framework','AppKit','-framework','CoreGraphics',source,'-o',observer],{timeout:60000,maxBuffer:1024*1024,env:{...process.env,TMPDIR:root,CLANG_MODULE_CACHE_PATH:join(root,'clang-cache')}})
+  const nativePath=join(repo,'dist/user-raycast/menu-native.node'),observerInfo=await buildNativeMenuObserver(root),observer=observerInfo.path
   const html='<!doctype html><html style="color-scheme:dark"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>Native Mac Menu Checks</title><style>body{margin:32px;background:#151515;color:#f5f5f5;font:16px -apple-system,sans-serif}h1{font-size:24px}li{margin:7px 0}p{color:#c4c4c4}pre{white-space:pre-wrap}</style></head><body data-proof-mode="isolated-native-menu"><h1>Native Mac Menu Checks</h1><p>Checking this app’s menu and local key events. No keys are sent to other apps.</p><div id="result">Waiting for Native Checks…</div></body></html>'
   writeFileSync(join(scene,'fixture.html'),html,{mode:0o600,flag:'wx'})
-  const prepared={scene,deadline:Math.min(scope.captureEnd,scope.workEnd-30000),mode:'isolated-native-menu',nativePath,nativeSha256:hash(readFileSync(nativePath)),observer,observerSha256:hash(readFileSync(observer)),observerSourceSha256:hash(readFileSync(source)),cases:nativeMenuCases(),files:[{name:'fixture.html',sha256:hash(Buffer.from(html))}],projectionMethod:'Actual first-party production native module and Desktop menu controller; process-local AppKit observer, native object readback and locally constructed, never posted, keyboard events. Inert first-party tree; no extension, global input, Accessibility, clipboard, account, full Desktop or installed claim.'}
+  const prepared={scene,deadline:Math.min(scope.captureEnd,scope.workEnd-30000),mode:'isolated-native-menu',nativePath,nativeSha256:hash(readFileSync(nativePath)),observer,observerSha256:observerInfo.sha256,observerBytes:observerInfo.bytes,observerSourceSha256:observerInfo.sourceSha256,observerCompilerRetired:observerInfo.compilerRetired,cases:nativeMenuCases(),files:[{name:'fixture.html',sha256:hash(Buffer.from(html))}],projectionMethod:'Actual first-party production native module and Desktop menu controller; process-local AppKit observer, native object readback and locally constructed, never posted, keyboard events. Inert first-party tree; no extension, global input, Accessibility, clipboard, account, full Desktop or installed claim.'}
   const main=`import assert from 'node:assert/strict';import{readFileSync,writeFileSync}from'node:fs';import{createHash}from'node:crypto';import{createRequire}from'node:module';import{app,BrowserWindow,nativeTheme}from'electron';import{createUserRaycastMacMenu}from'./src/user-raycast-mac-menu.ts';import{createUserRaycastDesktopMenu}from'./src/user-raycast-desktop-menu.ts';
 const root=${JSON.stringify(root)},p=${JSON.stringify(prepared)},sha=b=>createHash('sha256').update(b).digest('hex'),delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function run(){await app.whenReady();nativeTheme.themeSource='dark';assert.ok(app.commandLine.hasSwitch('use-mock-keychain'));for(const [file,digest]of[[p.nativePath,p.nativeSha256],[p.observer,p.observerSha256]])assert.equal(sha(readFileSync(file)),digest);const window=new BrowserWindow({show:false,width:1512,height:949,focusable:false,webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false}});window.webContents.setWindowOpenHandler(()=>({action:'deny'}));window.webContents.session.setPermissionRequestHandler((_w,_p,reply)=>reply(false));window.webContents.session.setPermissionCheckHandler(()=>false);await window.loadURL(${JSON.stringify(pathToFileURL(join(scene,'fixture.html')).href)});window.showInactive();
