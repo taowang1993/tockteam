@@ -1,0 +1,18 @@
+{
+  "schema": "root-verified-f25-matrix-binding/v1",
+  "draftSha256": "aa7c3b47abd66d1b90974e8a9cf05d1fad88d8b573b38b34b4fe630171ff60da",
+  "actualArchiveSha256": "bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189",
+  "compiledInput": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-build.noindex-0kn0xe/hud-build/main.js",
+  "compiledBytes": 4497334,
+  "compiledSha256": "6f03987a51d2ad00e8a1cd627e3ebb56609c83c0759257a3f4a60acbbbff84f5",
+  "matchesPinnedSealedMainHash": true,
+  "allExactByteSectionsVerified": true,
+  "allZeroBasedHookLinesVerified": true,
+  "unpackedChildResolutionHashesVerified": true,
+  "currentSourceBlobsMatchF25": true,
+  "checkoutDistIsProtectedOlderOutput": true,
+  "packagingLaunchInstallFlagsArePackagingOnly": true,
+  "staticOnly": true,
+  "appLaunched": false,
+  "rootReviewFindings": 0
+}

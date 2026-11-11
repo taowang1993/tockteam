@@ -1,0 +1,32 @@
+{
+  "schema": "launcher-current-bundled-f25-retirement/v1",
+  "verificationSha256": "3815ad93377cb0dbe2dd2d8ec5b1b2d5cd9ae724171571e804bcbbab2336c26b",
+  "archiveManifestSha256": "adcc8a826307bd233054ca10bd2172e891e89bd358f6c78d5d48490ed09f400a",
+  "rootsRemoved": [
+    "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-KwgVKl",
+    "/Users/taowang/projects/tockteam/.cache/raycast-current-bundled-f25-supervision.noindex-WCNE8A"
+  ],
+  "transitionRemovedWithConsumerRoot": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-KwgVKl/transition.noindex",
+  "actorsAbsent": 176,
+  "packagePreserved": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app",
+  "captures": 3,
+  "protectedFilesUnchanged": 16635,
+  "profileEntriesPreservedBeforeRetirement": 1384,
+  "limitations": {
+    "accounts": false,
+    "externalNetwork": false,
+    "globalInput": false,
+    "clipboard": false,
+    "keychainInteraction": false,
+    "nativeLoadProbe": false,
+    "nativeMenuApply": false,
+    "systemInstallation": false,
+    "realBrowserNavigation": false,
+    "realClipboardWrite": false,
+    "nativeEffects": false,
+    "wholeGoalComplete": false,
+    "acceptance": "The bundled Translate, Kaomoji, and Can I Use views were verified from three canonical dark captures. Language-set persistence and restart recovery were recorded. Kaomoji copy and Can I Use browser actions were denied by the bounded proof. No account access, real browser navigation, real clipboard write, native effect, or whole-goal completion is claimed."
+  },
+  "retired": true,
+  "wholeGoalComplete": false
+}

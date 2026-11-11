@@ -1,0 +1,205 @@
+{
+  "schema": "f25-matrix-binding-draft/v1",
+  "status": "static_only",
+  "purpose": "Bind existing proof resolvers and effect-denial checks to the sealed f25 package. This is evidence for resolver configuration, not launch authorization or a runtime acceptance receipt.",
+  "product": {
+    "packageProof": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/result.json",
+      "sha256": "37ff9a66ec63d480b80ece366e9292498a5d0c19cf7ff1d1d964396310856535"
+    },
+    "sourceRevision": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+    "sourceBlobPins": {
+      "src/main.ts": "1524bd2d469faad629733002b0310c316313ad5a",
+      "src/launcher-proof-mode.ts": "cad445f72fc7e99aeee98a6a8925f5bec8113130",
+      "src/user-raycast-manager.ts": "d89c2f1066b062563243297433b4ae01758ba8ff",
+      "src/user-raycast-desktop-hud.ts": "5703c52ba4431b276a76ef65a7411bc23587721a"
+    },
+    "repackReceipt": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/repack-receipt.json",
+      "sha256": "b79742addbd84c8e211c1ce08e01493e50d5b1951c62e768ae81d2b455faf64b",
+      "compiledInput": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-build.noindex-0kn0xe/hud-build/package-input-hud.json",
+        "sha256": "232265f7aac1439d54525200389dbad996ecbe329c2922df2fed110b99bb047c"
+      },
+      "productChanges": [
+        "src/launcher-proof-mode.ts",
+        "src/main.ts",
+        "src/user-raycast-desktop-hud.ts",
+        "src/user-raycast-manager.ts"
+      ],
+      "archiveDelta": [
+        {
+          "path": "dist/main.js",
+          "bytes": 4497334,
+          "sha256": "6f03987a51d2ad00e8a1cd627e3ebb56609c83c0759257a3f4a60acbbbff84f5"
+        }
+      ],
+      "unchangedArchiveFiles": 3895
+    },
+    "bundle": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app",
+      "sha256": "de16dc53778829883c69f2508960e48252563984dfc0a5d562c586a656ca7189",
+      "signatureVerified": true,
+      "installed": false,
+      "launched": false
+    },
+    "asar": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "sha256": "bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189"
+    },
+    "compiledMain": {
+      "archivePath": "dist/main.js",
+      "sha256": "6f03987a51d2ad00e8a1cd627e3ebb56609c83c0759257a3f4a60acbbbff84f5"
+    }
+  },
+  "debuggerHooks": [
+    {
+      "name": "color-before",
+      "zeroBasedLine": 108940,
+      "exactLine": "if (!userRaycastMenuTray) {"
+    },
+    {
+      "name": "color-native",
+      "zeroBasedLine": 108943,
+      "exactLine": "userRaycastMenuTray = new Tray(icon);"
+    },
+    {
+      "name": "notion-resolver",
+      "zeroBasedLine": 25408,
+      "exactLine": "const lookup2 = options.applications;"
+    },
+    {
+      "name": "notion-caller",
+      "zeroBasedLine": 33807,
+      "exactLine": "await resolveUserRaycastPreferenceApplications("
+    }
+  ],
+  "bundledChildren": {
+    "sealedUnpackedTree": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist",
+    "resolutionHash": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+    "hashesVerifiedFromSealedChildAndResolutionBytes": true,
+    "entries": [
+      {
+        "name": "Google Translate",
+        "directory": "dist/trusted-raycast",
+        "childHash": "8dceb3faaea5fefe47d10b19065b577b7e4db56dde80a85ee13b5b919b98f69c"
+      },
+      {
+        "name": "Kaomoji Search",
+        "directory": "dist/trusted-raycast-kaomoji",
+        "childHash": "e26e4fd11913a82ffd79b913bf35b28a06ee0f08d4f20780eea5e64763998e76"
+      },
+      {
+        "name": "Can I Use",
+        "directory": "dist/trusted-raycast-can-i-use",
+        "childHash": "bf8f2fb0938da6034045cbe90d420bce74db523bf44569143ef7ba55a2b03bc8"
+      }
+    ],
+    "existingResolver": {
+      "path": "scripts/raycast-bundled-installed-proof-scene.mjs",
+      "environmentAccessArchive": "1279e9013ab68aca2f524ca237dc8e179bf79602438081d7edb3b8b05a4026e2",
+      "environmentAccessChildrenMatchesSealedF25": true,
+      "f25ArchiveAlreadyInReviewedAsarSet": false
+    },
+    "note": "Direct SHA-256 of each sealed f25 unpacked child.mjs and resolution.mjs matches this map. These child hashes match the existing environmentAccessChildren set, not the older default expectedChild values. The existing resolver archive literal is 1279e9… and does not include f25's verified bf531a… app.asar; add explicit f25 archive membership while reusing this exact child set and resolution hash."
+  },
+  "effectDenials": {
+    "currentManagerCallbackBlock": {
+      "startByteOffset": 4350712,
+      "byteLength": 4845,
+      "sha256": "f7b44460b0000a9c0d54f34f82299120867079ad0929b898b2946efd4591ed25",
+      "boundary": "From trustedRaycast = new TrustedRaycastManager({ through the close of openGoogleTranslate.",
+      "changedFromPrior": true
+    },
+    "priorManagerCallbackBlock": {
+      "startByteOffset": 4333140,
+      "byteLength": 4845,
+      "sha256": "23fff08fc23f10f1f4a79b29f44a3f51c37860fce0b950c32454042a04986da6",
+      "note": "The old complete block is absent from f25; do not assert that this whole block is unchanged."
+    },
+    "callbacks": [
+      {
+        "name": "openCanIUse",
+        "startByteOffset": 4351726,
+        "byteLength": 204,
+        "sha256": "7ea353b3964c3b672b78a16d64b9d3d0dc18ac41513a9c77a0c0cb8d12e99683",
+        "denialPredicate": "if (trustedRaycastDenyEffectsProofEnabled) throw new Error(\"Browser opening is disabled in the bounded visual proof\");",
+        "effectOrdering": "Denial precedes openDesktopExternal.",
+        "relationToPrior": "Whole callback byte-identical to the prior callback."
+      },
+      {
+        "name": "copyText",
+        "startByteOffset": 4353093,
+        "byteLength": 591,
+        "sha256": "421f0e841544d6de21e2d492101a032ebacb04c9f8627804b2df1dc6711e6f4b",
+        "denialPredicate": "if (trustedRaycastDenyEffectsProofEnabled) throw new Error(\"Clipboard Copy is disabled in the bounded visual proof\");",
+        "effectOrdering": "Denial precedes copyTrustedRaycastText.",
+        "relationToPrior": "Whole callback differs only by generated helper alias join33 to join34; denial predicate is byte-identical."
+      }
+    ],
+    "stableGuardAnchors": [
+      {
+        "name": "main-deny-effects-assignment",
+        "byteLength": 166,
+        "sha256": "950bf60a7989a973ada4cbc790ed10f9e82d385d4d2d32bad400cefd26c388f1",
+        "f25ByteOffset": 4203564
+      },
+      {
+        "name": "external-shell-wrapper",
+        "byteLength": 118,
+        "sha256": "210212a2edc85a91ec1816bf116b89ab2b2c901ff0bbd80a97eeb9346949d959",
+        "f25ByteOffset": 4252348
+      },
+      {
+        "name": "authenticated-first-use-entry",
+        "byteLength": 334,
+        "sha256": "c686ba2eab23a20f8f0e5c471b44777bf31f451a8f6559f339efcf25e36ac2fc",
+        "f25ByteOffset": 4195554
+      }
+    ]
+  },
+  "proofMode": {
+    "mainPredicateSource": "src/main.ts:352: trustedRaycastDenyEffectsProofEnabled = launcherProofMode.installedFirstUse || (!app.isPackaged && process.env.TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF === '1')",
+    "installedFirstUseRequirements": "src/launcher-proof-mode.ts:129-130 requires packaged app, packaged smoke, inactive mode, deny-effects request, authenticated IPC, and valid nonce.",
+    "smokeRunnerSetup": "scripts/launcher-packaged-smoke.mjs:1047-1055 adds --use-mock-keychain on Darwin, LAUNCHER_INSTALLED_FIRST_USE_FLAG, explicit user-data-dir, and smoke flag; lines 1064-1072 set inactive mode, nonce, deny-effects environment, and IPC channel.",
+    "packagedProofCall": "scripts/raycast-packaged-desktop-proof.mjs:488 launches with approved main display, inactiveVisualProof:true, preserveHome:true, and workbenchOnly:true.",
+    "staticOnly": true
+  },
+  "existingSafeChecks": {
+    "unitTests": [
+      "tests/launcher-installed-first-use.test.ts:38-64",
+      "tests/trusted-raycast-effect-callback.test.ts:5-12",
+      "tests/trusted-raycast-clipboard-proof.test.ts",
+      "tests/raycast-packaged-desktop-proof.test.ts:391-403 and 523-572"
+    ],
+    "bundledBehaviorScripts": [
+      "scripts/trusted-raycast-can-i-use-installed-proof.mjs:88-89 opens the browser action and waits for the refusal alert.",
+      "scripts/raycast-bundled-installed-proof-scene.mjs:100-103 invokes clipboard copy, waits for refusal, and verifies state did not change."
+    ],
+    "excludedTests": [
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ],
+    "executedDuringThisReview": false
+  },
+  "controlled26RunnerReview": {
+    "runner": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/run-root.mjs",
+    "diffScope": "Only the exact controlled26 four-test selection and TOCKTEAM_OWNED_CHECK_ROOT fixture-root env binding.",
+    "selection": [
+      "tests/user-raycast-appearance-runtime.test.ts",
+      "tests/user-raycast-launch.test.ts",
+      "tests/user-raycast-open-with-runtime.test.ts",
+      "tests/user-raycast-search-dropdown-runtime.test.ts"
+    ],
+    "ownership": "Uses spawnOwnedChild, watchTrackedChild, stopTrackedChild, requires owned-child retirement before temporary-root cleanup, and --check-only returns before effects.",
+    "reviewFindings": 0
+  },
+  "reviewLimitations": {
+    "runtimeMatrixAccepted": false,
+    "appLaunchedDuringReview": false,
+    "testsRunDuringReview": false,
+    "buildRunDuringReview": false,
+    "osProbeRunDuringReview": false,
+    "freshF25RuntimeAcceptanceClaimed": false
+  }
+}
