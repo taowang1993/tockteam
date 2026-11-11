@@ -85,15 +85,25 @@ test('background proof waits for a terminal successful outcome, not a merely pen
 })
 
 test('the generated proof supplies the selected Main factory with a per-session application provider that denies native reads', async () => {
-  const text = commandOwnerMain('/private/owned-fixture', {}), source = ts.createSourceFile('entry.ts', text, ts.ScriptTarget.ES2024, true), dependencies: string[] = [], constructors: string[] = []
-  const find = (node: ts.Node): void => { if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'userRaycastApplications') dependencies.push(node.initializer!.getText(source)); if (ts.isNewExpression(node) && node.expression.getText(source) === 'UserRaycastCommandOwner') constructors.push(node.getText(source)); ts.forEachChild(node, find) }; find(source)
-  assert.equal(dependencies.length, 1, 'Generated Main is missing its application-read dependency'); assert.equal(constructors.length, 1)
+  const text = commandOwnerMain('/private/owned-fixture', {}), source = ts.createSourceFile('entry.ts', text, ts.ScriptTarget.ES2024, true)
+  const dependencies = new Map<string, string>(), constructors: string[] = []
+  const find = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) && ['launcherProofMode', 'userRaycastApplications'].includes(node.name.getText(source))) {
+      dependencies.set(node.name.getText(source), node.initializer!.getText(source))
+    }
+    if (ts.isNewExpression(node) && node.expression.getText(source) === 'UserRaycastCommandOwner') constructors.push(node.getText(source))
+    ts.forEachChild(node, find)
+  }
+  find(source)
+  assert.deepEqual([...dependencies.keys()].sort(), ['launcherProofMode', 'userRaycastApplications'])
+  assert.equal(constructors.length, 1)
   let configuration: any, managerOptions: any
   const refuseCatalogRead = () => { throw Error('Catalog reads are prohibited in this first-party fixture') }
   const userRaycastCatalog = { idOf: refuseCatalogRead, installation: refuseCatalogRead, resolveInstall: refuseCatalogRead }
   const context: Record<string, unknown> = { UserRaycastCommandOwner: class { constructor(options: unknown) { configuration = options } }, UserRaycastManager: class { constructor(options: unknown) { managerOptions = options } }, join, userRaycastCatalog, userRaycastInstall: {}, trustedCandidateRoot: '/private/owned-fixture', runtimePaths: () => ({ nodeBinary: process.execPath }), app: { isPackaged: true }, process: { env: {} } }
   const evaluate = (code: string): any => runInNewContext(ts.transpileModule(`(${code})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, context)
-  context.userRaycastApplications = evaluate(dependencies[0]!); evaluate(constructors[0]!)
+  for (const [name, initializer] of dependencies) context[name] = evaluate(initializer)
+  evaluate(constructors[0]!)
   const targetInstall = { fixture: 'Actual Runtime Installation' }
   configuration.createManager({ mode: 'view', launchType: 'userInitiated' }, { onMessage: () => {}, onError: () => {} }, targetInstall)
   assert.equal(managerOptions.install, targetInstall)

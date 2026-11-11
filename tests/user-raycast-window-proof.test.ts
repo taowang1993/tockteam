@@ -93,7 +93,7 @@ for (const [mode, pop] of [['no-view', 'immediate'], ['view', 'immediate'], ['vi
     const context: Record<string, unknown> = {
       UserRaycastCommandOwner, UserRaycastManager: TrackedManager, createUserRaycastDesktopWindowCloser,
       userRaycastSelection: selection, userRaycastCatalog: catalog, userRaycastSelections: refusingUserRaycastSelections(),
-      trustedRaycastOrigin: { current: undefined }, userRaycastSourceBusy: false, quitting: false, trustedRaycastDenyEffectsProofEnabled: false,
+      trustedRaycastOrigin: { current: undefined }, userRaycastSourceBusy: false, quitting: false, trustedRaycastDenyEffectsProofEnabled: false, launcherProofMode: {},
       BrowserWindow: { getAllWindows: () => [window, foreign] }, launcherWindowRegistry: { roleOf: (value: unknown) => value === window ? 'launcher' : 'utility' },
       launcherController: { canHideForOwner: (id: number) => id === 42, hideForOwner: (id: number) => {
         assert.equal(id, 42); assert.ok(receipts.some(receipt => receipt.kind === 'windowApplied' && receipt.disposition === 'applied'))
@@ -214,7 +214,7 @@ test('root search applies a real no-view close while startup confirmation is del
   const context: Record<string, unknown> = {
     UserRaycastCommandOwner, UserRaycastManager: TrackedManager, createUserRaycastDesktopWindowCloser,
     userRaycastSelection: selection, userRaycastCatalog: catalog, userRaycastSelections: refusingUserRaycastSelections(),
-    trustedRaycastOrigin: { current: undefined }, userRaycastSourceBusy: false, quitting: false, trustedRaycastDenyEffectsProofEnabled: false,
+    trustedRaycastOrigin: { current: undefined }, userRaycastSourceBusy: false, quitting: false, trustedRaycastDenyEffectsProofEnabled: false, launcherProofMode: {},
     BrowserWindow: { getAllWindows: () => [window, foreign] }, launcherWindowRegistry: { roleOf: (value: unknown) => value === window ? 'launcher' : 'utility' },
     launcherController: { canHideForOwner: (id: number) => id === 42, hideForOwner: (id: number) => {
       assert.equal(id, 42); assert.ok(receipts.some(receipt => receipt.kind === 'windowApplied' && receipt.disposition === 'applied'))

@@ -40,6 +40,8 @@ export function commandOwnerManifest() {
 export function commandOwnerMain(root, prepared) {
   const binding = argumentMainBindings({ commandOwner: true, installationSelection: prepared.installationSelection === true })
   return `import assert from 'node:assert/strict';import{readFileSync,writeFileSync}from'node:fs';import{createHash}from'node:crypto';import{join}from'node:path';import{app,BrowserWindow,ipcMain}from'electron';
+import{isOwnedFinderArtworkProofLookup}from'./src/launcher-proof-mode.ts';
+const launcherProofMode=Object.freeze({});
 import{requestUserRaycastPreferenceSelection}from'./src/user-raycast-file-picker.ts';import{UserRaycastInstall}from'./src/user-raycast-install.ts';import{UserRaycastInstallCatalog}from'./src/user-raycast-catalog.ts';import{UserRaycastInstallSelection}from'./src/user-raycast-install-selection.ts';import{UserRaycastManager as Engine}from'./src/user-raycast-manager.ts';import{UserRaycastCommandOwner}from'./src/user-raycast-command-owner.ts';import{registerUserRaycastIpcHandlers}from'./src/user-raycast-ipc.ts';import{USER_RAYCAST_IPC}from'./src/user-raycast-contract.ts';import{createLauncherIpcGuard,createLauncherUrlPolicy,applyLauncherSessionPolicy}from'./src/launcher-security.ts';
 async function run(){const root=${JSON.stringify(root)},prepared=${JSON.stringify(prepared)};assert.ok(process.argv.includes('--use-mock-keychain'));assert.ok(Date.now()<prepared.deadline);for(const file of prepared.files)assert.equal(createHash('sha256').update(readFileSync(join(prepared.scene,file.name))).digest('hex'),file.sha256);
 assert.equal(createHash('sha256').update(readFileSync(prepared.nodePath)).digest('hex'),prepared.nodeSha256);
