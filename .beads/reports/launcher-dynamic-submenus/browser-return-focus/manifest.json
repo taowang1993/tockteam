@@ -1,0 +1,58 @@
+{
+  "sourcePins": "../return-focus-input.json",
+  "originalHandle": 94675,
+  "terminal": true,
+  "exitCode": 0,
+  "originalRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/return-focus-tmp.noindex-vlso7C/tockteam-submenu-browser-ehBmuE",
+  "rootVisuallyInspected": true,
+  "allFourPNGsByteIdenticalToPreviouslyInspectedCaptures": true,
+  "files": [
+    {
+      "name": "submenu-root-dark.png",
+      "bytes": 89882,
+      "sha256": "61c6eb411b68d6ff74506852a7d46e9bf4319b1f05429db8f5b3d72d13458e7b"
+    },
+    {
+      "name": "submenu-search-dark.png",
+      "bytes": 81122,
+      "sha256": "b34690b88668d6d23ee9edf5402e4ee23c9d456f3e03952594c1290aa9325860"
+    },
+    {
+      "name": "submenu-nested-dark.png",
+      "bytes": 86819,
+      "sha256": "1c80c7d570108e08cfa774b4cda6f64f7086688537e5e81cc63bb65db94ce456"
+    },
+    {
+      "name": "submenu-loading-dark.png",
+      "bytes": 79931,
+      "sha256": "4bb3c78d16f7cd3b69150acb38252257d3b564ada5e3b043dff13e8c1a56234a"
+    },
+    {
+      "name": "artifact.json",
+      "bytes": 254,
+      "sha256": "68e6bb8496c5b37937ccb1b602c9faefa4c9f613e1e8d3f51fa77df8c7e605af"
+    },
+    {
+      "name": "cleanup.json",
+      "bytes": 12214,
+      "sha256": "b193a225f40ff22f04d8f2f914fe2949f48d98cac29c00d9a790d8f66e8368b8"
+    },
+    {
+      "name": "result.txt",
+      "bytes": 5421,
+      "sha256": "53c4a1ccd12175732a0f456598e5e2cf3e2d7866ca8e44b3f6537d2054c1b37a"
+    },
+    {
+      "name": "interactions.txt",
+      "bytes": 5729,
+      "sha256": "b119b496b326b33748f7c4dbab79fbf24975fc164e745a35c6b6136252eeab4d"
+    },
+    {
+      "name": "playwright.json",
+      "bytes": 223,
+      "sha256": "f2b079bf22be2037fba19094c564926d5f628402a77f9848b3150b8c79c3f5cb"
+    }
+  ],
+  "installed": false,
+  "native": false
+}

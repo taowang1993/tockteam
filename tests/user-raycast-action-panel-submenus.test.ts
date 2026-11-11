@@ -355,3 +355,19 @@ test('an empty submenu without search focuses Back so Escape can return to its p
   assert.equal(f.panel.opened, true)
   assert.deepEqual(f.events, [])
 })
+
+test('closing skips a previously focused control that became disabled', (t: TestContext) => {
+  for (const tag of ['input', 'textarea', 'select', 'button', 'fieldset'] as const) {
+    const f = fixture({ type: 'raycast-action-panel', props: {}, children: [action('action-0', 'Run Action')] })
+    t.after(() => { f.panel.dispose(); f.dom.window.close() })
+    const previous = f.document.createElement(tag === 'fieldset' ? 'input' : tag)
+    const group = f.document.createElement('fieldset')
+    group.append(previous); f.document.body.prepend(group); previous.focus()
+    assert.equal(f.document.activeElement, previous)
+    f.panel.toggle()
+    if (tag === 'fieldset') group.disabled = true
+    else previous.disabled = true
+    f.panel.close()
+    assert.equal(f.document.activeElement, f.panel.element.querySelector('button[aria-label="Actions"]'), `A disabled ${tag} cannot retain return-focus ownership`)
+  }
+})

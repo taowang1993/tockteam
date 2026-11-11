@@ -1,0 +1,52 @@
+### Browser `submenu-97637-725f0ffc00e7` opened with pid 97694.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:62518');
+```
+### Page
+- Page URL: http://127.0.0.1:62518/
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-11-11T20-47-46-033Z.yml)
+### Result
+{"facts":{"width":1512,"height":949,"scale":2,"theme":"dark","skin":null,"dark":true,"route":"/"},"result":{"events":[{"sessionId":"submenu-browser-session","revision":1,"eventId":"submenu-0","requestId":"submenu-request-1","kind":"submenuOpened"},{"sessionId":"submenu-browser-session","revision":3,"eventId":"submenu-0","requestId":"submenu-request-2","kind":"submenuSearchChanged","value":"東京"},{"sessionId":"submenu-browser-session","revision":5,"eventId":"submenu-0","requestId":"submenu-request-3","kind":"submenuSearchChanged","value":""},{"sessionId":"submenu-browser-session","revision":7,"eventId":"action-3","kind":"action"}],"openCount":1,"currentRevision":7,"errors":[]},"errors":[],"network":[],"mode":"isolated renderer; no installed or native proof"}
+### Ran Playwright code
+```js
+await (async page => {
+    const check=(value,message)=>{if(!value)throw Error(message)};
+    const errors=[];page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
+    const network=[];await page.route('**/*',route=>{const url=new URL(route.request().url());if(url.origin===new URL(page.url()).origin)return route.continue();network.push(url.origin);return route.abort()});
+    await page.reload();
+    await page.getByRole('button',{name:'Actions',exact:true}).waitFor();
+    const facts=await page.evaluate(()=>({width:innerWidth,height:innerHeight,scale:devicePixelRatio,theme:document.documentElement.style.colorScheme,skin:document.documentElement.dataset.tockteamSkin??null,dark:document.body.hasAttribute('data-ds-dark-theme'),route:location.pathname}));
+    check(facts.width===1512&&facts.height===949&&facts.scale===2,'exact screenshot geometry');check(facts.theme==='dark'&&facts.skin===null&&facts.dark&&facts.route==='/','built-in dark component route');
+    await page.getByRole('button',{name:'Actions',exact:true}).click();
+    check(await page.getByRole('option',{name:'More Tools',exact:true}).count()===1,'root submenu row');
+    check(await page.getByRole('option',{name:'Café Notes',exact:true}).count()===0,'no child leakage');
+    await page.screenshot({path:"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/return-focus-tmp.noindex-vlso7C/tockteam-submenu-browser-ehBmuE/submenu-root-dark.png"});
+    await page.getByRole('option',{name:'More Tools',exact:true}).click();
+    await page.getByRole('option',{name:'Café Notes',exact:true}).waitFor();
+    check(await page.evaluate(()=>window.proof.openCount===1),'one lazy open');
+    const search=page.locator('[data-slot="action-panel"] input[role="combobox"]');await search.fill('東京');
+    await page.waitForFunction(()=>window.proof.events.some(event=>event.kind==='submenuSearchChanged'&&event.value==='東京'));
+    await page.waitForFunction(()=>document.querySelector('[role="listbox"][aria-label="Available Actions"]')?.getAttribute('aria-busy')==='false');
+    await page.getByRole('option',{name:'東京 Search',exact:true}).waitFor();check(await search.inputValue()==='東京','query survives callback patches');
+    await page.screenshot({path:"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/return-focus-tmp.noindex-vlso7C/tockteam-submenu-browser-ehBmuE/submenu-search-dark.png"});
+    await search.press('Escape');await page.getByRole('option',{name:'Advanced Tools',exact:true}).click();
+    await page.getByRole('option',{name:'Résumé Builder',exact:true}).waitFor();
+    check(await page.evaluate(()=>window.proof.openCount===1),'no callback on callback-free nested submenu');
+    await page.screenshot({path:"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/return-focus-tmp.noindex-vlso7C/tockteam-submenu-browser-ehBmuE/submenu-nested-dark.png"});
+    await page.getByRole('option',{name:'Résumé Builder',exact:true}).click();
+    await page.waitForFunction(()=>window.proof.events.some(event=>event.kind==='action'&&event.eventId==='action-3'));
+    check(await page.getByRole('button',{name:'Actions',exact:true}).getAttribute('aria-expanded')==='false','child action closes the panel');
+    await page.getByRole('button',{name:'Actions',exact:true}).click();await page.getByRole('option',{name:'Loading Tools',exact:true}).click();
+    check(await page.getByRole('button',{name:'Back',exact:true}).evaluate(element=>element===document.activeElement),'empty non-searchable submenu focuses Back');
+    await page.screenshot({path:"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/return-focus-tmp.noindex-vlso7C/tockteam-submenu-browser-ehBmuE/submenu-loading-dark.png"});
+    await page.getByRole('button',{name:'Back',exact:true}).press('Escape');
+    check(await page.getByRole('option',{name:'Loading Tools',exact:true}).count()===1,'Escape leaves empty submenu');
+    const result=await page.evaluate(()=>({events:window.proof.events,openCount:window.proof.openCount,currentRevision:window.proof.currentRevision,errors:window.proof.errors}));
+    check(errors.length===0&&result.errors.length===0&&network.length===0,JSON.stringify({errors,fixture:result.errors,network}));
+    await page.evaluate(()=>window.proof.dispose());return {facts,result,errors,network,mode:'isolated renderer; no installed or native proof'};
+  })(page);
+```
+Browser 'submenu-97637-725f0ffc00e7' closed
+

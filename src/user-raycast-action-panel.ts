@@ -116,8 +116,8 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
     options.changed()
     trigger.setAttribute('aria-expanded', 'false'); search.removeAttribute('aria-activedescendant')
     if (restore) {
-      const target = previousFocus !== document.body && previousFocus?.isConnected && !previousFocus.closest('[hidden], [inert], [aria-hidden="true"]') && !isDisabledButton(previousFocus) ? previousFocus : trigger
-      if (target.isConnected && !target.closest('[hidden]') && !isDisabledButton(target)) target.focus()
+      const target = previousFocus !== document.body && previousFocus?.isConnected && !previousFocus.closest('[hidden], [inert], [aria-hidden="true"]') && !previousFocus.matches(':disabled') ? previousFocus : trigger
+      if (target.isConnected && !target.closest('[hidden]') && !target.matches(':disabled')) target.focus()
       else if (hadFocus) options.restoreFocus()
     } else if (hadFocus) options.restoreFocus()
   }
@@ -352,4 +352,3 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
     dispose() { close(false); disposed = true; source = []; scopes = []; document.removeEventListener('pointerdown', outside); document.removeEventListener('focusin', outside); element.remove() },
   }
 }
-function isDisabledButton(value: HTMLElement): boolean { return value.tagName === 'BUTTON' && (value as HTMLButtonElement).disabled }

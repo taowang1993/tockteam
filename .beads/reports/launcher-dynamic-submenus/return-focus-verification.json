@@ -1,0 +1,45 @@
+{
+  "previousCheckpoint": "e60cf187ee9d217332cccdee69cb2057eb485781",
+  "sourcePins": "return-focus-input.json",
+  "checks": 434,
+  "files": 46,
+  "tests": {
+    "originalHandle": 12678,
+    "terminal": true,
+    "exitCode": 0,
+    "log": "return-focus-all.tap",
+    "concurrency": 2
+  },
+  "types": {
+    "originalHandle": 48382,
+    "terminal": true,
+    "exitCode": 0,
+    "log": "return-focus-types.log"
+  },
+  "browser": {
+    "originalHandle": 94675,
+    "terminal": true,
+    "exitCode": 0,
+    "log": "return-focus-browser.log",
+    "manifest": "browser-return-focus/manifest.json",
+    "observedActors": 8
+  },
+  "review": {
+    "allThreeReferences": true,
+    "additionalConfirmedFindingsFixed": 1,
+    "remaining": 0
+  },
+  "cleanup": {
+    "runTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/return-focus-tmp.noindex-vlso7C",
+    "identity": {
+      "dev": 16777234,
+      "ino": 583129297,
+      "uid": 501
+    },
+    "removed": true,
+    "browserArchive": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/browser-history/04",
+    "socketRemoved": true,
+    "residue": []
+  },
+  "featureOrGoalComplete": false
+}
