@@ -52,7 +52,7 @@ export function createUserRaycastDesktopAlerts(options: {
         if (!current()) throw Error('Confirmation owner is no longer current')
         window = options.createWindow({
           x: Math.round(area.x + (area.width - width) / 2), y: Math.round(area.y + (area.height - height) / 2), width, height,
-          title: 'TockLauncher Confirmation', ...(captured.parent ? { parent: captured.parent, modal: true } : {}),
+          title: 'TockLauncher Confirmation', ...(captured.parent ? { parent: captured.parent, modal: !inactive } : {}),
           show: false, focusable: !inactive, frame: false, transparent: true, alwaysOnTop: true, skipTaskbar: true,
           resizable: false, minimizable: false, maximizable: false, fullscreenable: false, hasShadow: false,
           webPreferences: { preload: options.preloadPath, sandbox: true, contextIsolation: true, nodeIntegration: false, webSecurity: true, webviewTag: false, javascript: true, spellcheck: false, partition: `tockteam-user-raycast-alert-${randomUUID()}` },

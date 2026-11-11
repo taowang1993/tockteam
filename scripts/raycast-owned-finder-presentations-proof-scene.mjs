@@ -181,7 +181,7 @@ async function captureConfirmation(launcher, { inspectConfirmation, shot, appear
   const refused = observed.replies.slice(before.replies.length).find(reply => !reply.succeeded)
   assert.equal(refused, undefined, refused?.message)
   const native = observed.window
-  assert.deepEqual([native.focusable, native.focused, native.modal, native.launcherParent, native.frameMatches], [false, false, true, true, true])
+  assert.deepEqual([native.focusable, native.focused, native.modal, native.launcherParent, native.frameMatches], [false, false, false, true, true])
   const context = launcher.context()
   const target = await waitFor(() => context.pages().filter(page => page !== launcher && hash(page.url()) === native.urlSha256),
     candidates => candidates.length === 1, 8000).then(([page]) => page)

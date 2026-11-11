@@ -73,6 +73,7 @@ const theme = () => ({ mode: 'dark' as const, skinId: null, revision: 2 })
 
 function fixture(watchFailure = false, selectedTheme: () => LauncherThemeProjection = theme) {
   const windows: FakeWindow[] = []
+  const launcherParent = new FakeWindow({ role: 'launcher' })
   const owners: Array<{ owner: unknown; menu: boolean }> = []
   let retained = 0, released = 0
   const watched: Array<() => void> = []
@@ -82,6 +83,7 @@ function fixture(watchFailure = false, selectedTheme: () => LauncherThemeProject
     captureOwner: (owner, menu) => {
       owners.push({ owner, menu })
       return {
+        ...(!menu ? { parent: launcherParent as unknown as NonNullable<UserRaycastAlertDesktopOwner['parent']> } : {}),
         current: () => true,
         workArea: { x: -120, y: 40, width: 1000, height: 700 },
         retain: () => { retained++; let done = false; return () => { if (!done) { released++; done = true } } },
@@ -89,7 +91,7 @@ function fixture(watchFailure = false, selectedTheme: () => LauncherThemeProject
       } as UserRaycastAlertDesktopOwner
     },
   })
-  return { alert, windows, owners, watched, get retained() { return retained }, get released() { return released } }
+  return { alert, windows, launcherParent, owners, watched, get retained() { return retained }, get released() { return released } }
 }
 
 const tick = () => new Promise(resolve => setImmediate(resolve))
@@ -112,6 +114,8 @@ test('an owned inactive confirmation keeps its choice and cleanup while staying 
   const window = f.windows[0]!
   try {
     assert.equal(window.options.focusable, false)
+    assert.equal(window.options.parent, f.launcherParent, 'inactive confirmations keep the captured Launcher parent')
+    assert.equal(window.options.modal, false, 'the dedicated inactive path must not begin a modal sheet')
     await loaded(window)
     assert.deepEqual([window.inactiveShowCalls, window.showCalls, window.focusCalls], [1, 0, 0])
     answer(window, { confirmed: true, remember: false })
@@ -426,6 +430,8 @@ test('resolved image fallback and transforms are embedded before the native dial
   try {
     await tick()
     const window = f.windows[0]!, html = decodeURIComponent(window.loadCalls[0]!.split(',').slice(1).join(','))
+    assert.equal(window.options.parent, f.launcherParent, 'ordinary confirmations keep the captured Launcher parent')
+    assert.equal(window.options.modal, true, 'ordinary parented confirmations remain modal')
     assert.match(html, /id="alert-art-fallback"[^>]*data-source="data:image\/gif;base64,/u)
     assert.match(html, /data-mask="circle"/u)
     assert.match(html, /id="alert-art-tint"/u)
