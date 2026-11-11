@@ -1,0 +1,163 @@
+{
+  "sourceRevision": "37ab9b34047e5b676f02591fa10f72419267a129",
+  "scope": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "adjacentControls": 6
+  },
+  "red": {
+    "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-reporter=tap --test-name-pattern=\"saved menu restoration keeps Desktop responsive\" tests/user-raycast-desktop-menus.test.ts",
+    "exitCode": 1,
+    "expected": true,
+    "actual": false
+  },
+  "sourceChecks": {
+    "passed": 153,
+    "failed": 0,
+    "exitCode": 0,
+    "tap": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-menu-reads.noindex-PPMVET/cohort.tap",
+      "bytes": 38084,
+      "sha256": "0f0b0684b9d131adf5b2972d32576a4e84ec3380fc39d069d08aca6626d72323"
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "log": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-menu-reads.noindex-PPMVET/typecheck-final.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "native": {
+    "cases": [
+      "canonical-synchronous-native-digest-and-metadata",
+      "actual-native-readiness-yields-before-final-checks",
+      "one-use-final-admission",
+      "late-same-size-real-file-revision-refused",
+      "cancelled-native-batch-joined-before-return",
+      "native-finish-and-readiness-reject-reuse",
+      "extracted-readiness-retains-native-owner-after-finish-gc"
+    ],
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-menu-reads.noindex-PPMVET/native-readiness.json",
+      "bytes": 959,
+      "sha256": "012e0a5c2c324d7db8e501e2a89f6c3714c922abdd5b4012ffb268452049bb45"
+    },
+    "build": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-menu-reads.noindex-PPMVET/native-build.json",
+      "bytes": 9356,
+      "sha256": "aec922088af860580867574c1989c950018a47de6f07970956b6e400a878761d"
+    },
+    "signature": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-menu-reads.noindex-PPMVET/native-signature.json",
+      "bytes": 327,
+      "sha256": "b8054304d479a28a1a6f05c2642b325a9ec5175a57537786e0836648dc6823a3"
+    }
+  },
+  "componentComparison": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-menu-reads.noindex-PPMVET/maximum-reader-comparison.json",
+      "bytes": 38965,
+      "sha256": "489c78c126e3d47e102ae612dd75a1ecab4b22a04db72f4fcd71d2b7dbb6d16e"
+    },
+    "fixture": {
+      "files": 8192,
+      "directories": 129,
+      "bytes": 1073741824,
+      "symlinks": 0
+    },
+    "rows": [
+      {
+        "role": "synchronous",
+        "wallMs": 139.73362499999985,
+        "cpuMs": 1044.696,
+        "maximumGapMs": 143.465416,
+        "ticks": 401,
+        "batches": 8,
+        "pendingBatches": 8
+      },
+      {
+        "role": "cooperative",
+        "wallMs": 165.847041,
+        "cpuMs": 1169.416,
+        "maximumGapMs": 21.547749999999724,
+        "ticks": 475,
+        "batches": 8,
+        "pendingBatches": 8
+      },
+      {
+        "role": "cooperative",
+        "wallMs": 166.71195799999987,
+        "cpuMs": 1187.721,
+        "maximumGapMs": 21.900708000000122,
+        "ticks": 477,
+        "batches": 8,
+        "pendingBatches": 8
+      },
+      {
+        "role": "synchronous",
+        "wallMs": 159.80070799999976,
+        "cpuMs": 1151.145,
+        "maximumGapMs": 162.985416,
+        "ticks": 403,
+        "batches": 8,
+        "pendingBatches": 8
+      }
+    ],
+    "pairs": [
+      {
+        "gapSavedMs": 121.91766600000028,
+        "cpuRatio": 1.1193840121911063
+      },
+      {
+        "gapSavedMs": 141.08470799999986,
+        "cpuRatio": 1.0317735819553575
+      }
+    ],
+    "assessment": {
+      "medianPairedGapSavingMs": 131.50118700000007,
+      "medianCpuRatio": 1.075578797073232,
+      "bothPairsImprove": true
+    },
+    "gate": {
+      "minimumMedianPairedGapSavingMs": 10,
+      "bothPairsImprove": true,
+      "maximumMedianCpuRatio": 1.15
+    },
+    "gatePassed": true,
+    "fixtureRemoved": true
+  },
+  "mainBuild": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-main.noindex-akDD9P/cooperative-build/package-input-cooperative.json",
+    "bytes": 2546,
+    "sha256": "7ac7f6fbba42757ac7cf7c43f831cf8342da48b0e68eeec06e280cd0794875de"
+  },
+  "signedPackage": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-tem4G1/result.json",
+    "bytes": 3694,
+    "sha256": "16f9774ec8ead1787eb5eb3c7b2618b6197e6afb4a5c13b298cee175f5b10e3c"
+  },
+  "repack": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-tem4G1/repack-receipt.json",
+    "bytes": 8102,
+    "sha256": "1bb3ff2c7f316208b3334e560d586eb07f789120df7bef3f445bf5a4aa63fbb9"
+  },
+  "review": {
+    "confirmedFindings": 0,
+    "references": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ],
+    "independent": "cooperative_restore_review",
+    "rootReviewed": true
+  },
+  "fullAppKitComparison": false,
+  "installed": false,
+  "newDesktopAcceptanceAdded": false,
+  "newInstalledAcceptanceAdded": false,
+  "requirementAcceptanceComplete": false,
+  "wholeGoalComplete": false
+}
