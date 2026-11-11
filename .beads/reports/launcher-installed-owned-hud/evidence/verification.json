@@ -1,0 +1,255 @@
+{
+  "head": "8365dbf209e59a6b9f2fbe1aef86ed56ecbfd188",
+  "product": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+  "fixtures": {
+    "installationId": "legacy",
+    "extensionId": "owned-hud-proof",
+    "command": "show",
+    "digest": "5856676035a41b8d5e7b32cbe20527bf96e1f6ff392a84f0809419550e64dd7b",
+    "title": "Owned HUD Fixture"
+  },
+  "scope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/scope-owned-hud-installed.json",
+    "bytes": 29113,
+    "sha256": "b8f9fa5ff2f8c34fad10bd6336e28cb1b2698ce846c899d21cf250c470c60054",
+    "identity": {
+      "dev": "16777234",
+      "ino": "577810334",
+      "uid": "501",
+      "mode": "33152",
+      "size": "29113",
+      "mtimeNs": "1794393993384685350",
+      "ctimeNs": "1794393993384685350"
+    }
+  },
+  "closure": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/closure-owned-hud-installed.json",
+    "bytes": 82336,
+    "sha256": "e62b59c9cf3708c90ac40e865317fe4e04e0e33ef835f286f1dad5c04e3c4665",
+    "identity": {
+      "dev": "16777234",
+      "ino": "577810331",
+      "uid": "501",
+      "mode": "33152",
+      "size": "82336",
+      "mtimeNs": "1794393993379333514",
+      "ctimeNs": "1794393993379333514"
+    }
+  },
+  "terminal": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-current-owned-hud-installed-supervision.noindex-zTwc1l/supervisor-result.json",
+    "bytes": 27845,
+    "sha256": "ea96eec7275449ebac170a1843d31c9630b9fab1413c01fe8641b70eec90f867",
+    "identity": {
+      "dev": "16777234",
+      "ino": "578107564",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27845",
+      "mtimeNs": "1794394610285777190",
+      "ctimeNs": "1794394610285777190"
+    }
+  },
+  "consumer": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tWu51V/transition.noindex/result.json",
+    "bytes": 35270,
+    "sha256": "5bd42598756aaecca9311e1516ba3b1a0ca4f44840e8a7e4de4f63313fe5322f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "578107563",
+      "uid": "501",
+      "mode": "33152",
+      "size": "35270",
+      "mtimeNs": "1794394610062443076",
+      "ctimeNs": "1794394610062443076"
+    }
+  },
+  "protectedPin": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tWu51V/transition.noindex/protected-files.json",
+    "bytes": 3837747,
+    "sha256": "682bb22fcef3e139a0da3bc9368a88f07a4e621d9d34bf278b80e1a7b7585edc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "577810415",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3837747",
+      "mtimeNs": "1794394093038450651",
+      "ctimeNs": "1794394093038450651"
+    }
+  },
+  "capture": {
+    "name": "packaged-owned-hud-complete.png",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tWu51V/transition.noindex/unpublished/packaged-owned-hud-complete.png",
+    "bytes": 461520,
+    "sha256": "2a98d1fcddae528603a1f42e88cd94bf02fd92bc191407f47c372f534b12b696",
+    "identity": {
+      "dev": "16777234",
+      "ino": "578107289",
+      "uid": "501",
+      "mode": "33152",
+      "size": "461520",
+      "mtimeNs": "1794394438956699467",
+      "ctimeNs": "1794394438956699467"
+    },
+    "state": {
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "route": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tWu51V/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+      "colorScheme": "dark",
+      "skin": null,
+      "bodySkin": null,
+      "node": "undefined",
+      "text": "TockLauncher\nSearch TockTeam\nResults\nShow Owned HUD Fixture\nOwned HUD Proof\n⌘\n1\nShow Owned HUD Fixture\nLocal Extensions\n\n213 indexed destinations\n\nOpen Command\n↵\nActions\n⌘\nK"
+    },
+    "mode": "composed-packaged-launcher",
+    "canonicalDark": true
+  },
+  "nativeCapture": {
+    "file": "packaged-owned-hud-native.png",
+    "bytes": 13767,
+    "sha256": "9ac9151af5befbd09954417f8f22f7173b22433ba6610efd4d2eb2b185eaaddd",
+    "pixels": [
+      1280,
+      320
+    ],
+    "bounds": {
+      "x": 436,
+      "y": 428,
+      "width": 640,
+      "height": 160
+    },
+    "scaleFactor": 2,
+    "primaryDisplayId": 1,
+    "geometryEmulated": false,
+    "mode": "composed-packaged-native-hud",
+    "canonicalDark": true,
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tWu51V/transition.noindex/unpublished/packaged-owned-hud-native.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "578107287",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13767",
+      "mtimeNs": "1794394438738243131",
+      "ctimeNs": "1794394438738243131"
+    }
+  },
+  "flow": {
+    "child": "73092:Wed Nov 11 18:53:55 2026",
+    "children": [
+      "73092:Wed Nov 11 18:53:55 2026"
+    ],
+    "request": {
+      "title": "Owned HUD Fixture",
+      "options": {
+        "clearRootSearch": false,
+        "popToRootType": "default"
+      }
+    },
+    "naturalRetirement": true,
+    "observation": {
+      "shown": true,
+      "closed": true,
+      "outcome": {
+        "succeeded": true,
+        "feedbackPending": true,
+        "eventId": "run"
+      },
+      "windowId": 3,
+      "webContentsId": 4,
+      "readingMs": 2003,
+      "launcherHidden": true,
+      "showCalls": 1,
+      "showEvents": 0
+    }
+  },
+  "childWitness": {
+    "pid": 73092,
+    "parent": 71832,
+    "group": 73092,
+    "birth": "Wed Nov 11 18:53:55 2026",
+    "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tWu51V/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /private/tmp/raycast-packaged-desktop.noindex-nesShj/user-data/tmp/tockteam-user-raycast-wJDxns/child.mjs"
+  },
+  "actors": 128,
+  "commandChildren": 1,
+  "phaseReceipt": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tWu51V/transition.noindex/proof-phase-0024.json",
+    "bytes": 236,
+    "sha256": "f7de40e857dcbd29111fb04f13067978fc4fdfc85cb96cd7682e346c6689cf13",
+    "identity": {
+      "dev": "16777234",
+      "ino": "578107559",
+      "uid": "501",
+      "mode": "33152",
+      "size": "236",
+      "mtimeNs": "1794394606827373547",
+      "ctimeNs": "1794394606827373547"
+    }
+  },
+  "consumerRootPin": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tWu51V/transition.noindex",
+    "dev": 16777234,
+    "ino": 577810406,
+    "uid": 501,
+    "mode": 16832
+  },
+  "profileRoot": "/private/tmp/raycast-packaged-desktop.noindex-nesShj",
+  "supervisorRoot": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-current-owned-hud-installed-supervision.noindex-zTwc1l",
+    "dev": 16777234,
+    "ino": 577810332,
+    "uid": 501,
+    "mode": 16832
+  },
+  "packageAssets": {
+    "archive": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "bytes": 37240855,
+      "sha256": "bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189",
+      "identity": {
+        "dev": "16777234",
+        "ino": "577712155",
+        "uid": "501",
+        "mode": "33188",
+        "size": "37240855",
+        "mtimeNs": "1794384450135786569",
+        "ctimeNs": "1794384450136065366"
+      }
+    },
+    "native": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+      "bytes": 1336608,
+      "sha256": "3b2385202f515399f8e65308a50c12912b5b86831b310ad3db7a0d977a7c3b98",
+      "identity": {
+        "dev": "16777234",
+        "ino": "577418867",
+        "uid": "501",
+        "mode": "33261",
+        "size": "1336608",
+        "mtimeNs": "1794376191142035310",
+        "ctimeNs": "1794384360546459916"
+      }
+    },
+    "fileDialogNative": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/file-dialog-native.node",
+      "bytes": 108952,
+      "sha256": "61a8aa5531017ae40398877ca601d8ea89f739808dfda8ccd2c76939acf3bff9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "577418922",
+        "uid": "501",
+        "mode": "33261",
+        "size": "108952",
+        "mtimeNs": "1794318639581228799",
+        "ctimeNs": "1794384360554247058"
+      }
+    }
+  },
+  "appAndSupervisorStopped": true,
+  "checksPassed": true,
+  "wholeGoalComplete": false
+}

@@ -68,7 +68,7 @@
       "acceptance-only": 5
     },
     "clausesWithBoundDesktopScene": 77,
-    "clausesWithBoundInstalledScene": 70
+    "clausesWithBoundInstalledScene": 71
   },
   "sourceGate": {
     "merged": {
@@ -2906,6 +2906,45 @@
       },
       "observation": "A foreground-default signed packaged Desktop run showed the owned SDK HUD, captured its 640×160 surface as an unresized 1280×320 PNG at 2×, observed the launcher hidden, and recorded natural close after 2.003 seconds. The app and supervisor checks passed; corrected readback passed after preserving the original outer wrapper exit.",
       "limit": "This is bounded Desktop HUD evidence. The launcher return capture is emulated; installed, desktop-compositor, human, and whole-goal acceptance remain open."
+    },
+    "current-installed-owned-hud": {
+      "tier": "installed",
+      "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+      "proofHead": "8365dbf209e59a6b9f2fbe1aef86ed56ecbfd188",
+      "clauses": [
+        70
+      ],
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-installed-owned-hud/verification.json",
+        "bytes": 3579,
+        "sha256": "bbdc644dfce9fc0700fa518f4d16c04bf593d8a476e86cfb2a6b81b93dbb7bf8"
+      },
+      "rawVerification": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-installed-owned-hud/evidence/verification.json",
+        "bytes": 8731,
+        "sha256": "ec6ae20162dc289a552b451c81fa85dd247ccf755788091ed23b01dc40a7207a"
+      },
+      "retirement": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-installed-owned-hud/evidence/retirement.json",
+        "bytes": 1309,
+        "sha256": "3427240884decbb886607e7b1d1892148d14474d882f20a020bc1665c1330623"
+      },
+      "packageProof": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/result.json",
+        "bytes": 3674,
+        "sha256": "37ff9a66ec63d480b80ece366e9292498a5d0c19cf7ff1d1d964396310856535",
+        "identity": {
+          "dev": "16777234",
+          "ino": "577712371",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3674",
+          "mtimeNs": "1794384793110812587",
+          "ctimeNs": "1794384793110812587"
+        }
+      },
+      "observation": "The inactive app copy ran one user-initiated SDK command with default HUD options. The owned SDK HUD showed, produced a 1280×320 native bitmap, recorded the SDK success outcome, hid the launcher, and closed naturally after 2003 ms. The app and supervisor exited normally, checks passed with zero focused windows and no SecurityAgent, and all three owned roots were retired.",
+      "limit": "This is installed foreground-default evidence only. Desktop-compositor paint and human acceptance remain unverified; the whole goal remains open."
     }
   },
   "clauses": [
@@ -7474,12 +7513,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "owned-hud-native"
+          "owned-hud-native",
+          "current-installed-owned-hud"
         ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-owned-hud"
+        ]
       },
       "otherReceipts": [
         "current-installed-no-view-feedback-navigation"

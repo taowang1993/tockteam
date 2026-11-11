@@ -1,0 +1,119 @@
+{
+  "schema": "launcher-installed-owned-hud-verification-index/v1",
+  "tier": "installed",
+  "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+  "proofHead": "8365dbf209e59a6b9f2fbe1aef86ed56ecbfd188",
+  "clauses": [
+    70
+  ],
+  "scope": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "adjacentApprovedControls": 6,
+    "sourceRevision": "8365dbf209e59a6b9f2fbe1aef86ed56ecbfd188",
+    "signedProduct": "f25c66a9"
+  },
+  "verification": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-installed-owned-hud/evidence/verification.json",
+    "bytes": 8731,
+    "sha256": "ec6ae20162dc289a552b451c81fa85dd247ccf755788091ed23b01dc40a7207a"
+  },
+  "retirement": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-installed-owned-hud/evidence/retirement.json",
+    "bytes": 1309,
+    "sha256": "3427240884decbb886607e7b1d1892148d14474d882f20a020bc1665c1330623"
+  },
+  "archiveManifest": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-installed-owned-hud/evidence/archive-manifest.json",
+    "bytes": 15376,
+    "sha256": "1a155274de977c2d903597bcc12487fe7bdddcc978c36538c06246f0abe38ba6"
+  },
+  "observation": {
+    "scene": "owned HUD only, foreground default launch",
+    "sdkRequest": {
+      "title": "Owned HUD Fixture",
+      "options": {
+        "clearRootSearch": false,
+        "popToRootType": "default"
+      }
+    },
+    "readingMs": 2003,
+    "nativeCapture": {
+      "file": "packaged-owned-hud-native.png",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-installed-owned-hud/evidence/packaged-owned-hud-native.png",
+      "bytes": 13767,
+      "sha256": "9ac9151af5befbd09954417f8f22f7173b22433ba6610efd4d2eb2b185eaaddd",
+      "pixels": [
+        1280,
+        320
+      ],
+      "scaleFactor": 2
+    },
+    "launcherCapture": {
+      "file": "packaged-owned-hud-complete.png",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-installed-owned-hud/evidence/packaged-owned-hud-complete.png",
+      "bytes": 461520,
+      "sha256": "2a98d1fcddae528603a1f42e88cd94bf02fd92bc191407f47c372f534b12b696",
+      "geometry": [
+        1512,
+        949,
+        2
+      ]
+    },
+    "sdkOutcome": {
+      "succeeded": true,
+      "feedbackPending": true,
+      "eventId": "run"
+    },
+    "installedTransactions": 1,
+    "appNormalExit": {
+      "code": 0,
+      "signal": null
+    },
+    "focusCheckpoints": [
+      {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "id": 1,
+            "focused": false
+          }
+        ]
+      },
+      {
+        "checkpoint": "after-owned-hud",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "id": 2,
+            "focused": false
+          },
+          {
+            "id": 1,
+            "focused": false
+          }
+        ]
+      }
+    ],
+    "securityAgentAppeared": false,
+    "retirement": {
+      "retired": true,
+      "rootsRemoved": [
+        "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tWu51V",
+        "/Users/taowang/projects/tockteam/.cache/raycast-current-owned-hud-installed-supervision.noindex-zTwc1l",
+        "/private/tmp/raycast-packaged-desktop.noindex-nesShj"
+      ],
+      "actors": 128,
+      "protectedFiles": 16510
+    }
+  },
+  "limitations": [
+    "Foreground/default scene only.",
+    "No desktop-compositor capture.",
+    "Human acceptance remains unverified."
+  ],
+  "requirementAcceptanceComplete": false,
+  "wholeGoalComplete": false
+}

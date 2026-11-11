@@ -1,0 +1,30 @@
+{
+  "verificationSha": "ec6ae20162dc289a552b451c81fa85dd247ccf755788091ed23b01dc40a7207a",
+  "archive": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed",
+  "manifest": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/archive-manifest.json",
+    "bytes": 15376,
+    "sha256": "1a155274de977c2d903597bcc12487fe7bdddcc978c36538c06246f0abe38ba6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "578107642",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15376",
+      "mtimeNs": "1794394730275030362",
+      "ctimeNs": "1794394730275030362"
+    }
+  },
+  "actors": 128,
+  "protectedFiles": 16510,
+  "captures": 2,
+  "rootsRemoved": [
+    "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tWu51V",
+    "/Users/taowang/projects/tockteam/.cache/raycast-current-owned-hud-installed-supervision.noindex-zTwc1l",
+    "/private/tmp/raycast-packaged-desktop.noindex-nesShj"
+  ],
+  "profileEntriesPreserved": 1371,
+  "packagePreserved": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app",
+  "retired": true,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,434 @@
+{
+  "schema": "launcher-owned-hud-installed-archive/v1",
+  "verification": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/verification-owned-hud-installed.json",
+    "bytes": 8731,
+    "sha256": "ec6ae20162dc289a552b451c81fa85dd247ccf755788091ed23b01dc40a7207a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "578107566",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8731",
+      "mtimeNs": "1794394610394727296",
+      "ctimeNs": "1794394610394727296"
+    }
+  },
+  "rootPins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tWu51V",
+      "dev": 16777234,
+      "ino": 577810388,
+      "uid": 501,
+      "mode": 16832
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tWu51V/transition.noindex",
+      "dev": 16777234,
+      "ino": 577810406,
+      "uid": 501,
+      "mode": 16832
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-current-owned-hud-installed-supervision.noindex-zTwc1l",
+      "dev": 16777234,
+      "ino": 577810332,
+      "uid": 501,
+      "mode": 16832
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-nesShj",
+      "dev": 16777234,
+      "ino": 577810409,
+      "uid": 501,
+      "mode": 16832
+    }
+  ],
+  "transition": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tWu51V/transition.noindex",
+    "dev": 16777234,
+    "ino": 577810406,
+    "uid": 501,
+    "mode": 16832
+  },
+  "rootSeals": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tWu51V",
+      "seal": {
+        "entries": 38,
+        "sha256": "e4eb52c83e3168582c3f0a0813edd8471a1c291f43a0c071b829590797beec07"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-current-owned-hud-installed-supervision.noindex-zTwc1l",
+      "seal": {
+        "entries": 9,
+        "sha256": "b27f956bd9f8d9d24db375d45c123b6683f5bd329fe77b0d5d625b48df323a47"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-nesShj",
+      "seal": {
+        "entries": 1372,
+        "sha256": "a2e09d0f2e633c4951fee0eb9fd170d5cedec914fefc8e76a13dc6fbd7693f24"
+      }
+    }
+  ],
+  "actors": 128,
+  "captureCount": 2,
+  "packagePath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app",
+  "archiveIdentity": {
+    "dev": "16777234",
+    "ino": "578107618",
+    "uid": "501",
+    "mode": "16832"
+  },
+  "files": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/verification.json",
+      "bytes": 8731,
+      "sha256": "ec6ae20162dc289a552b451c81fa85dd247ccf755788091ed23b01dc40a7207a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107619",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8731",
+        "mtimeNs": "1794394730179762896",
+        "ctimeNs": "1794394730179762896"
+      },
+      "file": "verification.json"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/scope.json",
+      "bytes": 29113,
+      "sha256": "b8f9fa5ff2f8c34fad10bd6336e28cb1b2698ce846c899d21cf250c470c60054",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107620",
+        "uid": "501",
+        "mode": "33152",
+        "size": "29113",
+        "mtimeNs": "1794394730184116311",
+        "ctimeNs": "1794394730184116311"
+      },
+      "file": "scope.json"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/closure.json",
+      "bytes": 82336,
+      "sha256": "e62b59c9cf3708c90ac40e865317fe4e04e0e33ef835f286f1dad5c04e3c4665",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107621",
+        "uid": "501",
+        "mode": "33152",
+        "size": "82336",
+        "mtimeNs": "1794394730187986218",
+        "ctimeNs": "1794394730187986218"
+      },
+      "file": "closure.json"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/app.json",
+      "bytes": 35270,
+      "sha256": "5bd42598756aaecca9311e1516ba3b1a0ca4f44840e8a7e4de4f63313fe5322f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107622",
+        "uid": "501",
+        "mode": "33152",
+        "size": "35270",
+        "mtimeNs": "1794394730192072711",
+        "ctimeNs": "1794394730192072711"
+      },
+      "file": "app.json"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/supervisor.json",
+      "bytes": 27845,
+      "sha256": "ea96eec7275449ebac170a1843d31c9630b9fab1413c01fe8641b70eec90f867",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107623",
+        "uid": "501",
+        "mode": "33152",
+        "size": "27845",
+        "mtimeNs": "1794394730195985785",
+        "ctimeNs": "1794394730195985785"
+      },
+      "file": "supervisor.json"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/protected-files.json",
+      "bytes": 3837747,
+      "sha256": "682bb22fcef3e139a0da3bc9368a88f07a4e621d9d34bf278b80e1a7b7585edc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107624",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3837747",
+        "mtimeNs": "1794394730201339595",
+        "ctimeNs": "1794394730201339595"
+      },
+      "file": "protected-files.json"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/phase-receipt.json",
+      "bytes": 236,
+      "sha256": "f7de40e857dcbd29111fb04f13067978fc4fdfc85cb96cd7682e346c6689cf13",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107625",
+        "uid": "501",
+        "mode": "33152",
+        "size": "236",
+        "mtimeNs": "1794394730208432104",
+        "ctimeNs": "1794394730208432104"
+      },
+      "file": "phase-receipt.json"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/terminal-pin.json",
+      "bytes": 443,
+      "sha256": "f43f97673388584be04aebffdc78b0d68d51341ecf593bfb16a2b114757259e8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107626",
+        "uid": "501",
+        "mode": "33152",
+        "size": "443",
+        "mtimeNs": "1794394730212070548",
+        "ctimeNs": "1794394730212070548"
+      },
+      "file": "terminal-pin.json"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/packaged-owned-hud-complete.png",
+      "bytes": 461520,
+      "sha256": "2a98d1fcddae528603a1f42e88cd94bf02fd92bc191407f47c372f534b12b696",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107627",
+        "uid": "501",
+        "mode": "33152",
+        "size": "461520",
+        "mtimeNs": "1794394730216285211",
+        "ctimeNs": "1794394730216285211"
+      },
+      "file": "packaged-owned-hud-complete.png"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/packaged-owned-hud-native.png",
+      "bytes": 13767,
+      "sha256": "9ac9151af5befbd09954417f8f22f7173b22433ba6610efd4d2eb2b185eaaddd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107628",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13767",
+        "mtimeNs": "1794394730220353079",
+        "ctimeNs": "1794394730220353079"
+      },
+      "file": "packaged-owned-hud-native.png"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/worker-stdout.log",
+      "bytes": 583,
+      "sha256": "d3889fc57e9cd61c4e957a72a521c118ab53e49049825aaf3334b099a3ca7cee",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107629",
+        "uid": "501",
+        "mode": "33152",
+        "size": "583",
+        "mtimeNs": "1794394730224015773",
+        "ctimeNs": "1794394730224015773"
+      },
+      "file": "worker-stdout.log"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/worker-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107630",
+        "uid": "501",
+        "mode": "33152",
+        "size": "0",
+        "mtimeNs": "1794394730227948931",
+        "ctimeNs": "1794394730227979890"
+      },
+      "file": "worker-stderr.log"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/run-owned-hud-installed.mjs",
+      "bytes": 21211,
+      "sha256": "03cf96405e1c37bf8ac53ee4660b238ed3ae2b08f2fc79733a8f04fca6410549",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107631",
+        "uid": "501",
+        "mode": "33152",
+        "size": "21211",
+        "mtimeNs": "1794394730231924298",
+        "ctimeNs": "1794394730231924298"
+      },
+      "file": "run-owned-hud-installed.mjs"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/worker.mjs",
+      "bytes": 1518,
+      "sha256": "e5991248afc175b9681d2281999f9e99030173e95cef3592bf5bfb2cef975d0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107632",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1518",
+        "mtimeNs": "1794394730235945999",
+        "ctimeNs": "1794394730235945999"
+      },
+      "file": "worker.mjs"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/archive-owned-hud-installed.mjs",
+      "bytes": 19148,
+      "sha256": "7df8f35563689567ae00e1cfffdb86feb6c939aa694824ca2ef3ba3a5ea3261d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107633",
+        "uid": "501",
+        "mode": "33152",
+        "size": "19148",
+        "mtimeNs": "1794394730239868864",
+        "ctimeNs": "1794394730239868864"
+      },
+      "file": "archive-owned-hud-installed.mjs"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/custody-helper.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107634",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1794394730243935316",
+        "ctimeNs": "1794394730243935316"
+      },
+      "file": "custody-helper.mjs"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/retirement-seal-helper.mjs",
+      "bytes": 1364,
+      "sha256": "25389f5b7342b685d311a5576d48daa4a33c735c5618f2cebe84e6e1c0813aea",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107635",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1364",
+        "mtimeNs": "1794394730247897600",
+        "ctimeNs": "1794394730247897600"
+      },
+      "file": "retirement-seal-helper.mjs"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/proof-runner.mjs",
+      "bytes": 94091,
+      "sha256": "2303c40d2d3bdb633db0528684d4031bda4b47921d45cca5db42f493a154c13b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107636",
+        "uid": "501",
+        "mode": "33152",
+        "size": "94091",
+        "mtimeNs": "1794394730252186764",
+        "ctimeNs": "1794394730252186764"
+      },
+      "file": "proof-runner.mjs"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/proof-scene.mjs",
+      "bytes": 5833,
+      "sha256": "5f821d88514faaca0d3a4054e9e439bcf10c009483c63f257e9b944507249d0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107637",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5833",
+        "mtimeNs": "1794394730256036503",
+        "ctimeNs": "1794394730256036503"
+      },
+      "file": "proof-scene.mjs"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/supervisor.mjs",
+      "bytes": 9048,
+      "sha256": "efaea5d5943423c237a71d51a8dcf3e0327350a1df4f218192439ff5c797be9e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107638",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9048",
+        "mtimeNs": "1794394730259945619",
+        "ctimeNs": "1794394730259945619"
+      },
+      "file": "supervisor.mjs"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/observation.mjs",
+      "bytes": 9396,
+      "sha256": "1489579edc73dae26c80df3a5233aeee31233df24a4d03363120b8fe94680820",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107639",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9396",
+        "mtimeNs": "1794394730263938694",
+        "ctimeNs": "1794394730263938694"
+      },
+      "file": "observation.mjs"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/worker-pin.mjs",
+      "bytes": 1518,
+      "sha256": "e5991248afc175b9681d2281999f9e99030173e95cef3592bf5bfb2cef975d0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107640",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1518",
+        "mtimeNs": "1794394730267835434",
+        "ctimeNs": "1794394730267835434"
+      },
+      "file": "worker-pin.mjs"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-installed.noindex-dUoo02/accepted-owned-hud-installed/package-result.json",
+      "bytes": 3674,
+      "sha256": "37ff9a66ec63d480b80ece366e9292498a5d0c19cf7ff1d1d964396310856535",
+      "identity": {
+        "dev": "16777234",
+        "ino": "578107641",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3674",
+        "mtimeNs": "1794394730270833533",
+        "ctimeNs": "1794394730270833533"
+      },
+      "file": "package-result.json"
+    }
+  ],
+  "wholeGoalComplete": false
+}
