@@ -103,7 +103,7 @@ export async function runOwnedHudProof(page, { fixtures, phase, shot, activeChil
   assert.equal(install.launchInfo(identity.command)?.digest, identity.digest)
 
   return {
-    child,
+    child, children: [child],
     request: { title: 'Owned HUD Fixture', options: { clearRootSearch: false, popToRootType: 'default' } },
     naturalRetirement: true,
     observation: {
