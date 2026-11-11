@@ -20,6 +20,8 @@ import { fingerprintMacBundle, fingerprintMacBundleFile } from './raycast-privat
 import { prepareBuildStorageProof, runBuildStorageProof } from './raycast-build-storage-proof-scene.mjs'
 import { readPrivateSavedMenuRestoreModule, verifyPackagedSavedMenuRestore } from './raycast-saved-menu-restore-proof-scene.mjs'
 import { observeOwnedHudWindow } from './raycast-owned-hud-observation.mjs'
+import { assertSystemUrlDeliveryMode } from './raycast-system-url-delivery-proof.mjs'
+import { readSystemUrlDeliveryHelper, invokeSystemUrlDeliveryHelper, runSystemUrlDeliveryFlow } from './raycast-system-url-delivery-host.mjs'
 export { createPrivateMacInstallation } from './raycast-private-installation.mjs'
 
 const dateProofAppearances = {
@@ -263,7 +265,7 @@ const profileInventory = root => {
 }
 
 async function main(){
-  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'wider-raster-images':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'command-nicknames-only':{type:'boolean'},'command-visibility-only':{type:'boolean'},'command-arguments-only':{type:'boolean'},'form-editing-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'},'no-view-lifecycle-only':{type:'boolean'},'no-view-feedback-only':{type:'boolean'},'no-view-scheduler-only':{type:'boolean'},'bundled-installed-only':{type:'boolean'},'reviewed-installed-only':{type:'boolean'},'reviewed-installed-guards-only':{type:'boolean'},'reviewed-installed-color-menu-only':{type:'boolean'},'reviewed-installed-notion-default-only':{type:'boolean'},'reviewed-runtime-approved':{type:'boolean'},'cold-command-link-only':{type:'boolean'},'warm-command-link-only':{type:'boolean'},'open-url-command-link-only':{type:'boolean'},'date-controls-only':{type:'boolean'},'form-presentation-only':{type:'boolean'},'preferences-editor-only':{type:'boolean'},'command-preferences-only':{type:'boolean'},'extension-actions-only':{type:'boolean'},'sdk-storage-only':{type:'boolean'},'sdk-environment-only':{type:'boolean'},'sdk-toast-only':{type:'boolean'},'sdk-toast-expiry-only':{type:'boolean'},'date-appearance':{type:'string'},'owned-window-close-only':{type:'boolean'},'owned-window-options-only':{type:'boolean'},'owned-finder-artwork-only':{type:'boolean'},'owned-finder-presentations-only':{type:'boolean'},'owned-hud-only':{type:'boolean'},'collection-viewport-only':{type:'boolean'},'collection-grid-only':{type:'boolean'},'collection-grid-artwork-source':{type:'string'},'detail-only':{type:'boolean'},'detail-media-only':{type:'boolean'},'install-approval-only':{type:'boolean'}}})
+  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'wider-raster-images':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'command-nicknames-only':{type:'boolean'},'command-visibility-only':{type:'boolean'},'command-arguments-only':{type:'boolean'},'form-editing-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'},'no-view-lifecycle-only':{type:'boolean'},'no-view-feedback-only':{type:'boolean'},'no-view-scheduler-only':{type:'boolean'},'bundled-installed-only':{type:'boolean'},'reviewed-installed-only':{type:'boolean'},'reviewed-installed-guards-only':{type:'boolean'},'reviewed-installed-color-menu-only':{type:'boolean'},'reviewed-installed-notion-default-only':{type:'boolean'},'reviewed-runtime-approved':{type:'boolean'},'cold-command-link-only':{type:'boolean'},'warm-command-link-only':{type:'boolean'},'open-url-command-link-only':{type:'boolean'},'system-url-helper-proof':{type:'string'},'system-url-helper-proof-sha256':{type:'string'},'system-url-delivery-approved':{type:'boolean'},'date-controls-only':{type:'boolean'},'form-presentation-only':{type:'boolean'},'preferences-editor-only':{type:'boolean'},'command-preferences-only':{type:'boolean'},'extension-actions-only':{type:'boolean'},'sdk-storage-only':{type:'boolean'},'sdk-environment-only':{type:'boolean'},'sdk-toast-only':{type:'boolean'},'sdk-toast-expiry-only':{type:'boolean'},'date-appearance':{type:'string'},'owned-window-close-only':{type:'boolean'},'owned-window-options-only':{type:'boolean'},'owned-finder-artwork-only':{type:'boolean'},'owned-finder-presentations-only':{type:'boolean'},'owned-hud-only':{type:'boolean'},'collection-viewport-only':{type:'boolean'},'collection-grid-only':{type:'boolean'},'collection-grid-artwork-source':{type:'string'},'detail-only':{type:'boolean'},'detail-media-only':{type:'boolean'},'install-approval-only':{type:'boolean'}}})
   const singleInstall=values['single-install']===true
   const reviewedInstalledOnly=values['reviewed-installed-only']===true
   const reviewedInstalledGuardsOnly=values['reviewed-installed-guards-only']===true
@@ -285,6 +287,8 @@ async function main(){
   const coldCommandLinkOnly=scene==='cold-command-link'
   const warmCommandLinkOnly=scene==='warm-command-link'
   const openUrlCommandLinkOnly=scene==='open-url-command-link'
+  const systemUrlDelivery=assertSystemUrlDeliveryMode({scene,disposableInstalled:values['disposable-installed'],singleInstall,helperProofPath:values['system-url-helper-proof'],helperProofSha256:values['system-url-helper-proof-sha256'],approved:values['system-url-delivery-approved']})
+  const systemUrlHelper=systemUrlDelivery?readSystemUrlDeliveryHelper(values['system-url-helper-proof'],values['system-url-helper-proof-sha256']):undefined
   const ownedWindowCloseOnly=scene==='owned-window-close',ownedWindowOptionsOnly=scene==='owned-window-options'
   const ownedFinderArtworkOnly=scene==='owned-finder-artwork'
   const ownedFinderPresentationsOnly=scene==='owned-finder-presentations'
@@ -435,6 +439,7 @@ async function main(){
   const report={startedAt:new Date().toISOString(),sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),root,authorization:{text:'You can use the main display.',date:'2026-10-26',provider:'user-authorized-main-display',extendedDisplayGuardUsed:false},packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256'],sourceAsar,sourceNative,asar,asarSha256,nativePath,nativeSha256,bundle:pkg.bundle},privateInstallation:privateInstall?{source:pkg.privateApp,destination:runtimeApp,systemInstallation:false,singleInstall,sameArtifactReinstall:!singleInstall,skippedTransitionRequest:singleInstall?'same-artifact-reinstall-and-forced-final-validation-rollback':null,transactions:[]}:undefined,storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeOwnerOnly,nativeQuitOnly,nativeOwnerModule,iconFixtures,commandDigest:candidate?.digest,sessions:[],captures:[],errors:[],failedRequests:[],checksPassed:false,cleanupPassed:false,publication:false}
   if(profileRoot!==root)report.isolatedProfileRoot=profileRoot
   let child,sender,launched,browser,page,cdp,imageServer,reviewedFixtures,securityAgentAppeared=false
+  const systemUrlChildren=new Set()
   const appExits=new WeakMap(),observed=new Map(),commandSceneChildren=new Map(),progress=createPackagedProofProgress(root,{baseline:census()})
   const observeCommandSceneChildren=rows=>observePackagedExtensionChildren(collectInstalledProcesses(rows,observed),commandSceneChildren)
   const activeChildren=()=>observeCommandSceneChildren(census()).map(identity)
@@ -448,7 +453,7 @@ async function main(){
       await browser?.close().catch(()=>{})
       launched?.workbench.close()
     } finally {
-      const retirements=[sender,child].filter(Boolean).map(actual=>stopTrackedChild(actual))
+      const retirements=[...systemUrlChildren,sender,child].filter(Boolean).map(actual=>stopTrackedChild(actual))
       if(imageServer)retirements.push(imageServer.close())
       const results=await Promise.allSettled(retirements)
       const errors=results.filter(result=>result.status==='rejected').map(result=>result.reason)
@@ -716,8 +721,10 @@ async function main(){
         assert.deepEqual(activeChildren(),[],'The open-url receiver must be idle before delivery')
         session.beforeOpenUrlCommandLink=await launched.focus.checkpoint('before-open-url-command-link')
         const url=LAUNCHER_COLD_COMMAND_LINK_FIXTURE.url
-        commandReport.event=await evaluateOwnedMain(proof.emit,[LAUNCHER_OPEN_URL_COMMAND_LINK_PROOF_FLAG,url],'open-url-command-link-delivery',signal)
-        assert.equal(commandReport.event.url,url);assert.equal(commandReport.event.ingress,'open-url');assert.equal(commandReport.event.prevented,1)
+        if(!systemUrlDelivery){
+          commandReport.event=await evaluateOwnedMain(proof.emit,[LAUNCHER_OPEN_URL_COMMAND_LINK_PROOF_FLAG,url],'open-url-command-link-delivery',signal)
+          assert.equal(commandReport.event.url,url);assert.equal(commandReport.event.ingress,'open-url');assert.equal(commandReport.event.prevented,1)
+        }
       }
       const evaluateMain=(fn,args,name)=>evaluateOwnedMain(fn,args,name,signal)
       const applyLightAppearance=scene==='sdk-environment'||scene==='collection-grid-artwork'||ownedFinderArtworkOnly||ownedFinderPresentationsOnly?async()=>{
@@ -762,8 +769,23 @@ async function main(){
         }
         return observation
       }:undefined
-      commandReport.flow=await proof.run(page,{fixtures,phase,shot,activeChildren,cdp,evaluateMain,applyLightAppearance,showOwnedLauncher,recordFinderMenu,observeHud,signal,
+      const runFlow=()=>proof.run(page,{fixtures,phase,shot,activeChildren,cdp,evaluateMain,applyLightAppearance,showOwnedLauncher,recordFinderMenu,observeHud,signal,
         verifyCurrentExpressions:scene==='date-controls'&&Boolean(privateInstall)})
+      if(systemUrlDelivery){
+        const original=child,receiver=Object.freeze({pid:original.pid,path:runtimeApp,executable})
+        commandReport.systemUrlHelper={path:systemUrlHelper.proofPath,sha256:systemUrlHelper.sha256,executable:systemUrlHelper.proof.executable,toolchain:systemUrlHelper.proof.toolchain}
+        commandReport.nativeHelperAttempts=[]
+        const assertReceiver=expected=>{
+          signal.throwIfAborted();assert.equal(expected,receiver);assert.equal(child,original)
+          assert.equal(original.exitCode,null);assert.equal(original.signalCode,null)
+          assert.ok(census().some(row=>row.pid===original.pid&&row.parent===process.pid&&row.group===original.pid&&observed.has(identity(row))),'Original command-link receiver changed')
+          inspect()
+        }
+        const delivered=await runSystemUrlDeliveryFlow({receiver,evaluateMain,signal,assertReceiver,runFlow,
+          deliver:(operation,request)=>invokeSystemUrlDeliveryHelper(systemUrlHelper,operation,request,{signal,
+            onChild:actual=>systemUrlChildren.add(actual),onResult:result=>commandReport.nativeHelperAttempts.push(result)})})
+        commandReport.event=delivered.event;commandReport.flow=delivered.flow
+      }else commandReport.flow=await runFlow()
       if(ownedFinderPresentationsOnly)delete commandReport.menuReadback
       session[signedProof.checkpoint]=await launched.focus.checkpoint('after-'+scene)
       const exit=appExits.get(child)

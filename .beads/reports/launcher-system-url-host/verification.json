@@ -1,0 +1,147 @@
+{
+  "actualNativeDelivery": false,
+  "helperExecuted": false,
+  "independentReview": {
+    "confirmedFindings": 2,
+    "fixed": 2,
+    "remaining": 0,
+    "allThreeReferencesApplied": true
+  },
+  "files": [
+    {
+      "path": "scripts/raycast-system-url-delivery-host.mjs",
+      "bytes": 13249,
+      "sha256": "d21f6cf01327b08bdd18432b15957b57d8a2b902fe5e9b48977eb39d80567e2c"
+    },
+    {
+      "path": "scripts/raycast-system-url-delivery-proof.mjs",
+      "bytes": 4597,
+      "sha256": "3f3073c4c1664236f836e640c92de00ea21ebedc824a036e3eb068c50514c6f6"
+    },
+    {
+      "path": "scripts/raycast-system-url-delivery-proof.d.mts",
+      "bytes": 879,
+      "sha256": "ebb2dfc760a6e729a97677a3018255ab15f148b550f7b30f5b573d530bf79d53"
+    },
+    {
+      "path": "scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 96267,
+      "sha256": "173fe2d86c10fe0bba7148944bcc5cfc7ed465604b927208e35b1a9cf61884f4"
+    },
+    {
+      "path": "tests/raycast-system-url-delivery-host.test.mjs",
+      "bytes": 12313,
+      "sha256": "a8be03c4a257dad5a4034f7fc1782c0618197aaf4099334073da7116418268e0"
+    },
+    {
+      "path": "tests/raycast-system-url-delivery-helper-pins.test.mjs",
+      "bytes": 5062,
+      "sha256": "9b0c27f71386c295f81c1d113e6a31400da8adbffb0bbbf6e480d005bd544d83"
+    },
+    {
+      "path": "tests/raycast-system-url-delivery-mode.test.ts",
+      "bytes": 2750,
+      "sha256": "a7b5f4af42150da1da3b49edbaaa90a415c917620470cce08a06307721ff03a8"
+    },
+    {
+      "path": "tests/raycast-system-url-delivery-observer.test.ts",
+      "bytes": 7159,
+      "sha256": "6cb47ee8c81c5b68bac64d1a3c019874563bd8d366cda7cc8a30e9f71e869565"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-host/helper-pins-green.tap",
+      "bytes": 1014,
+      "sha256": "cb9b9b2ef6ba36b0103989dcc45a902968977a61f2782595341f0cc6fa664128"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-host/host-green-01.tap",
+      "bytes": 8080,
+      "sha256": "02c4f614aa8eb3ad6116031447dc0ee4dc0dd14be174f80339efed74760852d4"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-host/host-green-02.tap",
+      "bytes": 6788,
+      "sha256": "f8d141abf9c45faca26cab91876e85d08bee537a976c37006ee14c0513fc3114"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-host/host-red-stub.mjs",
+      "bytes": 115,
+      "sha256": "9fd8ba00791cbcbba21d57e365df0f29e90a415ebea44f471cc5f3e0e696f52d"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-host/host-red.tap",
+      "bytes": 18436,
+      "sha256": "0da7f6463f1f43874749cc926b7eee931aab2e0dcf9b472ca98eabf82438674a"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-host/integration-green-01.tap",
+      "bytes": 28160,
+      "sha256": "344b0b4f7b268c14a6c4561c675f5837fdc658d5bb36ad34ffd71bda11a2107f"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-host/linked-helper-proof.json",
+      "bytes": 2696,
+      "sha256": "ad1cda5dc2fc46a9802dfebe09eb3367163f3e7a77e986b03087fcf531842491"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-host/lost-arm-response-red.tap",
+      "bytes": 1029,
+      "sha256": "db3399a1c7f1a41dac8bbab851e5b5d2c38f599df5336f5cb93005b0dd2d3ef9"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-host/observer-main-contract-red.tap",
+      "bytes": 3616,
+      "sha256": "eaf78bce0e0975e56c3cf3ea95c0d68f581a48d4f5e2a896633232a210f1fc37"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-host/report.md",
+      "bytes": 4448,
+      "sha256": "7d72764591c905ae1890e9c88b6610e34cbb90ce163c1ecc333c2840a51eb452"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-host/review-fixes-green.tap",
+      "bytes": 7449,
+      "sha256": "b19c19142da90cb248e0a434d914c0417e1284cfaf09a969bdd4693bc451711a"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-host/typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-delivery-mode/green.command.txt",
+      "bytes": 250,
+      "sha256": "4d5e0ed6fa51b4d278cdb8a87a44684a6c5f7095a3f684365458ee8c73eec419"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-delivery-mode/green.log",
+      "bytes": 698,
+      "sha256": "c0a228861578d86e471c2aea9c973ae03e993fa47a59e7f359d4aa8f21b59af0"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-delivery-mode/implementation-attempt-01.log",
+      "bytes": 1790,
+      "sha256": "350a6cdb4ab5e2007392ae47243682126abd42e04efc24bfb80958547ddd7efb"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-delivery-mode/red.command.txt",
+      "bytes": 250,
+      "sha256": "4d5e0ed6fa51b4d278cdb8a87a44684a6c5f7095a3f684365458ee8c73eec419"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-delivery-mode/red.log",
+      "bytes": 2715,
+      "sha256": "44a4c4b9d45344d7c8c7bd409ca75b64cee70e6b3bcc37bb5a1d3308f63776aa"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-delivery-mode/report.md",
+      "bytes": 560,
+      "sha256": "0838a80b89de1f9ec5d4fe7e1a9571339f773d61ce1b80c10d3662349ad62769"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-delivery-mode/root-green.tap",
+      "bytes": 2850,
+      "sha256": "40d7036bc6660b8ad2fe79ca767b2b016fdd2e8c1aa85e74ee1c87c002c4b8ea"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ export type SystemUrlObservationRequest = Readonly<{
   executable: string
 }>
 export type SystemUrlObservation = Readonly<{
+  succeeded: true
   pid: number
   executable: string
   url: string
@@ -20,3 +21,13 @@ export function observePackagedSystemUrl(
   operation: SystemUrlObservationOperation,
   request: SystemUrlObservationRequest,
 ): SystemUrlObservation
+
+export type SystemUrlDeliveryModeOptions = Readonly<{
+  scene: string
+  disposableInstalled?: boolean
+  singleInstall?: boolean
+  helperProofPath?: string
+  helperProofSha256?: string
+  approved?: boolean
+}>
+export function assertSystemUrlDeliveryMode(options: SystemUrlDeliveryModeOptions): boolean

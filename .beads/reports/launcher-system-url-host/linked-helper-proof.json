@@ -1,0 +1,41 @@
+{
+  "kind": "tockteam-system-url-delivery-helper-v1",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-system-url-helper.noindex-DBz5U2",
+  "rootIdentity": [
+    "16777234",
+    "582100706",
+    "501",
+    "16832"
+  ],
+  "executable": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-system-url-helper.noindex-DBz5U2/system-url-helper",
+    "sha256": "a7b76a5a0b47c31688fa56493d2ccc294b50471cb6df55cfb8a758ad08b8718b",
+    "bytes": 125152
+  },
+  "sources": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-helper.mm",
+      "sha256": "9312556e0c39d39411d70af1efaccb56333f74fd3e7989851d906634f67e0221"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-native.h",
+      "sha256": "6df22f3c972ce70f189dc927971d79d98369389c65f6d879257aad2a0f3af9fa"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-process-target.h",
+      "sha256": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6"
+    }
+  ],
+  "toolchain": {
+    "compiler": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+    "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
+  },
+  "compilation": {
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "/Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-helper.mm:248:27: warning: unused parameter 'argv' [-Wunused-parameter]\n  248 | int main(int argc, char **argv) {\n      |                           ^\nIn file included from /Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-helper.mm:4:\n/Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-native.h:167:20: warning: unused function 'TockTeamSystemURLResultReason' [-Wunused-function]\n  167 | static const char *TockTeamSystemURLResultReason(TockTeamSystemURLResult result) {\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n2 warnings generated.\n/Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-helper.mm:248:27: warning: unused parameter 'argv' [-Wunused-parameter]\n  248 | int main(int argc, char **argv) {\n      |                           ^\nIn file included from /Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-helper.mm:4:\n/Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-native.h:167:20: warning: unused function 'TockTeamSystemURLResultReason' [-Wunused-function]\n  167 | static const char *TockTeamSystemURLResultReason(TockTeamSystemURLResult result) {\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n2 warnings generated.\n",
+    "pid": 65143,
+    "retired": true
+  }
+}

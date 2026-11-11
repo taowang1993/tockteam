@@ -1,0 +1,39 @@
+✖ legacy scenes stay in default mode without helper proof or approval (0.278208ms)
+✔ helper proof fields require explicit approval (0.115916ms)
+✔ approval without both helper proof fields is rejected (0.04275ms)
+✔ helper proof paths must be canonical absolute paths (0.053292ms)
+✔ helper proof hashes must be exactly 64 lowercase hexadecimal characters (0.047958ms)
+✔ approved helper mode requires the exact command-link scene and both private-install flags (0.048417ms)
+✖ approved command-link mode accepts complete synthetic proof pins without reading a file (0.029208ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50.734959
+
+✖ failing tests:
+
+test at work/raycast-system-url-delivery-mode-test.noindex-1l0s8s9x/tests/raycast-system-url-delivery-mode.test.ts:16:1
+✖ legacy scenes stay in default mode without helper proof or approval (0.278208ms)
+  Error: System URL delivery mode is not enabled
+      at assertSystemUrlDeliveryMode (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-system-url-delivery-mode-test.noindex-1l0s8s9x/scripts/raycast-system-url-delivery-proof.mjs:60:9)
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-system-url-delivery-mode-test.noindex-1l0s8s9x/tests/raycast-system-url-delivery-mode.test.ts:18:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at work/raycast-system-url-delivery-mode-test.noindex-1l0s8s9x/tests/raycast-system-url-delivery-mode.test.ts:76:1
+✖ approved command-link mode accepts complete synthetic proof pins without reading a file (0.029208ms)
+  Error: System URL delivery mode is not enabled
+      at assertSystemUrlDeliveryMode (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-system-url-delivery-mode-test.noindex-1l0s8s9x/scripts/raycast-system-url-delivery-proof.mjs:60:9)
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-system-url-delivery-mode-test.noindex-1l0s8s9x/tests/raycast-system-url-delivery-mode.test.ts:77:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)

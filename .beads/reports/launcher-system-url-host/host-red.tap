@@ -1,0 +1,452 @@
+TAP version 13
+# Subtest: success inspects, delivers once, observes exactly one match, then runs flow
+not ok 1 - success inspects, delivers once, observes exactly one match, then runs flow
+  ---
+  duration_ms: 0.846917
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:142:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + Error: Native URL host integration is not implemented
+    +     at runSystemUrlDeliveryFlow (file:///Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-host.mjs:1:58)
+    +     at settle (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:136:27)
+    +     at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:144:34)
+    +     at Test.runInAsyncScope (node:async_hooks:227:14)
+    +     at Test.run (node:internal/test_runner/test:1397:25)
+    +     at Test.start (node:internal/test_runner/test:1257:17)
+    +     at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'Native URL host integration is not implemented'
+  stack: |-
+    runSystemUrlDeliveryFlow (file:///Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-host.mjs:1:58)
+    settle (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:136:27)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:144:34)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:146:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: inspect refusal, error, or malformed target prevents delivery and flow but still disposes
+    # Subtest: {"status":1,"reason":3}
+    not ok 1 - {"status":1,"reason":3}
+      ---
+      duration_ms: 0.147959
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:194:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:198:14)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:194:5)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+      ...
+    # Subtest: {"inspectError":true}
+    not ok 2 - {"inspectError":true}
+      ---
+      duration_ms: 0.082334
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:194:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:198:14)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:194:5)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+      ...
+    # Subtest: {"status":0,"target":{"pid":41873,"bundleId":"ai.deepseek.tockteam-desktop","path":"/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-test/transition.noindex/Applications/TockTeam Desktop.app","uid":501,"parentPid":64579,"parentStartedAt":1699999999000000,"group":41873,"executablePath":"/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-test/transition.noindex/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop"}}
+    not ok 3 - {"status":0,"target":{"pid":41873,"bundleId":"ai.deepseek.tockteam-desktop","path":"/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-test/transition.noindex/Applications/TockTeam Desktop.app","uid":501,"parentPid":64579,"parentStartedAt":1699999999000000,"group":41873,"executablePath":"/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-test/transition.noindex/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop"}}
+      ---
+      duration_ms: 0.072917
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:194:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:198:14)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:194:5)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+      ...
+    1..3
+not ok 2 - inspect refusal, error, or malformed target prevents delivery and flow but still disposes
+  ---
+  duration_ms: 0.58975
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:187:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: invalid initial observer counters prevent inspection and delivery
+    # Subtest: {"initialArmed":false}
+    not ok 1 - {"initialArmed":false}
+      ---
+      duration_ms: 0.373917
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:216:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   'arm',
+        -   'dispose'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'arm'
+        1: 'dispose'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:221:14)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:216:5)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+      ...
+    # Subtest: {"initialMatchingEvents":1}
+    not ok 2 - {"initialMatchingEvents":1}
+      ---
+      duration_ms: 0.084292
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:216:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   'arm',
+        -   'dispose'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'arm'
+        1: 'dispose'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:221:14)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:216:5)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+      ...
+    # Subtest: {"initialUnexpectedEvents":1}
+    not ok 3 - {"initialUnexpectedEvents":1}
+      ---
+      duration_ms: 0.077833
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:216:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   'arm',
+        -   'dispose'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'arm'
+        1: 'dispose'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:221:14)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:216:5)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+      ...
+    # Subtest: {"initialOverflow":true}
+    not ok 4 - {"initialOverflow":true}
+      ---
+      duration_ms: 0.087959
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:216:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   'arm',
+        -   'dispose'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'arm'
+        1: 'dispose'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:221:14)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:216:5)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+      ...
+    1..4
+not ok 3 - invalid initial observer counters prevent inspection and delivery
+  ---
+  duration_ms: 0.818833
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:209:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: delivery refusal prevents flow and is never retried
+not ok 4 - delivery refusal prevents flow and is never retried
+  ---
+  duration_ms: 0.094833
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:228:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'inspect',
+    -   'deliver'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'inspect'
+    1: 'deliver'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:232:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: observer mismatch or overflow prevents flow and still disposes
+    # Subtest: {"matchingEvents":0}
+    not ok 1 - {"matchingEvents":0}
+      ---
+      duration_ms: 0.088875
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:247:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:251:14)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:247:5)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+      ...
+    # Subtest: {"matchingEvents":2}
+    not ok 2 - {"matchingEvents":2}
+      ---
+      duration_ms: 0.425083
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:247:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:251:14)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:247:5)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+      ...
+    # Subtest: {"unexpectedEvents":1}
+    not ok 3 - {"unexpectedEvents":1}
+      ---
+      duration_ms: 0.081833
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:247:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:251:14)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:247:5)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+      ...
+    # Subtest: {"overflow":true}
+    not ok 4 - {"overflow":true}
+      ---
+      duration_ms: 0.061958
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:247:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:251:14)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:247:5)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+      ...
+    1..4
+not ok 5 - observer mismatch or overflow prevents flow and still disposes
+  ---
+  duration_ms: 0.811166
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:240:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: receiver recheck failure before delivery prevents the send and disposes
+not ok 6 - receiver recheck failure before delivery prevents the send and disposes
+  ---
+  duration_ms: 0.11
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:259:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'inspect'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'inspect'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:263:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: observer is disposed while the receiver is alive even when flow throws
+not ok 7 - observer is disposed while the receiver is alive even when flow throws
+  ---
+  duration_ms: 0.077291
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:271:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-host.test.mjs:277:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..7
+# tests 18
+# suites 0
+# pass 0
+# fail 18
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 40.462083

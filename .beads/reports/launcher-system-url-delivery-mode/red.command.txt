@@ -1,0 +1,1 @@
+/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --experimental-strip-types --test /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-system-url-delivery-mode-test.noindex-1l0s8s9x/tests/raycast-system-url-delivery-mode.test.ts

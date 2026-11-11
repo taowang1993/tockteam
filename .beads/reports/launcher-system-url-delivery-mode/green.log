@@ -1,0 +1,15 @@
+✔ legacy scenes stay in default mode without helper proof or approval (0.3375ms)
+✔ helper proof fields require explicit approval (0.108375ms)
+✔ approval without both helper proof fields is rejected (0.044083ms)
+✔ helper proof paths must be canonical absolute paths (0.06125ms)
+✔ helper proof hashes must be exactly 64 lowercase hexadecimal characters (0.1015ms)
+✔ approved helper mode requires the exact command-link scene and both private-install flags (0.057792ms)
+✔ approved command-link mode accepts complete synthetic proof pins without reading a file (0.032875ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52.991291

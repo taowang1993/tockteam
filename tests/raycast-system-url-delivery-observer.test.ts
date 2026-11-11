@@ -73,6 +73,7 @@ test('arm validates the exact packaged Main owner and only attaches an observer'
   assert.equal(h.app.listenerCount('open-url'), 1)
   const result = h.invoke('arm')
   assert.deepEqual(result, {
+    succeeded: true,
     pid: 4001, executable, url: request.url, nonce: request.nonce,
     armed: true, matchingEvents: 0, unexpectedEvents: 0, overflow: false,
   })

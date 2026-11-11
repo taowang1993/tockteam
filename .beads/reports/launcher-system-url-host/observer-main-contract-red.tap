@@ -1,0 +1,92 @@
+TAP version 13
+# Subtest: arm validates the exact packaged Main owner and only attaches an observer
+not ok 1 - arm validates the exact packaged Main owner and only attaches an observer
+  ---
+  duration_ms: 1.767791
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:71:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        armed: true,
+        executable: '/private/owned/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop',
+        matchingEvents: 0,
+        nonce: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        overflow: false,
+        pid: 4001,
+    -   succeeded: true,
+        unexpectedEvents: 0,
+        url: 'tockteam://extensions/Fixture%20Author/command-owner-proof/target?arguments=%7B%22query%22%3A%22%20%20Target%20%E6%9D%8E%20%20%22%7D&fallbackText=Fallback%20%E6%96%87&launchType=background'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    succeeded: true
+    pid: 4001
+    executable: '/private/owned/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop'
+    url: 'tockteam://extensions/Fixture%20Author/command-owner-proof/target?arguments=%7B%22query%22%3A%22%20%20Target%20%E6%9D%8E%20%20%22%7D&fallbackText=Fallback%20%E6%96%87&launchType=background'
+    nonce: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+    armed: true
+    matchingEvents: 0
+    unexpectedEvents: 0
+    overflow: false
+  actual:
+    pid: 4001
+    executable: '/private/owned/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop'
+    url: 'tockteam://extensions/Fixture%20Author/command-owner-proof/target?arguments=%7B%22query%22%3A%22%20%20Target%20%E6%9D%8E%20%20%22%7D&fallbackText=Fallback%20%E6%96%87&launchType=background'
+    nonce: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+    armed: true
+    matchingEvents: 0
+    unexpectedEvents: 0
+    overflow: false
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:75:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: read counts the exact fixture event and never returns an unexpected URL
+ok 2 - read counts the exact fixture event and never returns an unexpected URL
+  ---
+  duration_ms: 0.628458
+  type: 'test'
+  ...
+# Subtest: duplicate fixture deliveries remain distinguishable and counters cap with overflow
+ok 3 - duplicate fixture deliveries remain distinguishable and counters cap with overflow
+  ---
+  duration_ms: 0.558875
+  type: 'test'
+  ...
+# Subtest: dispose removes only the captured observer and permits a fresh arm
+ok 4 - dispose removes only the captured observer and permits a fresh arm
+  ---
+  duration_ms: 0.613958
+  type: 'test'
+  ...
+# Subtest: invalid owner contexts and requests fail before attaching any listener
+ok 5 - invalid owner contexts and requests fail before attaching any listener
+  ---
+  duration_ms: 4.076917
+  type: 'test'
+  ...
+# Subtest: a second arm cannot overwrite state, and another owner cannot read or dispose it
+ok 6 - a second arm cannot overwrite state, and another owner cannot read or dispose it
+  ---
+  duration_ms: 0.762875
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72.494917
