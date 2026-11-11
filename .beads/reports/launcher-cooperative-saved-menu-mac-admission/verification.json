@@ -91,6 +91,41 @@
       "path": "/Users/taowang/projects/tockteam/tests/user-raycast-proof-mac-resources.test.ts",
       "bytes": 2909,
       "sha256": "6b8cefd04a8721fb2dc28b80a3956f36a27c56dcd00a8fecbc7335ae1d224be5"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-normalized.noindex-rPzNCF/fixture-refusal-summary.json",
+      "bytes": 1448,
+      "sha256": "66152a3000f39c0f81dc52d87f90eee07eedae9617c3d4a3ae8dda5c52450ce9"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-normalized.noindex-rPzNCF/run-pair.mjs",
+      "bytes": 30870,
+      "sha256": "263639ff3a8582bf3cbb9afb195aad314773917b6ed78cd5b577b9aa630f5169"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-normalized.noindex-rPzNCF/run-pair-before-review.mjs",
+      "bytes": 30806,
+      "sha256": "4ae21542bdae8dd43b80df4d2bb2b09417ba35f016b9e255eea1d2cfec124521"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-normalized.noindex-rPzNCF/restore-entry.mjs",
+      "bytes": 13307,
+      "sha256": "ad91a55a0a9284e764b0ad60d67b1661237cd1c9a88d5a4bcf6b78960eec8c45"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-normalized.noindex-rPzNCF/build-restore-modules.mjs",
+      "bytes": 14084,
+      "sha256": "077b65cec140d5944ee87faacd959add1522787c63755012988d18df46da603e"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-normalized.noindex-rPzNCF/prepare-fixture.mjs",
+      "bytes": 14733,
+      "sha256": "d63fd79df579a68c786830b8a18fa9bffe6202608e72fd0957dd06f7adaf8f98"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-normalized.noindex-rPzNCF/source-binding.json",
+      "bytes": 39651,
+      "sha256": "9a07b63d69c2e9a1c5cb556818931ac380953257d805e4e24a04370c0e2e4363"
     }
   ],
   "retirement": {
@@ -148,5 +183,21 @@
     "focusedChecks": 7,
     "typecheckExit": 0,
     "reviewRemainingCorrectnessFindings": 0
+  },
+  "normalizedFollowup": {
+    "stage": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-normalized.noindex-rPzNCF",
+    "producerExitCode": 1,
+    "appStarted": false,
+    "modulesCompiled": false,
+    "fixtureRemoved": true,
+    "availableMemory": 28847538176,
+    "freeMemory": 272875520,
+    "refusal": "Free memory below 512 MiB",
+    "launchReady": false,
+    "unresolved": [
+      "Use a memory reader that does not add a synchronous subprocess inside the timed restore phase.",
+      "Resolve the test-only idle-free-memory gate against the Mac available-memory definition before another maximum fixture run."
+    ],
+    "wholeGoalComplete": false
   }
 }
