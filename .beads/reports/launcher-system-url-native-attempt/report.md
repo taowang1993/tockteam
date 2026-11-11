@@ -1,0 +1,11 @@
+# Native Command-Link Attempt
+
+The real private installed-app attempt reached the exact native process identity, then failed with the helper's permission category. It did not produce an accepted URL-event or target-command flow. Original tool12759 and worker both exited1; this failure is preserved and must not be replayed.
+
+Inspect returned the original app PID 69439, group 69439, parent 66207, native app/parent start times, bundle ID and exact private executable. The single deliver operation returned {status:1,reason:3}. That category maps to an OS permission refusal from either the nonprompting permission check or send. The receipt does not retain the exact OSStatus or which of those two stages refused; neither is invented. No prompt or successful native delivery is claimed.
+
+Cleanup passed: both original helper handles retired, 116 sampled actor identities were absent in a fresh census, the worker was stopped, the private application/backups were removed, 16850 protected files matched and 1369 private profile entries were preserved during bundle removal. Signed f25 source ASAR/native/bundle fingerprints stayed unchanged. SecurityAgent was not observed; both recorded focus checkpoints were0. There are no captures, renderer errors or failed requests. A normal app-exit receipt was not produced because the failed flow entered cleanup.
+
+Source/harness checkpoint0e07bb20; signed productf25c66a9. Independent source review found0 confirmed missing behavior in partial image clauses110/111 and Clipboard notes; their remaining gates are native/browser/format/resource, installed and human acceptance. The four previously completed f25 matrix scenes remain complete. This failed attempt closes no actual macOS routing, LaunchServices registration, native or whole-goal gate.
+
+Confirmed product findings:0. Confirmed new harness findings:0. The OS permission refusal is an external test blocker, not a demonstrated product defect. All3review references were applied to the prior implementation and this receipt/ownership/cleanup assessment. The next live attempt needs a concrete owner-approved OS permission step or another reviewed route within the existing authorization; no prompt, default change, foreground control, account or Keychain action is inferred from continuation.

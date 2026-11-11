@@ -1,0 +1,30 @@
+{
+  "originalToolHandle": 12759,
+  "originalToolExitCode": 1,
+  "allObservedIdentitiesAbsent": true,
+  "observedActorIdentities": 116,
+  "archiveVerified": true,
+  "privateProfileEntries": 1369,
+  "privateProfileSha256": "71608364cf666162682482684dcee961775bab0500d27b8e3c751c24bd0f7a04",
+  "roots": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p",
+      "dev": 16777234,
+      "ino": 582101343,
+      "uid": 501,
+      "mode": 16832,
+      "removed": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-open-url-supervision.noindex-hU0i0V",
+      "dev": 16777234,
+      "ino": 582101255,
+      "uid": 501,
+      "mode": 16832,
+      "removed": true
+    }
+  ],
+  "sourcePackagePreserved": true,
+  "failedNativeResultPreserved": true,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,27 @@
+{
+  "scope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-system-url-installed.noindex-pSbsD0/scope.json",
+    "bytes": 19128,
+    "sha256": "6cfe822cc37a38191d090337ee8e0380003f17747fdb4efe631141f5d1a7c3bd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "582101257",
+      "uid": "501",
+      "mode": "33152",
+      "size": "19128",
+      "mtimeNs": "1794418955706601126",
+      "ctimeNs": "1794418955706601126"
+    }
+  },
+  "startedAt": "2026-11-11T17:43:02.160Z",
+  "worker": {
+    "pid": 66207,
+    "parent": 66187,
+    "group": 66207,
+    "birth": "Thu Nov 12 01:43:02 2026",
+    "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-system-url-installed.noindex-pSbsD0/worker.mjs /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-system-url-installed.noindex-pSbsD0/scope.json 6cfe822cc37a38191d090337ee8e0380003f17747fdb4efe631141f5d1a7c3bd"
+  },
+  "appLaunchAuthorized": true,
+  "inactiveOnly": true,
+  "systemInstallAuthorized": false
+}

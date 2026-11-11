@@ -1,0 +1,217 @@
+{
+  "startedAt": "2026-11-11T17:44:44.721Z",
+  "sourceRevision": "0e07bb20cb4a7a8652636ff2f71193025d80c0de",
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p/transition.noindex",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/result.json",
+    "sha256": "37ff9a66ec63d480b80ece366e9292498a5d0c19cf7ff1d1d964396310856535",
+    "sourceAsar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "3b2385202f515399f8e65308a50c12912b5b86831b310ad3db7a0d977a7c3b98",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "de16dc53778829883c69f2508960e48252563984dfc0a5d562c586a656ca7189",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102229903
+    }
+  },
+  "privateInstallation": {
+    "source": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app",
+    "destination": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p/transition.noindex/Applications/TockTeam Desktop.app",
+    "systemInstallation": false,
+    "singleInstall": true,
+    "sameArtifactReinstall": false,
+    "skippedTransitionRequest": "same-artifact-reinstall-and-forced-final-validation-rollback",
+    "transactions": [
+      {
+        "phase": "initial",
+        "destination": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p/transition.noindex/Applications/TockTeam Desktop.app",
+        "asarSha256": "bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189"
+      }
+    ]
+  },
+  "storageOnly": false,
+  "imageOnly": false,
+  "nativeOnly": false,
+  "iconEditorOnly": false,
+  "artworkOnly": false,
+  "nativeOwnerOnly": false,
+  "nativeQuitOnly": false,
+  "sessions": [
+    {
+      "index": 1,
+      "rootPid": 69439,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--inspect-brk=127.0.0.1:0",
+        "--lang=en-US",
+        "--tockteam-launcher-open-url-command-link-proof",
+        "--no-proxy-server",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=65264",
+        "--user-data-dir=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p/transition.noindex/user-data",
+        "--tockteam-launcher-packaged-smoke"
+      ],
+      "launchTiming": {
+        "spawnedAt": "2026-11-11T17:50:15.133Z",
+        "focusReadyAfterMs": 18169,
+        "requestedReadyTimeoutMs": 60000
+      },
+      "placementPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p/transition.noindex/placement-1.json",
+      "focus": {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "nativeLoad": {
+        "performed": false,
+        "reason": "Open URL command link scene"
+      },
+      "rendererListenerOwned": true,
+      "beforeOpenUrlCommandLink": {
+        "checkpoint": "before-open-url-command-link",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      }
+    }
+  ],
+  "captures": [],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": false,
+  "cleanupPassed": false,
+  "publication": false,
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-11-11T17:44:44.763Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p/transition.noindex/proof-phase-0001.json"
+    },
+    {
+      "phase": "initial-installation",
+      "sequence": 2,
+      "recordedAt": "2026-11-11T17:44:44.795Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p/transition.noindex/proof-phase-0002.json"
+    },
+    {
+      "phase": "launch-1-bundle-validation",
+      "sequence": 3,
+      "recordedAt": "2026-11-11T17:49:42.934Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p/transition.noindex/proof-phase-0003.json"
+    },
+    {
+      "phase": "launch-1-starting",
+      "sequence": 4,
+      "recordedAt": "2026-11-11T17:50:15.101Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p/transition.noindex/proof-phase-0004.json"
+    },
+    {
+      "phase": "launch-1-ready",
+      "sequence": 5,
+      "recordedAt": "2026-11-11T17:50:38.013Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p/transition.noindex/proof-phase-0005.json"
+    },
+    {
+      "phase": "system-url-arm",
+      "sequence": 6,
+      "recordedAt": "2026-11-11T17:50:38.152Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p/transition.noindex/proof-phase-0006.json"
+    },
+    {
+      "phase": "system-url-dispose",
+      "sequence": 7,
+      "recordedAt": "2026-11-11T17:50:39.506Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p/transition.noindex/proof-phase-0007.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 8,
+      "recordedAt": "2026-11-11T17:50:39.712Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p/transition.noindex/proof-phase-0008.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 9,
+      "recordedAt": "2026-11-11T17:50:39.964Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pto57p/transition.noindex/proof-phase-0009.json"
+    }
+  ],
+  "openUrlCommandLink": {
+    "fixtures": {
+      "installationId": "legacy",
+      "digest": "5ed8673f1594b6cd7a78800ed8b6e170c61b10084495be04b289b1c39221dc2e",
+      "primary": "show",
+      "fixtureSeal": {
+        "schemaVersion": 1,
+        "sha256": "1f850151f932dc543f18c2b695ce1878a194bbebb3c29ef234012a4c56395920",
+        "files": 4,
+        "directories": 1,
+        "symlinks": 0,
+        "bytes": 3767
+      }
+    },
+    "systemUrlHelper": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-system-url-helper.noindex-DBz5U2/helper-proof.json",
+      "sha256": "ad1cda5dc2fc46a9802dfebe09eb3367163f3e7a77e986b03087fcf531842491",
+      "executable": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-system-url-helper.noindex-DBz5U2/system-url-helper",
+        "sha256": "a7b76a5a0b47c31688fa56493d2ccc294b50471cb6df55cfb8a758ad08b8718b",
+        "bytes": 125152
+      },
+      "toolchain": {
+        "compiler": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
+      }
+    },
+    "nativeHelperAttempts": [
+      {
+        "operation": "inspect",
+        "code": 0,
+        "signal": null,
+        "stdout": "{\"status\":0,\"target\":{\"startedAt\":1794419415133769,\"uid\":501,\"parentPid\":66207,\"parentStartedAt\":1794418982193614,\"bundleId\":\"ai.deepseek.tockteam-desktop\",\"path\":\"\\/Users\\/taowang\\/projects\\/tockteam\\/.cache\\/raycast-installed-proof.noindex-pto57p\\/transition.noindex\\/Applications\\/TockTeam Desktop.app\",\"group\":69439,\"executablePath\":\"\\/Users\\/taowang\\/projects\\/tockteam\\/.cache\\/raycast-installed-proof.noindex-pto57p\\/transition.noindex\\/Applications\\/TockTeam Desktop.app\\/Contents\\/MacOS\\/TockTeam Desktop\",\"pid\":69439}}\n",
+        "stderr": "",
+        "pid": 70744,
+        "retired": true
+      },
+      {
+        "operation": "deliver",
+        "code": 1,
+        "signal": null,
+        "stdout": "{\"status\":1,\"reason\":3}\n",
+        "stderr": "",
+        "pid": 70764,
+        "retired": true
+      }
+    ]
+  },
+  "failureVisibleText": "TockLauncher\nSearch TockTeam\n\nCommand Arguments — Background Command\nquery\nRequired\nCommands\nBackground Command\nOffline Command Ownership\n⌘\n1\nBrowse TockTeam extensions\nTockLauncher Command\n⌘\n2\nCenter TockLauncher window\nTockLauncher Command\n⌘\n3\nDisable Hotkey\nTockLauncher Command\n⌘\n4\nOpen TockTeam settings\nTockLauncher Command\n⌘\n5\nPrimary Command\nOffline Command Ownership\n⌘\n6\nQuit TockTeam\nTockLauncher Command\n⌘\n7\nRescan Extensions\nTockLauncher Command\n⌘\n8\nTarget Command\nOffline Command Ownership\n⌘\n9\nTockCoder\nOpen the TockTeam coding workspace\nTockTutor\nOpen the TockTeam notes workspace\nApplications\nAbout This Mac\nApplication\nAccessibility Reader\nApplication\nAccessibilityUIServer\nApplication\nActivity Monitor\nApplication\nAddPrinter\nApplication\nAddressBookUrlForwarder\nApplication\nAirPlayUIAgent\nApplication\nAirPort Base Station Agent\nApplication\nAirPort Utility\nApplication\nAOSUIPrefPaneLauncher\nApplication\nApp Store\nApplication\nApple Diagnostics\nApplication\nAppleScript Utility\nApplication\nApps\nApplication\nArchive Utility\nApplication\nARDAgent\nApplication\nAstar\nApplication\nAudio MIDI Setup\nApplication\nAutomator\nApplication\nAutomator Application Stub\nApplication\nAutomator Installer\nApplication\nAVB Configuration\nApplication\nBatteries\nApplication\nBluetooth File Exchange\nApplication\nBluetoothSetupAssistant\nApplication\nBluetoothUIServer\nApplication\nBluetoothUIService\nApplication\nBooks\nApplication\nBoot Camp Assistant\nApplication\nCalculator\nApplication\nCalendar\nApplication\nCalendarFileHandler\nApplication\nCaptive Network Assistant\nApplication\nCertificate Assistant\nApplication\nChatGPT\nApplication\nChess\nApplication\nClock\nApplication\nColorSync Utility\nApplication\nConsole\nApplication\nBackground Command\nLocal Extensions\n\n215 indexed destinations\n\nOpen Command\n↵\nActions\n⌘\nK",
+  "failureOutput": "\nDebugger listening on ws://127.0.0.1:65288/f965f43c-fc58-45f4-81ea-250e406b624b\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:65288/f965f43c-fc58-45f4-81ea-250e406b624b\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:65264/devtools/browser/b20196ee-3626-44e2-b0ee-95db675c94b9\nDebugger attached.\nDebugger ending on ws://127.0.0.1:65288/f965f43c-fc58-45f4-81ea-250e406b624b\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:65288/f965f43c-fc58-45f4-81ea-250e406b624b\nFor help, see: https://nodejs.org/en/docs/inspector\n",
+  "failure": "AssertionError [ERR_ASSERTION]: Native helper refused: {\"status\":1,\"reason\":3}\n\n\n1 !== 0\n\n    at invokeSystemUrlDeliveryHelper (file:///Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-host.mjs:151:10)\n    at runSystemUrlDeliveryFlow (file:///Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-host.mjs:193:22)\n    at capture (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:784:25)\n    at superviseMainDisplayCapture (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:687:7)"
+}
