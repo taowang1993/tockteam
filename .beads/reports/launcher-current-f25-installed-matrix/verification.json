@@ -1,0 +1,404 @@
+{
+  "schema": "launcher-current-f25-installed-matrix/v1",
+  "sourceRevision": "add30a15fa6973fcf3d9ccc140a3e88aed784ca4",
+  "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+  "scenes": [
+    {
+      "key": "current-four-views",
+      "scene": "views",
+      "originalOuter": {
+        "session": 33392,
+        "exitCode": 0,
+        "exitCodeKnown": true
+      },
+      "publicationCommit": "c3797c0b8eaa4eda69ba8d8486a9a604050ec2d6",
+      "actorsRetired": 154,
+      "profileEntriesPreserved": 1621,
+      "protectedFilesUnchanged": 16635,
+      "captureCount": 4,
+      "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+      "harnessSourceRevision": "add30a15fa6973fcf3d9ccc140a3e88aed784ca4",
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-views/proof-verification.json",
+        "bytes": 4779,
+        "sha256": "80bbc6480b60102ab89ec8bfa0d6a4fbc8eb4eee8890b5e14e330c99b9149e2e"
+      },
+      "publication": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-views/verification.json",
+        "bytes": 30738,
+        "sha256": "e8b50f6662063c33d3a7ec1e2d1f60368504030edad5e3b692213fc947702b6d"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-views/report.md",
+        "bytes": 2410,
+        "sha256": "f9b74f66084c61d157e975120e582ee8ae9b14fbf7e226701ca8599fdb6dc7bc"
+      },
+      "retirement": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-views/retirement.json",
+        "bytes": 1635,
+        "sha256": "7fb99c7635eb45aa188289c51b9fa045ba12edbc312a782513b75f2ffe5deed3"
+      },
+      "clauses": [
+        0,
+        1,
+        56,
+        82,
+        126,
+        127,
+        129
+      ],
+      "scope": "Current signed reproof of the existing bounded receipt; no additional clause coverage or full acceptance.",
+      "wholeGoalComplete": false
+    },
+    {
+      "key": "current-seven-guarded",
+      "scene": "guards",
+      "originalOuter": {
+        "session": 67591,
+        "exitCode": 1,
+        "exitCodeKnown": true
+      },
+      "readback": {
+        "session": 55538,
+        "exitCode": 0
+      },
+      "publicationCommit": "6b977fee7838b2823a93ea44406817124cb90535",
+      "actorsRetired": 161,
+      "profileEntriesPreserved": 1619,
+      "protectedFilesUnchanged": 16635,
+      "captureCount": 0,
+      "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+      "harnessSourceRevision": "add30a15fa6973fcf3d9ccc140a3e88aed784ca4",
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-guards/proof-verification.json",
+        "bytes": 3516,
+        "sha256": "b3ec5c0347f511d37440196c6d4910fb845d48490492e797e6bb7b87cc7e88cd"
+      },
+      "publication": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-guards/verification.json",
+        "bytes": 41895,
+        "sha256": "8b531d15680da629726a308a37d973480134d8f968b21ca85e6a71b01186d838"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-guards/report.md",
+        "bytes": 2063,
+        "sha256": "9083d859f00acd2c10bef81d886e2b959b42dadbab98a7f1bfd13c72fc2802e9"
+      },
+      "retirement": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-guards/retirement.json",
+        "bytes": 2091,
+        "sha256": "e0592b9b7080aa89d78307b720083b72e6f526a8049c1f5352ef9b15588728ce"
+      },
+      "clauses": [
+        58,
+        79,
+        81,
+        126,
+        127,
+        129
+      ],
+      "scope": "Current signed reproof of the existing bounded receipt; no additional clause coverage or full acceptance.",
+      "wholeGoalComplete": false
+    },
+    {
+      "key": "current-color-menu",
+      "scene": "color",
+      "originalOuter": {
+        "session": 69772,
+        "exitCode": null,
+        "exitCodeKnown": false
+      },
+      "readback": {
+        "session": 62990,
+        "exitCode": 0
+      },
+      "publicationCommit": "02f030eb5f177c735d00c03772cfa5a246d987f9",
+      "actorsRetired": 113,
+      "profileEntriesPreserved": 1414,
+      "protectedFilesUnchanged": 16635,
+      "captureCount": 0,
+      "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+      "harnessSourceRevision": "add30a15fa6973fcf3d9ccc140a3e88aed784ca4",
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-color/proof-verification.json",
+        "bytes": 3376,
+        "sha256": "ff09064998e013f7ce9b10281317f69ce6bcf221859fa7e576b0e0bc65898f2d"
+      },
+      "publication": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-color/verification.json",
+        "bytes": 41204,
+        "sha256": "94c29d56cb4df21d883e58a93bfba7d84cfb6baf0725922dfb5026d9b8eca5e5"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-color/report.md",
+        "bytes": 1967,
+        "sha256": "8fe7b4b61643244d9a0f57afc7e2426f912add12ef2e798e90634a29a07f2270"
+      },
+      "retirement": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-color/retirement.json",
+        "bytes": 1796,
+        "sha256": "b56636eb95b2a9add7821259433fed285e0a44b0ba9fa61520f703b53e6654ab"
+      },
+      "clauses": [
+        78,
+        94,
+        95,
+        96,
+        126,
+        127,
+        129
+      ],
+      "scope": "Current signed reproof of the existing bounded receipt; no additional clause coverage or full acceptance.",
+      "wholeGoalComplete": false
+    },
+    {
+      "key": "current-bundled",
+      "scene": "bundled",
+      "originalOuter": {
+        "session": 14847,
+        "exitCode": 0,
+        "exitCodeKnown": true
+      },
+      "publicationCommit": "86b3c7a1bbeed803f70191c8920d7109ccdcc2d3",
+      "actorsRetired": 176,
+      "profileEntriesPreserved": 1384,
+      "protectedFilesUnchanged": 16635,
+      "captureCount": 3,
+      "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+      "harnessSourceRevision": "add30a15fa6973fcf3d9ccc140a3e88aed784ca4",
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-bundled-f25/proof-verification.json",
+        "bytes": 5751,
+        "sha256": "3815ad93377cb0dbe2dd2d8ec5b1b2d5cd9ae724171571e804bcbbab2336c26b"
+      },
+      "publication": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-bundled-f25/verification.json",
+        "bytes": 38876,
+        "sha256": "68da2f9e6927b103ba20eff16b8e67de7d290b66449b75fb2b800721d3b9b2e6"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-bundled-f25/report.md",
+        "bytes": 2411,
+        "sha256": "c3d1c64c1d4787ff128fdaa9f17b80e7bd1c286f35de397c42ff1481df0df0d1"
+      },
+      "retirement": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-bundled-f25/retirement.json",
+        "bytes": 1683,
+        "sha256": "a0592407754a11fd97d017e0a3b114b7f50a9b7fabd6ca7cd2cefe52ba636c76"
+      },
+      "clauses": [
+        41,
+        56,
+        57,
+        67,
+        78,
+        126,
+        127,
+        129
+      ],
+      "scope": "Current signed reproof of the existing bounded receipt; no additional clause coverage or full acceptance.",
+      "wholeGoalComplete": false
+    }
+  ],
+  "commands": [
+    {
+      "command": "google-chrome/search-tab",
+      "title": "Search Tabs",
+      "mode": "view",
+      "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "scene": "views",
+      "boot": "controlled view rendered",
+      "render": "Fixture Tab",
+      "action": "Back to Search",
+      "effect": "Fixture data only; native effect not exercised",
+      "retired": true
+    },
+    {
+      "command": "translate/translate",
+      "title": "Translate",
+      "mode": "view",
+      "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "scene": "views",
+      "boot": "controlled view rendered",
+      "render": "你好",
+      "action": "Back to Search",
+      "effect": "Fixture data only; native effect not exercised",
+      "retired": true
+    },
+    {
+      "command": "kill-process/index",
+      "title": "Kill Process",
+      "mode": "view",
+      "digest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+      "scene": "views",
+      "boot": "controlled view rendered",
+      "render": "FixtureProcess",
+      "action": "Back to Search",
+      "effect": "Fixture data only; native effect not exercised",
+      "retired": true
+    },
+    {
+      "command": "visual-studio-code/index",
+      "title": "Search Recent Projects",
+      "mode": "view",
+      "digest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+      "scene": "views",
+      "boot": "controlled view rendered",
+      "render": "Fixture Project",
+      "action": "Back to Search",
+      "effect": "Expected guarded application lookup denial; no native launch",
+      "retired": true
+    },
+    {
+      "command": "google-chrome/new-window",
+      "title": "Create New Window",
+      "mode": "no-view",
+      "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "scene": "guards",
+      "boot": "Ready",
+      "render": "No successful view claimed",
+      "action": "window-close-refused",
+      "effect": "Error: HUD is unavailable for this owner",
+      "originalHandleClose": {
+        "type": "close",
+        "code": null,
+        "signal": "SIGTERM"
+      }
+    },
+    {
+      "command": "color-picker/pick-color",
+      "title": "Pick Color",
+      "mode": "no-view",
+      "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "scene": "guards",
+      "boot": "Ready",
+      "render": "No successful view claimed",
+      "action": "window-close-refused",
+      "effect": "Error: Window closing is unavailable or no longer current",
+      "originalHandleClose": {
+        "type": "close",
+        "code": null,
+        "signal": "SIGTERM"
+      }
+    },
+    {
+      "command": "translate/instant-translate-copy",
+      "title": "Instant Translate Copy",
+      "mode": "no-view",
+      "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "scene": "guards",
+      "boot": "Ready",
+      "render": "No successful view claimed",
+      "action": "selection-refused",
+      "effect": "Error: HUD is unavailable for this owner",
+      "originalHandleClose": {
+        "type": "close",
+        "code": null,
+        "signal": "SIGTERM"
+      }
+    },
+    {
+      "command": "slack/search",
+      "title": "Open Channel",
+      "mode": "view",
+      "digest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+      "scene": "guards",
+      "boot": "Stopped at credential prerequisite",
+      "render": "No successful view claimed",
+      "action": "oauth-credentials-refused",
+      "effect": "Error: OAuth credentials are unavailable",
+      "originalHandleClose": {
+        "type": "close",
+        "code": null,
+        "signal": "SIGTERM"
+      }
+    },
+    {
+      "command": "notion/search-page",
+      "title": "Search Notion",
+      "mode": "view",
+      "digest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+      "scene": "guards",
+      "boot": "Stopped at credential prerequisite",
+      "render": "No successful view claimed",
+      "action": "oauth-credentials-refused",
+      "effect": "Error: OAuth credentials are unavailable",
+      "originalHandleClose": {
+        "type": "close",
+        "code": null,
+        "signal": "SIGTERM"
+      }
+    },
+    {
+      "command": "spotify-player/nowPlayingMenuBar",
+      "title": "Menu Bar Player",
+      "mode": "menu-bar",
+      "digest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+      "scene": "guards",
+      "boot": "Stopped at credential prerequisite",
+      "render": "No successful view claimed",
+      "action": "oauth-credentials-refused",
+      "effect": "Error: OAuth credentials are unavailable",
+      "originalHandleClose": {
+        "type": "close",
+        "code": null,
+        "signal": "SIGTERM"
+      }
+    },
+    {
+      "command": "brew/services-menu",
+      "title": "Services Menu Bar",
+      "mode": "menu-bar",
+      "digest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+      "scene": "guards",
+      "boot": "Ready",
+      "render": "Controlled Brew menu",
+      "action": "brew-fixture-action",
+      "effect": "Error: HUD is unavailable for this owner",
+      "originalHandleClose": {
+        "type": "close",
+        "code": null,
+        "signal": "SIGTERM"
+      }
+    },
+    {
+      "command": "color-picker/menu-bar",
+      "title": "Menu Bar Color Picker",
+      "mode": "menu-bar",
+      "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "scene": "color",
+      "boot": "Ready",
+      "render": "Saved-color menu",
+      "action": "saved-color-copy-refused",
+      "effect": "Error: Copy is unavailable for this owner",
+      "originalHandleClose": {
+        "type": "close",
+        "code": null,
+        "signal": "SIGTERM"
+      }
+    }
+  ],
+  "bundledCommandCount": 3,
+  "reviewedCommandCount": 12,
+  "reviewedBuildCount": 9,
+  "allFourScenesComplete": true,
+  "confirmedProductFindings": 0,
+  "sceneToolingFindingsFixed": 16,
+  "sharedPublisherFindingsFixed": 6,
+  "ledger": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+    "bytes": 648744,
+    "sha256": "0fe5e3355521d33a7de605b4984a342d4a2791fb59d8755d9e57ead97443be54",
+    "previousSha256": "470a84230557779d24e659f917548257653e738309924b82f112fe65e7f39599",
+    "historicalValuesReverseCompared": true,
+    "receiptKeys": 84,
+    "boundedDesktopClauses": 77,
+    "boundedInstalledClauses": 71
+  },
+  "report": {
+    "file": "report.md",
+    "bytes": 5717,
+    "sha256": "ef773ed77fb29986efcc19840c12482af6d905206c8ae2d4ec6ffdd0babffa9f"
+  },
+  "wholeGoalComplete": false
+}

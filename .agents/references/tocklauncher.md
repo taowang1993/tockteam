@@ -186,7 +186,9 @@ Production compatibility invocation is currently macOS-only; the runtime depends
 
 ### Measured Installed Raycast Commands
 
-Signed macOS build **173e6f94** ran the three bundled commands in one disposable installation with a restart. The runs checked the saved French language set, Kaomoji disablement, the Can I Use detail view, and guarded clipboard and browser actions. [Bundled Command Checks](../../.beads/reports/launcher-current-bundled-installed/report.md)
+Current signed macOS product **f25c66a9** completed four disposable installed scenes covering the three bundled commands and all twelve selected commands from nine approved builds. Four test-data views rendered, seven guarded scenarios reached their recorded refusal or fixture outcome, and the saved-color menu opened and refused copy. The bundled restart retained the tested language, query, preferences and disabled state. All owned roots were removed and the signed source package was preserved. The proof records original outer failures and a lost outer handle separately from successful app/supervisor checks and corrected readbacks. [Current f25 Installed Matrix](../../.beads/reports/launcher-current-f25-installed-matrix/report.md)
+
+Earlier signed macOS build **173e6f94** ran the three bundled commands in one disposable installation with a restart. The runs checked the saved French language set, Kaomoji disablement, the Can I Use detail view, and guarded clipboard and browser actions. [Bundled Command Checks](../../.beads/reports/launcher-current-bundled-installed/report.md)
 
 The same signed build discovered all 12 selected commands from nine approved output digests and exercised each with its recorded test data. The matrix separates boot, render, action, and effect. Notion's original optional application default also resolved through matching and empty fixture catalogs. [Reviewed Installed Matrix](../../.beads/reports/launcher-current-reviewed-color-menu/report.md) · [Notion Default Check](../../.beads/reports/launcher-current-reviewed-notion-default/report.md)
 

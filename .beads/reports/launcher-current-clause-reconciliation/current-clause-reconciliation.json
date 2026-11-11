@@ -332,7 +332,44 @@
         129
       ],
       "observation": "Approved Search Tabs, Translate, Kill Process and Search Recent Projects rendered fixture rows in a private Applications copy and retired after Back to Search.",
-      "limit": "Only the four test-data views and their guarded application lookup are covered."
+      "limit": "Only the four test-data views and their guarded application lookup are covered.",
+      "currentSignedReproofs": [
+        {
+          "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+          "harnessSourceRevision": "add30a15fa6973fcf3d9ccc140a3e88aed784ca4",
+          "receipt": {
+            "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-views/proof-verification.json",
+            "bytes": 4779,
+            "sha256": "80bbc6480b60102ab89ec8bfa0d6a4fbc8eb4eee8890b5e14e330c99b9149e2e"
+          },
+          "publication": {
+            "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-views/verification.json",
+            "bytes": 30738,
+            "sha256": "e8b50f6662063c33d3a7ec1e2d1f60368504030edad5e3b692213fc947702b6d"
+          },
+          "report": {
+            "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-views/report.md",
+            "bytes": 2410,
+            "sha256": "f9b74f66084c61d157e975120e582ee8ae9b14fbf7e226701ca8599fdb6dc7bc"
+          },
+          "retirement": {
+            "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-views/retirement.json",
+            "bytes": 1635,
+            "sha256": "7fb99c7635eb45aa188289c51b9fa045ba12edbc312a782513b75f2ffe5deed3"
+          },
+          "clauses": [
+            0,
+            1,
+            56,
+            82,
+            126,
+            127,
+            129
+          ],
+          "scope": "Current signed reproof of the existing bounded receipt; no additional clause coverage or full acceptance.",
+          "wholeGoalComplete": false
+        }
+      ]
     },
     "current-seven-guarded": {
       "tier": "installed",
@@ -351,7 +388,43 @@
         129
       ],
       "observation": "Chrome and Pick Color reached window-close refusal, Translate reached selection refusal, three commands reached credential refusal, and Brew used a fixture Start action.",
-      "limit": "Only the documented refusal or fixture action was observed. Real application effects and live credentials remain open."
+      "limit": "Only the documented refusal or fixture action was observed. Real application effects and live credentials remain open.",
+      "currentSignedReproofs": [
+        {
+          "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+          "harnessSourceRevision": "add30a15fa6973fcf3d9ccc140a3e88aed784ca4",
+          "receipt": {
+            "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-guards/proof-verification.json",
+            "bytes": 3516,
+            "sha256": "b3ec5c0347f511d37440196c6d4910fb845d48490492e797e6bb7b87cc7e88cd"
+          },
+          "publication": {
+            "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-guards/verification.json",
+            "bytes": 41895,
+            "sha256": "8b531d15680da629726a308a37d973480134d8f968b21ca85e6a71b01186d838"
+          },
+          "report": {
+            "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-guards/report.md",
+            "bytes": 2063,
+            "sha256": "9083d859f00acd2c10bef81d886e2b959b42dadbab98a7f1bfd13c72fc2802e9"
+          },
+          "retirement": {
+            "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-guards/retirement.json",
+            "bytes": 2091,
+            "sha256": "e0592b9b7080aa89d78307b720083b72e6f526a8049c1f5352ef9b15588728ce"
+          },
+          "clauses": [
+            58,
+            79,
+            81,
+            126,
+            127,
+            129
+          ],
+          "scope": "Current signed reproof of the existing bounded receipt; no additional clause coverage or full acceptance.",
+          "wholeGoalComplete": false
+        }
+      ]
     },
     "current-color-menu": {
       "tier": "installed",
@@ -371,7 +444,44 @@
         129
       ],
       "observation": "Menu Bar Color Picker showed #3B82F6 in Favorites, disabled Pick Color (Unsupported), and reached the clipboard refusal.",
-      "limit": "Only the tested owned color menu and clipboard refusal are covered."
+      "limit": "Only the tested owned color menu and clipboard refusal are covered.",
+      "currentSignedReproofs": [
+        {
+          "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+          "harnessSourceRevision": "add30a15fa6973fcf3d9ccc140a3e88aed784ca4",
+          "receipt": {
+            "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-color/proof-verification.json",
+            "bytes": 3376,
+            "sha256": "ff09064998e013f7ce9b10281317f69ce6bcf221859fa7e576b0e0bc65898f2d"
+          },
+          "publication": {
+            "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-color/verification.json",
+            "bytes": 41204,
+            "sha256": "94c29d56cb4df21d883e58a93bfba7d84cfb6baf0725922dfb5026d9b8eca5e5"
+          },
+          "report": {
+            "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-color/report.md",
+            "bytes": 1967,
+            "sha256": "8fe7b4b61643244d9a0f57afc7e2426f912add12ef2e798e90634a29a07f2270"
+          },
+          "retirement": {
+            "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-color/retirement.json",
+            "bytes": 1796,
+            "sha256": "b56636eb95b2a9add7821259433fed285e0a44b0ba9fa61520f703b53e6654ab"
+          },
+          "clauses": [
+            78,
+            94,
+            95,
+            96,
+            126,
+            127,
+            129
+          ],
+          "scope": "Current signed reproof of the existing bounded receipt; no additional clause coverage or full acceptance.",
+          "wholeGoalComplete": false
+        }
+      ]
     },
     "current-notion-default": {
       "tier": "installed",
@@ -410,7 +520,45 @@
         129
       ],
       "observation": "Translate persisted its language preferences, Can I Use retained the query across Back and reached the browser refusal, and Kaomoji reached the clipboard refusal and disabled-command setup.",
-      "limit": "Only the three bundled commands and their observed actions are covered."
+      "limit": "Only the three bundled commands and their observed actions are covered.",
+      "currentSignedReproofs": [
+        {
+          "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+          "harnessSourceRevision": "add30a15fa6973fcf3d9ccc140a3e88aed784ca4",
+          "receipt": {
+            "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-bundled-f25/proof-verification.json",
+            "bytes": 5751,
+            "sha256": "3815ad93377cb0dbe2dd2d8ec5b1b2d5cd9ae724171571e804bcbbab2336c26b"
+          },
+          "publication": {
+            "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-bundled-f25/verification.json",
+            "bytes": 38876,
+            "sha256": "68da2f9e6927b103ba20eff16b8e67de7d290b66449b75fb2b800721d3b9b2e6"
+          },
+          "report": {
+            "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-bundled-f25/report.md",
+            "bytes": 2411,
+            "sha256": "c3d1c64c1d4787ff128fdaa9f17b80e7bd1c286f35de397c42ff1481df0df0d1"
+          },
+          "retirement": {
+            "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-bundled-f25/retirement.json",
+            "bytes": 1683,
+            "sha256": "a0592407754a11fd97d017e0a3b114b7f50a9b7fabd6ca7cd2cefe52ba636c76"
+          },
+          "clauses": [
+            41,
+            56,
+            57,
+            67,
+            78,
+            126,
+            127,
+            129
+          ],
+          "scope": "Current signed reproof of the existing bounded receipt; no additional clause coverage or full acceptance.",
+          "wholeGoalComplete": false
+        }
+      ]
     },
     "finder-component-pixels": {
       "tier": "browser-component-and-signed-helper",
@@ -13496,6 +13644,28 @@
     ],
     "scopeAndHistoricalAnchorsPreserved": true,
     "desktopInstalledTotalsUnchanged": true,
+    "fullAcceptance": false
+  },
+  "currentF25MatrixReproofAmendment": {
+    "previousLedger": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+      "bytes": 641254,
+      "sha256": "470a84230557779d24e659f917548257653e738309924b82f112fe65e7f39599",
+      "commit": "059ab5d2fb3d361d163b612ecc63bbe92e02cb6f"
+    },
+    "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+    "harnessSourceRevision": "add30a15fa6973fcf3d9ccc140a3e88aed784ca4",
+    "report": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-f25-installed-matrix/report.md",
+    "receiptKeys": [
+      "current-four-views",
+      "current-seven-guarded",
+      "current-color-menu",
+      "current-bundled"
+    ],
+    "historicalReceiptsAndAnchorsPreserved": true,
+    "clausesAndTotalsUnchanged": true,
+    "scopeAndExclusionsUnchanged": true,
+    "allFourScenesRetired": true,
     "fullAcceptance": false
   }
 }
