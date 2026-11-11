@@ -1,0 +1,482 @@
+{
+  "schema": "launcher-finite-acceptance-closeout/v1",
+  "head": "5432dd6fe0575009e6d17322f15b58630e632594",
+  "scope": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "adjacentControls": 6
+  },
+  "verifiedFiniteClosures": [
+    {
+      "id": "tockteam-qwzg.8.13.8.1.9",
+      "title": "Remove the Pause When Restoring 64 Saved Menus",
+      "status": "closed",
+      "closedAt": "2026-11-11T10:15:52Z",
+      "reason": "Finite cooperative restore remedy and original same-tool performance gate verified at be981683. Fresh full four-arm ABBA run 88453 is TERMINAL0, signed d0375ab4 versus current f25c66a9, harness9776c052, bounded observer/native memory query and unchanged resource/gap/CPU gates. Both maximum-gap pairs improve49.413/75.552ms; median62.483ms>=10ms; median Main CPU ratio1.00203528<=1.15. Validation median is5.809ms slower; no zero-pause, total restore-speed or CPU-reduction claim. Four strict app/supervisor checks pass,16475 protected files unchanged each,focus0,SecurityAgentfalse,normal exits0; all app/supervisor roots, verified25415-file fixture and two module trees removed. Independent raw arithmetic/hash/source/cleanup review passed. Report .beads/reports/launcher-cooperative-bounded-mac-comparison/report.md SHA1e1eed05a5d46017cd98823a014c9b6af2cdaa15f7c019f84f97a0f49d48a744; verification SHA91c5edd32022ea1ce4718ee910dbdfe62d85bf354c6158ef352820878c76b013. Prior CPU misses/interrupted comparison preserved; two experiments closed as unadopted, not successful. Broader performance parents and all37/131/3+extras acceptance remain open.",
+      "acceptance": "Inspect final validation, all-or-nothing publication, currentness, live-menu dedupe and close/update/disable ownership contracts. Isolate the remaining blocking phase and write a genuine public failing regression before implementation. Preserve fresh full present-state namespace/digest authentication, command/state ownership, cancellation and cleanup; no persistent authority cache or second runtime. Parent and independent all-three-reference review, focused lifecycle checks/typecheck and same-tool baseline/final maximum measurement with source/output/actor/fixture custody. Keep performance parent and full37-group goal incomplete until their remaining gates pass."
+    },
+    {
+      "id": "tockteam-qwzg.8.14.11.4",
+      "title": "Show Per-Command Background Refresh Settings",
+      "status": "closed",
+      "closedAt": "2026-11-11T10:15:53Z",
+      "reason": "Finite Settings and root refresh implementation criteria are satisfied; broad parent/human acceptance is separate and remains open. Public DOM/routing/status RED-before-source is recorded in2026-10-19-raycast-refresh-settings-ui and root-refresh-actions/status reports; current renderer/lifecycle/Main/scheduler source tests cover exact id/digest/command custody,single-flight,busy/input/disabled/stale/detached/disposed refusal,safe history/errors,focus/drafts,default/Off one-shot choice,peer selection,currentness,cancellation and retirement. Signed launcher-packaged-background-refresh-strict plus installed launcher-installed-background-refresh-visible-results establish actual Settings and action flow/captures; stale-row child .5.1 is already closed. Current Settings renderer and search action provider are unchanged since signed1d592062; Root independently checked the empty Git diff and inspected latest installed report. Remaining relevant Main/Launcher edits are owner/HUD changes. Root and independent criterion audit find no unmet finite check. Broader .8.14 scheduled retry/backoff,foreground/native/VoiceOver/hands-on/full-release acceptance remain separately open; no new app replay or source change.",
+      "acceptance": "Rendered public failing DOM check precedes UI code. Settings controls use exact rendered selected id/digest/command and never expose private launch inputs or start code by discovery. On/off callbacks are single-flight; disabled/busy/input-required/uncertain/detached/stale states cannot mutate; last-run/error content uses safe text and semantic labels, keyboard focus retained across updates. Existing installation/preference/argument renderer checks/types pass and independent all3ref review. Inspect/reuse scripts before any browser capture, require supported extended-display guard/owned CDP/1512x949@2 geometry/transactional allowlisted images/full cleanup; if capability unavailable record no browser proof and leave visual acceptance pending. No foreground takeover/build/install/native/thirdparty/push."
+    },
+    {
+      "id": "tockteam-qwzg.8.14.11.5",
+      "title": "Show Background Refresh State and Actions in Launcher Results",
+      "status": "closed",
+      "closedAt": "2026-11-11T10:15:53Z",
+      "reason": "Finite Settings and root refresh implementation criteria are satisfied; broad parent/human acceptance is separate and remains open. Public DOM/routing/status RED-before-source is recorded in2026-10-19-raycast-refresh-settings-ui and root-refresh-actions/status reports; current renderer/lifecycle/Main/scheduler source tests cover exact id/digest/command custody,single-flight,busy/input/disabled/stale/detached/disposed refusal,safe history/errors,focus/drafts,default/Off one-shot choice,peer selection,currentness,cancellation and retirement. Signed launcher-packaged-background-refresh-strict plus installed launcher-installed-background-refresh-visible-results establish actual Settings and action flow/captures; stale-row child .5.1 is already closed. Current Settings renderer and search action provider are unchanged since signed1d592062; Root independently checked the empty Git diff and inspected latest installed report. Remaining relevant Main/Launcher edits are owner/HUD changes. Root and independent criterion audit find no unmet finite check. Broader .8.14 scheduled retry/backoff,foreground/native/VoiceOver/hands-on/full-release acceptance remain separately open; no new app replay or source change.",
+      "acceptance": "Public behavior RED before source; bounded data-only root status survives action-store/preload parsing without private values; current root/fallback rows show safe text/status and scoped actions; off/default Refresh Now remains one-shot and preserves explicit Off, required inputs validated; nonselected command actions do not change management selection; wait/recheck/retirement and owner-loss/cancellation exercised through real first-party child with fake effects; current DOM/CSS/Host/IPC/type regressions and independent all3ref review; all37-group/native/guarded screenshot/installed/human gates remain open until actually verified. No unapproved GUI/native/account/thirdparty/build/install/push."
+    },
+    {
+      "id": "tockteam-qwzg.8.2.8.4",
+      "title": "Validate Cache Controls Before Passing Them to the Provider",
+      "status": "closed",
+      "closedAt": "2026-11-11T10:25:01Z",
+      "reason": "Exact-criterion reconciliation at current5432dd6f finds the finite Cache source slices complete, not missing implementation. Later owner approvals in .1/.6/.7 supersede the frozen initial planning-only prose: reviewed35c3/e957 stable64KiB two-copy record and cumulative64-cleanup/prune-retry policy explicitly approved conditional on native safety. Public constructor/provider controls had genuine RED/GREEN,81 focused checks,noEmit/import graph; larger-value native slice had117 checks; stable record had13 framing/ownership groups and integrated native proof. Retained2026-10-05-raycast-cache-admission-and-publication.md establishes173 exact-runtime checks, real512-page SQLITE_FULL,512KiB metadata preflight,nine creation/initialization interruptions,two concurrent publication cases and labeled sync faults. Nov6 cache-publication-retirement adds14 passing checks and types after original-handle migration. Root read reports/current source; backend and storage files are byte-unchanged since signed1a3dad95; exact public Cache class2338B SHA90d363abc2df182084031bf4f1b173c8a3529b202d30695f3becd104b7f56507 also matches that signed source. Independent strong final audit found no unmet finite criterion or current source defect. Existing installed SDK storage proves normal capacity/LRU/directory/restart, not installed crash recovery. All broad SDK/native/installed/human/release gates stay separate and open.",
+      "acceptance": "Assertion-level RED before source; oldprovider rejects newcontrols/instancegetter, existing reads unaffected. Invalid constructor inputs fail beforeprovidercalls, boundarycapacity and namespace accepted by capable fakeprovider; controls copied once and immutable after caller changes; static getters unchanged and instance path forwarded not static. Focused bundled test +cache/storage/locator/env/alias regressions/noEmit/diff, exactpublic importmetafile unchanged. FullCache/sourceprivate backend stillopen."
+    },
+    {
+      "id": "tockteam-qwzg.8.2.8.5",
+      "title": "Save One Larger Cache Value Without Changing Old Data",
+      "status": "closed",
+      "closedAt": "2026-11-11T10:25:01Z",
+      "reason": "Exact-criterion reconciliation at current5432dd6f finds the finite Cache source slices complete, not missing implementation. Later owner approvals in .1/.6/.7 supersede the frozen initial planning-only prose: reviewed35c3/e957 stable64KiB two-copy record and cumulative64-cleanup/prune-retry policy explicitly approved conditional on native safety. Public constructor/provider controls had genuine RED/GREEN,81 focused checks,noEmit/import graph; larger-value native slice had117 checks; stable record had13 framing/ownership groups and integrated native proof. Retained2026-10-05-raycast-cache-admission-and-publication.md establishes173 exact-runtime checks, real512-page SQLITE_FULL,512KiB metadata preflight,nine creation/initialization interruptions,two concurrent publication cases and labeled sync faults. Nov6 cache-publication-retirement adds14 passing checks and types after original-handle migration. Root read reports/current source; backend and storage files are byte-unchanged since signed1a3dad95; exact public Cache class2338B SHA90d363abc2df182084031bf4f1b173c8a3529b202d30695f3becd104b7f56507 also matches that signed source. Independent strong final audit found no unmet finite criterion or current source defect. Existing installed SDK storage proves normal capacity/LRU/directory/restart, not installed crash recovery. All broad SDK/native/installed/human/release gates stay separate and open.",
+      "acceptance": "BehaviorRED old4KiB limit beforebackend; exactcodeunits and JSONbytes persist/reopen via actualownednamespace path, oldbytes/modes unchanged. NativeSQL/privatebundle/settings/journal/missing/unknown/root/link/ancestor/collision/schema/page/work safety assertions, no read initialization and full ownedtree cleanup; beforeknowncommit fails leavespublished state/previous/raw unchanged, afterknowncommit errors committed:true. Required tests/type/importgraph proof, actualwholecall timing separate250msperwait. No enabling until exactreviewedproductiongates passed."
+    },
+    {
+      "id": "tockteam-qwzg.8.2.8.6",
+      "title": "Review a Stable Recovery Record Before Native Cache Writes",
+      "status": "closed",
+      "closedAt": "2026-11-11T10:25:01Z",
+      "reason": "Exact-criterion reconciliation at current5432dd6f finds the finite Cache source slices complete, not missing implementation. Later owner approvals in .1/.6/.7 supersede the frozen initial planning-only prose: reviewed35c3/e957 stable64KiB two-copy record and cumulative64-cleanup/prune-retry policy explicitly approved conditional on native safety. Public constructor/provider controls had genuine RED/GREEN,81 focused checks,noEmit/import graph; larger-value native slice had117 checks; stable record had13 framing/ownership groups and integrated native proof. Retained2026-10-05-raycast-cache-admission-and-publication.md establishes173 exact-runtime checks, real512-page SQLITE_FULL,512KiB metadata preflight,nine creation/initialization interruptions,two concurrent publication cases and labeled sync faults. Nov6 cache-publication-retirement adds14 passing checks and types after original-handle migration. Root read reports/current source; backend and storage files are byte-unchanged since signed1a3dad95; exact public Cache class2338B SHA90d363abc2df182084031bf4f1b173c8a3529b202d30695f3becd104b7f56507 also matches that signed source. Independent strong final audit found no unmet finite criterion or current source defect. Existing installed SDK storage proves normal capacity/LRU/directory/restart, not installed crash recovery. All broad SDK/native/installed/human/release gates stay separate and open.",
+      "acceptance": "New .beads/plans amendment, separate0confirmedproductfindings review withunresolveddesignchecks clearlyseparate; stagedNode boundedTEMP proof sameinode/caps/torninactive copy/replacedfile preserved/64cleanup+onecandidatefitsonecopy/maxsafe counters, processcleanup. No code enable or claim runtime acceptance from prototype; exactdecision fornewproposal afterreview."
+    },
+    {
+      "id": "tockteam-qwzg.8.2.8.8",
+      "title": "Verify Remaining Native Cache Failure and Publication Boundaries",
+      "status": "closed",
+      "closedAt": "2026-11-11T10:25:01Z",
+      "reason": "Exact-criterion reconciliation at current5432dd6f finds the finite Cache source slices complete, not missing implementation. Later owner approvals in .1/.6/.7 supersede the frozen initial planning-only prose: reviewed35c3/e957 stable64KiB two-copy record and cumulative64-cleanup/prune-retry policy explicitly approved conditional on native safety. Public constructor/provider controls had genuine RED/GREEN,81 focused checks,noEmit/import graph; larger-value native slice had117 checks; stable record had13 framing/ownership groups and integrated native proof. Retained2026-10-05-raycast-cache-admission-and-publication.md establishes173 exact-runtime checks, real512-page SQLITE_FULL,512KiB metadata preflight,nine creation/initialization interruptions,two concurrent publication cases and labeled sync faults. Nov6 cache-publication-retirement adds14 passing checks and types after original-handle migration. Root read reports/current source; backend and storage files are byte-unchanged since signed1a3dad95; exact public Cache class2338B SHA90d363abc2df182084031bf4f1b173c8a3529b202d30695f3becd104b7f56507 also matches that signed source. Independent strong final audit found no unmet finite criterion or current source defect. Existing installed SDK storage proves normal capacity/LRU/directory/restart, not installed crash recovery. All broad SDK/native/installed/human/release gates stay separate and open.",
+      "acceptance": "All remaining native plan branches mapped to fresh exact-runtime proof or explicit unresolved gate, not silently accepted. Counter/page/logical metadata errors preserve visible data/previous/legacy and contain staged work by ownership proof; unknown creation windows NeedsOwner/no repair. Data commit uncertainty resolved only by admitted generation/operation identity; known commits deliver correct local events and committed:true failures, no replay after restart. Confirmed source defects require assertion RED->GREEN and all3 review refs. Source/privateAPI/type/process/custody checks fresh; full Cache/SDK/installed/release not closed until their distinct gates verified."
+    },
+    {
+      "id": "tockteam-qwzg.8.2.8",
+      "title": "Choose Safe Limits for Saved Cache Files",
+      "status": "closed",
+      "closedAt": "2026-11-11T10:25:03Z",
+      "reason": "Approved Cache limits/design and finite source-safety work reconciled complete. All scoped implementation children are closed, including current .4/.5/.6/.8 after exact-criterion and source-lineage review. Later fresh-owner implementation approval (.1), owner-approved35c3/e957 (.7), and explicit Proceed with Reviewed Revision (.6) supersede the immutable initial planning-only plan. Required native integration/safety condition is met by retained173-pass admission/publication proof plus later14-check retirement/types; normal signed installed storage behavior is separately proven. No new quota/path/default/backend decision, allocator, LRU implementation, test replay or policy waiver is needed. This closes the limits/source-safety parent only: .8.2 shared SDK, full Cache/native installed failure behavior, provider/human/release and full37-131-3+extras acceptance remain open.",
+      "acceptance": "Exact source/documentation citations distinguish units/default/eviction/locator contracts from unsupported or uncertain behavior; immutable pinned reference read only, no copied/executed third-party code. Current legacy raw and typed sidecar/safety data ownership, quotas and namespace constraints enumerated. Report offers bounded choices and explicit effects on existing data, aggregate quota/filesystem authority and gaps; parent decision required before implementation. All broader SDK scopes remain open."
+    },
+    {
+      "id": "tockteam-qwzg.8.7.10.3",
+      "title": "Complete General Remote and Finder Image Sources",
+      "status": "closed",
+      "closedAt": "2026-11-11T10:25:04Z",
+      "reason": "Finite source implementation criteria complete: all eight implementation leaves are already closed; shared bounded image resources/cancellation/budgets,validated raster/passive SVG,appearance/fallback/UI,private-source nonprojection and child/fake-native boundaries have retained RED/GREEN,focused/types and independent review. Source paths remain unchanged after signed8f433c4. Additional installed Finder artwork report verifies20 placements in Dark/Light,12 reviewed captures,135 retired actors,16432 protected paths and root removal; receipt8387d2d69b0b6d7c4b2c7712882e9ac7eb5b3110ea6e240bbe9850bcd9761e1b. Root inspected the actual report; independent exact-criterion audit confirms source child can close without waiving its explicit broader-parent boundary. Keep .8.7.10 and full Grid/images/native popup/modal/VoiceOver/human/full-goal acceptance open. Historical signed receipt remains pinned to its original package, not relabeled as a current rerun.",
+      "acceptance": "Public behavior RED before implementation. Shared bounded resource/cancellation ownership, valid raster/passive SVG bytes, safe redirects/deadline/concurrency and cumulative work/retained/frame budgets; independent per-appearance primary/fallback and loading/unavailable UI; private URL/path nonprojection; actual first-party child plus pure fake/native boundaries. Current Host/renderer validation, focused regression/typecheck and all3ref review. No live native/Finder/GUI/thirdparty/account/build/install/push in source proof; leave full parent open until every owning surface and acceptance gate is proved."
+    },
+    {
+      "id": "tockteam-qwzg.8.3.5.4",
+      "title": "Verify Remembered Forms Across Navigation",
+      "status": "closed",
+      "closedAt": "2026-11-11T10:25:05Z",
+      "reason": "Bounded keyed-editor restoration criterion verified. Child .1 is already closed; actual public test in user-raycast-form-persistence opens an explicitly keyed editor,changes storeValue,accepts submit/pops,reopens and restores its choice; cold child and isolation are covered. Root read2026-10-20-raycast-keyed-form-routes.md: original2-test RED,final91 focused and29 overlapping independent checks,types and review pass,cleanup recorded. Independent current-source review confirms later unidentified-route policy preserves the explicit keyed ancestry/hash/stable-slot path. This closes finite restoration proof only; unidentified/remount/reorder/native/installed/human/full Form and shared-SDK acceptance remain with broader parents. No new app/test run,source edit or acceptance waiver.",
+      "acceptance": "A bounded public first-party fixture opens the same explicitly keyed pushed editor, changes a storeValue field, accepts submit and pops, then reopens to measure restoration; compare a fresh child where relevant. Exact test/cleanup evidence. Any fix needs clear stable form/view ownership and isolation, no speculative framework, meaningful RED first, focused/types/independent review. Full native/installed/human gates remain open."
+    }
+  ],
+  "unadoptedAlternatives": [
+    {
+      "id": "tockteam-qwzg.8.13.8.1.9.1",
+      "title": "Evaluate Bounded In-Process Parallel Hashing",
+      "status": "closed",
+      "closedAt": "2026-11-11T10:15:50Z",
+      "reason": "Closed as unadopted alternative paths, not as successful experiments. The current d037/f25 product remedy uses neither parallel hashing nor shared native symbols. Fresh complete bounded-observer ABBA comparison in be981683 passes the original gap and CPU gates without these alternatives. Full-size parallel-hash timing remains UNEVALUATED and real status-button highlight remains UNVERIFIED; their original false/incomplete receipts and limits are preserved. No experimental binary, symbol implementation, weaker gate or fourth exclusion is adopted. Independent scope audit confirms these routes are conditional optimizations rather than mandatory SDK/Tinycast behaviors. Continue the original cooperative remedy and broader full-goal acceptance separately.",
+      "acceptance": "Read-only all-three-reference pre-prototype assessment and Root decision; if justified, bounded private exact-Node crypto-only prototype with digest/framing parity, shared/resizable/detached/getter/proxy rejection, bounded jobs/spans/backing stores/threads and joins on failure; at most three alternating same-process Node vs one/four-native-thread hash-only samples over a distinct near1GiB memory working set; freeze exact inputs, preserve all failures, await actual new actor cleanup, independent final review, archive evidence and report limits. Keep parent/performance/full-goal open."
+    },
+    {
+      "id": "tockteam-qwzg.8.13.8.1.9.12",
+      "title": "Verify Shared Symbols on Real AppKit Status Buttons",
+      "status": "closed",
+      "closedAt": "2026-11-11T10:15:50Z",
+      "reason": "Closed as unadopted alternative paths, not as successful experiments. The current d037/f25 product remedy uses neither parallel hashing nor shared native symbols. Fresh complete bounded-observer ABBA comparison in be981683 passes the original gap and CPU gates without these alternatives. Full-size parallel-hash timing remains UNEVALUATED and real status-button highlight remains UNVERIFIED; their original false/incomplete receipts and limits are preserved. No experimental binary, symbol implementation, weaker gate or fourth exclusion is adopted. Independent scope audit confirms these routes are conditional optimizations rather than mandatory SDK/Tinycast behaviors. Continue the original cooperative remedy and broader full-goal acceptance separately.",
+      "acceptance": "Use a signed inactive app, same verified first-party status wires, private status buttons and no physical input. Read actual light/dark and highlighted drawing with an icon-free positive control. Keep logical size and other state exact. Only proceed to the paired 64-button timing gate after positive highlight and pixel parity. Verify exact ownership, one close per item, protected files and full process retirement. The authenticated restore remains separate."
+    }
+  ],
+  "retainedNativeHumanGates": [
+    {
+      "id": "tockteam-qwzg.8.3.6.5",
+      "title": "Choose Full-Day or Timed Dates",
+      "status": "in_progress",
+      "closedAt": null,
+      "reason": null,
+      "acceptance": "Public UI RED then GREEN; actual first-party selected command through production owner/Manager and DOM: choose All Day, receive a fresh full-day Date, submit, choose a timed midnight and receive a specific-time Date. Test null/clear, bounds, modes, reset, pending echo, keyboard/repeat/composition, stale/detached controls and CSS production inclusion; focused/related tests, types, all-three-reference independent review. Keep this UI feature open pending guarded screenshots/native/installed/human acceptance."
+    },
+    {
+      "id": "tockteam-qwzg.8.3.6.6",
+      "title": "Parse Date Phrases and Offer Date Suggestions",
+      "status": "in_progress",
+      "closedAt": null,
+      "reason": null,
+      "acceptance": "Behavioral RED before implementation; injected clock/calendar cases including DST, month/year clamp, leap dates, future interpretation, malformed/partial/oversized input, bounds, mode and presets; shared suggestions UI and actual first-party owner/Manager/child flows for Form and PickDate; focused/related/types/CSS and all-three-reference independent review. Document exact tested grammar rather than claiming universal language support, keep the full requested date/calendar scope and guarded visual/native/installed/human acceptance open until proved."
+    },
+    {
+      "id": "tockteam-qwzg.8.13.9.1",
+      "title": "Choose Installed Commands as Search Fallbacks",
+      "status": "in_progress",
+      "closedAt": null,
+      "reason": null,
+      "acceptance": "Behavioral RED before implementation; strict finite own-data settings snapshots; durable ordered choices separate from favorites and execution approval; inert discovery and removable unavailable entries; ordinary results before fallback rows; blank/invalid query refusal; exact input/fallback props and view-prefill child evidence; stale/disable/update/removal/replay/foreign-lease checks, bounded mutation/cleanup, focused regressions, direct compiler, three-reference independent review, source graph/pin audit and saved report. Actual guarded Desktop/native/installed/human evidence remains required; parent and full37 goal stay incomplete."
+    }
+  ],
+  "directTracker": {
+    "total": 39,
+    "statusCounts": {
+      "in_progress": 13,
+      "closed": 24,
+      "open": 2
+    },
+    "items": [
+      {
+        "id": "tockteam-qwzg.8.37",
+        "title": "Complete Independent PKCE and Token Ownership",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.27",
+        "title": "Let Extension Commands Close Their Own Launcher Window",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.14",
+        "title": "Generalize Explicit Extension Menus and Bounded Refresh",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.13",
+        "title": "Launch Installed Commands Through the Public SDK",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.12",
+        "title": "Publish Scoped Command Subtitle Metadata",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.11",
+        "title": "Enter Declared Command Arguments Before Desktop Launch",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.10",
+        "title": "Carry Declared Command Arguments and Launch Context to the Owned Child",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.9",
+        "title": "Complete Action Convenience Behaviors and Acknowledged Native Effects",
+        "status": "open"
+      },
+      {
+        "id": "tockteam-qwzg.8.8",
+        "title": "Render Bounded Detail Markdown and Metadata",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.7",
+        "title": "Complete List and Grid Filtering, Selection and Layout",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.6",
+        "title": "Preserve Mounted View State and Owned Navigation",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.5",
+        "title": "Conduct Raycast Compatibility to Verified Completion",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.4",
+        "title": "Reconcile Remaining Tinycast Coverage and Source Ownership",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.2",
+        "title": "Complete the Shared SDK Data, Feedback and Environment Contract",
+        "status": "open"
+      },
+      {
+        "id": "tockteam-qwzg.8.3",
+        "title": "Support Controlled Form Editing and Typed Submission",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.1",
+        "title": "Give View Commands Their Own Storage and Declared Preferences",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.39",
+        "title": "Verify Secure WebSocket Trust and Retirement",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.38",
+        "title": "Expose the Deprecated Dynamic Brown Color",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.36",
+        "title": "Verify Owned Node TLS, WebSocket and Datagram Lifetimes",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.35",
+        "title": "Complete Owned Clipboard Paste",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.34",
+        "title": "Complete Owned Finder Selection Reads",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.33",
+        "title": "Complete Owned Selected-Text Reads",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.32",
+        "title": "Complete Owned Clipboard Clear and Structured Copies",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.31",
+        "title": "Complete Reviewed Public-Source Build Outputs",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.30",
+        "title": "Preserve Reviewed Helper Execute Permission",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.29",
+        "title": "Verify Real Node I/O and Resource Cleanup in an Owned Command",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.28",
+        "title": "Keep the Release Audit Aligned With Reviewed Markdown Packages",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.26",
+        "title": "Display Collection Filter Icons",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.25",
+        "title": "Display Detail Metadata Icons and Colors",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.24",
+        "title": "Display Grid Item Accessories",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.23",
+        "title": "Display Action Icons",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.22",
+        "title": "Verify the Documented Raw Color Formats",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.21",
+        "title": "Render List Item Accessories",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.20",
+        "title": "Complete Initial Image Resource Fallbacks",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.19",
+        "title": "Render List Item Images Through the Shared Image Pipeline",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.18",
+        "title": "Complete Grid Swatch Color and Contrast",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.17",
+        "title": "Apply Live Grid Image Tints",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.16",
+        "title": "Resolve Inline SVG Colors from the Current Image Palette",
+        "status": "closed"
+      },
+      {
+        "id": "tockteam-qwzg.8.15",
+        "title": "Resolve Built-In and Emoji Extension Image Sources",
+        "status": "closed"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "path": ".beads/reports/launcher-cooperative-bounded-mac-comparison/report.md",
+      "bytes": 1728,
+      "sha256": "1e1eed05a5d46017cd98823a014c9b6af2cdaa15f7c019f84f97a0f49d48a744"
+    },
+    {
+      "path": ".beads/reports/launcher-cooperative-bounded-mac-comparison/verification.json",
+      "bytes": 14408,
+      "sha256": "91c5edd32022ea1ce4718ee910dbdfe62d85bf354c6158ef352820878c76b013"
+    },
+    {
+      "path": ".beads/reports/launcher-packaged-background-refresh-strict/report.md",
+      "bytes": 2956,
+      "sha256": "a6359df982aad609d95a2f88588ad5cbf3ce3965360513ae67192874f962343e"
+    },
+    {
+      "path": ".beads/reports/launcher-installed-background-refresh-visible-results/report.md",
+      "bytes": 5278,
+      "sha256": "406c9934ed4868aca9afe16f4a17bb84da572c5fcde115dd8756b32509a810bb"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-refresh-settings-ui.md",
+      "bytes": 9944,
+      "sha256": "ef8cecca1d0e8f2dd7a06d9499e7b070f5ecb6f6f0254912362a2f0ed645d4e1"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-root-refresh-actions.md",
+      "bytes": 6227,
+      "sha256": "41c7ec247cba39b29bccca152a382969b2a391eb988a5940566b3c7c46cb972a"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-root-refresh-status.md",
+      "bytes": 7882,
+      "sha256": "cd5b71a77188495d2e6131e2399567d7cf13720e518a27c1023385000120dd68"
+    },
+    {
+      "path": ".beads/reports/2026-10-05-raycast-larger-cache-native.md",
+      "bytes": 6848,
+      "sha256": "64b4e344ccb951d442474b3a2cad11461beae57edc8bf396231f649be292e8dc"
+    },
+    {
+      "path": ".beads/reports/2026-10-05-raycast-cache-stable-record-review.md",
+      "bytes": 13833,
+      "sha256": "f2fdd72c2da5d3d94d854d5884678d19fe55e429c81766ddb8ee6ef7b334a259"
+    },
+    {
+      "path": ".beads/reports/2026-10-05-raycast-cache-admission-and-publication.md",
+      "bytes": 7114,
+      "sha256": "64021ec2bd8eacb7251a3459db82840ef6f84dfc99481ba011aec061c00b27b5"
+    },
+    {
+      "path": ".beads/reports/2026-11-06-raycast-cache-publication-retirement/report.md",
+      "bytes": 1738,
+      "sha256": "5272e09c18679cfed89ed7ab4cf9fcefcd8095eec7c93b3c1bd9500335b9b395"
+    },
+    {
+      "path": ".beads/reports/launcher-current-sdk-storage/report.md",
+      "bytes": 4818,
+      "sha256": "e3d9e788ac08ac97aa712a4f116a68e9fd7910c78da1465ca17d4f5bedc3b631"
+    },
+    {
+      "path": ".beads/reports/launcher-installed-finder-artwork/report.md",
+      "bytes": 6079,
+      "sha256": "59b1de59346ea77f4f0d2d04cfd002d7ebbfa37c423ab4ee553c1559b7d3ae8c"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-keyed-form-routes.md",
+      "bytes": 4932,
+      "sha256": "9566a6a3b0d2c7413bf3a40849064c7e1442921b242fd451168a43f17e5ddf57"
+    },
+    {
+      "path": ".beads/reports/launcher-current-date-installed/report.md",
+      "bytes": 5091,
+      "sha256": "dac6b614361705ed56e30b2e5d0c772808134cdb3703915512ab86a4e3e2b8d7"
+    },
+    {
+      "path": ".beads/reports/launcher-current-search-fallbacks/report.md",
+      "bytes": 4885,
+      "sha256": "f10823f535edeb7edf7ebfa015ea03c31f8a1dbe02fda337dea5acb580d2b086"
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "src/user-raycast-cache.ts",
+      "bytes": 49087,
+      "sha256": "1bab478d62b786493d518a4bef09c1f3433dbbb9f9ef477e6f58c959e0af5f1f"
+    },
+    {
+      "path": "src/user-raycast-storage.ts",
+      "bytes": 9014,
+      "sha256": "2702be8819a6357bdd367dfb3193285498124f28879bfaaf759cc0b3e1a46dd2"
+    },
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "bytes": 83982,
+      "sha256": "de845bc3aa5dc96f36c86d364638bada6910b8d9640dc8663f3fd0a60136621f"
+    },
+    {
+      "path": "src/launcher-user-raycast-refresh-settings.ts",
+      "bytes": 7740,
+      "sha256": "49b47739ff19c1bb5e2d3aec494985c3b010c3401a61892be6c0b1589bffec2c"
+    },
+    {
+      "path": "src/user-raycast-launcher-search.ts",
+      "bytes": 18163,
+      "sha256": "4afa402847be70eef6f4261457c36754f1b11c79ef1533cfa5acb9ff83607234"
+    },
+    {
+      "path": "src/user-raycast-date-expression.ts",
+      "bytes": 17388,
+      "sha256": "e9a46fa6391020d692b48d9ae271ba8c2363fe9b83c4b9b0be63bee6ff5704bc"
+    },
+    {
+      "path": "src/user-raycast-date-renderer.ts",
+      "bytes": 15154,
+      "sha256": "ef3c3256b041d8113504a06e9db3bb168364782e1e4809b2d349c38ec11ededc"
+    },
+    {
+      "path": "tests/user-raycast-form-persistence.test.ts",
+      "bytes": 53668,
+      "sha256": "eb0d2da2f2ceeb2233522024b3855648bd46157a50ef94d13334d1ed79dc1a51"
+    }
+  ],
+  "sourceLineage": {
+    "cacheBackendAndStorageIdenticalTo": "1a3dad95",
+    "cacheClass": {
+      "identicalTo": "1a3dad95",
+      "bytes": 2338,
+      "sha256": "90d363abc2df182084031bf4f1b173c8a3529b202d30695f3becd104b7f56507"
+    },
+    "refreshRendererAndResolverIdenticalTo": "1d592062"
+  },
+  "newTestsOrAppsRun": false,
+  "confirmedNewProductFindings": 0,
+  "requirementAcceptanceComplete": false,
+  "wholeGoalComplete": false,
+  "report": {
+    "bytes": 2641,
+    "sha256": "803f47102af41af84728d49d9ad4c30395a13e582089b5a7959b696020383f63"
+  }
+}
