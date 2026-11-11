@@ -4,7 +4,6 @@
 #import <AppKit/AppKit.h>
 #import <objc/runtime.h>
 #include <algorithm>
-#include <cmath>
 #include <cstring>
 #include <iterator>
 
@@ -107,19 +106,23 @@ static napi_value sampleFinderArtwork(napi_env env, napi_callback_info info) {
     if(!NSEqualSizes(image.size,NSMakeSize(16,16)))
       return failure(env,"Finder artwork NSMenuItem image must be 16 points");
 
-    NSBitmapImageRep *bitmap=[[NSBitmapImageRep alloc] initWithBitmapDataPlanes:NULL
-      pixelsWide:32 pixelsHigh:32 bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO
-      colorSpaceName:NSCalibratedRGBColorSpace bytesPerRow:0 bitsPerPixel:0];
-    bitmap=[bitmap bitmapImageRepByRetaggingWithColorSpace:NSColorSpace.sRGBColorSpace];
-    NSGraphicsContext *context=bitmap?[NSGraphicsContext graphicsContextWithBitmapImageRep:bitmap]:nil;
-    if(!bitmap||!context||!bitmap.bitmapData)return failure(env,"Finder artwork bitmap could not be allocated");
-    bitmap.size=NSMakeSize(16,16);context.imageInterpolation=NSImageInterpolationHigh;
+    constexpr size_t pixels=32, channels=4;
+    NSMutableData *rgba=[NSMutableData dataWithLength:pixels*pixels*channels];
+    CGColorSpaceRef colorSpace=CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+    if(!colorSpace)return failure(env,"Finder artwork sRGB color space is unavailable");
+    CGContextRef bitmap=CGBitmapContextCreate(rgba.mutableBytes,pixels,pixels,8,pixels*channels,colorSpace,
+      kCGImageAlphaPremultipliedLast|kCGBitmapByteOrder32Big);
+    CGColorSpaceRelease(colorSpace);
+    if(!bitmap)return failure(env,"Finder artwork bitmap could not be allocated");
+    NSGraphicsContext *context=[NSGraphicsContext graphicsContextWithCGContext:bitmap flipped:NO];
+    if(!context){CGContextRelease(bitmap);return failure(env,"Finder artwork drawing context is unavailable");}
     __block BOOL drawn=NO,drawFailed=NO;
     [appearance performAsCurrentDrawingAppearance:^{
       [NSGraphicsContext saveGraphicsState];
       @try {
         NSGraphicsContext.currentContext=context;
-        [NSColor.clearColor setFill];NSRectFillUsingOperation(NSMakeRect(0,0,16,16),NSCompositingOperationCopy);
+        context.imageInterpolation=NSImageInterpolationHigh;
+        CGContextScaleCTM(bitmap,2,2);
         [image drawInRect:NSMakeRect(0,0,16,16) fromRect:NSZeroRect
           operation:NSCompositingOperationSourceOver fraction:1 respectFlipped:NO hints:nil];
         drawn=YES;
@@ -128,19 +131,17 @@ static napi_value sampleFinderArtwork(napi_env env, napi_callback_info info) {
         drawFailed=YES;
       } @finally {[NSGraphicsContext restoreGraphicsState];}
     }];
+    CGContextRelease(bitmap);
     if(!drawn||drawFailed)return failure(env,"Finder artwork NSMenuItem image could not be drawn");
-    NSMutableData *rgba=[NSMutableData dataWithLength:32*32*4];
     unsigned char *destination=(unsigned char *)rgba.mutableBytes;
-    for(NSUInteger row=0;row<32;row++)for(NSUInteger column=0;column<32;column++){
-      NSColor *color=[[bitmap colorAtX:(NSInteger)column y:(NSInteger)row] colorUsingColorSpace:NSColorSpace.sRGBColorSpace];
-      if(!color)return failure(env,"Finder artwork bitmap color conversion failed");
-      CGFloat red=0,green=0,blue=0,alpha=0;
-      [color getRed:&red green:&green blue:&blue alpha:&alpha];
-      NSUInteger offset=(row*32+column)*4;
-      destination[offset]=(unsigned char)std::lrint(std::max(0.0,std::min(1.0,(double)red))*255.0);
-      destination[offset+1]=(unsigned char)std::lrint(std::max(0.0,std::min(1.0,(double)green))*255.0);
-      destination[offset+2]=(unsigned char)std::lrint(std::max(0.0,std::min(1.0,(double)blue))*255.0);
-      destination[offset+3]=(unsigned char)std::lrint(std::max(0.0,std::min(1.0,(double)alpha))*255.0);
+    // Preserve the context's sRGB components while converting to straight alpha.
+    for(size_t offset=0;offset<rgba.length;offset+=channels){
+      const unsigned alpha=destination[offset+3];
+      if(alpha==0||alpha==255)continue;
+      for(size_t channel=0;channel<3;channel++){
+        auto &component=destination[offset+channel];
+        component=(unsigned char)std::min(255u,(component*255u+alpha/2u)/alpha);
+      }
     }
     NSString *encoded=[rgba base64EncodedStringWithOptions:0];
     if(encoded.length>8192)return failure(env,"Finder artwork bitmap exceeded its bound");
@@ -148,7 +149,7 @@ static napi_value sampleFinderArtwork(napi_env env, napi_callback_info info) {
     [result addEntriesFromDictionary:@{@"state":@"sampled",@"width":@32,@"height":@32,
       @"scale":@2,@"pointSize":@[@16,@16],@"colorSpace":@"sRGB",
       @"samplesPerPixel":@4,@"bitsPerSample":@8,@"channelOrder":@"RGBA",
-      @"rowOrder":@"NSBitmapImageRep.colorAtX:y-forward",
+      @"rowOrder":@"CGBitmapContext.data-forward",
       @"template":@(image.isTemplate),@"rgbaBase64":encoded}];
     return json(env,result);
   }
