@@ -1,0 +1,198 @@
+{
+  "name": "fixture-repair-focused",
+  "head": "fc8d7a741e24a915f264945d70b808e6f6cf4304",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "startedAt": "2026-11-11T12:05:37.636Z",
+  "endedAt": "2026-11-11T12:05:41.424Z",
+  "args": [
+    "--test",
+    "--test-concurrency=4",
+    "--test-timeout=90000",
+    "--test-reporter=tap",
+    "tests/launcher-renderer-build.test.ts",
+    "tests/user-raycast-installation-main.test.ts",
+    "tests/user-raycast-command-owner-main.test.ts",
+    "tests/user-raycast-command-owner-renderer.test.ts",
+    "tests/launcher-renderer-invocation.test.ts",
+    "tests/user-raycast-owned-hud-proof.test.ts",
+    "tests/user-raycast-hud-provider.test.ts"
+  ],
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "counts": {
+    "tests": 75,
+    "pass": 74,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "path": "tests/launcher-renderer-build.test.ts",
+      "bytes": 21024,
+      "sha256": "2a0ea3a664e7d7c247cc1f5ec917de219bb6274d2ea237836cd1c445f30bc7f3",
+      "gitBlob": "9fad03b3bc4d290117d0258b4eeff52572fe44b2",
+      "mode": 420,
+      "category": "current-refreshed",
+      "changedSinceOldInventory": true,
+      "priorMode": 420,
+      "workingModeChangedSinceOldInventory": false,
+      "workingTreeRepair": true
+    },
+    {
+      "path": "tests/user-raycast-installation-main.test.ts",
+      "bytes": 43589,
+      "sha256": "c7b92dce4ca56ade35d48784b2178563d2b170158e45683040745c9acbd76232",
+      "gitBlob": "310f92644725fb9a3139994f18fcc737d3c65185",
+      "mode": 420,
+      "category": "current-refreshed",
+      "changedSinceOldInventory": true,
+      "priorMode": 420,
+      "workingModeChangedSinceOldInventory": false,
+      "workingTreeRepair": true
+    },
+    {
+      "path": "tests/user-raycast-command-owner-main.test.ts",
+      "bytes": 8111,
+      "sha256": "2ee645e167bc96cfd32555180eff9c4b365bd47f79e2b3fc960c1c0d46d4197e",
+      "gitBlob": "5f24acfe0a0bed47e236ab7d7622f283117e6d75",
+      "mode": 420,
+      "category": "historical-exact",
+      "changedSinceOldInventory": false,
+      "priorMode": 420,
+      "workingModeChangedSinceOldInventory": false,
+      "workingTreeRepair": true
+    },
+    {
+      "path": "tests/user-raycast-command-owner-renderer.test.ts",
+      "bytes": 13696,
+      "sha256": "ff1d0d995620f44ee6a9b00996b6b8e3e009977173b9cd01a6e9e7e8ab358229",
+      "gitBlob": "bc380cdf3fe49be65ce178a76bd7453fcad7eb45",
+      "mode": 420,
+      "category": "historical-exact",
+      "changedSinceOldInventory": false,
+      "priorMode": 420,
+      "workingModeChangedSinceOldInventory": false,
+      "workingTreeRepair": true
+    },
+    {
+      "path": "tests/launcher-renderer-invocation.test.ts",
+      "bytes": 3505,
+      "sha256": "02eee319525b52cf0f469641384d062c57d45a58b01d4bcf922e9d2dd282cee3",
+      "gitBlob": "537458e1b4a322d507e64dc7262832a625610f81",
+      "mode": 420,
+      "category": "historical-exact",
+      "changedSinceOldInventory": false,
+      "priorMode": 420,
+      "workingModeChangedSinceOldInventory": false
+    },
+    {
+      "path": "tests/user-raycast-owned-hud-proof.test.ts",
+      "bytes": 10074,
+      "sha256": "870d238fcbcf6278e755cdcb8553c04d8a4467cda7a0aa4182d9e4d38c922847",
+      "gitBlob": "2a0869c48290f049ff044fda60b30d3389fd2c78",
+      "mode": 420,
+      "category": "current-refreshed",
+      "changedSinceOldInventory": true
+    },
+    {
+      "path": "tests/user-raycast-hud-provider.test.ts",
+      "bytes": 6396,
+      "sha256": "26283d8fa9184f132998b3f5fb73395b873014878431c7f5eec6b2e025a3afc6",
+      "gitBlob": "ad16ee20fa48b0d0e4103e1c2ea2c51b8da8a9f9",
+      "mode": 420,
+      "category": "current-refreshed",
+      "changedSinceOldInventory": true
+    }
+  ],
+  "stdout": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/fixture-repair-focused.tap",
+    "bytes": 18306,
+    "sha256": "c17ee2213e200c0016206042d57254f39bc6dbffb05397b0e2d726af4f8e1edd"
+  },
+  "stderr": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/fixture-repair-focused.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "integrity": {
+    "tracked": 16340,
+    "outputs": 207,
+    "staged": 5,
+    "changes": {
+      "tracked": [],
+      "outputs": [],
+      "staged": []
+    },
+    "newCacheRoots": [],
+    "missingCacheRoots": []
+  },
+  "observed": [
+    {
+      "pid": 98346,
+      "parent": 98325,
+      "group": 98346,
+      "birth": "Wed Nov 11 20:05:37 2026"
+    },
+    {
+      "pid": 98350,
+      "parent": 98346,
+      "group": 98346,
+      "birth": "Wed Nov 11 20:05:37 2026"
+    },
+    {
+      "pid": 98352,
+      "parent": 98346,
+      "group": 98346,
+      "birth": "Wed Nov 11 20:05:37 2026"
+    },
+    {
+      "pid": 98353,
+      "parent": 98346,
+      "group": 98346,
+      "birth": "Wed Nov 11 20:05:37 2026"
+    },
+    {
+      "pid": 98354,
+      "parent": 98353,
+      "group": 98346,
+      "birth": "Wed Nov 11 20:05:37 2026"
+    },
+    {
+      "pid": 98364,
+      "parent": 98350,
+      "group": 98346,
+      "birth": "Wed Nov 11 20:05:37 2026"
+    },
+    {
+      "pid": 98365,
+      "parent": 98346,
+      "group": 98346,
+      "birth": "Wed Nov 11 20:05:38 2026"
+    },
+    {
+      "pid": 98369,
+      "parent": 98353,
+      "group": 98346,
+      "birth": "Wed Nov 11 20:05:38 2026"
+    }
+  ],
+  "remaining": [],
+  "unowned": [],
+  "temporary": "/private/var/tmp/tt-root.noindex-X4FMBw",
+  "temporaryIdentity": {
+    "dev": 16777234,
+    "ino": 579452885,
+    "uid": 501,
+    "gid": 20,
+    "mode": 16832
+  },
+  "ownedChildRetired": true,
+  "cleanupRetries": [],
+  "retired": true,
+  "residue": [],
+  "error": null
+}

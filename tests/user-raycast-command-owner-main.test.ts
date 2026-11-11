@@ -29,11 +29,32 @@ function mainOptions(mode: 'view' | 'no-view' | 'menu-bar') {
 test('the production Desktop factory connects HUD ownership, close options and exact command mode', async () => {
   for (const mode of ['view', 'no-view', 'menu-bar'] as const) {
     const f = mainOptions(mode)
-    assert.equal(typeof f.options.presentHud, 'function', 'Production Desktop does not present an owned HUD')
-    const values = [{ webContentsId: 31 }, { title: 'Saved', options: { clearRootSearch: true, popToRootType: 'suspended' }, origin: { extensionId: 'fixture', sessionId: 'session', revision: 3, requestId: 'hud-1' } }, () => true, new AbortController().signal, async () => {}]
-    const shown = await f.options.presentHud(...values)
+    const owner = { webContentsId: 31 }, candidate = { command: 'show', digest: 'a'.repeat(64), extensionId: 'fixture', title: 'Fixture' }
+    assert.equal(typeof f.options.presentHudForSession, 'function', 'Production Desktop does not provide a session-owned HUD')
+    const present = f.options.presentHudForSession(owner, mode, candidate)
+    assert.equal(typeof present, 'function', 'Production Desktop did not bind the HUD presenter to its session')
+    const values = [owner, { title: 'Saved', options: { clearRootSearch: true, popToRootType: 'suspended' }, origin: { extensionId: 'fixture', sessionId: 'session', revision: 3, requestId: 'hud-1' } }, () => true, new AbortController().signal, async () => {}]
+    const shown = await present(...values)
     assert.equal(typeof shown.close, 'function')
-    assert.deepEqual(f.hudCalls, [[...values, mode === 'menu-bar']])
+    const current = f.hudCalls[0]![2]
+    assert.ok(typeof current === 'function')
+    assert.equal(current(), true, 'A current session owner must remain authorized')
+    const mismatchedOwner = { ...owner, webContentsId: 32 }
+    const mismatchedValues = [mismatchedOwner, ...values.slice(1)]
+    await present(...mismatchedValues)
+    const mismatchedCurrent = f.hudCalls[1]![2]
+    assert.ok(typeof mismatchedCurrent === 'function')
+    assert.equal(mismatchedCurrent(), false, 'A presenter must reject a different session owner')
+    const staleValues = [owner, values[1], () => false, ...values.slice(3)]
+    await present(...staleValues)
+    const staleCurrent = f.hudCalls[2]![2]
+    assert.ok(typeof staleCurrent === 'function')
+    assert.equal(staleCurrent(), false, 'A presenter must reject a stale session')
+    assert.deepEqual(f.hudCalls.map(call => [...call.slice(0, 2), ...call.slice(3)]), [
+      [...values.slice(0, 2), ...values.slice(3), mode === 'menu-bar', false],
+      [...mismatchedValues.slice(0, 2), ...mismatchedValues.slice(3), mode === 'menu-bar', false],
+      [...staleValues.slice(0, 2), ...staleValues.slice(3), mode === 'menu-bar', false],
+    ])
   }
 })
 

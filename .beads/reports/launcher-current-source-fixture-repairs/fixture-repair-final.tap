@@ -1,0 +1,463 @@
+TAP version 13
+# Subtest: launcher document is standalone, strict, external, and accessible
+ok 1 - launcher document is standalone, strict, external, and accessible
+  ---
+  duration_ms: 0.576833
+  type: 'test'
+  ...
+# Subtest: launcher renderer stays empty/search-ready and reports bootstrap status
+ok 2 - launcher renderer stays empty/search-ready and reports bootstrap status
+  ---
+  duration_ms: 0.527041
+  type: 'test'
+  ...
+# Subtest: trusted extension result lists keep explicit built accessibility semantics
+ok 3 - trusted extension result lists keep explicit built accessibility semantics
+  ---
+  duration_ms: 0.095583
+  type: 'test'
+  ...
+# Subtest: workflow invocation fences late searches and blocks result interactions
+ok 4 - workflow invocation fences late searches and blocks result interactions
+  ---
+  duration_ms: 0.141917
+  type: 'test'
+  ...
+# Subtest: local settings controls cover every provider and keep UUID formats bounded
+ok 5 - local settings controls cover every provider and keep UUID formats bounded
+  ---
+  duration_ms: 0.098792
+  type: 'test'
+  ...
+# Subtest: local tools stay finite and browser-safe
+ok 6 - local tools stay finite and browser-safe
+  ---
+  duration_ms: 0.207834
+  type: 'test'
+  ...
+# Subtest: settings renderer never inserts sensitive values and preserves focused controls across reloads
+ok 7 - settings renderer never inserts sensitive values and preserves focused controls across reloads
+  ---
+  duration_ms: 0.585292
+  type: 'test'
+  ...
+# Subtest: launcher renderer uses shared color tokens for actions and selection
+ok 8 - launcher renderer uses shared color tokens for actions and selection
+  ---
+  duration_ms: 0.466458
+  type: 'test'
+  ...
+# Subtest: launcher renderer uses the compact Tockbot composition
+ok 9 - launcher renderer uses the compact Tockbot composition
+  ---
+  duration_ms: 1.255875
+  type: 'test'
+  ...
+# Subtest: TockTutor titlebar and all shared skins use valid TockTeam token contracts
+ok 10 - TockTutor titlebar and all shared skins use valid TockTeam token contracts
+  ---
+  duration_ms: 0.733709
+  type: 'test'
+  ...
+# Subtest: launcher renderer uses shared types, Lucide icons, visible selection, and layered Escape semantics
+ok 11 - launcher renderer uses shared types, Lucide icons, visible selection, and layered Escape semantics
+  ---
+  duration_ms: 0.355917
+  type: 'test'
+  ...
+# Subtest: local extension assets remain pinned to reviewed provenance hashes
+ok 12 - local extension assets remain pinned to reviewed provenance hashes
+  ---
+  duration_ms: 1.112125
+  type: 'test'
+  ...
+# Subtest: launcher build emits dedicated browser and preload outputs
+ok 13 - launcher build emits dedicated browser and preload outputs
+  ---
+  duration_ms: 0.155417
+  type: 'test'
+  ...
+# Subtest: launcher Electron smoke enforces fresh build and DSH staging
+ok 14 - launcher Electron smoke enforces fresh build and DSH staging
+  ---
+  duration_ms: 0.045834
+  type: 'test'
+  ...
+# Subtest: launcher Electron smoke covers the opening-screen lifecycle
+ok 15 - launcher Electron smoke covers the opening-screen lifecycle
+  ---
+  duration_ms: 0.396416
+  type: 'test'
+  ...
+# Subtest: launcher smoke retires its original Electron children before reusing or removing fixtures
+ok 16 - launcher smoke retires its original Electron children before reusing or removing fixtures
+  ---
+  duration_ms: 0.683542
+  type: 'test'
+  ...
+# Subtest: workflow success refreshes consumed actions before allowing another invocation
+ok 17 - workflow success refreshes consumed actions before allowing another invocation
+  ---
+  duration_ms: 85.156625
+  type: 'test'
+  ...
+# Subtest: workflow failure refreshes consumed actions before allowing another invocation
+ok 18 - workflow failure refreshes consumed actions before allowing another invocation
+  ---
+  duration_ms: 29.834417
+  type: 'test'
+  ...
+# Subtest: workflow cancel refreshes consumed actions before allowing another invocation
+ok 19 - workflow cancel refreshes consumed actions before allowing another invocation
+  ---
+  duration_ms: 30.199958
+  type: 'test'
+  ...
+# Subtest: the production Desktop factory connects HUD ownership, close options and exact command mode
+ok 20 - the production Desktop factory connects HUD ownership, close options and exact command mode
+  ---
+  duration_ms: 135.634792
+  type: 'test'
+  ...
+# Subtest: the selected production Desktop factory forwards SDK launch requests into its command owner
+ok 21 - the selected production Desktop factory forwards SDK launch requests into its command owner
+  ---
+  duration_ms: 22.802917
+  type: 'test'
+  ...
+# Subtest: a foreground native adapter cannot borrow the lifetime of another active menu runtime
+ok 22 - a foreground native adapter cannot borrow the lifetime of another active menu runtime
+  ---
+  duration_ms: 48.708209
+  type: 'test'
+  ...
+# Subtest: production HUD capture binds the exact launcher document and treats menus as independent owners
+ok 23 - production HUD capture binds the exact launcher document and treats menus as independent owners
+  ---
+  duration_ms: 33.025958
+  type: 'test'
+  ...
+# Subtest: a Host handoff displays target-owned mode and subtitle, retires old controls, and never reuses primary argument drafts
+ok 24 - a Host handoff displays target-owned mode and subtitle, retires old controls, and never reuses primary argument drafts
+  ---
+  duration_ms: 74.774541
+  type: 'test'
+  ...
+# Subtest: a foreground view remains visible when the saved primary is a no-view command and late source results are ignored
+ok 25 - a foreground view remains visible when the saved primary is a no-view command and late source results are ignored
+  ---
+  duration_ms: 10.704542
+  type: 'test'
+  ...
+# Subtest: an approved target startup subtitle survives the new panel’s still-pending primary-state read
+ok 26 - an approved target startup subtitle survives the new panel’s still-pending primary-state read
+  ---
+  duration_ms: 8.497792
+  type: 'test'
+  ...
+# Subtest: a retired source action’s late failure cannot clear or overwrite the replacement view
+ok 27 - a retired source action’s late failure cannot clear or overwrite the replacement view
+  ---
+  duration_ms: 9.791375
+  type: 'test'
+  ...
+# Subtest: returning to a primary exposes its required inputs without borrowing target values or retiring the target first
+    # Subtest: existing primary drafts
+    ok 1 - existing primary drafts
+      ---
+      duration_ms: 12.273541
+      type: 'test'
+      ...
+    # Subtest: fresh target panel
+    ok 2 - fresh target panel
+      ---
+      duration_ms: 13.049333
+      type: 'test'
+      ...
+    1..2
+ok 28 - returning to a primary exposes its required inputs without borrowing target values or retiring the target first
+  ---
+  duration_ms: 25.651417
+  type: 'test'
+  ...
+# Subtest: the production launcher mounts an owned handoff even when no compatibility panel was open
+ok 29 - the production launcher mounts an owned handoff even when no compatibility panel was open
+  ---
+  duration_ms: 43.582208
+  type: 'test'
+  ...
+# Subtest: handoff declarations carry only bounded exact data and never target paths or argument values
+ok 30 - handoff declarations carry only bounded exact data and never target paths or argument values
+  ---
+  duration_ms: 0.148458
+  type: 'test'
+  ...
+# Subtest: the per-session HUD presenter receives the exact admitted owner and candidate through SDK showHUD
+ok 31 - the per-session HUD presenter receives the exact admitted owner and candidate through SDK showHUD
+  ---
+  duration_ms: 406.036167
+  type: 'test'
+  ...
+# Subtest: an undefined per-session HUD presenter suppresses the configured default through SDK showHUD
+ok 32 - an undefined per-session HUD presenter suppresses the configured default through SDK showHUD
+  ---
+  duration_ms: 329.222542
+  type: 'test'
+  ...
+# Subtest: Main waits for current menu restoration before reconciling refresh work
+ok 33 - Main waits for current menu restoration before reconciling refresh work
+  ---
+  duration_ms: 74.989416
+  type: 'test'
+  ...
+# Subtest: Main ignores an old restoration after quit
+ok 34 - Main ignores an old restoration after quit
+  ---
+  duration_ms: 40.902625
+  type: 'test'
+  ...
+# Subtest: Main ignores an old restoration after menu replaced
+ok 35 - Main ignores an old restoration after menu replaced
+  ---
+  duration_ms: 33.767333
+  type: 'test'
+  ...
+# Subtest: Main ignores an old restoration after refresh replaced
+ok 36 - Main ignores an old restoration after refresh replaced
+  ---
+  duration_ms: 33.430792
+  type: 'test'
+  ...
+# Subtest: Main ignores an old restoration after catalog replaced
+ok 37 - Main ignores an old restoration after catalog replaced
+  ---
+  duration_ms: 30.830791
+  type: 'test'
+  ...
+# Subtest: approval can restore inert saved menus while its source rescan is still pending
+ok 38 - approval can restore inert saved menus while its source rescan is still pending
+  ---
+  duration_ms: 103.971625
+  type: 'test'
+  ...
+# Subtest: Main handles a rejected restoration without leaving an unobserved promise
+ok 39 - Main handles a rejected restoration without leaving an unobserved promise
+  ---
+  duration_ms: 36.516416
+  type: 'test'
+  ...
+# Subtest: Main leaves a superseded restoration out of refresh reconciliation
+ok 40 - Main leaves a superseded restoration out of refresh reconciliation
+  ---
+  duration_ms: 30.305417
+  type: 'test'
+  ...
+# Subtest: production Main prepares and separately approves independent installs while preserving the unsuffixed legacy capsule
+ok 41 - production Main prepares and separately approves independent installs while preserving the unsuffixed legacy capsule
+  ---
+  duration_ms: 132.361125
+  type: 'test'
+  ...
+# Subtest: Main can return an already authenticated operation snapshot without rescanning unrelated mutable bundle bytes
+ok 42 - Main can return an already authenticated operation snapshot without rescanning unrelated mutable bundle bytes
+  ---
+  duration_ms: 33.673042
+  type: 'test'
+  ...
+# Subtest: authenticated operation data can receive current shortcut presentation without re-reading changed bundle bytes
+ok 43 - authenticated operation data can receive current shortcut presentation without re-reading changed bundle bytes
+  ---
+  duration_ms: 34.267916
+  type: 'test'
+  ...
+# Subtest: production Main cancels a Settings read after owner retirement
+ok 44 - production Main cancels a Settings read after owner retirement
+  ---
+  duration_ms: 31.0725
+  type: 'test'
+  ...
+# Subtest: production Main cancels a Settings read after quit retirement
+ok 45 - production Main cancels a Settings read after quit retirement
+  ---
+  duration_ms: 30.5795
+  type: 'test'
+  ...
+# Subtest: production Main cancels a Settings read after document retirement
+ok 46 - production Main cancels a Settings read after document retirement
+  ---
+  duration_ms: 31.47225
+  type: 'test'
+  ...
+# Subtest: production select cannot return Settings state to a replaced document
+ok 47 - production select cannot return Settings state to a replaced document
+  ---
+  duration_ms: 30.289625
+  type: 'test'
+  ...
+# Subtest: production mutate cannot return Settings state to a replaced document
+ok 48 - production mutate cannot return Settings state to a replaced document
+  ---
+  duration_ms: 35.496416
+  type: 'test'
+  ...
+# Subtest: document retirement during production select teardown prevents its write
+ok 49 - document retirement during production select teardown prevents its write
+  ---
+  duration_ms: 98.897875
+  type: 'test'
+  ...
+# Subtest: document retirement during production mutate teardown prevents its write
+ok 50 - document retirement during production mutate teardown prevents its write
+  ---
+  duration_ms: 33.345084
+  type: 'test'
+  ...
+# Subtest: production mutation finishes its search refresh but rejects a response to a retired document
+ok 51 - production mutation finishes its search refresh but rejects a response to a retired document
+  ---
+  duration_ms: 39.084834
+  type: 'test'
+  ...
+# Subtest: held native install approval locks competing selection, management and launch without consuming the candidate
+ok 52 - held native install approval locks competing selection, management and launch without consuming the candidate
+  ---
+  duration_ms: 85.127125
+  type: 'test'
+  ...
+# Subtest: a late install approval cannot commit after its Launcher document retires
+    # Subtest: new frame
+    ok 1 - new frame
+      ---
+      duration_ms: 117.6595
+      type: 'test'
+      ...
+    # Subtest: same-frame reload
+    ok 2 - same-frame reload
+      ---
+      duration_ms: 109.236917
+      type: 'test'
+      ...
+    1..2
+ok 53 - a late install approval cannot commit after its Launcher document retires
+  ---
+  duration_ms: 227.219792
+  type: 'test'
+  ...
+# Subtest: production selection and mutation drain failures retain the active identity and data
+ok 54 - production selection and mutation drain failures retain the active identity and data
+  ---
+  duration_ms: 146.657083
+  type: 'test'
+  ...
+# Subtest: private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC
+    # Subtest: fault in selected installation
+    ok 1 - fault in selected installation
+      ---
+      duration_ms: 67.235959
+      type: 'test'
+      ...
+    # Subtest: fault in another installation
+    ok 2 - fault in another installation
+      ---
+      duration_ms: 170.776959
+      type: 'test'
+      ...
+    1..2
+ok 55 - private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC
+  ---
+  duration_ms: 238.260167
+  type: 'test'
+  ...
+# Subtest: production cross-extension consent is fresh, default-cancel and displays only exact Host-owned identities
+ok 56 - production cross-extension consent is fresh, default-cancel and displays only exact Host-owned identities
+  ---
+  duration_ms: 38.4345
+  type: 'test'
+  ...
+# Subtest: late, aborted or missing-owner permission grants are denied and never reuse an earlier decision
+ok 57 - late, aborted or missing-owner permission grants are denied and never reuse an earlier decision
+  ---
+  duration_ms: 34.401292
+  type: 'test'
+  ...
+# Subtest: production owner resolves exact installed namespaces and captures the newly selected install instead of legacy
+ok 58 - production owner resolves exact installed namespaces and captures the newly selected install instead of legacy
+  ---
+  duration_ms: 122.643375
+  type: 'test'
+  ...
+# Subtest: root search after early Back waits for Enable indexing (button)
+ok 59 - root search after early Back waits for Enable indexing (button)
+  ---
+  duration_ms: 106.599209
+  type: 'test'
+  ...
+# Subtest: root search after early Back waits for Enable indexing (Escape)
+ok 60 - root search after early Back waits for Enable indexing (Escape)
+  ---
+  duration_ms: 56.363167
+  type: 'test'
+  ...
+# Subtest: root search after early Back waits for Enable indexing (Backspace)
+ok 61 - root search after early Back waits for Enable indexing (Backspace)
+  ---
+  duration_ms: 52.261916
+  type: 'test'
+  ...
+# Subtest: root search waits for the executing command’s saved subtitle to reach the index
+ok 62 - root search waits for the executing command’s saved subtitle to reach the index
+  ---
+  duration_ms: 43.48775
+  type: 'test'
+  ...
+# Subtest: a rejected overlapping mutation cannot release the committed Enable refresh
+ok 63 - a rejected overlapping mutation cannot release the committed Enable refresh
+  ---
+  duration_ms: 43.875334
+  type: 'test'
+  ...
+# Subtest: failed Enable refresh releases root search and permits later successful indexing
+ok 64 - failed Enable refresh releases root search and permits later successful indexing
+  ---
+  duration_ms: 41.495833
+  type: 'test'
+  ...
+# Subtest: root search also waits for a newer mutation refresh started during its first wait
+ok 65 - root search also waits for a newer mutation refresh started during its first wait
+  ---
+  duration_ms: 47.409083
+  type: 'test'
+  ...
+# Subtest: the owned HUD mode requires its dedicated authenticated inactive profile
+ok 66 - the owned HUD mode requires its dedicated authenticated inactive profile
+  ---
+  duration_ms: 1.089125
+  type: 'test'
+  ...
+# Subtest: Main grants the inactive HUD route only to the exact admitted fixture and normalized request
+ok 67 - Main grants the inactive HUD route only to the exact admitted fixture and normalized request
+  ---
+  duration_ms: 53.016959
+  type: 'test'
+  ...
+# Subtest: the captured owner and proof-source activity remain current through presentation
+ok 68 - the captured owner and proof-source activity remain current through presentation
+  ---
+  duration_ms: 8.902708
+  type: 'test'
+  ...
+# Subtest: Main owner capture keeps denial and captured frame checks around the owned HUD exception
+ok 69 - Main owner capture keeps denial and captured frame checks around the owned HUD exception
+  ---
+  duration_ms: 5.338542
+  type: 'test'
+  ...
+1..69
+# tests 75
+# suites 0
+# pass 75
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3074.276959

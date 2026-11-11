@@ -86,6 +86,7 @@ function fixture(t: TestContext) {
     BrowserWindow: { getAllWindows: () => current ? [window] : [] }, destroyUserRaycastMenu: () => {}, userRaycastDesktopMenu: undefined as { restore: (current?: () => boolean) => Promise<boolean> } | undefined,
     restoreUserRaycastMenus: undefined as (() => Promise<void>) | undefined, userRaycastRefresh: undefined as { sync: () => void } | undefined, appendLog: () => {}, rescan: async () => {},
     userRaycastMutationReady: Promise.resolve(), launcherOwnerReady: Promise.resolve(),
+    pendingRefreshSearchGeneration: undefined as number | undefined,
     launcherRescan: undefined as ((owner?: unknown, preserveSignal?: AbortSignal, reason?: string) => Promise<unknown>) | undefined,
     invalidateAllLauncherProviders: (_reason: string) => new AbortController().signal, coreSearch: undefined as ReturnType<typeof createLauncherCoreSearch> | undefined,
     launcherSurfaceSettings: () => ({ fuzziness: 0.5, maxSearchResultItems: 10, searchEngineId: 'fuzzysort' as const }),
