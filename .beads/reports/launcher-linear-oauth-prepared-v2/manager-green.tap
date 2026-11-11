@@ -1,0 +1,37 @@
+TAP version 13
+# Subtest: the pinned Manager runtime completes one offline Linear read and clears local tokens
+ok 1 - the pinned Manager runtime completes one offline Linear read and clears local tokens
+  ---
+  duration_ms: 464.628417
+  type: 'test'
+  ...
+# Removed the exact private fixture root after original-child retirement or proven no-spawn.
+# Subtest: HTTP 401 remains unconfirmed after the SDK clears local tokens
+ok 2 - HTTP 401 remains unconfirmed after the SDK clears local tokens
+  ---
+  duration_ms: 303.83275
+  type: 'test'
+  ...
+# Removed the exact private fixture root after original-child retirement or proven no-spawn.
+# Subtest: Manager shutdown after token storage revokes both fake tokens while query is held
+ok 3 - Manager shutdown after token storage revokes both fake tokens while query is held
+  ---
+  duration_ms: 289.517
+  type: 'test'
+  ...
+# Removed the exact private fixture root after original-child retirement or proven no-spawn.
+# Subtest: the live runner retains its private root when original-handle retirement proof fails
+ok 4 - the live runner retains its private root when original-handle retirement proof fails
+  ---
+  duration_ms: 5.993
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1108.301625

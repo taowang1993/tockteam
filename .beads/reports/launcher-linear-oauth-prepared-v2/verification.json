@@ -1,0 +1,205 @@
+{
+  "schema": "launcher-linear-oauth-prepared-v2/v1",
+  "stage": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c",
+  "candidate": [
+    {
+      "file": "candidate/package.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/candidate/package.json",
+      "bytes": 430,
+      "sha256": "54a881b60fd8054e32805d0dfd91bd7f3d30c8c258a7f5518e6e97fe30dabf37"
+    },
+    {
+      "file": "candidate/search-issues.js",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/candidate/search-issues.js",
+      "bytes": 8038,
+      "sha256": "29d9a49016efa0a7380c1d001e2c3798ed6543a08772824dec824ea86ed49774"
+    }
+  ],
+  "runner": {
+    "file": "manager-one-attempt.test.mjs",
+    "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/manager-one-attempt.test.mjs",
+    "bytes": 14005,
+    "sha256": "c6c2b67e4603d41be745a006619218ccdef4f04046941e58017e45c2d38e9db3"
+  },
+  "sourcePins": {
+    "file": "source-pins.json",
+    "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/source-pins.json",
+    "bytes": 9117,
+    "sha256": "2452257b33ceead60fb22c5499fbf1be37881ba7006967e75c23959508fbadf8"
+  },
+  "testedSourcePins": {
+    "file": "source-pins-offline-tested.json",
+    "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/source-pins-offline-tested.json",
+    "bytes": 7724,
+    "sha256": "e44d417fd66053a86c1746927c5d712bc338e4eba60b5a0b456ad6ee516cc992"
+  },
+  "results": {
+    "manager": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "exitCode": 0
+    },
+    "localPage": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "exitCode": 0
+    },
+    "legacyRed": {
+      "originalExec": 89128,
+      "tests": 4,
+      "pass": 2,
+      "fail": 2,
+      "exitCode": 1
+    },
+    "pageRed": {
+      "tests": 3,
+      "pass": 1,
+      "fail": 2,
+      "exitCode": 1
+    },
+    "rejectedPageGreenInput": {
+      "beforeTestCases": true,
+      "exitCode": 1
+    },
+    "realAccountRequests": 0,
+    "allOriginalManagerGroupsRetired": true,
+    "exactFixtureRootsRemoved": true
+  },
+  "confirmedProductFindings": 0,
+  "preparationFindingsFixed": 4,
+  "liveRunAllowed": false,
+  "publicClientIdAvailable": false,
+  "freshLiveAuthorityGranted": false,
+  "packagedMainExecuted": false,
+  "productChanged": false,
+  "report": {
+    "file": "report.md",
+    "bytes": 4487,
+    "sha256": "cb0e3d770750000841753e79d81b59aba9cef832f1abb30811fdad9958134a42"
+  },
+  "artifacts": [
+    {
+      "file": "candidate/package.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/candidate/package.json",
+      "bytes": 430,
+      "sha256": "54a881b60fd8054e32805d0dfd91bd7f3d30c8c258a7f5518e6e97fe30dabf37"
+    },
+    {
+      "file": "candidate/search-issues.js",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/candidate/search-issues.js",
+      "bytes": 8038,
+      "sha256": "29d9a49016efa0a7380c1d001e2c3798ed6543a08772824dec824ea86ed49774"
+    },
+    {
+      "file": "manager-one-attempt.test.mjs",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/manager-one-attempt.test.mjs",
+      "bytes": 14005,
+      "sha256": "c6c2b67e4603d41be745a006619218ccdef4f04046941e58017e45c2d38e9db3"
+    },
+    {
+      "file": "green-harness.test.mjs",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/green-harness.test.mjs",
+      "bytes": 21487,
+      "sha256": "efb3f7327c0912628ad786fcff12405388aca1cc229596f76781b1026f37d3fa"
+    },
+    {
+      "file": "page-current-owner.test.mjs",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/page-current-owner.test.mjs",
+      "bytes": 2455,
+      "sha256": "204b2a2725f61afde0cc3ec879eb612084632138128e7104d7d263eb59814ed9"
+    },
+    {
+      "file": "source-pins.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/source-pins.json",
+      "bytes": 9117,
+      "sha256": "2452257b33ceead60fb22c5499fbf1be37881ba7006967e75c23959508fbadf8"
+    },
+    {
+      "file": "source-pins-offline-tested.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/source-pins-offline-tested.json",
+      "bytes": 7724,
+      "sha256": "e44d417fd66053a86c1746927c5d712bc338e4eba60b5a0b456ad6ee516cc992"
+    },
+    {
+      "file": "manager-one-attempt-before-page-owner-fix.mjs",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/manager-one-attempt-before-page-owner-fix.mjs",
+      "bytes": 13568,
+      "sha256": "87c8267cf9262fddf82e095137f58e12da663907811b7caca2a0931fe2973d0b"
+    },
+    {
+      "file": "green-harness-before-root-review.mjs",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/green-harness-before-root-review.mjs",
+      "bytes": 21730,
+      "sha256": "399d0be06e0dc7a7923443ad391e6e809ea905c2b115fe7003d8546e0137c078"
+    },
+    {
+      "file": "source-pins-before-root-harness-review.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/source-pins-before-root-harness-review.json",
+      "bytes": 7724,
+      "sha256": "db76ce897815b83c33a0da7d20ba2ba50d08c42ed75cdc47ce0f04f1e6863ebc"
+    },
+    {
+      "file": "legacy-offline-red.test.mjs",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-offline-red.noindex-82pfd3DG/manager-offline-regression.test.mjs",
+      "bytes": 21819,
+      "sha256": "87d78436d4c607fc9197f20cccbd23f774591e39f17e954603658621d37c363a"
+    },
+    {
+      "file": "legacy-candidate.js",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-new.noindex-ajeIob/candidate/search-issues.js",
+      "bytes": 8384,
+      "sha256": "2035093d0388e83e1130964dc1c00349f51a4592012c8e9140686b6cbe4c77ef"
+    },
+    {
+      "file": "legacy-package.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-new.noindex-ajeIob/candidate/package.json",
+      "bytes": 432,
+      "sha256": "23eb06f2d236ea3bc7a3092c2e746a05b6c7409e6aaeba6c40c89a4d2ec54938"
+    },
+    {
+      "file": "legacy-manager-runner.mjs",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-new.noindex-ajeIob/manager-one-attempt.test.mjs",
+      "bytes": 15247,
+      "sha256": "4d9720a926521475a1685731187425586c8c3e2fa72c60f35384039ba3d0bb07"
+    },
+    {
+      "file": "legacy-source-pins.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-new.noindex-ajeIob/source-pins.json",
+      "bytes": 7866,
+      "sha256": "f0a119138fc81e97de3404f81bcfb2b6329b6d04515894f2507b9f676a8f581f"
+    },
+    {
+      "file": "legacy-red.log",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-offline-red.noindex-82pfd3DG/red.tap",
+      "bytes": 2798,
+      "sha256": "b66b39a6d10890f570c738cacfc97f45fc7770b8f85ab527af3ba90da46b7cd7"
+    },
+    {
+      "file": "page-owner-red.tap",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/page-owner-red.tap",
+      "bytes": 2350,
+      "sha256": "357a4c20c8722af6dfefa84807504ce91ec605a3ecc529d9fbbc40c9c45d2b5d"
+    },
+    {
+      "file": "page-owner-green-rejected-pin.tap",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/page-owner-green-01.tap",
+      "bytes": 1674,
+      "sha256": "568d41ee16b1c69a76004e30ddcd2bc5ad4a765f927205fb63fde33e11d52473"
+    },
+    {
+      "file": "page-owner-green.tap",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/page-owner-green-02.tap",
+      "bytes": 746,
+      "sha256": "4a827381fa330d88f70f7ccb3776e6636a73d633114a8d27926bb3e4ae3149ba"
+    },
+    {
+      "file": "manager-green.tap",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-manager-v2.noindex-jbinOG8c/green-01.tap",
+      "bytes": 1304,
+      "sha256": "ffdd9d87eae624f0bc730db4aebeb9b857836d74ca3999a0dae7efd1008e5e8a"
+    }
+  ],
+  "wholeGoalComplete": false
+}

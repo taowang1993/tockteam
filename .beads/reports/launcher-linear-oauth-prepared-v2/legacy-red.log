@@ -1,0 +1,61 @@
+✔ the copied Manager runtime completes one offline read-only sign-in and clears local tokens (538.351458ms)
+ℹ Removed the exact private fixture root after child retirement or proven no-spawn.
+✔ HTTP 401 leaves remote cleanup unconfirmed after local token removal (314.212291ms)
+ℹ Removed the exact private fixture root after child retirement or proven no-spawn.
+✖ Manager shutdown after token storage still revokes both fake tokens (325.461208ms)
+ℹ Removed the exact private fixture root after child retirement or proven no-spawn.
+✖ legacy teardown retains its private root when original-handle retirement is unproved (10.25475ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1254.545167
+
+✖ failing tests:
+
+test at work/launcher-linear-oauth-offline-red.noindex-82pfd3DG/manager-offline-regression.test.mjs:400:1
+✖ Manager shutdown after token storage still revokes both fake tokens (325.461208ms)
+  AssertionError [ERR_ASSERTION]: SIGTERM cleanup must revoke the access and refresh tokens before retiring the child
+  + actual - expected
+  
+  + []
+  - [
+  -   {
+  -     operation: 'revoke',
+  -     status: 200
+  -   },
+  -   {
+  -     operation: 'revoke',
+  -     status: 200
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-offline-red.noindex-82pfd3DG/manager-offline-regression.test.mjs:406:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ { operation: 'revoke', status: 200 }, { operation: 'revoke', status: 200 } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at work/launcher-linear-oauth-offline-red.noindex-82pfd3DG/manager-offline-regression.test.mjs:412:1
+✖ legacy teardown retains its private root when original-handle retirement is unproved (10.25475ms)
+  AssertionError [ERR_ASSERTION]: The root must remain when the original child handle cannot prove group retirement
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-linear-oauth-offline-red.noindex-82pfd3DG/manager-offline-regression.test.mjs:443:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

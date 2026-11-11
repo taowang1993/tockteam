@@ -1,0 +1,13 @@
+{
+  "name": "linear",
+  "title": "Linear OAuth Read-Only Sample",
+  "description": "A one-attempt read-only OAuth compatibility sample for the existing TockTeam Linear Test registration.",
+  "commands": [
+    {
+      "name": "search-issues",
+      "title": "Linear OAuth Read-Only Sample",
+      "description": "Verify one Linear PKCE sign-in and a viewer ID query, then clear in-memory tokens.",
+      "mode": "view"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "schema": "tockteam.linear-oauth-manager-sample-source-pins.v2",
+  "status": "private draft; root review and fresh live-account authorization required",
+  "runAllowed": false,
+  "repository": "/Users/taowang/projects/tockteam",
+  "candidateFiles": [
+    {
+      "path": "candidate/package.json",
+      "sha256": "54a881b60fd8054e32805d0dfd91bd7f3d30c8c258a7f5518e6e97fe30dabf37"
+    },
+    {
+      "path": "candidate/search-issues.js",
+      "sha256": "29d9a49016efa0a7380c1d001e2c3798ed6543a08772824dec824ea86ed49774"
+    }
+  ],
+  "runnerFile": {
+    "path": "manager-one-attempt.test.mjs",
+    "sha256": "c6c2b67e4603d41be745a006619218ccdef4f04046941e58017e45c2d38e9db3"
+  },
+  "harnessFile": {
+    "path": "green-harness.test.mjs",
+    "sha256": "399d0be06e0dc7a7923443ad391e6e809ea905c2b115fe7003d8546e0137c078"
+  },
+  "hostSources": [
+    {
+      "path": "src/user-raycast-manager.ts",
+      "sha256": "ab98b3166d80ec15d286aead6d242814a59602e6bb9142f348df136a244b61a4",
+      "role": "actual Manager-owned child, one approved Linear client ID, auth-url admission, process stop"
+    },
+    {
+      "path": "src/user-raycast-install.ts",
+      "sha256": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+      "role": "temporary private fixture install and digest approval"
+    },
+    {
+      "path": "src/user-raycast-child.ts",
+      "sha256": "be379abe17be7568644ed736640a92709e3b01f2ef4130792ae0ad87d1370dfe",
+      "role": "child OAuth callback and SIGTERM cleanup wiring"
+    },
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "sha256": "de845bc3aa5dc96f36c86d364638bada6910b8d9640dc8663f3fd0a60136621f",
+      "role": "pinned public OAuth.PKCEClient SDK facade"
+    },
+    {
+      "path": "src/user-raycast-oauth-client.ts",
+      "sha256": "bf420980a2e232d698c5f24801a98c9676215d198ebe33bb9d869cad155484d3",
+      "role": "built-in Linear PKCE client, in-memory token values, and SDK-owned revocation"
+    },
+    {
+      "path": "src/user-raycast-oauth.ts",
+      "sha256": "dd9d329eaf8a03e35101d6c24ceba915f8d0b330643b3e7e4d46ba6972471c06",
+      "role": "PKCE state, callback, and bounded authorization timeout"
+    },
+    {
+      "path": "src/user-raycast-contract.ts",
+      "sha256": "2761160f84324cf53f2e09373c2688bdf0bdada94ac9e2cd50dfb14ecfb2ff1b",
+      "role": "Linear authorization URL validation"
+    },
+    {
+      "path": "src/trusted-raycast-artifact-admission.ts",
+      "sha256": "e59b636693044bea1ad7c976a635a71ca95851585cec3cb39593fc43a0e33ad6",
+      "role": "approved local host-runtime archive admission"
+    },
+    {
+      "path": "src/trusted-raycast-descriptors.ts",
+      "sha256": "0cfd4354fa0bc95dc97321f3021bd11ba50f3dd304842879e23a0915d8868f0e",
+      "role": "local runtime artifact descriptor"
+    },
+    {
+      "path": "src/user-raycast-process.ts",
+      "sha256": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4",
+      "role": "Manager original child-handle cleanup wrappers"
+    },
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "sha256": "0295854fbf849ee2a79c0014a8fe9bff96166137009277b0d9e1d0a0cb8540e5",
+      "role": "owned process-group tracking and retirement"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-child-retirement.ts",
+      "sha256": "f7bf3f1b558f35481565b0e56e7d1e98c2bed427264785bde81853b25ab952f5",
+      "role": "test-only original child-handle receipt used by runner teardown"
+    }
+  ],
+  "runtimeFiles": [
+    {
+      "name": "api.mjs",
+      "bytes": 200051,
+      "sha256": "5f8d8a64352bd30f1be58e2e0d7b392b38107271c17a8f2c924e7052aa4c7b2e"
+    },
+    {
+      "name": "child.mjs",
+      "bytes": 780198,
+      "sha256": "c2e882057f9434ef395d6a8513b8d0907f61870e5101dd3fbc8059372651a360"
+    }
+  ],
+  "artifact": {
+    "path": "plugins/trusted-raycast/vendor/google-translate.tar",
+    "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+    "purpose": "Manager-admitted local React/runtime dependency data; no extension from this archive is selected or executed"
+  },
+  "registration": {
+    "extensionId": "linear",
+    "command": "search-issues",
+    "providerId": "linear",
+    "providerPath": "existing first-party built-in LinearPkceClient",
+    "authorizationEndpoint": "https://linear.app/oauth/authorize",
+    "tokenEndpoint": "https://api.linear.app/oauth/token",
+    "graphqlEndpoint": "https://api.linear.app/graphql",
+    "revocationEndpoint": "https://api.linear.app/oauth/revoke",
+    "scope": "read",
+    "actor": "user",
+    "redirectURI": "http://127.0.0.1:38437/linear/callback",
+    "clientId": "runtime input only: existing test registration public client ID; no value stored in this draft",
+    "remoteRegistrationChanged": false
+  },
+  "sourceProvenance": [
+    {
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "supports": "Linear OAuth authorization, token exchange, and revocation behavior; Root verified the current official source during review."
+    },
+    {
+      "path": "src/user-raycast-oauth-client.ts",
+      "supports": "The existing first-party built-in path binds providerId linear to the public PKCE client, fixed loopback callback, in-memory tokens, and automatic SIGTERM revocation."
+    }
+  ],
+  "testOnlyBoundaries": {
+    "usesCurrentUserRaycastManager": true,
+    "usesPinnedFirstPartyChildRuntime": true,
+    "usesBuiltInLinearPkceClient": true,
+    "genericOAuthCallbacksAdded": false,
+    "credentialStore": "built-in in-memory token fields only; SDK removeTokens owns local removal and remote revocation; no Keychain or persistent token file",
+    "liveAuthorizationPresentation": "Manager auth-url message is admitted by the current Manager; a one-use loopback page requires the user to open it and click the Linear sign-in link manually",
+    "offlineHarnessCallback": "Synthetic code and state are sent only to the fixed 127.0.0.1 callback; fail-closed fake fetch allows only token, exact viewer query, and revoke endpoints",
+    "packagedMainExecuted": false,
+    "realKeychainUsed": false,
+    "MainPresenterClaimed": false,
+    "thirdPartyExtensionCodeExecuted": false
+  },
+  "attempt": {
+    "tokenExchange": "one authorization-code exchange; redirects refused; five-second timeout; JSON response capped at 16 KiB",
+    "query": "one POST containing only query { viewer { id } }; redirects refused; five-second timeout; JSON response capped at 16 KiB",
+    "cleanup": "client.removeTokens() is the sole revoke owner after token storage; result checks getTokens() === null; cleanup failure remains unconfirmed and exposes only bounded reason/count metadata",
+    "retry": false,
+    "mutation": false,
+    "browserLaunchedByRunner": false,
+    "authorizationTimeoutMs": 120000
+  },
+  "authorizationBoundary": {
+    "freshApprovalRequired": true,
+    "approvalMechanism": "This private draft is disabled. Root must review the concrete files and offline GREEN result, then receive fresh explicit owner authorization before enabling one live attempt.",
+    "optInEnvironmentVariable": "TOCKTEAM_LINEAR_OAUTH_ONE_ATTEMPT=YES",
+    "clientIdInput": "TOCKTEAM_LINEAR_TEST_CLIENT_ID, supplied at runtime; validated as 32 hexadecimal characters; no value printed, stored in files, or passed on a command line",
+    "runAllowed": false,
+    "accountSignInQueryOrRevocationPerformed": false,
+    "authorizationURLOrTokensPersisted": false,
+    "attempts": 0
+  },
+  "claimsLimits": {
+    "executionSeam": "test-only synthetic Manager owner and Node child process; not the packaged Main UI",
+    "storageClaim": "built-in LinearPkceClient in-memory token store; not real Keychain",
+    "status": "preparation only; root has not run the new offline GREEN harness"
+  }
+}
