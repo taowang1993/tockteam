@@ -106,6 +106,33 @@ test('primary placement is installed before windows and moves a hidden window be
   } finally {delete (globalThis as Record<string,unknown>).__tocktutorInstalledPlacement}
 })
 
+test('primary placement preserves an already contained passive panel position', async () => {
+  const { installInstalledPrimaryPlacement } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
+  const app = new EventEmitter(), primary = { id: 1, workArea: { x: 0, y: 33, width: 1512, height: 949 } }
+  const bounds = { x: 436, y: 428, width: 640, height: 160 }, expected = { ...bounds }
+  let visible = false, focusable = true
+  const window = Object.assign(new EventEmitter(), { id: 8,
+    setFocusable: (value: boolean) => { focusable = value }, isFocusable: () => focusable, isVisible: () => visible,
+    setPosition: (x: number, y: number) => Object.assign(bounds, { x, y }),
+    setBounds: (next: Partial<typeof bounds>) => Object.assign(bounds, next), getBounds: () => bounds,
+    hide: () => { visible = false }, destroy() {}, show: () => { visible = true }, showInactive: () => { visible = true },
+  })
+  const electron = { app, BrowserWindow: { getAllWindows: () => [] }, screen: { getPrimaryDisplay: () => primary, getDisplayMatching: () => primary } }
+  try {
+    installInstalledPrimaryPlacement(electron)
+    app.emit('browser-window-created', {}, window)
+    assert.deepEqual(bounds, expected, 'The proof guard must preserve the product panel position inside the authorized display')
+    window.emit('ready-to-show')
+    window.showInactive()
+    assert.deepEqual(bounds, expected)
+    assert.equal(focusable, false)
+    visible = false
+    bounds.x = 2000
+    window.showInactive()
+    assert.deepEqual(bounds, { ...expected, x: primary.workArea.x, y: primary.workArea.y })
+  } finally { delete (globalThis as Record<string, unknown>).__tocktutorInstalledPlacement }
+})
+
 test('secondary native proof windows cannot take focus when the app shows them', async () => {
   const { installInstalledPrimaryPlacement } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
   const app=new EventEmitter(),primary={id:1,workArea:{x:0,y:33,width:1512,height:949}}

@@ -91,7 +91,7 @@ export function installInstalledPrimaryPlacement(electron, writeProof) {
     const refuse = message => {window.hide();window.destroy();throw Error(message)}
     const place = () => {
       if(window.isVisible())refuse('Window became visible before primary placement')
-      window.setPosition(area.x,area.y)
+      if(!onPrimary(window.getBounds()))window.setPosition(area.x,area.y)
       if(!onPrimary(window.getBounds()))refuse('Complete window frame does not fit the primary work area')
     }
     place()
