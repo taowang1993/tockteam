@@ -9,11 +9,12 @@ import { test } from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { deflateSync } from 'node:zlib'
 import { clipboardPDF } from './fixtures/user-raycast-clipboard-pdf.ts'
+import { menuGIF, menuRasterDimensions, menuWebP } from './fixtures/user-raycast-menu-rasters.ts'
 
 const { userRaycastMacToolchain } = await import(new URL('../scripts/user-raycast-applications-build.mjs', import.meta.url).href)
 type Prepared = { clear: boolean; types: Record<string, string>; images: Record<string, { width: number; height: number; rgba?: number[] }>; hasApplication: boolean }
 type Fixture = {
-  prepare: (wire: string) => string; fixtureJPEG: () => string; fixtureEncryptedPDF: () => string
+  prepare: (wire: string) => string; fixtureJPEG: () => string; fixtureEncryptedPDF: () => string; fixtureImageTypes: () => string
   prepareAsync: (wire: string) => Promise<unknown>; prepareGated: (wire: string) => Promise<unknown>
   prepareReference: (wire: string) => Promise<unknown>; attachPreparedImage: (receipt: unknown, image: Buffer) => void
   openGate: () => void; workerState: () => string; consumePrepared: (prepared: unknown) => string; discard: (prepared: unknown) => void
@@ -166,6 +167,68 @@ test('native Clipboard content prepares all representations without an applicati
       const jpeg = join(root, 'image-without-extension'); writeFileSync(jpeg, Buffer.from(fixture.fixtureJPEG(), 'base64'))
       const jpegImage = prepare({ file: jpeg }).images['public.tiff']
       assert.equal(jpegImage?.width, 2); assert.equal(jpegImage?.height, 1)
+    })
+    await subtest('ImageIO-advertised GIF and WebP extensionless inputs preserve references and report TIFF conversion', async () => {
+      const advertised = new Set(JSON.parse(fixture.fixtureImageTypes()) as string[])
+      assert.ok(advertised.has('public.png'), 'ImageIO capability query must advertise the baseline PNG decoder')
+      assert.ok(advertised.has('public.tiff'), 'ImageIO capability query must advertise the baseline TIFF decoder')
+      for (const [format, dataURI, identifier] of [
+        ['gif', menuGIF, 'com.compuserve.gif'], ['webp', menuWebP, 'org.webmproject.webp'],
+      ] as const) {
+        const file = join(root, `imageio-${format}-without-extension`), comma = dataURI.indexOf(',')
+        assert.ok(comma >= 0)
+        writeFileSync(file, Buffer.from(dataURI.slice(comma + 1), 'base64'))
+        const result = await prepareFileInChild(output, file)
+        assert.equal(result.code, 0, `${format} worker exit status: ${result.code}; stderr=${result.stderr}`)
+        assert.equal(result.signal, null)
+        const prepared = JSON.parse(result.stdout) as Prepared
+        assert.equal(prepared.clear, false)
+        assert.equal(prepared.hasApplication, false)
+        assert.equal(Buffer.from(prepared.types['public.file-url']!, 'base64').toString(), pathToFileURL(file).href)
+        assert.equal(Buffer.from(prepared.types['public.utf8-plain-text']!, 'base64').toString(), file)
+        assert.equal(prepared.types['org.nspasteboard.ConcealedType'], '')
+        const tiffBase64 = prepared.types['public.tiff']
+        let dimensions: { width: number; height: number } | undefined
+        if (tiffBase64 !== undefined) {
+          const tiffBytes = Buffer.from(tiffBase64, 'base64'), image = prepared.images['public.tiff']
+          assert.ok(tiffBytes.length > 0 && tiffBytes.length <= 32 * 1024 * 1024, `${format} TIFF bytes must be nonempty and bounded`)
+          assert.ok(image, `${format} TIFF must have readable dimensions`)
+          dimensions = { width: image.width, height: image.height }
+          assert.deepEqual(dimensions, menuRasterDimensions)
+        }
+        if (advertised.has(identifier)) {
+          assert.ok(tiffBase64, `${format} decoder is advertised, so preparation must provide TIFF`)
+          assert.deepEqual(dimensions, menuRasterDimensions)
+        }
+        t.diagnostic(JSON.stringify({ format, advertised: advertised.has(identifier), converted: tiffBase64 !== undefined, dimensions: dimensions ?? null }))
+      }
+    })
+    await subtest('a self-generated TIFF round trip retains its extensionless file representations', async () => {
+      const advertised = new Set(JSON.parse(fixture.fixtureImageTypes()) as string[])
+      assert.ok(advertised.has('public.tiff'), 'ImageIO capability query must advertise the TIFF decoder')
+      const source = join(root, 'roundtrip-source.png'), file = join(root, 'self-generated-tiff-without-extension')
+      writeFileSync(source, png())
+      const generated = prepare({ file: source }).types['public.tiff']
+      assert.ok(generated, 'the existing PNG preparation must generate the TIFF round-trip input')
+      const inputBytes = Buffer.from(generated, 'base64')
+      assert.ok(inputBytes.length > 0 && inputBytes.length <= 32 * 1024 * 1024)
+      writeFileSync(file, inputBytes)
+      const result = await prepareFileInChild(output, file)
+      assert.equal(result.code, 0, `TIFF worker exit status: ${result.code}; stderr=${result.stderr}`)
+      assert.equal(result.signal, null)
+      const prepared = JSON.parse(result.stdout) as Prepared
+      assert.equal(prepared.clear, false)
+      assert.equal(prepared.hasApplication, false)
+      assert.equal(Buffer.from(prepared.types['public.file-url']!, 'base64').toString(), pathToFileURL(file).href)
+      assert.equal(Buffer.from(prepared.types['public.utf8-plain-text']!, 'base64').toString(), file)
+      assert.equal(prepared.types['org.nspasteboard.ConcealedType'], '')
+      const outputBase64 = prepared.types['public.tiff']
+      assert.ok(outputBase64, 'TIFF decoder must preserve the image as TIFF')
+      const outputBytes = Buffer.from(outputBase64, 'base64'), image = prepared.images['public.tiff']
+      assert.ok(outputBytes.length > 0 && outputBytes.length <= 32 * 1024 * 1024)
+      assert.ok(image)
+      assert.equal(image.width, 2); assert.equal(image.height, 1)
+      t.diagnostic(JSON.stringify({ format: 'tiff-self-generated-round-trip', advertised: true, converted: true, dimensions: { width: image.width, height: image.height } }))
     })
     await subtest('PDF file bytes add a first-page image while retaining the file and concealed marker', () => {
       const path = join(root, '文档 without extension')

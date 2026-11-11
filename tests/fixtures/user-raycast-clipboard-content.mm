@@ -15,6 +15,14 @@ static napi_value json(napi_env env, id value) {
   if (!bytes || napi_create_string_utf8(env, (const char *)bytes.bytes, bytes.length, &result) != napi_ok) return nullptr;
   return result;
 }
+static napi_value fixtureImageTypes(napi_env env, napi_callback_info) {
+  @autoreleasepool {
+    CFArrayRef identifiers = CGImageSourceCopyTypeIdentifiers();
+    if (!identifiers) { napi_throw_error(env, nullptr, "ImageIO type identifier query unavailable"); return nullptr; }
+    NSArray *types = CFBridgingRelease(identifiers);
+    return json(env, types);
+  }
+}
 static napi_value prepare(napi_env env, napi_callback_info info) {
   @autoreleasepool { @try {
     size_t count = 1, size = 0; napi_value arg;
@@ -146,7 +154,8 @@ NAPI_MODULE_INIT() {
     || napi_set_named_property(env, exports, "fixtureEncryptedPDF", encryptedPDF) != napi_ok) return nullptr;
   struct Operation { const char *name; napi_callback callback; };
   for (const Operation &operation : {Operation{"prepareAsync", prepareAsync}, {"prepareGated", prepareGated}, {"openGate", openGate}, {"workerState", workerState},
-    {"consumePrepared", consumePrepared}, {"prepareReference", prepareReference}, {"attachPreparedImage", UserRaycastClipboardPreparation::attachPreparedImage}, {"discard", UserRaycastClipboardPreparation::discard}}) {
+    {"consumePrepared", consumePrepared}, {"prepareReference", prepareReference}, {"attachPreparedImage", UserRaycastClipboardPreparation::attachPreparedImage}, {"discard", UserRaycastClipboardPreparation::discard},
+    {"fixtureImageTypes", fixtureImageTypes}}) {
     napi_value function;
     if (napi_create_function(env, operation.name, NAPI_AUTO_LENGTH, operation.callback, nullptr, &function) != napi_ok
       || napi_set_named_property(env, exports, operation.name, function) != napi_ok) return nullptr;
