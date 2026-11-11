@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: opening a form focuses its first available field without changing saved values
+ok 1 - opening a form focuses its first available field without changing saved values
+  ---
+  duration_ms: 76.393583
+  type: 'test'
+  ...
+# Subtest: a patched replacement form focuses its first field instead of retaining a retired field
+ok 2 - a patched replacement form focuses its first field instead of retaining a retired field
+  ---
+  duration_ms: 14.334542
+  type: 'test'
+  ...
+# Subtest: an initially empty form focuses its first field when a later patch adds it
+ok 3 - an initially empty form focuses its first field when a later patch adds it
+  ---
+  duration_ms: 9.22175
+  type: 'test'
+  ...
+# Subtest: pending entry focus follows displayed form order when multiple forms gain fields together
+ok 4 - pending entry focus follows displayed form order when multiple forms gain fields together
+  ---
+  duration_ms: 7.772834
+  type: 'test'
+  ...
+# Subtest: valid autoFocus wins over default entry and a later explicit focus request wins over autoFocus
+ok 5 - valid autoFocus wins over default entry and a later explicit focus request wins over autoFocus
+  ---
+  duration_ms: 9.097834
+  type: 'test'
+  ...
+# Subtest: ordinary patches preserve a focused password draft and caret without stealing outside focus after acknowledgement
+ok 6 - ordinary patches preserve a focused password draft and caret without stealing outside focus after acknowledgement
+  ---
+  duration_ms: 9.3345
+  type: 'test'
+  ...
+# Subtest: adding a second form does not steal focus from the current form field
+ok 7 - adding a second form does not steal focus from the current form field
+  ---
+  duration_ms: 8.485667
+  type: 'test'
+  ...
+# Subtest: a visible Dropdown accessory receives the default form-entry focus
+ok 8 - a visible Dropdown accessory receives the default form-entry focus
+  ---
+  duration_ms: 15.269834
+  type: 'test'
+  ...
+# Subtest: a new ready session receives its own first-field entry focus
+ok 9 - a new ready session receives its own first-field entry focus
+  ---
+  duration_ms: 9.887584
+  type: 'test'
+  ...
+# Subtest: public view.focus preserves the active password field value and caret
+ok 10 - public view.focus preserves the active password field value and caret
+  ---
+  duration_ms: 10.103584
+  type: 'test'
+  ...
+# Subtest: public view.focus restores the live password field after outside focus
+ok 11 - public view.focus restores the live password field after outside focus
+  ---
+  duration_ms: 8.980375
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 832.044208

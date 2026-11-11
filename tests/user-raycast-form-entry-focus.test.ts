@@ -242,3 +242,54 @@ test('a new ready session receives its own first-field entry focus', async () =>
     assert.equal(f.document.activeElement, newFirst, 'The new session receives independent entry focus')
   } finally { f.close() }
 })
+
+test('public view.focus preserves the active password field value and caret', async () => {
+  const f = await setup()
+  try {
+    const password = f.document.querySelector<HTMLInputElement>('input[aria-label="password"]')
+    assert.ok(password)
+    password.focus()
+    password.setSelectionRange(2, 5)
+    assert.equal(f.document.activeElement, password)
+    assert.equal(password.value, 'private')
+    assert.equal(password.selectionStart, 2)
+    assert.equal(password.selectionEnd, 5)
+
+    f.view.focus()
+
+    assert.equal(f.document.activeElement, password, 'Public focus preserves the current form field instead of moving to Back')
+    assert.equal(password.value, 'private', 'Public focus leaves the field value unchanged')
+    assert.equal(password.selectionStart, 2, 'Public focus preserves the selection start')
+    assert.equal(password.selectionEnd, 5, 'Public focus preserves the selection end')
+    assert.deepEqual(f.events.filter(event => event.kind === 'fieldChanged' || event.kind === 'action'), [], 'Focus emits no field-change or action event')
+  } finally {
+    f.close()
+  }
+})
+
+test('public view.focus restores the live password field after outside focus', async () => {
+  const f = await setup()
+  try {
+    const password = f.document.querySelector<HTMLInputElement>('input[aria-label="password"]')
+    assert.ok(password)
+    password.focus()
+    password.setSelectionRange(2, 5)
+    assert.equal(f.document.activeElement, password)
+
+    const outside = f.document.createElement('button')
+    outside.textContent = 'Outside the form'
+    f.document.body.append(outside)
+    outside.focus()
+    assert.equal(f.document.activeElement, outside)
+
+    f.view.focus()
+
+    assert.equal(f.document.activeElement, password, 'Public focus returns to the same live form field')
+    assert.equal(password.value, 'private', 'Returning focus leaves the field value unchanged')
+    assert.equal(password.selectionStart, 2, 'Returning focus preserves the selection start')
+    assert.equal(password.selectionEnd, 5, 'Returning focus preserves the selection end')
+    assert.deepEqual(f.events.filter(event => event.kind === 'fieldChanged' || event.kind === 'action'), [], 'Focus emits no field-change or action event')
+  } finally {
+    f.close()
+  }
+})

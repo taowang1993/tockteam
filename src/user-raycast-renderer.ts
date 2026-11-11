@@ -373,6 +373,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const fields = new Map<string, Field>()
   const forms = new Map<string, { element: HTMLFormElement; group: HTMLElement; actions: HTMLElement; initialFocusPending: boolean }>()
+  type FormFocus = { control: HTMLElement; formId: string; sessionId: string }
+  let lastFormFocus: FormFocus | undefined
   const button = (text: string, action: string, run: () => Promise<unknown> | void, disabled = false): HTMLButtonElement => {
     const result = document.createElement('button')
     result.type = 'button'; result.textContent = text; result.dataset.userRaycastAction = action
@@ -844,6 +846,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (field.searchPending && enqueueField(field, 'fieldSearchChanged')) delete field.searchPending
   }
   const retireField = (field: Field): void => {
+    if (lastFormFocus && field.row.contains(lastFormFocus.control)) lastFormFocus = undefined
     clearTimeout(field.searchTimer); field.accessory?.dispose()
     if (searchAccessory === field) searchAccessory = undefined
     const id = String(field.node.props.fieldEventId); fields.delete(id)
@@ -1159,7 +1162,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       }
     }
     for (const [id, field] of fields) if (!liveFields.has(id)) retireField(field)
-    for (const [id] of forms) if (!liveForms.has(id)) forms.delete(id)
+    for (const [id] of forms) if (!liveForms.has(id)) {
+      forms.delete(id)
+      if (lastFormFocus?.formId === id) lastFormFocus = undefined
+    }
     reorder(rendered, [...liveForms].map(id => forms.get(id)!.element))
     clearActionIconFeedback()
     clearGridAccessoryFeedback()
@@ -1279,6 +1285,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     toasts.clear()
     completedRun = undefined
     closeDatePicker?.()
+    lastFormFocus = undefined
     actionRoot = undefined; actionsMenu?.update([], '')
     for (const field of fields.values()) retireField(field)
     selectionInFlight = undefined
@@ -1427,7 +1434,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (navigationEventId) close.dataset.userRaycastAction = 'back'; else delete close.dataset.userRaycastAction
     const projectedForms: Node[] = []; collect(root, 'raycast-form', projectedForms)
     if (projectedForms.length) { if (searchAccessory) { retireField(searchAccessory); searchAccessory = undefined }; renderForms(projectedForms); rendered.scrollTop = scroll; return }
-    if (formMode) { for (const field of fields.values()) retireField(field); forms.clear(); formMode = false }
+    if (formMode) { for (const field of fields.values()) retireField(field); forms.clear(); formMode = false; lastFormFocus = undefined }
     const collections: Node[] = []; collect(root, 'raycast-list', collections); collect(root, 'raycast-grid', collections)
     const collection = collections[0], groups: Array<{ section?: Node; items: Node[] }> = []
     const dropdown = collection?.children.find((child): child is Node => typeof child !== 'string' && child.type === 'raycast-dropdown')
@@ -1859,10 +1866,54 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (!control) return
     event.preventDefault(); event.stopPropagation(); control.click()
   }
+  const canFocus = (control: HTMLElement): boolean => control.isConnected && element.contains(control)
+    && !control.matches(':disabled, input[type="hidden"]') && !control.closest('[hidden], [inert], [aria-hidden="true"]')
+  const formFocusOwner = (control: Element | null): FormFocus | undefined => {
+    if (disposed || !active || !formMode || rendered.hidden || rendered.inert
+      || !(control instanceof document.defaultView!.HTMLElement) || !canFocus(control)
+      || !control.matches('input,textarea,select,button')) return
+    const sessionId = active.sessionId
+    const shell = control.closest('form')
+    for (const [formId, form] of forms) {
+      if (form.element !== shell || form.element.parentElement !== rendered) continue
+      const owned = form.actions.parentElement === form.element && form.actions.contains(control)
+        || [...fields.values()].some(field => field.sessionId === sessionId && field.formId === formId
+          && !field.input.disabled && field.row.parentElement === form.group && field.row.contains(control))
+      if (owned) return { control, formId, sessionId }
+    }
+  }
+  const rememberFormFocus = (event: FocusEvent): void => {
+    const owner = formFocusOwner(event.target as Element | null)
+    if (owner) lastFormFocus = owner
+  }
+  const focus = (): void => {
+    if (disposed || !element.isConnected || element.closest('[hidden], [inert], [aria-hidden="true"]')) return
+    if (formMode && active) {
+      // Preferences and action pickers retain their own focus custody while open.
+      if (preferences.opened || actionsMenu?.opened || closeDatePicker || rendered.hidden || rendered.inert
+        || [...document.querySelectorAll('dialog[open]')].some(dialog => !element.contains(dialog))) return
+      if (formFocusOwner(document.activeElement)) return
+      const previous = lastFormFocus, remembered = previous && formFocusOwner(previous.control)
+      if (remembered && previous && remembered.formId === previous.formId && remembered.sessionId === previous.sessionId) {
+        remembered.control.focus(); return
+      }
+      lastFormFocus = undefined
+      for (const shell of rendered.querySelectorAll<HTMLFormElement>(':scope > form')) {
+        const entry = [...forms].find(([, form]) => form.element === shell)
+        if (!entry) continue
+        for (const field of orderedFormFields(entry[0], active.sessionId)) {
+          const control = field.accessory?.control ?? field.input
+          if (formFocusOwner(control)) { control.focus(); return }
+        }
+      }
+    }
+    if (canFocus(close)) close.focus()
+  }
+  element.addEventListener('focusin', rememberFormFocus)
   const unsubscribe = bridge.onUserRaycastView(update)
   element.addEventListener('keydown', shortcutKeydown, true)
   element.addEventListener('keydown', keydown)
   paint()
   if (!options.presentation) void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
-  return { element, update, dismissWhenSettled, focus: () => close.focus(), dispose: () => { disposed = true; buildStorage.dispose(); savedTextActions.dispose(); launcherVisibility.dispose(); extensionVisibility.dispose(); commandVisibility.dispose(); commandAliases.dispose(); commandShortcuts.dispose(); extensionAppearance.dispose(); refreshSettings.dispose(); preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
+  return { element, update, dismissWhenSettled, focus, dispose: () => { disposed = true; lastFormFocus = undefined; element.removeEventListener('focusin', rememberFormFocus); buildStorage.dispose(); savedTextActions.dispose(); launcherVisibility.dispose(); extensionVisibility.dispose(); commandVisibility.dispose(); commandAliases.dispose(); commandShortcuts.dispose(); extensionAppearance.dispose(); refreshSettings.dispose(); preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
 }

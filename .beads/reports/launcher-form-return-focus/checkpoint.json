@@ -1,0 +1,83 @@
+{
+  "issue": "tockteam-qwzg.8.3.17",
+  "sourceAtStart": "8cb64fc43001e2857a1f883674083eedaae96f92",
+  "phase": "public-red-green-source-checkpoint",
+  "red": {
+    "originalHandle": 30581,
+    "terminal": true,
+    "exitCode": 1,
+    "tests": 11,
+    "passed": 9,
+    "failed": 2
+  },
+  "green": {
+    "completedDuringInitialToolCall": true,
+    "exitCode": 0,
+    "tests": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  "types": {
+    "originalHandle": 21486,
+    "terminal": true,
+    "exitCode": 0
+  },
+  "allThreeReviewReferencesApplied": true,
+  "materialImplementationFindings": 0,
+  "acceptanceComplete": false,
+  "pending": [
+    "boundary tests",
+    "Launcher suspended-return integration",
+    "wider regressions",
+    "final review",
+    "build/installed/native/human acceptance"
+  ],
+  "productBuilt": false,
+  "appLaunched": false,
+  "files": [
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "bytes": 151119,
+      "sha256": "5765d87bafed254fb9bc50e993376af5c25db72f584b9f0ef50d561b633504e9"
+    },
+    {
+      "path": "tests/user-raycast-form-entry-focus.test.ts",
+      "bytes": 15748,
+      "sha256": "70ca792f6ac66d92ad037656976004f5bb0d99a5952fdc5b13f5f013a87356fb"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/test-before.ts",
+      "bytes": 13482,
+      "sha256": "b1f8bb3f4c8b087da497b29e7f9b7357f4645144ad5987048e5a3c37cc6b8d63"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/red-01.tap",
+      "bytes": 4283,
+      "sha256": "5c45c6f11f147e23bffa68bc0f9887c59d0a8d38ba3b3b7daf67bb84cff1db88"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/green-01.tap",
+      "bytes": 2644,
+      "sha256": "e389ffbd4ebb4c070c6c9c30267fc8eb1b5c2ba091e6254c2806b930b3f6623e"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/typecheck-01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/report.md",
+      "bytes": 1815,
+      "sha256": "d45dc1fefa48d6c0e5966afd0c9508e8e303fa0a20722126442069a3516737a2"
+    }
+  ],
+  "rawTapPreservedWithWhitespace": true,
+  "diffCheckPaths": [
+    "src/user-raycast-renderer.ts",
+    "tests/user-raycast-form-entry-focus.test.ts",
+    ".beads/reports/launcher-form-return-focus/report.md",
+    ".beads/reports/launcher-form-return-focus/test-before.ts",
+    ".beads/reports/launcher-form-return-focus/checkpoint.json"
+  ]
+}
