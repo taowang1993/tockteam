@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "harnessRevision": "b45687253c1ba9eb409c0cc659206dad13dfb09c",
+  "productRevision": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+  "scope": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "adjacentControls": 6
+  },
+  "originalAppChecksPassed": true,
+  "originalSupervisorChecksPassed": true,
+  "originalOuterWrapperExit": 1,
+  "correctedReadbackPassed": true,
+  "readingMs": 2003,
+  "retiredActors": 72,
+  "originalInputsVerifiedBeforeAndAfter": 222,
+  "protectedFiles": 16458,
+  "protectedChanges": 0,
+  "captures": {
+    "native": {
+      "file": "packaged-owned-hud-native.png",
+      "bytes": 13767,
+      "sha256": "9ac9151af5befbd09954417f8f22f7173b22433ba6610efd4d2eb2b185eaaddd",
+      "pixels": [
+        1280,
+        320
+      ],
+      "bounds": {
+        "x": 436,
+        "y": 428,
+        "width": 640,
+        "height": 160
+      },
+      "scaleFactor": 2,
+      "primaryDisplayId": 1,
+      "geometryEmulated": false,
+      "mode": "composed-packaged-native-hud",
+      "canonicalDark": true,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-8bT0tY/unpublished/packaged-owned-hud-native.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "577724107",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13767",
+        "mtimeNs": "1794386305101235902",
+        "ctimeNs": "1794386305101235902"
+      }
+    },
+    "launcher": {
+      "file": "packaged-owned-hud-complete.png",
+      "sha256": "2a98d1fcddae528603a1f42e88cd94bf02fd92bc191407f47c372f534b12b696",
+      "bytes": 461520,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nSearch TockTeam\nResults\nShow Owned HUD Fixture\nOwned HUD Proof\n⌘\n1\nShow Owned HUD Fixture\nLocal Extensions\n\n213 indexed destinations\n\nOpen Command\n↵\nActions\n⌘\nK"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": true,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-8bT0tY/unpublished/packaged-owned-hud-complete.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "577724109",
+        "uid": "501",
+        "mode": "33152",
+        "size": "461520",
+        "mtimeNs": "1794386305323170613",
+        "ctimeNs": "1794386305323170613"
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "file": "evidence/app.json",
+      "bytes": 33018,
+      "sha256": "60d2cc79ae073197cf2a6feaa9f396b85c0bf97faa4a555e30a7af18e497d35a",
+      "original": "/private/tmp/raycast-packaged-desktop.noindex-8bT0tY/result.json"
+    },
+    {
+      "file": "evidence/supervisor.json",
+      "bytes": 17666,
+      "sha256": "5f07b5136359b629c379a109b34044722e929523d95632ca965961e005cc4d0a",
+      "original": "/Users/taowang/projects/tockteam/.cache/raycast-current-owned-hud-direct-supervision.noindex-jfPufb/supervisor-result.json"
+    },
+    {
+      "file": "evidence/readback.json",
+      "bytes": 10900,
+      "sha256": "2d434a7da23438d49c967f5d700a7110dc898fdf3a068f62c1497e806950d584",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-complete.noindex-drCOhd/verification-owned-hud-direct.json"
+    },
+    {
+      "file": "evidence/readback.mjs",
+      "bytes": 18890,
+      "sha256": "6cad5a1775174431e7d881b91d3e8184deb0642b31e3d7283bfb0590c941229e",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-complete.noindex-drCOhd/complete-owned-hud-receipt.mjs"
+    },
+    {
+      "file": "evidence/scope.json",
+      "bytes": 26059,
+      "sha256": "c1a26bb89119f21fdc4508be978c196fa16314807864c83047fcd7ae5bffddb1",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-complete.noindex-drCOhd/scope-owned-hud-direct.json"
+    },
+    {
+      "file": "evidence/closure.json",
+      "bytes": 82336,
+      "sha256": "54f0cab093488e95aea979ce5f69f8a0d02197fe97dce98ed2fb33aabe05134e",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-complete.noindex-drCOhd/closure-owned-hud-direct.json"
+    },
+    {
+      "file": "evidence/package.json",
+      "bytes": 3674,
+      "sha256": "37ff9a66ec63d480b80ece366e9292498a5d0c19cf7ff1d1d964396310856535",
+      "original": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/result.json"
+    },
+    {
+      "file": "evidence/repack.json",
+      "bytes": 9272,
+      "sha256": "b79742addbd84c8e211c1ce08e01493e50d5b1951c62e768ae81d2b455faf64b",
+      "original": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/repack-receipt.json"
+    },
+    {
+      "file": "evidence/build.json",
+      "bytes": 2590,
+      "sha256": "232265f7aac1439d54525200389dbad996ecbe329c2922df2fed110b99bb047c",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-build.noindex-0kn0xe/hud-build/package-input-hud.json"
+    },
+    {
+      "file": "evidence/failed-first-app.json",
+      "bytes": 36803,
+      "sha256": "f62d88192cfd9d27ecbbe7b5f80a92352face61943af7e420cf573e7eca799c9",
+      "original": "/private/tmp/raycast-packaged-desktop.noindex-ktNfrL/result.json"
+    },
+    {
+      "file": "evidence/failed-second-app.json",
+      "bytes": 33520,
+      "sha256": "539f2c5386e06c2634f4326dfb00a7e6020ea9a913b549a3cb164ef2d60b06bf",
+      "original": "/private/tmp/raycast-packaged-desktop.noindex-dYNWvp/result.json"
+    },
+    {
+      "file": "evidence/cohort.json",
+      "bytes": 24392,
+      "sha256": "76b169df092010c852e7d6c15552e4d0e2bad9453800e34f740bf5b436b93040",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-mode.noindex-wUbUDY/cohort-final.json"
+    },
+    {
+      "file": "evidence/typecheck.json",
+      "bytes": 293,
+      "sha256": "c093255a42d677e5c20e2b500df5d43f98247232c7d146d53db46e93eccaf34c",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-mode.noindex-wUbUDY/typescript-final.json"
+    },
+    {
+      "file": "native-hud.png",
+      "bytes": 13767,
+      "sha256": "9ac9151af5befbd09954417f8f22f7173b22433ba6610efd4d2eb2b185eaaddd",
+      "original": "/private/tmp/raycast-packaged-desktop.noindex-8bT0tY/unpublished/packaged-owned-hud-native.png"
+    },
+    {
+      "file": "launcher-returned.png",
+      "bytes": 461520,
+      "sha256": "2a98d1fcddae528603a1f42e88cd94bf02fd92bc191407f47c372f534b12b696",
+      "original": "/private/tmp/raycast-packaged-desktop.noindex-8bT0tY/unpublished/packaged-owned-hud-complete.png"
+    },
+    {
+      "file": "report.md",
+      "bytes": 3033,
+      "sha256": "2f911d4a28fe535a339f2b942ffa583b52ae7d3ef95db365669a5777285c2c25"
+    }
+  ],
+  "sources": [
+    {
+      "revision": "b45687253c1ba9eb409c0cc659206dad13dfb09c",
+      "path": "src/launcher-proof-mode.ts",
+      "sha256": "e2fed566f4244a162da7c462909ad9e94b1941b6e27360ec4d48d0bdf3d59f4c"
+    },
+    {
+      "revision": "b45687253c1ba9eb409c0cc659206dad13dfb09c",
+      "path": "src/main.ts",
+      "sha256": "ebbfb359bdaf8a2aa821745f7e1b2005da673539d3d4518e4cda7332dddc2927"
+    },
+    {
+      "revision": "b45687253c1ba9eb409c0cc659206dad13dfb09c",
+      "path": "src/user-raycast-manager.ts",
+      "sha256": "ab98b3166d80ec15d286aead6d242814a59602e6bb9142f348df136a244b61a4"
+    },
+    {
+      "revision": "b45687253c1ba9eb409c0cc659206dad13dfb09c",
+      "path": "src/user-raycast-desktop-hud.ts",
+      "sha256": "0d31f59d5be6872735dc7dadec9bb566e1072d10d7e150aa28118287326eead0"
+    },
+    {
+      "revision": "b45687253c1ba9eb409c0cc659206dad13dfb09c",
+      "path": "scripts/raycast-owned-hud-proof-scene.mjs",
+      "sha256": "5f821d88514faaca0d3a4054e9e439bcf10c009483c63f257e9b944507249d0d"
+    },
+    {
+      "revision": "b45687253c1ba9eb409c0cc659206dad13dfb09c",
+      "path": "scripts/raycast-owned-hud-observation.mjs",
+      "sha256": "1489579edc73dae26c80df3a5233aeee31233df24a4d03363120b8fe94680820"
+    },
+    {
+      "revision": "b45687253c1ba9eb409c0cc659206dad13dfb09c",
+      "path": "scripts/raycast-packaged-desktop-proof.mjs",
+      "sha256": "2303c40d2d3bdb633db0528684d4031bda4b47921d45cca5db42f493a154c13b"
+    },
+    {
+      "revision": "b45687253c1ba9eb409c0cc659206dad13dfb09c",
+      "path": "tests/user-raycast-owned-hud-proof.test.ts",
+      "sha256": "870d238fcbcf6278e755cdcb8553c04d8a4467cda7a0aa4182d9e4d38c922847"
+    },
+    {
+      "revision": "b45687253c1ba9eb409c0cc659206dad13dfb09c",
+      "path": "tests/raycast-owned-hud-observation.test.mjs",
+      "sha256": "875df70b8d08f1f1c9e8761bb6e747c8b697708ee4c8172e912a23bca9cea83e"
+    }
+  ],
+  "wholeGoalComplete": false
+}
