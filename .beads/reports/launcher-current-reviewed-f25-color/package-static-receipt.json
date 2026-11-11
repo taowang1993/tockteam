@@ -1,0 +1,239 @@
+{
+  "sourceRevision": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+  "baseline": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-zndFkt/result.json",
+    "bytes": 3694,
+    "sha256": "d54d7a5d1fe4cca9642ab2d254fe9bf00c127b347dace0fba4e719cebc0b8c62"
+  },
+  "baselineRevision": "c5c5792acd5c6f046b71904108368faacfda60a4",
+  "repositoryChanges": [
+    ".beads/reports/launcher-cooperative-bounded-mac-attempt/report.md",
+    ".beads/reports/launcher-cooperative-bounded-mac-attempt/verification.json",
+    ".beads/reports/launcher-cooperative-poll4-mac-comparison/report.md",
+    ".beads/reports/launcher-cooperative-poll4-mac-comparison/verification.json",
+    ".beads/reports/launcher-hud-session-provider/report.md",
+    ".beads/reports/launcher-hud-session-provider/verification.json",
+    ".beads/reports/launcher-menu-observer-overhead/report.md",
+    ".beads/reports/launcher-menu-observer-overhead/verification.json",
+    "scripts/raycast-owned-hud-observation.mjs",
+    "scripts/raycast-owned-hud-proof-scene.mjs",
+    "scripts/raycast-packaged-desktop-proof.mjs",
+    "scripts/tocktutor-installed-proof.mjs",
+    "scripts/user-raycast-menu-comparison-observer.d.mts",
+    "scripts/user-raycast-menu-comparison-observer.mjs",
+    "src/launcher-proof-mode.ts",
+    "src/main.ts",
+    "src/user-raycast-desktop-hud.ts",
+    "src/user-raycast-manager.ts",
+    "tests/fixtures/user-raycast-command-owner.ts",
+    "tests/raycast-owned-hud-observation.test.mjs",
+    "tests/raycast-packaged-desktop-proof.test.ts",
+    "tests/tocktutor-installed-proof.test.ts",
+    "tests/user-raycast-hud-desktop.test.ts",
+    "tests/user-raycast-hud-provider.test.ts",
+    "tests/user-raycast-menu-comparison-observer.test.ts",
+    "tests/user-raycast-owned-hud-proof.test.ts"
+  ],
+  "productChanges": [
+    "src/launcher-proof-mode.ts",
+    "src/main.ts",
+    "src/user-raycast-desktop-hud.ts",
+    "src/user-raycast-manager.ts"
+  ],
+  "notice": {
+    "path": "/Users/taowang/projects/tockteam/THIRD_PARTY_NOTICES.md",
+    "bytes": 22418,
+    "sha256": "571671d58aa082ec70b6fd09a06b103b43840c250cbab91af34341a5026bd297"
+  },
+  "baselineNotice": {
+    "member": "THIRD_PARTY_NOTICES.md",
+    "bytes": 22418,
+    "sha256": "571671d58aa082ec70b6fd09a06b103b43840c250cbab91af34341a5026bd297"
+  },
+  "beforeVerify": {
+    "command": "/usr/bin/codesign",
+    "args": [
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-zndFkt/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "childRetired": true
+  },
+  "copy": {
+    "command": "/bin/cp",
+    "args": [
+      "-cRpPn",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-zndFkt/output/mac-arm64/TockTeam Desktop.app",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "childRetired": true
+  },
+  "signed": {
+    "command": "/usr/bin/codesign",
+    "args": [
+      "--force",
+      "--sign",
+      "-",
+      "--timestamp=none",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app: replacing existing signature\n",
+    "childRetired": true
+  },
+  "verified": {
+    "command": "/usr/bin/codesign",
+    "args": [
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "childRetired": true
+  },
+  "identity": {
+    "command": "/usr/bin/codesign",
+    "args": [
+      "--display",
+      "--verbose=4",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "Executable=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop\nIdentifier=ai.deepseek.tockteam-desktop\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=309 flags=0x2(adhoc) hashes=3+3 location=embedded\nVersionPlatform=1\nVersionMin=786432\nVersionSDK=1704448\nHash type=sha256 size=32\nCandidateCDHash sha256=36f0216b8e2d3bfd73bf1d237d8afdb81b9644b6\nCandidateCDHashFull sha256=36f0216b8e2d3bfd73bf1d237d8afdb81b9644b61d701aae7429ce7e92664194\nHash choices=sha256\nCMSDigest=36f0216b8e2d3bfd73bf1d237d8afdb81b9644b61d701aae7429ce7e92664194\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=16384\nExecutable Segment flags=0x1\nPage size=16384\nCDHash=36f0216b8e2d3bfd73bf1d237d8afdb81b9644b6\nSignature=adhoc\nInfo.plist entries=37\nTeamIdentifier=not set\nSealed Resources version=2 rules=13 files=251732\nInternal requirements count=0 size=12\n",
+    "childRetired": true
+  },
+  "compilerCustody": {
+    "esbuildVersion": "0.25.12",
+    "input": {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild",
+      "bytes": 9934834,
+      "sha256": "3e030ee2aa86ad3c33e5e95ae0e53bb03de40e0da35c9b1180a67de4a497cae5"
+    },
+    "pid": 38400,
+    "code": 0,
+    "signal": null,
+    "handleRetired": true
+  },
+  "unchangedArchiveFiles": 3895,
+  "archiveDelta": [
+    {
+      "path": "dist/main.js",
+      "sha256": "6f03987a51d2ad00e8a1cd627e3ebb56609c83c0759257a3f4a60acbbbff84f5",
+      "bytes": 4497334,
+      "unpacked": false
+    }
+  ],
+  "compiledInput": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-owned-hud-build.noindex-0kn0xe/hud-build/package-input-hud.json",
+    "bytes": 2590,
+    "sha256": "232265f7aac1439d54525200389dbad996ecbe329c2922df2fed110b99bb047c"
+  },
+  "graphs": [
+    {
+      "name": "main.js",
+      "changed": [
+        "src/launcher-proof-mode.ts",
+        "src/main.ts",
+        "src/user-raycast-desktop-hud.ts",
+        "src/user-raycast-manager.ts"
+      ],
+      "moduleCount": 1073,
+      "baselineBytes": 4495825,
+      "baselineSha256": "b35741becc5c907d08d1c7ed808c402cd1e498259b05da5f3d54d57308b1ea95",
+      "candidateBytes": 4497334,
+      "candidateSha256": "6f03987a51d2ad00e8a1cd627e3ebb56609c83c0759257a3f4a60acbbbff84f5",
+      "baselineMapBytes": 9318999,
+      "baselineMapSha256": "df3f7c80d73ac806b0c307d497a8da257aa7fd8c2156c7def643c906b97043bd",
+      "candidateMapBytes": 9321794,
+      "candidateMapSha256": "9f5d7644022d1024bf62ced8c354dbc2214d591c15f24e29091aaf2442bb6848",
+      "mapPackaged": false
+    }
+  ],
+  "launcherSourceMapsIncluded": false,
+  "mainSourceMapAbsent": true,
+  "integrity": {
+    "Resources/app.asar": {
+      "algorithm": "SHA256",
+      "hash": "cf44b337cebd777169aeee99b9f442c55a8e7104abdfe986aa492453f4f05ad4"
+    },
+    "Resources/default_app.asar": {
+      "hash": "553d6dd413d71a62ae1e67b1db59bd83fadf16ae529f015415dce85787ea437b",
+      "algorithm": "SHA256"
+    }
+  },
+  "staticInventory": {
+    "appId": "ai.deepseek.tockteam-desktop",
+    "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "version": "0.1.14",
+    "appPathUsesAsar": true,
+    "assetCount": 66,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "electron": {
+      "architecture": "arm64",
+      "version": "42.3.0"
+    },
+    "node": {
+      "executed": false
+    },
+    "productName": "TockTeam Desktop",
+    "assetsVerified": true,
+    "noticesVerified": true,
+    "vendorScan": {
+      "scope": "bounded-no-follow",
+      "maxDepth": 2,
+      "maxEntries": 4096,
+      "checkedEntries": 253,
+      "forbiddenSourceFound": false,
+      "launcherSourceAbsent": true
+    },
+    "extraResources": {
+      "checkedEntries": 253,
+      "roots": [
+        "dsh-runtime",
+        "node-runtime",
+        "tockteam-desktop.png",
+        "lib/tockteam/cli.js",
+        "lib/tockteam/package.json",
+        "bin/tockteam",
+        "bin/tockteam.cmd"
+      ],
+      "vendorScan": {
+        "scope": "bounded-no-follow",
+        "maxDepth": 2,
+        "maxEntries": 4096,
+        "checkedEntries": 253,
+        "forbiddenSourceFound": false
+      }
+    }
+  },
+  "unchangedBaseline": true,
+  "homePreserved": true,
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "de16dc53778829883c69f2508960e48252563984dfc0a5d562c586a656ca7189",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102229903
+  },
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app",
+  "appLaunched": false,
+  "installed": false
+}

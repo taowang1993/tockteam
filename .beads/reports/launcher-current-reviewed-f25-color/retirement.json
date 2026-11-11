@@ -1,0 +1,36 @@
+{
+  "schema": "launcher-reviewed-f25-color-retirement/v1",
+  "verificationSha256": "ff09064998e013f7ce9b10281317f69ce6bcf221859fa7e576b0e0bc65898f2d",
+  "archiveManifestSha256": "b5ab20bd3784af6afadb9fe3e9fe3aae3ec3a27ba09e675ca51d4b2ad3e65abc",
+  "rootsRemoved": [
+    "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-5kcFWr",
+    "/Users/taowang/projects/tockteam/.cache/raycast-current-reviewed-color-supervision.noindex-fBErMM"
+  ],
+  "transitionRemovedWithConsumerRoot": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-5kcFWr/transition.noindex",
+  "actorsAbsent": 113,
+  "protectedFilesUnchanged": 16635,
+  "profileEntriesPreservedBeforeRetirement": 1414,
+  "packagePreserved": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app",
+  "captures": 0,
+  "limitations": {
+    "accounts": false,
+    "globalInput": false,
+    "clipboardSuccess": false,
+    "keychainAccess": false,
+    "nativePickerSuccess": false,
+    "nativeEffects": false,
+    "wholeAppErrorFree": false,
+    "wholeGoalComplete": false,
+    "recoveredReadback": true,
+    "originalOuter": {
+      "session": 69772,
+      "exitCode": null,
+      "exitCodeKnown": false,
+      "toolHandle": "missing after interruption"
+    },
+    "childWitnesses": "One Main-owned child trace and full-app OS witness are retained; the independent supervisor recorded zero child samples.",
+    "acceptance": "The reviewed color menu opened with saved favorite #3B82F6. Its single action closed the menu; the copy request was refused because this owner did not support copy. Native picker was disabled. No clipboard, account, Keychain, or native-success claim is made."
+  },
+  "retired": true,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "launcher-current-reviewed-f25-publication-plan/v1",
+  "scene": "color",
+  "targetBasename": "launcher-current-reviewed-f25-color",
+  "productRevision": {
+    "head": "add30a15fa6973fcf3d9ccc140a3e88aed784ca4",
+    "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241"
+  },
+  "productFindings": 0,
+  "toolingFixes": [
+    {
+      "severity": "P2",
+      "file": "original-driver.mjs",
+      "description": "Preflight expected a retirement boolean absent from the historical schema. The launch preparation was corrected before this app run.",
+      "status": "fixed and verified"
+    },
+    {
+      "severity": "P2",
+      "file": "recovery-reader.mjs",
+      "description": "The original verifier expected one independent supervisor child sample; the actual sample count was zero. The recovery accepts the exact original Main handle plus app birth/parent/group/argv witness and preserves the missing supervisor observation.",
+      "status": "fixed and verified"
+    },
+    {
+      "severity": "P2",
+      "file": "accepted-archive-retire-color.mjs",
+      "description": "Draft archive checks confused child samples with the whole supervisor census and used mismatched profile fields. The final helper verifies the actual census, exact child joins and profile values before archive or retirement.",
+      "status": "fixed and verified"
+    }
+  ],
+  "reportText": "# Reviewed f25 Color Menu\n\nConfirmed product findings: **0**. Confirmed scene-tooling findings: **3**, all fixed. All three review references were applied.\n\nThe original app and supervisor exited 0 and passed their recorded checks. Original outer handle 69772 was lost after interruption, so its exit remains unknown. Recovered readback 62990 exited 0 without rerunning the app.\n\nThe menu opened with saved favorite #3B82F6, its native picker disabled. The single action closed the menu and its copy request was refused. One original Main child trace and a full app OS witness are retained; the independent supervisor sampled zero children. All 113 sampled actor identities are absent, both owned roots were removed, 1,414 profile entries were preserved before retirement, and all 16,635 protected files matched. There were no captures.\n\nSigned product: `f25c66a94cc73bd803dc31f2edf862e6cdeb0241`; harness source: `add30a15fa6973fcf3d9ccc140a3e88aed784ca4`. The signed source package is preserved. Current evidence covers these bounded installed scenarios. It does not establish account access, Keychain access, successful real clipboard/browser/native effects, system-wide installation or whole-goal acceptance.\n\n1. **P2 — Fixed:** `original-driver.mjs`: Preflight expected a retirement boolean absent from the historical schema. The launch preparation was corrected before this app run.\n2. **P2 — Fixed:** `recovery-reader.mjs`: The original verifier expected one independent supervisor child sample; the actual sample count was zero. The recovery accepts the exact original Main handle plus app birth/parent/group/argv witness and preserves the missing supervisor observation.\n3. **P2 — Fixed:** `accepted-archive-retire-color.mjs`: Draft archive checks confused child samples with the whole supervisor census and used mismatched profile fields. The final helper verifies the actual census, exact child joins and profile values before archive or retirement.\n",
+  "sourceArchive": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-color-archive.noindex-_qf38q4w/accepted-reviewed-f25-color",
+  "archiveManifestSha256": "b5ab20bd3784af6afadb9fe3e9fe3aae3ec3a27ba09e675ca51d4b2ad3e65abc",
+  "retirementSha256": "b56636eb95b2a9add7821259433fed285e0a44b0ba9fa61520f703b53e6654ab",
+  "proofVerificationSha256": "ff09064998e013f7ce9b10281317f69ce6bcf221859fa7e576b0e0bc65898f2d",
+  "extraHelpers": [
+    {
+      "basename": "accepted-archive-retire-color.mjs",
+      "sourcePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-color-archive.noindex-_qf38q4w/archive-retire.mjs",
+        "bytes": 28049,
+        "sha256": "3b82751596545f97698d3582cf4a4135107e01d62079c0e6180262a986618fdf",
+        "identity": {
+          "dev": "16777234",
+          "ino": "582081966",
+          "uid": "501",
+          "mode": "33152",
+          "size": "28049",
+          "mtimeNs": "1794412089731469762",
+          "ctimeNs": "1794412089731469762"
+        }
+      }
+    }
+  ],
+  "readerStatus": {
+    "originalOuter": {
+      "session": 69772,
+      "exitCode": null,
+      "exitCodeKnown": false,
+      "toolHandle": "missing after interruption"
+    },
+    "recoveryReadback": {
+      "session": 62990,
+      "exitCode": 0
+    },
+    "appChildWitnesses": 1,
+    "appOsSamples": 1,
+    "supervisorOsSamples": 0,
+    "totalUniqueActorIdentities": 113
+  }
+}
