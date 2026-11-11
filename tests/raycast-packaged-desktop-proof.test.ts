@@ -174,6 +174,20 @@ test('packaged window options select an exclusive signed scene with a single-ins
   assert.match(multiple.stderr, /requires --single-install/u)
 })
 
+test('owned HUD selects an exclusive packaged proof scene', () => {
+  assert.equal(packagedProofScene({ ownedHudOnly: true }), 'owned-hud')
+  for (const other of ['storageOnly', 'imageOnly', 'nativeOnly', 'iconEditorOnly', 'artworkOnly', 'nativeOwnerOnly', 'nativeQuitOnly',
+    'savedMenuRestoreOnly', 'backgroundRefreshOnly', 'commandNicknamesOnly', 'commandVisibilityOnly', 'commandArgumentsOnly',
+    'formEditingOnly', 'searchFallbacksOnly', 'noViewLifecycleOnly', 'noViewFeedbackOnly', 'noViewSchedulerOnly', 'bundledInstalledOnly',
+    'reviewedInstalledOnly', 'reviewedInstalledGuardsOnly', 'reviewedInstalledColorMenuOnly', 'reviewedInstalledNotionDefaultOnly',
+    'coldCommandLinkOnly', 'warmCommandLinkOnly', 'openUrlCommandLinkOnly', 'dateControlsOnly', 'formPresentationOnly',
+    'preferencesEditorOnly', 'commandPreferencesOnly', 'extensionActionsOnly', 'sdkStorageOnly', 'sdkEnvironmentOnly', 'sdkToastOnly',
+    'sdkToastExpiryOnly', 'ownedWindowCloseOnly', 'ownedWindowOptionsOnly', 'ownedFinderArtworkOnly', 'ownedFinderPresentationsOnly',
+    'collectionViewportOnly', 'collectionGridOnly', 'collectionGridArtworkOnly', 'detailOnly', 'detailMediaOnly', 'installApprovalOnly']) {
+    assert.throws(() => packagedProofScene({ ownedHudOnly: true, [other]: true }), /exclusive proof scene/u)
+  }
+})
+
 test('packaged collection grid accepts an exclusive signed app or one disposable installation', () => {
   assert.equal(packagedProofScene({ collectionGridOnly: true }), 'collection-grid')
   for (const other of ['collectionViewportOnly', 'ownedWindowCloseOnly']) {
