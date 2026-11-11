@@ -17,13 +17,13 @@ type OwnedPresentation = UserRaycastHudPresentation & { failedCleanup: boolean }
 
 /** Main-only passive windows. Every created window is handed to the existing HUD session before load. */
 export function createUserRaycastDesktopHud(options: {
-  captureOwner: (owner: Parameters<UserRaycastHudPresenter>[0], menu: boolean) => UserRaycastHudOwner;
+  captureOwner: (owner: Parameters<UserRaycastHudPresenter>[0], menu: boolean, inactive: boolean) => UserRaycastHudOwner;
   theme: () => LauncherThemeProjection; createWindow: (options: BrowserWindowConstructorOptions) => UserRaycastHudWindow;
 }) {
   let active: OwnedPresentation | undefined
   return {
-    present: async (...[owner, request, isCurrent, signal, applyCloseOptions, menu = false]: [...Parameters<UserRaycastHudPresenter>, boolean?]): Promise<UserRaycastHudPresentation> => {
-      const captured = options.captureOwner(owner, menu)
+    present: async (...[owner, request, isCurrent, signal, applyCloseOptions, menu = false, inactive = false]: [...Parameters<UserRaycastHudPresenter>, boolean?, boolean?]): Promise<UserRaycastHudPresentation> => {
+      const captured = options.captureOwner(owner, menu, inactive)
       const current = () => !signal.aborted && isCurrent() && captured.current()
       if (!current()) throw Error('HUD owner is no longer current')
       const area = captured.workArea

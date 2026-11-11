@@ -5,6 +5,7 @@ import type { UserRaycastApplicationLookup } from './user-raycast-contract.ts'
 import { isUserRaycastDeepLinkProtocol, parseUserRaycastDeepLink } from './user-raycast-deep-link.ts'
 import type { UserRaycastCandidate } from './user-raycast-install.ts'
 import type { UserRaycastCommandLaunch } from './user-raycast-launch.ts'
+import type { UserRaycastHudPresenter } from './user-raycast-hud-contract.ts'
 
 export const LAUNCHER_INSTALLED_FIRST_USE_FLAG = '--tockteam-launcher-installed-first-use-smoke'
 export const LAUNCHER_COLD_COMMAND_LINK_PROOF_FLAG = '--tockteam-launcher-cold-command-link-proof'
@@ -15,6 +16,13 @@ export const LAUNCHER_OWNED_WINDOW_OPTIONS_PROOF_FLAG = '--tockteam-launcher-own
 export const LAUNCHER_OWNED_PREFERENCES_PROOF_FLAG = '--tockteam-launcher-owned-preferences-proof'
 export const LAUNCHER_OWNED_FINDER_ARTWORK_PROOF_FLAG = '--tockteam-launcher-owned-finder-artwork-proof'
 export const LAUNCHER_OWNED_FINDER_PRESENTATIONS_PROOF_FLAG = '--tockteam-launcher-owned-finder-presentations-proof'
+export const LAUNCHER_OWNED_HUD_PROOF_FLAG = '--tockteam-launcher-owned-hud-proof'
+export const LAUNCHER_OWNED_HUD_FIXTURE = Object.freeze({
+  extensionId: 'owned-hud-proof',
+  command: 'show',
+  digest: '5856676035a41b8d5e7b32cbe20527bf96e1f6ff392a84f0809419550e64dd7b',
+  title: 'Owned HUD Fixture',
+})
 export const LAUNCHER_OWNED_WINDOW_CLOSE_FIXTURE = Object.freeze({
   extensionId: 'owned-window-close-proof',
   command: 'show',
@@ -80,6 +88,7 @@ export type LauncherProofMode = Readonly<{
   ownedPreferences?: typeof LAUNCHER_OWNED_PREFERENCES_FIXTURE
   ownedFinderArtwork?: typeof LAUNCHER_OWNED_FINDER_ARTWORK_FIXTURE
   ownedFinderPresentations?: typeof LAUNCHER_OWNED_FINDER_PRESENTATIONS_FIXTURE
+  ownedHud?: typeof LAUNCHER_OWNED_HUD_FIXTURE
 }>
 
 const validNonce = (value: string | undefined): boolean => typeof value === 'string' && /^[0-9a-f]{64}$/u.test(value)
@@ -89,6 +98,7 @@ const ownedCommandProofs = [
   [LAUNCHER_OWNED_PREFERENCES_PROOF_FLAG, { ownedPreferences: LAUNCHER_OWNED_PREFERENCES_FIXTURE }, 'owned preferences'],
   [LAUNCHER_OWNED_FINDER_ARTWORK_PROOF_FLAG, { ownedFinderArtwork: LAUNCHER_OWNED_FINDER_ARTWORK_FIXTURE }, 'owned Finder artwork'],
   [LAUNCHER_OWNED_FINDER_PRESENTATIONS_PROOF_FLAG, { ownedFinderPresentations: LAUNCHER_OWNED_FINDER_PRESENTATIONS_FIXTURE }, 'owned Finder presentations'],
+  [LAUNCHER_OWNED_HUD_PROOF_FLAG, { ownedHud: LAUNCHER_OWNED_HUD_FIXTURE }, 'owned HUD'],
 ] as const
 
 export function resolveLauncherProofMode(options: LauncherProofModeOptions): LauncherProofMode {
@@ -156,6 +166,14 @@ type FinderProofCommand = Pick<UserRaycastCandidate, 'extensionId' | 'command' |
 
 function matchesProofCommand(candidate: FinderProofCommand, fixture: FinderProofCommand): boolean {
   return candidate.extensionId === fixture.extensionId && candidate.command === fixture.command && candidate.digest === fixture.digest
+}
+
+export function isOwnedHudProofPresentation(candidate: Pick<UserRaycastCandidate, 'extensionId' | 'command' | 'digest' | 'mode'>,
+  request: Parameters<UserRaycastHudPresenter>[1]): boolean {
+  const fixture = LAUNCHER_OWNED_HUD_FIXTURE
+  return candidate.mode === 'no-view' && matchesProofCommand(candidate, fixture)
+    && request.origin.extensionId === fixture.extensionId && request.title === fixture.title
+    && request.options.clearRootSearch === false && request.options.popToRootType === 'default'
 }
 
 export function isOwnedFinderArtworkProofLookup(candidate: FinderProofCommand, assetsPath: string, request: UserRaycastApplicationLookup,

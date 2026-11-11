@@ -83,6 +83,25 @@ async function waitUntilShown(presentation: UserRaycastHudPresentation) {
   await presentation.shown
 }
 
+test('the internal inactive proof bit reaches owner capture and defaults to false', async t => {
+  const received: boolean[] = []
+  const hud = createUserRaycastDesktopHud({
+    captureOwner: (_owner, _menu, inactive) => {
+      received.push(inactive)
+      return { current: () => true, hide() {}, workArea: { x: 0, y: 0, width: 1000, height: 600 } }
+    },
+    theme: darkTheme,
+    createWindow: options => new FakeWindow(options as Record<string, any>),
+  })
+  const allowed = await hud.present({ webContentsId: 21 }, request, () => true, new AbortController().signal, async () => {}, false, true)
+  t.after(() => allowed.close())
+  assert.deepEqual(received, [true])
+  await allowed.close()
+  const ordinary = await hud.present({ webContentsId: 21 }, request, () => true, new AbortController().signal, async () => {})
+  t.after(() => ordinary.close())
+  assert.deepEqual(received, [true, false])
+})
+
 test('stale, aborted, and invalid-display owners never create a native HUD window', async () => {
   const f = fixture()
   const stale = new AbortController()

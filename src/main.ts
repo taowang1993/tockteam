@@ -294,7 +294,7 @@ import { createDesktopAppUpdater, type DesktopAppUpdater } from './app-update.ts
 import { migrateLegacyDesktopState } from './data-root.ts'
 import { RuntimeStartCancelledError, RuntimeStartGate } from './runtime-start-gate.ts'
 import { installLauncherFocusProof, type LauncherFocusProofApp, type LauncherFocusProofChannel } from './launcher-focus-proof.ts'
-import { isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, resolveLauncherProofMode } from './launcher-proof-mode.ts'
+import { isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, isOwnedHudProofPresentation, resolveLauncherProofMode } from './launcher-proof-mode.ts'
 import {
   handleUnexpectedRuntimeExit,
   stopLiveRuntimeForMarketplace,
@@ -2626,18 +2626,19 @@ function initializeLauncher(): void {
   const userRaycastHud = createUserRaycastDesktopHud({
     createWindow: options => new BrowserWindow(options) as unknown as UserRaycastHudWindow,
     theme: () => launcherThemeProjector.get(),
-    captureOwner: (owner, menu) => {
-      if (quitting || trustedRaycastDenyEffectsProofEnabled || !Number.isSafeInteger(owner.webContentsId) || owner.webContentsId === 0 || owner.webContentsId < -1) throw Error('HUD is unavailable for this owner')
+    captureOwner: (owner, menu, inactive = false) => {
+      const allowed = () => !quitting && (!trustedRaycastDenyEffectsProofEnabled || inactive === true && launcherProofMode.ownedHud !== undefined)
+      if (!allowed() || !Number.isSafeInteger(owner.webContentsId) || owner.webContentsId === 0 || owner.webContentsId < -1) throw Error('HUD is unavailable for this owner')
       if (menu) {
         // A menu's session grants presentation, never authority over an unrelated launcher screen.
         const workArea = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea
-        return { workArea, current: () => !quitting && !trustedRaycastDenyEffectsProofEnabled, hide: () => {} }
+        return { workArea, current: allowed, hide: () => {} }
       }
       const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed()
         && window.webContents.id === owner.webContentsId && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
       if (!window) throw Error('HUD launcher owner is unavailable')
       const contents = window.webContents, frame = contents.mainFrame, url = contents.getURL()
-      const current = () => !quitting && !trustedRaycastDenyEffectsProofEnabled && !window.isDestroyed() && !contents.isDestroyed()
+      const current = () => allowed() && !window.isDestroyed() && !contents.isDestroyed()
         && window.webContents === contents && contents.mainFrame === frame && contents.getURL() === url
         && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
       return { workArea: screen.getDisplayMatching(window.getBounds()).workArea, current, hide: () => {
@@ -2881,7 +2882,14 @@ function initializeLauncher(): void {
       nodePath: runtimePaths().nodeBinary,
       ...(!app.isPackaged && process.env.TOCKTEAM_LINEAR_TEST_CLIENT_ID ? { linearClientId: process.env.TOCKTEAM_LINEAR_TEST_CLIENT_ID } : {}),
       appearanceForSession: () => launcherThemeProjector.get().mode,
-      presentHud: (owner, request, current, signal, applyCloseOptions) => userRaycastHud.present(owner, request, current, signal, applyCloseOptions, command.mode === 'menu-bar'),
+      presentHudForSession: (capturedOwner, mode, candidate) => (owner, request, isCurrent, signal, applyCloseOptions) => {
+        const current = () => owner.webContentsId === capturedOwner.webContentsId && isCurrent()
+          && (!trustedRaycastDenyEffectsProofEnabled || !userRaycastSourceBusy && !userRaycastSelection?.busy)
+        const inactive = trustedRaycastDenyEffectsProofEnabled && launcherProofMode.ownedHud !== undefined
+          && command.mode === 'no-view' && command.launchType === 'userInitiated' && mode === 'no-view'
+          && current() && isOwnedHudProofPresentation(candidate, request)
+        return userRaycastHud.present(owner, request, current, signal, applyCloseOptions, mode === 'menu-bar', inactive)
+      },
       presentAlert: (owner, request, current, signal) => {
         const inactive = trustedRaycastDenyEffectsProofEnabled && launcherProofMode.ownedFinderPresentations !== undefined
           && command.mode === 'view' && command.launchType === 'userInitiated' && isOwnedFinderPresentationAlert(request)

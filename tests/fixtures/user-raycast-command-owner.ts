@@ -97,6 +97,8 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
     createMainLauncherSecretCodec: () => { if (!refreshOptions.oauthSecretCodec) throw Error('Secure storage fixture unavailable'); return refreshOptions.oauthSecretCodec },
     launcherThemeProjector: { get: () => ({ mode: 'dark' }) }, launcherController: { show: async () => {} }, launcherWindowRegistry: { roleOf: () => 'launcher' }, BrowserWindow: { getAllWindows: () => windowCurrent ? [window] : [] },
     launcherProofMode: {},
+    userRaycastHud: { present: (owner: Parameters<UserRaycastHudPresenter>[0], request: Parameters<UserRaycastHudPresenter>[1], current: () => boolean,
+      signal: AbortSignal, applyCloseOptions: () => Promise<void>) => (refreshOptions.hud ?? inertUserRaycastHudPresenter)(owner, request, current, signal, applyCloseOptions) },
     trustedRaycastDenyEffectsProofEnabled: false, trustedRaycastOrigin: refreshOptions.pasteOrigin ?? new TrustedRaycastOrigin(), userRaycastApplications: { forSession: () => async (_request: unknown, current: () => boolean, signal: AbortSignal) => {
       if (!current() || signal.aborted) throw Error('Application lookup caller is no longer current')
       const result = await (lookups?.() ?? Promise.resolve([]))
