@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "comparison": "launcher-cooperative-bounded-mac-attempt",
+  "artifactCount": 40,
+  "artifacts": [
+    {
+      "label": "Paired result",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/paired-result.json",
+      "bytes": 41262,
+      "sha256": "cf0ebe1d6239c6bb521f243b64946e32b2f8bb020bf30987232e4f7f55da8875"
+    },
+    {
+      "label": "Run plan",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/plan.json",
+      "bytes": 4159,
+      "sha256": "7cc733f9b46df2041d3243530d5283a239e0c671fe89f8dcaac168dc0284a6cc"
+    },
+    {
+      "label": "Source binding",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/source-binding.json",
+      "bytes": 40726,
+      "sha256": "0c4adc7bba784aae316389b1104b46db2aaf23ff180be31b3537ab3732f7b4b3"
+    },
+    {
+      "label": "Fixture setup",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/fixture-setup.json",
+      "bytes": 8428,
+      "sha256": "44389fd7a74d36355037687b0aef22a2ee6194a6c410e04e1fdeea0f4399b11a"
+    },
+    {
+      "label": "Restore module manifest",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/restore-modules.json",
+      "bytes": 172422,
+      "sha256": "c9284156318efcd7ee6b84f4422dc4a12cbca69a42e1205f9d3e0e122d7c1cc3"
+    },
+    {
+      "label": "Setup resource record",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/setup-resources.json",
+      "bytes": 74647,
+      "sha256": "efc9e79c13a416ef2360a4700117885e9096533d1eaa241920cbbc0c010211d3"
+    },
+    {
+      "label": "Roster inventory",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/roster-inventory.json",
+      "bytes": 7026831,
+      "sha256": "6d79e9afa3a94fcd209981fee9e6f7a943d21fe9c8202cef51cc2e70cae0cc0f"
+    },
+    {
+      "label": "Post-stop SecurityAgent census",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/security-agent-prelaunch-census.json",
+      "bytes": 4958,
+      "sha256": "58fa99876c03e3130289e505b5d22c440dda0e6e097ff3a9c1581f6b6056c543"
+    },
+    {
+      "label": "Restore entry module",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/restore-entry.mjs",
+      "bytes": 14346,
+      "sha256": "7ea670a36346837be6275c5b74ed31fdb6c851df9e35ae7d9ef67e9ce6843cc7"
+    },
+    {
+      "label": "Pair runner",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/run-pair.mjs",
+      "bytes": 31267,
+      "sha256": "2aefdb7079fdaba7f33dcf7e215bc654aaa4aa9d6079c43fa978b41be944fb79"
+    },
+    {
+      "label": "Common 8 ms observer",
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-menu-comparison-observer.mjs",
+      "bytes": 2542,
+      "sha256": "1a8511a626b7c1c92777a20e14330429b95560336840a3d3be54b1274350983d"
+    },
+    {
+      "label": "Native memory reader",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-direct-mac-memory.noindex-TLSH09/mac-memory.node",
+      "bytes": 68736,
+      "sha256": "aa3eba59685297a74e649f6c46e547af0294bd819cd65cc15cd849e626d158f0"
+    },
+    {
+      "label": "Observation module",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/proof-observation.mjs",
+      "bytes": 5127,
+      "sha256": "e3d2d23c9935dae206f31924771cdee5532e23a9165c51417c550acba06d54e1"
+    },
+    {
+      "label": "Fixture verifier",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/verify-fixture.mjs",
+      "bytes": 5580,
+      "sha256": "271ae4b8a34941e580ddbb959675eba29ee20b818c66dc5cb5178c2781226170"
+    },
+    {
+      "label": "Fixture preparer",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/prepare-fixture.mjs",
+      "bytes": 14737,
+      "sha256": "2e19eacf44602f4d986679f5051145b8b28860924b7e76bf582b2d5316eac1f2"
+    },
+    {
+      "label": "Module builder",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/build-restore-modules.mjs",
+      "bytes": 14902,
+      "sha256": "a8e0397fcda428f22cac00f2f0932fe6a5caaaf5cb30ad05a0988bb4fa95ae41"
+    },
+    {
+      "label": "Restore admission verifier",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/test-restore-admission.mjs",
+      "bytes": 2402,
+      "sha256": "8d7399e0e1e10f79914c21812956506027e8c859f35af9a07371ecae7a58da8e"
+    },
+    {
+      "label": "Current edit handoff receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/handoff-current-edits.json",
+      "bytes": 3346,
+      "sha256": "921122c2744b846c565ecd78cd5eb5b06556baee6217fd638f43fc8b412c476d"
+    },
+    {
+      "label": "Final source rebind receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/final-rebind.json",
+      "bytes": 1575,
+      "sha256": "c99a1a6ed5519112d1791e9152e299ccfbeab60e60dfe7c7806a502dce77c46c"
+    },
+    {
+      "label": "Recipe edit receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/recipe-edits.json",
+      "bytes": 4840,
+      "sha256": "10356a31f034c1574cd03a760fefb02bcb0cd827538e06e2934fed954b4ba0d7"
+    },
+    {
+      "label": "Baseline signed package receipt",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/result.json",
+      "bytes": 3700,
+      "sha256": "efeb8e5e2fc23498448f2f9e255afe8f86e88bc919973db11f14c1d00ab3fc4f"
+    },
+    {
+      "label": "Candidate signed package receipt",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-zndFkt/result.json",
+      "bytes": 3694,
+      "sha256": "d54d7a5d1fe4cca9642ab2d254fe9bf00c127b347dace0fba4e719cebc0b8c62"
+    },
+    {
+      "label": "Run 01 app receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/01-baseline-attempt-1/app.json",
+      "bytes": 50305,
+      "sha256": "85c1a175463fb823ae21ce47991e55399ac210926a075ff6dae9ff1f858023ab"
+    },
+    {
+      "label": "Run 01 supervisor receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/01-baseline-attempt-1/supervisor.json",
+      "bytes": 14194,
+      "sha256": "1febe17601e294c61c58a930f93b2ab3d25a4a834f832b53bf0a8da1fb215d04"
+    },
+    {
+      "label": "Run 01 scope receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/01-baseline-attempt-1/scope.json",
+      "bytes": 64915,
+      "sha256": "cd3bbc902f1f3c1a9fbed6136e3f74dd4af3c77d4a37c0ef95c01d4b1a297e0d"
+    },
+    {
+      "label": "Run 01 retirement receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/01-baseline-attempt-1/retirement.json",
+      "bytes": 428,
+      "sha256": "e72dfca5f55ed94ebc4f4d99943d65b085e937395ce5f6eebf715cadf268fdc5"
+    },
+    {
+      "label": "Run 01 worker-stdout.log",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/01-baseline-attempt-1/worker-stdout.log",
+      "bytes": 406,
+      "sha256": "b0f3da3f12b074a4f7a1abb1c3d545a54f50b64fcfc25c26b3ad42a2e4d85f7b"
+    },
+    {
+      "label": "Run 01 worker-stderr.log",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/01-baseline-attempt-1/worker-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "Run 02 app receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/02-candidate-attempt-1/app.json",
+      "bytes": 51947,
+      "sha256": "011bb6b4b61b7a378ed29babafb181531e6c15d62b92713f773db8f2bcd5da1d"
+    },
+    {
+      "label": "Run 02 supervisor receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/02-candidate-attempt-1/supervisor.json",
+      "bytes": 13864,
+      "sha256": "dc303045f4d4210bde749c45500b408deebee87acd56572dde224f9471373133"
+    },
+    {
+      "label": "Run 02 scope receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/02-candidate-attempt-1/scope.json",
+      "bytes": 64917,
+      "sha256": "a84d29ee34456208d741cff59ec4afe5d4b67023158f56c50626d79c4146f62d"
+    },
+    {
+      "label": "Run 02 retirement receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/02-candidate-attempt-1/retirement.json",
+      "bytes": 428,
+      "sha256": "7e64840e5ac4699377394cb418950bf52332b3b6d65f7f26d8f3bd55d54590e3"
+    },
+    {
+      "label": "Run 02 worker-stdout.log",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/02-candidate-attempt-1/worker-stdout.log",
+      "bytes": 406,
+      "sha256": "5ca2fcc36b62edb685ca34ceada1999f9fca6b6fb85ee8f9db2a3827366e0d8e"
+    },
+    {
+      "label": "Run 02 worker-stderr.log",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/02-candidate-attempt-1/worker-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "Run 03 app receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/03-candidate-attempt-1/app.json",
+      "bytes": 54932,
+      "sha256": "e272bdd98e71b706353814415bd864c61e551d097278c10f5ff1ce56af591f94"
+    },
+    {
+      "label": "Run 03 supervisor receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/03-candidate-attempt-1/supervisor.json",
+      "bytes": 14078,
+      "sha256": "24fd24ee18f912b1188997bc11f54f4104887deabe662efeb2e075121c11e184"
+    },
+    {
+      "label": "Run 03 scope receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/03-candidate-attempt-1/scope.json",
+      "bytes": 64917,
+      "sha256": "d73bca7930e7b875e35d1d8c8f4ce12a5be7c3821f85ce7624174f7d923b21e7"
+    },
+    {
+      "label": "Run 03 retirement receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/03-candidate-attempt-1/retirement.json",
+      "bytes": 428,
+      "sha256": "3096aca34e8c28a009e5571e229794eecbeef5db3fc31a98bebd72d60bd86f9a"
+    },
+    {
+      "label": "Run 03 worker-stdout.log",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/03-candidate-attempt-1/worker-stdout.log",
+      "bytes": 406,
+      "sha256": "c13f3db16b2d608940ac4a7c7b67dda194d618795f8bc86b63ad484ae4d7bf56"
+    },
+    {
+      "label": "Run 03 worker-stderr.log",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-bounded-observer.noindex-TAgSpf/runs/03-candidate-attempt-1/worker-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "checks": {
+    "indexedHashesVerified": true,
+    "fourthAppLaunched": false,
+    "pairedCpuEvaluationComplete": false,
+    "deletedOriginalSupervisorPathsIndexed": false
+  },
+  "limitations": [
+    "The interruption census is later than the initial SecurityAgent detection and does not identify its cause or capture the offending row/timestamp.",
+    "No paired performance metrics can be derived from the three observations.",
+    "No new app, process, build, or test checks were run to prepare this report."
+  ]
+}
