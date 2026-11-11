@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
+import { spawn, type ChildProcessByStdio } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import type { Readable } from 'node:stream'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
+// @ts-expect-error The proof-runner observation helpers are implemented in JavaScript.
+import { hasOwnedChildRetired, spawnOwnedChild, watchTrackedChild } from '../scripts/trusted-raycast-process.mjs'
 import { stopChildProcess } from '../scripts/process-cleanup.mjs'
 
 test('command-owner fixtures remove private roots when setup fails', { timeout: 25_000 }, async t => {
@@ -30,12 +33,22 @@ after(()=>assert.deepEqual(readdirSync(tmpdir()).filter(name=>name.startsWith('t
 `)
   const childEnv: NodeJS.ProcessEnv = { ...process.env, TMPDIR: temporary, TEMP: temporary, TMP: temporary }
   delete childEnv.NODE_TEST_CONTEXT
-  const child = spawn(process.execPath, ['--test', script], {
-    cwd: fileURLToPath(new URL('..', import.meta.url)),
-    env: childEnv,
-    detached: process.platform !== 'win32',
-    stdio: ['ignore', 'pipe', 'pipe'],
-  })
+  const child: ChildProcessByStdio<null, Readable, Readable> = process.platform === 'win32'
+    ? spawn(process.execPath, ['--test', script], {
+      cwd: fileURLToPath(new URL('..', import.meta.url)), env: childEnv, detached: false, stdio: ['ignore', 'pipe', 'pipe'],
+    })
+    : spawnOwnedChild(process.execPath, ['--test', script], {
+      cwd: fileURLToPath(new URL('..', import.meta.url)), env: childEnv, detached: true, stdio: ['ignore', 'pipe', 'pipe'],
+    })
+  const retire = process.platform === 'win32' ? undefined : watchTrackedChild(child)
+  const cleanup = async () => {
+    if (retire) {
+      await retire(5000)
+      assert.ok(hasOwnedChildRetired(child, { group: true }))
+    } else {
+      await stopChildProcess(child, 5000, 1000)
+    }
+  }
   safeToRemove = false
   let stdout = '', stderr = ''
   child.stdout.on('data', value => { stdout += value.toString() })
@@ -44,16 +57,17 @@ after(()=>assert.deepEqual(readdirSync(tmpdir()).filter(name=>name.startsWith('t
     child.once('error', reject)
     child.once('close', (code, signal) => resolve({ code, signal }))
   })
-  const deadline = setTimeout(() => { void stopChildProcess(child).catch(() => {}) }, 20_000)
+  const deadline = setTimeout(() => { void cleanup().catch(() => {}) }, 20_000)
   try {
     const result = await closed
+    await cleanup()
     assert.match(stdout, /an early setup error stays observable/)
     assert.match(stdout, /a later setup error stays observable/)
     assert.equal(result.code, 0, `Fixture setup cleanup failed: ${stdout}\n${stderr}`)
     assert.equal(result.signal, null)
   } finally {
     clearTimeout(deadline)
-    await stopChildProcess(child)
+    await cleanup()
     safeToRemove = true
   }
 })

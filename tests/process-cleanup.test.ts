@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
+import { spawn, type ChildProcess } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
+// @ts-expect-error The executable ownership helper is covered at its JavaScript seam.
+import { hasOwnedChildRetired, stopOwnedChild, trackOwnedChild } from '../scripts/trusted-raycast-process.mjs'
 import {
   parseWindowsProcessSnapshot,
   windowsOwnedProcessQuery,
@@ -41,13 +43,48 @@ test('Web smoke owns a detached runtime group for verified process-tree cleanup'
   assert.match(smoke, /await stopChildProcess\(child\)/u)
 })
 
+// Keep the production Unix algorithm and real child closure, while virtualizing
+// group signals/probes so a saved numeric group can never reach the host.
+function cleanupForChild(child: ChildProcess): typeof stopChildProcess {
+  const source = [
+    cleanupSource.slice(cleanupSource.indexOf('async function signalProcessTree('), cleanupSource.indexOf('export function windowsOwnedProcessQuery(')),
+    cleanupSource.slice(cleanupSource.indexOf('export async function assertProcessTreeGone('), cleanupSource.indexOf('export async function stopChildProcess(')).replace('export ', ''),
+    cleanupSource.slice(cleanupSource.indexOf('export async function stopChildProcess(')).replace('export ', ''),
+  ].join('\n')
+  let closed = child.exitCode !== null || child.signalCode !== null
+  child.once('close', () => { closed = true })
+  return runInNewContext(`${source}\nstopChildProcess`, {
+    process: {
+      platform: 'darwin',
+      kill: (pid: number, signal: NodeJS.Signals) => {
+        assert.equal(pid, -child.pid!)
+        if (child.exitCode === null && child.signalCode === null) child.kill(signal)
+      },
+    },
+    execFileAsync: async (file: string, args: string[]) => {
+      assert.equal(file, '/usr/bin/pgrep')
+      assert.deepEqual(Array.from(args), ['-g', String(child.pid)])
+      if (closed) throw Object.assign(new Error('no match'), { code: 1, killed: false, signal: null })
+      return { stdout: String(child.pid) }
+    },
+    delay: (milliseconds: number) => new Promise<void>(resolve => { setTimeout(resolve, milliseconds) }),
+  })
+}
+
 test('child cleanup handles prior signals and escalates ignored termination', async () => {
   const signalled = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'])
-  await new Promise<void>(resolve => { signalled.once('spawn', resolve) })
-  const closed = new Promise<void>(resolve => { signalled.once('close', () => { resolve() }) })
-  signalled.kill('SIGKILL')
-  await closed
-  await stopChildProcess(signalled, 20, 20)
+  trackOwnedChild(signalled)
+  try {
+    await new Promise<void>(resolve => { signalled.once('spawn', resolve) })
+    const closed = new Promise<void>(resolve => { signalled.once('close', () => { resolve() }) })
+    signalled.kill('SIGKILL')
+    await closed
+    const cleanup = process.platform === 'win32' ? stopChildProcess : cleanupForChild(signalled)
+    await cleanup(signalled, 20, 20)
+  } finally {
+    await stopOwnedChild(signalled, 20)
+    assert.equal(hasOwnedChildRetired(signalled), true)
+  }
 
   if (process.platform === 'win32') return
   const stubborn = spawn(process.execPath, ['-e', [
@@ -55,9 +92,15 @@ test('child cleanup handles prior signals and escalates ignored termination', as
     "process.stdout.write('ready')",
     'setInterval(() => {}, 1000)',
   ].join(';')], { stdio: ['ignore', 'pipe', 'ignore'] })
-  await new Promise<void>(resolve => { stubborn.stdout.once('data', () => { resolve() }) })
-  await stopChildProcess(stubborn, 20, 500)
-  assert.notEqual(stubborn.signalCode, null)
+  trackOwnedChild(stubborn)
+  try {
+    await new Promise<void>(resolve => { stubborn.stdout.once('data', () => { resolve() }) })
+    await cleanupForChild(stubborn)(stubborn, 20, 500)
+    assert.notEqual(stubborn.signalCode, null)
+  } finally {
+    await stopOwnedChild(stubborn, 20)
+    assert.equal(hasOwnedChildRetired(stubborn), true)
+  }
 })
 
 // Execute the production Unix branch with a stubbed probe; never enumerate or signal real processes.

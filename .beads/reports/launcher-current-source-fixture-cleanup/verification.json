@@ -1,0 +1,92 @@
+{
+  "schema": "source-fixture-original-child-retirement/v1",
+  "baseHead": "8cd5ecce139a78d55ad1dccf25e508dfeef127bd",
+  "sourcePins": [
+    {
+      "path": "tests/process-cleanup.test.ts",
+      "bytes": 7849,
+      "sha256": "bdc2629a79fbdfdcf32886341e20ecc612bb23892d443c7365397251d1748591"
+    },
+    {
+      "path": "tests/tocktutor-installed-proof.test.ts",
+      "bytes": 24254,
+      "sha256": "8775c1f9fd9b6ae2a1392238704d597843c1e31aec15eacb5265127ff0c40e73"
+    },
+    {
+      "path": "tests/launcher-package-dependencies.test.ts",
+      "bytes": 4956,
+      "sha256": "e406c63e9337da7333a2b16b6000e247cad2e05503a971df4358ae497aebec81"
+    },
+    {
+      "path": "tests/user-raycast-command-owner-fixture-cleanup.test.ts",
+      "bytes": 3801,
+      "sha256": "2e74cf3f5f55904849622f6d06ed7ad68f1d3e8b77e43a6274c8422d7cd02b6f"
+    }
+  ],
+  "ownerHelper": {
+    "path": "scripts/trusted-raycast-process.mjs",
+    "bytes": 13687,
+    "sha256": "0295854fbf849ee2a79c0014a8fe9bff96166137009277b0d9e1d0a0cb8540e5"
+  },
+  "counts": {
+    "tests": 36,
+    "pass": 36,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "finalTestExit": 0,
+  "initialTypecheckExit": 2,
+  "finalTypecheckExit": 0,
+  "temporary": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/focused-tmp",
+    "inode": 578109744,
+    "uid": 501,
+    "mode": 448,
+    "residue": [],
+    "removed": true
+  },
+  "artifacts": [
+    {
+      "file": "fixtures-focused.tap",
+      "path": ".beads/reports/launcher-current-source-fixture-cleanup/fixtures-focused.tap",
+      "bytes": 7559,
+      "sha256": "a9ed77c312b01e66ae3e43e1064bdebcf6064e212733ac2310045d2d3e8eb8f5"
+    },
+    {
+      "file": "fixtures-focused.stderr.log",
+      "path": ".beads/reports/launcher-current-source-fixture-cleanup/fixtures-focused.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "fixtures-types.log",
+      "path": ".beads/reports/launcher-current-source-fixture-cleanup/fixtures-types.log",
+      "bytes": 706,
+      "sha256": "6c9093ddc140306938992379f038c5c32b8dd02392eec8e088fc6e102988b7c9"
+    },
+    {
+      "file": "fixtures-focused-final.tap",
+      "path": ".beads/reports/launcher-current-source-fixture-cleanup/fixtures-focused-final.tap",
+      "bytes": 7566,
+      "sha256": "188d0b858cb7aa6e6927ea032c9a473a39256e5c79f3c963b850e4cfca2e3010"
+    },
+    {
+      "file": "fixtures-focused-final.stderr.log",
+      "path": ".beads/reports/launcher-current-source-fixture-cleanup/fixtures-focused-final.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "fixtures-types-final.log",
+      "path": ".beads/reports/launcher-current-source-fixture-cleanup/fixtures-types-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "confirmedVerificationFindings": 1,
+  "confirmedProductFindings": 0,
+  "fullRootRunExecuted": false,
+  "wholeGoalComplete": false
+}

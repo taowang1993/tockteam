@@ -1,0 +1,6 @@
+tests/launcher-package-dependencies.test.ts(56,3): error TS18048: 'child' is possibly 'undefined'.
+tests/launcher-package-dependencies.test.ts(57,3): error TS18048: 'child' is possibly 'undefined'.
+tests/user-raycast-command-owner-fixture-cleanup.test.ts(53,27): error TS7006: Parameter 'value' implicitly has an 'any' type.
+tests/user-raycast-command-owner-fixture-cleanup.test.ts(54,27): error TS7006: Parameter 'value' implicitly has an 'any' type.
+tests/user-raycast-command-owner-fixture-cleanup.test.ts(57,26): error TS7006: Parameter 'code' implicitly has an 'any' type.
+tests/user-raycast-command-owner-fixture-cleanup.test.ts(57,32): error TS7006: Parameter 'signal' implicitly has an 'any' type.

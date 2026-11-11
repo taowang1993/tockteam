@@ -1,0 +1,227 @@
+TAP version 13
+# Subtest: Mac package discovery leaves existing dependencies untouched despite automatic-install settings
+ok 1 - Mac package discovery leaves existing dependencies untouched despite automatic-install settings
+  ---
+  duration_ms: 307.246625
+  type: 'test'
+  ...
+# Subtest: packaging restores caller package-manager settings after an operation fails
+ok 2 - packaging restores caller package-manager settings after an operation fails
+  ---
+  duration_ms: 0.228416
+  type: 'test'
+  ...
+# Subtest: Windows process snapshots retain root and descendant ownership
+ok 3 - Windows process snapshots retain root and descendant ownership
+  ---
+  duration_ms: 0.724667
+  type: 'test'
+  ...
+# Subtest: Windows ownership inspection excludes its own PowerShell query process
+ok 4 - Windows ownership inspection excludes its own PowerShell query process
+  ---
+  duration_ms: 0.142542
+  type: 'test'
+  ...
+# Subtest: Web smoke owns a detached runtime group for verified process-tree cleanup
+ok 5 - Web smoke owns a detached runtime group for verified process-tree cleanup
+  ---
+  duration_ms: 0.534459
+  type: 'test'
+  ...
+# Subtest: child cleanup handles prior signals and escalates ignored termination
+ok 6 - child cleanup handles prior signals and escalates ignored termination
+  ---
+  duration_ms: 49.773792
+  type: 'test'
+  ...
+# Subtest: Unix process-tree inspection accepts only no-match and bounds failed probes
+    # Subtest: no-match
+    ok 1 - no-match
+      ---
+      duration_ms: 0.498708
+      type: 'test'
+      ...
+    # Subtest: timeout
+    ok 2 - timeout
+      ---
+      duration_ms: 0.403584
+      type: 'test'
+      ...
+    # Subtest: killed-exit-one
+    ok 3 - killed-exit-one
+      ---
+      duration_ms: 0.236167
+      type: 'test'
+      ...
+    # Subtest: signalled-exit-one
+    ok 4 - signalled-exit-one
+      ---
+      duration_ms: 0.223375
+      type: 'test'
+      ...
+    # Subtest: spawn-failure
+    ok 5 - spawn-failure
+      ---
+      duration_ms: 0.232791
+      type: 'test'
+      ...
+    # Subtest: permission-failure
+    ok 6 - permission-failure
+      ---
+      duration_ms: 0.241375
+      type: 'test'
+      ...
+    # Subtest: other-exit
+    ok 7 - other-exit
+      ---
+      duration_ms: 0.223791
+      type: 'test'
+      ...
+    # Subtest: incomplete-exit-one
+    ok 8 - incomplete-exit-one
+      ---
+      duration_ms: 0.20375
+      type: 'test'
+      ...
+    # Subtest: successful probe is not no-match, even with empty output
+    ok 9 - successful probe is not no-match, even with empty output
+      ---
+      duration_ms: 101.77525
+      type: 'test'
+      ...
+    1..9
+ok 7 - Unix process-tree inspection accepts only no-match and bounds failed probes
+  ---
+  duration_ms: 104.657
+  type: 'test'
+  ...
+# Subtest: owned inspector arms a real private Node child before its first entry side effect
+ok 8 - owned inspector arms a real private Node child before its first entry side effect
+  ---
+  duration_ms: 585.696083
+  type: 'test'
+  ...
+# Subtest: pre-entry arming accepts the owned inspector announcement buffered during observation
+ok 9 - pre-entry arming accepts the owned inspector announcement buffered during observation
+  ---
+  duration_ms: 163.335791
+  type: 'test'
+  ...
+# Subtest: a rejected pre-entry hook stops the paused child before disconnect can run the entry
+ok 10 - a rejected pre-entry hook stops the paused child before disconnect can run the entry
+  ---
+  duration_ms: 132.742208
+  type: 'test'
+  ...
+# Subtest: an unsuccessful stop leaves an unarmed entry paused until owned cleanup succeeds
+ok 11 - an unsuccessful stop leaves an unarmed entry paused until owned cleanup succeeds
+  ---
+  duration_ms: 192.957791
+  type: 'test'
+  ...
+# Subtest: inspector bind failure rejects immediately and requests owned cleanup
+ok 12 - inspector bind failure rejects immediately and requests owned cleanup
+  ---
+  duration_ms: 0.344125
+  type: 'test'
+  ...
+# Subtest: primary placement is installed before windows and moves a hidden window before show
+ok 13 - primary placement is installed before windows and moves a hidden window before show
+  ---
+  duration_ms: 0.507083
+  type: 'test'
+  ...
+# Subtest: primary placement preserves an already contained passive panel position
+ok 14 - primary placement preserves an already contained passive panel position
+  ---
+  duration_ms: 0.144542
+  type: 'test'
+  ...
+# Subtest: secondary native proof windows cannot take focus when the app shows them
+ok 15 - secondary native proof windows cannot take focus when the app shows them
+  ---
+  duration_ms: 0.111292
+  type: 'test'
+  ...
+# Subtest: primary placement accepts a late ready event after a verified inactive show
+ok 16 - primary placement accepts a late ready event after a verified inactive show
+  ---
+  duration_ms: 0.15725
+  type: 'test'
+  ...
+# Subtest: primary placement keeps a visible Launcher on the authorized display when shown again
+ok 17 - primary placement keeps a visible Launcher on the authorized display when shown again
+  ---
+  duration_ms: 0.553458
+  type: 'test'
+  ...
+# Subtest: installed placement accepts only a complete window and available screen inside the primary display
+ok 18 - installed placement accepts only a complete window and available screen inside the primary display
+  ---
+  duration_ms: 0.493292
+  type: 'test'
+  ...
+# Subtest: installed TockTutor proof refuses app preparation before direct main-display authorization
+ok 19 - installed TockTutor proof refuses app preparation before direct main-display authorization
+  ---
+  duration_ms: 183.6595
+  type: 'test'
+  ...
+# Subtest: installed TockTutor proof rejects network/account scenes before app preparation
+ok 20 - installed TockTutor proof rejects network/account scenes before app preparation
+  ---
+  duration_ms: 0.34475
+  type: 'test'
+  ...
+# Subtest: online scenes require a separate explicit opt-in and use only the selected recipes
+ok 21 - online scenes require a separate explicit opt-in and use only the selected recipes
+  ---
+  duration_ms: 0.110542
+  type: 'test'
+  ...
+# Subtest: a later root build receipt requires an external digest and bounded output paths
+ok 22 - a later root build receipt requires an external digest and bounded output paths
+  ---
+  duration_ms: 1.42125
+  type: 'test'
+  ...
+# Subtest: a private installed copy preserves Framework-relative links and independent file contents
+ok 23 - a private installed copy preserves Framework-relative links and independent file contents
+  ---
+  duration_ms: 1.799875
+  type: 'test'
+  ...
+# Subtest: installed fixture admission rejects outside roots and files linked outside the recorded run
+ok 24 - installed fixture admission rejects outside roots and files linked outside the recorded run
+  ---
+  duration_ms: 0.967166
+  type: 'test'
+  ...
+# Subtest: a private installed copy rejects a link to data outside the bundle before creating the copy
+ok 25 - a private installed copy rejects a link to data outside the bundle before creating the copy
+  ---
+  duration_ms: 0.645291
+  type: 'test'
+  ...
+# Subtest: known native group ownership retains fast reparented members and cleans after root exit
+ok 26 - known native group ownership retains fast reparented members and cleans after root exit
+  ---
+  duration_ms: 0.219708
+  type: 'test'
+  ...
+# Subtest: command-owner fixtures remove private roots when setup fails
+ok 27 - command-owner fixtures remove private roots when setup fails
+  ---
+  duration_ms: 435.352583
+  type: 'test'
+  ...
+1..27
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1329.147708

@@ -7,19 +7,24 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { stopChildProcess } from '../scripts/process-cleanup.mjs'
 // @ts-expect-error The proof-runner observation helpers are implemented in JavaScript.
-import { hasOwnedChildRetired, observeOwnedChild, spawnOwnedChild, stopTrackedChild } from '../scripts/trusted-raycast-process.mjs'
+import { hasOwnedChildRetired, observeOwnedChild, spawnOwnedChild, stopTrackedChild, watchTrackedChild } from '../scripts/trusted-raycast-process.mjs'
 import { LauncherOverlayController, resolveLauncherBounds } from '../src/launcher-window-controller.ts'
 
 test('owned inspector arms a real private Node child before its first entry side effect', {timeout:15000}, async context => {
   const { armInstalledBeforeEntry } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
   const root=mkdtempSync(join(tmpdir(),'tocktutor-pre-entry-')),entry=join(root,'entry.cjs'),marker=join(root,'marker')
   writeFileSync(entry,`require('node:fs').writeFileSync(${JSON.stringify(marker)},String(globalThis.beforeEntry));`)
-  const port=0,child=spawn(process.execPath,['--inspect-brk=127.0.0.1:0',entry],{detached:true,stdio:['ignore','pipe','pipe']})
-  context.after(async()=>{await stopChildProcess(child);rmSync(root,{recursive:true,force:true})})
+  const port=0,child: ChildProcess=process.platform==='win32'
+    ? spawn(process.execPath,['--inspect-brk=127.0.0.1:0',entry],{detached:true,stdio:['ignore','pipe','pipe']})
+    : spawnOwnedChild(process.execPath,['--inspect-brk=127.0.0.1:0',entry],{detached:true,stdio:['ignore','pipe','pipe']})
+  const retire=process.platform==='win32'?undefined:watchTrackedChild(child)
+  const cleanup=async()=>{if(retire){await retire(5000);assert.ok(hasOwnedChildRetired(child,{group:true}))}else await stopChildProcess(child)}
+  context.after(async()=>{await cleanup();rmSync(root,{recursive:true,force:true})})
   const closed=new Promise(resolve=>child.once('close',(code,signal)=>resolve({code,signal})))
   assert.equal(existsSync(marker),false)
-  assert.equal(await armInstalledBeforeEntry(child,port,"globalThis.beforeEntry = 'armed'; 'armed'",{signal:context.signal,onFailure:()=>stopChildProcess(child)}),'armed')
+  assert.equal(await armInstalledBeforeEntry(child,port,"globalThis.beforeEntry = 'armed'; 'armed'",{signal:context.signal,onFailure:cleanup}),'armed')
   assert.deepEqual(await closed,{code:0,signal:null})
+  if(retire)await cleanup()
   assert.equal(readFileSync(marker,'utf8'),'armed')
 })
 
@@ -58,9 +63,14 @@ test('a rejected pre-entry hook stops the paused child before disconnect can run
   const { armInstalledBeforeEntry } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
   const root=mkdtempSync(join(tmpdir(),'tocktutor-pre-entry-failure-')),entry=join(root,'entry.cjs'),marker=join(root,'marker')
   writeFileSync(entry,`require('node:fs').writeFileSync(${JSON.stringify(marker)},'must not run');`)
-  const port=0,child=spawn(process.execPath,['--inspect-brk=127.0.0.1:0',entry],{detached:true,stdio:['ignore','pipe','pipe']})
-  context.after(async()=>{await stopChildProcess(child);rmSync(root,{recursive:true,force:true})})
-  await assert.rejects(armInstalledBeforeEntry(child,port,"(()=>{throw Error('refuse hook')})()",{signal:context.signal,onFailure:()=>stopChildProcess(child)}),/placement hook failed/u)
+  const port=0,child: ChildProcess=process.platform==='win32'
+    ? spawn(process.execPath,['--inspect-brk=127.0.0.1:0',entry],{detached:true,stdio:['ignore','pipe','pipe']})
+    : spawnOwnedChild(process.execPath,['--inspect-brk=127.0.0.1:0',entry],{detached:true,stdio:['ignore','pipe','pipe']})
+  const retire=process.platform==='win32'?undefined:watchTrackedChild(child)
+  const cleanup=async()=>{if(retire){await retire(5000);assert.ok(hasOwnedChildRetired(child,{group:true}))}else await stopChildProcess(child)}
+  context.after(async()=>{await cleanup();rmSync(root,{recursive:true,force:true})})
+  await assert.rejects(armInstalledBeforeEntry(child,port,"(()=>{throw Error('refuse hook')})()",{signal:context.signal,onFailure:cleanup}),/placement hook failed/u)
+  if(retire)assert.ok(hasOwnedChildRetired(child,{group:true}))
   assert.equal(existsSync(marker),false)
 })
 
@@ -68,8 +78,12 @@ test('an unsuccessful stop leaves an unarmed entry paused until owned cleanup su
   const { armInstalledBeforeEntry } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
   const root=mkdtempSync(join(tmpdir(),'tocktutor-pre-entry-stop-')),entry=join(root,'entry.cjs'),marker=join(root,'marker')
   writeFileSync(entry,`require('node:fs').writeFileSync(${JSON.stringify(marker)},'must not run');`)
-  const port=0,child=spawn(process.execPath,['--inspect-brk=127.0.0.1:0',entry],{detached:true,stdio:['ignore','pipe','pipe']})
-  context.after(async()=>{await stopChildProcess(child);rmSync(root,{recursive:true,force:true})})
+  const port=0,child: ChildProcess=process.platform==='win32'
+    ? spawn(process.execPath,['--inspect-brk=127.0.0.1:0',entry],{detached:true,stdio:['ignore','pipe','pipe']})
+    : spawnOwnedChild(process.execPath,['--inspect-brk=127.0.0.1:0',entry],{detached:true,stdio:['ignore','pipe','pipe']})
+  const retire=process.platform==='win32'?undefined:watchTrackedChild(child)
+  const cleanup=async()=>{if(retire){await retire(5000);assert.ok(hasOwnedChildRetired(child,{group:true}))}else await stopChildProcess(child)}
+  context.after(async()=>{await cleanup();rmSync(root,{recursive:true,force:true})})
   await assert.rejects(armInstalledBeforeEntry(child,port,"(()=>{throw Error('refuse hook')})()",{signal:context.signal,onFailure:async()=>{throw Error('stop unavailable')}}),/stop unavailable/u)
   await new Promise(resolve=>setTimeout(resolve,50))
   assert.equal(child.exitCode,null)

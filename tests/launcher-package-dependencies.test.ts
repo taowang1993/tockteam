@@ -1,17 +1,23 @@
 import assert from 'node:assert/strict'
-import { spawn, type ChildProcess } from 'node:child_process'
+import { type ChildProcess } from 'node:child_process'
 import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { prepareSmokeEnvironmentRoots, smokeEnvironment, withSmokeEnvironment } from '../scripts/launcher-packaged-smoke.mjs'
-import { stopChildProcess } from '../scripts/process-cleanup.mjs'
+// @ts-expect-error The proof-runner observation helpers are implemented in JavaScript.
+import { hasOwnedChildRetired, spawnOwnedChild, watchTrackedChild } from '../scripts/trusted-raycast-process.mjs'
 
 test('Mac package discovery leaves existing dependencies untouched despite automatic-install settings', { skip: process.platform !== 'darwin', timeout: 30_000 }, async t => {
   const temporary = await mkdtemp(join(tmpdir(), 'tockteam-package-dependencies-'))
   let child: ChildProcess | undefined
+  let retire: ((graceMs?: number) => Promise<void>) | undefined
   t.after(async () => {
-    if (child !== undefined) await stopChildProcess(child, 500, 500)
+    if (child !== undefined) {
+      assert.ok(retire)
+      await retire(500)
+      assert.ok(hasOwnedChildRetired(child, { group: true }))
+    }
     await rm(temporary, { recursive: true, force: true })
   })
   const project = join(temporary, 'project')
@@ -41,9 +47,11 @@ test('Mac package discovery leaves existing dependencies untouched despite autom
   }, profile)
   delete environment.NODE_TEST_CONTEXT
   const cli = join(import.meta.dirname, '../node_modules/pnpm/bin/pnpm.mjs')
-  child = spawn(process.execPath, [cli, '--workspace-root', 'exec', '/bin/pwd'], {
+  child = spawnOwnedChild(process.execPath, [cli, '--workspace-root', 'exec', '/bin/pwd'], {
     cwd: app, env: environment, detached: true, shell: false, stdio: ['ignore', 'pipe', 'pipe'],
-  })
+  }) as ChildProcess
+  const cleanup = watchTrackedChild(child)
+  retire = cleanup
   let output = ''
   child.stdout?.on('data', bytes => { output += String(bytes) })
   child.stderr?.on('data', bytes => { output += String(bytes) })
@@ -51,8 +59,10 @@ test('Mac package discovery leaves existing dependencies untouched despite autom
     child!.once('error', reject)
     child!.once('close', (code, signal) => resolve({ code, signal }))
   })
-  await stopChildProcess(child, 500, 500)
+  await cleanup(500)
+  assert.ok(hasOwnedChildRetired(child, { group: true }))
   child = undefined
+  retire = undefined
   assert.equal(terminal.code, 0, output)
   assert.ok(output.trim().endsWith(project), output)
   assert.deepEqual(await readdir(join(project, 'node_modules')), ['owner.txt'], 'A folder lookup must not install or replace dependencies')
