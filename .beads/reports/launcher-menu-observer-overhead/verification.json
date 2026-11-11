@@ -1,0 +1,67 @@
+{
+  "schema": "saved-menu-observer-verification/v1",
+  "artifacts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-timeline-observer-01.mjs",
+      "bytes": 1908,
+      "sha256": "c2df8c70814c466b991b71f9f9f21081e44be58d9213383ac8d8e9f3ecb7f6e2"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-menu-comparison-observer.mjs",
+      "bytes": 2542,
+      "sha256": "1a8511a626b7c1c92777a20e14330429b95560336840a3d3be54b1274350983d"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-menu-comparison-observer.d.mts",
+      "bytes": 915,
+      "sha256": "505c140dff9f697e216d88f3915f65c5acd64f58aa39f7f0a30d110cbc29bf46"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-menu-comparison-observer.test.ts",
+      "bytes": 6784,
+      "sha256": "ce8aa157598e663d1827c89dd341b59a6edd21e8f9776f3bc4ae549506ffc63d"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-observer-cpu.noindex-Sq7qei/observer.mjs",
+      "bytes": 2542,
+      "sha256": "1a8511a626b7c1c92777a20e14330429b95560336840a3d3be54b1274350983d"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-observer-cpu.noindex-Sq7qei/red.tap",
+      "bytes": 1790,
+      "sha256": "104c5ff0380e63bc26a792ad1ba98b269e987c4fe515e5e4142f7afc60698492"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-observer-cpu.noindex-Sq7qei/green.tap",
+      "bytes": 635,
+      "sha256": "7da6b3707c5024474045410b2a9dcadf729c612f309162a365be135a344fc556"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-observer-cpu.noindex-Sq7qei/measure-overhead.mjs",
+      "bytes": 3828,
+      "sha256": "af1d0c06607abe7f625230a9ae717664837e5298301979828a90ae0767b4fbdf"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-observer-cpu.noindex-Sq7qei/actual-overhead.json",
+      "bytes": 3627,
+      "sha256": "5cd6a40eea8b8b3c7faf82bf2a40a3102dbe2c51d9b550cf4d840fba416bcade"
+    }
+  ],
+  "artifactCount": 9,
+  "focusedTests": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  },
+  "projectTypecheckPassed": true,
+  "independentStaticReview": {
+    "allThreeReferences": true,
+    "confirmedFindings": 0
+  },
+  "confirmedBenchmarkFindings": 1,
+  "fixedBenchmarkFindings": 1,
+  "newProductCorrectnessFindings": 0,
+  "samplingMs": 8,
+  "appCpuImprovementEstablished": false,
+  "wholeGoalComplete": false
+}
