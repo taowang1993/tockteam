@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: nested submenu actions stay out of Detail, Form, List, and Grid primary actions
+    # Subtest: Detail
+    ok 1 - Detail
+      ---
+      duration_ms: 73.615583
+      type: 'test'
+      ...
+    # Subtest: Form
+    ok 2 - Form
+      ---
+      duration_ms: 12.902958
+      type: 'test'
+      ...
+    # Subtest: list
+    ok 3 - list
+      ---
+      duration_ms: 10.556458
+      type: 'test'
+      ...
+    # Subtest: grid
+    ok 4 - grid
+      ---
+      duration_ms: 9.7065
+      type: 'test'
+      ...
+    1..4
+ok 1 - nested submenu actions stay out of Detail, Form, List, and Grid primary actions
+  ---
+  duration_ms: 107.41625
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 427.884916

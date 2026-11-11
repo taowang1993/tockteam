@@ -1,0 +1,403 @@
+TAP version 13
+# Subtest: No Results Escape first clears the search and then closes only the action panel
+not ok 1 - No Results Escape first clears the search and then closes only the action panel
+  ---
+  duration_ms: 80.26575
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-action-panel-boundaries.test.ts:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'Loading…'
+    - 'No Results'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'No Results'
+  actual: 'Loading…'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-action-panel-boundaries.test.ts:15:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: action panel keyboard handling leaves native editing, IME composition, and repeated shortcuts alone
+ok 2 - action panel keyboard handling leaves native editing, IME composition, and repeated shortcuts alone
+  ---
+  duration_ms: 14.449917
+  type: 'test'
+  ...
+# Subtest: detached action results cannot run after a view revision, selected row change, or screen change
+ok 3 - detached action results cannot run after a view revision, selected row change, or screen change
+  ---
+  duration_ms: 17.415584
+  type: 'test'
+  ...
+# Subtest: a held action cannot be duplicated or reopen the panel, and panel focus stays owned
+ok 4 - a held action cannot be duplicated or reopen the panel, and panel focus stays owned
+  ---
+  duration_ms: 11.283875
+  type: 'test'
+  ...
+# Subtest: search preserves section boundaries while flattening nested groups and retaining loose actions
+ok 5 - search preserves section boundaries while flattening nested groups and retaining loose actions
+  ---
+  duration_ms: 10.777708
+  type: 'test'
+  ...
+# Subtest: Cmd+K opens current actions with fuzzy title search, sections and all actions beyond the old footer limit
+ok 6 - Cmd+K opens current actions with fuzzy title search, sections and all actions beyond the old footer limit
+  ---
+  duration_ms: 82.04025
+  type: 'test'
+  ...
+# Subtest: Cmd+K belongs to the action panel and Return keeps the first Detail action as the primary action
+ok 7 - Cmd+K belongs to the action panel and Return keeps the first Detail action as the primary action
+  ---
+  duration_ms: 15.791416
+  type: 'test'
+  ...
+# Subtest: the panel reaches later selected-row and global actions but excludes hidden or unselected Detail actions
+ok 8 - the panel reaches later selected-row and global actions but excludes hidden or unselected Detail actions
+  ---
+  duration_ms: 15.313708
+  type: 'test'
+  ...
+# Subtest: Enter from collection search uses the same primary action as the panel when the row has no actions
+    # Subtest: List skips hidden row Detail
+    ok 1 - List skips hidden row Detail
+      ---
+      duration_ms: 11.001375
+      type: 'test'
+      ...
+    # Subtest: Grid falls back to the collection action
+    ok 2 - Grid falls back to the collection action
+      ---
+      duration_ms: 11.967125
+      type: 'test'
+      ...
+    # Subtest: List uses visible row Detail before the collection action
+    ok 3 - List uses visible row Detail before the collection action
+      ---
+      duration_ms: 12.486334
+      type: 'test'
+      ...
+    1..3
+ok 9 - Enter from collection search uses the same primary action as the panel when the row has no actions
+  ---
+  duration_ms: 35.815166
+  type: 'test'
+  ...
+# Subtest: choosing a panel action keeps focus in a pushed Detail when disabling the active control would blur it
+    # Subtest: Enter in Search Actions
+    ok 1 - Enter in Search Actions
+      ---
+      duration_ms: 11.234625
+      type: 'test'
+      ...
+    # Subtest: focused option click
+    ok 2 - focused option click
+      ---
+      duration_ms: 10.609667
+      type: 'test'
+      ...
+    1..2
+ok 10 - choosing a panel action keeps focus in a pushed Detail when disabling the active control would blur it
+  ---
+  duration_ms: 22.092667
+  type: 'test'
+  ...
+# Subtest: Form actions beyond sixteen use the existing form submission and drain the field edit first
+ok 11 - Form actions beyond sixteen use the existing form submission and drain the field edit first
+  ---
+  duration_ms: 14.290917
+  type: 'test'
+  ...
+# Subtest: date actions keep their owned picker in the panel and send its chosen value through the existing action
+ok 12 - date actions keep their owned picker in the panel and send its chosen value through the existing action
+  ---
+  duration_ms: 25.436542
+  type: 'test'
+  ...
+# Subtest: retiring the command removes its action choices while keeping the final Detail snapshot
+ok 13 - retiring the command removes its action choices while keeping the final Detail snapshot
+  ---
+  duration_ms: 8.942667
+  type: 'test'
+  ...
+# Subtest: moving focus outside dismisses the panel and leaves the new input and Cocoa editing in control
+ok 14 - moving focus outside dismisses the panel and leaves the new input and Cocoa editing in control
+  ---
+  duration_ms: 7.845875
+  type: 'test'
+  ...
+# Subtest: panel results keep action artwork, destructive styling and shortcut hints through appearance and filtering
+ok 15 - panel results keep action artwork, destructive styling and shortcut hints through appearance and filtering
+  ---
+  duration_ms: 12.283916
+  type: 'test'
+  ...
+# Subtest: changing action search retires its open date picker and its old Apply control
+ok 16 - changing action search retires its open date picker and its old Apply control
+  ---
+  duration_ms: 16.441375
+  type: 'test'
+  ...
+# Subtest: action list semantics keep named option groups and announce No Results outside the listbox
+not ok 17 - action list semantics keep named option groups and announce No Results outside the listbox
+  ---
+  duration_ms: 8.234834
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-action-panel-renderer.test.ts:188:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'Loading…'
+    - 'No Results'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'No Results'
+  actual: 'Loading…'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-action-panel-renderer.test.ts:196:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: filtering or dismissing a failed panel icon clears only feedback still owned by that icon
+ok 18 - filtering or dismissing a failed panel icon clears only feedback still owned by that icon
+  ---
+  duration_ms: 12.381625
+  type: 'test'
+  ...
+# Subtest: interactive submenus open a nested list without flattening their children into root actions
+ok 19 - interactive submenus open a nested list without flattening their children into root actions
+  ---
+  duration_ms: 50.098417
+  type: 'test'
+  ...
+# Subtest: a lazy loading submenu stays enterable without an onOpen callback, then keeps its stable path across patches
+ok 20 - a lazy loading submenu stays enterable without an onOpen callback, then keeps its stable path across patches
+  ---
+  duration_ms: 5.736375
+  type: 'test'
+  ...
+# Subtest: submenu callback currentness survives same-path patches but expires immediately on pop and reopen
+ok 21 - submenu callback currentness survives same-path patches but expires immediately on pop and reopen
+  ---
+  duration_ms: 8.8255
+  type: 'test'
+  ...
+# Subtest: removing the open submenu truncates the path and invalidates its callback owner
+ok 22 - removing the open submenu truncates the path and invalidates its callback owner
+  ---
+  duration_ms: 8.570333
+  type: 'test'
+  ...
+# Subtest: local filtering honors filtering and section-order props independently of callback search
+ok 23 - local filtering honors filtering and section-order props independently of callback search
+  ---
+  duration_ms: 9.9565
+  type: 'test'
+  ...
+# Subtest: search debounce emits only the latest Unicode query and pop clears queued work
+ok 24 - search debounce emits only the latest Unicode query and pop clears queued work
+  ---
+  duration_ms: 611.373917
+  type: 'test'
+  ...
+# Subtest: IME input is committed once at composition end and close clears a pending debounce
+ok 25 - IME input is committed once at composition end and close clears a pending debounce
+  ---
+  duration_ms: 608.381959
+  type: 'test'
+  ...
+# Subtest: autoFocus selects the submenu row without opening it; loading and decoration remain accessible
+ok 26 - autoFocus selects the submenu row without opening it; loading and decoration remain accessible
+  ---
+  duration_ms: 4.894167
+  type: 'test'
+  ...
+# Subtest: a submenu shortcut opens only its route and rejects blocked, repeated, composing, or unmatched keys
+ok 27 - a submenu shortcut opens only its route and rejects blocked, repeated, composing, or unmatched keys
+  ---
+  duration_ms: 4.484791
+  type: 'test'
+  ...
+# Subtest: a pending nested shortcut stops when its current route is closed
+ok 28 - a pending nested shortcut stops when its current route is closed
+  ---
+  duration_ms: 4.406667
+  type: 'test'
+  ...
+# Subtest: closing during composition lets a reopened submenu accept ordinary search input
+ok 29 - closing during composition lets a reopened submenu accept ordinary search input
+  ---
+  duration_ms: 4.681083
+  type: 'test'
+  ...
+# Subtest: a modified shortcut activates its visible action using the current session and revision
+ok 30 - a modified shortcut activates its visible action using the current session and revision
+  ---
+  duration_ms: 75.571542
+  type: 'test'
+  ...
+# Subtest: documented command gestures work from primary search without taking native editing or browser zoom
+ok 31 - documented command gestures work from primary search without taking native editing or browser zoom
+  ---
+  duration_ms: 29.244417
+  type: 'test'
+  ...
+# Subtest: platform editing stays native while non-editing Copy commands work in a focused form field
+ok 32 - platform editing stays native while non-editing Copy commands work in a focused form field
+  ---
+  duration_ms: 17.069334
+  type: 'test'
+  ...
+# Subtest: browser zoom gestures remain native even if a visible action binds them
+ok 33 - browser zoom gestures remain native even if a visible action binds them
+  ---
+  duration_ms: 9.303958
+  type: 'test'
+  ...
+# Subtest: malformed shortcuts remain inert without breaking the visible action or injecting markup
+ok 34 - malformed shortcuts remain inert without breaking the visible action or injecting markup
+  ---
+  duration_ms: 164.884833
+  type: 'test'
+  ...
+# Subtest: documented special keys and modifier aliases use native key names without replay
+ok 35 - documented special keys and modifier aliases use native key names without replay
+  ---
+  duration_ms: 29.901167
+  type: 'test'
+  ...
+# Subtest: the current platform branch supplies the shortcut and its accessible hint
+ok 36 - the current platform branch supplies the shortcut and its accessible hint
+  ---
+  duration_ms: 10.142083
+  type: 'test'
+  ...
+# Subtest: mismatched, composing, repeated, prevented, AltGraph, disabled and hidden shortcuts do not run
+ok 37 - mismatched, composing, repeated, prevented, AltGraph, disabled and hidden shortcuts do not run
+  ---
+  duration_ms: 7.864875
+  type: 'test'
+  ...
+# Subtest: raycast-list shortcuts run only for the current selected visible item
+ok 38 - raycast-list shortcuts run only for the current selected visible item
+  ---
+  duration_ms: 11.674708
+  type: 'test'
+  ...
+# Subtest: raycast-grid shortcuts run only for the current selected visible item
+ok 39 - raycast-grid shortcuts run only for the current selected visible item
+  ---
+  duration_ms: 10.205458
+  type: 'test'
+  ...
+# Subtest: replacement, session ownership and disposal retire the old keyboard target
+ok 40 - replacement, session ownership and disposal retire the old keyboard target
+  ---
+  duration_ms: 8.029625
+  type: 'test'
+  ...
+# Subtest: a pending shortcut runs once and a rejected action can recover through the same control
+ok 41 - a pending shortcut runs once and a rejected action can recover through the same control
+  ---
+  duration_ms: 8.025292
+  type: 'test'
+  ...
+# Subtest: native typing and editing stay with fields while a Form shortcut drains the queued edit
+ok 42 - native typing and editing stay with fields while a Form shortcut drains the queued edit
+  ---
+  duration_ms: 10.059041
+  type: 'test'
+  ...
+# Subtest: a detached or inert Form cannot activate an otherwise current shortcut
+ok 43 - a detached or inert Form cannot activate an otherwise current shortcut
+  ---
+  duration_ms: 10.573167
+  type: 'test'
+  ...
+# Subtest: nested submenu actions stay out of Detail, Form, List, and Grid primary actions
+    # Subtest: Detail
+    ok 1 - Detail
+      ---
+      duration_ms: 75.194375
+      type: 'test'
+      ...
+    # Subtest: Form
+    ok 2 - Form
+      ---
+      duration_ms: 14.053584
+      type: 'test'
+      ...
+    # Subtest: list
+    ok 3 - list
+      ---
+      duration_ms: 11.293708
+      type: 'test'
+      ...
+    # Subtest: grid
+    ok 4 - grid
+      ---
+      duration_ms: 10.127292
+      type: 'test'
+      ...
+    1..4
+ok 44 - nested submenu actions stay out of Detail, Form, List, and Grid primary actions
+  ---
+  duration_ms: 111.339708
+  type: 'test'
+  ...
+# Subtest: a Detail submenu exposes only its container in the root panel and opens lazy children without action dispatch
+ok 45 - a Detail submenu exposes only its container in the root panel and opens lazy children without action dispatch
+  ---
+  duration_ms: 76.741792
+  type: 'test'
+  ...
+# Subtest: an opened submenu search sends its callback query and retains the result path without collection search
+not ok 46 - an opened submenu search sends its callback query and retains the result path without collection search
+  ---
+  duration_ms: 18.803084
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-submenu-renderer.test.ts:44:1'
+  failureType: 'testCodeFailure'
+  error: 'The result remains in the open submenu path'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-submenu-renderer.test.ts:73:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: a late open callback cannot reopen a dismissed panel or flush its queued search
+ok 47 - a late open callback cannot reopen a dismissed panel or flush its queued search
+  ---
+  duration_ms: 12.505958
+  type: 'test'
+  ...
+# Subtest: the shared callback queue stays bounded and Escape retires queued work before the next action
+ok 48 - the shared callback queue stays bounded and Escape retires queued work before the next action
+  ---
+  duration_ms: 20.551417
+  type: 'test'
+  ...
+1..48
+# tests 57
+# suites 0
+# pass 54
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4254.243541

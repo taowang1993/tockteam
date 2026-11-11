@@ -34,7 +34,7 @@ export async function actionPanelFixture(t: TestContext, content: Node, run?: (e
     const event = new dom.window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...options })
     target.dispatchEvent(event); return event as KeyboardEvent
   }
-  const query = () => document.querySelector<HTMLInputElement>('[aria-label="Search Actions"]')!
+  const query = () => document.querySelector<HTMLInputElement>('[data-slot="action-panel"] input[role="combobox"]')!
   const search = (value: string, composing = false) => { const input = query(); input.value = value; input.dispatchEvent(new dom.window.InputEvent('input', { bubbles: true, isComposing: composing })) }
   const rows = () => [...document.querySelectorAll<HTMLButtonElement>('[data-slot="action-panel"] button[data-user-raycast-action]')]
   const open = () => key('k', { metaKey: true }, view.element)

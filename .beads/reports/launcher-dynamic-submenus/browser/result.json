@@ -1,0 +1,50 @@
+{
+  "facts": {
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "theme": "dark",
+    "skin": null,
+    "dark": true,
+    "route": "/"
+  },
+  "result": {
+    "events": [
+      {
+        "sessionId": "submenu-browser-session",
+        "revision": 1,
+        "eventId": "submenu-0",
+        "requestId": "submenu-request-1",
+        "kind": "submenuOpened"
+      },
+      {
+        "sessionId": "submenu-browser-session",
+        "revision": 3,
+        "eventId": "submenu-0",
+        "requestId": "submenu-request-2",
+        "kind": "submenuSearchChanged",
+        "value": "東京"
+      },
+      {
+        "sessionId": "submenu-browser-session",
+        "revision": 5,
+        "eventId": "submenu-0",
+        "requestId": "submenu-request-3",
+        "kind": "submenuSearchChanged",
+        "value": ""
+      },
+      {
+        "sessionId": "submenu-browser-session",
+        "revision": 7,
+        "eventId": "action-3",
+        "kind": "action"
+      }
+    ],
+    "openCount": 1,
+    "currentRevision": 7,
+    "errors": []
+  },
+  "errors": [],
+  "network": [],
+  "mode": "isolated renderer; no installed or native proof"
+}

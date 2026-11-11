@@ -1,0 +1,11 @@
+{
+  "phase": "post-publication empty directory removal",
+  "originalToolChunk": "6d0a20",
+  "originalExitCode": 1,
+  "code": "ERR_FS_EISDIR",
+  "cause": "rmSync without recursive does not remove an empty directory",
+  "publicationHadAlreadyCommittedAtomically": true,
+  "allThreeBrowserRootsHadAlreadyRetiredAndBeenArchivedAndRemoved": true,
+  "recovery": "Verified original run-temp dev/ino/uid and empty membership, then rmdirSync succeeded",
+  "productOrBrowserFailure": false
+}

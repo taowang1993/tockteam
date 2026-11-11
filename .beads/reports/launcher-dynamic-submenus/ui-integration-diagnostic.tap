@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: a Detail submenu exposes only its container in the root panel and opens lazy children without action dispatch
+ok 1 - a Detail submenu exposes only its container in the root panel and opens lazy children without action dispatch
+  ---
+  duration_ms: 77.319333
+  type: 'test'
+  ...
+# Subtest: an opened submenu search sends its callback query and retains the result path without collection search
+not ok 2 - an opened submenu search sends its callback query and retains the result path without collection search
+  ---
+  duration_ms: 17.698208
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-submenu-renderer.test.ts:44:1'
+  failureType: 'testCodeFailure'
+  error: 'The result remains in the open submenu path: BackMoreResult: 懒加载 🔎No Results'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-submenu-renderer.test.ts:73:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: a late open callback cannot reopen a dismissed panel or flush its queued search
+ok 3 - a late open callback cannot reopen a dismissed panel or flush its queued search
+  ---
+  duration_ms: 11.857042
+  type: 'test'
+  ...
+# Subtest: the shared callback queue stays bounded and Escape retires queued work before the next action
+ok 4 - the shared callback queue stays bounded and Escape retires queued work before the next action
+  ---
+  duration_ms: 19.7555
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 449.489959

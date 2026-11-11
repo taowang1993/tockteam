@@ -1,0 +1,4 @@
+tests/fixtures/user-raycast-submenu-browser.ts(115,42): error TS2339: Property 'requestId' does not exist on type 'UserRaycastEvent'.
+  Property 'requestId' does not exist on type 'Readonly<{ sessionId: string; revision: number; eventId: "hud-close"; kind: "hudApplied"; value?: never; hudRequestId: string; disposition: "applied" | "discarded"; }>'.
+tests/fixtures/user-raycast-submenu-browser.ts(127,7): error TS2322: Type 'UserRaycastFieldValue | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.

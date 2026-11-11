@@ -1,0 +1,1 @@
+{"browser":{"browserName":"chromium","launchOptions":{"channel":"msedge","headless":true,"args":["--use-mock-keychain"]},"contextOptions":{"viewport":{"width":1512,"height":949},"deviceScaleFactor":2,"colorScheme":"dark"}}}

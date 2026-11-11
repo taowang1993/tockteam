@@ -1,0 +1,2478 @@
+TAP version 13
+# Subtest: launcher preload forwards validated theme events and ignores stale revisions
+ok 1 - launcher preload forwards validated theme events and ignores stale revisions
+  ---
+  duration_ms: 1.177458
+  type: 'test'
+  ...
+# Subtest: launcher preload exposes refresh search as a payload-free notification
+ok 2 - launcher preload exposes refresh search as a payload-free notification
+  ---
+  duration_ms: 0.16325
+  type: 'test'
+  ...
+# Subtest: launcher preload exposes only the finite renderer operations still used by the launcher
+ok 3 - launcher preload exposes only the finite renderer operations still used by the launcher
+  ---
+  duration_ms: 1.754375
+  type: 'test'
+  ...
+# {"workerPid":94381,"argv":["/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node","/Users/taowang/projects/tockteam/tests/user-raycast-action-aliases.test.ts"],"execArgv":["--test-concurrency=2","--heap-prof-interval=524288","--stack-trace-limit=10","--report-signal=SIGUSR2","--max-http-header-size=16384","--heapsnapshot-near-heap-limit=0","--tls-cipher-list=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA384:ECDHE-RSA-AES256-SHA256:DHE-RSA-AES256-SHA256:HIGH:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!SRP:!CAMELLIA","--watch-kill-signal=SIGTERM","--inspect-publish-uid=stderr,http","--test-isolation=process","--cpu-prof-interval=1000","--test-coverage-functions=0","--test-timeout=0","--test-coverage-lines=0","--inspect-port=127.0.0.1:9229","--use-largepages=off","--test-coverage-branches=0","--experimental-addon-modules","--network-family-autoselection-attempt-timeout=250","--secure-heap-min=2","--v8-pool-size=4","--secure-heap=0","--node-snapshot","--trace-event-file-pattern=node_trace.${rotation}.log"],"nodeVersion":"v24.20.0","root":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-action-aliases-pBxQo2","sources":[{"name":"src/launcher-command-aliases.ts","sha256":"2d8e4e079c97651078760871389315b4e0bc61ad7cab3e05b9ab9ffd382de7e8","tuple":["16777234","518869526","2556","33188","501","20","1","1793350085507272645","1793350085507272645"]},{"name":"src/launcher-command-fallbacks.ts","sha256":"7cf304f3debb7d6f6be3029982cbe7ccbf9ce4b8ae852b9dd966f45e36254913","tuple":["16777234","458870657","2049","33188","501","20","1","1792367091291095531","1792367091291095531"]},{"name":"src/launcher-command-shortcuts.ts","sha256":"74ae5986fab81250076ac05dec34fdafcd1539d91bf3d018863ed3ae6d91273c","tuple":["16777234","519143836","6054","33188","501","20","1","1793572159106460096","1793572159106460096"]},{"name":"src/launcher-extension-appearances.ts","sha256":"82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9","tuple":["16777234","519050908","3973","33188","501","20","1","1793572079736010823","1793572079736010823"]},{"name":"src/trusted-raycast-compat-api.ts","sha256":"12540946346350146448fcb4405f476f873f8fdd2c62a074554b036e1fd70d91","tuple":["16777234","550040374","85645","33188","501","20","1","1794427220556995246","1794427220556995246"]},{"name":"src/trusted-raycast-effect-callback.ts","sha256":"d54a120f35de52f5b7e12e21ad6e1f7048ab50c45de1fb7043c86f0705c14a69","tuple":["16777234","176496153","200","33188","501","20","1","1789243414216573563","1789243414216573563"]},{"name":"src/user-raycast-alert-contract.ts","sha256":"fa189c478eee555bd0d4a8f3b95736e0e0a65d3abdc4b999cdce5e10813129f5","tuple":["16777234","418052947","8351","33188","501","20","1","1792421605193052536","1792421605193052536"]},{"name":"src/user-raycast-clipboard-api.ts","sha256":"6665aa3cdbf5aee1a52c06df10e224bcc57911fc241536ab21e1bacd344ecf12","tuple":["16777234","471737445","5030","33188","501","20","1","1792392374934606217","1792392374934606217"]},{"name":"src/user-raycast-clipboard-write.ts","sha256":"6ea1383faee89b74df95bedb26515ea793488ac62667b2397a784f50f2496b4f","tuple":["16777234","471736221","5593","33188","501","20","1","1792391615043431172","1792391615043431172"]},{"name":"src/user-raycast-clipboard.ts","sha256":"2489674fa1b9d7502b082f47f9fdad49b39548750e97dd500de57c764b642a9b","tuple":["16777234","379434961","6112","33188","501","20","1","1792214920031489079","1792214920031489079"]},{"name":"src/user-raycast-command-alias-contract.ts","sha256":"fbc0401f816f4ad6f9de2814bb34f8a03be56b1ff2d598328d5d6a4d39bb36bf","tuple":["16777234","518870932","3587","33188","501","20","1","1793350406599435681","1793350406599435681"]},{"name":"src/user-raycast-command-shortcut-contract.ts","sha256":"328324376efb2b8249e8bc592718eacedfd83dcb2a3c0d8c9265a4a2461085be","tuple":["16777234","519267196","5417","33188","501","20","1","1793382083250142241","1793382083250142241"]},{"name":"src/user-raycast-command-visibility-contract.ts","sha256":"995f3880576972af88c34619d020b3138a9fdfc4572104db765c86926c656024","tuple":["16777234","518942882","3623","33188","501","20","1","1793354766244018048","1793354766244018048"]},{"name":"src/user-raycast-common-shortcuts.ts","sha256":"217608646b95c54c7797b276f1b42321142638befac2d4101f2e600da1739835","tuple":["16777234","379402122","1784","33188","501","20","1","1792211600854739049","1792211600854739049"]},{"name":"src/user-raycast-contract.ts","sha256":"5bc1823552a4c1093383297a403564d3740231d1c0fdba60bab99d5e7c2ba58b","tuple":["16777234","281738624","48856","33188","501","20","1","1794427351239483210","1794427351239483210"]},{"name":"src/user-raycast-date.ts","sha256":"bf462edfca110ca58b1cafcd3dfa1eb272519445adffb57afecae2ae33565cae","tuple":["16777234","474852831","1797","33188","501","20","1","1792403040917412651","1792403040917412651"]},{"name":"src/user-raycast-deep-link.ts","sha256":"c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275","tuple":["16777234","462431181","3690","33188","501","20","1","1792369645250580980","1792369645250580980"]},{"name":"src/user-raycast-detail-metadata.ts","sha256":"334a3b30fa52859a6b556fef8d90dcf2592eb1710967c65cf6386e443e98e874","tuple":["16777234","433359043","4889","33188","501","20","1","1792348069955127629","1792348069955127629"]},{"name":"src/user-raycast-empty-view.ts","sha256":"8200b7d883183d71d9dbc9213f044a5155c013d9ce5ed14019948cf00a9c947e","tuple":["16777234","439001087","1834","33188","501","20","1","1792351080135100706","1792351080135100706"]},{"name":"src/user-raycast-environment.ts","sha256":"705e1440e0864c27e109626696f84ee530e8b53432671a248328bfde30285f84","tuple":["16777234","339421000","991","33188","501","20","1","1792208592060605576","1792208592060605576"]},{"name":"src/user-raycast-file-icon-contract.ts","sha256":"41f4379562da5258b0a61c6292094b033ccee38fb6605c9fbf5b33aafcb79927","tuple":["16777234","477385655","483","33188","501","20","1","1792419675998074720","1792419675998074720"]},{"name":"src/user-raycast-files.ts","sha256":"20ca8f457256089c811794ca395a90dfd8afa8cc8130febf97c54c0220151546","tuple":["16777234","379766658","2646","33188","501","20","1","1792231033698344950","1792231033698344950"]},{"name":"src/user-raycast-grid-accessory.ts","sha256":"f8daf8b0829f1f744a7e7f7c93b19ba8546f9643e9872dac226548fd11bcb7bf","tuple":["16777234","432411616","939","33188","501","20","1","1792346627961550758","1792346627961550758"]},{"name":"src/user-raycast-grid-content.ts","sha256":"037331f67d0d75b849794703234ec6c207135538b462e5e660a39f6388c138b5","tuple":["16777234","350217110","17691","33188","501","20","1","1793234506553576941","1793234506553576941"]},{"name":"src/user-raycast-hud-contract.ts","sha256":"f57656d380b4669f1a84a3f663bb3344d572dc2bd52715e1261e6dcaecd0c019","tuple":["16777234","413650930","3394","33188","501","20","1","1792327556892567545","1792327556892567545"]},{"name":"src/user-raycast-image-constants.ts","sha256":"db5ede2f7991e8c34292fcc8f2f1ef150be3529f62da74db7ca7b4d0daded6a0","tuple":["16777234","419656978","15182","33188","501","20","1","1792332831894286701","1792332831894286701"]},{"name":"src/user-raycast-internal-link.ts","sha256":"e550d65eceefa5876a9b197d6f144f890a8b3cff166e4cf9cefe64837f18cbf2","tuple":["16777234","505774451","2071","33188","501","20","1","1793240692675411122","1793240692675411122"]},{"name":"src/user-raycast-item-icon.ts","sha256":"b385a3bdeb68a301e02de0d932094caeec18ccbd7d1bbc2c5b90d22c909e3d1b","tuple":["16777234","427020761","3940","33188","501","20","1","1792419676000826159","1792419676000826159"]},{"name":"src/user-raycast-launch.ts","sha256":"9adbdb123ae262301eb024de765fd3d5a4eb550ee1daf46eaa11853b10895c8e","tuple":["16777234","379477389","10806","33188","501","20","1","1792282339292408281","1792282339292408281"]},{"name":"src/user-raycast-list-accessories.ts","sha256":"d9e11699b84db60a002fca4fcbeb185a72f200687d67ec98898384f10246612c","tuple":["16777234","428692878","7888","33188","501","20","1","1792420136948139801","1792420136948139801"]},{"name":"src/user-raycast-menu-symbol.ts","sha256":"b19285899d23c30d2a457db39272c2d1af9445c0930b9a73c0975cb9cfb72f84","tuple":["16777234","477573037","1466","33188","501","20","1","1792423124050268886","1792423124050268886"]},{"name":"src/user-raycast-oauth-client.ts","sha256":"bf420980a2e232d698c5f24801a98c9676215d198ebe33bb9d869cad155484d3","tuple":["16777234","478535838","18350","33188","501","20","1","1792436120487588940","1792436120487588940"]},{"name":"src/user-raycast-oauth-credential-contract.ts","sha256":"7dc754c78f47b9a703516441b25c5bc12f11d4ba501741d5ce45f183f68582dd","tuple":["16777234","478535837","5684","33188","501","20","1","1792434682285314111","1792434682285314111"]},{"name":"src/user-raycast-oauth-tokens.ts","sha256":"12b4da84cdf1e7d7ebd7fc00b2c214bd349632e95c36279017ed3fa5e7bad943","tuple":["16777234","478313944","3808","33188","501","20","1","1792429091015322975","1792429091015322975"]},{"name":"src/user-raycast-oauth.ts","sha256":"dd9d329eaf8a03e35101d6c24ceba915f8d0b330643b3e7e4d46ba6972471c06","tuple":["16777234","290121757","15381","33188","501","20","1","1794207237028626595","1794207237028626595"]},{"name":"src/user-raycast-read.ts","sha256":"271f9f401b39800dadc2d1e5eb85db8c4b32cb4d2014c7200561a20c2ab7d53e","tuple":["16777234","379436039","8564","33188","501","20","1","1793240827171281953","1793240827171281953"]},{"name":"src/user-raycast-saved-text-actions-contract.ts","sha256":"b6c85a02dc04c72c8f35d05154e961c69a648f3be38d1b5e566516633ede2718","tuple":["16777234","519031860","4030","33188","501","20","1","1793360032484950118","1793360032484950118"]},{"name":"src/user-raycast-sdk-open.ts","sha256":"d9f2fad8c4addcf4e168b34525db9d4e1b2b42b40d2fd90201ff193ea6498644","tuple":["16777234","505778638","3236","33188","501","20","1","1793240882053985737","1793240882053985737"]},{"name":"src/user-raycast-selection.ts","sha256":"7ccd08395d67bacdd0b80b697555529b74620acaa89b6d15928e8bba26854828","tuple":["16777234","472613544","3417","33188","501","20","1","1792390252757775970","1792390252757775970"]},{"name":"src/user-raycast-shortcut.ts","sha256":"6ba3772c0df49b720d0935f7ebfd7f52cdbe112f347e8d810feb455cf53c19b6","tuple":["16777234","388963870","2688","33188","501","20","1","1792298811073331832","1792298811073331832"]},{"name":"src/user-raycast-source-limits.ts","sha256":"33c338751640c23a985bd392a2d0e4ad3df34a2983d148e7ea15a513450c21a1","tuple":["16777234","479013970","214","33188","501","20","1","1792437670225515204","1792437670225515204"]},{"name":"src/user-raycast-source-url.ts","sha256":"fb13144f613362fd3f3eb7a22d7d1035feef4a16dbbd3b8f943b5fef3bd9a572","tuple":["16777234","478987764","542","33188","501","20","1","1792436725530796586","1792436725530796586"]},{"name":"src/user-raycast-system-icon-contract.ts","sha256":"66be0de3d4d38c627c5ca87ead2e73aa292b50838aee0929921219b5c71fd0dc","tuple":["16777234","502239358","1016","33188","501","20","1","1793234314721218673","1793234314721218673"]},{"name":"src/user-raycast-toast-contract.ts","sha256":"4304327fbd0082f299d1b933f9d97dd679714ac8da5a60a77f808251e259eff4","tuple":["16777234","403797413","3072","33188","501","20","1","1792324698726777307","1792324698726777307"]},{"name":"src/user-raycast-toast.ts","sha256":"ee4235871095fa2823029d49a8ce0a3d8504b1389baf537c719331f44cb32003","tuple":["16777234","403797289","8840","33188","501","20","1","1792323581724259501","1792323581724259501"]},{"name":"src/user-raycast-unavailable-services.ts","sha256":"24749b482b3e1e2b50963dc4fb0fe782d35804171d4a33ca9e5043b635dd26fd","tuple":["16777234","379386590","8590","33188","501","20","1","1792208278859741699","1792208278859741699"]},{"name":"src/user-raycast-window-contract.ts","sha256":"e4fb16bb9a0310e1bac9c3a28411a8e544b6b162e685fbebda4c2c2342d5911b","tuple":["16777234","454867305","1407","33188","501","20","1","1792363528795189691","1792363528795189691"]}],"compiled":{"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-action-aliases-pBxQo2/tockteam-raycast-artifact/runtime/api.mjs","sha256":"f9999f87a61b73350b70a1574c15ed68d3eb8da3a249f77513aed77be2da9c61"},"graph":["src/launcher-command-aliases.ts","src/launcher-command-fallbacks.ts","src/launcher-command-shortcuts.ts","src/launcher-extension-appearances.ts","src/trusted-raycast-compat-api.ts","src/trusted-raycast-effect-callback.ts","src/user-raycast-alert-contract.ts","src/user-raycast-clipboard-api.ts","src/user-raycast-clipboard-write.ts","src/user-raycast-clipboard.ts","src/user-raycast-command-alias-contract.ts","src/user-raycast-command-shortcut-contract.ts","src/user-raycast-command-visibility-contract.ts","src/user-raycast-common-shortcuts.ts","src/user-raycast-contract.ts","src/user-raycast-date.ts","src/user-raycast-deep-link.ts","src/user-raycast-detail-metadata.ts","src/user-raycast-empty-view.ts","src/user-raycast-environment.ts","src/user-raycast-file-icon-contract.ts","src/user-raycast-files.ts","src/user-raycast-grid-accessory.ts","src/user-raycast-grid-content.ts","src/user-raycast-hud-contract.ts","src/user-raycast-image-constants.ts","src/user-raycast-internal-link.ts","src/user-raycast-item-icon.ts","src/user-raycast-launch.ts","src/user-raycast-list-accessories.ts","src/user-raycast-menu-symbol.ts","src/user-raycast-oauth-client.ts","src/user-raycast-oauth-credential-contract.ts","src/user-raycast-oauth-tokens.ts","src/user-raycast-oauth.ts","src/user-raycast-read.ts","src/user-raycast-saved-text-actions-contract.ts","src/user-raycast-sdk-open.ts","src/user-raycast-selection.ts","src/user-raycast-shortcut.ts","src/user-raycast-source-limits.ts","src/user-raycast-source-url.ts","src/user-raycast-system-icon-contract.ts","src/user-raycast-toast-contract.ts","src/user-raycast-toast.ts","src/user-raycast-unavailable-services.ts","src/user-raycast-window-contract.ts"],"externals":["node:crypto","node:http","node:path","node:url","react"],"reactVersion":"19.0.0","reactFiles":27,"reactBytes":237477}
+# Subtest: legacy action component names are callable references to their canonical components
+ok 4 - legacy action component names are callable references to their canonical components
+  ---
+  duration_ms: 35.044041
+  type: 'test'
+  ...
+# Subtest: unavailable convenience actions render normally and reject only when invoked
+ok 5 - unavailable convenience actions render normally and reject only when invoked
+  ---
+  duration_ms: 0.503208
+  type: 'test'
+  ...
+# Subtest: legacy action component names preserve titles, children, shortcuts and callbacks without invoking effects
+ok 6 - legacy action component names preserve titles, children, shortcuts and callbacks without invoking effects
+  ---
+  duration_ms: 0.147375
+  type: 'test'
+  ...
+# Subtest: legacy action section names preserve existing title and children output
+ok 7 - legacy action section names preserve existing title and children output
+  ---
+  duration_ms: 0.210709
+  type: 'test'
+  ...
+# Subtest: legacy action component names share existing styles and convenience references without invoking them
+ok 8 - legacy action component names share existing styles and convenience references without invoking them
+  ---
+  duration_ms: 0.064083
+  type: 'test'
+  ...
+# Subtest: legacy ListItem is a callable reference to its supported canonical component
+ok 9 - legacy ListItem is a callable reference to its supported canonical component
+  ---
+  duration_ms: 0.188833
+  type: 'test'
+  ...
+# Subtest: legacy ListSection is a callable reference to its supported canonical component
+ok 10 - legacy ListSection is a callable reference to its supported canonical component
+  ---
+  duration_ms: 0.044458
+  type: 'test'
+  ...
+# Subtest: legacy FormCheckbox is a callable reference to its supported canonical component
+ok 11 - legacy FormCheckbox is a callable reference to its supported canonical component
+  ---
+  duration_ms: 0.040167
+  type: 'test'
+  ...
+# Subtest: legacy FormTextArea is a callable reference to its supported canonical component
+ok 12 - legacy FormTextArea is a callable reference to its supported canonical component
+  ---
+  duration_ms: 0.066458
+  type: 'test'
+  ...
+# Subtest: legacy FormTextField is a callable reference to its supported canonical component
+ok 13 - legacy FormTextField is a callable reference to its supported canonical component
+  ---
+  duration_ms: 0.054959
+  type: 'test'
+  ...
+# Subtest: legacy CopyToClipboardAction is a callable reference to its supported canonical component
+ok 14 - legacy CopyToClipboardAction is a callable reference to its supported canonical component
+  ---
+  duration_ms: 0.033
+  type: 'test'
+  ...
+# Subtest: legacy OpenInBrowserAction is a callable reference to its supported canonical component
+ok 15 - legacy OpenInBrowserAction is a callable reference to its supported canonical component
+  ---
+  duration_ms: 0.024459
+  type: 'test'
+  ...
+# Subtest: legacy PasteAction is a callable reference to its supported canonical component
+ok 16 - legacy PasteAction is a callable reference to its supported canonical component
+  ---
+  duration_ms: 0.022042
+  type: 'test'
+  ...
+# Subtest: legacy PushAction is a callable reference to its supported canonical component
+ok 17 - legacy PushAction is a callable reference to its supported canonical component
+  ---
+  duration_ms: 0.037958
+  type: 'test'
+  ...
+# Subtest: legacy SubmitFormAction is a callable reference to its supported canonical component
+ok 18 - legacy SubmitFormAction is a callable reference to its supported canonical component
+  ---
+  duration_ms: 0.024917
+  type: 'test'
+  ...
+# Subtest: legacy ListItem preserves detail, actions, keywords and existing input rejection
+ok 19 - legacy ListItem preserves detail, actions, keywords and existing input rejection
+  ---
+  duration_ms: 0.326083
+  type: 'test'
+  ...
+# Subtest: legacy ListSection preserves the existing title and ordered children
+ok 20 - legacy ListSection preserves the existing title and ordered children
+  ---
+  duration_ms: 0.062542
+  type: 'test'
+  ...
+# Subtest: legacy convenience actions preserve output without invoking native effects or navigation
+ok 21 - legacy convenience actions preserve output without invoking native effects or navigation
+  ---
+  duration_ms: 0.7935
+  type: 'test'
+  ...
+# Subtest: bundled actions retain raw icons and leave previously ignored icon properties unread
+ok 22 - bundled actions retain raw icons and leave previously ignored icon properties unread
+  ---
+  duration_ms: 0.289292
+  type: 'test'
+  ...
+# Subtest: bundled Grid items retain their existing output without reading an ignored accessory
+ok 23 - bundled Grid items retain their existing output without reading an ignored accessory
+  ---
+  duration_ms: 0.20675
+  type: 'test'
+  ...
+# Subtest: bundled Detail metadata retains plain output and rejects the new selected-only image and color forms
+ok 24 - bundled Detail metadata retains plain output and rejects the new selected-only image and color forms
+  ---
+  duration_ms: 0.222583
+  type: 'test'
+  ...
+# Subtest: direct Action image packets reject forged rendering, orphan tint, and incomplete sources
+ok 25 - direct Action image packets reject forged rendering, orphan tint, and incomplete sources
+  ---
+  duration_ms: 2992.691792
+  type: 'test'
+  ...
+# Owned valid action-image process group: 94419
+# Stopped valid action-image process group: 94419
+# Owned template packet control process group: 94449
+# Stopped template packet control process group: 94449
+# Owned private-rendering action-image process group: 94459
+# Stopped private-rendering action-image process group: 94459
+# Owned orphan-tint action-image process group: 94468
+# Stopped orphan-tint action-image process group: 94468
+# Owned incomplete-source action-image process group: 94474
+# Stopped incomplete-source action-image process group: 94474
+# Owned host-http action-image process group: 94482
+# Stopped host-http action-image process group: 94482
+# Owned host-svg action-image process group: 94488
+# Stopped host-svg action-image process group: 94488
+# Owned host-rendering-mode action-image process group: 94498
+# Stopped host-rendering-mode action-image process group: 94498
+# Removed action boundary fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-raycast-action-images-boundary-ERJpMT
+# Subtest: public Action icons enforce the resolved image budget across rerenders
+ok 26 - public Action icons enforce the resolved image budget across rerenders
+  ---
+  duration_ms: 750.704625
+  type: 'test'
+  ...
+# Owned two-action budget control process group: 94514
+# Stopped two-action budget control process group: 94514
+# Owned four-action over-budget process group: 94524
+# Stopped four-action over-budget process group: 94524
+# Removed action image-budget fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-raycast-action-images-boundary-CkxDC1
+# Subtest: approved public List action icons arrive as normalized inert image projections
+ok 27 - approved public List action icons arrive as normalized inert image projections
+  ---
+  duration_ms: 571.852042
+  type: 'test'
+  ...
+# Owned action-image fixture process group: 94421
+# Retired SDK fixture child: 94421
+# Removed SDK fixture root: tockteam-action-images-child-sGPzel
+# Subtest: collection, Detail, and Form action icons render as decorative contained artwork without changing action semantics
+ok 28 - collection, Detail, and Form action icons render as decorative contained artwork without changing action semantics
+  ---
+  duration_ms: 137.954583
+  type: 'test'
+  ...
+# Subtest: action icon template and tint follow all eight theme palettes while the focused action stays in place
+ok 29 - action icon template and tint follow all eight theme palettes while the focused action stays in place
+  ---
+  duration_ms: 65.112583
+  type: 'test'
+  ...
+# Subtest: action icon fallback survives palette changes and stale decode errors after appearance, patch, and disposal
+ok 30 - action icon fallback survives palette changes and stale decode errors after appearance, patch, and disposal
+  ---
+  duration_ms: 22.301334
+  type: 'test'
+  ...
+# Subtest: malformed action image packets fail locally, recover on a valid patch, and preserve separately owned feedback
+ok 31 - malformed action image packets fail locally, recover on a valid patch, and preserve separately owned feedback
+  ---
+  duration_ms: 30.384333
+  type: 'test'
+  ...
+# Subtest: the permitted template rendering mode accepts valid raster image resources
+ok 32 - the permitted template rendering mode accepts valid raster image resources
+  ---
+  duration_ms: 12.623541
+  type: 'test'
+  ...
+# Subtest: valid icon recovery does not clear identical feedback owned by an unrelated action outcome
+ok 33 - valid icon recovery does not clear identical feedback owned by an unrelated action outcome
+  ---
+  duration_ms: 14.53925
+  type: 'test'
+  ...
+# Subtest: action icons work with toolbar and selected Detail buttons, click and shortcut outcomes, and pending recovery
+ok 34 - action icons work with toolbar and selected Detail buttons, click and shortcut outcomes, and pending recovery
+  ---
+  duration_ms: 34.081208
+  type: 'test'
+  ...
+# Subtest: the production launcher CSS includes the action panel positioning, size and scroll utilities
+ok 35 - the production launcher CSS includes the action panel positioning, size and scroll utilities
+  ---
+  duration_ms: 90.890666
+  type: 'test'
+  ...
+# Subtest: closed panels stay visually hidden when the production flex utility is loaded
+ok 36 - closed panels stay visually hidden when the production flex utility is loaded
+  ---
+  duration_ms: 134.792541
+  type: 'test'
+  ...
+# Subtest: a selected command publishes 20+ public ActionPanel actions, flattens Submenu for fuzzy search and rejects a stale replay
+ok 37 - a selected command publishes 20+ public ActionPanel actions, flattens Submenu for fuzzy search and rejects a stale replay
+  ---
+  duration_ms: 673.326708
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-V0moHt dev=16777234 ino=582899971
+# Owned action panel fixture: {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-V0moHt","dev":16777234,"ino":582899971}
+# Stopped command-owner groups: 94507
+# Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-V0moHt dev=16777234 ino=582899971
+# Removed action panel fixture: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-V0moHt
+# Subtest: current and legacy Push actions call and await a zero-argument callback after pushing, not during render
+ok 38 - current and legacy Push actions call and await a zero-argument callback after pushing, not during render
+  ---
+  duration_ms: 826.307125
+  type: 'test'
+  ...
+# Stopped owned process groups: 94525
+# Stopped owned process groups: 94538
+# Subtest: a rejected Push callback reports failure but retains the completed target and never replays the push
+ok 39 - a rejected Push callback reports failure but retains the completed target and never replays the push
+  ---
+  duration_ms: 866.065375
+  type: 'test'
+  ...
+# Stopped owned process groups: 94547
+# Stopped owned process groups: 94554
+# Subtest: a failed Push at the 32-screen boundary does not invoke its success callback
+ok 40 - a failed Push at the 32-screen boundary does not invoke its success callback
+  ---
+  duration_ms: 343.403
+  type: 'test'
+  ...
+# Stopped owned process groups: 94560
+# Subtest: closing the owner during an awaited Push callback stops its pending work and rejects retired handles
+ok 41 - closing the owner during an awaited Push callback stops its pending work and rejects retired handles
+  ---
+  duration_ms: 348.414875
+  type: 'test'
+  ...
+# Stopped owned process groups: 94567
+# Subtest: the isolated caution helper emits an independently labeled parseable first-party command
+ok 42 - the isolated caution helper emits an independently labeled parseable first-party command
+  ---
+  duration_ms: 0.574084
+  type: 'test'
+  ...
+# Subtest: the caution renderer has a distinct mode without a grouped Open-action identity
+ok 43 - the caution renderer has a distinct mode without a grouped Open-action identity
+  ---
+  duration_ms: 0.193458
+  type: 'test'
+  ...
+# Subtest: only the intentional error action carries the public SDK caution style
+ok 44 - only the intentional error action carries the public SDK caution style
+  ---
+  duration_ms: 0.8945
+  type: 'test'
+  ...
+# Subtest: a destructive action uses the shared caution color and an accessible non-color description
+ok 45 - a destructive action uses the shared caution color and an accessible non-color description
+  ---
+  duration_ms: 89.640417
+  type: 'test'
+  ...
+# Subtest: raycast-form actions use the same caution presentation without automatic dispatch
+ok 46 - raycast-form actions use the same caution presentation without automatic dispatch
+  ---
+  duration_ms: 18.575542
+  type: 'test'
+  ...
+# Subtest: raycast-list actions use the same caution presentation without automatic dispatch
+ok 47 - raycast-list actions use the same caution presentation without automatic dispatch
+  ---
+  duration_ms: 13.886083
+  type: 'test'
+  ...
+# Subtest: raycast-grid actions use the same caution presentation without automatic dispatch
+ok 48 - raycast-grid actions use the same caution presentation without automatic dispatch
+  ---
+  duration_ms: 12.455208
+  type: 'test'
+  ...
+# Subtest: a selected List detail preserves caution presentation and literal labels
+ok 49 - a selected List detail preserves caution presentation and literal labels
+  ---
+  duration_ms: 12.628708
+  type: 'test'
+  ...
+# Subtest: regular, omitted and malformed styles cannot inject styling or leave a stale caution description
+ok 50 - regular, omitted and malformed styles cannot inject styling or leave a stale caution description
+  ---
+  duration_ms: 24.2575
+  type: 'test'
+  ...
+# Subtest: a caution action retains its appearance through pending, error and recovery without gaining a new action path
+ok 51 - a caution action retains its appearance through pending, error and recovery without gaining a new action path
+  ---
+  duration_ms: 14.727333
+  type: 'test'
+  ...
+# Subtest: the production Desktop factory connects HUD ownership, close options and exact command mode
+ok 52 - the production Desktop factory connects HUD ownership, close options and exact command mode
+  ---
+  duration_ms: 145.929084
+  type: 'test'
+  ...
+# Subtest: the selected production Desktop factory forwards SDK launch requests into its command owner
+ok 53 - the selected production Desktop factory forwards SDK launch requests into its command owner
+  ---
+  duration_ms: 30.786958
+  type: 'test'
+  ...
+# Subtest: a foreground native adapter cannot borrow the lifetime of another active menu runtime
+ok 54 - a foreground native adapter cannot borrow the lifetime of another active menu runtime
+  ---
+  duration_ms: 46.458041
+  type: 'test'
+  ...
+# Subtest: production HUD capture binds the exact launcher document and treats menus as independent owners
+ok 55 - production HUD capture binds the exact launcher document and treats menus as independent owners
+  ---
+  duration_ms: 19.783916
+  type: 'test'
+  ...
+# Subtest: a Host handoff displays target-owned mode and subtitle, retires old controls, and never reuses primary argument drafts
+ok 56 - a Host handoff displays target-owned mode and subtitle, retires old controls, and never reuses primary argument drafts
+  ---
+  duration_ms: 68.931542
+  type: 'test'
+  ...
+# Subtest: a foreground view remains visible when the saved primary is a no-view command and late source results are ignored
+ok 57 - a foreground view remains visible when the saved primary is a no-view command and late source results are ignored
+  ---
+  duration_ms: 10.718625
+  type: 'test'
+  ...
+# Subtest: an approved target startup subtitle survives the new panel’s still-pending primary-state read
+ok 58 - an approved target startup subtitle survives the new panel’s still-pending primary-state read
+  ---
+  duration_ms: 9.171791
+  type: 'test'
+  ...
+# Subtest: a retired source action’s late failure cannot clear or overwrite the replacement view
+ok 59 - a retired source action’s late failure cannot clear or overwrite the replacement view
+  ---
+  duration_ms: 10.341292
+  type: 'test'
+  ...
+# Subtest: returning to a primary exposes its required inputs without borrowing target values or retiring the target first
+    # Subtest: existing primary drafts
+    ok 1 - existing primary drafts
+      ---
+      duration_ms: 12.756
+      type: 'test'
+      ...
+    # Subtest: fresh target panel
+    ok 2 - fresh target panel
+      ---
+      duration_ms: 11.073958
+      type: 'test'
+      ...
+    1..2
+ok 60 - returning to a primary exposes its required inputs without borrowing target values or retiring the target first
+  ---
+  duration_ms: 24.150208
+  type: 'test'
+  ...
+# Subtest: the production launcher mounts an owned handoff even when no compatibility panel was open
+ok 61 - the production launcher mounts an owned handoff even when no compatibility panel was open
+  ---
+  duration_ms: 51.123583
+  type: 'test'
+  ...
+# Subtest: handoff declarations carry only bounded exact data and never target paths or argument values
+ok 62 - handoff declarations carry only bounded exact data and never target paths or argument values
+  ---
+  duration_ms: 0.156583
+  type: 'test'
+  ...
+# Subtest: actual Desktop ownership acknowledges an approved background start before completion without replacing the source
+ok 63 - actual Desktop ownership acknowledges an approved background start before completion without replacing the source
+  ---
+  duration_ms: 675.597291
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-9h4kSg dev=16777234 ino=582909038
+# Stopped command-owner groups: 94577,94579
+# Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-9h4kSg dev=16777234 ino=582909038
+# Subtest: actual Desktop foreground handoff retires the caller and announces the target without altering saved primary or private state
+ok 64 - actual Desktop foreground handoff retires the caller and announces the target without altering saved primary or private state
+  ---
+  duration_ms: 693.530458
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-xrIHa3 dev=16777234 ino=582910795
+# Stopped command-owner groups: 94587,94601
+# Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-xrIHa3 dev=16777234 ino=582910795
+# Subtest: a user-initiated no-view sibling replaces its caller and reports its own visible completion
+ok 65 - a user-initiated no-view sibling replaces its caller and reports its own visible completion
+  ---
+  duration_ms: 655.698125
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-EKM1Xx dev=16777234 ino=582913331
+# Stopped command-owner groups: 94613,94626
+# Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-EKM1Xx dev=16777234 ino=582913331
+# Subtest: unknown commands, undeclared/missing arguments and foreign namespaces fail before unwanted source retirement
+ok 66 - unknown commands, undeclared/missing arguments and foreign namespaces fail before unwanted source retirement
+  ---
+  duration_ms: 387.437125
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-WbpZSA dev=16777234 ino=582917006
+# Stopped command-owner groups: 94643
+# Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-WbpZSA dev=16777234 ino=582917006
+# Subtest: the shared two-command ceiling rejects a second background and still permits a retiring foreground replacement
+ok 67 - the shared two-command ceiling rejects a second background and still permits a retiring foreground replacement
+  ---
+  duration_ms: 962.97075
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-D2ZeLp dev=16777234 ino=582918778
+# Stopped command-owner groups: 94656,94662,94683
+# Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-D2ZeLp dev=16777234 ino=582918778
+# Subtest: foreground target startup failure is visible and leaves no source or target command owned
+ok 68 - foreground target startup failure is visible and leaves no source or target command owned
+  ---
+  duration_ms: 766.007708
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-S4Wo8O dev=16777234 ino=582923991
+# Stopped command-owner groups: 94697,94709
+# Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-S4Wo8O dev=16777234 ino=582923991
+# Subtest: a target refusal before child creation still reports a finite failure after the caller is retired
+ok 69 - a target refusal before child creation still reports a finite failure after the caller is retired
+  ---
+  duration_ms: 539.972583
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-TLG3OP dev=16777234 ino=582927547
+# Stopped command-owner groups: 94723
+# Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-TLG3OP dev=16777234 ino=582927547
+# Subtest: window close drains both foreground and background commands and rejects subsequent ownerless launches
+ok 70 - window close drains both foreground and background commands and rejects subsequent ownerless launches
+  ---
+  duration_ms: 607.623833
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-N0iZUK dev=16777234 ino=582930926
+# Stopped command-owner groups: 94740,94746
+# Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-N0iZUK dev=16777234 ino=582930926
+# Subtest: a startup SDK handoff from a no-view caller opens a view and settles the original Desktop request honestly
+ok 71 - a startup SDK handoff from a no-view caller opens a view and settles the original Desktop request honestly
+  ---
+  duration_ms: 709.741209
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-i0xqgV dev=16777234 ino=582934411
+# Stopped command-owner groups: 94761,94776
+# Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-i0xqgV dev=16777234 ino=582934411
+# Subtest: actual Desktop disable, removal and recovery entrypoints drain both command lanes before changing saved state
+    # Subtest: disable
+    ok 1 - disable
+      ---
+      duration_ms: 643.522583
+      type: 'test'
+      ...
+    # Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-o1TfYx dev=16777234 ino=582937909
+    # Stopped command-owner groups: 94790,94795
+    # Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-o1TfYx dev=16777234 ino=582937909
+    # Subtest: remove
+    ok 2 - remove
+      ---
+      duration_ms: 612.005834
+      type: 'test'
+      ...
+    # Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-hhI47u dev=16777234 ino=582941455
+    # Stopped command-owner groups: 94811,94816
+    # Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-hhI47u dev=16777234 ino=582941455
+    # Subtest: recover
+    ok 3 - recover
+      ---
+      duration_ms: 668.997709
+      type: 'test'
+      ...
+    # Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-TGCLWQ dev=16777234 ino=582944981
+    # Stopped command-owner groups: 94834,94838
+    # Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-TGCLWQ dev=16777234 ino=582944981
+    1..3
+ok 72 - actual Desktop disable, removal and recovery entrypoints drain both command lanes before changing saved state
+  ---
+  duration_ms: 1925.00025
+  type: 'test'
+  ...
+# Subtest: owner loss, disable and application shutdown cancel committed handoffs while retirement still occupies its slot
+    # Subtest: owner-loss
+    ok 1 - owner-loss
+      ---
+      duration_ms: 671.317708
+      type: 'test'
+      ...
+    # Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-Q5oR1g dev=16777234 ino=582948724
+    # Stopped command-owner groups: 94856,94859
+    # Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-Q5oR1g dev=16777234 ino=582948724
+    # Subtest: disable
+    ok 2 - disable
+      ---
+      duration_ms: 631.808209
+      type: 'test'
+      ...
+    # Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-N7n9vW dev=16777234 ino=582951853
+    # Stopped command-owner groups: 94873,94880
+    # Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-N7n9vW dev=16777234 ino=582951853
+    # Subtest: application-close
+    ok 3 - application-close
+      ---
+      duration_ms: 629.499125
+      type: 'test'
+      ...
+    # Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-WuL1uk dev=16777234 ino=582955326
+    # Stopped command-owner groups: 94894,94898
+    # Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-WuL1uk dev=16777234 ino=582955326
+    1..3
+ok 73 - owner loss, disable and application shutdown cancel committed handoffs while retirement still occupies its slot
+  ---
+  duration_ms: 1933.043875
+  type: 'test'
+  ...
+# Subtest: completed user-driven command switches do not accumulate a permanent startup-chain limit
+ok 74 - completed user-driven command switches do not accumulate a permanent startup-chain limit
+  ---
+  duration_ms: 3029.075
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-qeJ4NT dev=16777234 ino=582958331
+# Stopped command-owner groups: 94913,94927,94933,94939,94945,94952,94958,94965,94972,94979,94986
+# Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-qeJ4NT dev=16777234 ino=582958331
+# Subtest: unresolved real ESM startup handoffs retain a finite pending-transaction bound
+ok 75 - unresolved real ESM startup handoffs retain a finite pending-transaction bound
+  ---
+  duration_ms: 2319.610334
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-rf18Zo dev=16777234 ino=582969163
+# Stopped command-owner groups: 94997,95006,95018,95028,95039,95050,95060,95071
+# Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-rf18Zo dev=16777234 ino=582969163
+# Subtest: failed teardown retains ownership and blocks new commands until the owned group can be stopped
+ok 76 - failed teardown retains ownership and blocks new commands until the owned group can be stopped
+  ---
+  duration_ms: 719.295584
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-dmyiRc dev=16777234 ino=582980637
+# Stopped command-owner groups: 95084,95095
+# Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-dmyiRc dev=16777234 ino=582980637
+# Subtest: failed Desktop resource cleanup still stops the real child and retains command custody until both cleanups succeed
+ok 77 - failed Desktop resource cleanup still stops the real child and retains command custody until both cleanups succeed
+  ---
+  duration_ms: 428.781292
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-UjbwQJ dev=16777234 ino=582984106
+# Stopped command-owner groups: 95108
+# Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-command-owner-UjbwQJ dev=16777234 ino=582984106
+# Subtest: every native command field uses the high-contrast semantic keyboard highlight, not the weak brand ring
+ok 78 - every native command field uses the high-contrast semantic keyboard highlight, not the weak brand ring
+  ---
+  duration_ms: 38.058708
+  type: 'test'
+  ...
+# Subtest: Enter and Numpad Enter toggle the focused checkbox without submitting the form
+ok 79 - Enter and Numpad Enter toggle the focused checkbox without submitting the form
+  ---
+  duration_ms: 77.037583
+  type: 'test'
+  ...
+# Subtest: repeat Enter keys do not resubmit a Form shortcut action
+ok 80 - repeat Enter keys do not resubmit a Form shortcut action
+  ---
+  duration_ms: 17.704458
+  type: 'test'
+  ...
+# Subtest: Form submission keys ignore IME and already-prevented Enter events
+ok 81 - Form submission keys ignore IME and already-prevented Enter events
+  ---
+  duration_ms: 20.242584
+  type: 'test'
+  ...
+# Subtest: held file requests suppress repeat activations while native keys stay unclaimed
+ok 82 - held file requests suppress repeat activations while native keys stay unclaimed
+  ---
+  duration_ms: 12.307333
+  type: 'test'
+  ...
+# Subtest: repeat Enter does not commit or reopen closed Form Dropdown and TagPicker choices
+ok 83 - repeat Enter does not commit or reopen closed Form Dropdown and TagPicker choices
+  ---
+  duration_ms: 25.531959
+  type: 'test'
+  ...
+# Subtest: Form AltGraph Enter remains native for fallback and explicit shortcuts
+ok 84 - Form AltGraph Enter remains native for fallback and explicit shortcuts
+  ---
+  duration_ms: 16.371833
+  type: 'test'
+  ...
+# Subtest: checkbox repeat and modified keys do not toggle after fresh Enter; Space stays native
+ok 85 - checkbox repeat and modified keys do not toggle after fresh Enter; Space stays native
+  ---
+  duration_ms: 10.105
+  type: 'test'
+  ...
+# Subtest: custom checkbox Enter requires the current visible enabled focused control
+ok 86 - custom checkbox Enter requires the current visible enabled focused control
+  ---
+  duration_ms: 53.762417
+  type: 'test'
+  ...
+# Subtest: footer buttons consume repeated Enter after settlement and leave fresh native keys alone
+ok 87 - footer buttons consume repeated Enter after settlement and leave fresh native keys alone
+  ---
+  duration_ms: 9.273166
+  type: 'test'
+  ...
+# Subtest: Form choice item admission accepts public icons and a legal Host template, and rejects forged projections
+ok 88 - Form choice item admission accepts public icons and a legal Host template, and rejects forged projections
+  ---
+  duration_ms: 7326.377458
+  type: 'test'
+  ...
+# Owned valid Form choice image boundary process group: 94608
+# Stopped valid Form choice image boundary process group: 94608
+# Owned public-unknown-field Form choice image boundary process group: 94621
+# Stopped public caller-prop Form choice process group: 94621
+# Owned host-template Form choice image boundary process group: 94636
+# Stopped admitted Host template Form choice process group: 94636
+# Owned raw-unknown-field Form choice image boundary process group: 94644
+# Stopped raw-unknown-field Form choice image boundary process group: 94644
+# Owned raw-private-image-flag Form choice image boundary process group: 94655
+# Stopped raw-private-image-flag Form choice image boundary process group: 94655
+# Owned wrong-parent Form choice image boundary process group: 94671
+# Stopped wrong-parent Form choice image boundary process group: 94671
+# Owned wrong-section-ancestor Form choice image boundary process group: 94685
+# Stopped wrong-section-ancestor Form choice image boundary process group: 94685
+# Owned collection-dropdown Form choice image boundary process group: 94696
+# Stopped collection-dropdown Form choice image boundary process group: 94696
+# Owned child-node Form choice image boundary process group: 94708
+# Stopped child-node Form choice image boundary process group: 94708
+# Owned incomplete-pair Form choice image boundary process group: 94720
+# Stopped incomplete-pair Form choice image boundary process group: 94720
+# Owned missing-value Form choice image boundary process group: 94732
+# Stopped missing-value Form choice image boundary process group: 94732
+# Owned action-handle Form choice image boundary process group: 94739
+# Stopped action-handle Form choice image boundary process group: 94739
+# Owned unsafe-svg Form choice image boundary process group: 94751
+# Stopped unsafe-svg Form choice image boundary process group: 94751
+# Owned unsupported-protocol Form choice image boundary process group: 94760
+# Stopped unsupported-protocol Form choice image boundary process group: 94760
+# Owned host-unsafe-svg Form choice image boundary process group: 94775
+# Stopped host-unsafe-svg Form choice image boundary process group: 94775
+# Owned host-http Form choice image boundary process group: 94787
+# Stopped host-http Form choice image boundary process group: 94787
+# Owned host-incomplete-pair Form choice image boundary process group: 94796
+# Stopped host-incomplete-pair Form choice image boundary process group: 94796
+# Owned host-unknown-field Form choice image boundary process group: 94807
+# Stopped host-unknown-field Form choice image boundary process group: 94807
+# Owned host-invalid-image-mode Form choice image boundary process group: 94817
+# Stopped host-invalid-image-mode Form choice image boundary process group: 94817
+# Owned host-action-handle Form choice image boundary process group: 94829
+# Stopped host-action-handle Form choice image boundary process group: 94829
+# Owned host-missing-value Form choice image boundary process group: 94839
+# Stopped host-missing-value Form choice image boundary process group: 94839
+# Owned host-wrong-parent Form choice image boundary process group: 94850
+# Stopped host-wrong-parent Form choice image boundary process group: 94850
+# Owned host-child-node Form choice image boundary process group: 94860
+# Stopped host-child-node Form choice image boundary process group: 94860
+# Removed Form choice image boundary fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-raycast-form-choice-image-boundary-FEA0Pr
+# Subtest: Form choice image budget admits two 32 KiB pairs through a field refresh and rejects four
+ok 89 - Form choice image budget admits two 32 KiB pairs through a field refresh and rejects four
+  ---
+  duration_ms: 713.396333
+  type: 'test'
+  ...
+# Owned within Form choice budget process group: 94872
+# Stopped within-budget Form choice process group: 94872
+# Owned over Form choice budget process group: 94881
+# Stopped over-budget Form choice process group: 94881
+# Removed Form choice image budget fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-raycast-form-choice-image-budget-DlG5Fd
+# Subtest: public Form dropdown and tag picker items preserve image icons in the child projection
+ok 90 - public Form dropdown and tag picker items preserve image icons in the child projection
+  ---
+  duration_ms: 753.481125
+  type: 'test'
+  ...
+# Owned public Form choice image fixture process group: 94897
+# Stopped public Form choice image fixture process group: 94897
+# Removed public Form choice image fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-raycast-form-choice-images-public-red-S7lhU6
+# Owned public Form choice aliases process group: 94909
+# Stopped public Form choice aliases process group: 94909
+# Removed public Form choice alias fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-raycast-form-choice-aliases-MTXQla
+# Subtest: closed single-choice fields display the selected title and open with an empty query
+ok 91 - closed single-choice fields display the selected title and open with an empty query
+  ---
+  duration_ms: 85.37325
+  type: 'test'
+  ...
+# Subtest: Left and Right step a closed Form dropdown without opening or searching
+ok 92 - Left and Right step a closed Form dropdown without opening or searching
+  ---
+  duration_ms: 36.527
+  type: 'test'
+  ...
+# Subtest: closed TagPicker horizontal keys traverse selected chips in their value order and return to the query
+ok 93 - closed TagPicker horizontal keys traverse selected chips in their value order and return to the query
+  ---
+  duration_ms: 21.906208
+  type: 'test'
+  ...
+# Subtest: horizontal choice keys preserve open query editing, modifiers, composition and retired controls
+ok 94 - horizontal choice keys preserve open query editing, modifiers, composition and retired controls
+  ---
+  duration_ms: 30.817541
+  type: 'test'
+  ...
+# Subtest: Backspace on a focused selected tag removes that tag without leaving the Form
+ok 95 - Backspace on a focused selected tag removes that tag without leaving the Form
+  ---
+  duration_ms: 24.574666
+  type: 'test'
+  ...
+# Subtest: Backspace on a Form picker trigger stays in the field without changing its choice
+ok 96 - Backspace on a Form picker trigger stays in the field without changing its choice
+  ---
+  duration_ms: 16.226666
+  type: 'test'
+  ...
+# Subtest: tag Backspace preserves modifier, composition, prevented, pending, and retired ownership
+ok 97 - tag Backspace preserves modifier, composition, prevented, pending, and retired ownership
+  ---
+  duration_ms: 21.563167
+  type: 'test'
+  ...
+# Subtest: single-choice selection and Escape restore the selected title across closed patches and reopen
+ok 98 - single-choice selection and Escape restore the selected title across closed patches and reopen
+  ---
+  duration_ms: 29.230208
+  type: 'test'
+  ...
+# Subtest: remote search receives only real queries and a close reset while retaining field information and errors
+ok 99 - remote search receives only real queries and a close reset while retaining field information and errors
+  ---
+  duration_ms: 22.4115
+  type: 'test'
+  ...
+# Subtest: open single-choice IME input and patches preserve the query caret and focus
+ok 100 - open single-choice IME input and patches preserve the query caret and focus
+  ---
+  duration_ms: 17.578125
+  type: 'test'
+  ...
+# Subtest: closed picker text edits and composition start from the query instead of the selected label
+ok 101 - closed picker text edits and composition start from the query instead of the selected label
+  ---
+  duration_ms: 28.049625
+  type: 'test'
+  ...
+# Subtest: closing during an empty composition draft still resets the last committed query
+ok 102 - closing during an empty composition draft still resets the last committed query
+  ---
+  duration_ms: 17.033292
+  type: 'test'
+  ...
+# Subtest: late composition events cannot reopen a dismissed picker or submit its display label as a query
+ok 103 - late composition events cannot reopen a dismissed picker or submit its display label as a query
+  ---
+  duration_ms: 26.650417
+  type: 'test'
+  ...
+# Subtest: dismissing after compositionend also retires its trailing input
+ok 104 - dismissing after compositionend also retires its trailing input
+  ---
+  duration_ms: 22.074666
+  type: 'test'
+  ...
+# Subtest: form dropdown and tag picker expose searchable, accessible choice controls
+ok 105 - form dropdown and tag picker expose searchable, accessible choice controls
+  ---
+  duration_ms: 12.200583
+  type: 'test'
+  ...
+# Subtest: single selections close while ordered tag selections stay open and remain removable
+ok 106 - single selections close while ordered tag selections stay open and remain removable
+  ---
+  duration_ms: 418.284792
+  type: 'test'
+  ...
+# Subtest: keyboard choice navigation, Escape, focus exit, and IME input follow picker ownership
+ok 107 - keyboard choice navigation, Escape, focus exit, and IME input follow picker ownership
+  ---
+  duration_ms: 44.80675
+  type: 'test'
+  ...
+# Subtest: local fuzzy search keeps source section order and custom search callbacks leave filtering to the owner
+ok 108 - local fuzzy search keeps source section order and custom search callbacks leave filtering to the owner
+  ---
+  duration_ms: 44.069542
+  type: 'test'
+  ...
+# Subtest: large and disabled choice sets page in place and report loading and empty states
+ok 109 - large and disabled choice sets page in place and report loading and empty states
+  ---
+  duration_ms: 57.433875
+  type: 'test'
+  ...
+# Subtest: a pending form action disables choice, search, and chip controls until its outcome
+ok 110 - a pending form action disables choice, search, and chip controls until its outcome
+  ---
+  duration_ms: 25.770875
+  type: 'test'
+  ...
+# Subtest: unknown selected values retain their last visible label through option removal
+ok 111 - unknown selected values retain their last visible label through option removal
+  ---
+  duration_ms: 15.035667
+  type: 'test'
+  ...
+# Subtest: patches preserve typed queries and validation labels while submit waits for the current search
+ok 112 - patches preserve typed queries and validation labels while submit waits for the current search
+  ---
+  duration_ms: 21.985334
+  type: 'test'
+  ...
+# Subtest: retained tag removal buttons keep keyboard focus and current values through unrelated patches
+ok 113 - retained tag removal buttons keep keyboard focus and current values through unrelated patches
+  ---
+  duration_ms: 20.482291
+  type: 'test'
+  ...
+# Subtest: closing a saturated picker clears its filter and queues the owned empty search until edits drain
+ok 114 - closing a saturated picker clears its filter and queues the owned empty search until edits drain
+  ---
+  duration_ms: 63.691875
+  type: 'test'
+  ...
+# Subtest: form icons follow every palette and stale fallback decodes cannot repaint queries, pages, patches, reopen, or disposal
+ok 115 - form icons follow every palette and stale fallback decodes cannot repaint queries, pages, patches, reopen, or disposal
+  ---
+  duration_ms: 126.822792
+  type: 'test'
+  ...
+# Subtest: invalid choice icons announce owned feedback and a corrected patch clears only that feedback
+ok 116 - invalid choice icons announce owned feedback and a corrected patch clears only that feedback
+  ---
+  duration_ms: 20.13675
+  type: 'test'
+  ...
+# Subtest: date and local date-time controls keep exact projected instants on focus, expose inclusive bounds and clear to null
+ok 117 - date and local date-time controls keep exact projected instants on focus, expose inclusive bounds and clear to null
+  ---
+  duration_ms: 77.941833
+  type: 'test'
+  ...
+# Subtest: nonexistent local times and out-of-range dates stay visible and block edits and submission without runtime errors
+ok 118 - nonexistent local times and out-of-range dates stay visible and block edits and submission without runtime errors
+  ---
+  duration_ms: 21.61525
+  type: 'test'
+  ...
+# Subtest: unchanged date projections retain exact milliseconds and late DST folds in four time zones
+ok 119 - unchanged date projections retain exact milliseconds and late DST folds in four time zones
+  ---
+  duration_ms: 50.852291
+  type: 'test'
+  ...
+# Subtest: year 1 and 10000 stay exact, while unsupported calendar years remain visible failures rather than null submissions
+ok 120 - year 1 and 10000 stay exact, while unsupported calendar years remain visible failures rather than null submissions
+  ---
+  duration_ms: 14.348833
+  type: 'test'
+  ...
+# Subtest: local edits preserve draft, focus and stable identity until controlled acknowledgement and mode changes finish before keyboard submission
+ok 121 - local edits preserve draft, focus and stable identity until controlled acknowledgement and mode changes finish before keyboard submission
+  ---
+  duration_ms: 35.435167
+  type: 'test'
+  ...
+# Subtest: switching modes with an invalid date draft fails visibly without crashing or submitting a substituted value
+ok 122 - switching modes with an invalid date draft fails visibly without crashing or submitting a substituted value
+  ---
+  duration_ms: 12.962416
+  type: 'test'
+  ...
+# Subtest: explicit date reset clears only invalid local drafts, not valid unacknowledged input or an ordinary focus patch
+ok 123 - explicit date reset clears only invalid local drafts, not valid unacknowledged input or an ordinary focus patch
+  ---
+  duration_ms: 12.43175
+  type: 'test'
+  ...
+# Subtest: date validation belongs to its SubmitForm; reset actions and a separate healthy Form remain usable
+ok 124 - date validation belongs to its SubmitForm; reset actions and a separate healthy Form remain usable
+  ---
+  duration_ms: 24.028333
+  type: 'test'
+  ...
+# Subtest: projected day-only values keep their local calendar day and wire meaning until a time is edited
+ok 125 - projected day-only values keep their local calendar day and wire meaning until a time is edited
+  ---
+  duration_ms: 13.635
+  type: 'test'
+  ...
+# Subtest: a whole skipped local calendar day stays invalid and shows its real error instead of submitting null
+ok 126 - a whole skipped local calendar day stays invalid and shows its real error instead of submitting null
+  ---
+  duration_ms: 10.980958
+  type: 'test'
+  ...
+# Subtest: an explicit SDK date reset clears an invalid unacknowledged native draft even when the stored value already equals its default
+ok 127 - an explicit SDK date reset clears an invalid unacknowledged native draft even when the stored value already equals its default
+  ---
+  duration_ms: 491.269375
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-date-reset-public-JTSyYW dev=16777234 ino=582968152
+# Retired owned runtime children: 94992
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-date-reset-public-JTSyYW dev=16777234 ino=582968152
+# Subtest: date fields submit real JavaScript Dates and nulls while only canonical strings enter the renderer
+ok 128 - date fields submit real JavaScript Dates and nulls while only canonical strings enter the renderer
+  ---
+  duration_ms: 360.209916
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-LYH9bx dev=16777234 ino=582970538
+# Retired owned runtime children: 95011
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-LYH9bx dev=16777234 ino=582970538
+# Subtest: date selection limits are inclusive, ignore clocks only in day mode and never mutate rejected values
+ok 129 - date selection limits are inclusive, ignore clocks only in day mode and never mutate rejected values
+  ---
+  duration_ms: 352.963834
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-Ig1B1Z dev=16777234 ino=582972785
+# Retired owned runtime children: 95025
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-Ig1B1Z dev=16777234 ino=582972785
+# Subtest: controlled date callbacks, focus events and reset refs receive fresh Dates or null
+ok 130 - controlled date callbacks, focus events and reset refs receive fresh Dates or null
+  ---
+  duration_ms: 414.37975
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-CXIY9Z dev=16777234 ino=582974526
+# Retired owned runtime children: 95040
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-CXIY9Z dev=16777234 ino=582974526
+# Subtest: mutable Date defaults, callback arguments and submit arguments never alias owned values
+ok 131 - mutable Date defaults, callback arguments and submit arguments never alias owned values
+  ---
+  duration_ms: 387.890042
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-lj29HW dev=16777234 ino=582977088
+# Retired owned runtime children: 95056
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-lj29HW dev=16777234 ino=582977088
+# Subtest: stored dates and stored nulls restore as typed values only after accepted submission
+ok 132 - stored dates and stored nulls restore as typed values only after accepted submission
+  ---
+  duration_ms: 1941.761916
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-4WBr1S dev=16777234 ino=582978892
+# Retired owned runtime children: 95072, 95083, 95096, 95107, 95119
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-4WBr1S dev=16777234 ino=582978892
+# Subtest: malformed, foreign and wrong-kind date edits fail without granting native action authority
+ok 133 - malformed, foreign and wrong-kind date edits fail without granting native action authority
+  ---
+  duration_ms: 326.70475
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-JiI75i dev=16777234 ino=582987596
+# Retired owned runtime children: 95132
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-JiI75i dev=16777234 ino=582987596
+# Subtest: retired date fields release submission values and handles while unverified full-day helpers reject explicitly
+ok 134 - retired date fields release submission values and handles while unverified full-day helpers reject explicitly
+  ---
+  duration_ms: 380.45475
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-nPD6va dev=16777234 ino=582989399
+# Retired owned runtime children: 95144
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-nPD6va dev=16777234 ino=582989399
+# Subtest: invalid public date props and forged date metadata cannot enter the owned renderer
+ok 135 - invalid public date props and forged date metadata cannot enter the owned renderer
+  ---
+  duration_ms: 3994.206
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-eq2DfU dev=16777234 ino=582991202
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-585AyQ dev=16777234 ino=582993004
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-Zot8Bf dev=16777234 ino=582994820
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-pb1ze0 dev=16777234 ino=582996622
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-fVU0vi dev=16777234 ino=582998460
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-ktUkhh dev=16777234 ino=583000310
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-X4vS45 dev=16777234 ino=583002159
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-NjbYtY dev=16777234 ino=583003361
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-tVSC1u dev=16777234 ino=583004966
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-83WnmR dev=16777234 ino=583006862
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-rzpu2G dev=16777234 ino=583008644
+# Retired owned runtime children: 95158
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-eq2DfU dev=16777234 ino=582991202
+# Retired owned runtime children: 95172
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-585AyQ dev=16777234 ino=582993004
+# Retired owned runtime children: 95184
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-Zot8Bf dev=16777234 ino=582994820
+# Retired owned runtime children: 95196
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-pb1ze0 dev=16777234 ino=582996622
+# Retired owned runtime children: 95210
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-fVU0vi dev=16777234 ino=582998460
+# Retired owned runtime children: 95222
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-ktUkhh dev=16777234 ino=583000310
+# Retired owned runtime children: 95232
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-X4vS45 dev=16777234 ino=583002159
+# Retired owned runtime children: 95242
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-NjbYtY dev=16777234 ino=583003361
+# Retired owned runtime children: 95254
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-tVSC1u dev=16777234 ino=583004966
+# Retired owned runtime children: 95265
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-83WnmR dev=16777234 ino=583006862
+# Retired owned runtime children: 95276
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-rzpu2G dev=16777234 ino=583008644
+# Subtest: owned date picks preserve explicit day intent in callbacks, resets and submissions without guessing from the clock
+ok 136 - owned date picks preserve explicit day intent in callbacks, resets and submissions without guessing from the clock
+  ---
+  duration_ms: 426.239417
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-3LqwHj dev=16777234 ino=583010523
+# Initial owned-date outcome: {"type":"outcome","extensionId":"offline-date-fields","sessionId":"d652e15d-cada-458c-b2c1-f817f39095b9","revision":0,"eventId":"action-0","succeeded":true,"message":""}
+# Retired owned runtime children: 95287
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-3LqwHj dev=16777234 ino=583010523
+# Subtest: owned date meaning follows the current picker mode and cold values while unknown clones and changed dates stay unsupported
+ok 137 - owned date meaning follows the current picker mode and cold values while unknown clones and changed dates stay unsupported
+  ---
+  duration_ms: 988.475125
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-vPyqqQ dev=16777234 ino=583012333
+# Current-mode result: {"iso":"2026-10-02T00:00:00.000Z","fullDay":true,"keys":0,"nativePrototype":true,"unknown":[true,true,true,true,true,true,true]}
+# Retired owned runtime children: 95300, 95314
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-vPyqqQ dev=16777234 ino=583012333
+# Subtest: day-only choices in DateTime fields survive controlled echoes, callback mutation, saved values and cold reopen
+ok 138 - day-only choices in DateTime fields survive controlled echoes, callback mutation, saved values and cold reopen
+  ---
+  duration_ms: 848.144458
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-pCKU6m dev=16777234 ino=583015892
+# Retired owned runtime children: 95326, 95340
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-date-pCKU6m dev=16777234 ino=583015892
+# Subtest: all supported field kinds submit exact edited value types
+ok 139 - all supported field kinds submit exact edited value types
+  ---
+  duration_ms: 391.870125
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-FSvrAx dev=16777234 ino=582986690
+# Stopped owned process groups: 95126
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-FSvrAx dev=16777234 ino=582986690
+# Subtest: sectioned dropdown and tag picker submit declared defaults and exact edited selection types
+ok 140 - sectioned dropdown and tag picker submit declared defaults and exact edited selection types
+  ---
+  duration_ms: 337.942667
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-qzbyU0 dev=16777234 ino=582988492
+# Stopped owned process groups: 95138
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-qzbyU0 dev=16777234 ino=582988492
+# Subtest: dropdown search requests await the owned callback without changing submitted selection values
+ok 141 - dropdown search requests await the owned callback without changing submitted selection values
+  ---
+  duration_ms: 372.550042
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-vB7Lyc dev=16777234 ino=582990300
+# Stopped owned process groups: 95151
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-vB7Lyc dev=16777234 ino=582990300
+# Subtest: search ownership is limited to declared dropdown callbacks, with opt-in native filtering and no effects
+ok 142 - search ownership is limited to declared dropdown callbacks, with opt-in native filtering and no effects
+  ---
+  duration_ms: 362.213833
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-89QXdu dev=16777234 ino=582991983
+# Stopped owned process groups: 95164
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-89QXdu dev=16777234 ino=582991983
+# Subtest: closing a pending dropdown search rejects its request and stops the owned process group
+ok 143 - closing a pending dropdown search rejects its request and stops the owned process group
+  ---
+  duration_ms: 329.181375
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-ZfWIPb dev=16777234 ino=582993767
+# Stopped owned process groups: 95177
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-ZfWIPb dev=16777234 ino=582993767
+# Subtest: documented legacy choice aliases use the same owned form values
+ok 144 - documented legacy choice aliases use the same owned form values
+  ---
+  duration_ms: 326.675291
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-P8oRzn dev=16777234 ino=582995565
+# Stopped owned process groups: 95189
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-P8oRzn dev=16777234 ino=582995565
+# Subtest: dropdown picks the first nested item by default and empty choice fields remain empty
+ok 145 - dropdown picks the first nested item by default and empty choice fields remain empty
+  ---
+  duration_ms: 350.791792
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-yHR00E dev=16777234 ino=582997366
+# Stopped owned process groups: 95203
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-yHR00E dev=16777234 ino=582997366
+# Subtest: implicit dropdown defaults come from the first rendered option through component wrappers
+ok 146 - implicit dropdown defaults come from the first rendered option through component wrappers
+  ---
+  duration_ms: 371.628417
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-1juUuD dev=16777234 ino=582999162
+# Stopped owned process groups: 95216
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-1juUuD dev=16777234 ino=582999162
+# Subtest: child-only late dropdown options initialize once without firing change callbacks
+ok 147 - child-only late dropdown options initialize once without firing change callbacks
+  ---
+  duration_ms: 442.567375
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-zo1Xtw dev=16777234 ino=583001211
+# Stopped owned process groups: 95228
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-zo1Xtw dev=16777234 ino=583001211
+# Subtest: implicit dropdown initialization preserves controlled, explicit and empty values
+ok 148 - implicit dropdown initialization preserves controlled, explicit and empty values
+  ---
+  duration_ms: 397.809667
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-4G6zyG dev=16777234 ino=583003108
+# Stopped owned process groups: 95241
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-4G6zyG dev=16777234 ino=583003108
+# Subtest: implicit dropdown defaults do not overwrite restored empty or edited selections
+ok 149 - implicit dropdown defaults do not overwrite restored empty or edited selections
+  ---
+  duration_ms: 1526.542209
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-Z3mamD dev=16777234 ino=583004957
+# Stopped owned process groups: 95253, 95266, 95281
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-Z3mamD dev=16777234 ino=583004957
+# Subtest: invalid dropdown metadata still fails visibly before a usable ready frame
+ok 150 - invalid dropdown metadata still fails visibly before a usable ready frame
+  ---
+  duration_ms: 329.307917
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-CmwF45 dev=16777234 ino=583011431
+# Stopped owned process groups: 95294
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-CmwF45 dev=16777234 ino=583011431
+# Subtest: choice callbacks preserve controlled updates, typed focus events and default reset snapshots
+ok 151 - choice callbacks preserve controlled updates, typed focus events and default reset snapshots
+  ---
+  duration_ms: 516.381458
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-N1kp1R dev=16777234 ino=583013234
+# Stopped owned process groups: 95302
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-N1kp1R dev=16777234 ino=583013234
+# Subtest: choice arrays do not share mutable defaults, callback arguments or submitted snapshots
+ok 152 - choice arrays do not share mutable defaults, callback arguments or submitted snapshots
+  ---
+  duration_ms: 430.432792
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-jDc9L8 dev=16777234 ino=583014969
+# Stopped owned process groups: 95316
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-jDc9L8 dev=16777234 ino=583014969
+# Subtest: malformed choice values reject without losing the valid selection
+ok 153 - malformed choice values reject without losing the valid selection
+  ---
+  duration_ms: 422.184333
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-mci0HG dev=16777234 ino=583016591
+# Stopped owned process groups: 95328
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-mci0HG dev=16777234 ino=583016591
+# Subtest: unmounted choice fields release their values and callback handles
+ok 154 - unmounted choice fields release their values and callback handles
+  ---
+  duration_ms: 400.259834
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-3H7TXv dev=16777234 ino=583018516
+# Stopped owned process groups: 95343
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-3H7TXv dev=16777234 ino=583018516
+# Subtest: controlled async change is authoritative and ref reset/focus are projected
+ok 155 - controlled async change is authoritative and ref reset/focus are projected
+  ---
+  duration_ms: 410.287042
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-1e1CtO dev=16777234 ino=583019437
+# Stopped owned process groups: 95353
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-1e1CtO dev=16777234 ino=583019437
+# Subtest: field focus and blur forward typed SDK events
+ok 156 - field focus and blur forward typed SDK events
+  ---
+  duration_ms: 307.150459
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-eYOY89 dev=16777234 ino=583020339
+# Stopped owned process groups: 95360
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-eYOY89 dev=16777234 ino=583020339
+# Subtest: invalid owner, session, revision, handle, and field types reject without changing valid submitted value
+ok 157 - invalid owner, session, revision, handle, and field types reject without changing valid submitted value
+  ---
+  duration_ms: 327.730208
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-qmyJ28 dev=16777234 ino=583021240
+# Stopped owned process groups: 95366
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-qmyJ28 dev=16777234 ino=583021240
+# Subtest: clipboard copy from field change is denied without active action
+ok 158 - clipboard copy from field change is denied without active action
+  ---
+  duration_ms: 380.000417
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-E98X4L dev=16777234 ino=583022141
+# Stopped owned process groups: 95377
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-E98X4L dev=16777234 ino=583022141
+# Subtest: duplicate IDs within one Form reject before an existing value can be overwritten
+ok 159 - duplicate IDs within one Form reject before an existing value can be overwritten
+  ---
+  duration_ms: 374.524333
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-aoYBDx dev=16777234 ino=583023945
+# Stopped owned process groups: 95391
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-aoYBDx dev=16777234 ino=583023945
+# Subtest: field IDs are scoped to each Form and can be reused or renamed after lifetime changes
+ok 160 - field IDs are scoped to each Form and can be reused or renamed after lifetime changes
+  ---
+  duration_ms: 463.469375
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-yyR7z7 dev=16777234 ino=583025747
+# Stopped owned process groups: 95402
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-yyR7z7 dev=16777234 ino=583025747
+# Subtest: closing session rejects pending field request and stops child group
+ok 161 - closing session rejects pending field request and stops child group
+  ---
+  duration_ms: 411.191459
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-Bzky5W dev=16777234 ino=583027550
+# Stopped owned process groups: 95421
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-editing-Bzky5W dev=16777234 ino=583027550
+# Subtest: opening a form focuses its first available field without changing saved values
+ok 162 - opening a form focuses its first available field without changing saved values
+  ---
+  duration_ms: 73.872792
+  type: 'test'
+  ...
+# Subtest: a patched replacement form focuses its first field instead of retaining a retired field
+ok 163 - a patched replacement form focuses its first field instead of retaining a retired field
+  ---
+  duration_ms: 12.84975
+  type: 'test'
+  ...
+# Subtest: an initially empty form focuses its first field when a later patch adds it
+ok 164 - an initially empty form focuses its first field when a later patch adds it
+  ---
+  duration_ms: 10.122417
+  type: 'test'
+  ...
+# Subtest: pending entry focus follows displayed form order when multiple forms gain fields together
+ok 165 - pending entry focus follows displayed form order when multiple forms gain fields together
+  ---
+  duration_ms: 8.42375
+  type: 'test'
+  ...
+# Subtest: valid autoFocus wins over default entry and a later explicit focus request wins over autoFocus
+ok 166 - valid autoFocus wins over default entry and a later explicit focus request wins over autoFocus
+  ---
+  duration_ms: 9.883334
+  type: 'test'
+  ...
+# Subtest: ordinary patches preserve a focused password draft and caret without stealing outside focus after acknowledgement
+ok 167 - ordinary patches preserve a focused password draft and caret without stealing outside focus after acknowledgement
+  ---
+  duration_ms: 9.605667
+  type: 'test'
+  ...
+# Subtest: adding a second form does not steal focus from the current form field
+ok 168 - adding a second form does not steal focus from the current form field
+  ---
+  duration_ms: 10.370375
+  type: 'test'
+  ...
+# Subtest: a visible Dropdown accessory receives the default form-entry focus
+ok 169 - a visible Dropdown accessory receives the default form-entry focus
+  ---
+  duration_ms: 11.1805
+  type: 'test'
+  ...
+# Subtest: a new ready session receives its own first-field entry focus
+ok 170 - a new ready session receives its own first-field entry focus
+  ---
+  duration_ms: 10.538667
+  type: 'test'
+  ...
+# Subtest: public view.focus preserves the active password field value and caret
+ok 171 - public view.focus preserves the active password field value and caret
+  ---
+  duration_ms: 10.060375
+  type: 'test'
+  ...
+# Subtest: public view.focus restores the live password field after outside focus
+ok 172 - public view.focus restores the live password field after outside focus
+  ---
+  duration_ms: 9.351208
+  type: 'test'
+  ...
+# Subtest: view.focus restores a focused selected TagPicker chip as the current field control
+ok 173 - view.focus restores a focused selected TagPicker chip as the current field control
+  ---
+  duration_ms: 19.752791
+  type: 'test'
+  ...
+# Subtest: view.focus rejects removed, disabled, hidden, inert, and moved remembered controls
+    # Subtest: removed control
+    ok 1 - removed control
+      ---
+      duration_ms: 9.801375
+      type: 'test'
+      ...
+    # Subtest: disabled control
+    ok 2 - disabled control
+      ---
+      duration_ms: 8.795583
+      type: 'test'
+      ...
+    # Subtest: hidden field row
+    ok 3 - hidden field row
+      ---
+      duration_ms: 6.783542
+      type: 'test'
+      ...
+    # Subtest: inert field row
+    ok 4 - inert field row
+      ---
+      duration_ms: 7.043292
+      type: 'test'
+      ...
+    # Subtest: control moved to another Form
+    ok 5 - control moved to another Form
+      ---
+      duration_ms: 11.331041
+      type: 'test'
+      ...
+    1..5
+ok 174 - view.focus rejects removed, disabled, hidden, inert, and moved remembered controls
+  ---
+  duration_ms: 44.212875
+  type: 'test'
+  ...
+# Subtest: view.focus uses Back when a Form has no eligible field
+    # Subtest: empty Form
+    ok 1 - empty Form
+      ---
+      duration_ms: 5.711792
+      type: 'test'
+      ...
+    # Subtest: all fields unavailable
+    ok 2 - all fields unavailable
+      ---
+      duration_ms: 5.898334
+      type: 'test'
+      ...
+    1..2
+ok 175 - view.focus uses Back when a Form has no eligible field
+  ---
+  duration_ms: 11.774375
+  type: 'test'
+  ...
+# Subtest: view.focus does not reuse a previous session field or a field after the view leaves Form mode
+ok 176 - view.focus does not reuse a previous session field or a field after the view leaves Form mode
+  ---
+  duration_ms: 9.1525
+  type: 'test'
+  ...
+# Subtest: view.focus is a no-op while detached or disposed
+ok 177 - view.focus is a no-op while detached or disposed
+  ---
+  duration_ms: 6.158292
+  type: 'test'
+  ...
+# Subtest: view.focus preserves focus inside the open action overlay
+ok 178 - view.focus preserves focus inside the open action overlay
+  ---
+  duration_ms: 6.778625
+  type: 'test'
+  ...
+# Subtest: view.focus preserves focus owned by the open inline Preferences editor
+ok 179 - view.focus preserves focus owned by the open inline Preferences editor
+  ---
+  duration_ms: 11.582541
+  type: 'test'
+  ...
+# Subtest: view.focus leaves focus in a separate open host preference dialog
+ok 180 - view.focus leaves focus in a separate open host preference dialog
+  ---
+  duration_ms: 6.565917
+  type: 'test'
+  ...
+# Subtest: a file field chooses through one owned request, renders only names and retains its input through acknowledgement
+ok 181 - a file field chooses through one owned request, renders only names and retains its input through acknowledgement
+  ---
+  duration_ms: 72.859708
+  type: 'test'
+  ...
+# Subtest: FilePicker submits private typed path arrays while the inert field exposes only display names
+ok 182 - FilePicker submits private typed path arrays while the inert field exposes only display names
+  ---
+  duration_ms: 429.159416
+  type: 'test'
+  ...
+# Owned fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-files-3EmqMr
+# Stopped owned file-field groups: 95378
+# Subtest: only an owned file request chooses private paths; cancellation keeps the field and callbacks unchanged
+ok 183 - only an owned file request chooses private paths; cancellation keeps the field and callbacks unchanged
+  ---
+  duration_ms: 408.614125
+  type: 'test'
+  ...
+# Owned fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-files-nOkBP4
+# Stopped owned file-field groups: 95392
+# Subtest: malformed or foreign file choices cannot borrow fields or native action authority
+ok 184 - malformed or foreign file choices cannot borrow fields or native action authority
+  ---
+  duration_ms: 373.505875
+  type: 'test'
+  ...
+# Owned fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-files-Y0pb2r
+# Stopped owned file-field groups: 95406
+# Subtest: closing a pending file choice aborts its lease and late paths cannot enter a replacement command
+ok 185 - closing a pending file choice aborts its lease and late paths cannot enter a replacement command
+  ---
+  duration_ms: 694.761958
+  type: 'test'
+  ...
+# Owned fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-files-wwlQqE
+# Stopped owned file-field groups: 95422, 95434
+# Subtest: a pending file choice times out with a renderer error and ignores late native results
+ok 186 - a pending file choice times out with a renderer error and ignores late native results
+  ---
+  duration_ms: 628.901333
+  type: 'test'
+  ...
+# Owned fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-files-iHKnke
+# Stopped owned file-field groups: 95440, 95447
+# Subtest: explicit stored file values restore privately only after accepted submission
+ok 187 - explicit stored file values restore privately only after accepted submission
+  ---
+  duration_ms: 1055.355791
+  type: 'test'
+  ...
+# Owned fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-files-LvnMyo
+# Stopped owned file-field groups: 95456, 95470, 95482
+# Subtest: field transport accepts only finite typed and bounded exact requests
+ok 188 - field transport accepts only finite typed and bounded exact requests
+  ---
+  duration_ms: 0.644
+  type: 'test'
+  ...
+# Subtest: tag requests admit only dense unique bounded string arrays and never widen scalar fields
+ok 189 - tag requests admit only dense unique bounded string arrays and never widen scalar fields
+  ---
+  duration_ms: 0.203416
+  type: 'test'
+  ...
+# Subtest: date requests admit only canonical ISO strings or null without widening other field kinds
+ok 190 - date requests admit only canonical ISO strings or null without widening other field kinds
+  ---
+  duration_ms: 0.779084
+  type: 'test'
+  ...
+# Subtest: picker search accepts only owned bounded string queries and never tag/boolean/native payloads
+ok 191 - picker search accepts only owned bounded string queries and never tag/boolean/native payloads
+  ---
+  duration_ms: 0.079791
+  type: 'test'
+  ...
+# Subtest: fieldChanged IPC waits for completion and rechecks its owner (current)
+ok 192 - fieldChanged IPC waits for completion and rechecks its owner (current)
+  ---
+  duration_ms: 0.908417
+  type: 'test'
+  ...
+# Subtest: fieldChanged IPC waits for completion and rechecks its owner (replaced)
+ok 193 - fieldChanged IPC waits for completion and rechecks its owner (replaced)
+  ---
+  duration_ms: 0.107291
+  type: 'test'
+  ...
+# Subtest: fieldSearchChanged IPC waits for completion and rechecks its owner (current)
+ok 194 - fieldSearchChanged IPC waits for completion and rechecks its owner (current)
+  ---
+  duration_ms: 0.0835
+  type: 'test'
+  ...
+# Subtest: fieldSearchChanged IPC waits for completion and rechecks its owner (replaced)
+ok 195 - fieldSearchChanged IPC waits for completion and rechecks its owner (replaced)
+  ---
+  duration_ms: 0.076959
+  type: 'test'
+  ...
+# Subtest: form arrow and Tab navigation stays within the current form and follows its displayed controls
+ok 196 - form arrow and Tab navigation stays within the current form and follows its displayed controls
+  ---
+  duration_ms: 82.791417
+  type: 'test'
+  ...
+# Subtest: closed form choices follow field arrows while open choices own their arrow keys
+ok 197 - closed form choices follow field arrows while open choices own their arrow keys
+  ---
+  duration_ms: 29.100084
+  type: 'test'
+  ...
+# Subtest: Shift+Tab closes an open TagPicker and clears its query while focus stays in the field row
+ok 198 - Shift+Tab closes an open TagPicker and clears its query while focus stays in the field row
+  ---
+  duration_ms: 16.753625
+  type: 'test'
+  ...
+# Subtest: Tab navigation retains TagPicker controls and multiple form actions in its focus cycle
+ok 199 - Tab navigation retains TagPicker controls and multiple form actions in its focus cycle
+  ---
+  duration_ms: 20.594084
+  type: 'test'
+  ...
+# Subtest: form navigation preserves native textarea keys and ignores modified, composing, prevented and unfocused events
+ok 200 - form navigation preserves native textarea keys and ignores modified, composing, prevented and unfocused events
+  ---
+  duration_ms: 14.942875
+  type: 'test'
+  ...
+# Subtest: form navigation follows patched display order and skips a removed field without crossing forms
+ok 201 - form navigation follows patched display order and skips a removed field without crossing forms
+  ---
+  duration_ms: 11.356792
+  type: 'test'
+  ...
+# Subtest: form navigation wraps when hidden, inert, aria-hidden and disabled rows leave one eligible field
+ok 202 - form navigation wraps when hidden, inert, aria-hidden and disabled rows leave one eligible field
+  ---
+  duration_ms: 11.308458
+  type: 'test'
+  ...
+# Subtest: retired session forms cannot borrow new-session navigation and disposal retires their keys
+ok 203 - retired session forms cannot borrow new-session navigation and disposal retires their keys
+  ---
+  duration_ms: 12.69
+  type: 'test'
+  ...
+# Subtest: keyboard submission waits for ordered field acknowledgements and uses the current revision
+ok 204 - keyboard submission waits for ordered field acknowledgements and uses the current revision
+  ---
+  duration_ms: 15.733917
+  type: 'test'
+  ...
+# Subtest: keyCode 229 leaves closed and open form choices and their chevrons untouched
+ok 205 - keyCode 229 leaves closed and open form choices and their chevrons untouched
+  ---
+  duration_ms: 23.368042
+  type: 'test'
+  ...
+# Subtest: explicitly stored dropdown and ordered tag choices restore after accepted submission, not edits or cancellation
+ok 206 - explicitly stored dropdown and ordered tag choices restore after accepted submission, not edits or cancellation
+  ---
+  duration_ms: 1452.182625
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-ylU8xC dev=16777234 ino=583032014
+# Stopped owned process groups: 95455, 95469, 95480, 95493
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-ylU8xC dev=16777234 ino=583032014
+# Subtest: false, rejected and cancelled asynchronous submissions preserve the last accepted choices
+ok 207 - false, rejected and cancelled asynchronous submissions preserve the last accepted choices
+  ---
+  duration_ms: 2566.409208
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-GwnWMF dev=16777234 ino=583038052
+# Stopped owned process groups: 95502, 95513, 95526, 95538, 95549, 95561, 95572
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-GwnWMF dev=16777234 ino=583038052
+# Subtest: controlled values win while reset uses declared defaults and submit mutations cannot change persisted snapshots
+ok 208 - controlled values win while reset uses declared defaults and submit mutations cannot change persisted snapshots
+  ---
+  duration_ms: 1183.700208
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-OCEgcc dev=16777234 ino=583049474
+# Stopped owned process groups: 95584, 95596, 95610
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-OCEgcc dev=16777234 ino=583049474
+# Subtest: stored choices survive submit-triggered unmount and remain separate between extensions and commands
+ok 209 - stored choices survive submit-triggered unmount and remain separate between extensions and commands
+  ---
+  duration_ms: 2311.311625
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-oe76UN dev=16777234 ino=583054815
+# Stopped owned process groups: 95624, 95636, 95647, 95661, 95674, 95685
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-oe76UN dev=16777234 ino=583054815
+# Subtest: mounted forms with the same field ID keep separate remembered values and local storage clearing cannot erase them
+ok 210 - mounted forms with the same field ID keep separate remembered values and local storage clearing cannot erase them
+  ---
+  duration_ms: 992.550083
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-xQvV7t dev=16777234 ino=583065404
+# Stopped owned process groups: 95697, 95711
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-xQvV7t dev=16777234 ino=583065404
+# Subtest: common explicitly stored fields retain empty strings, false values and prototype-named IDs
+ok 211 - common explicitly stored fields retain empty strings, false values and prototype-named IDs
+  ---
+  duration_ms: 677.031041
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-JOQ8Ba dev=16777234 ino=583068111
+# Stopped owned process groups: 95720, 95726
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-JOQ8Ba dev=16777234 ino=583068111
+# Subtest: oversized stored snapshots reject before submitting and preserve prior exact bytes and choices
+ok 212 - oversized stored snapshots reject before submitting and preserve prior exact bytes and choices
+  ---
+  duration_ms: 980.059875
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-yc8quR dev=16777234 ino=583069871
+# Stopped owned process groups: 95732, 95739, 95745
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-yc8quR dev=16777234 ino=583069871
+# Subtest: replaced native and legacy Cache files fail visibly without overwriting their targets or claiming persistence success
+ok 213 - replaced native and legacy Cache files fail visibly without overwriting their targets or claiming persistence success
+  ---
+  duration_ms: 1384.04175
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-gHGAz2 dev=16777234 ino=583072501
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-WhuimS dev=16777234 ino=583075748
+# Stopped owned process groups: 95753, 95765
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-gHGAz2 dev=16777234 ino=583072501
+# Stopped owned process groups: 95772, 95783
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-WhuimS dev=16777234 ino=583075748
+# Subtest: retired fields cannot overflow the remembered-field bound or write an unreadable replacement
+ok 214 - retired fields cannot overflow the remembered-field bound or write an unreadable replacement
+  ---
+  duration_ms: 799.497083
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-8vTsni dev=16777234 ino=583079627
+# Stopped owned process groups: 95804, 95814
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-8vTsni dev=16777234 ino=583079627
+# Subtest: invalid stored records reject without rewriting while opted-out fields ignore them
+ok 215 - invalid stored records reject without rewriting while opted-out fields ignore them
+  ---
+  duration_ms: 2541.298666
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-wfKV52 dev=16777234 ino=583083136
+# Stopped owned process groups: 95828, 95840, 95852, 95865, 95873, 95880, 95887
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-wfKV52 dev=16777234 ino=583083136
+# Subtest: old Form tuples restore without migration and accepted saves preserve exact legacy and typed LocalStorage bytes
+ok 216 - old Form tuples restore without migration and accepted saves preserve exact legacy and typed LocalStorage bytes
+  ---
+  duration_ms: 965.036959
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-2WMVA1 dev=16777234 ino=583091883
+# Stopped owned process groups: 95893, 95901, 95913
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-2WMVA1 dev=16777234 ino=583091883
+# Subtest: field-kind changes use their own defaults without discarding unrelated remembered values
+ok 217 - field-kind changes use their own defaults without discarding unrelated remembered values
+  ---
+  duration_ms: 993.003583
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-DbP30V dev=16777234 ino=583095384
+# Stopped owned process groups: 95921, 95927, 95933
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-DbP30V dev=16777234 ino=583095384
+# Subtest: an explicitly keyed pushed Form restores accepted choices when the same editor is reopened
+ok 218 - an explicitly keyed pushed Form restores accepted choices when the same editor is reopened
+  ---
+  duration_ms: 439.302667
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-ngqd71 dev=16777234 ino=583098040
+# Pushed Form identities: {"first":"route:4855166b9370261b103fdd9d14f53402d8309851e6016985d5c5fb12c7578a8f:form:0","reopened":"route:4855166b9370261b103fdd9d14f53402d8309851e6016985d5c5fb12c7578a8f:form:0"}
+# Stopped owned process groups: 95940
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-ngqd71 dev=16777234 ino=583098040
+# Subtest: distinct keyed pushed Forms do not inherit another editor’s choice after a cold restart
+ok 219 - distinct keyed pushed Forms do not inherit another editor’s choice after a cold restart
+  ---
+  duration_ms: 666.793583
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-b6Eg52 dev=16777234 ino=583098987
+# Distinct Form identities across restart: {"first":"route:4855166b9370261b103fdd9d14f53402d8309851e6016985d5c5fb12c7578a8f:form:0","other":"route:39bacaa76888cb1c5d12e290db10751e39ee883f92bd25344ab0e0ba1cb6182c:form:0"}
+# Stopped owned process groups: 95946, 95955
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-b6Eg52 dev=16777234 ino=583098987
+# Subtest: the same keyed child Form stays isolated under different keyed ancestors after a cold restart
+ok 220 - the same keyed child Form stays isolated under different keyed ancestors after a cold restart
+  ---
+  duration_ms: 1096.459542
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-OBMIVr dev=16777234 ino=583100758
+# Stopped owned process groups: 95968, 95988
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-OBMIVr dev=16777234 ino=583100758
+# Subtest: stable-order Forms on a keyed screen retain separate values across rerender, pop and cold restart
+ok 221 - stable-order Forms on a keyed screen retain separate values across rerender, pop and cold restart
+  ---
+  duration_ms: 976.258416
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-fnfUwC dev=16777234 ino=583105181
+# Stopped owned process groups: 96002, 96018
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-fnfUwC dev=16777234 ino=583105181
+# Subtest: root Forms keep legacy persistence while unnamed pushed Forms ignore and preserve old entries
+ok 222 - root Forms keep legacy persistence while unnamed pushed Forms ignore and preserve old entries
+  ---
+  duration_ms: 1277.675792
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-n5gOPW dev=16777234 ino=583109531
+# Stopped owned process groups: 96031, 96046, 96058
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-n5gOPW dev=16777234 ino=583109531
+# Subtest: an unnamed pushed Form submits live values without persisting across pop, reentry or cold restart
+ok 223 - an unnamed pushed Form submits live values without persisting across pop, reentry or cold restart
+  ---
+  duration_ms: 683.597416
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-Gg7CmB dev=16777234 ino=583114786
+# Stopped owned process groups: 96070, 96081
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-Gg7CmB dev=16777234 ino=583114786
+# Subtest: a keyed pushed Form under an unnamed parent does not persist through the ambiguous ancestry
+ok 224 - a keyed pushed Form under an unnamed parent does not persist through the ambiguous ancestry
+  ---
+  duration_ms: 634.412959
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-xCGz3z dev=16777234 ino=583117441
+# Stopped owned process groups: 96087, 96094
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-xCGz3z dev=16777234 ino=583117441
+# Subtest: ambiguous legacy records stay untouched when unnamed screens edit, submit and reopen
+ok 225 - ambiguous legacy records stay untouched when unnamed screens edit, submit and reopen
+  ---
+  duration_ms: 765.143917
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-iCTuzu dev=16777234 ino=583119179
+# Stopped owned process groups: 96105, 96111
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-iCTuzu dev=16777234 ino=583119179
+# Subtest: keyed Form identity slots are bounded for the full lifetime of a mounted screen
+ok 226 - keyed Form identity slots are bounded for the full lifetime of a mounted screen
+  ---
+  duration_ms: 3363.266542
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-5cr24o dev=16777234 ino=583120939
+# Stopped owned process groups: 96117
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-5cr24o dev=16777234 ino=583120939
+# Subtest: only complete bounded keyed ancestry creates a persistent route, including explicit empty keys
+ok 227 - only complete bounded keyed ancestry creates a persistent route, including explicit empty keys
+  ---
+  duration_ms: 2232.192417
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-QJVD0t dev=16777234 ino=583122059
+# Stopped owned process groups: 96144, 96150, 96156, 96166, 96172, 96178, 96184
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-store-QJVD0t dev=16777234 ino=583122059
+# Stopped presentation public groups: 95507,95519
+# Subtest: public descriptions and both separator names render in Form order without becoming submitted or saved fields
+ok 228 - public descriptions and both separator names render in Form order without becoming submitted or saved fields
+  ---
+  duration_ms: 847.907708
+  type: 'test'
+  ...
+# Stopped presentation public groups: 95528
+# Subtest: a presentation-only Form submits no values and changes cannot replace another Form's focused field
+ok 229 - a presentation-only Form submits no values and changes cannot replace another Form's focused field
+  ---
+  duration_ms: 416.8805
+  type: 'test'
+  ...
+# Stopped presentation public groups: 95544
+# Subtest: bounded plain descriptions accept the existing text ceiling without exposing controls or executing extra props
+ok 230 - bounded plain descriptions accept the existing text ceiling without exposing controls or executing extra props
+  ---
+  duration_ms: 347.592
+  type: 'test'
+  ...
+# Stopped presentation public groups: 95559
+# Subtest: invalid public descriptions and counterfeit presentation handles fail closed in the approved-child pipeline
+    # Subtest: missing description text
+    ok 1 - missing description text
+      ---
+      duration_ms: 376.348625
+      type: 'test'
+      ...
+# Stopped presentation public groups: 95571
+    # Subtest: non-string description text
+    ok 2 - non-string description text
+      ---
+      duration_ms: 437.928417
+      type: 'test'
+      ...
+# Stopped presentation public groups: 95583
+    # Subtest: non-string description title
+    ok 3 - non-string description title
+      ---
+      duration_ms: 413.466708
+      type: 'test'
+      ...
+# Stopped presentation public groups: 95595
+    # Subtest: oversized description text
+    ok 4 - oversized description text
+      ---
+      duration_ms: 396.870875
+      type: 'test'
+      ...
+# Stopped presentation public groups: 95609
+    # Subtest: oversized description title
+    ok 5 - oversized description title
+      ---
+      duration_ms: 386.713792
+      type: 'test'
+      ...
+# Stopped presentation public groups: 95623
+    # Subtest: counterfeit field handle
+    ok 6 - counterfeit field handle
+      ---
+      duration_ms: 414.019542
+      type: 'test'
+      ...
+# Stopped presentation public groups: 95635
+    # Subtest: counterfeit action handle
+    ok 7 - counterfeit action handle
+      ---
+      duration_ms: 363.7825
+      type: 'test'
+      ...
+# Stopped presentation public groups: 95648
+    # Subtest: description child action
+    ok 8 - description child action
+      ---
+      duration_ms: 343.37525
+      type: 'test'
+      ...
+# Stopped presentation public groups: 95662
+    # Subtest: raw missing description text
+    ok 9 - raw missing description text
+      ---
+      duration_ms: 406.576667
+      type: 'test'
+      ...
+# Stopped presentation public groups: 95673
+    # Subtest: raw non-string title
+    ok 10 - raw non-string title
+      ---
+      duration_ms: 395.986709
+      type: 'test'
+      ...
+# Stopped presentation public groups: 95686
+    # Subtest: separator with props
+    ok 11 - separator with props
+      ---
+      duration_ms: 415.978125
+      type: 'test'
+      ...
+# Stopped presentation public groups: 95698
+    # Subtest: separator with children
+    ok 12 - separator with children
+      ---
+      duration_ms: 434.77325
+      type: 'test'
+      ...
+    1..12
+ok 231 - invalid public descriptions and counterfeit presentation handles fail closed in the approved-child pipeline
+  ---
+  duration_ms: 4787.262209
+  type: 'test'
+  ...
+# Subtest: native form patches preserve a pending draft, caret and focus and submit only after the edit finishes
+ok 232 - native form patches preserve a pending draft, caret and focus and submit only after the edit finishes
+  ---
+  duration_ms: 75.771875
+  type: 'test'
+  ...
+# Subtest: native sectioned dropdown preserves a pending selection and focus across option updates before submitting
+ok 233 - native sectioned dropdown preserves a pending selection and focus across option updates before submitting
+  ---
+  duration_ms: 25.653
+  type: 'test'
+  ...
+# Subtest: tag selections preserve selection order and pending arrays across patches and keyboard submission
+ok 234 - tag selections preserve selection order and pending arrays across patches and keyboard submission
+  ---
+  duration_ms: 24.374
+  type: 'test'
+  ...
+# Subtest: removing choices during a pending edit does not erase accepted selections or their labels
+ok 235 - removing choices during a pending edit does not erase accepted selections or their labels
+  ---
+  duration_ms: 17.101333
+  type: 'test'
+  ...
+# Subtest: local picker search matches titles, keywords and default sections without erasing selected values
+ok 236 - local picker search matches titles, keywords and default sections without erasing selected values
+  ---
+  duration_ms: 20.603083
+  type: 'test'
+  ...
+# Subtest: remote dropdown queries keep their draft and selection through loading patches and pending submission
+ok 237 - remote dropdown queries keep their draft and selection through loading patches and pending submission
+  ---
+  duration_ms: 22.983084
+  type: 'test'
+  ...
+# Subtest: throttled picker search coalesces typing, flushes before submit and cancels on teardown
+ok 238 - throttled picker search coalesces typing, flushes before submit and cancels on teardown
+  ---
+  duration_ms: 372.902834
+  type: 'test'
+  ...
+# Subtest: a successful search cannot acknowledge a failed selection edit
+ok 239 - a successful search cannot acknowledge a failed selection edit
+  ---
+  duration_ms: 14.433042
+  type: 'test'
+  ...
+# Subtest: accepted controlled selections remain represented after pending callbacks remove their choices
+ok 240 - accepted controlled selections remain represented after pending callbacks remove their choices
+  ---
+  duration_ms: 14.015708
+  type: 'test'
+  ...
+# Subtest: throttled search survives a full callback queue and submission waits for its accepted query
+ok 241 - throttled search survives a full callback queue and submission waits for its accepted query
+  ---
+  duration_ms: 384.361916
+  type: 'test'
+  ...
+# Subtest: throttled queries run once when idle and unmounted queries never reach the next view
+ok 242 - throttled queries run once when idle and unmounted queries never reach the next view
+  ---
+  duration_ms: 719.530833
+  type: 'test'
+  ...
+# Subtest: IME composition neither submits nor searches until the completed text is committed once
+ok 243 - IME composition neither submits nor searches until the completed text is committed once
+  ---
+  duration_ms: 12.773292
+  type: 'test'
+  ...
+# Subtest: empty remote search results announce absence without erasing the selected language
+ok 244 - empty remote search results announce absence without erasing the selected language
+  ---
+  duration_ms: 12.517584
+  type: 'test'
+  ...
+# Subtest: undocumented filtering flags cannot disable local tag title search or enable keyword matching
+ok 245 - undocumented filtering flags cannot disable local tag title search or enable keyword matching
+  ---
+  duration_ms: 12.457208
+  type: 'test'
+  ...
+# Subtest: duplicate section titles remain separate and refresh their labels without replacing controls
+ok 246 - duplicate section titles remain separate and refresh their labels without replacing controls
+  ---
+  duration_ms: 16.091167
+  type: 'test'
+  ...
+# Subtest: empty choice fields remain typed and detached selectors cannot send after a replacement
+ok 247 - empty choice fields remain typed and detached selectors cannot send after a replacement
+  ---
+  duration_ms: 9.873084
+  type: 'test'
+  ...
+# Subtest: password, textarea and checkbox use native typed controls and keyboard submission
+ok 248 - password, textarea and checkbox use native typed controls and keyboard submission
+  ---
+  duration_ms: 8.66625
+  type: 'test'
+  ...
+# Subtest: focus requests wait for action completion and failed submission can be tried again
+ok 249 - focus requests wait for action completion and failed submission can be tried again
+  ---
+  duration_ms: 9.658084
+  type: 'test'
+  ...
+# Subtest: slow field callbacks apply bounded native backpressure without losing accepted edits
+ok 250 - slow field callbacks apply bounded native backpressure without losing accepted edits
+  ---
+  duration_ms: 15.50625
+  type: 'test'
+  ...
+# Subtest: detached controls from an older command cannot send edits or actions to its replacement
+ok 251 - detached controls from an older command cannot send edits or actions to its replacement
+  ---
+  duration_ms: 7.324166
+  type: 'test'
+  ...
+# Subtest: approved Form API: text-default
+ok 252 - approved Form API: text-default
+  ---
+  duration_ms: 412.255416
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-6kLdNc dev=16777234 ino=583072892
+# Stopped owned process groups: 95755
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-6kLdNc dev=16777234 ino=583072892
+# Subtest: approved Form API: typed-defaults
+ok 253 - approved Form API: typed-defaults
+  ---
+  duration_ms: 351.854334
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-DsjRQz dev=16777234 ino=583075116
+# Stopped owned process groups: 95768
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-DsjRQz dev=16777234 ino=583075116
+# Subtest: approved Form API: controlled-lifecycle
+ok 254 - approved Form API: controlled-lifecycle
+  ---
+  duration_ms: 373.155875
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-H1UeJQ dev=16777234 ino=583076989
+# Stopped owned process groups: 95782
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-H1UeJQ dev=16777234 ino=583076989
+# Subtest: approved Form API: strict-lifecycle
+ok 255 - approved Form API: strict-lifecycle
+  ---
+  duration_ms: 376.604833
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-Bbq01o dev=16777234 ino=583078731
+# Stopped owned process groups: 95798
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-Bbq01o dev=16777234 ino=583078731
+# Subtest: approved Form API: form-isolation
+ok 256 - approved Form API: form-isolation
+  ---
+  duration_ms: 427.817375
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-iWtEP7 dev=16777234 ino=583080538
+# Stopped owned process groups: 95810
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-iWtEP7 dev=16777234 ino=583080538
+# Subtest: approved Form API: false-submit
+ok 257 - approved Form API: false-submit
+  ---
+  duration_ms: 400.697542
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-j3RYZW dev=16777234 ino=583082292
+# Stopped owned process groups: 95822
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-j3RYZW dev=16777234 ino=583082292
+# Subtest: approved Form API: rejected-submit
+ok 258 - approved Form API: rejected-submit
+  ---
+  duration_ms: 369.401625
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-OU4f6X dev=16777234 ino=583084102
+# Stopped owned process groups: 95834
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-OU4f6X dev=16777234 ino=583084102
+# Subtest: approved Form API: invalid-id
+ok 259 - approved Form API: invalid-id
+  ---
+  duration_ms: 327.851083
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-qkAdq0 dev=16777234 ino=583085889
+# Stopped owned process groups: 95846
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-qkAdq0 dev=16777234 ino=583085889
+# Subtest: approved Form API: invalid-value
+ok 260 - approved Form API: invalid-value
+  ---
+  duration_ms: 328.262542
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-7ghDz9 dev=16777234 ino=583087513
+# Stopped owned process groups: 95856
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-form-values-7ghDz9 dev=16777234 ino=583087513
+# Subtest: default HUD root return detaches the screen without closing its accepted command
+ok 261 - default HUD root return detaches the screen without closing its accepted command
+  ---
+  duration_ms: 101.697833
+  type: 'test'
+  ...
+# Subtest: immediate HUD root return detaches the screen without closing its accepted command
+ok 262 - immediate HUD root return detaches the screen without closing its accepted command
+  ---
+  duration_ms: 34.802542
+  type: 'test'
+  ...
+# Subtest: Suspended preserves the mounted command and draft when the launcher reopens
+ok 263 - Suspended preserves the mounted command and draft when the launcher reopens
+  ---
+  duration_ms: 33.4975
+  type: 'test'
+  ...
+# Subtest: clearRootSearch clears the outer query and scroll, including an already popped command
+ok 264 - clearRootSearch clears the outer query and scroll, including an already popped command
+  ---
+  duration_ms: 31.711875
+  type: 'test'
+  ...
+# Subtest: foreign or future-screen HUD requests cannot clear or pop the displayed command
+ok 265 - foreign or future-screen HUD requests cannot clear or pop the displayed command
+  ---
+  duration_ms: 30.831708
+  type: 'test'
+  ...
+# Subtest: a captured older revision remains owned while retirement clears Suspended reopening
+ok 266 - a captured older revision remains owned while retirement clears Suspended reopening
+  ---
+  duration_ms: 31.4815
+  type: 'test'
+  ...
+# Subtest: Escape clears search, then pops the current screen; only a root Escape closes the command
+ok 267 - Escape clears search, then pops the current screen; only a root Escape closes the command
+  ---
+  duration_ms: 75.271917
+  type: 'test'
+  ...
+# Subtest: Backspace never navigates while editing, while bare Backspace and the Back button share current ownership
+ok 268 - Backspace never navigates while editing, while bare Backspace and the Back button share current ownership
+  ---
+  duration_ms: 12.776208
+  type: 'test'
+  ...
+# Subtest: an ordinary echo preserves the draft; explicit clearing and same-depth replacement reset it
+ok 269 - an ordinary echo preserves the draft; explicit clearing and same-depth replacement reset it
+  ---
+  duration_ms: 10.131458
+  type: 'test'
+  ...
+# Subtest: root Escape remains a Host-owned cancel when an extension action does not complete
+ok 270 - root Escape remains a Host-owned cancel when an extension action does not complete
+  ---
+  duration_ms: 9.445334
+  type: 'test'
+  ...
+# Subtest: a Back control projected during an action becomes usable when its owned outcome arrives
+ok 271 - a Back control projected during an action becomes usable when its owned outcome arrives
+  ---
+  duration_ms: 9.382041
+  type: 'test'
+  ...
+# Subtest: the Desktop launcher exposes the local-extension review without Web or TUI authority
+ok 272 - the Desktop launcher exposes the local-extension review without Web or TUI authority
+  ---
+  duration_ms: 0.4865
+  type: 'test'
+  ...
+# Subtest: an interrupted update exposes recovery even when current bytes are invalid
+ok 273 - an interrupted update exposes recovery even when current bytes are invalid
+  ---
+  duration_ms: 68.188958
+  type: 'test'
+  ...
+# Subtest: a no-view command reports completion without a misleading empty List
+ok 274 - a no-view command reports completion without a misleading empty List
+  ---
+  duration_ms: 9.912542
+  type: 'test'
+  ...
+# Subtest: a Linear sign-in link stays user-controlled and disappears after the command responds
+ok 275 - a Linear sign-in link stays user-controlled and disappears after the command responds
+  ---
+  duration_ms: 11.156708
+  type: 'test'
+  ...
+# Subtest: a reviewed menu command activates separately and stays out of the List view
+ok 276 - a reviewed menu command activates separately and stays out of the List view
+  ---
+  duration_ms: 6.937125
+  type: 'test'
+  ...
+# Subtest: a real List empty view and search input survive a projected patch
+ok 277 - a real List empty view and search input survive a projected patch
+  ---
+  duration_ms: 9.795334
+  type: 'test'
+  ...
+# Subtest: local extension approval shows account authority and does not run before separate enablement
+ok 278 - local extension approval shows account authority and does not run before separate enablement
+  ---
+  duration_ms: 12.974125
+  type: 'test'
+  ...
+# Subtest: public source needs a separate build review, built review, and enablement before running
+ok 279 - public source needs a separate build review, built review, and enablement before running
+  ---
+  duration_ms: 11.95025
+  type: 'test'
+  ...
+# Subtest: a failed child stop retains cleanup ownership and blocks another extension until retry succeeds
+ok 280 - a failed child stop retains cleanup ownership and blocks another extension until retry succeeds
+  ---
+  duration_ms: 3062.181209
+  type: 'test'
+  ...
+# Subtest: packaged Desktop includes the first-party user extension host outside ASAR
+ok 281 - packaged Desktop includes the first-party user extension host outside ASAR
+  ---
+  duration_ms: 0.348167
+  type: 'test'
+  ...
+# Subtest: an extension cannot request a native effect before a user-owned action
+ok 282 - an extension cannot request a native effect before a user-owned action
+  ---
+  duration_ms: 356.769208
+  type: 'test'
+  ...
+# Subtest: an approved no-view command gets private storage, defaults, feedback and one fixture copy
+ok 283 - an approved no-view command gets private storage, defaults, feedback and one fixture copy
+  ---
+  duration_ms: 1089.170708
+  type: 'test'
+  ...
+# Subtest: an unconfigured no-view Paste fails visibly and cancellation stops the owned child
+ok 284 - an unconfigured no-view Paste fails visibly and cancellation stops the owned child
+  ---
+  duration_ms: 616.716666
+  type: 'test'
+  ...
+# Retired SDK fixture child: 96021
+# Retired SDK fixture child: 96032
+# Removed SDK fixture root: tockteam-user-raycast-cancel-kbjVZk
+# Subtest: an approved menu command projects saved colors, refreshes and copies only after an owned action
+ok 285 - an approved menu command projects saved colors, refreshes and copies only after an owned action
+  ---
+  duration_ms: 856.329708
+  type: 'test'
+  ...
+# Retired SDK fixture child: 96045
+# Retired SDK fixture child: 96057
+# Removed SDK fixture root: tockteam-user-raycast-menu-mDItUV
+# Subtest: a selected local List stays inert until approved and enabled, then runs in an owned child
+ok 286 - a selected local List stays inert until approved and enabled, then runs in an owned child
+  ---
+  duration_ms: 399.503333
+  type: 'test'
+  ...
+# Retired SDK fixture child: 96069
+# Removed SDK fixture root: tockteam-user-raycast-test-ab9W08
+# Subtest: an initially empty collection initializes its delayed filter before its first item exists
+ok 287 - an initially empty collection initializes its delayed filter before its first item exists
+  ---
+  duration_ms: 83.673167
+  type: 'test'
+  ...
+# Subtest: List and Grid display their filter, seed its owned choice once, and keep search independent
+ok 288 - List and Grid display their filter, seed its owned choice once, and keep search independent
+  ---
+  duration_ms: 35.295917
+  type: 'test'
+  ...
+# Subtest: the filter uses a decorative Lucide chevron and mutually exclusive Tailwind visibility states
+ok 289 - the filter uses a decorative Lucide chevron and mutually exclusive Tailwind visibility states
+  ---
+  duration_ms: 12.732167
+  type: 'test'
+  ...
+# Subtest: a replacement command never reuses a disposed filter with the same local handle or misses its initial callback
+ok 290 - a replacement command never reuses a disposed filter with the same local handle or misses its initial callback
+  ---
+  duration_ms: 15.429458
+  type: 'test'
+  ...
+# Subtest: an outside pointer dismisses the filter without stealing focus from its target
+ok 291 - an outside pointer dismisses the filter without stealing focus from its target
+  ---
+  duration_ms: 10.388416
+  type: 'test'
+  ...
+# Subtest: closed filter panels remain hidden even when production flex styling overrides the hidden attribute
+ok 292 - closed filter panels remain hidden even when production flex styling overrides the hidden attribute
+  ---
+  duration_ms: 32.530875
+  type: 'test'
+  ...
+# Subtest: controlled filters do not seed a callback and pending choices survive older patches until acknowledged
+ok 293 - controlled filters do not seed a callback and pending choices survive older patches until acknowledged
+  ---
+  duration_ms: 12.988125
+  type: 'test'
+  ...
+# Subtest: filter queries, focus and section identities survive loading patches without becoming main search edits
+ok 294 - filter queries, focus and section identities survive loading patches without becoming main search edits
+  ---
+  duration_ms: 16.051041
+  type: 'test'
+  ...
+# Subtest: keyboard opening, selection, Escape and composition stay owned by the filter rather than collection navigation
+ok 295 - keyboard opening, selection, Escape and composition stay owned by the filter rather than collection navigation
+  ---
+  duration_ms: 13.503833
+  type: 'test'
+  ...
+# Subtest: empty and literal option labels are honest, and detached filters cannot edit a replacement screen
+ok 296 - empty and literal option labels are honest, and detached filters cannot edit a replacement screen
+  ---
+  duration_ms: 10.883875
+  type: 'test'
+  ...
+# Subtest: collection actions wait for filter edits without losing their live handle during an owned redraw
+ok 297 - collection actions wait for filter edits without losing their live handle during an owned redraw
+  ---
+  duration_ms: 12.839833
+  type: 'test'
+  ...
+# Subtest: a queued collection action is refused if its handle, screen or owner retires during a filter edit
+ok 298 - a queued collection action is refused if its handle, screen or owner retires during a filter edit
+  ---
+  duration_ms: 33.01175
+  type: 'test'
+  ...
+# Subtest: a filter mounted during an action seeds its initial callback after that action is acknowledged
+ok 299 - a filter mounted during an action seeds its initial callback after that action is acknowledged
+  ---
+  duration_ms: 10.588083
+  type: 'test'
+  ...
+# Subtest: a rejected filter edit can recover without leaving its old failure message visible
+ok 300 - a rejected filter edit can recover without leaving its old failure message visible
+  ---
+  duration_ms: 12.558083
+  type: 'test'
+  ...
+# Subtest: large filters have finite visible option pages and search the whole admitted choice list
+ok 301 - large filters have finite visible option pages and search the whole admitted choice list
+  ---
+  duration_ms: 33.216417
+  type: 'test'
+  ...
+# Subtest: pointer selection and paging retain the query as first responder during control updates
+ok 302 - pointer selection and paging retain the query as first responder during control updates
+  ---
+  duration_ms: 16.696125
+  type: 'test'
+  ...
+# Subtest: owned collection patches never detach the live filter or interrupt its focused query
+ok 303 - owned collection patches never detach the live filter or interrupt its focused query
+  ---
+  duration_ms: 9.255291
+  type: 'test'
+  ...
+# Subtest: hover highlights a choice without detaching the pointer target or losing query focus
+ok 304 - hover highlights a choice without detaching the pointer target or losing query focus
+  ---
+  duration_ms: 10.889959
+  type: 'test'
+  ...
+# Subtest: mounted Back restores the filter query without replaying its initial change callback
+ok 305 - mounted Back restores the filter query without replaying its initial change callback
+  ---
+  duration_ms: 10.29575
+  type: 'test'
+  ...
+# Subtest: closing a view rejects late dropdown interactions without sending more events
+ok 306 - closing a view rejects late dropdown interactions without sending more events
+  ---
+  duration_ms: 6.947375
+  type: 'test'
+  ...
+# Subtest: default window close detaches the screen while its command remains alive
+ok 307 - default window close detaches the screen while its command remains alive
+  ---
+  duration_ms: 100.61175
+  type: 'test'
+  ...
+# Subtest: immediate window close detaches the screen while its command remains alive
+ok 308 - immediate window close detaches the screen while its command remains alive
+  ---
+  duration_ms: 33.92425
+  type: 'test'
+  ...
+# Subtest: suspended preserves the mounted command and its draft when the launcher reopens
+ok 309 - suspended preserves the mounted command and its draft when the launcher reopens
+  ---
+  duration_ms: 33.05775
+  type: 'test'
+  ...
+# Subtest: clearRootSearch clears query and scroll and waits until search rendering completes before applied receipt
+ok 310 - clearRootSearch clears query and scroll and waits until search rendering completes before applied receipt
+  ---
+  duration_ms: 30.255333
+  type: 'test'
+  ...
+# Subtest: foreign and future window-close requests are discarded without changing the current command
+ok 311 - foreign and future window-close requests are discarded without changing the current command
+  ---
+  duration_ms: 29.734584
+  type: 'test'
+  ...
+# Subtest: a source replacement during clear search discards the old receipt and failed search is never applied
+ok 312 - a source replacement during clear search discards the old receipt and failed search is never applied
+  ---
+  duration_ms: 65.602125
+  type: 'test'
+  ...
+# Subtest: suspended Form window return restores the same edited field through the launcher focus event
+ok 313 - suspended Form window return restores the same edited field through the launcher focus event
+  ---
+  duration_ms: 33.258125
+  type: 'test'
+  ...
+1..313
+# tests 340
+# suites 0
+# pass 340
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62228.306125

@@ -360,6 +360,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   let actionRoot: Node | undefined
   let actionsMenu: ReturnType<typeof createUserRaycastActionPanel> | undefined
   let fieldSequence = 0
+  let submenuSequence = 0
   let queuedFields = 0
   const maxQueuedFields = 32
   let fieldQueue = Promise.resolve()
@@ -577,6 +578,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const collect = (node: Node | string, type: string, output: Node[], excludeType?: string): void => {
     // Private Markdown rows are data leaves, including malformed packets.
     if (typeof node === 'string' || node.type === excludeType || node.type === 'raycast-detail-markdown-link' || node.type === 'raycast-detail-markdown-image') return
+    if (type === 'raycast-action' && node.type === 'raycast-action-submenu') return
     if (node.type === type) output.push(node)
     for (const child of node.children) collect(child, type, output, excludeType)
   }
@@ -870,6 +872,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (field.search) field.search.disabled = field.input.disabled
       field.row.toggleAttribute('data-disabled', field.input.disabled); field.accessory?.update()
     }
+    actionsMenu?.setBlocked(actionPending || queuedFields >= maxQueuedFields || busy || storageBusy || preferencesBusy || preferences.opened || !active)
   }
   const queueCollectionEvent = (input: Readonly<{ kind: 'searchChanged'; value: string }> | Readonly<{ kind: 'selectionChanged'; value: string | null }>): void => {
     const { kind, value } = input
@@ -895,6 +898,31 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (kind === 'selectionChanged') reportedSelection = undefined
       collectionFailure = String(error).slice(0, 512); setFeedback(collectionFailure, 'alert')
     }).finally(() => { if (!disposed && active?.sessionId === sessionId) { queuedFields--; setFieldAvailability() } })
+  }
+  const enqueueSubmenu = (request: Readonly<{ node: Node; kind: 'open' | 'search'; query?: string }>, current: () => boolean): Promise<void> => {
+    if (disposed || actionPending || !active || !current()) return Promise.resolve()
+    if (queuedFields >= maxQueuedFields) return Promise.reject(new Error('Waiting for extension callbacks.'))
+    const sessionId = active.sessionId, eventId = String(request.node.props.submenuEventId), kind = request.kind, value = request.query ?? ''
+    queuedFields++; setFieldAvailability()
+    const completion = fieldQueue.then(async () => {
+      // Pop/close retires unadmitted work; an admitted callback keeps the shared lane until its reply.
+      if (disposed || active?.sessionId !== sessionId || !current() || !actionRoot) return
+      const nodes: Node[] = []; collect(actionRoot, 'raycast-action-submenu', nodes)
+      const node = nodes.find(node => node.props.submenuEventId === eventId)
+      if (!node || node.props[kind === 'open' ? 'hasOnOpen' : 'searchable'] !== true) return
+      if (!Number.isSafeInteger(submenuSequence + 1)) throw new Error('Reopen the command to continue.')
+      const identity = { sessionId, revision: active.revision, eventId, requestId: `submenu-request-${++submenuSequence}` }
+      await bridge.userRaycastEvent(kind === 'open' ? { ...identity, kind: 'submenuOpened' } : { ...identity, kind: 'submenuSearchChanged', value })
+    })
+    fieldQueue = completion.catch(error => {
+      if (!disposed && active?.sessionId === sessionId && current()) setFeedback(error instanceof Error ? error.message.slice(0, 512) : 'Submenu callback failed.', 'alert')
+    }).finally(() => {
+      if (disposed || active?.sessionId !== sessionId) return
+      queuedFields--; setFieldAvailability()
+      for (const field of fields.values()) if (field.searchPending && !field.searchTimer) flushSearch(field)
+      seedSearchAccessory()
+    })
+    return completion
   }
   function seedSearchAccessory(): void {
     const field = searchAccessory
@@ -998,6 +1026,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     retire: () => closeDatePicker?.(),
     restoreFocus: () => element.focus(),
     changed: clearActionIconFeedback,
+    submenu: enqueueSubmenu,
+    decorate: (control, node) => setActionPresentation(control, node.props),
     create: (action, visible, formId) => {
       const { sessionId, revision } = active!, screen = navigationKey, selection = selectedItem
       const current = () => visible() && active?.sessionId === sessionId && active.revision === revision && navigationKey === screen && selectedItem === selection
@@ -1027,7 +1057,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       }
     }
     actionsMenu!.update(scopes, JSON.stringify([active?.sessionId, navigationKey, selectedItem]))
-    actionsMenu!.setBlocked(busy || storageBusy || preferencesBusy || preferences.opened || actionPending || !active)
+    actionsMenu!.setBlocked(busy || storageBusy || preferencesBusy || preferences.opened || actionPending || queuedFields >= maxQueuedFields || !active)
   }
   const reorder = (parent: HTMLElement, desired: HTMLElement[]): void => {
     // Remove retired siblings first so a text-only patch never moves a focused control.
@@ -1863,6 +1893,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       const shortcut = actionShortcuts.get(control), row = control.closest<HTMLElement>('[data-item-id]')
       return shortcut?.modifiers === modifiers && (shortcut.key === key || shortcut.key === physical) && control.isConnected && !control.disabled && !control.closest('[hidden], [inert], [aria-hidden="true"]') && (!row || row.dataset.itemId === selectedItem)
     })
+    if (!control && actionsMenu?.invokeSubmenuShortcut(event, raw => {
+      const shortcut = actionShortcut(raw, windows)
+      return shortcut?.modifiers === modifiers && (shortcut.key === key || shortcut.key === physical)
+    })) { event.preventDefault(); event.stopPropagation(); return }
     if (!control) return
     event.preventDefault(); event.stopPropagation(); control.click()
   }

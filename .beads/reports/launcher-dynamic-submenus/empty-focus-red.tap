@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: an empty submenu without search focuses Back so Escape can return to its parent
+not ok 1 - an empty submenu without search focuses Back so Escape can return to its parent
+  ---
+  duration_ms: 47.096084
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-action-panel-submenus.test.ts:342:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Back owns focus when the submenu has no search or child controls
+    + actual - expected
+    
+    + HTMLBodyElement {
+    - HTMLButtonElement {
+        Symbol(SameObject caches): [Object: null prototype] {
+    +     dataset: DOMStringMap {}
+    -     attributes: NamedNodeMap {},
+    -     style: CSSStyleProperties {}
+        }
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-action-panel-submenus.test.ts:351:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 306.954458

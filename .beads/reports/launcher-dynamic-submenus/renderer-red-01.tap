@@ -1,0 +1,145 @@
+TAP version 13
+# Subtest: nested submenu actions stay out of Detail, Form, List, and Grid primary actions
+    # Subtest: Detail
+    not ok 1 - Detail
+      ---
+      duration_ms: 69.054375
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/user-raycast-submenu-boundaries.test.ts:20:51'
+      failureType: 'testCodeFailure'
+      error: |-
+        A child action has no footer or primary-action control before its submenu opens
+        + actual - expected
+        
+        + HTMLButtonElement {
+        +   Symbol(SameObject caches): [Object: null prototype] {
+        +     attributes: NamedNodeMap {},
+        +     dataset: DOMStringMap {}
+        +   }
+        + }
+        - null
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ~
+      actual:
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-submenu-boundaries.test.ts:22:12)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-submenu-boundaries.test.ts:20:43)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    # Subtest: Form
+    not ok 2 - Form
+      ---
+      duration_ms: 11.735917
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/user-raycast-submenu-boundaries.test.ts:20:51'
+      failureType: 'testCodeFailure'
+      error: |-
+        A child action has no footer or primary-action control before its submenu opens
+        + actual - expected
+        
+        + HTMLButtonElement {
+        +   Symbol(SameObject caches): [Object: null prototype] {
+        +     attributes: NamedNodeMap {},
+        +     dataset: DOMStringMap {}
+        +   }
+        + }
+        - null
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ~
+      actual:
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-submenu-boundaries.test.ts:22:12)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-submenu-boundaries.test.ts:20:43)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    # Subtest: list
+    not ok 3 - list
+      ---
+      duration_ms: 10.164666
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/user-raycast-submenu-boundaries.test.ts:20:51'
+      failureType: 'testCodeFailure'
+      error: |-
+        A child action has no footer or primary-action control before its submenu opens
+        + actual - expected
+        
+        + HTMLButtonElement {
+        +   Symbol(SameObject caches): [Object: null prototype] {
+        +     attributes: NamedNodeMap {},
+        +     dataset: DOMStringMap {}
+        +   }
+        + }
+        - null
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ~
+      actual:
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-submenu-boundaries.test.ts:22:12)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-submenu-boundaries.test.ts:20:43)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    # Subtest: grid
+    not ok 4 - grid
+      ---
+      duration_ms: 9.018917
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/user-raycast-submenu-boundaries.test.ts:20:51'
+      failureType: 'testCodeFailure'
+      error: |-
+        A child action has no footer or primary-action control before its submenu opens
+        + actual - expected
+        
+        + HTMLButtonElement {
+        +   Symbol(SameObject caches): [Object: null prototype] {
+        +     attributes: NamedNodeMap {},
+        +     dataset: DOMStringMap {}
+        +   }
+        + }
+        - null
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ~
+      actual:
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-submenu-boundaries.test.ts:22:12)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-submenu-boundaries.test.ts:20:43)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    1..4
+not ok 1 - nested submenu actions stay out of Detail, Form, List, and Grid primary actions
+  ---
+  duration_ms: 100.656125
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-submenu-boundaries.test.ts:11:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 427.9275

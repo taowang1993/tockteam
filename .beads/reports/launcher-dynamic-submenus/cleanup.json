@@ -1,0 +1,186 @@
+{
+  "runTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g",
+  "runTmpIdentity": {
+    "dev": 16777234,
+    "ino": 582576319,
+    "uid": 501,
+    "mode": 16832
+  },
+  "removed": true,
+  "browserRuns": [
+    {
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-submenu-browser-OiKJZz",
+      "archive": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/browser-history/01",
+      "originalHandle": 73095,
+      "terminal": true,
+      "exitCode": 0,
+      "observedActors": 9,
+      "files": [
+        {
+          "name": "artifact.json",
+          "bytes": 254,
+          "sha256": "3f2f895bde45f488fd7551804aaf974f031cb348ff638e0d7324b610b1e72d70"
+        },
+        {
+          "name": "cleanup.json",
+          "bytes": 13517,
+          "sha256": "922c3dec0c2f8c2b222ed300986b68a59bf8e39c89f01c2ed8d98f32c90b249f"
+        },
+        {
+          "name": "fixture.js",
+          "bytes": 796807,
+          "sha256": "f63c1f7ccaf7fddf55d1f437905a6801c1f7a92bf509e985920e041868fed9fe"
+        },
+        {
+          "name": "interactions.txt",
+          "bytes": 5051,
+          "sha256": "7fddbf3374632e0b44c4f5b0f07afa386ba7700a4eb979afbdb24d11d0629ffa"
+        },
+        {
+          "name": "playwright.json",
+          "bytes": 223,
+          "sha256": "f2b079bf22be2037fba19094c564926d5f628402a77f9848b3150b8c79c3f5cb"
+        },
+        {
+          "name": "result.txt",
+          "bytes": 4743,
+          "sha256": "aef68faac4cee7c44c271e8da7ce88e1950fe0d76f67b473a03d6b6bf0a3cf07"
+        },
+        {
+          "name": "submenu-nested-dark.png",
+          "bytes": 199315,
+          "sha256": "c19b16035e4a7aea63912e75ae6f1328a9b0a070c0333fdac697a74aa0d3cc50"
+        },
+        {
+          "name": "submenu-root-dark.png",
+          "bytes": 198713,
+          "sha256": "1085e83489766e0ea84f8475dc439395e24410a54209a0ddfb0b62bbb2e48cff"
+        },
+        {
+          "name": "submenu-search-dark.png",
+          "bytes": 193981,
+          "sha256": "34a98b71a373fc24e2eff2842d367ff9f629a7f16a83007a3399d91170e66eae"
+        }
+      ]
+    },
+    {
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-submenu-browser-bKkse6",
+      "archive": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/browser-history/02",
+      "originalHandle": 1218,
+      "terminal": true,
+      "exitCode": 0,
+      "observedActors": 8,
+      "files": [
+        {
+          "name": "artifact.json",
+          "bytes": 254,
+          "sha256": "40bcc574dda352a5bd70db86d94c2c2f00d476a0b787e3d743aa2267611aeda5"
+        },
+        {
+          "name": "cleanup.json",
+          "bytes": 12128,
+          "sha256": "4ddc54225c63115a43e27f727d30badd454fc3513c3b5cc9aac9a05cc3530dc4"
+        },
+        {
+          "name": "fixture.js",
+          "bytes": 796911,
+          "sha256": "62b83848ba6071f58c665f82a213b86bd5f2c40acb111c0d055db292c1304482"
+        },
+        {
+          "name": "interactions.txt",
+          "bytes": 4979,
+          "sha256": "d0d53fd5563e94106afdc05878abab6069a048170d657b73ae4e429d47634288"
+        },
+        {
+          "name": "playwright.json",
+          "bytes": 223,
+          "sha256": "f2b079bf22be2037fba19094c564926d5f628402a77f9848b3150b8c79c3f5cb"
+        },
+        {
+          "name": "result.txt",
+          "bytes": 4671,
+          "sha256": "7d77d4cd52c54751ec5fbdb4c7dde5486e375d4882054ffb517ed48cd9978657"
+        },
+        {
+          "name": "submenu-nested-dark.png",
+          "bytes": 86819,
+          "sha256": "1c80c7d570108e08cfa774b4cda6f64f7086688537e5e81cc63bb65db94ce456"
+        },
+        {
+          "name": "submenu-root-dark.png",
+          "bytes": 86291,
+          "sha256": "03e6f4f5b28f77126fbe344aeddf1743fee9914a19487236ce4a9667d25ad075"
+        },
+        {
+          "name": "submenu-search-dark.png",
+          "bytes": 81122,
+          "sha256": "b34690b88668d6d23ee9edf5402e4ee23c9d456f3e03952594c1290aa9325860"
+        }
+      ]
+    },
+    {
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/run-tmp.noindex-gxtR5g/tockteam-submenu-browser-pzUACd",
+      "archive": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/browser-history/03",
+      "originalHandle": 69409,
+      "terminal": true,
+      "exitCode": 0,
+      "observedActors": 8,
+      "files": [
+        {
+          "name": "artifact.json",
+          "bytes": 254,
+          "sha256": "89a4631d9d3c12b908a051d93e512002a7dd3bd82c038c56fd3952e15c5cebda"
+        },
+        {
+          "name": "cleanup.json",
+          "bytes": 12145,
+          "sha256": "b79cd6100ac8fa66ca80d7e3287dc16a991ecb1b8671a127a78171c345e46d11"
+        },
+        {
+          "name": "fixture.js",
+          "bytes": 797071,
+          "sha256": "9390bdf302bc7f2e2dffc07b687282fd4af640c171130bb863623d395a2551ef"
+        },
+        {
+          "name": "interactions.txt",
+          "bytes": 5693,
+          "sha256": "c7b7c7a89c2ee37f9f235231e6f591b42b0c8750f9a71f654af9ae189f3886ac"
+        },
+        {
+          "name": "playwright.json",
+          "bytes": 223,
+          "sha256": "f2b079bf22be2037fba19094c564926d5f628402a77f9848b3150b8c79c3f5cb"
+        },
+        {
+          "name": "result.txt",
+          "bytes": 5385,
+          "sha256": "65c05dd4dd9fed2d4346a720434a21a4eb179db8154b115662ce3e5317d618e3"
+        },
+        {
+          "name": "submenu-loading-dark.png",
+          "bytes": 79931,
+          "sha256": "4bb3c78d16f7cd3b69150acb38252257d3b564ada5e3b043dff13e8c1a56234a"
+        },
+        {
+          "name": "submenu-nested-dark.png",
+          "bytes": 86819,
+          "sha256": "1c80c7d570108e08cfa774b4cda6f64f7086688537e5e81cc63bb65db94ce456"
+        },
+        {
+          "name": "submenu-root-dark.png",
+          "bytes": 89882,
+          "sha256": "61c6eb411b68d6ff74506852a7d46e9bf4319b1f05429db8f5b3d72d13458e7b"
+        },
+        {
+          "name": "submenu-search-dark.png",
+          "bytes": 81122,
+          "sha256": "b34690b88668d6d23ee9edf5402e4ee23c9d456f3e03952594c1290aa9325860"
+        }
+      ]
+    }
+  ],
+  "finalPublication": "/Users/taowang/projects/tockteam/.beads/reports/launcher-dynamic-submenus/browser",
+  "postPublicationCorrection": "postpublish-cleanup-correction.json",
+  "sourceTestsAllTerminal": true,
+  "noElectronAppOrNativeProviders": true
+}
