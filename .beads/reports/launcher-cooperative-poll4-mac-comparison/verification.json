@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "comparison": "launcher-cooperative-poll4-mac",
+  "artifactCount": 28,
+  "artifacts": [
+    {
+      "label": "Paired comparison result",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/paired-result.json",
+      "bytes": 52176,
+      "sha256": "40e7f1ee64d8cebd0a2b061ebbf2d9961cc216fba731a02785ba1d31d22abd59"
+    },
+    {
+      "label": "Run plan",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/plan.json",
+      "bytes": 4115,
+      "sha256": "c32d52d45b680b1406d6b3116e9793f067b7b708790bf5350971b6a874944f43"
+    },
+    {
+      "label": "Fixture setup manifest",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/fixture-setup.json",
+      "bytes": 8406,
+      "sha256": "3bb6689b03e3fbb5e3a017ec94788fd2f09af846f5fe1714b98d753de808ba3d"
+    },
+    {
+      "label": "Restore module manifest",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/restore-modules.json",
+      "bytes": 172234,
+      "sha256": "72578ce29a451caf4a74903a80503e1c7a3fd694dfb66c9d8e8079374f42958b"
+    },
+    {
+      "label": "Fixture verification reader",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/verify-fixture.mjs",
+      "bytes": 5580,
+      "sha256": "271ae4b8a34941e580ddbb959675eba29ee20b818c66dc5cb5178c2781226170"
+    },
+    {
+      "label": "App observation module",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/proof-observation.mjs",
+      "bytes": 5127,
+      "sha256": "e3d2d23c9935dae206f31924771cdee5532e23a9165c51417c550acba06d54e1"
+    },
+    {
+      "label": "Baseline signed package proof",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m/result.json",
+      "bytes": 3700,
+      "sha256": "efeb8e5e2fc23498448f2f9e255afe8f86e88bc919973db11f14c1d00ab3fc4f"
+    },
+    {
+      "label": "Candidate signed package proof",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-zndFkt/result.json",
+      "bytes": 3694,
+      "sha256": "d54d7a5d1fe4cca9642ab2d254fe9bf00c127b347dace0fba4e719cebc0b8c62"
+    },
+    {
+      "label": "Run 01 app receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/01-baseline-attempt-1/app.json",
+      "bytes": 52650,
+      "sha256": "4b383a2ed50617bd9c96fc177c3c0b3b5f2f95ee4c21d9fcef821934efc5bf2e"
+    },
+    {
+      "label": "Run 01 supervisor receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/01-baseline-attempt-1/supervisor.json",
+      "bytes": 13144,
+      "sha256": "482176880712770cc4e7a4c50f680fdc81016a192ff735317beeb3a20f8b2c4f"
+    },
+    {
+      "label": "Run 01 scope receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/01-baseline-attempt-1/scope.json",
+      "bytes": 64794,
+      "sha256": "5d9ee32755fb4a9324a58f3b8a80ac9d62b54408bf56a0d3f7015357651481b3"
+    },
+    {
+      "label": "Run 01 retirement receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/01-baseline-attempt-1/retirement.json",
+      "bytes": 428,
+      "sha256": "b1e93df3c8610d2e9eb74084be76cf08fd274e05b8ea247c94216b9bfef017f2"
+    },
+    {
+      "label": "Run 02 app receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/02-candidate-attempt-1/app.json",
+      "bytes": 53691,
+      "sha256": "3b2e0d78a91e7d4ec14a0f0890fcbbc6b4a84a19316c3ab020f94acda6cd30f9"
+    },
+    {
+      "label": "Run 02 supervisor receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/02-candidate-attempt-1/supervisor.json",
+      "bytes": 11010,
+      "sha256": "3c52b379a68a5dadf36e9a1faedfba87ca70f30f74ee0c2ab07f1a2f751bfdb3"
+    },
+    {
+      "label": "Run 02 scope receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/02-candidate-attempt-1/scope.json",
+      "bytes": 64796,
+      "sha256": "1a47c8addc2f4b4bc93ee85acb82d7ba681237e460387e73c91267a860bd2d33"
+    },
+    {
+      "label": "Run 02 retirement receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/02-candidate-attempt-1/retirement.json",
+      "bytes": 428,
+      "sha256": "d8d6b78fa95eddadb9f7397221c11cffdf72922f9651302c1a6bf8230a5a0ba0"
+    },
+    {
+      "label": "Run 03 app receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/03-candidate-attempt-1/app.json",
+      "bytes": 51108,
+      "sha256": "c7538d5edf148ccd40c67673951b35670c493f3f6e348502940ed666eef41d2b"
+    },
+    {
+      "label": "Run 03 supervisor receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/03-candidate-attempt-1/supervisor.json",
+      "bytes": 13886,
+      "sha256": "8c67a48d722164fbc44b9e4dd46de7372e7f9d9393f55ed6307bf31bbba5913f"
+    },
+    {
+      "label": "Run 03 scope receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/03-candidate-attempt-1/scope.json",
+      "bytes": 64796,
+      "sha256": "be423724ce9e8cc7f550abaefcb128413bf5339a3607428939b95b4e9598b1da"
+    },
+    {
+      "label": "Run 03 retirement receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/03-candidate-attempt-1/retirement.json",
+      "bytes": 428,
+      "sha256": "a4247e482c1f76def447fb2c78f0c0cc497df4acbf8cd39142293491d5cdac71"
+    },
+    {
+      "label": "Run 04 app receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/04-baseline-attempt-1/app.json",
+      "bytes": 48901,
+      "sha256": "9350e1c00f319f28414a73026cc0ca727ab1a2830c326bedf4e2908a90210ff3"
+    },
+    {
+      "label": "Run 04 supervisor receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/04-baseline-attempt-1/supervisor.json",
+      "bytes": 13808,
+      "sha256": "52cc509167516038911a60d6749f829c0a346ebf8ee0fdbc7651aeabd82a0263"
+    },
+    {
+      "label": "Run 04 scope receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/04-baseline-attempt-1/scope.json",
+      "bytes": 64794,
+      "sha256": "5c36aed7839c3703e6d24ae35e6be89732233872780ec07adc5c98d4359af3ee"
+    },
+    {
+      "label": "Run 04 retirement receipt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/runs/04-baseline-attempt-1/retirement.json",
+      "bytes": 428,
+      "sha256": "48a1b4554fa5268bf2fcab399e18df426c0489dab581c016cfe831ee79dbd4b9"
+    },
+    {
+      "label": "Product source binding",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/source-binding.json",
+      "bytes": 40494,
+      "sha256": "1fbcc990ab62bf62b88db18c0498b034e6e3fd898b63f57443b797314b33aa32"
+    },
+    {
+      "label": "Comparison runner",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/run-pair.mjs",
+      "bytes": 31267,
+      "sha256": "4c2123d75014614551ec62e87b57873b47c9e8ceca39fd08dd164036533e8711"
+    },
+    {
+      "label": "Compiled entry source",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-poll4.noindex-R27ihC/restore-entry.mjs",
+      "bytes": 14312,
+      "sha256": "e5ff92038783f04bfdfd35e09fbc0d1a5a0e36997031bdc200d4e5f3828813fd"
+    },
+    {
+      "label": "Original comparison observer",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-timeline-observer-01.mjs",
+      "bytes": 1908,
+      "sha256": "c2df8c70814c466b991b71f9f9f21081e44be58d9213383ac8d8e9f3ecb7f6e2"
+    }
+  ],
+  "checks": {
+    "indexedArtifactHashesVerified": true,
+    "archivedSupervisorHashesMatchPairedObservations": true,
+    "deletedOriginalSupervisorPathsIndexed": false
+  },
+  "limitations": [
+    "No fresh app, process, build, or test checks were run for this report.",
+    "The original supervisor roots were removed; retained archived copies were indexed.",
+    "Performance causality is not established; 4 ms polling was not evaluated in this comparison."
+  ]
+}
