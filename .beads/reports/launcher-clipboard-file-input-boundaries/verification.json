@@ -1,0 +1,80 @@
+{
+  "issue": "tockteam-qwzg.8.32.2",
+  "tests": {
+    "total": 16,
+    "addedScenarios": 2,
+    "failures": 0,
+    "skips": 0
+  },
+  "originalTestHandle": 59111,
+  "originalTypecheckHandle": 87288,
+  "handlesTerminal": true,
+  "productionChanged": false,
+  "appCreated": false,
+  "systemClipboardAccessed": false,
+  "concurrentMutationVerified": false,
+  "fullParentAcceptance": false,
+  "independentReview": {
+    "allThreeReferencesApplied": true,
+    "materialFindings": 0,
+    "runtimeChecksPerformedBy": "Root"
+  },
+  "runTempRemoved": true,
+  "files": [
+    {
+      "path": "tests/user-raycast-clipboard-content.test.ts",
+      "bytes": 25183,
+      "sha256": "80af7aaf06895e0925a1bffd318ed197f55207bf9439e50a6944c21667b52c3e"
+    },
+    {
+      "path": "src/user-raycast-clipboard-content.h",
+      "bytes": 11305,
+      "sha256": "f8f033d31e3579b531d88d82077a039e27c06d95cdc1af5be231713ede040db2"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-clipboard-content.mm",
+      "bytes": 9241,
+      "sha256": "fe7368ed1e73da416a29b98444cf796330e51a303f72d4d8629869a97ff9ba31"
+    },
+    {
+      "path": "src/user-raycast-clipboard-preparer.ts",
+      "bytes": 8943,
+      "sha256": "d5c6b02aa9853b03fe54724710b87407fa380e38e3ebe5c8940ea52c625a0d8d"
+    },
+    {
+      "path": "scripts/user-raycast-clipboard-preparer.mjs",
+      "bytes": 1450,
+      "sha256": "98dc15e6dd4cbf58766a2d1920dca25fe700473e3512175ca14a1049773b3f74"
+    },
+    {
+      "path": ".beads/reports/launcher-clipboard-file-input-boundaries/content-green-01.tap",
+      "bytes": 5179,
+      "sha256": "db61f9df2a01c10e090c26fb56d0e6671713328b140b2d0ab82c69e65c162068"
+    },
+    {
+      "path": ".beads/reports/launcher-clipboard-file-input-boundaries/content-green-02.tap",
+      "bytes": 5172,
+      "sha256": "3cd47dc30c0bd56b0e71af41a1b44ce770d8d46e691522cbbd14ff92590fccb5"
+    },
+    {
+      "path": ".beads/reports/launcher-clipboard-file-input-boundaries/report.md",
+      "bytes": 2879,
+      "sha256": "9186eef9cedaf4a05675abf2962d3c4dbd95ea8446162bd72cad2c41a9660d95"
+    },
+    {
+      "path": ".beads/reports/launcher-clipboard-file-input-boundaries/test-before.ts",
+      "bytes": 19232,
+      "sha256": "c4ce5c9b543269d495bf8c4d17923ab511bbe9f8101e078896eb9a5506f8c5b0"
+    },
+    {
+      "path": ".beads/reports/launcher-clipboard-file-input-boundaries/typecheck-01.log",
+      "bytes": 123,
+      "sha256": "dd4bed4c4084011fc9d31964162612228060ca4f122d2754e7d05fee47195dcc"
+    },
+    {
+      "path": ".beads/reports/launcher-clipboard-file-input-boundaries/typecheck-02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

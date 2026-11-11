@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { hasOwnedChildRetired, spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
-import { copyFileSync, existsSync, lstatSync, mkdtempSync, mkdirSync, readdirSync, rmSync, symlinkSync, truncateSync, writeFileSync } from 'node:fs'
+import { chmodSync, copyFileSync, existsSync, lstatSync, mkdtempSync, mkdirSync, readdirSync, realpathSync, rmSync, symlinkSync, truncateSync, unlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { test } from 'node:test'
@@ -16,6 +17,63 @@ type Fixture = {
   prepareAsync: (wire: string) => Promise<unknown>; prepareGated: (wire: string) => Promise<unknown>
   prepareReference: (wire: string) => Promise<unknown>; attachPreparedImage: (receipt: unknown, image: Buffer) => void
   openGate: () => void; workerState: () => string; consumePrepared: (prepared: unknown) => string; discard: (prepared: unknown) => void
+}
+
+type ChildResult = { code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }
+
+async function runBoundedOwnedChild(file: string, args: string[]): Promise<ChildResult> {
+  const child = spawn(file, args, { detached: true, shell: false, stdio: ['ignore', 'pipe', 'pipe'] })
+  let timer: ReturnType<typeof setTimeout> | undefined
+  try {
+    const result = await new Promise<ChildResult>((resolve, reject) => {
+      let stdout = '', stderr = '', bytes = 0, settled = false
+      const finish = (error?: Error, value?: ChildResult) => {
+        if (settled) return
+        settled = true
+        if (error) reject(error)
+        else resolve(value!)
+      }
+      const collect = (target: 'stdout' | 'stderr') => (chunk: Buffer | string) => {
+        const bytesInChunk = Buffer.byteLength(chunk)
+        bytes += bytesInChunk
+        if (bytes > 65_536) { finish(Error('Owned fixture child output exceeded 65536 bytes')); return }
+        if (target === 'stdout') stdout += chunk.toString()
+        else stderr += chunk.toString()
+      }
+      child.stdout?.on('data', collect('stdout'))
+      child.stderr?.on('data', collect('stderr'))
+      child.once('error', error => finish(error))
+      child.once('close', (code, signal) => finish(undefined, { code, signal, stdout, stderr }))
+      timer = setTimeout(() => finish(Error('Owned fixture child timed out after 3000ms')), 3000)
+    })
+    return result
+  } finally {
+    clearTimeout(timer)
+    await stopOwnedChild(child, 250, true)
+    assert.equal(hasOwnedChildRetired(child, { group: true }), true, 'original fixture child group must be retired before teardown')
+  }
+}
+
+async function prepareFileInChild(fixturePath: string, filePath: string): Promise<ChildResult> {
+  const worker = `
+    import { createRequire } from 'node:module';
+    const fixturePath = process.argv[1], filePath = process.argv[2];
+    const fixture = createRequire(fixturePath)(fixturePath);
+    const prepared = JSON.parse(fixture.prepare(JSON.stringify({ kind: 'copy', content: { file: filePath }, concealed: true })));
+    process.stdout.write(JSON.stringify(prepared));
+  `
+  return runBoundedOwnedChild(process.execPath, ['--input-type=module', '-e', worker, fixturePath, filePath])
+}
+
+function assertNonregularFileCopy(result: ChildResult, filePath: string) {
+  assert.equal(result.code, 0, `fixture worker exit status: ${result.code}; stderr=${result.stderr}`)
+  assert.equal(result.signal, null)
+  const prepared = JSON.parse(result.stdout) as Prepared
+  assert.equal(prepared.hasApplication, false)
+  assert.equal(Buffer.from(prepared.types['public.file-url']!, 'base64').toString(), pathToFileURL(filePath).href)
+  assert.equal(Buffer.from(prepared.types['public.utf8-plain-text']!, 'base64').toString(), filePath)
+  assert.equal(prepared.types['org.nspasteboard.ConcealedType'], '')
+  assert.equal(prepared.types['public.tiff'], undefined)
 }
 
 // A first-party two-pixel PNG, with controllable dimensions for metadata-only limit probes.
@@ -193,6 +251,53 @@ test('native Clipboard content prepares all representations without an applicati
         assert.equal(content.hasApplication, false)
         assert.equal(text(content, 'public.utf8-plain-text'), file)
         assert.equal(content.types['public.tiff'], undefined)
+      }
+    })
+    await subtest('a FIFO with no writer remains a bounded file copy without image decoding', async () => {
+      const fifo = join(root, 'unconnected.fifo')
+      const made = await runBoundedOwnedChild('/usr/bin/mkfifo', ['-m', '600', fifo])
+      assert.equal(made.code, 0, `mkfifo exit status: ${made.code}; stderr=${made.stderr}`)
+      assert.equal(made.signal, null)
+      assert.ok(lstatSync(fifo).isFIFO())
+      assertNonregularFileCopy(await prepareFileInChild(output, fifo), fifo)
+    })
+    await subtest('a bound unconnected AF_UNIX socket remains a bounded file copy without image decoding', async () => {
+      const root = mkdtempSync('/private/tmp/tockteam-clipio.noindex-')
+      chmodSync(root, 0o700)
+      const canonicalRoot = realpathSync(root), rootIdentity = lstatSync(root), socketPath = join(root, 's')
+      let server: ReturnType<typeof createServer> | undefined, socketIdentity: ReturnType<typeof lstatSync> | undefined, proofPassed = false
+      try {
+        assert.equal(canonicalRoot, root)
+        assert.ok(rootIdentity.isDirectory() && !rootIdentity.isSymbolicLink())
+        assert.equal(rootIdentity.mode & 0o777, 0o700)
+        assert.equal(rootIdentity.uid, process.getuid?.())
+        assert.ok(Buffer.byteLength(socketPath) < 100, 'socket path must fit Darwin AF_UNIX sun_path')
+        server = createServer()
+        await new Promise<void>((resolve, reject) => {
+          server!.once('error', reject)
+          server!.listen(socketPath, resolve)
+        })
+        socketIdentity = lstatSync(socketPath)
+        assert.ok(socketIdentity.isSocket())
+        const result = await prepareFileInChild(output, socketPath)
+        assertNonregularFileCopy(result, socketPath)
+        proofPassed = true
+      } finally {
+        if (server?.listening) await new Promise<void>((resolve, reject) => server!.close(error => error ? reject(error) : resolve()))
+        const after = lstatSync(root)
+        assert.equal(after.dev, rootIdentity.dev); assert.equal(after.ino, rootIdentity.ino)
+        assert.equal(after.uid, rootIdentity.uid); assert.equal(after.mode, rootIdentity.mode)
+        assert.ok(after.isDirectory() && !after.isSymbolicLink())
+        let entry: ReturnType<typeof lstatSync> | undefined
+        try { entry = lstatSync(socketPath) } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error }
+        if (entry) {
+          assert.ok(socketIdentity && entry.isSocket(), 'only the originally owned socket fixture may be unlinked')
+          assert.equal(entry.dev, socketIdentity.dev); assert.equal(entry.ino, socketIdentity.ino)
+          assert.equal(entry.uid, socketIdentity.uid); assert.equal(entry.mode, socketIdentity.mode)
+          unlinkSync(socketPath)
+        }
+        if (proofPassed) rmSync(root, { recursive: true, force: false })
+        else t.diagnostic(`Preserved private AF_UNIX fixture root after incomplete proof: ${canonicalRoot}`)
       }
     })
     await subtest('native preparation refuses invalid wire shapes independently', () => {
