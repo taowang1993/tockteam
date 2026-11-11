@@ -153,9 +153,10 @@ native renderer and the shared TockTeam skin palette.
 TockLauncher's bounded Detail text renderer uses `mdast-util-from-markdown`
 `2.0.3` and `micromark` `4.0.2`, plus `mdast-util-gfm-table` `2.0.0` and
 `micromark-extension-gfm-table` `2.1.1`, with their locked MIT dependencies.
-It creates native DOM text and tables; raw HTML stays literal, images are not
-loaded, and web links use the existing child-owned action path. Exact package
-licenses and their inventory are retained under `dist/user-raycast/third-party-notices`.
+It creates native DOM text and tables. Raw HTML stays literal. Admitted Markdown
+images use the bounded image loader, and web links use the existing child-owned
+action path. Exact package licenses and their inventory are retained under
+`dist/user-raycast/third-party-notices`.
 The following retained copyright notices and MIT grant cover the parsing
 libraries and their supporting utilities and type definitions:
 
