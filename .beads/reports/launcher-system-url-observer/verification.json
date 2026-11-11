@@ -1,0 +1,74 @@
+{
+  "schema": "launcher-system-url-observer/v1",
+  "beads": "tockteam-qwzg.8.13.10.4",
+  "sources": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-proof.mjs",
+      "bytes": 3293,
+      "sha256": "38d35b1609c424ae09fa7f21eeeabaa86cf6aa70cdef88d78d6ce65f415f8092"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-proof.d.mts",
+      "bytes": 560,
+      "sha256": "1b43fb467469703e24a0f3cbc0a43668a3cce8318ec89bf93589be745c1f621b"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts",
+      "bytes": 7138,
+      "sha256": "028d1e2a266e7cf4b5cc280e5cd93a917efe554c92d2d87261aa2cbe8b499c75"
+    }
+  ],
+  "red": {
+    "tests": 6,
+    "pass": 1,
+    "fail": 5,
+    "exitCode": 1
+  },
+  "green": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "exitCode": 0
+  },
+  "typecheck": {
+    "exitCode": 0,
+    "originalExec": 54953
+  },
+  "confirmedProductFindings": 0,
+  "testFixtureFindingsFixed": 1,
+  "realOsDelivery": false,
+  "nativePermissionQuery": false,
+  "appStarted": false,
+  "report": {
+    "file": "report.md",
+    "bytes": 1807,
+    "sha256": "170d159b383738d156d952875d200b4f194b1c2c3381177734391c54d2c63a6f"
+  },
+  "artifacts": [
+    {
+      "file": "observer-red.tap",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-system-url-delivery-observer.noindex-prep-01/observer-red.tap",
+      "bytes": 5834,
+      "sha256": "9d26318e2b0802d662917793e98b438efbce26643cb9b9fdde0e2f10f2590a8f"
+    },
+    {
+      "file": "observer-green.tap",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-system-url-delivery-observer.noindex-prep-01/observer-green-01.tap",
+      "bytes": 1427,
+      "sha256": "7de3c88f187e493c726830e95a962cb776c4da589681b7ac67e7a6d5d44ac7da"
+    },
+    {
+      "file": "typecheck.log",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-system-url-delivery-observer.noindex-prep-01/observer-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "test-before-root-review.ts",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-system-url-delivery-observer.noindex-prep-01/test-before-root-review.ts",
+      "bytes": 7027,
+      "sha256": "fe03139b9c6d695217ba4c2d2930e797ebb29d076955379a6949b8b7e9cba0f4"
+    }
+  ],
+  "wholeGoalComplete": false
+}

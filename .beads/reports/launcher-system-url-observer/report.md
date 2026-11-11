@@ -1,0 +1,9 @@
+# Owned URL Event Observer
+
+Confirmed product findings: **0**. One test-fixture finding was fixed before execution. All three review references were applied. The new source observer passed **6/6 offline checks**, with no skips; root TypeScript and module syntax checks exited0. The initial refusal stub produced **1 pass and 5 expected failures** before implementation.
+
+The observer is serialized into the authenticated, packaged Electron42 Main process with the existing exact command-link proof flag. It binds the receiver PID, executable, fixture URL and random nonce, records bounded matching/unexpected counts without retaining unexpected URLs, and removes only its own listener. It never emits a URL event. The checked cases distinguish no delivery, one exact event, duplicates, overflow, invalid contexts/owners and cleanup/re-arm. They use a fake EventEmitter and isolated VM; no Electron process, real OS delivery, native permission query, account call or product build ran. This is preparation for the actual native test.
+
+1. **P2 — Fixed Before Execution:** The agent test draft created a new VM for each observer operation, discarding the state it needed to verify. Root changed it to one context per fake receiver before the RED run. The resulting RED and GREEN exercise persistent ownership and disposal.
+
+Proving command: staged Node24.20.0 with `--experimental-strip-types --test --test-reporter=tap tests/raycast-system-url-delivery-observer.test.ts`. Root compiler: the same Node with `node_modules/typescript/bin/tsc --noEmit`. Both final commands exited0. Original compiler handle54953 is terminal; do not replay it. Native sender and host integration remain in task `tockteam-qwzg.8.13.10.4`; the parent’s actual OS registration/delivery acceptance and the whole goal remain open.

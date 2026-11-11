@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: arm validates the exact packaged Main owner and only attaches an observer
+ok 1 - arm validates the exact packaged Main owner and only attaches an observer
+  ---
+  duration_ms: 1.383959
+  type: 'test'
+  ...
+# Subtest: read counts the exact fixture event and never returns an unexpected URL
+ok 2 - read counts the exact fixture event and never returns an unexpected URL
+  ---
+  duration_ms: 0.529666
+  type: 'test'
+  ...
+# Subtest: duplicate fixture deliveries remain distinguishable and counters cap with overflow
+ok 3 - duplicate fixture deliveries remain distinguishable and counters cap with overflow
+  ---
+  duration_ms: 0.481667
+  type: 'test'
+  ...
+# Subtest: dispose removes only the captured observer and permits a fresh arm
+ok 4 - dispose removes only the captured observer and permits a fresh arm
+  ---
+  duration_ms: 0.576416
+  type: 'test'
+  ...
+# Subtest: invalid owner contexts and requests fail before attaching any listener
+ok 5 - invalid owner contexts and requests fail before attaching any listener
+  ---
+  duration_ms: 3.921708
+  type: 'test'
+  ...
+# Subtest: a second arm cannot overwrite state, and another owner cannot read or dispose it
+ok 6 - a second arm cannot overwrite state, and another owner cannot read or dispose it
+  ---
+  duration_ms: 0.77075
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 74.638583

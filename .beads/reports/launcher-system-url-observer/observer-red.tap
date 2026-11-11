@@ -1,0 +1,121 @@
+TAP version 13
+# Subtest: arm validates the exact packaged Main owner and only attaches an observer
+not ok 1 - arm validates the exact packaged Main owner and only attaches an observer
+  ---
+  duration_ms: 0.965542
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:72:1'
+  failureType: 'testCodeFailure'
+  error: 'System URL delivery observer is not implemented'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    observePackagedSystemUrl (evalmachine.<anonymous>:2:9)
+    evalmachine.<anonymous>:3:3
+    Script.runInContext (node:vm:149:12)
+    runInContext (node:vm:301:6)
+    Object.invoke (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:62:19)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:75:20)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: read counts the exact fixture event and never returns an unexpected URL
+not ok 2 - read counts the exact fixture event and never returns an unexpected URL
+  ---
+  duration_ms: 0.369041
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:85:1'
+  failureType: 'testCodeFailure'
+  error: 'System URL delivery observer is not implemented'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    observePackagedSystemUrl (evalmachine.<anonymous>:2:9)
+    evalmachine.<anonymous>:3:3
+    Script.runInContext (node:vm:149:12)
+    runInContext (node:vm:301:6)
+    Object.invoke (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:62:19)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:87:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+  ...
+# Subtest: duplicate fixture deliveries remain distinguishable and counters cap with overflow
+not ok 3 - duplicate fixture deliveries remain distinguishable and counters cap with overflow
+  ---
+  duration_ms: 0.351875
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:101:1'
+  failureType: 'testCodeFailure'
+  error: 'System URL delivery observer is not implemented'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    observePackagedSystemUrl (evalmachine.<anonymous>:2:9)
+    evalmachine.<anonymous>:3:3
+    Script.runInContext (node:vm:149:12)
+    runInContext (node:vm:301:6)
+    Object.invoke (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:62:19)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:103:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+  ...
+# Subtest: dispose removes only the captured observer and permits a fresh arm
+not ok 4 - dispose removes only the captured observer and permits a fresh arm
+  ---
+  duration_ms: 0.325083
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:119:1'
+  failureType: 'testCodeFailure'
+  error: 'System URL delivery observer is not implemented'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    observePackagedSystemUrl (evalmachine.<anonymous>:2:9)
+    evalmachine.<anonymous>:3:3
+    Script.runInContext (node:vm:149:12)
+    runInContext (node:vm:301:6)
+    Object.invoke (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:62:19)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:121:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+  ...
+# Subtest: invalid owner contexts and requests fail before attaching any listener
+ok 5 - invalid owner contexts and requests fail before attaching any listener
+  ---
+  duration_ms: 3.536
+  type: 'test'
+  ...
+# Subtest: a second arm cannot overwrite state, and another owner cannot read or dispose it
+not ok 6 - a second arm cannot overwrite state, and another owner cannot read or dispose it
+  ---
+  duration_ms: 0.303208
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:160:1'
+  failureType: 'testCodeFailure'
+  error: 'System URL delivery observer is not implemented'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    observePackagedSystemUrl (evalmachine.<anonymous>:2:9)
+    evalmachine.<anonymous>:3:3
+    Script.runInContext (node:vm:149:12)
+    runInContext (node:vm:301:6)
+    Object.invoke (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:62:19)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-observer.test.ts:162:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 1
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75.662
