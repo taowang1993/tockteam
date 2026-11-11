@@ -1,0 +1,137 @@
+{
+  "schema": "current-allowed-source-acceptance/v1",
+  "head": "91854d34a42d23625136d821063e7f87e06f3250",
+  "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+  "selection": {
+    "ts": 1012,
+    "supplementalMjs": 1,
+    "selectedFiles": 1013,
+    "totalInventoryFiles": 1016,
+    "prohibited": [
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ],
+    "displayHeld": [
+      "tests/tocktutor-graph-validation-contrast.test.ts"
+    ]
+  },
+  "default": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-root-verified.json",
+      "bytes": 742369,
+      "sha256": "14cd9c47eadc8fa87d0b27b8d27052c80b1b28a92080bfdf441040f731729315"
+    },
+    "counts": {
+      "tests": 6975,
+      "pass": 6928,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 47,
+      "todo": 0
+    },
+    "originalWrapperSession": 38107,
+    "originalWrapperExit": 1,
+    "testExit": 0,
+    "residueOnly": true
+  },
+  "controlled26": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/controlled26-current.json",
+      "bytes": 10895,
+      "sha256": "0a608e1b235572b3762c956312b2af42b398631ed4616be614af584429ccb667"
+    },
+    "counts": {
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "originalWrapperSession": 57886,
+    "originalWrapperExit": 1,
+    "testExit": 0,
+    "residueOnly": true,
+    "exactSkippedCasesReplaced": true
+  },
+  "mergedDistinctCases": {
+    "tests": 6975,
+    "pass": 6954,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 21,
+    "todo": 0
+  },
+  "retirements": [
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-root-verified-retirement.json",
+        "bytes": 431,
+        "sha256": "efb3494ac53f46ee8a06336e582f971fcccc0edaed20c70267c38e0745999b79"
+      },
+      "entries": 1487,
+      "observedAbsent": 2217,
+      "retired": true
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/controlled26-current-retirement.json",
+        "bytes": 428,
+        "sha256": "2b58500768b3173e070c3adfda883b6e6b22556dbcee2421a83d55926c29196c"
+      },
+      "entries": 1508,
+      "observedAbsent": 57,
+      "retired": true
+    }
+  ],
+  "typecheck": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/fixture-repair-types.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "session": 67069,
+    "terminal": 0,
+    "args": [
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "--incremental",
+      "false",
+      "--pretty",
+      "false"
+    ],
+    "sourceLineage": "Exact tested TypeScript bytes were committed at 91854d34; no source edits after typecheck."
+  },
+  "skipReadback": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-skip-readback.json",
+    "bytes": 742,
+    "sha256": "e6823089d2d7ede07b5f23b37b7ff833979825e48d5c5a4c9d0e27e05e31d958"
+  },
+  "sourceInventory": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/inventory-current-root-verified.json",
+    "bytes": 470518,
+    "sha256": "c26eb86b2f152d8faabb00dfe381f2a988890d04a90f11e6266f27a432c48be3"
+  },
+  "sourceDelta": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/inventory-delta-verified.json",
+    "bytes": 68725,
+    "sha256": "a9f6189a1fbb2885ca97e1c1eaf34a4fd5409147e14cea7def81471e5ae32d0a"
+  },
+  "protectedEach": {
+    "tracked": 16369,
+    "outputs": 207,
+    "staged": 5,
+    "changed": 0,
+    "cacheAdded": 0,
+    "cacheRemoved": 0
+  },
+  "allowedSourceGatePassed": true,
+  "wholeSourceGateComplete": false,
+  "requirementAcceptanceComplete": false,
+  "wholeGoalComplete": false,
+  "limits": [
+    "The exact three held selectors and 21 remaining conditional/platform skips are recorded separately; no compatibility exclusion is added and no required held gate is inferred complete.",
+    "Final coordinated build/stage, current package matrix, actual OS effects/delivery, providers, accessibility and human acceptance remain separate.",
+    "Canary/focused checks overlap the full suite and are not added to these merged counts."
+  ]
+}

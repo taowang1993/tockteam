@@ -1,0 +1,120 @@
+TAP version 13
+# Subtest: guarded Mac startup failure retires the exact app without using its closed group number
+    # Subtest: placement rejected after close
+    ok 1 - placement rejected after close
+      ---
+      duration_ms: 2.772334
+      type: 'test'
+      ...
+    # Subtest: missing IPC
+    ok 2 - missing IPC
+      ---
+      duration_ms: 1.025666
+      type: 'test'
+      ...
+    # Subtest: a proof worker retains an observed detached descendant after its own close
+    ok 3 - a proof worker retains an observed detached descendant after its own close
+      ---
+      duration_ms: 0.528375
+      type: 'test'
+      ...
+    # Subtest: a watched app retires a descendant observed between startup and normal close
+    ok 4 - a watched app retires a descendant observed between startup and normal close
+      ---
+      duration_ms: 264.796583
+      type: 'test'
+      ...
+    # Subtest: a watched app refuses a replacement group and keeps the original owner for a retry
+    ok 5 - a watched app refuses a replacement group and keeps the original owner for a retry
+      ---
+      duration_ms: 0.499542
+      type: 'test'
+      ...
+    # Subtest: a reused group or unregistered handle grants no authority to the verifier
+    ok 6 - a reused group or unregistered handle grants no authority to the verifier
+      ---
+      duration_ms: 0.21625
+      type: 'test'
+      ...
+    # Subtest: installed first-use reports reused and marker-only processes without signaling them
+    ok 7 - installed first-use reports reused and marker-only processes without signaling them
+      ---
+      duration_ms: 0.582333
+      type: 'test'
+      ...
+    # Subtest: installed first-use retains a detached descendant that survives the app exit
+    ok 8 - installed first-use retains a detached descendant that survives the app exit
+      ---
+      duration_ms: 0.216708
+      type: 'test'
+      ...
+    # Subtest: an empty final scan cannot substitute for verified first-use process retirement
+    ok 9 - an empty final scan cannot substitute for verified first-use process retirement
+      ---
+      duration_ms: 0.166334
+      type: 'test'
+      ...
+    1..9
+ok 1 - guarded Mac startup failure retires the exact app without using its closed group number
+  ---
+  duration_ms: 430.123125
+  type: 'test'
+  ...
+# Subtest: owned HUD observation rejects invalid profile, flag, and nonce before hooks
+ok 2 - owned HUD observation rejects invalid profile, flag, and nonce before hooks
+  ---
+  duration_ms: 2.334458
+  type: 'test'
+  ...
+# Subtest: owned HUD observation captures a synthetic show, observes outcome and natural close, then restores hooks
+ok 3 - owned HUD observation captures a synthetic show, observes outcome and natural close, then restores hooks
+  ---
+  duration_ms: 0.65225
+  type: 'test'
+  ...
+# Subtest: owned HUD observation captures showInactive without a show event
+ok 4 - owned HUD observation captures showInactive without a show event
+  ---
+  duration_ms: 0.2305
+  type: 'test'
+  ...
+# Subtest: owned HUD observation preserves native pixels when representation scale differs from display scale
+ok 5 - owned HUD observation preserves native pixels when representation scale differs from display scale
+  ---
+  duration_ms: 0.192792
+  type: 'test'
+  ...
+# Subtest: owned HUD observation refuses capture failure and short reading while finish restores hooks
+    # Subtest: capture failure
+    ok 1 - capture failure
+      ---
+      duration_ms: 0.479042
+      type: 'test'
+      ...
+    # Subtest: short reading
+    ok 2 - short reading
+      ---
+      duration_ms: 0.774958
+      type: 'test'
+      ...
+    1..2
+ok 6 - owned HUD observation refuses capture failure and short reading while finish restores hooks
+  ---
+  duration_ms: 1.458875
+  type: 'test'
+  ...
+# Subtest: owned child stop escalates when necessary and waits for process closure
+ok 7 - owned child stop escalates when necessary and waits for process closure
+  ---
+  duration_ms: 45.434459
+  type: 'test'
+  ...
+1..7
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 482.434041

@@ -1,0 +1,192 @@
+TAP version 13
+# Subtest: view captures app appearance before import and a later launch gets the new snapshot
+ok 1 - view captures app appearance before import and a later launch gets the new snapshot
+  ---
+  duration_ms: 3959.276542
+  type: 'test'
+  ...
+# Private fixture retained at /private/var/tmp/tt-root.noindex-WD62dy/appearance-bLgqro; supported owner supplies whole-tree cleanup.
+# Subtest: no-view captures app appearance before import and a later launch gets the new snapshot
+ok 2 - no-view captures app appearance before import and a later launch gets the new snapshot
+  ---
+  duration_ms: 3980.23075
+  type: 'test'
+  ...
+# Private fixture retained at /private/var/tmp/tt-root.noindex-WD62dy/appearance-LVAqIq; supported owner supplies whole-tree cleanup.
+# Subtest: menu-bar captures app appearance before import and a later launch gets the new snapshot
+ok 3 - menu-bar captures app appearance before import and a later launch gets the new snapshot
+  ---
+  duration_ms: 3912.410208
+  type: 'test'
+  ...
+# Private fixture retained at /private/var/tmp/tt-root.noindex-WD62dy/appearance-s5OLKw; supported owner supplies whole-tree cleanup.
+# Subtest: an unavailable appearance remains explicit and malformed provider data never spawns a command
+ok 4 - an unavailable appearance remains explicit and malformed provider data never spawns a command
+  ---
+  duration_ms: 3814.680208
+  type: 'test'
+  ...
+# Private fixture retained at /private/var/tmp/tt-root.noindex-WD62dy/appearance-QKegYw; supported owner supplies whole-tree cleanup.
+# Subtest: selected view manual commands receive matching truthful SDK and top-level launch information
+ok 5 - selected view manual commands receive matching truthful SDK and top-level launch information
+  ---
+  duration_ms: 3968.229333
+  type: 'test'
+  ...
+# Manager closed groups 19346, 19380; supported owner supplies whole-tree cleanup.
+# Subtest: selected no-view manual commands receive matching truthful SDK and top-level launch information
+ok 6 - selected no-view manual commands receive matching truthful SDK and top-level launch information
+  ---
+  duration_ms: 3976.152167
+  type: 'test'
+  ...
+# Manager closed groups 19420, 19457; supported owner supplies whole-tree cleanup.
+# Subtest: selected menu-bar manual commands receive matching truthful SDK and top-level launch information
+ok 7 - selected menu-bar manual commands receive matching truthful SDK and top-level launch information
+  ---
+  duration_ms: 3913.769959
+  type: 'test'
+  ...
+# Manager closed groups 19496, 19530; supported owner supplies whole-tree cleanup.
+# Subtest: SDK launch metadata rejects unsupported and malformed providers without replacing active capability state
+ok 8 - SDK launch metadata rejects unsupported and malformed providers without replacing active capability state
+  ---
+  duration_ms: 1989.537292
+  type: 'test'
+  ...
+# Manager closed groups 19569; supported owner supplies whole-tree cleanup.
+# Subtest: view launch inputs survive the approved snapshot and reach import-time context and immutable command props
+ok 9 - view launch inputs survive the approved snapshot and reach import-time context and immutable command props
+  ---
+  duration_ms: 3706.793167
+  type: 'test'
+  ...
+# Private fixture retained at /private/var/tmp/tt-root.noindex-WD62dy/launch-input-Uy704X; supported owner supplies whole-tree cleanup.
+# Subtest: no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props
+ok 10 - no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props
+  ---
+  duration_ms: 3618.40225
+  type: 'test'
+  ...
+# Private fixture retained at /private/var/tmp/tt-root.noindex-WD62dy/launch-input-ZHxqXS; supported owner supplies whole-tree cleanup.
+# Subtest: menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props
+ok 11 - menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props
+  ---
+  duration_ms: 3551.076875
+  type: 'test'
+  ...
+# Private fixture retained at /private/var/tmp/tt-root.noindex-WD62dy/launch-input-lfLOXq; supported owner supplies whole-tree cleanup.
+# Subtest: rejected launch inputs never import a command or create support data and do not prevent a valid next launch
+ok 12 - rejected launch inputs never import a command or create support data and do not prevent a valid next launch
+  ---
+  duration_ms: 1818.098791
+  type: 'test'
+  ...
+# Private fixture retained at /private/var/tmp/tt-root.noindex-WD62dy/launch-rejection-RpNJpz; supported owner supplies whole-tree cleanup.
+# Subtest: modern and legacy choosers wait for selection and native acceptance before invoking onOpen
+ok 13 - modern and legacy choosers wait for selection and native acceptance before invoking onOpen
+  ---
+  duration_ms: 2070.32
+  type: 'test'
+  ...
+# Fixture data retained at /private/var/tmp/tt-root.noindex-WD62dy/open-with-RL5t1X; native process cleanup is checked by its supported owner.
+# Subtest: Open With looks up web applications privately and opens only after an application is chosen
+ok 14 - Open With looks up web applications privately and opens only after an application is chosen
+  ---
+  duration_ms: 1938.94875
+  type: 'test'
+  ...
+# Fixture data retained at /private/var/tmp/tt-root.noindex-WD62dy/open-with-Ocr9V9; native process cleanup is checked by its supported owner.
+# Subtest: lookup refusal, opening refusal and callback errors stay retryable without effect replay
+ok 15 - lookup refusal, opening refusal and callback errors stay retryable without effect replay
+  ---
+  duration_ms: 1995.796125
+  type: 'test'
+  ...
+# Fixture data retained at /private/var/tmp/tt-root.noindex-WD62dy/open-with-R2IhS4; native process cleanup is checked by its supported owner.
+# Subtest: empty and malformed app lists remain honest empty/error states without any native request
+ok 16 - empty and malformed app lists remain honest empty/error states without any native request
+  ---
+  duration_ms: 1945.5215
+  type: 'test'
+  ...
+# Fixture data retained at /private/var/tmp/tt-root.noindex-WD62dy/open-with-yOT2Zc; native process cleanup is checked by its supported owner.
+# Subtest: large app lists page within the action limit and search the entire admitted collection
+ok 17 - large app lists page within the action limit and search the entire admitted collection
+  ---
+  duration_ms: 1993.756625
+  type: 'test'
+  ...
+# Fixture data retained at /private/var/tmp/tt-root.noindex-WD62dy/open-with-jkPCuo; native process cleanup is checked by its supported owner.
+# Subtest: Back discards a late lookup instead of reopening the chooser over the original screen
+ok 18 - Back discards a late lookup instead of reopening the chooser over the original screen
+  ---
+  duration_ms: 1956.376542
+  type: 'test'
+  ...
+# Fixture data retained at /private/var/tmp/tt-root.noindex-WD62dy/open-with-42tluP; native process cleanup is checked by its supported owner.
+# Subtest: owner close aborts pending chooser reads and refuses late application data
+ok 19 - owner close aborts pending chooser reads and refuses late application data
+  ---
+  duration_ms: 1941.807958
+  type: 'test'
+  ...
+# Fixture data retained at /private/var/tmp/tt-root.noindex-WD62dy/open-with-1MxHYH; native process cleanup is checked by its supported owner.
+# Subtest: List and Grid share a directly called, section-aware default and a single owned initialization callback
+ok 20 - List and Grid share a directly called, section-aware default and a single owned initialization callback
+  ---
+  duration_ms: 2055.486292
+  type: 'test'
+  ...
+# Fixture retained at /private/var/tmp/tt-root.noindex-WD62dy/search-dropdown-bJvQfX; whole native tree cleanup is checked by the supported owner.
+# Subtest: child-only delayed choices initialize once and explicit defaults are used only when present
+ok 21 - child-only delayed choices initialize once and explicit defaults are used only when present
+  ---
+  duration_ms: 1948.920166
+  type: 'test'
+  ...
+# Fixture retained at /private/var/tmp/tt-root.noindex-WD62dy/search-dropdown-I2Ea7k; whole native tree cleanup is checked by the supported owner.
+# Subtest: controlled values override defaults and async edits/searches retain ownership without native authority
+ok 22 - controlled values override defaults and async edits/searches retain ownership without native authority
+  ---
+  duration_ms: 1979.926042
+  type: 'test'
+  ...
+# Fixture retained at /private/var/tmp/tt-root.noindex-WD62dy/search-dropdown-MONUEQ; whole native tree cleanup is checked by the supported owner.
+# Subtest: opt-in remembered values survive cold starts and remain isolated by extension and command
+ok 23 - opt-in remembered values survive cold starts and remain isolated by extension and command
+  ---
+  duration_ms: 7859.183625
+  type: 'test'
+  ...
+# Fixture retained at /private/var/tmp/tt-root.noindex-WD62dy/search-dropdown-4mB7cS; whole native tree cleanup is checked by the supported owner.
+# Subtest: failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority
+ok 24 - failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority
+  ---
+  duration_ms: 1882.645209
+  type: 'test'
+  ...
+# Fixture retained at /private/var/tmp/tt-root.noindex-WD62dy/search-dropdown-wV1o7u; whole native tree cleanup is checked by the supported owner.
+# Subtest: leaving the screen retires old dropdown handles and Back keeps the mounted selection
+ok 25 - leaving the screen retires old dropdown handles and Back keeps the mounted selection
+  ---
+  duration_ms: 1855.984375
+  type: 'test'
+  ...
+# Fixture retained at /private/var/tmp/tt-root.noindex-WD62dy/search-dropdown-sBW1Gg; whole native tree cleanup is checked by the supported owner.
+# Subtest: owner close rejects a pending dropdown search and never transfers it to a replacement command
+ok 26 - owner close rejects a pending dropdown search and never transfers it to a replacement command
+  ---
+  duration_ms: 1851.184292
+  type: 'test'
+  ...
+# Fixture retained at /private/var/tmp/tt-root.noindex-WD62dy/search-dropdown-N6W2k0; whole native tree cleanup is checked by the supported owner.
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26680.957541

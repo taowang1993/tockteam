@@ -1,0 +1,65 @@
+{
+  "schema": "current-notice-lineage-verification/v1",
+  "copies": [
+    {
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/notice-audit.k4H7YC/audit.json",
+        "bytes": 2610,
+        "sha256": "11453bd4bf6fa417f7a922c7b7135c2e124532e07920aee6eb0ea451fb72bfeb"
+      },
+      "archive": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-release-lineage/prior-notice-audit.json",
+        "bytes": 2610,
+        "sha256": "11453bd4bf6fa417f7a922c7b7135c2e124532e07920aee6eb0ea451fb72bfeb"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-owned-hud-native/evidence/repack.json",
+        "bytes": 9272,
+        "sha256": "b79742addbd84c8e211c1ce08e01493e50d5b1951c62e768ae81d2b455faf64b"
+      },
+      "archive": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-release-lineage/f25-repack.json",
+        "bytes": 9272,
+        "sha256": "b79742addbd84c8e211c1ce08e01493e50d5b1951c62e768ae81d2b455faf64b"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-owned-hud-native/evidence/package.json",
+        "bytes": 3674,
+        "sha256": "37ff9a66ec63d480b80ece366e9292498a5d0c19cf7ff1d1d964396310856535"
+      },
+      "archive": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-release-lineage/f25-package.json",
+        "bytes": 3674,
+        "sha256": "37ff9a66ec63d480b80ece366e9292498a5d0c19cf7ff1d1d964396310856535"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/THIRD_PARTY_NOTICES.md",
+        "bytes": 22418,
+        "sha256": "571671d58aa082ec70b6fd09a06b103b43840c250cbab91af34341a5026bd297"
+      },
+      "archive": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-release-lineage/retained-THIRD_PARTY_NOTICES.md",
+        "bytes": 22418,
+        "sha256": "571671d58aa082ec70b6fd09a06b103b43840c250cbab91af34341a5026bd297"
+      }
+    }
+  ],
+  "lineage": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-release-lineage/lineage.json",
+    "bytes": 6069,
+    "sha256": "6c76e73fdf72e6754760feb31d8189c60414183120c5866e110ffc79b85d0f9c"
+  },
+  "report": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-release-lineage/report.md",
+    "bytes": 1307,
+    "sha256": "cabb24da485538085c9230eb37ba330006267df991534d71c8a2d60bb3648175"
+  },
+  "allInputPinsVerified": true,
+  "confirmedNewProductFindings": 0
+}

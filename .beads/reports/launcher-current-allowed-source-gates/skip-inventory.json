@@ -1,0 +1,592 @@
+{
+  "schema": "launcher-prior-full-attempt-skips/v1",
+  "status": "historical skip inventory for the failed prior full attempt; not current full-suite acceptance",
+  "source": {
+    "tapPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-root-final.tap",
+    "runPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-root-final.json",
+    "head": "fc8d7a741e24a915f264945d70b808e6f6cf4304",
+    "terminal": {
+      "code": 1,
+      "signal": null
+    },
+    "counts": {
+      "tests": 6975,
+      "pass": 6924,
+      "fail": 4,
+      "cancelled": 0,
+      "skipped": 47,
+      "todo": 0
+    },
+    "ownedChildRetired": true,
+    "rootRetired": false,
+    "residueCount": 217
+  },
+  "currentLiveRun": "A separate full run was live when this inventory was prepared; this historical TAP does not describe or decide that run.",
+  "totals": {
+    "tapSkipRecords": 47,
+    "byCategory": {
+      "platform-linux": 7,
+      "optional-local-evidence": 3,
+      "external-provider-or-artifact": 4,
+      "long-duration-controlled": 1,
+      "controlled-owned-runtime": 26,
+      "macos-native-compiler": 6
+    }
+  },
+  "controlled26Cohort": {
+    "count": 26,
+    "files": [
+      "tests/user-raycast-appearance-runtime.test.ts",
+      "tests/user-raycast-launch.test.ts",
+      "tests/user-raycast-open-with-runtime.test.ts",
+      "tests/user-raycast-search-dropdown-runtime.test.ts"
+    ],
+    "groupCounts": {
+      "appearance": 4,
+      "launch": 8,
+      "openWith": 7,
+      "searchDropdown": 7
+    },
+    "priorSeparateRun": "The handoff identifies these same 26 controlled Appearance/Launch/OpenWith/SearchDropdown cases as separately run earlier. This inventory only records their skips in the failed prior full attempt; it does not restate or validate those earlier results.",
+    "permissionCalibration": "The TOCKTEAM_OWNED_CHECK_ROOT condition selects fixture location and skip state only. It does not itself establish authorization; these cases build and run first-party fixture children with synthetic data/effects."
+  },
+  "categoryDescriptions": {
+    "controlled-owned-runtime": "Finite first-party child/runtime fixtures under the separately authorized owned-root path; synthetic provider data/effects.",
+    "platform-linux": "Linux-specific /proc/self/fd or trash semantics not runnable on this macOS host.",
+    "optional-local-evidence": "An optional exact local source/library/archive prerequisite was absent; the associated test effect is bounded and specified per record.",
+    "external-provider-or-artifact": "External model or provider integration, pinned local archive/runtime artifact, or both are required.",
+    "long-duration-controlled": "Explicit five-minute-plus idle lifetime exercise not selected.",
+    "macos-native-compiler": "Optional native compile/run or macOS helper proof; environment gates do not imply permission."
+  },
+  "skips": [
+    {
+      "index": 518,
+      "name": "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+      "tapReason": "requires a Linux /proc/self/fd parent anchor",
+      "sourceTestPath": "tests/launcher-custom-browser.test.ts",
+      "sourceAnchorLine": 125,
+      "category": "platform-linux",
+      "skipGate": "process.platform === linux; requires /proc/self/fd parent anchoring",
+      "effects": "Private filesystem fixture; POSIX descriptor behavior only.",
+      "tapSkipText": "requires a Linux /proc/self/fd parent anchor"
+    },
+    {
+      "index": 1162,
+      "name": "Linux trash deletion is bounded, home-derived, and no-follow",
+      "tapReason": "",
+      "sourceTestPath": "tests/launcher-os-trash.test.ts",
+      "sourceAnchorLine": 8,
+      "category": "platform-linux",
+      "skipGate": "skip: process.platform !== 'linux'",
+      "effects": "Home-derived temporary trash fixtures; tests are platform-specific."
+    },
+    {
+      "index": 1163,
+      "name": "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+      "tapReason": "",
+      "sourceTestPath": "tests/launcher-os-trash.test.ts",
+      "sourceAnchorLine": 22,
+      "category": "platform-linux",
+      "skipGate": "skip: process.platform !== 'linux'",
+      "effects": "Home-derived temporary trash fixtures; tests are platform-specific."
+    },
+    {
+      "index": 1164,
+      "name": "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+      "tapReason": "",
+      "sourceTestPath": "tests/launcher-os-trash.test.ts",
+      "sourceAnchorLine": 39,
+      "category": "platform-linux",
+      "skipGate": "skip: process.platform !== 'linux'",
+      "effects": "Home-derived temporary trash fixtures; tests are platform-specific."
+    },
+    {
+      "index": 1165,
+      "name": "Linux trash deletion observes cancellation and does not leak descriptors",
+      "tapReason": "",
+      "sourceTestPath": "tests/launcher-os-trash.test.ts",
+      "sourceAnchorLine": 58,
+      "category": "platform-linux",
+      "skipGate": "skip: process.platform !== 'linux'",
+      "effects": "Home-derived temporary trash fixtures; tests are platform-specific."
+    },
+    {
+      "index": 1166,
+      "name": "Linux trash deletion rejects a symlinked fixed directory",
+      "tapReason": "",
+      "sourceTestPath": "tests/launcher-os-trash.test.ts",
+      "sourceAnchorLine": 75,
+      "category": "platform-linux",
+      "skipGate": "skip: process.platform !== 'linux'",
+      "effects": "Home-derived temporary trash fixtures; tests are platform-specific."
+    },
+    {
+      "index": 1167,
+      "name": "Linux Trash capability stays fail-closed when an open root is moved outside",
+      "tapReason": "",
+      "sourceTestPath": "tests/launcher-os-trash.test.ts",
+      "sourceAnchorLine": 89,
+      "category": "platform-linux",
+      "skipGate": "skip: process.platform !== 'linux'",
+      "effects": "Home-derived temporary trash fixtures; tests are platform-specific."
+    },
+    {
+      "index": 1702,
+      "name": "optional local research samples match pinned source and command blobs without executing them",
+      "tapReason": "set RAYCAST_EXTENSION_SAMPLES to verify the separately stored upstream source snapshot",
+      "sourceTestPath": "tests/raycast-compatibility-matrix.test.ts",
+      "sourceAnchorLine": 26,
+      "category": "optional-local-evidence",
+      "skipGate": "RAYCAST_EXTENSION_SAMPLES must name the separately stored upstream snapshot",
+      "effects": "Hashes/reads pinned local samples only; test title explicitly says it does not execute them.",
+      "tapSkipText": "set RAYCAST_EXTENSION_SAMPLES to verify the separately stored upstream source snapshot"
+    },
+    {
+      "index": 1919,
+      "name": "a signal during successful consumer finalization cannot publish acceptance",
+      "tapReason": "",
+      "sourceTestPath": "tests/search-index-consumer.test.ts",
+      "sourceAnchorLine": 78,
+      "category": "external-provider-or-artifact",
+      "skipGate": "Darwin and TOCKTEAM_INDEX_CONSUMER_MODEL=1",
+      "effects": "Uses configured credentials, fresh packages, and two real model tasks; deliberately excluded absent that prerequisite."
+    },
+    {
+      "index": 2114,
+      "name": "the actual pinned Playwright CDP failure path creates and cleans only admitted artifacts",
+      "tapReason": "Set the exact admitted Playwright package path for this real-library check",
+      "sourceTestPath": "tests/tocktutor-graph-capture-handoff.test.ts",
+      "sourceAnchorLine": 85,
+      "category": "optional-local-evidence",
+      "skipGate": "TOCKTEAM_GRAPH_PLAYWRIGHT_MODULE must provide the exact admitted Playwright package path",
+      "effects": "Real package binding against a synthetic localhost WebSocket/CDP failure endpoint; no app is present.",
+      "tapSkipText": "Set the exact admitted Playwright package path for this real-library check"
+    },
+    {
+      "index": 2214,
+      "name": "Host activation remains live beyond fetch body timeout and disposal revokes it",
+      "tapReason": "",
+      "sourceTestPath": "tests/trusted-raycast-activation.test.ts",
+      "sourceAnchorLine": 70,
+      "category": "long-duration-controlled",
+      "skipGate": "TOCKTEAM_RAYCAST_IDLE_TEST_MS must be set; the case waits at least 305 seconds",
+      "effects": "Local in-process Host/channel lifetime test; no external provider."
+    },
+    {
+      "index": 2375,
+      "name": "reviewed Kaomoji default and search projections stay finite in disposable trust",
+      "tapReason": "",
+      "sourceTestPath": "tests/trusted-raycast-kaomoji-runtime.test.ts",
+      "sourceAnchorLine": 38,
+      "category": "external-provider-or-artifact",
+      "skipGate": "TOCKTEAM_KAOMOJI_RUNTIME_PROOF=1",
+      "effects": "Boots the pinned local Kaomoji artifact in a disposable child and records local isolation/effect checks."
+    },
+    {
+      "index": 2406,
+      "name": "configured unchanged component translates interactive input and revokes owner",
+      "tapReason": "set TRUSTED_RAYCAST_ARTIFACT_TAR for real Google integration",
+      "sourceTestPath": "tests/trusted-raycast-manager.test.ts",
+      "sourceAnchorLine": 119,
+      "category": "external-provider-or-artifact",
+      "skipGate": "POSIX host and TRUSTED_RAYCAST_ARTIFACT_TAR",
+      "effects": "Builds/runs the supplied Google Translate archive and sends a controlled translation query to its real provider.",
+      "tapSkipText": "set TRUSTED_RAYCAST_ARTIFACT_TAR for real Google integration"
+    },
+    {
+      "index": 2407,
+      "name": "configured isolated preview boots the staged runtime to first readiness and tears down cleanly",
+      "tapReason": "set TRUSTED_RAYCAST_ARTIFACT_TAR for the real preview boot",
+      "sourceTestPath": "tests/trusted-raycast-manager.test.ts",
+      "sourceAnchorLine": 168,
+      "category": "external-provider-or-artifact",
+      "skipGate": "POSIX host and TRUSTED_RAYCAST_ARTIFACT_TAR",
+      "effects": "Builds and starts the supplied runtime to first readiness; does not invoke a command.",
+      "tapSkipText": "set TRUSTED_RAYCAST_ARTIFACT_TAR for the real preview boot"
+    },
+    {
+      "index": 2417,
+      "name": "configured archive preserves all 35 source files and notice/dependency inventory",
+      "tapReason": "set TRUSTED_RAYCAST_ARTIFACT_TAR for source hash checks",
+      "sourceTestPath": "tests/trusted-raycast-package-contract.test.ts",
+      "sourceAnchorLine": 33,
+      "category": "optional-local-evidence",
+      "skipGate": "TRUSTED_RAYCAST_ARTIFACT_TAR must identify the local reviewed archive",
+      "effects": "Extracts a local tar into a temporary fixture and verifies source hashes/dependency notices; no command execution.",
+      "tapSkipText": "set TRUSTED_RAYCAST_ARTIFACT_TAR for source hash checks"
+    },
+    {
+      "index": 2786,
+      "name": "view captures app appearance before import and a later launch gets the new snapshot",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-appearance-runtime.test.ts",
+      "sourceAnchorLine": 56,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "appearance",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds a temporary first-party runtime and starts its command child; provider outputs are fixtures and global fetch/native effects are explicitly blocked.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 2787,
+      "name": "no-view captures app appearance before import and a later launch gets the new snapshot",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-appearance-runtime.test.ts",
+      "sourceAnchorLine": 56,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "appearance",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds a temporary first-party runtime and starts its command child; provider outputs are fixtures and global fetch/native effects are explicitly blocked.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 2788,
+      "name": "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-appearance-runtime.test.ts",
+      "sourceAnchorLine": 56,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "appearance",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds a temporary first-party runtime and starts its command child; provider outputs are fixtures and global fetch/native effects are explicitly blocked.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 2789,
+      "name": "an unavailable appearance remains explicit and malformed provider data never spawns a command",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-appearance-runtime.test.ts",
+      "sourceAnchorLine": 68,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "appearance",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds a temporary first-party runtime and starts its command child; provider outputs are fixtures and global fetch/native effects are explicitly blocked.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 4880,
+      "name": "selected view manual commands receive matching truthful SDK and top-level launch information",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-launch.test.ts",
+      "sourceAnchorLine": 18,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "launch",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds a temporary first-party runtime and starts command children; synthetic launch inputs and rejected-provider cases; no real provider or native effect.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 4881,
+      "name": "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-launch.test.ts",
+      "sourceAnchorLine": 18,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "launch",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds a temporary first-party runtime and starts command children; synthetic launch inputs and rejected-provider cases; no real provider or native effect.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 4882,
+      "name": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-launch.test.ts",
+      "sourceAnchorLine": 18,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "launch",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds a temporary first-party runtime and starts command children; synthetic launch inputs and rejected-provider cases; no real provider or native effect.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 4883,
+      "name": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-launch.test.ts",
+      "sourceAnchorLine": 65,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "launch",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds a temporary first-party runtime and starts command children; synthetic launch inputs and rejected-provider cases; no real provider or native effect.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 4884,
+      "name": "view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-launch.test.ts",
+      "sourceAnchorLine": 107,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "launch",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds a temporary first-party runtime and starts command children; synthetic launch inputs and rejected-provider cases; no real provider or native effect.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 4885,
+      "name": "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-launch.test.ts",
+      "sourceAnchorLine": 107,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "launch",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds a temporary first-party runtime and starts command children; synthetic launch inputs and rejected-provider cases; no real provider or native effect.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 4886,
+      "name": "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-launch.test.ts",
+      "sourceAnchorLine": 107,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "launch",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds a temporary first-party runtime and starts command children; synthetic launch inputs and rejected-provider cases; no real provider or native effect.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 4887,
+      "name": "rejected launch inputs never import a command or create support data and do not prevent a valid next launch",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-launch.test.ts",
+      "sourceAnchorLine": 158,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "launch",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds a temporary first-party runtime and starts command children; synthetic launch inputs and rejected-provider cases; no real provider or native effect.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 5063,
+      "name": "native menu artwork decodes and paints bounded pixels by appearance",
+      "tapReason": "",
+      "sourceTestPath": "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+      "sourceAnchorLine": 241,
+      "category": "macos-native-compiler",
+      "skipGate": "Darwin and TOCKTEAM_RAYCAST_ARTWORK_PIXELS_MODE=compile or run",
+      "effects": "Compiles and optionally executes a bounded native pixel decoder in a private fixture."
+    },
+    {
+      "index": 5223,
+      "name": "the packaged macOS read helper and its bounded Host executor handle controlled data",
+      "tapReason": "Requires a separately authorized owned macOS verification run",
+      "sourceTestPath": "tests/user-raycast-native-applications-runtime.test.ts",
+      "sourceAnchorLine": 18,
+      "category": "macos-native-compiler",
+      "skipGate": "Darwin and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; requires a separately authorized owned macOS verification run.",
+      "effects": "Builds/runs the packaged native helper against a synthetic Applications fixture.",
+      "tapSkipText": "Requires a separately authorized owned macOS verification run"
+    },
+    {
+      "index": 5505,
+      "name": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-open-with-runtime.test.ts",
+      "sourceAnchorLine": 56,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "open-with",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds/runs a temporary first-party child; application lookup/open callbacks use synthetic fixtures, with no real app launch.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 5506,
+      "name": "Open With looks up web applications privately and opens only after an application is chosen",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-open-with-runtime.test.ts",
+      "sourceAnchorLine": 70,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "open-with",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds/runs a temporary first-party child; application lookup/open callbacks use synthetic fixtures, with no real app launch.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 5507,
+      "name": "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-open-with-runtime.test.ts",
+      "sourceAnchorLine": 85,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "open-with",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds/runs a temporary first-party child; application lookup/open callbacks use synthetic fixtures, with no real app launch.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 5508,
+      "name": "empty and malformed app lists remain honest empty/error states without any native request",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-open-with-runtime.test.ts",
+      "sourceAnchorLine": 98,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "open-with",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds/runs a temporary first-party child; application lookup/open callbacks use synthetic fixtures, with no real app launch.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 5509,
+      "name": "large app lists page within the action limit and search the entire admitted collection",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-open-with-runtime.test.ts",
+      "sourceAnchorLine": 106,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "open-with",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds/runs a temporary first-party child; application lookup/open callbacks use synthetic fixtures, with no real app launch.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 5510,
+      "name": "Back discards a late lookup instead of reopening the chooser over the original screen",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-open-with-runtime.test.ts",
+      "sourceAnchorLine": 118,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "open-with",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds/runs a temporary first-party child; application lookup/open callbacks use synthetic fixtures, with no real app launch.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 5511,
+      "name": "owner close aborts pending chooser reads and refuses late application data",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-open-with-runtime.test.ts",
+      "sourceAnchorLine": 126,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "open-with",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds/runs a temporary first-party child; application lookup/open callbacks use synthetic fixtures, with no real app launch.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 6075,
+      "name": "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "sourceAnchorLine": 52,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "search-dropdown",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds/runs a temporary first-party child; synthetic List/Grid dropdown callbacks and state, native effects are fixture controlled.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 6076,
+      "name": "child-only delayed choices initialize once and explicit defaults are used only when present",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "sourceAnchorLine": 64,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "search-dropdown",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds/runs a temporary first-party child; synthetic List/Grid dropdown callbacks and state, native effects are fixture controlled.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 6077,
+      "name": "controlled values override defaults and async edits/searches retain ownership without native authority",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "sourceAnchorLine": 72,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "search-dropdown",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds/runs a temporary first-party child; synthetic List/Grid dropdown callbacks and state, native effects are fixture controlled.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 6078,
+      "name": "opt-in remembered values survive cold starts and remain isolated by extension and command",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "sourceAnchorLine": 81,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "search-dropdown",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds/runs a temporary first-party child; synthetic List/Grid dropdown callbacks and state, native effects are fixture controlled.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 6079,
+      "name": "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "sourceAnchorLine": 89,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "search-dropdown",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds/runs a temporary first-party child; synthetic List/Grid dropdown callbacks and state, native effects are fixture controlled.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 6080,
+      "name": "leaving the screen retires old dropdown handles and Back keeps the mounted selection",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "sourceAnchorLine": 96,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "search-dropdown",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds/runs a temporary first-party child; synthetic List/Grid dropdown callbacks and state, native effects are fixture controlled.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 6081,
+      "name": "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+      "tapReason": "Requires a separately authorized owned verification run",
+      "sourceTestPath": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "sourceAnchorLine": 106,
+      "category": "controlled-owned-runtime",
+      "controlledFixtureCohort": "search-dropdown",
+      "skipGate": "Requires process.platform === 'darwin' and TOCKTEAM_OWNED_CHECK_ROOT containing '.noindex-'; source describes this as a test selector only, not ownership/authority.",
+      "effects": "Builds/runs a temporary first-party child; synthetic List/Grid dropdown callbacks and state, native effects are fixture controlled.",
+      "tapSkipText": "Requires a separately authorized owned verification run"
+    },
+    {
+      "index": 6231,
+      "name": "fixed first-party SVG arcs Sink pixel coverage",
+      "tapReason": "",
+      "sourceTestPath": "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+      "sourceAnchorLine": 550,
+      "category": "macos-native-compiler",
+      "skipGate": "Darwin and TOCKTEAM_RAYCAST_ARCS_COVERAGE_MODE=compile or run",
+      "effects": "Compiles/runs bounded CoreGraphics characterization in a private temporary root."
+    },
+    {
+      "index": 6238,
+      "name": "opt-in fixed CoreGraphics path geometry is captured without rendering",
+      "tapReason": "",
+      "sourceTestPath": "tests/user-raycast-svg-curved-outline-native.test.ts",
+      "sourceAnchorLine": 336,
+      "category": "macos-native-compiler",
+      "skipGate": "Darwin and TOCKTEAM_RAYCAST_FIXED_NATIVE_GEOMETRY=1",
+      "effects": "Compiles/runs bounded CoreGraphics geometry in a private temporary root."
+    },
+    {
+      "index": 6294,
+      "name": "opt-in fixed first-party CoreGraphics fill coverage characterization",
+      "tapReason": "",
+      "sourceTestPath": "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+      "sourceAnchorLine": 356,
+      "category": "macos-native-compiler",
+      "skipGate": "Darwin and TOCKTEAM_RAYCAST_FIXED_NATIVE_COVERAGE_MODE=compile or run",
+      "effects": "Compiles/runs bounded CoreGraphics fill coverage in a private temporary root."
+    },
+    {
+      "index": 6314,
+      "name": "first-party SVG text produces native pixels through the Host walker",
+      "tapReason": "",
+      "sourceTestPath": "tests/user-raycast-svg-text-render-native.test.ts",
+      "sourceAnchorLine": 142,
+      "category": "macos-native-compiler",
+      "skipGate": "Darwin and TOCKTEAM_RAYCAST_TEXT_RENDER_MODE=compile or run",
+      "effects": "Compiles/runs bounded CoreText/CoreGraphics text fixture in a private temporary root."
+    }
+  ]
+}

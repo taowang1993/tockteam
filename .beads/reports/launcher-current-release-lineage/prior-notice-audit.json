@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "scope": "bounded-static-signed-notice-readback",
+  "sourceRevision": "d0375ab430a4c35fd2606fc76fad2de47a1b5063",
+  "packageRoot": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-H4cR2m",
+  "pins": {
+    "resultSha256": "efeb8e5e2fc23498448f2f9e255afe8f86e88bc919973db11f14c1d00ab3fc4f",
+    "receiptSha256": "aa7dca250c8364ec111f045587e928944ea68b663f3c9052249e60ba090af277",
+    "sourceNoticeSha256": "571671d58aa082ec70b6fd09a06b103b43840c250cbab91af34341a5026bd297",
+    "sourceNoticeBytes": 22418,
+    "asarLib": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@electron+asar@3.4.1/node_modules/@electron/asar/lib/asar.js",
+    "currentArchiveSha256": "cf0de5f619446ffee1a4cd043e32825a52dd83b2e4c49f9e2fdbf883c818a1ae",
+    "baselineArchiveSha256": "7aeb65d0afbe00afde52a03d79021dd54cad972410293fd626186b94db85b830"
+  },
+  "notice": {
+    "priorMatchedNoticePathCount": 51,
+    "retainedPriorPaths": 51,
+    "mismatches": [],
+    "currentNoticeMatchesSource": true,
+    "noticeExactlyExpectedWordingOnly": true,
+    "imagesUseBoundedImageLoader": true,
+    "oldImagesUnavailableClaimAbsent": true,
+    "archiveMemberDeltas": [
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "baseline": "9b733996af844ca7a7df0bd270f9b379b0dcd8045a38b6d5a3f59f59598c93fe",
+        "current": "571671d58aa082ec70b6fd09a06b103b43840c250cbab91af34341a5026bd297"
+      }
+    ],
+    "receiptArchiveDelta": [
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "sha256": "571671d58aa082ec70b6fd09a06b103b43840c250cbab91af34341a5026bd297",
+        "bytes": 22418,
+        "unpacked": false
+      }
+    ],
+    "receiptUnchangedArchiveFiles": 3895,
+    "onlyNoticeChangedInArchive": true
+  },
+  "provenance": {
+    "allPriorPathsPresentAndHashesMatch": true,
+    "inventoryPath": "dist/user-raycast/third-party-notices/inventory.json",
+    "inventoryHash": "3b9783d2c0101caa7817c7ef7fc7115e4b4ba686f8ef96936ac3e0e808b07c74"
+  },
+  "identity": {
+    "currentAppId": "ai.deepseek.tockteam-desktop",
+    "baselineAppId": "ai.deepseek.tockteam-desktop",
+    "appIdNotRaycast": true,
+    "currentPackageName": "@tockteam/desktop",
+    "baselinePackageName": "@tockteam/desktop",
+    "currentUrlSchemes": [
+      "tockteam",
+      "tocktutor"
+    ],
+    "baselineUrlSchemes": [
+      "tockteam",
+      "tocktutor"
+    ],
+    "schemesRetained": true,
+    "mainJsHashMatchesBaseline": true,
+    "mainJsReceiptMatches": true,
+    "nativeHashesMatchBaseline": true
+  },
+  "signatureReceipt": {
+    "verifyCode": 0,
+    "adhoc": true,
+    "nodeExecuted": false
+  }
+}

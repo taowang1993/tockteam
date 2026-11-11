@@ -1,0 +1,20 @@
+{
+  "schema": "current-root-skip-readback/v1",
+  "head": "91854d34a42d23625136d821063e7f87e06f3250",
+  "currentRunSha256": "14cd9c47eadc8fa87d0b27b8d27052c80b1b28a92080bfdf441040f731729315",
+  "tapSha256": "b3cbd7b1a7d4e57b5da0c4af6e3bb03ee003620a1b275ff88fcdace698b1f0de",
+  "mappingSha256": "8fa368d0e16f5a773d51594e52a915ccbb4893179dfddd3545e688997fb29a3b",
+  "actualSkipCount": 47,
+  "exactNamesMatch": true,
+  "mappedSourceFilesUnchanged": 19,
+  "categories": {
+    "platform-linux": 7,
+    "optional-local-evidence": 3,
+    "external-provider-or-artifact": 4,
+    "long-duration-controlled": 1,
+    "controlled-owned-runtime": 26,
+    "macos-native-compiler": 6
+  },
+  "controlled26Followup": "pending",
+  "remainingAfterExact26": 21
+}

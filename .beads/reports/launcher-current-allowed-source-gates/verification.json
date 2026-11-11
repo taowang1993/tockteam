@@ -1,0 +1,326 @@
+{
+  "schema": "launcher-current-allowed-source-gates/v1",
+  "sourceRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF",
+  "archiveRoot": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-allowed-source-gates",
+  "sourceHead": "91854d34a42d23625136d821063e7f87e06f3250",
+  "signedProductBaseline": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+  "report": {
+    "archivePath": "report.md",
+    "bytes": 2361,
+    "sha256": "dc580fccbaccddd11878c7ee295b55df5f4ad61ec22709386fac928ceeac8d94"
+  },
+  "artifactCountExcludingManifest": 33,
+  "byteIdenticalArtifacts": [
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-root-verified.json",
+      "archivePath": "current-root-verified.json",
+      "encoding": "identity",
+      "bytes": 742369,
+      "sha256": "14cd9c47eadc8fa87d0b27b8d27052c80b1b28a92080bfdf441040f731729315",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-root-verified.tap",
+      "archivePath": "current-root-verified.tap",
+      "encoding": "identity",
+      "bytes": 2049070,
+      "sha256": "b3cbd7b1a7d4e57b5da0c4af6e3bb03ee003620a1b275ff88fcdace698b1f0de",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-root-verified.stderr.log",
+      "archivePath": "current-root-verified.stderr.log",
+      "encoding": "identity",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-root-verified.root-integrity.json",
+      "archivePath": "current-root-verified.root-integrity.json",
+      "encoding": "identity",
+      "bytes": 135,
+      "sha256": "417cf86ddda8e2ab0aa32f34b51bb35664843f49f980274dabcc871f379a1224",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-root-verified-retirement.json",
+      "archivePath": "current-root-verified-retirement.json",
+      "encoding": "identity",
+      "bytes": 431,
+      "sha256": "efb3494ac53f46ee8a06336e582f971fcccc0edaed20c70267c38e0745999b79",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-root-verified-temporary-inventory.json",
+      "archivePath": "current-root-verified-temporary-inventory.json",
+      "encoding": "identity",
+      "bytes": 184549,
+      "sha256": "bd7a431d738274df57cea1529cfed8fe2cac82d8e5cbd33041ad31b03858fed1",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/controlled26-current.json",
+      "archivePath": "controlled26-current.json",
+      "encoding": "identity",
+      "bytes": 10895,
+      "sha256": "0a608e1b235572b3762c956312b2af42b398631ed4616be614af584429ccb667",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/controlled26-current.tap",
+      "archivePath": "controlled26-current.tap",
+      "encoding": "identity",
+      "bytes": 10375,
+      "sha256": "988551c9a1a58af3229ac68ffe63c8ae3ff6699cabcfe2b8b7bc29f060fb5e28",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/controlled26-current.stderr.log",
+      "archivePath": "controlled26-current.stderr.log",
+      "encoding": "identity",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/controlled26-current.root-integrity.json",
+      "archivePath": "controlled26-current.root-integrity.json",
+      "encoding": "identity",
+      "bytes": 135,
+      "sha256": "417cf86ddda8e2ab0aa32f34b51bb35664843f49f980274dabcc871f379a1224",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/controlled26-current-retirement.json",
+      "archivePath": "controlled26-current-retirement.json",
+      "encoding": "identity",
+      "bytes": 428,
+      "sha256": "2b58500768b3173e070c3adfda883b6e6b22556dbcee2421a83d55926c29196c",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/controlled26-current-temporary-inventory.json",
+      "archivePath": "controlled26-current-temporary-inventory.json",
+      "encoding": "identity",
+      "bytes": 177635,
+      "sha256": "d3e44ed2130da32b88d65749d0ce1fe04fabfb8fc80e9c824f55d342bc94c4e1",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-source-acceptance.json",
+      "archivePath": "current-source-acceptance.json",
+      "encoding": "identity",
+      "bytes": 4675,
+      "sha256": "aaf8fdf6ff85b2207ae5b0601affb56684d878a04f4a092840fd21b0942c4e1b",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/inventory-current-root-verified.json",
+      "archivePath": "inventory-current-root-verified.json",
+      "encoding": "identity",
+      "bytes": 470518,
+      "sha256": "c26eb86b2f152d8faabb00dfe381f2a988890d04a90f11e6266f27a432c48be3",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/inventory-delta-verified.json",
+      "archivePath": "inventory-delta-verified.json",
+      "encoding": "identity",
+      "bytes": 68725,
+      "sha256": "a9f6189a1fbb2885ca97e1c1eaf34a4fd5409147e14cea7def81471e5ae32d0a",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/inventory-controlled26-current.json",
+      "archivePath": "inventory-controlled26-current.json",
+      "encoding": "identity",
+      "bytes": 470787,
+      "sha256": "8cda9443c3cdd74ee4ceccd20d576a1fbd24377b497362b95c7f3c7d9c6cc459",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/prepare-verified-inventory.mjs",
+      "archivePath": "prepare-verified-inventory.mjs",
+      "encoding": "identity",
+      "bytes": 12253,
+      "sha256": "3b22b1bb68015e90dde33ece5609c6e5b7950ce68eb9c145d17965a50d1d917a",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/run-root.mjs",
+      "archivePath": "run-root.mjs",
+      "encoding": "identity",
+      "bytes": 12991,
+      "sha256": "91a410ac81ac389046ede2e9ae84df8a4de70a8b45113cc455575e5c6d280db8",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/run-controlled26.mjs",
+      "archivePath": "run-controlled26.mjs",
+      "encoding": "identity",
+      "bytes": 13320,
+      "sha256": "18ef1077d9633edfc9d06280f13fa99bfa458d11d1e93e4d4164e59a31440c2e",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/retire-test-root.mjs",
+      "archivePath": "retire-test-root.mjs",
+      "encoding": "identity",
+      "bytes": 3480,
+      "sha256": "7deb63ea6a155c3f68e0ecc3d9d73d3e12f5d6da5565e32c9a751095e9135ee3",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/skip-inventory.json",
+      "archivePath": "skip-inventory.json",
+      "encoding": "identity",
+      "bytes": 35908,
+      "sha256": "8fa368d0e16f5a773d51594e52a915ccbb4893179dfddd3545e688997fb29a3b",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-skip-readback.json",
+      "archivePath": "current-skip-readback.json",
+      "encoding": "identity",
+      "bytes": 742,
+      "sha256": "e6823089d2d7ede07b5f23b37b7ff833979825e48d5c5a4c9d0e27e05e31d958",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/fixture-repair-types.log",
+      "archivePath": "fixture-repair-types.log",
+      "encoding": "identity",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "evidence"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-source-canary.json",
+      "archivePath": "current-source-canary.json",
+      "encoding": "identity",
+      "bytes": 3029,
+      "sha256": "7dde499588c3679cba10ba9d2043cbc42628527b2ff53f18254d6a7f5a396f8b",
+      "classification": "earlier-overlap-canary-no-added-passes"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-source-canary.tap",
+      "archivePath": "current-source-canary.tap",
+      "encoding": "identity",
+      "bytes": 4086,
+      "sha256": "314f6e447e0b0292897e51b3e9769725f8f0b453d49a4948d0c04a03ce0a6ecd",
+      "classification": "earlier-overlap-canary-no-added-passes"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-source-canary.stderr.log",
+      "archivePath": "current-source-canary.stderr.log",
+      "encoding": "identity",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "earlier-overlap-canary-no-added-passes"
+    },
+    {
+      "sourcePath": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-source-fixture-repairs/report.md",
+      "archivePath": "prior-fixture-repairs-report.md",
+      "encoding": "identity",
+      "bytes": 3032,
+      "sha256": "e504883d7418da896fa02491d521eeaa0191e35708c7d60ea563932d9daafbbb",
+      "classification": "fixture-repair-lineage"
+    },
+    {
+      "sourcePath": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-source-fixture-repairs/verification.json",
+      "archivePath": "prior-fixture-repairs-verification.json",
+      "encoding": "identity",
+      "bytes": 11906,
+      "sha256": "9cf8ead4b5dfdd86e9fbb94f8cd87a677e0b3828d64982e8042bb1700c9d5945",
+      "classification": "fixture-repair-lineage"
+    }
+  ],
+  "compressedSnapshots": [
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-root-verified.root-integrity-before.json",
+      "archivePath": "current-root-verified.root-integrity-before.json.gz",
+      "encoding": "gzip",
+      "originalBytes": 3464553,
+      "originalSha256": "cd68dd5fcf578e5d6fe7abcc8f4cb0ca54ff21d9fb93de80202863cd2cf4bd76",
+      "archiveBytes": 734708,
+      "archiveSha256": "8b52951303599dc73f333ad58c9d66ffa525c6378eb226247778fd50b92b6fd0"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-root-verified.root-integrity-after.json",
+      "archivePath": "current-root-verified.root-integrity-after.json.gz",
+      "encoding": "gzip",
+      "originalBytes": 3464553,
+      "originalSha256": "cd68dd5fcf578e5d6fe7abcc8f4cb0ca54ff21d9fb93de80202863cd2cf4bd76",
+      "archiveBytes": 734708,
+      "archiveSha256": "8b52951303599dc73f333ad58c9d66ffa525c6378eb226247778fd50b92b6fd0"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/controlled26-current.root-integrity-before.json",
+      "archivePath": "controlled26-current.root-integrity-before.json.gz",
+      "encoding": "gzip",
+      "originalBytes": 3464553,
+      "originalSha256": "cd68dd5fcf578e5d6fe7abcc8f4cb0ca54ff21d9fb93de80202863cd2cf4bd76",
+      "archiveBytes": 734708,
+      "archiveSha256": "8b52951303599dc73f333ad58c9d66ffa525c6378eb226247778fd50b92b6fd0"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/controlled26-current.root-integrity-after.json",
+      "archivePath": "controlled26-current.root-integrity-after.json.gz",
+      "encoding": "gzip",
+      "originalBytes": 3464553,
+      "originalSha256": "cd68dd5fcf578e5d6fe7abcc8f4cb0ca54ff21d9fb93de80202863cd2cf4bd76",
+      "archiveBytes": 734708,
+      "archiveSha256": "8b52951303599dc73f333ad58c9d66ffa525c6378eb226247778fd50b92b6fd0"
+    }
+  ],
+  "sourceGitPins": {
+    "head": "91854d34a42d23625136d821063e7f87e06f3250",
+    "files": [
+      {
+        "path": "tests/user-raycast-appearance-runtime.test.ts",
+        "bytes": 7814,
+        "sha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90",
+        "gitBlob": "2b000732fe5622a98d49a81e7586f963f62d9e41",
+        "mode": 420
+      },
+      {
+        "path": "tests/user-raycast-launch.test.ts",
+        "bytes": 17116,
+        "sha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac",
+        "gitBlob": "e03fedaf3aa131d84063dfb0a35ba8b614ac7262",
+        "mode": 420
+      },
+      {
+        "path": "tests/user-raycast-open-with-runtime.test.ts",
+        "bytes": 12625,
+        "sha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8",
+        "gitBlob": "3be99342afd42d6f5e42a1adeb95c59efbf1f615",
+        "mode": 420
+      },
+      {
+        "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+        "bytes": 11635,
+        "sha256": "ba79cd670afcc7aeb80f29b4f8548bc29da9242dd18252748f37fd3780f7305a",
+        "gitBlob": "1361132659dc471262c1827b2d4b115bf047d769",
+        "mode": 420
+      }
+    ]
+  },
+  "fixtureRepairLineage": {
+    "report": {
+      "sourcePath": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-source-fixture-repairs/report.md",
+      "archivePath": "prior-fixture-repairs-report.md",
+      "bytes": 3032,
+      "sha256": "e504883d7418da896fa02491d521eeaa0191e35708c7d60ea563932d9daafbbb"
+    },
+    "verification": {
+      "sourcePath": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-source-fixture-repairs/verification.json",
+      "archivePath": "prior-fixture-repairs-verification.json",
+      "bytes": 11906,
+      "sha256": "9cf8ead4b5dfdd86e9fbb94f8cd87a677e0b3828d64982e8042bb1700c9d5945"
+    }
+  },
+  "canaryClassification": "Copied unchanged as overlapping canary evidence only; wrapper output was lost, no exit claim.",
+  "manifestSelfHashExcluded": true
+}

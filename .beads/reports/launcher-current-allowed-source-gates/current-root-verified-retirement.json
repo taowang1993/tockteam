@@ -1,0 +1,16 @@
+{
+  "root": "/private/var/tmp/tt-root.noindex-o8YpwI",
+  "identity": {
+    "dev": 16777234,
+    "ino": 579458660,
+    "uid": 501,
+    "gid": 20,
+    "mode": 16832
+  },
+  "retired": true,
+  "entries": 1487,
+  "initialResidue": 217,
+  "observedAbsent": 2217,
+  "inventorySha": "bd7a431d738274df57cea1529cfed8fe2cac82d8e5cbd33041ad31b03858fed1",
+  "parentReceipt": "14cd9c47eadc8fa87d0b27b8d27052c80b1b28a92080bfdf441040f731729315"
+}

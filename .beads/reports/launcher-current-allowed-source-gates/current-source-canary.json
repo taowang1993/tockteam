@@ -1,0 +1,105 @@
+{
+  "name": "current-source-canary",
+  "head": "fc8d7a741e24a915f264945d70b808e6f6cf4304",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "startedAt": "2026-11-11T11:52:59.564Z",
+  "endedAt": "2026-11-11T11:53:00.889Z",
+  "args": [
+    "--test",
+    "--test-concurrency=4",
+    "--test-timeout=90000",
+    "--test-reporter=tap",
+    "tests/trusted-raycast-process.test.ts",
+    "tests/launcher-guarded-process-cleanup.test.ts",
+    "tests/raycast-owned-hud-observation.test.mjs"
+  ],
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "counts": {
+    "tests": 18,
+    "pass": 18,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "path": "tests/trusted-raycast-process.test.ts",
+      "bytes": 1433,
+      "sha256": "935f0a9c97b20407897fc5c390c55136e1317c928bd83d80cd774169b88daa25",
+      "gitBlob": "698a237b4578fcdf7a482aa51b669f38d45cbead",
+      "mode": 420,
+      "category": "historical-exact",
+      "changedSinceOldInventory": false,
+      "priorMode": 420,
+      "workingModeChangedSinceOldInventory": false
+    },
+    {
+      "path": "tests/launcher-guarded-process-cleanup.test.ts",
+      "bytes": 12854,
+      "sha256": "dc594b5c75de15286deaa773c7795152ceb3b0aad68cc222aba3ccbb3aa3c9fd",
+      "gitBlob": "d20f0e47042b3c7b44ce81683c476c663fd92829",
+      "mode": 420,
+      "category": "current-refreshed",
+      "changedSinceOldInventory": true
+    },
+    {
+      "path": "tests/raycast-owned-hud-observation.test.mjs",
+      "bytes": 11552,
+      "sha256": "875df70b8d08f1f1c9e8761bb6e747c8b697708ee4c8172e912a23bca9cea83e",
+      "gitBlob": "687e5bb763e277e3ab087f9f0335ed327012180a",
+      "mode": 420,
+      "category": "current-refreshed",
+      "changedSinceOldInventory": true,
+      "selection": "supplemental-mjs"
+    }
+  ],
+  "stdout": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-source-canary.tap",
+    "bytes": 4086,
+    "sha256": "314f6e447e0b0292897e51b3e9769725f8f0b453d49a4948d0c04a03ce0a6ecd"
+  },
+  "stderr": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/current-source-canary.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "integrity": {
+    "tracked": 16340,
+    "outputs": 207,
+    "staged": 5,
+    "changes": {
+      "tracked": [],
+      "outputs": [],
+      "staged": []
+    },
+    "newCacheRoots": [],
+    "missingCacheRoots": []
+  },
+  "observed": [
+    {
+      "pid": 78691,
+      "parent": 78668,
+      "group": 78691,
+      "birth": "Wed Nov 11 19:52:59 2026"
+    }
+  ],
+  "remaining": [],
+  "unowned": [],
+  "temporary": "/private/var/tmp/tt-root.noindex-2qZXEU",
+  "temporaryIdentity": {
+    "dev": 16777234,
+    "ino": 578110929,
+    "uid": 501,
+    "gid": 20,
+    "mode": 16832
+  },
+  "ownedChildRetired": true,
+  "cleanupRetries": [],
+  "retired": true,
+  "residue": [],
+  "error": null
+}

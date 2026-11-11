@@ -1,0 +1,11 @@
+# Current Allowed Source Gates
+
+No new confirmed product findings were identified. Four prior P2 test-fixture repairs are linked in the copied fixture report; this archive adds no product changes. Repository source HEAD is 91854d34a42d23625136d821063e7f87e06f3250; the signed product baseline is f25c66a94cc73bd803dc31f2edf862e6cdeb0241.
+
+The default current-source run completed its test child successfully: 6,928 passed, 47 skipped, zero failed/cancelled out of 6,975. Its outer wrapper returned 1 because the owned temporary root still contained residue (217 top-level entries; 2,217 observed identities were absent). The separate reviewed retirement receipt records removal of 1,487 inventoried entries and retirement of that original root. The controlled 26 run passed 26/26 with zero skips/failures/cancellations; its wrapper likewise returned 1 for one residual root (22 entries; 57 identities absent), then the separate retirement receipt records removal of 1,508 entries and root retirement. These wrapper outcomes are preserved, not rewritten.
+
+Replacing only those exact 26 controlled skips gives the distinct-case merged count of 6,954 passed, 21 skipped, zero failed/cancelled out of 6,975. The remaining skips are 7 Linux-platform, 6 optional macOS native/compiler, 4 artifact/provider, 3 local evidence, and 1 long-duration cases. The prior canary files are retained as overlapping evidence only; wrapper output was lost, so no canary exit result is claimed. TypeScript completed successfully with an empty preserved log. Both runs preserve 16,369 tracked files, 207 dist outputs, 5 staged runtime files, and no changes or cache-root additions/removals.
+
+The allowed source gate passed. Whole-source, requirement, and overall acceptance remain incomplete; this archive does not claim package/native/provider/accessibility/human or release acceptance. No desktop app interaction, packaged-product rebuild, or real native effect was part of these source-gate runs.
+
+The selection is exactly 1,013 files: 1,012 TypeScript tests and the single named HUD observer MJS test, from 1,016 inventoried files. The two prohibited paths (`tests/trusted-raycast-native-effects.test.ts`, `tests/user-raycast-menu-build.test.ts`) and display-held `tests/tocktutor-graph-validation-contrast.test.ts` were not executed. These holds add no compatibility exclusion.

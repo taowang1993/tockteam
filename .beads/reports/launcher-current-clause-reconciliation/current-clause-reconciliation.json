@@ -89,7 +89,30 @@
     "restricted": [
       "tests/trusted-raycast-native-effects.test.ts",
       "tests/user-raycast-menu-build.test.ts"
-    ]
+    ],
+    "currentAllowed": {
+      "sourceHead": "91854d34a42d23625136d821063e7f87e06f3250",
+      "receipt": "current-allowed-root-source",
+      "selectedPaths": 1013,
+      "inventoryPaths": 1016,
+      "merged": {
+        "tests": 6975,
+        "pass": 6954,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 21,
+        "todo": 0
+      },
+      "restricted": [
+        "tests/trusted-raycast-native-effects.test.ts",
+        "tests/user-raycast-menu-build.test.ts"
+      ],
+      "displayHeld": [
+        "tests/tocktutor-graph-validation-contrast.test.ts"
+      ],
+      "allowedSourcePassed": true,
+      "wholeSourceGateComplete": false
+    }
   },
   "approach": [
     "Every evidence reference is current and every cited test resolved to a passing named case or finite set of passing template cases.",
@@ -2945,6 +2968,44 @@
       },
       "observation": "The inactive app copy ran one user-initiated SDK command with default HUD options. The owned SDK HUD showed, produced a 1280×320 native bitmap, recorded the SDK success outcome, hid the launcher, and closed naturally after 2003 ms. The app and supervisor exited normally, checks passed with zero focused windows and no SecurityAgent, and all three owned roots were retired.",
       "limit": "This is installed foreground-default evidence only. Desktop-compositor paint and human acceptance remain unverified; the whole goal remains open."
+    },
+    "current-allowed-root-source": {
+      "tier": "source-test",
+      "sourceHead": "91854d34a42d23625136d821063e7f87e06f3250",
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-allowed-source-gates/current-source-acceptance.json",
+        "bytes": 4675,
+        "sha256": "aaf8fdf6ff85b2207ae5b0601affb56684d878a04f4a092840fd21b0942c4e1b"
+      },
+      "verification": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-allowed-source-gates/verification.json",
+        "bytes": 15712,
+        "sha256": "50dc881a4fc1657158ca897a35465241bf1fad64006cdc3e69deb04a13371652"
+      },
+      "clauses": [
+        128
+      ],
+      "observation": "The current 1,013-file allowed selection passed at 91854d34. Exact separate 26-case owned fixtures replace the default skips: 6,954 distinct passes, 21 recorded conditional/platform skips, zero failures/cancellations. Direct noEmit passed; both original child trees retired and exact residue roots were separately removed with unchanged protected snapshots.",
+      "limit": "Allowed source scope only. The two prohibited paths and one display-held selector, required final coordinated build/stage, matrix, OS effects/delivery, providers, accessibility and human acceptance remain separate. Original wrapper residue exits are preserved. The archived skip-readback pending flag is a pre-follow-up snapshot superseded by the completed controlled26 receipt and normalized merged result."
+    },
+    "current-f25-notice-retention": {
+      "tier": "release-audit",
+      "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-release-lineage/lineage.json",
+        "bytes": 6069,
+        "sha256": "6c76e73fdf72e6754760feb31d8189c60414183120c5866e110ffc79b85d0f9c"
+      },
+      "verification": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-release-lineage/verification.json",
+        "bytes": 2626,
+        "sha256": "2d2461acdc959cf9bd78fc5fbce9ca3ce2a1a0d5f08557ed2d0f7d05834346f4"
+      },
+      "clauses": [
+        130
+      ],
+      "observation": "Signed f25 retains the exact corrected CommonMark notice and 3,895 unchanged repack members. The prior 51-path notice audit and current repack are separately pinned; packaging-only launch/install flags do not erase later installed HUD evidence.",
+      "limit": "Exact corrected notice retention through the recorded repack chain. Actual OS delivery, wider provider/accessibility/native/human acceptance and final clause sign-off remain separate."
     }
   },
   "clauses": [
@@ -11995,7 +12056,8 @@
         "receipts": []
       },
       "otherReceipts": [
-        "current-release-gates"
+        "current-release-gates",
+        "current-allowed-root-source"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -12006,7 +12068,7 @@
         "External final acceptance prerequisite; source/tests alone cannot satisfy this clause. Current supplied Oct29 root/command receipts are recorded by parent and are not re-run in this census."
       ],
       "releaseGate": {
-        "remaining": "The exact reviewed root and separately owned source gates passed. The 21 reviewed-selection skips, three held/restricted paths and a final post-change build are tracked separately."
+        "remaining": "Fresh allowed-source evidence at 91854d34 records 6,954 distinct passes and 21 conditional/platform skips. Exact held/restricted selectors and final coordinated build/stage remain separate; no unrestricted whole-source acceptance is inferred."
       }
     },
     {
@@ -12108,7 +12170,8 @@
       },
       "otherReceipts": [
         "current-release-gates",
-        "current-signed-notice-readback"
+        "current-signed-notice-readback",
+        "current-f25-notice-retention"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -12119,7 +12182,7 @@
         "External final acceptance prerequisite; source/tests alone cannot satisfy this clause. Current supplied Oct29 root/command receipts are recorded by parent and are not re-run in this census."
       ],
       "releaseGate": {
-        "remaining": "Approve and verify the CommonMark wording in a signed package, complete actual OS protocol delivery and human acceptance, and reconcile any final product change."
+        "remaining": "The corrected CommonMark notice is retained in signed f25. Actual own-scheme OS delivery, human/accessibility acceptance and final source/package reconciliation remain open."
       }
     }
   ],
@@ -13422,5 +13485,17 @@
       "THIRD_PARTY_NOTICES.md"
     ],
     "unchangedArchiveFiles": 3895
+  },
+  "currentAllowedSourceNoticeAmendment": {
+    "previousLedgerSha256": "d20bb53adea4a6bfe3be0f97c189cc937dc5ed117f544eb7e285958063d2df82",
+    "sourceHead": "91854d34a42d23625136d821063e7f87e06f3250",
+    "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+    "addedReceipts": [
+      "current-allowed-root-source",
+      "current-f25-notice-retention"
+    ],
+    "scopeAndHistoricalAnchorsPreserved": true,
+    "desktopInstalledTotalsUnchanged": true,
+    "fullAcceptance": false
   }
 }
