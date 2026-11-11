@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { LAUNCHER_COLD_COMMAND_LINK_FIXTURE, LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG, resolveLauncherProofMode } from '../src/launcher-proof-mode.ts'
+import { isOwnedFinderArtworkProofLookup, LAUNCHER_COLD_COMMAND_LINK_FIXTURE, LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG, resolveLauncherProofMode } from '../src/launcher-proof-mode.ts'
 import { parseUserRaycastDeepLink } from '../src/user-raycast-deep-link.ts'
 import { findFocusProofResidue } from '../scripts/trusted-raycast-focus-proof-client.ts'
 import { runInstalledFirstUseSmoke } from '../scripts/launcher-installed-smoke.mjs'
@@ -207,6 +208,54 @@ test('owned window options proof admits its pinned command with the same private
     '--tockteam-launcher-cold-command-link-proof', '--tockteam-launcher-open-url-command-link-proof', LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG]) {
     assert.throws(() => resolveLauncherProofMode({ ...options, argv: [...options.argv, extra] }), /proof|select one/u)
   }
+})
+
+test('owned Finder artwork requires an exclusive inactive proof and the exact fixture snapshot', async t => {
+  const flag = '--tockteam-launcher-owned-finder-artwork-proof'
+  const userDataDir = '/private/tmp/raycast-packaged-desktop.noindex-Finder1/user-data'
+  const options = { ...base, explicitUserDataDir: true, userDataDir, argv: [...base.argv, '--user-data-dir=' + userDataDir, flag] }
+  const proof = resolveLauncherProofMode(options)
+  assert.equal(proof.inactive && proof.installedFirstUse && !proof.hidden, true)
+  assert.equal(proof.ownedFinderArtwork?.extensionId, 'owned-finder-artwork-proof')
+  assert.equal(proof.ownedFinderArtwork?.command, 'show')
+  assert.match(proof.ownedFinderArtwork?.digest ?? '', /^[a-f0-9]{64}$/u)
+  assert.ok(Object.isFrozen(proof.ownedFinderArtwork))
+  assert.equal(resolveLauncherProofMode(base).ownedFinderArtwork, undefined)
+
+  for (const patch of [{ argv: ['electron', flag] }, { explicitUserDataDir: false }, { userDataDir: '/private/tmp/ordinary-profile' },
+    { isPackaged: false }, { packagedSmokeEnabled: false }, { ipcConnected: false }, { denyEffectsRequested: false },
+    { nonce: undefined }, { inactiveRequested: false }]) {
+    assert.throws(() => resolveLauncherProofMode({ ...options, ...patch }), /proof/u)
+  }
+  for (const extra of [flag, '--toggle', '/foreign-vault', '--user-data-dir=' + userDataDir,
+    '--tockteam-launcher-owned-window-options-proof', '--tockteam-launcher-owned-preferences-proof',
+    LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG]) {
+    assert.throws(() => resolveLauncherProofMode({ ...options, argv: [...options.argv, extra] }), /proof|select one/u)
+  }
+
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'tockteam-finder-proof-policy-')))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const assets = join(root, 'assets'), document = join(assets, 'owned-document.txt'), folder = join(assets, 'owned-folder')
+  await mkdir(folder, { recursive: true, mode: 0o700 })
+  await writeFile(document, 'Synthetic Finder icon input\n', { flag: 'wx', mode: 0o600 })
+  const fixture = proof.ownedFinderArtwork!
+  const read = (path: string, candidate: Parameters<typeof isOwnedFinderArtworkProofLookup>[0] = fixture) =>
+    isOwnedFinderArtworkProofLookup(candidate, assets, { kind: 'file-icon', path })
+  assert.equal(read(document), true)
+  assert.equal(read(folder), true)
+  assert.equal(read(join(root, 'other.txt')), false)
+  assert.equal(read(join(assets, 'other.txt')), false)
+  assert.equal(read(document, { ...fixture, command: 'sibling' }), false)
+  assert.equal(read(document, { ...fixture, extensionId: 'other-fixture' }), false)
+  assert.equal(read(document, { ...fixture, digest: '0'.repeat(64) }), false)
+  assert.equal(isOwnedFinderArtworkProofLookup(fixture, assets, { kind: 'system-icon', path: document }), false)
+  assert.equal(isOwnedFinderArtworkProofLookup(fixture, assets, { kind: 'all' }), false)
+  await rm(document)
+  await symlink(folder, document)
+  assert.equal(read(document), false)
+  await rm(document)
+  await mkdir(document)
+  assert.equal(read(document), false)
 })
 
 test('installed first-use harness is inactive, authenticated, direct, and first-use-only', async () => {

@@ -6,6 +6,7 @@ import { test } from 'node:test'
 import type { UserRaycastApplicationLookup } from '../src/user-raycast-contract.ts'
 import { readUserRaycastClipboard, type UserRaycastClipboardRequest } from '../src/user-raycast-clipboard.ts'
 import { createUserRaycastApplicationReader } from '../src/user-raycast-applications.ts'
+import { LAUNCHER_OWNED_FINDER_ARTWORK_FIXTURE } from '../src/launcher-proof-mode.ts'
 import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
 
 function mainFactory(name = 'applicationLookupForSession'): string {
@@ -35,6 +36,7 @@ test('Main Finder icon reads use the existing live-owner application binding', a
   } })
   const context = {
     quitting: false, trustedRaycastDenyEffectsProofEnabled: false, userRaycastApplications: reader,
+    launcherProofMode: {},
     BrowserWindow: { getAllWindows: () => [{ isDestroyed: () => destroyed, webContents: { id: windowId, isDestroyed: () => contentsDestroyed } }] },
   }
   type Owner = { webContentsId: number }
@@ -73,6 +75,43 @@ test('Main Finder icon reads use the existing live-owner application binding', a
   } finally { release?.(); await reader.close() }
 })
 
+test('Main binds inactive Finder artwork to the current Launcher owner and fixture', async () => {
+  const fixture = LAUNCHER_OWNED_FINDER_ARTWORK_FIXTURE
+  const owner = { webContentsId: 31 }, assets = '/fixture/assets'
+  const request = { kind: 'file-icon', path: assets + '/owned-document.txt' } as const
+  let role = 'launcher', calls = 0
+  const context = {
+    quitting: false, trustedRaycastDenyEffectsProofEnabled: true, launcherProofMode: { ownedFinderArtwork: fixture },
+    BrowserWindow: { getAllWindows: () => [{ isDestroyed: () => false, webContents: { id: 31, isDestroyed: () => false } }] },
+    launcherWindowRegistry: { roleOf: () => role },
+    isOwnedFinderArtworkProofLookup: (candidate: unknown, path: unknown, input: unknown) =>
+      candidate === fixture && path === assets && input === request,
+    userRaycastApplications: { forSession: () => async (_input: unknown, current: () => boolean) => {
+      if (!current()) throw Error('Application lookup is unavailable')
+      calls++
+      return fileIconPNG
+    } },
+  }
+  const bind = runInNewContext(mainFactory(), context)
+  const factory = bind({ mode: 'view', launchType: 'userInitiated' })
+  const read = factory(owner, 'view', fixture, assets), signal = new AbortController().signal
+  await assert.rejects(read(owner, { kind: 'all' }, () => true, signal), /unavailable/u)
+  await assert.rejects(read({ webContentsId: 33 }, request, () => true, signal), /unavailable/u)
+  await assert.rejects(read(owner, request, () => false, signal), /unavailable/u)
+  const cancelled = new AbortController(); cancelled.abort()
+  await assert.rejects(read(owner, request, () => true, cancelled.signal), /unavailable/u)
+  const sibling = factory(owner, 'view', { ...fixture, command: 'sibling' }, assets)
+  await assert.rejects(sibling(owner, request, () => true, signal), /unavailable/u)
+  const background = bind({ mode: 'view', launchType: 'background' })(owner, 'view', fixture, assets)
+  await assert.rejects(background(owner, request, () => true, signal), /unavailable/u)
+  role = 'workbench'
+  await assert.rejects(read(owner, request, () => true, signal), /unavailable/u)
+  assert.equal(calls, 0)
+  role = 'launcher'
+  assert.equal(await read(owner, request, () => true, signal), fileIconPNG)
+  assert.equal(calls, 1)
+})
+
 test('Main binds private clipboard reads to a live owner, the fixed Electron APIs and proof-mode denial', () => {
   let destroyed = false, contentsDestroyed = false, current = true, calls = 0
   const owner = { webContentsId: 31 }, signal = new AbortController().signal
@@ -109,6 +148,7 @@ test('Main binds app reads to the original live window/session and proof-mode de
   const modes: string[] = [], calls: UserRaycastApplicationLookup[] = []
   const context = {
     quitting: false, trustedRaycastDenyEffectsProofEnabled: false,
+    launcherProofMode: {},
     userRaycastApplications: { forSession: (mode: string) => {
       modes.push(mode)
       return async (request: UserRaycastApplicationLookup, isCurrent: () => boolean, signal: AbortSignal) => {

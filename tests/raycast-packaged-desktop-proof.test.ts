@@ -645,6 +645,13 @@ test('packaged date controls select an exclusive signed private scene', () => {
   }
 })
 
+test('packaged Finder artwork selects an exclusive proof scene', () => {
+  assert.equal(packagedProofScene({ ownedFinderArtworkOnly: true }), 'owned-finder-artwork')
+  for (const other of ['ownedWindowOptionsOnly', 'imageOnly', 'collectionGridArtworkOnly']) {
+    assert.throws(() => packagedProofScene({ ownedFinderArtworkOnly: true, [other]: true }), /exclusive proof scene/u)
+  }
+})
+
 for (const { title, label, scene, flag, otherScenes } of [
   { title: 'Form presentation', label: 'Form presentation', scene: 'form-presentation', flag: 'formPresentationOnly',
     otherScenes: ['dateControlsOnly'] },

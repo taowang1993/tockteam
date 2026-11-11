@@ -294,7 +294,7 @@ import { createDesktopAppUpdater, type DesktopAppUpdater } from './app-update.ts
 import { migrateLegacyDesktopState } from './data-root.ts'
 import { RuntimeStartCancelledError, RuntimeStartGate } from './runtime-start-gate.ts'
 import { installLauncherFocusProof, type LauncherFocusProofApp, type LauncherFocusProofChannel } from './launcher-focus-proof.ts'
-import { resolveLauncherProofMode } from './launcher-proof-mode.ts'
+import { isOwnedFinderArtworkProofLookup, resolveLauncherProofMode } from './launcher-proof-mode.ts'
 import {
   handleUnexpectedRuntimeExit,
   stopLiveRuntimeForMarketplace,
@@ -2885,12 +2885,16 @@ function initializeLauncher(): void {
       preferenceApplication: (owner, path, isCurrent, signal) => userRaycastApplications.application(path, () => !quitting && !trustedRaycastDenyEffectsProofEnabled && isCurrent()
         && (command.mode === 'menu-bar' || command.scheduled === true && command.mode === 'no-view' && command.launchType === 'background'
           || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)), signal),
-      applicationLookupForSession: (capturedOwner, mode) => {
+      applicationLookupForSession: (capturedOwner, mode, candidate, assetsPath) => {
         const read = userRaycastApplications.forSession(mode)
+        const finderProof = launcherProofMode.ownedFinderArtwork !== undefined && mode === 'view' && command.launchType === 'userInitiated'
         return (owner, request, isCurrent, signal) => read(request, () => !quitting && owner.webContentsId === capturedOwner.webContentsId
-          && !trustedRaycastDenyEffectsProofEnabled && isCurrent() && (command.mode === 'menu-bar'
+          && isCurrent() && (!trustedRaycastDenyEffectsProofEnabled || finderProof && !signal.aborted && isOwnedFinderArtworkProofLookup(candidate, assetsPath, request))
+          && (command.mode === 'menu-bar'
             || command.scheduled === true && command.mode === 'no-view' && command.launchType === 'background'
-            || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)), signal)
+            || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed()
+              && window.webContents.id === owner.webContentsId
+              && (!finderProof || launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'))), signal)
       },
       selectionReadForSession: (capturedOwner, mode, launchType) => {
         const prior = mode !== 'menu-bar' && launchType !== 'background' ? trustedRaycastOrigin.current : undefined
