@@ -1,0 +1,27 @@
+{
+  "sourceHead": "fb83d084ffc1368cefd0dc722cbbf603288c65d7",
+  "files": [
+    {
+      "path": "tests/user-raycast-form-entry-focus.test.ts",
+      "beforeSha256": "70ca792f6ac66d92ad037656976004f5bb0d99a5952fdc5b13f5f013a87356fb",
+      "candidateSha256": "efdc1d63b5adc2aa72ff547f1a2b44089f4e8a1e3f7c3c87f69ed2d5cc6f3fe8",
+      "finalBytes": 28336,
+      "finalSha256": "d6f0404b8caa18da36da5de8f02fd7d60cf77700fde6a7664d6390ef102af9ff"
+    },
+    {
+      "path": "tests/user-raycast-window-launcher.test.ts",
+      "beforeSha256": "6ce07d3a8036e5f2d5bb3999f07b276b1b7a7446a4d1b1592af7ab3fc186e9d7",
+      "candidateSha256": "9ee105afff87ebb7a31a4155244ad1f803abbc12283a5c8f0b8556c5631af61c",
+      "finalBytes": 12251,
+      "finalSha256": "9ee105afff87ebb7a31a4155244ad1f803abbc12283a5c8f0b8556c5631af61c"
+    }
+  ],
+  "preExecutionFindings": {
+    "selectorFixed": true,
+    "preferenceCasesAdded": true,
+    "preferenceIdCorrectedToLegacy": true
+  },
+  "report": "/Users/taowang/projects/tockteam/.beads/reports/launcher-form-return-focus",
+  "tmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-form-return-focus.noindex-L8qsdO/run-tmp.noindex-Xi8RUU",
+  "home": "/Users/taowang"
+}

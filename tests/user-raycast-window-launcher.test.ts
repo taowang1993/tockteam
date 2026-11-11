@@ -15,7 +15,7 @@ async function waitFor(promise: Promise<void>): Promise<void> {
   try { await Promise.race([promise, new Promise<never>((_resolve, reject) => { timer = setTimeout(() => reject(Error('Timed out waiting for launcher search')), 1_000) })]) }
   finally { if (timer) clearTimeout(timer) }
 }
-async function launcher() {
+async function launcher(initialRoot: unknown = { type: 'root', props: {}, children: [] }, onUserRaycastEvent?: (event: UserRaycastEvent) => void | Promise<void>) {
   const dom = new JSDOM(readFileSync(new URL('../src/launcher.html', import.meta.url), 'utf8'), { pretendToBeVisual: true, runScripts: 'outside-only' })
   const document = dom.window.document as Document
   Object.defineProperty(dom.window.navigator, 'platform', { value: 'MacIntel' })
@@ -34,14 +34,14 @@ async function launcher() {
     userRaycastState: async () => ({ digest: launch.digest, launch, enabled: true, installed: true, hasPrevious: false }),
     onUserRaycastView: (listener: (message: UserRaycastMessage) => void) => { listeners.add(listener); return () => listeners.delete(listener) },
     onUserRaycastPreferencesView: () => () => {},
-    userRaycastEvent: async (event: UserRaycastEvent) => { events.push(JSON.parse(JSON.stringify(event))) }, userRaycastClose: async () => { closes++ },
+    userRaycastEvent: async (event: UserRaycastEvent) => { events.push(JSON.parse(JSON.stringify(event))); await onUserRaycastEvent?.(event) }, userRaycastClose: async () => { closes++ },
   }
   dom.window.eval(renderer); await drain()
   document.querySelector<HTMLButtonElement>('#launcher-local-extensions')!.click(); await drain()
   const emit = (message: UserRaycastMessage) => { const inert = dom.window.JSON.parse(JSON.stringify(message)); for (const listener of [...listeners]) listener(inert) }
-  const launchSession = (sessionId: string) => {
+  const launchSession = (sessionId: string, root: unknown = initialRoot) => {
     emit({ type: 'launching', extensionId: 'fixture', sessionId, revision: 0, mode: 'view', launch })
-    emit({ type: 'ready', extensionId: 'fixture', sessionId, revision: 0, root: { type: 'root', props: {}, children: [] } })
+    emit({ type: 'ready', extensionId: 'fixture', sessionId, revision: 0, root })
   }
   launchSession('window-session-a'); await drain()
   const search = document.querySelector<HTMLInputElement>('#launcher-search')!, results = document.querySelector<HTMLElement>('#launcher-results')!
@@ -128,4 +128,50 @@ test('a source replacement during clear search discards the old receipt and fail
     g.close('immediate', true); await waitFor(failed.promise); rejected.resolve(); await drain()
     assert.equal(g.events.some(event => event.kind === 'windowApplied' && event.disposition === 'applied'), false)
   } finally { rejected.resolve(); g.releaseEmptySearch(); g.dom.window.close() }
+})
+
+
+test('suspended Form window return restores the same edited field through the launcher focus event', async () => {
+  const root = { type: 'root', props: { searchable: false }, children: [{ type: 'raycast-form', props: { formId: 'window-form' }, children: [
+    { type: 'raycast-text-field', props: { id: 'window-password', title: 'Password', fieldKind: 'password', value: 'Original secret', fieldEventId: 'window-password-field', focusRequest: 0 }, children: [] },
+  ] }] }
+  let f!: Awaited<ReturnType<typeof launcher>>
+  f = await launcher(root, event => {
+    if (event.kind !== 'fieldChanged' || event.eventId !== 'window-password-field') return
+    const acknowledged = JSON.parse(JSON.stringify(root)) as { children: Array<{ children: Array<{ props: Record<string, unknown> }> }> }
+    acknowledged.children[0]!.children[0]!.props.value = event.value
+    f.emit({ type: 'patch', extensionId: 'fixture', sessionId: event.sessionId, revision: event.revision + 1, root: acknowledged })
+  })
+  try {
+    const password = f.document.querySelector<HTMLInputElement>('input[aria-label="Password"]')
+    assert.ok(password)
+    password.value = 'Edited secret'
+    password.setSelectionRange(2, 6)
+    password.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+    await drain()
+    assert.equal(f.events.find(event => event.kind === 'fieldChanged' && event.eventId === 'window-password-field')?.value, 'Edited secret', 'The edit travels through the owned field event')
+    assert.equal(password.value, 'Edited secret', 'The matching patch acknowledges the controlled draft')
+    assert.equal(f.document.activeElement, password)
+
+    f.close('suspended', true, { revision: 1 })
+    await drain()
+    assert.equal(f.view.isConnected, true, 'Suspension retains the mounted command view')
+    const outside = f.document.createElement('button')
+    outside.textContent = 'Launcher-owned focus target'
+    const launcherRoot = f.document.querySelector<HTMLElement>('#launcher-root')
+    assert.ok(launcherRoot)
+    launcherRoot.append(outside)
+    outside.focus()
+    assert.equal(f.document.activeElement, outside)
+
+    f.document.dispatchEvent(new f.dom.window.Event('tockteam-launcher-focus-search'))
+    await drain()
+
+    assert.equal(f.document.querySelector('input[aria-label="Password"]'), password, 'The same Form field remains in the retained session')
+    assert.equal(f.document.activeElement, password, 'The actual launcher focus event restores the Form field')
+    assert.equal(password.value, 'Edited secret')
+    assert.deepEqual([password.selectionStart, password.selectionEnd], [2, 6], 'The edited selection survives window suspension and return')
+    assert.equal(f.closes(), 0, 'Returning focus does not close the retained command')
+    assert.equal(f.events.some(event => event.kind === 'windowApplied' && event.sessionId === 'window-session-a' && event.revision === 1), true, 'The same command session applied the suspended window request')
+  } finally { f.dom.window.close() }
 })

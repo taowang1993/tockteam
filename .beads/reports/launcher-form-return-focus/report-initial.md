@@ -1,0 +1,9 @@
+# Form Focus on Return
+
+This source checkpoint fixes the confirmed public view.focus() path that always sent an active Form to Back. The Launcher delegates restoration to that method, including suspended views whose focus moved outside. The original Form requirement preserves drafts and focus.
+
+The renderer now preserves a valid current Form control, otherwise restores one remembered actual control after checking its current session, form and live row membership. If that control is no longer eligible, it follows the displayed Form order for a first-field fallback, then Back. The single delegated focusin listener stores no field value, selection or draft. Disabled, hidden and inert controls are excluded; preference/action/date/host-dialog ownership is respected. Field/Form/view retirement and disposal clear the remembered reference. Non-Form focus keeps its existing Back destination.
+
+Two public tests failed against the unchanged source: original handle30581 exited1 with9 passing and2 focus failures. The same test file then passed11/11 after the fix, with no failures/skips, and full noEmit21486 exited0. Root and an independent read-only reviewer applied all three review references; no material implementation finding was identified at this checkpoint.
+
+Boundary tests and the actual Launcher suspended-return integration test are still being prepared privately. This checkpoint does not close .8.3.17. Wider regression and final review remain required. No app, native focus, physical key, account, pasteboard or Keychain action was performed. The existing signed f25 package is unchanged and does not contain this source fix; later build/installed acceptance remains open. The15 broad records,37groups,131clauses, exactly3exclusions and6adjacent controls retain their scope and acceptance states.

@@ -293,3 +293,255 @@ test('public view.focus restores the live password field after outside focus', a
     f.close()
   }
 })
+
+const twoFieldFocusTree = (passwordExtra: Record<string, unknown> = {}) => ({
+  type: 'root', props: { searchable: false }, children: [
+    { type: 'raycast-form', props: { formId: 'primary-form' }, children: [field('first-name', 'text', 'Ada'), field('password', 'password', 'private', passwordExtra)] },
+    { type: 'raycast-form', props: { formId: 'secondary-form' }, children: [field('secondary-name', 'text', 'Other form')] },
+  ],
+})
+
+const assertRememberedFieldFallsBack = async (prepare: (fixture: Awaited<ReturnType<typeof setup>>, password: HTMLInputElement) => void | Promise<void>) => {
+  const f = await setup(twoFieldFocusTree())
+  try {
+    const password = f.document.querySelector<HTMLInputElement>('input[aria-label="password"]')
+    assert.ok(password)
+    password.focus()
+    assert.equal(f.document.activeElement, password)
+    await prepare(f, password)
+    const first = f.document.querySelector<HTMLInputElement>('input[aria-label="first-name"]')
+    assert.ok(first)
+    f.view.focus()
+    assert.equal(f.document.activeElement, first, 'An invalid remembered control falls back to the first eligible field in display order')
+  } finally {
+    f.close()
+  }
+}
+
+test('view.focus restores a focused selected TagPicker chip as the current field control', async () => {
+  const tree = { type: 'root', props: { searchable: false }, children: [{ type: 'raycast-form', props: { formId: 'tag-form' }, children: [
+    field('first-name', 'text', 'Ada'),
+    { ...field('colors', 'tagpicker', 'red', { value: ['blue', 'red'] }), children: [
+      { type: 'raycast-form-dropdown-item', props: { value: 'blue', title: 'Blue' }, children: [] },
+      { type: 'raycast-form-dropdown-item', props: { value: 'red', title: 'Red' }, children: [] },
+    ] },
+  ] }] }
+  const f = await setup(tree)
+  try {
+    const chip = f.document.querySelector<HTMLButtonElement>('button[aria-label="Remove Blue"]')
+    assert.ok(chip)
+    chip.focus()
+    const outside = f.document.createElement('button')
+    outside.textContent = 'Outside the Form'
+    f.document.body.append(outside)
+    outside.focus()
+
+    f.view.focus()
+
+    assert.equal(f.document.activeElement, chip, 'Focus returns to the selected chip, not the picker query or Back')
+    assert.equal(chip.isConnected, true)
+    assert.deepEqual(f.events.filter(event => event.kind === 'fieldChanged' || event.kind === 'action'), [], 'Restoring a chip emits no value or action event')
+  } finally {
+    f.close()
+  }
+})
+
+test('view.focus rejects removed, disabled, hidden, inert, and moved remembered controls', async t => {
+  await t.test('removed control', async () => assertRememberedFieldFallsBack(async f => {
+    f.emit({ type: 'root', props: { searchable: false }, children: [{ type: 'raycast-form', props: { formId: 'primary-form' }, children: [field('first-name', 'text', 'Ada')] }] }, 1)
+    await flush()
+  }))
+  await t.test('disabled control', async () => assertRememberedFieldFallsBack(async (_f, password) => {
+    password.disabled = true
+  }))
+  await t.test('hidden field row', async (_t) => assertRememberedFieldFallsBack(async (_f, password) => {
+    const row = password.closest<HTMLElement>('[data-slot="field"]')
+    assert.ok(row)
+    row.hidden = true
+  }))
+  await t.test('inert field row', async () => assertRememberedFieldFallsBack(async (_f, password) => {
+    const row = password.closest<HTMLElement>('[data-slot="field"]')
+    assert.ok(row)
+    row.setAttribute('inert', '')
+  }))
+  await t.test('control moved to another Form', async () => assertRememberedFieldFallsBack(async f => {
+    f.emit({ type: 'root', props: { searchable: false }, children: [
+      { type: 'raycast-form', props: { formId: 'primary-form' }, children: [field('first-name', 'text', 'Ada')] },
+      { type: 'raycast-form', props: { formId: 'secondary-form' }, children: [field('secondary-name', 'text', 'Other form'), field('password', 'password', 'private')] },
+    ] }, 1)
+    await flush()
+    const forms = [...f.document.querySelectorAll<HTMLFormElement>('form[aria-label="Extension Form"]')]
+    const password = f.document.querySelector<HTMLInputElement>('input[aria-label="password"]')
+    assert.ok(forms.length === 2 && password)
+    assert.equal(password.closest('[data-slot="field-group"]'), forms[1]!.querySelector('[data-slot="field-group"]'), 'The same live control now belongs to the other Form')
+    const outside = f.document.createElement('button')
+    f.document.body.append(outside)
+    outside.focus()
+  }))
+})
+
+test('view.focus uses Back when a Form has no eligible field', async t => {
+  await t.test('empty Form', async () => {
+    const f = await setup({ type: 'root', props: { searchable: false }, children: [{ type: 'raycast-form', props: { formId: 'empty-form' }, children: [] }] })
+    try {
+      f.view.focus()
+      assert.equal(f.document.activeElement, [...f.document.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === 'Back to Search'))
+    } finally { f.close() }
+  })
+  await t.test('all fields unavailable', async () => {
+    const f = await setup({ type: 'root', props: { searchable: false }, children: [{ type: 'raycast-form', props: { formId: 'unavailable-form' }, children: [
+      field('unavailable-files', 'file', null, { fileNames: '[]', canChooseFiles: false, canChooseDirectories: false }),
+    ] }] })
+    try {
+      f.view.focus()
+      assert.equal(f.document.activeElement, [...f.document.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === 'Back to Search'))
+    } finally { f.close() }
+  })
+})
+
+test('view.focus does not reuse a previous session field or a field after the view leaves Form mode', async () => {
+  const f = await setup()
+  try {
+    const oldPassword = f.document.querySelector<HTMLInputElement>('input[aria-label="password"]')
+    assert.ok(oldPassword)
+    oldPassword.focus()
+    const outside = f.document.createElement('button')
+    f.document.body.append(outside)
+    outside.focus()
+    f.emit(formTree, 0, 'ready', 'session-replacement')
+    await flush()
+    const replacementFirst = f.document.querySelector<HTMLInputElement>('input[aria-label="first-name"]')
+    assert.ok(replacementFirst)
+    outside.focus()
+    f.view.focus()
+    assert.equal(f.document.activeElement, replacementFirst, 'A new session restores only its own Form field')
+    assert.notEqual(f.document.activeElement, oldPassword)
+
+    f.emit({ type: 'root', props: { searchable: false }, children: [{ type: 'raycast-list', props: {}, children: [] }] }, 1, 'patch', 'session-replacement')
+    await flush()
+    outside.focus()
+    f.view.focus()
+    const back = [...f.document.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === 'Back to Search')
+    assert.ok(back)
+    assert.equal(f.document.activeElement, back, 'Leaving Form mode clears its remembered field and falls back to Back')
+  } finally { f.close() }
+})
+
+test('view.focus is a no-op while detached or disposed', async () => {
+  const f = await setup()
+  let disposed = false
+  try {
+    const outside = f.document.createElement('button')
+    f.document.body.append(outside)
+    f.view.element.remove()
+    outside.focus()
+    f.view.focus()
+    assert.equal(f.document.activeElement, outside, 'A detached view cannot steal focus')
+
+    f.document.body.append(f.view.element)
+    f.view.dispose()
+    disposed = true
+    outside.focus()
+    f.view.focus()
+    assert.equal(f.document.activeElement, outside, 'A disposed view cannot steal focus')
+  } finally {
+    if (!disposed) f.view.dispose()
+    f.dom.window.close()
+  }
+})
+
+test('view.focus preserves focus inside the open action overlay', async () => {
+  const tree = { type: 'root', props: { searchable: false }, children: [{ type: 'raycast-form', props: { formId: 'action-form' }, children: [
+    field('password', 'password', 'private'),
+    { type: 'raycast-action', props: { title: 'Submit Form', actionEventId: 'submit-form' }, children: [] },
+  ] }] }
+  const f = await setup(tree)
+  try {
+    const password = f.document.querySelector<HTMLInputElement>('input[aria-label="password"]')
+    assert.ok(password)
+    password.focus()
+    password.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true, cancelable: true }))
+    const actionSearch = f.document.querySelector<HTMLInputElement>('[data-slot="action-panel"] input[aria-label="Search Actions"]')
+    assert.ok(actionSearch)
+    assert.equal(f.document.activeElement, actionSearch)
+
+    f.view.focus()
+
+    assert.equal(f.document.activeElement, actionSearch, 'Public focus does not close or steal focus from the active action overlay')
+    assert.deepEqual(f.events.filter(event => event.kind === 'fieldChanged' || event.kind === 'action'), [], 'Overlay focus restoration emits no field or action event')
+  } finally { f.close() }
+})
+
+
+test('view.focus preserves focus owned by the open inline Preferences editor', async () => {
+  const dom = new JSDOM('<!doctype html><html><body></body></html>')
+  const document = dom.window.document as Document
+  let listener: ((message: UserRaycastMessage) => void) | undefined
+  const digest = 'a'.repeat(64)
+  const state = {
+    selectedId: 'legacy', digest, installed: true, enabled: true, hasPrevious: false,
+    launch: { digest, command: 'run', title: 'Fixture', arguments: [] },
+  }
+  const root = { type: 'root', props: { searchable: false }, children: [{ type: 'raycast-form', props: { formId: 'preferences-focus-form' }, children: [field('password', 'password', 'private')] }] }
+  const bridge = {
+    userRaycastState: async () => state,
+    userRaycastOpen: async () => listener?.({ type: 'ready', extensionId: 'preferences-focus', sessionId: 'preferences-session', revision: 0, root }),
+    userRaycastClose: async () => {},
+    userRaycastEvent: async () => {},
+    userRaycastPreferencesGet: async (request: unknown) => {
+      assert.deepEqual(request, { id: state.selectedId, digest, command: 'run' })
+      return { id: state.selectedId, digest, command: 'run', revision: null, definitions: [], values: {}, passwords: [], missingRequired: [], invalidSaved: [] }
+    },
+    onUserRaycastView: (callback: (message: UserRaycastMessage) => void) => { listener = callback; return () => { listener = undefined } },
+  } as unknown as LauncherPreloadBridge
+  const view = createUserRaycastView(document, bridge, () => {})
+  document.body.append(view.element)
+  try {
+    await flush()
+    document.querySelector<HTMLButtonElement>('button[data-user-raycast-action="open"]')!.click()
+    await flush()
+    const password = document.querySelector<HTMLInputElement>('input[aria-label="password"]')
+    const editPreferences = document.querySelector<HTMLButtonElement>('button[data-user-raycast-action="preferences"]')
+    assert.ok(password && editPreferences)
+    editPreferences.click()
+    await flush()
+    await flush()
+
+    const editor = document.querySelector<HTMLElement>('[data-user-raycast-preferences]')
+    const heading = editor?.querySelector<HTMLHeadingElement>('h3')
+    assert.ok(editor && heading)
+    assert.equal(editor.hidden, false, 'The inline Preferences editor is open')
+    assert.equal(document.activeElement, heading)
+
+    view.focus()
+
+    assert.equal(document.activeElement, heading, 'Public view focus leaves ownership with the open inline editor')
+    assert.equal(password.isConnected, true, 'The same Form remains mounted under its inline Preferences editor')
+    assert.equal(password.value, 'private')
+  } finally {
+    view.dispose()
+    dom.window.close()
+  }
+})
+
+test('view.focus leaves focus in a separate open host preference dialog', async () => {
+  const f = await setup()
+  try {
+    const password = f.document.querySelector<HTMLInputElement>('input[aria-label="password"]')
+    assert.ok(password)
+    const dialog = f.document.createElement('dialog')
+    dialog.setAttribute('open', '')
+    const preferenceInput = f.document.createElement('input')
+    preferenceInput.setAttribute('aria-label', 'Host Preference')
+    dialog.append(preferenceInput)
+    f.document.body.append(dialog)
+    preferenceInput.focus()
+    assert.equal(f.document.activeElement, preferenceInput)
+
+    f.view.focus()
+
+    assert.equal(dialog.hasAttribute('open'), true, 'The external host dialog remains open')
+    assert.equal(f.document.activeElement, preferenceInput, 'Public view focus preserves the outside dialog control')
+    assert.equal(password.isConnected, true, 'The current Form remains mounted while the host dialog owns focus')
+  } finally { f.close() }
+})

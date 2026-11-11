@@ -1,0 +1,210 @@
+TAP version 13
+# Subtest: opening a form focuses its first available field without changing saved values
+ok 1 - opening a form focuses its first available field without changing saved values
+  ---
+  duration_ms: 85.110708
+  type: 'test'
+  ...
+# Subtest: a patched replacement form focuses its first field instead of retaining a retired field
+ok 2 - a patched replacement form focuses its first field instead of retaining a retired field
+  ---
+  duration_ms: 15.267
+  type: 'test'
+  ...
+# Subtest: an initially empty form focuses its first field when a later patch adds it
+ok 3 - an initially empty form focuses its first field when a later patch adds it
+  ---
+  duration_ms: 13.523834
+  type: 'test'
+  ...
+# Subtest: pending entry focus follows displayed form order when multiple forms gain fields together
+ok 4 - pending entry focus follows displayed form order when multiple forms gain fields together
+  ---
+  duration_ms: 11.023875
+  type: 'test'
+  ...
+# Subtest: valid autoFocus wins over default entry and a later explicit focus request wins over autoFocus
+ok 5 - valid autoFocus wins over default entry and a later explicit focus request wins over autoFocus
+  ---
+  duration_ms: 11.170334
+  type: 'test'
+  ...
+# Subtest: ordinary patches preserve a focused password draft and caret without stealing outside focus after acknowledgement
+ok 6 - ordinary patches preserve a focused password draft and caret without stealing outside focus after acknowledgement
+  ---
+  duration_ms: 12.084333
+  type: 'test'
+  ...
+# Subtest: adding a second form does not steal focus from the current form field
+ok 7 - adding a second form does not steal focus from the current form field
+  ---
+  duration_ms: 11.955959
+  type: 'test'
+  ...
+# Subtest: a visible Dropdown accessory receives the default form-entry focus
+ok 8 - a visible Dropdown accessory receives the default form-entry focus
+  ---
+  duration_ms: 11.582417
+  type: 'test'
+  ...
+# Subtest: a new ready session receives its own first-field entry focus
+ok 9 - a new ready session receives its own first-field entry focus
+  ---
+  duration_ms: 12.192833
+  type: 'test'
+  ...
+# Subtest: public view.focus preserves the active password field value and caret
+ok 10 - public view.focus preserves the active password field value and caret
+  ---
+  duration_ms: 12.608792
+  type: 'test'
+  ...
+# Subtest: public view.focus restores the live password field after outside focus
+ok 11 - public view.focus restores the live password field after outside focus
+  ---
+  duration_ms: 10.2685
+  type: 'test'
+  ...
+# Subtest: view.focus restores a focused selected TagPicker chip as the current field control
+ok 12 - view.focus restores a focused selected TagPicker chip as the current field control
+  ---
+  duration_ms: 18.185417
+  type: 'test'
+  ...
+# Subtest: view.focus rejects removed, disabled, hidden, inert, and moved remembered controls
+    # Subtest: removed control
+    ok 1 - removed control
+      ---
+      duration_ms: 9.744042
+      type: 'test'
+      ...
+    # Subtest: disabled control
+    ok 2 - disabled control
+      ---
+      duration_ms: 8.316042
+      type: 'test'
+      ...
+    # Subtest: hidden field row
+    ok 3 - hidden field row
+      ---
+      duration_ms: 9.000625
+      type: 'test'
+      ...
+    # Subtest: inert field row
+    ok 4 - inert field row
+      ---
+      duration_ms: 8.530292
+      type: 'test'
+      ...
+    # Subtest: control moved to another Form
+    ok 5 - control moved to another Form
+      ---
+      duration_ms: 14.393417
+      type: 'test'
+      ...
+    1..5
+ok 13 - view.focus rejects removed, disabled, hidden, inert, and moved remembered controls
+  ---
+  duration_ms: 50.552708
+  type: 'test'
+  ...
+# Subtest: view.focus uses Back when a Form has no eligible field
+    # Subtest: empty Form
+    ok 1 - empty Form
+      ---
+      duration_ms: 6.299541
+      type: 'test'
+      ...
+    # Subtest: all fields unavailable
+    ok 2 - all fields unavailable
+      ---
+      duration_ms: 7.352542
+      type: 'test'
+      ...
+    1..2
+ok 14 - view.focus uses Back when a Form has no eligible field
+  ---
+  duration_ms: 13.87425
+  type: 'test'
+  ...
+# Subtest: view.focus does not reuse a previous session field or a field after the view leaves Form mode
+ok 15 - view.focus does not reuse a previous session field or a field after the view leaves Form mode
+  ---
+  duration_ms: 11.671916
+  type: 'test'
+  ...
+# Subtest: view.focus is a no-op while detached or disposed
+ok 16 - view.focus is a no-op while detached or disposed
+  ---
+  duration_ms: 8.163291
+  type: 'test'
+  ...
+# Subtest: view.focus preserves focus inside the open action overlay
+ok 17 - view.focus preserves focus inside the open action overlay
+  ---
+  duration_ms: 7.533375
+  type: 'test'
+  ...
+# Subtest: view.focus preserves focus owned by the open inline Preferences editor
+ok 18 - view.focus preserves focus owned by the open inline Preferences editor
+  ---
+  duration_ms: 12.626042
+  type: 'test'
+  ...
+# Subtest: view.focus leaves focus in a separate open host preference dialog
+ok 19 - view.focus leaves focus in a separate open host preference dialog
+  ---
+  duration_ms: 7.771167
+  type: 'test'
+  ...
+# Subtest: default window close detaches the screen while its command remains alive
+ok 20 - default window close detaches the screen while its command remains alive
+  ---
+  duration_ms: 117.89
+  type: 'test'
+  ...
+# Subtest: immediate window close detaches the screen while its command remains alive
+ok 21 - immediate window close detaches the screen while its command remains alive
+  ---
+  duration_ms: 41.019917
+  type: 'test'
+  ...
+# Subtest: suspended preserves the mounted command and its draft when the launcher reopens
+ok 22 - suspended preserves the mounted command and its draft when the launcher reopens
+  ---
+  duration_ms: 40.281083
+  type: 'test'
+  ...
+# Subtest: clearRootSearch clears query and scroll and waits until search rendering completes before applied receipt
+ok 23 - clearRootSearch clears query and scroll and waits until search rendering completes before applied receipt
+  ---
+  duration_ms: 35.994417
+  type: 'test'
+  ...
+# Subtest: foreign and future window-close requests are discarded without changing the current command
+ok 24 - foreign and future window-close requests are discarded without changing the current command
+  ---
+  duration_ms: 36.548167
+  type: 'test'
+  ...
+# Subtest: a source replacement during clear search discards the old receipt and failed search is never applied
+ok 25 - a source replacement during clear search discards the old receipt and failed search is never applied
+  ---
+  duration_ms: 67.313833
+  type: 'test'
+  ...
+# Subtest: suspended Form window return restores the same edited field through the launcher focus event
+ok 26 - suspended Form window return restores the same edited field through the launcher focus event
+  ---
+  duration_ms: 33.180833
+  type: 'test'
+  ...
+1..26
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 774.426583

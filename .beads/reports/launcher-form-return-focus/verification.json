@@ -1,0 +1,171 @@
+{
+  "issue": "tockteam-qwzg.8.3.17",
+  "sourceAtStart": "8cb64fc43001e2857a1f883674083eedaae96f92",
+  "sourceFixCommit": "fb83d084ffc1368cefd0dc722cbbf603288c65d7",
+  "historicalCheckpointBoundToGitCommit": "fb83d084ffc1368cefd0dc722cbbf603288c65d7",
+  "red": {
+    "originalHandle": 30581,
+    "terminal": true,
+    "exitCode": 1,
+    "tests": 11,
+    "pass": 9,
+    "fail": 2
+  },
+  "finalRuns": [
+    {
+      "originalHandle": 13862,
+      "terminal": true,
+      "exitCode": 0,
+      "files": 25,
+      "tests": 257,
+      "failures": 0,
+      "skips": 0
+    },
+    {
+      "completedDuringInitialToolCall": true,
+      "exitCode": 0,
+      "files": 2,
+      "tests": 33,
+      "failures": 0,
+      "skips": 0
+    }
+  ],
+  "distinctFinalAffectedChecks": 290,
+  "distinctFinalFiles": 27,
+  "initialGreen11OverlapsFinal": true,
+  "earlier6954GateIsHistoricalBaseline": true,
+  "finalTypes": {
+    "originalHandle": 89296,
+    "terminal": true,
+    "exitCode": 0
+  },
+  "node": {
+    "version": "v24.20.0",
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "review": {
+    "allThreeReferencesApplied": true,
+    "productFindings": 1,
+    "productFindingsFixed": 1,
+    "preExecutionFixtureFindings": 3,
+    "preExecutionFixtureFindingsFixed": 3,
+    "materialFindingsRemaining": 0,
+    "independentReviewReadOnly": true
+  },
+  "cleanup": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-form-return-focus.noindex-L8qsdO/run-tmp.noindex-Xi8RUU",
+    "identity": {
+      "dev": 16777234,
+      "ino": 582406320,
+      "uid": 501,
+      "mode": 16832
+    },
+    "entriesBeforeRemoval": 0,
+    "removed": true,
+    "originalBroadHandle": 13862,
+    "broadTerminalExit": 0,
+    "originalFinalTypeHandle": 89296,
+    "finalTypeTerminalExit": 0,
+    "noAppOrNativeInputRun": true
+  },
+  "sourceDomAcceptanceComplete": true,
+  "productBuilt": false,
+  "appLaunched": false,
+  "nativeWindowVerified": false,
+  "physicalKeysVerified": false,
+  "installedAcceptanceComplete": false,
+  "wholeGoalComplete": false,
+  "files": [
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "bytes": 151119,
+      "sha256": "5765d87bafed254fb9bc50e993376af5c25db72f584b9f0ef50d561b633504e9"
+    },
+    {
+      "path": "tests/user-raycast-form-entry-focus.test.ts",
+      "bytes": 28336,
+      "sha256": "d6f0404b8caa18da36da5de8f02fd7d60cf77700fde6a7664d6390ef102af9ff"
+    },
+    {
+      "path": "tests/user-raycast-window-launcher.test.ts",
+      "bytes": 12251,
+      "sha256": "9ee105afff87ebb7a31a4155244ad1f803abbc12283a5c8f0b8556c5631af61c"
+    },
+    {
+      "path": ".agents/references/tocklauncher.md",
+      "bytes": 138629,
+      "sha256": "fb16c7b503d635ca83d7e6d2fb100d30b75a34dced2ddb58524a26382c302cd2"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/boundaries-01.tap",
+      "bytes": 6995,
+      "sha256": "2c7277c5c9705206cf7684a1c856fedf9799b7a0f378939a7ebe8ff5a3400cb9"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/boundary-input.json",
+      "bytes": 1206,
+      "sha256": "c0899ba4a8d71c7baeb9ffd36a19d3907541d794664ef0274b9be80dcef5c89b"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/checkpoint.json",
+      "bytes": 2510,
+      "sha256": "e9ad0952b59c77dac99d26c42571b6964bcef8b41361b92e8b45eda22eb5bb83"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/cleanup.json",
+      "bytes": 436,
+      "sha256": "46d35092ac01d304ff1d1c112b3eb90e33d84f9e383513c4f398ad35d250031a"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/green-01.tap",
+      "bytes": 2644,
+      "sha256": "e389ffbd4ebb4c070c6c9c30267fc8eb1b5c2ba091e6254c2806b930b3f6623e"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/red-01.tap",
+      "bytes": 4283,
+      "sha256": "5c45c6f11f147e23bffa68bc0f9887c59d0a8d38ba3b3b7daf67bb84cff1db88"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/regression-selection.json",
+      "bytes": 4685,
+      "sha256": "e7b6ee37d90449930152f32d0a96be3d1f34e3440b0b04838d95139cadcddbd8"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/regressions-01.tap",
+      "bytes": 105141,
+      "sha256": "949f82fa8cefde7743e2403014a3a8adf7850accbd2ee087b24d22fe694e40e9"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/report-initial.md",
+      "bytes": 1815,
+      "sha256": "d45dc1fefa48d6c0e5966afd0c9508e8e303fa0a20722126442069a3516737a2"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/report.md",
+      "bytes": 3915,
+      "sha256": "6031543db7b3ae3adf61a2c6881852274628d0b12ae64c255cd5a2ce6ec76cc3"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/test-before.ts",
+      "bytes": 13482,
+      "sha256": "b1f8bb3f4c8b087da497b29e7f9b7357f4645144ad5987048e5a3c37cc6b8d63"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/typecheck-01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/typecheck-02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".beads/reports/launcher-form-return-focus/window-launcher-before.ts",
+      "bytes": 9080,
+      "sha256": "6ce07d3a8036e5f2d5bb3999f07b276b1b7a7446a4d1b1592af7ab3fc186e9d7"
+    }
+  ]
+}
