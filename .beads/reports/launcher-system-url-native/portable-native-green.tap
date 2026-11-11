@@ -1,0 +1,27 @@
+TAP version 13
+# Subtest: native URL delivery fixture remains fully injected and fake-only
+not ok 1 - native URL delivery fixture remains fully injected and fake-only
+  ---
+  duration_ms: 2.676917
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-native.test.mjs:65:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot access 'compiler' before initialization"
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-system-url-delivery-native.test.mjs:84:21)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 37.656459

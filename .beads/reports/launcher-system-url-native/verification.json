@@ -1,0 +1,79 @@
+{
+  "nativeEffects": 0,
+  "actualMacOSDeliveryVerified": false,
+  "red": {
+    "cases": 16,
+    "assertionFailures": 28
+  },
+  "green": {
+    "cases": 29,
+    "fakeSendCallbacks": 5
+  },
+  "files": [
+    {
+      "path": "scripts/raycast-system-url-delivery-native.h",
+      "bytes": 8832,
+      "sha256": "6df22f3c972ce70f189dc927971d79d98369389c65f6d879257aad2a0f3af9fa"
+    },
+    {
+      "path": "scripts/raycast-system-url-delivery-helper.mm",
+      "bytes": 12232,
+      "sha256": "9312556e0c39d39411d70af1efaccb56333f74fd3e7989851d906634f67e0221"
+    },
+    {
+      "path": "tests/fixtures/raycast-system-url-delivery-native.mm",
+      "bytes": 10205,
+      "sha256": "cb6aa7040b18828004859d9f62557bf8c9093cfccfaeb1c7bc2cdb37ebd1bb62"
+    },
+    {
+      "path": "tests/raycast-system-url-delivery-native.test.mjs",
+      "bytes": 7108,
+      "sha256": "2b836175c1406547167c652a516a216fb115d08f8a200ad27cfa3f1d12d3ec9b"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-native/native-green.tap",
+      "bytes": 393,
+      "sha256": "d4ee5131ef84c3280b6d5f7f2f8becb8b67c27a8203033262f51f30578d69eb3"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-native/native-red-stub.h",
+      "bytes": 2433,
+      "sha256": "216bb5144cf173947dfbbe473111bc2605a6e46fe6dee42d44a4a62cf7370553"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-native/native-red.tap",
+      "bytes": 2594,
+      "sha256": "7570144115cc06a0ee5a15388380bed6922661237efba4abce73f7f26f99e30e"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-native/portable-native-green-02.tap",
+      "bytes": 393,
+      "sha256": "91d7fc2392d2cb100a5d23eb45578c3955447310f3c92cfc59cfaa03fe6136fd"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-native/portable-native-green.tap",
+      "bytes": 939,
+      "sha256": "ea6527cdde5120c432bbae4915649a25a37a3c59552484b320b62be0c4699cd7"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-native/red-source-pins.json",
+      "bytes": 5991,
+      "sha256": "3ef3e9ac70bd126ba92a158246d5e60da373203ac32336afbf329b1926aad4e7"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-native/report.md",
+      "bytes": 2696,
+      "sha256": "0ba507dc33340b1030ea48932f8566ba6fc5179e7c917dcc8768bfb685df5df0"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-native/tested-runner.mjs",
+      "bytes": 7748,
+      "sha256": "5662cc4e82a794e2404f48e6614cab5638ce98bd795ab28916fd5bc2bb929914"
+    },
+    {
+      "path": ".beads/reports/launcher-system-url-native/tested-source-pins.json",
+      "bytes": 6988,
+      "sha256": "25ac01d45b68bf703c8bb1024074efeb7f1a3030001bb0848819d3c425ff3f60"
+    }
+  ]
+}

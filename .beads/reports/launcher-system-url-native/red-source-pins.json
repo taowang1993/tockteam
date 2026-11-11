@@ -1,0 +1,132 @@
+{
+  "stage": "private-red-stage",
+  "implementationStatus": "intentional-fail-closed-refusal-stub",
+  "runAllowed": false,
+  "actualNativeCallsPerformed": false,
+  "compiledOrExecutedByStageAuthor": false,
+  "repo": {
+    "path": "/Users/taowang/projects/tockteam",
+    "headAtDraft": "d5d12703b9adf87897907e17d6be187cf6e3df5e",
+    "relevantSources": [
+      {
+        "path": "src/launcher-proof-mode.ts",
+        "sha256": "e2fed566f4244a162da7c462909ad9e94b1941b6e27360ec4d48d0bdf3d59f4c",
+        "note": "Contains the immutable launcher cold command link fixture; URL is bound directly as a constant in the staged native header."
+      },
+      {
+        "path": "src/user-raycast-process-target.h",
+        "sha256": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6",
+        "note": "Existing selection target incarnation and NSRunningApplication identity validation."
+      },
+      {
+        "path": "src/user-raycast-paste-native.h",
+        "sha256": "79da743aab21c85915b9e5b9c224999d655405be57e3c7e947725893672f52a4",
+        "note": "Existing target-bound process serial number capture/recheck pattern; no activation or paste behavior is reused."
+      },
+      {
+        "path": "tests/fixtures/user-raycast-finder-selection.m",
+        "sha256": "b2e669e1c2a12ab9407de6820ee61cae3375a4aeee32907bc754d0c96793ef76",
+        "note": "First-party injected fake descriptor fixture pattern."
+      }
+    ]
+  },
+  "fixture": {
+    "url": "tockteam://extensions/Fixture%20Author/command-owner-proof/target?arguments=%7B%22query%22%3A%22%20%20Target%20%E6%9D%8E%20%20%22%7D&fallbackText=Fallback%20%E6%96%87&launchType=background",
+    "eventClassSymbol": "kInternetEventClass",
+    "eventIdSymbol": "kAEGetURL",
+    "targetIdentityPolicy": "exact caller-supplied original pid/start/bundle/path plus current uid/parent/group/executable witness",
+    "noLaunchServicesOrActivation": true,
+    "noDefaultHandlerResolution": true,
+    "noCredentialOrKeychainAccess": true,
+    "maxSendCalls": 1
+  },
+  "sdk": {
+    "version": "MacOSX27.2",
+    "base": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "headers": [
+      {
+        "path": "System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/AE.framework/Versions/A/Headers/AppleEvents.h",
+        "sha256": "4e4bc1ddd7b177ddbe7156b6c38c66561d746c0f56b62324cd553a58dc7eeb10",
+        "notes": [
+          "AESendMessage signature",
+          "AE descriptor API",
+          "kAEDoNotPromptForUserConsent",
+          "send mode declarations"
+        ]
+      },
+      {
+        "path": "System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/AE.framework/Versions/A/Headers/AEMach.h",
+        "sha256": "934d03da74d64bd5123c207020787853ad8520b074c2647c6d33fd7c48e50828",
+        "notes": [
+          "Process-unique Apple Event port",
+          "missing target port can return procNotFound"
+        ]
+      },
+      {
+        "path": "System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/AE.framework/Versions/A/Headers/AEDataModel.h",
+        "sha256": "08f0ffe51a875bd2bc10adcb594415b8f62aef6e0cd4aaa288dd0c5283918be9",
+        "notes": [
+          "typeUTF8Text descriptor type"
+        ]
+      },
+      {
+        "path": "System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/Headers/InternetConfig.h",
+        "sha256": "149a4e849c7789c8117d293594be1963d6c1b3ef29171d02b68315f3e6f20a51",
+        "notes": [
+          "kInternetEventClass and kAEGetURL are both GURL"
+        ]
+      },
+      {
+        "path": "usr/include/sys/proc_info.h",
+        "sha256": "e427fa96b348537b21552b9de71e01039410bcad2cedee5584c5e5fddafd70fc",
+        "notes": [
+          "proc_bsdinfo target process identity fields"
+        ]
+      },
+      {
+        "path": "usr/include/libproc.h",
+        "sha256": "246d87709fc6b9157ce5cf3c475656ac48e0e1ae8bbdc46cf45acd34294448cd",
+        "notes": [
+          "process information API"
+        ]
+      }
+    ],
+    "originalVersionAlias": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+  },
+  "appleDocumentation": [
+    {
+      "title": "AEDeterminePermissionToAutomateTarget",
+      "url": "https://developer.apple.com/documentation/coreservices/3025784-aedeterminepermissiontoautomatet",
+      "notes": [
+        "askUserIfNeeded=false does not show the consent prompt",
+        "consent-required is reported without prompting",
+        "procNotFound when target is not running"
+      ]
+    },
+    {
+      "title": "AESendMode",
+      "url": "https://developer.apple.com/documentation/coreservices/aesendmode",
+      "notes": [
+        "kAEDontPromptForUserConsent prevents consent UI",
+        "kAEDontReconnect is unsupported/deprecated and must not be used"
+      ]
+    }
+  ],
+  "sourcePins": {
+    "scripts/raycast-system-url-delivery-native.h": "216bb5144cf173947dfbbe473111bc2605a6e46fe6dee42d44a4a62cf7370553",
+    "scripts/raycast-system-url-delivery-helper.mm": "aaa2ce6dd75812468d7fa762fa72b8bfb2f132a8d4117f165c59f184b02f44c8",
+    "tests/fixtures/raycast-system-url-delivery-native.mm": "973ac6dee6473470b4856576b93ba120b26eddb9e62d3c497785a2b57ae23ce2",
+    "tests/raycast-system-url-delivery-native.test.mjs": "4587f43615391bbb3e872836cdf2d6c084389a813a255f225469a79e2e9ff586"
+  },
+  "handoff": {
+    "offlineTestCommand": "node --test /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-system-url-native-red.noindex-Namfkq/tests/raycast-system-url-delivery-native.test.mjs",
+    "expectedResult": "RED: core returns not-ready and fake callback behavior assertions fail",
+    "rootOwnsCompilationAndExecution": true,
+    "noLiveAuthorizationOrAppleEvent": true
+  },
+  "rootPreflight": {
+    "toolchain": "pinned Xcode27.2; automatic CLT27.0 was not used",
+    "compileDiagnosticsRetained": true,
+    "failedSpawnCleanupUsesOriginalHandle": true
+  }
+}
