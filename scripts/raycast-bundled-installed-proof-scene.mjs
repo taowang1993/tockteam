@@ -15,6 +15,7 @@ const expected = {
 }
 const expectedResolution = 'e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47'
 const environmentAccessArchive = '1279e9013ab68aca2f524ca237dc8e179bf79602438081d7edb3b8b05a4026e2'
+const environmentAccessArchives = new Set([environmentAccessArchive, 'bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189'])
 const environmentAccessChildren = {
   'google-translate': '8dceb3faaea5fefe47d10b19065b577b7e4db56dde80a85ee13b5b919b98f69c',
   'kaomoji-search': 'e26e4fd11913a82ffd79b913bf35b28a06ee0f08d4f20780eea5e64763998e76',
@@ -25,14 +26,14 @@ const reviewedAsarHashes = new Set([
   '49f8b47faf8dc53f80c4998acdfce17173cc92cca934ed7b5504d66694d2e3ab',
   '70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9',
   '9db1f9aca5d1359f40208b059a16c8d759aaeed34dbe6a24fba49416f4d8b6d6',
-  environmentAccessArchive,
+  ...environmentAccessArchives,
 ])
 
 export function readBundledInstalledInputs(app, asarSha256) {
   assert.ok(reviewedAsarHashes.has(asarSha256), 'Bundled command verification requires the reviewed effect guards')
   return Object.fromEntries(Object.entries(expected).map(([id, [directory, child]]) => {
     const identity = readTrustedRaycastBuildIdentity(join(app, 'Contents/Resources/app.asar.unpacked/dist', directory), trustedRaycastDescriptors[id])
-    const expectedChild = asarSha256 === environmentAccessArchive ? environmentAccessChildren[id] : child
+    const expectedChild = environmentAccessArchives.has(asarSha256) ? environmentAccessChildren[id] : child
     assert.equal(identity.childSha256, expectedChild, id)
     assert.equal(identity.resolutionSha256, expectedResolution, id)
     return [id, identity]

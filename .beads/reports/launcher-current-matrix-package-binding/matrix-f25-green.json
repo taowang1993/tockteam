@@ -1,0 +1,495 @@
+{
+  "name": "matrix-f25-green",
+  "head": "059ab5d2fb3d361d163b612ecc63bbe92e02cb6f",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "startedAt": "2026-11-11T12:48:23.323Z",
+  "endedAt": "2026-11-11T12:48:56.473Z",
+  "args": [
+    "--test",
+    "--test-concurrency=4",
+    "--test-timeout=90000",
+    "--test-reporter=tap",
+    "tests/raycast-packaged-desktop-proof.test.ts",
+    "tests/launcher-installed-first-use.test.ts",
+    "tests/trusted-raycast-effect-callback.test.ts"
+  ],
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "counts": {
+    "tests": 121,
+    "pass": 121,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "bytes": 94625,
+      "sha256": "ca27d7bff8df4950e07a1db5f5796c3909c9d2b3b364dfb71f2a6b1adf301442",
+      "gitBlob": "fe35284f1f3c19399082dcf2a804d727cc3916d1",
+      "mode": 384,
+      "category": "current-refreshed",
+      "changedSinceOldInventory": true,
+      "priorMode": 420,
+      "workingModeChangedSinceOldInventory": true,
+      "workingTreeProofBinding": true
+    },
+    {
+      "path": "tests/launcher-installed-first-use.test.ts",
+      "bytes": 25053,
+      "sha256": "6ccdce8b32b39afbe01493303101fa1c57a043274a0ce5b80a372408cbc812d7",
+      "gitBlob": "ec110f5165af521a0f2c798d1624035204bcf880",
+      "mode": 420,
+      "category": "current-refreshed",
+      "changedSinceOldInventory": true,
+      "priorMode": 420,
+      "workingModeChangedSinceOldInventory": false,
+      "workingTreeProofBinding": true
+    },
+    {
+      "path": "tests/trusted-raycast-effect-callback.test.ts",
+      "bytes": 643,
+      "sha256": "42fb5c141e59940663217fe7b3c67fc9ac56003527623af2c7ff661aad3ba737",
+      "gitBlob": "0f942ef1a8dd9da0f45072bfb59915833e47eef0",
+      "mode": 420,
+      "category": "historical-exact",
+      "changedSinceOldInventory": false,
+      "priorMode": 420,
+      "workingModeChangedSinceOldInventory": false,
+      "workingTreeProofBinding": true
+    }
+  ],
+  "stdout": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/matrix-f25-green.tap",
+    "bytes": 26213,
+    "sha256": "5a7fbbd8f9d09324bd02a662bcbb360c3b8fc3fa1c4af0668e7da73f662d3115"
+  },
+  "stderr": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/matrix-f25-green.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "integrity": {
+    "tracked": 16410,
+    "outputs": 207,
+    "staged": 5,
+    "changes": {
+      "tracked": [],
+      "outputs": [],
+      "staged": []
+    },
+    "newCacheRoots": [],
+    "missingCacheRoots": []
+  },
+  "observed": [
+    {
+      "pid": 22543,
+      "parent": 22519,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:23 2026"
+    },
+    {
+      "pid": 22547,
+      "parent": 22543,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:23 2026"
+    },
+    {
+      "pid": 22550,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:23 2026"
+    },
+    {
+      "pid": 22555,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:24 2026"
+    },
+    {
+      "pid": 22559,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:24 2026"
+    },
+    {
+      "pid": 22566,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:25 2026"
+    },
+    {
+      "pid": 22571,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:25 2026"
+    },
+    {
+      "pid": 22575,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:26 2026"
+    },
+    {
+      "pid": 22580,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:26 2026"
+    },
+    {
+      "pid": 22585,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:27 2026"
+    },
+    {
+      "pid": 22588,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:27 2026"
+    },
+    {
+      "pid": 22594,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:28 2026"
+    },
+    {
+      "pid": 22599,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:28 2026"
+    },
+    {
+      "pid": 22604,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:29 2026"
+    },
+    {
+      "pid": 22609,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:29 2026"
+    },
+    {
+      "pid": 22612,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:30 2026"
+    },
+    {
+      "pid": 22618,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:30 2026"
+    },
+    {
+      "pid": 22623,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:31 2026"
+    },
+    {
+      "pid": 22628,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:31 2026"
+    },
+    {
+      "pid": 22631,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:32 2026"
+    },
+    {
+      "pid": 22637,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:32 2026"
+    },
+    {
+      "pid": 22640,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:33 2026"
+    },
+    {
+      "pid": 22646,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:33 2026"
+    },
+    {
+      "pid": 22651,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:34 2026"
+    },
+    {
+      "pid": 22656,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:34 2026"
+    },
+    {
+      "pid": 22659,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:35 2026"
+    },
+    {
+      "pid": 22665,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:35 2026"
+    },
+    {
+      "pid": 22670,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:36 2026"
+    },
+    {
+      "pid": 22675,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:36 2026"
+    },
+    {
+      "pid": 22678,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:37 2026"
+    },
+    {
+      "pid": 22684,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:37 2026"
+    },
+    {
+      "pid": 22729,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:38 2026"
+    },
+    {
+      "pid": 22734,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:38 2026"
+    },
+    {
+      "pid": 22737,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:39 2026"
+    },
+    {
+      "pid": 22742,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:39 2026"
+    },
+    {
+      "pid": 22748,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:40 2026"
+    },
+    {
+      "pid": 22753,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:40 2026"
+    },
+    {
+      "pid": 22756,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:41 2026"
+    },
+    {
+      "pid": 22762,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:41 2026"
+    },
+    {
+      "pid": 22767,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:42 2026"
+    },
+    {
+      "pid": 22770,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:42 2026"
+    },
+    {
+      "pid": 22776,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:43 2026"
+    },
+    {
+      "pid": 22783,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:43 2026"
+    },
+    {
+      "pid": 22786,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:44 2026"
+    },
+    {
+      "pid": 22792,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:44 2026"
+    },
+    {
+      "pid": 22797,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:45 2026"
+    },
+    {
+      "pid": 22800,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:45 2026"
+    },
+    {
+      "pid": 22806,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:46 2026"
+    },
+    {
+      "pid": 22809,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:46 2026"
+    },
+    {
+      "pid": 22814,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:47 2026"
+    },
+    {
+      "pid": 22820,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:47 2026"
+    },
+    {
+      "pid": 22823,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:48 2026"
+    },
+    {
+      "pid": 22828,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:48 2026"
+    },
+    {
+      "pid": 22835,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:49 2026"
+    },
+    {
+      "pid": 22839,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:49 2026"
+    },
+    {
+      "pid": 22844,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:50 2026"
+    },
+    {
+      "pid": 22850,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:50 2026"
+    },
+    {
+      "pid": 22853,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:51 2026"
+    },
+    {
+      "pid": 22858,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:51 2026"
+    },
+    {
+      "pid": 22864,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:52 2026"
+    },
+    {
+      "pid": 22867,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:52 2026"
+    },
+    {
+      "pid": 22872,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:53 2026"
+    },
+    {
+      "pid": 22878,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:53 2026"
+    },
+    {
+      "pid": 22881,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:54 2026"
+    },
+    {
+      "pid": 22886,
+      "parent": 22547,
+      "group": 22543,
+      "birth": "Wed Nov 11 20:48:54 2026"
+    }
+  ],
+  "remaining": [],
+  "unowned": [],
+  "temporary": "/private/var/tmp/tt-root.noindex-ntMDM3",
+  "temporaryIdentity": {
+    "dev": 16777234,
+    "ino": 580836568,
+    "uid": 501,
+    "gid": 20,
+    "mode": 16832
+  },
+  "ownedChildRetired": true,
+  "cleanupRetries": [],
+  "retired": true,
+  "residue": [],
+  "error": null
+}

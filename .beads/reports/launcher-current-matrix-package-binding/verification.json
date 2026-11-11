@@ -1,0 +1,167 @@
+{
+  "schema": "f25-matrix-package-binding-archive/v1",
+  "sourceRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF",
+  "archiveRoot": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-matrix-package-binding",
+  "report": {
+    "archivePath": "report.md",
+    "bytes": 1962,
+    "sha256": "7c9ded02f52ca22a371d29f232af9c2b30c8b65bbdeb834737aff623c0b6f76a"
+  },
+  "byteIdenticalArtifacts": [
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/matrix-f25-red.json",
+      "archivePath": "matrix-f25-red.json",
+      "encoding": "identity",
+      "bytes": 10807,
+      "sha256": "74d4f7daa71a0fc89ec7305f947cc8f0c75cbe1a1b28bc23b8bebe42f1b10897"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/matrix-f25-red.tap",
+      "archivePath": "matrix-f25-red.tap",
+      "encoding": "identity",
+      "bytes": 29248,
+      "sha256": "181a10d2e365cd0fadca5d9a0cbef3c4083d04af217b0f4ad78c5422e56dc3a4"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/matrix-f25-red.stderr.log",
+      "archivePath": "matrix-f25-red.stderr.log",
+      "encoding": "identity",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/matrix-f25-red.root-integrity.json",
+      "archivePath": "matrix-f25-red.root-integrity.json",
+      "encoding": "identity",
+      "bytes": 135,
+      "sha256": "6e174077daa7fb0434500dea1e861689eaa6509608e6aa9e7829c7c6282161ef"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/matrix-f25-green.json",
+      "archivePath": "matrix-f25-green.json",
+      "encoding": "identity",
+      "bytes": 10933,
+      "sha256": "6f0734c8d457599e7f48636bc30d1faf4e2e10b54595200e1a7db17411287163"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/matrix-f25-green.tap",
+      "archivePath": "matrix-f25-green.tap",
+      "encoding": "identity",
+      "bytes": 26213,
+      "sha256": "5a7fbbd8f9d09324bd02a662bcbb360c3b8fc3fa1c4af0668e7da73f662d3115"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/matrix-f25-green.stderr.log",
+      "archivePath": "matrix-f25-green.stderr.log",
+      "encoding": "identity",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/matrix-f25-green.root-integrity.json",
+      "archivePath": "matrix-f25-green.root-integrity.json",
+      "encoding": "identity",
+      "bytes": 135,
+      "sha256": "6e174077daa7fb0434500dea1e861689eaa6509608e6aa9e7829c7c6282161ef"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/inventory-matrix-f25-red.json",
+      "archivePath": "inventory-matrix-f25-red.json",
+      "encoding": "identity",
+      "bytes": 470947,
+      "sha256": "289b5862c6ea015f8bc56304bb36932527b1b46ff75e25dfb459cb04b4bd7c68"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/inventory-matrix-f25-green.json",
+      "archivePath": "inventory-matrix-f25-green.json",
+      "encoding": "identity",
+      "bytes": 471064,
+      "sha256": "d8c3a3035c384bc38f8bc54ab747fe54bc70ea9057fe24acf6ce75d1d965d561"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/f25-matrix-binding-draft.json",
+      "archivePath": "f25-matrix-binding-draft.json",
+      "encoding": "identity",
+      "bytes": 9875,
+      "sha256": "aa7c3b47abd66d1b90974e8a9cf05d1fad88d8b573b38b34b4fe630171ff60da"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/f25-matrix-binding-root-verification.json",
+      "archivePath": "f25-matrix-binding-root-verification.json",
+      "encoding": "identity",
+      "bytes": 861,
+      "sha256": "c0184f6ece5d1ba3f45f0e37426d86f938a5c3934214f0b708240b4375d249bf"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/f25-current-package-admission.json",
+      "archivePath": "f25-current-package-admission.json",
+      "encoding": "identity",
+      "bytes": 1612,
+      "sha256": "d79fc595ce800b4b383bdc27a28347c5cc6ce364d6b69bb1261a345ab12953c8"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/matrix-f25-types.log",
+      "archivePath": "matrix-f25-types.log",
+      "encoding": "identity",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "compressedSnapshots": [
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/matrix-f25-red.root-integrity-before.json",
+      "archivePath": "matrix-f25-red.root-integrity-before.json.gz",
+      "encoding": "gzip",
+      "originalBytes": 3472597,
+      "originalSha256": "97829432be738e4e9e19a9fc37fbcd2f78eb91c4b8d143640a7be869d2891214",
+      "archiveBytes": 735937,
+      "archiveSha256": "4edb2785a703fb94676f874637a3ae9032c889823b4f6c98b1c80328e652e34e"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/matrix-f25-red.root-integrity-after.json",
+      "archivePath": "matrix-f25-red.root-integrity-after.json.gz",
+      "encoding": "gzip",
+      "originalBytes": 3472597,
+      "originalSha256": "97829432be738e4e9e19a9fc37fbcd2f78eb91c4b8d143640a7be869d2891214",
+      "archiveBytes": 735937,
+      "archiveSha256": "4edb2785a703fb94676f874637a3ae9032c889823b4f6c98b1c80328e652e34e"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/matrix-f25-green.root-integrity-before.json",
+      "archivePath": "matrix-f25-green.root-integrity-before.json.gz",
+      "encoding": "gzip",
+      "originalBytes": 3472597,
+      "originalSha256": "ba230d90a5a9f74869c00a378a5c22a3291bdb6c65e8db9b43960aee236230f6",
+      "archiveBytes": 735934,
+      "archiveSha256": "de91a9f99fe5ff364134dabf73387e2c3813ce9a46aff0649d80dc4cbac8d372"
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-root-source.noindex-z6defF/matrix-f25-green.root-integrity-after.json",
+      "archivePath": "matrix-f25-green.root-integrity-after.json.gz",
+      "encoding": "gzip",
+      "originalBytes": 3472597,
+      "originalSha256": "ba230d90a5a9f74869c00a378a5c22a3291bdb6c65e8db9b43960aee236230f6",
+      "archiveBytes": 735934,
+      "archiveSha256": "de91a9f99fe5ff364134dabf73387e2c3813ce9a46aff0649d80dc4cbac8d372"
+    }
+  ],
+  "currentSourcePins": [
+    {
+      "path": "scripts/raycast-reviewed-installed-proof-scene.mjs",
+      "bytes": 26910,
+      "sha256": "128b186fa4fff71f119bd753f36545a65d6c9946a96122623504df30732bc291"
+    },
+    {
+      "path": "scripts/raycast-bundled-installed-proof-scene.mjs",
+      "bytes": 8173,
+      "sha256": "b7be303b37921855f71e16f0d38de0fd98787b839846e4d3283b45766a811f5b"
+    },
+    {
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "bytes": 94625,
+      "sha256": "ca27d7bff8df4950e07a1db5f5796c3909c9d2b3b364dfb71f2a6b1adf301442"
+    }
+  ],
+  "artifactCountExcludingManifest": 19,
+  "manifestSelfHashExcluded": true
+}

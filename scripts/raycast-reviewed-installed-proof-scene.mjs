@@ -69,11 +69,20 @@ const datePickerReviewedPackage = {
   color: { beforeLine: 108599, nativeLine: 108602 },
   notion: { beforeLine: 25268, startLine: 33666 },
 }
+const currentF25ReviewedPackage = {
+  proofSha256: '37ff9a66ec63d480b80ece366e9292498a5d0c19cf7ff1d1d964396310856535',
+  asarSha256: 'bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189',
+  bundleSha256: 'de16dc53778829883c69f2508960e48252563984dfc0a5d562c586a656ca7189',
+  mainSha256: '6f03987a51d2ad00e8a1cd627e3ebb56609c83c0759257a3f4a60acbbbff84f5',
+  color: { beforeLine: 108940, nativeLine: 108943 },
+  notion: { beforeLine: 25408, startLine: 33807 },
+}
 
 export function reviewedInstalledPackage(proofSha256, notionDefaultOnly = false) {
   if (proofSha256 === datePickerReviewedPackage.proofSha256) return datePickerReviewedPackage
   if (proofSha256 === menuOverlapReviewedPackage.proofSha256) return menuOverlapReviewedPackage
   if (proofSha256 === priorReviewedPackage.proofSha256) return priorReviewedPackage
+  if (proofSha256 === currentF25ReviewedPackage.proofSha256) return currentF25ReviewedPackage
   const previous = notionDefaultOnly ? reviewedNotionPackage : originalReviewedPackage
   assert.equal(proofSha256, previous.proofSha256,
     notionDefaultOnly ? 'Require the exact signed Notion default package' : 'Require an exact signed reviewed command package')

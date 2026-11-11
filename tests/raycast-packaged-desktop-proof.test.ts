@@ -5,7 +5,9 @@ import { cp } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
+import { runInNewContext } from 'node:vm'
 import test from 'node:test'
+import ts from 'typescript'
 // @ts-expect-error Reusable first-party private app proof helper.
 const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, verifyPackagedSymbolJobs, createPrivateMacInstallation, createPackagedProofProgress, supervisePackagedProof, packagedProofFiles, packagedProofScene, observePackagedExtensionChildren } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
 const { superviseMainDisplayCapture } = await import('../scripts/tocktutor-main-display-proof.mjs')
@@ -397,9 +399,47 @@ test('packaged bundled inputs read identities only for reviewed archive digests'
     '70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9',
     '9db1f9aca5d1359f40208b059a16c8d759aaeed34dbe6a24fba49416f4d8b6d6',
     '1279e9013ab68aca2f524ca237dc8e179bf79602438081d7edb3b8b05a4026e2',
+    'bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189',
   ]) {
     assert.throws(() => readBundledInstalledInputs(app, sha256), { code: 'ENOENT' })
   }
+})
+
+test('bundled installed proof keeps browser and copy effects denied by the current Main bindings', async () => {
+  const source = ts.createSourceFile('main.ts', readFileSync(resolve(repo, 'src/main.ts'), 'utf8'), ts.ScriptTarget.ES2024, true)
+  const bindings = new Map<string, string>()
+  const visit = (node: ts.Node): void => {
+    if (ts.isNewExpression(node) && node.expression.getText(source) === 'TrustedRaycastManager') {
+      const options = node.arguments?.[0]
+      assert.ok(options && ts.isObjectLiteralExpression(options))
+      for (const property of options.properties) {
+        if (!ts.isPropertyAssignment(property)) continue
+        const name = property.name.getText(source)
+        if (!['openCanIUse', 'copyText'].includes(name)) continue
+        assert.equal(bindings.has(name), false, 'Each bundled effect must have exactly one Main binding')
+        bindings.set(name, property.initializer.getText(source))
+      }
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+  assert.equal(bindings.size, 2)
+  const effects: unknown[][] = [], clipboard = { fixture: 'Inert Clipboard' }
+  const context = {
+    trustedRaycastDenyEffectsProofEnabled: true, clipboard, app: { isPackaged: true },
+    openDesktopExternal: async (...args: unknown[]) => { effects.push(['browser', ...args]) },
+    copyTrustedRaycastText: async (...args: unknown[]) => { effects.push(['copy', ...args]) },
+  }
+  const evaluate = (name: string): ((value: string) => Promise<void>) => runInNewContext(ts.transpileModule(`(${bindings.get(name)})`, {
+    compilerOptions: { target: ts.ScriptTarget.ES2024 },
+  }).outputText, context)
+  const open = evaluate('openCanIUse'), copy = evaluate('copyText')
+  await assert.rejects(open('https://fixture.invalid'), /Browser opening is disabled in the bounded visual proof/u)
+  await assert.rejects(copy('Inert Clipboard Text'), /Clipboard Copy is disabled in the bounded visual proof/u)
+  assert.deepEqual(effects, [], 'Deny mode must refuse before calling either effect helper')
+  context.trustedRaycastDenyEffectsProofEnabled = false
+  await open('https://fixture.invalid'); await copy('Inert Clipboard Text')
+  assert.deepEqual(effects, [['browser', 'https://fixture.invalid'], ['copy', 'Inert Clipboard Text', clipboard, undefined]])
 })
 
 test('packaged reviewed installed view is an exclusive scene', () => {
@@ -545,6 +585,14 @@ test('reviewed installed verification admits the current signed package and its 
       bundle: 'dad5b74b20700e6bf8c31191f10c7527c5c8499a9857e05c8510e9124a0ef803',
       color: { beforeLine: 108599, nativeLine: 108602 },
       notion: { beforeLine: 25268, startLine: 33666 },
+    },
+    {
+      proof: '37ff9a66ec63d480b80ece366e9292498a5d0c19cf7ff1d1d964396310856535',
+      asar: 'bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189',
+      main: '6f03987a51d2ad00e8a1cd627e3ebb56609c83c0759257a3f4a60acbbbff84f5',
+      bundle: 'de16dc53778829883c69f2508960e48252563984dfc0a5d562c586a656ca7189',
+      color: { beforeLine: 108940, nativeLine: 108943 },
+      notion: { beforeLine: 25408, startLine: 33807 },
     },
   ]
   for (const { proof, asar, main, bundle, color, notion } of packages) {
