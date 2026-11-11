@@ -239,6 +239,7 @@ export async function runOwnedFinderArtworkProof(page, { fixtures, phase, shot, 
     }
     const captureSet = async appearance => {
       phase('owned-finder-artwork-grid-' + appearance)
+      await page.locator(selectors.gridAccessory).scrollIntoViewIfNeeded()
       captures.push(await capturePlacements(page, { name: 'grid', appearance, shot, specs: [
         { name: 'Grid Item', selector: selectors.gridItem },
         { name: 'Grid Accessory', selector: selectors.gridAccessory },
