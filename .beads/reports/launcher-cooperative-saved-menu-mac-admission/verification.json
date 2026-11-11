@@ -66,6 +66,31 @@
     {
       "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-restore-entry.noindex-8Eri12/restore-modules.json",
       "sha256": "f39cdf295d21e57b4a729928255e8ac31794ec15d17a618a8ff847aec93e2e38"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-restore-entry.noindex-8Eri12/memory-api-diagnosis.json",
+      "bytes": 3862,
+      "sha256": "af3c79a61f7590dd74ff33495b5c9d19d54a3f207b284d76af3f82f59e2b1bb3"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-restore-entry.noindex-8Eri12/memory-reader-final.tap",
+      "bytes": 725,
+      "sha256": "5ba04d8fa3e0999482b78f5ec6ff497dd10442b59727a06c0c7ee5c8e82c6134"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-restore-entry.noindex-8Eri12/memory-reader-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-proof-mac-resources.mjs",
+      "bytes": 2106,
+      "sha256": "7a5d2f47b3ce8e99adee6bf640abf1605936d5a749b2fd07961e2ce9e473a013"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-proof-mac-resources.test.ts",
+      "bytes": 2909,
+      "sha256": "6b8cefd04a8721fb2dc28b80a3956f36a27c56dcd00a8fecbc7335ae1d224be5"
     }
   ],
   "retirement": {
@@ -113,5 +138,15 @@
   "signedProductRevisions": {
     "baseline": "d0375ab430a4c35fd2606fc76fad2de47a1b5063",
     "candidate": "37ab9b34047e5b676f02591fa10f72419267a129"
+  },
+  "memoryDiagnosis": {
+    "nativeSymbolsShareAddress": "0x29434b4",
+    "measurementDefinitionsDiffer": true,
+    "thresholdsChanged": false,
+    "newReaderAppliedToAppComparison": false,
+    "fullComparisonAccepted": false,
+    "focusedChecks": 7,
+    "typecheckExit": 0,
+    "reviewRemainingCorrectnessFindings": 0
   }
 }

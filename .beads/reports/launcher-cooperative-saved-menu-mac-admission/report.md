@@ -55,3 +55,11 @@ All run paths below are under `/Users/taowang/Documents/Codex/2026-10-31/read/wo
 - `02-candidate-attempt-1/app.json`, `retirement.json`, `scope.json`
 - `02-candidate-attempt-2/app.json`, `retirement.json`, `scope.json`
 - `01-baseline-attempt-1/supervisor.json`, `02-candidate-attempt-1/supervisor.json`, and `02-candidate-attempt-2/supervisor.json` (archived copies; original retired paths retained as provenance in `verification.json`)
+
+## Memory Definition Diagnosis
+
+The signed candidate Electron Framework exports both `uv_get_available_memory` and `uv_get_free_memory` at address `0x29434b4`. The saved symbol and disassembly evidence is in [memory-api-diagnosis.json](/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cooperative-restore-entry.noindex-8Eri12/memory-api-diagnosis.json). Staged Node v24.20.0 uses libuv 1.52.1 and reports a broader estimate. Libuv's [older Darwin implementation](https://github.com/libuv/libuv/blob/v1.51.0/src/unix/darwin.c) returns free memory for both APIs, while [1.52.1](https://github.com/libuv/libuv/blob/v1.52.1/src/unix/darwin.c) includes inactive and purgeable pages. This explains the inconsistent definitions used by the host and app checks; the original refusals remain recorded.
+
+The reusable [Mac proof reader](/Users/taowang/projects/tockteam/scripts/user-raycast-proof-mac-resources.mjs) reads a bounded, fresh `vm_stat` snapshot. It restores the speculative pages subtracted by Apple's [display code](https://github.com/apple-oss-distributions/system_cmds/blob/main/vm_stat/vm_stat.c), matching the newer estimate. It ignores file-backed totals, rejects malformed or overflowing input, and never reserves or frees memory. The 6.25 GiB admission and 4 GiB available, 512 MiB free, 2 GiB RSS and 12 GiB disk limits stay unchanged.
+
+All seven focused checks passed, including an actual OS query; TypeScript passed. Exact commands: `.stage/node-runtime/bin/node --test --test-concurrency=4 tests/user-raycast-proof-mac-resources.test.ts` and `.stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit`. Independent review applied all three references and found zero correctness issues. A test title was clarified to describe its synthetic snapshot. The reader still needs to be applied to both comparison arms; no accepted app replay or full-goal completion is claimed here.
