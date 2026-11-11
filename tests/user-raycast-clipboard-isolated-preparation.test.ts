@@ -41,9 +41,10 @@ function fixture(options: {
       else discard()
     },
   }
-  const wrapped = withIsolatedUserRaycastClipboardPreparation(bridge, preparer, options.current ?? (() => current))
-  const publish = (wire: string, isCurrent = options.current ?? (() => current)) => publishPreparedUserRaycastClipboard(wire, isCurrent, wrapped)
-  return { calls, publish, receipt, setCurrent(value: boolean) { current = value }, wrapped }
+  const publish = (wire: string, isCurrent = options.current ?? (() => current)) =>
+    withIsolatedUserRaycastClipboardPreparation(bridge, preparer, isCurrent, (prepare, live) =>
+      publishPreparedUserRaycastClipboard(wire, live, { ...bridge, prepare }))
+  return { calls, publish, receipt, setCurrent(value: boolean) { current = value } }
 }
 
 test('text, HTML and clear skip the image worker and preserve the native receipt', async () => {

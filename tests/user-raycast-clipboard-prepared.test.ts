@@ -9,8 +9,9 @@ test('file preparation holds the original native receipt through isolated conver
   const calls: string[] = [], receipt = {}, image = Buffer.from([73,73,42,0,8,0,0,0])
   const bridge = { prepare: async () => { calls.push('reference'); return receipt }, attachPreparedImage: (value: unknown, bytes: Buffer) => { assert.equal(value,receipt);assert.equal(bytes,image);calls.push('attach') }, write: (value: unknown) => { assert.equal(value,receipt);calls.push('write');return true }, discard: (value: unknown) => { assert.equal(value,receipt);calls.push('discard') } }
   const preparer = { runPreparation: <T>(work: (isOpen: () => boolean) => Promise<T>) => work(() => true), prepareImage: async () => { calls.push('isolated');return image }, discardAfterCleanup: (discard: () => void) => discard() }
-  const wrapped = withIsolatedUserRaycastClipboardPreparation(bridge, preparer, () => true)
-  assert.equal(await publishPreparedUserRaycastClipboard('{"kind":"copy","content":{"file":"/fixture/image"},"concealed":true}', () => true, wrapped),true)
+  const wire = '{"kind":"copy","content":{"file":"/fixture/image"},"concealed":true}'
+  assert.equal(await withIsolatedUserRaycastClipboardPreparation(bridge, preparer, () => true, (prepare, current) =>
+    publishPreparedUserRaycastClipboard(wire, current, { ...bridge, prepare })), true)
   assert.deepEqual(calls,['reference','isolated','attach','write','discard'])
 })
 

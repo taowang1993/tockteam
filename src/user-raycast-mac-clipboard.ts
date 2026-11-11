@@ -11,31 +11,38 @@ export type PreparedClipboardBridge = Readonly<{
 }>
 type NativeClipboardBridge = PreparedClipboardBridge & Readonly<{ attachPreparedImage: (prepared: unknown, image: Buffer) => void }>
 export type UserRaycastClipboardImagePreparer = Pick<ReturnType<typeof createUserRaycastClipboardPreparer>, 'prepareImage' | 'discardAfterCleanup' | 'runPreparation'>
+type PrepareClipboard = (wire: string, isTargetCurrent?: () => boolean) => Promise<unknown>
 
-/** Main owns the canonical receipt; the fixed worker contributes only an optional immutable TIFF. */
-export function withIsolatedUserRaycastClipboardPreparation<T extends NativeClipboardBridge>(bridge: T, preparer: UserRaycastClipboardImagePreparer, isCurrent: () => boolean): T {
-  return { ...bridge, prepare: (wire: string): Promise<unknown> => preparer.runPreparation(async isOpen => {
-    const current = (): void => { if (!isOpen() || !isCurrent()) throw Error('Clipboard preparation is no longer current') }
-    current()
-    let request
-    try { request = wire.length <= MAX_USER_RAYCAST_CLIPBOARD_WRITE_BYTES && Buffer.byteLength(wire) <= MAX_USER_RAYCAST_CLIPBOARD_WRITE_BYTES ? snapshotUserRaycastClipboardWrite(JSON.parse(wire)) : undefined } catch { /* Native preparation accepts the same finite request only. */ }
-    if (!request) throw Error('Invalid Clipboard preparation request')
-    const receipt = await bridge.prepare(wire)
-    try {
-      current()
-      if (request.kind === 'copy' && request.content.file !== undefined) {
-        const image = await preparer.prepareImage(wire, isCurrent)
-        current()
-        if (image) bridge.attachPreparedImage(receipt, image)
-        current()
+/** Track the Main operation through publication or discard, including an asynchronous Paste target wait. */
+export function withIsolatedUserRaycastClipboardPreparation<T>(bridge: NativeClipboardBridge, preparer: UserRaycastClipboardImagePreparer,
+  isCurrent: () => boolean, use: (prepare: PrepareClipboard, isCurrent: () => boolean) => Promise<T>): Promise<T> {
+  return preparer.runPreparation(isOpen => {
+    const current = (): boolean => isOpen() && isCurrent()
+    const prepare: PrepareClipboard = async (wire, isTargetCurrent = current) => {
+      const live = (): boolean => isOpen() && isTargetCurrent()
+      const check = (): void => { if (!live()) throw Error('Clipboard preparation is no longer current') }
+      check()
+      let request
+      try { request = wire.length <= MAX_USER_RAYCAST_CLIPBOARD_WRITE_BYTES && Buffer.byteLength(wire) <= MAX_USER_RAYCAST_CLIPBOARD_WRITE_BYTES ? snapshotUserRaycastClipboardWrite(JSON.parse(wire)) : undefined } catch { /* Native preparation accepts the same finite request only. */ }
+      if (!request) throw Error('Invalid Clipboard preparation request')
+      const receipt = await bridge.prepare(wire)
+      try {
+        check()
+        if (request.kind === 'copy' && request.content.file !== undefined) {
+          const image = await preparer.prepareImage(wire, live)
+          check()
+          if (image) bridge.attachPreparedImage(receipt, image)
+          check()
+        }
+        return receipt
+      } catch (error) {
+        // A failed process-group stop retains the receipt and its capacity until cleanup is confirmed.
+        preparer.discardAfterCleanup(() => bridge.discard(receipt))
+        throw error
       }
-      return receipt
-    } catch (error) {
-      // A failed process-group stop retains the receipt and its capacity until cleanup is confirmed.
-      preparer.discardAfterCleanup(() => bridge.discard(receipt))
-      throw error
     }
-  }) }
+    return use(prepare, current)
+  })
 }
 
 /** Preparation grants no publication authority; recheck the original owner after every wait. */
@@ -65,5 +72,7 @@ export function userRaycastMacClipboardBridge(path: string): NativeClipboardBrid
 }
 
 export function writeUserRaycastMacClipboard(path: string, wire: string, isCurrent: () => boolean, preparer: UserRaycastClipboardImagePreparer): Promise<boolean> {
-  return publishPreparedUserRaycastClipboard(wire, isCurrent, withIsolatedUserRaycastClipboardPreparation(userRaycastMacClipboardBridge(path), preparer, isCurrent))
+  const bridge = userRaycastMacClipboardBridge(path)
+  return withIsolatedUserRaycastClipboardPreparation(bridge, preparer, isCurrent, (prepare, current) =>
+    publishPreparedUserRaycastClipboard(wire, current, { ...bridge, prepare }))
 }

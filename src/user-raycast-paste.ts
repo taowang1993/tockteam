@@ -70,7 +70,6 @@ export async function pastePreparedUserRaycastClipboard(value: unknown, readTarg
 export function pasteUserRaycastMacClipboard(path: string, request: UserRaycastClipboardWrite, target: UserRaycastPasteTarget, isCurrent: () => boolean, hide: () => void, preparer: UserRaycastClipboardImagePreparer): Promise<void> {
   const native = userRaycastMacClipboardBridge(path), bridge = native as Partial<UserRaycastPasteBridge>
   if (typeof target === 'function' && (bridge.pasteAbiVersion !== 1 || ['preparePasteTarget', 'activatePasteTarget', 'pasteTargetReady', 'commitPaste', 'discardPasteTarget'].some(key => typeof (bridge as Record<string, unknown>)[key] !== 'function'))) throw Error('The packaged Paste bridge is unavailable')
-  return pastePreparedUserRaycastClipboard(request, target, { isCurrent, hide, bridge: bridge as PreparedClipboardBridge,
-    prepareClipboard: (wire, current) => withIsolatedUserRaycastClipboardPreparation(native, preparer, current).prepare(wire),
-  })
+  return withIsolatedUserRaycastClipboardPreparation(native, preparer, isCurrent, (prepareClipboard, current) =>
+    pastePreparedUserRaycastClipboard(request, target, { isCurrent: current, hide, bridge: native, prepareClipboard }))
 }
