@@ -1,0 +1,139 @@
+{
+  "reconciledAt": "2026-11-11T19:01:02.055Z",
+  "gateSourceHead": "91854d34a42d23625136d821063e7f87e06f3250",
+  "currentSourceHead": "39584ff0d3c94d46026e0209416002040fd7cbc5",
+  "freshTestsRun": false,
+  "gate": {
+    "startedAt": "2026-11-11T12:13:24.864Z",
+    "endedAt": "2026-11-11T12:20:01.327Z",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "counts": {
+      "tests": 6975,
+      "pass": 6928,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 47,
+      "todo": 0
+    },
+    "ownedChildRetired": true,
+    "retired": false,
+    "testInventoryPin": {
+      "path": "tests/user-raycast-clipboard-write-native.test.ts",
+      "bytes": 21311,
+      "sha256": "28a680455363adb5dc5e4e99bab5788ac335e667e89d318012bcd4a4e355e293",
+      "gitBlob": "9ae8bed4accbd832b7b86a14f71d3a332e6eeb2e",
+      "mode": 420,
+      "category": "needs-review",
+      "changedSinceOldInventory": false,
+      "priorMode": 420,
+      "workingModeChangedSinceOldInventory": false
+    }
+  },
+  "existingCases": {
+    "pdf": true,
+    "gif": true,
+    "missingPath": true,
+    "invalidImage": true,
+    "mainImmutableReceipt": true,
+    "mainLimitingRefused": true,
+    "plainNodeCpuBusyLoopSignal": "SIGXCPU",
+    "workerRpcNativeWrites": false,
+    "pngInputVerifiedByTheseCases": false,
+    "nativeRssOrAllDecoderResourcesVerified": false
+  },
+  "files": [
+    {
+      "path": "tests/user-raycast-clipboard-write-native.test.ts",
+      "bytes": 21311,
+      "sha256": "28a680455363adb5dc5e4e99bab5788ac335e667e89d318012bcd4a4e355e293",
+      "gateBlob": "9ae8bed4accbd832b7b86a14f71d3a332e6eeb2e",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/user-raycast-clipboard-preparer.mjs",
+      "bytes": 1450,
+      "sha256": "98dc15e6dd4cbf58766a2d1920dca25fe700473e3512175ca14a1049773b3f74",
+      "gateBlob": "0c6c974f88fc15b1f8b14ce2052a401c0405510c",
+      "unchanged": true
+    },
+    {
+      "path": "src/user-raycast-clipboard-native.mm",
+      "bytes": 5885,
+      "sha256": "2c6cfde4202ce694b961a38794cad029f7e1d426cb13d7ac76231e16810e5974",
+      "gateBlob": "bdbc112e75aa759773a762d4f34bbc9996ae754d",
+      "unchanged": true
+    },
+    {
+      "path": "src/user-raycast-clipboard-content.h",
+      "bytes": 11305,
+      "sha256": "f8f033d31e3579b531d88d82077a039e27c06d95cdc1af5be231713ede040db2",
+      "gateBlob": "cc8563812e0cf98702b61ad30a9927cc3e4eeb7e",
+      "unchanged": true
+    },
+    {
+      "path": "src/user-raycast-clipboard-preparation.h",
+      "bytes": 8512,
+      "sha256": "56c06adbbd04a371a9fb80e59191e22abaa59e9030be4c2eb96f0b93d49a5efe",
+      "gateBlob": "2e3bdaa6dc36f250cf13a6f8edbb20c062099489",
+      "unchanged": true
+    },
+    {
+      "path": "src/user-raycast-clipboard-preparer.ts",
+      "bytes": 8943,
+      "sha256": "d5c6b02aa9853b03fe54724710b87407fa380e38e3ebe5c8940ea52c625a0d8d",
+      "gateBlob": "6178f13f5f5d48945f798fd012e9f74472e87d53",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/user-raycast-clipboard-build.mjs",
+      "bytes": 3758,
+      "sha256": "8a9c008ba43f45e2f1a8103ff09d3c7481d7f5dc85ff61b869eed4e9e280e9e8",
+      "gateBlob": "748a4b68c0fe6a42ab073aee764bc14e560c8034",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/user-raycast-clipboard-pdf.ts",
+      "bytes": 2210,
+      "sha256": "7540e8e9c32301af9d4cd5c58e7631abaa385c75fb0ef61abd7a4f212f0c4561",
+      "gateBlob": "779800adb1c33b8638e712b74c9dd7fb496de047",
+      "unchanged": true
+    },
+    {
+      "path": "src/user-raycast-process.ts",
+      "bytes": 1068,
+      "sha256": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4",
+      "gateBlob": "b4a9be63f5a370094fcb07920eca4a1645d6e4dd",
+      "unchanged": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".beads/reports/launcher-current-allowed-source-gates/current-root-verified.json",
+      "bytes": 742369,
+      "sha256": "14cd9c47eadc8fa87d0b27b8d27052c80b1b28a92080bfdf441040f731729315"
+    },
+    {
+      "path": ".beads/reports/launcher-current-allowed-source-gates/current-root-verified.tap",
+      "bytes": 2049070,
+      "sha256": "b3cbd7b1a7d4e57b5da0c4af6e3bb03ee003620a1b275ff88fcdace698b1f0de"
+    },
+    {
+      "path": ".beads/reports/launcher-current-allowed-source-gates/current-root-verified-retirement.json",
+      "bytes": 431,
+      "sha256": "efb3494ac53f46ee8a06336e582f971fcccc0edaed20c70267c38e0745999b79"
+    },
+    {
+      "path": ".beads/reports/launcher-current-allowed-source-gates/report.md",
+      "bytes": 2361,
+      "sha256": "dc580fccbaccddd11878c7ee295b55df5f4ad61ec22709386fac928ceeac8d94"
+    }
+  ],
+  "tapLines": {
+    "from": 23944,
+    "to": 23969
+  },
+  "tapExcerpt": "    # Subtest: fixed limited worker prepares an extensionless PDF while Main holds only a bounded reference receipt\n    ok 1 - fixed limited worker prepares an extensionless PDF while Main holds only a bounded reference receipt\n      ---\n      duration_ms: 366.7785\n      type: 'test'\n      ...\n    # Subtest: only the separate plain Node process can apply the CPU budget and excessive CPU terminates it\n    ok 2 - only the separate plain Node process can apply the CPU budget and excessive CPU terminates it\n      ---\n      duration_ms: 2071.358792\n      type: 'test'\n      ...\n    1..2\nok 3523 - the first-party universal clipboard bridge compiles privately and refuses plain Node writes\n  ---\n  duration_ms: 4940.384334\n  type: 'test'\n  ...\n# Private missing.png file-only preparation including worker retirement: 86.52 ms\n# Private invalid.jpg file-only preparation including worker retirement: 91.05 ms\n# Stopped native image worker groups: 3296,3304,3310,3315\n# Native CPU probe termination: SIGXCPU\n# Stopped limited CPU probe group: 3320\n# private GC probe PID=3366; process group is publicly retired\n# Subtest: selected Desktop actions perform canonical clipboard writes once and preserve action authority\nok 3524 - selected Desktop actions perform canonical clipboard writes once and preserve action authority\n"
+}

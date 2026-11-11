@@ -1,0 +1,42 @@
+{
+  "sourceAtReconciliation": "39584ff0d3c94d46026e0209416002040fd7cbc5",
+  "scope": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "adjacentControls": 6,
+    "closedAdjacentControls": 5
+  },
+  "directTracker": {
+    "closed": 24,
+    "inProgress": 13,
+    "open": 2,
+    "total": 39
+  },
+  "freshTestsRun": false,
+  "productionChanged": false,
+  "newProductBuild": false,
+  "newNativeOrAccountEffects": false,
+  "fullAcceptance": false,
+  "readOnlyIndependentAudit": true,
+  "rootVerifiedSourcePins": 9,
+  "rootVerifiedHistoricalArtifacts": 4,
+  "readbackSetupRetry": "Initial git show capture hit the default1MiB buffer on the2.05MiB TAP before index mutation; bounded4MiB retry verified exact committed bytes. No test/app was replayed.",
+  "files": [
+    {
+      "path": ".beads/reports/launcher-current-remaining-acceptance/clipboard-worker-existing-evidence.json",
+      "bytes": 6022,
+      "sha256": "6c2c66044b12e99d6754dbe24bb801dfa23f17374117aa09f76a45a75da8baac"
+    },
+    {
+      "path": ".beads/reports/launcher-current-remaining-acceptance/remaining-issues.json",
+      "bytes": 106915,
+      "sha256": "9ee7be2e1d64fa6a3a55aaeb7b1c560aa485c444a9d54293d8dc4971d1f08366"
+    },
+    {
+      "path": ".beads/reports/launcher-current-remaining-acceptance/report.md",
+      "bytes": 6478,
+      "sha256": "abbc7ec8c55d730edc232ca7f2c3a6b17d2887e53ed6c7b04b2a71ba8d9dd522"
+    }
+  ]
+}
