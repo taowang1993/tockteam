@@ -1,0 +1,86 @@
+{
+  "schema": "raycast-reviewed-chrome-test-data/v1",
+  "fixtures": [
+    {
+      "function": "createNewWindow",
+      "source": {
+        "path": ".cache/raycast-real-build-inputs.noindex-a1em43/google-chrome/src/actions/index.tsx",
+        "line": 179,
+        "sha256": "8fe7b98717a857543d55ec0d32dbba922e2cfd2f22044a8b1269b2e5448a5840"
+      },
+      "bundle": "google-chrome/new-window.js",
+      "verifiedAgainstBundle": true,
+      "method": "execFile",
+      "file": "osascript",
+      "args": [
+        "-e",
+        "\n    tell application \"Google Chrome\"\n      make new window\n      activate\n    end tell\n    return true\n  ",
+        []
+      ],
+      "stdout": "true"
+    },
+    {
+      "function": "checkAppInstalled",
+      "source": {
+        "path": ".cache/raycast-real-build-inputs.noindex-a1em43/google-chrome/src/actions/index.tsx",
+        "line": 164,
+        "sha256": "8fe7b98717a857543d55ec0d32dbba922e2cfd2f22044a8b1269b2e5448a5840"
+      },
+      "bundle": "google-chrome/search-tab.js",
+      "verifiedAgainstBundle": true,
+      "method": "execFile",
+      "file": "osascript",
+      "args": [
+        "-e",
+        "\nset isInstalled to false\ntry\n    do shell script \"osascript -e 'exists application \\\"Google Chrome\\\"'\"\n    set isInstalled to true\nend try\n\nreturn isInstalled",
+        []
+      ],
+      "stdout": "true"
+    },
+    {
+      "function": "getOpenTabs",
+      "source": {
+        "path": ".cache/raycast-real-build-inputs.noindex-a1em43/google-chrome/src/actions/index.tsx",
+        "line": 16,
+        "sha256": "8fe7b98717a857543d55ec0d32dbba922e2cfd2f22044a8b1269b2e5448a5840"
+      },
+      "bundle": "google-chrome/search-tab.js",
+      "verifiedAgainstBundle": true,
+      "method": "execFile",
+      "file": "osascript",
+      "args": [
+        "-e",
+        "\n      set _output to \"\"\n      tell application \"Google Chrome\"\n        repeat with w in windows\n          set _w_id to get id of w as inches as string\n          set _tab_index to 1\n          repeat with t in tabs of w\n            set _title to get title of t\n            set _url to get URL of t\n            set _favicon to \"\"\n            set _output to (_output & _title & \"~~~\" & _url & \"~~~\" & _favicon & \"~~~\" & _w_id & \"~~~\" & _tab_index & \"\\n\")\n            set _tab_index to _tab_index + 1\n          end repeat\n        end repeat\n      end tell\n      return _output\n  ",
+        []
+      ],
+      "stdout": "Fixture Tab~~~https://fixture.invalid/~~~~~~1~~~1\n"
+    }
+  ],
+  "focus": {
+    "method": "execFile",
+    "file": "osascript",
+    "args": [
+      "-e",
+      "\n    tell application \"Google Chrome\"\n      activate\n      set _wnd to first window where id is 1\n      set index of _wnd to 1\n      set active tab index of _wnd to 1\n    end tell\n    return true\n  ",
+      []
+    ],
+    "stdout": "true"
+  },
+  "originalFixture": {
+    "path": "/tmp/raycast-chrome-process-fixtures-20261029.json",
+    "mode": 33152,
+    "bytes": 2682,
+    "sha256": "c7ee7052c4e6b9842f8dc9734a5d8acf18111dc6433e892c4a624f4ddebf7701"
+  },
+  "priorReceiptSha256": "19232924c775ee27bd2493007d588eb5df9e002f58a905fe5e40c119a5c8b283",
+  "readinessControlInput": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-real-runs.noindex-PGYxzA/google-chrome--search-tab/controls-inputs.json",
+    "sha256": "333dec4ed79e78e6818990183cf4bf5bc9ceb308771a737131ebc46d6a8bde29"
+  },
+  "actionControlInput": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-real-runs.noindex-vEkVpt/google-chrome--search-tab/controls-inputs.json",
+    "sha256": "58a970e645c13f114b8bb0b498d961eaa8f13a8dc52fcec3af416a4c0ed2bf26"
+  },
+  "preservesInvocationsAndStubResponses": true,
+  "originalTopLevelSerializationRecovered": false
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "launcher-reviewed-f25-views-retirement/v1",
+  "verificationSha256": "80bbc6480b60102ab89ec8bfa0d6a4fbc8eb4eee8890b5e14e330c99b9149e2e",
+  "archiveManifestSha256": "e8b9e186f854adcc503354c125eda3b2ff1c7f395b5e8082c4c8a91cc956ea42",
+  "rootsRemoved": [
+    "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NVwvmP",
+    "/Users/taowang/projects/tockteam/.cache/raycast-current-reviewed-views-supervision.noindex-Zgi1N1"
+  ],
+  "transitionRemovedWithConsumerRoot": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NVwvmP/transition.noindex",
+  "actorsAbsent": 154,
+  "protectedFilesUnchanged": 16635,
+  "profileEntriesPreservedBeforeRetirement": 1621,
+  "packagePreserved": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-dDaNco/output/mac-arm64/TockTeam Desktop.app",
+  "captures": 4,
+  "limitations": {
+    "accounts": false,
+    "globalInput": false,
+    "nativeEffects": false,
+    "nativeAppLaunchClaimed": false,
+    "wholeAppErrorFree": false,
+    "wholeGoalComplete": false,
+    "expectedVisibleNativeGuardError": {
+      "capture": "reviewed-visual-studio-code-recent-projects.png",
+      "text": "Application lookup is no longer current"
+    },
+    "acceptance": "Four reviewed catalog views rendered. The visible VS Code lookup error is the expected native guard denial; this does not claim native apps launched or whole-app error-free behavior.",
+    "priorPreflight": "An earlier preflight failure is known only from tool output; no synthetic or fabricated receipt is included."
+  },
+  "retired": true,
+  "wholeGoalComplete": false
+}
