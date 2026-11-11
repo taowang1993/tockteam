@@ -1,0 +1,4 @@
+src/user-raycast-child.ts(335,36): error TS2379: Argument of type '{ open: (() => unknown) | undefined; search: ((value: string) => unknown) | undefined; }' is not assignable to parameter of type '{ open?: () => unknown; search?: (value: string) => unknown; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'open' are incompatible.
+    Type '(() => unknown) | undefined' is not assignable to type '() => unknown'.
+      Type 'undefined' is not assignable to type '() => unknown'.

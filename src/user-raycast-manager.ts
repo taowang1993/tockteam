@@ -42,7 +42,7 @@ import { getTrustedRaycastRuntimeDescriptor } from './trusted-raycast-descriptor
 import { createTrustedRaycastLineReader, inspectTrustedRaycastProjection } from './trusted-raycast-contract.ts'
 import { snapshotUserRaycastClipboardWrite, snapshotUserRaycastClipboardPaste, type UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
 import type { UserRaycastCandidate, UserRaycastInstall } from './user-raycast-install.ts'
-import type { UserRaycastFieldEvent, UserRaycastSelectionEvent } from './user-raycast-contract.ts'
+import { userRaycastSubmenuRequestSequence, type UserRaycastSubmenuEvent, type UserRaycastFieldEvent, type UserRaycastSelectionEvent } from './user-raycast-contract.ts'
 import { createUserRaycastOAuthCredentialSession, type UserRaycastOAuthCredentialStore } from './user-raycast-oauth-credential-session.ts'
 
 export type UserRaycastOwner = Readonly<{ webContentsId: number }>
@@ -51,7 +51,7 @@ export type UserRaycastInternalOpenProvider = (owner: UserRaycastOwner, origin: 
 export type UserRaycastCommandLaunchProvider = (owner: UserRaycastOwner, origin: UserRaycastCommandLaunchOrigin, request: UserRaycastCommandLaunch, isCurrent: () => boolean, signal: AbortSignal) => void | Promise<void>
 export type UserRaycastPreferenceOpenProvider = (owner: UserRaycastOwner, origin: UserRaycastCommandLaunchOrigin, isCurrent: () => boolean, signal: AbortSignal) => void | Promise<void>
 export type UserRaycastMessage = Readonly<{ extensionId: string; sessionId: string; revision: number; type: 'ready' | 'patch' | 'error' | 'outcome' | 'toast' | 'auth-url' | 'metadata' | 'launching' | 'retired' | 'feedback-expired' | 'toast-dismissed' | 'hud-close' | 'window-close'; windowRequestId?: string; windowOptions?: import('./user-raycast-hud-contract.ts').UserRaycastHudOptions; hudRequestId?: string; hudOptions?: import('./user-raycast-hud-contract.ts').UserRaycastHudOptions; disposition?: 'dismissed' | 'superseded'; feedbackPending?: true; launch?: UserRaycastLaunchInfo; mode?: 'view' | 'no-view' | 'menu-bar'; digest?: string; command?: string; subtitle?: string | null; root?: unknown; message?: string; eventId?: string; succeeded?: boolean; title?: string; style?: string; url?: string; feedbackKind?: 'toast' | 'hud' }> & Partial<UserRaycastToastProjection>
-type FieldInput = UserRaycastFieldEvent | UserRaycastSelectionEvent | Readonly<{ kind: 'searchChanged'; sessionId: string; revision: number; eventId: string; requestId: string; value: string }>
+type FieldInput = UserRaycastFieldEvent | UserRaycastSelectionEvent | UserRaycastSubmenuEvent | Readonly<{ kind: 'searchChanged'; sessionId: string; revision: number; eventId: string; requestId: string; value: string }>
 type PendingField = { requestId: string; eventId: string; resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout>; controller?: AbortController; retry?: { event: FieldInput; fieldKind: UserRaycastFieldKind | undefined; attempts: number } }
 type PendingRead = { revision: number; controller: AbortController; timer: ReturnType<typeof setTimeout>; completed?: true }
 type PendingWindowReceipt = { receipt: ReturnType<typeof createUserRaycastCloseReceipt>; timer: ReturnType<typeof setTimeout> }
@@ -77,7 +77,7 @@ type AcceptedToastAction = AcceptedAction & { toastId: string; timer?: ReturnTyp
 // Toast replies remain independent of the primary run/action/field lane, with one bounded callback per Toast.
 type ToastDismissAck = Readonly<{ type: 'toast-dismiss-ack'; extensionId: string; sessionId: string; revision: number; toastId: string; toastRevision: number; disposition: 'dismissed' | 'superseded' }>
 type PendingToastDismissal = { toastRevision: number; timer?: ReturnType<typeof setTimeout> }
-type Session = { oauth?: ReturnType<typeof createUserRaycastOAuthCredentialSession>; windowReceipts: Map<string, PendingWindowReceipt>; alerts?: ReturnType<typeof createUserRaycastAlertSession>; hudPopped?: true; hud?: ReturnType<typeof createUserRaycastHudSession>; toastDismissals: Map<string, PendingToastDismissal>; run?: AcceptedAction; runFinished?: true; feedbackExpired?: true; feedbackTimer?: ReturnType<typeof setTimeout>; toastActions: Map<string, AcceptedToastAction>; toastPresentations: Map<number, PendingToastPresentation>; toastRevision: number; toasts: Map<string, {revision: number; bytes: number; actions: Set<string>}>; menuOpen?: boolean; menuLifetime?: UserRaycastMenuLifetime; metadataSequence: number; applicationLookup?: ApplicationLookupProvider; clipboardRead?: ClipboardReadProvider; selectionRead?: SelectionReadProvider; pasteClipboard?: PasteClipboardProvider; readSequences: { internal: number; application: number; clipboard: number; selection: number; launch: number; preferences: number; window: number }; reads: Map<string, PendingRead>; child: ChildProcessWithoutNullStreams; workspace: string; owner: UserRaycastOwner; candidate: UserRaycastCandidate; id: string; revision: number; actions: Set<string>; menuActions: Set<string>; dateActions: Map<string, { type: unknown; min?: string; max?: string }>; searchable: boolean; navigation?: string; selection?: { eventId: string; ids: Set<string> }; fields: Map<string, { kind: UserRaycastFieldKind; searchable: boolean; initialSelection?: string; fileOptions?: UserRaycastFilePickerOptions }>; field?: PendingField; action?: AcceptedAction; menuQueue: AcceptedAction[]; resolve: () => void; reject: (error: Error) => void; settled: boolean; cleanupReasons?: readonly UserRaycastOAuthCleanupReason[]; cleanupCounts?: UserRaycastOAuthCleanupCounts }
+type Session = { oauth?: ReturnType<typeof createUserRaycastOAuthCredentialSession>; windowReceipts: Map<string, PendingWindowReceipt>; alerts?: ReturnType<typeof createUserRaycastAlertSession>; hudPopped?: true; hud?: ReturnType<typeof createUserRaycastHudSession>; toastDismissals: Map<string, PendingToastDismissal>; run?: AcceptedAction; runFinished?: true; feedbackExpired?: true; feedbackTimer?: ReturnType<typeof setTimeout>; toastActions: Map<string, AcceptedToastAction>; toastPresentations: Map<number, PendingToastPresentation>; toastRevision: number; toasts: Map<string, {revision: number; bytes: number; actions: Set<string>}>; menuOpen?: boolean; menuLifetime?: UserRaycastMenuLifetime; metadataSequence: number; applicationLookup?: ApplicationLookupProvider; clipboardRead?: ClipboardReadProvider; selectionRead?: SelectionReadProvider; pasteClipboard?: PasteClipboardProvider; readSequences: { internal: number; application: number; clipboard: number; selection: number; launch: number; preferences: number; window: number }; reads: Map<string, PendingRead>; child: ChildProcessWithoutNullStreams; workspace: string; owner: UserRaycastOwner; candidate: UserRaycastCandidate; id: string; revision: number; actions: Set<string>; menuActions: Set<string>; dateActions: Map<string, { type: unknown; min?: string; max?: string }>; searchable: boolean; navigation?: string; selection?: { eventId: string; ids: Set<string> }; submenus: Map<string, { open: boolean; search: boolean }>; submenuRequestSequence: number; fields: Map<string, { kind: UserRaycastFieldKind; searchable: boolean; initialSelection?: string; fileOptions?: UserRaycastFilePickerOptions }>; field?: PendingField; action?: AcceptedAction; menuQueue: AcceptedAction[]; resolve: () => void; reject: (error: Error) => void; settled: boolean; cleanupReasons?: readonly UserRaycastOAuthCleanupReason[]; cleanupCounts?: UserRaycastOAuthCleanupCounts }
 type FieldOutcome = { type: 'field-outcome'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string; succeeded: boolean; message: string }
 type FieldRetry = { type: 'field-retry'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string }
 type NativeRequest = { type: 'native'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string } & ({ kind: 'clipboard'; clipboard: UserRaycastClipboardWrite } | { kind: 'paste'; clipboard: UserRaycastClipboardWrite } | { kind: 'copy'; text: string } | { kind: 'openWeb'; url: string } | { kind: 'showInFinder'; path: string } | { kind: 'openFile'; path: string } | { kind: 'trash'; paths: readonly string[] } | { kind: 'openApplication'; target: string; application: UserRaycastApplication })
@@ -89,11 +89,11 @@ const readChannels = { 'internal-open': 'internal', 'internal-cancel': 'internal
   'command-launch': 'launch', 'launch-cancel': 'launch', 'preferences-open': 'preferences', 'preferences-cancel': 'preferences', 'window-close': 'window', 'window-cancel': 'window' } as const
 const readLabels = { internal: 'Internal link', application: 'Application lookup', clipboard: 'Clipboard read', selection: 'Selection', launch: 'Command launch', preferences: 'Extension preferences', window: 'Window closing' } as const
 const isDetailText = (value: unknown): value is string => typeof value === 'string' && Buffer.byteLength(value) <= 16384
-const types = new Set(['root', 'raycast-list', 'raycast-list-item', 'raycast-list-accessory', 'raycast-section', 'raycast-detail', 'raycast-detail-markdown-link', 'raycast-detail-markdown-image', 'raycast-detail-metadata', 'raycast-detail-label', 'raycast-detail-separator', 'raycast-detail-tag-list', 'raycast-detail-tag', 'raycast-detail-link', 'raycast-empty', 'raycast-dropdown', 'raycast-dropdown-item', 'raycast-grid', 'raycast-grid-item', 'raycast-grid-accessory', 'raycast-action-panel', 'raycast-action-section', 'raycast-action', 'raycast-menu-bar', 'raycast-menu-section', 'raycast-menu-item', 'raycast-menu-submenu', 'raycast-menu-separator', 'raycast-form', 'raycast-text-field', 'raycast-form-dropdown', 'raycast-form-dropdown-item', 'raycast-form-description', 'raycast-form-separator'])
+const types = new Set(['root', 'raycast-list', 'raycast-list-item', 'raycast-list-accessory', 'raycast-section', 'raycast-detail', 'raycast-detail-markdown-link', 'raycast-detail-markdown-image', 'raycast-detail-metadata', 'raycast-detail-label', 'raycast-detail-separator', 'raycast-detail-tag-list', 'raycast-detail-tag', 'raycast-detail-link', 'raycast-empty', 'raycast-dropdown', 'raycast-dropdown-item', 'raycast-grid', 'raycast-grid-item', 'raycast-grid-accessory', 'raycast-action-panel', 'raycast-action-section', 'raycast-action-submenu', 'raycast-action', 'raycast-menu-bar', 'raycast-menu-section', 'raycast-menu-item', 'raycast-menu-submenu', 'raycast-menu-separator', 'raycast-form', 'raycast-text-field', 'raycast-form-dropdown', 'raycast-form-dropdown-item', 'raycast-form-description', 'raycast-form-separator'])
 const validImage = (props: Record<string, unknown>): boolean => isUserRaycastGridImageProjection(props)
   && ['contentLight', 'contentDark', 'contentFallbackLight', 'contentFallbackDark'].every(key => !Object.hasOwn(props, key) || isUserRaycastRasterSource(props[key]) || isUserRaycastSVGSource(props[key]))
 const dateActionKey = userRaycastDateKey
-const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set<string>(), fields: new Set<string>(), items: new Set<string>() }, depth = 0, parent?: string, expectedChoiceType?: 'raycast-dropdown-item' | 'raycast-form-dropdown-item'): boolean => {
+const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set<string>(), fields: new Set<string>(), items: new Set<string>(), submenus: new Set<string>() }, depth = 0, parent?: string, expectedChoiceType?: 'raycast-dropdown-item' | 'raycast-form-dropdown-item'): boolean => {
   if (!value || typeof value !== 'object' || Array.isArray(value) || depth > 32 || ++state.nodes > USER_RAYCAST_PROJECTION_NODE_LIMIT) return false
   const node = value as { type?: unknown; props?: unknown; children?: unknown }
   if (Object.keys(node).sort().join(',') !== 'children,props,type' || !types.has(node.type as string) || !node.props || typeof node.props !== 'object' || Array.isArray(node.props) || !Array.isArray(node.children) || node.children.length > 1024 || Object.keys(node.props).length > 64) return false
@@ -109,8 +109,19 @@ const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set
       if (node.type !== 'raycast-action' && node.type !== 'raycast-menu-item' && node.type !== 'raycast-detail-tag' && node.type !== 'raycast-detail-link' && node.type !== 'raycast-detail-markdown-link' || typeof entry !== 'string' || entry.length > 128 || state.actions.size >= 256 || state.actions.has(entry)) return false
       state.actions.add(entry)
     }
+    if (key === 'submenuEventId') {
+      if (node.type !== 'raycast-action-submenu' || typeof entry !== 'string' || !/^submenu-(?:0|[1-9]\d{0,15})$/.test(entry)
+        || state.submenus.size >= 256 || state.submenus.has(entry)) return false
+      state.submenus.add(entry)
+    }
   }
   const props = node.props as Record<string, unknown>
+  if (node.type === 'raycast-action-submenu' && (!['raycast-action-panel', 'raycast-action-section', 'raycast-action-submenu'].includes(parent ?? '')
+    || typeof props.submenuEventId !== 'string' || !isDetailText(props.title)
+    || ['filtering', 'keepSectionOrder', 'searchable', 'hasOnOpen', 'throttle', 'isLoading', 'autoFocus'].some(key => typeof props[key] !== 'boolean')
+    || typeof props.shortcut !== 'string' || props.shortcut.length > 2048
+    || Object.keys(props).some(key => !['title', 'submenuEventId', 'filtering', 'keepSectionOrder', 'searchable', 'hasOnOpen', 'throttle', 'isLoading', 'autoFocus', 'shortcut', ...USER_RAYCAST_ITEM_ICON_FIELDS].includes(key))
+    || node.children.some(child => typeof child !== 'string' && (!child || !['raycast-action', 'raycast-action-section', 'raycast-action-submenu'].includes(child.type))))) return false
   if (Object.hasOwn(props, 'pickDateType') && (node.type !== 'raycast-action' || node.children.length !== 0
     || props.pickDateType !== 'date' && props.pickDateType !== 'date_time' || !isDetailText(props.title) || !props.title || typeof props.actionEventId !== 'string'
     || Object.keys(props).some(key => !['title', 'icon', 'shortcut', 'pickDateType', 'min', 'max', 'actionEventId', ...USER_RAYCAST_ITEM_ICON_FIELDS].includes(key))
@@ -136,7 +147,7 @@ const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set
   }
   if (node.type === 'raycast-grid-item' && [...USER_RAYCAST_GRID_COLOR_FIELDS, ...USER_RAYCAST_GRID_IMAGE_FIELDS].some(key => Object.hasOwn(props, key))
     && !isUserRaycastGridColorProjection(props) && !validImage(props)) return false
-  if ((node.type === 'raycast-list-item' || node.type === 'raycast-action') && hasUserRaycastItemIcon(props) && !validImage(userRaycastItemIconContent(props))) return false
+  if ((node.type === 'raycast-list-item' || node.type === 'raycast-action' || node.type === 'raycast-action-submenu') && hasUserRaycastItemIcon(props) && !validImage(userRaycastItemIconContent(props))) return false
   if (node.type === 'raycast-list-item' && node.children.filter(child => child?.type === 'raycast-list-accessory').length > USER_RAYCAST_LIST_ACCESSORY_LIMIT) return false
   if (node.type === 'raycast-list-accessory' && (parent !== 'raycast-list-item' || node.children.length !== 0 || !isUserRaycastListAccessoryProjection(props)
     || hasUserRaycastItemIcon(props) && !validImage(userRaycastItemIconContent(props)))) return false
@@ -279,7 +290,7 @@ export class UserRaycastManager {
       const child = spawn(this.options.nodePath, [join(workspace, 'child.mjs')], { cwd: workspace, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { PATH: '/usr/bin:/bin', HOME: workspace, TMPDIR: join(workspace, 'tmp'), TOCKTEAM_USER_RAYCAST_ID: chosen.extensionId, TOCKTEAM_USER_RAYCAST_SESSION: id, TOCKTEAM_USER_RAYCAST_COMMAND: chosen.command, TOCKTEAM_USER_RAYCAST_MODE: chosen.mode ?? 'view', TOCKTEAM_USER_RAYCAST_LAUNCH: JSON.stringify(launch), TOCKTEAM_USER_RAYCAST_ASSETS: assets, TOCKTEAM_USER_RAYCAST_SUPPORT: support.path, TOCKTEAM_USER_RAYCAST_CACHE: cacheLocators, ...(appearance === undefined ? {} : { TOCKTEAM_USER_RAYCAST_APPEARANCE: appearance }), ...(ownerOrAuthorName === undefined ? {} : { TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME: ownerOrAuthorName }), ...(linearClientId ? { TOCKTEAM_LINEAR_TEST_CLIENT_ID: linearClientId } : {}), TOCKTEAM_USER_RAYCAST_STATE: this.options.install.statePath(chosen.extensionId), TRUSTED_RAYCAST_EXTENSION_ID: chosen.extensionId, TRUSTED_RAYCAST_PREFERENCES: preferences } })
       let resolve!: () => void; let reject!: (error: Error) => void
       const ready = new Promise<void>((yes, no) => { resolve = yes; reject = no })
-      const session: Session = { windowReceipts: new Map(), toastDismissals: new Map(), toastPresentations: new Map(), toastActions: new Map(), toastRevision: 0, toasts: new Map(), ...(applicationLookup ? { applicationLookup } : {}), ...(clipboardRead ? { clipboardRead } : {}), ...(selectionRead ? { selectionRead } : {}), ...(pasteClipboard ? { pasteClipboard } : {}), readSequences: { internal: 0, application: 0, clipboard: 0, selection: 0, launch: 0, preferences: 0, window: 0 }, metadataSequence: 0, reads: new Map(), child, workspace, owner, candidate: chosen, id, revision: -1, actions: new Set(), menuActions: new Set(), menuQueue: [], dateActions: new Map(), searchable: false, fields: new Map(), ...(chosen.mode === 'no-view' ? { run: { eventId: 'run', revision: 0, nativeUsed: false } } : {}), resolve, reject, settled: false }
+      const session: Session = { windowReceipts: new Map(), toastDismissals: new Map(), toastPresentations: new Map(), toastActions: new Map(), toastRevision: 0, toasts: new Map(), ...(applicationLookup ? { applicationLookup } : {}), ...(clipboardRead ? { clipboardRead } : {}), ...(selectionRead ? { selectionRead } : {}), ...(pasteClipboard ? { pasteClipboard } : {}), readSequences: { internal: 0, application: 0, clipboard: 0, selection: 0, launch: 0, preferences: 0, window: 0 }, metadataSequence: 0, reads: new Map(), child, workspace, owner, candidate: chosen, id, revision: -1, actions: new Set(), menuActions: new Set(), menuQueue: [], dateActions: new Map(), searchable: false, submenus: new Map(), submenuRequestSequence: 0, fields: new Map(), ...(chosen.mode === 'no-view' ? { run: { eventId: 'run', revision: 0, nativeUsed: false } } : {}), resolve, reject, settled: false }
       this.session = session
       if (preparing) { this.preparing = undefined; preparing.finish() }
       const interactive = () => !this.options.backgroundRefresh || session.menuOpen === true || session.action !== undefined || session.toastActions.size > 0
@@ -510,8 +521,10 @@ export class UserRaycastManager {
               session.actions = new Set<string>(); session.menuActions = new Set<string>()
               session.dateActions = new Map()
               session.fields = new Map()
+              session.submenus = new Map()
               const ids = new Set<string>()
               const collect = (node: any): void => {
+                if (node.type === 'raycast-action-submenu') session.submenus.set(node.props.submenuEventId, { open: node.props.hasOnOpen, search: node.props.searchable })
                 if ((node.type === 'raycast-list-item' || node.type === 'raycast-grid-item') && typeof node.props.id === 'string') ids.add(node.props.id)
                 if (typeof node.props.actionEventId === 'string') {
                   session.actions.add(node.props.actionEventId)
@@ -544,9 +557,11 @@ export class UserRaycastManager {
               if (Object.keys(message).sort().join(',') !== 'eventId,extensionId,requestId,revision,sessionId,type' || !waiting || !retry
                 || message.eventId !== waiting.eventId || message.requestId !== waiting.requestId || message.revision !== session.revision
                 || message.revision <= retry.event.revision || session.action || session.run) throw new Error('Unowned field retry')
-              const event = retry.event, field = session.fields.get(event.eventId)
+              const event = retry.event, field = session.fields.get(event.eventId), submenu = session.submenus.get(event.eventId)
               const eligible = event.kind === 'selectionChanged' ? event.eventId === session.selection?.eventId && (event.value === null || session.selection.ids.has(event.value))
                 : event.kind === 'searchChanged' ? event.eventId === 'search' && session.searchable
+                  : event.kind === 'submenuOpened' ? submenu?.open
+                    : event.kind === 'submenuSearchChanged' ? submenu?.search
                   : field && field.kind === retry.fieldKind && (event.kind !== 'fieldSearchChanged' || field.searchable)
                     && (event.kind !== 'fieldChanged' || event.initialSelection !== true || field.initialSelection === event.value)
               if (!eligible || retry.attempts >= 4 || child.stdin.writableLength > 32768) throw new Error('Field retry is no longer available')
@@ -717,9 +732,14 @@ export class UserRaycastManager {
     if (menuClick && session.menuQueue.length + Number(session.action !== undefined) >= USER_RAYCAST_MENU_ACTION_LIMIT) throw new Error('Menu action queue is full')
     if (session.child.stdin.writableLength > 32768) throw new Error('Extension input is busy')
     if (event.kind === 'fileRequested') return this.chooseFiles(session, event)
-    if (event.kind === 'selectionChanged' || event.kind === 'searchChanged' && event.requestId !== undefined || event.kind === 'fieldChanged' || event.kind === 'fieldFocused' || event.kind === 'fieldBlurred' || event.kind === 'fieldSearchChanged') {
+    if (event.kind === 'selectionChanged' || event.kind === 'searchChanged' && event.requestId !== undefined || event.kind === 'fieldChanged' || event.kind === 'fieldFocused' || event.kind === 'fieldBlurred' || event.kind === 'fieldSearchChanged' || event.kind === 'submenuOpened' || event.kind === 'submenuSearchChanged') {
       const selecting = event.kind === 'selectionChanged', field = session.fields.get(event.eventId)
-      if (event.kind === 'searchChanged') {
+      if (event.kind === 'submenuOpened' || event.kind === 'submenuSearchChanged') {
+        const submenu = session.submenus.get(event.eventId), sequence = userRaycastSubmenuRequestSequence(event.requestId)
+        if (event.sessionId !== session.id || session.candidate.mode !== undefined || !(event.kind === 'submenuOpened' ? submenu?.open : submenu?.search)
+          || !(sequence > session.submenuRequestSequence)) throw new Error('Submenu request is stale, replayed, or invalid')
+        session.submenuRequestSequence = sequence
+      } else if (event.kind === 'searchChanged') {
         if (event.sessionId !== session.id || event.eventId !== 'search' || !session.searchable) throw new Error('Extension search is stale or invalid')
       } else if (selecting) {
         if (event.sessionId !== session.id || event.eventId !== session.selection?.eventId || !isUserRaycastSelectionId(event.value) || event.value !== null && !session.selection.ids.has(event.value)) throw new Error('Extension selection is stale or invalid')

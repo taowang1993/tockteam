@@ -38,9 +38,9 @@ import { userRaycastSystemIconPath } from './user-raycast-system-icon-contract.t
 import { resolveUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
 import { snapshotUserRaycastClipboardWrite, snapshotUserRaycastClipboardPaste, type UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
 import { appendTrustedRaycastChild, insertTrustedRaycastChild } from './trusted-raycast-projection.ts'
-import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldValue } from './user-raycast-contract.ts'
+import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, userRaycastSubmenuRequestSequence, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldValue } from './user-raycast-contract.ts'
 
-type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string>; selectionId?: string; actionId?: string }
+type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string>; selectionId?: string; actionId?: string; submenuId?: string }
 const markdownLinkNodes = new WeakSet<Node>()
 const markdownLinkOwners = new WeakMap<Node, { markdown: string; links: Array<{ url: string; node: Node }>; images: Node[] }>()
 const markdownImageNodes = new WeakMap<Node, UserRaycastMarkdownImageTarget>()
@@ -80,6 +80,8 @@ let dateActions = new Set<string>(), menuActions = new Set<string>()
 let searchHandler: ((value: string) => unknown) | undefined
 let selectionHandler: ((value: string | null) => unknown) | undefined
 let selectionIds = new Set<string>(), actionSequence = 0
+let submenuSequence = 0, submenuRequestSequence = 0
+let submenus = new Map<string, { open: (() => unknown) | undefined; search: ((value: string) => unknown) | undefined }>()
 let viewKey = 0
 let collectionItems = 0
 let resolvedImageBytes = 0
@@ -245,8 +247,9 @@ const serialize = (value: Node | string, depth = 0): unknown => {
   // Tag callbacks acquire handles only through the private runtime, never caller props.
   if ((value.type === 'raycast-detail-tag' || value.type === 'raycast-detail-link') && Object.hasOwn(value.props, 'actionEventId')) throw new Error(`Invalid extension projection: caller-supplied Detail ${value.type === 'raycast-detail-tag' ? 'tag' : 'link'} handle`)
   if (value.type === 'raycast-menu-item' && Object.hasOwn(value.props, 'actionEventId')) throw new Error('Invalid extension projection: caller-supplied menu handle')
+  if (value.type === 'raycast-action-submenu' && Object.hasOwn(value.props, 'submenuEventId')) throw new Error('Invalid caller-supplied submenu handle')
   const fileField = value.type === 'raycast-text-field' && value.props.fieldKind === 'file'
-  const itemIcon = value.type === 'raycast-list-item' || value.type === 'raycast-list-accessory' || value.type === 'raycast-grid-accessory' || value.type === 'raycast-action' || value.type === 'raycast-detail-label' || value.type === 'raycast-detail-tag' || value.type === 'raycast-dropdown-item' || value.type === 'raycast-form-dropdown-item' || value.type === 'raycast-empty'
+  const itemIcon = value.type === 'raycast-list-item' || value.type === 'raycast-list-accessory' || value.type === 'raycast-grid-accessory' || value.type === 'raycast-action' || value.type === 'raycast-action-submenu' || value.type === 'raycast-detail-label' || value.type === 'raycast-detail-tag' || value.type === 'raycast-dropdown-item' || value.type === 'raycast-form-dropdown-item' || value.type === 'raycast-empty'
     || value.type === 'raycast-menu-bar' || value.type === 'raycast-menu-item' || value.type === 'raycast-menu-submenu'
   const imageFields: Readonly<Record<string, string>> | undefined = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS
     : itemIcon ? USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS : undefined
@@ -326,6 +329,13 @@ const serialize = (value: Node | string, depth = 0): unknown => {
     else handles.set(id, () => action())
     props.actionEventId = id
   }
+  if (value.type === 'raycast-action-submenu') {
+    const open = typeof value.props.onOpen === 'function' ? value.props.onOpen as () => unknown : undefined
+    const search = typeof value.props.onSearchTextChange === 'function' ? value.props.onSearchTextChange as (value: string) => unknown : undefined
+    submenus.set(value.submenuId!, { open, search })
+    props.submenuEventId = value.submenuId!
+    props.hasOnOpen = open !== undefined; props.searchable = search !== undefined
+  }
   if ((value.type === 'raycast-text-field' || value.type === 'raycast-dropdown') && typeof value.props.fieldEventId === 'string') fields.set(value.props.fieldEventId, {
     kind: value.props.fieldKind, value: value.props.value as UserRaycastFieldValue,
     ...(value.type === 'raycast-dropdown' && value.props.seedSelection === true && typeof value.props.value === 'string' ? { initialSelection: value.props.value } : {}),
@@ -387,6 +397,7 @@ const emit = (): void => {
   handles = new Map()
   dateActions = new Set(); menuActions = new Set()
   fields = new Map()
+  submenus = new Map()
   collectionItems = 0
   resolvedImageBytes = 0
   imageTargets = []; imageTargetKeys = new Set(); imageTargetBytes = 0; markdownImageSlots = []; imageSlots = []
@@ -592,6 +603,7 @@ const hostConfig: any = {
   createInstance: (type: string, props: Record<string, unknown>) => ({ type, props, children: [],
     ...(type === 'raycast-list-item' || type === 'raycast-grid-item' ? { selectionId: randomUUID() } : {}),
     ...(type === 'raycast-action' || type === 'raycast-menu-item' || type === 'raycast-detail-tag' || type === 'raycast-detail-link' ? { actionId: `action-${actionSequence++}` } : {}),
+    ...(type === 'raycast-action-submenu' ? { submenuId: `submenu-${submenuSequence++}` } : {}),
   }),
   createTextInstance: (text: string) => text,
   appendInitialChild: (parent: Node, child: Node | string) => parent.children.push(child),
@@ -715,12 +727,17 @@ process.stdin.on('data', (chunk: string) => {
       if (!isUserRaycastEvent(input) || input.kind !== 'toastAction' || input.sessionId !== sessionId || !invoke || activeToasts.size >= USER_RAYCAST_TOAST_LIMIT || [...activeToasts.values()].includes(input.toastId)) throw new Error('Invalid or stale Toast action')
       runAction({ context: { eventId: input.eventId, revision: input.revision }, invoke, toastId: input.toastId }); continue
     }
-    if (event.kind === 'selectionChanged' || event.kind === 'searchChanged' && event.requestId !== undefined || event.kind === 'fieldChanged' || event.kind === 'fieldFocused' || event.kind === 'fieldBlurred' || event.kind === 'fieldSearchChanged') {
+    if (event.kind === 'selectionChanged' || event.kind === 'searchChanged' && event.requestId !== undefined || event.kind === 'fieldChanged' || event.kind === 'fieldFocused' || event.kind === 'fieldBlurred' || event.kind === 'fieldSearchChanged' || event.kind === 'submenuOpened' || event.kind === 'submenuSearchChanged') {
       const selecting = event.kind === 'selectionChanged', searching = event.kind === 'searchChanged'
+      const submenu = event.kind === 'submenuOpened' || event.kind === 'submenuSearchChanged'
+      const submenuCallbacks = submenus.get(event.eventId!)
+      const submenuCallback = event.kind === 'submenuOpened' ? submenuCallbacks?.open : submenuCallbacks?.search
+      const requestSequence = userRaycastSubmenuRequestSequence(event.requestId)
       const { type: _type, ...input } = event
       const field = typeof event.eventId === 'string' ? fields.get(event.eventId) : undefined
       const respond = (succeeded: boolean, message = ''): void => send({ type: 'field-outcome', extensionId, sessionId, revision, eventId: event.eventId, requestId: event.requestId, succeeded, message })
-      const eligible = (!Object.hasOwn(input, 'initialSelection') || field?.initialSelection === event.value) && (selecting ? selectionHandler && event.eventId === root.props.selectionEventId && isUserRaycastSelectionId(event.value) && (event.value === null || selectionIds.has(event.value))
+      const eligible = (!Object.hasOwn(input, 'initialSelection') || field?.initialSelection === event.value) && (submenu ? mode === 'view' && submenuCallback && requestSequence > submenuRequestSequence
+        : selecting ? selectionHandler && event.eventId === root.props.selectionEventId && isUserRaycastSelectionId(event.value) && (event.value === null || selectionIds.has(event.value))
         : searching ? root.props.searchable === true && event.eventId === 'search' && isUserRaycastFieldValue('text', event.value)
           : field && (event.kind === 'fieldSearchChanged' ? field.search && isUserRaycastFieldValue('text', event.value)
             : field.kind === 'file' && event.kind !== 'fieldChanged' ? event.value === null : isUserRaycastFieldValue(field.kind, event.value)))
@@ -733,9 +750,11 @@ process.stdin.on('data', (chunk: string) => {
         respond(false, 'Field event is stale or busy'); continue
       }
       activeField = true
+      if (submenu) submenuRequestSequence = requestSequence
       const currentField = activeFieldContext = { eventId: event.eventId!, revision }
       const selection = selectionHandler, search = searchHandler, callback = event.kind === 'fieldChanged' ? field?.change : event.kind === 'fieldFocused' ? field?.focus : field?.blur
       Promise.resolve().then(() => actionContext.run(currentField, () => {
+        if (submenu) return event.kind === 'submenuOpened' ? (submenuCallback as () => unknown)() : (submenuCallback as (value: string) => unknown)(event.value as string)
         if (searching) { if (event.value !== api.queryText) { api.advanceQuery(event.value as string); return search?.(event.value as string) } }
         else return selecting ? selection!(event.value as string | null) : event.kind === 'fieldSearchChanged' ? field!.search!(event.value as string)
           : callback?.(field?.kind === 'file' && event.kind !== 'fieldChanged' ? field.value : event.value as UserRaycastFieldValue)

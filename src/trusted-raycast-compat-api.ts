@@ -726,9 +726,22 @@ export const ActionPanel = Object.assign(component('raycast-action-panel'), {
   Item: Action, Section: component('raycast-action-section'),
   Submenu: (props: Record<string, unknown>) => {
     if (typeof props.title !== 'string' || Buffer.byteLength(props.title) > 16384) throw new Error('Invalid static action submenu title')
-    // Tinycast flattens submenu children. Do not silently claim interactive submenu features.
-    for (const key of Object.keys(props)) if (!['title', 'children', 'id'].includes(key) && props[key] !== undefined) throw new Error(`Static action submenu ${key} is unavailable`)
-    return element('raycast-action-section', { title: props.title, children: props.children })
+    const interactive = ['onOpen', 'onSearchTextChange', 'filtering', 'throttle', 'isLoading', 'autoFocus', 'icon', 'shortcut']
+    for (const key of Object.keys(props)) if (!['title', 'children', 'id', ...interactive].includes(key) && props[key] !== undefined) throw new Error(`Static action submenu ${key} is unavailable`)
+    // Preserve the established static projection for commands that request only grouping.
+    if (!interactive.some(key => props[key] !== undefined)) return element('raycast-action-section', { title: props.title, children: props.children })
+    if (process.env.TOCKTEAM_USER_RAYCAST_ID === undefined) throw new Error('Interactive action submenus require a user extension command')
+    for (const key of ['onOpen', 'onSearchTextChange']) if (props[key] !== undefined && typeof props[key] !== 'function') throw new Error(`Invalid action submenu ${key}`)
+    for (const key of ['throttle', 'isLoading', 'autoFocus']) if (props[key] !== undefined && typeof props[key] !== 'boolean') throw new Error(`Invalid action submenu ${key}`)
+    const filtering = props.filtering === undefined ? typeof props.onSearchTextChange !== 'function' : props.filtering
+    if (typeof filtering !== 'boolean' && (!filtering || typeof filtering !== 'object' || Array.isArray(filtering)
+      || Object.keys(filtering).join(',') !== 'keepSectionOrder' || typeof (filtering as { keepSectionOrder?: unknown }).keepSectionOrder !== 'boolean')) throw new Error('Invalid action submenu filtering')
+    return element('raycast-action-submenu', { title: props.title, children: props.children,
+      onOpen: props.onOpen, onSearchTextChange: props.onSearchTextChange,
+      filtering: filtering !== false, keepSectionOrder: typeof filtering === 'object' && (filtering as { keepSectionOrder: boolean }).keepSectionOrder,
+      throttle: props.throttle ?? false, isLoading: props.isLoading ?? false, autoFocus: props.autoFocus ?? false,
+      shortcut: JSON.stringify(props.shortcut ?? null), ...projectUserRaycastItemIcon(props.icon),
+    })
   },
 })
 export const ActionPanelItem = Action, ActionPanelSection = ActionPanel.Section, ActionPanelSubmenu = ActionPanel.Submenu

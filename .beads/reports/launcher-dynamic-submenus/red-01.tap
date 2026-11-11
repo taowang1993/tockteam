@@ -1,0 +1,53 @@
+✔ public static action submenus expose both names and preserve nested child order and callbacks (359.64975ms)
+ℹ Stopped submenu fixture groups: 87529
+✔ static submenu actions remain bound to their mounted screen and owning renderer (355.031584ms)
+ℹ Stopped submenu fixture groups: 87549
+✔ dynamic or interactive submenu requests fail explicitly instead of silently invoking or discarding them (2599.237541ms)
+ℹ Stopped submenu fixture groups: 87555
+ℹ Stopped submenu fixture groups: 87561
+ℹ Stopped submenu fixture groups: 87567
+ℹ Stopped submenu fixture groups: 87573
+ℹ Stopped submenu fixture groups: 87579
+ℹ Stopped submenu fixture groups: 87585
+ℹ Stopped submenu fixture groups: 87595
+ℹ Stopped submenu fixture groups: 87601
+✔ static submenu titles stay bounded and deprecated IDs do not acquire action authority (1919.813667ms)
+ℹ Stopped submenu fixture groups: 87607
+ℹ Stopped submenu fixture groups: 87615
+ℹ Stopped submenu fixture groups: 87621
+ℹ Stopped submenu fixture groups: 87627
+ℹ Stopped submenu fixture groups: 87633
+ℹ Stopped submenu fixture groups: 87639
+✖ dynamic ActionPanel.Submenu callbacks use stable owned submenu requests (315.424ms)
+ℹ Stopped submenu fixture groups: 87645
+✖ submenu callbacks cannot perform clipboard effects without a current approved action (315.705584ms)
+ℹ Stopped submenu fixture groups: 87651
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6017.519167
+
+✖ failing tests:
+
+test at tests/user-raycast-action-submenu.test.ts:74:1
+✖ dynamic ActionPanel.Submenu callbacks use stable owned submenu requests (315.424ms)
+  Error: Extension exited
+      at ChildProcess.<anonymous> (file:///Users/taowang/projects/tockteam/src/user-raycast-manager.ts:650:38)
+      at ChildProcess.wrapper (node:events:639:12)
+      at ChildProcess.emit (node:events:526:24)
+      at maybeClose (node:internal/child_process:1141:16)
+      at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+test at tests/user-raycast-action-submenu.test.ts:133:1
+✖ submenu callbacks cannot perform clipboard effects without a current approved action (315.705584ms)
+  Error: Error: Static action submenu filtering is unavailable
+      at Socket.<anonymous> (file:///Users/taowang/projects/tockteam/src/user-raycast-manager.ts:623:93)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:567:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:518:3)
+      at Readable.push (node:internal/streams/readable:398:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)

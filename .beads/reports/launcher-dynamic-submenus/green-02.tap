@@ -1,0 +1,32 @@
+✔ public static action submenus expose both names and preserve nested child order and callbacks (374.796292ms)
+ℹ Stopped submenu fixture groups: 88456
+✔ static submenu actions remain bound to their mounted screen and owning renderer (362.29825ms)
+ℹ Stopped submenu fixture groups: 88480
+✔ undeclared submenu search props fail explicitly instead of silently discarding them (666.843208ms)
+ℹ Stopped submenu fixture groups: 88487
+ℹ Stopped submenu fixture groups: 88493
+✔ static submenu titles stay bounded and deprecated IDs do not acquire action authority (1966.547458ms)
+ℹ Stopped submenu fixture groups: 88499
+ℹ Stopped submenu fixture groups: 88506
+ℹ Stopped submenu fixture groups: 88512
+ℹ Stopped submenu fixture groups: 88518
+ℹ Stopped submenu fixture groups: 88524
+ℹ Stopped submenu fixture groups: 88530
+✔ dynamic ActionPanel.Submenu callbacks use stable owned submenu requests (654.195167ms)
+ℹ Stopped submenu fixture groups: 88536
+ℹ Stopped submenu fixture groups: 88538
+✔ submenu callbacks cannot perform clipboard effects without a current approved action (324.655208ms)
+ℹ Stopped submenu fixture groups: 88548
+✔ accepts exact submenu event shapes across structured-clone and JSON transport (0.554084ms)
+✔ requires exact kind-specific keys and rejects cross-kind values (0.117375ms)
+✔ enforces submenu identifiers, revision bounds, and canonical request sequences (0.192959ms)
+✔ search values must be own bounded strings measured in UTF-16 code units (0.062ms)
+✔ keeps ordinary action, search, and field event wire shapes valid (0.058542ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4549.4595

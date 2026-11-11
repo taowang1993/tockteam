@@ -1,0 +1,111 @@
+{
+  "issue": "tockteam-qwzg.8.9.32",
+  "sourceAtStart": "87678a812e0185572e700954ca015890ac094216",
+  "files": [
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "bytes": 85645,
+      "sha256": "12540946346350146448fcb4405f476f873f8fdd2c62a074554b036e1fd70d91"
+    },
+    {
+      "path": "src/user-raycast-child.ts",
+      "bytes": 67172,
+      "sha256": "7c1a50b936c13b8ec22ad4df36c0c18ae5e20afb2344b214b5f37265b937d765"
+    },
+    {
+      "path": "src/user-raycast-contract.ts",
+      "bytes": 48856,
+      "sha256": "5bc1823552a4c1093383297a403564d3740231d1c0fdba60bab99d5e7c2ba58b"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "bytes": 104757,
+      "sha256": "63ce83b2d2630ba1cf87ba52c4610d2bc3e9ff81cbdbd02158d6e5864a9cf43a"
+    },
+    {
+      "path": "tests/user-raycast-action-submenu.test.ts",
+      "bytes": 24901,
+      "sha256": "88f35e4441fbb065bc604c0ed79142d9cfd827aae9221bc7801a974cdb8ef24a"
+    },
+    {
+      "path": "tests/user-raycast-submenu-events.test.ts",
+      "bytes": 4946,
+      "sha256": "1edab025bfab7528e40c85b007efe73debf001c62dd802c54efa359f6fa9366d"
+    }
+  ],
+  "runs": [
+    {
+      "log": "backend-final-02.tap",
+      "originalHandle": 99904,
+      "terminal": true,
+      "exitCode": 0,
+      "tests": 35,
+      "pass": 35,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "log": "typecheck-03.log",
+      "originalHandle": 8118,
+      "terminal": true,
+      "exitCode": 0
+    }
+  ],
+  "earlierRuns": [
+    {
+      "log": "red-01.tap",
+      "originalHandle": 91644,
+      "terminal": true,
+      "exitCode": 1,
+      "pass": 4,
+      "fail": 2,
+      "setupFailures": 1
+    },
+    {
+      "log": "green-01.tap",
+      "originalHandle": 47806,
+      "terminal": true,
+      "exitCode": 1,
+      "pass": 10,
+      "fail": 1,
+      "setupFailures": 1
+    },
+    {
+      "log": "typecheck-01.log",
+      "originalHandle": 6941,
+      "terminal": true,
+      "exitCode": 2
+    },
+    {
+      "log": "green-02.tap",
+      "originalHandle": 72822,
+      "terminal": true,
+      "exitCode": 0,
+      "pass": 11
+    },
+    {
+      "log": "typecheck-02.log",
+      "originalHandle": 62415,
+      "terminal": true,
+      "exitCode": 0
+    },
+    {
+      "log": "backend-final-01.tap",
+      "originalHandle": 35590,
+      "terminal": true,
+      "exitCode": 0,
+      "pass": 12
+    }
+  ],
+  "review": {
+    "allThreeReferences": true,
+    "confirmedFindings": 2,
+    "fixed": 2,
+    "remaining": 0
+  },
+  "backendSourceCheckpoint": true,
+  "uiComplete": false,
+  "built": false,
+  "installedVerified": false,
+  "wholeGoalComplete": false
+}

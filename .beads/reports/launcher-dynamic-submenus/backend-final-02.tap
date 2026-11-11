@@ -1,0 +1,236 @@
+TAP version 13
+# Subtest: public static action submenus expose both names and preserve nested child order and callbacks
+ok 1 - public static action submenus expose both names and preserve nested child order and callbacks
+  ---
+  duration_ms: 372.214792
+  type: 'test'
+  ...
+# Stopped submenu fixture groups: 89224
+# Subtest: static submenu actions remain bound to their mounted screen and owning renderer
+ok 2 - static submenu actions remain bound to their mounted screen and owning renderer
+  ---
+  duration_ms: 362.834958
+  type: 'test'
+  ...
+# Stopped submenu fixture groups: 89244
+# Subtest: undeclared submenu search props fail explicitly instead of silently discarding them
+ok 3 - undeclared submenu search props fail explicitly instead of silently discarding them
+  ---
+  duration_ms: 663.942041
+  type: 'test'
+  ...
+# Stopped submenu fixture groups: 89250
+# Stopped submenu fixture groups: 89256
+# Subtest: static submenu titles stay bounded and deprecated IDs do not acquire action authority
+ok 4 - static submenu titles stay bounded and deprecated IDs do not acquire action authority
+  ---
+  duration_ms: 1956.86675
+  type: 'test'
+  ...
+# Stopped submenu fixture groups: 89262
+# Stopped submenu fixture groups: 89268
+# Stopped submenu fixture groups: 89274
+# Stopped submenu fixture groups: 89280
+# Stopped submenu fixture groups: 89286
+# Stopped submenu fixture groups: 89292
+# Subtest: dynamic ActionPanel.Submenu callbacks use stable owned submenu requests
+ok 5 - dynamic ActionPanel.Submenu callbacks use stable owned submenu requests
+  ---
+  duration_ms: 653.300667
+  type: 'test'
+  ...
+# Stopped submenu fixture groups: 89300
+# Stopped submenu fixture groups: 89302
+# Subtest: submenu callbacks cannot perform clipboard effects without a current approved action
+ok 6 - submenu callbacks cannot perform clipboard effects without a current approved action
+  ---
+  duration_ms: 324.993917
+  type: 'test'
+  ...
+# Stopped submenu fixture groups: 89312
+# Subtest: a submenu retries explicit non-admission once with the same request and never replays an admitted callback
+ok 7 - a submenu retries explicit non-admission once with the same request and never replays an admitted callback
+  ---
+  duration_ms: 930.470333
+  type: 'test'
+  ...
+# Stopped submenu fixture groups: 89318
+# Subtest: submenu defaults separate local filtering from callback admission
+ok 8 - submenu defaults separate local filtering from callback admission
+  ---
+  duration_ms: 315.167208
+  type: 'test'
+  ...
+# Stopped submenu fixture groups: 89333
+# Subtest: malformed declared submenu options fail before any callback runs
+ok 9 - malformed declared submenu options fail before any callback runs
+  ---
+  duration_ms: 307.2345
+  type: 'test'
+  ...
+# Stopped submenu fixture groups: 89339
+# Subtest: the Manager retries a pending field callback at the newer projection revision
+ok 10 - the Manager retries a pending field callback at the newer projection revision
+  ---
+  duration_ms: 35.09775
+  type: 'test'
+  ...
+# Subtest: search changes retry only while search remains enabled at the current revision
+ok 11 - search changes retry only while search remains enabled at the current revision
+  ---
+  duration_ms: 21.891292
+  type: 'test'
+  ...
+# Subtest: selection changes retry only while the selected item handle survives
+ok 12 - selection changes retry only while the selected item handle survives
+  ---
+  duration_ms: 21.767375
+  type: 'test'
+  ...
+# Subtest: an ordinary failed field outcome does not retry its callback
+ok 13 - an ordinary failed field outcome does not retry its callback
+  ---
+  duration_ms: 22.085459
+  type: 'test'
+  ...
+# Subtest: the Manager continues to reject stale user field events at admission
+ok 14 - the Manager continues to reject stale user field events at admission
+  ---
+  duration_ms: 23.33425
+  type: 'test'
+  ...
+# Subtest: the initial dropdown seed event accepts its surviving current selection marker
+ok 15 - the initial dropdown seed event accepts its surviving current selection marker
+  ---
+  duration_ms: 21.489292
+  type: 'test'
+  ...
+# Subtest: only a true initial-selection marker on a string field change is a valid user event
+ok 16 - only a true initial-selection marker on a string field change is a valid user event
+  ---
+  duration_ms: 0.101417
+  type: 'test'
+  ...
+# Subtest: the Manager rejects an initial dropdown seed with a different value
+ok 17 - the Manager rejects an initial dropdown seed with a different value
+  ---
+  duration_ms: 21.366708
+  type: 'test'
+  ...
+# Subtest: the Manager rejects an initial dropdown seed with a future revision
+ok 18 - the Manager rejects an initial dropdown seed with a future revision
+  ---
+  duration_ms: 21.940458
+  type: 'test'
+  ...
+# Subtest: the Manager rejects an initial dropdown seed with a disabled seed flag
+ok 19 - the Manager rejects an initial dropdown seed with a disabled seed flag
+  ---
+  duration_ms: 23.231458
+  type: 'test'
+  ...
+# Subtest: the Manager rejects an initial dropdown seed with a different field kind
+ok 20 - the Manager rejects an initial dropdown seed with a different field kind
+  ---
+  duration_ms: 21.111625
+  type: 'test'
+  ...
+# Subtest: the Manager refuses a retry when its field is removed
+ok 21 - the Manager refuses a retry when its field is removed
+  ---
+  duration_ms: 22.075458
+  type: 'test'
+  ...
+# Subtest: the Manager refuses a retry when its field is wrong kind
+ok 22 - the Manager refuses a retry when its field is wrong kind
+  ---
+  duration_ms: 21.870042
+  type: 'test'
+  ...
+# Subtest: the Manager refuses field retries with a non-advancing revision
+ok 23 - the Manager refuses field retries with a non-advancing revision
+  ---
+  duration_ms: 21.028083
+  type: 'test'
+  ...
+# Subtest: the Manager refuses field retries with a wrong event ID
+ok 24 - the Manager refuses field retries with a wrong event ID
+  ---
+  duration_ms: 22.263125
+  type: 'test'
+  ...
+# Subtest: the Manager refuses field retries with a wrong request ID
+ok 25 - the Manager refuses field retries with a wrong request ID
+  ---
+  duration_ms: 21.483833
+  type: 'test'
+  ...
+# Subtest: the Manager refuses field retries with a wrong extension ID
+ok 26 - the Manager refuses field retries with a wrong extension ID
+  ---
+  duration_ms: 21.181542
+  type: 'test'
+  ...
+# Subtest: the Manager refuses field retries with a wrong session ID
+ok 27 - the Manager refuses field retries with a wrong session ID
+  ---
+  duration_ms: 21.644542
+  type: 'test'
+  ...
+# Subtest: duplicate field retry requests are refused without replaying the callback
+ok 28 - duplicate field retry requests are refused without replaying the callback
+  ---
+  duration_ms: 23.7955
+  type: 'test'
+  ...
+# Subtest: a retry keeps the original ten-second field callback deadline
+ok 29 - a retry keeps the original ten-second field callback deadline
+  ---
+  duration_ms: 20.005334
+  type: 'test'
+  ...
+# Subtest: field callback retry is bounded to four reissues
+ok 30 - field callback retry is bounded to four reissues
+  ---
+  duration_ms: 21.567208
+  type: 'test'
+  ...
+# Subtest: accepts exact submenu event shapes across structured-clone and JSON transport
+ok 31 - accepts exact submenu event shapes across structured-clone and JSON transport
+  ---
+  duration_ms: 0.581666
+  type: 'test'
+  ...
+# Subtest: requires exact kind-specific keys and rejects cross-kind values
+ok 32 - requires exact kind-specific keys and rejects cross-kind values
+  ---
+  duration_ms: 0.11775
+  type: 'test'
+  ...
+# Subtest: enforces submenu identifiers, revision bounds, and canonical request sequences
+ok 33 - enforces submenu identifiers, revision bounds, and canonical request sequences
+  ---
+  duration_ms: 0.248625
+  type: 'test'
+  ...
+# Subtest: search values must be own bounded strings measured in UTF-16 code units
+ok 34 - search values must be own bounded strings measured in UTF-16 code units
+  ---
+  duration_ms: 0.065375
+  type: 'test'
+  ...
+# Subtest: keeps ordinary action, search, and field event wire shapes valid
+ok 35 - keeps ordinary action, search, and field event wire shapes valid
+  ---
+  duration_ms: 0.056542
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6673.01475

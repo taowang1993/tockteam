@@ -1,0 +1,96 @@
+TAP version 13
+# Subtest: public static action submenus expose both names and preserve nested child order and callbacks
+ok 1 - public static action submenus expose both names and preserve nested child order and callbacks
+  ---
+  duration_ms: 346.587167
+  type: 'test'
+  ...
+# Stopped submenu fixture groups: 88932
+# Subtest: static submenu actions remain bound to their mounted screen and owning renderer
+ok 2 - static submenu actions remain bound to their mounted screen and owning renderer
+  ---
+  duration_ms: 356.157458
+  type: 'test'
+  ...
+# Stopped submenu fixture groups: 88955
+# Subtest: undeclared submenu search props fail explicitly instead of silently discarding them
+ok 3 - undeclared submenu search props fail explicitly instead of silently discarding them
+  ---
+  duration_ms: 640.375875
+  type: 'test'
+  ...
+# Stopped submenu fixture groups: 88964
+# Stopped submenu fixture groups: 88970
+# Subtest: static submenu titles stay bounded and deprecated IDs do not acquire action authority
+ok 4 - static submenu titles stay bounded and deprecated IDs do not acquire action authority
+  ---
+  duration_ms: 1926.164917
+  type: 'test'
+  ...
+# Stopped submenu fixture groups: 88976
+# Stopped submenu fixture groups: 88982
+# Stopped submenu fixture groups: 88988
+# Stopped submenu fixture groups: 88994
+# Stopped submenu fixture groups: 89000
+# Stopped submenu fixture groups: 89006
+# Subtest: dynamic ActionPanel.Submenu callbacks use stable owned submenu requests
+ok 5 - dynamic ActionPanel.Submenu callbacks use stable owned submenu requests
+  ---
+  duration_ms: 650.709625
+  type: 'test'
+  ...
+# Stopped submenu fixture groups: 89014
+# Stopped submenu fixture groups: 89016
+# Subtest: submenu callbacks cannot perform clipboard effects without a current approved action
+ok 6 - submenu callbacks cannot perform clipboard effects without a current approved action
+  ---
+  duration_ms: 319.091667
+  type: 'test'
+  ...
+# Stopped submenu fixture groups: 89026
+# Subtest: a submenu retries explicit non-admission once with the same request and never replays an admitted callback
+ok 7 - a submenu retries explicit non-admission once with the same request and never replays an admitted callback
+  ---
+  duration_ms: 1761.576834
+  type: 'test'
+  ...
+# Stopped submenu fixture groups: 89032
+# Subtest: accepts exact submenu event shapes across structured-clone and JSON transport
+ok 8 - accepts exact submenu event shapes across structured-clone and JSON transport
+  ---
+  duration_ms: 0.5425
+  type: 'test'
+  ...
+# Subtest: requires exact kind-specific keys and rejects cross-kind values
+ok 9 - requires exact kind-specific keys and rejects cross-kind values
+  ---
+  duration_ms: 0.113666
+  type: 'test'
+  ...
+# Subtest: enforces submenu identifiers, revision bounds, and canonical request sequences
+ok 10 - enforces submenu identifiers, revision bounds, and canonical request sequences
+  ---
+  duration_ms: 0.233458
+  type: 'test'
+  ...
+# Subtest: search values must be own bounded strings measured in UTF-16 code units
+ok 11 - search values must be own bounded strings measured in UTF-16 code units
+  ---
+  duration_ms: 0.07475
+  type: 'test'
+  ...
+# Subtest: keeps ordinary action, search, and field event wire shapes valid
+ok 12 - keeps ordinary action, search, and field event wire shapes valid
+  ---
+  duration_ms: 0.054458
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6188.1725

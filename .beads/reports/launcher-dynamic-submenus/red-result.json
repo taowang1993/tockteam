@@ -1,0 +1,13 @@
+{
+  "sourceAtStart": "87678a812e0185572e700954ca015890ac094216",
+  "originalHandle": 91644,
+  "terminal": true,
+  "exitCode": 1,
+  "tests": 6,
+  "pass": 4,
+  "fail": 2,
+  "explicitFailure": "Static action submenu filtering is unavailable",
+  "otherFailure": "Extension exited before detailed error; not counted as an additional specific diagnosis",
+  "testFixtureCorrection": "Default frame to latest before RED",
+  "appOrNativeEffects": false
+}

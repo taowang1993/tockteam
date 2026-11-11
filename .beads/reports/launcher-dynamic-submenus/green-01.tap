@@ -1,0 +1,44 @@
+✔ public static action submenus expose both names and preserve nested child order and callbacks (372.122334ms)
+ℹ Stopped submenu fixture groups: 88101
+✔ static submenu actions remain bound to their mounted screen and owning renderer (356.464709ms)
+ℹ Stopped submenu fixture groups: 88125
+✔ undeclared submenu search props fail explicitly instead of silently discarding them (677.385625ms)
+ℹ Stopped submenu fixture groups: 88134
+ℹ Stopped submenu fixture groups: 88140
+✔ static submenu titles stay bounded and deprecated IDs do not acquire action authority (2040.4335ms)
+ℹ Stopped submenu fixture groups: 88146
+ℹ Stopped submenu fixture groups: 88152
+ℹ Stopped submenu fixture groups: 88158
+ℹ Stopped submenu fixture groups: 88164
+ℹ Stopped submenu fixture groups: 88171
+ℹ Stopped submenu fixture groups: 88177
+✖ dynamic ActionPanel.Submenu callbacks use stable owned submenu requests (352.186541ms)
+ℹ Stopped submenu fixture groups: 88183
+✔ submenu callbacks cannot perform clipboard effects without a current approved action (357.486959ms)
+ℹ Stopped submenu fixture groups: 88189
+✔ accepts exact submenu event shapes across structured-clone and JSON transport (0.705208ms)
+✔ requires exact kind-specific keys and rejects cross-kind values (0.136791ms)
+✔ enforces submenu identifiers, revision bounds, and canonical request sequences (0.25ms)
+✔ search values must be own bounded strings measured in UTF-16 code units (0.097ms)
+✔ keeps ordinary action, search, and field event wire shapes valid (0.070458ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4364.193417
+
+✖ failing tests:
+
+test at tests/user-raycast-action-submenu.test.ts:74:1
+✖ dynamic ActionPanel.Submenu callbacks use stable owned submenu requests (352.186541ms)
+  Error: Extension exited
+      at ChildProcess.<anonymous> (file:///Users/taowang/projects/tockteam/src/user-raycast-manager.ts:665:38)
+      at ChildProcess.wrapper (node:events:639:12)
+      at ChildProcess.emit (node:events:526:24)
+      at maybeClose (node:internal/child_process:1141:16)
+      at Socket.<anonymous> (node:internal/child_process:498:11)
+      at Socket.emit (node:events:514:28)
+      at Pipe.<anonymous> (node:net:362:12)
