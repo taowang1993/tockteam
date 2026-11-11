@@ -1,0 +1,80 @@
+TAP version 13
+# Subtest: installed submenu/Form proof selects an exclusive fixed scene
+not ok 1 - installed submenu/Form proof selects an exclusive fixed scene
+  ---
+  duration_ms: 0.764041
+  type: 'test'
+  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-submenu-form-proof-scene.noindex-kKqDxj/scene-gate.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'commands'
+    - 'submenu-form'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'submenu-form'
+  actual: 'commands'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-submenu-form-proof-scene.noindex-kKqDxj/scene-gate.test.mjs:7:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: installed submenu/Form proof refuses missing installation guards before reading a package
+not ok 2 - installed submenu/Form proof refuses missing installation guards before reading a package
+  ---
+  duration_ms: 305.330167
+  type: 'test'
+  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-submenu-form-proof-scene.noindex-kKqDxj/scene-gate.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Submenu and Form verification requires --disposable-installed and --single-install/u. Input:
+    
+    "TypeError: Unknown option '--submenu-form-only'\n" +
+      '    at checkOptionUsage (node:internal/util/parse_args/parse_args:102:13)\n' +
+      '    at node:internal/util/parse_args/parse_args:377:9\n' +
+      '    at Array.forEach (<anonymous>)\n' +
+      '    at parseArgs (node:internal/util/parse_args/parse_args:374:3)\n' +
+      '    at main (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:268:17)\n' +
+      '    at file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:954:56 {\n' +
+      "  code: 'ERR_PARSE_ARGS_UNKNOWN_OPTION'\n" +
+      '}\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    TypeError: Unknown option '--submenu-form-only'
+        at checkOptionUsage (node:internal/util/parse_args/parse_args:102:13)
+        at node:internal/util/parse_args/parse_args:377:9
+        at Array.forEach (<anonymous>)
+        at parseArgs (node:internal/util/parse_args/parse_args:374:3)
+        at main (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:268:17)
+        at file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:954:56 {
+      code: 'ERR_PARSE_ARGS_UNKNOWN_OPTION'
+    }
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-submenu-form-proof-scene.noindex-kKqDxj/scene-gate.test.mjs:20:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 865.659

@@ -1,0 +1,61 @@
+{
+  "oldStage": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-package.noindex-KahTKA",
+  "originalRepackExit": 1,
+  "originalRawLogSHA256": "5d9e3162e46cb7d4197afab59abea4e91ec781c35b262168875594379511f1de",
+  "change": "ASAR3.4.1 includes the final empty integrity block for zero-length files and exact block multiples",
+  "cases": [
+    {
+      "bytes": 0,
+      "blocks": 1
+    },
+    {
+      "bytes": 1,
+      "blocks": 1
+    },
+    {
+      "bytes": 4194303,
+      "blocks": 1
+    },
+    {
+      "bytes": 4194304,
+      "blocks": 2
+    },
+    {
+      "bytes": 4194305,
+      "blocks": 2
+    },
+    {
+      "bytes": 8388608,
+      "blocks": 3
+    }
+  ],
+  "baselineArchiveFilesVerified": 3896,
+  "baselineEmptyFiles": 3,
+  "copies": [
+    {
+      "name": "context.mjs",
+      "bytes": 7257,
+      "sha256": "577fd6ef43273fede57eb67e11ba04a6011ac2bdd409beb66c937484cfe7a331"
+    },
+    {
+      "name": "build-submenu.mjs",
+      "bytes": 13977,
+      "sha256": "fcb15c1b9f1eced5c25fac042235e96362cf8fcd6ebdad2c28a2bd184379e64e"
+    },
+    {
+      "name": "repack-submenu.mjs",
+      "bytes": 14729,
+      "sha256": "a4bbb681c5e4d127d91bee30f590166acd2d4528d735a71f54182bf0ec33993c"
+    },
+    {
+      "name": "prepare-spec.mjs",
+      "bytes": 4891,
+      "sha256": "f0f8434865794c818960a5bdd348a9b1378b649b21ec3395cba15752163c0595"
+    },
+    {
+      "name": "tailwind-custody.mjs",
+      "bytes": 12795,
+      "sha256": "d47c9a6a10fea81fd2132480462388e2ba54837debcf8d42f0d980924b6e9dc3"
+    }
+  ]
+}

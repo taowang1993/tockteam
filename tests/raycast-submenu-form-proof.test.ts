@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { UserRaycastInstall } from '../src/user-raycast-install.ts'
+// @ts-expect-error Reusable first-party packaged proof runner.
+import { packagedProofScene } from '../scripts/raycast-packaged-desktop-proof.mjs'
+// @ts-expect-error First-party offline installed scene.
+import { prepareSubmenuFormProof, verifySubmenuFormFixture } from '../scripts/raycast-submenu-form-proof-scene.mjs'
+
+test('installed submenu/Form proof selects an exclusive fixed scene', () => {
+  assert.equal(packagedProofScene({ submenuFormOnly: true }), 'submenu-form')
+  for (const other of ['formEditingOnly', 'extensionActionsOnly', 'nativeOnly', 'reviewedInstalledOnly']) {
+    assert.throws(() => packagedProofScene({ submenuFormOnly: true, [other]: true }), /exclusive proof scene/u)
+  }
+})
+
+test('installed submenu/Form proof refuses missing installation guards before reading a package', () => {
+  for (const flags of [[], ['--disposable-installed']]) {
+    const result = spawnSync(process.execPath, [
+      resolve(import.meta.dirname, '../scripts/raycast-packaged-desktop-proof.mjs'),
+      '--main-display-authorized', '--submenu-form-only', '--package-proof=/absent/result.json', ...flags,
+    ], { encoding: 'utf8', timeout: 5000 })
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /Submenu and Form verification requires --disposable-installed and --single-install/u)
+    assert.doesNotMatch(result.stderr, /ENOENT|Require a private package proof/u)
+  }
+})
+
+test('offline submenu/Form fixture uses normal approval and detects changed source', t => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'tockteam-submenu-form-proof.noindex-')))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const fixture = join(root, 'fixture'), userData = join(root, 'user-data')
+  mkdirSync(fixture, { mode: 0o700 }); mkdirSync(userData, { mode: 0o700 })
+  const prepared = prepareSubmenuFormProof(fixture, userData)
+  const install = new UserRaycastInstall(join(userData, 'launcher/user-raycast-install'))
+  assert.equal(install.status().enabled, true)
+  assert.equal(prepared.identity.digest, 'bf34577d85055b3a4aab8b37bf646c239cd33eda5bb73ff7ad417443636b9469')
+  assert.deepEqual(readdirSync(fixture).sort(), ['package.json', 'show.js'])
+  const sha = (name: string) => createHash('sha256').update(readFileSync(join(fixture, name))).digest('hex')
+  assert.equal(sha('package.json'), '04f9be1f61ca8714f5cbb225fda0b48f95b9ad3955610dde30b6e66de73ddab7')
+  assert.equal(sha('show.js'), 'bcbce2e9a638f3c603b80b892157e66642005d63d2f56e4b2262e409c673e674')
+  verifySubmenuFormFixture(prepared)
+  appendFileSync(join(fixture, 'show.js'), '\n// Changed fixture.\n')
+  assert.throws(() => verifySubmenuFormFixture(prepared), /fixture source changed/u)
+})

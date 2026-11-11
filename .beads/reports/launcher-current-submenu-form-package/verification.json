@@ -1,0 +1,155 @@
+{
+  "productRevision": "766bae58194fcb238baead419fed974e2ec7c9a1",
+  "package": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-EsvtjU/result.json",
+    "bytes": 3710,
+    "sha256": "74535fcbde11f74746337de88cf675ce7fc37e08113e571f3f9f7d9d2b6e4b88"
+  },
+  "repack": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-EsvtjU/repack-receipt.json",
+    "bytes": 317579,
+    "sha256": "e5f4bde36251b451e2761263191d68aa44b03f836ab5bde7493be99a5f3a4b77"
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "b5b8f0b96078759e014e8dfba6e4fed4a8b046e4a05cf4b2d2f408cf0a1b1276",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102286988
+  },
+  "actualChangedMembers": [
+    "dist/launcher-preload.cjs",
+    "dist/launcher-preload.cjs.map",
+    "dist/launcher.js",
+    "dist/launcher.js.map",
+    "dist/main.js",
+    "dist/user-raycast/api.mjs",
+    "dist/user-raycast/child.mjs"
+  ],
+  "baselineReproduced": true,
+  "dependencyPins": 3184,
+  "cssUnchanged": true,
+  "workersUnchanged": true,
+  "protectedDistEntriesUnchanged": 225,
+  "repackActorsRetired": 6,
+  "compilerRetired": true,
+  "retryOutputsByteIdentical": true,
+  "sceneGate": {
+    "files": 2,
+    "pass": 100,
+    "fail": 0,
+    "skip": 0,
+    "originalRedFailures": 2
+  },
+  "typecheckExit": 0,
+  "confirmedToolFindings": 2,
+  "unresolvedFindings": 0,
+  "appLaunched": false,
+  "installed": false,
+  "wholeGoalComplete": false,
+  "artifacts": [
+    {
+      "relative": "evidence/result.json",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-EsvtjU/result.json",
+      "bytes": 3710,
+      "sha256": "74535fcbde11f74746337de88cf675ce7fc37e08113e571f3f9f7d9d2b6e4b88"
+    },
+    {
+      "relative": "evidence/repack-receipt.json",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-EsvtjU/repack-receipt.json",
+      "bytes": 317579,
+      "sha256": "e5f4bde36251b451e2761263191d68aa44b03f836ab5bde7493be99a5f3a4b77"
+    },
+    {
+      "relative": "evidence/build-input.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-package-v2.noindex-pY0D5S/package-input.json",
+      "bytes": 1118148,
+      "sha256": "c7be9133b6bd87e18c63e23b3dff46272997ad9992ac35bae10ca8b7840cc820"
+    },
+    {
+      "relative": "evidence/build-spec.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-package-v2.noindex-pY0D5S/spec.json",
+      "bytes": 168133,
+      "sha256": "466258e5c474fd642f83dec6bf761737a7824d1f6d42a75d1f278143c91b2d7f"
+    },
+    {
+      "relative": "evidence/integrity-regression.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-package-v2.noindex-pY0D5S/integrity-regression.json",
+      "bytes": 1527,
+      "sha256": "d5f12999b2ac6a893da37b60eb8f82f3632ad2205b87950d62298849b7048215"
+    },
+    {
+      "relative": "evidence/build.raw.log",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-package-v2.noindex-pY0D5S/build-01.raw.log",
+      "bytes": 2491,
+      "sha256": "13ace6831582beaf80d42da783d594bd7d34bcf2db30499025bde38bda153d48"
+    },
+    {
+      "relative": "evidence/repack.raw.log",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-package-v2.noindex-pY0D5S/repack-01.raw.log",
+      "bytes": 785,
+      "sha256": "16f783328aa6f6161d042411d5637c150cf5c1d0b5901916e6d467ba0afda18c"
+    },
+    {
+      "relative": "evidence/initial-repack-failure.raw.log",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-package.noindex-KahTKA/repack-01.raw.log",
+      "bytes": 696,
+      "sha256": "5d9e3162e46cb7d4197afab59abea4e91ec781c35b262168875594379511f1de"
+    },
+    {
+      "relative": "evidence/scene-gate-red.tap",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-submenu-form-proof-scene.noindex-kKqDxj/scene-gate-red.tap",
+      "bytes": 3556,
+      "sha256": "ccd8421e925ab7b4d47d070b42ff06f6c04c7bf2c1eb9a72d60e92545a5eb063"
+    },
+    {
+      "relative": "evidence/scene-gate-green.tap",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-submenu-form-proof-scene.noindex-kKqDxj/scene-gate-green.tap",
+      "bytes": 21708,
+      "sha256": "112ac0cd94825330fc0a7a4deb46bbe23554ed2f9649de8646101959636ce067"
+    },
+    {
+      "relative": "evidence/typecheck.raw.log",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-submenu-form-proof-scene.noindex-kKqDxj/typecheck-01.raw.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative": "evidence/scene-gate.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-submenu-form-proof-scene.noindex-kKqDxj/scene-gate.test.mjs",
+      "bytes": 1306,
+      "sha256": "c59915c2fb7416f2d2739f48707894af4f1242cc442dbbb239b604a736566f47"
+    },
+    {
+      "relative": "producer/context.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-package-v2.noindex-pY0D5S/context.mjs",
+      "bytes": 7257,
+      "sha256": "577fd6ef43273fede57eb67e11ba04a6011ac2bdd409beb66c937484cfe7a331"
+    },
+    {
+      "relative": "producer/prepare-spec.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-package-v2.noindex-pY0D5S/prepare-spec.mjs",
+      "bytes": 4891,
+      "sha256": "f0f8434865794c818960a5bdd348a9b1378b649b21ec3395cba15752163c0595"
+    },
+    {
+      "relative": "producer/build-submenu.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-package-v2.noindex-pY0D5S/build-submenu.mjs",
+      "bytes": 13977,
+      "sha256": "fcb15c1b9f1eced5c25fac042235e96362cf8fcd6ebdad2c28a2bd184379e64e"
+    },
+    {
+      "relative": "producer/repack-submenu.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-package-v2.noindex-pY0D5S/repack-submenu.mjs",
+      "bytes": 14729,
+      "sha256": "a4bbb681c5e4d127d91bee30f590166acd2d4528d735a71f54182bf0ec33993c"
+    },
+    {
+      "relative": "producer/tailwind-custody.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-package-v2.noindex-pY0D5S/tailwind-custody.mjs",
+      "bytes": 12795,
+      "sha256": "d47c9a6a10fea81fd2132480462388e2ba54837debcf8d42f0d980924b6e9dc3"
+    }
+  ]
+}

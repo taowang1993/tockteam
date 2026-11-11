@@ -1,0 +1,16 @@
+AssertionError [ERR_ASSERTION]: node_modules/fast-xml-builder/src/prettifyJs2Xml.js
++ actual - expected
+
+  {
+    algorithm: 'SHA256',
+    blockSize: 4194304,
++   blocks: [],
+-   blocks: [
+-     'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+-   ],
+    hash: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+  }
+
+    at Object.read (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-package.noindex-KahTKA/context.mjs:111:12)
+    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-package.noindex-KahTKA/repack-submenu.mjs:146:50
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
