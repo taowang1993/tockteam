@@ -106,6 +106,21 @@
     {
       "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-proof-mac-memory.cc",
       "sha256": "16ec78307b429758b37bcb48828c3a6f61557256acebc069c7981e29acfddb58"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-readiness-poll4.noindex-FAx0rE/source-step.json",
+      "bytes": 759,
+      "sha256": "e1ef89e817951ebc86eab8a50c529bddb76e2dddc054459ca4a4a58d7410d91b"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-readiness-poll4.noindex-FAx0rE/cohort.tap",
+      "bytes": 38095,
+      "sha256": "63b0adb0876afd75de1467a1864af4511f818e11c7dd02123e47a35334c26680"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-readiness-poll4.noindex-FAx0rE/typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ],
   "summary": {
@@ -151,5 +166,14 @@
     "jsonReceipts": "parsed successfully",
     "sourceBinding": "SHA-256 verified",
     "supervisorCopies": "archived copies match paired-result pins; retired original paths retained as provenance"
+  },
+  "followUp": {
+    "readinessIntervalMs": 4,
+    "changedProductFile": "src/user-raycast-bundle-files.ts",
+    "productRevision": "a72d49e2",
+    "focusedPasses": 153,
+    "typecheckExitCode": 0,
+    "independentReviewRemainingFindings": 0,
+    "macPerformanceGateVerified": false
   }
 }

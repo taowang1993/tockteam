@@ -6,7 +6,7 @@ All four app observations were accepted: two baseline and two candidate. The pai
 
 The two candidate rows are faster on the paired maximum-gap measure, while main CPU rose. Validation CPU was `142.181` and `144.172 ms` for candidate versus `89.923` and `89.441 ms` for baseline. This shows where the measured CPU increase appears in these rows, but does not establish polling as its cause. Root’s proposed next single-variable change is 4 ms polling instead of 1 ms; that change is unmeasured here.
 
-## Build And Source Pins
+## Build and Source Pins
 
 The harness head is `6a86e5641edf14c67914d8ac91dec1e051240eb5`. `scope.json` identifies baseline signed product `d0375ab430a4c35fd2606fc76fad2de47a1b5063` (package cache `raycast-private-mac-package.noindex-H4cR2m`) and candidate signed product `37ab9b34047e5b676f02591fa10f72419267a129` (package cache `raycast-private-mac-package.noindex-tem4G1`). These are signed product pins, distinct from the shared source revision.
 
@@ -27,10 +27,18 @@ Every app receipt records `checksPassed=true`, `cleanupPassed=true`, `securityAg
 
 Pair 1 (baseline 01, candidate 02): maximum-gap savings `140.463125 ms`; measured main CPU ratio `1.118824193300159`. Pair 2 (baseline 04, candidate 03): maximum-gap savings `217.962958 ms`; measured main CPU ratio `1.2220023124532406`. Median validation savings was `-7.121104 ms` (candidate validation wall time was slower).
 
-## Fixture And Retirement Evidence
+## Fixture and Retirement Evidence
 
 All four observations report `protectedCount=16,440`. The fixture inventory was verified and retired: 25,415 files, 329 directories, 3,292,041,188 bytes, zero symlinks. Two module trees were verified and retired: each had 2 files and 1 directory, with 664,108 and 669,283 bytes respectively; each had zero symlinks. The per-run supervisor receipts report retired identity counts 75, 47, 70, and 76 for runs 01 through 04. These are per-run counts; no deduplicated combined count is asserted.
 
 ## Artifact Index
 
 `verification.json` indexes the paired result, run plan, fixture setup, restore modules, source binding, four archived app/supervisor/scope/retirement receipt sets, and native reader build/probe/source/binary pins. Each archived supervisor is indexed at its `runs/<run>/supervisor.json` path, with the original retired supervisor-result path retained as provenance. SHA-256 verification passed for every indexed artifact. No new screenshot claim is made.
+
+## Follow-Up Source Step
+
+The observed CPU delta is concentrated in validation. Source **a72d49e2** changes only the two readiness timer intervals from **1 ms to 4 ms** in [user-raycast-bundle-files.ts](/Users/taowang/projects/tockteam/src/user-raycast-bundle-files.ts:329). All **153** existing behavior checks and TypeScript passed, and independent all-three-reference review found zero correctness or lifetime issues. The [source step](/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-readiness-poll4.noindex-FAx0rE/source-step.json) preserves the before/after source hashes. The failed Mac CPU gate is the before-fix regression; a fresh signed comparison is required to verify the hypothesis. No timer-literal unit test was added.
+
+One confirmed performance finding remains:
+
+1. **P2, unverified correction:** signed **37ab9b34** exceeded the predeclared Main-thread CPU ratio, **1.1704 versus 1.15**, during the maximum restore. This increases CPU cost while improving responsiveness. The affected scheduling path is `src/user-raycast-bundle-files.ts`; the 4 ms follow-up has source/lifecycle verification, with performance verification pending.
