@@ -9,7 +9,7 @@ import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 // @ts-expect-error Reusable first-party packaged proof runner.
 import { packagedProofScene } from '../scripts/raycast-packaged-desktop-proof.mjs'
 // @ts-expect-error First-party offline installed scene.
-import { prepareSubmenuFormProof, verifySubmenuFormFixture } from '../scripts/raycast-submenu-form-proof-scene.mjs'
+import { prepareSubmenuFormProof, verifySubmenuFormFixture, submenuFormAccessibility } from '../scripts/raycast-submenu-form-proof-scene.mjs'
 
 test('installed submenu/Form proof selects an exclusive fixed scene', () => {
   assert.equal(packagedProofScene({ submenuFormOnly: true }), 'submenu-form')
@@ -46,4 +46,27 @@ test('offline submenu/Form fixture uses normal approval and detects changed sour
   verifySubmenuFormFixture(prepared)
   appendFileSync(join(fixture, 'show.js'), '\n// Changed fixture.\n')
   assert.throws(() => verifySubmenuFormFixture(prepared), /fixture source changed/u)
+})
+
+const axNode = (name: string, role: string, value?: string, ignored = false) => ({ ignored, name: { value: name }, role: { value: role }, ...(value === undefined ? {} : { value: { value } }) })
+test('AX labels sharing a field name are not additional form controls', () => {
+  const actual = submenuFormAccessibility([
+    axNode('Draft Text', 'textbox', 'Preserved Draft 雪'),
+    axNode('Draft Text', 'StaticText'),
+    axNode('Draft Text', 'InlineTextBox'),
+    axNode('Search Language', 'combobox', '日本語'),
+    axNode('Search Region', 'combobox', 'Europe'),
+    axNode('Remove Red', 'button'),
+    axNode('Draft Text', 'textbox', 'Hidden Value', true),
+  ])
+  assert.deepEqual(actual, [
+    { name: 'Draft Text', role: 'textbox', value: 'Preserved Draft 雪' },
+    { name: 'Search Language', role: 'combobox', value: '日本語' },
+    { name: 'Search Region', role: 'combobox', value: 'Europe' },
+    { name: 'Remove Red', role: 'button', value: null },
+  ])
+})
+test('AX extraction keeps duplicate interactive controls visible to caller validation', () => {
+  const actual = submenuFormAccessibility([axNode('Draft Text', 'textbox', 'One'), axNode('Draft Text', 'textbox', 'Two')])
+  assert.equal(actual.length, 2)
 })

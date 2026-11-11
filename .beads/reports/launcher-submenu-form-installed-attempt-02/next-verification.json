@@ -1,0 +1,30 @@
+{
+  "scene": {
+    "path": "/Users/taowang/projects/tockteam/scripts/raycast-submenu-form-proof-scene.mjs",
+    "bytes": 23910,
+    "sha256": "3f0ffa3621daf0c5de00bb4e8c12609c3cc65bdeb60aa66e73a4234be80204c4"
+  },
+  "tests": {
+    "path": "/Users/taowang/projects/tockteam/tests/raycast-submenu-form-proof.test.ts",
+    "bytes": 4366,
+    "sha256": "8e88dc22c9ef6aa6480c312592297b19b6785ba426e2a039383261468622ef93"
+  },
+  "runner": {
+    "path": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+    "bytes": 96742,
+    "sha256": "f6ba8b5bf3073780d8171f31118203e319f5e2542e2089cd475d32cee5ebb010"
+  },
+  "checks": {
+    "files": 3,
+    "pass": 44,
+    "fail": 0,
+    "skip": 0,
+    "typecheckExit": 0,
+    "integratedRedPass": 4,
+    "integratedRedFail": 1
+  },
+  "regression": "Actual AX label nodes are excluded by role while duplicate interactive controls remain detectable; tests import the exact scene export",
+  "nextWrapper": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-submenu-form-launch.noindex-xS8rQa",
+  "appLaunched": false,
+  "wholeGoalComplete": false
+}

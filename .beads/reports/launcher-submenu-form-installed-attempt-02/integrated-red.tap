@@ -1,0 +1,122 @@
+TAP version 13
+# Subtest: installed submenu/Form proof selects an exclusive fixed scene
+ok 1 - installed submenu/Form proof selects an exclusive fixed scene
+  ---
+  duration_ms: 1.239167
+  type: 'test'
+  ...
+# Subtest: installed submenu/Form proof refuses missing installation guards before reading a package
+ok 2 - installed submenu/Form proof refuses missing installation guards before reading a package
+  ---
+  duration_ms: 632.259125
+  type: 'test'
+  ...
+# Subtest: offline submenu/Form fixture uses normal approval and detects changed source
+ok 3 - offline submenu/Form fixture uses normal approval and detects changed source
+  ---
+  duration_ms: 26.520333
+  type: 'test'
+  ...
+# Subtest: AX labels sharing a field name are not additional form controls
+not ok 4 - AX labels sharing a field name are not additional form controls
+  ---
+  duration_ms: 0.330458
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/raycast-submenu-form-proof.test.ts:52:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        {
+          name: 'Draft Text',
+          role: 'textbox',
+          value: 'Preserved Draft 雪'
+        },
+        {
+    +     name: 'Draft Text',
+    +     role: 'StaticText',
+    +     value: null
+    +   },
+    +   {
+    +     name: 'Draft Text',
+    +     role: 'InlineTextBox',
+    +     value: null
+    +   },
+    +   {
+          name: 'Search Language',
+          role: 'combobox',
+          value: '日本語'
+        },
+        {
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      name: 'Draft Text'
+      role: 'textbox'
+      value: 'Preserved Draft 雪'
+    1:
+      name: 'Search Language'
+      role: 'combobox'
+      value: '日本語'
+    2:
+      name: 'Search Region'
+      role: 'combobox'
+      value: 'Europe'
+    3:
+      name: 'Remove Red'
+      role: 'button'
+      value: ~
+  actual:
+    0:
+      name: 'Draft Text'
+      role: 'textbox'
+      value: 'Preserved Draft 雪'
+    1:
+      name: 'Draft Text'
+      role: 'StaticText'
+      value: ~
+    2:
+      name: 'Draft Text'
+      role: 'InlineTextBox'
+      value: ~
+    3:
+      name: 'Search Language'
+      role: 'combobox'
+      value: '日本語'
+    4:
+      name: 'Search Region'
+      role: 'combobox'
+      value: 'Europe'
+    5:
+      name: 'Remove Red'
+      role: 'button'
+      value: ~
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-submenu-form-proof.test.ts:62:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: AX extraction keeps duplicate interactive controls visible to caller validation
+ok 5 - AX extraction keeps duplicate interactive controls visible to caller validation
+  ---
+  duration_ms: 0.057958
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1212.838875

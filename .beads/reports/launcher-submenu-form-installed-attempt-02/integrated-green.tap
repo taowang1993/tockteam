@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: installed submenu/Form proof selects an exclusive fixed scene
+ok 1 - installed submenu/Form proof selects an exclusive fixed scene
+  ---
+  duration_ms: 1.227917
+  type: 'test'
+  ...
+# Subtest: installed submenu/Form proof refuses missing installation guards before reading a package
+ok 2 - installed submenu/Form proof refuses missing installation guards before reading a package
+  ---
+  duration_ms: 719.892542
+  type: 'test'
+  ...
+# Subtest: offline submenu/Form fixture uses normal approval and detects changed source
+ok 3 - offline submenu/Form fixture uses normal approval and detects changed source
+  ---
+  duration_ms: 25.868125
+  type: 'test'
+  ...
+# Subtest: AX labels sharing a field name are not additional form controls
+ok 4 - AX labels sharing a field name are not additional form controls
+  ---
+  duration_ms: 0.112833
+  type: 'test'
+  ...
+# Subtest: AX extraction keeps duplicate interactive controls visible to caller validation
+ok 5 - AX extraction keeps duplicate interactive controls visible to caller validation
+  ---
+  duration_ms: 0.049625
+  type: 'test'
+  ...
+# Subtest: interactive submenus open a nested list without flattening their children into root actions
+ok 6 - interactive submenus open a nested list without flattening their children into root actions
+  ---
+  duration_ms: 60.854292
+  type: 'test'
+  ...
+# Subtest: a lazy loading submenu stays enterable without an onOpen callback, then keeps its stable path across patches
+ok 7 - a lazy loading submenu stays enterable without an onOpen callback, then keeps its stable path across patches
+  ---
+  duration_ms: 11.528167
+  type: 'test'
+  ...
+# Subtest: submenu callback currentness survives same-path patches but expires immediately on pop and reopen
+ok 8 - submenu callback currentness survives same-path patches but expires immediately on pop and reopen
+  ---
+  duration_ms: 7.237875
+  type: 'test'
+  ...
+# Subtest: removing the open submenu truncates the path and invalidates its callback owner
+ok 9 - removing the open submenu truncates the path and invalidates its callback owner
+  ---
+  duration_ms: 5.466625
+  type: 'test'
+  ...
+# Subtest: local filtering honors filtering and section-order props independently of callback search
+ok 10 - local filtering honors filtering and section-order props independently of callback search
+  ---
+  duration_ms: 9.035083
+  type: 'test'
+  ...
+# Subtest: search debounce emits only the latest Unicode query and pop clears queued work
+ok 11 - search debounce emits only the latest Unicode query and pop clears queued work
+  ---
+  duration_ms: 612.430375
+  type: 'test'
+  ...
+# Subtest: IME input is committed once at composition end and close clears a pending debounce
+ok 12 - IME input is committed once at composition end and close clears a pending debounce
+  ---
+  duration_ms: 610.831958
+  type: 'test'
+  ...
+# Subtest: autoFocus selects the submenu row without opening it; loading and decoration remain accessible
+ok 13 - autoFocus selects the submenu row without opening it; loading and decoration remain accessible
+  ---
+  duration_ms: 6.231458
+  type: 'test'
+  ...
+# Subtest: a submenu shortcut opens only its route and rejects blocked, repeated, composing, or unmatched keys
+ok 14 - a submenu shortcut opens only its route and rejects blocked, repeated, composing, or unmatched keys
+  ---
+  duration_ms: 5.288958
+  type: 'test'
+  ...
+# Subtest: a pending nested shortcut stops when its current route is closed
+ok 15 - a pending nested shortcut stops when its current route is closed
+  ---
+  duration_ms: 4.641042
+  type: 'test'
+  ...
+# Subtest: closing during composition lets a reopened submenu accept ordinary search input
+ok 16 - closing during composition lets a reopened submenu accept ordinary search input
+  ---
+  duration_ms: 8.282375
+  type: 'test'
+  ...
+# Subtest: an empty submenu without search focuses Back so Escape can return to its parent
+ok 17 - an empty submenu without search focuses Back so Escape can return to its parent
+  ---
+  duration_ms: 4.888458
+  type: 'test'
+  ...
+# Subtest: closing skips a previously focused control that became disabled
+ok 18 - closing skips a previously focused control that became disabled
+  ---
+  duration_ms: 17.962375
+  type: 'test'
+  ...
+# Subtest: closed single-choice fields display the selected title and open with an empty query
+ok 19 - closed single-choice fields display the selected title and open with an empty query
+  ---
+  duration_ms: 108.458667
+  type: 'test'
+  ...
+# Subtest: Left and Right step a closed Form dropdown without opening or searching
+ok 20 - Left and Right step a closed Form dropdown without opening or searching
+  ---
+  duration_ms: 46.338
+  type: 'test'
+  ...
+# Subtest: closed TagPicker horizontal keys traverse selected chips in their value order and return to the query
+ok 21 - closed TagPicker horizontal keys traverse selected chips in their value order and return to the query
+  ---
+  duration_ms: 25.134917
+  type: 'test'
+  ...
+# Subtest: horizontal choice keys preserve open query editing, modifiers, composition and retired controls
+ok 22 - horizontal choice keys preserve open query editing, modifiers, composition and retired controls
+  ---
+  duration_ms: 33.138875
+  type: 'test'
+  ...
+# Subtest: Backspace on a focused selected tag removes that tag without leaving the Form
+ok 23 - Backspace on a focused selected tag removes that tag without leaving the Form
+  ---
+  duration_ms: 29.857458
+  type: 'test'
+  ...
+# Subtest: Backspace on a Form picker trigger stays in the field without changing its choice
+ok 24 - Backspace on a Form picker trigger stays in the field without changing its choice
+  ---
+  duration_ms: 18.9785
+  type: 'test'
+  ...
+# Subtest: tag Backspace preserves modifier, composition, prevented, pending, and retired ownership
+ok 25 - tag Backspace preserves modifier, composition, prevented, pending, and retired ownership
+  ---
+  duration_ms: 30.01025
+  type: 'test'
+  ...
+# Subtest: single-choice selection and Escape restore the selected title across closed patches and reopen
+ok 26 - single-choice selection and Escape restore the selected title across closed patches and reopen
+  ---
+  duration_ms: 34.719208
+  type: 'test'
+  ...
+# Subtest: remote search receives only real queries and a close reset while retaining field information and errors
+ok 27 - remote search receives only real queries and a close reset while retaining field information and errors
+  ---
+  duration_ms: 23.573291
+  type: 'test'
+  ...
+# Subtest: open single-choice IME input and patches preserve the query caret and focus
+ok 28 - open single-choice IME input and patches preserve the query caret and focus
+  ---
+  duration_ms: 19.868417
+  type: 'test'
+  ...
+# Subtest: closed picker text edits and composition start from the query instead of the selected label
+ok 29 - closed picker text edits and composition start from the query instead of the selected label
+  ---
+  duration_ms: 35.783125
+  type: 'test'
+  ...
+# Subtest: closing during an empty composition draft still resets the last committed query
+ok 30 - closing during an empty composition draft still resets the last committed query
+  ---
+  duration_ms: 20.448
+  type: 'test'
+  ...
+# Subtest: late composition events cannot reopen a dismissed picker or submit its display label as a query
+ok 31 - late composition events cannot reopen a dismissed picker or submit its display label as a query
+  ---
+  duration_ms: 30.842208
+  type: 'test'
+  ...
+# Subtest: dismissing after compositionend also retires its trailing input
+ok 32 - dismissing after compositionend also retires its trailing input
+  ---
+  duration_ms: 26.295417
+  type: 'test'
+  ...
+# Subtest: form dropdown and tag picker expose searchable, accessible choice controls
+ok 33 - form dropdown and tag picker expose searchable, accessible choice controls
+  ---
+  duration_ms: 12.767208
+  type: 'test'
+  ...
+# Subtest: single selections close while ordered tag selections stay open and remain removable
+ok 34 - single selections close while ordered tag selections stay open and remain removable
+  ---
+  duration_ms: 452.113583
+  type: 'test'
+  ...
+# Subtest: keyboard choice navigation, Escape, focus exit, and IME input follow picker ownership
+ok 35 - keyboard choice navigation, Escape, focus exit, and IME input follow picker ownership
+  ---
+  duration_ms: 47.405125
+  type: 'test'
+  ...
+# Subtest: local fuzzy search keeps source section order and custom search callbacks leave filtering to the owner
+ok 36 - local fuzzy search keeps source section order and custom search callbacks leave filtering to the owner
+  ---
+  duration_ms: 50.980541
+  type: 'test'
+  ...
+# Subtest: large and disabled choice sets page in place and report loading and empty states
+ok 37 - large and disabled choice sets page in place and report loading and empty states
+  ---
+  duration_ms: 63.892125
+  type: 'test'
+  ...
+# Subtest: a pending form action disables choice, search, and chip controls until its outcome
+ok 38 - a pending form action disables choice, search, and chip controls until its outcome
+  ---
+  duration_ms: 24.890958
+  type: 'test'
+  ...
+# Subtest: unknown selected values retain their last visible label through option removal
+ok 39 - unknown selected values retain their last visible label through option removal
+  ---
+  duration_ms: 14.660834
+  type: 'test'
+  ...
+# Subtest: patches preserve typed queries and validation labels while submit waits for the current search
+ok 40 - patches preserve typed queries and validation labels while submit waits for the current search
+  ---
+  duration_ms: 22.801708
+  type: 'test'
+  ...
+# Subtest: retained tag removal buttons keep keyboard focus and current values through unrelated patches
+ok 41 - retained tag removal buttons keep keyboard focus and current values through unrelated patches
+  ---
+  duration_ms: 22.94775
+  type: 'test'
+  ...
+# Subtest: closing a saturated picker clears its filter and queues the owned empty search until edits drain
+ok 42 - closing a saturated picker clears its filter and queues the owned empty search until edits drain
+  ---
+  duration_ms: 72.863959
+  type: 'test'
+  ...
+# Subtest: form icons follow every palette and stale fallback decodes cannot repaint queries, pages, patches, reopen, or disposal
+ok 43 - form icons follow every palette and stale fallback decodes cannot repaint queries, pages, patches, reopen, or disposal
+  ---
+  duration_ms: 141.551792
+  type: 'test'
+  ...
+# Subtest: invalid choice icons announce owned feedback and a corrected patch clears only that feedback
+ok 44 - invalid choice icons announce owned feedback and a corrected patch clears only that feedback
+  ---
+  duration_ms: 22.385958
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2004.241

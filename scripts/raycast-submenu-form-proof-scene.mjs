@@ -161,8 +161,7 @@ export async function runSubmenuFormProof(page, { fixtures, phase, shot, activeC
 
   phase('submenu-form-renderer-accessibility')
   const tree = await cdp.send('Accessibility.getFullAXTree')
-  const names = ['Draft Text', 'Search Language', 'Search Colors', 'Search Region', 'Remove Red', 'Remove Blue']
-  const accessibility = tree.nodes.filter(node => !node.ignored && names.includes(node.name?.value)).map(node => ({ name: node.name.value, role: node.role?.value, value: node.value?.value ?? null }))
+  const accessibility = submenuFormAccessibility(tree.nodes)
   for (const [name, role, value] of [['Draft Text', 'textbox', expected.form.selectedValues.draft], ['Search Language', 'combobox', '日本語'], ['Search Region', 'combobox', 'Europe']]) {
     const matches = accessibility.filter(node => node.name === name)
     assert.deepEqual(matches, [{ name, role, value }])
@@ -223,6 +222,7 @@ export async function runSubmenuFormProof(page, { fixtures, phase, shot, activeC
   phase('submenu-form-filtering-and-shortcut')
   await rootAction('Turn Local Filtering Off')
   await expectText('Local Filtering: Off')
+  await waitFor(() => actions.isEnabled(), Boolean, 10000)
   await draft.focus()
   await draft.press('Meta+l')
   await submenuSearch.waitFor()
@@ -273,4 +273,10 @@ export async function runSubmenuFormProof(page, { fixtures, phase, shot, activeC
     unfiltered, selectedValues: expected.form.selectedValues, finalValues, formDraftPreservedOnBack: true,
     returnFocusPreserved: true, submittedActionCount: 4, dropdownIcons, tagIcons, selectedTagOrder, accessibility, callbackOrder: submittedCallbackOrder, submitted,
     controlledDefaults: { region: 'Asia', colors: ['Blue'] }, regionFiltering: false }
+}
+
+export function submenuFormAccessibility(nodes) {
+  const names = ['Draft Text', 'Search Language', 'Search Colors', 'Search Region', 'Remove Red', 'Remove Blue']
+  const roles = new Set(['textbox', 'combobox', 'button'])
+  return nodes.filter(node => !node.ignored && names.includes(node.name?.value) && roles.has(node.role?.value)).map(node => ({ name: node.name.value, role: node.role?.value, value: node.value?.value ?? null }))
 }
