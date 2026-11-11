@@ -1,16 +1,26 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import { after, test, type TestContext } from 'node:test'
 import { Script } from 'node:vm'
 import { stop } from 'esbuild'
+import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
+import { launcherOriginalThemeTokens } from '../src/launcher-theme.ts'
+import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
+import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
 // @ts-expect-error First-party private runtime builder.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+// @ts-expect-error First-party offline scene builder.
+import { prepareCollectionChoicesProof, collectionChoicesExpected } from '../scripts/raycast-collection-choices-proof-scene.mjs'
+import { createUserRaycastMediaQueries } from './fixtures/user-raycast-media-queries.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
+const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
+const flush = () => new Promise(resolve => setImmediate(resolve))
 // A selector, not launch/ownership authority. Native runner ownership is checked separately.
 const ownedRoot = process.env.TOCKTEAM_OWNED_CHECK_ROOT
 const controlled = { skip: process.platform === 'darwin' && ownedRoot?.includes('.noindex-') ? false : 'Requires a separately authorized owned verification run', timeout: 30000 }
@@ -23,7 +33,8 @@ function command(props = '', body = '', actions = '', options = choices): string
 async function fixture(t: TestContext) {
   const root = mkdtempSync(join(ownedRoot!, 'search-dropdown-')), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed')), owner = { webContentsId: 39 }
   const messages: UserRaycastMessage[] = [], errors: string[] = [], effects: string[] = []
-  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message), copyText: () => { effects.push('copy') } })
+  let messageListener: ((message: UserRaycastMessage) => void) | undefined
+  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), onMessage: (_owner, message) => { messages.push(message); messageListener?.(message) }, onError: (_owner, error) => errors.push(error.message), copyText: () => { effects.push('copy') } })
   t.after(async () => { await manager.close(); t.diagnostic(`Fixture retained at ${root}; whole native tree cleanup is checked by the supported owner.`) })
   await buildUserRaycast(runtime)
   let sourceSequence = 0
@@ -46,7 +57,8 @@ async function fixture(t: TestContext) {
     await wait(()=>!!outcome());assert.equal(outcome()!.succeeded,true,outcome()!.message)
   }
   const open = async (expected?: string) => { errors.length=0; await manager.start(owner); await wait(()=>!!dropdown() && (expected === undefined ? dropdown().props.seedSelection === true : dropdown().props.value === expected)) }
-  return { root, manager, owner, select, open, latest, tree, dropdown, value, wait, edit, act, effects, errors, messages }
+  return { root, manager, install, owner, select, open, latest, tree, dropdown, value, wait, edit, act, effects, errors, messages,
+    setMessageListener: (listener?: (message: UserRaycastMessage) => void) => { messageListener = listener } }
 }
 
 test('List and Grid share a directly called, section-aware default and a single owned initialization callback', controlled, async t => {
@@ -107,4 +119,140 @@ test('owner close rejects a pending dropdown search and never transfers it to a 
   const f=await fixture(t);f.select(command('onSearchTextChange:()=>new Promise(()=>{})'));await f.open()
   const pending=Promise.resolve(f.edit('waiting','fieldSearchChanged'));const refused=assert.rejects(pending,/closed/)
   await new Promise(resolve=>setImmediate(resolve));await f.manager.closeOwner(f.owner);await refused;assert.equal(f.manager.childPid,undefined);assert.deepEqual(f.effects,[])
+})
+
+test('the approved collection choices scene flows through its child, Manager, and actual renderer', controlled, async t => {
+  const f = await fixture(t)
+  const fixtureRoot = join(f.root, 'collection-choices-fixture'), userData = join(f.root, 'collection-choices-data')
+  mkdirSync(fixtureRoot, { mode: 0o700 }); mkdirSync(userData, { mode: 0o700 })
+  writeFileSync(join(userData, 'skins.json'), '{}', { mode: 0o600 })
+  const fixturePath = realpathSync(fixtureRoot), userDataPath = realpathSync(userData)
+  const prepared = prepareCollectionChoicesProof(fixturePath, userDataPath)
+  assert.equal(prepared.identity.digest, collectionChoicesExpected.digest)
+  const candidate = f.install.prepare(fixturePath, 'show')
+  assert.equal(candidate.digest, 'be6a2466b62636d549846d787697c116c708403a36726650caa80959e81bb5a3')
+  f.install.approve(candidate.digest); f.install.enable()
+
+  const dom = new JSDOM('<!doctype html><html><body></body></html>')
+  const document = dom.window.document as Document
+  document.documentElement.style.colorScheme = 'dark'
+  document.body.setAttribute('data-ds-dark-theme', '')
+  for (const [name, value] of Object.entries(launcherOriginalThemeTokens('dark'))) document.documentElement.style.setProperty(name, value)
+  const status = f.install.status()
+  let view: ReturnType<typeof createUserRaycastView> | undefined
+  try {
+    const bridge = {
+      userRaycastState: async () => ({ installed: status.installed, enabled: status.enabled, digest: status.digest, hasPrevious: status.hasPrevious }),
+      userRaycastOpen: async () => { await f.manager.start(f.owner) },
+      userRaycastClose: async () => { await f.manager.closeOwner(f.owner) },
+      userRaycastEvent: async (event: UserRaycastEvent) => { await f.manager.send(f.owner, event) },
+      onUserRaycastView: (callback: (message: UserRaycastMessage) => void) => {
+        f.setMessageListener(callback)
+        return () => f.setMessageListener(undefined)
+      },
+    } as unknown as LauncherPreloadBridge
+    view = createUserRaycastView(document, bridge, () => {})
+    document.body.append(view.element)
+    const media = createUserRaycastMediaQueries(document)
+    await flush()
+    document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click()
+
+    const waitDOM = async (check: () => boolean, label: string) => {
+      const end = performance.now() + 5000
+      while (!check() && !f.errors.length && performance.now() < end) await new Promise(resolve => setTimeout(resolve, 5))
+      assert.deepEqual(f.errors, [])
+      assert.ok(check(), `${label}; recent messages: ${JSON.stringify(f.messages.slice(-3))}`)
+    }
+    const row = (id: string) => media.querySelector<HTMLElement>(`[data-item-id="${id}"]`)
+    const act = async (title: string) => {
+      let control: HTMLButtonElement | undefined
+      await waitDOM(() => {
+        control = [...document.querySelectorAll<HTMLButtonElement>('button[data-user-raycast-action]')].find(button => button.getAttribute('aria-label') === title && !button.disabled)
+        return control !== undefined
+      }, title + ' must be available')
+      const after = f.messages.length, eventId = control!.dataset.userRaycastAction
+      control!.click()
+      await waitDOM(() => f.messages.slice(after).some(message => message.type === 'outcome' && message.eventId === eventId), title + ' must acknowledge')
+      const outcome = f.messages.slice(after).find(message => message.type === 'outcome' && message.eventId === eventId)!
+      assert.equal(outcome.succeeded, true, outcome.message)
+    }
+    const choose = async (title: string) => {
+      await waitDOM(() => document.querySelector<HTMLButtonElement>('button[aria-haspopup="listbox"]')?.disabled === false, 'The dropdown must finish its prior acknowledgement')
+      const trigger = document.querySelector<HTMLButtonElement>('button[aria-haspopup="listbox"]')!
+      if (trigger.getAttribute('aria-expanded') !== 'true') trigger.click()
+      assert.equal(trigger.getAttribute('aria-expanded'), 'true')
+      const list = document.getElementById(trigger.getAttribute('aria-controls')!)
+      const option = [...list!.querySelectorAll<HTMLButtonElement>('[role="option"]')].find(item => item.textContent?.trim() === title)
+      assert.ok(option, `Expected dropdown option ${title}`)
+      await waitDOM(() => !option.disabled, 'The visible choice must be enabled')
+      option.click()
+    }
+    const callbackCount = (id = 'action-count') => {
+      const text = row(id)?.textContent ?? ''
+      const match = text.match(/Action Count\s*(\d+)/)
+      assert.ok(match, `Visible Action Count row is missing: ${text}`)
+      return Number(match[1])
+    }
+
+    await waitDOM(() => row('default-screen') !== null, 'The approved root view must be ready')
+    await act('Open Default List Choices')
+    await waitDOM(() => document.body.textContent?.includes('Selection Acknowledged: europe') === true, 'Default Europe initialization callback must acknowledge')
+    assert.equal(callbackCount(), 1, 'The renderer-visible count records the actual initialization callback')
+    await choose('Asia')
+    await waitDOM(() => document.body.textContent?.includes('Selection Acknowledged: asia') === true, 'Asia selection must reach its delayed acknowledgement')
+    assert.equal(callbackCount(), 2)
+    const accessory = () => row('accessory-sample')
+    const accessoryLeaves = () => accessory()?.querySelectorAll<HTMLElement>('[data-slot="list-accessory"]')
+    assert.equal(accessoryLeaves()?.length, 4)
+    assert.equal(accessoryLeaves()?.[0]?.textContent, 'North Region')
+    assert.equal(accessoryLeaves()?.[0]?.title, 'Literal Text Accessory')
+    assert.equal(accessoryLeaves()?.[1]?.querySelector('time')?.dateTime, '2026-10-18T12:00:00.000Z')
+    assert.equal(accessoryLeaves()?.[2]?.textContent, 'Ready')
+    assert.equal(accessoryLeaves()?.[3]?.title, 'Built-In Star Icon')
+    await act('Show Accessory Detail')
+    await waitDOM(() => document.querySelector('[aria-label="Selected Item Detail"]')?.textContent?.includes('Accessory Sample') === true, 'The same selected accessory row must show its detail')
+    assert.equal(accessoryLeaves()?.length, 4)
+    await act('Back to Collections')
+    await waitDOM(() => document.body.textContent?.includes('Controlled List Choices') === true, 'Back must return to the mounted parent collection')
+
+    await act('Open Controlled List Choices')
+    await waitDOM(() => document.body.textContent?.includes('Selected: asia') === true && document.body.textContent?.includes('No Selection or Search Callbacks Yet') === true, 'Controlled selection must start at Asia without a callback')
+    const controlledTrigger = document.querySelector<HTMLButtonElement>('button[aria-haspopup="listbox"]')!
+    controlledTrigger.click()
+    assert.equal(controlledTrigger.getAttribute('aria-expanded'), 'true')
+    const controlledSearch = document.querySelector<HTMLInputElement>('input[aria-label="Search Controlled Region"]')
+    assert.ok(controlledSearch, 'The dropdown-owned search input must be visible')
+    controlledSearch.value = 'No Matching Region 雪'
+    controlledSearch.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
+    await waitDOM(() => document.body.textContent?.includes('Search Callback Received: No Matching Region 雪') === true, 'The typed Unicode query must reach its callback trace')
+    assert.equal(document.getElementById(controlledTrigger.getAttribute('aria-controls')!)!.querySelectorAll('[role="option"]').length, 3, 'Disabled filtering keeps all three choices available for the nonmatching query')
+    await choose('Europe')
+    await waitDOM(() => document.body.textContent?.includes('Selection Received: europe') === true, 'Controlled Europe choice must update visible state')
+    await act('Back to Collections')
+    await waitDOM(() => document.body.textContent?.includes('Grid Choices') === true, 'Grid screen must remain reachable from the parent')
+
+    await act('Open Grid Choices')
+    await waitDOM(() => document.querySelector('button[aria-haspopup="listbox"]')?.textContent?.includes('North America') === true, 'Grid dropdown must expose its default choice')
+    assert.equal(document.querySelectorAll('[title="Built-In Star · Literal Tooltip"]').length, 3)
+    await choose('Asia')
+    await waitDOM(() => row('grid-asia')?.textContent?.includes('Selection Received: asia') === true, 'Grid selection must update its selected row')
+    await act('Back to Collections')
+    await waitDOM(() => document.body.textContent?.includes('Default List Choices') === true, 'Back must return before reopening the same command')
+
+    const retiredSession = f.latest().sessionId
+    await f.manager.closeOwner(f.owner)
+    await f.wait(() => f.manager.childPid === undefined)
+    await f.manager.start(f.owner)
+    await f.wait(() => f.latest().sessionId !== retiredSession && ['ready', 'patch'].includes(f.latest().type))
+    await act('Open Default List Choices')
+    await waitDOM(() => document.body.textContent?.includes('Selection Acknowledged: asia') === true, 'The stored Asia selection must be restored through the new child')
+    assert.equal(callbackCount(), 1, 'The renderer-visible counter measures whether restored selection notified onChange')
+    assert.deepEqual(f.effects, [])
+    t.diagnostic(JSON.stringify({ fixtureDigest: prepared.identity.digest, defaultInitializationCallbacks: 1, callbacksAfterUserSelection: 2, listAccessories: 4, gridAccessories: 3, restoredInitializationCallbacks: callbackCount(), sessions: [retiredSession, f.latest().sessionId], nativeEffects: f.effects.length }))
+  } finally {
+    f.setMessageListener(undefined)
+    view?.dispose()
+    dom.window.close()
+    await f.manager.close()
+  }
 })
