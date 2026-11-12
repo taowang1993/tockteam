@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "scene": "current-installed-collection-choices",
+  "head": "22662f11aadbfd63cb7e59ba39996fadb0e7f5f2",
+  "product": "aae4bd2f03574331018cb551a610e71029fd2c16",
+  "checksPassed": true,
+  "appAndSupervisorStopped": true,
+  "ownedRootsRemoved": true,
+  "actors": 154,
+  "protectedFilesUnchanged": 17047,
+  "wholeGoalComplete": false,
+  "fullAcceptance": false,
+  "wrapperVerification": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-choices-launch-ae4-unbound.noindex-20261112/verification.json",
+    "bytes": 5676,
+    "sha256": "1f2d391ced74edccb4d31fb62432be54816d654611d257858ba6d83ee83c694b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "585813450",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5676",
+      "mtimeNs": "1794443717951152764",
+      "ctimeNs": "1794443717951152764"
+    }
+  },
+  "consumerResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-1TPEDt/transition.noindex/result.json",
+    "bytes": 44410,
+    "sha256": "9b80b3e62090318b5be06b8687baa06b368a609e7ba25964ea1421f147219ca5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "585813385",
+      "uid": "501",
+      "mode": "33152",
+      "size": "44410",
+      "mtimeNs": "1794443671596242586",
+      "ctimeNs": "1794443671596242586"
+    }
+  },
+  "supervisorResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-collection-choices-supervision.noindex-IDOpsd/supervisor-result.json",
+    "bytes": 30225,
+    "sha256": "f0ed3504c4c6ad65696bd358d626a589e952526fb6dd19465918e5c13e3da28b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "585813386",
+      "uid": "501",
+      "mode": "33152",
+      "size": "30225",
+      "mtimeNs": "1794443671865353229",
+      "ctimeNs": "1794443671865353229"
+    }
+  },
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-h4NhCb/result.json",
+    "bytes": 3710,
+    "sha256": "8670df451ede097c40519e705ecee336730159239f9398242e335f95fdea1ebc"
+  },
+  "fixture": {
+    "extensionId": "collection-choices-proof",
+    "command": "show",
+    "digest": "be6a2466b62636d549846d787697c116c708403a36726650caa80959e81bb5a3",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "e991eeb45d08c49430412072347e578b501418b8afa0ccde31149794036aa33b",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 7777
+    }
+  },
+  "profilePreserved": {
+    "entries": 1382,
+    "sha256": "50499e5647d171eefc5db1f518d9facfc480dc8f600a68c0166fc0a9b00ecbfc"
+  },
+  "focusedWindowCount": 0,
+  "securityAgentAppeared": false,
+  "controls": {
+    "popupPaint": [
+      {
+        "control": "Default Region",
+        "background": "rgb(27, 27, 27)",
+        "colorScheme": "dark",
+        "skin": null
+      },
+      {
+        "control": "Default Region",
+        "background": "rgb(27, 27, 27)",
+        "colorScheme": "dark",
+        "skin": null
+      },
+      {
+        "control": "Controlled Region",
+        "background": "rgb(27, 27, 27)",
+        "colorScheme": "dark",
+        "skin": null
+      },
+      {
+        "control": "Grid Region",
+        "background": "rgb(27, 27, 27)",
+        "colorScheme": "dark",
+        "skin": null
+      }
+    ],
+    "mountedBack": {
+      "firstCollectionCount": 0,
+      "afterDefaultBack": 5,
+      "afterSameCommandBack": 7,
+      "afterControlledBack": 10,
+      "afterGridBack": 13
+    },
+    "childWitnessCount": 2,
+    "childRetirements": [
+      {
+        "witness": "49472:Thu Nov 12 08:31:27 2026",
+        "retiredBeforeFreshReopen": true
+      },
+      {
+        "witness": "49519:Thu Nov 12 08:31:30 2026",
+        "retiredAtEnd": true
+      }
+    ],
+    "nonOverlappingChildren": true,
+    "finalActiveChildren": [],
+    "defaultList": {
+      "firstMount": {
+        "value": "Europe",
+        "summary": "Selection Acknowledged: europe",
+        "callbacks": 1
+      },
+      "afterUserSelection": {
+        "value": "Asia",
+        "callbacks": 2,
+        "trace": "Selection Acknowledged: asia",
+        "selectionToAcknowledgementMs": 134
+      },
+      "sameCommandStoredValue": {
+        "value": "Asia",
+        "trace": "Selection Acknowledged: asia",
+        "callbacks": 1
+      },
+      "freshCommandStoredValue": {
+        "value": "Asia",
+        "trace": "Selection Acknowledged: asia",
+        "callbacks": 1
+      }
+    },
+    "controlledList": {
+      "initial": {
+        "value": "Asia",
+        "summary": "Selected: asia · No Selection or Search Callbacks Yet",
+        "callbacks": 0
+      },
+      "query": "Unmatched Choice Query 雪",
+      "queryTrace": "Selected: asia · Search Callback Received: Unmatched Choice Query 雪",
+      "optionsWhenFilteringDisabled": [
+        "Asia",
+        "Europe",
+        "North America"
+      ],
+      "searchCallbackCount": 1,
+      "afterSelection": {
+        "value": "North America",
+        "summary": "Selected: north-america · Selection Received: north-america",
+        "callbacksAndSearches": 2
+      }
+    },
+    "grid": {
+      "initial": {
+        "value": "North America",
+        "selected": "Selected · Selection Received: north-america · Callbacks: 1"
+      },
+      "afterSelection": {
+        "value": "Asia",
+        "selected": "Selected · Selection Received: asia · Callbacks: 2"
+      },
+      "accessories": [
+        {
+          "id": "asia",
+          "title": "Asia",
+          "tooltip": "Built-In Star · Literal Tooltip",
+          "role": "img",
+          "ariaLabel": "Built-In Star · Literal Tooltip",
+          "width": "16px",
+          "height": "16px",
+          "image": true,
+          "imageHidden": "true",
+          "interactive": false
+        },
+        {
+          "id": "europe",
+          "title": "Europe",
+          "tooltip": "Built-In Star · Literal Tooltip",
+          "role": "img",
+          "ariaLabel": "Built-In Star · Literal Tooltip",
+          "width": "16px",
+          "height": "16px",
+          "image": true,
+          "imageHidden": "true",
+          "interactive": false
+        },
+        {
+          "id": "north-america",
+          "title": "North America",
+          "tooltip": "Built-In Star · Literal Tooltip",
+          "role": "img",
+          "ariaLabel": "Built-In Star · Literal Tooltip",
+          "width": "16px",
+          "height": "16px",
+          "image": true,
+          "imageHidden": "true",
+          "interactive": false
+        }
+      ]
+    },
+    "listAccessories": {
+      "ordinary": [
+        {
+          "kind": "text",
+          "value": "North Region",
+          "tooltip": "Literal Text Accessory",
+          "color": "",
+          "background": "",
+          "role": null,
+          "ariaLabel": null,
+          "iconImage": false,
+          "interactive": false
+        },
+        {
+          "kind": "date",
+          "value": "2026-10-18T12:00:00.000Z",
+          "tooltip": "Fixed Reference Date",
+          "color": "",
+          "background": "",
+          "role": null,
+          "ariaLabel": null,
+          "iconImage": false,
+          "interactive": false
+        },
+        {
+          "kind": "tag",
+          "value": "Ready",
+          "tooltip": "",
+          "color": "rgb(96, 165, 250)",
+          "background": "color-mix(in srgb, rgb(96, 165, 250) 16%, transparent)",
+          "role": null,
+          "ariaLabel": null,
+          "iconImage": false,
+          "interactive": false
+        },
+        {
+          "kind": "icon",
+          "value": null,
+          "tooltip": "Built-In Star Icon",
+          "color": "",
+          "background": "",
+          "role": "img",
+          "ariaLabel": "Built-In Star Icon",
+          "iconImage": true,
+          "interactive": false
+        }
+      ],
+      "detail": [
+        {
+          "kind": "text",
+          "value": "North Region",
+          "tooltip": "Literal Text Accessory",
+          "color": "",
+          "background": "",
+          "role": null,
+          "ariaLabel": null,
+          "iconImage": false,
+          "interactive": false
+        },
+        {
+          "kind": "date",
+          "value": "2026-10-18T12:00:00.000Z",
+          "tooltip": "Fixed Reference Date",
+          "color": "",
+          "background": "",
+          "role": null,
+          "ariaLabel": null,
+          "iconImage": false,
+          "interactive": false
+        },
+        {
+          "kind": "tag",
+          "value": "Ready",
+          "tooltip": "",
+          "color": "rgb(96, 165, 250)",
+          "background": "color-mix(in srgb, rgb(96, 165, 250) 16%, transparent)",
+          "role": null,
+          "ariaLabel": null,
+          "iconImage": false,
+          "interactive": false
+        },
+        {
+          "kind": "icon",
+          "value": null,
+          "tooltip": "Built-In Star Icon",
+          "color": "",
+          "background": "",
+          "role": "img",
+          "ariaLabel": "Built-In Star Icon",
+          "iconImage": true,
+          "interactive": false
+        }
+      ],
+      "detailText": "Markdown\nAccessory Sample\n\nThe same fixed date, tag, built-in icon, and literal tooltip remain attached to this row."
+    }
+  },
+  "captures": [
+    {
+      "file": "packaged-collection-choices-list.png",
+      "bytes": 469499,
+      "sha256": "3592c87467043ccd4842e6fb4641fcfdeb5db702432457764ae73e7fb3c0714a",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "canonicalDark": true
+    },
+    {
+      "file": "packaged-collection-choices-list-detail.png",
+      "bytes": 509366,
+      "sha256": "9e198eb2d24240da6e5690d8e2b443c19cfa30425dc79ab268e80e2127738802",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "canonicalDark": true
+    },
+    {
+      "file": "packaged-collection-choices-controlled.png",
+      "bytes": 463602,
+      "sha256": "30b65e66ab1ebd7b83dcd74ea503a9cc13475327140f281f7c58253aba147c18",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "canonicalDark": true
+    },
+    {
+      "file": "packaged-collection-choices-grid.png",
+      "bytes": 539786,
+      "sha256": "58caa9cbddcdd58a9e36d994f06fe386002137995c6ecd72c6dd3cca0cea45ed",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "canonicalDark": true
+    }
+  ],
+  "rootPins": {
+    "consumer": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-1TPEDt",
+      "dev": 16777234,
+      "ino": 585512689,
+      "uid": 501,
+      "mode": 16832
+    },
+    "transition": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-1TPEDt/transition.noindex",
+      "dev": 16777234,
+      "ino": 585512737,
+      "uid": 501,
+      "mode": 16832
+    },
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-collection-choices-supervision.noindex-IDOpsd",
+      "dev": 16777234,
+      "ino": 585512565,
+      "uid": 501,
+      "mode": 16832
+    },
+    "rootsRemoved": [
+      "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-1TPEDt",
+      "/Users/taowang/projects/tockteam/.cache/raycast-collection-choices-supervision.noindex-IDOpsd"
+    ]
+  },
+  "privateArchive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-installed-collection-choices-archive.noindex-xfd59N",
+    "index": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-installed-collection-choices-archive.noindex-xfd59N/index.json",
+      "bytes": 18283,
+      "sha256": "f8db698e67a230e0cdc2cc1179f953e5425c7a2c0027418b251652ce47bdad51"
+    },
+    "retirement": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-installed-collection-choices-archive.noindex-xfd59N/retirement.json",
+      "bytes": 1121,
+      "sha256": "48faef875ce7e44bb0a4a44bb2cdb905065e81d9efb8dd9ae2ef1929a1f5ca4d"
+    },
+    "archivedFiles": 58
+  },
+  "supervisorTemporaryInventory": {
+    "bytes": 1002,
+    "sha256": "026fc7a9043497749cd8e9eba84c8131dd58b88cae706be9d62eb705ecfca097",
+    "file": "supervisor-temporary-inventory.json"
+  },
+  "visualReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/collection-choices-success-archive-prep.noindex-cvu9zo/root-visual-review.json",
+    "bytes": 2637,
+    "sha256": "10cc67cad6d19a3e8eada50d43db8ed71c4cf04754084d95e4c257c190338198"
+  },
+  "reviewLimits": [
+    "Root inspected all four byte-bound captures with zero new confirmed findings; final human acceptance remains separate.",
+    "Opaque popup paint is observed in built-in dark only; light and native/macOS accessibility are not inferred.",
+    "The bounded installed collection-choices scene is not whole-goal or final human acceptance.",
+    "Renderer/CDP observations do not establish native macOS accessibility or VoiceOver behavior.",
+    "No native action, account, clipboard, Keychain, or global-input success is claimed."
+  ]
+}

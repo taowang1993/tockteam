@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 80,
-    "clausesWithBoundInstalledScene": 74
+    "clausesWithBoundDesktopScene": 89,
+    "clausesWithBoundInstalledScene": 83
   },
   "sourceGate": {
     "merged": {
@@ -3191,6 +3191,49 @@
       },
       "observation": "One inactive launch of one signed disposable Applications copy exercised Dropdown sections and default initialization; controlled Region and Colors against conflicting defaults; default local search and callback-owned filtering; ordered tag removal/reselection; three icons in each choice popup; exact search/change/clear/submit callback order; closed Japanese/Europe values and textbox/combobox/remove-button roles through the owned renderer CDP Accessibility tree; popup focus return; retained typed values across Detail Back; and exact typed submission. Four canonical dark/no-skin captures were inspected. The app exited normally, its command child retired on Back, all 123 observed actors stopped, 17024 protected files and the source package were unchanged, the private profile was preserved through app-copy removal, and both owned roots were removed after archiving.",
       "limit": "This is a bounded first-party installed scene. Clause 27 receives evidence for its observed icons and popup interaction only; exhaustive ranking, physical keyboard, IME, native separate-panel fidelity, OS accessibility/VoiceOver, suspended-window Form focus restoration, other installed variants and human/full-parent acceptance remain open. No OS-wide network-confinement claim is made."
+    },
+    "current-installed-collection-choices": {
+      "tier": "installed",
+      "signedProduct": "aae4bd2f03574331018cb551a610e71029fd2c16",
+      "proofHead": "22662f11aadbfd63cb7e59ba39996fadb0e7f5f2",
+      "clauses": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-choices-launch-ae4-unbound.noindex-20261112/verification.json",
+        "bytes": 5676,
+        "sha256": "1f2d391ced74edccb4d31fb62432be54816d654611d257858ba6d83ee83c694b"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-installed-collection-choices/report.md",
+        "bytes": 2077,
+        "sha256": "77270d8ce895e5d795ab5d32a7402c90e3beeb0ca758f3289e29a7272ea9f5a6"
+      },
+      "packageProof": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-h4NhCb/result.json",
+        "bytes": 3710,
+        "sha256": "8670df451ede097c40519e705ecee336730159239f9398242e335f95fdea1ebc"
+      },
+      "retirement": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-installed-collection-choices/verification.json",
+        "bytes": 13178,
+        "sha256": "520c25abcec62f6f48c0b7fac8311a915e23bd55bf1f45dca7fbc83fb32c3b53"
+      },
+      "captureReview": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/collection-choices-success-archive-prep.noindex-cvu9zo/root-visual-review.json",
+        "bytes": 2637,
+        "sha256": "10cc67cad6d19a3e8eada50d43db8ed71c4cf04754084d95e4c257c190338198"
+      },
+      "observation": "One signed, disposable installed copy exercised default List selection and an acknowledged user selection; controlled List selection against a conflicting default; an unmatched Unicode search with filtering disabled and all three options visible; Grid selection and three built-in icon/tooltip accessories; List accessory rendering in ordinary and Detail modes; stored-choice restoration in the same and a fresh command child; two sequential command-child witnesses; and four reviewed captures. The four public popup samples showed an opaque dark background. The app exited normally, the supervisor and all recorded actors stopped, the profile was preserved, protected files were unchanged, and both owned roots were removed after archival.",
+      "limit": "This is a bounded installed scene, not full or human acceptance. It does not establish exhaustive keyboard or IME behavior, delayed-option/loading guarantees, latency guarantees, native popup fidelity, OS accessibility or VoiceOver, suspended-window Form focus restoration, other installed variants, or real external/native/provider effects."
     }
   },
   "clauses": [
@@ -3550,12 +3593,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -3610,12 +3657,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -3670,12 +3721,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -3730,12 +3785,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -3790,12 +3849,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -3850,12 +3913,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -3910,12 +3977,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "otherReceipts": [
         "finder-component-pixels"
@@ -3972,12 +4043,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -4032,12 +4107,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-collection-choices"
+        ]
       },
       "otherReceipts": [
         "finder-component-pixels"
@@ -13754,5 +13833,31 @@
       "observation": "The same installed child exercised modern lazy onOpen/loading, callback-owned Unicode search, local filtering off/on, a callback-free nested legacy submenu with section and Unicode labels, Back/Escape, an app-scoped Cmd+L container shortcut, retained Form values and four exact action callbacks. This supplements the existing source/browser milestone for owned dynamic submenus.",
       "limit": "Dynamic submenu behavior is recorded separately from frozen clause 47, which describes static flattened submenus and is unchanged. Native mutations, physical shortcuts, VoiceOver, human and full Action-family acceptance remain open."
     }
+  },
+  "installedCollectionChoicesAmendment": {
+    "priorLedger": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+      "bytes": 654148,
+      "sha256": "b5abea96a5b91fe56c8d9ebff0683e7a7b9d16befa1a87e4f305ee049ea8592b"
+    },
+    "receipt": "current-installed-collection-choices",
+    "clauses": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "proofHead": "22662f11aadbfd63cb7e59ba39996fadb0e7f5f2",
+    "signedProduct": "aae4bd2f03574331018cb551a610e71029fd2c16",
+    "sourceAuditReexecuted": false,
+    "requirementAcceptanceComplete": false,
+    "wholeGoalComplete": false,
+    "observation": "One signed, disposable installed copy exercised default List selection and an acknowledged user selection; controlled List selection against a conflicting default; an unmatched Unicode search with filtering disabled and all three options visible; Grid selection and three built-in icon/tooltip accessories; List accessory rendering in ordinary and Detail modes; stored-choice restoration in the same and a fresh command child; two sequential command-child witnesses; and four reviewed captures. The four public popup samples showed an opaque dark background. The app exited normally, the supervisor and all recorded actors stopped, the profile was preserved, protected files were unchanged, and both owned roots were removed after archival.",
+    "limit": "This is a bounded installed scene, not full or human acceptance. It does not establish exhaustive keyboard or IME behavior, delayed-option/loading guarantees, latency guarantees, native popup fidelity, OS accessibility or VoiceOver, suspended-window Form focus restoration, other installed variants, or real external/native/provider effects."
   }
 }
