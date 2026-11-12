@@ -54,7 +54,8 @@ template<class Budget> struct Collector {
     if (!primitive) return false;
     using UserRaycastMenuSVGPrimitives::Kind;
     if (primitive->kind==Kind::Empty) return true;
-    const size_t commands=primitive->kind==Kind::Path ? primitive->path.count : primitive->kind==Kind::Rectangle ? 10 : primitive->kind==Kind::Ellipse ? 6 : 2;
+    const size_t commands=primitive->kind==Kind::Text ? primitive->path.count+4*primitive->glyphs.size()
+      : primitive->kind==Kind::Path ? primitive->path.count : primitive->kind==Kind::Rectangle ? 10 : primitive->kind==Kind::Ellipse ? 6 : 2;
     if (!budget.shape(commands)) return false;
     auto measured=UserRaycastMenuSVGBounds::resolve(*primitive,frame->matrix);
     if (!measured) return false;

@@ -29,6 +29,7 @@ inline CGMutablePathRef path(const UserRaycastMenuSVGPrimitives::Primitive& prim
   const auto& v = primitive.values;
   switch (primitive.kind) {
     case Kind::Empty: break;
+    case Kind::Text: CFRelease(result); return nullptr;
     case Kind::Rectangle:
       if (v[4] && v[5]) CGPathAddRoundedRect(result, nullptr, CGRectMake(v[0], v[1], v[2], v[3]), v[4], v[5]);
       else CGPathAddRect(result, nullptr, CGRectMake(v[0], v[1], v[2], v[3]));
@@ -411,6 +412,43 @@ struct Sink {
     explicit State(CGContextRef value): context(value) { CGContextSaveGState(context); }
     ~State() { CGContextRestoreGState(context); }
   };
+  bool glyphReady(const UserRaycastMenuSVGTextGlyph::Glyph& ink) const {
+    auto data=std::dynamic_pointer_cast<const UserRaycastMenuSVGTextNative::GlyphData>(ink.data);
+    return UserRaycastMenuSVGTextGlyph::valid(ink) && data && data->font.value;
+  }
+  bool glyph(const UserRaycastMenuSVGTextGlyph::Glyph& ink,const UserRaycastMenuSVGGeometry::Matrix& matrix,
+      const UserRaycastMenuSVGGradient::Paint& paint,double alpha) {
+    if (!glyphReady(ink) || !std::isfinite(alpha) || alpha<0 || alpha>1 || paint.kind!=UserRaycastMenuSVGGradient::Kind::Solid) return false;
+    auto data=std::static_pointer_cast<const UserRaycastMenuSVGTextNative::GlyphData>(ink.data);
+    const auto textMatrix=CGContextGetTextMatrix(context); const auto textPosition=CGContextGetTextPosition(context);
+    {
+      State state(context);
+      // Keep placement in CoreText's positions, rather than a translated CTM:
+      // bitmap glyphs can snap those two equivalent inputs differently.
+      CGAffineTransform linear=CGAffineTransformMake(matrix[0],matrix[1],-matrix[2],-matrix[3],0,0);
+      double determinant=linear.a*linear.d-linear.b*linear.c;
+      if (!std::isfinite(determinant)) return false;
+      if (!determinant) return true;
+      CGPoint origin=CGPointMake(matrix[0]*ink.x+matrix[2]*ink.y+matrix[4],matrix[1]*ink.x+matrix[3]*ink.y+matrix[5]);
+      origin=CGPointApplyAffineTransform(origin,CGAffineTransformInvert(linear));
+      if (!UserRaycastMenuSVGGeometry::bounded(origin.x) || !UserRaycastMenuSVGGeometry::bounded(origin.y)) {
+        // A near-singular linear map can magnify its inverse origin. Keep
+        // the original translation instead; the affine placement is the same
+        // and every value passed to CoreText stays in the shared bounds.
+        linear.tx=matrix[4]; linear.ty=matrix[5]; origin=CGPointMake(ink.x,-ink.y);
+        if (!UserRaycastMenuSVGGeometry::bounded(origin.x) || !UserRaycastMenuSVGGeometry::bounded(origin.y)
+          || !UserRaycastMenuSVGGeometry::bounded(linear.tx) || !UserRaycastMenuSVGGeometry::bounded(linear.ty)) return false;
+      }
+      CGContextConcatCTM(context,linear);
+      CGContextSetTextMatrix(context,CGAffineTransformIdentity); CGContextSetTextPosition(context,0,0);
+      CGContextSetAlpha(context,alpha); CGContextSetTextDrawingMode(context,kCGTextFill);
+      const auto& color=paint.color.rgba;
+      CGContextSetRGBFillColor(context,color[0],color[1],color[2],1);
+      CTFontDrawGlyphs(data->font.value,&data->glyph,&origin,1,context);
+    }
+    CGContextSetTextMatrix(context,textMatrix); CGContextSetTextPosition(context,textPosition.x,textPosition.y);
+    return true;
+  }
   bool empty() { CGContextClipToRect(context,CGRectZero); return true; }
   template<class Draw> bool intersect(Draw draw) { return intersectCoverage(context,draw); }
   template<class Mask, class Target> bool masked(Mask mask, Target target) {

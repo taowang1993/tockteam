@@ -5,6 +5,11 @@
 namespace UserRaycastMenuSVGTextNative {
 using UserRaycastMenuSVGFontNative::Owned;
 using UserRaycastMenuSVGFont::Reserve;
+struct GlyphData final : UserRaycastMenuSVGTextGlyph::Data {
+  Owned<CTFontRef> font;
+  CGGlyph glyph;
+  GlyphData(CTFontRef value,CGGlyph index):font(static_cast<CTFontRef>(CFRetain(value))),glyph(index) {}
+};
 inline CFStringRef baselineClass(UserRaycastMenuSVGTextBaseline::Kind kind) {
   using Kind=UserRaycastMenuSVGTextBaseline::Kind;
   switch (kind) {
@@ -136,10 +141,8 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
       }
       CTFontRef actual=(__bridge CTFontRef)runAttributes[(__bridge NSString *)kCTFontAttributeName];
       if (!actual || CFGetTypeID(actual)!=CTFontGetTypeID()) return {};
-      // Color fonts may expose a monochrome outline as well as color layers.
-      // The path renderer cannot reproduce that ink, so reject the run even
-      // when CTFontCreatePathForGlyph would return a nonempty path.
-      if (!reserve(1) || (CTFontGetSymbolicTraits(actual)&kCTFontTraitColorGlyphs)) return {};
+      if (!reserve(1)) return {};
+      const bool color=(CTFontGetSymbolicTraits(actual)&kCTFontTraitColorGlyphs)!=0;
       double baseline=0;
       using Baseline=UserRaycastMenuSVGTextBaseline::Kind;
       if (owner && (owner->baseline==Baseline::Middle || owner->baseline==Baseline::Before || owner->baseline==Baseline::After)) {
@@ -161,6 +164,19 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
       CTRunGetStringIndices(run,CFRangeMake(0,length),indices.data());
       for (size_t i=0;i<size_t(length);++i) {
         if (indices[i]<source.location || indices[i]>=source.location+source.length || !bounded(positions[i].x) || !bounded(positions[i].y) || !reserve(1)) return {};
+        if (color) {
+          if (!reserve(3)) return {};
+          CGRect box=CTFontGetBoundingRectsForGlyphs(actual,kCTFontOrientationHorizontal,&glyphs[i],nullptr,1);
+          if (CGRectIsEmpty(box)) continue;
+          if (!owner || NSUInteger(indices[i])<owner->range.location || NSUInteger(indices[i])-owner->range.location>=owner->range.length
+            || UserRaycastMenuSVGTextSpace::bidiControl([text characterAtIndex:NSUInteger(indices[i])])) return {};
+          double x=positions[i].x,y=-positions[i].y+baseline;
+          UserRaycastMenuSVGTextGlyph::Glyph ink{std::make_shared<GlyphData>(actual,glyphs[i]),
+            {x+box.origin.x,y-box.origin.y-box.size.height,box.size.width,box.size.height},x,y};
+          if (!UserRaycastMenuSVGTextGlyph::valid(ink)) return {};
+          ownership.push_back({NSMakeRange(outline.commands.count,0),NSUInteger(indices[i]),std::move(ink)});
+          continue;
+        }
         Owned<CGPathRef> path(CTFontCreatePathForGlyph(actual,glyphs[i],nullptr));
         if (!path.value) {
           CGRect box=CTFontGetBoundingRectsForGlyphs(actual,kCTFontOrientationHorizontal,&glyphs[i],nullptr,1);

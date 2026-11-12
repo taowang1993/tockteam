@@ -142,6 +142,19 @@ inline bool pathBounds(NSArray *path, Accumulator& bounds,
   }
   return true;
 }
+inline bool glyphBounds(const std::vector<UserRaycastMenuSVGTextGlyph::Glyph>& glyphs,Accumulator& bounds,
+                        const UserRaycastMenuSVGGeometry::Matrix& matrix={1,0,0,1,0,0}) {
+  if (glyphs.size()>4096) return false;
+  for (const auto& glyph:glyphs) {
+    if (!UserRaycastMenuSVGTextGlyph::valid(glyph)) return false;
+    const auto& b=glyph.box;
+    for (double x:{b.x,b.x+b.width}) for (double y:{b.y,b.y+b.height}) {
+      double mappedX=x,mappedY=y;
+      if (!mapPoint(matrix,mappedX,mappedY) || !bounds.add(mappedX,mappedY)) return false;
+    }
+  }
+  return true;
+}
 }
 
 inline std::optional<Bounds> resolve(const UserRaycastMenuSVGPrimitives::Primitive& primitive) {
@@ -169,6 +182,9 @@ inline std::optional<Bounds> resolve(const UserRaycastMenuSVGPrimitives::Primiti
       if (!bounds.add(values[0], values[1]) || !bounds.add(values[2], values[3])) return std::nullopt;
       return bounds.finish();
     }
+    case Kind::Text:
+      if (!detail::glyphBounds(primitive.glyphs,bounds)) return {};
+      [[fallthrough]];
     case Kind::Path:
       if (!detail::pathBounds(primitive.path, bounds)) return std::nullopt;
       return bounds.finish();
@@ -181,7 +197,10 @@ inline std::optional<Bounds> resolve(const UserRaycastMenuSVGPrimitives::Primiti
   for (double value:matrix) if (!detail::bounded(value)) return {};
   detail::Accumulator bounds;
   if (primitive.kind==Kind::Empty) return Bounds{};
-  if (primitive.kind==Kind::Path) return detail::pathBounds(primitive.path,bounds,matrix) ? bounds.finish() : std::nullopt;
+  if (primitive.kind==Kind::Path || primitive.kind==Kind::Text) {
+    if (primitive.kind==Kind::Text && !detail::glyphBounds(primitive.glyphs,bounds,matrix)) return {};
+    return detail::pathBounds(primitive.path,bounds,matrix) ? bounds.finish() : std::nullopt;
+  }
   const auto& v=primitive.values;
   for (double value:v) if (!detail::bounded(value)) return {};
   if (primitive.kind==Kind::Line) {

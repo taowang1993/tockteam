@@ -13,11 +13,15 @@ import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-pr
 const nativeSource = String.raw`#import <Foundation/Foundation.h>
 #include "user-raycast-menu-svg-walk.h"
 #include <iostream>
+#include <limits>
+#include <memory>
 #include <string>
 using namespace UserRaycastMenuSVGFont;
 namespace Font=UserRaycastMenuSVGFont;
+struct FakeGlyphData final : UserRaycastMenuSVGTextGlyph::Data { NSUInteger character=0; };
+struct OtherGlyphData final : UserRaycastMenuSVGTextGlyph::Data {};
 struct DataSink {
-  NSMutableArray *paints=[NSMutableArray array], *clips=[NSMutableArray array], *silhouettes=[NSMutableArray array], *opacities=[NSMutableArray array], *strokeWidths=[NSMutableArray array], *fills=[NSMutableArray array], *draws=[NSMutableArray array];
+  NSMutableArray *paints=[NSMutableArray array], *clips=[NSMutableArray array], *silhouettes=[NSMutableArray array], *opacities=[NSMutableArray array], *strokeWidths=[NSMutableArray array], *fills=[NSMutableArray array], *draws=[NSMutableArray array], *nativeGlyphs=[NSMutableArray array], *events=[NSMutableArray array];
   static NSArray *matrix(const UserRaycastMenuSVGGeometry::Matrix& value) {
     return @[@(value[0]),@(value[1]),@(value[2]),@(value[3]),@(value[4]),@(value[5])];
   }
@@ -56,8 +60,19 @@ struct DataSink {
   bool paint(const UserRaycastMenuSVGPrimitives::Primitive& primitive,const UserRaycastMenuSVGGeometry::Matrix& transform,
       const UserRaycastMenuSVGGradient::Paint& fill,const UserRaycastMenuSVGGradient::Paint& stroke,const UserRaycastMenuSVGPaint::Stroke& metrics,bool,UserRaycastMenuSVGWalk::Budget&) {
     if (fill.kind==UserRaycastMenuSVGGradient::Kind::Solid) { const auto& c=fill.color.rgba; [fills addObject:@[@(c[0]),@(c[1]),@(c[2]),@(c[3])]]; }
+    [events addObject:@{@"kind":@"path",@"fill":paintInfo(fill)}];
     [draws addObject:@{@"fill":paintInfo(fill),@"stroke":paintInfo(stroke),@"strokeWidth":@(stroke.kind==UserRaycastMenuSVGGradient::Kind::None ? 0 : metrics.width)}];
     [paints addObject:@{@"path":path(primitive),@"matrix":matrix(transform)}]; [strokeWidths addObject:@(metrics.width)]; return true;
+  }
+  bool glyphReady(const UserRaycastMenuSVGTextGlyph::Glyph& value) {
+    return static_cast<bool>(std::dynamic_pointer_cast<const FakeGlyphData>(value.data));
+  }
+  bool glyph(const UserRaycastMenuSVGTextGlyph::Glyph& value,const UserRaycastMenuSVGGeometry::Matrix& transform,
+      const UserRaycastMenuSVGGradient::Paint& paint,double alpha) {
+    auto data=std::dynamic_pointer_cast<const FakeGlyphData>(value.data); if (!data) return false;
+    NSDictionary *record=@{@"character":@(data->character),@"position":@[@(value.x),@(value.y)],@"box":box(value.box),@"matrix":matrix(transform),@"paint":paintInfo(paint),@"alpha":@(alpha)};
+    [nativeGlyphs addObject:record]; [events addObject:@{@"kind":@"glyph",@"character":@(data->character),@"paint":paintInfo(paint)}];
+    return true;
   }
 };
 static NSString *baselineName(UserRaycastMenuSVGTextBaseline::Kind value) {
@@ -115,8 +130,20 @@ int main() {
           if ([row[@"ligature"] boolValue] && units==1 && offset+1<style.range.length
             && [[text substringWithRange:NSMakeRange(character,2)] isEqual:@"fi"]) units=2;
           const double glyphX=([row[@"overlapGlyphs"] boolValue] && glyphs.size()==1) ? 0 : x;
-          glyphs.push_back({NSMakeRange(path.count,5),character});
-          [path addObjectsFromArray:@[@[@0,@(glyphX),@0],@[@1,@(glyphX+1),@0],@[@1,@(glyphX+1),@2],@[@1,@(glyphX),@2],@[@3]]];
+          if ([row[@"deferredGlyphs"] boolValue] && leading=='B') {
+            UserRaycastMenuSVGGeometry::Box box{glyphX,0,1,2}; double originX=glyphX; NSUInteger glyphCharacter=character;
+            NSString *fault=row[@"glyphFault"];
+            if ([fault isEqual:@"negative-box"]) box.width=-1;
+            else if ([fault isEqual:@"nonfinite-box"]) box.x=std::numeric_limits<double>::infinity();
+            else if ([fault isEqual:@"out-of-range-character"]) glyphCharacter=text.length+1;
+            std::shared_ptr<const UserRaycastMenuSVGTextGlyph::Data> data;
+            if ([fault isEqual:@"token"]) data=std::make_shared<OtherGlyphData>();
+            else { auto fake=std::make_shared<FakeGlyphData>(); fake->character=glyphCharacter; data=fake; }
+            glyphs.push_back({NSMakeRange(path.count,0),glyphCharacter,UserRaycastMenuSVGTextGlyph::Glyph{data,box,originX,0}});
+          } else {
+            glyphs.push_back({NSMakeRange(path.count,5),character});
+            [path addObjectsFromArray:@[@[@0,@(glyphX),@0],@[@1,@(glyphX+1),@0],@[@1,@(glyphX+1),@2],@[@1,@(glyphX),@2],@[@3]]];
+          }
           x+=4+style.spacing;
           offset+=units;
         }
@@ -133,7 +160,7 @@ int main() {
     DataSink sink; bool walked=model && UserRaycastMenuSVGWalk::walk(*model,sink,{},shape);
     if (expired) lateReserve=expired(0);
     NSDictionary *output=@{@"read":@(model.has_value()),@"walk":@(walked),@"calls":calls,@"shapedText":shapedText,@"baselines":baselines,@"reservations":reservations,@"lateReserve":@(lateReserve),
-      @"paints":sink.paints,@"clips":sink.clips,@"silhouettes":sink.silhouettes,@"opacities":sink.opacities,@"strokeWidths":sink.strokeWidths,@"fills":sink.fills,@"draws":sink.draws};
+      @"paints":sink.paints,@"clips":sink.clips,@"silhouettes":sink.silhouettes,@"opacities":sink.opacities,@"strokeWidths":sink.strokeWidths,@"fills":sink.fills,@"draws":sink.draws,@"nativeGlyphs":sink.nativeGlyphs,@"events":sink.events};
     NSData *encoded=[NSJSONSerialization dataWithJSONObject:output options:0 error:nil];
     if (!encoded) { std::cout << "null\n"; continue; }
     std::cout.write(static_cast<const char *>(encoded.bytes),encoded.length); std::cout << '\n';
@@ -141,8 +168,8 @@ int main() {
   return 0;
 }`
 
-type Vector = Readonly<{ name: string; svg: string; read: boolean; walk: boolean; calls?: readonly unknown[]; shapedText?: readonly string[]; baselines?: readonly string[]; paints?: readonly unknown[]; fills?: readonly (readonly number[])[]; strokeWidths?: readonly number[]; opacities?: readonly number[]; clipWidth?: number; clipHeight?: number; clipY?: number; silhouettePath?: readonly unknown[]; reserveFailure?: boolean; malformedPath?: boolean; ligature?: boolean; admittedDashEntries?: number; overlapGlyphs?: boolean; draws?: readonly unknown[]; malformedGlyphs?: 'gap' | 'overlap' | 'too-long' | 'non-move' | 'low-surrogate' | 'interleaved-effect' }>
-type Observation = Readonly<{ read: boolean; walk: boolean; calls: readonly Record<string, unknown>[]; shapedText: readonly string[]; baselines: readonly string[]; reservations: readonly boolean[]; lateReserve: boolean; paints: readonly Record<string, unknown>[]; clips: readonly Record<string, unknown>[]; silhouettes: readonly Record<string, unknown>[]; opacities: readonly number[]; strokeWidths: readonly number[]; fills: readonly (readonly number[])[]; draws: readonly Record<string, unknown>[] }>
+type Vector = Readonly<{ name: string; svg: string; read: boolean; walk: boolean; calls?: readonly unknown[]; shapedText?: readonly string[]; baselines?: readonly string[]; paints?: readonly unknown[]; fills?: readonly (readonly number[])[]; strokeWidths?: readonly number[]; opacities?: readonly number[]; clipWidth?: number; clipHeight?: number; clipY?: number; silhouettePath?: readonly unknown[]; reserveFailure?: boolean; malformedPath?: boolean; ligature?: boolean; admittedDashEntries?: number; overlapGlyphs?: boolean; draws?: readonly unknown[]; nativeGlyphs?: readonly unknown[]; events?: readonly unknown[]; deferredGlyphs?: boolean; glyphFault?: 'token' | 'negative-box' | 'nonfinite-box' | 'out-of-range-character'; malformedGlyphs?: 'gap' | 'overlap' | 'too-long' | 'non-move' | 'low-surrogate' | 'interleaved-effect' }>
+type Observation = Readonly<{ read: boolean; walk: boolean; calls: readonly Record<string, unknown>[]; shapedText: readonly string[]; baselines: readonly string[]; reservations: readonly boolean[]; lateReserve: boolean; paints: readonly Record<string, unknown>[]; clips: readonly Record<string, unknown>[]; silhouettes: readonly Record<string, unknown>[]; opacities: readonly number[]; strokeWidths: readonly number[]; fills: readonly (readonly number[])[]; draws: readonly Record<string, unknown>[]; nativeGlyphs: readonly Record<string, unknown>[]; events: readonly Record<string, unknown>[] }>
 const directionControls = ['\u061c', '\u200e', '\u200f', '\u202a', '\u202b', '\u202c', '\u202d', '\u202e', '\u2066', '\u2067', '\u2068', '\u2069']
 const vectors: readonly Vector[] = [
   ...directionControls.map((control): Vector => ({
@@ -325,6 +352,21 @@ const vectors: readonly Vector[] = [
   { name: 'overlong glyph command ownership is rejected before painting', svg: '<svg><text fill="#ff0000">A<tspan fill="#0000ff">B</tspan></text></svg>', read: true, walk: false, shapedText: ['AB'], paints: [], malformedGlyphs: 'too-long' },
   { name: 'glyph ownership at a non-Move command is rejected before painting', svg: '<svg><text fill="#ff0000">A<tspan fill="#0000ff">B</tspan></text></svg>', read: true, walk: false, shapedText: ['AB'], paints: [], malformedGlyphs: 'non-move' },
   { name: 'glyph ownership at a low-surrogate UTF16 offset is rejected before painting', svg: '<svg><text fill="#ff0000">A<tspan fill="#0000ff">𝄞</tspan></text></svg>', read: true, walk: false, shapedText: ['A𝄞'], paints: [], malformedGlyphs: 'low-surrogate' },
+  { name: 'deferred blue B keeps mixed red blue red source order and advance', svg: '<svg><text x="10" y="8" text-anchor="middle" fill="red">A<tspan fill="blue">B</tspan>C</text></svg>', read: true, walk: true, deferredGlyphs: true, shapedText: ['ABC'],
+    nativeGlyphs: [{ character: 1, position: [8, 8], box: [8, 8, 1, 2], matrix: [1, 0, 0, -1, 0, 32], paint: { kind: 'solid', color: [0, 0, 1, 1] }, alpha: 1 }],
+    events: [{ kind: 'path', fill: { kind: 'solid', color: [1, 0, 0, 1] } }, { kind: 'glyph', character: 1, paint: { kind: 'solid', color: [0, 0, 1, 1] } }, { kind: 'path', fill: { kind: 'solid', color: [1, 0, 0, 1] } }] },
+  { name: 'leading deferred B uses its root end anchor and original UTF16 index', svg: '<svg><text x="10" y="8" text-anchor="end" fill="blue">B</text></svg>', read: true, walk: true, deferredGlyphs: true, shapedText: ['B'],
+    nativeGlyphs: [{ character: 0, position: [6, 8], box: [6, 8, 1, 2], matrix: [1, 0, 0, -1, 0, 32], paint: { kind: 'solid', color: [0, 0, 1, 1] }, alpha: 1 }] },
+  { name: 'explicit Tspan x places a deferred blue B independently', svg: '<svg><text x="10" y="8" fill="red">A<tspan x="20" fill="blue">B</tspan></text></svg>', read: true, walk: true, deferredGlyphs: true, shapedText: ['A', 'B'],
+    nativeGlyphs: [{ character: 0, position: [20, 8], box: [20, 8, 1, 2], matrix: [1, 0, 0, -1, 0, 32], paint: { kind: 'solid', color: [0, 0, 1, 1] }, alpha: 1 }] },
+  { name: 'deferred B remains inside its Tspan opacity group', svg: '<svg><text x="2" y="8" fill="red">A<tspan fill="blue" opacity=".5">B</tspan></text></svg>', read: true, walk: true, deferredGlyphs: true, shapedText: ['AB'], opacities: [1, 1, .5],
+    nativeGlyphs: [{ character: 1, position: [6, 8], box: [6, 8, 1, 2], matrix: [1, 0, 0, -1, 0, 32], paint: { kind: 'solid', color: [0, 0, 1, 1] }, alpha: 1 }] },
+  { name: 'object-box clip bounds include the deferred B ink', svg: '<svg><defs><clipPath id="c" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath></defs><g clip-path="url(#c)"><text y="4" fill="red">A<tspan fill="blue">B</tspan></text></g></svg>', read: true, walk: true, deferredGlyphs: true, shapedText: ['AB', 'AB'], clipWidth: 5, clipHeight: 2, clipY: 4,
+    nativeGlyphs: [{ character: 1, position: [4, 4], box: [4, 4, 1, 2], matrix: [1, 0, 0, -1, 0, 32], paint: { kind: 'solid', color: [0, 0, 1, 1] }, alpha: 1 }] },
+  { name: 'foreign glyph data token is refused before sink painting', svg: '<svg><text fill="red">A<tspan fill="blue">B</tspan></text></svg>', read: true, walk: false, deferredGlyphs: true, glyphFault: 'token', shapedText: ['AB'], paints: [], nativeGlyphs: [], events: [] },
+  { name: 'negative deferred glyph box is refused before sink painting', svg: '<svg><text fill="red">A<tspan fill="blue">B</tspan></text></svg>', read: true, walk: false, deferredGlyphs: true, glyphFault: 'negative-box', shapedText: ['AB'], paints: [], nativeGlyphs: [], events: [] },
+  { name: 'nonfinite deferred glyph box is refused before sink painting', svg: '<svg><text fill="red">A<tspan fill="blue">B</tspan></text></svg>', read: true, walk: false, deferredGlyphs: true, glyphFault: 'nonfinite-box', shapedText: ['AB'], paints: [], nativeGlyphs: [], events: [] },
+  { name: 'out-of-range deferred glyph UTF16 index is refused before sink painting', svg: '<svg><text fill="red">A<tspan fill="blue">B</tspan></text></svg>', read: true, walk: false, deferredGlyphs: true, glyphFault: 'out-of-range-character', shapedText: ['AB'], paints: [], nativeGlyphs: [], events: [] },
 ]
 
 type Completed = Readonly<{ code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }>
@@ -351,7 +393,7 @@ test('synthetic SVG text outline shapes strict models through the ordinary walk'
     if (vector.admittedDashEntries !== undefined) assert.equal(model?.nodes.find(node => node.kind === 'text')?.style?.['stroke-dasharray']?.length, vector.admittedDashEntries, vector.name + ': Host parser retains every intended dash entry')
     return model
   })
-  const input = `${models.map((model, index) => `${JSON.stringify({ model, reserveFailure: vectors[index]!.reserveFailure ?? false, malformedPath: vectors[index]!.malformedPath ?? false, malformedGlyphs: vectors[index]!.malformedGlyphs ?? null, ligature: vectors[index]!.ligature ?? false, overlapGlyphs: vectors[index]!.overlapGlyphs ?? false })}\n`).join('')}`
+  const input = `${models.map((model, index) => `${JSON.stringify({ model, reserveFailure: vectors[index]!.reserveFailure ?? false, malformedPath: vectors[index]!.malformedPath ?? false, malformedGlyphs: vectors[index]!.malformedGlyphs ?? null, ligature: vectors[index]!.ligature ?? false, overlapGlyphs: vectors[index]!.overlapGlyphs ?? false, deferredGlyphs: vectors[index]!.deferredGlyphs ?? false, glyphFault: vectors[index]!.glyphFault ?? null })}\n`).join('')}`
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-text-outline-')), root = `${temporary}.noindex`
   renameSync(temporary, root); chmodSync(root, 0o700)
   const identity = lstatSync(root), compilerPids: number[] = [], readerPids: number[] = []
@@ -382,6 +424,8 @@ test('synthetic SVG text outline shapes strict models through the ordinary walk'
       if (vector.paints) assert.deepEqual(row.paints, vector.paints, `${vector.name}: exact outline geometry`)
       if (vector.fills) assert.deepEqual(row.fills, vector.fills, `${vector.name}: resolved fill colors`)
       if (vector.draws) assert.deepEqual(row.draws, vector.draws, `${vector.name}: resolved paint and stroke order`)
+      if (vector.nativeGlyphs) assert.deepEqual(row.nativeGlyphs, vector.nativeGlyphs, `${vector.name}: synthetic deferred glyph data reaches the data-only sink`)
+      if (vector.events) assert.deepEqual(row.events, vector.events, `${vector.name}: path and deferred glyph paint order`)
       if (vector.strokeWidths) assert.deepEqual(row.strokeWidths, vector.strokeWidths, `${vector.name}: computed stroke width per paint`)
       if (vector.opacities) assert.deepEqual(row.opacities, vector.opacities, `${vector.name}: opacity layers`)
       if (vector.clipWidth !== undefined) {
@@ -393,7 +437,8 @@ test('synthetic SVG text outline shapes strict models through the ordinary walk'
       if (vector.silhouettePath) assert.deepEqual(row.silhouettes[0]?.path, vector.silhouettePath, `${vector.name}: exact text outline in clip coverage`)
     } catch (cause) { failures.push(Error(vector.name, { cause })) } })
     if (failures.length) throw new AggregateError(failures, `${failures.length} text-outline vectors failed: ${failures.map(error => error.message + ': ' + String(error.cause)).join('; ')}`)
-    t.diagnostic(`${vectors.length} strict-reader Walk vectors used fixed synthetic outlines and a data-only sink; no font APIs`)
+    const deferredCases=vectors.filter(vector=>vector.deferredGlyphs).length
+    t.diagnostic(`${vectors.length} strict-reader Walk vectors used fixed synthetic outlines, including ${deferredCases} bounded FakeGlyphData cases observed by a data-only sink; no platform drawing or font APIs`)
   } finally {
     const after = lstatSync(root)
     assert.equal(after.dev, identity.dev, 'private root device identity is unchanged before removal')

@@ -56,7 +56,15 @@ inline bool shapeBounds(const UserRaycastMenuSVGPrimitives::Primitive& primitive
     if (stroke && metrics.width && metrics.cap && v[0]==v[2] && v[1]==v[3] && !metrics.pointStroke) return false;
     return check(v[0],v[1]) && check(v[2],v[3]);
   }
-  if (primitive.kind == Kind::Path) {
+  if (primitive.kind == Kind::Text) {
+    if (primitive.glyphs.size()>4096) return false;
+    for (const auto& glyph:primitive.glyphs) {
+      if (!UserRaycastMenuSVGTextGlyph::valid(glyph)) return false;
+      const auto& b=glyph.box;
+      for (double x:{b.x,b.x+b.width}) for (double y:{b.y,b.y+b.height}) if (!check(x,y)) return false;
+    }
+  }
+  if (primitive.kind == Kind::Path || primitive.kind == Kind::Text) {
     double x = 0, y = 0, startX = 0, startY = 0; bool started = false, segment = false;
     bool capped = stroke && metrics.width && metrics.cap && !metrics.pointStroke;
     for (NSArray *command in primitive.path) {
@@ -121,14 +129,22 @@ template<class Sink> struct Walker {
     UserRaycastMenuSVGPaint::Stroke metrics;
   };
   struct Shape { UserRaycastMenuSVGPrimitives::Primitive primitive; Presentation presentation; };
-  struct TextStep { bool effect; size_t index; };
+  enum class TextStepKind { Shape, Effect, Glyph };
+  struct TextStep { TextStepKind kind; size_t index; };
+  struct GlyphPaint {
+    UserRaycastMenuSVGTextGlyph::Glyph ink;
+    UserRaycastMenuSVGGradient::Paint paint;
+    double alpha;
+  };
+  template<class T,class=void> struct GlyphSink : std::false_type {};
+  template<class T> struct GlyphSink<T,std::void_t<decltype(std::declval<T&>().glyphReady(std::declval<const UserRaycastMenuSVGTextGlyph::Glyph&>()))>> : std::true_type {};
   struct TextGroup {
     NSUInteger node; NSDictionary *style;
     UserRaycastMenuSVGGradient::References refs;
     std::vector<TextStep> steps;
     bool visible;
   };
-  struct TextPlan { std::vector<TextGroup> groups; Box bounds{}; };
+  struct TextPlan { std::vector<TextGroup> groups; std::vector<GlyphPaint> glyphs; Box bounds{}; };
   static_assert(std::is_nothrow_move_constructible_v<Shape>,"Plan growth must move owned paint vectors");
   std::optional<Presentation> presentation(const UserRaycastMenuSVGFont::Context& context,
       UserRaycastMenuSVGGradient::References refs,const Box& box,double width,double height,bool hasJoins=true) {
@@ -234,13 +250,13 @@ template<class Sink> struct Walker {
           auto refs=resources.referencesAt(group.node,scope); if (!refs) return false;
           group.refs=*refs;
           if ([group.style[@"opacity"] doubleValue]<1 && !budget.layer()) return false;
-          plan.groups[path[i-1]].steps.push_back(TextStep{true,at});
+          plan.groups[path[i-1]].steps.push_back(TextStep{TextStepKind::Effect,at});
         }
       }
       branch=std::move(path); current=target; return true;
     };
     std::array<std::optional<Presentation>,512> styles{};
-    struct Group { NSRange commands; const Presentation *presentation; };
+    struct Group { NSRange commands; const Presentation *presentation; std::optional<size_t> glyph; };
     auto styleFor=[&](const UserRaycastMenuSVGTextOutline::Part& part) -> const Presentation * {
       if (part.node>=styles.size()) return nullptr;
       if (!styles[part.node]) {
@@ -254,20 +270,35 @@ template<class Sink> struct Walker {
       // Materialize only the selected pass. Reserve its vector copies before
       // allocation; cached styles and groups themselves never duplicate them.
       if (!resources.charge(1+fill.stops.size()+stroke.stops.size()+metrics.dashes.size())) return false;
-      auto path=primitive;
+      UserRaycastMenuSVGPrimitives::Primitive path; path.kind=UserRaycastMenuSVGPrimitives::Kind::Path; path.path=primitive.path;
       if (commands.location || commands.length!=primitive.path.count) {
         if (!budget.shape(commands.length)) return false;
         path.path=[primitive.path subarrayWithRange:commands];
       }
       Shape shape{path,Presentation{fill,stroke,metrics}}; if (!prepare(shape,matrix)) return false;
-      plan.groups[current].steps.push_back(TextStep{false,shapes.size()});
+      plan.groups[current].steps.push_back(TextStep{TextStepKind::Shape,shapes.size()});
       shapes.push_back(std::move(shape)); return true;
+    };
+    auto addGlyph=[&](size_t index,const UserRaycastMenuSVGGradient::Paint& paint) {
+      if (index>=primitive.glyphs.size() || !UserRaycastMenuSVGTextGlyph::valid(primitive.glyphs[index])) return false;
+      const auto& glyph=primitive.glyphs[index]; const auto& box=glyph.box;
+      if (!point(matrix,glyph.x,glyph.y) || !paintBounds(paint,matrix)) return false;
+      for (double x:{box.x,box.x+box.width}) for (double y:{box.y,box.y+box.height}) if (!point(matrix,x,y)) return false;
+      if constexpr (GlyphSink<Sink>::value) { if (!sink.glyphReady(primitive.glyphs[index])) return false; }
+      else return false;
+      // Native paint is deferred until the whole text plan has been admitted.
+      // The fixed output surface bounds each glyph pass to at most1024pixels.
+      if (!resources.charge(1+paint.stops.size()) || !budget.image(1024)) return false;
+      if (paint.kind!=Kind::Solid) return false;
+      double alpha=paint.color.rgba[3];
+      plan.groups[current].steps.push_back(TextStep{TextStepKind::Glyph,plan.glyphs.size()});
+      plan.glyphs.push_back(GlyphPaint{primitive.glyphs[index],paint,alpha}); return true;
     };
     auto segment=[&](const UserRaycastMenuSVGTextOutline::Chunk& chunk,size_t first,size_t end) {
       std::vector<Group> fills,strokes;
       auto append=[&](std::vector<Group>& groups,const UserRaycastMenuSVGTextOutline::Part& part,const Presentation& paint,bool edge) {
         bool merge=false;
-        if (!groups.empty()) {
+        if (!part.glyph && !groups.empty() && !groups.back().glyph) {
           const auto& prior=groups.back();
           const auto& a=edge ? prior.presentation->stroke : prior.presentation->fill;
           const auto& b=edge ? paint.stroke : paint.fill;
@@ -278,7 +309,7 @@ template<class Sink> struct Walker {
               && (!edge || paint.stroke.kind==Kind::None || UserRaycastMenuSVGPaint::sameMetrics(prior.presentation->metrics,paint.metrics))));
         }
         if (merge) groups.back().commands.length+=part.commands.length;
-        else groups.push_back(Group{part.commands,&paint});
+        else groups.push_back(Group{part.commands,&paint,part.glyph});
         return true;
       };
       for (size_t i=first;i<end;++i) {
@@ -287,7 +318,7 @@ template<class Sink> struct Walker {
         const auto *paint=styleFor(part); if (!paint) return false;
         if (!append(fills,part,*paint,false) || !append(strokes,part,*paint,true)) return false;
       }
-      if (fills.size()==1 && strokes.size()==1) {
+      if (fills.size()==1 && strokes.size()==1 && !fills.front().glyph && !strokes.front().glyph) {
         const auto& fill=*fills.front().presentation; const auto& stroke=*strokes.front().presentation;
         const auto& a=chunk.parts[first].commands; const auto& b=chunk.parts[end-1].commands;
         return add(NSMakeRange(a.location,b.location+b.length-a.location),fill.fill,stroke.stroke,stroke.metrics);
@@ -297,10 +328,12 @@ template<class Sink> struct Walker {
       const UserRaycastMenuSVGGradient::Paint none;
       const UserRaycastMenuSVGPaint::Stroke fillMetrics{};
       for (const auto& group:fills) if (group.presentation->fill.kind!=Kind::None) {
-        if (!add(group.commands,group.presentation->fill,none,fillMetrics)) return false;
+        if (group.glyph) { if (!addGlyph(*group.glyph,group.presentation->fill)) return false; }
+        else if (!add(group.commands,group.presentation->fill,none,fillMetrics)) return false;
       }
       for (const auto& group:strokes) if (group.presentation->stroke.kind!=Kind::None && group.presentation->metrics.width) {
-        if (!add(group.commands,none,group.presentation->stroke,group.presentation->metrics)) return false;
+        if (group.glyph) { if (!addGlyph(*group.glyph,group.presentation->stroke)) return false; }
+        else if (!add(group.commands,none,group.presentation->stroke,group.presentation->metrics)) return false;
       }
       return true;
     };
@@ -318,8 +351,13 @@ template<class Sink> struct Walker {
     Draw content=[&](Sink& destination) {
       Walker<Sink> child{nodes,destination,resources,images,budget,active,rootOutput};
       for (const auto& step:group.steps) {
-        if (step.effect) {
+        if (step.kind==TextStepKind::Effect) {
           if (!child.drawText(plan,shapes,step.index,matrix,bounds,width,height,depth+1,evenOdd)) return false;
+        } else if (step.kind==TextStepKind::Glyph) {
+          if constexpr (GlyphSink<Sink>::value) {
+            const auto& glyph=plan.glyphs[step.index];
+            if (!destination.glyph(glyph.ink,matrix,glyph.paint,glyph.alpha)) return false;
+          } else return false;
         } else {
           const auto& shape=shapes[step.index];
           if (!destination.paint(shape.primitive,matrix,shape.presentation.fill,shape.presentation.stroke,shape.presentation.metrics,evenOdd,budget)) return false;

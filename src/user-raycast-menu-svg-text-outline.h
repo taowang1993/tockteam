@@ -6,13 +6,13 @@
 #include "user-raycast-menu-svg-text-baseline.h"
 
 namespace UserRaycastMenuSVGTextOutline {
-struct Glyph { NSRange commands; NSUInteger character; };
+struct Glyph { NSRange commands; NSUInteger character; std::optional<UserRaycastMenuSVGTextGlyph::Glyph> color={}; };
 struct Shaped { NSArray *path; double advance; std::vector<Glyph> glyphs={}; };
 struct Run {
   NSRange range; UserRaycastMenuSVGFont::Request font; double spacing; size_t source=0;
   UserRaycastMenuSVGTextBaseline::Kind baseline=UserRaycastMenuSVGTextBaseline::Kind::Alphabetic;
 };
-struct Part { NSRange commands; NSUInteger node; UserRaycastMenuSVGFont::Context context; size_t effect=0; };
+struct Part { NSRange commands; NSUInteger node; UserRaycastMenuSVGFont::Context context; size_t effect=0; std::optional<size_t> glyph={}; };
 struct Chunk { NSRange commands; std::vector<Part> parts; };
 struct Effect { NSUInteger node; UserRaycastMenuSVGFont::Context context; size_t parent; };
 struct Painting {
@@ -109,6 +109,7 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
   for (const auto& token:*tokens) addressable.push_back(token.kept);
   auto positions=UserRaycastMenuSVGTextPosition::resolve(nodes,*content,addressable,reserve); if (!positions) return {};
   NSMutableArray *path=[NSMutableArray array];
+  std::vector<UserRaycastMenuSVGTextGlyph::Glyph> colorGlyphs;
   NSMutableString *chunk=[NSMutableString string];
   std::vector<Run> runs;
   double x=0,y=0;
@@ -143,26 +144,37 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
       }
       [path addObject:mapped.copy];
     }
-    if (!geometry) {
-      if (shaped->glyphs.size()>4096 || !reserve(shaped->glyphs.size()+1)) return false;
-      Chunk part{NSMakeRange(start,path.count-start),{}};
-      NSUInteger covered=0;
-      for (const auto& glyph:shaped->glyphs) {
-        if (!glyph.commands.length || glyph.commands.location!=covered || glyph.commands.length>shaped->path.count-covered
-          || glyph.character>=chunk.length || [[shaped->path objectAtIndex:covered][0] unsignedIntegerValue]!=0) return false;
+    if (shaped->glyphs.size()>4096 || !reserve(shaped->glyphs.size()+1)) return false;
+    Chunk part{NSMakeRange(start,path.count-start),{}};
+    NSUInteger covered=0;
+    for (const auto& glyph:shaped->glyphs) {
+        if (geometry && !glyph.color) continue;
+        if (glyph.character>=chunk.length || (!geometry && glyph.commands.location!=covered)) return false;
+        if (glyph.color) {
+          if (glyph.commands.length || glyph.commands.location>shaped->path.count) return false;
+        } else if (!glyph.commands.length || glyph.commands.length>shaped->path.count-covered
+          || [[shaped->path objectAtIndex:covered][0] unsignedIntegerValue]!=0) return false;
         unichar unit=[chunk characterAtIndex:glyph.character]; if (unit>=0xdc00 && unit<=0xdfff) return false;
         auto owner=std::upper_bound(runs.begin(),runs.end(),glyph.character,[](NSUInteger offset,const Run& run) { return offset<run.range.location; });
         if (owner==runs.begin()) return false; --owner;
         if (glyph.character-owner->range.location>=owner->range.length || owner->source>=content->chunks.size()) return false;
         NSUInteger node=content->chunks[owner->source].node;
         if (!contexts[node]) return false;
-        if (!part.parts.empty() && part.parts.back().node==node) part.parts.back().commands.length+=glyph.commands.length;
-        else part.parts.push_back(Part{NSMakeRange(start+covered,glyph.commands.length),node,*contexts[node],effectAt[node]});
+        std::optional<size_t> color;
+        if (glyph.color) {
+          if (colorGlyphs.size()>=4096 || !reserve(1) || !UserRaycastMenuSVGTextGlyph::valid(*glyph.color)) return false;
+          auto ink=*glyph.color; ink.x+=left; ink.y+=y; ink.box.x+=left; ink.box.y+=y;
+          if (!UserRaycastMenuSVGTextGlyph::valid(ink)) return false;
+          color=colorGlyphs.size(); colorGlyphs.push_back(std::move(ink));
+        }
+        if (!geometry) {
+          if (!color && !part.parts.empty() && !part.parts.back().glyph && part.parts.back().node==node) part.parts.back().commands.length+=glyph.commands.length;
+          else part.parts.push_back(Part{NSMakeRange(start+covered,glyph.commands.length),node,*contexts[node],effectAt[node],color});
+        }
         covered+=glyph.commands.length;
-      }
-      if (covered!=shaped->path.count) return false;
-      if (part.commands.length) painted.chunks.push_back(std::move(part));
     }
+    if (!geometry && covered!=shaped->path.count) return false;
+    if (!geometry && !part.parts.empty()) painted.chunks.push_back(std::move(part));
     x+=shaped->advance; [chunk setString:@""]; runs.clear(); return true;
   };
   size_t sourceChunk=0;
@@ -201,7 +213,11 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
   }
   if (!flush()) return {};
   if (painting) *painting=std::move(painted);
-  Primitive result; if (path.count) { result.kind=UserRaycastMenuSVGPrimitives::Kind::Path; result.path=path.copy; }
+  Primitive result;
+  if (path.count || !colorGlyphs.empty()) {
+    result.kind=colorGlyphs.empty() ? UserRaycastMenuSVGPrimitives::Kind::Path : UserRaycastMenuSVGPrimitives::Kind::Text;
+    result.path=path.copy; result.glyphs=std::move(colorGlyphs);
+  }
   return result;
 }
 }

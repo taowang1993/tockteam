@@ -16,11 +16,24 @@ const nativeSource = String.raw`#import <Foundation/Foundation.h>
 #import <AppKit/AppKit.h>
 #import <CoreGraphics/CoreGraphics.h>
 #import <CoreText/CoreText.h>
+#include "user-raycast-menu-svg-geometry.h"
+static bool glyphArgumentsBounded=true;
+static size_t nativeGlyphDraws=0;
+static void checkedGlyphDraw(CTFontRef font,const CGGlyph *glyphs,const CGPoint *positions,size_t count,CGContextRef context) {
+  for (size_t i=0;i<count;++i) if (!UserRaycastMenuSVGGeometry::bounded(positions[i].x) || !UserRaycastMenuSVGGeometry::bounded(positions[i].y)) {
+    glyphArgumentsBounded=false; return;
+  }
+  ++nativeGlyphDraws;
+  CTFontDrawGlyphs(font,glyphs,positions,count,context);
+}
+#define CTFontDrawGlyphs checkedGlyphDraw
 #include "user-raycast-menu-svg-draw.h"
+#undef CTFontDrawGlyphs
 #include <cmath>
 #include <cstdint>
 #include <iostream>
 #include <string>
+#include <vector>
 using namespace UserRaycastMenuSVGDraw;
 static bool drawBaselineReference(NSString *mode, double size, CGContextRef context) {
   if (!mode || !context || (size!=12 && size!=18)) return false;
@@ -67,14 +80,105 @@ static bool drawBaselineReference(NSString *mode, double size, CGContextRef cont
   CGContextRestoreGState(context);
   return true;
 }
+static NSDictionary *rectJSON(CGRect value) {
+  if (CGRectIsNull(value)) return @{ @"isNull":@YES };
+  if (CGRectIsInfinite(value)) return @{ @"isInfinite":@YES };
+  if (!std::isfinite(value.origin.x) || !std::isfinite(value.origin.y) || !std::isfinite(value.size.width) || !std::isfinite(value.size.height)) return @{ @"nonfinite":@YES };
+  return @{ @"x":@(value.origin.x), @"y":@(value.origin.y), @"width":@(value.size.width), @"height":@(value.size.height) };
+}
+static bool drawColorReference(NSString *mode, CGContextRef context, NSMutableArray *metadata) {
+  if (!mode || ![mode isEqual:@"emoji-fill"] || !context || !metadata) return false;
+  Owned<CTFontRef> requested(CTFontCreateWithName(CFSTR("Helvetica"),20,nullptr));
+  if (!requested.value || CFGetTypeID(requested.value)!=CTFontGetTypeID()) return false;
+  NSAttributedString *text=[[NSAttributedString alloc] initWithString:@"😀"
+    attributes:@{(__bridge NSString *)kCTFontAttributeName:(__bridge id)requested.value}];
+  Owned<CTLineRef> line(CTLineCreateWithAttributedString((__bridge CFAttributedStringRef)text));
+  if (!line.value) return false;
+  CFArrayRef runs=CTLineGetGlyphRuns(line.value);
+  if (!runs || CFArrayGetCount(runs)<1 || CFArrayGetCount(runs)>8) return false;
+  const CFIndex runCount=CFArrayGetCount(runs);
+  size_t totalGlyphs=0;
+  bool valid=true;
+  const CGAffineTransform oldTextMatrix=CGContextGetTextMatrix(context);
+  const CGPoint oldTextPosition=CGContextGetTextPosition(context);
+  CGContextSaveGState(context);
+  CGContextSetTextMatrix(context,CGAffineTransformIdentity);
+  CGContextSetTextDrawingMode(context,kCGTextFill);
+  CGContextSetRGBFillColor(context,1,0,0,1);
+  for (CFIndex runIndex=0; runIndex<runCount; ++runIndex) {
+    auto run=static_cast<CTRunRef>(CFArrayGetValueAtIndex(runs,runIndex));
+    const CFIndex count=CTRunGetGlyphCount(run);
+    if (count<1 || count>16 || totalGlyphs+static_cast<size_t>(count)>16) { valid=false; break; }
+    totalGlyphs+=static_cast<size_t>(count);
+    std::vector<CGGlyph> glyphs(static_cast<size_t>(count));
+    std::vector<CGPoint> linePositions(static_cast<size_t>(count));
+    std::vector<CFIndex> stringIndices(static_cast<size_t>(count));
+    std::vector<CGRect> glyphBounds(static_cast<size_t>(count));
+    CTRunGetGlyphs(run,CFRangeMake(0,count),glyphs.data());
+    CTRunGetPositions(run,CFRangeMake(0,count),linePositions.data());
+    CTRunGetStringIndices(run,CFRangeMake(0,count),stringIndices.data());
+    NSDictionary *attributes=(__bridge NSDictionary *)CTRunGetAttributes(run);
+    CTFontRef actual=(__bridge CTFontRef)attributes[(__bridge NSString *)kCTFontAttributeName];
+    if (!actual || CFGetTypeID(actual)!=CTFontGetTypeID() || !std::isfinite(CTFontGetSize(actual))) { valid=false; break; }
+    Owned<CFStringRef> fontName(CTFontCopyPostScriptName(actual));
+    if (!fontName.value) { valid=false; break; }
+    CTFontGetBoundingRectsForGlyphs(actual,kCTFontOrientationDefault,glyphs.data(),glyphBounds.data(),static_cast<size_t>(count));
+    std::vector<CGPoint> drawPositions(static_cast<size_t>(count));
+    NSMutableArray *glyphIDs=[NSMutableArray arrayWithCapacity:static_cast<NSUInteger>(count)];
+    NSMutableArray *indices=[NSMutableArray arrayWithCapacity:static_cast<NSUInteger>(count)];
+    NSMutableArray *positions=[NSMutableArray arrayWithCapacity:static_cast<NSUInteger>(count)];
+    NSMutableArray *bounds=[NSMutableArray arrayWithCapacity:static_cast<NSUInteger>(count)];
+    NSMutableArray *paths=[NSMutableArray arrayWithCapacity:static_cast<NSUInteger>(count)];
+    NSMutableArray *pathInk=[NSMutableArray arrayWithCapacity:static_cast<NSUInteger>(count)];
+    for (CFIndex i=0; i<count; ++i) {
+      const CGPoint p=linePositions[static_cast<size_t>(i)];
+      if (!std::isfinite(p.x) || !std::isfinite(p.y) || stringIndices[static_cast<size_t>(i)]<0
+        || stringIndices[static_cast<size_t>(i)]>=static_cast<CFIndex>(text.length)) { valid=false; break; }
+      const CGPoint draw=CGPointMake(2+p.x,8+p.y);
+      drawPositions[static_cast<size_t>(i)]=draw;
+      [glyphIDs addObject:@(glyphs[static_cast<size_t>(i)])];
+      [indices addObject:@(stringIndices[static_cast<size_t>(i)])];
+      [positions addObject:@{@"lineX":@(p.x),@"lineY":@(p.y),@"drawX":@(draw.x),@"drawY":@(draw.y)}];
+      [bounds addObject:rectJSON(glyphBounds[static_cast<size_t>(i)])];
+      Owned<CGPathRef> path(CTFontCreatePathForGlyph(actual,glyphs[static_cast<size_t>(i)],nullptr));
+      [paths addObject:@(path.value!=nullptr)];
+      [pathInk addObject:@(path.value && !CGPathIsEmpty(path.value))];
+    }
+    if (!valid) break;
+    CGContextSetTextMatrix(context,CGAffineTransformIdentity);
+    CGContextSetTextPosition(context,0,0);
+    const CGRect imageBounds=CTRunGetImageBounds(run,context,CFRangeMake(0,count));
+    [metadata addObject:@{
+      @"actualFontTypeVerified":@YES,
+      @"actualFontName":(__bridge NSString *)fontName.value,
+      @"actualFontSize":@(CTFontGetSize(actual)),
+      @"glyphIDs":glyphIDs,
+      @"stringIndices":indices,
+      @"positions":positions,
+      @"glyphBounds":bounds,
+      @"runImageBounds":rectJSON(imageBounds),
+      @"ordinaryPathExists":paths, @"ordinaryPathHasInk":pathInk,
+      @"colorFont":@((CTFontGetSymbolicTraits(actual)&kCTFontTraitColorGlyphs)!=0)
+    }];
+    CGContextSetTextMatrix(context,CGAffineTransformIdentity);
+    CGContextSetTextPosition(context,0,0);
+    checkedGlyphDraw(actual,glyphs.data(),drawPositions.data(),static_cast<size_t>(count),context);
+  }
+  CGContextRestoreGState(context);
+  CGContextSetTextMatrix(context,oldTextMatrix);
+  CGContextSetTextPosition(context,oldTextPosition.x,oldTextPosition.y);
+  return valid && totalGlyphs>0 && [metadata count]==static_cast<NSUInteger>(runCount);
+}
 int main() {
   std::string line;
   while (std::getline(std::cin,line)) { @autoreleasepool {
+    glyphArgumentsBounded=true; nativeGlyphDraws=0;
     NSData *wire=[NSData dataWithBytes:line.data() length:line.size()];
     NSDictionary *input=[NSJSONSerialization JSONObjectWithData:wire options:0 error:nil];
     NSData *modelBytes=[NSJSONSerialization dataWithJSONObject:input[@"model"] options:0 error:nil];
     auto model=UserRaycastMenuSVG::read(modelBytes);
-    bool walked=false, referenceDrawn=false; size_t alphaPixels=0; NSMutableData *pixels=nil;
+    bool walked=false, referenceDrawn=false, nativeColorDrawn=false; size_t alphaPixels=0; NSMutableData *pixels=nil;
+    NSMutableArray *nativeColorRuns=[NSMutableArray array];
     NSMutableArray *characters=[NSMutableArray array];
     Owned<CGColorSpaceRef> color(CGColorSpaceCreateWithName(kCGColorSpaceSRGB));
     Owned<CGContextRef> context(color.value ? CGBitmapContextCreate(nullptr,32,32,8,128,color.value,kCGImageAlphaPremultipliedLast|kCGBitmapByteOrder32Big) : nullptr);
@@ -82,7 +186,9 @@ int main() {
       CGContextClearRect(context.value,CGRectMake(0,0,32,32));
       NSString *reference=input[@"nativeBaselineReference"];
       if (reference) referenceDrawn=drawBaselineReference(reference,[input[@"nativeBaselineSize"] doubleValue],context.value);
-      else if (model) {
+      NSString *colorReference=input[@"nativeColorReference"];
+      if (colorReference) { nativeColorDrawn=drawColorReference(colorReference,context.value,nativeColorRuns); referenceDrawn=nativeColorDrawn; }
+      else if (!reference && model) {
         Sink sink{context.value,color.value};
         auto fonts=UserRaycastMenuSVGTextNative::services();
         auto native=fonts.text;
@@ -101,8 +207,9 @@ int main() {
       }
     }
     NSDictionary *output=@{
-      @"name":input[@"name"] ?: @"", @"read":@(model.has_value()), @"walked":@(walked), @"referenceDrawn":@(referenceDrawn), @"width":@32, @"height":@32,
+      @"name":input[@"name"] ?: @"", @"read":@(model.has_value()), @"walked":@(walked), @"referenceDrawn":@(referenceDrawn), @"nativeColorDrawn":@(nativeColorDrawn), @"nativeColorRuns":nativeColorRuns, @"width":@32, @"height":@32,
       @"stride":@128, @"alphaPixels":@(alphaPixels),
+      @"glyphArgumentsBounded":@(glyphArgumentsBounded), @"nativeGlyphDraws":@(nativeGlyphDraws),
       @"pixels":pixels ? [pixels base64EncodedStringWithOptions:0] : @"", @"characters":characters
     };
     NSData *result=[NSJSONSerialization dataWithJSONObject:output options:0 error:nil];
@@ -114,8 +221,10 @@ int main() {
 
 type Completed = Readonly<{ code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }>
 type BaselineReference = 'roman' | 'x-height-half' | 'ascent' | 'negative-descent' | 'ideographic-centered' | 'ideographic-low' | 'hanging' | 'math'
-type Observation = Readonly<{ name: string; read: boolean; walked: boolean; referenceDrawn: boolean; width: number; height: number; stride: number; alphaPixels: number; pixels: string; characters: readonly (readonly number[])[] }>
-type Vector = Readonly<{ name: string; svg: string; read?: boolean; walked: boolean; sameAs?: string; sameAlphaAs?: string; nativeBaselineReference?: BaselineReference; nativeBaselineSize?: 12 | 18; paintChannels?: readonly ('red' | 'blue')[]; characters?: readonly (readonly number[])[]; tolerance?: number; cropAt?: number; corrupt?: 'child-index' | 'oversized' }>
+type GlyphRect = Readonly<{ x: number; y: number; width: number; height: number }> | Readonly<{ isNull: true }> | Readonly<{ isInfinite: true }> | Readonly<{ nonfinite: true }>
+type NativeColorRun = Readonly<{ actualFontTypeVerified: boolean; actualFontName: string; actualFontSize: number; glyphIDs: readonly number[]; stringIndices: readonly number[]; positions: readonly Readonly<{ lineX: number; lineY: number; drawX: number; drawY: number }>[]; glyphBounds: readonly GlyphRect[]; runImageBounds: GlyphRect; ordinaryPathExists: readonly boolean[]; ordinaryPathHasInk: readonly boolean[]; colorFont: boolean }>
+type Observation = Readonly<{ name: string; read: boolean; walked: boolean; referenceDrawn: boolean; nativeColorDrawn: boolean; nativeColorRuns: readonly NativeColorRun[]; glyphArgumentsBounded: boolean; nativeGlyphDraws: number; width: number; height: number; stride: number; alphaPixels: number; pixels: string; characters: readonly (readonly number[])[] }>
+type Vector = Readonly<{ name: string; svg: string; read?: boolean; walked: boolean; sameAs?: string; sameAlphaAs?: string; nativeBaselineReference?: BaselineReference; nativeBaselineSize?: 12 | 18; nativeColorReference?: 'emoji-fill'; paintChannels?: readonly ('red' | 'blue')[]; intrinsicColor?: boolean; characters?: readonly (readonly number[])[]; tolerance?: number; cropAt?: number; corrupt?: 'child-index' | 'oversized' }>
 const fixedSVG = '<svg><text x="2" y="24" font-family="sans-serif" font-size="20">A</text></svg>'
 const baselineModes = [
   { mode: 'auto', reference: 'roman' }, { mode: 'middle', reference: 'x-height-half' },
@@ -183,6 +292,12 @@ directionVectors.push({
   walked: true, sameAs: 'direction-control glyph reference', characters: [...directionControls.map(() => []), [0]],
 })
 const vectorSpecs: readonly Vector[] = [
+  { name: 'CoreText Helvetica20 red-fill emoji reference', svg: '<svg/>', walked: false, nativeColorReference: 'emoji-fill', intrinsicColor: true },
+  { name: 'color emoji retains intrinsic ink instead of the red SVG fill', svg: '<svg><text x="2" y="24" font-family="Helvetica" font-size="20" fill="red">😀</text></svg>', walked: true, sameAs: 'CoreText Helvetica20 red-fill emoji reference', tolerance: 1, intrinsicColor: true, characters: [[0]] },
+  { name: 'system sans-serif color emoji paints through its own fallback font', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" fill="red">😀</text></svg>', walked: true, intrinsicColor: true, characters: [[0]] },
+  { name: 'near-singular color transform keeps native glyph arguments bounded', svg: '<svg><rect width="2" height="2" fill="red"/><text transform="matrix(1e-300 0 0 1 1000000 0)" x="2" y="24" font-family="Helvetica" font-size="20">😀</text></svg>', walked: true, sameAs: 'unaffected geometry after the offscreen tiny glyph' },
+  { name: 'unaffected geometry after the offscreen tiny glyph', svg: '<svg><rect width="2" height="2" fill="red"/></svg>', walked: true },
+  { name: 'mixed vector and color glyphs retain logical source ownership', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="12" fill="red">A<tspan fill="blue">😀</tspan>B</text></svg>', walked: true, intrinsicColor: true, characters: [[0, 1, 3]], paintChannels: ['red'] },
   { name: 'equivalent Tspan strokes retain one translucent union', svg: '<svg><text x="8" y="24" font-family="sans-serif" font-size="16" letter-spacing="-8" fill="none" stroke="red" stroke-width="2" stroke-opacity=".5">A<tspan stroke="#ff0000">A</tspan></text></svg>', walked: true, sameAs: 'plain text provides the same translucent stroke union', tolerance: 1 },
   { name: 'plain text provides the same translucent stroke union', svg: '<svg><text x="8" y="24" font-family="sans-serif" font-size="16" letter-spacing="-8" fill="none" stroke="red" stroke-width="2" stroke-opacity=".5">AA</text></svg>', walked: true },
   { name: 'Tspan dash cap and non-scaling metrics match separate text', svg: '<svg><g transform="scale(.75)" font-family="sans-serif" font-size="16" fill="none" stroke="red" stroke-width="1" stroke-dasharray="2 1"><text x="2" y="24">A<tspan x="16" stroke="blue" stroke-width="2" stroke-dasharray="3 1" stroke-linecap="round" vector-effect="non-scaling-stroke">B</tspan></text></g></svg>', walked: true, sameAs: 'separate text supplies the same dash cap and non-scaling metrics', tolerance: 1 },
@@ -344,7 +459,7 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
       shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'],
       env: { PATH: '/usr/bin:/bin:/usr/sbin:/sbin', ...(process.env.HOME ? { HOME: process.env.HOME } : {}), TMPDIR: root, CLANG_MODULE_CACHE_PATH: modules },
     })
-    const input = vectors.map(({ name, model, nativeBaselineReference, nativeBaselineSize }) => JSON.stringify({ name, model, nativeBaselineReference, nativeBaselineSize })).join('\n') + '\n'
+    const input = vectors.map(({ name, model, nativeBaselineReference, nativeBaselineSize, nativeColorReference }) => JSON.stringify({ name, model, nativeBaselineReference, nativeBaselineSize, nativeColorReference })).join('\n') + '\n'
     assert.ok(Buffer.byteLength(input) < 512 * 1024, 'fixed model corpus input is bounded')
     const result = await runOwned(reader, input, 60_000, 1024 * 1024, pid => readerPids.push(pid))
     assert.equal(result.code, 0, `native first-party text render failed (${result.signal ?? result.code}): ${result.stderr}`)
@@ -361,15 +476,29 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
       assert.ok(row, vector.name + ': native observation exists')
       assert.equal(row.read, vector.read ?? true, vector.name + ': strict native reader admission')
       assert.equal(row.walked, vector.walked, vector.name + ': Host walker result')
-      assert.equal(row.referenceDrawn, vector.nativeBaselineReference !== undefined, vector.name + ': independent reference draw is kept separate from the Host walker')
+      const isReference = vector.nativeBaselineReference !== undefined || vector.nativeColorReference !== undefined
+      assert.equal(row.referenceDrawn, isReference, vector.name + ': direct CoreText reference is kept separate from the Host walker')
+      assert.equal(row.glyphArgumentsBounded, true, vector.name + ': actual CoreText boundary receives only bounded glyph positions')
+      assert.equal(row.nativeColorDrawn, vector.nativeColorReference !== undefined, vector.name + ': color-glyph reference path is reported separately')
+      if (vector.nativeColorReference) {
+        assert.ok(row.nativeColorRuns.length > 0 && row.nativeColorRuns.length <= 8, vector.name + ': actual CoreText run count is bounded')
+        assert.ok(row.nativeColorRuns.reduce((total, run) => total + run.glyphIDs.length, 0) <= 16, vector.name + ': actual CoreText glyph count is bounded')
+        for (const run of row.nativeColorRuns) {
+          assert.equal(run.actualFontTypeVerified, true, vector.name + ': actual run font has CTFont type')
+          assert.ok(run.actualFontName.length > 0 && Number.isFinite(run.actualFontSize), vector.name + ': actual font name and size are recorded')
+          assert.equal(run.glyphIDs.length, run.stringIndices.length); assert.equal(run.glyphIDs.length, run.positions.length)
+          assert.equal(run.glyphIDs.length, run.glyphBounds.length); assert.equal(run.glyphIDs.length, run.ordinaryPathExists.length)
+        }
+      }
       if (vector.characters) assert.deepEqual(row.characters, vector.characters, vector.name + ': actual CoreText glyph ownership')
       assert.equal(row.width, 32); assert.equal(row.height, 32); assert.equal(row.stride, 128)
       const pixels = Buffer.from(row.pixels, 'base64')
       assert.equal(pixels.length, 32 * 32 * 4, vector.name + ': private context returns exactly 32x32 RGBA')
+      if (vector.intrinsicColor) assert.ok(pixels.some((value, i) => i % 4 === 1 && value > 0 && pixels[i + 2]! > 0), vector.name + ': intrinsic emoji adds green ink absent from the red and blue SVG paints')
       let observedAlpha = 0
       for (let offset = 3; offset < pixels.length; offset += 4) if (pixels[offset] !== 0) observedAlpha++
       assert.equal(observedAlpha, row.alphaPixels, vector.name + ': reported coverage matches the returned pixel buffer')
-      if (vector.walked || vector.nativeBaselineReference) assert.ok(row.alphaPixels > 0, vector.name + ': visible SVG or direct CoreText reference paints nontransparent pixels')
+      if (vector.walked || isReference) assert.ok(row.alphaPixels > 0, vector.name + ': visible SVG or direct CoreText reference paints nontransparent pixels')
       else { assert.equal(row.alphaPixels, 0); assert.ok(pixels.every((value, offset) => offset % 4 === 3 ? value === 0 : true), vector.name + ': rejected text leaves the fresh context transparent') }
       pixelsByName.set(vector.name, pixels)
     }
@@ -411,9 +540,12 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
       assert.ok(retained > 0, vector.name + ': clipped region retains glyph coverage')
       assert.ok(removed > 0, vector.name + ': crop removes glyph coverage present in the un-clipped reference')
     }
-    const hostCases=vectors.filter(vector => vector.nativeBaselineReference===undefined).length
-    const referenceCases=vectors.length-hostCases
-    t.diagnostic(`selected opt-in run completed: ${hostCases} fixed SVG cases through strict reader, Walk::walk and fresh TextNative services plus ${referenceCases} direct CoreText glyph references; direct controls each draw one fixed A, and mixed-size Tspans compare with independently split SVG text; no Draw::render call`)
+    const baselineReferenceCases=vectors.filter(vector => vector.nativeBaselineReference!==undefined).length
+    const colorReferenceCases=vectors.filter(vector => vector.nativeColorReference!==undefined).length
+    const hostCases=vectors.length-baselineReferenceCases-colorReferenceCases
+    assert.equal(baselineReferenceCases,11,'existing direct CoreText A baseline references remain distinct')
+    assert.equal(colorReferenceCases,1,'one fixed direct CoreText emoji reference is selected')
+    t.diagnostic(`selected opt-in run completed: ${hostCases} fixed SVG cases through strict reader, Walk::walk and fresh TextNative services; ${baselineReferenceCases} direct CoreText A baseline references and ${colorReferenceCases} bounded color-glyph reference; no Draw::render call`)
   } finally {
     const after = lstatSync(root)
     assert.equal(after.dev, identity.dev, 'private root device identity is unchanged before removal')

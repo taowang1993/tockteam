@@ -14,6 +14,7 @@ NSString *kindName(UserRaycastMenuSVGPrimitives::Kind kind) {
     case UserRaycastMenuSVGPrimitives::Kind::Rectangle: return @"Rectangle";
     case UserRaycastMenuSVGPrimitives::Kind::Ellipse: return @"Ellipse";
     case UserRaycastMenuSVGPrimitives::Kind::Line: return @"Line";
+    case UserRaycastMenuSVGPrimitives::Kind::Text: return @"Text";
   }
   return @"Unknown";
 }

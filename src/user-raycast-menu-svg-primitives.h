@@ -2,20 +2,23 @@
 
 #import <Foundation/Foundation.h>
 #include "user-raycast-menu-svg-geometry.h"
+#include "user-raycast-menu-svg-text-glyph.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <optional>
 #include <string_view>
+#include <vector>
 
 namespace UserRaycastMenuSVGPrimitives {
-enum class Kind { Empty, Path, Rectangle, Ellipse, Line };
+enum class Kind { Empty, Path, Rectangle, Ellipse, Line, Text };
 // Bounds retain positioned zero-size geometry even when painting skips it.
 enum class Purpose { Paint, Geometry, TextGeometry };
 struct Primitive {
   Kind kind = Kind::Empty;
   std::array<double, 6> values{};
   NSArray *path = nil;
+  std::vector<UserRaycastMenuSVGTextGlyph::Glyph> glyphs;
 };
 
 namespace detail {

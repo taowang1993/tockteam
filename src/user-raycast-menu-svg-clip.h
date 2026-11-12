@@ -141,7 +141,8 @@ template<class Budget> struct Traversal {
       primitive=resources.primitive(index,*context,width,height,UserRaycastMenuSVGPrimitives::Purpose::Paint,true); if (!primitive) return false;
       using UserRaycastMenuSVGPrimitives::Kind;
       if (primitive->kind==Kind::Empty) return true;
-      size_t commands=primitive->kind==Kind::Path ? primitive->path.count : primitive->kind==Kind::Rectangle ? 10 : primitive->kind==Kind::Ellipse ? 6 : 2;
+      size_t commands=primitive->kind==Kind::Text ? primitive->path.count+4*primitive->glyphs.size()
+        : primitive->kind==Kind::Path ? primitive->path.count : primitive->kind==Kind::Rectangle ? 10 : primitive->kind==Kind::Ellipse ? 6 : 2;
       if (!budget.shape(commands) || !validate(*primitive,frame->matrix)) return false;
     }
     if (!sink.push({},1)) return false;

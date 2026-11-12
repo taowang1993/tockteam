@@ -25,6 +25,7 @@ NSString *primitiveName(Kind kind) {
     case Kind::Rectangle: return @"Rectangle";
     case Kind::Ellipse: return @"Ellipse";
     case Kind::Line: return @"Line";
+    case Kind::Text: return @"Text";
   }
   return @"Unknown";
 }
