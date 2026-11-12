@@ -87,16 +87,17 @@ async function main() {
     for (const name of ['reviewed-proof', 'reviewed-folder', 'reviewed-command']) assert.ok(values[name]?.trim(), `Missing ${name}`)
   }
   const binding = resolvePlaywrightBinding(values['playwright-module'])
-  const root = realpathSync(mkdtempSync('/tmp/raycast-main-display.noindex-'))
-  const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: repo }).toString().split('\0').filter(Boolean)
-  const outputs = execFileSync('rg', ['--files', '--hidden', '--no-ignore', 'dist'], { cwd: repo, encoding: 'utf8' }).trim().split('\n')
+  const tracked = execFileSync('/usr/bin/git', ['ls-files', '-z'], { cwd: repo, maxBuffer: 16 * 1024 * 1024 }).toString().split('\0').filter(Boolean)
+  const outputs = execFileSync('rg', ['--files', '--hidden', '--no-ignore', 'dist'], { cwd: repo, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }).trim().split('\n')
   const paths = [...new Set([...tracked, ...outputs, 'scripts/user-raycast-main-display-proof.mjs', 'tests/user-raycast-main-display-proof.test.ts'])].filter(path => !lstatSync(join(repo, path)).isDirectory())
   const protectedFiles = paths.map(path => ({ path: join(repo, path), sha256: hash(readFileSync(join(repo, path))) }))
+  const root = realpathSync(mkdtempSync('/tmp/raycast-main-display.noindex-')), rootStat = lstatSync(root)
+  console.log(JSON.stringify({ phase: 'owned-root', root, identity: { dev: rootStat.dev, ino: rootStat.ino, uid: rootStat.uid, mode: rootStat.mode } }))
   const now = Date.now(), workMs = scene.workMs ?? 600000, scope = { workEnd: now + workMs, captureEnd: now + workMs - 60000, sourceReadonlyPins: protectedFiles.filter(pin => /\/(?:src|scripts|tests)\//u.test(pin.path) && !pin.path.includes('/plugins/')) }
   if (values.scene === 'reviewed-command') scope.reviewed = { approved: true, proof: values['reviewed-proof'], folder: values['reviewed-folder'], command: values['reviewed-command'], chromeFixtures: values['chrome-fixtures'] }
   if (values.scene === 'native-interaction') scope.nativeInteractionApproval = { approved: true, text: values['native-authorization-text'], date: values['native-authorization-date'] }
   save(join(root, 'scope.json'), scope)
-  const report = { startedAt: new Date(now).toISOString(), privateRoot: root, scene: values.scene, revision: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim(), authorization: { text: values['authorization-text'], date: values['authorization-date'], provider: 'user-authorized-main-display', extendedDisplayGuardUsed: false }, playwright: binding.proof, launched: false, checksPassed: false, cleanupPassed: false, publication: false }
+  const report = { startedAt: new Date(now).toISOString(), privateRoot: root, scene: values.scene, revision: execFileSync('/usr/bin/git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim(), authorization: { text: values['authorization-text'], date: values['authorization-date'], provider: 'user-authorized-main-display', extendedDisplayGuardUsed: false }, playwright: binding.proof, launched: false, checksPassed: false, cleanupPassed: false, publication: false }
   const observed = new Map(), owned = [], output = []
   const preexistingSecurity = new Set(census().filter(row => /\/SecurityAgent(?:\s|$)/u.test(row.command)).map(identity))
   let electronChild, captureChild, nativeExecutable, securityAgentAppeared = false
