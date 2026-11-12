@@ -14,7 +14,7 @@ import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 // @ts-expect-error Reusable first-party packaged proof runner.
 import { packagedProofScene } from '../scripts/raycast-packaged-desktop-proof.mjs'
 // @ts-expect-error First-party direct Desktop scene.
-import { prepareCollectionGridColorSvgProof, verifyCollectionGridColorSvgFixture, readGridColorSvgState } from '../scripts/raycast-grid-color-svg-proof-scene.mjs'
+import { prepareCollectionGridColorSvgProof, verifyCollectionGridColorSvgFixture, readGridColorSvgState, assertGridColorSvgPixels } from '../scripts/raycast-grid-color-svg-proof-scene.mjs'
 
 test('Grid Color and SVG selects one exclusive packaged proof scene', () => {
   assert.equal(packagedProofScene({ collectionGridColorSvgOnly: true }), 'collection-grid-color-svg')
@@ -87,4 +87,39 @@ test('the serialized paint reader inspects actual Grid DOM without module closur
     assert.equal(state.color.background, 'rgb(100, 126, 229)')
     assert.ok(state.svg)
   } finally { view.dispose(); dom.window.close() }
+})
+
+test('Grid Color and SVG sampled pixels allow consistent color-profile tolerance', () => {
+  type Rgba = [number, number, number, number]
+  type Sample = { name: string; rgba: Rgba }
+  const samples = (mode: 'dark' | 'light', overrides: { swatch?: Rgba; green?: Rgba; blue?: Rgba } = {}): [Sample, Sample, Sample] => [
+    { name: 'Appearance Color Center', rgba: overrides.swatch ?? (mode === 'dark' ? [100, 126, 229, 255] : [37, 135, 84, 255]) },
+    { name: 'SVG Green Field', rgba: overrides.green ?? [37, 135, 84, 255] },
+    { name: 'SVG Blue Circle', rgba: overrides.blue ?? [100, 126, 229, 255] },
+  ]
+  for (const mode of ['dark', 'light'] as const) {
+    assert.doesNotThrow(() => assertGridColorSvgPixels(mode, samples(mode)))
+    assert.doesNotThrow(() => assertGridColorSvgPixels(mode, samples(mode, { green: [36, 135, 84, 255] })), 'Accept the measured one-level SVG green difference in both appearances')
+    const baseSwatch: Rgba = mode === 'dark' ? [100, 126, 229, 255] : [37, 135, 84, 255]
+    for (const delta of [1, 2]) {
+      const withinProfileTolerance: Rgba = [...baseSwatch]
+      withinProfileTolerance[0] += delta
+      assert.doesNotThrow(() => assertGridColorSvgPixels(mode, samples(mode, { swatch: withinProfileTolerance })))
+    }
+    const threeLevelSwatchDifference: Rgba = [...baseSwatch]
+    threeLevelSwatchDifference[0] += 3
+    assert.throws(() => assertGridColorSvgPixels(mode, samples(mode, { swatch: threeLevelSwatchDifference })))
+  }
+  assert.doesNotThrow(() => assertGridColorSvgPixels('dark', samples('dark', { green: [39, 135, 84, 255] })))
+  assert.throws(() => assertGridColorSvgPixels('dark', samples('dark', { green: [40, 135, 84, 255] })))
+  assert.doesNotThrow(() => assertGridColorSvgPixels('dark', samples('dark', { blue: [98, 126, 229, 255] })))
+  assert.throws(() => assertGridColorSvgPixels('dark', samples('dark', { blue: [97, 126, 229, 255] })))
+  assert.throws(() => assertGridColorSvgPixels('dark', samples('dark', { swatch: [100, 126, 229, 254] })))
+  assert.throws(() => assertGridColorSvgPixels('dark', samples('dark', { green: [37, 135, 84, 254] })))
+  const swappedNames = samples('dark')
+  ;[swappedNames[0].name, swappedNames[1].name] = [swappedNames[1].name, swappedNames[0].name]
+  assert.throws(() => assertGridColorSvgPixels('dark', swappedNames))
+  const swappedColors = samples('dark')
+  ;[swappedColors[1].rgba, swappedColors[2].rgba] = [swappedColors[2].rgba, swappedColors[1].rgba]
+  assert.throws(() => assertGridColorSvgPixels('dark', swappedColors))
 })

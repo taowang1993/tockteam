@@ -5,7 +5,7 @@ import { isAbsolute, join } from 'node:path'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { waitFor } from './launcher-packaged-smoke.mjs'
 import { readLoadedRenderer } from './raycast-detail-proof-scene.mjs'
-import { screenshotSamples } from './raycast-image-proof-scene.mjs'
+import { assertPixel, screenshotSamples } from './raycast-image-proof-scene.mjs'
 import { fingerprintMacBundle } from './raycast-private-bundle.mjs'
 
 const fixtureFiles = Object.freeze({
@@ -119,6 +119,17 @@ export function readGridColorSvgState() {
 const samplePoint = (name, bounds, x, y) => ({ name, x: bounds.x + bounds.width * x, y: bounds.y + bounds.height * y })
 const appearanceColor = mode => mode === 'dark' ? { css: 'rgb(100, 126, 229)', rgba: [100, 126, 229, 255] } : { css: 'rgb(37, 135, 84)', rgba: [37, 135, 84, 255] }
 
+export function assertGridColorSvgPixels(mode, pixels) {
+  assert.ok(mode === 'dark' || mode === 'light', 'Grid color/SVG pixels require a dark or light appearance')
+  assert.deepEqual(pixels.map(pixel => pixel.name), ['Appearance Color Center', 'SVG Green Field', 'SVG Blue Circle'])
+  assertPixel(pixels[0].rgba, appearanceColor(mode).rgba, 'Appearance-aware Grid color swatch')
+  assert.equal(pixels[0].rgba[3], 255, 'Appearance-aware Grid color swatch alpha remains exact')
+  assertPixel(pixels[1].rgba, [37, 135, 84, 255], 'Normalized SVG rectangle')
+  assert.equal(pixels[1].rgba[3], 255, 'Normalized SVG rectangle alpha remains exact')
+  assertPixel(pixels[2].rgba, [100, 126, 229, 255], 'Normalized SVG circle')
+  assert.equal(pixels[2].rgba[3], 255, 'Normalized SVG circle alpha remains exact')
+}
+
 async function captureAppearance(page, mode, shot) {
   const expectedColor = appearanceColor(mode)
   const state = await waitFor(() => page.evaluate(readGridColorSvgState), value => value?.appearance === mode
@@ -142,10 +153,7 @@ async function captureAppearance(page, mode, shot) {
   ]
   const png = await shot(`packaged-grid-color-svg-${mode}.png`, mode)
   const pixels = await screenshotSamples(page, png, points)
-  assert.deepEqual(pixels.map(pixel => pixel.name), points.map(point => point.name))
-  assert.deepEqual(pixels[0].rgba, expectedColor.rgba, 'Appearance-aware Grid color swatch')
-  assert.deepEqual(pixels[1].rgba, [37, 135, 84, 255], 'Normalized SVG rectangle')
-  assert.deepEqual(pixels[2].rgba, [100, 126, 229, 255], 'Normalized SVG circle')
+  assertGridColorSvgPixels(mode, pixels)
   const svgSourceSha256 = sha256(Buffer.from(state.svg.source))
   const { source: _source, ...safeSvg } = state.svg
   const safeState = { ...state, svg: safeSvg }
