@@ -1,0 +1,35 @@
+# SVG Font Native Adapter: Source-Only Acceptance Reconciliation
+
+**As of:** 2026-11-12. **Repository:** `/Users/taowang/projects/tockteam`, HEAD `7b74866f4f1d9fc584e243aa4fd54a0cc2c7c04a`; the relevant implementation checkpoint is `606f8ebba8a5ef0c5e7963769ea17bd40d4d5ec4`. **Issue:** `tockteam-qwzg.8.14.13.6.10.13`, “Connect SVG Font Metrics to the Native Artwork Adapter.”
+
+## Verdict
+
+No confirmed source-only blocker remains. Existing evidence supports closing `.13` as its bounded supplied-data/source/compile checkpoint, while keeping `.8.14.13.6.10` and all native/full acceptance gates open. This audit did not run tests, compilers, font APIs, applications, or OS actions and did not change source or Beads.
+
+The issue’s current acceptance text asks for supplied-data RED/GREEN metadata and coordinate policy, existing fake provider/walk regressions, universal bridge compile-only and noEmit, plus source review of macOS 12 compatibility, system/default/generic handling, selected-face identity, work reservations, and cleanup. It expressly leaves actual font reads/queries/shaping/drawing/pixels, module/Electron, installed and full acceptance open. Its four direct children are closed.
+
+## Evidence mapping
+
+| Criterion | Evidence and current binding |
+|---|---|
+| Explicit legacy weight convention | `.13.1` report `.beads/reports/2026-10-20-raycast-svg-font-convention.md` (SHA-256 `cef7d8e97760cfbcb2e5148760803d617d9be3b484dff13da064fcd34f5d47d8`): compiled stub RED then GREEN, final parent 4 tests / 254 data cases, noEmit 0, independent 4 / 254. Modern weights remain unchanged; legacy mapping is explicit. No platform font execution. |
+| Canonical faces and variation coordinates | `.13.2` report `.beads/reports/2026-10-20-raycast-svg-font-canonical.md` (SHA-256 `2f3ec0a27107c9fddb21d11171c4d2b4622e59cc5ef8da24a135df5e759e87f6`): compiled stub RED then GREEN; final 17 tests / 712 data cases, noEmit 0, independent 4 / 288. Coordinates reset defaults, apply the selected supported style channel, and bound optical size. |
+| Fake provider and ordinary walk | `.beads/reports/2026-10-20-raycast-svg-font-provider.md` (SHA-256 `d7a6c614d7cfbe1a811b200ee0e1a9c4dae650314c357b74715aacfd0fe5f7e4`) binds the first-available provider to supplied callbacks and Host-model walk cases. Its report explicitly distinguishes fake/data callbacks from native font access. Current helpers are `src/user-raycast-menu-svg-font-provider.h:16-47` and `src/user-raycast-menu-svg-font.h:41-86`; tests include `tests/user-raycast-svg-font-provider-native.test.ts` and `tests/user-raycast-svg-walk-native.test.ts`. |
+| Native adapter source and cleanup | `.13.3` historical source checkpoint is 81deb1f0, report `.beads/reports/2026-10-20-raycast-svg-font-native.md` (SHA-256 `8714965365160cfd46925ae0d6ada6a2b2652d2a7c99c785294aa5edaa97e015`). It records the reservation-before-work, returned AppKit weight mapping, and bounded-read retry fixes; compile-only universal output was never loaded. That version is not the current adapter, so I do not rely on it alone. |
+| Review of the current adapter | The later 518cd809 report `.beads/reports/2026-10-21-raycast-svg-text-outlines.md` (SHA-256 `a4a74e4e300e112dd2b052a0f692861c2a0e86c38b6d24a45b0b4c959de676c0`) and JSON (SHA-256 `8b7d45ec211df99acc42b5cae9ada8a67bcdef69e19b146a2db2fe61e9b99045`) pins `src/user-raycast-menu-svg-font-native.h` to SHA-256 `4228cbd84292085cf92ea886b911129be699d3a6a2bca6cd4b9d756ef0f27a3b`, which exactly matches the current file. Its independent review applied all three references over the 14-path scope and found zero remaining findings. This review covers the post-81deb adapter change. |
+| Container preflight | `.13.4` report `.beads/reports/2026-10-20-raycast-svg-font-container.md` (SHA-256 `9619e4250854db13c4fb09d44116ea628a9355f9b5e45209e6d5a35f3725d0c3`): compiled nil-stub RED 53/58 then GREEN 58; final 5 tests / 356 data checks, noEmit 0, independent same 5/356; universal arm64/x86_64 compile-only artifact was never loaded. This is structural input validation, not a font-validity or CoreText allocation guarantee. |
+| Current integration | `.beads/reports/launcher-svg-text-color/report.md` and `verification.json` (current source commit 606f8ebb; verification SHA-256 `83ce923faa9de95a785fa4856ac0d20534a64fc32971e49226623ad491824b61`) record noEmit 0 and successful arm64/x86_64 bridge compile with `-mmacosx-version-min=12.0`; artifact was not loaded. The report records all-three-reference source review and keeps full SVG/SDK/goal acceptance false. This is current compilation evidence, not a claim that all font families behave identically. |
+
+## Current source observations
+
+- `src/user-raycast-menu-svg-font-native.h:40-45, 227-234`: lookup state and retained CoreText objects are owned by a per-provider context; no lookup or global font cache at construction. `Owned<T>` releases CoreFoundation objects at lines 12-22.
+- `:91-128`: system, sans/serif, monospace and rounded semantic requests use public AppKit factories; returned traits, rather than the requested weight, determine supported classes.
+- `:131-167`: named families use required-family descriptor matching and verify the created font’s PostScript name against the matched descriptor. `:169-224` derives variation from the retained base, checks applied coordinates, measures the selected face, and returns a copy of that same font.
+- `src/user-raycast-menu-svg-font-provider.h:25-45` reserves work around lookup, matching, measurement and fallback. The native adapter bounds axes and copied tables (`font-native.h:46-89`) and caps descriptor iteration (`:146-162`). The documented limit remains: CoreText can materialize matching descriptor arrays before the post-creation count cap, and opaque CoreText allocations/CPU are not bounded by these input/work counters.
+- `tests/user-raycast-svg-font-native.test.ts:14-50, 192-` compiles an Objective-C++ fixture whose input is synthetic models plus injected numeric responses; it includes the pure resolver header, not the native adapter, and does not call font APIs. The separate provider/walk tests likewise exercise supplied callbacks. These support the source-only gate, not real-font behavior.
+
+## Scope reconciliation
+
+The initial `.13` description and early notes refer to passive/local font acquisition. Later user authorization explicitly allowed ordinary macOS font matching/activation. The current implementation follows that updated route: public system/generic factories and exact required-family matching; it does not read an owned font file. Do not describe the current implementation as local-file font loading or claim that the earlier passive route remains implemented.
+
+The newer 518cd source review pins the current native adapter exactly, so the old 81deb review is not a stale-review blocker. The task remains a bounded source checkpoint only. Preserve as open: broad font-family fallback semantics, opaque CoreText resource behavior, full text/SVG conformance, product rebuild/install, GUI, and overall goal flags.

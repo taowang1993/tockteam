@@ -1,0 +1,194 @@
+{
+  "schema": "tockteam-svg-source-criteria-reconciliation/v1",
+  "at": "2026-11-12T13:53:54.073Z",
+  "source": "606f8ebba8a5ef0c5e7963769ea17bd40d4d5ec4",
+  "colorEvidenceCommit": "7b74866f4f1d9fc584e243aa4fd54a0cc2c7c04a",
+  "boundedSourceOnly": true,
+  "newCode": false,
+  "newTests": false,
+  "newNativeOrAppRun": false,
+  "findings": [],
+  "remainingConfirmedFindings": 0,
+  "closed": [
+    {
+      "id": "tockteam-qwzg.8.14.13.6.8",
+      "title": "Render SVG Clip Paths",
+      "status": "closed",
+      "acceptance": "Public Host-model behavioral RED/GREEN for clip resource mapping and geometry; focused source/data tests, noEmit, compile-only production integration and all-three-reference strong review. Correct objectBoundingBox versus userSpaceOnUse, transforms, empty/missing sources, independent styles, reuse and bounded cycles/work. Native decode/query/draw/font/pixels/GUI remain unexecuted.",
+      "closedAt": "2026-11-12T13:40:19Z"
+    },
+    {
+      "id": "tockteam-qwzg.8.14.13.6.9",
+      "title": "Render Admitted SVG Luminance Masks",
+      "status": "closed",
+      "acceptance": "Clean public Host-model RED/GREEN for admitted mask metadata and production walk callbacks, defaults/explicit regions, object and user coordinates, missing/empty refs, nested clips/masks, scoped copies, luminance math and work limits; noEmit, full universal compile-only and strong all-three-reference independent review. Native/full SVG/menu/full goal acceptance remains open.",
+      "closedAt": "2026-11-12T13:40:21Z"
+    },
+    {
+      "id": "tockteam-qwzg.8.14.13.6.10.13",
+      "title": "Connect SVG Font Metrics to the Native Artwork Adapter",
+      "status": "closed",
+      "acceptance": "Use behavioral supplied-data RED/GREEN for new metadata/coordinate policy, existing fake provider/walk regressions and universal full bridge compile-only/noEmit. Source review must cover minimum macOS12, correct system/default/generic semantics, selected-face identity, work reservations and cleanup. No actual font reads/query/shaping/drawing/pixels/native module/Electron/installed execution; native/full acceptance remains open.",
+      "closedAt": "2026-11-12T13:48:12Z"
+    }
+  ],
+  "children": [
+    {
+      "id": "tockteam-qwzg.8.14.13.6.8",
+      "children": [
+        {
+          "id": "tockteam-qwzg.8.14.13.6.8.4",
+          "title": "Render Bounded SVG Clip Silhouettes",
+          "status": "closed"
+        },
+        {
+          "id": "tockteam-qwzg.8.14.13.6.8.3",
+          "title": "Resolve SVG Container Object Bounds",
+          "status": "closed"
+        },
+        {
+          "id": "tockteam-qwzg.8.14.13.6.8.2",
+          "title": "Resolve Tight Transformed SVG Primitive Bounds",
+          "status": "closed"
+        },
+        {
+          "id": "tockteam-qwzg.8.14.13.6.8.1",
+          "title": "Resolve SVG Clip Resource Coordinates",
+          "status": "closed"
+        }
+      ]
+    },
+    {
+      "id": "tockteam-qwzg.8.14.13.6.9",
+      "children": [
+        {
+          "id": "tockteam-qwzg.8.14.13.6.9.2",
+          "title": "Connect Bounded SVG Mask Composition",
+          "status": "closed"
+        },
+        {
+          "id": "tockteam-qwzg.8.14.13.6.9.1",
+          "title": "Resolve SVG Mask Resource Geometry",
+          "status": "closed"
+        }
+      ]
+    },
+    {
+      "id": "tockteam-qwzg.8.14.13.6.10.13",
+      "children": [
+        {
+          "id": "tockteam-qwzg.8.14.13.6.10.13.4",
+          "title": "Preflight Local Font Container Face Counts",
+          "status": "closed"
+        },
+        {
+          "id": "tockteam-qwzg.8.14.13.6.10.13.3",
+          "title": "Connect Bounded Local Font Metrics to Menu Artwork",
+          "status": "closed"
+        },
+        {
+          "id": "tockteam-qwzg.8.14.13.6.10.13.2",
+          "title": "Prepare Canonical SVG Font Faces and Coordinates",
+          "status": "closed"
+        },
+        {
+          "id": "tockteam-qwzg.8.14.13.6.10.13.1",
+          "title": "Normalize Explicit Legacy Font Weight Labels",
+          "status": "closed"
+        }
+      ]
+    }
+  ],
+  "criteriaSnapshot": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/reconciliation-source-criteria-all.json",
+    "bytes": 1956,
+    "sha256": "5746c8d2ad7eaab9cd5b03a732825cb5b1f0123ed18e16305697c48a08a3a565"
+  },
+  "historicalReports": [
+    {
+      "path": ".beads/reports/2026-10-20-raycast-svg-clip-consumer.md",
+      "bytes": 6613,
+      "sha256": "425449005ca9f2efec233858df9de56fae8789879f83516ca98b494dc776e123"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-svg-mask-consumer.md",
+      "bytes": 4079,
+      "sha256": "b5f459f472a4dd75dc421e5058397abeade174d01e182ecf2bb0eb9fe6fca7de"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-svg-font-convention.md",
+      "bytes": 3390,
+      "sha256": "cef7d8e97760cfbcb2e5148760803d617d9be3b484dff13da064fcd34f5d47d8"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-svg-font-canonical.md",
+      "bytes": 4117,
+      "sha256": "2f3ec0a27107c9fddb21d11171c4d2b4622e59cc5ef8da24a135df5e759e87f6"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-svg-font-provider.md",
+      "bytes": 4519,
+      "sha256": "d7a6c614d7cfbe1a811b200ee0e1a9c4dae650314c357b74715aacfd0fe5f7e4"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-svg-font-native.md",
+      "bytes": 5047,
+      "sha256": "8714965365160cfd46925ae0d6ada6a2b2652d2a7c99c785294aa5edaa97e015"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-svg-font-container.md",
+      "bytes": 3038,
+      "sha256": "9619e4250854db13c4fb09d44116ea628a9355f9b5e45209e6d5a35f3725d0c3"
+    },
+    {
+      "path": ".beads/reports/2026-10-21-raycast-svg-text-outlines.md",
+      "bytes": 4148,
+      "sha256": "a4a74e4e300e112dd2b052a0f692861c2a0e86c38b6d24a45b0b4c959de676c0"
+    },
+    {
+      "path": ".beads/reports/2026-10-21-raycast-svg-text-outlines.json",
+      "bytes": 2612587,
+      "sha256": "8b7d45ec211df99acc42b5cae9ada8a67bcdef69e19b146a2db2fe61e9b99045"
+    }
+  ],
+  "currentColorVerification": {
+    "path": ".beads/reports/launcher-svg-text-color/verification.json",
+    "bytes": 20032,
+    "sha256": "83ce923faa9de95a785fa4856ac0d20534a64fc32971e49226623ad491824b61"
+  },
+  "fontHeader": {
+    "path": "src/user-raycast-menu-svg-font-native.h",
+    "bytes": 13537,
+    "sha256": "4228cbd84292085cf92ea886b911129be699d3a6a2bca6cd4b9d756ef0f27a3b"
+  },
+  "fontProvider": {
+    "path": "src/user-raycast-menu-svg-font-provider.h",
+    "bytes": 2798,
+    "sha256": "5e77d10d19e3bf9b261821a98b55423a10530875246bac28b0a23ff38f99c09a"
+  },
+  "fontCurrentHeaderMatched518cdSourcePin": true,
+  "fontRoute": {
+    "old81debSoleBasis": false,
+    "currentSourceReview": "518cd809a3fa514e8b869bb1bc45912e63827f6e",
+    "normalMacMatchingApprovedOctober21": true,
+    "ownedFontFileLoading": false,
+    "opaqueCoreTextAllocationBound": false
+  },
+  "fontAudit": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/font-native-source-reconciliation.noindex-glSgIB/audit.md",
+    "bytes": 7067,
+    "sha256": "5bc18c6a190c5f411f2dfe2aac1cc086c74a1f317530c18be4c7f6deb2dd64df"
+  },
+  "scope": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "controls": 6,
+    "remainingFamilies": 13,
+    "fullSVG": false,
+    "fullFont": false,
+    "nativeMenu": false,
+    "signedOrInstalled": false,
+    "fullGoal": false
+  }
+}
