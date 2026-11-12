@@ -1,9 +1,64 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { spawnSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { EventEmitter } from 'node:events'
+import { runInNewContext } from 'node:vm'
+import ts from 'typescript'
 
 // @ts-expect-error First-party reusable JavaScript proof supervisor.
 const { mainDisplayLaunchSpec, mainDisplayProofScene } = await import('../scripts/user-raycast-main-display-proof.mjs')
+// Shared first-party capture lifecycle.
+const { superviseMainDisplayCapture } = await import('../scripts/tocktutor-main-display-proof.mjs')
+
+test('a child handle remains owned when it exits before the first identity sample', () => {
+  const source = ts.createSourceFile('supervisor.mjs', readFileSync(new URL('../scripts/user-raycast-main-display-proof.mjs', import.meta.url), 'utf8'), ts.ScriptTarget.ES2024, true)
+  let initializer = ''
+  const find = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'own') initializer = node.initializer!.getText(source)
+    ts.forEachChild(node, find)
+  }
+  find(source); assert.ok(initializer)
+  const child = Object.assign(new EventEmitter(), { pid: 123, stdout: new EventEmitter(), stderr: new EventEmitter() })
+  const owned: { child: unknown }[] = []
+  const own = runInNewContext(`(${initializer})`, { assert, census: () => [], process: { pid: 22 }, owned, observed: new Map(), output: [], watchTrackedChild: () => async () => {} }) as (child: unknown) => void
+  assert.throws(() => own(child), /Fresh child parent\/group identity/)
+  assert.equal(owned.length, 1, 'A failed first census must not drop the original child handle')
+  assert.equal(owned[0]!.child, child)
+})
+
+test('the app remains supervised while its registered children stop', async () => {
+  const source = ts.createSourceFile('supervisor.mjs', readFileSync(new URL('../scripts/user-raycast-main-display-proof.mjs', import.meta.url), 'utf8'), ts.ScriptTarget.ES2024, true)
+  let options: ts.ObjectLiteralExpression | undefined
+  const find = (node: ts.Node): void => {
+    if (ts.isCallExpression(node) && node.expression.getText(source) === 'superviseMainDisplayCapture') {
+      let launchesCapture = false
+      const inspect = (child: ts.Node): void => {
+        if (ts.isBinaryExpression(child) && child.left.getText(source) === 'captureChild') launchesCapture = true
+        ts.forEachChild(child, inspect)
+      }
+      inspect(node)
+      if (launchesCapture) { assert.equal(options, undefined); assert.ok(ts.isObjectLiteralExpression(node.arguments[0]!)); options = node.arguments[0] as ts.ObjectLiteralExpression }
+    }
+    ts.forEachChild(node, find)
+  }
+  find(source); assert.ok(options)
+  const controlled = ts.factory.updateObjectLiteralExpression(options, options.properties.map(property =>
+    ts.isPropertyAssignment(property) && property.name.getText(source) === 'capture'
+      ? ts.factory.updatePropertyAssignment(property, property.name, ts.factory.createIdentifier('fixtureCapture')) : property))
+  const started = Promise.withResolvers<void>(), inspected = Promise.withResolvers<void>(), release = Promise.withResolvers<void>()
+  let stopping = false, stopped = false, stopCalls = 0, timer: ReturnType<typeof setTimeout> | undefined
+  const stopOwned = async () => { stopCalls++; stopping = true; started.resolve(); await release.promise; stopped = true }
+  const inspect = () => { if (stopping) inspected.resolve() }
+  const configured = runInNewContext(`(${ts.createPrinter().printNode(ts.EmitHint.Expression, controlled, source)})`, { observe: inspect, stopOwned, fixtureCapture: async () => 'captured' })
+  const capture = superviseMainDisplayCapture({ ...configured, intervalMs: 1 })
+  try {
+    const phase = await Promise.race([capture.then(() => 'returned'), started.promise.then(() => 'stopping')])
+    assert.equal(phase, 'stopping', 'Capture must not leave supervision before owned cleanup')
+    await Promise.race([inspected.promise, new Promise((_, reject) => { timer = setTimeout(() => reject(Error('Cleanup inspection was not observed')), 1000) })])
+  } finally { clearTimeout(timer); release.resolve(); await capture }
+  assert.equal(stopped, true); assert.equal(stopCalls, 1)
+})
 
 test('main-display scenes permit only the existing offline first-party flows', () => {
   assert.equal(mainDisplayProofScene('command-owner').script, 'user-raycast-command-owner-proof.mjs')

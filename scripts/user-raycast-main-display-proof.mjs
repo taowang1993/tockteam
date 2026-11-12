@@ -1,7 +1,7 @@
 // Explicitly authorized, offline first-party Raycast verification on the main display.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { execFileSync, spawn } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { isAbsolute, join, resolve } from 'node:path'
@@ -17,7 +17,7 @@ import { prepareInstallationPreview } from './user-raycast-installation-proof.mj
 import { prepareNativeInteractionPreview } from './user-raycast-native-interaction-proof.mjs'
 import { resolvePlaywrightBinding } from './capture-tocktutor.mjs'
 import { collectMainDisplayProcesses, superviseMainDisplayCapture } from './tocktutor-main-display-proof.mjs'
-import { stopChildProcess } from './process-cleanup.mjs'
+import { spawnOwnedChild as spawn, stopOwnedChild, watchTrackedChild, hasOwnedChildRetired } from './trusted-raycast-process.mjs'
 
 const repo = resolve(import.meta.dirname, '..')
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -112,27 +112,25 @@ async function main() {
     }
   }
   const own = child => {
-    const row = census().find(row => row.pid === child.pid && row.parent === process.pid && row.group === child.pid)
-    assert.ok(row, 'Fresh child parent/group identity was not observed')
-    observed.set(identity(row), row); owned.push({ child, identity: identity(row) })
+    const item = { child, stop: undefined, identity: undefined }
+    owned.push(item)
+    item.stop = watchTrackedChild(child)
     for (const stream of [child.stdout, child.stderr]) stream.on('data', bytes => { output.push(bytes.toString()); if (output.join('').length > 1000000) output.shift() })
     child.on('error', error => output.push(String(error)))
+    const row = census().find(row => row.pid === child.pid && row.parent === process.pid && row.group === child.pid)
+    assert.ok(row, 'Fresh child parent/group identity was not observed')
+    item.identity = identity(row); observed.set(item.identity, row)
   }
   let stopping
   const stopOwned = () => stopping ??= (async () => {
     const failures = []
     for (const item of [...owned].reverse()) {
-      const rows = census()
-      collectMainDisplayProcesses(rows, observed)
-      if (rows.some(row => identity(row) === item.identity)) {
-        try { await stopChildProcess(item.child, 1000, 1000) } catch (error) { failures.push(String(error)) }
-      }
-    }
-    for (let phase = 0; phase < 3; phase++) {
-      const current = collectMainDisplayProcesses(census(), observed)
-      if (!current.length) break
-      for (const row of current) try { process.kill(row.pid, phase < 2 ? 'SIGTERM' : 'SIGKILL') } catch (error) { if (error.code !== 'ESRCH') failures.push(String(error)) }
-      await wait(phase < 2 ? 500 : 200)
+      try { collectMainDisplayProcesses(census(), observed) } catch (error) { failures.push(String(error)) }
+      try {
+        if (item.stop) await item.stop(1000)
+        else await stopOwnedChild(item.child, 1000, true)
+        assert.equal(hasOwnedChildRetired(item.child, { group: true }), true, 'Owned child group retirement was not certified')
+      } catch (error) { failures.push(String(error)) }
     }
     if (failures.length) throw Error(failures.join('\n'))
   })()
@@ -158,9 +156,9 @@ async function main() {
     const executable = realpathSync(join(repo, 'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'))
     if (values.scene === 'native-interaction') { nativeExecutable = executable; observe() }
     electronChild = spawn(executable, spec.args, { cwd: repo, env: spec.env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
-    own(electronChild); report.launched = true
+    report.launched = true; own(electronChild)
     report.launch = { executable, sha256: hash(readFileSync(executable)), args: spec.args, rootPid: electronChild.pid, preservedHome: spec.env.HOME }
-    await superviseMainDisplayCapture({ inspect: observe, stop: stopOwned, capture: async signal => {
+    await superviseMainDisplayCapture({ inspect: observe, stop: stopOwned, cleanup: stopOwned, capture: async signal => {
       const readyEnd = Date.now() + 60000
       while (!existsSync(join(root, 'display.json'))) {
         signal.throwIfAborted()
@@ -179,15 +177,20 @@ async function main() {
       report.capture = { path: join(root, 'unpublished/proof.json'), sha256: hash(readFileSync(join(root, 'unpublished/proof.json'))), themes: proof.themes.length, screenshots: proof.captures.length }
       report.checksPassed = true
     } })
-  } catch (error) { report.failure = error.stack ?? String(error) }
+  } catch (error) { report.checksPassed = false; report.failure = error.stack ?? String(error) }
   finally {
     stop()
     try { await stopOwned() } catch (error) { report.cleanupFailure = String(error) }
     const rows = census()
+    if (rows.some(row => /\/SecurityAgent(?:\s|$)/u.test(row.command) && !preexistingSecurity.has(identity(row)))) {
+      securityAgentAppeared = true; report.checksPassed = false; report.failure ??= 'SecurityAgent appeared during terminal cleanup'
+    }
     report.processTree = [...observed.values()]
     report.remainingOwned = collectMainDisplayProcesses(rows, observed)
     report.unownedMarkerMatches = rows.filter(row => !observed.has(identity(row)) && row.command.includes(root))
-    report.cleanupPassed = !report.cleanupFailure && report.remainingOwned.length === 0 && report.unownedMarkerMatches.length === 0
+    report.ownedGroupCertificates = owned.map(item => ({ pid: item.child.pid, identity: item.identity, retired: hasOwnedChildRetired(item.child, { group: true }) }))
+    report.normalAppExitVerified = false
+    report.cleanupPassed = !report.cleanupFailure && report.ownedGroupCertificates.every(item => item.retired) && report.remainingOwned.length === 0 && report.unownedMarkerMatches.length === 0
     report.securityAgentAppeared = securityAgentAppeared
     report.changedProtectedFiles = protectedFiles.filter(pin => !existsSync(pin.path) || hash(readFileSync(pin.path)) !== pin.sha256)
     report.protectedFiles = protectedFiles
