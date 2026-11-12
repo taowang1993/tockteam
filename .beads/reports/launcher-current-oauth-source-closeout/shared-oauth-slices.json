@@ -1,0 +1,74 @@
+{
+  "baseline": "5e8530b9",
+  "head": "b0a622dbbff4f83b7348b1b9efc56728257626f4",
+  "sourceOnly": true,
+  "readOnlyAST": true,
+  "records": [
+    {
+      "file": "src/main.ts",
+      "wholeFileChanged": true,
+      "slices": [
+        {
+          "name": "userRaycastOAuthRegistrations",
+          "kind": "VariableDeclaration",
+          "bytes": 117,
+          "sha256": "760e524e7dd129ee68bf1c73e07adaf0eda40157b73435bde0ad016d4d38f257"
+        },
+        {
+          "name": "createMainLauncherSecretCodec",
+          "kind": "FunctionDeclaration",
+          "bytes": 563,
+          "sha256": "1e4ed41c2c727bdab69c614cde47a40c35645c77688dc5566cedd06ce1d9648e"
+        },
+        {
+          "name": "credentialCatalog",
+          "kind": "VariableDeclaration",
+          "bytes": 38,
+          "sha256": "31ede9c93c0d552eeef28e194c2ca94a8d1f8900f9c72c244c4348a5c5fbcb4f"
+        },
+        {
+          "name": "credentialInstallationId",
+          "kind": "VariableDeclaration",
+          "bytes": 44,
+          "sha256": "3abcd52eaa252114130e29de012431247618004b81373800810a47bd0fd2d321"
+        },
+        {
+          "name": "oauthRegistration",
+          "kind": "VariableDeclaration",
+          "bytes": 835,
+          "sha256": "f7ae5f4fbbbeebb5f2a94ecbc2f47c0d657a723288e67e4b83ed2718e12bee2d"
+        },
+        {
+          "name": "presentOAuth",
+          "kind": "PropertyAssignment",
+          "bytes": 888,
+          "sha256": "0d372f4b74b5c8888e9f98ad0fcd9992f4599eaa52284ee9767ba093fd6335d6"
+        },
+        {
+          "name": "oauthCredentials",
+          "kind": "PropertyAssignment",
+          "bytes": 655,
+          "sha256": "3e808532bf76d20dee3162a5e148e6b9ce56a6c4ca65e686ee363a5fd7210a32"
+        }
+      ],
+      "byteIdenticalOAuthSlices": true
+    },
+    {
+      "file": "src/user-raycast-install.ts",
+      "wholeFileChanged": true,
+      "slices": [
+        {
+          "name": "oauthTokens",
+          "kind": "MethodDeclaration",
+          "bytes": 2105,
+          "sha256": "7e328b5ff822113df640744d6c0b4014a8bc22e17508dfb80225a94af2dd4738"
+        }
+      ],
+      "byteIdenticalOAuthSlices": true
+    }
+  ],
+  "scope": "Targeted OAuth Main registration, presenter, credentials, secure codec and installation token-store method. Whole files contain unrelated changes; no whole-file equality is claimed.",
+  "testsExecuted": false,
+  "nativeEffects": false,
+  "wholeGoalComplete": false
+}

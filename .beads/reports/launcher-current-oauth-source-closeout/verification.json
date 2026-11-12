@@ -1,0 +1,708 @@
+{
+  "schema": "tockteam-oauth-source-closeout/v1",
+  "generatedAt": "2026-11-12",
+  "readOnly": true,
+  "issue": {
+    "id": "tockteam-qwzg.8.37",
+    "title": "Complete Independent PKCE and Token Ownership",
+    "priority": "P1",
+    "parent": "tockteam-qwzg.8",
+    "acceptanceExact": "Public behavior RED before each slice; full TokenSet fields/expiry/snapshots, PKCE S256/state and custom authorization requests with exact independent callback ownership, cancellation/timeouts/replay, secure extension/provider isolation and uninstall lifecycle, fake-only first-party child/Main tests, noEmit/all3 references. No full acceptance until current required proofs exist.",
+    "scopeNote": "The parent description expressly separates full source, actual native, final installed and release acceptance. It excludes live account/Keychain/GUI/third-party execution or installation authority, Raycast/com.raycast handler takeover, and proxy exception.",
+    "statusAtReadOnlyAudit": "in_progress"
+  },
+  "sourceLineage": {
+    "anchor": "5e8530b95cfdc6053dc15771cb3f00d19f61c1d0",
+    "head": "b0a622dbbff4f83b7348b1b9efc56728257626f4",
+    "headCommitTitle": "test(raycast): add signed collection EmptyView proof",
+    "isAncestor": true,
+    "oauthModules": 9,
+    "oauthTests": 22,
+    "focusedPaths": [
+      {
+        "path": "src/user-raycast-oauth-authorization-session.ts",
+        "bytes": 6099,
+        "worktreeSha256": "666549907f41ac52f9c34d9144b49188afacc69ed3914a7fef86cb5f9b0a53a3",
+        "baseBlob": "a1f2be991d010bd2e2a4e4f3af841efd317fbdc2",
+        "headBlob": "a1f2be991d010bd2e2a4e4f3af841efd317fbdc2",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "src/user-raycast-oauth-client.ts",
+        "bytes": 18350,
+        "worktreeSha256": "bf420980a2e232d698c5f24801a98c9676215d198ebe33bb9d869cad155484d3",
+        "baseBlob": "8dbcf01f89ebcc5066c9c5f4b3505a01e6d1b2a7",
+        "headBlob": "8dbcf01f89ebcc5066c9c5f4b3505a01e6d1b2a7",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "src/user-raycast-oauth-credential-contract.ts",
+        "bytes": 5684,
+        "worktreeSha256": "7dc754c78f47b9a703516441b25c5bc12f11d4ba501741d5ce45f183f68582dd",
+        "baseBlob": "518c5e24265e178b78c8dfbb21804034c6ba41d1",
+        "headBlob": "518c5e24265e178b78c8dfbb21804034c6ba41d1",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "src/user-raycast-oauth-credential-quota.ts",
+        "bytes": 2118,
+        "worktreeSha256": "2ef1044ee4f3e001ac4607a4b3e34d71dc3205e6e542496e926d3263651244c1",
+        "baseBlob": "3f75a0dff2b9990288918ec55559bdddd3b81bc1",
+        "headBlob": "3f75a0dff2b9990288918ec55559bdddd3b81bc1",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "src/user-raycast-oauth-credential-session.ts",
+        "bytes": 4632,
+        "worktreeSha256": "d91b7e117d36ce92d677706918e5e8db2c4b6ae629b2db5f033dece709a67cb6",
+        "baseBlob": "5dee1a816a3f28843a120489015b4a1557b8df7b",
+        "headBlob": "5dee1a816a3f28843a120489015b4a1557b8df7b",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "src/user-raycast-oauth-credentials.ts",
+        "bytes": 9899,
+        "worktreeSha256": "16aa6b4d00d88ae9f2bba27c8320f699a74d97c7ff2034fb61c16d0f4054c9fd",
+        "baseBlob": "a94efdb6b04da6b0d03f4777dc12d4baff64ded7",
+        "headBlob": "a94efdb6b04da6b0d03f4777dc12d4baff64ded7",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "src/user-raycast-oauth-host.ts",
+        "bytes": 2431,
+        "worktreeSha256": "18dd2e08619c2b28b773f948d73f7dd485452a6136b90b795384a5855ab6878d",
+        "baseBlob": "0bec883eaed9d9525fbc2b8a9c58c7e05e7f409f",
+        "headBlob": "0bec883eaed9d9525fbc2b8a9c58c7e05e7f409f",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "src/user-raycast-oauth-tokens.ts",
+        "bytes": 3808,
+        "worktreeSha256": "12b4da84cdf1e7d7ebd7fc00b2c214bd349632e95c36279017ed3fa5e7bad943",
+        "baseBlob": "a9b804adc3ed8e62d6aa671c15bce9fb5dbbffc4",
+        "headBlob": "a9b804adc3ed8e62d6aa671c15bce9fb5dbbffc4",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "src/user-raycast-oauth.ts",
+        "bytes": 15381,
+        "worktreeSha256": "dd9d329eaf8a03e35101d6c24ceba915f8d0b330643b3e7e4d46ba6972471c06",
+        "baseBlob": "390e15f948995582f4bddf4a8c89e849f83cca77",
+        "headBlob": "390e15f948995582f4bddf4a8c89e849f83cca77",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-authorization.test.ts",
+        "bytes": 8745,
+        "worktreeSha256": "9b8b565c3ff41efbb1b339f0a2d63d6c7d926e037a916995523dea88d7360b56",
+        "baseBlob": "c6fba6fa0356ad9e3f0375ffc8d212e32aa365fc",
+        "headBlob": "c6fba6fa0356ad9e3f0375ffc8d212e32aa365fc",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-authorizations.test.ts",
+        "bytes": 17334,
+        "worktreeSha256": "aff284f305dcabbe199571281484a6fe05bc65419cd7a1c9b8a0dfdd95165b24",
+        "baseBlob": "3016dbf3900e285be0eeefaa86ccfa149b58389e",
+        "headBlob": "3016dbf3900e285be0eeefaa86ccfa149b58389e",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-cleanup.test.ts",
+        "bytes": 16407,
+        "worktreeSha256": "390472bc14428a6720991b2256fc3b5dc848a64138e07e1deb6c9ba66925f690",
+        "baseBlob": "8a74296b757648e89cdbadb8809381f7f2b7d1bd",
+        "headBlob": "8a74296b757648e89cdbadb8809381f7f2b7d1bd",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-credential-capacity.test.ts",
+        "bytes": 8829,
+        "worktreeSha256": "35189a44914adfa7e015f75c6fa50c3ecb21ce276ca5ae4d7c86a2c84715e868",
+        "baseBlob": "27678076d433216e172769aecaf8b2aeef314408",
+        "headBlob": "27678076d433216e172769aecaf8b2aeef314408",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-credential-channel.test.ts",
+        "bytes": 14245,
+        "worktreeSha256": "ef66551c56a37736c22cdf8b16720d935253fd98aae28d489eb3610c49751aea",
+        "baseBlob": "5ab53950a551c330c2c0ad7711a39372f0d3e1a9",
+        "headBlob": "5ab53950a551c330c2c0ad7711a39372f0d3e1a9",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-credential-quota.test.ts",
+        "bytes": 3037,
+        "worktreeSha256": "ce7b35d5cb83a1f5c41a1a56b91f8d4fb098d95d3cdb516d7c6dace51ca6eecf",
+        "baseBlob": "68777f58822bb23116395062e55e665813dd5b45",
+        "headBlob": "68777f58822bb23116395062e55e665813dd5b45",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-credentials-install.test.ts",
+        "bytes": 8355,
+        "worktreeSha256": "f534051708e522de2df14beafa9c3c267ed45242af2df046547dbb5b8c1e1581",
+        "baseBlob": "6a10b489d52f6394e58431d0a5d74a422473fd11",
+        "headBlob": "6a10b489d52f6394e58431d0a5d74a422473fd11",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-credentials.test.ts",
+        "bytes": 17410,
+        "worktreeSha256": "8d0886bd7dd350e89675ef38545fa651d43b1832e931318a3b54ec4f259fed04",
+        "baseBlob": "9e9d17a8975e91414a50fb52978418791874e74b",
+        "headBlob": "9e9d17a8975e91414a50fb52978418791874e74b",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-host-main.test.ts",
+        "bytes": 8147,
+        "worktreeSha256": "5c371cfa1feae08002de5aae73f7e2ecc9044260418a70f0ac09bfa881312605",
+        "baseBlob": "2f8c5e92a9ddfc8fda1d395b88ccc2b879bf19dc",
+        "headBlob": "2f8c5e92a9ddfc8fda1d395b88ccc2b879bf19dc",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-host.test.ts",
+        "bytes": 5197,
+        "worktreeSha256": "26464f065e1617d33839e865e867ff7ed8e1849d05c32db4f0de1a22383b9ba4",
+        "baseBlob": "d42a608313d5da734e1ee28ac453dfdbe22d8ac2",
+        "headBlob": "d42a608313d5da734e1ee28ac453dfdbe22d8ac2",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-persistence-runtime.test.ts",
+        "bytes": 10809,
+        "worktreeSha256": "b3fa42e43da04668d994df18d00796b9f11a20e1fe1dbc75998a0e2b3d556bce",
+        "baseBlob": "3f72651470090f87cfd44e47de530c9af9fd10f6",
+        "headBlob": "3f72651470090f87cfd44e47de530c9af9fd10f6",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-persistence.test.ts",
+        "bytes": 11080,
+        "worktreeSha256": "ae35c2d395c45ec84c900e0f1bd89dbecc11618d94d0471b568fdbe0913aae80",
+        "baseBlob": "73e5c5a2294832d920dc71c65a84309f11bbff03",
+        "headBlob": "73e5c5a2294832d920dc71c65a84309f11bbff03",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-registration-channel.test.ts",
+        "bytes": 9772,
+        "worktreeSha256": "b821c6c50feddf4ace854393ddbf3602e579c8f80a226c338e5ff3863555ba83",
+        "baseBlob": "a00937480a7272257efb9366164d8541701f5dd5",
+        "headBlob": "a00937480a7272257efb9366164d8541701f5dd5",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-registration-runtime.test.ts",
+        "bytes": 15532,
+        "worktreeSha256": "196b5135bf3c10c1b9f7964fdf8519afd431fa0d80d35c0ce865cf221bd2e71d",
+        "baseBlob": "f0db34030442113ede16c979770b630b0a9fd10c",
+        "headBlob": "f0db34030442113ede16c979770b630b0a9fd10c",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-registration.test.ts",
+        "bytes": 24487,
+        "worktreeSha256": "ecff6eda3ae4eb66c72245325dd08a5bf8b65a4d311ede761e09ae7d9a999d85",
+        "baseBlob": "f07acf40e0d11142fef427f1c01346a2c1cb07db",
+        "headBlob": "f07acf40e0d11142fef427f1c01346a2c1cb07db",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-request-callback.test.ts",
+        "bytes": 17781,
+        "worktreeSha256": "4d9cc64dc902f6b6f2b8b0ca9cd108fbecd5b6ccb586adb19e67c33be4b97e40",
+        "baseBlob": "66e32a5015fdcf1fcca51e8e5c79f972e7ce0bb1",
+        "headBlob": "66e32a5015fdcf1fcca51e8e5c79f972e7ce0bb1",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-runtime.test.ts",
+        "bytes": 15452,
+        "worktreeSha256": "79ec5f2e659d018f34c737ee6ed5e857bfc8cf1d9cbc313dfd53d32ea758312d",
+        "baseBlob": "80087ab4f83438328168fa038d3b858e00b6bee9",
+        "headBlob": "80087ab4f83438328168fa038d3b858e00b6bee9",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-token-runtime.test.ts",
+        "bytes": 6715,
+        "worktreeSha256": "a9ddaa7a3a1a7a50942afc0a08a7a734f2c4101b9f4b5568b4194493763e0ce5",
+        "baseBlob": "ee36d0a7615d3a5d65e5e7e2bdc2b04c3b5887fd",
+        "headBlob": "ee36d0a7615d3a5d65e5e7e2bdc2b04c3b5887fd",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-token-set.test.ts",
+        "bytes": 9425,
+        "worktreeSha256": "cc17707553afd324c7ceb42a2709793dfe95afc7e8c910286b4a186f1bf69568",
+        "baseBlob": "2bcd3c8c638cfa55c5930162e2ed35352701376b",
+        "headBlob": "2bcd3c8c638cfa55c5930162e2ed35352701376b",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth-tokens.test.ts",
+        "bytes": 7414,
+        "worktreeSha256": "26ba821b41c7aa3186ef6be660f0dd84ab80543ddf54f85f329e729b018d9d95",
+        "baseBlob": "673a4e926f1446428c47d7b9f4dd3709df48b5dd",
+        "headBlob": "673a4e926f1446428c47d7b9f4dd3709df48b5dd",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-oauth.test.ts",
+        "bytes": 6490,
+        "worktreeSha256": "c2e2b47be5232346ed4d1807662bc6a5b9228f8853648755016472efdd9d3f12",
+        "baseBlob": "dbe34afeb7183ad6872148f54d8d8e84d141c931",
+        "headBlob": "dbe34afeb7183ad6872148f54d8d8e84d141c931",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      },
+      {
+        "path": "tests/user-raycast-owner-author.test.ts",
+        "bytes": 3596,
+        "worktreeSha256": "0768b1c8891eda0177e52f641e7bbaff8e2f4d625ed961c67fbd496c35551d3b",
+        "baseBlob": "4da82f4da96c6700a51a85db246ac06ca89d5e03",
+        "headBlob": "4da82f4da96c6700a51a85db246ac06ca89d5e03",
+        "baseToHeadByteIdentical": true,
+        "worktreeMatchesHead": true
+      }
+    ],
+    "comparison": "All 31 listed OAuth source/test paths are byte-identical at anchor and head; checked worktree bytes equal head. This is a focused OAuth path claim, not a whole-tree/whole-file claim."
+  },
+  "targetedSharedSource": {
+    "rootAstArtifact": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/collection-empty-view-archive-bind.noindex-9Rx5Lo/oauth-current-ast-root-review.json",
+      "bytes": 2429,
+      "sha256": "aebebf957c9490b321af91eecea11f12b3a5aa3d862e3fb086695cd7f8fd2a82"
+    },
+    "reviewResult": "Root AST/text comparison reports byte equality 5e8530b9→b0a622db for src/main.ts nodes userRaycastOAuthRegistrations, createMainLauncherSecretCodec, credentialCatalog, credentialInstallationId, oauthRegistration, presentOAuth, oauthCredentials, and src/user-raycast-install.ts method oauthTokens. It explicitly records whole files changed.",
+    "otherChangedSharedFiles": [
+      {
+        "path": "src/main.ts",
+        "claim": "whole file changed; changed hunks are HUD integration; OAuth nodes are covered only by targeted AST evidence above."
+      },
+      {
+        "path": "src/user-raycast-install.ts",
+        "claim": "whole file changed; adds saved-menu preparation; oauthTokens method is covered only by targeted AST evidence above."
+      },
+      {
+        "path": "src/trusted-raycast-compat-api.ts",
+        "claim": "diff is ActionPanel.Submenu integration; do not claim whole file unchanged."
+      },
+      {
+        "path": "src/user-raycast-contract.ts",
+        "claim": "diff adds submenu event/sequence contract; OAuth credential channel is separate."
+      },
+      {
+        "path": "src/user-raycast-manager.ts",
+        "claim": "diff adds submenu/HUD flow; do not claim whole file unchanged."
+      },
+      {
+        "path": "src/user-raycast-child.ts",
+        "claim": "diff adds submenu event serialization; OAuth uses separate private credential/session channel."
+      },
+      {
+        "path": "tests/fixtures/user-raycast-command-owner.ts",
+        "claim": "diff adds HUD presenter fixture field; do not claim whole fixture unchanged."
+      }
+    ]
+  },
+  "children": [
+    {
+      "id": "tockteam-qwzg.8.37.1",
+      "status": "closed",
+      "scope": "Complete TokenSet normalization/snapshots/expiry/cleanup foundation.",
+      "reports": [
+        ".beads/reports/2026-10-20-raycast-oauth-token-sets.md",
+        ".beads/reports/2026-10-20-raycast-oauth-token-sets.json"
+      ],
+      "sourceCommit": "3043858c",
+      "parentTests": "46/46",
+      "independent": "44/44 before final bounded delta; 16/16 after (overlapping)",
+      "noEmit": 0,
+      "bundled": "6 pass / 1 archive-config skip / 0 fail",
+      "review": "all three references applied; 4 confirmed findings fixed; 0 unresolved token-source findings",
+      "red": "initial camel-case public behavior check failed before implementation."
+    },
+    {
+      "id": "tockteam-qwzg.8.37.2",
+      "status": "closed",
+      "scope": "Owned immutable PKCE request and exact callback foundation.",
+      "reports": [
+        ".beads/reports/2026-10-20-raycast-oauth-requests.md",
+        ".beads/reports/2026-10-20-raycast-oauth-requests.json"
+      ],
+      "sourceCommit": "0c3957c4 + 33a3340f",
+      "parentTests": "65/65",
+      "independent": "65/65 earlier phase; 25/25 before final canonicality; 4/4 final public (overlap; phase-limited)",
+      "noEmit": 0,
+      "bundled": "6 pass / 1 archive-config skip / 0 fail",
+      "review": "all three references applied; 4 boundary findings fixed; 0 unresolved source findings",
+      "red": "public request/callback checks failed before implementation; real first-party child transport also checked."
+    },
+    {
+      "id": "tockteam-qwzg.8.37.3",
+      "status": "closed",
+      "scope": "Encrypted Host credential store and UserRaycastInstall lifecycle; injected test codec only.",
+      "reports": [
+        ".beads/reports/2026-10-20-raycast-oauth-credentials.md",
+        ".beads/reports/2026-10-20-raycast-oauth-credentials.json"
+      ],
+      "sourceCommit": "96fbd894",
+      "parentTests": "90/90 OAuth selection + 33/33 disjoint install lifecycle",
+      "independent": "25/25 overlapping",
+      "noEmit": 0,
+      "bundled": "6 pass / 1 archive-config skip / 0 fail",
+      "review": "all three references; 2 findings fixed; 0 unresolved",
+      "red": "only the recorded initial red is typed API-contract TS2339 (3 diagnostics). Later intermediate behavior failures were fixed, but are not a pre-code runtime RED."
+    },
+    {
+      "id": "tockteam-qwzg.8.37.4",
+      "status": "closed",
+      "scope": "SDK token persistence through existing private child/Manager/Main transport to Host storage.",
+      "reports": [
+        ".beads/reports/2026-10-20-raycast-oauth-persistence.md",
+        ".beads/reports/2026-10-20-raycast-oauth-persistence.json"
+      ],
+      "sourceCommit": "fc9e1aa8 + ce14ac19",
+      "parentTests": "115/115 OAuth + 33/33 disjoint lifecycle; separate quota final 1/1",
+      "independent": "25/25 + 19/19 + 1/1 overlapping",
+      "noEmit": 0,
+      "bundled": "6 pass / 1 archive-config skip / 0 fail",
+      "review": "all three references; 3 findings fixed; 0 unresolved",
+      "red": "public non-Linear token persistence behavior failed before source implementation."
+    },
+    {
+      "id": "tockteam-qwzg.8.37.5",
+      "status": "closed",
+      "scope": "Generic authorizationRequest from explicit Host registration; request creation only.",
+      "reports": [
+        ".beads/reports/2026-10-20-raycast-oauth-registrations.md",
+        ".beads/reports/2026-10-20-raycast-oauth-registrations.json"
+      ],
+      "sourceCommit": "d11b9f5d",
+      "parentTests": "133/133",
+      "independent": "51/51 focused + 18/18 independent (overlap)",
+      "noEmit": 0,
+      "bundled": "6 pass / 1 archive-config skip / 0 fail",
+      "review": "all three references; 0 confirmed findings",
+      "red": "public unavailable-registration behavior and real-child unavailable-transport checks failed before implementation."
+    },
+    {
+      "id": "tockteam-qwzg.8.37.6",
+      "status": "closed",
+      "scope": "Generic registered loopback Web authorization with first-party fake provider/presenter.",
+      "reports": [
+        ".beads/reports/2026-10-20-raycast-oauth-authorization.md",
+        ".beads/reports/2026-10-20-raycast-oauth-authorization.json"
+      ],
+      "sourceCommit": "52a93f2d + b6bc13b8 + e3383dff + 0eddf6cf",
+      "parentTests": "197/197",
+      "independent": "61/61 independent + 27/27 focused registration (overlap)",
+      "noEmit": 0,
+      "bundled": "8 pass / 1 archive-config skip / 0 fail",
+      "review": "all three references; 4 findings fixed; 0 open confirmed findings",
+      "red": "public unavailable-authorization and real-child private transport checks failed before implementation; each of four currentness defects had separate failing regressions."
+    }
+  ],
+  "criteria": [
+    {
+      "criterion": "Public behavior RED before each slice",
+      "status": "Met under the accepted child definitions: five behavior slices use pre-code runtime/public RED; credential foundation .3 explicitly uses intentional typed API-contract RED. No pre-code runtime RED is claimed for .3.",
+      "evidence": [
+        ".1 report Confirmed Findings: camel-case public behavior failed before implementation.",
+        ".2 report Verification: public request/callback RED and first-party child transport RED.",
+        ".3 report Verification: only intentional typed API contract RED (TS2339); no pre-implementation runtime public behavior RED is claimed.",
+        ".4 report/JSON: public non-Linear persistence RED.",
+        ".5 report: public unavailable-registration and first-party child transport RED.",
+        ".6 report: public unavailable-authorization and child private-transport RED."
+      ]
+    },
+    {
+      "criterion": "Full TokenSet fields, expiry and snapshots",
+      "status": "Met in source/fake-test scope.",
+      "evidence": [
+        ".1 report sections: implementation summary, Confirmed Findings, Verification; src/user-raycast-oauth-tokens.ts and tests/user-raycast-oauth-token-set.test.ts / tests/user-raycast-oauth-tokens.test.ts.",
+        "Current source/tests are byte-identical from 5e8530b9 to b0a622db."
+      ]
+    },
+    {
+      "criterion": "PKCE S256/state and custom authorization requests with exact independent callback ownership",
+      "status": "Met for explicit fake registration / loopback source path; broader public redirect schemes remain excluded.",
+      "evidence": [
+        ".2 Owned OAuth Authorization Requests report; .5 Generic PKCE Requests report; .6 Registered Loopback OAuth Authorization report.",
+        "Callback raw path correction: launcher-oauth-loopback-path report/verification; exact double-slash callback also exercised in signed fake-provider package proof.",
+        "Current tests include request-callback, authorization, registration and authorization-session tests listed in sourcePins."
+      ]
+    },
+    {
+      "criterion": "Cancellation, timeouts and replay",
+      "status": "Met for bounded source/fake-provider path.",
+      "evidence": [
+        ".2 report: single-use/per-client ownership, cancellation/timeout/occupied-port/presentation cleanup.",
+        ".6 report: cancel, timeout, replace/reconfigure/remove/shutdown, listener lease/cleanup retry; tests user-raycast-oauth-authorization.test.ts, user-raycast-oauth-authorizations.test.ts, user-raycast-oauth-runtime.test.ts."
+      ]
+    },
+    {
+      "criterion": "Secure extension/provider isolation and uninstall lifecycle",
+      "status": "Met with injected test codec and encrypted file fixture; no real Keychain/codec claim.",
+      "evidence": [
+        ".3 credentials report: encrypted identity and scoped remove/uninstall; tests user-raycast-oauth-credentials*.test.ts and user-raycast-oauth-credentials-install.test.ts.",
+        ".4 persistence report: same-provider fresh-client/child restoration and extension/provider/install isolation; tests persistence and credential channel/runtime suites."
+      ]
+    },
+    {
+      "criterion": "Fake-only first-party child/Main tests",
+      "status": "Met within source and simulated-provider scope.",
+      "evidence": [
+        ".3/.4/.5/.6 JSON proofs include private first-party runtime/child tests and Main-bound seams.",
+        ".8.37 Host report/json: 31 focused, 367 affected across 62 fixtures, 31 independent overlapping, 2 static matrix tests; noEmit0; fake fixed data only.",
+        "Signed loopback verification: actual packaged SDK + first-party command child + Node through Host Manager with a simulated provider; no desktop/app launch."
+      ]
+    },
+    {
+      "criterion": "noEmit and all three review references",
+      "status": "Met for recorded source/package slices; counts overlap and are not additive.",
+      "evidence": [
+        "All six child proofs record typecheck/noEmit exit 0 and all three references applied.",
+        ".8.37 Host report also records typecheck exit0 and all three review references. Loopback callback fix records 83 focused tests + TypeScript; signed package proof records strict signature and archive comparison."
+      ]
+    },
+    {
+      "criterion": "No full acceptance until current required proofs exist",
+      "status": "Bounded source/fake-provider criteria are satisfied. Full requirement, live-provider, native, installed-release, release and human acceptance remain false/open; the parent description expressly separates them.",
+      "evidence": [
+        "Every child report closes only its finite source slice; full acceptance remains false. Signed package verification sets desktopLaunched=false, liveProviderChecked=false, finalReleaseAcceptanceComplete=false."
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-token-sets.md",
+      "bytes": 7136,
+      "sha256": "688982957bb3193b1a5a0ad9e39b130f84feb3301d7e1004098875d0d5bc22bc"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-token-sets.json",
+      "bytes": 52048,
+      "sha256": "8e9a131ff5a27c2fec7515de30a6f8397952a0f625934b64754b255b27c85026"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-requests.md",
+      "bytes": 8669,
+      "sha256": "b5b33da84e5895fbb6fc9266c74ba47c5e3ac74d49a8375e3c54b2178ec6afbe"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-requests.json",
+      "bytes": 51246,
+      "sha256": "0a0df341d550790debe908d2c8b3e5ee0186d93771cfed4a1885d98bcecd2eb2"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-credentials.md",
+      "bytes": 7099,
+      "sha256": "0dac28579398a734e2aeda2ea9740837a691255a626dcc54bc64d4fe3498e31b"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-credentials.json",
+      "bytes": 29273,
+      "sha256": "cb557289249e61d494e6d17f8e0c522d8a2429bc9ce32b38e51a9de158475a85"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-persistence.md",
+      "bytes": 7590,
+      "sha256": "f8a53aac483c49abdf3423bfd92e6322d17cb197f85052a6782df5e80febff8d"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-persistence.json",
+      "bytes": 85793,
+      "sha256": "360e1874e23a3d627cd21cc7a230cd6b42497165ffa5c9bd3ec3bfde0468dfd8"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-registrations.md",
+      "bytes": 5117,
+      "sha256": "b50278f9f215e8d3ce871584fa4f7ce2c6d6a55267cef23de8ead85a1189ba83"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-registrations.json",
+      "bytes": 61433,
+      "sha256": "c2f08988415e6dd10cdd8c5375fb7118e7230052495edd58c84b5f25e301c6ca"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-authorization.md",
+      "bytes": 6705,
+      "sha256": "af01ed4fa9f691c044e557372f774bebd30aa8208f9fe94b1904d04d0ca060d7"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-authorization.json",
+      "bytes": 212945,
+      "sha256": "510686d1c4200b880abde474e4ead944baf7aa238cb5fc56dd1c6317163ba4bf"
+    },
+    {
+      "path": ".beads/reports/2026-10-21-raycast-oauth-host.md",
+      "bytes": 3725,
+      "sha256": "a6f17d549479246d6cfa2982ef7d29ee02eb4f8670cdb64cefca4370b2b10fbe"
+    },
+    {
+      "path": ".beads/reports/2026-10-21-raycast-oauth-host.json",
+      "bytes": 2414654,
+      "sha256": "1477edc3b914ae4b9bdb618ecf7a6114d35e84fb1981218af437ea20d8278f00"
+    },
+    {
+      "path": ".beads/reports/launcher-oauth-loopback-path/report.md",
+      "bytes": 2529,
+      "sha256": "e024f45559537903cc19c2cb8472434501561e30acba45d490b055d783954e43"
+    },
+    {
+      "path": ".beads/reports/launcher-oauth-loopback-path/verification.json",
+      "bytes": 3112,
+      "sha256": "dfbd0b098a6c867db1f14e150aef083683158782e53917c5aaae64805d05afdb"
+    },
+    {
+      "path": ".beads/reports/launcher-signed-oauth-loopback/report.md",
+      "bytes": 2140,
+      "sha256": "943689a408a1aeeaa67152822038795d20ea22fb89c584781d1734f5e8bbdb8a"
+    },
+    {
+      "path": ".beads/reports/launcher-signed-oauth-loopback/verification.json",
+      "bytes": 5917,
+      "sha256": "ee547753eff047236af6cfffbeef74a481c58cc71ab8f5e6d9eeb91d34e62cb5"
+    },
+    {
+      "path": ".beads/reports/launcher-signed-oauth-loopback/package-static.json",
+      "bytes": 7595,
+      "sha256": "5807c9e6025d7c46abe08949cc031d3ee3825efa84fad343ef39fb4c1801fc6e"
+    },
+    {
+      "path": ".beads/reports/launcher-signed-oauth-loopback/package-proof.json",
+      "bytes": 3156,
+      "sha256": "25921fc9cc5534df57f39fb70cf139dbd54c9381b39e7208f8ab1998c8c70bd8"
+    }
+  ],
+  "mainHostReport": {
+    "files": [
+      ".beads/reports/2026-10-21-raycast-oauth-host.md",
+      ".beads/reports/2026-10-21-raycast-oauth-host.json"
+    ],
+    "verifiedSummary": {
+      "focusedTests": "31 across 3 files",
+      "affectedTests": "367 across 62 Main-bound fixture consumers",
+      "independent": "31 overlapping",
+      "staticMatrixTests": 2,
+      "noEmitExit": 0,
+      "allThreeReviewReferencesApplied": true,
+      "remainingConfirmedFindings": 0,
+      "realProviderRegistrationSupplied": false,
+      "browserOrAccountAccess": false,
+      "Keychain": false,
+      "GUI": false,
+      "installedSmoke": false,
+      "fullGoal": false
+    }
+  },
+  "loopbackCorrection": {
+    "files": [
+      ".beads/reports/launcher-oauth-loopback-path/report.md",
+      ".beads/reports/launcher-oauth-loopback-path/verification.json"
+    ],
+    "fixedSource": "7a68bb6a",
+    "focusedTests": "83/83",
+    "publicSdkChild": "1/1 simulated-provider first-party command child",
+    "noEmitExit": 0,
+    "baselineDoubleSlash": "400",
+    "fixedDoubleSlash": "200",
+    "singleSlash": "404",
+    "malformed": "400",
+    "liveProvider": false,
+    "desktopLaunched": false
+  },
+  "signedFakeProviderProof": {
+    "files": [
+      ".beads/reports/launcher-signed-oauth-loopback/report.md",
+      ".beads/reports/launcher-signed-oauth-loopback/verification.json",
+      ".beads/reports/launcher-signed-oauth-loopback/package-static.json",
+      ".beads/reports/launcher-signed-oauth-loopback/package-proof.json"
+    ],
+    "product": "7a68bb6a",
+    "changedArchiveMembers": 7,
+    "unchangedArchiveMembers": 3888,
+    "exactCallbackBaseline": 400,
+    "exactCallbackCandidate": 200,
+    "wrongPath": 404,
+    "codeMatched": true,
+    "listenerClosed": true,
+    "ownedProcessGroupsRetired": true,
+    "fixtureRootsRemoved": true,
+    "liveProviderChecked": false,
+    "desktopLaunched": false,
+    "installed": false,
+    "finalReleaseAcceptanceComplete": false
+  },
+  "boundedScopeAndRemaining": [
+    "All behavior evidence is source + fake/simulated provider and first-party fixtures; signed package runtime is actual packaged SDK/command/Node through Host Manager but not a Desktop launch.",
+    "No real provider/account registration, token revocation, Keychain/safeStorage invocation, native GUI, installed release or human/final release acceptance is proven. Production Main registration/presenter/credential wiring exists and is covered by source/fake-provider evidence.",
+    "No Raycast/com.raycast callback takeover or proxy exception is introduced; Linear remains the only existing public pilot and its read-only gate is preserved.",
+    "Historical real Linear automatic-revocation/cleanup warning .6.6 remains unresolved. App/AppURI/custom-scheme routes are outside the approved scope.",
+    "No test, build, package or app was run for this audit. Counts are inherited report claims, not fresh test execution."
+  ],
+  "conclusion": {
+    "boundedSourceFakeProviderCriteriaSatisfied": true,
+    "eligibleForBoundedSourceClosure": true,
+    "substantiveSourceFindings": 0,
+    "processInterpretation": "The explicit .8.37.3 acceptance defines typed API-contract RED as the required foundation check. Root follows that settled child definition, records the exact three TS2339 diagnostics and does not rewrite them as runtime RED. This adds no compatibility exclusion or authority.",
+    "parentScopeInterpretation": "The current description specifies independent-Web PKCE source and secure ownership through child/Manager/Main, and expressly separates actual native, installed and release acceptance. Closing this bounded source milestone does not assert full acceptance.",
+    "liveProviderAcceptanceComplete": false,
+    "nativeAcceptanceComplete": false,
+    "installedReleaseAcceptanceComplete": false,
+    "humanAcceptanceComplete": false,
+    "requirementAcceptanceComplete": false,
+    "wholeGoalComplete": false
+  },
+  "sourceAudit": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/oauth-criterion-audit.noindex-MWC7Lk/audit.json",
+    "bytes": 32913,
+    "sha256": "750d82c3be59a45ed62a239724fe9e9a2e619322cc63d4e31993dab9689ca1de",
+    "originalRetained": true
+  },
+  "rootReadbackAtPublication": {
+    "head": "2751f63a4151ad62683e0586f36ce988373e9f47",
+    "inheritedProofHead": "b0a622dbbff4f83b7348b1b9efc56728257626f4",
+    "sourceAndTestsChanged": false,
+    "currentOAuthFilesReadBack": 31,
+    "evidenceFilesReadBack": 20,
+    "closedChildrenReadBack": 6,
+    "sharedASTFile": "shared-oauth-slices.json",
+    "sharedASTSha256": "aebebf957c9490b321af91eecea11f12b3a5aa3d862e3fb086695cd7f8fd2a82"
+  }
+}
