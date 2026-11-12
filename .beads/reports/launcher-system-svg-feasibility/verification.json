@@ -1,0 +1,381 @@
+{
+  "schema": "tockteam-system-svg-feasibility/v1",
+  "issue": "tockteam-qwzg.8.14.13.6.10.28",
+  "sourceCommit": "ded1ec5d43d77ec6d8d95e7b4b348ebc2b68fe00",
+  "repositoryHeadBeforeEvidence": "1dcffc32191d7828e0d117737daf1791e95eaadc",
+  "scope": "Five fixed first-party memory inputs; direct public AppKit/ImageIO capability trial, not product integration or complete SVG fidelity",
+  "inputCases": 5,
+  "apiPaths": 2,
+  "actualRuns": 2,
+  "host": {
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "sourcePins": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode.noindex-BaP5oe/svg-system-decode-probe.mm",
+      "bytes": 12414,
+      "sha256": "fde724ec274b4af6fcb0dee6d36204768777c9e047bcb8c4aa62e4446722bf60"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode.noindex-BaP5oe/run-svg-system-probe.mjs",
+      "bytes": 11708,
+      "sha256": "8c0b1dd151757f15babe6ea225edd4ee666b07cb37b2f6967a3e3e302adfe1c2"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode-orientation.noindex-8HQX83/svg-system-decode-probe.mm",
+      "bytes": 12413,
+      "sha256": "f39282a12969fcb8558f8749edb91a89ef7e64b4b5cb1a1481c0c14076c10c3d"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode-orientation.noindex-8HQX83/run-svg-system-probe.mjs",
+      "bytes": 11708,
+      "sha256": "46fafcb64c8f4f0e9fedd5c6375a81535f42f919ee9976aec3e576363ebd2806"
+    }
+  ],
+  "registry": {
+    "nsImageDirectSVGRegistered": true,
+    "nsImageAttemptsRequireDirectRegistration": true,
+    "imageSourceSvgTypes": [],
+    "nsImageSvgTypes": [
+      "public.svg-image"
+    ]
+  },
+  "cases": [
+    {
+      "name": "png-red-control",
+      "inputBytes": 202,
+      "nsImage": {
+        "decoded": true,
+        "representationClasses": [
+          "NSBitmapImageRep"
+        ],
+        "alphaPixels": 1024,
+        "nonGrayPixels": 1024,
+        "size": [
+          32,
+          32
+        ],
+        "decodeAttempted": true,
+        "drawCompleted": true,
+        "isValid": true,
+        "drawAttempted": true,
+        "withinDrawLimit": true
+      },
+      "imageSource": {
+        "sourceCreated": true,
+        "dimensions": [
+          32,
+          32
+        ],
+        "drawCompleted": true,
+        "nonGrayPixels": 1024,
+        "drawAttempted": true,
+        "sourceType": "public.png",
+        "withinDrawLimit": true,
+        "indexStatus": 0,
+        "alphaPixels": 1024,
+        "imageCreated": true,
+        "overallStatus": 0
+      }
+    },
+    {
+      "name": "svg-red-rectangle",
+      "inputBytes": 110,
+      "nsImage": {
+        "decoded": true,
+        "representationClasses": [
+          "_NSSVGImageRep"
+        ],
+        "alphaPixels": 1024,
+        "nonGrayPixels": 1024,
+        "size": [
+          32,
+          32
+        ],
+        "decodeAttempted": true,
+        "drawCompleted": true,
+        "isValid": true,
+        "drawAttempted": true,
+        "withinDrawLimit": true
+      },
+      "imageSource": {
+        "sourceCreated": true,
+        "dimensions": null,
+        "drawCompleted": false,
+        "nonGrayPixels": null,
+        "drawAttempted": false,
+        "sourceType": null,
+        "withinDrawLimit": false,
+        "indexStatus": null,
+        "alphaPixels": null,
+        "imageCreated": false,
+        "overallStatus": -4
+      }
+    },
+    {
+      "name": "svg-latin-a",
+      "inputBytes": 136,
+      "nsImage": {
+        "decoded": true,
+        "representationClasses": [
+          "_NSSVGImageRep"
+        ],
+        "alphaPixels": 106,
+        "nonGrayPixels": 0,
+        "size": [
+          32,
+          32
+        ],
+        "decodeAttempted": true,
+        "drawCompleted": true,
+        "isValid": true,
+        "drawAttempted": true,
+        "withinDrawLimit": true
+      },
+      "imageSource": {
+        "sourceCreated": true,
+        "dimensions": null,
+        "drawCompleted": false,
+        "nonGrayPixels": null,
+        "drawAttempted": false,
+        "sourceType": null,
+        "withinDrawLimit": false,
+        "indexStatus": null,
+        "alphaPixels": null,
+        "imageCreated": false,
+        "overallStatus": -4
+      }
+    },
+    {
+      "name": "svg-color-apple",
+      "inputBytes": 146,
+      "nsImage": {
+        "decoded": true,
+        "representationClasses": [
+          "_NSSVGImageRep"
+        ],
+        "alphaPixels": 374,
+        "nonGrayPixels": 372,
+        "size": [
+          32,
+          32
+        ],
+        "decodeAttempted": true,
+        "drawCompleted": true,
+        "isValid": true,
+        "drawAttempted": true,
+        "withinDrawLimit": true
+      },
+      "imageSource": {
+        "sourceCreated": true,
+        "dimensions": null,
+        "drawCompleted": false,
+        "nonGrayPixels": null,
+        "drawAttempted": false,
+        "sourceType": null,
+        "withinDrawLimit": false,
+        "indexStatus": null,
+        "alphaPixels": null,
+        "imageCreated": false,
+        "overallStatus": -4
+      }
+    },
+    {
+      "name": "svg-rli-pdi-hebrew",
+      "inputBytes": 155,
+      "nsImage": {
+        "decoded": true,
+        "representationClasses": [
+          "_NSSVGImageRep"
+        ],
+        "alphaPixels": 139,
+        "nonGrayPixels": 0,
+        "size": [
+          32,
+          32
+        ],
+        "decodeAttempted": true,
+        "drawCompleted": true,
+        "isValid": true,
+        "drawAttempted": true,
+        "withinDrawLimit": true
+      },
+      "imageSource": {
+        "sourceCreated": true,
+        "dimensions": null,
+        "drawCompleted": false,
+        "nonGrayPixels": null,
+        "drawAttempted": false,
+        "sourceType": null,
+        "withinDrawLimit": false,
+        "indexStatus": null,
+        "alphaPixels": null,
+        "imageCreated": false,
+        "overallStatus": -4
+      }
+    }
+  ],
+  "conclusion": {
+    "appKit": "Direct NSImage SVG registration and four painted SVG samples observed",
+    "imageIO": "No SVG image produced for the four samples; status -4",
+    "pngControl": "Both paths produced the full red 32x32 bitmap",
+    "productIntegrationComplete": false
+  },
+  "latinParity": {
+    "hostAlphaPixels": 88,
+    "nsImageAlphaPixels": 106,
+    "differingBytes": 90,
+    "maximumDifference": 145,
+    "hostPixelsSha256": "1dde249813cb6febe57531b0a93406bf37cb860e664858112ca5e15126e3b3ec",
+    "nsImagePixelsSha256": "7ca193644eb3a410c7d64a4875361d9c71d976302b9345fd63b841f8b9a78073",
+    "scope": "Already captured identical Latin SVG only; not broad parity"
+  },
+  "preExecutionCorrections": [
+    {
+      "severity": "P2",
+      "issue": "NSImage drawInRect returns void, not bool",
+      "fixed": "Corrected before the first compile; drawCompleted and actual pixels are separate"
+    },
+    {
+      "severity": "P2",
+      "issue": "Generic NSImage data loading can include filter-service formats",
+      "fixed": "Exact direct UTI registration required before attempts; corrected before first run"
+    }
+  ],
+  "orientation": {
+    "initialRunReturnedZero": true,
+    "initialImageWasVerticallyInverted": true,
+    "rootVisualInspectionCaught": true,
+    "followupChange": "NSGraphicsContext flipped:NO matches the actual bitmap context",
+    "followupReturnedZero": true,
+    "rootViewedUprightPreview": true,
+    "originalReceiptsUnchanged": true
+  },
+  "native": {
+    "frames": [
+      {
+        "name": "svg-color-apple",
+        "pixels": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkSAhwiQglnEiADMgAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgICFxYLB0oEAgEPAAAAAAABAAEVKwJFQXwKx1qrE/8ePAVhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+        "decoded": true,
+        "representationClasses": [
+          "_NSSVGImageRep"
+        ],
+        "alphaPixels": 374,
+        "nonGrayPixels": 372,
+        "size": [
+          32,
+          32
+        ],
+        "decodeAttempted": true,
+        "drawCompleted": true,
+        "isValid": true,
+        "drawAttempted": true,
+        "withinDrawLimit": true
+      },
+      {
+        "name": "svg-rli-pdi-hebrew",
+        "pixels": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABTAAAAowAAAKMAAACeAAAAiAAAAF0AAAAFAAAAAAAAAAAAAAAAAAAAPwAAALYAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAE0AAACjAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMgAAAD/AAAA/wAAAP8AAAD/AAAA/wAAALIAAAAAAAAAAAAAAAAAAAC9AAAA/wAAAN8AAAAnAAAAAAAAAAAAAAAAAAAAjgAAAP8AAABDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARgAAAEsAAABLAAAAUgAAAG8AAADqAAAA/gAAABMAAAAAAAAAAAAAAAgAAACwAAAA/wAAAOwAAAAtAAAAAAAAAAAAAACyAAAA/wAAABMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJYAAAD/AAAALAAAAAAAAAAAAAAAAAAAAE8AAAD/AAAA/wAAAOQAAAAeAAAACQAAAOkAAADfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAP8AAAA/AAAAAAAAAAAAAAAAAAAAvQAAAOgAAAC7AAAA/wAAANYAAACHAAAA/wAAAGMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAA/wAAAEIAAAAAAAAAAAAAACwAAAD/AAAAggAAAA0AAADRAAAA/wAAAP8AAADGAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAD/AAAAQgAAAAAAAAAAAAAAjQAAAP8AAAAiAAAAAAAAAB0AAADmAAAA/wAAAI4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAAAAP8AAABCAAAAAAAAAAAAAAC0AAAA/AAAAAMAAAAAAAAAAAAAADIAAAD0AAAA+wAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAA/wAAAEIAAAAAAAAAAAAAANQAAADnAAAAAAAAAAAAAAAAAAAAAAAAAG0AAAD/AAAAzgAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFYAAADxAAAA8QAAAPEAAADxAAAA8QAAAPkAAAD/AAAA9wAAAG4AAAAAAAAA9AAAAM8AAAAAAAAAAAAAAAAAAAAAAAAAAgAAAMcAAAD/AAAAewAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqgAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAAJwAAAA4AAAD/AAAAwQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALAAAAPUAAABmAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+        "decoded": true,
+        "representationClasses": [
+          "_NSSVGImageRep"
+        ],
+        "alphaPixels": 139,
+        "nonGrayPixels": 0,
+        "size": [
+          32,
+          32
+        ],
+        "decodeAttempted": true,
+        "drawCompleted": true,
+        "isValid": true,
+        "drawAttempted": true,
+        "withinDrawLimit": true
+      }
+    ],
+    "preview": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-system-svg-feasibility/native-system-preview.png",
+      "bytes": 6129,
+      "sha256": "5b989400fde707ce94e14e3127ace189dc2d1d919fa06be8a1b20b2307408eac",
+      "width": 528,
+      "height": 256,
+      "scale": 8,
+      "scope": "Two actual32px fixture bitmaps enlarged8x, not a Desktop screenshot"
+    }
+  },
+  "cleanup": {
+    "observedActorIdentities": 8,
+    "allGroupsRetired": true,
+    "bothRootsRemoved": true,
+    "repositoryUnchanged": true,
+    "securityAgentObserved": false
+  },
+  "receipts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode.noindex-BaP5oe/probe-supervision.json",
+      "bytes": 10856,
+      "sha256": "65b34c171be7fa8177a589510a43b712e981bcaed9aabb75df7315c8e86fc7be"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode.noindex-BaP5oe/probe-native.stdout.log",
+      "bytes": 42398,
+      "sha256": "624115ae49c247bf9f019cd8307501d60fd67895367164e480c70a68ce76391c"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode.noindex-BaP5oe/probe-native.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode.noindex-BaP5oe/probe-compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode.noindex-BaP5oe/probe-compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode.noindex-BaP5oe/pre-execution-review.json",
+      "bytes": 844,
+      "sha256": "fb418a4699faed6d78f90af9ecd8f5974fc96519ebd201a4e45f274a68dc1e28"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode-orientation.noindex-8HQX83/probe-supervision.json",
+      "bytes": 10443,
+      "sha256": "bc8f3664a2da3d6c845c6527686d79aabc6532c2672107bb587f82cba1654047"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode-orientation.noindex-8HQX83/probe-native.stdout.log",
+      "bytes": 42401,
+      "sha256": "617809bb7f1873ae0a9e1f1a1b0a1a716b9e42cc9b21031d07d3a7ef580e818b"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode-orientation.noindex-8HQX83/probe-native.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode-orientation.noindex-8HQX83/probe-compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode-orientation.noindex-8HQX83/probe-compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode-orientation.noindex-8HQX83/pre-execution-review.json",
+      "bytes": 741,
+      "sha256": "c8c1fa60d60f2f5dce2ca0e3d5f3f663470d91d8616083b134b6b448d830d124"
+    }
+  ],
+  "rawStages": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode.noindex-BaP5oe",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-system-decode-orientation.noindex-8HQX83"
+  ],
+  "next": "Architecture review must preserve closed-model parsing, input/work/offscreen limits, direct decoder gating, and existing supported images before any product integration",
+  "fullGoalComplete": false
+}
