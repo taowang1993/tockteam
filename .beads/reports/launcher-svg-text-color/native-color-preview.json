@@ -1,0 +1,175 @@
+{
+  "schema": "tockteam-svg-text-color-native-preview/v1",
+  "evidenceKind": "native-pixel contact sheet; not a Desktop UI screenshot",
+  "source": {
+    "tapPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-version-override-green.tap",
+    "tapBytes": 1131296,
+    "tapSha256": "e3ebda8b94b8d46624c9d9f55d8161de58d598cba3fd579ac9b62df50a503399",
+    "receiptPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-version-override-green.json",
+    "receiptBytes": 2758,
+    "receiptSha256": "43663a3aa088cc52cc0f3fc2c3fc389b9806b5ae97144e46ac6430848a8283a4",
+    "receiptTerminal": {
+      "code": 0,
+      "signal": null
+    },
+    "receiptRetired": true
+  },
+  "chart": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color-preview.noindex-WWvrzv/color-preview.png",
+    "width": 624,
+    "height": 420,
+    "bytes": 14305,
+    "sha256": "71c1c197f4f85a2dc6111469cf84625369f7a2f4ad356e7041b4ade11618badf",
+    "grid": {
+      "columns": 3,
+      "rows": 2,
+      "order": "row-major",
+      "frameScale": 6,
+      "framePixels": [
+        32,
+        32
+      ],
+      "cellPixels": [
+        192,
+        192
+      ],
+      "paddingPixels": 12,
+      "gapPixels": 12
+    },
+    "background": {
+      "kind": "opaque gray checkerboard",
+      "squarePixels": 8,
+      "colorsRGB": [
+        [
+          232,
+          232,
+          232
+        ],
+        [
+          200,
+          200,
+          200
+        ]
+      ]
+    },
+    "frameOrder": [
+      "user-space red-blue gradient retains the CoreText emoji palette",
+      "emoji clip path clips a red rectangle with paint-independent alpha",
+      "luminance mask with emoji text yields visible red coverage",
+      "COLR foreground uses the SVG gradient beside its red palette",
+      "COLR foreground stop opacity and palette fill opacity each apply once",
+      "rotated COLR gradient stays aligned with its SVG paint"
+    ],
+    "framePlacements": [
+      {
+        "name": "user-space red-blue gradient retains the CoreText emoji palette",
+        "x": 12,
+        "y": 12
+      },
+      {
+        "name": "emoji clip path clips a red rectangle with paint-independent alpha",
+        "x": 216,
+        "y": 12
+      },
+      {
+        "name": "luminance mask with emoji text yields visible red coverage",
+        "x": 420,
+        "y": 12
+      },
+      {
+        "name": "COLR foreground uses the SVG gradient beside its red palette",
+        "x": 12,
+        "y": 216
+      },
+      {
+        "name": "COLR foreground stop opacity and palette fill opacity each apply once",
+        "x": 216,
+        "y": 216
+      },
+      {
+        "name": "rotated COLR gradient stays aligned with its SVG paint",
+        "x": 420,
+        "y": 216
+      }
+    ]
+  },
+  "inputFormat": {
+    "width": 32,
+    "height": 32,
+    "strideBytes": 128,
+    "channels": "RGBA",
+    "rowOrder": "top-to-bottom",
+    "alpha": "premultiplied"
+  },
+  "compositing": "For each source pixel, outputRGB = premultipliedSourceRGB + checkerRGB * (255-alpha)/255, rounded to nearest integer; output alpha is 255. Each source pixel is expanded to a 6x6 block by nearest-neighbor sampling.",
+  "validation": {
+    "exactFrameCount": 6,
+    "everyInputFrameBytes4096": true,
+    "transparentPixelsWithNonzeroRGB": 0,
+    "nonPremultipliedPixels": 0,
+    "pngSignatureChunksAndCRCChecked": true,
+    "decompressedPixelsExactlyMatchExpected": true,
+    "outputAllOpaque": true
+  },
+  "frames": [
+    {
+      "name": "user-space red-blue gradient retains the CoreText emoji palette",
+      "width": 32,
+      "height": 32,
+      "strideBytes": 128,
+      "inputBytes": 4096,
+      "inputPixelSha256": "bde629fcf462067e5e40592d7c0394576c703b6af2b576e9cf0dd557a3c3c25e",
+      "alphaPixels": 382
+    },
+    {
+      "name": "emoji clip path clips a red rectangle with paint-independent alpha",
+      "width": 32,
+      "height": 32,
+      "strideBytes": 128,
+      "inputBytes": 4096,
+      "inputPixelSha256": "fad6df0e13349d690760ead86e1fc0da2f8cc853db96a8bf21e8a38d69c74350",
+      "alphaPixels": 382
+    },
+    {
+      "name": "luminance mask with emoji text yields visible red coverage",
+      "width": 32,
+      "height": 32,
+      "strideBytes": 128,
+      "inputBytes": 4096,
+      "inputPixelSha256": "e0029dbfcb80c02cc26aa2d5cbccd68831b41eb2d8593a076e6669187e393597",
+      "alphaPixels": 377
+    },
+    {
+      "name": "COLR foreground uses the SVG gradient beside its red palette",
+      "width": 32,
+      "height": 32,
+      "strideBytes": 128,
+      "inputBytes": 4096,
+      "inputPixelSha256": "3835a5633c5e4b85041cee7a77c9adb91058f4ea6bc6f85bb59394eac6dfef2b",
+      "alphaPixels": 256
+    },
+    {
+      "name": "COLR foreground stop opacity and palette fill opacity each apply once",
+      "width": 32,
+      "height": 32,
+      "strideBytes": 128,
+      "inputBytes": 4096,
+      "inputPixelSha256": "b75c13c43f61400f72477b551c1b3d7527f19a1c5818a6685752a111fc793138",
+      "alphaPixels": 256
+    },
+    {
+      "name": "rotated COLR gradient stays aligned with its SVG paint",
+      "width": 32,
+      "height": 32,
+      "strideBytes": 128,
+      "inputBytes": 4096,
+      "inputPixelSha256": "3eacdd196108a98494657c09029635b452494232c3ddb3e936893ec50c252e22",
+      "alphaPixels": 256
+    }
+  ],
+  "publication": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-svg-text-color/native-color-preview.png",
+    "rootVisuallyInspected": true,
+    "independentOpaqueOutputPixelsVerified": 37080
+  }
+}

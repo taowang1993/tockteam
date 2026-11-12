@@ -1,0 +1,536 @@
+{
+  "schema": "tockteam-svg-text-color-source-checkpoint/v1",
+  "sourceCommit": "606f8ebba8a5ef0c5e7963769ea17bd40d4d5ec4",
+  "priorBasicSource": "42c7259b09449b0ca29264b59431635c2697f8a5",
+  "sourceFiles": [
+    {
+      "path": "src/user-raycast-menu-svg-clip.h",
+      "bytes": 10599,
+      "sha256": "a54c6f087a9a3e8a0fb44e77792a8b67589d0dd8b154163f37ed0723ccb30a93",
+      "mode": 420
+    },
+    {
+      "path": "src/user-raycast-menu-svg-draw.h",
+      "bytes": 45711,
+      "sha256": "57344297775e1f5ca43a460ca97461aa3d6bf2eac633b431fc993a626119f9ae",
+      "mode": 420
+    },
+    {
+      "path": "src/user-raycast-menu-svg-gradient.h",
+      "bytes": 16100,
+      "sha256": "24930e5cfb00712fdead4f691dd9cc0358dc5f94732dcd0c1e85562e3889f323",
+      "mode": 420
+    },
+    {
+      "path": "src/user-raycast-menu-svg-text-glyph.h",
+      "bytes": 1013,
+      "sha256": "2c2f4393ccee74ac97e5c45daa1ea82cbe7649b47b7266c755cee0e922de703e",
+      "mode": 420
+    },
+    {
+      "path": "src/user-raycast-menu-svg-text-native.h",
+      "bytes": 17544,
+      "sha256": "ce1f6ccf429c06eb8d0746db1e81cdcb19553860f7d2e02ba58b0db323d9172e",
+      "mode": 420
+    },
+    {
+      "path": "src/user-raycast-menu-svg-walk.h",
+      "bytes": 32517,
+      "sha256": "974e7697e13fbb651ad237b1c863e95b90ff515ae2a9362446335a7bcfa34409",
+      "mode": 420
+    },
+    {
+      "path": "tests/fixtures/user-raycast-svg-color-font.ttf",
+      "bytes": 916,
+      "sha256": "e18582c60d19ef58f1d577163c00e3b46e04d8d2a736d61ba017feb8d8f3face",
+      "mode": 420
+    },
+    {
+      "path": "tests/user-raycast-svg-text-outline-native.test.ts",
+      "bytes": 65396,
+      "sha256": "3abb9db74f6e623302e8f5089969a35eacd763eeafd0e6fb6a5ba5431ee89570",
+      "mode": 420
+    },
+    {
+      "path": "tests/user-raycast-svg-text-render-native.test.ts",
+      "bytes": 83749,
+      "sha256": "5ced71afc7a407a6811c76f49744a36e772426761accac5c46efddd74012f20f",
+      "mode": 420
+    }
+  ],
+  "gitBlobsVerified": true,
+  "scope": {
+    "fixedSourceAndNativeArtwork": true,
+    "drawRenderCalled": false,
+    "desktop": false,
+    "signed": false,
+    "installed": false,
+    "actualCOLRv1Rendering": false,
+    "fullSVG": false,
+    "fullSDK": false,
+    "fullGoal": false,
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "controls": 6,
+    "remainingFamilies": 13
+  },
+  "checks": {
+    "distinctTestsPassed": 19,
+    "skipped": 0,
+    "synthetic": {
+      "vectors": 117,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-foreground-bounds.json",
+        "bytes": 3513,
+        "sha256": "7628070c9331276ba11f4264d1af71506ab60011c8938581e24b75ef3319fb08"
+      },
+      "selection": "passing outline subtest; enclosing native compile setup failure retained; native replacement is the later pass"
+    },
+    "native": {
+      "cases": 192,
+      "svgCases": 177,
+      "baselineReferences": 11,
+      "colorReferences": 4,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-version-override-green.json",
+        "bytes": 2758,
+        "sha256": "43663a3aa088cc52cc0f3fc2c3fc389b9806b5ae97144e46ac6430848a8283a4"
+      },
+      "metadataOverrideCase": "public CTFontCopyTable fault injection proves refusal before drawing; no actual COLRv1 rendering claim"
+    },
+    "related": {
+      "files": 16,
+      "tests": 17,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/final-color-related.json",
+        "bytes": 15846,
+        "sha256": "e68f0201199508d932356916037093fc1db35d9d9e3cbde4319c813ee166897e"
+      }
+    },
+    "types": {
+      "startedAt": "2026-11-12T13:20:35.151Z",
+      "endedAt": "2026-11-12T13:20:43.855Z",
+      "args": [
+        "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+        "--project",
+        "tsconfig.json",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ],
+      "outcome": {
+        "code": 0,
+        "signal": null
+      },
+      "error": null,
+      "retired": true,
+      "bytes": 0
+    },
+    "bridge": {
+      "schema": "raycast-menu-native-compile-only/v1",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm",
+        "dev": "16777234",
+        "ino": "388964512",
+        "uid": "501",
+        "mode": 420,
+        "size": "34434",
+        "mtimeNs": "1794115516074463937",
+        "ctimeNs": "1794115516074463937",
+        "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c"
+      },
+      "compiler": {
+        "path": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "args": [
+          "-arch",
+          "arm64",
+          "-arch",
+          "x86_64",
+          "-mmacosx-version-min=12.0",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-std=c++17",
+          "-O2",
+          "-fobjc-arc",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-bundle",
+          "-undefined",
+          "dynamic_lookup",
+          "-I",
+          "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+          "-framework",
+          "Foundation",
+          "-framework",
+          "AppKit",
+          "-framework",
+          "CoreGraphics",
+          "-framework",
+          "CoreText",
+          "/Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm",
+          "-o",
+          "/private/var/tmp/tockteam-menu-native-compile.noindex-UA0eU9/menu-native.node"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "diagnosticBytes": 0
+      },
+      "artifact": {
+        "bytes": 1448384,
+        "sha256": "2359d4879d27c6b49db49ca316c5453c5fc404cf5a72a67bd4111ef6f9201e28",
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "mode": 493
+      },
+      "processGroupRetired": true,
+      "privateRootRemoved": true,
+      "runtimeRoot": {
+        "path": "/private/var/tmp/tockteam-menu-native-compile.noindex-UA0eU9",
+        "identity": {
+          "dev": 16777234,
+          "ino": 588986511,
+          "uid": 501,
+          "mode": 448
+        }
+      }
+    },
+    "protection": {
+      "at": "2026-11-12T13:27:05.345Z",
+      "tracked": 16903,
+      "outputs": 207,
+      "staged": 5,
+      "unchanged": true
+    },
+    "review": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-final-source-review.json",
+      "bytes": 3948,
+      "sha256": "d88bcf3a64f3763a3b7ce027fbc116e54cb7f14e9b7b96441d2937bcaf216e1a"
+    },
+    "sourceCommitReceipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-final-source-commit.json",
+      "bytes": 2059,
+      "sha256": "87656a2b5bdf94f5917ff61f464ba857e020f4a01b8fd12885f6af2049b144d9"
+    }
+  },
+  "pixelChecks": {
+    "alphaClipDifferences": 0,
+    "luminanceAlphaDifferences": 0,
+    "reference": "actual direct CoreText Helvetica20 emoji RGBA",
+    "preview": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-svg-text-color/native-color-preview.png",
+      "bytes": 14305,
+      "sha256": "71c1c197f4f85a2dc6111469cf84625369f7a2f4ad356e7041b4ade11618badf"
+    },
+    "metadata": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-svg-text-color/native-color-preview.json",
+      "bytes": 5579,
+      "sha256": "7d768f1a1b2b104c08b90401bc2532f22f723f05f672986250a9f1de4425efff"
+    },
+    "rootVisuallyInspected": true,
+    "independentOpaqueOutputPixelsVerified": 37080
+  },
+  "findings": [
+    {
+      "number": 1,
+      "priority": "P2",
+      "name": "Empty COLRv0 base bounds must include actual layer ink",
+      "red": "color-foreground-admitted-red",
+      "verified": "191 native color-foreground-bounds-r2",
+      "status": "fixed"
+    },
+    {
+      "number": 2,
+      "priority": "P2",
+      "name": "Resolved vector paint union must ignore palette-only source opacity",
+      "red": "palette-opacity-union-red-r2",
+      "verified": "117 data vectors in color-foreground-bounds",
+      "status": "fixed"
+    },
+    {
+      "number": 3,
+      "priority": "P2",
+      "name": "COLRv1 replacement cannot use legacy layer bounds",
+      "red": "color-version-override-red",
+      "verified": "192 native color-version-override-green; metadata refusal only, no COLRv1 rendering claim",
+      "status": "fixed"
+    }
+  ],
+  "remainingMaterialFindings": 0,
+  "history": [
+    {
+      "label": "green-color-gradient",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/green-color-gradient.json",
+        "bytes": 3626,
+        "sha256": "fd8922eb0169e303fc64e3efe76200f8c3a0d8f6ae2b31aa2b3a9aba253bd0b0"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/green-color-gradient.tap",
+        "bytes": 963995,
+        "sha256": "1c1039836f4b84bd801689810fad0f57ef247ab17e4d0e1ca1b05c43df0bef92"
+      }
+    },
+    {
+      "label": "color-effects-expanded",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-effects-expanded.json",
+        "bytes": 3873,
+        "sha256": "4c018d23d349d6993ba9c37c7d13e8130e97dcd5795af9337915d34f487cbf29"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-effects-expanded.tap",
+        "bytes": 1017295,
+        "sha256": "9888a946bbaf54d6f75a050909852e731671797839c47111629ef12a8ea41371"
+      }
+    },
+    {
+      "label": "color-effects-corrected",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-effects-corrected.json",
+        "bytes": 3636,
+        "sha256": "b7ef076dc0ace41af8ef3e5931d1907f54143bf0f2d5867ecb4fe9057776f547"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-effects-corrected.tap",
+        "bytes": 1016600,
+        "sha256": "78b719125f08405799db6eb2dcfe082b13dd1d400e180d65f92f04eff2ed4473"
+      }
+    },
+    {
+      "label": "palette-opacity-union-red",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/palette-opacity-union-red.json",
+        "bytes": 2748,
+        "sha256": "ada3f768e93742be25d460d8052cd5fbc8c389c4766c9e8d9553bcf506482808"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/palette-opacity-union-red.tap",
+        "bytes": 1575,
+        "sha256": "06d55c44cbd48acbc78f952ec8bb2fd10ee5d19bc9edeaeedee0977efb13a29c"
+      }
+    },
+    {
+      "label": "palette-opacity-union-red-r2",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/palette-opacity-union-red-r2.json",
+        "bytes": 2757,
+        "sha256": "8f40833f564273354d5494665b5da7676cfab664a5315fbd579d6d2295fe6c9b"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/palette-opacity-union-red-r2.tap",
+        "bytes": 1562,
+        "sha256": "4d4518fa88c665bcba00138c34fc7bd497e97d44563182cf09937f004df73d86"
+      }
+    },
+    {
+      "label": "color-foreground-font",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-foreground-font.json",
+        "bytes": 3750,
+        "sha256": "60299cccca25d5ac74a227032fee8a25fc1ab460373abfe942ce967db5a7ed4c"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-foreground-font.tap",
+        "bytes": 1114778,
+        "sha256": "d8c18ba4e849a937e493b337ddd211f1c9f71235c4d78f0868fd04308c60c045"
+      }
+    },
+    {
+      "label": "color-foreground-reference",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-foreground-reference.json",
+        "bytes": 2752,
+        "sha256": "d577640910e8182ca159dd32e7fc77d499a3d81a1ac391a444cf4974ffab110a"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-foreground-reference.tap",
+        "bytes": 1108708,
+        "sha256": "2148bf93629353fa584fe2acd093822eab8b77c5c47afe281020acbae2abab35"
+      }
+    },
+    {
+      "label": "color-font-lookup",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-font-lookup.json",
+        "bytes": 2605,
+        "sha256": "7054df31ccdac8f18c4249555eac784210035382c6f1a896d41e4dd83d02ac38"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-font-lookup.tap",
+        "bytes": 1121317,
+        "sha256": "52913b6aa6788745d2f60933785426e0086fed82c9b22f534b80abbbb76617ed"
+      }
+    },
+    {
+      "label": "color-foreground-admitted-red",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-foreground-admitted-red.json",
+        "bytes": 2761,
+        "sha256": "40de9d73d566b841cc21b0245170d6f66419d8907ad7fdd7512b7a34e70ec53e"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-foreground-admitted-red.tap",
+        "bytes": 1121300,
+        "sha256": "e116f3887a01bbff16d20c2bd0500b2cf0b525ea179483aee481fea6e4bc8cb3"
+      }
+    },
+    {
+      "label": "color-foreground-bounds",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-foreground-bounds.json",
+        "bytes": 3513,
+        "sha256": "7628070c9331276ba11f4264d1af71506ab60011c8938581e24b75ef3319fb08"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-foreground-bounds.tap",
+        "bytes": 3133,
+        "sha256": "638b47872201352ae69ca441a8dc62417b8f8fc83e60fafc2cf871451e6ac061"
+      }
+    },
+    {
+      "label": "color-foreground-bounds-r2",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-foreground-bounds-r2.json",
+        "bytes": 2872,
+        "sha256": "dfad04d3151396505aaae755171259baac983ac2ce767036182214ab4b540de3"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-foreground-bounds-r2.tap",
+        "bytes": 1120831,
+        "sha256": "6768a22d122470b1788bf9b143af79d505c89081e73cd38e10349a6c7febcb1e"
+      }
+    },
+    {
+      "label": "color-version-override-red",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-version-override-red.json",
+        "bytes": 2752,
+        "sha256": "2168242176ce8ca192026798295649a541cd2e2239a49cbe85e80d1fbeacabab"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-version-override-red.tap",
+        "bytes": 1131814,
+        "sha256": "106f642c898c5c22fc7fc16ccc3f67d3d0c4788dd43cdccdcdd138c58300d321"
+      }
+    },
+    {
+      "label": "color-version-override-green",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-version-override-green.json",
+        "bytes": 2758,
+        "sha256": "43663a3aa088cc52cc0f3fc2c3fc389b9806b5ae97144e46ac6430848a8283a4"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-version-override-green.tap",
+        "bytes": 1131296,
+        "sha256": "e3ebda8b94b8d46624c9d9f55d8161de58d598cba3fd579ac9b62df50a503399"
+      }
+    },
+    {
+      "label": "final-color-related",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/final-color-related.json",
+        "bytes": 15846,
+        "sha256": "e68f0201199508d932356916037093fc1db35d9d9e3cbde4319c813ee166897e"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/final-color-related.tap",
+        "bytes": 9591,
+        "sha256": "f047249adaaf1171126abf04881d04b384c60d5dfda59536a29e7d98713c05b0"
+      }
+    }
+  ],
+  "fontFixture": {
+    "path": "tests/fixtures/user-raycast-svg-color-font.ttf",
+    "bytes": 916,
+    "sha256": "e18582c60d19ef58f1d577163c00e3b46e04d8d2a736d61ba017feb8d8f3face",
+    "firstParty": true,
+    "registrationScope": "process only; explicit unregister before normal reader exit; private copy removed with owned root",
+    "generator": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/colr-probe-v3.noindex-GfeG4t/generate-colr-font.mjs",
+      "bytes": 25797,
+      "sha256": "b76fb93d196ae1a09a1b6d546d9afb5b9b97698b88342273f8abd4e6ff4c96c4"
+    },
+    "manifest": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/colr-probe-v3.noindex-GfeG4t/manifest.json",
+      "bytes": 5420,
+      "sha256": "4194532de0246ba9d4f9ca4ffee0927de7df7aea24678308366e49ed644b505b"
+    }
+  },
+  "signedAppUnchanged": true,
+  "admittedColorRed": {
+    "receipt": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-foreground-admitted-red.json",
+    "tap": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-color.noindex-ZrNuRX/color-foreground-admitted-red.tap",
+    "tapSha256": "e116f3887a01bbff16d20c2bd0500b2cf0b525ea179483aee481fea6e4bc8cb3",
+    "fontFixtureVersion": 3,
+    "directReference": {
+      "name": "CoreText synthetic COLR blue foreground reference",
+      "alphaPixels": 256,
+      "pixelSha256": "d4a55190207e3d71dca3927ede45be29769897174c42b36debbe931c0556db18",
+      "nativeColorRuns": [
+        {
+          "actualFontName": "TockSVGColorProbe-Regular",
+          "glyphBounds": [
+            {
+              "y": 0,
+              "x": 0,
+              "width": 0,
+              "height": 0
+            }
+          ],
+          "colorFont": true,
+          "runImageBounds": {
+            "y": 0,
+            "x": 0,
+            "width": 0,
+            "height": 0
+          },
+          "ordinaryPathExists": [
+            false
+          ],
+          "ordinaryPathHasInk": [
+            false
+          ],
+          "positions": [
+            {
+              "lineY": 0,
+              "lineX": 0,
+              "drawY": 8,
+              "drawX": 2
+            }
+          ],
+          "glyphIDs": [
+            1
+          ],
+          "actualFontTypeVerified": true,
+          "actualFontSize": 20,
+          "stringIndices": [
+            0
+          ]
+        }
+      ]
+    },
+    "host": {
+      "name": "COLR foreground uses solid SVG blue beside its red palette",
+      "walked": true,
+      "alphaPixels": 0,
+      "characters": [
+        []
+      ],
+      "nativeGlyphDraws": 0
+    },
+    "independentRectangle": {
+      "name": "two-color rectangle font reference",
+      "alphaPixels": 256,
+      "pixelSha256": "d4a55190207e3d71dca3927ede45be29769897174c42b36debbe931c0556db18"
+    },
+    "referenceExactlyMatchesRectangle": true,
+    "invalidEarlierHostFallbackAlphaPixels": 181,
+    "explanation": "The assertion message repeats earlier attempts. The valid version-3 control has 256 color pixels and the Host has zero ink/empty ownership. Earlier unsuitable fixtures produced 128 blue reference pixels and 181 fallback-font Host pixels."
+  }
+}
