@@ -7,6 +7,7 @@
 
 static NSUInteger failures = 0;
 static NSUInteger cases = 0;
+static NSUInteger permissionCases = 0;
 static NSUInteger fakeSends = 0;
 
 #define CHECK(condition) do { if (!(condition)) { \
@@ -102,6 +103,55 @@ static TockTeamSystemURLResult Run(FakeState *state, id approved,
   return TockTeamDeliverFixtureURL(approved, target, url, current, address, permission, send);
 }
 
+static TockTeamSystemURLPermissionOutcome RunPermission(FakeState *state, id approved,
+  id target, BOOL omitCurrent = NO, BOOL omitAddress = NO, BOOL omitPermission = NO) {
+  TockTeamSystemURLCurrent current = nil;
+  TockTeamSystemURLAddress address = nil;
+  TockTeamSystemURLPermission permission = nil;
+  if (!omitCurrent) current = ^BOOL(NSDictionary *candidate) {
+    state->currentChecks++;
+    CHECK([candidate isEqual:target]);
+    return state->current;
+  };
+  if (!omitAddress) address = ^NSAppleEventDescriptor *(pid_t pid) {
+    state->addressCalls++;
+    CHECK(pid == [target[@"pid"] intValue]);
+    if (state->invalidateOnAddress) state->current = NO;
+    if (state->badAddress == 1) return [NSAppleEventDescriptor descriptorWithProcessIdentifier:123];
+    if (state->badAddress == 2) return [NSAppleEventDescriptor descriptorWithDescriptorType:typeProcessSerialNumber
+      bytes:&state->serial length:1];
+    if (state->badAddress == 3) return nil;
+    if (state->badAddress == 4) {
+      ProcessSerialNumber empty = {};
+      return [NSAppleEventDescriptor descriptorWithDescriptorType:typeProcessSerialNumber
+        bytes:&empty length:sizeof(empty)];
+    }
+    return AddressFor(state);
+  };
+  if (!omitPermission) permission = ^OSStatus(const AEAddressDesc *addressValue,
+    AEEventClass eventClass, AEEventID eventID, Boolean askUserIfNeeded) {
+    state->permissionCalls++;
+    CHECK(addressValue && addressValue->descriptorType == typeProcessSerialNumber);
+    CHECK(addressValue && AEGetDescDataSize(addressValue) == sizeof(ProcessSerialNumber));
+    CHECK(eventClass == kInternetEventClass && eventID == kAEGetURL);
+    CHECK(askUserIfNeeded == true);
+    if (state->invalidateOnPermission) state->current = NO;
+    return state->permissionStatus;
+  };
+  return TockTeamRequestSystemURLPermission(approved, target, current, address, permission);
+}
+
+static void CheckPermissionOutcome(TockTeamSystemURLPermissionOutcome actual,
+  TockTeamSystemURLPermissionResult result, BOOL called, OSStatus status,
+  const FakeState &state) {
+  CHECK(actual.result == result);
+  CHECK(actual.permissionCalled == called);
+  CHECK(actual.osStatus == status);
+  CHECK(state.permissionCalls == (called ? 1u : 0u));
+  CHECK(state.sendCalls == 0);
+  permissionCases++;
+}
+
 static void ExpectNoNativeCallbacks(TockTeamSystemURLResult result,
   TockTeamSystemURLResult expected, const FakeState &state) {
   CHECK(result == expected);
@@ -112,6 +162,109 @@ static void ExpectNoNativeCallbacks(TockTeamSystemURLResult result,
 
 int main(void) {
   @autoreleasepool {
+    NSDictionary *permissionTarget = Target();
+    FakeState promptApproved;
+    CheckPermissionOutcome(RunPermission(&promptApproved, @YES, permissionTarget),
+      TockTeamSystemURLPermissionChecked, YES, noErr, promptApproved);
+    CHECK(promptApproved.currentChecks == 3 && promptApproved.addressCalls == 1);
+    CHECK(promptApproved.permissionCalls == 1);
+
+    for (id approval : @[NSNull.null, @NO, @1, @"yes"]) {
+      FakeState refused;
+      CheckPermissionOutcome(RunPermission(&refused, approval, permissionTarget),
+        TockTeamSystemURLPermissionRefused, NO, noErr, refused);
+      CHECK(refused.currentChecks == 0 && refused.addressCalls == 0);
+    }
+
+    FakeState missingApproval;
+    CheckPermissionOutcome(RunPermission(&missingApproval, nil, permissionTarget),
+      TockTeamSystemURLPermissionRefused, NO, noErr, missingApproval);
+    CHECK(missingApproval.currentChecks == 0 && missingApproval.addressCalls == 0);
+    FakeState missingTarget;
+    CheckPermissionOutcome(RunPermission(&missingTarget, @YES, nil),
+      TockTeamSystemURLPermissionTargetBefore, NO, noErr, missingTarget);
+    CHECK(missingTarget.currentChecks == 0 && missingTarget.addressCalls == 0);
+
+    NSMutableArray *invalidTargets = [NSMutableArray array];
+    [invalidTargets addObject:NSNull.null];
+    [invalidTargets addObject:@"not a target"];
+    for (NSDictionary *change in @[
+      @{ @"bundleId": @"com.example.other" },
+      @{ @"path": @"/Applications/TockTeam Desktop.app" },
+      @{ @"unexpected": @1 },
+      @{ @"pid": [NSNull null] },
+      @{ @"pid": @YES },
+      @{ @"pid": @1.5 },
+      @{ @"uid": @YES },
+      @{ @"uid": @(getuid() + 1) },
+      @{ @"parentPid": @(getppid() + 1) },
+      @{ @"parentPid": @YES },
+      @{ @"parentStartedAt": @NO },
+      @{ @"group": @124 },
+      @{ @"executablePath": @"/tmp/unexpected-helper" },
+      @{ @"startedAt": @NO },
+      @{ @"startedAt": @1.5 },
+    ]) {
+      NSMutableDictionary *invalid = [Target() mutableCopy];
+      [invalid addEntriesFromDictionary:change];
+      [invalidTargets addObject:invalid];
+    }
+    NSMutableDictionary *missingKey = [Target() mutableCopy];
+    [missingKey removeObjectForKey:@"group"];
+    [invalidTargets addObject:missingKey];
+    for (id invalid in invalidTargets) {
+      FakeState badTarget;
+      CheckPermissionOutcome(RunPermission(&badTarget, @YES, invalid),
+        TockTeamSystemURLPermissionTargetBefore, NO, noErr, badTarget);
+      CHECK(badTarget.currentChecks == 0 && badTarget.addressCalls == 0);
+    }
+
+    FakeState staleBefore;
+    staleBefore.current = NO;
+    CheckPermissionOutcome(RunPermission(&staleBefore, @YES, permissionTarget),
+      TockTeamSystemURLPermissionTargetBefore, NO, noErr, staleBefore);
+    CHECK(staleBefore.currentChecks == 1 && staleBefore.addressCalls == 0);
+
+    for (NSInteger kind = 1; kind <= 4; kind++) {
+      FakeState badAddress;
+      badAddress.badAddress = kind;
+      CheckPermissionOutcome(RunPermission(&badAddress, @YES, permissionTarget),
+        TockTeamSystemURLPermissionTargetBefore, NO, noErr, badAddress);
+      CHECK(badAddress.currentChecks == 1 && badAddress.addressCalls == 1);
+    }
+
+    FakeState staleAtAddress;
+    staleAtAddress.invalidateOnAddress = YES;
+    CheckPermissionOutcome(RunPermission(&staleAtAddress, @YES, permissionTarget),
+      TockTeamSystemURLPermissionTargetBefore, NO, noErr, staleAtAddress);
+    CHECK(staleAtAddress.currentChecks == 2 && staleAtAddress.addressCalls == 1);
+
+    for (OSStatus status : { (OSStatus)noErr, (OSStatus)errAEEventNotPermitted,
+      (OSStatus)errAEEventWouldRequireUserConsent, (OSStatus)procNotFound, (OSStatus)paramErr }) {
+      FakeState checked;
+      checked.permissionStatus = status;
+      CheckPermissionOutcome(RunPermission(&checked, @YES, permissionTarget),
+        TockTeamSystemURLPermissionChecked, YES, status, checked);
+      CHECK(checked.currentChecks == 3 && checked.addressCalls == 1);
+    }
+
+    for (OSStatus status : { (OSStatus)noErr, (OSStatus)errAEEventNotPermitted }) {
+      FakeState staleAfter;
+      staleAfter.invalidateOnPermission = YES;
+      staleAfter.permissionStatus = status;
+      CheckPermissionOutcome(RunPermission(&staleAfter, @YES, permissionTarget),
+        TockTeamSystemURLPermissionTargetAfter, YES, status, staleAfter);
+      CHECK(staleAfter.currentChecks == 3 && staleAfter.addressCalls == 1);
+    }
+
+    for (int missing = 0; missing < 3; missing++) {
+      FakeState unavailable;
+      CheckPermissionOutcome(RunPermission(&unavailable, @YES, permissionTarget,
+        missing == 0, missing == 1, missing == 2),
+        TockTeamSystemURLPermissionUnavailable, NO, noErr, unavailable);
+      CHECK(unavailable.currentChecks == 0 && unavailable.addressCalls == 0);
+    }
+
     FakeState normal;
     CHECK(Run(&normal, @YES, Target(), TockTeamSystemURLFixture) == TockTeamSystemURLResultSent);
     CHECK(normal.currentChecks == 4 && normal.addressCalls == 1);
@@ -224,6 +377,7 @@ int main(void) {
     NSDictionary *report = @{
       @"passed": @(failures == 0),
       @"cases": @(cases),
+      @"permissionCases": @(permissionCases),
       @"failures": @(failures),
       @"fakeSendCallbacks": @(fakeSends),
       @"nativeEffects": @0,

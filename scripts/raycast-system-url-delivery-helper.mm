@@ -245,6 +245,51 @@ static int Inspect(NSDictionary *seed) {
   return WriteJSON(@{@"status": @0, @"target": target}, 0);
 }
 
+static int RequestPermission(NSDictionary *target) {
+  __block NSDictionary *lastTarget = nil;
+  TockTeamSystemURLCurrent current = ^BOOL(NSDictionary *candidate) {
+    NSDictionary *seed = ReceiverSeedFromTarget(candidate);
+    lastTarget = seed ? BuildCurrentTarget(seed) : nil;
+    NSRunningApplication *app = lastTarget
+      ? [NSRunningApplication runningApplicationWithProcessIdentifier:[lastTarget[@"pid"] intValue]] : nil;
+    return lastTarget && [candidate isEqualToDictionary:target]
+      && [lastTarget isEqualToDictionary:target] && app && !app.isTerminated && !app.isActive;
+  };
+  TockTeamSystemURLAddress address = ^NSAppleEventDescriptor *(pid_t pid) {
+    if (pid != [target[@"pid"] intValue]) return nil;
+    NSAppleEventDescriptor *descriptor = nil;
+    return CaptureAddress(pid, &descriptor) == noErr ? descriptor : nil;
+  };
+  TockTeamSystemURLPermission permission = ^OSStatus(const AEAddressDesc *value,
+    AEEventClass eventClass, AEEventID eventID, Boolean askUserIfNeeded) {
+    if (!value || value->descriptorType != typeProcessSerialNumber
+      || AEGetDescDataSize(value) != sizeof(ProcessSerialNumber)
+      || eventClass != TockTeamGURLEventClass || eventID != TockTeamGURLEventID
+      || askUserIfNeeded != true) return paramErr;
+    return AEDeterminePermissionToAutomateTarget(value,
+      TockTeamGURLEventClass, TockTeamGURLEventID, true);
+  };
+  TockTeamSystemURLPermissionOutcome result = TockTeamRequestSystemURLPermission(
+    @YES, target, current, address, permission);
+  NSString *reason = @"unavailable";
+  switch (result.result) {
+    case TockTeamSystemURLPermissionRefused: reason = @"refused"; break;
+    case TockTeamSystemURLPermissionTargetBefore: reason = @"target-before"; break;
+    case TockTeamSystemURLPermissionUnavailable: reason = @"unavailable"; break;
+    case TockTeamSystemURLPermissionChecked: reason = @"checked"; break;
+    case TockTeamSystemURLPermissionTargetAfter: reason = @"target-after"; break;
+  }
+  BOOL checked = result.result == TockTeamSystemURLPermissionChecked;
+  return WriteJSON(@{
+    @"status": checked ? @0 : @1, @"reason": reason,
+    @"permissionCalled": @(result.permissionCalled),
+    @"osStatus": result.permissionCalled ? @(result.osStatus) : NSNull.null,
+    @"authorized": @(checked && result.permissionCalled && result.osStatus == noErr),
+    @"targetBefore": target ?: NSNull.null,
+    @"targetAfter": result.permissionCalled && lastTarget ? lastTarget : NSNull.null,
+  }, checked ? 0 : 1);
+}
+
 int main(int argc, char **argv) {
   @autoreleasepool {
     @try {
@@ -253,13 +298,25 @@ int main(int argc, char **argv) {
       id raw = bytes ? [NSJSONSerialization JSONObjectWithData:bytes options:0 error:NULL] : nil;
       if (![raw isKindOfClass:NSDictionary.class]) return Refuse(1, 2);
       NSDictionary *request = raw;
+      id operation = request[@"operation"];
+      if ([operation isEqual:@"inspect-permission"] || [operation isEqual:@"request-permission"]) {
+        if (!TockTeamSystemURLIsApproved(request[@"approvedPermissionPrompt"]))
+          return Refuse(TockTeamSystemURLResultRefused, 2);
+        if ([operation isEqual:@"inspect-permission"]) {
+          if (!HasExactKeys(request, @[@"operation", @"approvedPermissionPrompt", @"receiver"]))
+            return Refuse(1, 2);
+          return Inspect(request[@"receiver"]);
+        }
+        if (!HasExactKeys(request, @[@"operation", @"approvedPermissionPrompt", @"target"]))
+          return Refuse(1, 2);
+        return RequestPermission(request[@"target"]);
+      }
       if (!TockTeamSystemURLIsApproved(request[@"approvedDelivery"]))
         return Refuse(TockTeamSystemURLResultRefused, 2);
       if (![request[@"url"] isKindOfClass:NSString.class]
         || ![request[@"url"] isEqualToString:TockTeamSystemURLFixture])
         return Refuse(TockTeamSystemURLResultRefused, 2);
 
-      id operation = request[@"operation"];
       if ([operation isEqual:@"inspect"]) {
         if (!HasExactKeys(request, @[@"approvedDelivery", @"operation", @"receiver", @"url"]))
           return Refuse(1, 2);

@@ -106,6 +106,46 @@ static BOOL TockTeamSystemURLIsApproved(id approved) {
     && [approved boolValue];
 }
 
+typedef NS_ENUM(NSInteger, TockTeamSystemURLPermissionResult) {
+  TockTeamSystemURLPermissionRefused,
+  TockTeamSystemURLPermissionTargetBefore,
+  TockTeamSystemURLPermissionUnavailable,
+  TockTeamSystemURLPermissionChecked,
+  TockTeamSystemURLPermissionTargetAfter,
+};
+
+struct TockTeamSystemURLPermissionOutcome {
+  TockTeamSystemURLPermissionResult result;
+  BOOL permissionCalled;
+  OSStatus osStatus;
+};
+
+// Separate from URL construction and delivery: the caller supplies only identity
+// and permission callbacks. No send callback is available to this operation.
+static TockTeamSystemURLPermissionOutcome TockTeamRequestSystemURLPermission(
+  id approvedPermissionPrompt, id target, TockTeamSystemURLCurrent current,
+  TockTeamSystemURLAddress address, TockTeamSystemURLPermission permission) {
+  TockTeamSystemURLPermissionOutcome outcome =
+    {TockTeamSystemURLPermissionRefused, NO, noErr};
+  if (!TockTeamSystemURLIsApproved(approvedPermissionPrompt)) return outcome;
+  outcome.result = TockTeamSystemURLPermissionTargetBefore;
+  if (!TockTeamSystemURLTargetIsValid(target)) return outcome;
+  if (!current || !address || !permission) {
+    outcome.result = TockTeamSystemURLPermissionUnavailable;
+    return outcome;
+  }
+  if (!current(target)) return outcome;
+  NSAppleEventDescriptor *targetAddress = address([target[@"pid"] intValue]);
+  if (!TockTeamSystemURLAddressIsProcess(targetAddress) || !current(target))
+    return outcome;
+  outcome.osStatus = permission(targetAddress.aeDesc,
+    TockTeamGURLEventClass, TockTeamGURLEventID, true);
+  outcome.permissionCalled = YES;
+  outcome.result = current(target) ? TockTeamSystemURLPermissionChecked
+    : TockTeamSystemURLPermissionTargetAfter;
+  return outcome;
+}
+
 // This synchronous dispatch core is callback-injected so offline fixtures never call
 // Process Manager, TCC, or AESendMessage. ARC owns each descriptor for the full call.
 static TockTeamSystemURLResult TockTeamDeliverFixtureURL(id approvedDelivery,

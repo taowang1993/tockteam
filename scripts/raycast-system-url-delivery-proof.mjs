@@ -82,3 +82,22 @@ export function assertSystemUrlDeliveryMode(options) {
   }
   return true
 }
+
+export function assertSystemUrlPermissionMode(options) {
+  const hasPath = options.helperProofPath !== undefined
+  const hasSha = options.helperProofSha256 !== undefined
+  if (options.scene !== 'system-url-permission' && options.approved !== true && !hasPath && !hasSha) return false
+  const refuse = message => { throw new TypeError(`Invalid system URL permission mode: ${message}`) }
+  if (options.approved !== true) refuse('explicit permission-prompt approval is required')
+  if (options.scene !== 'system-url-permission') refuse('unsupported scene')
+  if (options.disposableInstalled !== true || options.singleInstall !== true) refuse('disposable single-install mode is required')
+  const proofPath = options.helperProofPath
+  if (!hasPath || typeof proofPath !== 'string' || !path.isAbsolute(proofPath)
+    || proofPath.includes('//') || proofPath.includes('\0') || path.normalize(proofPath) !== proofPath) {
+    refuse('helper proof path must be a canonical absolute path')
+  }
+  if (!hasSha || typeof options.helperProofSha256 !== 'string' || !/^[a-f0-9]{64}$/u.test(options.helperProofSha256)) {
+    refuse('helper proof SHA-256 must contain 64 lowercase hexadecimal characters')
+  }
+  return true
+}

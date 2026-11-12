@@ -153,6 +153,91 @@ export async function invokeSystemUrlDeliveryHelper(helper, operation, request, 
   return JSON.parse(result.stdout)
 }
 
+export function encodeSystemUrlPermissionRequest(operation, request) {
+  assert.ok(operation === 'inspect-permission' || operation === 'request-permission', 'Unknown permission operation')
+  const field = operation === 'inspect-permission' ? 'receiver' : 'target'
+  const record = (value, keys) => {
+    assert.ok(value && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null), 'Permission input must be a plain record')
+    assert.deepEqual(Reflect.ownKeys(value).sort(), keys.toSorted(), 'Unexpected permission input fields')
+    for (const descriptor of Object.values(Object.getOwnPropertyDescriptors(value))) {
+      assert.ok(Object.hasOwn(descriptor, 'value') && descriptor.enumerable, 'Permission input must contain only data fields')
+    }
+  }
+  record(request, ['approvedPermissionPrompt', field])
+  assert.equal(request.approvedPermissionPrompt, true, 'Dedicated permission-prompt approval is required')
+  const target = request[field]
+  const keys = ['pid', 'path', 'uid', 'parentPid', 'group', 'executablePath']
+  if (field === 'target') keys.push('startedAt', 'parentStartedAt', 'bundleId')
+  record(target, keys)
+  for (const key of ['pid', 'parentPid', 'group']) assert.ok(Number.isSafeInteger(target[key]) && target[key] > 0 && target[key] <= 2147483647)
+  assert.notEqual(target.pid, process.pid)
+  assert.equal(target.group, target.pid); assert.equal(target.parentPid, process.pid)
+  assert.equal(target.uid, process.getuid())
+  const prefix = repo + '/.cache/raycast-installed-proof.noindex-'
+  const suffix = '/transition.noindex/Applications/TockTeam Desktop.app'
+  assert.ok(typeof target.path === 'string' && target.path.startsWith(prefix) && target.path.endsWith(suffix))
+  assert.match(target.path.slice(prefix.length, -suffix.length), /^[A-Za-z0-9]{1,96}$/u)
+  assert.equal(target.executablePath, target.path + '/Contents/MacOS/TockTeam Desktop')
+  if (field === 'target') {
+    for (const key of ['startedAt', 'parentStartedAt']) assert.ok(Number.isSafeInteger(target[key]) && target[key] > 0)
+    assert.equal(target.bundleId, 'ai.deepseek.tockteam-desktop')
+  }
+  const input = Buffer.from(JSON.stringify({ operation, ...request }))
+  assert.ok(input.length <= 8192)
+  return input
+}
+
+/** Consent and delivery have separate approval, schemas and wait policies. */
+export async function invokeSystemUrlPermissionHelper(helper, operation, request, { signal, onChild, onResult } = {}) {
+  const input = encodeSystemUrlPermissionRequest(operation, request)
+  const current = readSystemUrlDeliveryHelper(helper.proofPath, helper.sha256)
+  assert.deepEqual(current.proof, helper.proof)
+  const result = await runOwned(current.proof.executable.path, [], {
+    root: current.proof.root, input, signal,
+    timeoutMs: operation === 'request-permission' ? 120_000 : 5_000,
+    outputLimit: 16 * 1024, onChild,
+  })
+  onResult?.({ operation, ...result, retired: true })
+  assert.equal(result.code, 0, 'Permission helper refused: ' + result.stdout + result.stderr)
+  assert.equal(result.signal, null); assert.equal(result.stderr, '')
+  return JSON.parse(result.stdout)
+}
+
+/** A returned call is evidence of the query result, never of URL delivery. */
+export async function runSystemUrlPermissionFlow({ approvedPermissionPrompt, receiver, requestPermission, assertReceiver, signal }) {
+  assert.equal(approvedPermissionPrompt, true, 'Dedicated permission-prompt approval is required')
+  assert.equal(typeof requestPermission, 'function'); assert.equal(typeof assertReceiver, 'function')
+  const seed = {
+    pid: receiver.pid, path: receiver.path, uid: process.getuid(), parentPid: process.pid,
+    group: receiver.pid, executablePath: receiver.executable,
+  }
+  const inspectionRequest = { approvedPermissionPrompt, receiver: seed }
+  encodeSystemUrlPermissionRequest('inspect-permission', inspectionRequest)
+  const checkReceiver = async () => {
+    signal?.throwIfAborted()
+    await assertReceiver(receiver)
+    signal?.throwIfAborted()
+  }
+  await checkReceiver()
+  const inspected = await requestPermission('inspect-permission', inspectionRequest)
+  assert.deepEqual(Object.keys(inspected).sort(), ['status', 'target'])
+  assert.equal(inspected.status, 0)
+  const permissionRequest = { approvedPermissionPrompt, target: inspected.target }
+  const normalized = JSON.parse(encodeSystemUrlPermissionRequest('request-permission', permissionRequest).toString('utf8'))
+  const target = Object.freeze(normalized.target)
+  for (const [key, value] of Object.entries(seed)) assert.equal(target[key], value, 'Inspected receiver changed')
+  await checkReceiver()
+  const permission = await requestPermission('request-permission', { approvedPermissionPrompt, target })
+  await checkReceiver()
+  assert.deepEqual(Object.keys(permission).sort(), ['authorized', 'osStatus', 'permissionCalled', 'reason', 'status', 'targetAfter', 'targetBefore'])
+  assert.equal(permission.status, 0); assert.equal(permission.reason, 'checked')
+  assert.equal(permission.permissionCalled, true)
+  assert.ok(Number.isInteger(permission.osStatus) && permission.osStatus >= -2147483648 && permission.osStatus <= 2147483647)
+  assert.equal(permission.authorized, permission.osStatus === 0)
+  assert.deepEqual(permission.targetBefore, target); assert.deepEqual(permission.targetAfter, target)
+  return { target, permission }
+}
+
 /** The actual sender is injected so this orchestration can be checked without native calls. */
 export async function runSystemUrlDeliveryFlow({ receiver, evaluateMain, deliver, assertReceiver, runFlow, signal, observationTimeoutMs = 10_000 }) {
   assert.ok(Number.isSafeInteger(receiver.pid) && receiver.pid > 1)

@@ -128,8 +128,9 @@ test('native URL delivery fixture remains fully injected and fake-only', {
     assert.equal(report.passed, true)
     assert.ok(Number.isInteger(report.cases) && report.cases >= 15)
     assert.equal(report.nativeEffects, 0)
+    assert.equal(report.permissionCases, 41)
     assert.ok(Number.isInteger(report.fakeSendCallbacks))
-    t.diagnostic(`fake-only native fixture cases=${report.cases}; send callbacks=${report.fakeSendCallbacks}; nativeEffects=0`)
+    t.diagnostic(`fake-only native fixture delivery cases=${report.cases}; permission cases=${report.permissionCases}; send callbacks=${report.fakeSendCallbacks}; nativeEffects=0`)
   } finally {
     for (const child of children) {
       try {

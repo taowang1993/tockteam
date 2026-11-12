@@ -9,8 +9,8 @@ import { readSystemUrlDeliveryHelper } from '../scripts/raycast-system-url-deliv
 
 const repo = dirname(dirname(fileURLToPath(import.meta.url)))
 const expectedSources = [
-  { path: join(repo, 'scripts/raycast-system-url-delivery-helper.mm'), sha256: '9312556e0c39d39411d70af1efaccb56333f74fd3e7989851d906634f67e0221' },
-  { path: join(repo, 'scripts/raycast-system-url-delivery-native.h'), sha256: '6df22f3c972ce70f189dc927971d79d98369389c65f6d879257aad2a0f3af9fa' },
+  { path: join(repo, 'scripts/raycast-system-url-delivery-helper.mm'), sha256: '2f575c7b3d64b73bbf019feacc1691d0f8f083bf40a9b95b40278b738d073e23' },
+  { path: join(repo, 'scripts/raycast-system-url-delivery-native.h'), sha256: 'b77dd3e2b7f7a96f7abfc6ca7c788ab7c9ad37c0f032331d81b5ac6ad6709e7f' },
   { path: join(repo, 'src/user-raycast-process-target.h'), sha256: 'd11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6' },
 ]
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
