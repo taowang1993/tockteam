@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import type { ChildProcess } from 'node:child_process'
-import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -10,7 +10,7 @@ import { test } from 'node:test'
 import { userRaycastSVGModel } from '../src/user-raycast-svg-model.ts'
 // @ts-expect-error First-party macOS compiler resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
-import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
+import { spawnOwnedChild as spawn, stopOwnedChild, hasOwnedChildRetired } from '../src/user-raycast-process.ts'
 
 const nativeSource = String.raw`#import <Foundation/Foundation.h>
 #import <AppKit/AppKit.h>
@@ -355,6 +355,35 @@ directionVectors.push({
   svg: `<svg><text x="${Array(13).fill(2).join(' ')}" y="24" font-family="sans-serif" font-size="12" fill="red">${directionControls.join('')}A</text></svg>`,
   walked: true, sameAs: 'direction-control glyph reference', characters: [...directionControls.map(() => []), [0]],
 })
+// Fixed Chromium references keep soft hyphens in logical positions and shaping.
+// Relative dx/dy frames remain outside this admitted model.
+const softHyphenVectors: readonly Vector[] = [
+  {"name":"soft hyphen: plain-ab","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text></svg>","walked":true,"differentFrom":["soft hyphen: soft-hyphen-only"]},
+  {"name":"soft hyphen: ab-with-soft-hyphen","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A\u00adB</text></svg>","walked":true,"sameAs":"soft hyphen: plain-ab","characters":[[0,2]]},
+  {"name":"soft hyphen: soft-hyphen-only","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">\u00ad</text></svg>","walked":true,"empty":true,"characters":[[]]},
+  {"name":"soft hyphen: soft-hyphen-leading","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">\u00adAB</text></svg>","walked":true,"sameAs":"soft hyphen: plain-ab","characters":[[1,2]]},
+  {"name":"soft hyphen: soft-hyphen-trailing","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB\u00ad</text></svg>","walked":true,"sameAs":"soft hyphen: plain-ab","characters":[[0,1]]},
+  {"name":"soft hyphen: soft-hyphen-explicit-x-2-16-24","svg":"<svg><text x=\"2 16 24\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A\u00adB</text></svg>","walked":true,"sameAs":"soft hyphen: plain-x-2-24","differentFrom":["soft hyphen: plain-x-2-16"],"characters":[[0],[],[0]]},
+  {"name":"soft hyphen: plain-x-2-24","svg":"<svg><text x=\"2 24\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text></svg>","walked":true},
+  {"name":"soft hyphen: plain-x-2-16","svg":"<svg><text x=\"2 16\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text></svg>","walked":true},
+  {"name":"soft hyphen: soft-hyphen-blue-tspan","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A<tspan fill=\"blue\">\u00ad</tspan>B</text></svg>","walked":true,"sameAs":"soft hyphen: plain-ab","differentFrom":["soft hyphen: plain-ab-red-blue-red-spans"],"characters":[[0,2]]},
+  {"name":"soft hyphen: plain-ab-red-blue-red-spans","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A<tspan fill=\"blue\">B</tspan></text></svg>","walked":true},
+  {"name":"soft hyphen: soft-hyphen-end-anchor-x28","svg":"<svg><text x=\"28\" y=\"24\" text-anchor=\"end\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A\u00adB</text></svg>","walked":true,"sameAs":"soft hyphen: plain-end-anchor-x28"},
+  {"name":"soft hyphen: plain-end-anchor-x28","svg":"<svg><text x=\"28\" y=\"24\" text-anchor=\"end\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text></svg>","walked":true},
+  {"name":"soft hyphen: leading-soft-hyphen-end-tspan-root-start-x28","svg":"<svg><text x=\"28\" y=\"24\" text-anchor=\"start\" font-family=\"monospace\" font-size=\"12\" fill=\"red\"><tspan text-anchor=\"end\">\u00ad</tspan>AB</text></svg>","walked":true,"sameAs":"soft hyphen: plain-end-control-x28","differentFrom":["soft hyphen: plain-start-control-x28"],"characters":[[1,2]]},
+  {"name":"soft hyphen: plain-end-control-x28","svg":"<svg><text x=\"28\" y=\"24\" text-anchor=\"end\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text></svg>","walked":true},
+  {"name":"soft hyphen: plain-start-control-x28","svg":"<svg><text x=\"28\" y=\"24\" text-anchor=\"start\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text></svg>","walked":true},
+  {"name":"soft hyphen: soft-hyphen-positioned-tspan","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A<tspan x=\"16\">\u00ad</tspan>B</text></svg>","walked":true,"sameAs":"soft hyphen: plain-positioned-tspan-b","characters":[[0],[1]]},
+  {"name":"soft hyphen: plain-positioned-tspan-b","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A<tspan x=\"16\">B</tspan></text></svg>","walked":true},
+  {"name":"soft hyphen: lrm-soft-hyphen-b","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A\u200e\u00adB</text></svg>","walked":true,"sameAs":"soft hyphen: lrm-b"},
+  {"name":"soft hyphen: lrm-b","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A\u200eB</text></svg>","walked":true},
+  {"name":"soft hyphen: serif-fi","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"serif\" font-size=\"20\" fill=\"red\">fi</text></svg>","walked":true},
+  {"name":"soft hyphen: serif-f-soft-hyphen-i","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"serif\" font-size=\"20\" fill=\"red\">f\u00adi</text></svg>","walked":true},
+  {"name":"soft hyphen: soft-hyphen-between-spaces","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A \u00ad B</text></svg>","walked":true,"sameAs":"soft hyphen: plain-two-space-width","differentFrom":["soft hyphen: plain-one-space"]},
+  {"name":"soft hyphen: plain-one-space","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A B</text></svg>","walked":true},
+  {"name":"soft hyphen: plain-two-space-width","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A \u00a0B</text></svg>","walked":true},
+  {"name":"soft hyphens around a color emoji do not own or paint its glyph","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"Helvetica\" font-size=\"20\" fill=\"red\"><tspan fill=\"blue\">\u00ad</tspan>😀<tspan fill=\"blue\">\u00ad</tspan></text></svg>","walked":true,"sameAs":"CoreText Helvetica20 red-fill emoji reference","tolerance":1,"intrinsicColor":true,"characters":[[1]]},
+]
 const vectorSpecs: readonly Vector[] = [
   { name: 'CoreText Helvetica20 red-fill emoji reference', svg: '<svg/>', walked: false, nativeColorReference: 'emoji-fill', intrinsicColor: true },
   { name: 'color emoji retains intrinsic ink instead of the red SVG fill', svg: '<svg><text x="2" y="24" font-family="Helvetica" font-size="20" fill="red">😀</text></svg>', walked: true, sameAs: 'CoreText Helvetica20 red-fill emoji reference', tolerance: 1, intrinsicColor: true, characters: [[0]] },
@@ -489,6 +518,7 @@ const vectorSpecs: readonly Vector[] = [
   { name: 'oversized text model fails strict model admission', svg: fixedSVG, read: false, walked: false, corrupt: 'oversized' },
   ...baselineVectors,
   ...directionVectors,
+  ...softHyphenVectors,
 ]
 const vectors = vectorSpecs.map(vector => {
   const model = userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`)
@@ -527,12 +557,14 @@ async function runOwned(child: ChildProcess, input: string, timeoutMs: number, o
 
 const mode = process.env.TOCKTEAM_RAYCAST_TEXT_RENDER_MODE
 test('first-party SVG text produces native pixels through the Host walker', { skip: process.platform !== 'darwin' || (mode !== 'compile' && mode !== 'run'), timeout: 120_000 }, async t => {
-  assert.ok(vectors.length >= 12 && vectors.length <= 192, 'fixed text corpus remains bounded and representative')
+  assert.ok(vectors.length >= 12 && vectors.length <= 224, 'fixed text corpus remains bounded and representative')
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-text-render-'))
   const root = `${temporary}.noindex`
   const temporaryIdentity = lstatSync(temporary)
   renameSync(temporary, root); chmodSync(root, 0o700)
   const identity = lstatSync(root), modules = join(root, 'modules'), compilerPids: number[] = [], readerPids: number[] = []
+  const ownedChildren: ChildProcess[] = []
+  let workFailed = false
   try {
     const [clang, sdk] = userRaycastMacToolchain(), source = join(root, 'text-render.mm'), binary = join(root, 'text-render')
     // First-party COLRv0 font: red left rectangle and 0xFFFF foreground right
@@ -550,6 +582,7 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
       shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'],
       env: { PATH: '/usr/bin:/bin:/usr/sbin:/sbin', ...(process.env.HOME ? { HOME: process.env.HOME } : {}), TMPDIR: root, CLANG_MODULE_CACHE_PATH: modules },
     })
+    ownedChildren.push(compiler)
     const built = await runOwned(compiler, '', 60_000, 1024 * 1024, pid => compilerPids.push(pid))
     assert.equal(built.code, 0, `universal macOS 12 native fixture compilation failed: ${built.stdout}${built.stderr}`)
     assert.equal(built.stderr, '')
@@ -564,12 +597,13 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
     if (mode === 'compile') { t.diagnostic('compile-only mode; native rendering was not run'); return }
 
     assert.equal(mode, 'run', 'TOCKTEAM_RAYCAST_TEXT_RENDER_MODE selects the native run')
+    const input = vectors.map(({ name, model, nativeBaselineReference, nativeBaselineSize, nativeColorReference, syntheticTableFault }) => JSON.stringify({ name, model, nativeBaselineReference, nativeBaselineSize, nativeColorReference, syntheticTableFault })).join('\n') + '\n'
+    assert.ok(Buffer.byteLength(input) < 512 * 1024, 'fixed model corpus input is bounded')
     const reader = spawn(binary, ['--fixed-first-party-text-render', fontPath], {
       shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'],
       env: { PATH: '/usr/bin:/bin:/usr/sbin:/sbin', ...(process.env.HOME ? { HOME: process.env.HOME } : {}), TMPDIR: root, CLANG_MODULE_CACHE_PATH: modules },
     })
-    const input = vectors.map(({ name, model, nativeBaselineReference, nativeBaselineSize, nativeColorReference, syntheticTableFault }) => JSON.stringify({ name, model, nativeBaselineReference, nativeBaselineSize, nativeColorReference, syntheticTableFault })).join('\n') + '\n'
-    assert.ok(Buffer.byteLength(input) < 512 * 1024, 'fixed model corpus input is bounded')
+    ownedChildren.push(reader)
     const result = await runOwned(reader, input, 60_000, 2 * 1024 * 1024, pid => readerPids.push(pid))
     assert.equal(result.code, 0, `native first-party text render failed (${result.signal ?? result.code}): ${result.stderr}`)
     assert.equal(result.stderr, '')
@@ -693,13 +727,22 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
     assert.equal(baselineReferenceCases,11,'existing direct CoreText A baseline references remain distinct')
     assert.equal(colorReferenceCases,4,'three emoji references and one first-party COLR reference are selected')
     t.diagnostic(`selected opt-in run completed: ${hostCases} fixed SVG cases through strict reader, Walk::walk and fresh TextNative services; ${baselineReferenceCases} direct CoreText A baseline references and ${colorReferenceCases} bounded color-glyph reference; no Draw::render call`)
-  } finally {
-    const after = lstatSync(root)
-    assert.equal(after.dev, identity.dev, 'private root device identity is unchanged before removal')
-    assert.equal(after.ino, identity.ino, 'private root inode identity is unchanged before removal')
-    assert.ok(after.isDirectory() && !after.isSymbolicLink(), 'private root remains the original real directory')
-    rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
-    assert.ok(temporaryIdentity.isDirectory() && !temporaryIdentity.isSymbolicLink())
-    t.diagnostic(`private .noindex root ${root} (dev=${identity.dev}, ino=${identity.ino}) identity-checked then removed; compiler groups [${compilerPids.join(', ')}] and reader groups [${readerPids.join(', ')}] retired by runOwned`)
+  } catch (error) { workFailed = true; throw error } finally {
+    const retired = ownedChildren.every(child => hasOwnedChildRetired(child, { group: true }))
+    if (!retired) {
+      t.diagnostic(`retained private root ${root}: owned process-group retirement remains unproved`)
+      if (!workFailed) throw Error('Native fixture retirement remains unproved; private root retained')
+    } else {
+      const after = lstatSync(root)
+      assert.equal(after.dev, identity.dev, 'private root device identity is unchanged before removal')
+      assert.equal(after.ino, identity.ino, 'private root inode identity is unchanged before removal')
+      assert.ok(after.isDirectory() && !after.isSymbolicLink(), 'private root remains the original real directory')
+      assert.equal(after.uid, identity.uid); assert.equal(after.uid, process.getuid?.())
+      assert.equal(after.mode, identity.mode); assert.equal(after.mode & 0o777, 0o700)
+      assert.equal(realpathSync(root), root)
+      rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
+      assert.ok(temporaryIdentity.isDirectory() && !temporaryIdentity.isSymbolicLink())
+      t.diagnostic(`private .noindex root ${root} (dev=${identity.dev}, ino=${identity.ino}) identity-checked then removed; compiler groups [${compilerPids.join(', ')}] and reader groups [${readerPids.join(', ')}] retired by runOwned`)
+    }
   }
 })

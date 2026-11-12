@@ -91,10 +91,9 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
   for (const auto& character:*characters) scalars.push_back(character.scalar);
   auto tokens=UserRaycastMenuSVGTextSpace::collapse(scalars.data(),scalars.size(),reserve); if (!tokens) return {};
   using UserRaycastMenuSVGTextSpace::bidiControl;
-  // Retained direction controls keep their logical position slots and source
-  // anchor even when they have no ink. CoreText resolves bidi independently
-  // within each positioned chunk. Soft-hyphen layout remains unavailable.
-  for (const auto& token:*tokens) if (token.scalar==0x00ad) return {};
+  // Retained direction controls and soft hyphens keep their logical position
+  // slots and source anchor even when they have no ink. CoreText shapes their
+  // literal text independently within each positioned chunk.
   // Trim the normal-mode line edges after collapsing the whole subtree.
   // Directional controls retain their source slots but do not stop trimming.
   for (size_t i=0;i<tokens->size();++i) {

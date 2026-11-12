@@ -5,6 +5,11 @@
 namespace UserRaycastMenuSVGTextNative {
 using UserRaycastMenuSVGFontNative::Owned;
 using UserRaycastMenuSVGFont::Reserve;
+// These retained characters have no ink in an unbroken positioned line.
+// They still participate in shaping and keep their original source indices.
+inline bool shapingControl(uint32_t scalar) {
+  return scalar==0x00ad || UserRaycastMenuSVGTextSpace::bidiControl(scalar);
+}
 struct GlyphData final : UserRaycastMenuSVGTextGlyph::Data {
   Owned<CTFontRef> font;
   CGGlyph glyph;
@@ -204,18 +209,18 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
       NSDictionary *runAttributes=(__bridge NSDictionary *)CTRunGetAttributes(run);
       CFRange source=CTRunGetStringRange(run);
       if (source.location<0 || source.length<0 || source.location>=CFIndex(text.length) || source.length>CFIndex(text.length)-source.location) return {};
-      // CoreText may attach adjacent direction controls to this run despite
+      // CoreText may attach adjacent invisible controls to this run despite
       // their different source attributes. Only its visible source envelope
       // must belong to one DOM node; controls themselves must never paint.
       NSUInteger first=NSUInteger(source.location),end=first+NSUInteger(source.length);
       while (first<end) {
         if (!reserve(1)) return {};
-        if (!UserRaycastMenuSVGTextSpace::bidiControl([text characterAtIndex:first])) break;
+        if (!shapingControl([text characterAtIndex:first])) break;
         ++first;
       }
       while (first<end) {
         if (!reserve(1)) return {};
-        if (!UserRaycastMenuSVGTextSpace::bidiControl([text characterAtIndex:end-1])) break;
+        if (!shapingControl([text characterAtIndex:end-1])) break;
         --end;
       }
       const UserRaycastMenuSVGTextOutline::Run *owner=nullptr;
@@ -259,7 +264,7 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
           CGRect box=*measured;
           if (CGRectIsEmpty(box)) continue;
           if (!owner || NSUInteger(indices[i])<owner->range.location || NSUInteger(indices[i])-owner->range.location>=owner->range.length
-            || UserRaycastMenuSVGTextSpace::bidiControl([text characterAtIndex:NSUInteger(indices[i])])) return {};
+            || shapingControl([text characterAtIndex:NSUInteger(indices[i])])) return {};
           double x=positions[i].x,y=-positions[i].y+baseline;
           UserRaycastMenuSVGTextGlyph::Glyph ink{std::make_shared<GlyphData>(actual,glyphs[i]),
             {x+box.origin.x,y-box.origin.y-box.size.height,box.size.width,box.size.height},x,y};
@@ -281,7 +286,7 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
         if (!outline.valid) return {};
         if (outline.commands.count>start) {
           if (!owner || NSUInteger(indices[i])<owner->range.location || NSUInteger(indices[i])-owner->range.location>=owner->range.length
-            || UserRaycastMenuSVGTextSpace::bidiControl([text characterAtIndex:NSUInteger(indices[i])])) return {};
+            || shapingControl([text characterAtIndex:NSUInteger(indices[i])])) return {};
           ownership.push_back({NSMakeRange(start,outline.commands.count-start),NSUInteger(indices[i])});
         }
       }

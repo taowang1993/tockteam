@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import type { ChildProcess } from 'node:child_process'
-import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, renameSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -8,7 +8,7 @@ import { test } from 'node:test'
 import { userRaycastSVGModel } from '../src/user-raycast-svg-model.ts'
 // @ts-expect-error First-party compiler resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
-import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
+import { spawnOwnedChild as spawn, stopOwnedChild, hasOwnedChildRetired } from '../src/user-raycast-process.ts'
 
 const nativeSource = String.raw`#import <Foundation/Foundation.h>
 #include "user-raycast-menu-svg-walk.h"
@@ -124,9 +124,10 @@ int main() {
             const unichar trailing=[text characterAtIndex:character+1];
             if (trailing>=0xdc00 && trailing<=0xdfff) units=2;
           }
-          const bool bidiControl=leading==0x061c || (leading>=0x200e && leading<=0x200f)
+          const bool directionControl=leading==0x061c || (leading>=0x200e && leading<=0x200f)
             || (leading>=0x202a && leading<=0x202e) || (leading>=0x2066 && leading<=0x2069);
-          if (bidiControl) { offset+=units; continue; }
+          const bool softHyphen=leading==0x00ad;
+          if (directionControl || softHyphen) { offset+=units; continue; }
           if ([row[@"ligature"] boolValue] && units==1 && offset+1<style.range.length
             && [[text substringWithRange:NSMakeRange(character,2)] isEqual:@"fi"]) units=2;
           const double glyphX=([row[@"overlapGlyphs"] boolValue] && glyphs.size()==1) ? 0 : x;
@@ -171,8 +172,9 @@ int main() {
 type Vector = Readonly<{ name: string; svg: string; read: boolean; walk: boolean; calls?: readonly unknown[]; shapedText?: readonly string[]; baselines?: readonly string[]; paints?: readonly unknown[]; fills?: readonly (readonly number[])[]; strokeWidths?: readonly number[]; opacities?: readonly number[]; clipWidth?: number; clipHeight?: number; clipY?: number; silhouettePath?: readonly unknown[]; reserveFailure?: boolean; malformedPath?: boolean; ligature?: boolean; admittedDashEntries?: number; overlapGlyphs?: boolean; draws?: readonly unknown[]; nativeGlyphs?: readonly unknown[]; nativeGlyphCount?: number; nativeGlyphAlphas?: readonly number[]; nativeGlyphStopAlphas?: readonly number[]; nativeGlyphColorAlphas?: readonly number[]; events?: readonly unknown[]; deferredGlyphs?: boolean; glyphFault?: 'token' | 'negative-box' | 'nonfinite-box' | 'out-of-range-character'; malformedGlyphs?: 'gap' | 'overlap' | 'too-long' | 'non-move' | 'low-surrogate' | 'interleaved-effect' }>
 type Observation = Readonly<{ read: boolean; walk: boolean; calls: readonly Record<string, unknown>[]; shapedText: readonly string[]; baselines: readonly string[]; reservations: readonly boolean[]; lateReserve: boolean; paints: readonly Record<string, unknown>[]; clips: readonly Record<string, unknown>[]; silhouettes: readonly Record<string, unknown>[]; opacities: readonly number[]; strokeWidths: readonly number[]; fills: readonly (readonly number[])[]; draws: readonly Record<string, unknown>[]; nativeGlyphs: readonly Record<string, unknown>[]; events: readonly Record<string, unknown>[] }>
 const directionControls = ['\u061c', '\u200e', '\u200f', '\u202a', '\u202b', '\u202c', '\u202d', '\u202e', '\u2066', '\u2067', '\u2068', '\u2069']
+const retainedControls = [...directionControls, '\u00ad']
 const vectors: readonly Vector[] = [
-  ...directionControls.map((control): Vector => ({
+  ...retainedControls.map((control): Vector => ({
     name: `retained U+${control.codePointAt(0)!.toString(16)} consumes one slot with no paint`,
     svg: `<svg><text x="3 20" y="5 5" fill="red"><tspan fill="blue">${control}</tspan>A</text></svg>`,
     read: true, walk: true, shapedText: [control, 'A'], fills: [[1, 0, 0, 1]],
@@ -336,7 +338,16 @@ const vectors: readonly Vector[] = [
     { path: [[0, 10, 8], [1, 11, 8], [1, 11, 10], [1, 10, 10], [3], [0, 14, 8], [1, 15, 8], [1, 15, 10], [1, 14, 10], [3]], matrix: [1, 0, 0, -1, 0, 32] },
   ] },
   { name: 'RLI and PDI Hebrew Tspan stays in one shaping operation without ink of its own', svg: '<svg><text y="4" fill="red">A<tspan fill="blue">\u2067אב\u2069</tspan>B</text></svg>', read: true, walk: true, shapedText: ['A\u2067אב\u2069B'], fills: [[1, 0, 0, 1], [0, 0, 1, 1], [1, 0, 0, 1]] },
-  { name: 'unresolved soft-hyphen addressability fails the optional artwork', svg: '<svg><text x="1 10">A\u00adB</text></svg>', read: true, walk: false, calls: [], paints: [] },
+  { name: 'soft hyphen retains its literal shaped slot between explicit positions', svg: '<svg><text x="1 10 20" y="5 5 5">A\u00adB</text></svg>', read: true, walk: true, shapedText: ['A', '\u00ad', 'B'],
+    paints: [{ path: [[0, 1, 5], [1, 2, 5], [1, 2, 7], [1, 1, 7], [3]], matrix: [1, 0, 0, -1, 0, 32] }, { path: [[0, 20, 5], [1, 21, 5], [1, 21, 7], [1, 20, 7], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+  { name: 'soft-hyphen-only text shapes literally without producing paint', svg: '<svg><text x="2" y="24">\u00ad</text></svg>', read: true, walk: true, shapedText: ['\u00ad'], paints: [] },
+  { name: 'leading soft hyphen in end-anchored Tspan selects the whole chunk anchor', svg: '<svg><text x="10" y="8"><tspan text-anchor="end">\u00ad</tspan>AB</text></svg>', read: true, walk: true, shapedText: ['\u00adAB'],
+    paints: [{ path: [[0, 2, 8], [1, 3, 8], [1, 3, 10], [1, 2, 10], [3], [0, 6, 8], [1, 7, 8], [1, 7, 10], [1, 6, 10], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+  { name: 'soft-hyphen Tspan contributes no blue glyph and preserves red neighbors', svg: '<svg><text y="8" fill="red">A<tspan fill="blue">\u00ad</tspan>B</text></svg>', read: true, walk: true, shapedText: ['A\u00adB'], fills: [[1, 0, 0, 1]] },
+  { name: 'soft hyphen prevents the fake fi ligature while plain fi remains joined', svg: '<svg><text x="2" y="8" font-family="serif" font-size="16">f\u00adi</text></svg>', read: true, walk: true, ligature: true, shapedText: ['f\u00adi'],
+    paints: [{ path: [[0, 2, 8], [1, 3, 8], [1, 3, 10], [1, 2, 10], [3], [0, 6, 8], [1, 7, 8], [1, 7, 10], [1, 6, 10], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+  { name: 'plain fi is the fake ligature control', svg: '<svg><text x="2" y="8" font-family="serif" font-size="16">fi</text></svg>', read: true, walk: true, ligature: true, shapedText: ['fi'],
+    paints: [{ path: [[0, 2, 8], [1, 3, 8], [1, 3, 10], [1, 2, 10], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
   { name: 'root middle baseline flows through auto no-change and reset-size Tspans', svg: '<svg><text x="1 4 7 10" dominant-baseline="middle">A<tspan dominant-baseline="auto">B</tspan><tspan dominant-baseline="no-change">C</tspan><tspan dominant-baseline="reset-size">D</tspan></text></svg>', read: true, walk: true, shapedText: ['A', 'B', 'C', 'D'], baselines: ['middle', 'middle', 'middle', 'middle'] },
   { name: 'use-script and alphabetic Tspans reset the inherited middle baseline', svg: '<svg><text x="1 4 7" dominant-baseline="middle">A<tspan dominant-baseline="use-script">B</tspan><tspan dominant-baseline="alphabetic">C</tspan></text></svg>', read: true, walk: true, shapedText: ['A', 'B', 'C'], baselines: ['middle', 'alphabetic', 'alphabetic'] },
   { name: 'nested auto baseline inherits central from its enclosing Tspan', svg: '<svg><text x="1 4" dominant-baseline="central"><tspan>A<tspan dominant-baseline="auto">B</tspan></tspan></text></svg>', read: true, walk: true, shapedText: ['A', 'B'], baselines: ['central', 'central'] },
@@ -402,16 +413,20 @@ test('synthetic SVG text outline shapes strict models through the ordinary walk'
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-text-outline-')), root = `${temporary}.noindex`
   renameSync(temporary, root); chmodSync(root, 0o700)
   const identity = lstatSync(root), compilerPids: number[] = [], readerPids: number[] = []
+  const ownedChildren: ChildProcess[] = []
+  let workFailed = false
   try {
     const [clang, sdk] = userRaycastMacToolchain(), modules = join(root, 'modules'), source = join(root, 'text-outline.mm'), binary = join(root, 'text-outline')
     mkdirSync(modules); writeFileSync(source, nativeSource)
     const compiler = spawn(join(dirname(clang), 'clang++'), ['-arch', 'arm64', '-arch', 'x86_64', '-std=c++17', '-mmacosx-version-min=12.0', '-fobjc-arc', '-Wall', '-Wextra', '-Werror', '-isysroot', sdk, `-I${fileURLToPath(new URL('../src/', import.meta.url))}`, '-framework', 'Foundation', source, '-o', binary], {
       shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TMPDIR: root, CLANG_MODULE_CACHE_PATH: modules },
     })
+    ownedChildren.push(compiler)
     const built = await runOwned(compiler, '', 60_000, 1024 * 1024, pid => compilerPids.push(pid))
     assert.equal(built.code, 0, `Foundation-only universal compiler failed (${built.signal ?? built.code}): ${built.stdout}${built.stderr}`)
     assert.equal(built.stderr, '')
     const reader = spawn(binary, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
+    ownedChildren.push(reader)
     const result = await runOwned(reader, input, 30_000, 2 * 1024 * 1024, pid => readerPids.push(pid))
     assert.equal(result.code, 0, `Foundation SVG text-outline reader failed (${result.signal ?? result.code}): ${result.stderr}`)
     assert.equal(result.stderr, '')
@@ -453,12 +468,21 @@ test('synthetic SVG text outline shapes strict models through the ordinary walk'
     if (failures.length) throw new AggregateError(failures, `${failures.length} text-outline vectors failed: ${failures.map(error => error.message + ': ' + String(error.cause)).join('; ')}`)
     const deferredCases=vectors.filter(vector=>vector.deferredGlyphs).length
     t.diagnostic(`${vectors.length} strict-reader Walk vectors used fixed synthetic outlines, including ${deferredCases} bounded FakeGlyphData cases observed by a data-only sink; no platform drawing or font APIs`)
-  } finally {
-    const after = lstatSync(root)
-    assert.equal(after.dev, identity.dev, 'private root device identity is unchanged before removal')
-    assert.equal(after.ino, identity.ino, 'private root inode identity is unchanged before removal')
-    assert.ok(after.isDirectory() && !after.isSymbolicLink(), 'private root remains the original real directory')
-    rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
-    t.diagnostic(`private .noindex root ${root} (dev=${identity.dev}, ino=${identity.ino}) identity-checked then removed; compiler groups [${compilerPids.join(', ')}] and reader groups [${readerPids.join(', ')}] retired by runOwned`)
+  } catch (error) { workFailed = true; throw error } finally {
+    const retired = ownedChildren.every(child => hasOwnedChildRetired(child, { group: true }))
+    if (!retired) {
+      t.diagnostic(`retained private root ${root}: owned process-group retirement remains unproved`)
+      if (!workFailed) throw Error('Native fixture retirement remains unproved; private root retained')
+    } else {
+      const after = lstatSync(root)
+      assert.equal(after.dev, identity.dev, 'private root device identity is unchanged before removal')
+      assert.equal(after.ino, identity.ino, 'private root inode identity is unchanged before removal')
+      assert.ok(after.isDirectory() && !after.isSymbolicLink(), 'private root remains the original real directory')
+      assert.equal(after.uid, identity.uid); assert.equal(after.uid, process.getuid?.())
+      assert.equal(after.mode, identity.mode); assert.equal(after.mode & 0o777, 0o700)
+      assert.equal(realpathSync(root), root)
+      rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
+      t.diagnostic(`private .noindex root ${root} (dev=${identity.dev}, ino=${identity.ino}) identity-checked then removed; compiler groups [${compilerPids.join(', ')}] and reader groups [${readerPids.join(', ')}] retired by runOwned`)
+    }
   }
 })
