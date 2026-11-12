@@ -81,7 +81,12 @@ export async function captureInstallationPreview(root, scope) {
       await page.evaluate(() => document.fonts.ready)
       const state = await page.evaluate(() => ({ css: [innerWidth, innerHeight], dpr: devicePixelRatio, route: location.pathname, mode: document.body.dataset.proofMode, colorScheme: document.documentElement.style.colorScheme, skin: document.documentElement.dataset.tockteamSkin ?? null, bodySkin: document.body.dataset.tockteamSkin ?? null, node: typeof window.require, text: document.body.innerText }))
       assert.deepEqual(state.css, [1512, 949]); assert.equal(state.dpr, 2); assert.equal(state.route, new URL(url).pathname); assert.equal(state.mode, prepared.mode); assert.equal(state.colorScheme, theme.mode); assert.equal(state.skin, theme.skinId); assert.equal(state.bodySkin, null); assert.equal(state.node, 'undefined'); assert.ok(state.text.includes('Installed Extensions') && state.text.includes('No Native Effects'))
-      const bytes = await page.screenshot({ type: 'png', fullPage: false, animations: 'disabled', scale: 'device' }); assert.deepEqual(pngDimensions(bytes), [3024, 1898]); assert.ok(bytes.length <= 8 * 1024 * 1024); save(join(output, file), bytes); proof.captures.push({ file, sha256: hash(bytes), bytes: bytes.length, pixels: [3024, 1898], geometryEmulated: true, state })
+      const bytes = await page.screenshot({ type: 'png', fullPage: false, animations: 'disabled', scale: 'device' }); assert.deepEqual(pngDimensions(bytes), [3024, 1898]); assert.ok(bytes.length <= 8 * 1024 * 1024)
+      const afterScreenshot = await page.evaluate(() => ({ css: [innerWidth, innerHeight], dpr: devicePixelRatio }))
+      save(join(output, file), bytes); const capture = { file, sha256: hash(bytes), bytes: bytes.length, pixels: [3024, 1898], geometryEmulated: true, state, afterScreenshot }; proof.captures.push(capture)
+      // Keep this owned-page emulation in place for later controls without resizing the native window.
+      await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1512, height: 949, deviceScaleFactor: 2, mobile: false })
+      capture.restoredViewport = await page.evaluate(() => ({ css: [innerWidth, innerHeight], dpr: devicePixelRatio })); assert.deepEqual(capture.restoredViewport.css, [1512, 949]); assert.equal(capture.restoredViewport.dpr, 2)
     }
     await picker().waitFor(); const initial = await snapshot(), custody = initial.custody, targetId = initial.targetId; assert.equal(initial.state.installations.length, 2); assert.equal(initial.state.selectedId, 'legacy'); assert.equal(initial.count, 0)
     const variants = await page.evaluate(() => window.collectionFilterThemes.variants); assert.equal(variants.length, 8)
