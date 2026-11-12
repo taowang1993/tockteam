@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "scene": "direct-grid-color-svg-attempt-01",
+  "head": "7e727e921e796a2409ebe79ce3f24459098f8b08",
+  "product": "aae4bd2f03574331018cb551a610e71029fd2c16",
+  "outcome": "failed",
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "appNormalExitObserved": false,
+  "appNormalExit": null,
+  "supervisorWorkerCloseResult": {
+    "code": 1,
+    "signal": null
+  },
+  "supervisorStopped": true,
+  "supervisorVerificationProcessComplete": false,
+  "observedActorsRetiredAtArchival": true,
+  "rootsRemoved": true,
+  "wholeGoalComplete": false,
+  "failure": {
+    "kind": "pixel-sample assertion",
+    "message": "Normalized SVG rectangle: actual [36, 135, 84, 255], expected [37, 135, 84, 255].",
+    "exactConsumerResult": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-Pf8nO0/result.json",
+      "bytes": 26037,
+      "sha256": "2171802ab7f19a67640f67252d49118055b8c6cf95a2c14cab34ce7a1afa4bc9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "585821914",
+        "uid": "501",
+        "mode": "33152",
+        "size": "26037",
+        "mtimeNs": "1794447226452884341",
+        "ctimeNs": "1794447226452884341"
+      }
+    },
+    "exactSupervisorResult": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-collection-grid-color-svg-supervision.noindex-kTPNwc/supervisor-result.json",
+      "bytes": 20322,
+      "sha256": "953799030edf62c459c75797c1edb88b2a06d564102009cfce2bf4e9facbe2f2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "585821925",
+        "uid": "501",
+        "mode": "33152",
+        "size": "20322",
+        "mtimeNs": "1794447226746620938",
+        "ctimeNs": "1794447226746620938"
+      }
+    }
+  },
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-h4NhCb/result.json",
+    "bytes": 3710,
+    "sha256": "8670df451ede097c40519e705ecee336730159239f9398242e335f95fdea1ebc",
+    "signedBundle": {
+      "schemaVersion": 1,
+      "sha256": "2afe7164a9e72993e00f8199b57e00538bfad55b82bcd797f66d0f11b25bbe9d",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102287039
+    },
+    "launchedDirectly": true,
+    "installedOrReinstalled": false
+  },
+  "executionTopology": {
+    "appStarts": 1,
+    "firstPartyFixtureChildren": 1
+  },
+  "fixture": {
+    "installationId": "legacy",
+    "extensionId": "grid-color-svg-current-source-proof",
+    "command": "show",
+    "digest": "3ba780e0a36e25dd4581f81689d9f5939a9f0e79f5ae6418d611ec2294ae8f35",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "4df63f55f0d09a42a4157fe9909b8805bfed18d20622f565a5fc6f866a0ac0fd",
+      "files": 3,
+      "directories": 2,
+      "symlinks": 0,
+      "bytes": 1469
+    }
+  },
+  "captures": [
+    {
+      "file": "packaged-grid-color-svg-dark.png",
+      "bytes": 262265,
+      "sha256": "e9459959638dceced4be990b50b3a1e0e876b8b9ccdd0976b741bc0892bf1f62",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "appearance": "dark",
+      "canonicalDark": true
+    }
+  ],
+  "expectedCaptureCount": 2,
+  "protectedFiles": {
+    "count": 17055,
+    "readbackSha256": "f4f0d2681df59985190437b2bdfe80212a93cfad84e3af1a59d7869988680835",
+    "unchanged": true
+  },
+  "privateProfile": {
+    "entries": 1372,
+    "totalBytes": 43860650,
+    "sha256": "4f3014440acfc960b6897273a1ae3b231c7ae41141a6f9b9a61cb73601140df8"
+  },
+  "securityAgentAppeared": false,
+  "focus": {
+    "focusedWindowCount": 0
+  },
+  "nativeLoadPerformed": false,
+  "scope": {
+    "consumerRootKind": "uninstalled-private-copy",
+    "directRootParent": "/private/tmp",
+    "systemInstallation": false,
+    "disposableInstallationRequested": false,
+    "externalNetworkAuthorized": false,
+    "externalNetworkConfinementClaimed": false,
+    "globalInput": false,
+    "realAccounts": false,
+    "clipboard": false,
+    "KeychainInteraction": false
+  },
+  "rootPins": {
+    "consumer": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-Pf8nO0",
+      "dev": 16777234,
+      "ino": 585818275,
+      "uid": 501,
+      "mode": 16832
+    },
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-collection-grid-color-svg-supervision.noindex-kTPNwc",
+      "dev": 16777234,
+      "ino": 585818191,
+      "uid": 501,
+      "mode": 16832
+    },
+    "directRootParent": {
+      "path": "/private/tmp",
+      "dev": 16777234,
+      "ino": 202733624,
+      "uid": 0,
+      "mode": 17407
+    }
+  },
+  "retirement": {
+    "file": "retirement.json",
+    "bytes": 1049,
+    "sha256": "cd86938b92150b9e6aed2373f3d7b9d5785d62540d11cb81caca49af5d6e8a94"
+  },
+  "archive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-grid-color-svg-failed-attempt-archive.noindex-lzHa0W",
+    "index": {
+      "file": "index.json",
+      "bytes": 19707,
+      "sha256": "4c94eb6813673d94bce3af9a1d10ba9a829e301f2b5affb2c0e306a2a62bcdec"
+    },
+    "files": 67
+  },
+  "sourceVerification": {
+    "path": "source/source-verification.reviewed.json",
+    "bytes": 8543,
+    "sha256": "0d0c311ee60dd3148369ca2aec215bf788cf23cd9871563c0104c71a2a324847"
+  },
+  "visualReview": {
+    "path": "review/failed-desktop-visual-review.json",
+    "bytes": 1557,
+    "sha256": "5dd0ad214343e208c73f6ce208fd3b8342095d97a019029aed288fc8a9fff03b",
+    "inspected": true,
+    "confirmedProductFindings": 0,
+    "completeSceneAccepted": false
+  },
+  "pixelDiagnosis": {
+    "path": "review/pixel-policy-diagnosis.json",
+    "sha256": "01c3900f8cde93a5ef7c3265b05b397135d60f627e66519d0e267051a9c368fa"
+  },
+  "limits": [
+    "The signed app opened inactive and the dark capture was produced, but the first SVG green-field pixel check failed by one red-channel value.",
+    "The light appearance was not reached; no second capture or complete scene pass is claimed.",
+    "The app result did not record a normal exit. This report preserves that as unknown; the supervisor worker exited with code 1.",
+    "The fixture blocks fetch and the scene records page requests; externalNetwork:false is the authorized action boundary, not OS-wide network confinement.",
+    "Source-only checks and package seals do not convert this failed app scene into app acceptance or whole-goal completion."
+  ]
+}
