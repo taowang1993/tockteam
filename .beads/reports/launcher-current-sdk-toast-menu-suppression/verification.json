@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "scene": "installed-sdk-toast-menu-suppression",
+  "outcome": "bounded-scene-verified-with-independent-cleanup",
+  "proofHead": "caeb7290fe5862ef0131342db83587fba79af5ab",
+  "signedProduct": "aae4bd2f03574331018cb551a610e71029fd2c16",
+  "clauses": [
+    72
+  ],
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-h4NhCb/result.json",
+    "bytes": 3710,
+    "sha256": "8670df451ede097c40519e705ecee336730159239f9398242e335f95fdea1ebc"
+  },
+  "fixture": {
+    "id": "0f2c1b2dfeaa906c1f28edf06feaaf366eaa417158f6715253889b258ece43a9",
+    "extensionId": "sdk-toast-proof",
+    "digest": "65db4db4143a3acf20a1cc91c9929b208f9e2b179af2d7a3b1f8675c744d553d",
+    "commands": [
+      "menu"
+    ],
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "ac450b5b17c6952dc880abe74ce07eec98e28679e1a66569a6bbf7b133a10a83",
+      "files": 4,
+      "directories": 2,
+      "symlinks": 0,
+      "bytes": 3475
+    }
+  },
+  "sourceFiles": [
+    {
+      "path": "scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 98980,
+      "sha256": "d1f0cd70eaea80e09a338b3e1e02ab4b6b7859bf78a7928345c925d2ea67298c"
+    },
+    {
+      "path": "scripts/raycast-private-installation.mjs",
+      "bytes": 7835,
+      "sha256": "8d858da884995d99fafb8e6e1ac44b9787563634133cd39674da0b8c28713da3"
+    },
+    {
+      "path": "scripts/raycast-sdk-toast-proof-scene.mjs",
+      "bytes": 31564,
+      "sha256": "cafbf035c28b5f9b8f755d3f759236b52d799bf66cd14f2c3d43be6d98ced6c4"
+    },
+    {
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "bytes": 96620,
+      "sha256": "42ed637dc265ed0f61662fb38548e206235d4730cb4034f4b10a8ed4a959f758"
+    },
+    {
+      "path": "tests/raycast-sdk-toast-menu-proof.test.ts",
+      "bytes": 14622,
+      "sha256": "8901aafd53be97cebce9f9c74e6dffe36b8b8fa84f5145c42e576833994d0e6e"
+    }
+  ],
+  "sourceChecks": {
+    "focused": {
+      "tests": 124,
+      "pass": 124,
+      "fail": 0,
+      "skip": 0,
+      "exitCode": 0,
+      "log": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-proof.noindex-obLnc8/root-fix-focused.tap",
+        "bytes": 28662,
+        "sha256": "467f60e8689267350efc5b17ca2a8d2b5f1cccf4f56c32d00f76cfaec0c6d591"
+      }
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "bytes": 0,
+      "log": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-proof.noindex-obLnc8/root-fix-typecheck.raw.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "focusedCommand": ".stage/node-runtime/bin/node --test --test-concurrency=2 --test-reporter=tap tests/raycast-packaged-desktop-proof.test.ts tests/raycast-sdk-toast-menu-proof.test.ts tests/user-raycast-toast-api.test.ts tests/user-raycast-toast-runtime.test.ts",
+    "typecheckCommand": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --incremental false",
+    "sourceAuditReexecuted": false
+  },
+  "appStarts": 1,
+  "extensionChildren": 1,
+  "normalAppExit": {
+    "code": 0,
+    "signal": null
+  },
+  "originalHandleAndOperationsCompleted": true,
+  "callbacks": 0,
+  "childRetiredNormally": true,
+  "observations": {
+    "show": {
+      "toastMutations": 0,
+      "notificationMutations": 0,
+      "matchingFeedbackMutations": 0,
+      "overflow": false,
+      "sameDocument": true,
+      "toastNodes": 0,
+      "matchingFeedbackNodes": 0
+    },
+    "update": {
+      "toastMutations": 0,
+      "notificationMutations": 0,
+      "matchingFeedbackMutations": 0,
+      "overflow": false,
+      "sameDocument": true,
+      "toastNodes": 0,
+      "matchingFeedbackNodes": 0
+    },
+    "afterRetirement": {
+      "toastMutations": 0,
+      "notificationMutations": 0,
+      "matchingFeedbackMutations": 0,
+      "overflow": false,
+      "sameDocument": true,
+      "toastNodes": 0,
+      "matchingFeedbackNodes": 0
+    }
+  },
+  "captures": [
+    {
+      "file": "packaged-sdk-toast-menu-show-suppressed.png",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-sdk-toast-menu-suppression/packaged-sdk-toast-menu-show-suppressed.png",
+      "bytes": 474743,
+      "sha256": "2c9370ac73023334166bf4621b7449ceb3ed219867501b90959fd74ec4d58e9b",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "geometryEmulated": true,
+      "colorScheme": "dark",
+      "skin": null
+    },
+    {
+      "file": "packaged-sdk-toast-menu-update-suppressed.png",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-sdk-toast-menu-suppression/packaged-sdk-toast-menu-update-suppressed.png",
+      "bytes": 474743,
+      "sha256": "2c9370ac73023334166bf4621b7449ceb3ed219867501b90959fd74ec4d58e9b",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "geometryEmulated": true,
+      "colorScheme": "dark",
+      "skin": null
+    }
+  ],
+  "byteIdenticalCaptures": true,
+  "privateSingleInstallation": true,
+  "systemInstallation": false,
+  "ownInactiveMainDisplay": true,
+  "mockKeychainFirst": true,
+  "homePreserved": true,
+  "nativeMenuCreatedThroughOwnedMainPath": true,
+  "separateUnusedNativeProbePerformed": false,
+  "completion": {
+    "method": "Independent post-run readback, guarded app-copy removal, archive readback and exact-root retirement; no app replay or process signaling.",
+    "originalWrapperExitCode": 1,
+    "originalWorkerExit": {
+      "code": null,
+      "signal": "SIGKILL"
+    },
+    "originalAppExit": {
+      "code": 0,
+      "signal": null
+    },
+    "originalFlags": {
+      "stopped": true,
+      "verificationProcessComplete": false,
+      "workerExit": {
+        "code": null,
+        "signal": "SIGKILL"
+      },
+      "consumerChecksPassed": true,
+      "consumerCleanupPassed": false
+    },
+    "originalCheckpoint": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-completed-archive.noindex-Ci0IMS/contents/installation/transition.noindex/checks-before-cleanup.json",
+      "bytes": 15052,
+      "sha256": "095ddc5dbcc572eff1c34df3b3692f9a7e6445f649b3fc921903f03a4f0e2465"
+    },
+    "originalSupervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-completed-archive.noindex-Ci0IMS/contents/supervisor/supervisor-result.json",
+      "bytes": 30033,
+      "sha256": "83d87473bcbb5aad4678a45231485966aa19cd198d129c8a6b7e6a51c7b5b09e"
+    },
+    "independentPostflight": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-completed-archive.noindex-Ci0IMS/observer/postflight.json",
+      "bytes": 35459,
+      "sha256": "511e1fde1bcbde222f1877e3c92ca2431e06cc98d901b54beb58700ce186daf4"
+    },
+    "schemaCorrection": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-completed-archive.noindex-Ci0IMS/observer/postflight-schema-correction.json",
+      "bytes": 663,
+      "sha256": "bf41d29356760560254eca4394bde1cbdbc6d09e3b52b899da10d5762a7e2894"
+    },
+    "copyRemoval": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-completed-archive.noindex-Ci0IMS/observer/copy-removal.json",
+      "bytes": 2745,
+      "sha256": "eb42763b33d8a60665d4770db6f74c7f194f63110d0a664eed80be0ffec5e397"
+    },
+    "retirement": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-completed-archive.noindex-Ci0IMS/retirement.json",
+      "bytes": 2794,
+      "sha256": "36b183d7421af0b31100e289032298b89d540614590f23057d993ccedaa9cc51"
+    }
+  },
+  "actorCount": 102,
+  "finalCensusMatches": 0,
+  "protectedFiles": {
+    "count": 17077,
+    "unchanged": true
+  },
+  "privateProfile": {
+    "entries": 1381,
+    "bytes": 43818372,
+    "sha256": "0eb61158a83f9b8e18a2bd792b4b74af2cfd8767c36ee0d4ce98fe9f4836d938",
+    "unchanged": true
+  },
+  "sourceAndInstalledBundleSealsMatched": true,
+  "bundleSeal": {
+    "schemaVersion": 1,
+    "sha256": "2afe7164a9e72993e00f8199b57e00538bfad55b82bcd797f66d0f11b25bbe9d",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102287039
+  },
+  "ownedAppCopyRemoved": true,
+  "runtimeRootsRemoved": [
+    "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Z7AUmc",
+    "/Users/taowang/projects/tockteam/.cache/raycast-sdk-toast-menu-supervision.noindex-fAIy0A"
+  ],
+  "archive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-completed-archive.noindex-Ci0IMS",
+    "index": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-completed-archive.noindex-Ci0IMS/index.json",
+      "bytes": 145639,
+      "sha256": "d074fc6e16ad91ac80dd6c0a06c3c8d57480b7433dfd4276a6d1ac6950559575"
+    },
+    "indexedMembers": 336,
+    "filesIncludingIndex": 337,
+    "symlinksRecordedWithoutFollowing": true
+  },
+  "visualReview": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-sdk-toast-menu-suppression/visual-review.json",
+    "confirmedFindings": 0
+  },
+  "runtimeOutput": {
+    "pageFlowErrors": 0,
+    "failedPageRequests": 0,
+    "retainedDiagnostic": "desktop:tocktutor-dispatch-next: Desktop IPC sender is unavailable",
+    "attribution": "The initiating sender and cause are unproved. This same diagnostic occurs in earlier accepted receipts; it is separate from the recorded Toast flow and is not suppressed."
+  },
+  "executionToolingFindings": [
+    {
+      "priority": "P1",
+      "issue": "The first wrapper assumed the installation container was the proof root.",
+      "status": "Corrected at caeb7290 and in the fresh wrapper; inert old/fixed supervisor controls reproduced rejection/acceptance. Failed attempt39190 retained.",
+      "evidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-failed-archive.noindex-Wn0tBV/index.json"
+    },
+    {
+      "priority": "P2",
+      "issue": "The second wrapper inherited a ten-minute direct-run guard and timed out during copy cleanup after the app exited normally.",
+      "status": "Original timeout and SIGKILL retained; independent post-run completion verified all remaining postconditions. Future installed wrappers must use the existing thirty-minute installed guard."
+    }
+  ],
+  "reviews": {
+    "allThreeReferencesApplied": true,
+    "independentSourceAndOperationalReviews": true,
+    "remainingConfirmedSourceFindings": 0
+  },
+  "limits": "Only the selected installed menu-mode Toast renderer/API suppression is verified. No physical status-item visibility, menu click, OS Notification Center, VoiceOver, human, real-provider, release or full SDK acceptance. The signed artifact predates the unrelated SVG header fix; this PNG/named-symbol fixture does not exercise SVG text.",
+  "wholeGoalComplete": false,
+  "fullAcceptance": false
+}

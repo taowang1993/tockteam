@@ -3331,6 +3331,52 @@
       },
       "observation": "One current-source own-inactive signed Desktop scene shows literal Grid and List EmptyView descriptions and owned acknowledged actions (counts1/3), zero filtered items, loading suppression in both collections, dark/no-skin1512x949@2, same-child Back retirement and normal app/supervisor exit. Both captures inspected; page-flow counters0;78actors/17064protected/profile1370 and exact-root retirement verified.",
       "limit": "Bounded first-party direct signed EmptyView/loading scene only; installed/native/physical/VoiceOver/human/fullSDK/full-goal acceptance stays separate. The original Main TockTutor dispatch diagnostic is preserved and does not enter the page-flow zero-counter claim. Historical error-recovery evidence is unchanged; no new exclusion or permission."
+    },
+    "current-installed-sdk-toast-menu-suppression": {
+      "tier": "installed",
+      "signedProduct": "aae4bd2f03574331018cb551a610e71029fd2c16",
+      "proofHead": "caeb7290fe5862ef0131342db83587fba79af5ab",
+      "clauses": [
+        72
+      ],
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-sdk-toast-menu-suppression/verification.json",
+        "bytes": 10975,
+        "sha256": "3621bb8087f5c85b24e4f301c512368a7c38dab275a13039225dc6f372b54cfd"
+      },
+      "retirement": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-completed-archive.noindex-Ci0IMS/retirement.json",
+        "bytes": 2794,
+        "sha256": "36b183d7421af0b31100e289032298b89d540614590f23057d993ccedaa9cc51"
+      },
+      "packageProof": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-h4NhCb/result.json",
+        "bytes": 3710,
+        "sha256": "8670df451ede097c40519e705ecee336730159239f9398242e335f95fdea1ebc"
+      },
+      "scopeReceipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-completed-archive.noindex-Ci0IMS/contents/launch/scope.json",
+        "bytes": 28834,
+        "sha256": "e171f9a5244024b6860260d1ec2e7507c636c588eff3322485686ece07881c5a"
+      },
+      "captures": [
+        {
+          "file": "packaged-sdk-toast-menu-show-suppressed.png",
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-sdk-toast-menu-suppression/packaged-sdk-toast-menu-show-suppressed.png",
+          "bytes": 474743,
+          "sha256": "2c9370ac73023334166bf4621b7449ceb3ed219867501b90959fd74ec4d58e9b"
+        },
+        {
+          "file": "packaged-sdk-toast-menu-update-suppressed.png",
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-sdk-toast-menu-suppression/packaged-sdk-toast-menu-update-suppressed.png",
+          "bytes": 474743,
+          "sha256": "2c9370ac73023334166bf4621b7449ceb3ed219867501b90959fd74ec4d58e9b"
+        }
+      ],
+      "observation": "One installed first-party menu child completed its original Toast show/update/hide while continuous DOM observation recorded no notification mutations or nodes and no callback. Child and app retired normally; independent post-run readback, protected/profile comparisons, guarded copy removal and exact-root retirement completed after the original worker cleanup timeout.",
+      "limit": "Only the selected installed menu-mode Toast renderer/API suppression is verified. No physical status-item visibility, menu click, OS Notification Center, VoiceOver, human, real-provider, release or full SDK acceptance. The signed artifact predates the unrelated SVG header fix; this PNG/named-symbol fixture does not exercise SVG text.",
+      "originalWorkerOutcomePreserved": true,
+      "applicationReplayed": false
     }
   },
   "clauses": [
@@ -8086,13 +8132,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-installed-sdk-toast"
+          "current-installed-sdk-toast",
+          "current-installed-sdk-toast-menu-suppression"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-installed-sdk-toast"
+          "current-installed-sdk-toast",
+          "current-installed-sdk-toast-menu-suppression"
         ]
       },
       "otherReceipts": [],
@@ -14057,5 +14105,16 @@
     "wholeGoalComplete": false,
     "observation": "One current-source own-inactive signed Desktop scene shows literal Grid and List EmptyView descriptions and owned acknowledged actions (counts1/3), zero filtered items, loading suppression in both collections, dark/no-skin1512x949@2, same-child Back retirement and normal app/supervisor exit. Both captures inspected; page-flow counters0;78actors/17064protected/profile1370 and exact-root retirement verified.",
     "limit": "Bounded first-party direct signed EmptyView/loading scene only; installed/native/physical/VoiceOver/human/fullSDK/full-goal acceptance stays separate. The original Main TockTutor dispatch diagnostic is preserved and does not enter the page-flow zero-counter claim. Historical error-recovery evidence is unchanged; no new exclusion or permission."
+  },
+  "installedSdkToastMenuSuppressionAmendment": {
+    "priorLedger": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-closeout.noindex-XdH8GI/ledger-before.json",
+      "bytes": 671678,
+      "sha256": "c1059bac205e7a6e9b992c4395d90ee7801fe07a1feab7855b2e6fb69dc1a57a"
+    },
+    "receipt": "current-installed-sdk-toast-menu-suppression",
+    "signedProduct": "aae4bd2f03574331018cb551a610e71029fd2c16",
+    "sourceAuditReexecuted": false,
+    "fullAcceptanceUnchanged": true
   }
 }

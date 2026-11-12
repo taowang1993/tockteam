@@ -1,0 +1,42 @@
+{
+  "files": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Z7AUmc/transition.noindex/unpublished/packaged-sdk-toast-menu-show-suppressed.png",
+      "bytes": 474743,
+      "sha256": "2c9370ac73023334166bf4621b7449ceb3ed219867501b90959fd74ec4d58e9b"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Z7AUmc/transition.noindex/unpublished/packaged-sdk-toast-menu-update-suppressed.png",
+      "bytes": 474743,
+      "sha256": "2c9370ac73023334166bf4621b7449ceb3ed219867501b90959fd74ec4d58e9b"
+    }
+  ],
+  "reviewer": "Root",
+  "inspectedLocalImage": true,
+  "byteIdenticalCaptures": true,
+  "visible": "Selected Check Silent Menu Toast root result and normal launcher footer; no Toast is visible. Dark appearance and full content fit the capture.",
+  "scope": "Renderer screenshot only; no physical status-item visibility or human/VoiceOver claim.",
+  "confirmedVisualFindings": 0,
+  "diagnostic": "The app output includes the previously observed desktop:tocktutor-dispatch-next sender rejection; it is retained and not attributed to this Toast flow.",
+  "sourceReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-proof.noindex-obLnc8/root-visual-review.json",
+    "bytes": 1152,
+    "sha256": "25b72689a77531fd9e253fcc9805037b972787dd2c5baa0fb0d28d0ad6610277"
+  },
+  "archivedCaptures": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-completed-archive.noindex-Ci0IMS/contents/installation/transition.noindex/unpublished/packaged-sdk-toast-menu-show-suppressed.png",
+      "bytes": 474743,
+      "sha256": "2c9370ac73023334166bf4621b7449ceb3ed219867501b90959fd74ec4d58e9b"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sdk-toast-menu-completed-archive.noindex-Ci0IMS/contents/installation/transition.noindex/unpublished/packaged-sdk-toast-menu-update-suppressed.png",
+      "bytes": 474743,
+      "sha256": "2c9370ac73023334166bf4621b7449ceb3ed219867501b90959fd74ec4d58e9b"
+    }
+  ],
+  "publicCaptures": [
+    "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-sdk-toast-menu-suppression/packaged-sdk-toast-menu-show-suppressed.png",
+    "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-sdk-toast-menu-suppression/packaged-sdk-toast-menu-update-suppressed.png"
+  ]
+}
