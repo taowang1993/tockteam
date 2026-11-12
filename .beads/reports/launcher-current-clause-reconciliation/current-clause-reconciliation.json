@@ -67,7 +67,7 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 89,
+    "clausesWithBoundDesktopScene": 90,
     "clausesWithBoundInstalledScene": 83
   },
   "sourceGate": {
@@ -3296,6 +3296,41 @@
           "sha256": "6f449a329820fd8998b71234b1f99031b42a313ebe41d9f241ee8d49cc328ca4"
         }
       }
+    },
+    "current-signed-collection-empty-view": {
+      "tier": "desktop",
+      "signedProduct": "aae4bd2f03574331018cb551a610e71029fd2c16",
+      "proofHead": "b0a622dbbff4f83b7348b1b9efc56728257626f4",
+      "clauses": [
+        3
+      ],
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-collection-empty-view/verification.json",
+        "bytes": 4799,
+        "sha256": "09e008c8f6c7f0dc87a6bfb4c9629e83bb1a713e06de6f54aa7b16bb11576ff5"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-collection-empty-view/report.md",
+        "bytes": 1851,
+        "sha256": "0e723a7058df179754bcfe0cb9bd3ffb9112d79a49f65dba3a88523af0a346a9"
+      },
+      "archive": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-collection-empty-view-archive.noindex-SDd8vs/index.json",
+        "bytes": 24521,
+        "sha256": "8831c24c4d18908d81cc7a5775169431974c89eea862c4489cea8f622570d3b6"
+      },
+      "retirement": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-collection-empty-view-archive.noindex-SDd8vs/retirement.json",
+        "bytes": 1469,
+        "sha256": "7bbb04e6320b96efecd4534c92400340bfd99fe60a67027a120f402bd043721a"
+      },
+      "visualReview": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/collection-empty-view-integration.noindex-pd5eqL/desktop-visual-review.json",
+        "bytes": 2599,
+        "sha256": "bd5015648a5e8849f95acf5a106a1f6a30898301d4ce354790faefd6e9d9ddc4"
+      },
+      "observation": "One current-source own-inactive signed Desktop scene shows literal Grid and List EmptyView descriptions and owned acknowledged actions (counts1/3), zero filtered items, loading suppression in both collections, dark/no-skin1512x949@2, same-child Back retirement and normal app/supervisor exit. Both captures inspected; page-flow counters0;78actors/17064protected/profile1370 and exact-root retirement verified.",
+      "limit": "Bounded first-party direct signed EmptyView/loading scene only; installed/native/physical/VoiceOver/human/fullSDK/full-goal acceptance stays separate. The original Main TockTutor dispatch diagnostic is preserved and does not enter the page-flow zero-counter claim. Historical error-recovery evidence is unchanged; no new exclusion or permission."
     }
   },
   "clauses": [
@@ -3531,8 +3566,10 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-signed-collection-empty-view"
+        ]
       },
       "installed": {
         "status": "unverified-in-current-reconciliation",
@@ -13976,5 +14013,49 @@
     "wholeGoalComplete": false,
     "observation": "One owned signed Desktop app painted the sealed appearance-aware Grid color and normalized passive SVG in Dark and Light at1512x949@2/no skin. The child retired on Back, app and worker exited0, counters stayed0, and a separate read-only observer plus archive census verified57actors retired and17058protected files unchanged. Original outer wrapper exit1 and false supervisor markers are preserved; the missing normal-cleanup registration was a tooling fault.",
     "limit": "Direct signed synthetic fixture only; this is not installed/native/physical/VoiceOver/human/full Grid acceptance or OS network confinement. Sampled RGB uses the existing tolerance2 with exact alpha255, computed CSS palette, fixture bytes and sample order. Existing raster/Finder evidence remains separately bounded."
+  },
+  "collectionEmptyViewAmendment": {
+    "priorLedger": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+      "bytes": 666416,
+      "sha256": "da005c2218df9221a3d5a89cb02f1dc16241b9a31e35212b3260387e80109d68"
+    },
+    "receipt": "current-signed-collection-empty-view",
+    "clauses": [
+      3
+    ],
+    "proofHead": "b0a622dbbff4f83b7348b1b9efc56728257626f4",
+    "signedProduct": "aae4bd2f03574331018cb551a610e71029fd2c16",
+    "verification": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-collection-empty-view/verification.json",
+      "bytes": 4799,
+      "sha256": "09e008c8f6c7f0dc87a6bfb4c9629e83bb1a713e06de6f54aa7b16bb11576ff5"
+    },
+    "report": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-collection-empty-view/report.md",
+      "bytes": 1851,
+      "sha256": "0e723a7058df179754bcfe0cb9bd3ffb9112d79a49f65dba3a88523af0a346a9"
+    },
+    "archive": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-collection-empty-view-archive.noindex-SDd8vs/index.json",
+      "bytes": 24521,
+      "sha256": "8831c24c4d18908d81cc7a5775169431974c89eea862c4489cea8f622570d3b6"
+    },
+    "retirement": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-collection-empty-view-archive.noindex-SDd8vs/retirement.json",
+      "bytes": 1469,
+      "sha256": "7bbb04e6320b96efecd4534c92400340bfd99fe60a67027a120f402bd043721a"
+    },
+    "visualReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/collection-empty-view-integration.noindex-pd5eqL/desktop-visual-review.json",
+      "bytes": 2599,
+      "sha256": "bd5015648a5e8849f95acf5a106a1f6a30898301d4ce354790faefd6e9d9ddc4"
+    },
+    "sourceAuditReexecuted": false,
+    "currentAnchorReconciliationComplete": true,
+    "requirementAcceptanceComplete": false,
+    "wholeGoalComplete": false,
+    "observation": "One current-source own-inactive signed Desktop scene shows literal Grid and List EmptyView descriptions and owned acknowledged actions (counts1/3), zero filtered items, loading suppression in both collections, dark/no-skin1512x949@2, same-child Back retirement and normal app/supervisor exit. Both captures inspected; page-flow counters0;78actors/17064protected/profile1370 and exact-root retirement verified.",
+    "limit": "Bounded first-party direct signed EmptyView/loading scene only; installed/native/physical/VoiceOver/human/fullSDK/full-goal acceptance stays separate. The original Main TockTutor dispatch diagnostic is preserved and does not enter the page-flow zero-counter claim. Historical error-recovery evidence is unchanged; no new exclusion or permission."
   }
 }

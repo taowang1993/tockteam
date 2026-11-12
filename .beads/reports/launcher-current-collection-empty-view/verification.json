@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "scene": "current-collection-empty-view",
+  "outcome": "passed",
+  "checksPassed": true,
+  "head": "b0a622dbbff4f83b7348b1b9efc56728257626f4",
+  "product": "aae4bd2f03574331018cb551a610e71029fd2c16",
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-h4NhCb/result.json",
+    "bytes": 3710,
+    "sha256": "8670df451ede097c40519e705ecee336730159239f9398242e335f95fdea1ebc",
+    "signedBundle": {
+      "schemaVersion": 1,
+      "sha256": "2afe7164a9e72993e00f8199b57e00538bfad55b82bcd797f66d0f11b25bbe9d",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102287039
+    }
+  },
+  "appStarts": 1,
+  "extensionChildren": 1,
+  "normalAppExit": {
+    "code": 0,
+    "signal": null
+  },
+  "supervisorStopped": true,
+  "childBackRetired": true,
+  "emptyActionCallbacks": {
+    "grid": 1,
+    "list": 3
+  },
+  "loadingSuppressesEmptyActions": true,
+  "pageRequestCounters": {
+    "externalRequests": 0,
+    "runtimeErrors": 0,
+    "failedRequests": 0
+  },
+  "focusedWindowCountBefore": 0,
+  "focusedWindowCountAfter": 0,
+  "sourceBundleMatched": true,
+  "sourceAsarAndNativeUnchanged": true,
+  "protectedFiles": {
+    "count": 17064,
+    "readbackSha256": "18703c4bf29af490af845c58396561f2431d1004321037eda8d981e5f598cd40",
+    "unchanged": true
+  },
+  "privateProfile": {
+    "entries": 1370,
+    "totalBytes": 43858655,
+    "sha256": "446399de59c33f1d826d1f973a7bb6ba36d3fbaacd9b1c00ccdfc2dcecc9952e"
+  },
+  "captures": [
+    {
+      "file": "packaged-collection-empty-grid.png",
+      "bytes": 492983,
+      "sha256": "68c62e2bd65e1277d4ff77e3b5a14a317b1d359de76107056f7edc26ea5c1f85",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "pixels": [
+        3024,
+        1898
+      ],
+      "appearance": "dark",
+      "canonicalDark": true
+    },
+    {
+      "file": "packaged-collection-empty-list.png",
+      "bytes": 497937,
+      "sha256": "4d4efef066b359aa34389722f01fc2fdaeeac24b18bfca0a05083cd76dd90f2c",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "pixels": [
+        3024,
+        1898
+      ],
+      "appearance": "dark",
+      "canonicalDark": true
+    }
+  ],
+  "visualReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/collection-empty-view-integration.noindex-pd5eqL/desktop-visual-review.json",
+    "bytes": 2599,
+    "sha256": "bd5015648a5e8849f95acf5a106a1f6a30898301d4ce354790faefd6e9d9ddc4"
+  },
+  "observedMainDiagnostic": "desktop:tocktutor-dispatch-next: Desktop IPC sender is unavailable",
+  "rootsRemoved": true,
+  "rootPins": {
+    "consumer": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-w9OE3O",
+      "identity": {
+        "dev": "16777234",
+        "ino": "585863357",
+        "uid": "501",
+        "mode": "16832"
+      },
+      "parent": {
+        "path": "/private/tmp",
+        "dev": 16777234,
+        "ino": 202733624,
+        "uid": 0,
+        "mode": 17407
+      }
+    },
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-collection-empty-view-supervision.noindex-1MMk6g",
+      "identity": {
+        "dev": "16777234",
+        "ino": "585863151",
+        "uid": "501",
+        "mode": "16832",
+        "size": "64",
+        "mtimeNs": "1794452219703887656",
+        "ctimeNs": "1794452219703921489"
+      }
+    },
+    "directRootParent": {
+      "path": "/private/tmp",
+      "dev": 16777234,
+      "ino": 202733624,
+      "uid": 0,
+      "mode": 17407
+    }
+  },
+  "retirement": {
+    "file": "retirement.json",
+    "bytes": 1469,
+    "sha256": "7bbb04e6320b96efecd4534c92400340bfd99fe60a67027a120f402bd043721a"
+  },
+  "archive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-collection-empty-view-archive.noindex-SDd8vs",
+    "index": {
+      "file": "index.json",
+      "bytes": 24521,
+      "sha256": "8831c24c4d18908d81cc7a5775169431974c89eea862c4489cea8f622570d3b6"
+    },
+    "files": 83
+  },
+  "wholeGoalComplete": false,
+  "authority": {
+    "ownInactiveSignedApp": true,
+    "ownCDPOnly": true,
+    "appScopedInputOnly": true,
+    "preserveHome": true,
+    "externalNetworkAuthorized": false,
+    "externalNetworkConfinementClaimed": false,
+    "nativeEffects": false,
+    "realAccounts": false,
+    "clipboard": false,
+    "KeychainInteraction": false,
+    "globalInput": false
+  },
+  "limits": [
+    "One direct signed-app Empty View scene with two canonical dark captures only.",
+    "The request/error counters are page-level observations and do not establish OS-wide network confinement.",
+    "Renderer/CDP observations do not establish native macOS keyboard accessibility, VoiceOver, or full human acceptance.",
+    "No whole-goal completion is claimed."
+  ]
+}
