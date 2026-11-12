@@ -109,6 +109,9 @@ int main() {
             const unichar trailing=[text characterAtIndex:character+1];
             if (trailing>=0xdc00 && trailing<=0xdfff) units=2;
           }
+          const bool bidiControl=leading==0x061c || (leading>=0x200e && leading<=0x200f)
+            || (leading>=0x202a && leading<=0x202e) || (leading>=0x2066 && leading<=0x2069);
+          if (bidiControl) { offset+=units; continue; }
           if ([row[@"ligature"] boolValue] && units==1 && offset+1<style.range.length
             && [[text substringWithRange:NSMakeRange(character,2)] isEqual:@"fi"]) units=2;
           const double glyphX=([row[@"overlapGlyphs"] boolValue] && glyphs.size()==1) ? 0 : x;
@@ -140,7 +143,14 @@ int main() {
 
 type Vector = Readonly<{ name: string; svg: string; read: boolean; walk: boolean; calls?: readonly unknown[]; shapedText?: readonly string[]; baselines?: readonly string[]; paints?: readonly unknown[]; fills?: readonly (readonly number[])[]; strokeWidths?: readonly number[]; opacities?: readonly number[]; clipWidth?: number; clipHeight?: number; clipY?: number; silhouettePath?: readonly unknown[]; reserveFailure?: boolean; malformedPath?: boolean; ligature?: boolean; admittedDashEntries?: number; overlapGlyphs?: boolean; draws?: readonly unknown[]; malformedGlyphs?: 'gap' | 'overlap' | 'too-long' | 'non-move' | 'low-surrogate' | 'interleaved-effect' }>
 type Observation = Readonly<{ read: boolean; walk: boolean; calls: readonly Record<string, unknown>[]; shapedText: readonly string[]; baselines: readonly string[]; reservations: readonly boolean[]; lateReserve: boolean; paints: readonly Record<string, unknown>[]; clips: readonly Record<string, unknown>[]; silhouettes: readonly Record<string, unknown>[]; opacities: readonly number[]; strokeWidths: readonly number[]; fills: readonly (readonly number[])[]; draws: readonly Record<string, unknown>[] }>
+const directionControls = ['\u061c', '\u200e', '\u200f', '\u202a', '\u202b', '\u202c', '\u202d', '\u202e', '\u2066', '\u2067', '\u2068', '\u2069']
 const vectors: readonly Vector[] = [
+  ...directionControls.map((control): Vector => ({
+    name: `retained U+${control.codePointAt(0)!.toString(16)} consumes one slot with no paint`,
+    svg: `<svg><text x="3 20" y="5 5" fill="red"><tspan fill="blue">${control}</tspan>A</text></svg>`,
+    read: true, walk: true, shapedText: [control, 'A'], fills: [[1, 0, 0, 1]],
+    paints: [{ path: [[0, 20, 5], [1, 21, 5], [1, 21, 7], [1, 20, 7], [3]], matrix: [1, 0, 0, -1, 0, 32] }],
+  })),
   { name: 'unused inherited stroke dashes do not consume each colored fill budget', svg: '<svg><text stroke="none" stroke-dasharray="' + Array.from({ length: 256 }, () => 1).join(' ') + '">' + Array.from({ length: 20 }, (_, i) => `<tspan fill="${i % 2 ? 'blue' : 'red'}">A</tspan>`).join('') + '</text></svg>', read: true, walk: true, admittedDashEntries: 256, shapedText: ['A'.repeat(20)] },
   { name: 'explicit Tspan gradient uses its shadow rather than the inherited fill scope', svg: '<svg><defs><g id="copy"><defs><linearGradient id="g"><stop offset="0" stop-color="currentColor"/><stop offset="1" stop-color="#00ff00"/></linearGradient></defs><text y="4">A<tspan fill="url(#g)">B</tspan></text></g></defs><use href="#copy" color="blue" fill="red"/></svg>', read: true, walk: true,
     draws: [{ fill: { kind: 'solid', color: [1, 0, 0, 1] }, stroke: { kind: 'none' }, strokeWidth: 0 }, { fill: { kind: 'linear', matrix: [5, 0, 0, 2, 0, 4], geometry: [0, 0, 1, 0, 0], stops: [[0, [0, 0, 1, 1]], [1, [0, 1, 0, 1]]] }, stroke: { kind: 'none' }, strokeWidth: 0 }] },
@@ -288,7 +298,17 @@ const vectors: readonly Vector[] = [
   { name: 'geometry-only text bounds ignore inapplicable Tspan transforms', svg: '<svg><defs><clipPath id="c" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath></defs><g clip-path="url(#c)"><text y="4">A<tspan transform="translate(100 100)">B</tspan></text></g></svg>', read: true, walk: true, shapedText: ['AB', 'AB'], clipWidth: 5, clipHeight: 2, clipY: 4 },
   { name: 'non-rendered graphics and metadata inside text are ignored', svg: '<svg><text>A<g><text>hidden</text></g><title>Title</title>B</text></svg>', read: true, walk: true,
     calls: [{ text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 }, { text: 'B', size: 16, weight: 400, families: ['serif'], spacing: 0 }] },
-  { name: 'unresolved bidi-control addressability fails the optional artwork', svg: '<svg><text x="1 10">\u200eAB</text></svg>', read: true, walk: false, calls: [], paints: [] },
+  { name: 'retained RLI and PDI occupy logical positions across chunks', svg: '<svg><text x="1 10 20">A\u2067א\u2069B</text></svg>', read: true, walk: true, shapedText: ['A', '\u2067', 'א\u2069B'], paints: [
+    { path: [[0, 1, 0], [1, 2, 0], [1, 2, 2], [1, 1, 2], [3]], matrix: [1, 0, 0, -1, 0, 32] },
+    { path: [[0, 20, 0], [1, 21, 0], [1, 21, 2], [1, 20, 2], [3], [0, 24, 0], [1, 25, 0], [1, 25, 2], [1, 24, 2], [3]], matrix: [1, 0, 0, -1, 0, 32] },
+  ] },
+  { name: 'leading retained LRM consumes a position slot without ink', svg: '<svg><text x="3 20" y="5 5">\u200eAB</text></svg>', read: true, walk: true, shapedText: ['\u200e', 'AB'], paints: [
+    { path: [[0, 20, 5], [1, 21, 5], [1, 21, 7], [1, 20, 7], [3], [0, 24, 5], [1, 25, 5], [1, 25, 7], [1, 24, 7], [3]], matrix: [1, 0, 0, -1, 0, 32] },
+  ] },
+  { name: 'first retained LRM keeps its source anchor ahead of a Tspan', svg: '<svg><text x="10" y="8" text-anchor="start">\u200e<tspan text-anchor="end">A</tspan>B</text></svg>', read: true, walk: true, shapedText: ['\u200eAB'], paints: [
+    { path: [[0, 10, 8], [1, 11, 8], [1, 11, 10], [1, 10, 10], [3], [0, 14, 8], [1, 15, 8], [1, 15, 10], [1, 14, 10], [3]], matrix: [1, 0, 0, -1, 0, 32] },
+  ] },
+  { name: 'RLI and PDI Hebrew Tspan stays in one shaping operation without ink of its own', svg: '<svg><text y="4" fill="red">A<tspan fill="blue">\u2067אב\u2069</tspan>B</text></svg>', read: true, walk: true, shapedText: ['A\u2067אב\u2069B'], fills: [[1, 0, 0, 1], [0, 0, 1, 1], [1, 0, 0, 1]] },
   { name: 'unresolved soft-hyphen addressability fails the optional artwork', svg: '<svg><text x="1 10">A\u00adB</text></svg>', read: true, walk: false, calls: [], paints: [] },
   { name: 'root middle baseline flows through auto no-change and reset-size Tspans', svg: '<svg><text x="1 4 7 10" dominant-baseline="middle">A<tspan dominant-baseline="auto">B</tspan><tspan dominant-baseline="no-change">C</tspan><tspan dominant-baseline="reset-size">D</tspan></text></svg>', read: true, walk: true, shapedText: ['A', 'B', 'C', 'D'], baselines: ['middle', 'middle', 'middle', 'middle'] },
   { name: 'use-script and alphabetic Tspans reset the inherited middle baseline', svg: '<svg><text x="1 4 7" dominant-baseline="middle">A<tspan dominant-baseline="use-script">B</tspan><tspan dominant-baseline="alphabetic">C</tspan></text></svg>', read: true, walk: true, shapedText: ['A', 'B', 'C'], baselines: ['middle', 'alphabetic', 'alphabetic'] },

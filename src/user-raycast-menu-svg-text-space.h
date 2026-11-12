@@ -7,6 +7,10 @@
 
 namespace UserRaycastMenuSVGTextSpace {
 struct Token { uint32_t scalar; bool kept; };
+inline bool bidiControl(uint32_t value) {
+  return value==0x061c || (value>=0x200e && value<=0x200f)
+    || (value>=0x202a && value<=0x202e) || (value>=0x2066 && value<=0x2069);
+}
 // Initial normal-mode Phase I only, across one complete text subtree.
 // Tokens retain raw source indices; kept is not final SVG addressability.
 // Remaining line feeds become spaces by explicit UA policy. Line trimming,
@@ -17,10 +21,6 @@ inline std::optional<std::vector<Token>> collapse(const uint32_t *data,size_t si
   std::optional<size_t> selected;
   bool lineFeed=false;
   // Unicode 17 Bidi_Control: retained for later shaping, transparent here.
-  auto bidi=[](uint32_t value) {
-    return value==0x061c || (value>=0x200e && value<=0x200f)
-      || (value>=0x202a && value<=0x202e) || (value>=0x2066 && value<=0x2069);
-  };
   for (size_t index=0;index<size;++index) {
     uint32_t scalar=data[index];
     if (scalar>0x10ffff || (scalar>=0xd800 && scalar<=0xdfff)) return {};
@@ -33,7 +33,7 @@ inline std::optional<std::vector<Token>> collapse(const uint32_t *data,size_t si
       if (scalar==10) lineFeed=true;
     } else {
       result.push_back(Token{scalar,true});
-      if (!bidi(scalar)) { selected.reset(); lineFeed=false; }
+      if (!bidiControl(scalar)) { selected.reset(); lineFeed=false; }
     }
   }
   return result;

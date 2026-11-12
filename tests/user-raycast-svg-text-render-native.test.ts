@@ -159,6 +159,29 @@ baselineVectors.push({ name: 'central baseline parent object-box clip matches th
   walked: true, sameAs: 'central baseline text-level object-box clip', tolerance: 1 })
 baselineVectors.push({ name: 'central baseline text-level object-box clip',
   svg: `<svg>${centralClipDefinition}<text x="2" y="16" font-family="Helvetica" font-size="12" dominant-baseline="central" clip-path="url(#central-half)">A</text></svg>`, walked: true })
+const directionVectors: Vector[] = [
+  { name: 'leading retained LRM consumes its slot before red and blue glyphs', svg: '<svg><text x="2 16" y="24" font-family="sans-serif" font-size="12" fill="red">\u200eA<tspan fill="blue">B</tspan></text></svg>', walked: true, sameAs: 'red and blue glyph reference after the retained LRM slot', tolerance: 1, paintChannels: ['red', 'blue'] },
+  { name: 'red and blue glyph reference after the retained LRM slot', svg: '<svg><text x="16" y="24" font-family="sans-serif" font-size="12" fill="red">A<tspan fill="blue">B</tspan></text></svg>', walked: true },
+  { name: 'RLI and PDI styled Hebrew span matches plain mixed-direction text', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="12" fill="red">A<tspan fill="blue">\u2067אב\u2069</tspan>B</text></svg>', walked: true, sameAs: 'plain mixed-direction text reference without isolates', tolerance: 1, paintChannels: ['red', 'blue'] },
+  { name: 'plain mixed-direction text reference without isolates', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="12" fill="red">A<tspan fill="blue">אב</tspan>B</text></svg>', walked: true },
+  { name: 'direction-control glyph reference', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="12" fill="red">A</text></svg>', walked: true },
+  { name: 'leading LRM keeps the root anchor ahead of an end-anchored Tspan', svg: '<svg><text x="2" y="24" text-anchor="start" font-family="monospace" font-size="16">\u200e<tspan text-anchor="end">A</tspan>B</text></svg>', walked: true, sameAs: 'plain AB at root start', characters: [[1, 2]] },
+  { name: 'positioned RLI does not carry its isolation into the next chunk', svg: '<svg><text x="2 4 8" y="24" font-family="sans-serif" font-size="12">A\u2067אב\u2069B</text></svg>', walked: true, sameAs: 'independent chunk after a positioned RLI', tolerance: 1 },
+  { name: 'independent chunk after a positioned RLI', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="12">A</text><text x="8" y="24" font-family="sans-serif" font-size="12">אבB</text></svg>', walked: true },
+  { name: 'neighboring isolates preserve the visible Tspan middle baseline', svg: '<svg><text x="2" y="20" font-family="sans-serif" font-size="12" fill="red">\u2067<tspan font-size="18" dominant-baseline="middle">A</tspan>\u2069</text></svg>', walked: true, sameAs: 'isolated middle-baseline glyph reference', characters: [[1]] },
+  { name: 'isolated middle-baseline glyph reference', svg: '<svg><text x="2" y="20" font-family="sans-serif" font-size="18" dominant-baseline="middle" fill="red">A</text></svg>', walked: true },
+]
+const directionControls = ['\u061c', '\u200e', '\u200f', '\u202a', '\u202b', '\u202c', '\u202d', '\u202e', '\u2066', '\u2067', '\u2068', '\u2069']
+for (const control of directionControls) directionVectors.push({
+  name: `foreign U+${control.codePointAt(0)!.toString(16)} spans do not paint or own the visible glyph`,
+  svg: `<svg><text x="2" y="24" font-family="sans-serif" font-size="12"><tspan fill="blue">${control}</tspan><tspan fill="red">A</tspan><tspan fill="blue">${control}</tspan></text></svg>`,
+  walked: true, sameAs: 'direction-control glyph reference', characters: [[1]],
+})
+directionVectors.push({
+  name: 'independently positioned direction controls have no ink before the final glyph',
+  svg: `<svg><text x="${Array(13).fill(2).join(' ')}" y="24" font-family="sans-serif" font-size="12" fill="red">${directionControls.join('')}A</text></svg>`,
+  walked: true, sameAs: 'direction-control glyph reference', characters: [...directionControls.map(() => []), [0]],
+})
 const vectorSpecs: readonly Vector[] = [
   { name: 'equivalent Tspan strokes retain one translucent union', svg: '<svg><text x="8" y="24" font-family="sans-serif" font-size="16" letter-spacing="-8" fill="none" stroke="red" stroke-width="2" stroke-opacity=".5">A<tspan stroke="#ff0000">A</tspan></text></svg>', walked: true, sameAs: 'plain text provides the same translucent stroke union', tolerance: 1 },
   { name: 'plain text provides the same translucent stroke union', svg: '<svg><text x="8" y="24" font-family="sans-serif" font-size="16" letter-spacing="-8" fill="none" stroke="red" stroke-width="2" stroke-opacity=".5">AA</text></svg>', walked: true },
@@ -247,6 +270,7 @@ const vectorSpecs: readonly Vector[] = [
   { name: 'out-of-range child reference fails strict model admission', svg: fixedSVG, read: false, walked: false, corrupt: 'child-index' },
   { name: 'oversized text model fails strict model admission', svg: fixedSVG, read: false, walked: false, corrupt: 'oversized' },
   ...baselineVectors,
+  ...directionVectors,
 ]
 const vectors = vectorSpecs.map(vector => {
   const model = userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`)
@@ -285,7 +309,7 @@ async function runOwned(child: ChildProcess, input: string, timeoutMs: number, o
 
 const mode = process.env.TOCKTEAM_RAYCAST_TEXT_RENDER_MODE
 test('first-party SVG text produces native pixels through the Host walker', { skip: process.platform !== 'darwin' || (mode !== 'compile' && mode !== 'run'), timeout: 120_000 }, async t => {
-  assert.ok(vectors.length >= 12 && vectors.length <= 128, 'fixed text corpus remains bounded and representative')
+  assert.ok(vectors.length >= 12 && vectors.length <= 160, 'fixed text corpus remains bounded and representative')
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-text-render-'))
   const root = `${temporary}.noindex`
   const temporaryIdentity = lstatSync(temporary)

@@ -112,10 +112,28 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
       NSDictionary *runAttributes=(__bridge NSDictionary *)CTRunGetAttributes(run);
       CFRange source=CTRunGetStringRange(run);
       if (source.location<0 || source.length<0 || source.location>=CFIndex(text.length) || source.length>CFIndex(text.length)-source.location) return {};
-      auto owner=std::upper_bound(styles.begin(),styles.end(),NSUInteger(source.location),[](NSUInteger offset,const UserRaycastMenuSVGTextOutline::Run& style) { return offset<style.range.location; });
-      if (owner==styles.begin()) return {}; --owner;
-      if (NSUInteger(source.location)-owner->range.location+NSUInteger(source.length)>owner->range.length
-        || ![runAttributes[@"TockTeamSVGTextChunk"] isEqual:@(owner->source)]) return {};
+      // CoreText may attach adjacent direction controls to this run despite
+      // their different source attributes. Only its visible source envelope
+      // must belong to one DOM node; controls themselves must never paint.
+      NSUInteger first=NSUInteger(source.location),end=first+NSUInteger(source.length);
+      while (first<end) {
+        if (!reserve(1)) return {};
+        if (!UserRaycastMenuSVGTextSpace::bidiControl([text characterAtIndex:first])) break;
+        ++first;
+      }
+      while (first<end) {
+        if (!reserve(1)) return {};
+        if (!UserRaycastMenuSVGTextSpace::bidiControl([text characterAtIndex:end-1])) break;
+        --end;
+      }
+      const UserRaycastMenuSVGTextOutline::Run *owner=nullptr;
+      if (first<end) {
+        auto found=std::upper_bound(styles.begin(),styles.end(),first,[](NSUInteger offset,const UserRaycastMenuSVGTextOutline::Run& style) { return offset<style.range.location; });
+        if (found==styles.begin()) return {}; --found;
+        if (end-found->range.location>found->range.length
+          || ![runAttributes[@"TockTeamSVGTextChunk"] isEqual:@(found->source)]) return {};
+        owner=&*found;
+      }
       CTFontRef actual=(__bridge CTFontRef)runAttributes[(__bridge NSString *)kCTFontAttributeName];
       if (!actual || CFGetTypeID(actual)!=CTFontGetTypeID()) return {};
       // Color fonts may expose a monochrome outline as well as color layers.
@@ -124,7 +142,7 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
       if (!reserve(1) || (CTFontGetSymbolicTraits(actual)&kCTFontTraitColorGlyphs)) return {};
       double baseline=0;
       using Baseline=UserRaycastMenuSVGTextBaseline::Kind;
-      if (owner->baseline==Baseline::Middle || owner->baseline==Baseline::Before || owner->baseline==Baseline::After) {
+      if (owner && (owner->baseline==Baseline::Middle || owner->baseline==Baseline::Before || owner->baseline==Baseline::After)) {
         if (!reserve(2)) return {};
         double metric=owner->baseline==Baseline::Middle ? CTFontGetXHeight(actual)
           : owner->baseline==Baseline::Before ? CTFontGetAscent(actual) : CTFontGetDescent(actual);
@@ -155,7 +173,11 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
         outline.origin=positions[i]; outline.origin.y-=baseline; outline.positioned=false;
         CGPathApply(path.value,&outline,append);
         if (!outline.valid) return {};
-        if (outline.commands.count>start) ownership.push_back({NSMakeRange(start,outline.commands.count-start),NSUInteger(indices[i])});
+        if (outline.commands.count>start) {
+          if (!owner || NSUInteger(indices[i])<owner->range.location || NSUInteger(indices[i])-owner->range.location>=owner->range.length
+            || UserRaycastMenuSVGTextSpace::bidiControl([text characterAtIndex:NSUInteger(indices[i])])) return {};
+          ownership.push_back({NSMakeRange(start,outline.commands.count-start),NSUInteger(indices[i])});
+        }
       }
     }
     if (remaining || !reserve(outline.commands.count)) return {};

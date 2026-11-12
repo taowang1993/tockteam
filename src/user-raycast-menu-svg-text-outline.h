@@ -90,20 +90,19 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
   std::vector<uint32_t> scalars; scalars.reserve(characters->size());
   for (const auto& character:*characters) scalars.push_back(character.scalar);
   auto tokens=UserRaycastMenuSVGTextSpace::collapse(scalars.data(),scalars.size(),reserve); if (!tokens) return {};
-  auto bidi=[](uint32_t value) { return value==0x061c || (value>=0x200e && value<=0x200f)
-    || (value>=0x202a && value<=0x202e) || (value>=0x2066 && value<=0x2069); };
-  // These controls survive shaping but are not SVG-addressable characters.
-  // Until their mapping is connected, omit the optional artwork instead of
-  // assigning a later x/y entry to the wrong visible character.
-  for (const auto& token:*tokens) if (bidi(token.scalar) || token.scalar==0x00ad) return {};
+  using UserRaycastMenuSVGTextSpace::bidiControl;
+  // Retained direction controls keep their logical position slots and source
+  // anchor even when they have no ink. CoreText resolves bidi independently
+  // within each positioned chunk. Soft-hyphen layout remains unavailable.
+  for (const auto& token:*tokens) if (token.scalar==0x00ad) return {};
   // Trim the normal-mode line edges after collapsing the whole subtree.
   // Directional controls retain their source slots but do not stop trimming.
   for (size_t i=0;i<tokens->size();++i) {
-    auto& token=(*tokens)[i]; if (!token.kept || bidi(token.scalar)) continue;
+    auto& token=(*tokens)[i]; if (!token.kept || bidiControl(token.scalar)) continue;
     if (token.scalar!=0x20) break; token.kept=false;
   }
   for (size_t i=tokens->size();i>0;--i) {
-    auto& token=(*tokens)[i-1]; if (!token.kept || bidi(token.scalar)) continue;
+    auto& token=(*tokens)[i-1]; if (!token.kept || bidiControl(token.scalar)) continue;
     if (token.scalar!=0x20) break; token.kept=false;
   }
   std::vector<uint8_t> addressable; addressable.reserve(tokens->size());

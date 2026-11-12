@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 // @ts-expect-error First-party reference driver is JavaScript-only.
-import { validateOracleOutput } from '../scripts/user-raycast-svg-text-oracle.mjs'
+import { runSVGTextOracle, validateOracleOutput } from '../scripts/user-raycast-svg-text-oracle.mjs'
 
 test('SVG oracle output requires a new private directory and preserves existing evidence', { skip: process.platform === 'win32' }, () => {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'tockteam-svg-oracle-output-'))), link = root + '-link'
@@ -24,4 +24,8 @@ test('SVG oracle output requires a new private directory and preserves existing 
     rmSync(link, { force: true })
     rmSync(root, { recursive: true })
   }
+})
+
+test('SVG oracle rejects an unknown corpus before runtime or filesystem setup', async () => {
+  await assert.rejects(runSVGTextOracle(undefined, undefined, 'invalid'), /Oracle corpus must be default or bidi/)
 })

@@ -27,7 +27,8 @@ export function validateOracleOutput(path) {
   return path
 }
 
-export async function runSVGTextOracle(output,playwrightModule) {
+export async function runSVGTextOracle(output,playwrightModule,corpus='default') {
+  assert.ok(corpus==='default'||corpus==='bidi','Oracle corpus must be default or bidi')
   validateOracleOutput(output)
   const binding=resolvePlaywrightBinding(playwrightModule)
   assert.equal(process.platform,'darwin');assert.equal(process.execPath,join(repo,'.stage/node-runtime/bin/node'))
@@ -59,6 +60,7 @@ app.whenReady().then(async()=>{nativeTheme.themeSource='dark';if(app.dock)app.do
   binary=fs.realpathSync(join(repo,'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'))
   args=['--use-mock-keychain','--disable-background-networking','--disable-component-update','--disable-sync','--disable-default-apps','--no-first-run','--force-device-scale-factor=2','--remote-debugging-port=0',`--user-data-dir=${userData}`,entry]
   proof={schema:'tockteam-svg-text-oracle/v1',scope:'Offline first-party Chromium reference; no product/Raycast/native/human acceptance',startedAt:new Date().toISOString(),binary:pin(binary),args,playwright:binding.proof,home:process.env.HOME,observed:[],removed:false,retired:false}
+  if(corpus==='bidi')proof.corpus='bidi'
   } catch(error) {
     const stat=fs.lstatSync(root);assert.equal(stat.dev,identity.dev);assert.equal(stat.ino,identity.ino);assert.ok(stat.isDirectory()&&!stat.isSymbolicLink())
     fs.rmSync(root,{recursive:true});save(join(output,'oracle-setup-error.json'),{phase:'before-spawn',error:String(error),root,removed:!fs.existsSync(root),launched:false});throw error
@@ -82,9 +84,46 @@ app.whenReady().then(async()=>{nativeTheme.themeSource='dark';if(app.dock)app.do
       browser=await binding.chromium.connectOverCDP(endpoint,{timeout:10000})
       const pages=browser.contexts().flatMap(c=>c.pages()).filter(p=>p.url()===pathToFileURL(html).href);assert.equal(pages.length,1);page=pages[0]
       const cdp=await page.context().newCDPSession(page);await cdp.send('Emulation.setDeviceMetricsOverride',{width:1512,height:949,deviceScaleFactor:2,mobile:false})
-      proof.result=await page.evaluate(async()=>{
+      proof.result=await page.evaluate(async(corpus)=>{
         const frames=[];const xml=body=>'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">'+body+'</svg>'
         const render=async(name,body)=>{const image=new Image();image.src='data:image/svg+xml;base64,'+btoa(Array.from(new TextEncoder().encode(xml(body)),v=>String.fromCharCode(v)).join(''));await image.decode();const canvas=document.createElement('canvas');canvas.width=canvas.height=32;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);const rgba=Array.from(ctx.getImageData(0,0,32,32).data);frames.push({name,svg:xml(body),rgba});return rgba}
+        if(corpus==='bidi'){
+          const mono=(body,attrs='')=>`<text font-family="monospace" font-size="12" ${attrs}>${body}</text>`
+          const fixed=[
+            ['lrm-positioned',mono('\u200eAB','x="2 16" y="24 24"')],
+            ['lrm-separated','<text x="2" y="24" font-family="monospace" font-size="12">A</text><text x="16" y="24" font-family="monospace" font-size="12">B</text>'],
+            ['isolated-hebrew-inline',mono('A<tspan fill="blue">\u2067אב\u2069</tspan>B','x="2" y="24" fill="red"')],
+            ['mixed-hebrew-plain',mono('A<tspan fill="blue">אב</tspan>B','x="2" y="24" fill="red"')],
+            ['isolated-positioned',mono('A\u2067<tspan fill="blue">א</tspan>\u2069B','x="2 16 24" y="24 24 24" fill="red"')],
+            ['isolated-positioned-separated','<text x="2" y="24" font-family="monospace" font-size="12" fill="red">A</text><text x="16" y="24" font-family="monospace" font-size="12" fill="blue">א</text><text x="24" y="24" font-family="monospace" font-size="12" fill="red">B</text>'],
+            ['rli-positioned',mono('\u2067AאB','x="2 16" y="24 24"')],
+            ['rli-positioned-separated','<text x="2" y="24" font-family="monospace" font-size="12">A</text><text x="16" y="24" font-family="monospace" font-size="12">\u2067אB</text>'],
+            ['rli-positioned-independent','<text x="2" y="24" font-family="monospace" font-size="12">A</text><text x="16" y="24" font-family="monospace" font-size="12">אB\u2069</text>'],
+            ['fsi-positioned',mono('\u2068אA)\u2069','x="2 16" y="24 24"')],
+            ['fsi-positioned-first-hebrew-rli-tail','<text x="2" y="24" font-family="monospace" font-size="12">א</text><text x="16" y="24" font-family="monospace" font-size="12">\u2067A)\u2069</text>'],
+            ['fsi-positioned-first-hebrew-fsi-tail','<text x="2" y="24" font-family="monospace" font-size="12">א</text><text x="16" y="24" font-family="monospace" font-size="12">\u2068A)\u2069</text>'],
+            ['lrm-first-span-end-anchor','<text x="24" y="24" font-family="monospace" font-size="12">\u200e<tspan text-anchor="end">A</tspan>B</text>'],
+            ['lrm-end-anchor-reference','<text x="24" y="24" font-family="monospace" font-size="12" text-anchor="end">AB</text>'],
+          ]
+          const pairs=[['lrm-positioned','lrm-separated'],['isolated-hebrew-inline','mixed-hebrew-plain'],['isolated-positioned','isolated-positioned-separated'],['rli-positioned','rli-positioned-separated'],['rli-positioned','rli-positioned-independent'],['fsi-positioned','fsi-positioned-first-hebrew-rli-tail'],['fsi-positioned','fsi-positioned-first-hebrew-fsi-tail'],['lrm-first-span-end-anchor','lrm-end-anchor-reference']]
+          const measurements=[]
+          const read=fn=>{try{return {value:fn()}}catch(error){return {exception:{name:error?.name??'Error',message:String(error?.message??error)}}}}
+          for(const [name,body] of fixed){
+            await render(name,body)
+            const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg')
+            svg.setAttribute('width','32');svg.setAttribute('height','32');svg.style.position='absolute';svg.style.left='-1000px';svg.style.top='-1000px';svg.innerHTML=body
+            document.body.appendChild(svg)
+            try{for(const [textIndex,textNode] of Array.from(svg.querySelectorAll('text')).entries()){
+              const count=read(()=>textNode.getNumberOfChars()),bbox=read(()=>{const b=textNode.getBBox();return{x:b.x,y:b.y,width:b.width,height:b.height}})
+              const n=Number.isInteger(count.value)&&count.value>=0&&count.value<=64?count.value:0,positions=[]
+              for(let index=0;index<n;index++)positions.push({index,start:read(()=>{const p=textNode.getStartPositionOfChar(index);return{x:p.x,y:p.y}}),end:read(()=>{const p=textNode.getEndPositionOfChar(index);return{x:p.x,y:p.y}})})
+              measurements.push({frame:name,textIndex,getNumberOfChars:count,positions,bbox})}
+            }catch(error){measurements.push({frame:name,measurementError:{name:error?.name??'Error',message:String(error?.message??error)}})}
+            finally{svg.remove()}
+          }
+          return {geometry:[innerWidth,innerHeight,devicePixelRatio],theme:document.documentElement.style.colorScheme,skin:document.documentElement.dataset.tockteamSkin??null,node:typeof window.require,frames,bidiMeasurements:measurements,bidiComparisonPairs:pairs.map(([a,b])=>({a,b}))}
+        }
+        if(corpus!=='default')throw Error('Unknown oracle corpus')
         const text=(letter,x,paint='fill="red"')=>'<text x="'+x+'" y="24" font-family="monospace" font-size="16" '+paint+'>'+letter+'</text>'
         await render('span-opacity','<text font-family="monospace" font-size="16"><tspan opacity=".5"><tspan x="2" y="24" fill="red">A</tspan><tspan x="5" y="24" fill="blue">B</tspan></tspan></text>')
         await render('group-opacity','<g opacity=".5">'+text('A',2)+text('B',5,'fill="blue"')+'</g>')
@@ -182,16 +221,22 @@ app.whenReady().then(async()=>{nativeTheme.themeSource='dark';if(app.dock)app.do
           nonLatinBaselineComparisonPairs.push({script,a:named('child-use-script'),b:named('root-use-script')})
         }
         return {geometry:[innerWidth,innerHeight,devicePixelRatio],theme:document.documentElement.style.colorScheme,skin:document.documentElement.dataset.tockteamSkin??null,node:typeof window.require,advance,frames,baselineMeasurements,fontBaselineMeasurements,nonLatinBaselineMeasurements,nonLatinBaselineComparisonPairs}
-      })
+      },corpus)
       assert.deepEqual(proof.result.geometry,[1512,949,2]);assert.equal(proof.result.theme,'dark');assert.equal(proof.result.skin,null);assert.equal(proof.result.node,'undefined')
       for(const frame of proof.result.frames){assert.equal(frame.rgba.length,4096);assert.ok(frame.rgba.some((v,i)=>i%4===3&&v>0))}
       const compare=(a,b)=>{const x=proof.result.frames.find(f=>f.name===a).rgba,y=proof.result.frames.find(f=>f.name===b).rgba;return{a,b,differingBytes:x.reduce((n,v,i)=>n+(v!==y[i]),0),maximumDifference:Math.max(...x.map((v,i)=>Math.abs(v-y[i])))}}
-      const baselineComparisons=[];for(const row of proof.result.baselineMeasurements)baselineComparisons.push(compare(row.frame,row.mode==='root'?'dominant-root-auto':'dominant-span-auto'))
-      proof.comparisons=[compare('span-opacity','group-opacity'),compare('span-opacity','glyph-opacity'),compare('span-clip','group-clip'),compare('span-clip','no-clip'),compare('span-mask','group-mask'),compare('crossing-effects','atomic-reference'),compare('span-translate-4-2','span-translate-plain'),compare('span-translate-4-2','group-translate-4-2'),compare('nested-span-transforms','nested-span-plain'),compare('nested-span-transforms','nested-group-transforms'),compare('span-singular-scale-zero','span-singular-plain'),compare('span-singular-scale-zero','span-singular-scale-zero-omitted'),compare('later-anchor-inline','anchor-plain-start'),compare('first-span-anchor','anchor-plain-end'),compare('positioned-span-anchor','separate-positioned-anchors'),...baselineComparisons]
-      const fontBaselineComparisons=[];for(const child of proof.result.fontBaselineMeasurements.filter(row=>row.mode==='child'))for(const reference of proof.result.fontBaselineMeasurements.filter(row=>row.mode==='reference'))fontBaselineComparisons.push(compare(child.frame,reference.frame))
-      proof.comparisons.push(...fontBaselineComparisons)
-      proof.nonLatinBaselineComparisons=proof.result.nonLatinBaselineComparisonPairs.map(({script,a,b})=>({script,comparison:compare(a,b)}))
-      proof.comparisons.push(...proof.nonLatinBaselineComparisons.map(row=>row.comparison))
+      if(corpus==='bidi'){
+        assert.equal(proof.result.frames.length,14)
+        proof.bidiMeasurements=proof.result.bidiMeasurements
+        proof.comparisons=proof.result.bidiComparisonPairs.map(({a,b})=>compare(a,b))
+      }else{
+        const baselineComparisons=[];for(const row of proof.result.baselineMeasurements)baselineComparisons.push(compare(row.frame,row.mode==='root'?'dominant-root-auto':'dominant-span-auto'))
+        proof.comparisons=[compare('span-opacity','group-opacity'),compare('span-opacity','glyph-opacity'),compare('span-clip','group-clip'),compare('span-clip','no-clip'),compare('span-mask','group-mask'),compare('crossing-effects','atomic-reference'),compare('span-translate-4-2','span-translate-plain'),compare('span-translate-4-2','group-translate-4-2'),compare('nested-span-transforms','nested-span-plain'),compare('nested-span-transforms','nested-group-transforms'),compare('span-singular-scale-zero','span-singular-plain'),compare('span-singular-scale-zero','span-singular-scale-zero-omitted'),compare('later-anchor-inline','anchor-plain-start'),compare('first-span-anchor','anchor-plain-end'),compare('positioned-span-anchor','separate-positioned-anchors'),...baselineComparisons]
+        const fontBaselineComparisons=[];for(const child of proof.result.fontBaselineMeasurements.filter(row=>row.mode==='child'))for(const reference of proof.result.fontBaselineMeasurements.filter(row=>row.mode==='reference'))fontBaselineComparisons.push(compare(child.frame,reference.frame))
+        proof.comparisons.push(...fontBaselineComparisons)
+        proof.nonLatinBaselineComparisons=proof.result.nonLatinBaselineComparisonPairs.map(({script,a,b})=>({script,comparison:compare(a,b)}))
+        proof.comparisons.push(...proof.nonLatinBaselineComparisons.map(row=>row.comparison))
+      }
       await cdp.detach();await page.close();await closed;assert.deepEqual(outcome,{code:0,signal:null})
     })()
     await Promise.race([work,new Promise((_,rej)=>{timer=setTimeout(()=>rej(Error('Oracle work deadline exceeded')),45000)})])
@@ -211,4 +256,4 @@ app.whenReady().then(async()=>{nativeTheme.themeSource='dark';if(app.dock)app.do
   assert.equal(proof.error,null,proof.error??'');assert.ok(proof.retired&&proof.removed&&proof.repositoryUnchanged);assert.deepEqual(proof.requests,[])
   return proof
 }
-if(process.argv[1]===fileURLToPath(import.meta.url))runSVGTextOracle(process.argv[2],process.argv[3]).then(p=>console.log(JSON.stringify({scope:p.scope,comparisons:p.comparisons,retired:p.retired,removed:p.removed}))).catch(e=>{console.error(e.stack??String(e));process.exitCode=1})
+if(process.argv[1]===fileURLToPath(import.meta.url))runSVGTextOracle(process.argv[2],process.argv[3],process.argv[4]??'default').then(p=>console.log(JSON.stringify({scope:p.scope,comparisons:p.comparisons,bidiMeasurements:p.bidiMeasurements,retired:p.retired,removed:p.removed}))).catch(e=>{console.error(e.stack??String(e));process.exitCode=1})
