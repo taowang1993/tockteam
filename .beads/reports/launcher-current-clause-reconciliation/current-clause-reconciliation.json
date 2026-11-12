@@ -3234,6 +3234,68 @@
       },
       "observation": "One signed, disposable installed copy exercised default List selection and an acknowledged user selection; controlled List selection against a conflicting default; an unmatched Unicode search with filtering disabled and all three options visible; Grid selection and three built-in icon/tooltip accessories; List accessory rendering in ordinary and Detail modes; stored-choice restoration in the same and a fresh command child; two sequential command-child witnesses; and four reviewed captures. The four public popup samples showed an opaque dark background. The app exited normally, the supervisor and all recorded actors stopped, the profile was preserved, protected files were unchanged, and both owned roots were removed after archival.",
       "limit": "This is a bounded installed scene, not full or human acceptance. It does not establish exhaustive keyboard or IME behavior, delayed-option/loading guarantees, latency guarantees, native popup fidelity, OS accessibility or VoiceOver, suspended-window Form focus restoration, other installed variants, or real external/native/provider effects."
+    },
+    "current-signed-grid-color-svg": {
+      "tier": "desktop",
+      "signedProduct": "aae4bd2f03574331018cb551a610e71029fd2c16",
+      "proofHead": "f9b9b9a4f4dbcb2fa1e147e23df4a2a11c97db94",
+      "clauses": [
+        14,
+        15
+      ],
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-grid-color-svg/verification.json",
+        "bytes": 6942,
+        "sha256": "b6413f81cafca61c2ee61be04c7488e50541bba73a2fa613ae45ff8b5e90afaa"
+      },
+      "consumer": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-grid-color-svg-archive.noindex-yZrh9R/consumer/result.json",
+        "bytes": 28765,
+        "sha256": "b6b4c70b2f9e8ede448c366df045eb5fdb6d7069d04a427d799e4b6012acc126"
+      },
+      "retirement": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-grid-color-svg-archive.noindex-yZrh9R/retirement.json",
+        "bytes": 1427,
+        "sha256": "8cdf2e1b7a98bf764c9d191d0e903368a8406ed8a47f52c6f687700e85b3eb2f"
+      },
+      "packageProof": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-h4NhCb/result.json",
+        "bytes": 3710,
+        "sha256": "8670df451ede097c40519e705ecee336730159239f9398242e335f95fdea1ebc"
+      },
+      "captures": [
+        {
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-grid-color-svg/packaged-grid-color-svg-dark.png",
+          "bytes": 262265,
+          "sha256": "e9459959638dceced4be990b50b3a1e0e876b8b9ccdd0976b741bc0892bf1f62",
+          "theme": "dark"
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-grid-color-svg/packaged-grid-color-svg-light.png",
+          "bytes": 301981,
+          "sha256": "201776734ace289815047eec6e80ec7314686e39bf6bb8ff8e801c64e41919d9",
+          "theme": "light"
+        }
+      ],
+      "observation": "One owned signed Desktop app painted the sealed appearance-aware Grid color and normalized passive SVG in Dark and Light at1512x949@2/no skin. The child retired on Back, app and worker exited0, counters stayed0, and a separate read-only observer plus archive census verified57actors retired and17058protected files unchanged. Original outer wrapper exit1 and false supervisor markers are preserved; the missing normal-cleanup registration was a tooling fault.",
+      "limit": "Direct signed synthetic fixture only; this is not installed/native/physical/VoiceOver/human/full Grid acceptance or OS network confinement. Sampled RGB uses the existing tolerance2 with exact alpha255, computed CSS palette, fixture bytes and sample order. Existing raster/Finder evidence remains separately bounded.",
+      "observerCompletion": {
+        "receipt": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-grid-color-svg-archive.noindex-yZrh9R/launch-stage/verification.json",
+          "bytes": 435078,
+          "sha256": "177e606e51d1bbfb02f253f553d9497d0090bab3636b5af2d22f9b7f4496cc8f"
+        },
+        "originalWrapperExitCode": 1,
+        "originalSupervisorFlags": {
+          "stopped": false,
+          "verificationProcessComplete": false
+        },
+        "visualReview": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-grid-color-svg-archive.noindex-yZrh9R/review/root-visual-review.json",
+          "bytes": 3018,
+          "sha256": "6f449a329820fd8998b71234b1f99031b42a313ebe41d9f241ee8d49cc328ca4"
+        }
+      }
     }
   },
   "clauses": [
@@ -4177,7 +4239,8 @@
         "receipts": [
           "current-signed-grid-local-artwork",
           "current-signed-finder-artwork",
-          "current-installed-finder-artwork"
+          "current-installed-finder-artwork",
+          "current-signed-grid-color-svg"
         ]
       },
       "installed": {
@@ -4245,7 +4308,8 @@
         "receipts": [
           "current-signed-grid-local-artwork",
           "current-signed-finder-artwork",
-          "current-installed-finder-artwork"
+          "current-installed-finder-artwork",
+          "current-signed-grid-color-svg"
         ]
       },
       "installed": {
@@ -13859,5 +13923,58 @@
     "wholeGoalComplete": false,
     "observation": "One signed, disposable installed copy exercised default List selection and an acknowledged user selection; controlled List selection against a conflicting default; an unmatched Unicode search with filtering disabled and all three options visible; Grid selection and three built-in icon/tooltip accessories; List accessory rendering in ordinary and Detail modes; stored-choice restoration in the same and a fresh command child; two sequential command-child witnesses; and four reviewed captures. The four public popup samples showed an opaque dark background. The app exited normally, the supervisor and all recorded actors stopped, the profile was preserved, protected files were unchanged, and both owned roots were removed after archival.",
     "limit": "This is a bounded installed scene, not full or human acceptance. It does not establish exhaustive keyboard or IME behavior, delayed-option/loading guarantees, latency guarantees, native popup fidelity, OS accessibility or VoiceOver, suspended-window Form focus restoration, other installed variants, or real external/native/provider effects."
+  },
+  "gridColorSvgAmendment": {
+    "priorLedger": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+      "bytes": 659665,
+      "sha256": "5899fe285213e7fb6e4fc9f26e419525aa8521aca23abec75fc9b21cb561ebb9"
+    },
+    "receipt": "current-signed-grid-color-svg",
+    "clauses": [
+      14,
+      15
+    ],
+    "proofHead": "f9b9b9a4f4dbcb2fa1e147e23df4a2a11c97db94",
+    "signedProduct": "aae4bd2f03574331018cb551a610e71029fd2c16",
+    "publicVerification": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-grid-color-svg/verification.json",
+      "bytes": 6942,
+      "sha256": "b6413f81cafca61c2ee61be04c7488e50541bba73a2fa613ae45ff8b5e90afaa"
+    },
+    "consumer": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-grid-color-svg-archive.noindex-yZrh9R/consumer/result.json",
+      "bytes": 28765,
+      "sha256": "b6b4c70b2f9e8ede448c366df045eb5fdb6d7069d04a427d799e4b6012acc126"
+    },
+    "retirement": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-grid-color-svg-archive.noindex-yZrh9R/retirement.json",
+      "bytes": 1427,
+      "sha256": "8cdf2e1b7a98bf764c9d191d0e903368a8406ed8a47f52c6f687700e85b3eb2f"
+    },
+    "packageProof": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-h4NhCb/result.json",
+      "bytes": 3710,
+      "sha256": "8670df451ede097c40519e705ecee336730159239f9398242e335f95fdea1ebc"
+    },
+    "captures": [
+      {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-grid-color-svg/packaged-grid-color-svg-dark.png",
+        "bytes": 262265,
+        "sha256": "e9459959638dceced4be990b50b3a1e0e876b8b9ccdd0976b741bc0892bf1f62",
+        "theme": "dark"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-grid-color-svg/packaged-grid-color-svg-light.png",
+        "bytes": 301981,
+        "sha256": "201776734ace289815047eec6e80ec7314686e39bf6bb8ff8e801c64e41919d9",
+        "theme": "light"
+      }
+    ],
+    "sourceAuditReexecuted": false,
+    "requirementAcceptanceComplete": false,
+    "wholeGoalComplete": false,
+    "observation": "One owned signed Desktop app painted the sealed appearance-aware Grid color and normalized passive SVG in Dark and Light at1512x949@2/no skin. The child retired on Back, app and worker exited0, counters stayed0, and a separate read-only observer plus archive census verified57actors retired and17058protected files unchanged. Original outer wrapper exit1 and false supervisor markers are preserved; the missing normal-cleanup registration was a tooling fault.",
+    "limit": "Direct signed synthetic fixture only; this is not installed/native/physical/VoiceOver/human/full Grid acceptance or OS network confinement. Sampled RGB uses the existing tolerance2 with exact alpha255, computed CSS palette, fixture bytes and sample order. Existing raster/Finder evidence remains separately bounded."
   }
 }

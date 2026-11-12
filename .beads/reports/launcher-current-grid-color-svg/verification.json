@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "scene": "current-grid-color-svg",
+  "outcome": "passed",
+  "checksPassed": true,
+  "head": "f9b9b9a4f4dbcb2fa1e147e23df4a2a11c97db94",
+  "product": "aae4bd2f03574331018cb551a610e71029fd2c16",
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-h4NhCb/result.json",
+    "bytes": 3710,
+    "sha256": "8670df451ede097c40519e705ecee336730159239f9398242e335f95fdea1ebc",
+    "signedBundle": {
+      "schemaVersion": 1,
+      "sha256": "2afe7164a9e72993e00f8199b57e00538bfad55b82bcd797f66d0f11b25bbe9d",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102287039
+    }
+  },
+  "appStarts": 1,
+  "extensionChildren": 1,
+  "normalAppExit": {
+    "code": 0,
+    "signal": null
+  },
+  "childBackRetired": true,
+  "pageRequestCounters": {
+    "externalRequests": 0,
+    "runtimeErrors": 0,
+    "failedRequests": 0
+  },
+  "completion": {
+    "method": "Separate read-only observer after normal app/worker exit; no app rerun or PID signaling",
+    "verification": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-grid-color-svg-direct-retry.noindex-20261112/verification.json",
+      "bytes": 435078,
+      "sha256": "177e606e51d1bbfb02f253f553d9497d0090bab3636b5af2d22f9b7f4496cc8f"
+    },
+    "wrapperExitCode": 1,
+    "originalSupervisorReceipt": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-collection-grid-color-svg-supervision.noindex-SUYkLi/supervisor-result.json",
+      "bytes": 15840,
+      "sha256": "f9f45a89429fa3d95dae449e4bad1d492fcb8b2efb9746dd0a82f837695c60bb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "585829878",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15840",
+        "mtimeNs": "1794449424313716494",
+        "ctimeNs": "1794449424313716494"
+      }
+    },
+    "originalSupervisorFlags": {
+      "stopped": false,
+      "verificationProcessComplete": false
+    },
+    "recordedAppAndWorkerActorsRetired": true,
+    "originalWrapperCommandAbsent": true
+  },
+  "pixelPolicy": {
+    "sampledRGBTolerance": 2,
+    "alphaExact": 255,
+    "computedCssExact": true
+  },
+  "focusedWindowCountBefore": 0,
+  "focusedWindowCountAfter": 0,
+  "sourceBundleMatched": true,
+  "sourceAsarAndNativeUnchanged": true,
+  "protectedFiles": {
+    "count": 17058,
+    "readbackSha256": "05ad36d987625a2eccd364d20a17af369101e049fbe92d56d42bca63720ae330",
+    "unchanged": true
+  },
+  "privateProfile": {
+    "entries": 1372,
+    "totalBytes": 43844854,
+    "sha256": "63d5cce58e580889b3d3e2023ad02aaa9f19d165974d3abb68efcf1a174e795a"
+  },
+  "captures": [
+    {
+      "file": "packaged-grid-color-svg-dark.png",
+      "bytes": 262265,
+      "sha256": "e9459959638dceced4be990b50b3a1e0e876b8b9ccdd0976b741bc0892bf1f62",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "appearance": "dark",
+      "canonicalDark": true
+    },
+    {
+      "file": "packaged-grid-color-svg-light.png",
+      "bytes": 301981,
+      "sha256": "201776734ace289815047eec6e80ec7314686e39bf6bb8ff8e801c64e41919d9",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "appearance": "light",
+      "canonicalDark": false
+    }
+  ],
+  "visualReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/grid-color-svg-pixel-fix.noindex-bf1tnv/desktop-visual-review.json",
+    "bytes": 3018,
+    "sha256": "6f449a329820fd8998b71234b1f99031b42a313ebe41d9f241ee8d49cc328ca4",
+    "inspected": true,
+    "confirmedProductFindings": 0
+  },
+  "findings": {
+    "totalConfirmed": 2,
+    "product": 0,
+    "tooling": 2,
+    "details": [
+      {
+        "severity": "P2",
+        "kind": "tooling",
+        "status": "fixed before retry",
+        "summary": "Strict screenshot RGB equality did not account for embedded screenshot color-profile conversion; the retry uses the existing bounded RGB tolerance and keeps alpha and computed CSS exact."
+      },
+      {
+        "severity": "P2",
+        "kind": "tooling",
+        "status": "observer verified; controller fix pending",
+        "summary": "The direct controller does not call its cleanup callback after normal capture completion, leaving the original stopped and verificationProcessComplete markers false. The app and worker exited normally, and a separate read-only observer verified actor retirement without rerunning or signaling processes."
+      }
+    ]
+  },
+  "authority": {
+    "ownInactiveSignedApp": true,
+    "ownCDPOnly": true,
+    "appScopedInputOnly": true,
+    "preserveHome": true,
+    "externalNetworkAuthorized": false,
+    "externalNetworkConfinementClaimed": false,
+    "nativeEffects": false,
+    "realAccounts": false,
+    "clipboard": false,
+    "KeychainInteraction": false,
+    "globalInput": false
+  },
+  "rootsRemoved": true,
+  "rootPins": {
+    "consumer": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-wvACTP",
+      "identity": {
+        "dev": "16777234",
+        "ino": "585826052",
+        "uid": "501",
+        "mode": "16832"
+      },
+      "parent": {
+        "path": "/private/tmp",
+        "dev": 16777234,
+        "ino": 202733624,
+        "uid": 0,
+        "mode": 17407
+      }
+    },
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-collection-grid-color-svg-supervision.noindex-SUYkLi",
+      "identity": {
+        "dev": "16777234",
+        "ino": "585826010",
+        "uid": "501",
+        "mode": "16832",
+        "size": "64",
+        "mtimeNs": "1794449252534389726",
+        "ctimeNs": "1794449252534416933"
+      }
+    },
+    "directRootParent": {
+      "path": "/private/tmp",
+      "dev": 16777234,
+      "ino": 202733624,
+      "uid": 0,
+      "mode": 17407
+    }
+  },
+  "retirement": {
+    "file": "retirement.json",
+    "bytes": 1427,
+    "sha256": "8cdf2e1b7a98bf764c9d191d0e903368a8406ed8a47f52c6f687700e85b3eb2f"
+  },
+  "archive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-grid-color-svg-archive.noindex-yZrh9R",
+    "index": {
+      "file": "index.json",
+      "bytes": 22447,
+      "sha256": "5b41d0f778dee6888c87fda78f4619d02e406df9093299211ded800a7af37b80"
+    },
+    "files": 74
+  },
+  "wholeGoalComplete": false,
+  "limits": [
+    "This direct signed-app scene covers the sealed Grid color/SVG fixture and two appearances only.",
+    "The rendered RGB samples use the existing tolerance of two channel values; alpha, computed CSS palette, appearance, SVG source, and sample names/order are checked exactly.",
+    "The zero request counters are page-level observations and do not establish OS-wide network confinement.",
+    "Renderer/CDP evidence does not establish native macOS accessibility, VoiceOver, or final human acceptance.",
+    "No whole-goal completion is claimed."
+  ]
+}
