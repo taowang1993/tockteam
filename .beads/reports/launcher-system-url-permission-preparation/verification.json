@@ -1,0 +1,342 @@
+{
+  "schema": "tockteam-system-url-permission-preparation/v1",
+  "sourceCommit": "f0c8e6691c0f7196f3c8028f00b34325deba9cd5",
+  "issue": "tockteam-qwzg.8.13.10.5",
+  "preparedOnly": true,
+  "sourceFiles": [
+    {
+      "path": "scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 103635,
+      "sha256": "7f3d5ceed9486ffe7330c0de7722f2827b9d38ff0809d1355016fb85cfa28e2c"
+    },
+    {
+      "path": "scripts/raycast-system-url-delivery-helper.mm",
+      "bytes": 15400,
+      "sha256": "2f575c7b3d64b73bbf019feacc1691d0f8f083bf40a9b95b40278b738d073e23"
+    },
+    {
+      "path": "scripts/raycast-system-url-delivery-host.mjs",
+      "bytes": 18599,
+      "sha256": "447ac04e30348382a93a583512fe6c2ee5114f2d0dd13c055700e5a85686194e"
+    },
+    {
+      "path": "scripts/raycast-system-url-delivery-native.h",
+      "bytes": 10562,
+      "sha256": "b77dd3e2b7f7a96f7abfc6ca7c788ab7c9ad37c0f032331d81b5ac6ad6709e7f"
+    },
+    {
+      "path": "scripts/raycast-system-url-delivery-proof.mjs",
+      "bytes": 5806,
+      "sha256": "f2d8320a4bcd73beb4bab2cbdab9505e34f5870b432c058827e3f6de53403cfb"
+    },
+    {
+      "path": "tests/fixtures/raycast-system-url-delivery-native.mm",
+      "bytes": 17327,
+      "sha256": "425902725ff36dd42c6c834f9e86a823042cf186aec0ad9eeb34080e15f9156b"
+    },
+    {
+      "path": "tests/raycast-system-url-delivery-helper-pins.test.mjs",
+      "bytes": 5062,
+      "sha256": "540ed599f6191a7fb016c23e27183c118850d065451518e564c065a2f9085a17"
+    },
+    {
+      "path": "tests/raycast-system-url-delivery-native.test.mjs",
+      "bytes": 7206,
+      "sha256": "519a0f3be995e38153687b8d5d92131a35b61ec0e7da63d39aec998186f8cb4d"
+    },
+    {
+      "path": "tests/raycast-system-url-permission-mode.test.mjs",
+      "bytes": 2093,
+      "sha256": "b41f7d6e7ec4132afa1b18d22449e4c8593737daf9d15d2e4568f14c81178dab"
+    },
+    {
+      "path": "tests/raycast-system-url-permission-request.test.mjs",
+      "bytes": 8562,
+      "sha256": "4bb38fc3589654acecf1afd71e9f96e96454352d70e841020a8b1f1c8627dc98"
+    }
+  ],
+  "gates": [
+    {
+      "label": "permission-core-regression",
+      "tests": 47,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-core-regression-receipt.json",
+        "bytes": 827,
+        "sha256": "b5780a40395ec7f266a8dbffd55b209633472f90ff390f5c4c8fafab7f54d13a"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-core-regression.tap",
+        "bytes": 4615,
+        "sha256": "0cd98fc0737d3eafbab7f8de6df023f897ea482ad55e049d80f3e879d063175c"
+      },
+      "before": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-core-regression-before.json",
+        "bytes": 2644,
+        "sha256": "cb93145e6bb8f044c5e2999627ad12b0073c6c5537a0018a819f250c4dc0356d"
+      },
+      "after": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-core-regression-after.json",
+        "bytes": 2644,
+        "sha256": "cb93145e6bb8f044c5e2999627ad12b0073c6c5537a0018a819f250c4dc0356d"
+      }
+    },
+    {
+      "label": "permission-mode-green",
+      "tests": 101,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-mode-green-receipt.json",
+        "bytes": 590,
+        "sha256": "e3b9a99582caad73ebbd2267cdf4d34b4563233220540655853a2f1ae6289e0d"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-mode-green.tap",
+        "bytes": 9764,
+        "sha256": "3c249f6361475509002a5943754dec773bf8eb07ab3bbdfe75bea86d9064daeb"
+      },
+      "before": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-mode-green-before.json",
+        "bytes": 2030,
+        "sha256": "7a4bb8681a3f2ad9962dd9ed5e5d53b31a3d8de69b28186bc66658b7cdc2d275"
+      },
+      "after": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-mode-green-after.json",
+        "bytes": 2030,
+        "sha256": "7a4bb8681a3f2ad9962dd9ed5e5d53b31a3d8de69b28186bc66658b7cdc2d275"
+      }
+    }
+  ],
+  "types": {
+    "startedAt": "2026-11-12T14:26:57.903Z",
+    "endedAt": "2026-11-12T14:27:06.385Z",
+    "args": [
+      "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+      "--project",
+      "tsconfig.json",
+      "--noEmit",
+      "--incremental",
+      "false"
+    ],
+    "outcome": {
+      "code": 0,
+      "signal": null
+    },
+    "error": null,
+    "retired": true,
+    "bytes": 0,
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/final-types.noindex-y7Kd6W/typecheck.json",
+      "bytes": 367,
+      "sha256": "8aa1a9417ab383858599ae8ff2c42e698f563b0e6fca8818be0cc655806ad964"
+    },
+    "raw": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/final-types.noindex-y7Kd6W/typecheck.raw.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "reds": [
+    {
+      "label": "permission-core-red-canonical",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-core-red-canonical-receipt.json",
+        "bytes": 538,
+        "sha256": "4d3f8265e5782cb698ae6420b00ebdb9c8ef5d52db89529117746e5e0b6d906b"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-core-red-canonical.tap",
+        "bytes": 1200,
+        "sha256": "4e760074d62a9373872efdf8ab6d560c9b3bfef65a174dea299a4cbb6c4ca4c5"
+      }
+    },
+    {
+      "label": "permission-request-red",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-request-red-receipt.json",
+        "bytes": 541,
+        "sha256": "8a7ed07fa3f08efe2378dbbe13541635d87387417104778e5e863e8f4eb8a7a7"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-request-red.tap",
+        "bytes": 2024,
+        "sha256": "d3303777a1dcfc38bc5b8872d42a0f84c488e74f20e86c1cb615a4fd6f3a1d9a"
+      }
+    },
+    {
+      "label": "permission-flow-red",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-flow-red-receipt.json",
+        "bytes": 541,
+        "sha256": "742f18e646e7035e17a67f323032e1ded0325e12d1a2171a58000907eb2a296d"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-flow-red.tap",
+        "bytes": 2434,
+        "sha256": "f316acd967a8563f8f2177eb759f24d838ed4c9ab8ee6c8e666aea852f8c9654"
+      }
+    },
+    {
+      "label": "permission-mode-red",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-mode-red-receipt.json",
+        "bytes": 538,
+        "sha256": "611eb9da896da26a15e5c991dd7d043b1f5ed3cbcffa7d88464572333f3fb3dc"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-mode-red.tap",
+        "bytes": 2120,
+        "sha256": "1c9f6013d78173152f3514ca1675a9a7e293132c9ce920714736d0e8aee1d7ec"
+      }
+    }
+  ],
+  "setupFailure": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/permission-core-red-receipt.json",
+      "bytes": 538,
+      "sha256": "e35591ecbbb777386b48966f497d1d1a5e1e3e6df2cb92c0221d7711d4d14aee"
+    },
+    "cleanup": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/red-setup-failure-cleanup.json",
+      "bytes": 343,
+      "sha256": "89d8f773c5cfe67a915534686d5ef49241dfa4e99399cbd75feb913b417a6be2"
+    },
+    "behavioralRed": false
+  },
+  "nativeFixture": {
+    "deliveryCases": 29,
+    "permissionCases": 41,
+    "nativeEffects": 0
+  },
+  "helper": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-system-url-permission-helper.noindex-Iq2EGV/helper-proof.json",
+    "sha256": "7e27f32a13ee7d6a4e662e81236c46148b7063b237c62eaf976600478b6800e0",
+    "executable": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-system-url-permission-helper.noindex-Iq2EGV/system-url-helper",
+      "sha256": "736843849a03407334af957a7d79abc45f307a3ce7efc90c00b0608c6bae8ef9",
+      "bytes": 142672
+    },
+    "sources": [
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-helper.mm",
+        "sha256": "2f575c7b3d64b73bbf019feacc1691d0f8f083bf40a9b95b40278b738d073e23"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-native.h",
+        "sha256": "b77dd3e2b7f7a96f7abfc6ca7c788ab7c9ad37c0f032331d81b5ac6ad6709e7f"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-process-target.h",
+        "sha256": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6"
+      }
+    ],
+    "compilation": {
+      "code": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": "/Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-helper.mm:293:27: warning: unused parameter 'argv' [-Wunused-parameter]\n  293 | int main(int argc, char **argv) {\n      |                           ^\nIn file included from /Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-helper.mm:4:\n/Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-native.h:207:20: warning: unused function 'TockTeamSystemURLResultReason' [-Wunused-function]\n  207 | static const char *TockTeamSystemURLResultReason(TockTeamSystemURLResult result) {\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n2 warnings generated.\n/Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-helper.mm:293:27: warning: unused parameter 'argv' [-Wunused-parameter]\n  293 | int main(int argc, char **argv) {\n      |                           ^\nIn file included from /Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-helper.mm:4:\n/Users/taowang/projects/tockteam/scripts/raycast-system-url-delivery-native.h:207:20: warning: unused function 'TockTeamSystemURLResultReason' [-Wunused-function]\n  207 | static const char *TockTeamSystemURLResultReason(TockTeamSystemURLResult result) {\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n2 warnings generated.\n",
+      "pid": 94194,
+      "retired": true
+    },
+    "compilerBefore": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/helper-build-before.json",
+      "bytes": 4825,
+      "sha256": "7e78c2d2d977f95174947c2b963c5fa5a96688ec6c924ede89822d1f2ae38e27"
+    },
+    "buildResult": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf/helper-build-result.json",
+      "bytes": 3360,
+      "sha256": "6c4e3cc7dc66542d28912c25356ac74f895d94335caeaded05e0d991f95c6ad8"
+    },
+    "compiledOnly": true,
+    "invoked": false
+  },
+  "reviews": [
+    {
+      "name": "source-review.md",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source-review.noindex-I3IFbc/review.md",
+      "bytes": 5018,
+      "sha256": "c727e12f7fe31c9308e56706b5b629ad235d66f3dbea6770d8c64dc7cd5e314b"
+    },
+    {
+      "name": "runner-review.md",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/permission-runner-review.noindex-NeAuWo/review.md",
+      "bytes": 2115,
+      "sha256": "5f083b89c4aaf544c4175851cd08185e97e74c0de3d314dd88630382a695079a"
+    }
+  ],
+  "rootReview": {
+    "references": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ],
+    "confirmedFindings": 0,
+    "scope": "Exact code/source, final gates, helper build and prepared recipe; no live authorization evidence."
+  },
+  "preparedInvocation": {
+    "argv": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+      "--main-display-authorized",
+      "--package-proof",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-h4NhCb/result.json",
+      "--package-proof-sha256",
+      "8670df451ede097c40519e705ecee336730159239f9398242e335f95fdea1ebc",
+      "--disposable-installed",
+      "--single-install",
+      "--system-url-permission-only",
+      "--system-url-permission-helper-proof",
+      "/Users/taowang/projects/tockteam/.cache/raycast-system-url-permission-helper.noindex-Iq2EGV/helper-proof.json",
+      "--system-url-permission-helper-proof-sha256",
+      "7e27f32a13ee7d6a4e662e81236c46148b7063b237c62eaf976600478b6800e0",
+      "--system-url-permission-approved"
+    ],
+    "basePackage": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-h4NhCb/result.json",
+      "sha256": "8670df451ede097c40519e705ecee336730159239f9398242e335f95fdea1ebc"
+    },
+    "ownerApproval": "pending; the settings screenshot is not approval for this new prompt",
+    "maximumConsentCalls": 1,
+    "permissionTimeoutMs": 120000,
+    "retry": false,
+    "commandExecution": false,
+    "urlDelivery": false,
+    "protocolRegistration": false,
+    "systemInstallation": false,
+    "homePreserved": true,
+    "mockKeychainFirst": true,
+    "activeAppControl": false
+  },
+  "actual": {
+    "appLaunches": 0,
+    "permissionQueries": 0,
+    "prompts": 0,
+    "urlSends": 0,
+    "authorization": null,
+    "senderAttribution": null
+  },
+  "ownershipIncident": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-system-url-delivery-native.mm",
+    "priorContents": "unknown; worker did not verify absence before cp",
+    "furtherWrites": false,
+    "usedForImplementation": false,
+    "reconstructedCandidate": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/permission-fixture-_8x9bosu/raycast-system-url-delivery-native.mm",
+      "bytes": 16805,
+      "sha256": "75a4b1e97242a05cdc0d7ef298367116dfb212df9f1e6e46a27adf0c5538a408"
+    },
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/permission-fixture-_8x9bosu/receipt.txt",
+      "bytes": 923,
+      "sha256": "4a529751b8297752f75f4ad739cf36a31dbe83a89b0d5f7a1a9164af1a04d1c4"
+    }
+  },
+  "fullGoal": {
+    "complete": false,
+    "remainingFamilies": 13,
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "controls": 6
+  },
+  "rawStage": "/Users/taowang/Documents/Codex/2026-10-31/read/work/system-url-permission-source.noindex-QQdJRf"
+}
