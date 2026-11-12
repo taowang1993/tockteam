@@ -28,7 +28,7 @@ export function validateOracleOutput(path) {
 }
 
 export async function runSVGTextOracle(output,playwrightModule,corpus='default') {
-  assert.ok(corpus==='default'||corpus==='bidi','Oracle corpus must be default or bidi')
+  assert.ok(corpus==='default'||corpus==='bidi'||corpus==='color','Oracle corpus must be default or bidi or color')
   validateOracleOutput(output)
   const binding=resolvePlaywrightBinding(playwrightModule)
   assert.equal(process.platform,'darwin');assert.equal(process.execPath,join(repo,'.stage/node-runtime/bin/node'))
@@ -60,7 +60,7 @@ app.whenReady().then(async()=>{nativeTheme.themeSource='dark';if(app.dock)app.do
   binary=fs.realpathSync(join(repo,'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'))
   args=['--use-mock-keychain','--disable-background-networking','--disable-component-update','--disable-sync','--disable-default-apps','--no-first-run','--force-device-scale-factor=2','--remote-debugging-port=0',`--user-data-dir=${userData}`,entry]
   proof={schema:'tockteam-svg-text-oracle/v1',scope:'Offline first-party Chromium reference; no product/Raycast/native/human acceptance',startedAt:new Date().toISOString(),binary:pin(binary),args,playwright:binding.proof,home:process.env.HOME,observed:[],removed:false,retired:false}
-  if(corpus==='bidi')proof.corpus='bidi'
+  if(corpus!=='default')proof.corpus=corpus
   } catch(error) {
     const stat=fs.lstatSync(root);assert.equal(stat.dev,identity.dev);assert.equal(stat.ino,identity.ino);assert.ok(stat.isDirectory()&&!stat.isSymbolicLink())
     fs.rmSync(root,{recursive:true});save(join(output,'oracle-setup-error.json'),{phase:'before-spawn',error:String(error),root,removed:!fs.existsSync(root),launched:false});throw error
@@ -87,6 +87,34 @@ app.whenReady().then(async()=>{nativeTheme.themeSource='dark';if(app.dock)app.do
       proof.result=await page.evaluate(async(corpus)=>{
         const frames=[];const xml=body=>'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">'+body+'</svg>'
         const render=async(name,body)=>{const image=new Image();image.src='data:image/svg+xml;base64,'+btoa(Array.from(new TextEncoder().encode(xml(body)),v=>String.fromCharCode(v)).join(''));await image.decode();const canvas=document.createElement('canvas');canvas.width=canvas.height=32;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);const rgba=Array.from(ctx.getImageData(0,0,32,32).data);frames.push({name,svg:xml(body),rgba});return rgba}
+        if(corpus==='color'){
+          const text=(content,attrs='')=>`<text x="2" y="24" font-family="sans-serif" font-size="20" ${attrs}>${content}</text>`
+          const fixed=[
+            ['color-red',text('😀','fill="red"')],
+            ['color-blue',text('😀','fill="blue"')],
+            ['color-none',text('😀','fill="none"')],
+            ['color-transparent-fill',text('😀','fill="rgba(255,0,0,0)"')],
+            ['color-half-fill-opacity',text('😀','fill="red" fill-opacity=".5"')],
+            ['color-half-element-opacity',text('😀','fill="red" opacity=".5"')],
+            ['color-stroke-only',text('😀','fill="none" stroke="blue" stroke-width="1"')],
+            ['color-fill-and-stroke',text('😀','fill="red" stroke="blue" stroke-width="1"')],
+            ['color-gradient-fill','<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="32" y2="0"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs>'+text('😀','fill="url(#g)"')],
+            ['color-rectclip-left16','<defs><clipPath id="left"><rect x="0" y="0" width="16" height="32"/></clipPath></defs>'+text('😀','fill="red" clip-path="url(#left)"')],
+            ['color-mixed-text','<text x="2" y="24" font-family="sans-serif" font-size="12" fill="red">A<tspan fill="blue">😀</tspan>B</text>'],
+            ['color-emoji-clip-path','<defs><clipPath id="emoji">'+text('😀')+'</clipPath></defs><rect x="0" y="0" width="32" height="32" fill="red" clip-path="url(#emoji)"/>'],
+          ]
+          const pairs=[['color-red','color-blue'],['color-red','color-none'],['color-red','color-transparent-fill'],['color-half-fill-opacity','color-half-element-opacity'],['color-red','color-stroke-only'],['color-red','color-fill-and-stroke'],['color-red','color-gradient-fill'],['color-red','color-rectclip-left16']]
+          const measurements=[]
+          for(const [name,body] of fixed){
+            const rgba=await render(name,body);let alphaPixels=0,nonGrayPixels=0
+            for(let i=0;i<rgba.length;i+=4)if(rgba[i+3]>0){alphaPixels++;if(rgba[i]!==rgba[i+1]||rgba[i+1]!==rgba[i+2])nonGrayPixels++}
+            const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg')
+            svg.setAttribute('width','32');svg.setAttribute('height','32');svg.style.position='absolute';svg.style.left='-1000px';svg.style.top='-1000px';svg.innerHTML=body;document.body.appendChild(svg)
+            const textBBoxes=Array.from(svg.querySelectorAll('text')).map((element,index)=>{try{const b=element.getBBox();return{index,value:{x:b.x,y:b.y,width:b.width,height:b.height}}}catch(error){return{index,exception:{name:error?.name??'Error',message:String(error?.message??error)}}}})
+            measurements.push({frame:name,alphaPixels,nonGrayPixels,textBBoxes});svg.remove()
+          }
+          return {geometry:[innerWidth,innerHeight,devicePixelRatio],theme:document.documentElement.style.colorScheme,skin:document.documentElement.dataset.tockteamSkin??null,node:typeof window.require,frames,colorMeasurements:measurements,colorComparisonPairs:pairs.map(([a,b])=>({a,b}))}
+        }
         if(corpus==='bidi'){
           const mono=(body,attrs='')=>`<text font-family="monospace" font-size="12" ${attrs}>${body}</text>`
           const fixed=[
@@ -223,9 +251,13 @@ app.whenReady().then(async()=>{nativeTheme.themeSource='dark';if(app.dock)app.do
         return {geometry:[innerWidth,innerHeight,devicePixelRatio],theme:document.documentElement.style.colorScheme,skin:document.documentElement.dataset.tockteamSkin??null,node:typeof window.require,advance,frames,baselineMeasurements,fontBaselineMeasurements,nonLatinBaselineMeasurements,nonLatinBaselineComparisonPairs}
       },corpus)
       assert.deepEqual(proof.result.geometry,[1512,949,2]);assert.equal(proof.result.theme,'dark');assert.equal(proof.result.skin,null);assert.equal(proof.result.node,'undefined')
-      for(const frame of proof.result.frames){assert.equal(frame.rgba.length,4096);assert.ok(frame.rgba.some((v,i)=>i%4===3&&v>0))}
+      for(const frame of proof.result.frames){assert.equal(frame.rgba.length,4096);if(corpus!=='color')assert.ok(frame.rgba.some((v,i)=>i%4===3&&v>0))}
       const compare=(a,b)=>{const x=proof.result.frames.find(f=>f.name===a).rgba,y=proof.result.frames.find(f=>f.name===b).rgba;return{a,b,differingBytes:x.reduce((n,v,i)=>n+(v!==y[i]),0),maximumDifference:Math.max(...x.map((v,i)=>Math.abs(v-y[i])))}}
-      if(corpus==='bidi'){
+      if(corpus==='color'){
+        assert.equal(proof.result.frames.length,12)
+        proof.colorMeasurements=proof.result.colorMeasurements
+        proof.comparisons=proof.result.colorComparisonPairs.map(({a,b})=>compare(a,b))
+      }else if(corpus==='bidi'){
         assert.equal(proof.result.frames.length,14)
         proof.bidiMeasurements=proof.result.bidiMeasurements
         proof.comparisons=proof.result.bidiComparisonPairs.map(({a,b})=>compare(a,b))
@@ -256,4 +288,4 @@ app.whenReady().then(async()=>{nativeTheme.themeSource='dark';if(app.dock)app.do
   assert.equal(proof.error,null,proof.error??'');assert.ok(proof.retired&&proof.removed&&proof.repositoryUnchanged);assert.deepEqual(proof.requests,[])
   return proof
 }
-if(process.argv[1]===fileURLToPath(import.meta.url))runSVGTextOracle(process.argv[2],process.argv[3],process.argv[4]??'default').then(p=>console.log(JSON.stringify({scope:p.scope,comparisons:p.comparisons,bidiMeasurements:p.bidiMeasurements,retired:p.retired,removed:p.removed}))).catch(e=>{console.error(e.stack??String(e));process.exitCode=1})
+if(process.argv[1]===fileURLToPath(import.meta.url))runSVGTextOracle(process.argv[2],process.argv[3],process.argv[4]??'default').then(p=>console.log(JSON.stringify({scope:p.scope,comparisons:p.comparisons,bidiMeasurements:p.bidiMeasurements,colorMeasurements:p.colorMeasurements,retired:p.retired,removed:p.removed}))).catch(e=>{console.error(e.stack??String(e));process.exitCode=1})
