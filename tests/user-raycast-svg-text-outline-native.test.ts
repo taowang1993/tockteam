@@ -60,6 +60,20 @@ struct DataSink {
     [paints addObject:@{@"path":path(primitive),@"matrix":matrix(transform)}]; [strokeWidths addObject:@(metrics.width)]; return true;
   }
 };
+static NSString *baselineName(UserRaycastMenuSVGTextBaseline::Kind value) {
+  using UserRaycastMenuSVGTextBaseline::Kind;
+  switch (value) {
+    case Kind::Alphabetic: return @"alphabetic";
+    case Kind::Middle: return @"middle";
+    case Kind::Central: return @"central";
+    case Kind::Ideographic: return @"ideographic";
+    case Kind::Hanging: return @"hanging";
+    case Kind::Mathematical: return @"mathematical";
+    case Kind::Before: return @"text-before-edge";
+    case Kind::After: return @"text-after-edge";
+  }
+  return @"unknown";
+}
 int main() {
   std::string line;
   while (std::getline(std::cin,line)) { @autoreleasepool {
@@ -67,11 +81,12 @@ int main() {
     NSDictionary *row=[NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
     NSData *modelData=[NSJSONSerialization dataWithJSONObject:row[@"model"] options:0 error:nil];
     auto model=UserRaycastMenuSVG::read(modelData);
-    NSMutableArray *calls=[NSMutableArray array], *reservations=[NSMutableArray array], *shapedText=[NSMutableArray array];
+    NSMutableArray *calls=[NSMutableArray array], *reservations=[NSMutableArray array], *shapedText=[NSMutableArray array], *baselines=[NSMutableArray array];
     Font::Reserve expired; bool lateReserve=false;
     UserRaycastMenuSVGTextOutline::Shaper shape=[&](NSString *text,const std::vector<UserRaycastMenuSVGTextOutline::Run>& styles,const Font::Reserve& reserve) -> std::optional<UserRaycastMenuSVGTextOutline::Shaped> {
       [shapedText addObject:text.copy];
       for (const auto& style:styles) {
+        [baselines addObject:baselineName(style.baseline)];
         NSMutableArray *families=[NSMutableArray array]; for (NSDictionary *item in style.font.family) [families addObject:item[@"name"]];
         [calls addObject:@{@"text":[text substringWithRange:style.range],@"size":@(style.font.size),@"weight":@(style.font.weight),@"families":families,@"spacing":@(style.spacing)}];
       }
@@ -114,7 +129,7 @@ int main() {
     };
     DataSink sink; bool walked=model && UserRaycastMenuSVGWalk::walk(*model,sink,{},shape);
     if (expired) lateReserve=expired(0);
-    NSDictionary *output=@{@"read":@(model.has_value()),@"walk":@(walked),@"calls":calls,@"shapedText":shapedText,@"reservations":reservations,@"lateReserve":@(lateReserve),
+    NSDictionary *output=@{@"read":@(model.has_value()),@"walk":@(walked),@"calls":calls,@"shapedText":shapedText,@"baselines":baselines,@"reservations":reservations,@"lateReserve":@(lateReserve),
       @"paints":sink.paints,@"clips":sink.clips,@"silhouettes":sink.silhouettes,@"opacities":sink.opacities,@"strokeWidths":sink.strokeWidths,@"fills":sink.fills,@"draws":sink.draws};
     NSData *encoded=[NSJSONSerialization dataWithJSONObject:output options:0 error:nil];
     if (!encoded) { std::cout << "null\n"; continue; }
@@ -123,8 +138,8 @@ int main() {
   return 0;
 }`
 
-type Vector = Readonly<{ name: string; svg: string; read: boolean; walk: boolean; calls?: readonly unknown[]; shapedText?: readonly string[]; paints?: readonly unknown[]; fills?: readonly (readonly number[])[]; strokeWidths?: readonly number[]; opacities?: readonly number[]; clipWidth?: number; clipHeight?: number; clipY?: number; silhouettePath?: readonly unknown[]; reserveFailure?: boolean; malformedPath?: boolean; ligature?: boolean; admittedDashEntries?: number; overlapGlyphs?: boolean; draws?: readonly unknown[]; malformedGlyphs?: 'gap' | 'overlap' | 'too-long' | 'non-move' | 'low-surrogate' | 'interleaved-effect' }>
-type Observation = Readonly<{ read: boolean; walk: boolean; calls: readonly Record<string, unknown>[]; shapedText: readonly string[]; reservations: readonly boolean[]; lateReserve: boolean; paints: readonly Record<string, unknown>[]; clips: readonly Record<string, unknown>[]; silhouettes: readonly Record<string, unknown>[]; opacities: readonly number[]; strokeWidths: readonly number[]; fills: readonly (readonly number[])[]; draws: readonly Record<string, unknown>[] }>
+type Vector = Readonly<{ name: string; svg: string; read: boolean; walk: boolean; calls?: readonly unknown[]; shapedText?: readonly string[]; baselines?: readonly string[]; paints?: readonly unknown[]; fills?: readonly (readonly number[])[]; strokeWidths?: readonly number[]; opacities?: readonly number[]; clipWidth?: number; clipHeight?: number; clipY?: number; silhouettePath?: readonly unknown[]; reserveFailure?: boolean; malformedPath?: boolean; ligature?: boolean; admittedDashEntries?: number; overlapGlyphs?: boolean; draws?: readonly unknown[]; malformedGlyphs?: 'gap' | 'overlap' | 'too-long' | 'non-move' | 'low-surrogate' | 'interleaved-effect' }>
+type Observation = Readonly<{ read: boolean; walk: boolean; calls: readonly Record<string, unknown>[]; shapedText: readonly string[]; baselines: readonly string[]; reservations: readonly boolean[]; lateReserve: boolean; paints: readonly Record<string, unknown>[]; clips: readonly Record<string, unknown>[]; silhouettes: readonly Record<string, unknown>[]; opacities: readonly number[]; strokeWidths: readonly number[]; fills: readonly (readonly number[])[]; draws: readonly Record<string, unknown>[] }>
 const vectors: readonly Vector[] = [
   { name: 'unused inherited stroke dashes do not consume each colored fill budget', svg: '<svg><text stroke="none" stroke-dasharray="' + Array.from({ length: 256 }, () => 1).join(' ') + '">' + Array.from({ length: 20 }, (_, i) => `<tspan fill="${i % 2 ? 'blue' : 'red'}">A</tspan>`).join('') + '</text></svg>', read: true, walk: true, admittedDashEntries: 256, shapedText: ['A'.repeat(20)] },
   { name: 'explicit Tspan gradient uses its shadow rather than the inherited fill scope', svg: '<svg><defs><g id="copy"><defs><linearGradient id="g"><stop offset="0" stop-color="currentColor"/><stop offset="1" stop-color="#00ff00"/></linearGradient></defs><text y="4">A<tspan fill="url(#g)">B</tspan></text></g></defs><use href="#copy" color="blue" fill="red"/></svg>', read: true, walk: true,
@@ -163,7 +178,7 @@ const vectors: readonly Vector[] = [
     paints: [{ path: [[0, 3, 5], [1, 4, 5], [1, 4, 7], [1, 3, 7], [3]], matrix: [1, 0, 0, -1, 0, 32] }, { path: [[0, 8, 5], [1, 9, 5], [1, 9, 7], [1, 8, 7], [3]], matrix: [1, 0, 0, -1, 0, 32] }, { path: [[0, 16, 5], [1, 17, 5], [1, 17, 7], [1, 16, 7], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
   { name: 'collapsed leading text does not select the retained character anchor', svg: '<svg><text x="10" y="8">  <tspan text-anchor="end">A</tspan></text></svg>', read: true, walk: true, shapedText: ['A'],
     paints: [{ path: [[0, 6, 8], [1, 7, 8], [1, 7, 10], [1, 6, 10], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
-  { name: 'geometry-only whole text bounds use the first retained Tspan anchor', svg: '<svg><defs><clipPath id="c" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath></defs><g clip-path="url(#c)"><text x="8" y="4"><tspan text-anchor="end">A</tspan>B</text></g></svg>', read: true, walk: true, shapedText: ['AB', 'AB'], clipWidth: 5, clipHeight: 2, clipY: 4 },
+  { name: 'geometry-only whole text bounds use the first retained Tspan anchor', svg: '<svg><defs><clipPath id="c" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath></defs><g clip-path="url(#c)"><text x="8" y="4"><tspan text-anchor="end">A</tspan>B</text></g></svg>', read: true, walk: true, shapedText: ['AB', 'AB'], baselines: ['alphabetic', 'alphabetic', 'alphabetic', 'alphabetic'], clipWidth: 5, clipHeight: 2, clipY: 4 },
   { name: 'uniform computed stroke survives font size weight family and spacing changes', svg: '<svg><text font-size="10" stroke="black" stroke-width="2px">A<tspan font-size="20" font-weight="700" font-family="monospace" letter-spacing="2">B</tspan></text></svg>', read: true, walk: true,
     calls: [{ text: 'A', size: 10, weight: 400, families: ['serif'], spacing: 0 }, { text: 'B', size: 20, weight: 700, families: ['monospace'], spacing: 2 }], strokeWidths: [2] },
   { name: 'middle anchor preserves whole shaped advance with uniform computed stroke', svg: '<svg><text x="10" y="8" text-anchor="middle" stroke="black" stroke-width="2px">A<tspan font-weight="700">B</tspan></text></svg>', read: true, walk: true,
@@ -275,7 +290,14 @@ const vectors: readonly Vector[] = [
     calls: [{ text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 }, { text: 'B', size: 16, weight: 400, families: ['serif'], spacing: 0 }] },
   { name: 'unresolved bidi-control addressability fails the optional artwork', svg: '<svg><text x="1 10">\u200eAB</text></svg>', read: true, walk: false, calls: [], paints: [] },
   { name: 'unresolved soft-hyphen addressability fails the optional artwork', svg: '<svg><text x="1 10">A\u00adB</text></svg>', read: true, walk: false, calls: [], paints: [] },
-  { name: 'non-alphabetic baseline is explicitly unsupported', svg: '<svg><text dominant-baseline="central">A</text></svg>', read: true, walk: false, calls: [], paints: [] },
+  { name: 'root middle baseline flows through auto no-change and reset-size Tspans', svg: '<svg><text x="1 4 7 10" dominant-baseline="middle">A<tspan dominant-baseline="auto">B</tspan><tspan dominant-baseline="no-change">C</tspan><tspan dominant-baseline="reset-size">D</tspan></text></svg>', read: true, walk: true, shapedText: ['A', 'B', 'C', 'D'], baselines: ['middle', 'middle', 'middle', 'middle'] },
+  { name: 'use-script and alphabetic Tspans reset the inherited middle baseline', svg: '<svg><text x="1 4 7" dominant-baseline="middle">A<tspan dominant-baseline="use-script">B</tspan><tspan dominant-baseline="alphabetic">C</tspan></text></svg>', read: true, walk: true, shapedText: ['A', 'B', 'C'], baselines: ['middle', 'alphabetic', 'alphabetic'] },
+  { name: 'nested auto baseline inherits central from its enclosing Tspan', svg: '<svg><text x="1 4" dominant-baseline="central"><tspan>A<tspan dominant-baseline="auto">B</tspan></tspan></text></svg>', read: true, walk: true, shapedText: ['A', 'B'], baselines: ['central', 'central'] },
+  { name: 'root auto and retained legacy keywords use the alphabetic baseline', svg: '<svg><text dominant-baseline="auto">A</text><text dominant-baseline="use-script">B</text><text dominant-baseline="no-change">C</text><text dominant-baseline="reset-size">D</text></svg>', read: true, walk: true, shapedText: ['A', 'B', 'C', 'D'], baselines: ['alphabetic', 'alphabetic', 'alphabetic', 'alphabetic'] },
+  { name: 'retained use-script matches modern alphabetic behavior for non-Latin root and Tspan text', svg: '<svg><text dominant-baseline="use-script">漢कཀΩ</text><text dominant-baseline="middle"><tspan dominant-baseline="use-script">漢कཀΩ</tspan></text></svg>', read: true, walk: true, shapedText: ['漢कཀΩ', '漢कཀΩ'], baselines: ['alphabetic', 'alphabetic'] },
+  { name: 'mixed fonts and baselines retain one positioned shaping operation', svg: '<svg><text font-size="12" dominant-baseline="middle">A<tspan font-size="18" dominant-baseline="auto">B</tspan><tspan font-size="8" dominant-baseline="central">C</tspan></text></svg>', read: true, walk: true, shapedText: ['ABC'], baselines: ['middle', 'middle', 'central'],
+    calls: [{ text: 'A', size: 12, weight: 400, families: ['serif'], spacing: 0 }, { text: 'B', size: 18, weight: 400, families: ['serif'], spacing: 0 }, { text: 'C', size: 8, weight: 400, families: ['serif'], spacing: 0 }] },
+  { name: 'whole text clip geometry and paint receive the same effective baseline', svg: '<svg><defs><clipPath id="c" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath></defs><g clip-path="url(#c)"><text x="0" y="4" dominant-baseline="middle"><tspan dominant-baseline="auto">A</tspan></text></g></svg>', read: true, walk: true, shapedText: ['A', 'A'], baselines: ['middle', 'middle'], clipWidth: 1, clipHeight: 2, clipY: 4 },
   { name: 'failed reservation latches and retained leases expire after return', svg: '<svg><text>A</text></svg>', read: true, walk: false, calls: [{ text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 }], reserveFailure: true },
   { name: 'malformed shaper path is rejected before painting', svg: '<svg><text>A</text></svg>', read: true, walk: false, calls: [{ text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 }], malformedPath: true },
   { name: 'glyph command ownership gap is rejected before painting', svg: '<svg><text fill="#ff0000">A<tspan fill="#0000ff">B</tspan></text></svg>', read: true, walk: false, shapedText: ['AB'], paints: [], malformedGlyphs: 'gap' },
@@ -336,6 +358,7 @@ test('synthetic SVG text outline shapes strict models through the ordinary walk'
       if (vector.reserveFailure) { assert.deepEqual(row.reservations, [false, false], `${vector.name}: failure remains latched`); assert.equal(row.lateReserve, false, `${vector.name}: expired lease cannot reserve`) }
       if (vector.calls) assert.deepEqual(row.calls, vector.calls, `${vector.name}: Shaper request and text`)
       if (vector.shapedText) assert.deepEqual(row.shapedText, vector.shapedText, `${vector.name}: complete positioned chunks share one shaping operation`)
+      if (vector.baselines) assert.deepEqual(row.baselines, vector.baselines, `${vector.name}: public Shaper runs receive the effective dominant baseline`)
       if (vector.paints) assert.deepEqual(row.paints, vector.paints, `${vector.name}: exact outline geometry`)
       if (vector.fills) assert.deepEqual(row.fills, vector.fills, `${vector.name}: resolved fill colors`)
       if (vector.draws) assert.deepEqual(row.draws, vector.draws, `${vector.name}: resolved paint and stroke order`)

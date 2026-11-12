@@ -5,6 +5,18 @@
 namespace UserRaycastMenuSVGTextNative {
 using UserRaycastMenuSVGFontNative::Owned;
 using UserRaycastMenuSVGFont::Reserve;
+inline CFStringRef baselineClass(UserRaycastMenuSVGTextBaseline::Kind kind) {
+  using Kind=UserRaycastMenuSVGTextBaseline::Kind;
+  switch (kind) {
+    case Kind::Alphabetic: return nullptr;
+    case Kind::Middle: case Kind::Before: case Kind::After: return kCTBaselineClassRoman;
+    case Kind::Central: return kCTBaselineClassIdeographicCentered;
+    case Kind::Ideographic: return kCTBaselineClassIdeographicLow;
+    case Kind::Hanging: return kCTBaselineClassHanging;
+    case Kind::Mathematical: return kCTBaselineClassMath;
+  }
+  return nullptr;
+}
 struct Outline {
   NSMutableArray *commands=[NSMutableArray array];
   const Reserve& reserve;
@@ -71,6 +83,12 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
       // in the attributed line, including nodes with identical font styles.
       [string addAttribute:@"TockTeamSVGTextChunk" value:@(style.source) range:style.range];
       if (style.spacing) [string addAttribute:(__bridge NSString *)kCTKernAttributeName value:@(style.spacing) range:style.range];
+      if (CFStringRef baseline=baselineClass(style.baseline)) {
+        if (!reserve(3)) return {};
+        [string addAttribute:(__bridge NSString *)kCTBaselineClassAttributeName value:(__bridge id)baseline range:style.range];
+        [string addAttribute:(__bridge NSString *)kCTBaselineReferenceInfoAttributeName
+          value:@{(__bridge NSString *)baseline:@0} range:style.range];
+      }
     }
     // One attributed line preserves bidi ordering and shaping across spans;
     // the caller applies text-anchor once to this line's aggregate advance.
@@ -104,6 +122,19 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
       // The path renderer cannot reproduce that ink, so reject the run even
       // when CTFontCreatePathForGlyph would return a nonempty path.
       if (!reserve(1) || (CTFontGetSymbolicTraits(actual)&kCTFontTraitColorGlyphs)) return {};
+      double baseline=0;
+      using Baseline=UserRaycastMenuSVGTextBaseline::Kind;
+      if (owner->baseline==Baseline::Middle || owner->baseline==Baseline::Before || owner->baseline==Baseline::After) {
+        if (!reserve(2)) return {};
+        double metric=owner->baseline==Baseline::Middle ? CTFontGetXHeight(actual)
+          : owner->baseline==Baseline::Before ? CTFontGetAscent(actual) : CTFontGetDescent(actual);
+        if (!bounded(metric) || metric<0) return {};
+        if (owner->baseline==Baseline::Middle && !metric) {
+          double size=CTFontGetSize(actual); if (!bounded(size) || size<=0) return {};
+          metric=size*.5;
+        }
+        baseline=owner->baseline==Baseline::Middle ? metric*.5 : owner->baseline==Baseline::After ? -metric : metric;
+      }
       std::vector<CGGlyph> glyphs(size_t(length),0);
       std::vector<CGPoint> positions(size_t(length),CGPointZero);
       std::vector<CFIndex> indices(size_t(length),0);
@@ -121,7 +152,7 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
           continue;
         }
         NSUInteger start=outline.commands.count;
-        outline.origin=positions[i]; outline.positioned=false;
+        outline.origin=positions[i]; outline.origin.y-=baseline; outline.positioned=false;
         CGPathApply(path.value,&outline,append);
         if (!outline.valid) return {};
         if (outline.commands.count>start) ownership.push_back({NSMakeRange(start,outline.commands.count-start),NSUInteger(indices[i])});

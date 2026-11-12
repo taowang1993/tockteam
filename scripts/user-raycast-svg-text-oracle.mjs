@@ -84,7 +84,7 @@ app.whenReady().then(async()=>{nativeTheme.themeSource='dark';if(app.dock)app.do
       const cdp=await page.context().newCDPSession(page);await cdp.send('Emulation.setDeviceMetricsOverride',{width:1512,height:949,deviceScaleFactor:2,mobile:false})
       proof.result=await page.evaluate(async()=>{
         const frames=[];const xml=body=>'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">'+body+'</svg>'
-        const render=async(name,body)=>{const image=new Image();image.src='data:image/svg+xml;base64,'+btoa(xml(body));await image.decode();const canvas=document.createElement('canvas');canvas.width=canvas.height=32;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);const rgba=Array.from(ctx.getImageData(0,0,32,32).data);frames.push({name,svg:xml(body),rgba});return rgba}
+        const render=async(name,body)=>{const image=new Image();image.src='data:image/svg+xml;base64,'+btoa(Array.from(new TextEncoder().encode(xml(body)),v=>String.fromCharCode(v)).join(''));await image.decode();const canvas=document.createElement('canvas');canvas.width=canvas.height=32;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);const rgba=Array.from(ctx.getImageData(0,0,32,32).data);frames.push({name,svg:xml(body),rgba});return rgba}
         const text=(letter,x,paint='fill="red"')=>'<text x="'+x+'" y="24" font-family="monospace" font-size="16" '+paint+'>'+letter+'</text>'
         await render('span-opacity','<text font-family="monospace" font-size="16"><tspan opacity=".5"><tspan x="2" y="24" fill="red">A</tspan><tspan x="5" y="24" fill="blue">B</tspan></tspan></text>')
         await render('group-opacity','<g opacity=".5">'+text('A',2)+text('B',5,'fill="blue"')+'</g>')
@@ -114,12 +114,84 @@ app.whenReady().then(async()=>{nativeTheme.themeSource='dark';if(app.dock)app.do
         await render('anchor-plain-end','<text x="24" y="24" text-anchor="end" font-family="monospace" font-size="16">AB</text>')
         await render('positioned-span-anchor','<text x="2" y="24" font-family="monospace" font-size="16">A<tspan x="24" text-anchor="end">B</tspan></text>')
         await render('separate-positioned-anchors','<text x="2" y="24" font-family="monospace" font-size="16">A</text><text x="24" y="24" text-anchor="end" font-family="monospace" font-size="16">B</text>')
-        return {geometry:[innerWidth,innerHeight,devicePixelRatio],theme:document.documentElement.style.colorScheme,skin:document.documentElement.dataset.tockteamSkin??null,node:typeof window.require,advance,frames}
+        const baselineValues=['auto','alphabetic','middle','central','ideographic','hanging','mathematical','text-before-edge','text-after-edge','use-script','no-change','reset-size']
+        const baselineMeasurements=[]
+        for(const value of baselineValues){
+          await render('dominant-root-'+value,'<text x="2" y="16" font-family="monospace" font-size="12" dominant-baseline="'+value+'">A</text>')
+          await render('dominant-span-'+value,'<text x="2" y="16" font-family="monospace" font-size="12" dominant-baseline="auto"><tspan dominant-baseline="'+value+'">A</tspan></text>')
+          for(const mode of ['root','span']){
+            const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg')
+            svg.setAttribute('width','32');svg.setAttribute('height','32');svg.style.position='absolute';svg.style.left='-1000px';svg.style.top='-1000px'
+            const textNode=document.createElementNS(ns,'text');textNode.setAttribute('x','2');textNode.setAttribute('y','16');textNode.setAttribute('font-family','monospace');textNode.setAttribute('font-size','12')
+            let target=textNode
+            if(mode==='root'){textNode.setAttribute('dominant-baseline',value);textNode.textContent='A'}
+            else{textNode.setAttribute('dominant-baseline','auto');const span=document.createElementNS(ns,'tspan');span.setAttribute('dominant-baseline',value);span.textContent='A';textNode.appendChild(span);target=span}
+            svg.appendChild(textNode);document.body.appendChild(svg)
+            try{const rect=element=>{const box=element.getBBox();return{x:box.x,y:box.y,width:box.width,height:box.height}};baselineMeasurements.push({frame:'dominant-'+mode+'-'+value,mode,value,textBox:rect(textNode),targetBox:rect(target),computedDominantBaseline:{text:getComputedStyle(textNode).dominantBaseline,target:getComputedStyle(target).dominantBaseline}})}
+            finally{svg.remove()}
+          }
+        }
+        const childBaselineCases=[['font18-child-attribute-absent',null],['font18-child-auto','auto'],['font18-child-alphabetic','alphabetic'],['font18-child-middle','middle'],['font18-child-central','central'],['font18-child-use-script','use-script'],['font18-child-no-change','no-change'],['font18-child-reset-size','reset-size']]
+        const referenceBaselineCases=[['font18-reference-auto','auto'],['font18-reference-middle','middle'],['font18-reference-central','central']]
+        const fontBaselineMeasurements=[]
+        for(const [frame,value] of childBaselineCases){const childStyle='font-size="18"'+(value===null?'':' dominant-baseline="'+value+'"');await render(frame,'<text x="2" y="16" font-family="monospace" font-size="12" dominant-baseline="middle"><tspan '+childStyle+'>A</tspan></text>')}
+        for(const [frame,value] of referenceBaselineCases)await render(frame,'<text x="2" y="16" font-family="monospace" font-size="18" dominant-baseline="'+value+'">A</text>')
+        const measureFontBaseline=(frame,mode,value)=>{
+          const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg')
+          svg.setAttribute('width','32');svg.setAttribute('height','32');svg.style.position='absolute';svg.style.left='-1000px';svg.style.top='-1000px'
+          const textNode=document.createElementNS(ns,'text');textNode.setAttribute('x','2');textNode.setAttribute('y','16');textNode.setAttribute('font-family','monospace')
+          let target=textNode
+          if(mode==='child'){
+            textNode.setAttribute('font-size','12');textNode.setAttribute('dominant-baseline','middle')
+            const span=document.createElementNS(ns,'tspan');span.setAttribute('font-size','18');if(value!==null)span.setAttribute('dominant-baseline',value);span.textContent='A';textNode.appendChild(span);target=span
+          }else{textNode.setAttribute('font-size','18');textNode.setAttribute('dominant-baseline',value);textNode.textContent='A'}
+          svg.appendChild(textNode);document.body.appendChild(svg)
+          try{const rect=element=>{const box=element.getBBox();return{x:box.x,y:box.y,width:box.width,height:box.height}};fontBaselineMeasurements.push({frame,mode,value,textBox:rect(textNode),targetBox:rect(target),computedDominantBaseline:{text:getComputedStyle(textNode).dominantBaseline,target:getComputedStyle(target).dominantBaseline}})}
+          finally{svg.remove()}
+        }
+        for(const [frame,value] of childBaselineCases)measureFontBaseline(frame,'child',value)
+        for(const [frame,value] of referenceBaselineCases)measureFontBaseline(frame,'reference',value)
+        const nonLatinBaselineMeasurements=[]
+        const nonLatinScripts=[['han','漢'],['devanagari','क'],['tibetan','ཀ'],['greek','Ω']]
+        const measureNonLatin=(frame,character,kind,value)=>{
+          const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg')
+          svg.setAttribute('width','32');svg.setAttribute('height','32');svg.style.position='absolute';svg.style.left='-1000px';svg.style.top='-1000px'
+          const textNode=document.createElementNS(ns,'text');textNode.setAttribute('x','2');textNode.setAttribute('y','20');textNode.setAttribute('font-family','sans-serif');textNode.setAttribute('font-size','16')
+          let target=textNode
+          if(kind==='child'){
+            textNode.setAttribute('dominant-baseline','middle')
+            const span=document.createElementNS(ns,'tspan');span.setAttribute('dominant-baseline',value);span.textContent=character;textNode.appendChild(span);target=span
+          }else{textNode.setAttribute('dominant-baseline',value);textNode.textContent=character}
+          svg.appendChild(textNode);document.body.appendChild(svg)
+          try{const rect=element=>{const box=element.getBBox();return{x:box.x,y:box.y,width:box.width,height:box.height}};nonLatinBaselineMeasurements.push({frame,character,kind,value,textBox:rect(textNode),targetBox:rect(target),computedDominantBaseline:{text:getComputedStyle(textNode).dominantBaseline,target:getComputedStyle(target).dominantBaseline}})}
+          finally{svg.remove()}
+        }
+        const nonLatinBaselineComparisonPairs=[]
+        for(const [script,character] of nonLatinScripts){
+          const named=mode=>`nonlatin-${script}-${mode}`
+          const root=(mode)=>`<text x="2" y="20" font-family="sans-serif" font-size="16" dominant-baseline="${mode}">${character}</text>`
+          const child=(mode)=>`<text x="2" y="20" font-family="sans-serif" font-size="16" dominant-baseline="middle"><tspan dominant-baseline="${mode}">${character}</tspan></text>`
+          for(const mode of ['use-script','alphabetic','ideographic','hanging']){
+            const frame=named(`root-${mode}`);await render(frame,root(mode));measureNonLatin(frame,character,'root',mode)
+          }
+          for(const mode of ['use-script','alphabetic']){
+            const frame=named(`child-${mode}`);await render(frame,child(mode));measureNonLatin(frame,character,'child',mode)
+          }
+          for(const mode of ['alphabetic','ideographic','hanging'])nonLatinBaselineComparisonPairs.push({script,a:named('root-use-script'),b:named(`root-${mode}`)})
+          nonLatinBaselineComparisonPairs.push({script,a:named('child-use-script'),b:named('child-alphabetic')})
+          nonLatinBaselineComparisonPairs.push({script,a:named('child-use-script'),b:named('root-use-script')})
+        }
+        return {geometry:[innerWidth,innerHeight,devicePixelRatio],theme:document.documentElement.style.colorScheme,skin:document.documentElement.dataset.tockteamSkin??null,node:typeof window.require,advance,frames,baselineMeasurements,fontBaselineMeasurements,nonLatinBaselineMeasurements,nonLatinBaselineComparisonPairs}
       })
       assert.deepEqual(proof.result.geometry,[1512,949,2]);assert.equal(proof.result.theme,'dark');assert.equal(proof.result.skin,null);assert.equal(proof.result.node,'undefined')
       for(const frame of proof.result.frames){assert.equal(frame.rgba.length,4096);assert.ok(frame.rgba.some((v,i)=>i%4===3&&v>0))}
       const compare=(a,b)=>{const x=proof.result.frames.find(f=>f.name===a).rgba,y=proof.result.frames.find(f=>f.name===b).rgba;return{a,b,differingBytes:x.reduce((n,v,i)=>n+(v!==y[i]),0),maximumDifference:Math.max(...x.map((v,i)=>Math.abs(v-y[i])))}}
-      proof.comparisons=[compare('span-opacity','group-opacity'),compare('span-opacity','glyph-opacity'),compare('span-clip','group-clip'),compare('span-clip','no-clip'),compare('span-mask','group-mask'),compare('crossing-effects','atomic-reference'),compare('span-translate-4-2','span-translate-plain'),compare('span-translate-4-2','group-translate-4-2'),compare('nested-span-transforms','nested-span-plain'),compare('nested-span-transforms','nested-group-transforms'),compare('span-singular-scale-zero','span-singular-plain'),compare('span-singular-scale-zero','span-singular-scale-zero-omitted'),compare('later-anchor-inline','anchor-plain-start'),compare('first-span-anchor','anchor-plain-end'),compare('positioned-span-anchor','separate-positioned-anchors')]
+      const baselineComparisons=[];for(const row of proof.result.baselineMeasurements)baselineComparisons.push(compare(row.frame,row.mode==='root'?'dominant-root-auto':'dominant-span-auto'))
+      proof.comparisons=[compare('span-opacity','group-opacity'),compare('span-opacity','glyph-opacity'),compare('span-clip','group-clip'),compare('span-clip','no-clip'),compare('span-mask','group-mask'),compare('crossing-effects','atomic-reference'),compare('span-translate-4-2','span-translate-plain'),compare('span-translate-4-2','group-translate-4-2'),compare('nested-span-transforms','nested-span-plain'),compare('nested-span-transforms','nested-group-transforms'),compare('span-singular-scale-zero','span-singular-plain'),compare('span-singular-scale-zero','span-singular-scale-zero-omitted'),compare('later-anchor-inline','anchor-plain-start'),compare('first-span-anchor','anchor-plain-end'),compare('positioned-span-anchor','separate-positioned-anchors'),...baselineComparisons]
+      const fontBaselineComparisons=[];for(const child of proof.result.fontBaselineMeasurements.filter(row=>row.mode==='child'))for(const reference of proof.result.fontBaselineMeasurements.filter(row=>row.mode==='reference'))fontBaselineComparisons.push(compare(child.frame,reference.frame))
+      proof.comparisons.push(...fontBaselineComparisons)
+      proof.nonLatinBaselineComparisons=proof.result.nonLatinBaselineComparisonPairs.map(({script,a,b})=>({script,comparison:compare(a,b)}))
+      proof.comparisons.push(...proof.nonLatinBaselineComparisons.map(row=>row.comparison))
       await cdp.detach();await page.close();await closed;assert.deepEqual(outcome,{code:0,signal:null})
     })()
     await Promise.race([work,new Promise((_,rej)=>{timer=setTimeout(()=>rej(Error('Oracle work deadline exceeded')),45000)})])

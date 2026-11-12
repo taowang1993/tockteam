@@ -17,10 +17,56 @@ const nativeSource = String.raw`#import <Foundation/Foundation.h>
 #import <CoreGraphics/CoreGraphics.h>
 #import <CoreText/CoreText.h>
 #include "user-raycast-menu-svg-draw.h"
+#include <cmath>
 #include <cstdint>
 #include <iostream>
 #include <string>
 using namespace UserRaycastMenuSVGDraw;
+static bool drawBaselineReference(NSString *mode, double size, CGContextRef context) {
+  if (!mode || !context || (size!=12 && size!=18)) return false;
+  Owned<CTFontRef> font(CTFontCreateWithName(CFSTR("Helvetica"),size,nullptr));
+  if (!font.value) return false;
+  CFStringRef baselineClass=nullptr;
+  if ([mode isEqual:@"ideographic-centered"]) baselineClass=kCTBaselineClassIdeographicCentered;
+  else if ([mode isEqual:@"ideographic-low"]) baselineClass=kCTBaselineClassIdeographicLow;
+  else if ([mode isEqual:@"hanging"]) baselineClass=kCTBaselineClassHanging;
+  else if ([mode isEqual:@"math"]) baselineClass=kCTBaselineClassMath;
+  else if (![mode isEqual:@"roman"] && ![mode isEqual:@"x-height-half"]
+    && ![mode isEqual:@"ascent"] && ![mode isEqual:@"negative-descent"]) return false;
+  NSMutableAttributedString *text=[[NSMutableAttributedString alloc] initWithString:@"A"
+    attributes:@{(__bridge NSString *)kCTFontAttributeName:(__bridge id)font.value}];
+  if (baselineClass) {
+    NSString *key=(__bridge NSString *)baselineClass;
+    [text addAttribute:(__bridge NSString *)kCTBaselineClassAttributeName value:key range:NSMakeRange(0,1)];
+    [text addAttribute:(__bridge NSString *)kCTBaselineReferenceInfoAttributeName value:@{key:@0} range:NSMakeRange(0,1)];
+  }
+  Owned<CTLineRef> line(CTLineCreateWithAttributedString((__bridge CFAttributedStringRef)text));
+  if (!line.value || CTLineGetGlyphCount(line.value)!=1) return false;
+  CFArrayRef runs=CTLineGetGlyphRuns(line.value);
+  if (!runs || CFArrayGetCount(runs)!=1) return false;
+  auto run=static_cast<CTRunRef>(CFArrayGetValueAtIndex(runs,0));
+  if (CTRunGetGlyphCount(run)!=1 || CTRunGetStringRange(run).location!=0 || CTRunGetStringRange(run).length!=1) return false;
+  CGGlyph glyph=0; CGPoint position=CGPointZero; CFIndex stringIndex=-1;
+  CTRunGetGlyphs(run,CFRangeMake(0,1),&glyph); CTRunGetPositions(run,CFRangeMake(0,1),&position);
+  CTRunGetStringIndices(run,CFRangeMake(0,1),&stringIndex);
+  NSDictionary *attributes=(__bridge NSDictionary *)CTRunGetAttributes(run);
+  CTFontRef actual=(__bridge CTFontRef)attributes[(__bridge NSString *)kCTFontAttributeName];
+  if (!actual || CFGetTypeID(actual)!=CTFontGetTypeID() || stringIndex!=0
+    || !CGAffineTransformIsIdentity(CTRunGetTextMatrix(run)) || !std::isfinite(position.x) || !std::isfinite(position.y)) return false;
+  double metricOffset=0;
+  if ([mode isEqual:@"x-height-half"]) metricOffset=CTFontGetXHeight(actual)*.5;
+  else if ([mode isEqual:@"ascent"]) metricOffset=CTFontGetAscent(actual);
+  else if ([mode isEqual:@"negative-descent"]) metricOffset=-CTFontGetDescent(actual);
+  if (!std::isfinite(metricOffset)) return false;
+  Owned<CGPathRef> path(CTFontCreatePathForGlyph(actual,glyph,nullptr));
+  if (!path.value) return false;
+  CGContextSaveGState(context);
+  CGContextTranslateCTM(context,2+position.x,16+position.y-metricOffset);
+  CGContextSetRGBFillColor(context,0,0,0,1);
+  CGContextAddPath(context,path.value); CGContextFillPath(context);
+  CGContextRestoreGState(context);
+  return true;
+}
 int main() {
   std::string line;
   while (std::getline(std::cin,line)) { @autoreleasepool {
@@ -28,13 +74,15 @@ int main() {
     NSDictionary *input=[NSJSONSerialization JSONObjectWithData:wire options:0 error:nil];
     NSData *modelBytes=[NSJSONSerialization dataWithJSONObject:input[@"model"] options:0 error:nil];
     auto model=UserRaycastMenuSVG::read(modelBytes);
-    bool walked=false; size_t alphaPixels=0; NSMutableData *pixels=nil;
+    bool walked=false, referenceDrawn=false; size_t alphaPixels=0; NSMutableData *pixels=nil;
     NSMutableArray *characters=[NSMutableArray array];
     Owned<CGColorSpaceRef> color(CGColorSpaceCreateWithName(kCGColorSpaceSRGB));
     Owned<CGContextRef> context(color.value ? CGBitmapContextCreate(nullptr,32,32,8,128,color.value,kCGImageAlphaPremultipliedLast|kCGBitmapByteOrder32Big) : nullptr);
     if (context.value) {
       CGContextClearRect(context.value,CGRectMake(0,0,32,32));
-      if (model) {
+      NSString *reference=input[@"nativeBaselineReference"];
+      if (reference) referenceDrawn=drawBaselineReference(reference,[input[@"nativeBaselineSize"] doubleValue],context.value);
+      else if (model) {
         Sink sink{context.value,color.value};
         auto fonts=UserRaycastMenuSVGTextNative::services();
         auto native=fonts.text;
@@ -53,7 +101,7 @@ int main() {
       }
     }
     NSDictionary *output=@{
-      @"name":input[@"name"] ?: @"", @"read":@(model.has_value()), @"walked":@(walked), @"width":@32, @"height":@32,
+      @"name":input[@"name"] ?: @"", @"read":@(model.has_value()), @"walked":@(walked), @"referenceDrawn":@(referenceDrawn), @"width":@32, @"height":@32,
       @"stride":@128, @"alphaPixels":@(alphaPixels),
       @"pixels":pixels ? [pixels base64EncodedStringWithOptions:0] : @"", @"characters":characters
     };
@@ -65,9 +113,52 @@ int main() {
 }`
 
 type Completed = Readonly<{ code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }>
-type Observation = Readonly<{ name: string; read: boolean; walked: boolean; width: number; height: number; stride: number; alphaPixels: number; pixels: string; characters: readonly (readonly number[])[] }>
-type Vector = Readonly<{ name: string; svg: string; read?: boolean; walked: boolean; sameAs?: string; sameAlphaAs?: string; paintChannels?: readonly ('red' | 'blue')[]; characters?: readonly (readonly number[])[]; tolerance?: number; cropAt?: number; corrupt?: 'child-index' | 'oversized' }>
+type BaselineReference = 'roman' | 'x-height-half' | 'ascent' | 'negative-descent' | 'ideographic-centered' | 'ideographic-low' | 'hanging' | 'math'
+type Observation = Readonly<{ name: string; read: boolean; walked: boolean; referenceDrawn: boolean; width: number; height: number; stride: number; alphaPixels: number; pixels: string; characters: readonly (readonly number[])[] }>
+type Vector = Readonly<{ name: string; svg: string; read?: boolean; walked: boolean; sameAs?: string; sameAlphaAs?: string; nativeBaselineReference?: BaselineReference; nativeBaselineSize?: 12 | 18; paintChannels?: readonly ('red' | 'blue')[]; characters?: readonly (readonly number[])[]; tolerance?: number; cropAt?: number; corrupt?: 'child-index' | 'oversized' }>
 const fixedSVG = '<svg><text x="2" y="24" font-family="sans-serif" font-size="20">A</text></svg>'
+const baselineModes = [
+  { mode: 'auto', reference: 'roman' }, { mode: 'middle', reference: 'x-height-half' },
+  { mode: 'central', reference: 'ideographic-centered' }, { mode: 'ideographic', reference: 'ideographic-low' },
+  { mode: 'hanging', reference: 'hanging' }, { mode: 'mathematical', reference: 'math' },
+  { mode: 'text-before-edge', reference: 'ascent' }, { mode: 'text-after-edge', reference: 'negative-descent' },
+] as const
+const baselineVectors: Vector[] = []
+for (const { mode, reference } of baselineModes) {
+  const referenceName = `CoreText ${reference} Baseline Reference at 12px`
+  baselineVectors.push({ name: referenceName, svg: `<svg><text x="2" y="16" font-family="Helvetica" font-size="12">A</text></svg>`, walked: false, nativeBaselineReference: reference, nativeBaselineSize: 12 })
+  baselineVectors.push({ name: `SVG ${mode} Baseline Matches Its CoreText Reference at 12px`, svg: `<svg><text x="2" y="16" font-family="Helvetica" font-size="12" dominant-baseline="${mode}">A</text></svg>`, walked: true, sameAs: referenceName, tolerance: 1 })
+}
+const standalone18Modes = [
+  { mode: 'middle', reference: 'x-height-half' }, { mode: 'alphabetic', reference: 'roman' }, { mode: 'central', reference: 'ideographic-centered' },
+] as const
+for (const { mode, reference } of standalone18Modes) {
+  const referenceName = `CoreText ${reference} Baseline Reference at 18px`
+  const svgName = `Standalone 18px ${mode} Baseline Matches Its CoreText Reference`
+  baselineVectors.push({ name: referenceName, svg: `<svg/>`, walked: false, nativeBaselineReference: reference, nativeBaselineSize: 18 })
+  baselineVectors.push({ name: svgName, svg: `<svg><text x="2" y="16" font-family="Helvetica" font-size="18" dominant-baseline="${mode}">A</text></svg>`, walked: true, sameAs: referenceName, tolerance: 1 })
+}
+const mixedBaselineCases = [
+  { name: 'absent', attribute: '', effective: 'middle' }, { name: 'auto', attribute: ' dominant-baseline="auto"', effective: 'middle' },
+  { name: 'no-change', attribute: ' dominant-baseline="no-change"', effective: 'middle' }, { name: 'reset-size', attribute: ' dominant-baseline="reset-size"', effective: 'middle' },
+  { name: 'alphabetic', attribute: ' dominant-baseline="alphabetic"', effective: 'alphabetic' }, { name: 'use-script', attribute: ' dominant-baseline="use-script"', effective: 'alphabetic' },
+  { name: 'central', attribute: ' dominant-baseline="central"', effective: 'central' },
+] as const
+for (const item of mixedBaselineCases) {
+  const independentName = `Independent 12px Middle Parent and 18px ${item.effective} Child for ${item.name}`
+  const common = `font-family="Helvetica"`
+  const childText = item.name === 'use-script' ? '漢' : 'A'
+  baselineVectors.push({ name: independentName,
+    svg: `<svg><text x="2" y="16" ${common} font-size="12" dominant-baseline="middle">A</text><text x="16" y="16" ${common} font-size="18" dominant-baseline="${item.effective}">${childText}</text></svg>`, walked: true })
+  baselineVectors.push({ name: `18px ${item.name} Tspan Inherits or Resolves Under 12px Middle Parent`,
+    svg: `<svg><text x="2" y="16" ${common} font-size="12" dominant-baseline="middle">A<tspan x="16" font-size="18"${item.attribute}>${childText}</tspan></text></svg>`, walked: true, sameAs: independentName, tolerance: 1 })
+}
+const centralClipDefinition = '<defs><clipPath id="central-half" clipPathUnits="objectBoundingBox"><rect x=".25" y="0" width=".5" height="1"/></clipPath></defs>'
+baselineVectors.push({ name: 'central baseline parent object-box clip matches the equivalent text clip',
+  svg: `<svg>${centralClipDefinition}<g clip-path="url(#central-half)"><text x="2" y="16" font-family="Helvetica" font-size="12" dominant-baseline="central">A</text></g></svg>`,
+  walked: true, sameAs: 'central baseline text-level object-box clip', tolerance: 1 })
+baselineVectors.push({ name: 'central baseline text-level object-box clip',
+  svg: `<svg>${centralClipDefinition}<text x="2" y="16" font-family="Helvetica" font-size="12" dominant-baseline="central" clip-path="url(#central-half)">A</text></svg>`, walked: true })
 const vectorSpecs: readonly Vector[] = [
   { name: 'equivalent Tspan strokes retain one translucent union', svg: '<svg><text x="8" y="24" font-family="sans-serif" font-size="16" letter-spacing="-8" fill="none" stroke="red" stroke-width="2" stroke-opacity=".5">A<tspan stroke="#ff0000">A</tspan></text></svg>', walked: true, sameAs: 'plain text provides the same translucent stroke union', tolerance: 1 },
   { name: 'plain text provides the same translucent stroke union', svg: '<svg><text x="8" y="24" font-family="sans-serif" font-size="16" letter-spacing="-8" fill="none" stroke="red" stroke-width="2" stroke-opacity=".5">AA</text></svg>', walked: true },
@@ -126,7 +217,7 @@ const vectorSpecs: readonly Vector[] = [
   { name: 'left clip produces the corresponding cropped glyph frame', svg: '<svg><defs><clipPath id="left"><rect x="0" y="0" width="12" height="32"/></clipPath></defs><text clip-path="url(#left)" x="2" y="24" font-family="sans-serif" font-size="20">A</text></svg>', walked: true, cropAt: 12 },
   { name: 'left mask produces the corresponding cropped glyph frame', svg: '<svg><defs><mask id="left" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="12" height="32"><rect x="0" y="0" width="12" height="32" fill="white"/></mask></defs><text mask="url(#left)" x="2" y="24" font-family="sans-serif" font-size="20">A</text></svg>', walked: true, cropAt: 12 },
   { name: 'styled Tspan paints', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20">A<tspan fill="red">B</tspan></text></svg>', walked: true },
-  { name: 'unsupported baseline fails closed', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" dominant-baseline="middle">A</text></svg>', walked: false },
+  { name: 'middle baseline paints its visible glyph', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" dominant-baseline="middle">A</text></svg>', walked: true },
   { name: 'uniform Tspan retains the plain glyph frame', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20"><tspan>A</tspan></text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
   { name: 'Tspan translation does not transform its glyph', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20"><tspan transform="translate(4 2)">A</tspan></text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
   { name: 'singular Tspan transform does not hide its glyph', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20"><tspan transform="scale(0)">A</tspan></text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
@@ -155,6 +246,7 @@ const vectorSpecs: readonly Vector[] = [
   { name: 'separate text retains the same mixed font stroke', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="12" fill="none" stroke="black" stroke-width="2">A</text><text x="16" y="24" font-family="monospace" font-size="20" font-weight="700" fill="none" stroke="black" stroke-width="2">B</text></svg>', walked: true },
   { name: 'out-of-range child reference fails strict model admission', svg: fixedSVG, read: false, walked: false, corrupt: 'child-index' },
   { name: 'oversized text model fails strict model admission', svg: fixedSVG, read: false, walked: false, corrupt: 'oversized' },
+  ...baselineVectors,
 ]
 const vectors = vectorSpecs.map(vector => {
   const model = userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`)
@@ -193,7 +285,7 @@ async function runOwned(child: ChildProcess, input: string, timeoutMs: number, o
 
 const mode = process.env.TOCKTEAM_RAYCAST_TEXT_RENDER_MODE
 test('first-party SVG text produces native pixels through the Host walker', { skip: process.platform !== 'darwin' || (mode !== 'compile' && mode !== 'run'), timeout: 120_000 }, async t => {
-  assert.ok(vectors.length >= 12 && vectors.length <= 96, 'fixed text corpus remains bounded and representative')
+  assert.ok(vectors.length >= 12 && vectors.length <= 128, 'fixed text corpus remains bounded and representative')
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-text-render-'))
   const root = `${temporary}.noindex`
   const temporaryIdentity = lstatSync(temporary)
@@ -228,7 +320,7 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
       shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'],
       env: { PATH: '/usr/bin:/bin:/usr/sbin:/sbin', ...(process.env.HOME ? { HOME: process.env.HOME } : {}), TMPDIR: root, CLANG_MODULE_CACHE_PATH: modules },
     })
-    const input = vectors.map(({ name, model }) => JSON.stringify({ name, model })).join('\n') + '\n'
+    const input = vectors.map(({ name, model, nativeBaselineReference, nativeBaselineSize }) => JSON.stringify({ name, model, nativeBaselineReference, nativeBaselineSize })).join('\n') + '\n'
     assert.ok(Buffer.byteLength(input) < 512 * 1024, 'fixed model corpus input is bounded')
     const result = await runOwned(reader, input, 60_000, 1024 * 1024, pid => readerPids.push(pid))
     assert.equal(result.code, 0, `native first-party text render failed (${result.signal ?? result.code}): ${result.stderr}`)
@@ -245,6 +337,7 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
       assert.ok(row, vector.name + ': native observation exists')
       assert.equal(row.read, vector.read ?? true, vector.name + ': strict native reader admission')
       assert.equal(row.walked, vector.walked, vector.name + ': Host walker result')
+      assert.equal(row.referenceDrawn, vector.nativeBaselineReference !== undefined, vector.name + ': independent reference draw is kept separate from the Host walker')
       if (vector.characters) assert.deepEqual(row.characters, vector.characters, vector.name + ': actual CoreText glyph ownership')
       assert.equal(row.width, 32); assert.equal(row.height, 32); assert.equal(row.stride, 128)
       const pixels = Buffer.from(row.pixels, 'base64')
@@ -252,7 +345,7 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
       let observedAlpha = 0
       for (let offset = 3; offset < pixels.length; offset += 4) if (pixels[offset] !== 0) observedAlpha++
       assert.equal(observedAlpha, row.alphaPixels, vector.name + ': reported coverage matches the returned pixel buffer')
-      if (vector.walked) assert.ok(row.alphaPixels > 0, vector.name + ': visible text paints nontransparent pixels')
+      if (vector.walked || vector.nativeBaselineReference) assert.ok(row.alphaPixels > 0, vector.name + ': visible SVG or direct CoreText reference paints nontransparent pixels')
       else { assert.equal(row.alphaPixels, 0); assert.ok(pixels.every((value, offset) => offset % 4 === 3 ? value === 0 : true), vector.name + ': rejected text leaves the fresh context transparent') }
       pixelsByName.set(vector.name, pixels)
     }
@@ -294,7 +387,9 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
       assert.ok(retained > 0, vector.name + ': clipped region retains glyph coverage')
       assert.ok(removed > 0, vector.name + ': crop removes glyph coverage present in the un-clipped reference')
     }
-    t.diagnostic(`selected opt-in run completed: ${vectors.length} fixed SVG text cases through the strict reader, Walk::walk and fresh TextNative services; equivalence frames compare identical SVG semantics, crop checks use the un-clipped frame; no Draw::render call`)
+    const hostCases=vectors.filter(vector => vector.nativeBaselineReference===undefined).length
+    const referenceCases=vectors.length-hostCases
+    t.diagnostic(`selected opt-in run completed: ${hostCases} fixed SVG cases through strict reader, Walk::walk and fresh TextNative services plus ${referenceCases} direct CoreText glyph references; direct controls each draw one fixed A, and mixed-size Tspans compare with independently split SVG text; no Draw::render call`)
   } finally {
     const after = lstatSync(root)
     assert.equal(after.dev, identity.dev, 'private root device identity is unchanged before removal')

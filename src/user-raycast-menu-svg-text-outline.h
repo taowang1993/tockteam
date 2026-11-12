@@ -3,11 +3,15 @@
 #include "user-raycast-menu-svg-text-content.h"
 #include "user-raycast-menu-svg-text-position.h"
 #include "user-raycast-menu-svg-text-space.h"
+#include "user-raycast-menu-svg-text-baseline.h"
 
 namespace UserRaycastMenuSVGTextOutline {
 struct Glyph { NSRange commands; NSUInteger character; };
 struct Shaped { NSArray *path; double advance; std::vector<Glyph> glyphs={}; };
-struct Run { NSRange range; UserRaycastMenuSVGFont::Request font; double spacing; size_t source=0; };
+struct Run {
+  NSRange range; UserRaycastMenuSVGFont::Request font; double spacing; size_t source=0;
+  UserRaycastMenuSVGTextBaseline::Kind baseline=UserRaycastMenuSVGTextBaseline::Kind::Alphabetic;
+};
 struct Part { NSRange commands; NSUInteger node; UserRaycastMenuSVGFont::Context context; size_t effect=0; };
 struct Chunk { NSRange commands; std::vector<Part> parts; };
 struct Effect { NSUInteger node; UserRaycastMenuSVGFont::Context context; size_t parent; };
@@ -28,13 +32,13 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
   if (!shape || !reserve || index>=nodes.count || ![nodes[index][@"kind"] isEqual:@"text"]
     || !UserRaycastMenuSVGPrimitives::detail::finiteViewport(width,height)) return {};
   auto font=UserRaycastMenuSVGFont::request(context.style); if (!font) return {};
-  // These baseline aliases all select the horizontal alphabetic baseline.
-  // Other baseline tables remain unavailable.
-  if (!UserRaycastMenuSVG::one(context.style[@"dominant-baseline"],@[@"auto",@"alphabetic"])) return {};
+  auto baseline=UserRaycastMenuSVGTextBaseline::resolve(context.style[@"dominant-baseline"]); if (!baseline) return {};
   auto content=UserRaycastMenuSVGTextContent::collect(nodes,index,reserve);
   if (!content) return {};
   std::array<std::optional<UserRaycastMenuSVGFont::Context>,512> contexts{};
   std::array<size_t,512> effectAt{};
+  std::array<UserRaycastMenuSVGTextBaseline::Kind,512> baselineAt{};
+  baselineAt[index]=*baseline;
   Painting painted;
   if (!geometry) {
     if (!reserve(1)) return {};
@@ -53,11 +57,13 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
       // remains the geometry source; a sidecar retains its paint ownership.
       // SVG text descendants are not transformable (CSS Transforms 1 §2).
       // A Tspan transform has no effect on layout, geometry or painting.
-      if (!UserRaycastMenuSVG::one(style[@"dominant-baseline"],@[@"auto",@"alphabetic"])) return {};
+      auto childBaseline=UserRaycastMenuSVGTextBaseline::resolve(style[@"dominant-baseline"],baselineAt[span.node]);
+      if (!childBaseline) return {};
       for (NSString *key in @[@"fill-rule",@"clip-rule"]) {
         if (![style[key] isEqual:context.style[key]]) return {};
       }
       contexts[next]=*current;
+      baselineAt[next]=*childBaseline;
       effectAt[next]=effectAt[span.node];
       if (!geometry && ([style[@"opacity"] doubleValue]!=1 || ![style[@"clip-path"] isEqual:@"none"] || ![style[@"mask"] isEqual:@"none"])) {
         if (!reserve(1)) return {};
@@ -76,7 +82,7 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
       auto value=length([raw[0] doubleValue],[raw[1] UTF8String],0,request->size,current.ex.value_or(0));
       if (!value) return {}; spacing=*value;
     }
-    styles[span.node]=Run{NSMakeRange(0,0),*request,spacing};
+    styles[span.node]=Run{NSMakeRange(0,0),*request,spacing,0,baselineAt[span.node]};
   }
   auto same=[](const Run& a,const Run& b) { return UserRaycastMenuSVGFont::same(a.font,b.font) && a.spacing==b.spacing; };
   auto characters=UserRaycastMenuSVGTextIndex::characters(content->units.data(),content->units.size(),reserve);
@@ -191,7 +197,7 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
     else { scalar-=0x10000; units[0]=unichar(0xd800+(scalar>>10)); units[1]=unichar(0xdc00+(scalar&1023)); count=2; }
     if (!reserve(count)) return {};
     if (!runs.empty() && runs.back().source==sourceChunk && same(runs.back(),*style)) runs.back().range.length+=count;
-    else { if (!reserve(1)) return {}; runs.push_back(Run{NSMakeRange(chunk.length,count),style->font,style->spacing,sourceChunk}); }
+    else { if (!reserve(1)) return {}; runs.push_back(Run{NSMakeRange(chunk.length,count),style->font,style->spacing,sourceChunk,style->baseline}); }
     [chunk appendString:[NSString stringWithCharacters:units length:count]];
   }
   if (!flush()) return {};
