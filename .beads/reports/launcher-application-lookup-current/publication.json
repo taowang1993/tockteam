@@ -1,0 +1,57 @@
+{
+  "schema": "finite-application-lookup-revalidation-publication/v1",
+  "head": "0d5402a398d5fd88e304407446659729c967e02f",
+  "issue": "tockteam-qwzg.8.9.25",
+  "preparedOnly": false,
+  "wholeGoalComplete": false,
+  "files": [
+    {
+      "path": "result.json",
+      "bytes": 12343,
+      "sha256": "235c35851b11c32609d6ffd4b6225cdb7aca75e0d8f921199c35a010112af736"
+    },
+    {
+      "path": "runtime-journal-audit.json",
+      "bytes": 1415,
+      "sha256": "f97a7ec6ce6d48a1607a1dae68423fae50f964a8606c697e53f26f2857d85f68"
+    },
+    {
+      "path": "run-revalidation.mjs",
+      "bytes": 10483,
+      "sha256": "e40c1a9d48f6c2fabe7877afcd4b0fbee4ffff153ffeaf00e424c6c0f855782a"
+    },
+    {
+      "path": "tests.tap.gz",
+      "bytes": 6962,
+      "sha256": "966110c5723c477b08a5196b2e7b9d65620ea441b09bbe7d9efb654ab75d4d8f",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-current-revalidation.noindex-WpzsMD/application-lookup-tests.stdout.log",
+        "bytes": 46051,
+        "sha256": "37f0bf847b277fefee4dd5c853072b4b7f369274d922721c213c990bcf1e70e5"
+      }
+    },
+    {
+      "path": "runtime-journal.jsonl.gz",
+      "bytes": 2574,
+      "sha256": "bb8c16bf133f2ebd826d2a90610255be354e0e01e1d570d3a3f3bede900596fd",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-current-revalidation.noindex-WpzsMD/tmp/application-lookup-runtime-processes.jsonl",
+        "bytes": 21220,
+        "sha256": "1b6d15e3b50ba3e97f583f1bfd32c5ef6d3d513ae6be1c56d022cb37793014f7"
+      }
+    },
+    {
+      "path": "reconciliation.json",
+      "bytes": 7351,
+      "sha256": "9e02bad4cc1026d421d8a5deab6cd2fd861a2ae01048ea67f64500f5a69e1c01"
+    },
+    {
+      "path": "report.md",
+      "bytes": 2133,
+      "sha256": "e5f8af974741c6cc78e6ed54ac6ea55caeb531f8696049f3d753f1e2e185c78b"
+    }
+  ],
+  "publicationComplete": true,
+  "rootAndIndependentAllThreeReferenceFinalReview": true,
+  "remainingFindings": 0
+}

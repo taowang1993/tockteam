@@ -1,0 +1,32 @@
+{
+  "schema": "application-lookup-runtime-journal-audit-v1",
+  "sourceJournal": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-current-revalidation.noindex-WpzsMD/tmp/application-lookup-runtime-processes.jsonl",
+    "bytes": 21220,
+    "sha256": "1b6d15e3b50ba3e97f583f1bfd32c5ef6d3d513ae6be1c56d022cb37793014f7"
+  },
+  "counts": {
+    "rows": 85,
+    "extensionSpawns": 14,
+    "extensionCloseRecords": 14,
+    "esbuildServiceSpawns": 1,
+    "esbuildServiceCloseRecords": 0,
+    "managerCloseStarted": 14,
+    "managerCloseCompleted": 14,
+    "managerCloseFailures": 0
+  },
+  "unmatchedSpawn": {
+    "role": "esbuild",
+    "pid": 64263,
+    "argv": ["--service=0.25.12", "--ping"],
+    "closeRecordCount": 0
+  },
+  "explanation": "The test fixture calls esbuild stop() from a synchronous after hook without awaiting its promise, so an individual esbuild close row is not guaranteed before the test worker exits. Do not claim an individual close record for this service.",
+  "outerCleanup": {
+    "testCommandExitCode": 0,
+    "testCommandOwnedGroupRetired": true,
+    "retirementCompletedBeforeTypecheck": true,
+    "typecheckCommandOwnedGroupRetired": true,
+    "claim": "The test command's detached process-group retirement certificate was positive before the separate typecheck began. This is group-level retirement evidence, not an individual esbuild close event."
+  }
+}

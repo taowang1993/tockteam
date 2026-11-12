@@ -1,0 +1,303 @@
+{
+  "schema": "application-lookup-current-revalidation-v1",
+  "issue": "tockteam-qwzg.8.9.25",
+  "sourceOnlyScope": true,
+  "scope": "Seven current application-lookup API/contract/child/manager/runtime/Open With/Main-binding selectors plus separate full non-incremental TypeScript no-emit check. No Electron, native helper, app, real application query, chooser, or system-effect execution.",
+  "stageIdentity": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-current-revalidation.noindex-WpzsMD",
+    "dev": 16777234,
+    "ino": 589651871,
+    "uid": 501,
+    "mode": 448
+  },
+  "tmpIdentity": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-current-revalidation.noindex-WpzsMD/tmp",
+    "dev": 16777234,
+    "ino": 589651895,
+    "uid": 501,
+    "mode": 448
+  },
+  "pinnedNodeVersion": "v24.20.0",
+  "homePreserved": true,
+  "runtimeTmpRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-current-revalidation.noindex-WpzsMD/tmp",
+  "cleanBefore": {
+    "head": "0d5402a398d5fd88e304407446659729c967e02f",
+    "status": "",
+    "index": {
+      "path": "/Users/taowang/projects/tockteam/.git/index",
+      "bytes": 2788873,
+      "sha256": "113e9169fe18689c7f184171859d266e336e8e244a2ad4090cfc051028d40da5"
+    }
+  },
+  "cleanAfter": {
+    "head": "0d5402a398d5fd88e304407446659729c967e02f",
+    "status": "",
+    "index": {
+      "path": "/Users/taowang/projects/tockteam/.git/index",
+      "bytes": 2788873,
+      "sha256": "113e9169fe18689c7f184171859d266e336e8e244a2ad4090cfc051028d40da5"
+    }
+  },
+  "trackedPins": [
+    {
+      "path": "tests/user-raycast-applications.test.ts",
+      "bytes": 13174,
+      "sha256": "f9f68523d1032ad5073e2f700b40c1cab209b7f9204e4b009c1dd63db042da93",
+      "gitBlob": "6e93cb46c18e5867e112c68f1c443127e1e1ee1b"
+    },
+    {
+      "path": "tests/user-raycast-application-lookup-contract.test.ts",
+      "bytes": 2759,
+      "sha256": "58ee55a0cebde28dafe9d49ff740ff710af5719f73c33d6e74ea9c04d71b22e7",
+      "gitBlob": "b39daaf188b977df3cf88cbfb69e30cb1c81ac7c"
+    },
+    {
+      "path": "tests/user-raycast-application-lookup-child.test.ts",
+      "bytes": 14076,
+      "sha256": "bf242a1c7c0d9477fc5165aee0f3dd301397bd82162eca231b453125f2080b44",
+      "gitBlob": "6f722db499758a1e4b24f7963b7d3bbff52d9ec7"
+    },
+    {
+      "path": "tests/user-raycast-application-lookup-manager.test.ts",
+      "bytes": 61210,
+      "sha256": "bba8765d50515c867237f7097e3dbc62332a5a11985f06342c8745be0a7e7a59",
+      "gitBlob": "8b1ac722a2b1f4a96cb9dda5df93bdf2ed1459b5"
+    },
+    {
+      "path": "tests/user-raycast-application-lookup-runtime.test.ts",
+      "bytes": 21317,
+      "sha256": "594ab9b51f6a236759afd5e6a8c572807d94b1728c7713c77c3047d84d1b9042",
+      "gitBlob": "0d8ddc9ef69d5a9a7d52599aca6d2d05413894e3"
+    },
+    {
+      "path": "tests/user-raycast-open-with-api.test.ts",
+      "bytes": 3104,
+      "sha256": "f6bf0f6bf812762962bd41d312684ec43f77b94a21d2c72cd3b7ef1ba14b5099",
+      "gitBlob": "f7b267b8d2d124e2610af504ff824539f69f9b97"
+    },
+    {
+      "path": "tests/user-raycast-native-applications-main.test.ts",
+      "bytes": 14822,
+      "sha256": "cf17d7770dad98241d3bdb4e5079bf1e68843d5cf7310a3db13857b2e529982b",
+      "gitBlob": "608eeec935716ea117001070cbd62b711cdb7f8d"
+    },
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "bytes": 85645,
+      "sha256": "12540946346350146448fcb4405f476f873f8fdd2c62a074554b036e1fd70d91",
+      "gitBlob": "2209be154ecd9d711e63e0b828c3d94cd9b3751d"
+    },
+    {
+      "path": "src/user-raycast-applications.ts",
+      "bytes": 8105,
+      "sha256": "dd755a17ba68167c430355b692e029ad5023439fe446cd63c4b16f3924c917ed",
+      "gitBlob": "422e31e1b901f69489cd957e14097f6d82e2305a"
+    },
+    {
+      "path": "src/user-raycast-application-lookup.ts",
+      "bytes": 1224,
+      "sha256": "c2537dec9f0bc475db8ac798dce0aadb39abf8af5f52b6825262a575af87e11f",
+      "gitBlob": "fcdb6083577ebd324797882b342edd4e4a7b055b"
+    },
+    {
+      "path": "src/user-raycast-contract.ts",
+      "bytes": 48856,
+      "sha256": "5bc1823552a4c1093383297a403564d3740231d1c0fdba60bab99d5e7c2ba58b",
+      "gitBlob": "d6f1ad46dfb24c9da3d39c7e627aa19adb52abae"
+    },
+    {
+      "path": "src/user-raycast-child.ts",
+      "bytes": 67172,
+      "sha256": "7c1a50b936c13b8ec22ad4df36c0c18ae5e20afb2344b214b5f37265b937d765",
+      "gitBlob": "8f79ec682e61df11740fa88104650e3574050c38"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "bytes": 104757,
+      "sha256": "63ce83b2d2630ba1cf87ba52c4610d2bc3e9ff81cbdbd02158d6e5864a9cf43a",
+      "gitBlob": "d98edcce261093bedeaab1588eb59eb43157190d"
+    },
+    {
+      "path": "src/user-raycast-install.ts",
+      "bytes": 62172,
+      "sha256": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+      "gitBlob": "216f7632ded0dc51562fe7a55570be53906b160a"
+    },
+    {
+      "path": "src/user-raycast-process.ts",
+      "bytes": 1068,
+      "sha256": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4",
+      "gitBlob": "b4a9be63f5a370094fcb07920eca4a1645d6e4dd"
+    },
+    {
+      "path": "src/trusted-raycast-artifact-admission.ts",
+      "bytes": 10644,
+      "sha256": "e59b636693044bea1ad7c976a635a71ca95851585cec3cb39593fc43a0e33ad6",
+      "gitBlob": "d0cb7835779163faf9de961e31d669754b2d14f7"
+    },
+    {
+      "path": "src/main.ts",
+      "bytes": 327026,
+      "sha256": "ebbfb359bdaf8a2aa821745f7e1b2005da673539d3d4518e4cda7332dddc2927",
+      "gitBlob": "1524bd2d469faad629733002b0310c316313ad5a"
+    },
+    {
+      "path": "scripts/user-raycast-build.mjs",
+      "bytes": 6358,
+      "sha256": "3ae3238c82eb6fa1cc72ea00f002422c51501e064abfb01f36119d5099bac212",
+      "gitBlob": "4ad9a45f3e888be7b08d0364aa376ebf53c8bd61"
+    },
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "bytes": 13687,
+      "sha256": "0295854fbf849ee2a79c0014a8fe9bff96166137009277b0d9e1d0a0cb8540e5",
+      "gitBlob": "b715d0e18137ca71712d2395b7e37f1165d3bdf0"
+    },
+    {
+      "path": "plugins/trusted-raycast/vendor/google-translate.tar",
+      "bytes": 9031680,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "gitBlob": "ab6cae53521fe491a02eff76080ae1001c2681b1"
+    },
+    {
+      "path": "assets/raycast/builtin-image-provenance.json",
+      "bytes": 153847,
+      "sha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+      "gitBlob": "c45420b1718c7f40dcef67ae7d5a5767762860d4"
+    },
+    {
+      "path": "package.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "gitBlob": "1e7af1033b7ef4f560e8b0c5933e5f29a0af22df"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 579,
+      "sha256": "2995cae3e6bab644c160010945b68b4fc5533cd0834b17357edb935997f07497",
+      "gitBlob": "270c70c0adee61593224db315a7cf9663a046897"
+    }
+  ],
+  "executablePins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "realpath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/typescript/package.json",
+      "realpath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/package.json",
+      "bytes": 3527,
+      "sha256": "9332e97c30d3e53ed54910b89207ed657fb444066484df6e5b6965bf130865e9"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+      "realpath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/bin/tsc",
+      "bytes": 45,
+      "sha256": "8d5fa5bd883fec0979fc2004f1fe1d99aef40570155d550eadc0b03b55513bf0"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/esbuild/package.json",
+      "realpath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/esbuild@0.25.12/node_modules/esbuild/package.json",
+      "bytes": 1490,
+      "sha256": "cb7d5b1fe478f8cbaae566a86031b6fdf5f7d444354f35d1cb3cba9adf6d2935"
+    }
+  ],
+  "commands": [
+    {
+      "name": "application-lookup-tests",
+      "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "argv": [
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-applications.test.ts",
+        "tests/user-raycast-application-lookup-contract.test.ts",
+        "tests/user-raycast-application-lookup-child.test.ts",
+        "tests/user-raycast-application-lookup-manager.test.ts",
+        "tests/user-raycast-application-lookup-runtime.test.ts",
+        "tests/user-raycast-open-with-api.test.ts",
+        "tests/user-raycast-native-applications-main.test.ts"
+      ],
+      "cwd": "/Users/taowang/projects/tockteam",
+      "envPolicy": {
+        "HOME": "preserved from supervisor",
+        "TMPDIR": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-current-revalidation.noindex-WpzsMD/tmp",
+        "PATH": "/Users/taowang/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/usr/bin:/bin",
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "LC_ALL": "C",
+        "LANG": "C"
+      },
+      "startedAt": "2026-11-12T22:36:16.347Z",
+      "finishedAt": "2026-11-12T22:36:42.555Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-current-revalidation.noindex-WpzsMD/application-lookup-tests.stdout.log",
+        "bytes": 46051,
+        "savedBytes": 46051,
+        "truncated": false,
+        "sha256": "37f0bf847b277fefee4dd5c853072b4b7f369274d922721c213c990bcf1e70e5"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-current-revalidation.noindex-WpzsMD/application-lookup-tests.stderr.log",
+        "bytes": 0,
+        "savedBytes": 0,
+        "truncated": false,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ownedGroupRetired": true
+    },
+    {
+      "name": "full-nonincremental-types",
+      "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "argv": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/Users/taowang/projects/tockteam",
+      "envPolicy": {
+        "HOME": "preserved from supervisor",
+        "TMPDIR": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-current-revalidation.noindex-WpzsMD/tmp",
+        "PATH": "/Users/taowang/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/usr/bin:/bin",
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "LC_ALL": "C",
+        "LANG": "C"
+      },
+      "startedAt": "2026-11-12T22:36:42.555Z",
+      "finishedAt": "2026-11-12T22:36:50.986Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-current-revalidation.noindex-WpzsMD/full-nonincremental-types.stdout.log",
+        "bytes": 0,
+        "savedBytes": 0,
+        "truncated": false,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-current-revalidation.noindex-WpzsMD/full-nonincremental-types.stderr.log",
+        "bytes": 0,
+        "savedBytes": 0,
+        "truncated": false,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ownedGroupRetired": true
+    }
+  ],
+  "runtimeProcessJournal": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-current-revalidation.noindex-WpzsMD/tmp/application-lookup-runtime-processes.jsonl",
+    "missing": false,
+    "bytes": 21220,
+    "sha256": "1b6d15e3b50ba3e97f583f1bfd32c5ef6d3d513ae6be1c56d022cb37793014f7"
+  },
+  "resultComplete": true
+}
