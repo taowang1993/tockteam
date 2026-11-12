@@ -121,6 +121,14 @@ template<class Sink> struct Walker {
     UserRaycastMenuSVGPaint::Stroke metrics;
   };
   struct Shape { UserRaycastMenuSVGPrimitives::Primitive primitive; Presentation presentation; };
+  struct TextStep { bool effect; size_t index; };
+  struct TextGroup {
+    NSUInteger node; NSDictionary *style;
+    UserRaycastMenuSVGGradient::References refs;
+    std::vector<TextStep> steps;
+    bool visible;
+  };
+  struct TextPlan { std::vector<TextGroup> groups; Box bounds{}; };
   static_assert(std::is_nothrow_move_constructible_v<Shape>,"Plan growth must move owned paint vectors");
   std::optional<Presentation> presentation(const UserRaycastMenuSVGFont::Context& context,
       UserRaycastMenuSVGGradient::References refs,const Box& box,double width,double height,bool hasJoins=true) {
@@ -190,8 +198,47 @@ template<class Sink> struct Walker {
   }
   bool prepareText(const UserRaycastMenuSVGPrimitives::Primitive& primitive,
       const UserRaycastMenuSVGTextOutline::Painting& painting,const Matrix& matrix,const Box& bounds,
-      double width,double height,UserRaycastMenuSVGGradient::Scope *scope,std::vector<Shape>& shapes) {
+      double width,double height,UserRaycastMenuSVGGradient::Scope *scope,std::vector<Shape>& shapes,TextPlan& plan) {
     using UserRaycastMenuSVGGradient::Kind;
+    if (painting.effects.empty() || painting.effects.size()>512 || !resources.charge(painting.effects.size())) return false;
+    plan.bounds=bounds;
+    for (size_t i=0;i<painting.effects.size();++i) {
+      const auto& effect=painting.effects[i];
+      if (effect.node>=nodes.count || (i && effect.parent>=i)) return false;
+      bool visible=(!i || plan.groups[effect.parent].visible) && [effect.context.style[@"opacity"] doubleValue]!=0;
+      plan.groups.push_back(TextGroup{effect.node,effect.context.style,{},{},visible});
+    }
+    std::array<bool,512> entered{},closed{}; entered[0]=true;
+    std::vector<size_t> branch{0};
+    size_t current=0;
+    auto select=[&](size_t target) {
+      if (target>=plan.groups.size()) return false;
+      if (target==current) return true;
+      std::vector<size_t> path;
+      for (size_t at=target;;at=painting.effects[at].parent) {
+        if (!resources.charge(1)) return false;
+        path.push_back(at); if (!at) break;
+      }
+      std::reverse(path.begin(),path.end());
+      size_t shared=0;
+      while (shared<branch.size() && shared<path.size() && branch[shared]==path[shared]) ++shared;
+      for (size_t i=shared;i<branch.size();++i) closed[branch[i]]=true;
+      for (size_t i=shared;i<path.size();++i) {
+        size_t at=path[i]; auto& group=plan.groups[at];
+        // A scope is atomic. Re-entering it after leaving would reorder its
+        // pixels, so unsupported visual/source interleaving fails closed.
+        if (closed[at] || entered[at] || !charge()) return false;
+        entered[at]=true;
+        if (group.visible) {
+          if (!resources.charge(1)) return false;
+          auto refs=resources.referencesAt(group.node,scope); if (!refs) return false;
+          group.refs=*refs;
+          if ([group.style[@"opacity"] doubleValue]<1 && !budget.layer()) return false;
+          plan.groups[path[i-1]].steps.push_back(TextStep{true,at});
+        }
+      }
+      branch=std::move(path); current=target; return true;
+    };
     std::array<std::optional<Presentation>,512> styles{};
     struct Group { NSRange commands; const Presentation *presentation; };
     auto styleFor=[&](const UserRaycastMenuSVGTextOutline::Part& part) -> const Presentation * {
@@ -206,16 +253,17 @@ template<class Sink> struct Walker {
         const UserRaycastMenuSVGGradient::Paint& stroke,const UserRaycastMenuSVGPaint::Stroke& metrics) {
       // Materialize only the selected pass. Reserve its vector copies before
       // allocation; cached styles and groups themselves never duplicate them.
-      if (!resources.charge(fill.stops.size()+stroke.stops.size()+metrics.dashes.size())) return false;
+      if (!resources.charge(1+fill.stops.size()+stroke.stops.size()+metrics.dashes.size())) return false;
       auto path=primitive;
       if (commands.location || commands.length!=primitive.path.count) {
         if (!budget.shape(commands.length)) return false;
         path.path=[primitive.path subarrayWithRange:commands];
       }
       Shape shape{path,Presentation{fill,stroke,metrics}}; if (!prepare(shape,matrix)) return false;
+      plan.groups[current].steps.push_back(TextStep{false,shapes.size()});
       shapes.push_back(std::move(shape)); return true;
     };
-    for (const auto& chunk:painting) {
+    auto segment=[&](const UserRaycastMenuSVGTextOutline::Chunk& chunk,size_t first,size_t end) {
       std::vector<Group> fills,strokes;
       auto append=[&](std::vector<Group>& groups,const UserRaycastMenuSVGTextOutline::Part& part,const Presentation& paint,bool edge) {
         bool merge=false;
@@ -233,15 +281,16 @@ template<class Sink> struct Walker {
         else groups.push_back(Group{part.commands,&paint});
         return true;
       };
-      for (const auto& part:chunk.parts) {
+      for (size_t i=first;i<end;++i) {
+        const auto& part=chunk.parts[i];
         if (!resources.charge(1)) return false;
         const auto *paint=styleFor(part); if (!paint) return false;
         if (!append(fills,part,*paint,false) || !append(strokes,part,*paint,true)) return false;
       }
       if (fills.size()==1 && strokes.size()==1) {
         const auto& fill=*fills.front().presentation; const auto& stroke=*strokes.front().presentation;
-        if (!add(chunk.commands,fill.fill,stroke.stroke,stroke.metrics)) return false;
-        continue;
+        const auto& a=chunk.parts[first].commands; const auto& b=chunk.parts[end-1].commands;
+        return add(NSMakeRange(a.location,b.location+b.length-a.location),fill.fill,stroke.stroke,stroke.metrics);
       }
       // Finish every fill in this positioned chunk before any of its strokes.
       // Coalescing equal paint/metrics preserves union opacity across glyphs.
@@ -253,8 +302,42 @@ template<class Sink> struct Walker {
       for (const auto& group:strokes) if (group.presentation->stroke.kind!=Kind::None && group.presentation->metrics.width) {
         if (!add(group.commands,none,group.presentation->stroke,group.presentation->metrics)) return false;
       }
+      return true;
+    };
+    for (const auto& chunk:painting.chunks) for (size_t first=0;first<chunk.parts.size();) {
+      size_t end=first+1,target=chunk.parts[first].effect;
+      while (end<chunk.parts.size() && chunk.parts[end].effect==target) ++end;
+      if (!select(target) || (plan.groups[target].visible && !segment(chunk,first,end))) return false;
+      first=end;
     }
     return true;
+  }
+  bool drawText(const TextPlan& plan,const std::vector<Shape>& shapes,size_t groupIndex,
+      const Matrix& matrix,const Box& bounds,double width,double height,size_t depth,bool evenOdd) {
+    const auto& group=plan.groups[groupIndex];
+    Draw content=[&](Sink& destination) {
+      Walker<Sink> child{nodes,destination,resources,images,budget,active,rootOutput};
+      for (const auto& step:group.steps) {
+        if (step.effect) {
+          if (!child.drawText(plan,shapes,step.index,matrix,bounds,width,height,depth+1,evenOdd)) return false;
+        } else {
+          const auto& shape=shapes[step.index];
+          if (!destination.paint(shape.primitive,matrix,shape.presentation.fill,shape.presentation.stroke,shape.presentation.metrics,evenOdd,budget)) return false;
+        }
+      }
+      return true;
+    };
+    // The ordinary Text visit already owns the root's effects and scope.
+    if (!groupIndex) return content(sink);
+    if (depth>64 || active[group.node]) return false;
+    active[group.node]=true; Active visiting{active,group.node};
+    double opacity=[group.style[@"opacity"] doubleValue];
+    if (!sink.push({},opacity)) return false;
+    Scope<Sink> scope{sink,opacity<1};
+    // SVG text effects use the entire Text element's object bounding box,
+    // even when the effected Tspan owns only some of its glyphs.
+    Measure measure=[&]() -> std::optional<Bounds> { return Bounds{false,bounds}; };
+    return effects(group.style,matrix,width,height,group.refs,depth,measure,content);
   }
   bool charge() {
     if (resources.work>8192 || budget.nodes>=8192-resources.work) return false;
@@ -354,6 +437,7 @@ template<class Sink> struct Walker {
     std::optional<UserRaycastMenuSVGImage::Placement> picture;
     std::optional<UserRaycastMenuSVGPrimitives::Primitive> primitive;
     std::vector<Shape> shapes;
+    TextPlan textPlan;
     if (image) {
       picture=images.resolve(index,width,height,em,ex); if (!picture) return false;
       if (picture->empty) return true;
@@ -371,7 +455,7 @@ template<class Sink> struct Walker {
         if (!paint) return false;
         Shape shape{*primitive,std::move(*paint)}; if (!prepare(shape,matrix)) return false;
         shapes.push_back(std::move(shape));
-      } else if (!prepareText(*primitive,painting,matrix,bounds->box,width,height,&clone,shapes)) return false;
+      } else if (!prepareText(*primitive,painting,matrix,bounds->box,width,height,&clone,shapes,textPlan)) return false;
     }
     if (opacity<1 && !budget.layer()) return false;
     if (!sink.push(clip,opacity)) return false;
@@ -392,6 +476,9 @@ template<class Sink> struct Walker {
         return true;
       }
       if (image) return destination.image(*picture,matrix,node[@"image"][@"encoded"]);
+      if (!textPlan.groups.empty()) {
+        return child.drawText(textPlan,shapes,0,matrix,textPlan.bounds,width,height,depth,[style[@"fill-rule"] isEqual:@"evenodd"]);
+      }
       for (const auto& shape:shapes) if (!destination.paint(shape.primitive,matrix,shape.presentation.fill,shape.presentation.stroke,shape.presentation.metrics,[style[@"fill-rule"] isEqual:@"evenodd"],budget)) return false;
       return true;
     };

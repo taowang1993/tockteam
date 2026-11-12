@@ -8,9 +8,14 @@ namespace UserRaycastMenuSVGTextOutline {
 struct Glyph { NSRange commands; NSUInteger character; };
 struct Shaped { NSArray *path; double advance; std::vector<Glyph> glyphs={}; };
 struct Run { NSRange range; UserRaycastMenuSVGFont::Request font; double spacing; size_t source=0; };
-struct Part { NSRange commands; NSUInteger node; UserRaycastMenuSVGFont::Context context; };
+struct Part { NSRange commands; NSUInteger node; UserRaycastMenuSVGFont::Context context; size_t effect=0; };
 struct Chunk { NSRange commands; std::vector<Part> parts; };
-using Painting=std::vector<Chunk>;
+struct Effect { NSUInteger node; UserRaycastMenuSVGFont::Context context; size_t parent; };
+struct Painting {
+  std::vector<Chunk> chunks;
+  std::vector<Effect> effects;
+  bool empty() const { return chunks.empty(); }
+};
 using Shaper=std::function<std::optional<Shaped>(NSString *,const std::vector<Run>&,
   const UserRaycastMenuSVGFont::Reserve&)>;
 // A text outline uses the same path representation as ordinary shapes. Native
@@ -29,6 +34,12 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
   auto content=UserRaycastMenuSVGTextContent::collect(nodes,index,reserve);
   if (!content) return {};
   std::array<std::optional<UserRaycastMenuSVGFont::Context>,512> contexts{};
+  std::array<size_t,512> effectAt{};
+  Painting painted;
+  if (!geometry) {
+    if (!reserve(1)) return {};
+    painted.effects.push_back(Effect{index,context,0});
+  }
   contexts[index]=context;
   for (const auto& span:content->spans) {
     if (!contexts[span.node] || !reserve(1)) return {};
@@ -40,13 +51,18 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
       NSDictionary *style=current->style;
       // Font and fill changes keep one attributed line. The aggregate path
       // remains the geometry source; a sidecar retains its paint ownership.
-      if ([style[@"opacity"] doubleValue]!=1 || ![style[@"clip-path"] isEqual:@"none"] || ![style[@"mask"] isEqual:@"none"]
-        || !UserRaycastMenuSVG::one(style[@"dominant-baseline"],@[@"auto",@"alphabetic"])
+      if (!UserRaycastMenuSVG::one(style[@"dominant-baseline"],@[@"auto",@"alphabetic"])
         || (node[@"transform"] && ![node[@"transform"] isEqual:@[@1,@0,@0,@1,@0,@0]])) return {};
       for (NSString *key in @[@"text-anchor",@"fill-rule",@"clip-rule"]) {
         if (![style[key] isEqual:context.style[key]]) return {};
       }
       contexts[next]=*current;
+      effectAt[next]=effectAt[span.node];
+      if (!geometry && ([style[@"opacity"] doubleValue]!=1 || ![style[@"clip-path"] isEqual:@"none"] || ![style[@"mask"] isEqual:@"none"])) {
+        if (!reserve(1)) return {};
+        effectAt[next]=painted.effects.size();
+        painted.effects.push_back(Effect{next,*current,effectAt[span.node]});
+      }
     }
   }
   std::array<std::optional<Run>,512> styles{};
@@ -89,7 +105,6 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
   NSMutableArray *path=[NSMutableArray array];
   NSMutableString *chunk=[NSMutableString string];
   std::vector<Run> runs;
-  Painting painted;
   double x=0,y=0;
   auto flush=[&]() {
     if (!chunk.length) return true;
@@ -130,11 +145,11 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
         NSUInteger node=content->chunks[owner->source].node;
         if (!contexts[node]) return false;
         if (!part.parts.empty() && part.parts.back().node==node) part.parts.back().commands.length+=glyph.commands.length;
-        else part.parts.push_back(Part{NSMakeRange(start+covered,glyph.commands.length),node,*contexts[node]});
+        else part.parts.push_back(Part{NSMakeRange(start+covered,glyph.commands.length),node,*contexts[node],effectAt[node]});
         covered+=glyph.commands.length;
       }
       if (covered!=shaped->path.count) return false;
-      if (part.commands.length) painted.push_back(std::move(part));
+      if (part.commands.length) painted.chunks.push_back(std::move(part));
     }
     x+=shaped->advance; [chunk setString:@""]; runs.clear(); return true;
   };
