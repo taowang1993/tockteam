@@ -1,0 +1,294 @@
+{
+  "schema": "tockteam-svg-uniform-text-stroke/v1",
+  "issue": "tockteam-qwzg.8.14.13.6.10.21",
+  "sourceCommit": "17f3403bf2cd95ae8c1a5b161f3d5029b5348ea4",
+  "sourceBase": "b453e58d1ee45e21c85ccd509003f1d966a341f3",
+  "files": [
+    {
+      "path": "src/user-raycast-menu-svg-text-outline.h",
+      "bytes": 9887,
+      "sha256": "211752d05266b4e631e95a5fe3a7c60031ec67bcfdd57f58983bbf10823de01d"
+    },
+    {
+      "path": "tests/user-raycast-svg-text-outline-native.test.ts",
+      "bytes": 29653,
+      "sha256": "a2f3ff3b558e51eb053cc98899eadacc9158aa35e655a22573d9bcda35e6fa8a"
+    },
+    {
+      "path": "tests/user-raycast-svg-text-render-native.test.ts",
+      "bytes": 23538,
+      "sha256": "2e42c35d2f500a83f7e8a24e32409d056bf6a481259df5405c4855fd3cae903f"
+    }
+  ],
+  "productionChange": "Remove one redundant mixed-font stroke rejection; retain computed presentation equality, shaping and resource guards.",
+  "runs": [
+    {
+      "name": "red",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-uniform-text-stroke.noindex-nNrPE7/red.json",
+        "bytes": 3473,
+        "sha256": "13ce714ec02f7f242f2e40af56ea1aac96edd88a70396f84e23c48916b07ef54"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-uniform-text-stroke.noindex-nNrPE7/red.tap",
+        "bytes": 238370,
+        "sha256": "b01d2b12fed3a5a30ea01c182f203e56ddd6d32ae1980346314d272fc85dd8d6"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-uniform-text-stroke.noindex-nNrPE7/red.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=180000",
+        "--test-reporter=tap",
+        "tests/user-raycast-svg-text-outline-native.test.ts",
+        "tests/user-raycast-svg-text-render-native.test.ts"
+      ],
+      "nativeTextMode": "run",
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "counts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "observedActors": 11,
+      "rootRemoved": true,
+      "protection": {
+        "tracked": 16868,
+        "outputs": 207,
+        "staged": 5,
+        "changes": {
+          "tracked": [],
+          "outputs": [],
+          "staged": []
+        },
+        "newCacheRoots": [],
+        "missingCacheRoots": []
+      }
+    },
+    {
+      "name": "green",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-uniform-text-stroke.noindex-nNrPE7/green.json",
+        "bytes": 3599,
+        "sha256": "6c9aa12708a9893528ce6acc24af98dbe9a84c394d8cc8fe6b09452f28959cf4"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-uniform-text-stroke.noindex-nNrPE7/green.tap",
+        "bytes": 237383,
+        "sha256": "7fbf9f9d7de6154c0a2ff25da442a60dc1aaf6bd83a9c3e9b70dcb62b1ef88f7"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-uniform-text-stroke.noindex-nNrPE7/green.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=180000",
+        "--test-reporter=tap",
+        "tests/user-raycast-svg-text-outline-native.test.ts",
+        "tests/user-raycast-svg-text-render-native.test.ts"
+      ],
+      "nativeTextMode": "run",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "observedActors": 12,
+      "rootRemoved": true,
+      "protection": {
+        "tracked": 16868,
+        "outputs": 207,
+        "staged": 5,
+        "changes": {
+          "tracked": [],
+          "outputs": [],
+          "staged": []
+        },
+        "newCacheRoots": [],
+        "missingCacheRoots": []
+      }
+    },
+    {
+      "name": "related",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-uniform-text-stroke.noindex-nNrPE7/related.json",
+        "bytes": 8378,
+        "sha256": "5d86cfcd83d705faefd9d34bd3504f2b9dbb854535e19c49faad867af9300e3e"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-uniform-text-stroke.noindex-nNrPE7/related.tap",
+        "bytes": 4382,
+        "sha256": "de7b9f7fe064ab8896e6e3b6276101e684f8b51f6f6a2d6840b0fca299f63d44"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-uniform-text-stroke.noindex-nNrPE7/related.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=180000",
+        "--test-reporter=tap",
+        "tests/user-raycast-svg-text-content-native.test.ts",
+        "tests/user-raycast-svg-text-index-native.test.ts",
+        "tests/user-raycast-svg-text-space-native.test.ts",
+        "tests/user-raycast-svg-text-position-native.test.ts",
+        "tests/user-raycast-svg-style-native.test.ts",
+        "tests/user-raycast-svg-walk-native.test.ts",
+        "tests/user-raycast-svg-font-native.test.ts"
+      ],
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "observedActors": 40,
+      "rootRemoved": true,
+      "protection": {
+        "tracked": 16868,
+        "outputs": 207,
+        "staged": 5,
+        "changes": {
+          "tracked": [],
+          "outputs": [],
+          "staged": []
+        },
+        "newCacheRoots": [],
+        "missingCacheRoots": []
+      }
+    }
+  ],
+  "distinctFocusedTests": 9,
+  "internalDataVectors": 46,
+  "internalNativeBitmapCases": 42,
+  "nativeComparison": {
+    "pixels": 280,
+    "referencePixels": 280,
+    "maxByteDifference": 1,
+    "differentBytes": 6,
+    "tolerance": 1,
+    "tolerancePreviouslyEstablished": true,
+    "reference": "Equivalent explicit-position separate text, using the same native renderer; not a universal font oracle."
+  },
+  "typecheck": {
+    "command": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "--incremental",
+      "false"
+    ],
+    "exit": 0,
+    "log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-uniform-text-stroke.noindex-nNrPE7/typecheck.raw.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "productionBridgeCompile": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-uniform-text-stroke.noindex-nNrPE7/menu-bridge-compile.json",
+      "bytes": 1444,
+      "sha256": "ddd24206b7885518d68c56489881c342bb2f1e99951b969df9092222e031a3dc"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-uniform-text-stroke.noindex-nNrPE7/compile-menu-native-final.mjs",
+      "bytes": 8057,
+      "sha256": "3ce79e0b412fdc5ebc988cf5b4ce476d19003ea1d8881b3cc4f7ee0dac8de6c3"
+    },
+    "exit": 0,
+    "artifact": {
+      "bytes": 1289184,
+      "sha256": "e7f76447198e07b9f4463bbeef503b5a80158ef150718800ad5033f14495d55b",
+      "architectures": [
+        "arm64",
+        "x86_64"
+      ],
+      "mode": 493
+    },
+    "minimumOS": "12.0",
+    "loaded": false,
+    "compiledArtifactRetained": false,
+    "groupRetired": true,
+    "rootRemoved": true,
+    "protection": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-uniform-text-stroke.noindex-nNrPE7/compile-protection-after.json",
+      "bytes": 338,
+      "sha256": "a501f239450a2f71f9025ade3cd50192028caf566878d27e4052f8aa42c99d61"
+    }
+  },
+  "review": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-uniform-text-stroke.noindex-nNrPE7/final-source-review.json",
+    "bytes": 1222,
+    "sha256": "dc6bd45dbd1ee9e7ae7e922871c44e447689bbe9d19cf4f33cb6e1cd4f0ef23b"
+  },
+  "reviewFindings": 0,
+  "observedTestActorIdentities": 63,
+  "allObservedTestActorsRetired": true,
+  "compilerOriginalHandleGroupRetired": true,
+  "allOwnedRuntimeRootsRemoved": true,
+  "evidenceIndex": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-uniform-text-stroke.noindex-nNrPE7/evidence-index.json",
+    "bytes": 10956,
+    "sha256": "fe2ab6f01ac5a726bdcc582b1dc4616191e102cdb4cf679c993af991aa5261c9"
+  },
+  "evidenceFiles": 43,
+  "nativePreview": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-svg-uniform-text-stroke/native-stroke-preview.png",
+    "bytes": 2598,
+    "sha256": "e1d52992850a70c136b1438747c9184754245474ce60e463a13a2d9a86e7354e"
+  },
+  "ledger": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+    "bytes": 671678,
+    "sha256": "c1059bac205e7a6e9b992c4395d90ee7801fe07a1feab7855b2e6fb69dc1a57a",
+    "unchanged": true
+  },
+  "scope": {
+    "firstPartySourceAndFixedNativeBitmaps": true,
+    "normalMacFontMatchingPreviouslyApproved": true,
+    "desktopAppRun": false,
+    "productModuleLoaded": false,
+    "systemInstall": false,
+    "liveProvider": false,
+    "userClipboard": false,
+    "physicalInput": false,
+    "newSignedPackage": false,
+    "existingSignedProduct": "aae4bd2f03574331018cb551a610e71029fd2c16",
+    "existingSignedProductContainsThisFix": false,
+    "wholeSVGTextComplete": false,
+    "parentComplete": false,
+    "wholeGoalComplete": false
+  }
+}
