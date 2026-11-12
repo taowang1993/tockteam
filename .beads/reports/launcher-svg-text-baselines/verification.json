@@ -1,0 +1,595 @@
+{
+  "schema": "tockteam-svg-text-baselines/v1",
+  "sourceCommit": "ded1ec5d43d77ec6d8d95e7b4b348ebc2b68fe00",
+  "issue": "tockteam-qwzg.8.14.13.6.10.27",
+  "sourcePins": [
+    {
+      "path": "scripts/user-raycast-svg-text-oracle.mjs",
+      "bytes": 27394,
+      "sha256": "c68ad0b721da3e87da784f878a798df3c940b6f2ef3ff168380d9929324875e4"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-text-baseline.h",
+      "bytes": 1220,
+      "sha256": "608bcbb0815e69d8891baa09cc04e187e697154eb1f067639b95c3ebc40ec455"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-text-native.h",
+      "bytes": 10958,
+      "sha256": "de63d1549341feecc3ddc6ad2b3b221d01de9931979e4e23912f3158cdbe9ccb"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-text-outline.h",
+      "bytes": 12644,
+      "sha256": "d00d043e4a3dd05046ef8c295ed89e78d67c65bf3f133a3a152a5317a4170b11"
+    },
+    {
+      "path": "tests/user-raycast-svg-text-outline-native.test.ts",
+      "bytes": 52984,
+      "sha256": "e3f97b787d4bb09d07921bf46b08c7ce26c91180bf13418c5287269b7caa9164"
+    },
+    {
+      "path": "tests/user-raycast-svg-text-render-native.test.ts",
+      "bytes": 47224,
+      "sha256": "eb8f61a0fbfcaf7affd37a779228bd95264e6dc89f41f9bc6ec60f370fc84c4d"
+    }
+  ],
+  "scope": "Source and fixed first-party native fixtures for admitted SVG text dominant-baseline behavior",
+  "changes": {
+    "context": "auto/no-change/reset-size select enclosing baseline; root alphabetic",
+    "legacyUseScript": "Alphabetic modern compatibility behavior, pinned with four non-Latin samples; not SVG 1.1 predominant-script selection",
+    "native": "Actual CTRun font x-height/ascent/descent for middle/edges; public CoreText class/reference alignment for central/ideographic/hanging/math",
+    "preserved": "One attributed CTLine per positioned chunk, logical source glyph ownership, aggregate bounds, paints/effects and shared limits"
+  },
+  "tests": {
+    "distinctPass": 16,
+    "skip": 0,
+    "rendererCorePass": 2,
+    "relatedPass": 13,
+    "oracleOutputUnitPass": 1,
+    "suppliedDataVectors": 88,
+    "nativeCases": 124,
+    "svgCases": 113,
+    "directCoreTextReferences": 11,
+    "args": {
+      "core": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=180000",
+        "--test-reporter=tap",
+        "tests/user-raycast-svg-text-outline-native.test.ts",
+        "tests/user-raycast-svg-text-render-native.test.ts"
+      ],
+      "related": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=180000",
+        "--test-reporter=tap",
+        "tests/user-raycast-svg-text-content-native.test.ts",
+        "tests/user-raycast-svg-text-index-native.test.ts",
+        "tests/user-raycast-svg-text-space-native.test.ts",
+        "tests/user-raycast-svg-text-position-native.test.ts",
+        "tests/user-raycast-svg-style-native.test.ts",
+        "tests/user-raycast-svg-walk-native.test.ts",
+        "tests/user-raycast-svg-font-native.test.ts",
+        "tests/user-raycast-svg-bounds-native.test.ts",
+        "tests/user-raycast-svg-gradient-native.test.ts",
+        "tests/user-raycast-svg-container-native.test.ts",
+        "tests/user-raycast-svg-clip-native.test.ts",
+        "tests/user-raycast-svg-mask-native.test.ts",
+        "tests/user-raycast-svg-paint-native.test.ts"
+      ],
+      "unit": [
+        "--test",
+        "--test-reporter=tap",
+        "tests/user-raycast-svg-text-oracle.test.ts"
+      ]
+    },
+    "types": {
+      "startedAt": "2026-11-12T09:46:59.873Z",
+      "endedAt": "2026-11-12T09:47:08.886Z",
+      "args": [
+        "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+        "--project",
+        "tsconfig.json",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ],
+      "outcome": {
+        "code": 0,
+        "signal": null
+      },
+      "error": null,
+      "retired": true,
+      "bytes": 0
+    },
+    "bridge": {
+      "schema": "raycast-menu-native-compile-only/v1",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm",
+        "dev": "16777234",
+        "ino": "388964512",
+        "uid": "501",
+        "mode": 420,
+        "size": "34434",
+        "mtimeNs": "1794115516074463937",
+        "ctimeNs": "1794115516074463937",
+        "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c"
+      },
+      "compiler": {
+        "path": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "args": [
+          "-arch",
+          "arm64",
+          "-arch",
+          "x86_64",
+          "-mmacosx-version-min=12.0",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-std=c++17",
+          "-O2",
+          "-fobjc-arc",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-bundle",
+          "-undefined",
+          "dynamic_lookup",
+          "-I",
+          "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+          "-framework",
+          "Foundation",
+          "-framework",
+          "AppKit",
+          "-framework",
+          "CoreGraphics",
+          "-framework",
+          "CoreText",
+          "/Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm",
+          "-o",
+          "/private/var/tmp/tockteam-menu-native-compile.noindex-4AMOh1/menu-native.node"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "diagnosticBytes": 0
+      },
+      "artifact": {
+        "bytes": 1391184,
+        "sha256": "c965f7c5c37c84f5175d1b650468c3309f7e65540d385db77ec4d68f6060c2fe",
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "mode": 493
+      },
+      "processGroupRetired": true,
+      "privateRootRemoved": true,
+      "runtimeRoot": {
+        "path": "/private/var/tmp/tockteam-menu-native-compile.noindex-4AMOh1",
+        "identity": {
+          "dev": 16777234,
+          "ino": 588965144,
+          "uid": 501,
+          "mode": 448
+        }
+      }
+    }
+  },
+  "reference": {
+    "scope": "Offline first-party Chromium reference; no product/Raycast/native/human acceptance",
+    "frames": 84,
+    "comparisons": 83,
+    "geometry": [
+      1512,
+      949,
+      2
+    ],
+    "ready": {
+      "visible": false,
+      "focused": false,
+      "sandbox": true,
+      "home": "/Users/taowang"
+    },
+    "nonLatin": [
+      {
+        "script": "han",
+        "comparison": {
+          "a": "nonlatin-han-root-use-script",
+          "b": "nonlatin-han-root-alphabetic",
+          "differingBytes": 0,
+          "maximumDifference": 0
+        }
+      },
+      {
+        "script": "han",
+        "comparison": {
+          "a": "nonlatin-han-root-use-script",
+          "b": "nonlatin-han-root-ideographic",
+          "differingBytes": 262,
+          "maximumDifference": 255
+        }
+      },
+      {
+        "script": "han",
+        "comparison": {
+          "a": "nonlatin-han-root-use-script",
+          "b": "nonlatin-han-root-hanging",
+          "differingBytes": 346,
+          "maximumDifference": 255
+        }
+      },
+      {
+        "script": "han",
+        "comparison": {
+          "a": "nonlatin-han-child-use-script",
+          "b": "nonlatin-han-child-alphabetic",
+          "differingBytes": 0,
+          "maximumDifference": 0
+        }
+      },
+      {
+        "script": "han",
+        "comparison": {
+          "a": "nonlatin-han-child-use-script",
+          "b": "nonlatin-han-root-use-script",
+          "differingBytes": 0,
+          "maximumDifference": 0
+        }
+      },
+      {
+        "script": "devanagari",
+        "comparison": {
+          "a": "nonlatin-devanagari-root-use-script",
+          "b": "nonlatin-devanagari-root-alphabetic",
+          "differingBytes": 0,
+          "maximumDifference": 0
+        }
+      },
+      {
+        "script": "devanagari",
+        "comparison": {
+          "a": "nonlatin-devanagari-root-use-script",
+          "b": "nonlatin-devanagari-root-ideographic",
+          "differingBytes": 144,
+          "maximumDifference": 255
+        }
+      },
+      {
+        "script": "devanagari",
+        "comparison": {
+          "a": "nonlatin-devanagari-root-use-script",
+          "b": "nonlatin-devanagari-root-hanging",
+          "differingBytes": 192,
+          "maximumDifference": 255
+        }
+      },
+      {
+        "script": "devanagari",
+        "comparison": {
+          "a": "nonlatin-devanagari-child-use-script",
+          "b": "nonlatin-devanagari-child-alphabetic",
+          "differingBytes": 0,
+          "maximumDifference": 0
+        }
+      },
+      {
+        "script": "devanagari",
+        "comparison": {
+          "a": "nonlatin-devanagari-child-use-script",
+          "b": "nonlatin-devanagari-root-use-script",
+          "differingBytes": 0,
+          "maximumDifference": 0
+        }
+      },
+      {
+        "script": "tibetan",
+        "comparison": {
+          "a": "nonlatin-tibetan-root-use-script",
+          "b": "nonlatin-tibetan-root-alphabetic",
+          "differingBytes": 0,
+          "maximumDifference": 0
+        }
+      },
+      {
+        "script": "tibetan",
+        "comparison": {
+          "a": "nonlatin-tibetan-root-use-script",
+          "b": "nonlatin-tibetan-root-ideographic",
+          "differingBytes": 94,
+          "maximumDifference": 255
+        }
+      },
+      {
+        "script": "tibetan",
+        "comparison": {
+          "a": "nonlatin-tibetan-root-use-script",
+          "b": "nonlatin-tibetan-root-hanging",
+          "differingBytes": 112,
+          "maximumDifference": 255
+        }
+      },
+      {
+        "script": "tibetan",
+        "comparison": {
+          "a": "nonlatin-tibetan-child-use-script",
+          "b": "nonlatin-tibetan-child-alphabetic",
+          "differingBytes": 0,
+          "maximumDifference": 0
+        }
+      },
+      {
+        "script": "tibetan",
+        "comparison": {
+          "a": "nonlatin-tibetan-child-use-script",
+          "b": "nonlatin-tibetan-root-use-script",
+          "differingBytes": 0,
+          "maximumDifference": 0
+        }
+      },
+      {
+        "script": "greek",
+        "comparison": {
+          "a": "nonlatin-greek-root-use-script",
+          "b": "nonlatin-greek-root-alphabetic",
+          "differingBytes": 0,
+          "maximumDifference": 0
+        }
+      },
+      {
+        "script": "greek",
+        "comparison": {
+          "a": "nonlatin-greek-root-use-script",
+          "b": "nonlatin-greek-root-ideographic",
+          "differingBytes": 149,
+          "maximumDifference": 255
+        }
+      },
+      {
+        "script": "greek",
+        "comparison": {
+          "a": "nonlatin-greek-root-use-script",
+          "b": "nonlatin-greek-root-hanging",
+          "differingBytes": 182,
+          "maximumDifference": 255
+        }
+      },
+      {
+        "script": "greek",
+        "comparison": {
+          "a": "nonlatin-greek-child-use-script",
+          "b": "nonlatin-greek-child-alphabetic",
+          "differingBytes": 0,
+          "maximumDifference": 0
+        }
+      },
+      {
+        "script": "greek",
+        "comparison": {
+          "a": "nonlatin-greek-child-use-script",
+          "b": "nonlatin-greek-root-use-script",
+          "differingBytes": 0,
+          "maximumDifference": 0
+        }
+      }
+    ],
+    "actors": 4,
+    "normalExit": {
+      "code": 0,
+      "signal": null
+    },
+    "retired": true,
+    "removed": true,
+    "repositoryUnchanged": true
+  },
+  "red": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/red.json",
+      "bytes": 2688,
+      "sha256": "c01275d20b2cd05d60186fe2d891950dc0532b564a6d14f3e529d7cf65772448"
+    },
+    "fail": 1,
+    "validBehavioralRed": true,
+    "behavior": "Middle dominant baseline is no longer rejected"
+  },
+  "historicalFailures": {
+    "coreTextProbe": {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/probe-supervision.json",
+        "bytes": 9660,
+        "sha256": "a849235fa6417383fbe0667fe0eff6ca1a59c86ddc8faeb8cf07103cac2834d8"
+      },
+      "originalWrapperSucceeded": false,
+      "supplementalRetirement": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/probe-root-retirement.json",
+        "bytes": 2904,
+        "sha256": "d6d91726b248480c99a32e468684ce7e8fa33dc568d87965818f9cc21bfdd0f5"
+      },
+      "note": "Compile/native processes succeeded; original wrapper failed on empty Clang temporary directories. Guarded cleanup succeeded without replay; original receipt unchanged."
+    },
+    "dataFixture": {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/green-data.json",
+        "bytes": 2709,
+        "sha256": "04d3795630e3bc3c6d170d93b95f0cb723979c6780875f88218918d2e9f2fcdd"
+      },
+      "validBehavioralRed": false,
+      "note": "Two fixture expectations corrected without production changes"
+    }
+  },
+  "native": {
+    "frames": [
+      {
+        "walked": true,
+        "height": 32,
+        "stride": 128,
+        "alphaPixels": 47,
+        "pixels": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFEAAABiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAA6wAAAPoAAAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFMAAADFAAAAvAAAAHMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAtAAAAGgAAABkAAAAzwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAD1AAAAEQAAABIAAAD6AAAALAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdAAAANgAAABjAAAAYwAAANwAAACJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADUAAAAqAAAAI8AAACPAAAApwAAAOQAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANQAAAO8AAAAHAAAAAAAAAAAAAAAHAAAA8QAAAEMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACVAAAAmQAAAAAAAAAAAAAAAAAAAAAAAACiAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAANAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAdAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+        "width": 32,
+        "read": true,
+        "characters": [
+          [
+            0
+          ]
+        ],
+        "referenceDrawn": false,
+        "name": "SVG middle Baseline Matches Its CoreText Reference at 12px"
+      },
+      {
+        "walked": true,
+        "height": 32,
+        "stride": 128,
+        "alphaPixels": 250,
+        "pixels": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAAAAAAAAAAAABsAAAC0AAAAFgAAAAAAAAAAAAAAAAAAAGoAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQgAAAP4AAACFAAAAAQAAAFIAAACgAAAArwAAAP8AAACsAAAAoAAAAKAAAACgAAAA2AAAAOIAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYgAAAPoAAACjAAAARAAAAH8AAACTAAAA/wAAAI8AAAB/AAAAfwAAAH8AAADKAAAA2AAAAH8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATAAAAOoAAAAmAAAAAAAAACcAAAD/AAAAcwAAAGAAAABgAAAAYAAAAL0AAACwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAEAAAAAAAAADAAAAAAAAAAAAAAAFgAAAJEAAACRAAAAtwAAAPMAAACRAAAAkQAAAGQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC0AAAArQAAAAoAAAAAAAAAAAAAAFMAAACAAAAAgAAAAIAAAACsAAAA8QAAAIAAAACAAAAAgAAAAIAAAAAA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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+        "width": 32,
+        "read": true,
+        "characters": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "referenceDrawn": false,
+        "name": "18px use-script Tspan Inherits or Resolves Under 12px Middle Parent"
+      }
+    ],
+    "preview": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-svg-text-baselines/native-baseline-preview.png",
+      "bytes": 4903,
+      "sha256": "b718013a2219f82ba4ea89105d3f40a377c92d2b9967575138f9b31515641366",
+      "width": 528,
+      "height": 256,
+      "scale": 8,
+      "left": "Middle aligned glyph",
+      "right": "Latin middle parent and Han use-script child",
+      "kind": "Actual32px native fixture frames enlarged over checkerboard, not Desktop screenshots"
+    }
+  },
+  "review": {
+    "references": [
+      "code-simplification.md",
+      "security-and-hardening.md",
+      "performance-optimization.md"
+    ],
+    "independent": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/source-review.md",
+      "bytes": 5121,
+      "sha256": "e939501cb98be6c2745186b89701f4311e004b3f2a4140c76bf12b11ac2b6c00"
+    },
+    "binding": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/review-source.json",
+      "bytes": 706,
+      "sha256": "b871717071c726ee3d08e74ee41065e6149189f8abdaa3eaab15895f9ae976f2"
+    },
+    "confirmedFindings": 0,
+    "remainingFindings": 0
+  },
+  "cleanup": {
+    "postcheck": {
+      "at": "2026-11-12T09:48:14.234Z",
+      "tracked": 16892,
+      "outputs": 207,
+      "staged": 5,
+      "unchanged": true
+    },
+    "sourceGroupsRetired": true,
+    "sourceRootsRemoved": true,
+    "bridgeNeverLoaded": true,
+    "oracleGroupsRetired": true,
+    "oracleRootRemoved": true,
+    "probeOriginalFailurePreserved": true
+  },
+  "receipts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/red.json",
+      "bytes": 2688,
+      "sha256": "c01275d20b2cd05d60186fe2d891950dc0532b564a6d14f3e529d7cf65772448"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/green-initial.json",
+      "bytes": 2598,
+      "sha256": "0fde4c5422aa6e61258b6b8512c399cbb28e58cb6dbd11428158eff1523ef0ed"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/green-data.json",
+      "bytes": 2709,
+      "sha256": "04d3795630e3bc3c6d170d93b95f0cb723979c6780875f88218918d2e9f2fcdd"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/green-data-corrected.json",
+      "bytes": 2738,
+      "sha256": "59f0cc2082aa828b5f9264581e688a8a43cc4108b3fe054a06a92b6ed4cdfe10"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/green-core.json",
+      "bytes": 3482,
+      "sha256": "a18ab71032d4fb634932a63992671a816230e12b684a86b3b737179bcaf71fcc"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/final-core.json",
+      "bytes": 3482,
+      "sha256": "8ebe7d08ce3efdc9e694273e0e3a4e11b135bcf6031432ff9d253980fe051623"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/final-related.json",
+      "bytes": 13552,
+      "sha256": "f69966b11a5907b1851c935b01e04faefb829f16b32bffd5e0ec913148a2637f"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/oracle-output-unit.json",
+      "bytes": 300,
+      "sha256": "4fd55ec4e5a0787ff80bff2d03365e7e958817e82417badef2574d5c9997746a"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/oracle-output-unit.tap",
+      "bytes": 353,
+      "sha256": "e4799ea02bf268614f04f9e6a5a7fae462f9f6ec63c6ea856518f83ab48efd3e"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/final-checks-r2/typecheck.json",
+      "bytes": 367,
+      "sha256": "d8531ddc8dc202c773dc734db19c8b428047f9308cf26b13986c3758b5c465ec"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/final-checks-r2/compile-only.json",
+      "bytes": 1444,
+      "sha256": "782f1a6f2a1020fe14ed21f75e309b99a613f08b1cc9ffcfa2cf93d714d8a3d0"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/postcheck-final.json",
+      "bytes": 113,
+      "sha256": "0f682fa70bbbf24abcd89fd325573cfee679df55931fb94bba1c516ddad1a2b0"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/probe-supervision.json",
+      "bytes": 9660,
+      "sha256": "a849235fa6417383fbe0667fe0eff6ca1a59c86ddc8faeb8cf07103cac2834d8"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/probe-native.stdout.log",
+      "bytes": 42238,
+      "sha256": "8ad78de4ce5b7e6c58381088ebec1cd8358f8e280f871c9a19f1d881146e89ad"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/probe-root-retirement.json",
+      "bytes": 2904,
+      "sha256": "d6d91726b248480c99a32e468684ce7e8fa33dc568d87965818f9cc21bfdd0f5"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy/nonlatin-oracle.noindex-8viCBl/oracle.json",
+      "bytes": 4576570,
+      "sha256": "155a73edf939e9a7785beb8bd0bc3762b6b89a5de378a56fbb417bd153587e5f"
+    }
+  ],
+  "rawStage": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-baseline.noindex-vJtiyy",
+  "remaining": [
+    "Color glyphs, bidi controls, soft hyphen and other text limits remain open.",
+    "Signedaae is unchanged and lacks the latest source fixes; batch required source changes before rebuild/repack/restart.",
+    "Full text/SVG/shared SDK/native/installed/provider/physical/VoiceOver/human/full-goal acceptance remains open.",
+    "Central ledger and37groups131clauses/exact3exclusions/6controls/fullfalse flags remain unchanged."
+  ],
+  "fullGoalComplete": false
+}
