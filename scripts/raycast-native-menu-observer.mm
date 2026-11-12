@@ -4,6 +4,7 @@
 #import <AppKit/AppKit.h>
 #import <objc/runtime.h>
 #include <algorithm>
+#include <cmath>
 #include <cstring>
 #include <iterator>
 
@@ -180,8 +181,15 @@ static napi_value sampleSVGArtwork(napi_env env, napi_callback_info info) {
       return failure(env,"SVG proof menu row identity is ambiguous");
     NSAppearance *appearance=[NSAppearance appearanceNamed:appearanceName[0]=='d'?NSAppearanceNameDarkAqua:NSAppearanceNameAqua];
     if(!appearance)return failure(env,"Requested SVG proof appearance is unavailable");
+    // Independent public AppKit oracle for the production template tint, including opacity.
+    __block NSColor *labelColor=nil;
+    [appearance performAsCurrentDrawingAppearance:^{labelColor=[NSColor.labelColor colorUsingColorSpace:NSColorSpace.sRGBColorSpace];}];
+    if(!labelColor)return failure(env,"SVG proof label color is unavailable");
+    NSArray *labelRGBA=@[@(std::lround(labelColor.redComponent*255)),@(std::lround(labelColor.greenComponent*255)),
+      @(std::lround(labelColor.blueComponent*255)),@(std::lround(labelColor.alphaComponent*255))];
     NSDictionary *state=@{@"appearance":[NSString stringWithUTF8String:appearanceName],
-      @"part":[NSString stringWithUTF8String:part],@"visible":@(status.visible),@"menuAttached":@YES,
+      @"part":[NSString stringWithUTF8String:part],@"statusVisible":@(status.visible),@"menuAttached":@YES,
+      @"labelColorRGBA":labelRGBA,
       @"itemIdentity":@{@"statusTitle":status.button.title,@"title":item.title,@"eventId":identity[@"eventId"],
         @"generation":identity[@"generation"],@"rowIdentity":identity[@"rowIdentity"]}};
     NSImage *image=strcmp(part,"status")==0?status.button.image:item.image;

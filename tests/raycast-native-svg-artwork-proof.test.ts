@@ -43,10 +43,17 @@ test('native SVG artwork CLI refuses installation before reading a package or la
   assert.match(result.stderr, /Native-only scenes require the direct private signed app/u)
 })
 
-test('native SVG artwork direct scene stays closed during preparation before reading a package', async () => {
+test('native SVG artwork direct scene requires its pinned observer before reading a package', async () => {
   const result = await runRefusedCLI(['--native-svg-artwork-only', '--main-display-authorized'])
   assert.equal(result.code, 1)
   assert.equal(result.signal, null)
-  assert.match(result.stderr, /Native SVG artwork scene preparation is incomplete/u)
+  assert.match(result.stderr, /A private SVG observer proof is required/u)
+  assert.doesNotMatch(result.stderr, /ENOENT/u)
+})
+
+test('native SVG observer options cannot be used by another proof scene', async () => {
+  const result = await runRefusedCLI(['--native-only', '--native-svg-observer', '/inert/native-menu-observer.node', '--native-svg-observer-sha256', 'a'.repeat(64), '--main-display-authorized'])
+  assert.equal(result.code, 1); assert.equal(result.signal, null)
+  assert.match(result.stderr, /Native SVG observer options require --native-svg-artwork-only/u)
   assert.doesNotMatch(result.stderr, /ENOENT/u)
 })
