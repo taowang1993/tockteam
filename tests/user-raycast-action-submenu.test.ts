@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { closeSync, mkdtempSync, mkdirSync, openSync, readFileSync, readSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { after, test, type TestContext } from 'node:test'
@@ -34,7 +34,25 @@ child.stderr.pipe(process.stderr);child.on('error',()=>process.exit(1));child.on
     onMessage: (_owner, message) => { rememberChild(); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
     copyText: (_owner, text) => { effects.push(text); throw Error('Clipboard prohibited') }, openWebURL: (_owner, url) => { effects.push(url); throw Error('Browser prohibited') } })
   const rememberChild = () => { const pid = manager.childPid; if (pid) { groups.add(pid); retirements.set(pid, processes.capture(pid)) } }
-  t.after(async () => { try { await manager.close(); for (const pid of groups) { const child = retirements.get(pid); assert.ok(child); child.assertRetired({ group: true }) } t.diagnostic(`Stopped submenu fixture groups: ${[...groups].join(', ')}`) } finally { rmSync(root, { recursive: true, force: true }) } })
+  t.after(async () => {
+    try { await manager.close(); for (const pid of groups) { const child = retirements.get(pid); assert.ok(child); child.assertRetired({ group: true }) } t.diagnostic(`Stopped submenu fixture groups: ${[...groups].join(', ')}`) }
+    finally {
+      try {
+        if (delaySubmenuUntilPatch) {
+          let fd: number | undefined, wire = ''
+          try {
+            fd = openSync(trace, 'r')
+            const buffer = Buffer.alloc(8192)
+            wire = buffer.subarray(0, readSync(fd, buffer, 0, buffer.length, 0)).toString('utf8')
+          } catch { /* Setup may fail before the trace exists. */ }
+          finally { if (fd !== undefined) { try { closeSync(fd) } catch { /* Diagnostics must not prevent fixture retirement. */ } } }
+          t.diagnostic(JSON.stringify({ submenuRetryTrace: wire, frames: messages.slice(-16).flatMap(message =>
+            message.type === 'ready' || message.type === 'patch' ? [{ type: message.type, revision: message.revision, root: String(JSON.stringify(message.root)).slice(0, 384) }] : []),
+            errors: errors.slice(-8).map(message => message.slice(0, 160)) }))
+        }
+      } finally { rmSync(root, { recursive: true, force: true }) }
+    }
+  })
   await buildUserRaycast(runtime); mkdirSync(folder)
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'action-submenu-fixture', title: 'Offline Action Submenu', commands: [{ name: 'show', mode: 'view' }] }))
   const code = `const React=require('react');const { Detail, Action, ActionPanel, ActionPanelSubmenu, useNavigation }=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};\n${source}`
@@ -182,7 +200,17 @@ test('a submenu retries explicit non-admission once with the same request and ne
   const f = await fixture(t, `const fs=require('node:fs'),path=require('node:path')
 exports.default=()=>{
   const [prepared,setPrepared]=React.useState(false),[count,setCount]=React.useState(0),[query,setQuery]=React.useState('')
-  React.useEffect(()=>{const marker=path.join(process.env.TMPDIR,'release-submenu');const update=()=>{if(fs.existsSync(marker)){watcher.close();setPrepared(true)}};const watcher=fs.watch(process.env.TMPDIR,update);update();return()=>watcher.close()},[])
+  React.useEffect(()=>{
+    const marker=path.join(process.env.TMPDIR,'release-submenu'),deadline=performance.now()+8000
+    let timer
+    const update=()=>{
+      if(fs.existsSync(marker)){clearTimeout(timer);setPrepared(true);return}
+      if(performance.now()>=deadline)throw Error('Submenu retry fixture marker was not delivered')
+      timer=setTimeout(update,5)
+    }
+    update()
+    return()=>clearTimeout(timer)
+  },[])
   return React.createElement(Detail,{markdown:'Prepared '+prepared+' Count '+count+' Query '+query,actions:React.createElement(ActionPanel,null,
     React.createElement(ActionPanel.Submenu,{title:'More',onOpen:()=>setCount(value=>value+1),onSearchTextChange:value=>{setQuery(value);setCount(count=>count+1)}},
       React.createElement(Action,{title:'Child',onAction:()=>{}})))})
