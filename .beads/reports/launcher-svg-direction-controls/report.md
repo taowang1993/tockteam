@@ -1,0 +1,17 @@
+# Retained SVG Direction Controls
+
+Source `24ea1cfbf1062030fcb1760ccd50f49695fd86cd` renders retained direction controls through the existing CoreText path. Controls keep logical x/y slots and first-character anchor ownership, with one attributed line per positioned chunk. Invisible controls can extend a CoreText run beyond its DOM source range; the visible source envelope and every ink-bearing glyph must still belong to one source span. Paints, effects, baseline metrics and shared limits remain guarded.
+
+Confirmed source findings: **1**, fixed and verified:
+
+1. **[P2] Retained controls omitted supported artwork.** The blanket rejection in `src/user-raycast-menu-svg-text-outline.h` and strict whole-run ownership check in `src/user-raycast-menu-svg-text-native.h` made positioned marks and styled RTL spans unavailable. The fix admits retained controls and permits only nonprinting control units outside a run's visible owner. All 12 controls, foreign prefix/suffix spans, control-only positioned chunks, root anchors, independent chunk context and middle-baseline ownership pass.
+
+The initial assumption that all controls were non-addressable was corrected before production changes. Chromium's saved layout APIs count LRM+AB as three addressable characters: the zero-advance LRM consumes x=2, A starts at16, and a leading root LRM retains the start anchor. SVG2 excludes controls **if discarded during layout** and resolves bidi within each positioned chunk. [SVG2 layout](https://www.w3.org/TR/SVG2/text.html#TextLayoutAlgorithm), [text chunks](https://www.w3.org/TR/SVG2/text.html#TextChunk). These fixed references do not establish universal browser behavior. A separate direct NSImage experiment agrees on the anchor, but its x/y-list cases match neither simple reference; Mac/Chromium list parity remains unproved.
+
+Genuine refusal RED preceded production edits; corrected retained-slot expectations also failed against unchanged source. Removing the outline guard first exposed the native run-ownership refusal. A targeted trace identified the adjacent RLI in run0's source range0:2 beyond its style0:1. Diagnostic instrumentation is removed. One diagnostic build had an invalid C++ cast; its preserved setup failure is not behavioral RED.
+
+Final verification: **17 distinct checks, 0 skips**. Two renderer checks contain 103 synthetic and 147 native cases (136 SVG plus 11 direct CoreText references); 13 related checks and 2 oracle units also pass. Full TypeScript and universal arm64/x86_64 macOS 12 bridge compilation passed; the bridge was never loaded. Root and independent review applied all three references with 0 remaining findings. All test/compiler/reference actors retired and temporary runtime roots were removed. Checks preserved 16,898 tracked files, 207 outputs, five selected stage files and cache names. The hidden first-party Chromium reference returned 14 frames and 8 comparisons with no denied requests or SecurityAgent; this is not OS-wide network confinement proof.
+
+![Native Direction Preview](native-direction-preview.png)
+
+Two actual 32px native fixture frames enlarged 8x: leading LRM slot with red/blue glyphs left, styled Hebrew span right. These are fixture pixels, not Desktop screenshots. Only .10.29 closes at this bounded scope. Color glyphs, soft hyphen, other text limits, the product rebuild and native/installed/provider/physical/VoiceOver/human/full-goal gates remain open. The 13-family count, 37 groups, 131 clauses, exactly 3 exclusions and 6 controls are unchanged.
