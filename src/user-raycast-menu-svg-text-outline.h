@@ -3,14 +3,13 @@
 #include "user-raycast-menu-svg-text-content.h"
 #include "user-raycast-menu-svg-text-position.h"
 #include "user-raycast-menu-svg-text-space.h"
-#include "user-raycast-menu-svg-paint.h"
 
 namespace UserRaycastMenuSVGTextOutline {
 struct Glyph { NSRange commands; NSUInteger character; };
 struct Shaped { NSArray *path; double advance; std::vector<Glyph> glyphs={}; };
 struct Run { NSRange range; UserRaycastMenuSVGFont::Request font; double spacing; size_t source=0; };
-struct Fill { NSRange commands; UserRaycastMenuSVGPaint::Solid color; };
-struct Chunk { NSRange commands; std::vector<Fill> fills; };
+struct Part { NSRange commands; NSUInteger node; UserRaycastMenuSVGFont::Context context; };
+struct Chunk { NSRange commands; std::vector<Part> parts; };
 using Painting=std::vector<Chunk>;
 using Shaper=std::function<std::optional<Shaped>(NSString *,const std::vector<Run>&,
   const UserRaycastMenuSVGFont::Reserve&)>;
@@ -30,7 +29,6 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
   auto content=UserRaycastMenuSVGTextContent::collect(nodes,index,reserve);
   if (!content) return {};
   std::array<std::optional<UserRaycastMenuSVGFont::Context>,512> contexts{};
-  bool variedFill=false;
   contexts[index]=context;
   for (const auto& span:content->spans) {
     if (!contexts[span.node] || !reserve(1)) return {};
@@ -45,25 +43,13 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
       if ([style[@"opacity"] doubleValue]!=1 || ![style[@"clip-path"] isEqual:@"none"] || ![style[@"mask"] isEqual:@"none"]
         || !UserRaycastMenuSVG::one(style[@"dominant-baseline"],@[@"auto",@"alphabetic"])
         || (node[@"transform"] && ![node[@"transform"] isEqual:@[@1,@0,@0,@1,@0,@0]])) return {};
-      for (NSString *key in @[@"text-anchor",@"fill-rule",@"clip-rule",
-          @"stroke",@"stroke-opacity",@"stroke-width",@"stroke-linecap",@"stroke-linejoin",@"stroke-miterlimit",@"stroke-dasharray",@"stroke-dashoffset",@"vector-effect"]) {
-        // Stroke does not affect ink geometry. The ordinary paint visit still
-        // requires matching stroke presentation before publishing the image.
-        if (geometry && ([key hasPrefix:@"stroke"] || [key isEqual:@"vector-effect"])) continue;
+      for (NSString *key in @[@"text-anchor",@"fill-rule",@"clip-rule"]) {
         if (![style[key] isEqual:context.style[key]]) return {};
       }
-      if (!geometry && ![style[@"color"] isEqual:context.style[@"color"]]) {
-        auto original=UserRaycastMenuSVGPaint::solid(context.style[@"stroke"],context.style[@"color"],[context.style[@"stroke-opacity"] doubleValue]);
-        auto changed=UserRaycastMenuSVGPaint::solid(style[@"stroke"],style[@"color"],[style[@"stroke-opacity"] doubleValue]);
-        if (!original || !changed || original->none!=changed->none || original->rgba!=changed->rgba) return {};
-      }
-      for (NSString *key in @[@"fill",@"fill-opacity",@"color"])
-        if (![style[key] isEqual:context.style[key]]) variedFill=true;
       contexts[next]=*current;
     }
   }
   std::array<std::optional<Run>,512> styles{};
-  std::array<std::optional<UserRaycastMenuSVGPaint::Solid>,512> colors{};
   for (const auto& span:content->spans) {
     if (!contexts[span.node] || !reserve(1)) return {};
     const auto& current=*contexts[span.node];
@@ -74,10 +60,6 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
       if (!value) return {}; spacing=*value;
     }
     styles[span.node]=Run{NSMakeRange(0,0),*request,spacing};
-    if (variedFill && !geometry) {
-      colors[span.node]=UserRaycastMenuSVGPaint::solid(current.style[@"fill"],current.style[@"color"],[current.style[@"fill-opacity"] doubleValue]);
-      if (!colors[span.node] || !reserve(1)) return {};
-    }
   }
   auto same=[](const Run& a,const Run& b) { return UserRaycastMenuSVGFont::same(a.font,b.font) && a.spacing==b.spacing; };
   auto characters=UserRaycastMenuSVGTextIndex::characters(content->units.data(),content->units.size(),reserve);
@@ -134,7 +116,7 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
       }
       [path addObject:mapped.copy];
     }
-    if (variedFill && !geometry) {
+    if (!geometry) {
       if (shaped->glyphs.size()>4096 || !reserve(shaped->glyphs.size()+1)) return false;
       Chunk part{NSMakeRange(start,path.count-start),{}};
       NSUInteger covered=0;
@@ -145,10 +127,10 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
         auto owner=std::upper_bound(runs.begin(),runs.end(),glyph.character,[](NSUInteger offset,const Run& run) { return offset<run.range.location; });
         if (owner==runs.begin()) return false; --owner;
         if (glyph.character-owner->range.location>=owner->range.length || owner->source>=content->chunks.size()) return false;
-        const auto& color=colors[content->chunks[owner->source].node]; if (!color) return false;
-        if (!part.fills.empty() && part.fills.back().color.none==color->none && part.fills.back().color.rgba==color->rgba)
-          part.fills.back().commands.length+=glyph.commands.length;
-        else part.fills.push_back(Fill{NSMakeRange(start+covered,glyph.commands.length),*color});
+        NSUInteger node=content->chunks[owner->source].node;
+        if (!contexts[node]) return false;
+        if (!part.parts.empty() && part.parts.back().node==node) part.parts.back().commands.length+=glyph.commands.length;
+        else part.parts.push_back(Part{NSMakeRange(start+covered,glyph.commands.length),node,*contexts[node]});
         covered+=glyph.commands.length;
       }
       if (covered!=shaped->path.count) return false;

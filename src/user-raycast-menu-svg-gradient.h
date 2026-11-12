@@ -18,6 +18,15 @@ struct Paint {
   std::array<double,5> geometry{};
   std::vector<Stop> stops;
 };
+inline bool same(const Paint& a,const Paint& b) {
+  if (a.kind!=b.kind) return false;
+  if (a.kind==Kind::None) return true;
+  if (a.kind==Kind::Solid) return a.color.none==b.color.none && a.color.rgba==b.color.rgba;
+  if (a.matrix!=b.matrix || a.geometry!=b.geometry || a.stops.size()!=b.stops.size()) return false;
+  for (size_t i=0;i<a.stops.size();++i)
+    if (a.stops[i].offset!=b.stops[i].offset || a.stops[i].rgba!=b.stops[i].rgba) return false;
+  return true;
+}
 // Ephemeral use-shadow scopes; the serialized model and source indices stay
 // immutable. Inherited references retain the scope of their declaration.
 struct Scope;

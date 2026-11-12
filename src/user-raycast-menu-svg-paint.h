@@ -14,6 +14,11 @@ struct Stroke {
   bool pointStroke=false;
   NSArray *centerPath=nil;
 };
+// Compare resolved input metrics before the walker derives space and coverage.
+inline bool sameMetrics(const Stroke& a,const Stroke& b) {
+  return a.width==b.width && a.phase==b.phase && a.miter==b.miter && a.cap==b.cap && a.join==b.join
+    && a.dashes==b.dashes && a.nonScaling==b.nonScaling;
+}
 inline std::optional<Solid> solid(id value, NSString *currentColor, double opacity) {
   if (!std::isfinite(opacity) || opacity < 0 || opacity > 1) return {};
   if ([value isKindOfClass:NSDictionary.class]) {

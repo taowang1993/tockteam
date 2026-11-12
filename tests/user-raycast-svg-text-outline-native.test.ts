@@ -17,7 +17,7 @@ const nativeSource = String.raw`#import <Foundation/Foundation.h>
 using namespace UserRaycastMenuSVGFont;
 namespace Font=UserRaycastMenuSVGFont;
 struct DataSink {
-  NSMutableArray *paints=[NSMutableArray array], *clips=[NSMutableArray array], *silhouettes=[NSMutableArray array], *opacities=[NSMutableArray array], *strokeWidths=[NSMutableArray array], *fills=[NSMutableArray array];
+  NSMutableArray *paints=[NSMutableArray array], *clips=[NSMutableArray array], *silhouettes=[NSMutableArray array], *opacities=[NSMutableArray array], *strokeWidths=[NSMutableArray array], *fills=[NSMutableArray array], *draws=[NSMutableArray array];
   static NSArray *matrix(const UserRaycastMenuSVGGeometry::Matrix& value) {
     return @[@(value[0]),@(value[1]),@(value[2]),@(value[3]),@(value[4]),@(value[5])];
   }
@@ -40,9 +40,23 @@ struct DataSink {
   template<class Draw> bool intersect(Draw draw) { return draw(*this); }
   template<class Mask,class Target> bool masked(Mask mask,Target target) { return mask(*this) && target(*this); }
   bool image(const UserRaycastMenuSVGImage::Placement&,const UserRaycastMenuSVGGeometry::Matrix&,NSString *) { return false; }
+  static NSDictionary *paintInfo(const UserRaycastMenuSVGGradient::Paint& value) {
+    using UserRaycastMenuSVGGradient::Kind;
+    NSString *kind=value.kind==Kind::None ? @"none" : value.kind==Kind::Solid ? @"solid" : value.kind==Kind::Linear ? @"linear" : @"radial";
+    NSMutableDictionary *info=[NSMutableDictionary dictionaryWithObject:kind forKey:@"kind"];
+    if (value.kind==Kind::Solid) {
+      const auto& c=value.color.rgba; info[@"color"]=@[@(c[0]),@(c[1]),@(c[2]),@(c[3])];
+    } else if (value.kind!=Kind::None) {
+      NSMutableArray *geometry=[NSMutableArray array]; for (double item:value.geometry) [geometry addObject:@(item)];
+      NSMutableArray *stops=[NSMutableArray array]; for (const auto& stop:value.stops) [stops addObject:@[@(stop.offset),@[@(stop.rgba[0]),@(stop.rgba[1]),@(stop.rgba[2]),@(stop.rgba[3])]]];
+      info[@"matrix"]=matrix(value.matrix); info[@"geometry"]=geometry; info[@"stops"]=stops;
+    }
+    return info.copy;
+  }
   bool paint(const UserRaycastMenuSVGPrimitives::Primitive& primitive,const UserRaycastMenuSVGGeometry::Matrix& transform,
-      const UserRaycastMenuSVGGradient::Paint& fill,const UserRaycastMenuSVGGradient::Paint&,const UserRaycastMenuSVGPaint::Stroke& metrics,bool,UserRaycastMenuSVGWalk::Budget&) {
+      const UserRaycastMenuSVGGradient::Paint& fill,const UserRaycastMenuSVGGradient::Paint& stroke,const UserRaycastMenuSVGPaint::Stroke& metrics,bool,UserRaycastMenuSVGWalk::Budget&) {
     if (fill.kind==UserRaycastMenuSVGGradient::Kind::Solid) { const auto& c=fill.color.rgba; [fills addObject:@[@(c[0]),@(c[1]),@(c[2]),@(c[3])]]; }
+    [draws addObject:@{@"fill":paintInfo(fill),@"stroke":paintInfo(stroke),@"strokeWidth":@(stroke.kind==UserRaycastMenuSVGGradient::Kind::None ? 0 : metrics.width)}];
     [paints addObject:@{@"path":path(primitive),@"matrix":matrix(transform)}]; [strokeWidths addObject:@(metrics.width)]; return true;
   }
 };
@@ -82,8 +96,9 @@ int main() {
           }
           if ([row[@"ligature"] boolValue] && units==1 && offset+1<style.range.length
             && [[text substringWithRange:NSMakeRange(character,2)] isEqual:@"fi"]) units=2;
+          const double glyphX=([row[@"overlapGlyphs"] boolValue] && glyphs.size()==1) ? 0 : x;
           glyphs.push_back({NSMakeRange(path.count,5),character});
-          [path addObjectsFromArray:@[@[@0,@(x),@0],@[@1,@(x+1),@0],@[@1,@(x+1),@2],@[@1,@(x),@2],@[@3]]];
+          [path addObjectsFromArray:@[@[@0,@(glyphX),@0],@[@1,@(glyphX+1),@0],@[@1,@(glyphX+1),@2],@[@1,@(glyphX),@2],@[@3]]];
           x+=4+style.spacing;
           offset+=units;
         }
@@ -99,7 +114,7 @@ int main() {
     DataSink sink; bool walked=model && UserRaycastMenuSVGWalk::walk(*model,sink,{},shape);
     if (expired) lateReserve=expired(0);
     NSDictionary *output=@{@"read":@(model.has_value()),@"walk":@(walked),@"calls":calls,@"shapedText":shapedText,@"reservations":reservations,@"lateReserve":@(lateReserve),
-      @"paints":sink.paints,@"clips":sink.clips,@"silhouettes":sink.silhouettes,@"opacities":sink.opacities,@"strokeWidths":sink.strokeWidths,@"fills":sink.fills};
+      @"paints":sink.paints,@"clips":sink.clips,@"silhouettes":sink.silhouettes,@"opacities":sink.opacities,@"strokeWidths":sink.strokeWidths,@"fills":sink.fills,@"draws":sink.draws};
     NSData *encoded=[NSJSONSerialization dataWithJSONObject:output options:0 error:nil];
     if (!encoded) { std::cout << "null\n"; continue; }
     std::cout.write(static_cast<const char *>(encoded.bytes),encoded.length); std::cout << '\n';
@@ -107,9 +122,24 @@ int main() {
   return 0;
 }`
 
-type Vector = Readonly<{ name: string; svg: string; read: boolean; walk: boolean; calls?: readonly unknown[]; shapedText?: readonly string[]; paints?: readonly unknown[]; fills?: readonly (readonly number[])[]; strokeWidths?: readonly number[]; opacities?: readonly number[]; clipWidth?: number; clipHeight?: number; clipY?: number; silhouettePath?: readonly unknown[]; reserveFailure?: boolean; malformedPath?: boolean; ligature?: boolean; malformedGlyphs?: 'gap' | 'overlap' | 'too-long' | 'non-move' | 'low-surrogate' }>
-type Observation = Readonly<{ read: boolean; walk: boolean; calls: readonly Record<string, unknown>[]; shapedText: readonly string[]; reservations: readonly boolean[]; lateReserve: boolean; paints: readonly Record<string, unknown>[]; clips: readonly Record<string, unknown>[]; silhouettes: readonly Record<string, unknown>[]; opacities: readonly number[]; strokeWidths: readonly number[]; fills: readonly (readonly number[])[] }>
+type Vector = Readonly<{ name: string; svg: string; read: boolean; walk: boolean; calls?: readonly unknown[]; shapedText?: readonly string[]; paints?: readonly unknown[]; fills?: readonly (readonly number[])[]; strokeWidths?: readonly number[]; opacities?: readonly number[]; clipWidth?: number; clipHeight?: number; clipY?: number; silhouettePath?: readonly unknown[]; reserveFailure?: boolean; malformedPath?: boolean; ligature?: boolean; admittedDashEntries?: number; overlapGlyphs?: boolean; draws?: readonly unknown[]; malformedGlyphs?: 'gap' | 'overlap' | 'too-long' | 'non-move' | 'low-surrogate' }>
+type Observation = Readonly<{ read: boolean; walk: boolean; calls: readonly Record<string, unknown>[]; shapedText: readonly string[]; reservations: readonly boolean[]; lateReserve: boolean; paints: readonly Record<string, unknown>[]; clips: readonly Record<string, unknown>[]; silhouettes: readonly Record<string, unknown>[]; opacities: readonly number[]; strokeWidths: readonly number[]; fills: readonly (readonly number[])[]; draws: readonly Record<string, unknown>[] }>
 const vectors: readonly Vector[] = [
+  { name: 'unused inherited stroke dashes do not consume each colored fill budget', svg: '<svg><text stroke="none" stroke-dasharray="' + Array.from({ length: 256 }, () => 1).join(' ') + '">' + Array.from({ length: 20 }, (_, i) => `<tspan fill="${i % 2 ? 'blue' : 'red'}">A</tspan>`).join('') + '</text></svg>', read: true, walk: true, admittedDashEntries: 256, shapedText: ['A'.repeat(20)] },
+  { name: 'explicit Tspan gradient uses its shadow rather than the inherited fill scope', svg: '<svg><defs><g id="copy"><defs><linearGradient id="g"><stop offset="0" stop-color="currentColor"/><stop offset="1" stop-color="#00ff00"/></linearGradient></defs><text y="4">A<tspan fill="url(#g)">B</tspan></text></g></defs><use href="#copy" color="blue" fill="red"/></svg>', read: true, walk: true,
+    draws: [{ fill: { kind: 'solid', color: [1, 0, 0, 1] }, stroke: { kind: 'none' }, strokeWidth: 0 }, { fill: { kind: 'linear', matrix: [5, 0, 0, 2, 0, 4], geometry: [0, 0, 1, 0, 0], stops: [[0, [0, 0, 1, 1]], [1, [0, 1, 0, 1]]] }, stroke: { kind: 'none' }, strokeWidth: 0 }] },
+  { name: 'repeated positioned chunks reserve cached gradient copies before painting', svg: '<svg><defs><linearGradient id="cached">' + Array.from({ length: 224 }, (_, i) => `<stop offset="${i / 223}" stop-color="${i % 2 ? 'blue' : 'red'}"/>`).join('') + '</linearGradient></defs><text fill="url(#cached)" x="' + Array.from({ length: 40 }, (_, i) => i).join(' ') + '">' + 'A'.repeat(40) + '</text></svg>', read: true, walk: false, paints: [] },
+  { name: 'repeated gradient presentations exhaust cumulative work before painting', svg: '<svg><defs><linearGradient id="large">' + Array.from({ length: 224 }, (_, i) => `<stop offset="${i / 223}" stop-color="${i % 2 ? 'blue' : 'red'}"/>`).join('') + '</linearGradient></defs><text>' + Array.from({ length: 20 }, (_, i) => `<tspan fill="url(#large)" fill-opacity="${1 - (i + 1) / 40}">A</tspan>`).join('') + '</text></svg>', read: true, walk: false, paints: [] },
+  { name: 'Tspan object-bounds gradient uses whole-text bounds', svg: '<svg><defs><linearGradient id="g"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs><text y="4" fill="red">A<tspan fill="url(#g)">B</tspan></text></svg>', read: true, walk: true,
+    draws: [{ fill: { kind: 'solid', color: [1, 0, 0, 1] }, stroke: { kind: 'none' }, strokeWidth: 0 }, { fill: { kind: 'linear', matrix: [5, 0, 0, 2, 0, 4], geometry: [0, 0, 1, 0, 0], stops: [[0, [1, 0, 0, 1]], [1, [0, 0, 1, 1]]] }, stroke: { kind: 'none' }, strokeWidth: 0 }] },
+  { name: 'root gradient retains the whole text box beside a solid Tspan', svg: '<svg><defs><linearGradient id="g"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs><text y="4" fill="url(#g)">A<tspan fill="#00ff00">B</tspan></text></svg>', read: true, walk: true,
+    draws: [{ fill: { kind: 'linear', matrix: [5, 0, 0, 2, 0, 4], geometry: [0, 0, 1, 0, 0], stops: [[0, [1, 0, 0, 1]], [1, [0, 0, 1, 1]]] }, stroke: { kind: 'none' }, strokeWidth: 0 }, { fill: { kind: 'solid', color: [0, 1, 0, 1] }, stroke: { kind: 'none' }, strokeWidth: 0 }] },
+  { name: 'local gradient definition inherits the active use shadow color', svg: '<svg><defs><g id="copy"><defs><linearGradient id="g"><stop offset="0" stop-color="currentColor"/><stop offset="1" stop-color="blue"/></linearGradient></defs><text y="4" fill="url(#g)">A<tspan fill="#00ff00">B</tspan></text></g></defs><use href="#copy" color="red"/></svg>', read: true, walk: true,
+    draws: [{ fill: { kind: 'linear', matrix: [5, 0, 0, 2, 0, 4], geometry: [0, 0, 1, 0, 0], stops: [[0, [1, 0, 0, 1]], [1, [0, 0, 1, 1]]] }, stroke: { kind: 'none' }, strokeWidth: 0 }, { fill: { kind: 'solid', color: [0, 1, 0, 1] }, stroke: { kind: 'none' }, strokeWidth: 0 }] },
+  { name: 'overlapping glyphs finish their fills before the shared translucent stroke', svg: '<svg><text fill="red" stroke="blue" stroke-width="2" stroke-opacity=".5">A<tspan fill="#00ff00">B</tspan></text></svg>', read: true, walk: true, overlapGlyphs: true,
+    draws: [{ fill: { kind: 'solid', color: [1, 0, 0, 1] }, stroke: { kind: 'none' }, strokeWidth: 0 }, { fill: { kind: 'solid', color: [0, 1, 0, 1] }, stroke: { kind: 'none' }, strokeWidth: 0 }, { fill: { kind: 'none' }, stroke: { kind: 'solid', color: [0, 0, 1, .5] }, strokeWidth: 2 }] },
+  { name: 'Tspan currentColor strokes use their own computed width and retain one shaped chunk', svg: '<svg><text fill="none" stroke="currentColor" color="red" stroke-width="2">A<tspan color="blue" stroke-width="3">B</tspan></text></svg>', read: true, walk: true, shapedText: ['AB'], strokeWidths: [2, 3], fills: [] },
+  { name: 'Tspan gradient fill keeps the shared shaped geometry', svg: '<svg><defs><linearGradient id="g"><stop stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs><text>A<tspan fill="url(#g)">B</tspan></text></svg>', read: true, walk: true, shapedText: ['AB'] },
   { name: 'solid Tspan fills retain one centered shaping chunk and exact paint ownership', svg: '<svg><text x="10" y="8" text-anchor="middle" fill="red">A<tspan fill="blue">B</tspan></text></svg>', read: true, walk: true,
     shapedText: ['AB'], fills: [[1, 0, 0, 1], [0, 0, 1, 1]],
     paints: [{ path: [[0, 6, 8], [1, 7, 8], [1, 7, 10], [1, 6, 10], [3]], matrix: [1, 0, 0, -1, 0, 32] }, { path: [[0, 10, 8], [1, 11, 8], [1, 11, 10], [1, 10, 10], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
@@ -143,7 +173,7 @@ const vectors: readonly Vector[] = [
       { text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 },
       { text: 'B', size: 16, weight: 400, families: ['serif'], spacing: 0 },
     ],
-    paints: [{ path: [[0, 3, 5], [1, 4, 5], [1, 4, 7], [1, 3, 7], [3], [0, 20, 6], [1, 21, 6], [1, 21, 8], [1, 20, 8], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+    paints: [{ path: [[0, 3, 5], [1, 4, 5], [1, 4, 7], [1, 3, 7], [3]], matrix: [1, 0, 0, -1, 0, 32] }, { path: [[0, 20, 6], [1, 21, 6], [1, 21, 8], [1, 20, 8], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
   { name: 'normal whitespace collapses and trims before shaping', svg: '<svg><text>  A   B  </text></svg>', read: true, walk: true,
     calls: [{ text: 'A B', size: 16, weight: 400, families: ['serif'], spacing: 0 }] },
   { name: 'font family size and weight inherit through groups', svg: '<svg><g font-family="Example Sans" font-size="10" font-weight="700"><text y="6">A</text></g></svg>', read: true, walk: true,
@@ -176,13 +206,13 @@ const vectors: readonly Vector[] = [
       { text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 },
       { text: 'B', size: 16, weight: 400, families: ['serif'], spacing: 0 },
     ],
-    paints: [{ path: [[0, 3, 5], [1, 4, 5], [1, 4, 7], [1, 3, 7], [3], [0, 20, 6], [1, 21, 6], [1, 21, 8], [1, 20, 8], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+    paints: [{ path: [[0, 3, 5], [1, 4, 5], [1, 4, 7], [1, 3, 7], [3]], matrix: [1, 0, 0, -1, 0, 32] }, { path: [[0, 20, 6], [1, 21, 6], [1, 21, 8], [1, 20, 8], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
   { name: 'Tspan axis overrides use its font and viewport percentage bases', svg: '<svg><text x="3" y="5" font-size="10">A<tspan x="1em" y="50%">B</tspan></text></svg>', read: true, walk: true,
     calls: [
       { text: 'A', size: 10, weight: 400, families: ['serif'], spacing: 0 },
       { text: 'B', size: 10, weight: 400, families: ['serif'], spacing: 0 },
     ],
-    paints: [{ path: [[0, 3, 5], [1, 4, 5], [1, 4, 7], [1, 3, 7], [3], [0, 10, 16], [1, 11, 16], [1, 11, 18], [1, 10, 18], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+    paints: [{ path: [[0, 3, 5], [1, 4, 5], [1, 4, 7], [1, 3, 7], [3]], matrix: [1, 0, 0, -1, 0, 32] }, { path: [[0, 10, 16], [1, 11, 16], [1, 11, 18], [1, 10, 18], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
   { name: 'root opacity applies once around unstyled Tspan content', svg: '<svg><text opacity="0.5">A<tspan>B</tspan></text></svg>', read: true, walk: true,
     calls: [{ text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 }, { text: 'B', size: 16, weight: 400, families: ['serif'], spacing: 0 }], opacities: [1, 0.5] },
   { name: 'Tspan opacity change is rejected', svg: '<svg><text>A<tspan opacity="0.5">B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
@@ -199,7 +229,7 @@ const vectors: readonly Vector[] = [
     paints: [{ path: [[0, 4, 8], [1, 5, 8], [1, 5, 10], [1, 4, 10], [3], [0, 8, 8], [1, 9, 8], [1, 9, 10], [1, 8, 10], [3], [0, 14, 8], [1, 15, 8], [1, 15, 10], [1, 14, 10], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
   { name: 'Tspan coordinates use the changed font while parent list slots continue', svg: '<svg><text x="3 20 28" y="5" font-size="10">A<tspan x="1em" font-size="2em">B</tspan>C</text></svg>', read: true, walk: true,
     calls: [{ text: 'A', size: 10, weight: 400, families: ['serif'], spacing: 0 }, { text: 'B', size: 20, weight: 400, families: ['serif'], spacing: 0 }, { text: 'C', size: 10, weight: 400, families: ['serif'], spacing: 0 }],
-    paints: [{ path: [[0, 3, 5], [1, 4, 5], [1, 4, 7], [1, 3, 7], [3], [0, 20, 5], [1, 21, 5], [1, 21, 7], [1, 20, 7], [3], [0, 28, 5], [1, 29, 5], [1, 29, 7], [1, 28, 7], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+    paints: [{ path: [[0, 3, 5], [1, 4, 5], [1, 4, 7], [1, 3, 7], [3]], matrix: [1, 0, 0, -1, 0, 32] }, { path: [[0, 20, 5], [1, 21, 5], [1, 21, 7], [1, 20, 7], [3]], matrix: [1, 0, 0, -1, 0, 32] }, { path: [[0, 28, 5], [1, 29, 5], [1, 29, 7], [1, 28, 7], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
   { name: 'mixed font family and whitespace keep source ownership in one shaped line', svg: '<svg><text>A<tspan font-family="monospace">  B </tspan>C</text></svg>', read: true, walk: true, shapedText: ['A B C'],
     calls: [{ text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 }, { text: ' B ', size: 16, weight: 400, families: ['monospace'], spacing: 0 }, { text: 'C', size: 16, weight: 400, families: ['serif'], spacing: 0 }] },
   { name: 'Tspan letter spacing uses its computed font size', svg: '<svg><text font-size="10">A<tspan font-size="2em" letter-spacing=".1em">B</tspan></text></svg>', read: true, walk: true, shapedText: ['AB'],
@@ -208,9 +238,9 @@ const vectors: readonly Vector[] = [
     calls: [{ text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 }, { text: '𝄞', size: 20, weight: 400, families: ['serif'], spacing: 0 }, { text: 'C', size: 16, weight: 400, families: ['serif'], spacing: 0 }] },
   { name: 'changed Tspan spacing gives object-box clips the same ink geometry as painting', svg: '<svg><defs><clipPath id="c" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath></defs><g clip-path="url(#c)"><text y="4" font-size="10">A<tspan letter-spacing="2">B</tspan></text></g></svg>', read: true, walk: true, clipWidth: 5, clipHeight: 2, clipY: 4,
     calls: [{ text: 'A', size: 10, weight: 400, families: ['serif'], spacing: 0 }, { text: 'B', size: 10, weight: 400, families: ['serif'], spacing: 2 }, { text: 'A', size: 10, weight: 400, families: ['serif'], spacing: 0 }, { text: 'B', size: 10, weight: 400, families: ['serif'], spacing: 2 }] },
-  { name: 'effective currentColor stroke change is rejected before shaping', svg: '<svg><text color="red" stroke="currentColor" stroke-width="2">A<tspan color="blue">B</tspan></text></svg>', read: true, walk: false, calls: [], shapedText: [], paints: [] },
-  { name: 'different computed stroke widths are rejected before shaping', svg: '<svg><text font-size="10" stroke="black" stroke-width="2">A<tspan font-size="20" stroke-width="3">B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
-  { name: 'em stroke width changing with child font size is rejected before shaping', svg: '<svg><text font-size="10" stroke="black" stroke-width="1em">A<tspan font-size="20" stroke-width="1em">B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
+  { name: 'effective currentColor stroke follows its Tspan', svg: '<svg><text color="red" stroke="currentColor" stroke-width="2">A<tspan color="blue">B</tspan></text></svg>', read: true, walk: true, shapedText: ['AB'], strokeWidths: [0, 2, 2], fills: [[0, 0, 0, 1]] },
+  { name: 'different computed stroke widths paint after the common fill', svg: '<svg><text font-size="10" stroke="black" stroke-width="2">A<tspan font-size="20" stroke-width="3">B</tspan></text></svg>', read: true, walk: true, shapedText: ['AB'], strokeWidths: [0, 2, 3], fills: [[0, 0, 0, 1]] },
+  { name: 'em stroke width uses the declaring Tspan font size', svg: '<svg><text font-size="10" stroke="black" stroke-width="1em">A<tspan font-size="20" stroke-width="1em">B</tspan></text></svg>', read: true, walk: true, shapedText: ['AB'], strokeWidths: [0, 10, 20] },
   { name: 'object-bounds clip measures the whole differently filled text', svg: '<svg><defs><clipPath id="c" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath></defs><g clip-path="url(#c)"><text y="4" fill="#ff0000">A<tspan fill="#0000ff">B</tspan></text></g></svg>', read: true, walk: true, fills: [[1, 0, 0, 1], [0, 0, 1, 1]], clipWidth: 5, clipHeight: 2, clipY: 4 },
   { name: 'mixed zero and nonzero sizes are rejected before shaping', svg: '<svg><text>A<tspan font-size="0">B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
   { name: 'Tspan effect change is rejected', svg: '<svg><defs><clipPath id="c"><rect width="1" height="1"/></clipPath></defs><text>A<tspan clip-path="url(#c)">B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
@@ -247,11 +277,15 @@ async function runOwned(child: ChildProcess, input: string, timeoutMs: number, o
   } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
 }
 
-const modelFor = (svg: string): unknown => userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`)
+const modelFor = (svg: string) => userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`)
 
 test('synthetic SVG text outline shapes strict models through the ordinary walk', { skip: process.platform !== 'darwin', timeout: 120_000 }, async t => {
-  const models = vectors.map(vector => modelFor(vector.svg))
-  const input = `${models.map((model, index) => `${JSON.stringify({ model, reserveFailure: vectors[index]!.reserveFailure ?? false, malformedPath: vectors[index]!.malformedPath ?? false, malformedGlyphs: vectors[index]!.malformedGlyphs ?? null, ligature: vectors[index]!.ligature ?? false })}\n`).join('')}`
+  const models = vectors.map(vector => {
+    const model = modelFor(vector.svg)
+    if (vector.admittedDashEntries !== undefined) assert.equal(model?.nodes.find(node => node.kind === 'text')?.style?.['stroke-dasharray']?.length, vector.admittedDashEntries, vector.name + ': Host parser retains every intended dash entry')
+    return model
+  })
+  const input = `${models.map((model, index) => `${JSON.stringify({ model, reserveFailure: vectors[index]!.reserveFailure ?? false, malformedPath: vectors[index]!.malformedPath ?? false, malformedGlyphs: vectors[index]!.malformedGlyphs ?? null, ligature: vectors[index]!.ligature ?? false, overlapGlyphs: vectors[index]!.overlapGlyphs ?? false })}\n`).join('')}`
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-text-outline-')), root = `${temporary}.noindex`
   renameSync(temporary, root); chmodSync(root, 0o700)
   const identity = lstatSync(root), compilerPids: number[] = [], readerPids: number[] = []
@@ -280,6 +314,7 @@ test('synthetic SVG text outline shapes strict models through the ordinary walk'
       if (vector.shapedText) assert.deepEqual(row.shapedText, vector.shapedText, `${vector.name}: complete positioned chunks share one shaping operation`)
       if (vector.paints) assert.deepEqual(row.paints, vector.paints, `${vector.name}: exact outline geometry`)
       if (vector.fills) assert.deepEqual(row.fills, vector.fills, `${vector.name}: resolved fill colors`)
+      if (vector.draws) assert.deepEqual(row.draws, vector.draws, `${vector.name}: resolved paint and stroke order`)
       if (vector.strokeWidths) assert.deepEqual(row.strokeWidths, vector.strokeWidths, `${vector.name}: computed stroke width per paint`)
       if (vector.opacities) assert.deepEqual(row.opacities, vector.opacities, `${vector.name}: opacity layers`)
       if (vector.clipWidth !== undefined) {
