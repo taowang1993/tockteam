@@ -59,6 +59,28 @@ export function measureInstallations(selector = '[data-user-raycast-installation
     controls: [...root.querySelectorAll('input,select,button,label,p')].map(element => { const style = getComputedStyle(element), bg = background(element); return { tag: element.tagName, type: element.getAttribute('type'), name: element.getAttribute('aria-label') ?? element.getAttribute('name') ?? element.textContent?.slice(0, 80) ?? '', bounds: bounds(element), disabled: element.matches(':disabled'), font: style.fontFamily, inheritedFont: getComputedStyle(root).fontFamily, contrast: contrast(over(rgba(style.color), bg), bg), focused: document.activeElement === element, focusVisible: element.matches(':focus-visible'), outline: parseFloat(style.outlineWidth), focusContrast: contrast(over(rgba(style.outlineColor), bg), bg) } }) }
 }
 
+export function installationMeasurementFailures(measurement, { narrow = false } = {}) {
+  const failures = [], record = (control, check, actual) => failures.push({ control: { tag: control.tag, type: control.type ?? null, name: control.name ?? '' }, check, actual })
+  if (narrow) {
+    assert.equal(measurement.viewport[0], 320, 'Narrow measurement needs the intended CSS viewport')
+    const root = measurement.bounds
+    assert.ok(root.x >= 0 && root.right <= 321 && root.scroll <= root.client + 1, 'Narrow installation container overflow')
+  }
+  for (const control of measurement.controls) {
+    if (narrow) {
+      const bounds = control.bounds
+      assert.ok(bounds.x >= 0 && bounds.right <= 321, 'Narrow installation control box escaped the viewport')
+      const scrollableText = control.tag === 'INPUT' && ['text', 'password'].includes(control.type)
+      if (!scrollableText && !(bounds.scroll <= bounds.client + 1)) record(control, 'overflow', { scroll: bounds.scroll, client: bounds.client })
+    } else {
+      if (control.font !== control.inheritedFont) record(control, 'font', { font: control.font, inheritedFont: control.inheritedFont })
+      if (!control.disabled && !(control.contrast >= 4.5)) record(control, 'contrast', control.contrast)
+      if (control.focused && !(control.focusVisible && control.outline >= 2 && control.focusContrast >= 3)) record(control, 'focus', { visible: control.focusVisible, outline: control.outline, contrast: control.focusContrast })
+    }
+  }
+  return failures
+}
+
 export async function captureInstallationPreview(root, scope) {
   check(scope)
   const prepared = JSON.parse(readFileSync(join(root, 'prepared.json'))), plan = JSON.parse(readFileSync(join(root, 'capture-plan.json'))), endpoint = new URL(plan.owned.cdpEndpoint)
@@ -68,7 +90,7 @@ export async function captureInstallationPreview(root, scope) {
   for (const pin of [...prepared.inputPins, ...prepared.preloadInputPins, ...prepared.mainInputPins]) assert.equal(hash(readFileSync(pin.path)), pin.sha256, pin.path)
   for (const file of prepared.files) assert.equal(hash(readFileSync(join(prepared.scene, file.name))), file.sha256)
   const binding = resolvePlaywrightBinding(plan.playwrightModule), output = join(root, 'unpublished'); mkdirSync(output, { mode: 0o700 })
-  const proof = { scope: prepared.projectionMethod, owned: plan.owned, playwright: binding.proof, errors: [], requests: [], captures: [], themes: [], observations: [], captureChecksPassed: false, cleanupPending: true, publication: false }
+  const proof = { scope: prepared.projectionMethod, owned: plan.owned, playwright: binding.proof, errors: [], requests: [], captures: [], themes: [], observations: [], measurementFailures: [], captureChecksPassed: false, cleanupPending: true, publication: false }
   let browser, page, cdp, timer
   try {
     browser = await binding.chromium.connectOverCDP(plan.owned.cdpEndpoint, { timeout: 10000 }); timer = setTimeout(() => { void browser.close().catch(() => {}) }, Math.max(1, plan.captureDeadline - Date.now()))
@@ -77,6 +99,7 @@ export async function captureInstallationPreview(root, scope) {
     cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true }); await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1512, height: 949, deviceScaleFactor: 2, mobile: false }); await page.reload({ waitUntil: 'load' })
     const button = name => page.getByRole('button', { name, exact: true }), picker = () => page.getByRole('combobox', { name: 'Installed Extension', exact: true }), select = () => page.locator('[data-user-raycast-action="select-installation"]'), snapshot = () => page.evaluate(() => window.argumentProof.snapshot()), operation = name => page.evaluate(name => window.argumentProof.operation(name), name)
     const wait = async (predicate, argument) => waitForHostFunction(page, predicate, argument, plan.captureDeadline)
+    const recordMeasurement = (measurement, theme, phase, narrow = false) => proof.measurementFailures.push(...installationMeasurementFailures(measurement, { narrow }).map(failure => ({ theme: theme.file, phase, ...failure })))
     const shot = async (file, theme) => {
       await page.evaluate(() => document.fonts.ready)
       const state = await page.evaluate(() => ({ css: [innerWidth, innerHeight], dpr: devicePixelRatio, route: location.pathname, mode: document.body.dataset.proofMode, colorScheme: document.documentElement.style.colorScheme, skin: document.documentElement.dataset.tockteamSkin ?? null, bodySkin: document.body.dataset.tockteamSkin ?? null, node: typeof window.require, text: document.body.innerText }))
@@ -95,7 +118,7 @@ export async function captureInstallationPreview(root, scope) {
       await picker().focus(); const measurement = await page.evaluate(measureInstallations)
       proof.observations.push({ phase: 'installation-controls', theme: theme.file, measurement })
       assert.equal(measurement.systemDark, theme.mode !== 'dark'); assert.equal(measurement.reducedMotion, true)
-      for (const control of measurement.controls) { assert.equal(control.font, control.inheritedFont); if (!control.disabled) assert.ok(control.contrast >= 4.5, theme.label + ' control contrast'); if (control.focused) assert.ok(control.focusVisible && control.outline >= 2 && control.focusContrast >= 3, theme.label + ' focus') }
+      recordMeasurement(measurement, theme, 'installation-controls')
       await picker().selectOption(targetId); assert.equal((await snapshot()).state.selectedId, 'legacy'); await select().focus(); await select().press('Enter'); await button('Enable').waitFor()
       let host = await snapshot(); assert.equal(host.state.selectedId, targetId); assert.equal(host.state.enabled, false); assert.equal(host.count, 0); assert.equal(await page.locator('[data-user-raycast-action="open"]').count(), 0)
       await shot('installed-extension-' + theme.file + '.png', theme)
@@ -126,19 +149,19 @@ export async function captureInstallationPreview(root, scope) {
       await button('Close Preferences').click(); await button('Edit Preferences').click(); await display.waitFor(); assert.equal(await display.inputValue(), savedDisplay); assert.equal(await password.inputValue(), '')
       await display.focus(); await page.keyboard.press('Tab'); const preferenceMeasurement = await page.evaluate(measureInstallations, '[data-user-raycast-preferences]')
       proof.observations.push({ phase: 'persisted-preferences', theme: theme.file, measurement: preferenceMeasurement, passwordsRedacted: true, disabledInstallStayedDisabled: true })
-      for (const control of preferenceMeasurement.controls) { assert.equal(control.font, control.inheritedFont); if (!control.disabled) assert.ok(control.contrast >= 4.5, theme.label + ' preference contrast'); if (control.focused) assert.ok(control.focusVisible && control.outline >= 2 && control.focusContrast >= 3, theme.label + ' preference focus') }
+      recordMeasurement(preferenceMeasurement, theme, 'persisted-preferences')
       await shot('installed-preferences-' + theme.file + '.png', theme)
       if (theme.file === 'builtin-dark') {
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 949, deviceScaleFactor: 2, mobile: false }); const narrow = await page.evaluate(measureInstallations, '[data-user-raycast-preferences]')
         proof.observations.push({ phase: '320-css-pixel-preferences', measurement: narrow })
-        for (const control of narrow.controls) assert.ok(control.bounds.x >= 0 && control.bounds.right <= 321 && control.bounds.scroll <= control.bounds.client + 1, 'Narrow preference control overflow')
+        recordMeasurement(narrow, theme, '320-css-pixel-preferences', true)
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1512, height: 949, deviceScaleFactor: 2, mobile: false })
       }
       await button('Close Preferences').click()
       if (theme.file === 'builtin-dark') {
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 949, deviceScaleFactor: 2, mobile: false }); const narrow = await page.evaluate(measureInstallations)
         proof.observations.push({ phase: '320-css-pixel-long-installation-name', measurement: narrow })
-        for (const control of narrow.controls) assert.ok(control.bounds.x >= 0 && control.bounds.right <= 321 && control.bounds.scroll <= control.bounds.client + 1, 'Narrow installed control overflow')
+        recordMeasurement(narrow, theme, '320-css-pixel-long-installation-name', true)
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1512, height: 949, deviceScaleFactor: 2, mobile: false })
       }
       await button('Enable').click(); await picker().selectOption('legacy'); await select().click(); await button('Open Command').click(); await button('Launch Installed Target').waitFor()
@@ -158,7 +181,7 @@ export async function captureInstallationPreview(root, scope) {
     assert.equal(await picker().isDisabled(), true); assert.equal(await select().isDisabled(), true); await shot('installed-selection-pending.png', variants[0]); await operation('release-close'); await page.getByRole('alert').filter({ hasText: 'Could not finish switching extensions.' }).waitFor()
     assert.equal(await picker().inputValue(), 'legacy'); assert.equal(await draft.inputValue(), 'Keep My Draft 李'); assert.equal((await snapshot()).state.selectedId, 'legacy'); assert.equal((await snapshot()).count, 1); await shot('installed-selection-refused.png', variants[0])
     await picker().selectOption(targetId); await select().click(); await button('Enable').waitFor(); assert.equal((await snapshot()).count, 0); assert.deepEqual((await snapshot()).custody, custody)
-    assert.deepEqual(proof.errors, []); assert.deepEqual(proof.requests, []); proof.manager = await snapshot(); proof.captureChecksPassed = true
+    assert.deepEqual(proof.errors, []); assert.deepEqual(proof.requests, []); assert.deepEqual(proof.measurementFailures, [], 'Installation visual checks failed'); proof.manager = await snapshot(); proof.captureChecksPassed = true
   } catch (error) { proof.failure = String(error); if (page && !page.isClosed()) proof.failureState = await page.locator('body').innerText().catch(() => null); throw error }
   finally {
     if (page && !page.isClosed()) try { await page.evaluate(async () => { await window.argumentProof.closeOwner(); window.argumentView.dispose() }); proof.managerClosed = true } catch (error) { proof.cleanupFailure = String(error); proof.captureChecksPassed = false }

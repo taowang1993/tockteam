@@ -11,6 +11,53 @@ import { snapshotUserRaycastSymbolCatalogPage } from '../src/user-raycast-symbol
 // @ts-expect-error First-party non-launching proof generator.
 import { commandOwnerMain } from '../scripts/user-raycast-command-owner-proof.mjs'
 
+function measurementChecks(narrow: boolean): (measurement: unknown, options?: { narrow?: boolean }) => { check: string }[] {
+  const source = ts.createSourceFile('capture.mjs', readFileSync(new URL('../scripts/user-raycast-installation-proof.mjs', import.meta.url), 'utf8'), ts.ScriptTarget.ES2024, true)
+  let validator = '', originalLoop = ''
+  const find = (node: ts.Node): void => {
+    if (ts.isFunctionDeclaration(node) && node.name?.text === 'installationMeasurementFailures') validator = node.getText(source).replace(/^export\s+/u, '')
+    if (ts.isForOfStatement(node)) {
+      const code = node.getText(source)
+      if (narrow ? code.includes("'Narrow preference control overflow'") : code.includes('control.font, control.inheritedFont')) originalLoop = code.replaceAll('preferenceMeasurement', 'measurement')
+    }
+    ts.forEachChild(node, find)
+  }
+  find(source); assert.ok(validator || originalLoop)
+  // Exercise the original assertion before the validator exists, so the RED reproduces behavior.
+  return runInNewContext(validator ? `(${validator})` : `(measurement) => { const narrow = measurement; ${originalLoop}; return [] }`, { assert, theme: { label: 'Fixture' } })
+}
+
+test('narrow preference inputs may scroll their long values inside contained boxes', () => {
+  const check = measurementChecks(true)
+  const measurement = { viewport: [320, 949], bounds: { x: 16, right: 296, scroll: 278, client: 278 }, controls: [
+    { tag: 'INPUT', type: 'text', name: 'Fixture File', bounds: { x: 33, right: 279, scroll: 277, client: 244 } },
+    { tag: 'INPUT', type: 'password', name: 'Test Password', bounds: { x: 33, right: 279, scroll: 500, client: 244 } },
+  ] }
+  assert.deepEqual(Array.from(check(measurement, { narrow: true })), [])
+})
+
+test('narrow geometry still rejects escaping boxes, non-text overflow and container overflow', () => {
+  const check = measurementChecks(true), bounds = { x: 16, right: 296, scroll: 278, client: 278 }
+  for (const measurement of [
+    { bounds, controls: [{ tag: 'INPUT', type: 'text', bounds: { x: 33, right: 340, scroll: 500, client: 300 } }] },
+    { bounds, controls: [{ tag: 'P', bounds: { x: 33, right: 279, scroll: 500, client: 244 } }] },
+    { bounds, controls: [{ tag: 'INPUT', type: 'checkbox', bounds: { x: 33, right: 49, scroll: 30, client: 14 } }] },
+    { bounds: { ...bounds, right: 340 }, controls: [{ tag: 'INPUT', type: 'text', bounds: { x: 33, right: 279, scroll: 277, client: 244 } }] },
+    { bounds: { ...bounds, scroll: 500 }, controls: [] },
+  ]) {
+    let rejected = false
+    try { rejected = check({ ...measurement, viewport: [320, 949] }, { narrow: true }).length > 0 } catch { rejected = true }
+    assert.equal(rejected, true, 'Internal input scrolling must not exempt actual layout overflow')
+  }
+  assert.throws(() => check({ viewport: [1512, 949], bounds, controls: [] }, { narrow: true }))
+})
+
+test('one visual failure does not hide other font, contrast and keyboard focus failures', () => {
+  const check = measurementChecks(false)
+  const failures = check({ controls: [{ tag: 'BUTTON', name: 'Reset Display Name to Default', font: 'Arial', inheritedFont: 'system-ui', disabled: false, contrast: 1, focused: true, focusVisible: false, outline: 0, focusContrast: 1 }] })
+  assert.deepEqual(Array.from(failures, failure => failure.check).sort(), ['contrast', 'focus', 'font'])
+})
+
 test('installation screenshots restore the owned viewport and retain failed restoration evidence', async () => {
   const source = ts.createSourceFile('capture.mjs', readFileSync(new URL('../scripts/user-raycast-installation-proof.mjs', import.meta.url), 'utf8'), ts.ScriptTarget.ES2024, true)
   let callback = ''
