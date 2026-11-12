@@ -410,9 +410,9 @@ async function main(){
   const installedIconEditor=iconEditorOnly&&disposableInstalled
   const emptyNative=nativeOnly||artworkOnly||nativeSVGArtworkOnly||nativeOwnerOnly||nativeQuitOnly
   assert.ok(!(emptyNative&&disposableInstalled),'Native-only scenes require the direct private signed app')
-  assert.equal(values['main-display-authorized'],true,'Requires direct human main-display authorization');assert.equal(process.platform,'darwin')
   assert.ok(nativeSVGArtworkOnly||(values['native-svg-observer']===undefined&&values['native-svg-observer-sha256']===undefined),'Native SVG observer options require --native-svg-artwork-only')
   if(nativeSVGArtworkOnly)assert.ok(typeof values['native-svg-observer']==='string'&&typeof values['native-svg-observer-sha256']==='string','A private SVG observer proof is required')
+  assert.equal(values['main-display-authorized'],true,'Requires direct human main-display authorization');assert.equal(process.platform,'darwin')
   const nativeSVGScene=nativeSVGArtworkOnly?await import('./raycast-native-svg-artwork-proof-scene.mjs'):undefined
   const nativeSVGObserver=nativeSVGArtworkOnly?nativeSVGScene.readPrivateNativeSVGObserver(values['native-svg-observer'],values['native-svg-observer-sha256']):undefined
   const reviewedScene=reviewedInstalled?await import('./raycast-reviewed-installed-proof-scene.mjs'):undefined

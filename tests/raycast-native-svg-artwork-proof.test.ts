@@ -5,8 +5,12 @@ import { hasOwnedChildRetired, spawnOwnedChild, stopOwnedChild } from '../src/us
 // @ts-expect-error Reusable first-party private app proof helper.
 const { packagedProofScene } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
 
-async function runRefusedCLI(args: string[]): Promise<{ code: number | null; signal: string | null; stderr: string }> {
-  const child = spawnOwnedChild(process.execPath, [fileURLToPath(new URL('../scripts/raycast-packaged-desktop-proof.mjs', import.meta.url)), ...args], {
+async function runRefusedCLI(args: string[], simulateNonMac = false): Promise<{ code: number | null; signal: string | null; stderr: string }> {
+  const file = fileURLToPath(new URL('../scripts/raycast-packaged-desktop-proof.mjs', import.meta.url))
+  const nodeArgs = simulateNonMac
+    ? ['--import=data:text/javascript,' + encodeURIComponent('Object.defineProperty(process,"platform",{value:"linux"})'), file, ...args]
+    : [file, ...args]
+  const child = spawnOwnedChild(process.execPath, nodeArgs, {
     detached: true, shell: false, stdio: ['ignore', 'pipe', 'pipe'],
     env: { PATH: '/usr/bin:/bin', ...(process.env.HOME ? { HOME: process.env.HOME } : {}), NODE_DISABLE_COMPILE_CACHE: '1' },
   })
@@ -56,4 +60,16 @@ test('native SVG observer options cannot be used by another proof scene', async 
   assert.equal(result.code, 1); assert.equal(result.signal, null)
   assert.match(result.stderr, /Native SVG observer options require --native-svg-artwork-only/u)
   assert.doesNotMatch(result.stderr, /ENOENT/u)
+})
+
+test('missing SVG observer and wrong-scene options are refused before platform-specific setup', async () => {
+  for (const [args, expected] of [
+    [['--native-svg-artwork-only', '--main-display-authorized'], /A private SVG observer proof is required/u],
+    [['--native-only', '--native-svg-observer', '/inert/native-menu-observer.node', '--native-svg-observer-sha256', 'a'.repeat(64), '--main-display-authorized'], /Native SVG observer options require --native-svg-artwork-only/u],
+  ] as const) {
+    const result = await runRefusedCLI([...args], true)
+    assert.equal(result.code, 1); assert.equal(result.signal, null)
+    assert.match(result.stderr, expected)
+    assert.doesNotMatch(result.stderr, /ENOENT/u)
+  }
 })
