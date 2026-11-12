@@ -131,7 +131,6 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
     const Run *style=owner(character.offset); if (!style) return {};
     // TextPosition already rejects span boundaries inside a UTF-16 pair;
     // each retained scalar therefore has one unambiguous source font.
-    if (!geometry && ![context.style[@"stroke"] isEqual:@"none"] && !same(*style,*styles[index])) return {};
     const auto& position=positions->positions[i];
     if ((position.x || position.y) && !flush()) return {};
     auto coordinate=[&](const std::optional<UserRaycastMenuSVGTextPosition::Coordinate>& ref,NSString *axis,double basis,double& target) {

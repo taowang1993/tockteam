@@ -100,6 +100,8 @@ const vectorSpecs: readonly Vector[] = [
   { name: 'direct spaced text', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="12">A B</text></svg>', walked: true },
   { name: 'uniform Tspan uses root opacity once', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" opacity=".5"><tspan>A</tspan></text></svg>', walked: true, sameAs: 'direct root opacity' },
   { name: 'direct root opacity', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" opacity=".5">A</text></svg>', walked: true },
+  { name: 'uniform stroke across mixed font Tspans matches separate text', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="12" fill="none" stroke="black" stroke-width="2">A<tspan x="16" font-family="monospace" font-size="20" font-weight="700">B</tspan></text></svg>', walked: true, sameAs: 'separate text retains the same mixed font stroke', tolerance: 1 },
+  { name: 'separate text retains the same mixed font stroke', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="12" fill="none" stroke="black" stroke-width="2">A</text><text x="16" y="24" font-family="monospace" font-size="20" font-weight="700" fill="none" stroke="black" stroke-width="2">B</text></svg>', walked: true },
   { name: 'out-of-range child reference fails strict model admission', svg: fixedSVG, read: false, walked: false, corrupt: 'child-index' },
   { name: 'oversized text model fails strict model admission', svg: fixedSVG, read: false, walked: false, corrupt: 'oversized' },
 ]
@@ -140,7 +142,7 @@ async function runOwned(child: ChildProcess, input: string, timeoutMs: number, o
 
 const mode = process.env.TOCKTEAM_RAYCAST_TEXT_RENDER_MODE
 test('first-party SVG text produces native pixels through the Host walker', { skip: process.platform !== 'darwin' || (mode !== 'compile' && mode !== 'run'), timeout: 120_000 }, async t => {
-  assert.ok(vectors.length >= 12 && vectors.length <= 40, 'fixed text corpus remains bounded and representative')
+  assert.ok(vectors.length >= 12 && vectors.length <= 42, 'fixed text corpus remains bounded and representative')
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-text-render-'))
   const root = `${temporary}.noindex`
   const temporaryIdentity = lstatSync(temporary)
