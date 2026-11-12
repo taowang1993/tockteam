@@ -56,7 +56,7 @@ export function measureInstallations(selector = '[data-user-raycast-installation
   const contrast = (a, b) => (Math.max(light(a), light(b)) + .05) / (Math.min(light(a), light(b)) + .05)
   const bounds = element => { const box = element.getBoundingClientRect(); return { x: box.x, right: box.right, width: box.width, height: box.height, scroll: element.scrollWidth, client: element.clientWidth } }
   return { viewport: [innerWidth, innerHeight], bounds: bounds(root), busy: root.getAttribute('aria-busy'), systemDark: matchMedia('(prefers-color-scheme:dark)').matches, reducedMotion: matchMedia('(prefers-reduced-motion:reduce)').matches,
-    controls: [...root.querySelectorAll('input,select,button,label,p')].map(element => { const style = getComputedStyle(element), bg = background(element); return { tag: element.tagName, bounds: bounds(element), disabled: element.matches(':disabled'), font: style.fontFamily, inheritedFont: getComputedStyle(root).fontFamily, contrast: contrast(over(rgba(style.color), bg), bg), focused: document.activeElement === element, focusVisible: element.matches(':focus-visible'), outline: parseFloat(style.outlineWidth), focusContrast: contrast(over(rgba(style.outlineColor), bg), bg) } }) }
+    controls: [...root.querySelectorAll('input,select,button,label,p')].map(element => { const style = getComputedStyle(element), bg = background(element); return { tag: element.tagName, type: element.getAttribute('type'), name: element.getAttribute('aria-label') ?? element.getAttribute('name') ?? element.textContent?.slice(0, 80) ?? '', bounds: bounds(element), disabled: element.matches(':disabled'), font: style.fontFamily, inheritedFont: getComputedStyle(root).fontFamily, contrast: contrast(over(rgba(style.color), bg), bg), focused: document.activeElement === element, focusVisible: element.matches(':focus-visible'), outline: parseFloat(style.outlineWidth), focusContrast: contrast(over(rgba(style.outlineColor), bg), bg) } }) }
 }
 
 export async function captureInstallationPreview(root, scope) {
@@ -93,6 +93,7 @@ export async function captureInstallationPreview(root, scope) {
     for (const theme of variants) {
       check(scope); await page.emulateMedia({ colorScheme: theme.mode === 'dark' ? 'light' : 'dark', reducedMotion: 'reduce' }); await page.evaluate(async theme => { window.collectionFilterThemes.apply(theme); await window.argumentProof.appearance(theme.mode) }, theme)
       await picker().focus(); const measurement = await page.evaluate(measureInstallations)
+      proof.observations.push({ phase: 'installation-controls', theme: theme.file, measurement })
       assert.equal(measurement.systemDark, theme.mode !== 'dark'); assert.equal(measurement.reducedMotion, true)
       for (const control of measurement.controls) { assert.equal(control.font, control.inheritedFont); if (!control.disabled) assert.ok(control.contrast >= 4.5, theme.label + ' control contrast'); if (control.focused) assert.ok(control.focusVisible && control.outline >= 2 && control.focusContrast >= 3, theme.label + ' focus') }
       await picker().selectOption(targetId); assert.equal((await snapshot()).state.selectedId, 'legacy'); await select().focus(); await select().press('Enter'); await button('Enable').waitFor()
@@ -124,8 +125,9 @@ export async function captureInstallationPreview(root, scope) {
       assert.equal((await snapshot()).state.enabled, false); assert.equal((await snapshot()).count, 0)
       await button('Close Preferences').click(); await button('Edit Preferences').click(); await display.waitFor(); assert.equal(await display.inputValue(), savedDisplay); assert.equal(await password.inputValue(), '')
       await display.focus(); await page.keyboard.press('Tab'); const preferenceMeasurement = await page.evaluate(measureInstallations, '[data-user-raycast-preferences]')
+      proof.observations.push({ phase: 'persisted-preferences', theme: theme.file, measurement: preferenceMeasurement, passwordsRedacted: true, disabledInstallStayedDisabled: true })
       for (const control of preferenceMeasurement.controls) { assert.equal(control.font, control.inheritedFont); if (!control.disabled) assert.ok(control.contrast >= 4.5, theme.label + ' preference contrast'); if (control.focused) assert.ok(control.focusVisible && control.outline >= 2 && control.focusContrast >= 3, theme.label + ' preference focus') }
-      await shot('installed-preferences-' + theme.file + '.png', theme); proof.observations.push({ phase: 'persisted-preferences', theme: theme.file, measurement: preferenceMeasurement, passwordsRedacted: true, disabledInstallStayedDisabled: true })
+      await shot('installed-preferences-' + theme.file + '.png', theme)
       if (theme.file === 'builtin-dark') {
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 949, deviceScaleFactor: 2, mobile: false }); const narrow = await page.evaluate(measureInstallations, '[data-user-raycast-preferences]')
         for (const control of narrow.controls) assert.ok(control.bounds.x >= 0 && control.bounds.right <= 321 && control.bounds.scroll <= control.bounds.client + 1, 'Narrow preference control overflow')

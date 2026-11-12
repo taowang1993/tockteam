@@ -40,7 +40,7 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
   const close = (): void => { generation++; loading = undefined; clear(); element.hidden = true; element.style.display = 'none'; status(''); busy(false); options.closed() }
   const button = (title: string, action: () => void): HTMLButtonElement => {
     const control = document.createElement('button'); control.type = 'button'; control.textContent = title
-    control.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
+    control.className = 'rounded-md border border-border bg-surface px-3 py-2 font-[family-name:inherit] text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
     control.addEventListener('click', () => { if (!disposed && !pending && !blocked && control.isConnected) action() })
     return control
   }
@@ -83,7 +83,7 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
       }
       field.id = label.htmlFor; field.name = definition.name; field.setAttribute('aria-label', name); field.setAttribute('aria-required', String(definition.required))
       field.dataset.preferenceName = definition.name
-      field.className = definition.kind === 'checkbox' ? 'size-4 accent-primary' : 'min-w-0 w-full flex-1 basis-40 rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
+      field.className = definition.kind === 'checkbox' ? 'size-4 font-[family-name:inherit] accent-primary' : 'min-w-0 w-full flex-1 basis-40 rounded-md border border-input bg-background px-3 py-2 font-[family-name:inherit] text-sm focus-visible:outline-2 focus-visible:outline-ring'
       fields.set(definition.name, field)
       const change = (): void => {
         if (pending || blocked || disposed || !field.isConnected || definition.kind === 'appPicker') return
