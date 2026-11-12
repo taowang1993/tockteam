@@ -12,6 +12,8 @@ test('main-display scenes permit only the existing offline first-party flows', (
   assert.equal(mainDisplayProofScene('native-menu').script, 'raycast-native-menu-proof.mjs')
   assert.equal(mainDisplayProofScene('native-interaction').script, 'user-raycast-native-interaction-proof.mjs')
   assert.equal(mainDisplayProofScene('form-keys').script, 'user-raycast-form-keys-proof.mjs')
+  assert.equal(mainDisplayProofScene('installation-selection').script, 'user-raycast-installation-proof.mjs')
+  assert.equal(mainDisplayProofScene('installation-selection').prepare.name, 'prepareInstallationPreview')
   for (const name of ['', '../entry.mjs', 'third-party']) assert.throws(() => mainDisplayProofScene(name), /offline first-party scene/)
 })
 
@@ -21,7 +23,7 @@ test('a separately approved reviewed-command scene reuses the owned display supe
 
 test('manual native checks have a bounded half hour while automated scenes keep ten minutes', () => {
   assert.equal(mainDisplayProofScene('native-interaction').workMs, 30 * 60 * 1000)
-  for (const name of ['command-owner', 'internal-links', 'arguments', 'native-menu', 'reviewed-command', 'form-keys']) {
+  for (const name of ['command-owner', 'internal-links', 'arguments', 'native-menu', 'reviewed-command', 'form-keys', 'installation-selection']) {
     assert.equal(mainDisplayProofScene(name).workMs ?? 10 * 60 * 1000, 10 * 60 * 1000)
   }
 })
