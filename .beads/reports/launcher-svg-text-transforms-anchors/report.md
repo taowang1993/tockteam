@@ -1,0 +1,11 @@
+# SVG Text Transform and Anchor Rules
+
+Source `dff55287105a852c0d306aaa5ef726276d8e2e49` fixes two compatibility defects in the existing text outline path. A Tspan transform is now ignored because SVG text descendants are inline and nontransformable; the actual Text element and ancestor transforms retain their existing behavior. Each positioned text chunk takes its alignment from its first retained character's source style. A later unpositioned Tspan anchor change no longer rejects the artwork or creates a new shaping chunk. The aggregate path, CTLine layout, source ownership, bounds, paints/effects and shared limits remain intact.
+
+Both changes have public behavioral RED-to-GREEN evidence. Final16distinct checks passed,0skip:2renderer core tests contain82supplied-outline and86actual native bitmap cases,13related checks and one reference-output unit. Full TypeScript no-emit and complete universalarm64+x86_64/macOS12 bridge compilation passed; the bridge was never loaded. All source/compiler/browser groups retired, runtime roots removed, and16888tracked files/207outputs/5selected staged files plus cache names stayed unchanged during checks. Root and independent all3-reference review found0remaining findings.
+
+The first-party hidden Chromium oracle used25fixed32px frames and15comparisons. Translated, nested and singular Tspan transforms exactly match the plain controls and differ from transformed groups/omitted glyphs. All3anchor pairs exactly match their chunk-based references. Native frames independently cover ignored transforms, opacity, actual Text translation, first-span/later-span/positioned anchoring; synthetic geometry covers collapsed leading whitespace and object-bounding-box measurement.
+
+![Native Layout Preview](native-layout-preview.png)
+
+The preview shows two actual32px frames enlarged8x: an ignored Tspan transform left, separate start/end anchored chunks right. It is a fixture preview. This closes only .10.25/.10.26 at source/native-fixture scope. Baseline, color-glyph, bidi and remaining text limits, the later product rebuild/repack/restart and native/installed/provider/human/full-goal gates remain open. No new exclusions. Normative references:[SVG2 Text](https://www.w3.org/TR/SVG2/text.html#TextLayoutAlgorithm) and [CSS Transforms1](https://www.w3.org/TR/css-transforms-1/#transformable-element).
