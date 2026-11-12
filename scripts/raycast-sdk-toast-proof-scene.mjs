@@ -8,6 +8,7 @@ import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { USER_RAYCAST_TOAST_AFTER_RUN_MS, USER_RAYCAST_TOAST_VISIBLE_MS } from '../src/user-raycast-toast-contract.ts'
 import { waitFor } from './launcher-packaged-smoke.mjs'
 import { fingerprintMacBundle, fingerprintMacBundleFile } from './raycast-private-bundle.mjs'
+import { createNativeArtworkFixtures } from './raycast-native-artwork-fixtures.mjs'
 
 const extension = 'sdk-toast-proof'
 const author = 'Fixture Author'
@@ -160,7 +161,7 @@ function assertPrivateDirectory(path) {
   assert.equal(realpathSync(path), path)
 }
 
-export async function prepareSdkToastProof(fixture, userData) {
+async function prepareSdkToastFixture(fixture, userData, commands) {
   assert.equal(userData, join(dirname(fixture), 'user-data'))
   for (const path of [dirname(fixture), fixture, userData]) assertPrivateDirectory(path)
   assert.deepEqual(readdirSync(fixture), [])
@@ -168,15 +169,20 @@ export async function prepareSdkToastProof(fixture, userData) {
   const launcher = join(userData, 'launcher')
   mkdirSync(launcher, { mode: 0o700 })
   const write = (name, data) => writeFileSync(join(fixture, name), data, { mode: 0o600, flag: 'wx' })
-  const commands = [view, retain, background]
-  write('package.json', JSON.stringify({ name: extension, title: view.title, author, commands }))
+  write('package.json', JSON.stringify({ name: extension, title: commands[0].title, author, commands }))
   for (const command of commands) {
-    const source = commandSource(command)
+    const source = command === menuToastCommand ? menuToastSource : commandSource(command)
     new Script(source, { filename: command.name + '.js' })
     write(command.name + '.js', source)
   }
+  if (commands.includes(menuToastCommand)) {
+    mkdirSync(join(fixture, 'assets'), { mode: 0o700 })
+    const icon = createNativeArtworkFixtures().find(item => item.id === 'asymmetric-tight').png
+    write('icon.png', icon) // The legacy menu admission contract requires this fixed root icon.
+    write('assets/menu.png', icon)
+  }
   const catalog = new UserRaycastInstallCatalog({ root: join(launcher, 'user-raycast-catalog'), legacyRoot: join(launcher, 'user-raycast-install') })
-  const candidate = await catalog.prepare(fixture, view.name)
+  const candidate = await catalog.prepare(fixture, commands[0].name)
   assert.equal(candidate.extensionId, extension)
   const { id, install } = await catalog.approve(candidate.digest)
   assert.equal(id, installationId)
@@ -402,4 +408,173 @@ export async function runSdkToastExpiryProof(page, { fixtures, phase, shot, acti
   assert.notEqual(foreground, retained)
   return { children: [foreground, retained], retainedReady, viewStayedActive: true, noViewRetiredWithoutAction: true,
     viewExpiry: { beforeFocusMs, focusedMs, afterBlurMs }, noViewExpiry: { beforeCompletionMs, afterCompletionMs } }
+}
+
+export function prepareSdkToastProof(fixture, userData) {
+  return prepareSdkToastFixture(fixture, userData, [view, retain, background])
+}
+
+const menuToastCommand = { name: 'menu', title: 'Check Silent Menu Toast', mode: 'menu-bar', icon: 'assets/menu.png' }
+const menuToastMarks = { ready: 'menu-ready', show: 'show-ready', update: 'update-ready', done: 'menu-toast.json',
+  releaseShow: 'release-show', releaseUpdate: 'release-menu-update', releaseHide: 'release-hide', callback: 'unexpected-callback.json' }
+const menuToastResult = { originalHandle: true, shown: true, updated: true, hidden: true, callbacks: 0 }
+const menuToastSource = String.raw`'use strict'
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const React = require('react')
+const api = require('@raycast/api')
+const { setTimeout } = require('node:timers/promises')
+global.fetch = () => { throw Error('Network prohibited in the menu Toast fixture') }
+assert.equal(api.environment.extensionName, 'sdk-toast-proof')
+assert.equal(api.environment.commandName, 'menu')
+assert.equal(api.environment.commandMode, 'menu-bar')
+assert.equal(api.environment.launchType, 'userInitiated')
+const support = api.environment.supportPath
+assert.ok(path.isAbsolute(support) && support.endsWith(path.sep + 'sdk-toast-proof.support'))
+assert.equal(fs.realpathSync(support), support)
+const info = fs.lstatSync(support)
+assert.ok(info.isDirectory() && info.uid === process.getuid() && (info.mode & 0o077) === 0)
+const marker = 'Continue Owned Toast\n'
+const write = (name, value) => fs.writeFileSync(path.join(support, name), value, { flag: 'wx', mode: 0o600 })
+async function released(name) {
+  const file = path.join(support, name), deadline = Date.now() + 20000
+  while (!fs.existsSync(file)) {
+    assert.ok(Date.now() < deadline, 'Timed out waiting for the owned menu Toast fixture')
+    await setTimeout(40)
+  }
+  assert.equal(fs.realpathSync(file), file)
+  assert.equal(fs.readFileSync(file, 'utf8'), marker)
+}
+exports.default = function SilentMenuToast() {
+  const [loading, setLoading] = React.useState(true)
+  const started = React.useRef(false)
+  React.useEffect(() => {
+    if (started.current) return
+    started.current = true
+    void (async () => {
+      write('menu-ready', marker)
+      await released('release-show')
+      let callbacks = 0
+      const toast = await api.showToast({ title: 'Menu Toast Must Stay Hidden', style: api.Toast.Style.Animated,
+        primaryAction: { title: 'Hidden Menu Toast Callback', onAction: () => {
+          write('unexpected-callback.json', JSON.stringify({ callbacks: ++callbacks }) + '\n')
+          throw Error('A suppressed menu Toast callback was invoked')
+        } } })
+      assert.ok(toast instanceof api.Toast)
+      write('show-ready', marker)
+      await released('release-menu-update')
+      const original = toast
+      toast.title = 'Updated Menu Toast Must Stay Hidden'
+      toast.message = 'Menu Toast Fixture Update'
+      toast.style = api.Toast.Style.Failure
+      await toast.show()
+      assert.equal(toast, original)
+      assert.equal(toast.title, 'Updated Menu Toast Must Stay Hidden')
+      assert.equal(toast.style, api.Toast.Style.Failure)
+      write('update-ready', marker)
+      await released('release-hide')
+      await toast.hide()
+      assert.equal(callbacks, 0)
+      write('menu-toast.json', JSON.stringify({ originalHandle: true, shown: true, updated: true, hidden: true, callbacks }) + '\n')
+      setLoading(false)
+    })().catch(error => { setLoading(false); throw error })
+  }, [])
+  return React.createElement(api.MenuBarExtra, { title: 'Silent Menu Toast', icon: api.Icon.Circle, isLoading: loading })
+}
+`
+
+export function prepareSdkToastMenuProof(fixture, userData) {
+  return prepareSdkToastFixture(fixture, userData, [menuToastCommand])
+}
+
+/** Observe transient presentations as well as the final DOM; retain only counts. */
+export function createSdkToastMenuObserver() {
+  const root = document.documentElement
+  const toast = '[data-toast-id]', notifications = '[aria-label="Extension Notifications"]'
+  const live = '[role="status"], [role="alert"], [aria-live]'
+  const matchesText = value => /Menu Toast (?:Must Stay Hidden|Fixture Update)|Hidden Menu Toast Callback/u.test(value ?? '')
+  const element = node => node.nodeType === 1 ? node : node.parentElement
+  const inside = (node, selector) => Boolean(element(node)?.closest(selector))
+  const tree = (node, selector) => node.nodeType === 1 && (node.matches(selector) || node.querySelector(selector))
+  const counters = { toastMutations: 0, notificationMutations: 0, matchingFeedbackMutations: 0, overflow: false }
+  let processed = 0
+  const count = records => {
+    for (const entry of records) {
+      if (++processed > 4096) { counters.overflow = true; break }
+      if (entry.type === 'attributes' && entry.oldValue === entry.target.getAttribute(entry.attributeName)) continue
+      const changed = [...entry.addedNodes, ...entry.removedNodes]
+      if (inside(entry.target, toast) || changed.some(node => tree(node, toast))
+        || entry.attributeName === 'data-toast-id' && entry.oldValue !== null) counters.toastMutations++
+      if (inside(entry.target, notifications) || changed.some(node => tree(node, notifications))) counters.notificationMutations++
+      if (inside(entry.target, live) && (matchesText(entry.oldValue) || matchesText(entry.target.textContent))
+        || changed.some(node => matchesText(node.textContent))) counters.matchingFeedbackMutations++
+    }
+  }
+  const watch = new MutationObserver(count)
+  watch.observe(root, { subtree: true, childList: true, characterData: true, characterDataOldValue: true, attributes: true, attributeOldValue: true })
+  const snapshot = () => {
+    count(watch.takeRecords())
+    return { ...counters, sameDocument: document.documentElement === root, toastNodes: document.querySelectorAll(toast).length,
+      matchingFeedbackNodes: [...document.querySelectorAll(live)].filter(node => matchesText(node.textContent)).length }
+  }
+  return { snapshot, stop: () => { const result = snapshot(); watch.disconnect(); return result } }
+}
+
+export async function runSdkToastMenuProof(page, { fixtures, phase, shot, activeChildren, signal }) {
+  const read = (name, value = marker) => witness(fixtures.support, name, value)
+  const release = name => {
+    signal.throwIfAborted()
+    assertPrivateDirectory(fixtures.support)
+    writeFileSync(join(fixtures.support, name), marker, { flag: 'wx', mode: 0o600 })
+  }
+  const quiet = value => {
+    assert.equal(value.sameDocument, true)
+    assert.equal(value.overflow, false)
+    for (const key of ['toastMutations', 'notificationMutations', 'matchingFeedbackMutations', 'toastNodes', 'matchingFeedbackNodes']) assert.equal(value[key], 0, key)
+  }
+  const observer = await page.evaluateHandle(createSdkToastMenuObserver)
+  const errors = []
+  let result, finalObservation
+  try {
+    quiet(await observer.evaluate(value => value.snapshot()))
+    phase('sdk-toast-menu-ready')
+    const child = await openSdkToastCommand(page, fixtures, activeChildren, menuToastCommand)
+    await read(menuToastMarks.ready)
+    const readyMenu = await waitFor(() => fixtures.install.menuRecords().find(row => row.command === menuToastCommand.name),
+      value => value?.digest === fixtures.identity.digest, 15000)
+    assert.equal(readyMenu.button, undefined, 'Loading must keep the fresh menu button unsettled')
+    assert.deepEqual(activeChildren(), [child])
+    release(menuToastMarks.releaseShow)
+    await read(menuToastMarks.show)
+    assert.deepEqual(activeChildren(), [child])
+    const showObservation = await observer.evaluate(value => value.snapshot())
+    quiet(showObservation)
+    await shot('packaged-sdk-toast-menu-show-suppressed.png')
+
+    phase('sdk-toast-menu-update')
+    release(menuToastMarks.releaseUpdate)
+    await read(menuToastMarks.update)
+    assert.deepEqual(activeChildren(), [child])
+    const updateObservation = await observer.evaluate(value => value.snapshot())
+    quiet(updateObservation)
+    await shot('packaged-sdk-toast-menu-update-suppressed.png')
+
+    phase('sdk-toast-menu-hide-and-retire')
+    release(menuToastMarks.releaseHide)
+    const completion = await read(menuToastMarks.done, json(menuToastResult))
+    await waitFor(activeChildren, rows => rows.length === 0, 15000)
+    const savedMenu = await waitFor(() => fixtures.install.menuRecords().find(row => row.command === menuToastCommand.name),
+      value => value?.digest === fixtures.identity.digest && value.button?.title === 'Silent Menu Toast', 15000)
+    assert.deepEqual(savedMenu.launch, readyMenu.launch)
+    assert.equal(existsSync(join(fixtures.support, menuToastMarks.callback)), false)
+    assert.deepEqual(fingerprintMacBundle(fixtures.fixture), fixtures.identity.sourceSeal)
+    result = { children: [child], readyMenu, savedMenu, completion, callbacks: 0, loadingHeldAcrossPhases: true,
+      showObservation, updateObservation, ownerRetiredNormally: true }
+  } catch (error) { errors.push(error) }
+  try { finalObservation = await observer.evaluate(value => value.stop()) } catch (error) { errors.push(error) }
+  try { await observer.dispose() } catch (error) { errors.push(error) }
+  if (errors.length) throw errors.length === 1 ? errors[0] : new AggregateError(errors, 'Menu Toast flow and observer cleanup failed')
+  quiet(finalObservation)
+  return { ...result, finalObservation, rendererDomAndApiSuppressionOnly: true }
 }

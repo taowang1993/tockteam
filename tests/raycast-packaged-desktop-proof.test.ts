@@ -721,6 +721,29 @@ test('packaged Finder presentations proof selects an exclusive scene', () => {
   }
 })
 
+test('packaged SDK Toast Menu selects an exclusive scene and guards install mode before proof read', t => {
+  assert.equal(packagedProofScene({ sdkToastMenuOnly: true }), 'sdk-toast-menu')
+  for (const other of ['sdkToastOnly', 'sdkToastExpiryOnly', 'noViewFeedbackOnly', 'ownedWindowCloseOnly']) {
+    assert.throws(() => packagedProofScene({ sdkToastMenuOnly: true, [other]: true }), /one.*scene|exclusive/iu)
+  }
+  if (process.platform !== 'darwin') return
+  const root = realpathSync(mkdtempSync(join(repo, '.cache', 'raycast-private-mac-package.noindex-')))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const proof = join(root, 'result.json')
+  const run = (...flags: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--sdk-toast-menu-only', ...flags, '--package-proof=' + proof], { encoding: 'utf8', timeout: 5000 })
+  for (const flags of [[], ['--disposable-installed']]) {
+    const result = run(...flags)
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /SDK Toast Menu verification requires --disposable-installed and --single-install/u)
+    assert.doesNotMatch(result.stderr, /ENOENT|result\.json/u)
+  }
+  const valid = run('--disposable-installed', '--single-install')
+  assert.equal(valid.status, 1)
+  assert.match(valid.stderr, /ENOENT/u)
+  assert.ok(valid.stderr.includes(proof), valid.stderr)
+})
+
 for (const { title, label, scene, flag, otherScenes } of [
   { title: 'Form presentation', label: 'Form presentation', scene: 'form-presentation', flag: 'formPresentationOnly',
     otherScenes: ['dateControlsOnly'] },
