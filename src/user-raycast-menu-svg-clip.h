@@ -144,6 +144,14 @@ template<class Budget> struct Traversal {
       size_t commands=primitive->kind==Kind::Text ? primitive->path.count+4*primitive->glyphs.size()
         : primitive->kind==Kind::Path ? primitive->path.count : primitive->kind==Kind::Rectangle ? 10 : primitive->kind==Kind::Ellipse ? 6 : 2;
       if (!budget.shape(commands) || !validate(*primitive,frame->matrix)) return false;
+      if (primitive->kind==Kind::Text) {
+        if constexpr (UserRaycastMenuSVGTextGlyph::Receiver<Sink>::value) {
+          for (const auto& glyph:primitive->glyphs) if (!sink.glyphReady(glyph)) return false;
+        } else return false;
+        // Color coverage needs a fixed RGBA surface and an alpha-only copy.
+        // Reserve both before the silhouette sink allocates either surface.
+        if (!budget.layer() || !budget.layer()) return false;
+      }
     }
     if (!sink.push({},1)) return false;
     Saved<Sink> saved{sink};

@@ -14,6 +14,9 @@ struct Stop { double offset; std::array<double,4> rgba; };
 struct Paint {
   Kind kind=Kind::None;
   UserRaycastMenuSVGPaint::Solid color{true,{0,0,0,0}};
+  // RGBA and stops already include this opacity. Retain the source value
+  // separately for native palette layers, which ignore the foreground brush.
+  double opacity=1;
   Matrix matrix{1,0,0,1,0,0};
   std::array<double,5> geometry{};
   std::vector<Stop> stops;
@@ -21,6 +24,8 @@ struct Paint {
 inline bool same(const Paint& a,const Paint& b) {
   if (a.kind!=b.kind) return false;
   if (a.kind==Kind::None) return true;
+  // Vector paint equality uses resolved RGBA. Native glyph passes are kept
+  // separate, so palette-only source opacity must not split a vector union.
   if (a.kind==Kind::Solid) return a.color.none==b.color.none && a.color.rgba==b.color.rgba;
   if (a.matrix!=b.matrix || a.geometry!=b.geometry || a.stops.size()!=b.stops.size()) return false;
   for (size_t i=0;i<a.stops.size();++i)
@@ -186,7 +191,7 @@ struct Resources {
   }
 };
 inline Paint flat(const UserRaycastMenuSVGPaint::Solid& color) {
-  Paint result; result.kind=color.none ? Kind::None : Kind::Solid; result.color=color; return result;
+  Paint result; result.kind=color.none ? Kind::None : Kind::Solid; result.color=color; result.opacity=color.rgba[3]; return result;
 }
 inline std::array<double,4> sample(const Paint& paint, double at) {
   if (!std::isfinite(at) || paint.kind==Kind::None) return {};
@@ -224,7 +229,7 @@ inline std::optional<Paint> resolve(Resources& resources, id value, NSString *cu
   if (!resources.charge(1)) return {};
   bool object=[node[@"units"] isEqual:@"objectBoundingBox"];
   if (object && (!box.width || !box.height)) return Paint{};
-  Paint result; result.kind=radial ? Kind::Radial : Kind::Linear;
+  Paint result; result.kind=radial ? Kind::Radial : Kind::Linear; result.opacity=opacity;
   scope=resources.scopeAt(reference,scope);
   auto context=resources.contextAt(reference,scope); if (!context) return {};
   NSDictionary *style=context->style;
@@ -261,7 +266,9 @@ inline std::optional<Paint> resolve(Resources& resources, id value, NSString *cu
     if (!mappedPoint(*matrix,v[0]-v[4],v[1]-v[4]) || !mappedPoint(*matrix,v[0]+v[4],v[1]-v[4])
       || !mappedPoint(*matrix,v[0]-v[4],v[1]+v[4]) || !mappedPoint(*matrix,v[0]+v[4],v[1]+v[4])) return {};
   } else if (!mappedPoint(*matrix,v[0],v[1]) || !mappedPoint(*matrix,v[2],v[3])) return {};
-  if (result.stops.size()==1 || (!radial && v[0]==v[2] && v[1]==v[3])) return flat(UserRaycastMenuSVGPaint::Solid{false,result.stops.back().rgba});
+  if (result.stops.size()==1 || (!radial && v[0]==v[2] && v[1]==v[3])) {
+    auto solid=flat(UserRaycastMenuSVGPaint::Solid{false,result.stops.back().rgba}); solid.opacity=opacity; return solid;
+  }
   return result;
 }
 }

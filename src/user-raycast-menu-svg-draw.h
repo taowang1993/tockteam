@@ -372,15 +372,124 @@ inline void appendJoins(CGMutablePathRef path, const JoinBuilder& builder, size_
     CGPathCloseSubpath(path);
   }
 }
+struct GlyphState {
+  CGContextRef context;
+  explicit GlyphState(CGContextRef value):context(value) { CGContextSaveGState(context); }
+  ~GlyphState() { CGContextRestoreGState(context); }
+};
+struct ShadingPaint {
+  const UserRaycastMenuSVGGradient::Paint& paint;
+  bool foreground;
+};
+inline void evaluateShading(void *info,const CGFloat *input,CGFloat *output) {
+  const auto& source=*static_cast<const ShadingPaint *>(info);
+  auto color=UserRaycastMenuSVGGradient::sample(source.paint,input[0]);
+  // The glyph's global alpha also affects intrinsic palette colors. Remove
+  // that one multiplier from its foreground brush so it is applied once.
+  if (source.foreground) color[3]=source.paint.opacity>0 ? std::clamp(color[3]/source.paint.opacity,0.0,1.0) : 0;
+  for (size_t i=0;i<4;++i) output[i]=color[i];
+}
+inline bool shade(CGContextRef context,CGColorSpaceRef space,const UserRaycastMenuSVGGradient::Paint& paint,bool foreground=false) {
+  // Both the function evaluation and shading draw finish within this call.
+  ShadingPaint source{paint,foreground};
+  const CGFloat domain[]={0,1},range[]={0,1,0,1,0,1,0,1};
+  const CGFunctionCallbacks callbacks={0,evaluateShading,nullptr};
+  Owned<CGFunctionRef> function(CGFunctionCreate(&source,1,domain,4,range,&callbacks));
+  if (!function.value) return false;
+  const auto& v=paint.geometry;
+  Owned<CGShadingRef> shading(paint.kind==UserRaycastMenuSVGGradient::Kind::Linear
+    ? CGShadingCreateAxial(space,CGPointMake(v[0],v[1]),CGPointMake(v[2],v[3]),function.value,true,true)
+    : CGShadingCreateRadial(space,CGPointMake(v[0],v[1]),0,CGPointMake(v[2],v[3]),v[4],function.value,true,true));
+  if (!shading.value) return false;
+  GlyphState state(context); CGContextConcatCTM(context,transform(paint.matrix));
+  CGContextDrawShading(context,shading.value); return true;
+}
+inline void drawForegroundPattern(void *info,CGContextRef context) {
+  CGContextSetInterpolationQuality(context,kCGInterpolationNone);
+  CGContextDrawImage(context,CGRectMake(0,0,32,32),static_cast<CGImageRef>(info));
+}
+inline void releaseForegroundPattern(void *info) { CFRelease(info); }
+inline bool glyphReady(const UserRaycastMenuSVGTextGlyph::Glyph& ink) {
+    auto data=std::dynamic_pointer_cast<const UserRaycastMenuSVGTextNative::GlyphData>(ink.data);
+    return UserRaycastMenuSVGTextGlyph::valid(ink) && data && data->font.value;
+  }
+inline bool drawGlyph(CGContextRef context,const UserRaycastMenuSVGTextGlyph::Glyph& ink,const UserRaycastMenuSVGGeometry::Matrix& matrix,
+      const UserRaycastMenuSVGGradient::Paint& paint,double alpha,CGPatternRef foreground=nullptr,CGColorSpaceRef patternSpace=nullptr) {
+    using UserRaycastMenuSVGGradient::Kind;
+    if (!glyphReady(ink) || !std::isfinite(alpha) || alpha<0 || alpha>1 || paint.kind==Kind::None) return false;
+    if (!alpha) return true;
+    if (paint.kind!=Kind::Solid && (!foreground || !patternSpace)) return false;
+    auto data=std::static_pointer_cast<const UserRaycastMenuSVGTextNative::GlyphData>(ink.data);
+    const auto textMatrix=CGContextGetTextMatrix(context); const auto textPosition=CGContextGetTextPosition(context);
+    {
+      GlyphState state(context);
+      // Keep placement in CoreText's positions, rather than a translated CTM:
+      // bitmap glyphs can snap those two equivalent inputs differently.
+      CGAffineTransform linear=CGAffineTransformMake(matrix[0],matrix[1],-matrix[2],-matrix[3],0,0);
+      double determinant=linear.a*linear.d-linear.b*linear.c;
+      if (!std::isfinite(determinant)) return false;
+      if (!determinant) return true;
+      CGPoint origin=CGPointMake(matrix[0]*ink.x+matrix[2]*ink.y+matrix[4],matrix[1]*ink.x+matrix[3]*ink.y+matrix[5]);
+      origin=CGPointApplyAffineTransform(origin,CGAffineTransformInvert(linear));
+      if (!UserRaycastMenuSVGGeometry::bounded(origin.x) || !UserRaycastMenuSVGGeometry::bounded(origin.y)) {
+        // A near-singular linear map can magnify its inverse origin. Keep
+        // the original translation instead; the affine placement is the same
+        // and every value passed to CoreText stays in the shared bounds.
+        linear.tx=matrix[4]; linear.ty=matrix[5]; origin=CGPointMake(ink.x,-ink.y);
+        if (!UserRaycastMenuSVGGeometry::bounded(origin.x) || !UserRaycastMenuSVGGeometry::bounded(origin.y)
+          || !UserRaycastMenuSVGGeometry::bounded(linear.tx) || !UserRaycastMenuSVGGeometry::bounded(linear.ty)) return false;
+      }
+      CGContextConcatCTM(context,linear);
+      CGContextSetTextMatrix(context,CGAffineTransformIdentity); CGContextSetTextPosition(context,0,0);
+      CGContextSetAlpha(context,alpha); CGContextSetTextDrawingMode(context,kCGTextFill);
+      if (paint.kind==Kind::Solid) {
+        const auto& color=paint.color.rgba;
+        double foregroundAlpha=paint.opacity>0 ? std::clamp(color[3]/paint.opacity,0.0,1.0) : 0;
+        CGContextSetRGBFillColor(context,color[0],color[1],color[2],foregroundAlpha);
+      } else {
+        const CGFloat patternAlpha=1;
+        CGContextSetFillColorSpace(context,patternSpace);
+        CGContextSetPatternPhase(context,CGSizeZero);
+        CGContextSetFillPattern(context,foreground,&patternAlpha);
+      }
+      CTFontDrawGlyphs(data->font.value,&data->glyph,&origin,1,context);
+    }
+    CGContextSetTextMatrix(context,textMatrix); CGContextSetTextPosition(context,textPosition.x,textPosition.y);
+    return true;
+  }
+
 template<class Draw> bool intersectCoverage(CGContextRef context, Draw draw);
 struct MaskSink {
   CGContextRef context;
+  bool glyphReady(const UserRaycastMenuSVGTextGlyph::Glyph& ink) const { return UserRaycastMenuSVGDraw::glyphReady(ink); }
   bool push(const std::optional<UserRaycastMenuSVGWalk::Clip>&, double) { CGContextSaveGState(context); return true; }
   void pop(bool) { CGContextRestoreGState(context); }
   bool empty() { CGContextClipToRect(context,CGRectZero); return true; }
   template<class Draw> bool intersect(Draw draw) { return intersectCoverage(context,draw); }
   bool silhouette(const UserRaycastMenuSVGPrimitives::Primitive& primitive,
                   const UserRaycastMenuSVGGeometry::Matrix& matrix, bool evenodd) {
+    if (primitive.kind==UserRaycastMenuSVGPrimitives::Kind::Text) {
+      Owned<CGColorSpaceRef> space(CGColorSpaceCreateWithName(kCGColorSpaceSRGB)); if (!space.value) return false;
+      Owned<CGContextRef> color(CGBitmapContextCreate(nullptr,32,32,8,128,space.value,kCGImageAlphaPremultipliedLast|kCGBitmapByteOrder32Big));
+      if (!color.value) return false;
+      CGContextClearRect(color.value,CGRectMake(0,0,32,32));
+      UserRaycastMenuSVGPrimitives::Primitive outlines; outlines.kind=UserRaycastMenuSVGPrimitives::Kind::Path; outlines.path=primitive.path;
+      MaskSink vectors{color.value}; if (!vectors.silhouette(outlines,matrix,evenodd)) return false;
+      const auto white=UserRaycastMenuSVGGradient::flat(UserRaycastMenuSVGPaint::Solid{false,{1,1,1,1}});
+      for (const auto& glyph:primitive.glyphs) if (!drawGlyph(color.value,glyph,matrix,white,1)) return false;
+      Owned<CGColorSpaceRef> gray(CGColorSpaceCreateDeviceGray()); if (!gray.value) return false;
+      Owned<CGContextRef> alpha(CGBitmapContextCreate(nullptr,32,32,8,32,gray.value,kCGImageAlphaNone));
+      if (!alpha.value || CGBitmapContextGetBytesPerRow(color.value)!=128 || CGBitmapContextGetBytesPerRow(alpha.value)!=32) return false;
+      const auto *rgba=static_cast<const uint8_t *>(CGBitmapContextGetData(color.value));
+      auto *samples=static_cast<uint8_t *>(CGBitmapContextGetData(alpha.value));
+      if (!rgba || !samples) return false;
+      for (size_t i=0;i<1024;++i) samples[i]=rgba[4*i+3];
+      Owned<CGImageRef> coverage(CGBitmapContextCreateImage(alpha.value)); if (!coverage.value) return false;
+      GlyphState state(context);
+      CGContextClipToMask(context,CGRectMake(0,0,32,32),coverage.value);
+      CGContextSetGrayFillColor(context,1,1); CGContextFillRect(context,CGRectMake(0,0,32,32));
+      return true;
+    }
     Owned<CGMutablePathRef> shape(path(primitive)); if (!shape.value) return false;
     CGContextSaveGState(context);
     CGContextConcatCTM(context,transform(matrix));
@@ -412,42 +521,26 @@ struct Sink {
     explicit State(CGContextRef value): context(value) { CGContextSaveGState(context); }
     ~State() { CGContextRestoreGState(context); }
   };
-  bool glyphReady(const UserRaycastMenuSVGTextGlyph::Glyph& ink) const {
-    auto data=std::dynamic_pointer_cast<const UserRaycastMenuSVGTextNative::GlyphData>(ink.data);
-    return UserRaycastMenuSVGTextGlyph::valid(ink) && data && data->font.value;
-  }
+  bool glyphReady(const UserRaycastMenuSVGTextGlyph::Glyph& ink) const { return UserRaycastMenuSVGDraw::glyphReady(ink); }
   bool glyph(const UserRaycastMenuSVGTextGlyph::Glyph& ink,const UserRaycastMenuSVGGeometry::Matrix& matrix,
       const UserRaycastMenuSVGGradient::Paint& paint,double alpha) {
-    if (!glyphReady(ink) || !std::isfinite(alpha) || alpha<0 || alpha>1 || paint.kind!=UserRaycastMenuSVGGradient::Kind::Solid) return false;
-    auto data=std::static_pointer_cast<const UserRaycastMenuSVGTextNative::GlyphData>(ink.data);
-    const auto textMatrix=CGContextGetTextMatrix(context); const auto textPosition=CGContextGetTextPosition(context);
-    {
-      State state(context);
-      // Keep placement in CoreText's positions, rather than a translated CTM:
-      // bitmap glyphs can snap those two equivalent inputs differently.
-      CGAffineTransform linear=CGAffineTransformMake(matrix[0],matrix[1],-matrix[2],-matrix[3],0,0);
-      double determinant=linear.a*linear.d-linear.b*linear.c;
-      if (!std::isfinite(determinant)) return false;
-      if (!determinant) return true;
-      CGPoint origin=CGPointMake(matrix[0]*ink.x+matrix[2]*ink.y+matrix[4],matrix[1]*ink.x+matrix[3]*ink.y+matrix[5]);
-      origin=CGPointApplyAffineTransform(origin,CGAffineTransformInvert(linear));
-      if (!UserRaycastMenuSVGGeometry::bounded(origin.x) || !UserRaycastMenuSVGGeometry::bounded(origin.y)) {
-        // A near-singular linear map can magnify its inverse origin. Keep
-        // the original translation instead; the affine placement is the same
-        // and every value passed to CoreText stays in the shared bounds.
-        linear.tx=matrix[4]; linear.ty=matrix[5]; origin=CGPointMake(ink.x,-ink.y);
-        if (!UserRaycastMenuSVGGeometry::bounded(origin.x) || !UserRaycastMenuSVGGeometry::bounded(origin.y)
-          || !UserRaycastMenuSVGGeometry::bounded(linear.tx) || !UserRaycastMenuSVGGeometry::bounded(linear.ty)) return false;
-      }
-      CGContextConcatCTM(context,linear);
-      CGContextSetTextMatrix(context,CGAffineTransformIdentity); CGContextSetTextPosition(context,0,0);
-      CGContextSetAlpha(context,alpha); CGContextSetTextDrawingMode(context,kCGTextFill);
-      const auto& color=paint.color.rgba;
-      CGContextSetRGBFillColor(context,color[0],color[1],color[2],1);
-      CTFontDrawGlyphs(data->font.value,&data->glyph,&origin,1,context);
-    }
-    CGContextSetTextMatrix(context,textMatrix); CGContextSetTextPosition(context,textPosition.x,textPosition.y);
-    return true;
+    if (paint.kind==UserRaycastMenuSVGGradient::Kind::Solid || !alpha) return drawGlyph(context,ink,matrix,paint,alpha);
+    // The walker reserved this fixed surface before admitting any text paint.
+    // Quartz pattern space maps to base user space independently of the CTM:
+    // the device tile stays aligned while the font uses its own flipped CTM.
+    Owned<CGContextRef> tile(CGBitmapContextCreate(nullptr,32,32,8,128,space,kCGImageAlphaPremultipliedLast|kCGBitmapByteOrder32Big));
+    if (!tile.value) return false;
+    CGContextClearRect(tile.value,CGRectMake(0,0,32,32));
+    CGContextConcatCTM(tile.value,transform(matrix));
+    if (!UserRaycastMenuSVGDraw::shade(tile.value,space,paint,true)) return false;
+    Owned<CGImageRef> image(CGBitmapContextCreateImage(tile.value)); if (!image.value) return false;
+    Owned<CGColorSpaceRef> patternSpace(CGColorSpaceCreatePattern(nullptr)); if (!patternSpace.value) return false;
+    const CGPatternCallbacks callbacks={0,drawForegroundPattern,releaseForegroundPattern};
+    Owned<CGPatternRef> pattern(CGPatternCreate(image.value,CGRectMake(0,0,32,32),CGAffineTransformIdentity,32,32,
+      kCGPatternTilingConstantSpacingMinimalDistortion,true,&callbacks));
+    if (!pattern.value) return false;
+    image.value=nullptr; // The pattern's release callback now owns the image.
+    return drawGlyph(context,ink,matrix,paint,alpha,pattern.value,patternSpace.value);
   }
   bool empty() { CGContextClipToRect(context,CGRectZero); return true; }
   template<class Draw> bool intersect(Draw draw) { return intersectCoverage(context,draw); }
@@ -535,24 +628,8 @@ struct Sink {
     CGContextDrawImage(context,CGRectMake(0,0,raster.width,raster.height),bitmap);
     return true;
   }
-  static void evaluate(void *info, const CGFloat *input, CGFloat *output) {
-    const auto& paint=*static_cast<const UserRaycastMenuSVGGradient::Paint *>(info);
-    auto color=UserRaycastMenuSVGGradient::sample(paint,input[0]);
-    for (size_t i=0;i<4;++i) output[i]=color[i];
-  }
   bool shade(const UserRaycastMenuSVGGradient::Paint& paint) {
-    // The synchronous shading draw finishes before paint goes out of scope.
-    const CGFloat domain[]={0,1}, range[]={0,1,0,1,0,1,0,1};
-    const CGFunctionCallbacks callbacks={0,evaluate,nullptr};
-    Owned<CGFunctionRef> function(CGFunctionCreate(const_cast<UserRaycastMenuSVGGradient::Paint *>(&paint),1,domain,4,range,&callbacks));
-    if (!function.value) return false;
-    const auto& v=paint.geometry;
-    Owned<CGShadingRef> shading(paint.kind==UserRaycastMenuSVGGradient::Kind::Linear
-      ? CGShadingCreateAxial(space,CGPointMake(v[0],v[1]),CGPointMake(v[2],v[3]),function.value,true,true)
-      : CGShadingCreateRadial(space,CGPointMake(v[0],v[1]),0,CGPointMake(v[2],v[3]),v[4],function.value,true,true));
-    if (!shading.value) return false;
-    State state(context); CGContextConcatCTM(context,transform(paint.matrix));
-    CGContextDrawShading(context,shading.value); return true;
+    return UserRaycastMenuSVGDraw::shade(context,space,paint);
   }
   bool fillPath(CGPathRef path, const UserRaycastMenuSVGGradient::Paint& paint, bool evenodd,
                 const UserRaycastMenuSVGGeometry::Matrix *paintPrefix=nullptr) {

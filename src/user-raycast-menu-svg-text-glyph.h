@@ -1,6 +1,8 @@
 #pragma once
 #include "user-raycast-menu-svg-geometry.h"
 #include <memory>
+#include <type_traits>
+#include <utility>
 
 namespace UserRaycastMenuSVGTextGlyph {
 // Native adapters own their font and glyph resources behind this typed token.
@@ -18,4 +20,6 @@ inline bool valid(const Glyph& glyph) {
     && bounded(b.width) && bounded(b.height) && b.width>0 && b.height>0
     && bounded(b.x+b.width) && bounded(b.y+b.height);
 }
+template<class Sink,class=void> struct Receiver : std::false_type {};
+template<class Sink> struct Receiver<Sink,std::void_t<decltype(std::declval<Sink&>().glyphReady(std::declval<const Glyph&>()))>> : std::true_type {};
 }

@@ -136,8 +136,7 @@ template<class Sink> struct Walker {
     UserRaycastMenuSVGGradient::Paint paint;
     double alpha;
   };
-  template<class T,class=void> struct GlyphSink : std::false_type {};
-  template<class T> struct GlyphSink<T,std::void_t<decltype(std::declval<T&>().glyphReady(std::declval<const UserRaycastMenuSVGTextGlyph::Glyph&>()))>> : std::true_type {};
+  template<class T> using GlyphSink=UserRaycastMenuSVGTextGlyph::Receiver<T>;
   struct TextGroup {
     NSUInteger node; NSDictionary *style;
     UserRaycastMenuSVGGradient::References refs;
@@ -289,8 +288,11 @@ template<class Sink> struct Walker {
       // Native paint is deferred until the whole text plan has been admitted.
       // The fixed output surface bounds each glyph pass to at most1024pixels.
       if (!resources.charge(1+paint.stops.size()) || !budget.image(1024)) return false;
-      if (paint.kind!=Kind::Solid) return false;
-      double alpha=paint.color.rgba[3];
+      double alpha=paint.opacity;
+      if (!std::isfinite(alpha) || alpha<0 || alpha>1 || paint.kind==Kind::None) return false;
+      // The foreground gradient is one fixed device-sized tile. Palette RGB
+      // remains native; its opacity is the source paint opacity, not stop alpha.
+      if (paint.kind!=Kind::Solid && alpha && !budget.layer()) return false;
       plan.groups[current].steps.push_back(TextStep{TextStepKind::Glyph,plan.glyphs.size()});
       plan.glyphs.push_back(GlyphPaint{primitive.glyphs[index],paint,alpha}); return true;
     };

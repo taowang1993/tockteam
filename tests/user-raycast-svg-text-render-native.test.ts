@@ -26,11 +26,34 @@ static void checkedGlyphDraw(CTFontRef font,const CGGlyph *glyphs,const CGPoint 
   ++nativeGlyphDraws;
   CTFontDrawGlyphs(font,glyphs,positions,count,context);
 }
+// Inject a COLRv1 metadata override at the public font-table seam. The
+// native font remains the first-party v0 fixture: this checks refusal before
+// drawing, independent of whether this macOS version can render COLRv1.
+static bool useV1Override=false;
+static size_t colorTableOverrides=0;
+static CFDataRef checkedCopyTable(CTFontRef font,CTFontTableTag tag,CTFontTableOptions options) {
+  CFDataRef original=CTFontCopyTable(font,tag,options);
+  if (!original || tag!=CTFontTableTag(0x434f4c52) || !useV1Override) return original;
+  CFRelease(original); ++colorTableOverrides;
+  // Legacy base 1 uses layers 2+3. Its v1 BaseGlyphList instead selects a
+  // PaintGlyph(3) followed by PaintSolid(foreground), so their bounds differ.
+  const UInt8 bytes[]={
+    0x00,0x01,0x00,0x01,0x00,0x00,0x00,0x22,0x00,0x00,0x00,0x28,0x00,0x02,0x00,0x00,
+    0x00,0x30,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
+    0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x02,0x00,0x02,0x00,0x00,0x00,0x03,0xff,0xff,
+    0x00,0x00,0x00,0x01,0x00,0x01,0x00,0x00,0x00,0x0a,0x0a,0x00,0x00,0x06,0x00,0x03,
+    0x02,0xff,0xff,0x40,0x00
+  };
+  return CFDataCreate(nullptr,bytes,sizeof(bytes));
+}
+#define CTFontCopyTable checkedCopyTable
 #define CTFontDrawGlyphs checkedGlyphDraw
 #include "user-raycast-menu-svg-draw.h"
 #undef CTFontDrawGlyphs
+#undef CTFontCopyTable
 #include <cmath>
 #include <cstdint>
+#include <cstring>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -87,13 +110,16 @@ static NSDictionary *rectJSON(CGRect value) {
   return @{ @"x":@(value.origin.x), @"y":@(value.origin.y), @"width":@(value.size.width), @"height":@(value.size.height) };
 }
 static bool drawColorReference(NSString *mode, CGContextRef context, NSMutableArray *metadata) {
-  if (!mode || ![mode isEqual:@"emoji-fill"] || !context || !metadata) return false;
-  Owned<CTFontRef> requested(CTFontCreateWithName(CFSTR("Helvetica"),20,nullptr));
+  if (!mode || ![@[@"emoji-fill",@"emoji-middle",@"emoji-end",@"probe-blue"] containsObject:mode] || !context || !metadata) return false;
+  const bool probe=[mode isEqual:@"probe-blue"];
+  Owned<CTFontRef> requested(CTFontCreateWithName(probe ? CFSTR("TockSVGColorProbe-Regular") : CFSTR("Helvetica"),20,nullptr));
   if (!requested.value || CFGetTypeID(requested.value)!=CTFontGetTypeID()) return false;
-  NSAttributedString *text=[[NSAttributedString alloc] initWithString:@"😀"
+  NSAttributedString *text=[[NSAttributedString alloc] initWithString:(probe ? @"\ue000" : @"😀")
     attributes:@{(__bridge NSString *)kCTFontAttributeName:(__bridge id)requested.value}];
   Owned<CTLineRef> line(CTLineCreateWithAttributedString((__bridge CFAttributedStringRef)text));
   if (!line.value) return false;
+  const double advance=CTLineGetTypographicBounds(line.value,nullptr,nullptr,nullptr);
+  if (!UserRaycastMenuSVGGeometry::bounded(advance) || advance<0) return false;
   CFArrayRef runs=CTLineGetGlyphRuns(line.value);
   if (!runs || CFArrayGetCount(runs)<1 || CFArrayGetCount(runs)>8) return false;
   const CFIndex runCount=CFArrayGetCount(runs);
@@ -104,7 +130,7 @@ static bool drawColorReference(NSString *mode, CGContextRef context, NSMutableAr
   CGContextSaveGState(context);
   CGContextSetTextMatrix(context,CGAffineTransformIdentity);
   CGContextSetTextDrawingMode(context,kCGTextFill);
-  CGContextSetRGBFillColor(context,1,0,0,1);
+  CGContextSetRGBFillColor(context,probe ? 0 : 1,0,probe ? 1 : 0,1);
   for (CFIndex runIndex=0; runIndex<runCount; ++runIndex) {
     auto run=static_cast<CTRunRef>(CFArrayGetValueAtIndex(runs,runIndex));
     const CFIndex count=CTRunGetGlyphCount(run);
@@ -134,7 +160,10 @@ static bool drawColorReference(NSString *mode, CGContextRef context, NSMutableAr
       const CGPoint p=linePositions[static_cast<size_t>(i)];
       if (!std::isfinite(p.x) || !std::isfinite(p.y) || stringIndices[static_cast<size_t>(i)]<0
         || stringIndices[static_cast<size_t>(i)]>=static_cast<CFIndex>(text.length)) { valid=false; break; }
-      const CGPoint draw=CGPointMake(2+p.x,8+p.y);
+      const double left=[mode isEqual:@"emoji-end"] ? 24-advance : 2;
+      const double baseline=[mode isEqual:@"emoji-middle"] ? CTFontGetXHeight(actual)*.5 : 0;
+      if (!UserRaycastMenuSVGGeometry::bounded(left) || !UserRaycastMenuSVGGeometry::bounded(baseline)) { valid=false; break; }
+      const CGPoint draw=CGPointMake(left+p.x,8+p.y-baseline);
       drawPositions[static_cast<size_t>(i)]=draw;
       [glyphIDs addObject:@(glyphs[static_cast<size_t>(i)])];
       [indices addObject:@(stringIndices[static_cast<size_t>(i)])];
@@ -169,12 +198,44 @@ static bool drawColorReference(NSString *mode, CGContextRef context, NSMutableAr
   CGContextSetTextPosition(context,oldTextPosition.x,oldTextPosition.y);
   return valid && totalGlyphs>0 && [metadata count]==static_cast<NSUInteger>(runCount);
 }
-int main() {
+struct ProcessFont {
+  CFURLRef url;
+  bool active=false;
+  bool open() {
+    Owned<CFErrorRef> error(nullptr);
+    active=CTFontManagerRegisterFontsForURL(url,kCTFontManagerScopeProcess,&error.value); return active;
+  }
+  bool close() {
+    if (!active) return true;
+    active=false; Owned<CFErrorRef> error(nullptr);
+    return CTFontManagerUnregisterFontsForURL(url,kCTFontManagerScopeProcess,&error.value);
+  }
+  ~ProcessFont() { close(); }
+};
+int main(int argc,const char *argv[]) {
+  if (argc!=3 || std::strcmp(argv[1],"--fixed-first-party-text-render") || std::strlen(argv[2])>4096) return 2;
+  Owned<CFURLRef> url(CFURLCreateFromFileSystemRepresentation(nullptr,reinterpret_cast<const UInt8 *>(argv[2]),std::strlen(argv[2]),false));
+  if (!url.value) return 3;
+  ProcessFont fixture{url.value}; if (!fixture.open()) return 4;
+  Owned<CTFontRef> probe(CTFontCreateWithName(CFSTR("TockSVGColorProbe-Regular"),20,nullptr));
+  Owned<CFStringRef> name(probe.value ? CTFontCopyPostScriptName(probe.value) : nullptr);
+  UniChar character=0xe000; CGGlyph glyph=0;
+  const bool syntheticFontVerified=probe.value && name.value && CFEqual(name.value,CFSTR("TockSVGColorProbe-Regular"))
+    && CTFontGetGlyphCount(probe.value)==5 && (CTFontGetSymbolicTraits(probe.value)&kCTFontTraitColorGlyphs)
+    && CTFontGetGlyphsForCharacters(probe.value,&character,&glyph,1) && glyph==1;
+  if (!syntheticFontVerified) return 5;
+  Owned<CFStringRef> probeFamily(CTFontCopyFamilyName(probe.value));
+  UserRaycastMenuSVGFontNative::Context probeContext;
+  size_t probeWork=0;
+  auto probeFaces=probeContext.lookup(@{@"kind":@"family",@"name":@"TockSVGColorProbe"},[&](size_t amount) {
+    if (amount>8192-probeWork) return false; probeWork+=amount; return true;
+  });
   std::string line;
   while (std::getline(std::cin,line)) { @autoreleasepool {
     glyphArgumentsBounded=true; nativeGlyphDraws=0;
     NSData *wire=[NSData dataWithBytes:line.data() length:line.size()];
     NSDictionary *input=[NSJSONSerialization JSONObjectWithData:wire options:0 error:nil];
+    useV1Override=[input[@"syntheticTableFault"] isEqual:@"v1-override"]; colorTableOverrides=0;
     NSData *modelBytes=[NSJSONSerialization dataWithJSONObject:input[@"model"] options:0 error:nil];
     auto model=UserRaycastMenuSVG::read(modelBytes);
     bool walked=false, referenceDrawn=false, nativeColorDrawn=false; size_t alphaPixels=0; NSMutableData *pixels=nil;
@@ -210,21 +271,24 @@ int main() {
       @"name":input[@"name"] ?: @"", @"read":@(model.has_value()), @"walked":@(walked), @"referenceDrawn":@(referenceDrawn), @"nativeColorDrawn":@(nativeColorDrawn), @"nativeColorRuns":nativeColorRuns, @"width":@32, @"height":@32,
       @"stride":@128, @"alphaPixels":@(alphaPixels),
       @"glyphArgumentsBounded":@(glyphArgumentsBounded), @"nativeGlyphDraws":@(nativeGlyphDraws),
+      @"syntheticFontVerified":@(syntheticFontVerified), @"colorTableOverrides":@(colorTableOverrides),
+      @"syntheticFontFamily":probeFamily.value ? (__bridge id)probeFamily.value : NSNull.null,
+      @"syntheticFontLookup":probeFaces ? @(probeFaces->size()) : @(-1),
       @"pixels":pixels ? [pixels base64EncodedStringWithOptions:0] : @"", @"characters":characters
     };
     NSData *result=[NSJSONSerialization dataWithJSONObject:output options:0 error:nil];
     if (!result) { std::cout << "null\n"; continue; }
     std::cout.write(static_cast<const char *>(result.bytes),result.length); std::cout << '\n';
   }}
-  return 0;
+  return fixture.close() ? 0 : 6;
 }`
 
 type Completed = Readonly<{ code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }>
 type BaselineReference = 'roman' | 'x-height-half' | 'ascent' | 'negative-descent' | 'ideographic-centered' | 'ideographic-low' | 'hanging' | 'math'
 type GlyphRect = Readonly<{ x: number; y: number; width: number; height: number }> | Readonly<{ isNull: true }> | Readonly<{ isInfinite: true }> | Readonly<{ nonfinite: true }>
 type NativeColorRun = Readonly<{ actualFontTypeVerified: boolean; actualFontName: string; actualFontSize: number; glyphIDs: readonly number[]; stringIndices: readonly number[]; positions: readonly Readonly<{ lineX: number; lineY: number; drawX: number; drawY: number }>[]; glyphBounds: readonly GlyphRect[]; runImageBounds: GlyphRect; ordinaryPathExists: readonly boolean[]; ordinaryPathHasInk: readonly boolean[]; colorFont: boolean }>
-type Observation = Readonly<{ name: string; read: boolean; walked: boolean; referenceDrawn: boolean; nativeColorDrawn: boolean; nativeColorRuns: readonly NativeColorRun[]; glyphArgumentsBounded: boolean; nativeGlyphDraws: number; width: number; height: number; stride: number; alphaPixels: number; pixels: string; characters: readonly (readonly number[])[] }>
-type Vector = Readonly<{ name: string; svg: string; read?: boolean; walked: boolean; sameAs?: string; sameAlphaAs?: string; nativeBaselineReference?: BaselineReference; nativeBaselineSize?: 12 | 18; nativeColorReference?: 'emoji-fill'; paintChannels?: readonly ('red' | 'blue')[]; intrinsicColor?: boolean; characters?: readonly (readonly number[])[]; tolerance?: number; cropAt?: number; corrupt?: 'child-index' | 'oversized' }>
+type Observation = Readonly<{ name: string; read: boolean; walked: boolean; referenceDrawn: boolean; nativeColorDrawn: boolean; nativeColorRuns: readonly NativeColorRun[]; glyphArgumentsBounded: boolean; nativeGlyphDraws: number; syntheticFontVerified: boolean; colorTableOverrides: number; width: number; height: number; stride: number; alphaPixels: number; pixels: string; characters: readonly (readonly number[])[] }>
+type Vector = Readonly<{ name: string; svg: string; read?: boolean; walked: boolean; sameAs?: string; sameAlphaAs?: string; differentFrom?: readonly string[]; empty?: boolean; nativeBaselineReference?: BaselineReference; nativeBaselineSize?: 12 | 18; nativeColorReference?: 'emoji-fill' | 'emoji-middle' | 'emoji-end' | 'probe-blue'; luminanceOf?: string; rotatedOf?: string; paintChannels?: readonly ('red' | 'blue')[]; intrinsicColor?: boolean; syntheticFont?: boolean; syntheticTableFault?: 'v1-override'; characters?: readonly (readonly number[])[]; tolerance?: number; cropAt?: number; corrupt?: 'child-index' | 'oversized' }>
 const fixedSVG = '<svg><text x="2" y="24" font-family="sans-serif" font-size="20">A</text></svg>'
 const baselineModes = [
   { mode: 'auto', reference: 'roman' }, { mode: 'middle', reference: 'x-height-half' },
@@ -294,6 +358,45 @@ directionVectors.push({
 const vectorSpecs: readonly Vector[] = [
   { name: 'CoreText Helvetica20 red-fill emoji reference', svg: '<svg/>', walked: false, nativeColorReference: 'emoji-fill', intrinsicColor: true },
   { name: 'color emoji retains intrinsic ink instead of the red SVG fill', svg: '<svg><text x="2" y="24" font-family="Helvetica" font-size="20" fill="red">😀</text></svg>', walked: true, sameAs: 'CoreText Helvetica20 red-fill emoji reference', tolerance: 1, intrinsicColor: true, characters: [[0]] },
+  { name: 'blue fill retains the CoreText emoji palette', svg: '<svg><text x="2" y="24" font-family="Helvetica" font-size="20" fill="blue">😀</text></svg>', walked: true, sameAs: 'CoreText Helvetica20 red-fill emoji reference', tolerance: 1, intrinsicColor: true, characters: [[0]] },
+  { name: 'none fill leaves the color emoji frame empty', svg: '<svg><text x="2" y="24" font-family="Helvetica" font-size="20" fill="none">😀</text></svg>', walked: true, empty: true, characters: [[0]] },
+  { name: 'transparent fill leaves the color emoji frame empty', svg: '<svg><text x="2" y="24" font-family="Helvetica" font-size="20" fill="rgba(255,0,0,0)">😀</text></svg>', walked: true, empty: true, characters: [[0]] },
+  { name: 'fill opacity matches root text opacity for color emoji', svg: '<svg><text x="2" y="24" font-family="Helvetica" font-size="20" fill="red" fill-opacity=".5">😀</text></svg>', walked: true, sameAs: 'root text opacity for color emoji', tolerance: 1, intrinsicColor: true },
+  { name: 'root text opacity for color emoji', svg: '<svg><text x="2" y="24" font-family="Helvetica" font-size="20" fill="red" opacity=".5">😀</text></svg>', walked: true, intrinsicColor: true },
+  { name: 'stroke-only color emoji retains the CoreText palette', svg: '<svg><text x="2" y="24" font-family="Helvetica" font-size="20" fill="none" stroke="blue" stroke-width="1">😀</text></svg>', walked: true, sameAs: 'CoreText Helvetica20 red-fill emoji reference', tolerance: 1, intrinsicColor: true },
+  { name: 'fill and stroke color emoji match two overlapping red-fill emoji texts', svg: '<svg><text x="2" y="24" font-family="Helvetica" font-size="20" fill="red" stroke="blue" stroke-width="1">😀</text></svg>', walked: true, sameAs: 'two overlapping red-fill emoji texts reference', tolerance: 1, intrinsicColor: true },
+  { name: 'two overlapping red-fill emoji texts reference', svg: '<svg><text x="2" y="24" font-family="Helvetica" font-size="20" fill="red">😀</text><text x="2" y="24" font-family="Helvetica" font-size="20" fill="red">😀</text></svg>', walked: true, intrinsicColor: true },
+  { name: 'user-space red-blue gradient retains the CoreText emoji palette', svg: '<svg><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="32" y2="0"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs><text x="2" y="24" font-family="Helvetica" font-size="20" fill="url(#g)">😀</text></svg>', walked: true, sameAs: 'CoreText Helvetica20 red-fill emoji reference', tolerance: 1, intrinsicColor: true },
+  { name: 'text clip by the left sixteen pixels matches a clipped group', svg: '<svg><defs><clipPath id="left"><rect x="0" y="0" width="16" height="32"/></clipPath></defs><text x="2" y="24" font-family="Helvetica" font-size="20" fill="red" clip-path="url(#left)">😀</text></svg>', walked: true, sameAs: 'group clip by the left sixteen pixels', intrinsicColor: true },
+  { name: 'group clip by the left sixteen pixels', svg: '<svg><defs><clipPath id="left"><rect x="0" y="0" width="16" height="32"/></clipPath></defs><g clip-path="url(#left)"><text x="2" y="24" font-family="Helvetica" font-size="20" fill="red">😀</text></g></svg>', walked: true, intrinsicColor: true },
+  { name: 'emoji clip path clips a red rectangle with paint-independent alpha', svg: '<svg><defs><clipPath id="emoji"><text x="2" y="24" font-family="Helvetica" font-size="20" fill="none">😀</text></clipPath></defs><rect x="0" y="0" width="32" height="32" fill="red" clip-path="url(#emoji)"/></svg>', walked: true, sameAlphaAs: 'CoreText Helvetica20 red-fill emoji reference', paintChannels: ['red'] },
+  { name: 'full red rectangle reference for emoji masks', svg: '<svg><rect x="0" y="0" width="32" height="32" fill="red"/></svg>', walked: true, paintChannels: ['red'] },
+  { name: 'luminance mask with emoji text yields visible red coverage', svg: '<svg><defs><mask id="emoji" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><text x="2" y="24" font-family="Helvetica" font-size="20" fill="white">😀</text></mask></defs><rect x="0" y="0" width="32" height="32" fill="red" mask="url(#emoji)"/></svg>', walked: true, differentFrom: ['full red rectangle reference for emoji masks', 'emoji clip path clips a red rectangle with paint-independent alpha'], luminanceOf: 'CoreText Helvetica20 red-fill emoji reference', paintChannels: ['red'] },
+  { name: 'gradient stop alpha leaves intrinsic emoji colors at the source fill opacity', svg: '<svg><defs><linearGradient id="g"><stop offset="0" stop-color="red" stop-opacity=".2"/><stop offset="1" stop-color="blue" stop-opacity=".8"/></linearGradient></defs><text x="2" y="24" font-family="Helvetica" font-size="20" fill="url(#g)" fill-opacity=".5">😀</text></svg>', walked: true, sameAs: 'root text opacity for color emoji', tolerance: 1, intrinsicColor: true },
+  { name: 'one-stop gradient retains source opacity on the intrinsic emoji palette', svg: '<svg><defs><linearGradient id="g"><stop offset="0" stop-color="blue" stop-opacity=".2"/></linearGradient></defs><text x="2" y="24" font-family="Helvetica" font-size="20" fill="url(#g)" fill-opacity=".5">😀</text></svg>', walked: true, sameAs: 'root text opacity for color emoji', tolerance: 1, intrinsicColor: true },
+  { name: 'zero-opacity gradient leaves the color emoji frame empty', svg: '<svg><defs><linearGradient id="g"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs><text x="2" y="24" font-family="Helvetica" font-size="20" fill="url(#g)" fill-opacity="0">😀</text></svg>', walked: true, empty: true },
+  { name: 'clockwise quarter turn rotates actual emoji pixels', svg: '<svg><text transform="matrix(0 1 -1 0 32 0)" x="2" y="24" font-family="Helvetica" font-size="20" fill="red">😀</text></svg>', walked: true, rotatedOf: 'CoreText Helvetica20 red-fill emoji reference', intrinsicColor: true },
+  { name: 'CoreText x-height-half emoji reference', svg: '<svg/>', walked: false, nativeColorReference: 'emoji-middle', intrinsicColor: true },
+  { name: 'middle baseline color emoji matches its actual fallback-font metric', svg: '<svg><text x="2" y="24" font-family="Helvetica" font-size="20" fill="red" dominant-baseline="middle">😀</text></svg>', walked: true, sameAs: 'CoreText x-height-half emoji reference', tolerance: 1, intrinsicColor: true },
+  { name: 'CoreText advance-anchored emoji reference', svg: '<svg/>', walked: false, nativeColorReference: 'emoji-end', intrinsicColor: true },
+  { name: 'end-anchored color emoji matches its direct CoreText advance', svg: '<svg><text x="24" y="24" text-anchor="end" font-family="Helvetica" font-size="20" fill="red">😀</text></svg>', walked: true, sameAs: 'CoreText advance-anchored emoji reference', tolerance: 1, intrinsicColor: true },
+  { name: 'color Tspan opacity uses one native layer', svg: '<svg><text x="2" y="24" font-family="Helvetica" font-size="20" fill="red"><tspan opacity=".5">😀</tspan></text></svg>', walked: true, sameAs: 'root text opacity for color emoji', tolerance: 1, intrinsicColor: true },
+  {"name":"equal vector fill colors retain one translucent union across palette opacity metadata","svg":"<svg><defs><linearGradient id=\"g\"><stop offset=\"0\" stop-color=\"red\" stop-opacity=\".5\"/></linearGradient></defs><text x=\"8\" y=\"24\" font-family=\"Helvetica\" font-size=\"16\" letter-spacing=\"-8\" fill=\"red\" fill-opacity=\".5\">A<tspan fill=\"url(#g)\" fill-opacity=\"1\">A</tspan></text></svg>","walked":true,"sameAs":"plain equal-alpha vector fill union reference","tolerance":1},
+  {"name":"plain equal-alpha vector fill union reference","svg":"<svg><text x=\"8\" y=\"24\" font-family=\"Helvetica\" font-size=\"16\" letter-spacing=\"-8\" fill=\"red\" fill-opacity=\".5\">AA</text></svg>","walked":true},
+  {"name":"CoreText synthetic COLR blue foreground reference","svg":"<svg/>","walked":false,"nativeColorReference":"probe-blue","sameAs":"two-color rectangle font reference","tolerance":1,"syntheticFont":true},
+  {"name":"COLRv1 override refuses legacy bounds before native painting","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"TockSVGColorProbe\" font-size=\"20\" fill=\"blue\"></text></svg>","walked":false,"syntheticTableFault":"v1-override","empty":true},
+  {"name":"COLR foreground uses solid SVG blue beside its red palette","svg":"<svg><text x=\"2\" y=\"24\" font-family=\"TockSVGColorProbe\" font-size=\"20\" fill=\"blue\" ></text></svg>","walked":true,"sameAs":"two-color rectangle font reference","tolerance":1,"syntheticFont":true},
+  {"name":"two-color rectangle font reference","svg":"<svg><rect x=\"2\" y=\"8\" width=\"8\" height=\"16\" fill=\"red\" fill-opacity=\"1\"/><rect x=\"12\" y=\"8\" width=\"8\" height=\"16\" fill=\"blue\" fill-opacity=\"1\"/></svg>","walked":true},
+  {"name":"COLR foreground uses the SVG gradient beside its red palette","svg":"<svg><defs><linearGradient id=\"probe\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"32\" y2=\"0\"><stop offset=\"0\" stop-color=\"blue\"/><stop offset=\"1\" stop-color=\"lime\"/></linearGradient></defs><text x=\"2\" y=\"24\" font-family=\"TockSVGColorProbe\" font-size=\"20\" fill=\"url(#probe)\" ></text></svg>","walked":true,"sameAs":"gradient rectangle font reference","tolerance":1,"syntheticFont":true},
+  {"name":"gradient rectangle font reference","svg":"<svg><defs><linearGradient id=\"probe\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"32\" y2=\"0\"><stop offset=\"0\" stop-color=\"blue\"/><stop offset=\"1\" stop-color=\"lime\"/></linearGradient></defs><rect x=\"2\" y=\"8\" width=\"8\" height=\"16\" fill=\"red\" fill-opacity=\"1\"/><rect x=\"12\" y=\"8\" width=\"8\" height=\"16\" fill=\"url(#probe)\" fill-opacity=\"1\"/></svg>","walked":true},
+  {"name":"COLR foreground stop opacity and palette fill opacity each apply once","svg":"<svg><defs><linearGradient id=\"probe\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"32\" y2=\"0\"><stop offset=\"0\" stop-color=\"blue\" stop-opacity=\".25\"/><stop offset=\"1\" stop-color=\"lime\" stop-opacity=\".75\"/></linearGradient></defs><text x=\"2\" y=\"24\" font-family=\"TockSVGColorProbe\" font-size=\"20\" fill=\"url(#probe)\" fill-opacity=\".5\"></text></svg>","walked":true,"sameAs":"half-opacity gradient rectangle font reference","tolerance":1,"syntheticFont":true},
+  {"name":"half-opacity gradient rectangle font reference","svg":"<svg><defs><linearGradient id=\"probe\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"32\" y2=\"0\"><stop offset=\"0\" stop-color=\"blue\" stop-opacity=\".25\"/><stop offset=\"1\" stop-color=\"lime\" stop-opacity=\".75\"/></linearGradient></defs><rect x=\"2\" y=\"8\" width=\"8\" height=\"16\" fill=\"red\" fill-opacity=\"0.5\"/><rect x=\"12\" y=\"8\" width=\"8\" height=\"16\" fill=\"url(#probe)\" fill-opacity=\"0.5\"/></svg>","walked":true},
+  {"name":"collapsed COLR gradient preserves separate palette and foreground opacity","svg":"<svg><defs><linearGradient id=\"probe\"><stop offset=\"0\" stop-color=\"blue\" stop-opacity=\".25\"/></linearGradient></defs><text x=\"2\" y=\"24\" font-family=\"TockSVGColorProbe\" font-size=\"20\" fill=\"url(#probe)\" fill-opacity=\".5\"></text></svg>","walked":true,"sameAs":"collapsed gradient rectangle font reference","tolerance":1,"syntheticFont":true},
+  {"name":"collapsed gradient rectangle font reference","svg":"<svg><rect x=\"2\" y=\"8\" width=\"8\" height=\"16\" fill=\"red\" fill-opacity=\".5\"/><rect x=\"12\" y=\"8\" width=\"8\" height=\"16\" fill=\"blue\" fill-opacity=\".125\"/></svg>","walked":true},
+  {"name":"scaled COLR gradient stays aligned with its SVG paint","svg":"<svg><defs><linearGradient id=\"probe\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"32\" y2=\"0\"><stop offset=\"0\" stop-color=\"blue\"/><stop offset=\"1\" stop-color=\"lime\"/></linearGradient></defs><g transform=\"matrix(.5 0 0 .5 4 6)\"><text x=\"2\" y=\"24\" font-family=\"TockSVGColorProbe\" font-size=\"20\" fill=\"url(#probe)\" ></text></g></svg>","walked":true,"sameAs":"scaled gradient rectangle font reference","tolerance":1,"syntheticFont":true},
+  {"name":"scaled gradient rectangle font reference","svg":"<svg><defs><linearGradient id=\"probe\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"32\" y2=\"0\"><stop offset=\"0\" stop-color=\"blue\"/><stop offset=\"1\" stop-color=\"lime\"/></linearGradient></defs><g transform=\"matrix(.5 0 0 .5 4 6)\"><rect x=\"2\" y=\"8\" width=\"8\" height=\"16\" fill=\"red\" fill-opacity=\"1\"/><rect x=\"12\" y=\"8\" width=\"8\" height=\"16\" fill=\"url(#probe)\" fill-opacity=\"1\"/></g></svg>","walked":true},
+  {"name":"rotated COLR gradient stays aligned with its SVG paint","svg":"<svg><defs><linearGradient id=\"probe\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"32\" y2=\"0\"><stop offset=\"0\" stop-color=\"blue\"/><stop offset=\"1\" stop-color=\"lime\"/></linearGradient></defs><g transform=\"matrix(0 1 -1 0 32 0)\"><text x=\"2\" y=\"24\" font-family=\"TockSVGColorProbe\" font-size=\"20\" fill=\"url(#probe)\" ></text></g></svg>","walked":true,"sameAs":"rotated gradient rectangle font reference","tolerance":1,"syntheticFont":true},
+  {"name":"rotated gradient rectangle font reference","svg":"<svg><defs><linearGradient id=\"probe\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"32\" y2=\"0\"><stop offset=\"0\" stop-color=\"blue\"/><stop offset=\"1\" stop-color=\"lime\"/></linearGradient></defs><g transform=\"matrix(0 1 -1 0 32 0)\"><rect x=\"2\" y=\"8\" width=\"8\" height=\"16\" fill=\"red\" fill-opacity=\"1\"/><rect x=\"12\" y=\"8\" width=\"8\" height=\"16\" fill=\"url(#probe)\" fill-opacity=\"1\"/></g></svg>","walked":true},
   { name: 'system sans-serif color emoji paints through its own fallback font', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" fill="red">😀</text></svg>', walked: true, intrinsicColor: true, characters: [[0]] },
   { name: 'near-singular color transform keeps native glyph arguments bounded', svg: '<svg><rect width="2" height="2" fill="red"/><text transform="matrix(1e-300 0 0 1 1000000 0)" x="2" y="24" font-family="Helvetica" font-size="20">😀</text></svg>', walked: true, sameAs: 'unaffected geometry after the offscreen tiny glyph' },
   { name: 'unaffected geometry after the offscreen tiny glyph', svg: '<svg><rect width="2" height="2" fill="red"/></svg>', walked: true },
@@ -424,7 +527,7 @@ async function runOwned(child: ChildProcess, input: string, timeoutMs: number, o
 
 const mode = process.env.TOCKTEAM_RAYCAST_TEXT_RENDER_MODE
 test('first-party SVG text produces native pixels through the Host walker', { skip: process.platform !== 'darwin' || (mode !== 'compile' && mode !== 'run'), timeout: 120_000 }, async t => {
-  assert.ok(vectors.length >= 12 && vectors.length <= 160, 'fixed text corpus remains bounded and representative')
+  assert.ok(vectors.length >= 12 && vectors.length <= 192, 'fixed text corpus remains bounded and representative')
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-text-render-'))
   const root = `${temporary}.noindex`
   const temporaryIdentity = lstatSync(temporary)
@@ -432,6 +535,12 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
   const identity = lstatSync(root), modules = join(root, 'modules'), compilerPids: number[] = [], readerPids: number[] = []
   try {
     const [clang, sdk] = userRaycastMacToolchain(), source = join(root, 'text-render.mm'), binary = join(root, 'text-render')
+    // First-party COLRv0 font: red left rectangle and 0xFFFF foreground right
+    // rectangle. No copied font data; registration lasts only in this reader.
+    const fontBytes = readFileSync(new URL('./fixtures/user-raycast-svg-color-font.ttf', import.meta.url)), fontPath = join(root, 'synthetic-color.ttf')
+    assert.equal(fontBytes.length, 916)
+    assert.equal(createHash('sha256').update(fontBytes).digest('hex'), 'e18582c60d19ef58f1d577163c00e3b46e04d8d2a736d61ba017feb8d8f3face')
+    writeFileSync(fontPath, fontBytes, { flag: 'wx', mode: 0o600 })
     mkdirSync(modules); writeFileSync(source, nativeSource)
     const compiler = spawn(join(dirname(clang), 'clang++'), [
       '-arch', 'arm64', '-arch', 'x86_64', '-std=c++17', '-mmacosx-version-min=12.0', '-fobjc-arc',
@@ -455,13 +564,13 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
     if (mode === 'compile') { t.diagnostic('compile-only mode; native rendering was not run'); return }
 
     assert.equal(mode, 'run', 'TOCKTEAM_RAYCAST_TEXT_RENDER_MODE selects the native run')
-    const reader = spawn(binary, ['--fixed-first-party-text-render'], {
+    const reader = spawn(binary, ['--fixed-first-party-text-render', fontPath], {
       shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'],
       env: { PATH: '/usr/bin:/bin:/usr/sbin:/sbin', ...(process.env.HOME ? { HOME: process.env.HOME } : {}), TMPDIR: root, CLANG_MODULE_CACHE_PATH: modules },
     })
-    const input = vectors.map(({ name, model, nativeBaselineReference, nativeBaselineSize, nativeColorReference }) => JSON.stringify({ name, model, nativeBaselineReference, nativeBaselineSize, nativeColorReference })).join('\n') + '\n'
+    const input = vectors.map(({ name, model, nativeBaselineReference, nativeBaselineSize, nativeColorReference, syntheticTableFault }) => JSON.stringify({ name, model, nativeBaselineReference, nativeBaselineSize, nativeColorReference, syntheticTableFault })).join('\n') + '\n'
     assert.ok(Buffer.byteLength(input) < 512 * 1024, 'fixed model corpus input is bounded')
-    const result = await runOwned(reader, input, 60_000, 1024 * 1024, pid => readerPids.push(pid))
+    const result = await runOwned(reader, input, 60_000, 2 * 1024 * 1024, pid => readerPids.push(pid))
     assert.equal(result.code, 0, `native first-party text render failed (${result.signal ?? result.code}): ${result.stderr}`)
     assert.equal(result.stderr, '')
     const lines = result.stdout.trimEnd().split('\n')
@@ -470,6 +579,10 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
     t.diagnostic('native Host-walk observations: ' + JSON.stringify(actual))
     const byName = new Map(actual.map(row => [row.name, row]))
     assert.equal(byName.size, vectors.length, 'every observation name is unique')
+    const directFont = byName.get('CoreText synthetic COLR blue foreground reference'), rectangles = byName.get('two-color rectangle font reference')
+    assert.ok(directFont && rectangles, 'independent color-font and rectangle references exist before checking the Host')
+    assert.equal(directFont.referenceDrawn, true); assert.equal(directFont.syntheticFontVerified, true)
+    assert.deepEqual(Buffer.from(directFont.pixels, 'base64'), Buffer.from(rectangles.pixels, 'base64'), 'direct CoreText COLR foreground and intrinsic palette match their independent rectangle reference before checking the Host')
     const pixelsByName = new Map<string, Buffer>()
     for (const vector of vectors) {
       const row = byName.get(vector.name)
@@ -490,6 +603,15 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
           assert.equal(run.glyphIDs.length, run.glyphBounds.length); assert.equal(run.glyphIDs.length, run.ordinaryPathExists.length)
         }
       }
+      if (vector.syntheticTableFault) {
+        assert.equal(row.syntheticFontVerified, true)
+        assert.ok(row.colorTableOverrides > 0, vector.name + ': changed metadata reaches the actual native font adapter')
+        assert.equal(row.nativeGlyphDraws, 0, vector.name + ': ambiguous color bounds refuse before any native glyph draw')
+      }
+      if (vector.syntheticFont) {
+        assert.equal(row.syntheticFontVerified, true, vector.name + ': exact first-party COLR foreground font is loaded in this process')
+        assert.ok(row.nativeGlyphDraws > 0, vector.name + ': actual native glyph drawing is used')
+      }
       if (vector.characters) assert.deepEqual(row.characters, vector.characters, vector.name + ': actual CoreText glyph ownership')
       assert.equal(row.width, 32); assert.equal(row.height, 32); assert.equal(row.stride, 128)
       const pixels = Buffer.from(row.pixels, 'base64')
@@ -498,7 +620,8 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
       let observedAlpha = 0
       for (let offset = 3; offset < pixels.length; offset += 4) if (pixels[offset] !== 0) observedAlpha++
       assert.equal(observedAlpha, row.alphaPixels, vector.name + ': reported coverage matches the returned pixel buffer')
-      if (vector.walked || isReference) assert.ok(row.alphaPixels > 0, vector.name + ': visible SVG or direct CoreText reference paints nontransparent pixels')
+      if (vector.empty) { assert.equal(row.alphaPixels, 0, vector.name + ': declared empty frame has no covered pixels'); assert.ok(pixels.every(value => value === 0), vector.name + ': empty frame has zero RGBA') }
+      else if (vector.walked || isReference) assert.ok(row.alphaPixels > 0, vector.name + ': visible SVG or direct CoreText reference paints nontransparent pixels')
       else { assert.equal(row.alphaPixels, 0); assert.ok(pixels.every((value, offset) => offset % 4 === 3 ? value === 0 : true), vector.name + ': rejected text leaves the fresh context transparent') }
       pixelsByName.set(vector.name, pixels)
     }
@@ -518,6 +641,30 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
       const pixels = pixelsByName.get(vector.name)!, reference = pixelsByName.get(vector.sameAlphaAs)
       assert.ok(reference, vector.name + ': full-chunk alpha reference exists')
       for (let i = 3; i < pixels.length; i += 4) assert.ok(Math.abs(pixels[i]! - reference[i]!) <= 1, vector.name + ': alpha outline remains within one rounding unit')
+    }
+    for (const vector of vectors) if (vector.luminanceOf) {
+      const pixels = pixelsByName.get(vector.name)!, reference = pixelsByName.get(vector.luminanceOf)
+      assert.ok(reference, vector.name + ': direct color reference exists')
+      for (let i = 0; i < pixels.length; i += 4) {
+        const coverage = Math.round(.2126 * reference[i]! + .7152 * reference[i + 1]! + .0722 * reference[i + 2]!)
+        assert.ok(Math.abs(pixels[i + 3]! - coverage) <= 1, vector.name + ': sRGB palette luminance times alpha matches at pixel ' + i / 4)
+        assert.equal(pixels[i], pixels[i + 3], vector.name + ': red mask target remains premultiplied')
+        assert.equal(pixels[i + 1], 0); assert.equal(pixels[i + 2], 0)
+      }
+    }
+    for (const vector of vectors) if (vector.rotatedOf) {
+      const pixels = pixelsByName.get(vector.name)!, reference = pixelsByName.get(vector.rotatedOf)
+      assert.ok(reference, vector.name + ': direct color reference exists')
+      // Bitmap rows run top to bottom, as do SVG coordinates.
+      for (let y = 0; y < 32; ++y) for (let x = 0; x < 32; ++x) {
+        const source = 4 * (y * 32 + x), target = 4 * (x * 32 + 31 - y)
+        assert.deepEqual(pixels.subarray(target, target + 4), reference.subarray(source, source + 4), vector.name + ': exact quarter-turn pixel ' + x + ',' + y)
+      }
+    }
+    for (const vector of vectors) for (const referenceName of vector.differentFrom ?? []) {
+      const pixels = pixelsByName.get(vector.name)!, reference = pixelsByName.get(referenceName)
+      assert.ok(reference, vector.name + ': distinct reference frame exists')
+      assert.notDeepEqual(pixels, reference, vector.name + ': exploratory mask or paint frame differs from ' + referenceName)
     }
     for (const vector of vectors) for (const color of vector.paintChannels ?? []) {
       const pixels = pixelsByName.get(vector.name)!, channel = color === 'red' ? 0 : 2
@@ -544,7 +691,7 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
     const colorReferenceCases=vectors.filter(vector => vector.nativeColorReference!==undefined).length
     const hostCases=vectors.length-baselineReferenceCases-colorReferenceCases
     assert.equal(baselineReferenceCases,11,'existing direct CoreText A baseline references remain distinct')
-    assert.equal(colorReferenceCases,1,'one fixed direct CoreText emoji reference is selected')
+    assert.equal(colorReferenceCases,4,'three emoji references and one first-party COLR reference are selected')
     t.diagnostic(`selected opt-in run completed: ${hostCases} fixed SVG cases through strict reader, Walk::walk and fresh TextNative services; ${baselineReferenceCases} direct CoreText A baseline references and ${colorReferenceCases} bounded color-glyph reference; no Draw::render call`)
   } finally {
     const after = lstatSync(root)

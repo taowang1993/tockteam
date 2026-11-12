@@ -10,6 +10,93 @@ struct GlyphData final : UserRaycastMenuSVGTextGlyph::Data {
   CGGlyph glyph;
   GlyphData(CTFontRef value,CGGlyph index):font(static_cast<CTFontRef>(CFRetain(value))),glyph(index) {}
 };
+// Some COLR fonts have an empty monochrome base. CoreText then reports an
+// empty base rectangle even though drawing its color layers produces ink.
+// Read the bounded v0 layer directory only when that native rectangle is empty;
+// all layer geometry still comes from the same actual font's public API.
+struct ColorBounds {
+  CTFontRef font;
+  const Reserve& reserve;
+  Owned<CFDataRef> table;
+  const uint8_t *bytes=nullptr;
+  size_t length=0,bases=0,layers=0,baseOffset=0,layerOffset=0,v1Bases=0,v1Offset=0;
+  bool loaded=false,valid=false;
+  ColorBounds(CTFontRef value,const Reserve& allowance):font(value),reserve(allowance) {}
+  uint16_t word(size_t at) const { return uint16_t((uint16_t(bytes[at])<<8)|bytes[at+1]); }
+  uint32_t offset(size_t at) const { return (uint32_t(word(at))<<16)|word(at+2); }
+  bool range(size_t at,size_t count) const { return at<=length && count<=length-at; }
+  bool load() {
+    if (loaded) return valid;
+    loaded=true;
+    if (!reserve(1)) return false;
+    table=Owned<CFDataRef>(CTFontCopyTable(font,CTFontTableTag(0x434f4c52),kCTFontTableOptionNoOptions)); // COLR
+    if (!table.value) return valid=true;
+    CFIndex size=CFDataGetLength(table.value);
+    if (size<14 || size>65536) return false;
+    length=size_t(size); bytes=CFDataGetBytePtr(table.value); if (!bytes) return false;
+    uint16_t version=word(0);
+    if (version>1) { bytes=nullptr; return valid=true; }
+    if (version==1 && length<34) return false;
+    bases=word(2); baseOffset=offset(4); layerOffset=offset(8); layers=word(12);
+    size_t header=version==1 ? 34 : 14;
+    if ((bases && baseOffset<header) || (layers && layerOffset<header)
+      || !range(baseOffset,6*bases) || !range(layerOffset,4*layers)
+      || (bases && layers && baseOffset<layerOffset+4*layers && layerOffset<baseOffset+6*bases)
+      || !reserve(bases+layers+1)) return false;
+    CFIndex glyphCount=CTFontGetGlyphCount(font); if (glyphCount<=0) return false;
+    for (size_t i=0;i<bases;++i) {
+      size_t at=baseOffset+6*i,first=word(at+2),count=word(at+4);
+      if ((i && word(at)<=word(at-6)) || word(at)>=glyphCount || first>layers || count>layers-first) return false;
+    }
+    for (size_t i=0;i<layers;++i) if (word(layerOffset+4*i)>=glyphCount) return false;
+    if (version==1 && offset(14)) {
+      size_t list=offset(14);
+      if (list<header || !range(list,4)) return false;
+      v1Bases=offset(list); v1Offset=list+4;
+      if (!range(v1Offset,6*v1Bases) || !reserve(v1Bases)
+        || (bases && list<baseOffset+6*bases && baseOffset<v1Offset+6*v1Bases)
+        || (layers && list<layerOffset+4*layers && layerOffset<v1Offset+6*v1Bases)) return false;
+      for (size_t i=0;i<v1Bases;++i) {
+        size_t at=v1Offset+6*i,paint=list+offset(at+2);
+        if ((i && word(at)<=word(at-6)) || word(at)>=glyphCount
+          || paint<v1Offset+6*v1Bases || !range(paint,1)) return false;
+      }
+    }
+    return valid=true;
+  }
+  std::optional<size_t> find(size_t start,size_t count,CGGlyph glyph) {
+    size_t low=0,high=count;
+    while (low<high) {
+      if (!reserve(1)) return {};
+      size_t middle=low+(high-low)/2;
+      if (word(start+6*middle)<glyph) low=middle+1; else high=middle;
+    }
+    return low<count && word(start+6*low)==glyph ? low : count;
+  }
+  std::optional<CGRect> resolve(CGGlyph glyph,CGRect native) {
+    if (!CGRectIsEmpty(native)) return native;
+    if (!load()) return {};
+    if (!bytes) return native;
+    auto replacement=find(v1Offset,v1Bases,glyph);
+    // A version-1 replacement requires its own paint-graph bounds.
+    if (!replacement || *replacement<v1Bases) return {};
+    auto legacy=find(baseOffset,bases,glyph); if (!legacy) return {};
+    if (*legacy==bases) return native;
+    size_t at=baseOffset+6*(*legacy),first=word(at+2),count=word(at+4);
+    if (!reserve(2*count)) return {};
+    CGRect result=CGRectNull;
+    for (size_t i=0;i<count;++i) {
+      CGGlyph layer=word(layerOffset+4*(first+i));
+      CGRect box=CTFontGetBoundingRectsForGlyphs(font,kCTFontOrientationHorizontal,&layer,nullptr,1);
+      if (CGRectIsEmpty(box)) continue;
+      using UserRaycastMenuSVGGeometry::bounded;
+      if (!bounded(box.origin.x) || !bounded(box.origin.y) || !bounded(box.size.width) || !bounded(box.size.height)
+        || !bounded(CGRectGetMaxX(box)) || !bounded(CGRectGetMaxY(box))) return {};
+      result=CGRectIsNull(result) ? box : CGRectUnion(result,box);
+    }
+    return CGRectIsNull(result) ? CGRectZero : result;
+  }
+};
 inline CFStringRef baselineClass(UserRaycastMenuSVGTextBaseline::Kind kind) {
   using Kind=UserRaycastMenuSVGTextBaseline::Kind;
   switch (kind) {
@@ -143,6 +230,7 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
       if (!actual || CFGetTypeID(actual)!=CTFontGetTypeID()) return {};
       if (!reserve(1)) return {};
       const bool color=(CTFontGetSymbolicTraits(actual)&kCTFontTraitColorGlyphs)!=0;
+      ColorBounds colorBounds{actual,reserve};
       double baseline=0;
       using Baseline=UserRaycastMenuSVGTextBaseline::Kind;
       if (owner && (owner->baseline==Baseline::Middle || owner->baseline==Baseline::Before || owner->baseline==Baseline::After)) {
@@ -166,7 +254,9 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
         if (indices[i]<source.location || indices[i]>=source.location+source.length || !bounded(positions[i].x) || !bounded(positions[i].y) || !reserve(1)) return {};
         if (color) {
           if (!reserve(3)) return {};
-          CGRect box=CTFontGetBoundingRectsForGlyphs(actual,kCTFontOrientationHorizontal,&glyphs[i],nullptr,1);
+          auto measured=colorBounds.resolve(glyphs[i],CTFontGetBoundingRectsForGlyphs(actual,kCTFontOrientationHorizontal,&glyphs[i],nullptr,1));
+          if (!measured) return {};
+          CGRect box=*measured;
           if (CGRectIsEmpty(box)) continue;
           if (!owner || NSUInteger(indices[i])<owner->range.location || NSUInteger(indices[i])-owner->range.location>=owner->range.length
             || UserRaycastMenuSVGTextSpace::bidiControl([text characterAtIndex:NSUInteger(indices[i])])) return {};
