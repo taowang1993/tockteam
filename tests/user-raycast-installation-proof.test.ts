@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { runInNewContext } from 'node:vm'
+import { runInNewContext, Script } from 'node:vm'
 import { createHash } from 'node:crypto'
 import { test } from 'node:test'
 import ts from 'typescript'
@@ -10,6 +10,25 @@ import { UserRaycastCommandOwner as OwnerEngine } from '../src/user-raycast-comm
 import { snapshotUserRaycastSymbolCatalogPage } from '../src/user-raycast-symbol-picker-contract.ts'
 // @ts-expect-error First-party non-launching proof generator.
 import { commandOwnerMain } from '../scripts/user-raycast-command-owner-proof.mjs'
+
+test('both independent installation commands parse before a runtime starts', () => {
+  const source = ts.createSourceFile('capture.mjs', readFileSync(new URL('../scripts/user-raycast-installation-proof.mjs', import.meta.url), 'utf8'), ts.ScriptTarget.ES2024, true)
+  const initializers = new Map<string, string>()
+  const find = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) && ['prefix', 'source', 'target'].includes(node.name.getText(source))) {
+      assert.equal(initializers.has(node.name.getText(source)), false)
+      initializers.set(node.name.getText(source), node.initializer!.getText(source))
+    }
+    ts.forEachChild(node, find)
+  }
+  find(source); assert.equal(initializers.size, 3)
+  const prefix = runInNewContext(`(${initializers.get('prefix')})`)
+  for (const name of ['source', 'target']) {
+    const command = runInNewContext(`(${initializers.get(name)})`, { prefix })
+    assert.equal(typeof command, 'string')
+    assert.doesNotThrow(() => new Script(command, { filename: `${name}.cjs` }), `${name} must parse without executing its code`)
+  }
+})
 
 function measurementChecks(narrow: boolean): (measurement: unknown, options?: { narrow?: boolean }) => { check: string }[] {
   const source = ts.createSourceFile('capture.mjs', readFileSync(new URL('../scripts/user-raycast-installation-proof.mjs', import.meta.url), 'utf8'), ts.ScriptTarget.ES2024, true)
