@@ -1,0 +1,560 @@
+{
+  "schema": "installed-selection-main-display/v1",
+  "issue": "tockteam-qwzg.8.13.8.3",
+  "sourceRevision": "83d30db606e6b9ac0083c00ced2403090fc612c1",
+  "scope": "Two actual independently stored first-party installs through unchanged selected production catalog/selection/command-owner constructors, state/select/preferencesGet/preferencesUpdate/preferencesPick/open/mutate/close, production preload/IPC/guard, real Node children and inert renderer. Preference chooser replies and application metadata are controlled first-party fixtures, alongside simulated permissions and close refusals. No actual native dialog, dismissal or application read, full Desktop/root search/menu, third-party, installed or human acceptance.",
+  "finiteChecksAccepted": true,
+  "wholeGoalComplete": false,
+  "normalAppExitVerified": false,
+  "signedInstalledAppVerified": false,
+  "nativeSheetOrMacOSAutomationVerified": false,
+  "humanAcceptance": false,
+  "actual": {
+    "themes": [
+      "builtin-dark",
+      "builtin-light",
+      "navy-dark",
+      "navy-light",
+      "jade-dark",
+      "jade-light",
+      "ember-dark",
+      "ember-light"
+    ],
+    "screenshots": 20,
+    "measurements": 18,
+    "commandGroups": 17,
+    "fakeConsentRequests": 16,
+    "fakeChooserOutcomes": 26,
+    "simulatedApplicationMetadataReads": 16,
+    "nativeCalls": 0,
+    "maxCommands": 1,
+    "errors": [],
+    "requests": [],
+    "measurementFailures": [],
+    "observedActors": 35,
+    "ownedGroupCertificates": [
+      {
+        "pid": 58167,
+        "identity": "58167:Fri Nov 13 06:07:21 2026",
+        "retired": true
+      },
+      {
+        "pid": 58207,
+        "identity": "58207:Fri Nov 13 06:07:23 2026",
+        "retired": true
+      }
+    ],
+    "outerRetired": true,
+    "protectedFiles": 17182,
+    "changedProtectedFiles": [],
+    "securityAgentAppeared": false
+  },
+  "integrity": {
+    "uniquePreparedInputs": 1899,
+    "finalGeneratedFiles": 4,
+    "mainEntryVerified": true,
+    "commandFiles": 4,
+    "all20PNGBytesAndGeometryVerified": true,
+    "noUnexpectedFeedback": true,
+    "privateInventory": {
+      "entries": 293,
+      "files": 235,
+      "symlinks": 0,
+      "bytes": 60936,
+      "sha256": "c942ede46341d1e25cc850a0db4d10fb3c37b052dd91ddebe824fc7266f6c3ac"
+    },
+    "protectedFiles": 17182,
+    "observedActors": 35,
+    "allCachedCertificatesPositive": true,
+    "visualQA": {
+      "palettes": 16,
+      "special": 4,
+      "all20Inspected": true,
+      "visualAcceptedAtFiniteScope": true,
+      "rootSpecialImages": [
+        {
+          "file": "installed-preferences-pending.png",
+          "bytes": 207685,
+          "sha256": "e84aa8e8994234155554a4b23d9aaaccd1d552a49c4bfa4ce28aedaf8a36e7ea"
+        },
+        {
+          "file": "installed-command-handoff.png",
+          "bytes": 172327,
+          "sha256": "c856f23a2ff8f96f59c5e5b696fef0c3f001a2774298b4de712f5f15040f716b"
+        },
+        {
+          "file": "installed-selection-pending.png",
+          "bytes": 253431,
+          "sha256": "5d8f20c6278dddb1fd0f82a02bbed329646b9de2fb7e8dfce5f19da25f362ce1"
+        },
+        {
+          "file": "installed-selection-refused.png",
+          "bytes": 249915,
+          "sha256": "31b28b31a95d55b381263da4e0560d9f5aa1810669ea235e1a3a776866f08868"
+        }
+      ],
+      "limitations": "Viewport screenshots; lower content may continue below the visible viewport. Refusal feedback and full Target values also have retained DOM assertions; no human/native/installed acceptance."
+    },
+    "wholeGoalComplete": false
+  },
+  "checks": {
+    "relatedTests": 150,
+    "skips": 0,
+    "fullNonincrementalTypecheck": 0,
+    "rootAndIndependentAllThreeReferenceSourceAndLaunchReviews": true
+  },
+  "historicalFlagsPreserved": {
+    "rawCaptureCleanupPending": true,
+    "rawCapturePublication": false,
+    "rawSupervisorPublication": false
+  },
+  "priorAttempt8": {
+    "automatedPass": true,
+    "visualAccepted": false,
+    "sourceRevision": "f6533663456e77e7f349ccdf6b537f757a052773",
+    "cause": "Stale focus IPC error feedback visible above the correct Target form",
+    "originalFlagsUnchanged": true
+  },
+  "artifacts": [
+    {
+      "name": "actual-result.json.gz",
+      "bytes": 707210,
+      "sha256": "d44b78dfd49b96100145a1bca8321e072fb96ddc846a3e05fdf466d2a2a1dd4d",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/result.json",
+        "bytes": 4139476,
+        "sha256": "6b19de2ad632bf4fab281f066d957fd6b6612735168c7b2b7f3c2e070affe52e",
+        "encoding": "gzip byte copy"
+      }
+    },
+    {
+      "name": "actual-capture.json.gz",
+      "bytes": 23545,
+      "sha256": "45737812f28617b358cba23d80bc3b34256039a3194abb1423620164bbce17a5",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/proof.json",
+        "bytes": 680637,
+        "sha256": "5e64145e679ab6451f771dba088a4d03b964d5a58aced894ddd4fa63f92ba6f2",
+        "encoding": "gzip byte copy"
+      }
+    },
+    {
+      "name": "actual-manager.json.gz",
+      "bytes": 3115,
+      "sha256": "5fea7909cf24cda43fe995f38be5aac1ad048f57420103439f701077d1282591",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/manager-proof.json",
+        "bytes": 88671,
+        "sha256": "4a5223638eb872c94e48119a72b774e801da41b90960998b530c851ae499746e",
+        "encoding": "gzip byte copy"
+      }
+    },
+    {
+      "name": "actual-prepared.json.gz",
+      "bytes": 96646,
+      "sha256": "dc7ab5321106bfebba4c238ebfb65d72f539669d803dd1a102c87f8bb0a69702",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/prepared.json",
+        "bytes": 483245,
+        "sha256": "e597ec166f7339c3662583e4493b1560d289f911a70459eb5d8f458d11786f5d",
+        "encoding": "gzip byte copy"
+      }
+    },
+    {
+      "name": "actual-outer-result.json.gz",
+      "bytes": 826,
+      "sha256": "89c01780065c279a54fc645cb22cb51217849541d22b9e20309c8fe9f2a7fef5",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/installation-main-display.noindex-attempt9.JCWoEw/actual-outer-result.json",
+        "bytes": 1626,
+        "sha256": "5fbcdbee7f1367cb8f2f0b0f2fc561a9932dbd90d855c56ce5702dab8e92c889",
+        "encoding": "gzip byte copy"
+      }
+    },
+    {
+      "name": "private-runtime-inventory.json.gz",
+      "bytes": 8100,
+      "sha256": "746bcaea5304eadb9084f55d6a5569cc80e3170dcf2fc14f53d346a52c62828a",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/installation-main-display.noindex-attempt9.JCWoEw/private-runtime-inventory.json",
+        "bytes": 60936,
+        "sha256": "c942ede46341d1e25cc850a0db4d10fb3c37b052dd91ddebe824fc7266f6c3ac",
+        "encoding": "gzip byte copy"
+      }
+    },
+    {
+      "name": "red-focus-feedback.tap.gz",
+      "bytes": 1593,
+      "sha256": "d33d07a0d83cac6e4e8d83210f1aff850a6b3a5b6bbed5279213b16547fbeaf0",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/installation-main-display.noindex-LGFw7b/installation-focus-feedback-red.tap",
+        "bytes": 5637,
+        "sha256": "36432f91bf00285ea8a88bb72deb6d61c2d50fe0afe37826f0cd751fab204481",
+        "encoding": "gzip byte copy"
+      }
+    },
+    {
+      "name": "red-callback-retention.tap.gz",
+      "bytes": 1618,
+      "sha256": "232afa7b97ae29c2b8d7b7e2a3d18b6442c5f1be917fbd92bc141ece8d5d9b4b",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/installation-main-display.noindex-LGFw7b/installation-focus-callback-retention-red.tap",
+        "bytes": 6173,
+        "sha256": "925402236cc9071df07800d61cb3f450083bd7eea1ff435c8201f5e1622d0842",
+        "encoding": "gzip byte copy"
+      }
+    },
+    {
+      "name": "red-visible-feedback.tap.gz",
+      "bytes": 1018,
+      "sha256": "916a0a5b502fd817856f891a3e84b0f826ff41718f1ddb725c7c9dc3cccdbda0",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/installation-main-display.noindex-LGFw7b/installation-visible-feedback-red.tap",
+        "bytes": 2066,
+        "sha256": "58884f815d8c4de981a638306e283107ea5192173cb0f981a67444ff03e5acfc",
+        "encoding": "gzip byte copy"
+      }
+    },
+    {
+      "name": "related-tests.tap.gz",
+      "bytes": 5639,
+      "sha256": "cdce0f81c757d0cae5a71a717b9c6ccaa91589f32dc958dac174f6b3cf1709ae",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/installation-main-display.noindex-LGFw7b/installation-stale-notification-final-related.tap",
+        "bytes": 15770,
+        "sha256": "2a06754c17de32c6d9256e74d561db0d67398887d3e01afa4aee0a1fab656ee1",
+        "encoding": "gzip byte copy"
+      }
+    },
+    {
+      "name": "initial-test-typing-error.txt.gz",
+      "bytes": 159,
+      "sha256": "da093505baf74e1c05d51e5b1046bc5bf2eac8995c06222e8b062d975596b7a9",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/installation-main-display.noindex-LGFw7b/installation-stale-notification-final-types.tap",
+        "bytes": 410,
+        "sha256": "214fd8a986aeaeed002a62d7d022bf72d1e1fa46d8b38c39db67953a658b8442",
+        "encoding": "gzip byte copy"
+      }
+    },
+    {
+      "name": "launch-inputs.json",
+      "bytes": 13897,
+      "sha256": "b23dd67722c08dd42ac0baed8f5516b579effb1d27a26062ab9c79db1cd0c680",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/installation-main-display.noindex-attempt9.JCWoEw/launch-inputs-bound.json",
+        "bytes": 13897,
+        "sha256": "b23dd67722c08dd42ac0baed8f5516b579effb1d27a26062ab9c79db1cd0c680",
+        "encoding": "byte copy"
+      }
+    },
+    {
+      "name": "run-actual.mjs",
+      "bytes": 5575,
+      "sha256": "3185c090a37a2baa16bd0dc3c31717c7cfc19c686681e9a2f1cfd4551fc29261",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/installation-main-display.noindex-attempt9.JCWoEw/run-actual-bound.mjs",
+        "bytes": 5575,
+        "sha256": "3185c090a37a2baa16bd0dc3c31717c7cfc19c686681e9a2f1cfd4551fc29261",
+        "encoding": "byte copy"
+      }
+    },
+    {
+      "name": "root-integrity.json",
+      "bytes": 1582,
+      "sha256": "f01c3e8c005518f61c9380796558c027f98949cccf6129bc03829c2ddc8b5015",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/installation-main-display.noindex-attempt9.JCWoEw/root-postrun-integrity.json",
+        "bytes": 1582,
+        "sha256": "f01c3e8c005518f61c9380796558c027f98949cccf6129bc03829c2ddc8b5015",
+        "encoding": "byte copy"
+      }
+    },
+    {
+      "name": "palette-visual-qa.json",
+      "bytes": 9562,
+      "sha256": "e7dcb9f540b9aed5e844259a5852b436c1b8676d6d5d4b3755eb1678088593c0",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/installation-main-display.noindex-attempt9.JCWoEw/palette-visual-qa-attempt9.json",
+        "bytes": 9562,
+        "sha256": "e7dcb9f540b9aed5e844259a5852b436c1b8676d6d5d4b3755eb1678088593c0",
+        "encoding": "byte copy"
+      }
+    },
+    {
+      "name": "source-checkpoint.json",
+      "bytes": 1304,
+      "sha256": "4320ddd7c89fe78efccdbbf8b8994915edeb8b0e2823b6bf4073e680d4a653bf",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/installation-main-display.noindex-LGFw7b/stale-notification-fix-commit.json",
+        "bytes": 1304,
+        "sha256": "4320ddd7c89fe78efccdbbf8b8994915edeb8b0e2823b6bf4073e680d4a653bf",
+        "encoding": "byte copy"
+      }
+    },
+    {
+      "name": "related-tests.json",
+      "bytes": 948,
+      "sha256": "395da7c1ed13a647698fd3c1ada64970e066346ccd53e935cb914b3c99cfb415",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/installation-main-display.noindex-LGFw7b/installation-stale-notification-final-related.json",
+        "bytes": 948,
+        "sha256": "395da7c1ed13a647698fd3c1ada64970e066346ccd53e935cb914b3c99cfb415",
+        "encoding": "byte copy"
+      }
+    },
+    {
+      "name": "types.json",
+      "bytes": 429,
+      "sha256": "b888cba9e5cdb9b1868093b406767c1bacdb8392bb592c1438dcaa21414d277a",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/installation-main-display.noindex-LGFw7b/installation-stale-notification-final-types-corrected.json",
+        "bytes": 429,
+        "sha256": "b888cba9e5cdb9b1868093b406767c1bacdb8392bb592c1438dcaa21414d277a",
+        "encoding": "byte copy"
+      }
+    },
+    {
+      "name": "prior-attempt8-visual-assessment.json",
+      "bytes": 1249,
+      "sha256": "9d8cc150f5de612aa1cedc1ee73d0135a3ac6329df6f71d88dc7d3145ab0fd0d",
+      "origin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/installation-main-display.noindex-1hv3Db/actual-visual-assessment.json",
+        "bytes": 1249,
+        "sha256": "9d8cc150f5de612aa1cedc1ee73d0135a3ac6329df6f71d88dc7d3145ab0fd0d",
+        "encoding": "byte copy"
+      }
+    },
+    {
+      "name": "prior-attempt8-stale-feedback.png",
+      "bytes": 180515,
+      "sha256": "13ec8a79d74f935b1d52b186d6f9a296d34c830e1dd61bf0fe04d94da37c4932",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-z8MWag/unpublished/installed-command-handoff.png",
+        "bytes": 180515,
+        "sha256": "13ec8a79d74f935b1d52b186d6f9a296d34c830e1dd61bf0fe04d94da37c4932",
+        "encoding": "byte copy"
+      }
+    },
+    {
+      "name": "images/installed-extension-builtin-dark.png",
+      "bytes": 265986,
+      "sha256": "384a6fa9ba9383aad14f1d1f6acd11ad58393b8a893e8eaa7259d5b68f08316d",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-extension-builtin-dark.png",
+        "bytes": 265986,
+        "sha256": "384a6fa9ba9383aad14f1d1f6acd11ad58393b8a893e8eaa7259d5b68f08316d",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-preferences-builtin-dark.png",
+      "bytes": 176302,
+      "sha256": "94cc323d6dfb80e70df2f51b55b4c511d265f2e8f919e0e99222888d81c785a9",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-builtin-dark.png",
+        "bytes": 176302,
+        "sha256": "94cc323d6dfb80e70df2f51b55b4c511d265f2e8f919e0e99222888d81c785a9",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-extension-builtin-light.png",
+      "bytes": 279572,
+      "sha256": "43dabe2694406ab04fca02a8e95a8d308b8a3ef4dd46b8c8af991939215a8c64",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-extension-builtin-light.png",
+        "bytes": 279572,
+        "sha256": "43dabe2694406ab04fca02a8e95a8d308b8a3ef4dd46b8c8af991939215a8c64",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-preferences-builtin-light.png",
+      "bytes": 176018,
+      "sha256": "cbb8466fe113cc1851e03ee78d84ab35ff03ec414f7a6b77e9acef1fb427e93c",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-builtin-light.png",
+        "bytes": 176018,
+        "sha256": "cbb8466fe113cc1851e03ee78d84ab35ff03ec414f7a6b77e9acef1fb427e93c",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-extension-navy-dark.png",
+      "bytes": 289259,
+      "sha256": "c7599388cd047b0c3e6fdb25a62ca5439d9956e99fd53466832071495b9ed641",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-extension-navy-dark.png",
+        "bytes": 289259,
+        "sha256": "c7599388cd047b0c3e6fdb25a62ca5439d9956e99fd53466832071495b9ed641",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-preferences-navy-dark.png",
+      "bytes": 181808,
+      "sha256": "9707148c8bd6e355e54a7f71f8e3bd90bd564c6ad0a2ca858bc5c02a30acca49",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-navy-dark.png",
+        "bytes": 181808,
+        "sha256": "9707148c8bd6e355e54a7f71f8e3bd90bd564c6ad0a2ca858bc5c02a30acca49",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-extension-navy-light.png",
+      "bytes": 290011,
+      "sha256": "ea12a8f46c8bb37f015a4df805bf83e9e5981d89917ab12395d7111e2c2934f7",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-extension-navy-light.png",
+        "bytes": 290011,
+        "sha256": "ea12a8f46c8bb37f015a4df805bf83e9e5981d89917ab12395d7111e2c2934f7",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-preferences-navy-light.png",
+      "bytes": 182558,
+      "sha256": "e573c294dce60370082ac7cde33caacc9614dd89d21cf82f2d4bd543533c9d44",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-navy-light.png",
+        "bytes": 182558,
+        "sha256": "e573c294dce60370082ac7cde33caacc9614dd89d21cf82f2d4bd543533c9d44",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-extension-jade-dark.png",
+      "bytes": 290591,
+      "sha256": "94d98beb4e04ae907aaa049e4532d1e947cb9c3a774d38167860d9278c93a163",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-extension-jade-dark.png",
+        "bytes": 290591,
+        "sha256": "94d98beb4e04ae907aaa049e4532d1e947cb9c3a774d38167860d9278c93a163",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-preferences-jade-dark.png",
+      "bytes": 181867,
+      "sha256": "845dc33a07fb7e469553a7606bd7e23e2e187382b682bc292534121643f77ef6",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-jade-dark.png",
+        "bytes": 181867,
+        "sha256": "845dc33a07fb7e469553a7606bd7e23e2e187382b682bc292534121643f77ef6",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-extension-jade-light.png",
+      "bytes": 290143,
+      "sha256": "1c98068aa8b0bf6acf3bba2bd2a8997c5ef1986ac267cd2c9bdda54cbde8730e",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-extension-jade-light.png",
+        "bytes": 290143,
+        "sha256": "1c98068aa8b0bf6acf3bba2bd2a8997c5ef1986ac267cd2c9bdda54cbde8730e",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-preferences-jade-light.png",
+      "bytes": 181831,
+      "sha256": "a0bbf3fa2b8280c9390399bd169151471b91be64f2570ec0b3dd013acbba1f6f",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-jade-light.png",
+        "bytes": 181831,
+        "sha256": "a0bbf3fa2b8280c9390399bd169151471b91be64f2570ec0b3dd013acbba1f6f",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-extension-ember-dark.png",
+      "bytes": 290990,
+      "sha256": "f15b5bc5702dec6a8668c8da233a237e46cdb06e4ff7556d82d65ae82f43b88f",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-extension-ember-dark.png",
+        "bytes": 290990,
+        "sha256": "f15b5bc5702dec6a8668c8da233a237e46cdb06e4ff7556d82d65ae82f43b88f",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-preferences-ember-dark.png",
+      "bytes": 182352,
+      "sha256": "6005d3b13ba935e4f5c7473b08cbe102340eb0abb2d002b30f85f5680ae71d65",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-ember-dark.png",
+        "bytes": 182352,
+        "sha256": "6005d3b13ba935e4f5c7473b08cbe102340eb0abb2d002b30f85f5680ae71d65",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-extension-ember-light.png",
+      "bytes": 290626,
+      "sha256": "ccb616db941ed4629200016a2b76bd5e813740ebeaf46a53da48e2e0359905a8",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-extension-ember-light.png",
+        "bytes": 290626,
+        "sha256": "ccb616db941ed4629200016a2b76bd5e813740ebeaf46a53da48e2e0359905a8",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-preferences-ember-light.png",
+      "bytes": 182296,
+      "sha256": "c6270a3b4ca2dcdeee70390b3d30cd2b40695d1e6e7ab3f71812e768915bedc0",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-ember-light.png",
+        "bytes": 182296,
+        "sha256": "c6270a3b4ca2dcdeee70390b3d30cd2b40695d1e6e7ab3f71812e768915bedc0",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-preferences-pending.png",
+      "bytes": 207685,
+      "sha256": "e84aa8e8994234155554a4b23d9aaaccd1d552a49c4bfa4ce28aedaf8a36e7ea",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-pending.png",
+        "bytes": 207685,
+        "sha256": "e84aa8e8994234155554a4b23d9aaaccd1d552a49c4bfa4ce28aedaf8a36e7ea",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-command-handoff.png",
+      "bytes": 172327,
+      "sha256": "c856f23a2ff8f96f59c5e5b696fef0c3f001a2774298b4de712f5f15040f716b",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-command-handoff.png",
+        "bytes": 172327,
+        "sha256": "c856f23a2ff8f96f59c5e5b696fef0c3f001a2774298b4de712f5f15040f716b",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-selection-pending.png",
+      "bytes": 253431,
+      "sha256": "5d8f20c6278dddb1fd0f82a02bbed329646b9de2fb7e8dfce5f19da25f362ce1",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-selection-pending.png",
+        "bytes": 253431,
+        "sha256": "5d8f20c6278dddb1fd0f82a02bbed329646b9de2fb7e8dfce5f19da25f362ce1",
+        "encoding": "unaltered PNG"
+      }
+    },
+    {
+      "name": "images/installed-selection-refused.png",
+      "bytes": 249915,
+      "sha256": "31b28b31a95d55b381263da4e0560d9f5aa1810669ea235e1a3a776866f08868",
+      "origin": {
+        "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-selection-refused.png",
+        "bytes": 249915,
+        "sha256": "31b28b31a95d55b381263da4e0560d9f5aa1810669ea235e1a3a776866f08868",
+        "encoding": "unaltered PNG"
+      }
+    }
+  ]
+}

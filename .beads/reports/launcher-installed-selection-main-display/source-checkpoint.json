@@ -1,0 +1,42 @@
+{
+  "head": "83d30db606e6b9ac0083c00ced2403090fc612c1",
+  "pins": [
+    {
+      "path": "scripts/user-raycast-installation-proof.mjs",
+      "bytes": 30679,
+      "sha256": "2fe51189617f6cee794f2c1101fd52205b673fd1452ef28216cb56dc48c3f38b"
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "bytes": 154599,
+      "sha256": "ead144adb1ffbda4e2bf6d238f721e43e6193308bfc69a539ee6de5dc81076d2"
+    },
+    {
+      "path": "tests/user-raycast-form-renderer.test.ts",
+      "bytes": 35335,
+      "sha256": "5a8a09db11ae49b4433c32264b143a5655b651ec54aa149da771c50b7ccde582"
+    },
+    {
+      "path": "tests/user-raycast-installation-proof.test.ts",
+      "bytes": 23296,
+      "sha256": "0dbc5496cacbf6e3ad9da9008059ffe6f3bc49143f7d96ff488f1381b198dd2c"
+    }
+  ],
+  "output": "[main 83d30db6] Clear stale form notification feedback after view updates\n 4 files changed, 85 insertions(+), 14 deletions(-)\n",
+  "rootReview": {
+    "allThreeReferencesApplied": true,
+    "remainingFindings": 0
+  },
+  "independentReview": {
+    "agent": "/root/submenu_launch_review",
+    "allThreeReferencesApplied": true,
+    "remainingFindings": 0
+  },
+  "verification": {
+    "relatedTests": 150,
+    "skipped": 0,
+    "fullNonincrementalTypes": 0,
+    "setupTypeFailurePreserved": true
+  },
+  "clean": true
+}

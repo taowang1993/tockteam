@@ -1,0 +1,48 @@
+{
+  "uniquePreparedInputs": 1899,
+  "finalGeneratedFiles": 4,
+  "mainEntryVerified": true,
+  "commandFiles": 4,
+  "all20PNGBytesAndGeometryVerified": true,
+  "noUnexpectedFeedback": true,
+  "privateInventory": {
+    "entries": 293,
+    "files": 235,
+    "symlinks": 0,
+    "bytes": 60936,
+    "sha256": "c942ede46341d1e25cc850a0db4d10fb3c37b052dd91ddebe824fc7266f6c3ac"
+  },
+  "protectedFiles": 17182,
+  "observedActors": 35,
+  "allCachedCertificatesPositive": true,
+  "visualQA": {
+    "palettes": 16,
+    "special": 4,
+    "all20Inspected": true,
+    "visualAcceptedAtFiniteScope": true,
+    "rootSpecialImages": [
+      {
+        "file": "installed-preferences-pending.png",
+        "bytes": 207685,
+        "sha256": "e84aa8e8994234155554a4b23d9aaaccd1d552a49c4bfa4ce28aedaf8a36e7ea"
+      },
+      {
+        "file": "installed-command-handoff.png",
+        "bytes": 172327,
+        "sha256": "c856f23a2ff8f96f59c5e5b696fef0c3f001a2774298b4de712f5f15040f716b"
+      },
+      {
+        "file": "installed-selection-pending.png",
+        "bytes": 253431,
+        "sha256": "5d8f20c6278dddb1fd0f82a02bbed329646b9de2fb7e8dfce5f19da25f362ce1"
+      },
+      {
+        "file": "installed-selection-refused.png",
+        "bytes": 249915,
+        "sha256": "31b28b31a95d55b381263da4e0560d9f5aa1810669ea235e1a3a776866f08868"
+      }
+    ],
+    "limitations": "Viewport screenshots; lower content may continue below the visible viewport. Refusal feedback and full Target values also have retained DOM assertions; no human/native/installed acceptance."
+  },
+  "wholeGoalComplete": false
+}

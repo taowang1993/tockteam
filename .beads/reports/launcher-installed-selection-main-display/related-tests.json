@@ -1,0 +1,28 @@
+{
+  "args": [
+    "--experimental-strip-types",
+    "--test",
+    "tests/user-raycast-form-renderer.test.ts",
+    "tests/user-raycast-command-owner-renderer.test.ts",
+    "tests/user-raycast-form-files-renderer.test.ts",
+    "tests/user-raycast-form-date-renderer.test.ts",
+    "tests/user-raycast-form-choice-picker-renderer.test.ts",
+    "tests/user-raycast-renderer.test.ts",
+    "tests/user-raycast-preferences-renderer.test.ts",
+    "tests/user-raycast-preferences-dialog.test.ts",
+    "tests/user-raycast-installation-proof.test.ts",
+    "tests/user-raycast-command-owner-proof.test.ts",
+    "tests/user-raycast-main-display-proof.test.ts"
+  ],
+  "code": 0,
+  "signal": null,
+  "ownedGroupRetired": true,
+  "stdout": {
+    "bytes": 15770,
+    "sha256": "2a06754c17de32c6d9256e74d561db0d67398887d3e01afa4aee0a1fab656ee1"
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

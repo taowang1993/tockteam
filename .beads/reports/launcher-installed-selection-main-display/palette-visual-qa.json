@@ -1,0 +1,151 @@
+{
+  "schema": "main-display-attempt9-palette-visual-qa/v1",
+  "scope": "visual review of the 16 named original palette PNGs only; no numerical contrast/focus/geometry, native behavior, broader human acceptance, or full-goal claim",
+  "allRequestedImagesInspected": true,
+  "images": [
+    {
+      "name": "installed-extension-builtin-dark.png",
+      "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-extension-builtin-dark.png",
+      "bytes": 265986,
+      "sha256": "384a6fa9ba9383aad14f1d1f6acd11ad58393b8a893e8eaa7259d5b68f08316d",
+      "inspectedWith": "view_image",
+      "renders": true,
+      "visualFinding": "builtin dark palette is plausible; extension form text and visible controls render clearly. No unexpected feedback, blank/corrupt frame, or in-viewport control clipping observed."
+    },
+    {
+      "name": "installed-extension-builtin-light.png",
+      "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-extension-builtin-light.png",
+      "bytes": 279572,
+      "sha256": "43dabe2694406ab04fca02a8e95a8d308b8a3ef4dd46b8c8af991939215a8c64",
+      "inspectedWith": "view_image",
+      "renders": true,
+      "visualFinding": "builtin light palette is plausible; extension form text and visible controls render clearly. No unexpected feedback, blank/corrupt frame, or in-viewport control clipping observed."
+    },
+    {
+      "name": "installed-extension-navy-dark.png",
+      "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-extension-navy-dark.png",
+      "bytes": 289259,
+      "sha256": "c7599388cd047b0c3e6fdb25a62ca5439d9956e99fd53466832071495b9ed641",
+      "inspectedWith": "view_image",
+      "renders": true,
+      "visualFinding": "navy dark palette is plausible; extension form text and visible controls render clearly. No unexpected feedback, blank/corrupt frame, or in-viewport control clipping observed."
+    },
+    {
+      "name": "installed-extension-navy-light.png",
+      "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-extension-navy-light.png",
+      "bytes": 290011,
+      "sha256": "ea12a8f46c8bb37f015a4df805bf83e9e5981d89917ab12395d7111e2c2934f7",
+      "inspectedWith": "view_image",
+      "renders": true,
+      "visualFinding": "navy light palette is plausible; extension form text and visible controls render clearly. No unexpected feedback, blank/corrupt frame, or in-viewport control clipping observed."
+    },
+    {
+      "name": "installed-extension-jade-dark.png",
+      "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-extension-jade-dark.png",
+      "bytes": 290591,
+      "sha256": "94d98beb4e04ae907aaa049e4532d1e947cb9c3a774d38167860d9278c93a163",
+      "inspectedWith": "view_image",
+      "renders": true,
+      "visualFinding": "jade dark palette is plausible; extension form text and visible controls render clearly. No unexpected feedback, blank/corrupt frame, or in-viewport control clipping observed."
+    },
+    {
+      "name": "installed-extension-jade-light.png",
+      "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-extension-jade-light.png",
+      "bytes": 290143,
+      "sha256": "1c98068aa8b0bf6acf3bba2bd2a8997c5ef1986ac267cd2c9bdda54cbde8730e",
+      "inspectedWith": "view_image",
+      "renders": true,
+      "visualFinding": "jade light palette is plausible; extension form text and visible controls render clearly. No unexpected feedback, blank/corrupt frame, or in-viewport control clipping observed."
+    },
+    {
+      "name": "installed-extension-ember-dark.png",
+      "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-extension-ember-dark.png",
+      "bytes": 290990,
+      "sha256": "f15b5bc5702dec6a8668c8da233a237e46cdb06e4ff7556d82d65ae82f43b88f",
+      "inspectedWith": "view_image",
+      "renders": true,
+      "visualFinding": "ember dark palette is plausible; extension form text and visible controls render clearly. No unexpected feedback, blank/corrupt frame, or in-viewport control clipping observed."
+    },
+    {
+      "name": "installed-extension-ember-light.png",
+      "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-extension-ember-light.png",
+      "bytes": 290626,
+      "sha256": "ccb616db941ed4629200016a2b76bd5e813740ebeaf46a53da48e2e0359905a8",
+      "inspectedWith": "view_image",
+      "renders": true,
+      "visualFinding": "ember light palette is plausible; extension form text and visible controls render clearly. No unexpected feedback, blank/corrupt frame, or in-viewport control clipping observed."
+    },
+    {
+      "name": "installed-preferences-builtin-dark.png",
+      "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-builtin-dark.png",
+      "bytes": 176302,
+      "sha256": "94cc323d6dfb80e70df2f51b55b4c511d265f2e8f919e0e99222888d81c785a9",
+      "inspectedWith": "view_image",
+      "renders": true,
+      "visualFinding": "builtin dark palette is plausible; visible preference labels and form render clearly. The saved-preference row continues below the scrolled viewport; no unexpected feedback, blank/corrupt frame, or in-viewport control clipping observed."
+    },
+    {
+      "name": "installed-preferences-builtin-light.png",
+      "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-builtin-light.png",
+      "bytes": 176018,
+      "sha256": "cbb8466fe113cc1851e03ee78d84ab35ff03ec414f7a6b77e9acef1fb427e93c",
+      "inspectedWith": "view_image",
+      "renders": true,
+      "visualFinding": "builtin light palette is plausible; visible preference labels and form render clearly. The saved-preference row continues below the scrolled viewport; no unexpected feedback, blank/corrupt frame, or in-viewport control clipping observed."
+    },
+    {
+      "name": "installed-preferences-navy-dark.png",
+      "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-navy-dark.png",
+      "bytes": 181808,
+      "sha256": "9707148c8bd6e355e54a7f71f8e3bd90bd564c6ad0a2ca858bc5c02a30acca49",
+      "inspectedWith": "view_image",
+      "renders": true,
+      "visualFinding": "navy dark palette is plausible; visible preference labels and form render clearly. The saved-preference row continues below the scrolled viewport; no unexpected feedback, blank/corrupt frame, or in-viewport control clipping observed."
+    },
+    {
+      "name": "installed-preferences-navy-light.png",
+      "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-navy-light.png",
+      "bytes": 182558,
+      "sha256": "e573c294dce60370082ac7cde33caacc9614dd89d21cf82f2d4bd543533c9d44",
+      "inspectedWith": "view_image",
+      "renders": true,
+      "visualFinding": "navy light palette is plausible; visible preference labels and form render clearly. The saved-preference row continues below the scrolled viewport; no unexpected feedback, blank/corrupt frame, or in-viewport control clipping observed."
+    },
+    {
+      "name": "installed-preferences-jade-dark.png",
+      "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-jade-dark.png",
+      "bytes": 181867,
+      "sha256": "845dc33a07fb7e469553a7606bd7e23e2e187382b682bc292534121643f77ef6",
+      "inspectedWith": "view_image",
+      "renders": true,
+      "visualFinding": "jade dark palette is plausible; visible preference labels and form render clearly. The saved-preference row continues below the scrolled viewport; no unexpected feedback, blank/corrupt frame, or in-viewport control clipping observed."
+    },
+    {
+      "name": "installed-preferences-jade-light.png",
+      "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-jade-light.png",
+      "bytes": 181831,
+      "sha256": "a0bbf3fa2b8280c9390399bd169151471b91be64f2570ec0b3dd013acbba1f6f",
+      "inspectedWith": "view_image",
+      "renders": true,
+      "visualFinding": "jade light palette is plausible; visible preference labels and form render clearly. The saved-preference row continues below the scrolled viewport; no unexpected feedback, blank/corrupt frame, or in-viewport control clipping observed."
+    },
+    {
+      "name": "installed-preferences-ember-dark.png",
+      "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-ember-dark.png",
+      "bytes": 182352,
+      "sha256": "6005d3b13ba935e4f5c7473b08cbe102340eb0abb2d002b30f85f5680ae71d65",
+      "inspectedWith": "view_image",
+      "renders": true,
+      "visualFinding": "ember dark palette is plausible; visible preference labels and form render clearly. The saved-preference row continues below the scrolled viewport; no unexpected feedback, blank/corrupt frame, or in-viewport control clipping observed."
+    },
+    {
+      "name": "installed-preferences-ember-light.png",
+      "path": "/private/tmp/raycast-main-display.noindex-jV9Oap/unpublished/installed-preferences-ember-light.png",
+      "bytes": 182296,
+      "sha256": "c6270a3b4ca2dcdeee70390b3d30cd2b40695d1e6e7ab3f71812e768915bedc0",
+      "inspectedWith": "view_image",
+      "renders": true,
+      "visualFinding": "ember light palette is plausible; visible preference labels and form render clearly. The saved-preference row continues below the scrolled viewport; no unexpected feedback, blank/corrupt frame, or in-viewport control clipping observed."
+    }
+  ]
+}

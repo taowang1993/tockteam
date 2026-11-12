@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "revision": "f6533663456e77e7f349ccdf6b537f757a052773",
+  "automation": {
+    "appChecksPassed": true,
+    "captureChecksPassed": true,
+    "outerStatus": {
+      "code": 0,
+      "signal": null
+    },
+    "positiveRetirement": true,
+    "securityAgentAppeared": false,
+    "changedProtectedFiles": 0
+  },
+  "visualAcceptance": {
+    "accepted": false,
+    "rootInspected": [
+      "installed-preferences-pending.png",
+      "installed-command-handoff.png",
+      "installed-selection-pending.png",
+      "installed-selection-refused.png"
+    ],
+    "lunaInspectedAll16PaletteFrames": true,
+    "finding": {
+      "file": "installed-command-handoff.png",
+      "bytes": 180515,
+      "sha256": "13ec8a79d74f935b1d52b186d6f9a296d34c830e1dd61bf0fe04d94da37c4932",
+      "text": "Error invoking remote method 'user-raycast:event': Error: Extension event is stale or busy",
+      "sourceLead": "Initial Target field focus reply belongs to revision0; LocalStorage effect advances rendered revision to1. Four DOM regression failures reproduced both focus/blur completion orders."
+    }
+  },
+  "originalReceiptsUnchanged": true,
+  "normalAppExitVerified": false,
+  "signedInstalledHumanAcceptance": false,
+  "wholeGoalComplete": false
+}
