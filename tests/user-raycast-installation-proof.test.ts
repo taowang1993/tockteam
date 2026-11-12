@@ -6,8 +6,63 @@ import { createHash } from 'node:crypto'
 import { test } from 'node:test'
 import ts from 'typescript'
 import { build, stop } from 'esbuild'
+import { UserRaycastCommandOwner as OwnerEngine } from '../src/user-raycast-command-owner.ts'
+import { snapshotUserRaycastSymbolCatalogPage } from '../src/user-raycast-symbol-picker-contract.ts'
 // @ts-expect-error First-party non-launching proof generator.
 import { commandOwnerMain } from '../scripts/user-raycast-command-owner-proof.mjs'
+
+test('the fixture can hold and refuse owner cleanup before any command runtime exists', async () => {
+  const source = ts.createSourceFile('fixture.ts', commandOwnerMain('/private/owned-proof', { installationSelection: true }), ts.ScriptTarget.ES2024, true)
+  let ownerClass = '', releaseWaits = ''
+  const find = (node: ts.Node): void => {
+    if (ts.isClassDeclaration(node) && node.name?.text === 'UserRaycastCommandOwner') ownerClass = node.getText(source)
+    if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'releaseProofWaits') releaseWaits = node.initializer!.getText(source)
+    ts.forEachChild(node, find)
+  }
+  find(source); assert.ok(releaseWaits)
+  const proof = { holdClose: true, rejectClose: true, closePending: false }
+  const context: Record<string, unknown> = { OwnerEngine, proof, closeGate: undefined, consentGate: undefined, pickerGate: undefined, write: () => {} }
+  const Subject = ownerClass ? runInNewContext(`(${ownerClass})`, context) as typeof OwnerEngine : OwnerEngine
+  const owner = new Subject({ get install(): never { throw Error('Inert cleanup must not read an installation') }, createManager: () => { throw Error('Inert cleanup must not create a runtime') }, isOwnerCurrent: () => true, onMessage: () => {} })
+  const closing = owner.close(); void closing.catch(() => {})
+  try {
+    await new Promise<void>(resolve => setImmediate(resolve))
+    assert.equal(owner.liveCommandCount, 0)
+    assert.equal(proof.closePending, true, 'The Owner boundary must hold cleanup even without a Manager')
+    ;(context.closeGate as { resolve: () => void }).resolve()
+    await assert.rejects(closing, /Controlled stop refusal/)
+    assert.equal(proof.closePending, false)
+    proof.holdClose = true; proof.rejectClose = true
+    const release = runInNewContext(`(${releaseWaits})`, context) as () => void
+    release()
+    assert.equal(proof.holdClose, false); assert.equal(proof.rejectClose, false)
+    await owner.close()
+  } finally {
+    proof.holdClose = false; proof.rejectClose = false
+    ;(context.closeGate as { resolve: () => void } | undefined)?.resolve()
+    await closing.catch(() => {}); await owner.close()
+  }
+})
+
+test('the isolated installation UI receives an empty owner-bound symbol page without native lookup', async () => {
+  const source = ts.createSourceFile('fixture.ts', commandOwnerMain('/private/owned-proof', { installationSelection: true }), ts.ScriptTarget.ES2024, true)
+  let provider = ''
+  const find = (node: ts.Node): void => {
+    if (ts.isCallExpression(node) && node.expression.getText(source) === 'registerUserRaycastIpcHandlers') {
+      for (const property of (node.arguments[0] as ts.ObjectLiteralExpression).properties) if (ts.isPropertyAssignment(property) && property.name.getText(source) === 'symbolCatalog') provider = property.initializer.getText(source)
+    }
+    ts.forEachChild(node, find)
+  }
+  find(source); assert.ok(provider, 'The current renderer metadata request needs its fixture provider')
+  const read = runInNewContext(`(${provider})`, { assert }) as (owner: object, request: object, current: () => boolean) => Promise<unknown>
+  for (const category of ['suggested', 'all']) {
+    const request = { query: '', category, offset: 0 }
+    const page = snapshotUserRaycastSymbolCatalogPage(JSON.parse(JSON.stringify(await read({}, request, () => true))))
+    assert.ok(page); assert.deepEqual(page.request, request); assert.equal(page.source, 'suggested')
+    assert.equal(page.symbols.length, 0); assert.equal(page.total, 0); assert.equal(page.hasMore, false)
+  }
+  await assert.rejects(read({}, { query: '', category: 'suggested', offset: 0 }, () => false))
+})
 
 test('the generated installation Main resolves its fixture providers before an app can start', () => {
   const virtual = fileURLToPath(new URL('../scripts/installation-proof.virtual.ts', import.meta.url))
