@@ -130,14 +130,16 @@ export async function captureInstallationPreview(root, scope) {
       await shot('installed-preferences-' + theme.file + '.png', theme)
       if (theme.file === 'builtin-dark') {
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 949, deviceScaleFactor: 2, mobile: false }); const narrow = await page.evaluate(measureInstallations, '[data-user-raycast-preferences]')
+        proof.observations.push({ phase: '320-css-pixel-preferences', measurement: narrow })
         for (const control of narrow.controls) assert.ok(control.bounds.x >= 0 && control.bounds.right <= 321 && control.bounds.scroll <= control.bounds.client + 1, 'Narrow preference control overflow')
-        proof.observations.push({ phase: '320-css-pixel-preferences', measurement: narrow }); await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1512, height: 949, deviceScaleFactor: 2, mobile: false })
+        await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1512, height: 949, deviceScaleFactor: 2, mobile: false })
       }
       await button('Close Preferences').click()
       if (theme.file === 'builtin-dark') {
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 949, deviceScaleFactor: 2, mobile: false }); const narrow = await page.evaluate(measureInstallations)
+        proof.observations.push({ phase: '320-css-pixel-long-installation-name', measurement: narrow })
         for (const control of narrow.controls) assert.ok(control.bounds.x >= 0 && control.bounds.right <= 321 && control.bounds.scroll <= control.bounds.client + 1, 'Narrow installed control overflow')
-        proof.observations.push({ phase: '320-css-pixel-long-installation-name', measurement: narrow }); await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1512, height: 949, deviceScaleFactor: 2, mobile: false })
+        await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1512, height: 949, deviceScaleFactor: 2, mobile: false })
       }
       await button('Enable').click(); await picker().selectOption('legacy'); await select().click(); await button('Open Command').click(); await button('Launch Installed Target').waitFor()
       const before = (await snapshot()).consents.length; await button('Launch Installed Target').click(); await wait(async () => (await window.argumentProof.snapshot()).consentPending)
