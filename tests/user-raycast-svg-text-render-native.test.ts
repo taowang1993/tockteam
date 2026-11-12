@@ -107,6 +107,12 @@ const vectorSpecs: readonly Vector[] = [
   { name: 'direct family and size match inherited text style', svg: fixedSVG, walked: true, sameAs: 'inherited family and size match direct text style' },
   { name: 'referenced text plus use translation matches inline x position', svg: '<svg><defs><text id="glyph" x="2" y="24" font-family="sans-serif" font-size="20">A</text></defs><use href="#glyph" x="4"/></svg>', walked: true, sameAs: 'inline translated glyph' },
   { name: 'inline translated glyph', svg: '<svg><text x="6" y="24" font-family="sans-serif" font-size="20">A</text></svg>', walked: true },
+  { name: 'later Tspan end anchor does not change the root-start chunk anchor', svg: '<svg><text x="2" y="24" text-anchor="start" font-family="monospace" font-size="16">A<tspan text-anchor="end">B</tspan></text></svg>', walked: true, sameAs: 'plain AB at root start', tolerance: 1 },
+  { name: 'plain AB at root start', svg: '<svg><text x="2" y="24" text-anchor="start" font-family="monospace" font-size="16">AB</text></svg>', walked: true },
+  { name: 'first Tspan end anchor chooses the root chunk anchor', svg: '<svg><text x="24" y="24" font-family="monospace" font-size="16"><tspan text-anchor="end">A</tspan>B</text></svg>', walked: true, sameAs: 'plain AB at root end', tolerance: 1 },
+  { name: 'plain AB at root end', svg: '<svg><text x="24" y="24" text-anchor="end" font-family="monospace" font-size="16">AB</text></svg>', walked: true },
+  { name: 'positioned Tspan end anchor matches separate positioned chunks', svg: '<svg><text x="2" y="24" text-anchor="start" font-family="monospace" font-size="16">A<tspan x="24" text-anchor="end">B</tspan></text></svg>', walked: true, sameAs: 'separate start and end anchored glyphs', tolerance: 1 },
+  { name: 'separate start and end anchored glyphs', svg: '<svg><text x="2" y="24" text-anchor="start" font-family="monospace" font-size="16">A</text><text x="24" y="24" text-anchor="end" font-family="monospace" font-size="16">B</text></svg>', walked: true },
   { name: 'automatic baseline alias matches alphabetic', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" dominant-baseline="auto">A</text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
   { name: 'alphabetic baseline alias', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" dominant-baseline="alphabetic">A</text></svg>', walked: true, sameAs: 'automatic baseline alias matches alphabetic' },
   { name: 'two explicit position-list entries match separate text elements', svg: '<svg><text x="2 16" y="24 24" font-family="sans-serif" font-size="20">AB</text></svg>', walked: true, sameAs: 'two separately positioned glyphs', tolerance: 1 },
@@ -122,6 +128,12 @@ const vectorSpecs: readonly Vector[] = [
   { name: 'styled Tspan paints', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20">A<tspan fill="red">B</tspan></text></svg>', walked: true },
   { name: 'unsupported baseline fails closed', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" dominant-baseline="middle">A</text></svg>', walked: false },
   { name: 'uniform Tspan retains the plain glyph frame', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20"><tspan>A</tspan></text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
+  { name: 'Tspan translation does not transform its glyph', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20"><tspan transform="translate(4 2)">A</tspan></text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
+  { name: 'singular Tspan transform does not hide its glyph', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20"><tspan transform="scale(0)">A</tspan></text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
+  { name: 'nested Tspan transforms do not establish glyph coordinate systems', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20"><tspan transform="translate(4 2)"><tspan transform="scale(0)">A</tspan></tspan></text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
+  { name: 'Tspan opacity still applies when its transform is inapplicable', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20"><tspan transform="translate(4 2)" opacity=".5">A</tspan></text></svg>', walked: true, sameAs: 'direct root opacity' },
+  { name: 'Text translation still transforms its complete glyph frame', svg: '<svg><text transform="translate(4 2)" x="2" y="24" font-family="sans-serif" font-size="20">A</text></svg>', walked: true, sameAs: 'equivalent translated Text coordinates' },
+  { name: 'equivalent translated Text coordinates', svg: '<svg><text x="6" y="26" font-family="sans-serif" font-size="20">A</text></svg>', walked: true },
   { name: 'Tspan font relative to the same parent font retains the frame', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20"><tspan font-size="1em">A</tspan></text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
   { name: 'Tspan font size change matches separate text runs', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="12">A<tspan x="16" font-size="20">B</tspan></text></svg>', walked: true, sameAs: 'separate text runs match Tspan font size change', tolerance: 1 },
   { name: 'separate text runs match Tspan font size change', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="12">A</text><text x="16" y="24" font-family="sans-serif" font-size="20">B</text></svg>', walked: true },
@@ -181,7 +193,7 @@ async function runOwned(child: ChildProcess, input: string, timeoutMs: number, o
 
 const mode = process.env.TOCKTEAM_RAYCAST_TEXT_RENDER_MODE
 test('first-party SVG text produces native pixels through the Host walker', { skip: process.platform !== 'darwin' || (mode !== 'compile' && mode !== 'run'), timeout: 120_000 }, async t => {
-  assert.ok(vectors.length >= 12 && vectors.length <= 80, 'fixed text corpus remains bounded and representative')
+  assert.ok(vectors.length >= 12 && vectors.length <= 96, 'fixed text corpus remains bounded and representative')
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-text-render-'))
   const root = `${temporary}.noindex`
   const temporaryIdentity = lstatSync(temporary)

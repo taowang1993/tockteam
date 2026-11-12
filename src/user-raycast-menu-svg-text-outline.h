@@ -51,9 +51,10 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
       NSDictionary *style=current->style;
       // Font and fill changes keep one attributed line. The aggregate path
       // remains the geometry source; a sidecar retains its paint ownership.
-      if (!UserRaycastMenuSVG::one(style[@"dominant-baseline"],@[@"auto",@"alphabetic"])
-        || (node[@"transform"] && ![node[@"transform"] isEqual:@[@1,@0,@0,@1,@0,@0]])) return {};
-      for (NSString *key in @[@"text-anchor",@"fill-rule",@"clip-rule"]) {
+      // SVG text descendants are not transformable (CSS Transforms 1 §2).
+      // A Tspan transform has no effect on layout, geometry or painting.
+      if (!UserRaycastMenuSVG::one(style[@"dominant-baseline"],@[@"auto",@"alphabetic"])) return {};
+      for (NSString *key in @[@"fill-rule",@"clip-rule"]) {
         if (![style[key] isEqual:context.style[key]]) return {};
       }
       contexts[next]=*current;
@@ -114,7 +115,13 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
     auto shaped=shape(chunk,runs,reserve);
     if (!reserve(0) || !shaped || !bounded(shaped->advance) || shaped->advance<0
       || !UserRaycastMenuSVG::array(shaped->path,32768)) return false;
-    double anchor=[context.style[@"text-anchor"] isEqual:@"middle"] ? .5 : [context.style[@"text-anchor"] isEqual:@"end"] ? 1 : 0;
+    if (runs.empty() || runs.front().source>=content->chunks.size()) return false;
+    NSUInteger first=content->chunks[runs.front().source].node;
+    if (first>=contexts.size() || !contexts[first]) return false;
+    // The first retained character selects the anchor for this positioned
+    // chunk. A later inline style change does not create another chunk.
+    NSString *anchoring=contexts[first]->style[@"text-anchor"];
+    double anchor=[anchoring isEqual:@"middle"] ? .5 : [anchoring isEqual:@"end"] ? 1 : 0;
     double left=x-anchor*shaped->advance;
     if (!bounded(left) || !bounded(x+shaped->advance) || shaped->path.count>32768-path.count
       || !reserve(shaped->path.count)) return false;

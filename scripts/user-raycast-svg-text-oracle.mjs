@@ -99,12 +99,27 @@ app.whenReady().then(async()=>{nativeTheme.themeSource='dark';if(app.dock)app.do
         const ctx=document.createElement('canvas').getContext('2d');ctx.font='16px monospace';const advance=ctx.measureText('A').width
         await render('crossing-effects','<text x="6" y="24" font-family="monospace" font-size="16" letter-spacing="-'+advance+'" fill="red" stroke="cyan" stroke-width="2">A<tspan fill="blue" stroke="black" opacity=".5">B</tspan>C</text>')
         await render('atomic-reference',text('A',6,'fill="red" stroke="cyan" stroke-width="2"')+'<g opacity=".5">'+text('B',6,'fill="blue" stroke="black" stroke-width="2"')+'</g>'+text('C',6,'fill="red" stroke="cyan" stroke-width="2"'))
+        await render('span-translate-4-2','<text font-family="monospace" font-size="16"><tspan x="2" y="24" fill="red">A</tspan><tspan x="8" y="22" fill="blue" transform="translate(4 2)">B</tspan></text>')
+        await render('span-translate-plain','<text font-family="monospace" font-size="16"><tspan x="2" y="24" fill="red">A</tspan><tspan x="8" y="22" fill="blue">B</tspan></text>')
+        await render('group-translate-4-2','<text x="2" y="24" font-family="monospace" font-size="16" fill="red">A</text><g transform="translate(4 2)"><text x="8" y="22" font-family="monospace" font-size="16" fill="blue">B</text></g>')
+        await render('nested-span-transforms','<text font-family="monospace" font-size="16"><tspan x="2" y="24" fill="red" transform="translate(4 2)">A<tspan x="8" y="22" fill="blue" transform="translate(2 1)">B</tspan></tspan></text>')
+        await render('nested-span-plain','<text font-family="monospace" font-size="16"><tspan x="2" y="24" fill="red">A<tspan x="8" y="22" fill="blue">B</tspan></tspan></text>')
+        await render('nested-group-transforms','<g transform="translate(4 2)"><text x="2" y="24" font-family="monospace" font-size="16" fill="red">A</text><g transform="translate(2 1)"><text x="8" y="22" font-family="monospace" font-size="16" fill="blue">B</text></g></g>')
+        await render('span-singular-scale-zero','<text font-family="monospace" font-size="16"><tspan x="2" y="24" fill="red">A</tspan><tspan x="8" y="24" fill="blue" transform="scale(0)">B</tspan></text>')
+        await render('span-singular-plain','<text font-family="monospace" font-size="16"><tspan x="2" y="24" fill="red">A</tspan><tspan x="8" y="24" fill="blue">B</tspan></text>')
+        await render('span-singular-scale-zero-omitted','<text font-family="monospace" font-size="16"><tspan x="2" y="24" fill="red">A</tspan></text>')
+        await render('later-anchor-inline','<text x="2" y="24" font-family="monospace" font-size="16">A<tspan text-anchor="end">B</tspan></text>')
+        await render('anchor-plain-start','<text x="2" y="24" font-family="monospace" font-size="16">AB</text>')
+        await render('first-span-anchor','<text x="24" y="24" font-family="monospace" font-size="16"><tspan text-anchor="end">A</tspan>B</text>')
+        await render('anchor-plain-end','<text x="24" y="24" text-anchor="end" font-family="monospace" font-size="16">AB</text>')
+        await render('positioned-span-anchor','<text x="2" y="24" font-family="monospace" font-size="16">A<tspan x="24" text-anchor="end">B</tspan></text>')
+        await render('separate-positioned-anchors','<text x="2" y="24" font-family="monospace" font-size="16">A</text><text x="24" y="24" text-anchor="end" font-family="monospace" font-size="16">B</text>')
         return {geometry:[innerWidth,innerHeight,devicePixelRatio],theme:document.documentElement.style.colorScheme,skin:document.documentElement.dataset.tockteamSkin??null,node:typeof window.require,advance,frames}
       })
       assert.deepEqual(proof.result.geometry,[1512,949,2]);assert.equal(proof.result.theme,'dark');assert.equal(proof.result.skin,null);assert.equal(proof.result.node,'undefined')
       for(const frame of proof.result.frames){assert.equal(frame.rgba.length,4096);assert.ok(frame.rgba.some((v,i)=>i%4===3&&v>0))}
       const compare=(a,b)=>{const x=proof.result.frames.find(f=>f.name===a).rgba,y=proof.result.frames.find(f=>f.name===b).rgba;return{a,b,differingBytes:x.reduce((n,v,i)=>n+(v!==y[i]),0),maximumDifference:Math.max(...x.map((v,i)=>Math.abs(v-y[i])))}}
-      proof.comparisons=[compare('span-opacity','group-opacity'),compare('span-opacity','glyph-opacity'),compare('span-clip','group-clip'),compare('span-clip','no-clip'),compare('span-mask','group-mask'),compare('crossing-effects','atomic-reference')]
+      proof.comparisons=[compare('span-opacity','group-opacity'),compare('span-opacity','glyph-opacity'),compare('span-clip','group-clip'),compare('span-clip','no-clip'),compare('span-mask','group-mask'),compare('crossing-effects','atomic-reference'),compare('span-translate-4-2','span-translate-plain'),compare('span-translate-4-2','group-translate-4-2'),compare('nested-span-transforms','nested-span-plain'),compare('nested-span-transforms','nested-group-transforms'),compare('span-singular-scale-zero','span-singular-plain'),compare('span-singular-scale-zero','span-singular-scale-zero-omitted'),compare('later-anchor-inline','anchor-plain-start'),compare('first-span-anchor','anchor-plain-end'),compare('positioned-span-anchor','separate-positioned-anchors')]
       await cdp.detach();await page.close();await closed;assert.deepEqual(outcome,{code:0,signal:null})
     })()
     await Promise.race([work,new Promise((_,rej)=>{timer=setTimeout(()=>rej(Error('Oracle work deadline exceeded')),45000)})])
