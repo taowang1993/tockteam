@@ -40,6 +40,64 @@ async function setup(run: (event: any) => Promise<void> = async () => {}) {
   return { dom, document, events, emit, outcome, view, close: () => { view.dispose(); dom.window.close() } }
 }
 
+for (const kind of ['fieldFocused', 'fieldBlurred']) for (const order of ['newer-frame-first', 'rejection-first', 'same-frame']) for (const [transport, message] of [
+  ['direct', 'Extension event is stale or busy'],
+  ['IPC', "Error invoking remote method 'user-raycast:event': Error: Extension event is stale or busy"],
+] as const) {
+  test(`${kind} stale refusal belongs to its rendered revision (${order}, ${transport})`, async () => {
+    const receipt = Promise.withResolvers<void>()
+    const f = await setup(async event => { if (event.kind === kind && event.eventId === 'field-name') await receipt.promise })
+    try {
+      const input = f.document.querySelector<HTMLInputElement>('[aria-label="Name"]')!
+      if (kind === 'fieldBlurred') input.blur()
+      await flush()
+      const event = f.events.find(event => event.kind === kind && event.eventId === 'field-name')
+      assert.ok(event); assert.equal(event.revision, 0)
+      if (order === 'newer-frame-first') f.emit(1, root())
+      receipt.reject(Error(message)); await flush(); await flush()
+      if (order === 'rejection-first') {
+        assert.ok(f.view.element.textContent!.includes(message), 'A current-revision rejection is initially visible')
+        f.emit(1, root()); await flush()
+      }
+      assert.equal(f.view.element.textContent!.includes(message), order === 'same-frame')
+      assert.equal(f.document.querySelector('[aria-label="Name"]'), input)
+      assert.equal(input.value, 'First'); assert.equal(input.disabled, false)
+      assert.equal(f.events.filter(event => event.kind === kind && event.eventId === 'field-name').length, 1, 'Do not replay a callback')
+    } finally { receipt.reject(Error('Fixture closed')); f.close() }
+  })
+}
+
+for (const kind of ['fieldFocused', 'fieldBlurred']) for (const order of ['newer-frame-first', 'rejection-first']) {
+  test(`an admitted ${kind} callback failure survives its own newer projection (${order})`, async () => {
+    const receipt = Promise.withResolvers<void>(), message = `The ${kind} callback failed after updating its view`
+    const f = await setup(async event => { if (event.kind === kind && event.eventId === 'field-name') await receipt.promise })
+    try {
+      if (kind === 'fieldBlurred') f.document.querySelector<HTMLInputElement>('[aria-label="Name"]')!.blur()
+      await flush()
+      if (order === 'newer-frame-first') f.emit(1, root())
+      receipt.reject(Error(message)); await flush(); await flush()
+      if (order === 'rejection-first') { f.emit(1, root()); await flush() }
+      assert.ok(f.view.element.textContent!.includes(message), 'A newer frame does not turn a callback failure into a stale-admission refusal')
+      f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="action-0"]')!.click(); await flush()
+      assert.equal(f.events.some(event => event.kind === 'action'), false)
+    } finally { receipt.reject(Error('Fixture closed')); f.close() }
+  })
+}
+
+test('a rejected edit remains visible with its draft when a newer projection arrives', async () => {
+  const receipt = Promise.withResolvers<void>()
+  const f = await setup(async event => { if (event.kind === 'fieldChanged') await receipt.promise })
+  try {
+    const input = f.document.querySelector<HTMLInputElement>('[aria-label="Name"]')!
+    input.value = 'Keep My Edited Draft'; input.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })); await flush()
+    f.emit(1, root()); receipt.reject(Error('The edit was not accepted')); await flush(); await flush()
+    assert.match(f.view.element.textContent!, /The edit was not accepted/)
+    assert.equal(input.value, 'Keep My Edited Draft')
+    f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="action-0"]')!.click(); await flush()
+    assert.equal(f.events.some(event => event.kind === 'action'), false)
+  } finally { receipt.reject(Error('Fixture closed')); f.close() }
+})
+
 test('native form patches preserve a pending draft, caret and focus and submit only after the edit finishes', async () => {
   let finish!: () => void
   const blocked = new Promise<void>(resolve => { finish = resolve })

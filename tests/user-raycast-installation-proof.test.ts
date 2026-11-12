@@ -85,7 +85,7 @@ test('installation screenshots restore the owned viewport and retain failed rest
     ts.forEachChild(node, find)
   }
   find(source); assert.ok(callback)
-  const captures: { state: { css: number[], dpr: number }, afterScreenshot: { css: number[] }, restoredViewport?: { css: number[], dpr: number } }[] = [], saved: string[] = []
+  const captures: { state: { css: number[], dpr: number, text: string }, afterScreenshot: { css: number[] }, restoredViewport?: { css: number[], dpr: number } }[] = [], saved: string[] = []
   const context: Record<string, unknown> = {
     assert: { ...assert, deepEqual: (actual: unknown, expected: unknown) => assert.deepEqual(JSON.parse(JSON.stringify(actual)), JSON.parse(JSON.stringify(expected))) },
     URL, innerWidth: 1512, innerHeight: 949, devicePixelRatio: 2, window: {}, location: { pathname: '/owned/fixture.html' },
@@ -116,15 +116,21 @@ test('installation screenshots restore the owned viewport and retain failed rest
     assert.ok(capture.restoredViewport)
     assert.deepEqual(Array.from(capture.restoredViewport.css), [1512, 949]); assert.equal(capture.restoredViewport.dpr, 2)
   }
+  const body = (context.document as { body: { innerText: string } }).body, cleanText = body.innerText
+  body.innerText += " Error invoking remote method 'user-raycast:event': Error: Extension event is stale or busy"
+  await assert.rejects(shot('unexpected-feedback.png', { mode: 'dark', skinId: null }), /Unexpected event failure feedback/)
+  assert.equal(saved.length, 3); assert.equal(captures.length, 3)
+  assert.match(captures[2]!.state.text, /Extension event is stale or busy/)
+  body.innerText = cleanText
   context.cdp = { send: async () => { throw Error('Controlled viewport restore failure') } }
   await assert.rejects(shot('restore-error.png', { mode: 'dark', skinId: null }), /Controlled viewport restore failure/)
-  assert.equal(saved.length, 3); assert.equal(captures.length, 3)
-  assert.deepEqual(Array.from(captures[2]!.afterScreenshot.css), [1512, 917])
-  assert.equal(captures[2]!.restoredViewport, undefined)
+  assert.equal(saved.length, 4); assert.equal(captures.length, 4)
+  assert.deepEqual(Array.from(captures[3]!.afterScreenshot.css), [1512, 917])
+  assert.equal(captures[3]!.restoredViewport, undefined)
   context.innerHeight = 949; context.cdp = { send: async () => {} }
   await assert.rejects(shot('restore-mismatch.png', { mode: 'dark', skinId: null }))
-  assert.equal(saved.length, 4); assert.equal(captures.length, 4)
-  assert.deepEqual(Array.from(captures[3]!.restoredViewport!.css), [1512, 917])
+  assert.equal(saved.length, 5); assert.equal(captures.length, 5)
+  assert.deepEqual(Array.from(captures[4]!.restoredViewport!.css), [1512, 917])
 })
 
 test('the fixture can hold and refuse owner cleanup before any command runtime exists', async () => {

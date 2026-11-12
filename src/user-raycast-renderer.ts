@@ -364,13 +364,13 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   let queuedFields = 0
   const maxQueuedFields = 32
   let fieldQueue = Promise.resolve()
-  const fieldFailures = new Map<string, Error>()
+  const fieldFailures = new Map<string, Readonly<{ error: Error; staleNotificationRevision?: number }>>()
   let fieldFeedback: Error | undefined
   const clearFieldFailure = (key: string): void => {
     const previous = fieldFailures.get(key); fieldFailures.delete(key)
-    if (!previous || previous !== fieldFeedback) return
-    fieldFeedback = [...fieldFailures.values()].at(-1)
-    if (feedback.textContent === previous.message.slice(0, 512)) setFeedback(fieldFeedback?.message.slice(0, 512) ?? '', fieldFeedback ? 'alert' : 'status')
+    if (!previous || previous.error !== fieldFeedback) return
+    fieldFeedback = [...fieldFailures.values()].at(-1)?.error
+    if (feedback.textContent === previous.error.message.slice(0, 512)) setFeedback(fieldFeedback?.message.slice(0, 512) ?? '', fieldFeedback ? 'alert' : 'status')
   }
   const fields = new Map<string, Field>()
   const forms = new Map<string, { element: HTMLFormElement; group: HTMLElement; actions: HTMLElement; initialFocusPending: boolean }>()
@@ -805,10 +805,12 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     queuedFields++
     if (queuedFields === maxQueuedFields) setFeedback('Waiting for field edits.', 'status')
     setFieldAvailability()
-    const id = String(field.node.props.fieldEventId), sessionId = field.sessionId
+    const id = String(field.node.props.fieldEventId), sessionId = field.sessionId, notification = kind === 'fieldFocused' || kind === 'fieldBlurred'
+    let sentRevision: number | undefined
     fieldQueue = fieldQueue.then(async () => {
       if (disposed || active?.sessionId !== sessionId || fields.get(id) !== field) throw new Error('Extension field is no longer open')
       const identity = { sessionId, revision: active.revision, eventId: id, requestId: `field-request-${++fieldSequence}` }
+      sentRevision = identity.revision
       await bridge.userRaycastEvent(kind === 'fileRequested' ? { ...identity, kind } : { ...identity, kind, value, ...(initialSelection ? { initialSelection: true as const } : {}) })
       if (disposed || active?.sessionId !== sessionId || fields.get(id) !== field) return
       clearFieldFailure(`${id}:${kind}`)
@@ -817,7 +819,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       }
     }).catch(error => {
       if (disposed || active?.sessionId !== sessionId || fields.get(id) !== field) return
-      const failure = error instanceof Error ? error : new Error('Field callback failed'); fieldFailures.set(`${id}:${kind}`, failure); fieldFeedback = failure
+      const failure = error instanceof Error ? error : new Error('Field callback failed')
+      const staleNotification = notification && (failure.message === 'Extension event is stale or busy' || failure.message === "Error invoking remote method 'user-raycast:event': Error: Extension event is stale or busy")
+      if (staleNotification && sentRevision !== undefined && active.revision > sentRevision) return
+      fieldFailures.set(`${id}:${kind}`, { error: failure, ...(staleNotification && sentRevision !== undefined ? { staleNotificationRevision: sentRevision } : {}) }); fieldFeedback = failure
       setFeedback(failure.message.slice(0, 512), 'alert')
     }).finally(() => {
       if (disposed || active?.sessionId !== sessionId) return
@@ -959,7 +964,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       field.dateError = dateError(field); paintFieldError(field)
       if (field.dateError) { (field.accessory?.control ?? field.input).focus(); throw new Error(field.dateError) }
     }
-    if (fieldFailures.size) throw fieldFailures.values().next().value
+    if (fieldFailures.size) throw fieldFailures.values().next().value!.error
     if (recordingBusy || storageBusy) return
     if (disposed || active?.sessionId !== sessionId) throw new Error('Extension is no longer open')
     if (isCurrent && !isCurrent()) throw new Error('Detail action is no longer visible')
@@ -1436,6 +1441,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     else if (!active || active.extensionId !== message.extensionId || active.sessionId !== message.sessionId || message.revision <= active.revision) return
     else active.revision = message.revision
+    for (const [key, failure] of fieldFailures) if (failure.staleNotificationRevision !== undefined && active.revision > failure.staleNotificationRevision) clearFieldFailure(key)
     stopAccessoryClock()
     closeDatePicker?.()
     if (runtimeMode() === 'menu-bar') { rendered.replaceChildren(); setFeedback('Menu Bar Active'); return }
