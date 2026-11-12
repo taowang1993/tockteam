@@ -1,0 +1,742 @@
+{
+  "schema": "private-native-svg-artwork-verification/v1",
+  "issue": "tockteam-qwzg.8.14.15",
+  "sourceHead": "837343ec0f1dbc6f32db1c45c35245f96ec328c7",
+  "packageMainSource": "4eaf6c867ad50d8105615a4044db1edfc25f891a",
+  "nativeSourceSnapshot": "a604b6ab000bc4bc0d8ad303dac5d6a47b7c959a",
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-49taWf/result.json",
+    "bytes": 53806,
+    "sha256": "c2b65f898210d24a068754d0f00a1c61795622b1a5a7cfc8750eebd39ecba6a9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "589602721",
+      "uid": "501",
+      "mode": "33152",
+      "size": "53806",
+      "mtimeNs": "1794510369586822662",
+      "ctimeNs": "1794510369590095135"
+    }
+  },
+  "scope": "Fixed first-party Host-normalized SVG snapshots through production ABI6 create/update/close; actual owned status/attached-row NSImages, menu closed.",
+  "checks": {
+    "cases": 20,
+    "frames": 80,
+    "appearances": [
+      "light",
+      "dark"
+    ],
+    "targets": [
+      "status",
+      "row"
+    ],
+    "checksPassed": true,
+    "pixelFormat": "32×32, straight RGBA, sRGB; observer row order CGBitmapContext.data-forward",
+    "arcsGeometryVerified": false,
+    "exactProductionRowIdentity": "action:action-0",
+    "generationAndTargetIdentityVerified": true,
+    "actionCallbacks": 0,
+    "trackingCallbacks": 0,
+    "observerRestored": true,
+    "filePinsUnchanged": true,
+    "twoCleanAppQuits": true,
+    "zeroExtensionChildren": true,
+    "observedActors": 123,
+    "protectedFiles": 17168,
+    "privateProfileEntries": 1375,
+    "positiveOwnedRetirement": true,
+    "allStopped": true,
+    "securityAgentAppeared": false,
+    "changedProtectedFiles": [],
+    "remainingOwned": [],
+    "errors": [],
+    "failedRendererRequests": []
+  },
+  "sourceChecks": {
+    "related": 125,
+    "relatedPass": 125,
+    "relatedSkip": 0,
+    "finalSVG": 23,
+    "finalSVGPass": 23,
+    "finalSVGSkip": 0,
+    "latestCLI": 5,
+    "latestCLIPass": 5,
+    "countsOverlap": true,
+    "nonincrementalTypesExit": 0
+  },
+  "repackReporting": {
+    "originalWrapperExit": 1,
+    "originalWrapperSuccess": false,
+    "producerExit": 0,
+    "positiveRetirementRecorded": true,
+    "assessmentExit": 0,
+    "artifactReusedWithoutProducerReplay": true,
+    "reason": "Post-retirement wrapper expected result.path; producer returns resultPath separately from its bytes/sha256 fingerprint."
+  },
+  "sourceProvenance": {
+    "actualBridgeCompileHead": "f3d930f7c0bfd6c4b36c40e2a13846deaf2c986c",
+    "compileHadTwoSourceHeadersAndTwoTestsModified": true,
+    "all41NativeSourceBytesMatchCommittedSnapshot": true,
+    "historicalCompilerExecutableDigestRecorded": false,
+    "rawBridge": {
+      "bytes": 1448448,
+      "sha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+      "rawInputLoaded": false
+    },
+    "signedNative": {
+      "bytes": 1495424,
+      "sha256": "895eac165f6ad382a6833a037aa4e69eb68624e662038c456fbbe4f028fb786f"
+    },
+    "currentToolchainReference": {
+      "file": "current-toolchain-reference.json",
+      "bytes": 1635,
+      "sha256": "a9158c2274f74f58008bfb1e01edcbab01cf4244148d615b81ac07c4d49b2793",
+      "historicalIdentityEstablished": false
+    }
+  },
+  "authority": {
+    "ownInactiveMain": true,
+    "homePreserved": true,
+    "mockKeychainFirst": true,
+    "systemInstallation": false,
+    "nativePopupOpened": false,
+    "globalInputPosted": false,
+    "permissionQuery": false,
+    "providerOrAccountActions": false
+  },
+  "limitations": {
+    "fullNativeSVGMatrix": false,
+    "arcsGeometryVerified": false,
+    "onscreenOpenMenuRowsVerified": false,
+    "desktopScreenshotClaim": false,
+    "x86RuntimeVerified": false,
+    "macOS12RuntimeVerified": false,
+    "voiceOverVerified": false,
+    "humanAcceptance": false,
+    "externalNetworkConfinement": false,
+    "wholeGoalComplete": false
+  },
+  "images": [
+    {
+      "id": "themed-primary",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "themed-primary",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "20774e48d9b4d52550553dc2a2966583c978d3200becad38645ed3459c6fad09"
+    },
+    {
+      "id": "themed-primary",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "themed-primary",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "57cd3c52a70fa37b4e13b3b9c64056f679e579eef5810f5f93d464f8140bd253"
+    },
+    {
+      "id": "fallback-only",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "fallback-only",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "20774e48d9b4d52550553dc2a2966583c978d3200becad38645ed3459c6fad09"
+    },
+    {
+      "id": "fallback-only",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "fallback-only",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "57cd3c52a70fa37b4e13b3b9c64056f679e579eef5810f5f93d464f8140bd253"
+    },
+    {
+      "id": "template-white",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "template-white",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "8f4d5c9ebe438b2df5ccf2b2d96774ac98ee3d626e1b64da8d5e05475740a8e0"
+    },
+    {
+      "id": "template-white",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "template-white",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "a70ee6ac7c9a16843bf51bff9fb14142fdce8728c1c80ab228d1b04ab0165549"
+    },
+    {
+      "id": "tint-white",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "tint-white",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "4ab589b8423c13f8f33994356d5b696d9b3b56d968e1939f2088c53b5149e6cf"
+    },
+    {
+      "id": "tint-white",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "tint-white",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "590d140f13d7c4fac61d0745e2ece4e5afc4ce50af80f4a8470f5fcf00495101"
+    },
+    {
+      "id": "circle-mask",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "circle-mask",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "f4e2ee393264a6644ed7f19e2640fba46640cbcbed75dcba36051c1c3a3eecd5"
+    },
+    {
+      "id": "circle-mask",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "circle-mask",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "f4e2ee393264a6644ed7f19e2640fba46640cbcbed75dcba36051c1c3a3eecd5"
+    },
+    {
+      "id": "rounded-rectangle-mask",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "rounded-rectangle-mask",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "80bdaf0c03151e36fe3ce6a0ead065d8d33089f48e32a3bfca552ec69f6a45ae"
+    },
+    {
+      "id": "rounded-rectangle-mask",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "rounded-rectangle-mask",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "80bdaf0c03151e36fe3ce6a0ead065d8d33089f48e32a3bfca552ec69f6a45ae"
+    },
+    {
+      "id": "plain-white-control",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "plain-white-control",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6"
+    },
+    {
+      "id": "plain-white-control",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "plain-white-control",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6"
+    },
+    {
+      "id": "gradient-left-half-clip",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "gradient-left-half-clip",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "849ab7fd7ef3191e9ed209655230020084c88a557d1f3d90cc129a6cf419eb3d"
+    },
+    {
+      "id": "gradient-left-half-clip",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "gradient-left-half-clip",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "849ab7fd7ef3191e9ed209655230020084c88a557d1f3d90cc129a6cf419eb3d"
+    },
+    {
+      "id": "gradient-left-half-direct-control",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "gradient-left-half-direct-control",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "849ab7fd7ef3191e9ed209655230020084c88a557d1f3d90cc129a6cf419eb3d"
+    },
+    {
+      "id": "gradient-left-half-direct-control",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "gradient-left-half-direct-control",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "849ab7fd7ef3191e9ed209655230020084c88a557d1f3d90cc129a6cf419eb3d"
+    },
+    {
+      "id": "white-mask-red-rect",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "white-mask-red-rect",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "4ab589b8423c13f8f33994356d5b696d9b3b56d968e1939f2088c53b5149e6cf"
+    },
+    {
+      "id": "white-mask-red-rect",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "white-mask-red-rect",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "4ab589b8423c13f8f33994356d5b696d9b3b56d968e1939f2088c53b5149e6cf"
+    },
+    {
+      "id": "plain-red-mask-control",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "plain-red-mask-control",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "4ab589b8423c13f8f33994356d5b696d9b3b56d968e1939f2088c53b5149e6cf"
+    },
+    {
+      "id": "plain-red-mask-control",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "plain-red-mask-control",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "4ab589b8423c13f8f33994356d5b696d9b3b56d968e1939f2088c53b5149e6cf"
+    },
+    {
+      "id": "arcs-fixed-line-corner",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "arcs-fixed-line-corner",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "fbfbf87dc6849f61245c7d60c6a2f93c21b5d0bb44197be9809093a1e46f00be"
+    },
+    {
+      "id": "arcs-fixed-line-corner",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "arcs-fixed-line-corner",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "fbfbf87dc6849f61245c7d60c6a2f93c21b5d0bb44197be9809093a1e46f00be"
+    },
+    {
+      "id": "soft-hyphen-plain-ab",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "soft-hyphen-plain-ab",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "e37938669730dd6c5e7c898e9922b2acc5c617c2b047538b23f81d48c2f7a8ed"
+    },
+    {
+      "id": "soft-hyphen-plain-ab",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "soft-hyphen-plain-ab",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "e37938669730dd6c5e7c898e9922b2acc5c617c2b047538b23f81d48c2f7a8ed"
+    },
+    {
+      "id": "soft-hyphen-ab",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "soft-hyphen-ab",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "e37938669730dd6c5e7c898e9922b2acc5c617c2b047538b23f81d48c2f7a8ed"
+    },
+    {
+      "id": "soft-hyphen-ab",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "soft-hyphen-ab",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "e37938669730dd6c5e7c898e9922b2acc5c617c2b047538b23f81d48c2f7a8ed"
+    },
+    {
+      "id": "soft-hyphen-positioned-x",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "soft-hyphen-positioned-x",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "e846975d749d8737012475e895845274ade2b77c809a196eeb29d7217e2d282b"
+    },
+    {
+      "id": "soft-hyphen-positioned-x",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "soft-hyphen-positioned-x",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "e846975d749d8737012475e895845274ade2b77c809a196eeb29d7217e2d282b"
+    },
+    {
+      "id": "plain-x-control",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "plain-x-control",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "e846975d749d8737012475e895845274ade2b77c809a196eeb29d7217e2d282b"
+    },
+    {
+      "id": "plain-x-control",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "plain-x-control",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "e846975d749d8737012475e895845274ade2b77c809a196eeb29d7217e2d282b"
+    },
+    {
+      "id": "color-emoji-red",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "color-emoji-red",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "fc336d245346b6277aec7e1eb2a45caf8e25f5b0b2f9852a66ad7b38f84dc904"
+    },
+    {
+      "id": "color-emoji-red",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "color-emoji-red",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "fc336d245346b6277aec7e1eb2a45caf8e25f5b0b2f9852a66ad7b38f84dc904"
+    },
+    {
+      "id": "color-emoji-blue-shy-spans",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "color-emoji-blue-shy-spans",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "fc336d245346b6277aec7e1eb2a45caf8e25f5b0b2f9852a66ad7b38f84dc904"
+    },
+    {
+      "id": "color-emoji-blue-shy-spans",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "color-emoji-blue-shy-spans",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "fc336d245346b6277aec7e1eb2a45caf8e25f5b0b2f9852a66ad7b38f84dc904"
+    },
+    {
+      "id": "leading-shy-end-span",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "leading-shy-end-span",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "3f27a3641642268697c3df5263a533a48834ab6283eaa710a2b69662b721a91d"
+    },
+    {
+      "id": "leading-shy-end-span",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "leading-shy-end-span",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "3f27a3641642268697c3df5263a533a48834ab6283eaa710a2b69662b721a91d"
+    },
+    {
+      "id": "plain-end-anchor-control",
+      "appearance": "light",
+      "target": "status",
+      "sha256": "2ed7cf7fe428827714b08b14e901a41c488da0bfd9f2dd3c8faed207daa528e6"
+    },
+    {
+      "id": "plain-end-anchor-control",
+      "appearance": "light",
+      "target": "row",
+      "sha256": "3f27a3641642268697c3df5263a533a48834ab6283eaa710a2b69662b721a91d"
+    },
+    {
+      "id": "plain-end-anchor-control",
+      "appearance": "dark",
+      "target": "status",
+      "sha256": "b95fb6c10e4d4d9fe46b02415d5b57e119a9abbe5a08063b1710dd64c302e079"
+    },
+    {
+      "id": "plain-end-anchor-control",
+      "appearance": "dark",
+      "target": "row",
+      "sha256": "3f27a3641642268697c3df5263a533a48834ab6283eaa710a2b69662b721a91d"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "app-verification.json.gz",
+      "bytes": 31668,
+      "sha256": "5e48c9db9a5fe23f7cdd74edc79e9935e5e88745cc0fc3df45d250da493f8ca6",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-svg-artwork-direct.noindex-udgSew/verification.json",
+        "bytes": 416868,
+        "sha256": "991204422b08fbed6ad56b01ccaa075d20695570c6a26807c310e56fd5fbb660"
+      },
+      "gzipRoundTripVerified": true
+    },
+    {
+      "file": "app-consumer.json.gz",
+      "bytes": 8183,
+      "sha256": "eb84d2f28a6aed8942f36a414b7389faad5109fbb15d8b39ef9ed0699d86495c",
+      "original": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-FUrLRO/result.json",
+        "bytes": 70016,
+        "sha256": "d7fb04af8d57e77bd7a01d9e65e3de7e93b1203ea84d05a75f2235036bf806a8"
+      },
+      "gzipRoundTripVerified": true
+    },
+    {
+      "file": "native-svg-raw.json.gz",
+      "bytes": 9444,
+      "sha256": "f6168bfe03e0cb74ccdb0a6c93d3761153f96d2b69c7e02ded79b09191f70bd1",
+      "original": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-FUrLRO/unpublished/native-svg-raw.json",
+        "bytes": 509269,
+        "sha256": "fa339e4303b078c4721e91fb8651ded82513c8f3462ceeae207cb0cb3b8092a5"
+      },
+      "gzipRoundTripVerified": true
+    },
+    {
+      "file": "app-supervisor.json.gz",
+      "bytes": 3612,
+      "sha256": "16ce423676d2d21d24b5b249721897629b93360be6649ccb13aaac1daaec2402",
+      "original": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-svg-artwork-supervision.noindex-skcT4x/supervisor-result.json",
+        "bytes": 31103,
+        "sha256": "8a7b9fb6ae46dbcd2bce730d6a1b0c8f2f7ed9dc355c496b5c16394313c29784"
+      },
+      "gzipRoundTripVerified": true
+    },
+    {
+      "file": "package-proof.json.gz",
+      "bytes": 8911,
+      "sha256": "3f91efa0075912888655406ed11720af946d0546da4a6fe19145025b2e3c54ee",
+      "original": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-49taWf/result.json",
+        "bytes": 53806,
+        "sha256": "c2b65f898210d24a068754d0f00a1c61795622b1a5a7cfc8750eebd39ecba6a9"
+      },
+      "gzipRoundTripVerified": true
+    },
+    {
+      "file": "source-gates.tap.gz",
+      "bytes": 4866,
+      "sha256": "391ee7f0ae070e15c601e630cd40047ee88e87b46ab76a8104f0a30750146d7f",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-svg-menu-app.noindex-RY55Kz/final-source-gates.tap",
+        "bytes": 27471,
+        "sha256": "402fc99b460399b81fa7a458a6f9ff9d69f99b0616f4bd93ddbbe9847e0a2d9d"
+      },
+      "gzipRoundTripVerified": true
+    },
+    {
+      "file": "final-svg-gates.tap.gz",
+      "bytes": 1376,
+      "sha256": "d33a68a7b033f735fbaae26f26f5a277009b4af8c030d7378e333b98629c0d0a",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-svg-menu-app.noindex-RY55Kz/final-svg-gates.tap",
+        "bytes": 5391,
+        "sha256": "df59d178269e7ef56dcdac21eaecf633fbf72527ec39425fd4da986c1b38e022"
+      },
+      "gzipRoundTripVerified": true
+    },
+    {
+      "file": "package-original-wrapper-result.json",
+      "bytes": 2404,
+      "sha256": "1826bb591cdf2b6b1b0e5672f9175cbb52171538878752c9094798026a76b3ed",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-soft-hyphen-native-package.noindex-o9kjjM/repack-actual-result.json",
+        "bytes": 2404,
+        "sha256": "1826bb591cdf2b6b1b0e5672f9175cbb52171538878752c9094798026a76b3ed"
+      },
+      "byteCopyVerified": true
+    },
+    {
+      "file": "package-saved-assessment.json",
+      "bytes": 2758,
+      "sha256": "50bcff1f3c91b4710ff94e3d91a09879ea93bdd3ad97a1319fee2775be37a5f6",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-repack-saved-assessment.noindex-ujCy39/assessment.json",
+        "bytes": 2758,
+        "sha256": "50bcff1f3c91b4710ff94e3d91a09879ea93bdd3ad97a1319fee2775be37a5f6"
+      },
+      "byteCopyVerified": true
+    },
+    {
+      "file": "source-checkpoint.json",
+      "bytes": 4139,
+      "sha256": "f96923e9e84c9ec0eec82d7e4d5e028471721101bc05cfaca1b7014063392c47",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-svg-menu-app.noindex-RY55Kz/source-checkpoint.json",
+        "bytes": 4139,
+        "sha256": "f96923e9e84c9ec0eec82d7e4d5e028471721101bc05cfaca1b7014063392c47"
+      },
+      "byteCopyVerified": true
+    },
+    {
+      "file": "cli-guard-checkpoint.json",
+      "bytes": 771,
+      "sha256": "655c5204a0a6f6f1b161ac0c37349231a60471b2ca7ffb23a34eabf44ba6e1b6",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-svg-menu-app.noindex-RY55Kz/cross-platform-guard-commit.json",
+        "bytes": 771,
+        "sha256": "655c5204a0a6f6f1b161ac0c37349231a60471b2ca7ffb23a34eabf44ba6e1b6"
+      },
+      "byteCopyVerified": true
+    },
+    {
+      "file": "current-toolchain-reference.json",
+      "bytes": 1635,
+      "sha256": "a9158c2274f74f58008bfb1e01edcbab01cf4244148d615b81ac07c4d49b2793",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-svg-menu-app.noindex-RY55Kz/current-toolchain-reference.json",
+        "bytes": 1635,
+        "sha256": "a9158c2274f74f58008bfb1e01edcbab01cf4244148d615b81ac07c4d49b2793"
+      },
+      "byteCopyVerified": true
+    }
+  ],
+  "acceptanceDecision": {
+    "owner": "Root",
+    "scope": "Finite actual-production image verification",
+    "buildProvenanceAccepted": "Original captured invocation, all41source-byte equivalence, fixedraw934052 and signed-artifact/runtime checks. Current compiler/SDK pins are references; historical binary/SDK identity stays unavailable.",
+    "original37Groups131Clauses3Exclusions6ExtraControlsUnchanged": true,
+    "wholeGoalComplete": false
+  }
+}

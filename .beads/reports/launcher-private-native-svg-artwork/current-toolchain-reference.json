@@ -1,0 +1,49 @@
+{
+  "schema": "current-mac-toolchain-reference/v1",
+  "observedAt": "2026-11-12T19:32:53.830Z",
+  "compilerAlias": {
+    "path": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+    "linkText": "clang",
+    "realpath": "/Library/Developer/CommandLineTools/usr/bin/clang"
+  },
+  "compiler": {
+    "path": "/Library/Developer/CommandLineTools/usr/bin/clang",
+    "bytes": 124676976,
+    "sha256": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "152531087",
+      "uid": "0",
+      "mode": "33261",
+      "size": "124676976",
+      "mtimeNs": "1787717326000000000",
+      "ctimeNs": "1789082126700554003"
+    }
+  },
+  "sdk": {
+    "alias": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "realpath": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+    "identity": {
+      "dev": "16777234",
+      "ino": "152534517",
+      "uid": "0",
+      "mode": "16877"
+    }
+  },
+  "sdkSettings": {
+    "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/SDKSettings.plist",
+    "bytes": 5538,
+    "sha256": "90a738dbf3fd88e7f6d35646e19d3a8a716923b9773ce1b67260466d9ceed370",
+    "identity": {
+      "dev": "16777234",
+      "ino": "152534520",
+      "uid": "0",
+      "mode": "33188",
+      "size": "5538",
+      "mtimeNs": "1786217777000000000",
+      "ctimeNs": "1789082106879752978"
+    }
+  },
+  "historicalBridgeToolchainIdentityEstablished": false,
+  "scope": "Read-only current reference. Original bridge retains recorded compiler path, full args and SDK path; no historical compiler or resolved SDK identity is inferred."
+}

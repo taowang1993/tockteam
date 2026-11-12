@@ -1,0 +1,60 @@
+{
+  "schema": "tockteam-svg-native-actual-repack-result/v1",
+  "head": "837343ec0f1dbc6f32db1c45c35245f96ec328c7",
+  "status": {
+    "code": 0,
+    "signal": null
+  },
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- '/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-49taWf/result.json'\n\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/svg-soft-hyphen-native-package.noindex-o9kjjM/actual-repack.mjs:282:14\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+  "retired": true,
+  "outputBytes": 594,
+  "interruption": null,
+  "securityIncidents": [],
+  "stdout": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-soft-hyphen-native-package.noindex-o9kjjM/repack-actual.stdout",
+    "bytes": 594,
+    "sha256": "6baf0d48227d03229cb1d21e41f01cb0d292f0b043b831cf663344aad5c43003",
+    "identity": {
+      "dev": "16777234",
+      "ino": "589602802",
+      "uid": "501",
+      "mode": "33152",
+      "size": "594",
+      "mtimeNs": "1794510456547214555",
+      "ctimeNs": "1794510456547214555"
+    }
+  },
+  "stderr": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-soft-hyphen-native-package.noindex-o9kjjM/repack-actual.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "589602803",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794510456553097481",
+      "ctimeNs": "1794510456553122190"
+    }
+  },
+  "producerResult": {
+    "schema": "tockteam-private-native-menu-repack-result/v1",
+    "resultPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-49taWf/result.json",
+    "result": {
+      "bytes": 53806,
+      "sha256": "c2b65f898210d24a068754d0f00a1c61795622b1a5a7cfc8750eebd39ecba6a9"
+    },
+    "repackReceipt": {
+      "bytes": 53083,
+      "sha256": "ecc192e204c80da0f6f2c1e7ecd3b4eb26243cd5d99fa0cbb22126a245fa08ef"
+    },
+    "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-49taWf/TockTeam Desktop.app",
+    "actualChangedMembers": [
+      "dist/user-raycast/menu-native.node"
+    ],
+    "installed": false,
+    "launched": false
+  },
+  "endedAt": "2026-11-12T19:07:36.557Z"
+}

@@ -1,0 +1,115 @@
+{
+  "head": "785c688858b6ef475a30b328e44012e6406768dd",
+  "commits": [
+    "df54e41b",
+    "785c6888"
+  ],
+  "pins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-menu-observer.mm",
+      "bytes": 17106,
+      "sha256": "a198b846617c5ffae320587f6aea4850ecc4bc6490d48f5ded9c3eaeb22ad9d8",
+      "gitBlobVerified": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-svg-artwork-fixtures.mjs",
+      "bytes": 3212,
+      "sha256": "a1440f56d63c72c816be17eac970e36eacb6175a40600936c40c7ec24e85f655",
+      "gitBlobVerified": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/fixtures/raycast-native-svg-artwork-cases.json",
+      "bytes": 25826,
+      "sha256": "43ef35644843887db0f87fe215a109a52b95fe3da9da2a228d402b33641ead01",
+      "gitBlobVerified": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-svg-artwork-fixtures.test.ts",
+      "bytes": 3343,
+      "sha256": "40c4703bd0fcf595870719cc93d6faa11a25314eb55ec990223c7222ff97e146",
+      "gitBlobVerified": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 105012,
+      "sha256": "239ae2227615033768b4dac380aff1e8a3ee4306f5a7c676f093fc37fc49100d",
+      "gitBlobVerified": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-svg-artwork-proof.test.ts",
+      "bytes": 3467,
+      "sha256": "4e1d869560ed4d34c375354aa48db74d488cf2b3badf74faa296e65d5935d7ef",
+      "gitBlobVerified": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-svg-artwork-pixels.mjs",
+      "bytes": 10324,
+      "sha256": "9f09321396bf7ed58ad651ea9ca93485286c4cf8aaecff143b7ad1f8a02ac62d",
+      "gitBlobVerified": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-svg-artwork-pixels.test.ts",
+      "bytes": 10276,
+      "sha256": "bada38aba8d8186855b5e30ad461a362dfd7d256889512558af769fe225abace",
+      "gitBlobVerified": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-svg-artwork-proof-scene.mjs",
+      "bytes": 14611,
+      "sha256": "0c91f0613d6813953a17f47c3fa942ed2df601f2e53ab6e24970cd6113056fcf",
+      "gitBlobVerified": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-svg-artwork-scene.test.ts",
+      "bytes": 9910,
+      "sha256": "3ad47e9a7542f790f25802488951baabd8d889ce1e4c7057b56f4eff69c6626a",
+      "gitBlobVerified": true
+    }
+  ],
+  "tests": {
+    "related125": {
+      "file": "final-source-gates.tap",
+      "sha256": "402fc99b460399b81fa7a458a6f9ff9d69f99b0616f4bd93ddbbe9847e0a2d9d",
+      "exit": 0,
+      "tests": 125,
+      "pass": 125,
+      "skip": 0
+    },
+    "finalSVG23": {
+      "file": "final-svg-gates.tap",
+      "sha256": "df59d178269e7ef56dcdac21eaecf633fbf72527ec39425fd4da986c1b38e022",
+      "exit": 0,
+      "tests": 23,
+      "pass": 23,
+      "skip": 0
+    },
+    "countsOverlap": true,
+    "fullNonincrementalTypes": {
+      "exit": 0,
+      "output": ""
+    }
+  },
+  "observer": {
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-svg-menu-app.noindex-RY55Kz/observer-final-build.noindex-bWpSfe",
+    "build": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-svg-menu-app.noindex-RY55Kz/observer-final-build.noindex-bWpSfe/native-menu-observer.node",
+      "sha256": "fdc84dced0de3a70f1a42acd3170473884e7e9d732998cf0d771c3b62cfd222d",
+      "bytes": 77864,
+      "sourceSha256": "a198b846617c5ffae320587f6aea4850ecc4bc6490d48f5ded9c3eaeb22ad9d8",
+      "compilerRetired": true
+    },
+    "error": null,
+    "securityError": null,
+    "architecture": "arm64",
+    "minimumOS": "12.0",
+    "loaded": false,
+    "scope": "Private host-architecture observer compile only; production bridge remains separately universal"
+  },
+  "reviews": {
+    "allThreeReferencesApplied": true,
+    "remainingFindings": 0
+  },
+  "appOrNativeModuleLoaded": false,
+  "permissionQueryPerformed": false,
+  "wholeGoalComplete": false
+}

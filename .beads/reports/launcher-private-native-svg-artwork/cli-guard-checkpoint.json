@@ -1,0 +1,25 @@
+{
+  "head": "837343ec0f1dbc6f32db1c45c35245f96ec328c7",
+  "pins": [
+    {
+      "path": "scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 105012,
+      "sha256": "65fcdcb7c151595de894f6eb307dd6cf4aa6cc230babe3014fb444ea26be7a42",
+      "gitBlobVerified": true
+    },
+    {
+      "path": "tests/raycast-native-svg-artwork-proof.test.ts",
+      "bytes": 4423,
+      "sha256": "cb0cd02beedc1a73da99fbfedb3c9091360277379f2c25e26847a98a7bb713db",
+      "gitBlobVerified": true
+    }
+  ],
+  "scope": "SVG option refusals before platform-specific setup only",
+  "genuineRed": "3eb430",
+  "initialHarnessFailure": "292289 (not RED)",
+  "green": "4fcb3c/5",
+  "typesExit": 0,
+  "allThreeReviewReferencesApplied": true,
+  "remainingFindings": 0,
+  "appStarted": false
+}
