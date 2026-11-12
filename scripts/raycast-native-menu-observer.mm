@@ -61,47 +61,7 @@ static napi_value inspect(napi_env env, napi_callback_info) {
     return json(env,@{@"records":items});
   }
 }
-static napi_value sampleFinderArtwork(napi_env env, napi_callback_info info) {
-  @autoreleasepool {
-    if(!admitted(env))return nullptr;
-    if(!originalAdd)return failure(env,"Native observer is not installed");
-    size_t count=1; napi_value argument; char appearanceName[8]={0}; size_t length=0;
-    if(napi_get_cb_info(env,info,&count,&argument,nullptr,nullptr)!=napi_ok||count!=1
-      ||napi_get_value_string_utf8(env,argument,appearanceName,sizeof(appearanceName),&length)!=napi_ok
-      ||length!=strlen(appearanceName)||(strcmp(appearanceName,"dark")!=0&&strcmp(appearanceName,"light")!=0))
-      return failure(env,"Expected Finder artwork appearance dark or light");
-
-    NSString *appearanceText=[NSString stringWithUTF8String:appearanceName];
-    NSMutableArray<NSDictionary *> *active=[NSMutableArray array];
-    for(NSDictionary *record in records)if(![record[@"removed"] boolValue])
-      [active addObject:record];
-    if(active.count>1)return failure(env,"Ambiguous active native status items");
-    NSString *appearanceString=appearanceName[0]=='d'?NSAppearanceNameDarkAqua:NSAppearanceNameAqua;
-    NSAppearance *appearance=[NSAppearance appearanceNamed:appearanceString];
-    if(!appearance)return failure(env,"Requested AppKit appearance is unavailable");
-    if(active.count==0)return json(env,@{@"state":@"pending",@"appearance":appearanceText,
-      @"itemIdentity":NSNull.null,@"visible":@NO,@"menuAttached":@NO});
-
-    NSStatusItem *status=active[0][@"item"];
-    if(![status.button.title isEqualToString:@"Owned Finder Menu"])
-      return json(env,@{@"state":@"pending",@"appearance":appearanceText,
-        @"itemIdentity":NSNull.null,@"visible":@(status.visible),@"menuAttached":@(status.menu!=nil)});
-    NSMenu *menu=status.menu;
-    if(!menu||menu.itemArray.count==0)
-      return json(env,@{@"state":@"pending",@"appearance":appearanceText,
-        @"itemIdentity":NSNull.null,@"visible":@(status.visible),@"menuAttached":@(menu!=nil)});
-    if(menu.itemArray.count!=1)return failure(env,"Finder artwork menu must have one exact root row");
-    NSMenuItem *item=menu.itemArray[0]; NSDictionary *identity=item.representedObject;
-    if(item.separatorItem||![item.title isEqualToString:@"Finder Menu Artwork"]
-      ||![identity isKindOfClass:NSDictionary.class]
-      ||![identity[@"eventId"] isEqualToString:@"action-0"])
-      return failure(env,"Finder artwork menu row identity is ambiguous");
-    NSDictionary *itemIdentity=@{@"statusTitle":status.button.title,@"title":item.title,
-      @"eventId":identity[@"eventId"],@"generation":identity[@"generation"]?:NSNull.null,
-      @"rowIdentity":identity[@"rowIdentity"]?:NSNull.null};
-    NSDictionary *state=@{@"appearance":appearanceText,@"itemIdentity":itemIdentity,
-      @"visible":@(status.visible),@"menuAttached":@YES};
-    NSImage *image=item.image;
+static napi_value sampleOwnedArtwork(napi_env env, NSImage *image, NSAppearance *appearance, NSDictionary *state) {
     if(!image){NSMutableDictionary *result=[state mutableCopy];result[@"state"]=@"no-image";result[@"template"]=@NO;return json(env,result);}
     if(!NSEqualSizes(image.size,NSMakeSize(16,16)))
       return failure(env,"Finder artwork NSMenuItem image must be 16 points");
@@ -152,8 +112,83 @@ static napi_value sampleFinderArtwork(napi_env env, napi_callback_info info) {
       @"rowOrder":@"CGBitmapContext.data-forward",
       @"template":@(image.isTemplate),@"rgbaBase64":encoded}];
     return json(env,result);
+}
+static napi_value sampleFinderArtwork(napi_env env, napi_callback_info info) {
+  @autoreleasepool {
+    if(!admitted(env))return nullptr;
+    if(!originalAdd)return failure(env,"Native observer is not installed");
+    size_t count=1; napi_value argument; char appearanceName[8]={0}; size_t length=0;
+    if(napi_get_cb_info(env,info,&count,&argument,nullptr,nullptr)!=napi_ok||count!=1
+      ||napi_get_value_string_utf8(env,argument,appearanceName,sizeof(appearanceName),&length)!=napi_ok
+      ||length!=strlen(appearanceName)||(strcmp(appearanceName,"dark")!=0&&strcmp(appearanceName,"light")!=0))
+      return failure(env,"Expected Finder artwork appearance dark or light");
+
+    NSString *appearanceText=[NSString stringWithUTF8String:appearanceName];
+    NSMutableArray<NSDictionary *> *active=[NSMutableArray array];
+    for(NSDictionary *record in records)if(![record[@"removed"] boolValue])
+      [active addObject:record];
+    if(active.count>1)return failure(env,"Ambiguous active native status items");
+    NSString *appearanceString=appearanceName[0]=='d'?NSAppearanceNameDarkAqua:NSAppearanceNameAqua;
+    NSAppearance *appearance=[NSAppearance appearanceNamed:appearanceString];
+    if(!appearance)return failure(env,"Requested AppKit appearance is unavailable");
+    if(active.count==0)return json(env,@{@"state":@"pending",@"appearance":appearanceText,
+      @"itemIdentity":NSNull.null,@"visible":@NO,@"menuAttached":@NO});
+
+    NSStatusItem *status=active[0][@"item"];
+    if(![status.button.title isEqualToString:@"Owned Finder Menu"])
+      return json(env,@{@"state":@"pending",@"appearance":appearanceText,
+        @"itemIdentity":NSNull.null,@"visible":@(status.visible),@"menuAttached":@(status.menu!=nil)});
+    NSMenu *menu=status.menu;
+    if(!menu||menu.itemArray.count==0)
+      return json(env,@{@"state":@"pending",@"appearance":appearanceText,
+        @"itemIdentity":NSNull.null,@"visible":@(status.visible),@"menuAttached":@(menu!=nil)});
+    if(menu.itemArray.count!=1)return failure(env,"Finder artwork menu must have one exact root row");
+    NSMenuItem *item=menu.itemArray[0]; NSDictionary *identity=item.representedObject;
+    if(item.separatorItem||![item.title isEqualToString:@"Finder Menu Artwork"]
+      ||![identity isKindOfClass:NSDictionary.class]
+      ||![identity[@"eventId"] isEqualToString:@"action-0"])
+      return failure(env,"Finder artwork menu row identity is ambiguous");
+    NSDictionary *itemIdentity=@{@"statusTitle":status.button.title,@"title":item.title,
+      @"eventId":identity[@"eventId"],@"generation":identity[@"generation"]?:NSNull.null,
+      @"rowIdentity":identity[@"rowIdentity"]?:NSNull.null};
+    NSDictionary *state=@{@"appearance":appearanceText,@"itemIdentity":itemIdentity,
+      @"visible":@(status.visible),@"menuAttached":@YES};
+    return sampleOwnedArtwork(env,item.image,appearance,state);
   }
 }
+static napi_value sampleSVGArtwork(napi_env env, napi_callback_info info) {
+  @autoreleasepool {
+    if(!admitted(env))return nullptr;
+    if(!originalAdd)return failure(env,"Native observer is not installed");
+    size_t count=2; napi_value arguments[2]; char appearanceName[8]={0},part[8]={0}; size_t appearanceLength=0,partLength=0;
+    if(napi_get_cb_info(env,info,&count,arguments,nullptr,nullptr)!=napi_ok||count!=2
+      ||napi_get_value_string_utf8(env,arguments[0],appearanceName,sizeof(appearanceName),&appearanceLength)!=napi_ok
+      ||appearanceLength!=strlen(appearanceName)||(strcmp(appearanceName,"light")!=0&&strcmp(appearanceName,"dark")!=0)
+      ||napi_get_value_string_utf8(env,arguments[1],part,sizeof(part),&partLength)!=napi_ok
+      ||partLength!=strlen(part)||(strcmp(part,"status")!=0&&strcmp(part,"row")!=0))
+      return failure(env,"Expected SVG artwork appearance light/dark and part status/row");
+    NSMutableArray<NSDictionary *> *active=[NSMutableArray array];
+    for(NSDictionary *record in records)if(![record[@"removed"] boolValue])[active addObject:record];
+    if(active.count!=1)return failure(env,"Expected one current SVG proof status item");
+    NSStatusItem *status=active[0][@"item"]; NSMenu *menu=status.menu;
+    if(![status.button.title isEqualToString:@"Owned SVG Menu"]||!menu||menu.itemArray.count!=1)
+      return failure(env,"SVG proof status or menu identity is ambiguous");
+    NSMenuItem *item=menu.itemArray[0]; NSDictionary *identity=item.representedObject;
+    if(item.separatorItem||![item.title isEqualToString:@"SVG Artwork"]||![identity isKindOfClass:NSDictionary.class]
+      ||![identity[@"eventId"] isEqualToString:@"action-0"]||![identity[@"generation"] isKindOfClass:NSString.class]
+      ||![identity[@"rowIdentity"] isKindOfClass:NSString.class])
+      return failure(env,"SVG proof menu row identity is ambiguous");
+    NSAppearance *appearance=[NSAppearance appearanceNamed:appearanceName[0]=='d'?NSAppearanceNameDarkAqua:NSAppearanceNameAqua];
+    if(!appearance)return failure(env,"Requested SVG proof appearance is unavailable");
+    NSDictionary *state=@{@"appearance":[NSString stringWithUTF8String:appearanceName],
+      @"part":[NSString stringWithUTF8String:part],@"visible":@(status.visible),@"menuAttached":@YES,
+      @"itemIdentity":@{@"statusTitle":status.button.title,@"title":item.title,@"eventId":identity[@"eventId"],
+        @"generation":identity[@"generation"],@"rowIdentity":identity[@"rowIdentity"]}};
+    NSImage *image=strcmp(part,"status")==0?status.button.image:item.image;
+    return sampleOwnedArtwork(env,image,appearance,state);
+  }
+}
+
 static napi_value key(napi_env env, napi_callback_info info) {
   @autoreleasepool {
     if(!admitted(env))return nullptr;if(records.count!=1)return failure(env,"Expected one owned menu");
@@ -178,4 +213,4 @@ static napi_value restore(napi_env env, napi_callback_info) {
     NSUInteger count=records.count;records=nil;return json(env,@{@"restored":@YES,@"removed":@(count)});
   }
 }
-NAPI_MODULE_INIT(){napi_property_descriptor methods[]={{"install",nullptr,install,nullptr,nullptr,nullptr,napi_default,nullptr},{"inspect",nullptr,inspect,nullptr,nullptr,nullptr,napi_default,nullptr},{"sampleFinderArtwork",nullptr,sampleFinderArtwork,nullptr,nullptr,nullptr,napi_default,nullptr},{"key",nullptr,key,nullptr,nullptr,nullptr,napi_default,nullptr},{"restore",nullptr,restore,nullptr,nullptr,nullptr,napi_default,nullptr}};if(napi_define_properties(env,exports,5,methods)!=napi_ok)return nullptr;return exports;}
+NAPI_MODULE_INIT(){napi_property_descriptor methods[]={{"install",nullptr,install,nullptr,nullptr,nullptr,napi_default,nullptr},{"inspect",nullptr,inspect,nullptr,nullptr,nullptr,napi_default,nullptr},{"sampleFinderArtwork",nullptr,sampleFinderArtwork,nullptr,nullptr,nullptr,napi_default,nullptr},{"sampleSVGArtwork",nullptr,sampleSVGArtwork,nullptr,nullptr,nullptr,napi_default,nullptr},{"key",nullptr,key,nullptr,nullptr,nullptr,napi_default,nullptr},{"restore",nullptr,restore,nullptr,nullptr,nullptr,napi_default,nullptr}};if(napi_define_properties(env,exports,6,methods)!=napi_ok)return nullptr;return exports;}
