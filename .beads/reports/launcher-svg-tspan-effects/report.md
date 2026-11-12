@@ -1,0 +1,11 @@
+# SVG Text Span Effects
+
+Source `b5a2ff9248d0f16fa60607988b828c1b3939ea59` composites each Tspan opacity, clip and mask around its descendants, including wrappers with no direct glyphs and spans crossing positioned chunks. Shared CTLine shaping and glyph ownership remain intact. Opaque segments complete fill/stroke around atomic effects; every text object-bounding-box effect uses the complete text bounds. Active use-shadow references, zero-opacity advance, shared work/surface limits and cycle guards are preserved.
+
+Verification:16distinct checks passed,0skip (one reference-output unit,2renderer core,13related). The latest supplied-outline test contains75vectors and the native pixel test74cases. Full TypeScript no-emit and complete universalarm64+x86_64/macOS12 bridge compilation passed; the bridge was never loaded. The independent source review applied all3references and found0remaining findings. All source/compiler/browser groups retired and private runtime roots were removed.16,885tracked files,207outputs and5selected staged files stayed unchanged during checks.
+
+An isolated hidden Chromium reference resolved paint-order ambiguity: span opacity equals group opacity exactly and differs from per-glyph opacity; span clip/mask equal their group controls; overlapping root/span/root fill+stroke equals atomic source order. Native controls independently verify nested opacity, same-chunk atomic ordering, whole-text clip/mask bounds, use-shadow mask color, zero-opacity layout,32-versus33 shared-surface admission and rejection of re-entered effect ownership. The original opacity RED and intermediate Host-cycle fixture failure remain recorded; the latter is not behavioral RED.
+
+![Native Effect Preview](native-effect-preview.png)
+
+The preview shows actual32px native frames enlarged8x: nested opacity left, a Tspan clipped against the whole text bounds right. It is a fixture preview. Tspan transforms, differing anchors/baselines, color glyphs and unresolved bidi remain source work. This closes only .8.14.13.6.10.24 at source/native-fixture scope. The signed app needs the later batch rebuild and Electron restart. Full/native/installed/human acceptance and the original37groups/131clauses/exact3exclusions/6controls remain unchanged.
