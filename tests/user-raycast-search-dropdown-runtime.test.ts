@@ -14,7 +14,7 @@ import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 // @ts-expect-error First-party offline scene builder.
-import { prepareCollectionChoicesProof, collectionChoicesExpected } from '../scripts/raycast-collection-choices-proof-scene.mjs'
+import { prepareCollectionChoicesProof, collectionChoicesExpected, collectionChoicesGridAccessories } from '../scripts/raycast-collection-choices-proof-scene.mjs'
 import { createUserRaycastMediaQueries } from './fixtures/user-raycast-media-queries.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
@@ -228,12 +228,17 @@ test('the approved collection choices scene flows through its child, Manager, an
     assert.equal(document.getElementById(controlledTrigger.getAttribute('aria-controls')!)!.querySelectorAll('[role="option"]').length, 3, 'Disabled filtering keeps all three choices available for the nonmatching query')
     await choose('Europe')
     await waitDOM(() => document.body.textContent?.includes('Selection Received: europe') === true, 'Controlled Europe choice must update visible state')
+    assert.equal(controlledTrigger.getAttribute('aria-expanded'), 'false')
+    assert.equal(document.getElementById(controlledTrigger.getAttribute('aria-controls')!)!.parentElement!.hidden, true, 'Selection closes the popup before the collection continues')
     await act('Back to Collections')
     await waitDOM(() => document.body.textContent?.includes('Grid Choices') === true, 'Grid screen must remain reachable from the parent')
 
     await act('Open Grid Choices')
     await waitDOM(() => document.querySelector('button[aria-haspopup="listbox"]')?.textContent?.includes('North America') === true, 'Grid dropdown must expose its default choice')
     assert.equal(document.querySelectorAll('[title="Built-In Star · Literal Tooltip"]').length, 3)
+    assert.deepEqual(collectionChoicesGridAccessories(document).map((entry: { id: string; imageHidden: string | null }) => [entry.id, entry.imageHidden]), [
+      ['asia', 'true'], ['europe', 'true'], ['north-america', 'true'],
+    ], 'The exact installed inspector must recognize the rendered decorative image wrapper')
     await choose('Asia')
     await waitDOM(() => row('grid-asia')?.textContent?.includes('Selection Received: asia') === true, 'Grid selection must update its selected row')
     await act('Back to Collections')

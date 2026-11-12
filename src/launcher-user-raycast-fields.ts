@@ -102,7 +102,7 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
   const current = () => !disposed && row.isConnected
   const retainQueryFocus = (control: HTMLButtonElement): void => { for (const type of ['pointerdown', 'mousedown']) control.addEventListener(type, event => event.preventDefault()) }
   trigger.type = 'button'; trigger.className = select.className.replace('w-full ', ''); trigger.classList.add('inline-flex', 'items-center', 'justify-between', 'gap-2', 'w-auto', 'text-left'); trigger.setAttribute('aria-haspopup', 'listbox'); trigger.setAttribute('aria-expanded', 'false')
-  panel.className = 'fixed z-50 hidden box-border min-w-0 flex-col gap-2 overflow-auto rounded-md border border-border bg-background p-2 text-foreground shadow-md'; panel.hidden = true
+  panel.className = 'fixed z-50 hidden box-border min-w-0 flex-col gap-2 overflow-auto rounded-md border border-border bg-overlay p-2 text-foreground shadow-md'; panel.hidden = true
   panel.id = `${select.id}-popup`
   list.setAttribute('role', 'listbox'); list.id = `${select.id}-options`; trigger.setAttribute('aria-controls', list.id); search.setAttribute('aria-controls', list.id)
   select.hidden = true

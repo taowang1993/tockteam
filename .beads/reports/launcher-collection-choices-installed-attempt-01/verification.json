@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "scene": "installed-collection-choices-attempt-01",
+  "head": "f1c6fab217c7c4a7b8af0e2ee730550179684953",
+  "product": "766bae58194fcb238baead419fed974e2ec7c9a1",
+  "attemptPassed": false,
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "appAndSupervisorStopped": true,
+  "ownedRootsRemoved": true,
+  "appNormalExitKnown": false,
+  "appNormalExit": null,
+  "originalFailure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at Object.runCollectionChoicesProof [as run] (file:///Users/taowang/projects/tockteam/scripts/raycast-collection-choices-proof-scene.mjs:290:10)\n    at capture (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:794:32)\n    at superviseMainDisplayCapture (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:693:7)",
+  "outerSupervisorExit": 1,
+  "supervisorVerificationProcessComplete": false,
+  "actors": 143,
+  "protectedFilesUnchanged": 17036,
+  "wholeGoalComplete": false,
+  "fullAcceptance": false,
+  "originalConsumerResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-aG5IYn/transition.noindex/result.json",
+    "bytes": 34067,
+    "sha256": "8bd2845388556763dffc1284b9b80e0b9d62a5a40a2cc8f5907017b28a72f188",
+    "identity": {
+      "dev": "16777234",
+      "ino": "585204542",
+      "uid": "501",
+      "mode": "33152",
+      "size": "34067",
+      "mtimeNs": "1794440896560951264",
+      "ctimeNs": "1794440896560951264"
+    }
+  },
+  "originalSupervisorResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-collection-choices-supervision.noindex-q2KNPZ/supervisor-result.json",
+    "bytes": 30914,
+    "sha256": "684011bfdf9517e44c6a69f7e2b59be1a71b1697177a66878117f198ef9407e1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "585204544",
+      "uid": "501",
+      "mode": "33152",
+      "size": "30914",
+      "mtimeNs": "1794440896883065165",
+      "ctimeNs": "1794440896883065165"
+    }
+  },
+  "terminalPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-choices-launch.noindex-r4zTuaxU/terminal-pin.json",
+    "bytes": 434,
+    "sha256": "dce4f65395c1c323eaa21b267dcfcdb4971e2eb695741d756444d2a0bd940e7d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "585204545",
+      "uid": "501",
+      "mode": "33152",
+      "size": "434",
+      "mtimeNs": "1794440896886892593",
+      "ctimeNs": "1794440896886892593"
+    }
+  },
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-EsvtjU/result.json",
+    "bytes": 3710,
+    "sha256": "74535fcbde11f74746337de88cf675ce7fc37e08113e571f3f9f7d9d2b6e4b88"
+  },
+  "fixture": {
+    "extensionId": "collection-choices-proof",
+    "command": "show",
+    "digest": "be6a2466b62636d549846d787697c116c708403a36726650caa80959e81bb5a3",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "e991eeb45d08c49430412072347e578b501418b8afa0ccde31149794036aa33b",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 7777
+    }
+  },
+  "profilePreserved": {
+    "entries": 1379,
+    "sha256": "908283b92cc5892231d555e4220e8255aba0bce81e307fb0003c8f2d1e522f2e"
+  },
+  "securityAgentAppeared": false,
+  "initialFocusedWindowCount": 0,
+  "changedProtectedFiles": 0,
+  "supervisorTmpInventory": {
+    "file": "supervisor-tmp-inventory.json",
+    "bytes": 1019,
+    "sha256": "64b8bf5ff8b20c3712bc74b511c78da71dcd370b9bb9ca3542ab403140811cd9"
+  },
+  "captures": [
+    {
+      "file": "packaged-collection-choices-list.png",
+      "bytes": 469492,
+      "sha256": "57d1c7533f1bd88bb36da3e83c00e8612e76389a96c171ac228b9e0d1acb073e",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "canonicalDark": true
+    },
+    {
+      "file": "packaged-collection-choices-list-detail.png",
+      "bytes": 509368,
+      "sha256": "9646b6e62a1e458c97d3f047dce9aa43c6746a583771cefbf0a0c5807d5790f3",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "canonicalDark": true
+    },
+    {
+      "file": "packaged-collection-choices-controlled.png",
+      "bytes": 501284,
+      "sha256": "95a9b05a70fdc906a47b0ce49e42e3be8de491e72c669a4b535948ca722efa9d",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "canonicalDark": true
+    }
+  ],
+  "rootPins": {
+    "consumerOuter": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-aG5IYn",
+    "consumer": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-aG5IYn/transition.noindex",
+    "supervisor": "/Users/taowang/projects/tockteam/.cache/raycast-collection-choices-supervision.noindex-q2KNPZ",
+    "rootsRemoved": [
+      "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-aG5IYn",
+      "/Users/taowang/projects/tockteam/.cache/raycast-collection-choices-supervision.noindex-q2KNPZ"
+    ]
+  },
+  "privateArchive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-choices-attempt-01-archive.noindex-5841nW",
+    "index": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-choices-attempt-01-archive.noindex-5841nW/index.json",
+      "bytes": 14679,
+      "sha256": "7db66879f29c32beba2e7c924c99cc0a77527af8959de0c39841a0509cd93b1f"
+    },
+    "retirement": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-choices-attempt-01-archive.noindex-5841nW/retirement.json",
+      "bytes": 1120,
+      "sha256": "7a3d2e84bfdbe4e0849480d258c2b09d0b63589944929a1f645e45b02695892e"
+    },
+    "archivedFiles": 47
+  },
+  "findings": {
+    "tooling": 2,
+    "product": 1
+  },
+  "limits": [
+    "The original verifier failed because it expected one visible Controlled Region listbox after selecting North America; the recorded visible count was zero while the popup was closed.",
+    "A second tooling issue was found in the hidden nested-image Grid inspector query; this attempt stopped before reaching that flow.",
+    "The controlled popup background resolves to an absent theme alias, so the capture shows content through the popup; this is a product finding pending correction and a fresh installed proof.",
+    "The app normal-exit status is missing from the raw receipt and is not inferred.",
+    "The bounded installed scene is not whole-goal or final human acceptance.",
+    "Renderer/CDP observations do not establish native macOS accessibility or VoiceOver behavior.",
+    "No native action, account, clipboard, Keychain, or global-input success is claimed."
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "baseHead": "f1c6fab217c7c4a7b8af0e2ee730550179684953",
+  "sourceInputs": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-user-raycast-fields.ts",
+      "bytes": 30730,
+      "sha256": "8cd5db04e4fa19f343236e9d1db70fa66782baa375c544a5e740e6d3f7defbaf"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-collection-choices-proof-scene.mjs",
+      "bytes": 29445,
+      "sha256": "6c8eb0978a54b2ec8fa7735d73e5388f06ee4eb091f96b53b5b23c3446e727bf"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-collection-choices-proof.test.ts",
+      "bytes": 3429,
+      "sha256": "746a91730e790d607ccfb05aeff9f7ea777221e878e12902d513edcf808ca360"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-submenu-form-proof.test.ts",
+      "bytes": 4366,
+      "sha256": "8e88dc22c9ef6aa6480c312592297b19b6785ba426e2a039383261468622ef93"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-packaged-desktop-proof.test.ts",
+      "bytes": 94625,
+      "sha256": "ca27d7bff8df4950e07a1db5f5796c3909c9d2b3b364dfb71f2a6b1adf301442"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-search-dropdown-runtime.test.ts",
+      "bytes": 23056,
+      "sha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-search-dropdown-renderer.test.ts",
+      "bytes": 23844,
+      "sha256": "bcbb9840c2257247e762161376dd251ae005d705caf1b0c51f040e9b9e6e119f"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-list-accessory-renderer.test.ts",
+      "bytes": 15669,
+      "sha256": "3a2dea742794886f74d6c95a7584e93515a848deec6e9f0725b4c7b26b2b91d4"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-accessory-renderer.test.ts",
+      "bytes": 18832,
+      "sha256": "a78a92918be33400b5c4ac4ed61cec98d9456b77c2b678d8495c7a6827922a5d"
+    }
+  ],
+  "red": {
+    "command": [
+      ".stage/node-runtime/bin/node",
+      "--test",
+      "--test-timeout=30000",
+      "--test-name-pattern=approved collection choices",
+      "tests/user-raycast-search-dropdown-runtime.test.ts"
+    ],
+    "exit": 1,
+    "tests": 1,
+    "pass": 0,
+    "fail": 1,
+    "reason": "Actual rendered Grid image is hidden by a decorative wrapper, so reading the nested img attribute yields null",
+    "artifact": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-collection-choices-corrections/grid-inspector-red.tap",
+      "bytes": 1566,
+      "sha256": "e995acde140e66439b7d23775b7146553d3f5efcc0f9b7ecde5ebc5ad5278d66"
+    }
+  },
+  "green": {
+    "environment": {
+      "NODE_DISABLE_COMPILE_CACHE": "1",
+      "TOCKTEAM_OWNED_CHECK_ROOT": "Owned private source-test root; now removed"
+    },
+    "command": [
+      ".stage/node-runtime/bin/node",
+      "--test",
+      "--test-concurrency=3",
+      "--test-timeout=30000",
+      "tests/raycast-collection-choices-proof.test.ts",
+      "tests/raycast-submenu-form-proof.test.ts",
+      "tests/raycast-packaged-desktop-proof.test.ts",
+      "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "tests/user-raycast-search-dropdown-renderer.test.ts",
+      "tests/user-raycast-list-accessory-renderer.test.ts",
+      "tests/user-raycast-grid-accessory-renderer.test.ts"
+    ],
+    "exit": 0,
+    "tests": 146,
+    "pass": 146,
+    "fail": 0,
+    "skip": 0,
+    "artifact": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-collection-choices-corrections/source-green.tap",
+      "bytes": 17183,
+      "sha256": "2e1b9a2b076906728f950bb124fa3e56f9a6ddd94ec94898ee9381d0e4029a7d"
+    }
+  },
+  "typecheck": {
+    "command": [
+      ".stage/node-runtime/bin/node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit"
+    ],
+    "exit": 0,
+    "artifact": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/collection-choices-correction.noindex-YE3dKw/typecheck.raw.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "retirement": {
+    "sourceOnly": true,
+    "scope": {
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/collection-choices-correction.noindex-YE3dKw/child-runtime.noindex-regression",
+      "dev": 16777234,
+      "ino": 585205463,
+      "uid": 501,
+      "mode": 16832
+    },
+    "inventory": {
+      "schemaVersion": 1,
+      "sha256": "84692c97b984180e445c7fcd1a8141320d22785cf4eb64a8b8a63712867de417",
+      "files": 566,
+      "directories": 91,
+      "symlinks": 0,
+      "bytes": 12620361
+    },
+    "fixtureDirectories": 9,
+    "allRootProcessMarkersAbsent": true,
+    "ownedRootRemoved": true,
+    "originalTestExits": [
+      1,
+      0
+    ],
+    "wholeGoalComplete": false,
+    "artifact": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/collection-choices-correction.noindex-YE3dKw/runtime-retirement.json",
+      "bytes": 642,
+      "sha256": "23ae0012f8dc98d0a3aae0f0e620b7a87fe8359a2235d01ba717654e192c299b"
+    }
+  },
+  "review": {
+    "allThreeReferencesApplied": true,
+    "rootAndIndependent": true,
+    "remainingMaterialFindings": 0,
+    "scope": "Three changed source/test files; installed visual proof still pending"
+  },
+  "findings": {
+    "tooling": 2,
+    "product": 1,
+    "sourceCorrectionsApplied": true,
+    "installedCorrectionVerified": false
+  },
+  "limits": [
+    "No class-string-only test was added for the one-line styling correction; the original real-app capture and packaged CSS identify the regression, and the existing installed driver now requires the actual opaque computed background.",
+    "Dark built-in popup paint and fresh package/installed verification remain pending.",
+    "No new native, physical/IME, VoiceOver, account or human acceptance."
+  ],
+  "wholeGoalComplete": false
+}

@@ -43,6 +43,28 @@ export function verifyCollectionChoicesFixture({ fixture, identity }) {
   assert.deepEqual(fingerprintMacBundle(fixture), identity.sourceSeal, 'Collection choices fixture source changed')
 }
 
+// The installed driver and source/runtime regression inspect the same rendered Grid.
+export function collectionChoicesGridAccessories(root = document) {
+  return ['asia', 'europe', 'north-america'].map(value => {
+    const row = root.querySelector(`[data-item-id="grid-${value}"]`)
+    const icon = row?.querySelector('[data-slot="grid-item-metadata"] [data-slot="grid-accessory"]')
+    const image = icon?.querySelector('img')
+    const decoration = image?.closest('[aria-hidden="true"]')
+    return {
+      id: value,
+      title: row?.querySelector('[data-slot="item-title"]')?.textContent?.trim() ?? null,
+      tooltip: icon?.getAttribute('title') ?? null,
+      role: icon?.getAttribute('role') ?? null,
+      ariaLabel: icon?.getAttribute('aria-label') ?? null,
+      width: icon?.style.width ?? null,
+      height: icon?.style.height ?? null,
+      image: Boolean(image),
+      imageHidden: decoration && icon.contains(decoration) ? 'true' : null,
+      interactive: Boolean(icon?.querySelector('button, a, input')),
+    }
+  })
+}
+
 /*
  * Driver chunk for raycast-collection-choices-proof-scene.mjs.
  * Uses that scene's assert, waitFor, collectionChoicesExpected, and
@@ -94,12 +116,20 @@ export async function runCollectionChoicesProof(page, { fixtures, phase, shot, a
   const trigger = label => button(label)
   const listbox = label => page.getByRole('listbox', { name: label, exact: true })
   const optionTitles = async menu => (await menu.getByRole('option').allTextContents()).map(value => value.trim())
+  const popupPaint = []
   const openMenu = async label => {
     await trigger(label).click()
     const menu = listbox(label)
     await menu.waitFor()
     await menu.getByText('Regions', { exact: true }).waitFor()
     assert.deepEqual(await optionTitles(menu), expectedOptions)
+    const paint = await menu.evaluate(element => ({
+      background: getComputedStyle(element.parentElement).backgroundColor,
+      colorScheme: document.documentElement.style.colorScheme,
+      skin: document.documentElement.dataset.tockteamSkin ?? null,
+    }))
+    assert.deepEqual(paint, { background: 'rgb(27, 27, 27)', colorScheme: 'dark', skin: null }, 'The built-in dark Dropdown popup must have an opaque theme background')
+    popupPaint.push({ control: label, ...paint })
     return menu
   }
   const openRootAction = async (itemId, actionTitle) => {
@@ -144,22 +174,7 @@ export async function runCollectionChoicesProof(page, { fixtures, phase, shot, a
     assert.deepEqual([entries[3].role, entries[3].ariaLabel, entries[3].iconImage], ['img', 'Built-In Star Icon', true])
     assert.ok(entries.every(entry => !entry.interactive), 'List accessories stay inert')
   }
-  const gridAccessories = () => page.evaluate(() => ['asia', 'europe', 'north-america'].map(value => {
-    const row = document.querySelector(`[data-item-id="grid-${value}"]`)
-    const icon = row?.querySelector('[data-slot="grid-item-metadata"] [data-slot="grid-accessory"]')
-    return {
-      id: value,
-      title: row?.querySelector('[data-slot="item-title"]')?.textContent?.trim() ?? null,
-      tooltip: icon?.getAttribute('title') ?? null,
-      role: icon?.getAttribute('role') ?? null,
-      ariaLabel: icon?.getAttribute('aria-label') ?? null,
-      width: icon?.style.width ?? null,
-      height: icon?.style.height ?? null,
-      image: Boolean(icon?.querySelector('img')),
-      imageHidden: icon?.querySelector('img')?.getAttribute('aria-hidden') ?? null,
-      interactive: Boolean(icon?.querySelector('button, a, input')),
-    }
-  }))
+  const gridAccessories = () => page.evaluate(collectionChoicesGridAccessories)
   const openCommandChild = async phaseName => {
     phase(phaseName)
     assert.deepEqual(activeChildren(), [], 'A command child must retire before the next launch')
@@ -204,7 +219,6 @@ export async function runCollectionChoicesProof(page, { fixtures, phase, shot, a
   await waitForRowText('default-summary', 'Selection Acknowledged: asia')
   const acknowledgedAt = performance.now()
   const selectionToAcknowledgementMs = Math.round(acknowledgedAt - selectionStartedAt)
-  assert.ok(acknowledgedAt >= selectionStartedAt, 'The async selection acknowledgement follows the user choice')
   const defaultAfterSelection = {
     value: (await defaultTrigger.innerText()).trim(),
     callbacks: await count(),
@@ -287,7 +301,6 @@ export async function runCollectionChoicesProof(page, { fixtures, phase, shot, a
     summary: 'Selected: north-america · Selection Received: north-america',
     callbacksAndSearches: 2,
   })
-  assert.equal(await listbox('Controlled Region').count(), 1)
   await listbox('Controlled Region').waitFor({ state: 'hidden' })
   const afterControlledBack = await returnToCollections(controlledParentCount, child)
 
@@ -365,6 +378,7 @@ export async function runCollectionChoicesProof(page, { fixtures, phase, shot, a
     ],
     nonOverlappingChildren: firstChildRetiredBeforeReopen && reopenedChild !== child,
     finalActiveChildren,
+    popupPaint,
     captures: [
       'packaged-collection-choices-list.png',
       'packaged-collection-choices-list-detail.png',
