@@ -860,6 +860,15 @@ function privateMacFixture(t: import('node:test').TestContext, options: { copyBu
   return {root,source,sha,create}
 }
 
+test('private Mac installation exposes its owned container separately from the proof root', t => {
+  const fixture = privateMacFixture(t)
+  const installation = fixture.create()
+  assert.equal(installation.installationRoot, fixture.root)
+  assert.equal(installation.root, join(installation.installationRoot, 'transition.noindex'))
+  assert.equal(installation.destination, join(installation.root, 'Applications/TockTeam Desktop.app'))
+  assert.equal(existsSync(installation.destination), false, 'Reporting the roots must not install or launch the app')
+})
+
 test('private Mac installation preserves its source and profile through reinstall and forced rollback', async t => {
   const repo=resolve(import.meta.dirname,'..'),root=mkdtempSync(join(repo,'.cache/raycast-installed-proof.noindex-')),source=join(root,'source.app')
   t.after(()=>rmSync(root,{recursive:true,force:true}))

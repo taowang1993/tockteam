@@ -698,7 +698,7 @@ async function main(){
     report.privateInstallation.profilePreserved={entries:profileBefore.length,sha256:hash(JSON.stringify(profileBefore))}
     assert.equal(fileHash(nativePath),nativeSha256)
   }
-  console.log(JSON.stringify({phase:'starting-composed-private-app',root,privateApp:runtimeApp,disposableInstalled:Boolean(privateInstall),isolatedProfileRoot:report.isolatedProfileRoot}))
+  console.log(JSON.stringify({phase:'starting-composed-private-app',root,installationRoot:privateInstall?.installationRoot,privateApp:runtimeApp,disposableInstalled:Boolean(privateInstall),isolatedProfileRoot:report.isolatedProfileRoot}))
   try{await superviseMainDisplayCapture({inspect,stop,capture:async signal=>{try{
     if(savedMenuRestoreOnly){
       const session=await start(signal,1)

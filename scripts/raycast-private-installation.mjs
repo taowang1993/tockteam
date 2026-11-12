@@ -92,7 +92,7 @@ export function createPrivateMacInstallation(options) {
     return { ...result, asarSha256: options.asarSha256 }
   }
   return {
-    root, destination, backupDirectory,
+    installationRoot: outer, root, destination, backupDirectory,
     install: signal => transaction(() => replace(false, signal)),
     // A failed capture must drain the transaction before checking or removing its copies.
     settle: async () => { await active.catch(() => {}) },
