@@ -1,0 +1,701 @@
+{
+  "schemaVersion": "tockteam.svg-soft-hyphens.v1",
+  "issue": "tockteam-qwzg.8.14.13.6.10.31",
+  "sourceCommit": "a604b6ab000bc4bc0d8ad303dac5d6a47b7c959a",
+  "referenceHelperCommit": "f3d930f7c0bfd6c4b36c40e2a13846deaf2c986c",
+  "sourcePins": [
+    {
+      "path": "src/user-raycast-menu-svg-text-native.h",
+      "bytes": 17715,
+      "sha256": "3f3cb094481edbb705062e054e3938ab7a2442305f404c6b3c25990d4fe33270"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-text-outline.h",
+      "bytes": 13454,
+      "sha256": "94505a7bc161b6465c2946925dd5a1f013738fe14dfd99339f34c3356d73217d"
+    },
+    {
+      "path": "tests/user-raycast-svg-text-outline-native.test.ts",
+      "bytes": 68063,
+      "sha256": "3d9cfc3ed923ea44f445e813698b151283dab56ffe29fe097c481d4a0447d87e"
+    },
+    {
+      "path": "tests/user-raycast-svg-text-render-native.test.ts",
+      "bytes": 90402,
+      "sha256": "f06c566922b6aa2285b72dde0449d9395480f003da9f9ed88157a66d32206955"
+    }
+  ],
+  "behavior": "Literal U+00AD remains in text, positioning and shaping; it never acquires glyph paint ownership in the existing unbroken positioned line.",
+  "verification": {
+    "priorNativeRowsExactlyEqual": 192,
+    "priorNativeRGBAAndGlyphOwnershipAndMetadataEqual": true,
+    "totalNativeRows": 217,
+    "newSoftHyphenAndControlRows": 25,
+    "sourceDataVectors": 123,
+    "helperVectors": 189,
+    "totalDataVectors": 312,
+    "distinctPassingTests": 6,
+    "skipped": 0,
+    "noEmitExit": 0,
+    "universalBridgeCompileExit": 0,
+    "allThreeReviewReferencesApplied": true,
+    "confirmedIntroducedFindings": 0
+  },
+  "browserReference": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/reference.noindex-eSdqDM/oracle.json",
+    "bytes": 1839627,
+    "sha256": "64ac863d4c14be596e6b371d3709e2efba633255708a5226625a02526b12df07",
+    "frames": 32,
+    "comparisons": [
+      {
+        "a": "plain-ab",
+        "b": "ab-with-soft-hyphen",
+        "differingBytes": 0,
+        "maximumDifference": 0
+      },
+      {
+        "a": "plain-ab",
+        "b": "soft-hyphen-only",
+        "differingBytes": 182,
+        "maximumDifference": 255
+      },
+      {
+        "a": "plain-ab",
+        "b": "soft-hyphen-leading",
+        "differingBytes": 0,
+        "maximumDifference": 0
+      },
+      {
+        "a": "plain-ab",
+        "b": "soft-hyphen-trailing",
+        "differingBytes": 0,
+        "maximumDifference": 0
+      },
+      {
+        "a": "soft-hyphen-explicit-x-2-16-24",
+        "b": "plain-x-2-24",
+        "differingBytes": 0,
+        "maximumDifference": 0
+      },
+      {
+        "a": "soft-hyphen-explicit-x-2-16-24",
+        "b": "plain-x-2-16",
+        "differingBytes": 228,
+        "maximumDifference": 255
+      },
+      {
+        "a": "soft-hyphen-explicit-dx-0-4-8",
+        "b": "plain-dx-0-12",
+        "differingBytes": 0,
+        "maximumDifference": 0
+      },
+      {
+        "a": "soft-hyphen-explicit-dx-0-4-8",
+        "b": "plain-dx-0-8",
+        "differingBytes": 138,
+        "maximumDifference": 255
+      },
+      {
+        "a": "soft-hyphen-explicit-dx-0-4-8",
+        "b": "plain-dx-0-4",
+        "differingBytes": 192,
+        "maximumDifference": 255
+      },
+      {
+        "a": "soft-hyphen-blue-tspan",
+        "b": "plain-ab-red-blue-red-spans",
+        "differingBytes": 96,
+        "maximumDifference": 255
+      },
+      {
+        "a": "soft-hyphen-end-anchor-x28",
+        "b": "plain-end-anchor-x28",
+        "differingBytes": 0,
+        "maximumDifference": 0
+      },
+      {
+        "a": "leading-soft-hyphen-end-tspan-root-start-x28",
+        "b": "plain-end-control-x28",
+        "differingBytes": 0,
+        "maximumDifference": 0
+      },
+      {
+        "a": "leading-soft-hyphen-end-tspan-root-start-x28",
+        "b": "plain-start-control-x28",
+        "differingBytes": 248,
+        "maximumDifference": 255
+      },
+      {
+        "a": "soft-hyphen-explicit-dy-0-4-8",
+        "b": "plain-dy-0-12",
+        "differingBytes": 0,
+        "maximumDifference": 0
+      },
+      {
+        "a": "soft-hyphen-explicit-dy-0-4-8",
+        "b": "plain-dy-0-8",
+        "differingBytes": 108,
+        "maximumDifference": 255
+      },
+      {
+        "a": "soft-hyphen-explicit-dy-0-4-8",
+        "b": "plain-dy-0-4",
+        "differingBytes": 171,
+        "maximumDifference": 255
+      },
+      {
+        "a": "soft-hyphen-positioned-tspan",
+        "b": "plain-positioned-tspan-b",
+        "differingBytes": 0,
+        "maximumDifference": 0
+      },
+      {
+        "a": "lrm-soft-hyphen-b",
+        "b": "lrm-b",
+        "differingBytes": 0,
+        "maximumDifference": 0
+      },
+      {
+        "a": "serif-fi",
+        "b": "serif-f-soft-hyphen-i",
+        "differingBytes": 127,
+        "maximumDifference": 255
+      },
+      {
+        "a": "soft-hyphen-blue-tspan",
+        "b": "plain-ab",
+        "differingBytes": 0,
+        "maximumDifference": 0
+      },
+      {
+        "a": "soft-hyphen-between-spaces",
+        "b": "plain-one-space",
+        "differingBytes": 210,
+        "maximumDifference": 255
+      },
+      {
+        "a": "soft-hyphen-between-spaces",
+        "b": "plain-two-space-width",
+        "differingBytes": 0,
+        "maximumDifference": 0
+      }
+    ],
+    "retired": true,
+    "removed": true,
+    "observedActors": 4,
+    "repositoryUnchanged": true,
+    "sourceSha256": "d62a178c1bf025a89cab11a8ae5d8ef946b1edc91b53db124d719aa30570201f",
+    "scope": "Chromium reference only; no product/native/human acceptance"
+  },
+  "modelAdmission": {
+    "at": "2026-11-12T16:33:32.253Z",
+    "frames": [
+      {
+        "name": "plain-ab",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "ab-with-soft-hyphen",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "soft-hyphen-only",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "soft-hyphen-leading",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "soft-hyphen-trailing",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "soft-hyphen-explicit-x-2-16-24",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "plain-x-2-24",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "plain-x-2-16",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "soft-hyphen-explicit-dx-0-4-8",
+        "admitted": false,
+        "relativeAttributes": true,
+        "error": "Error: Invalid or unsupported Grid SVG image"
+      },
+      {
+        "name": "plain-dx-0-12",
+        "admitted": false,
+        "relativeAttributes": true,
+        "error": "Error: Invalid or unsupported Grid SVG image"
+      },
+      {
+        "name": "plain-dx-0-8",
+        "admitted": false,
+        "relativeAttributes": true,
+        "error": "Error: Invalid or unsupported Grid SVG image"
+      },
+      {
+        "name": "plain-dx-0-4",
+        "admitted": false,
+        "relativeAttributes": true,
+        "error": "Error: Invalid or unsupported Grid SVG image"
+      },
+      {
+        "name": "soft-hyphen-blue-tspan",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "plain-ab-red-blue-red-spans",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "soft-hyphen-end-anchor-x28",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "plain-end-anchor-x28",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "leading-soft-hyphen-end-tspan-root-start-x28",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "plain-end-control-x28",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "plain-start-control-x28",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "soft-hyphen-explicit-dy-0-4-8",
+        "admitted": false,
+        "relativeAttributes": true,
+        "error": "Error: Invalid or unsupported Grid SVG image"
+      },
+      {
+        "name": "plain-dy-0-12",
+        "admitted": false,
+        "relativeAttributes": true,
+        "error": "Error: Invalid or unsupported Grid SVG image"
+      },
+      {
+        "name": "plain-dy-0-8",
+        "admitted": false,
+        "relativeAttributes": true,
+        "error": "Error: Invalid or unsupported Grid SVG image"
+      },
+      {
+        "name": "plain-dy-0-4",
+        "admitted": false,
+        "relativeAttributes": true,
+        "error": "Error: Invalid or unsupported Grid SVG image"
+      },
+      {
+        "name": "soft-hyphen-positioned-tspan",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "plain-positioned-tspan-b",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "lrm-soft-hyphen-b",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "lrm-b",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "serif-fi",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "serif-f-soft-hyphen-i",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "soft-hyphen-between-spaces",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "plain-one-space",
+        "admitted": true,
+        "relativeAttributes": false
+      },
+      {
+        "name": "plain-two-space-width",
+        "admitted": true,
+        "relativeAttributes": false
+      }
+    ],
+    "admitted": 24,
+    "outsideAdmittedProfile": 8,
+    "newAttributeSupportClaimed": false,
+    "initialPreflightCorrection": "Model admission throws for unsupported dx/dy; the first pure observer did not catch that refusal. This is not a native or SHY behavioral RED."
+  },
+  "nativeRed": {
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/native-red.noindex-yqob2s",
+    "resultPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/native-red.noindex-yqob2s/result.json",
+    "phase": "red",
+    "startedAt": "2026-11-12T17:00:01.742Z",
+    "endedAt": "2026-11-12T17:00:14.131Z",
+    "head": "f3d930f7c0bfd6c4b36c40e2a13846deaf2c986c",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "tests/user-raycast-svg-text-outline-native.test.ts",
+      "tests/user-raycast-svg-text-render-native.test.ts"
+    ],
+    "expectedCode": 1,
+    "code": 1,
+    "signal": null,
+    "error": null,
+    "retired": true,
+    "repositoryUnchanged": true,
+    "temporaryEntries": [],
+    "stdout": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/native-red.noindex-yqob2s/stdout.tap",
+      "kind": "file",
+      "mode": 33152,
+      "bytes": 1280754,
+      "sha256": "69314241dbe2ed876405c98b2c1a0d10d2808a09715e44b6fa1cd4fbda3625ec"
+    },
+    "stderr": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/native-red.noindex-yqob2s/stderr.log",
+      "kind": "file",
+      "mode": 33152,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scope": "Fixed source/native fixtures only; no app/native-addon/installed/human/full-goal acceptance"
+  },
+  "nativeFinal": {
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/native-native-final.noindex-GECSVC",
+    "resultPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/native-native-final.noindex-GECSVC/result.json",
+    "phase": "native-final",
+    "startedAt": "2026-11-12T17:06:12.115Z",
+    "endedAt": "2026-11-12T17:06:22.425Z",
+    "head": "f3d930f7c0bfd6c4b36c40e2a13846deaf2c986c",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "tests/user-raycast-svg-text-outline-native.test.ts",
+      "tests/user-raycast-svg-text-render-native.test.ts"
+    ],
+    "expectedCode": 0,
+    "code": 0,
+    "signal": null,
+    "error": null,
+    "retired": true,
+    "repositoryUnchanged": true,
+    "temporaryEntries": [],
+    "stdout": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/native-native-final.noindex-GECSVC/stdout.tap",
+      "kind": "file",
+      "mode": 33152,
+      "bytes": 1278619,
+      "sha256": "5f1f9a1dac29ad6c9054e660f961fece7ab165bbe02597577f7893494f9a0b79"
+    },
+    "stderr": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/native-native-final.noindex-GECSVC/stderr.log",
+      "kind": "file",
+      "mode": 33152,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scope": "Fixed source/native fixtures only; no app/native-addon/installed/human/full-goal acceptance"
+  },
+  "finalTypeAndBridge": {
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/type-bridge.noindex-uaYRhM",
+    "resultPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/type-bridge.noindex-uaYRhM/result.json",
+    "head": "f3d930f7c0bfd6c4b36c40e2a13846deaf2c986c",
+    "startedAt": "2026-11-12T17:06:12.385Z",
+    "endedAt": "2026-11-12T17:06:28.437Z",
+    "actions": [
+      {
+        "name": "types",
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "args": [
+          "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--incremental",
+          "false",
+          "--pretty",
+          "false"
+        ],
+        "timeout": 90000
+      },
+      {
+        "name": "bridge",
+        "command": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "args": [
+          "-arch",
+          "arm64",
+          "-arch",
+          "x86_64",
+          "-mmacosx-version-min=12.0",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-std=c++17",
+          "-O2",
+          "-fobjc-arc",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-bundle",
+          "-undefined",
+          "dynamic_lookup",
+          "-I",
+          "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+          "-framework",
+          "Foundation",
+          "-framework",
+          "AppKit",
+          "-framework",
+          "CoreGraphics",
+          "-framework",
+          "CoreText",
+          "/Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm",
+          "-o",
+          "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/type-bridge.noindex-uaYRhM/menu-native.node"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "results": [
+      {
+        "name": "types",
+        "code": 0,
+        "signal": null,
+        "error": null,
+        "retired": true,
+        "stdout": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/type-bridge.noindex-uaYRhM/types.stdout",
+          "kind": "file",
+          "mode": 33152,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/type-bridge.noindex-uaYRhM/types.stderr",
+          "kind": "file",
+          "mode": 33152,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "bridge",
+        "code": 0,
+        "signal": null,
+        "error": null,
+        "retired": true,
+        "stdout": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/type-bridge.noindex-uaYRhM/bridge.stdout",
+          "kind": "file",
+          "mode": 33152,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/type-bridge.noindex-uaYRhM/bridge.stderr",
+          "kind": "file",
+          "mode": 33152,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "error": null,
+    "guardError": null,
+    "artifact": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/type-bridge.noindex-uaYRhM/menu-native.node",
+      "kind": "file",
+      "mode": 33261,
+      "bytes": 1448448,
+      "sha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+      "architectures": [
+        "arm64",
+        "x86_64"
+      ],
+      "minimumOS": "12.0",
+      "loaded": false
+    },
+    "retired": true,
+    "repositoryUnchanged": true,
+    "temporariesRemoved": true,
+    "scope": "Source fixtures/types/universal compile-only; no app, module load, installed or full-goal acceptance"
+  },
+  "helperRegression": {
+    "name": "helpers",
+    "code": 0,
+    "signal": null,
+    "error": null,
+    "retired": true,
+    "stdout": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/final-checks.noindex-MwMiIu/helpers.stdout",
+      "kind": "file",
+      "mode": 33152,
+      "bytes": 2984,
+      "sha256": "451370ce644036e2e81c38562478d5338258d8b45dab3f0b5f0cf98598cf93fb"
+    },
+    "stderr": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/final-checks.noindex-MwMiIu/helpers.stderr",
+      "kind": "file",
+      "mode": 33152,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "failedInitialFullTypes": {
+    "result": {
+      "name": "types",
+      "code": 2,
+      "signal": null,
+      "error": "AssertionError [ERR_ASSERTION]: types exited unsuccessfully\n\n2 !== 0\n\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/run-final-checks.mjs:59:55\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "retired": true,
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/final-checks.noindex-MwMiIu/types.stdout",
+        "kind": "file",
+        "mode": 33152,
+        "bytes": 257,
+        "sha256": "88170278d30c304d58f54350b446fdcc09ae0bab6de13ef362830abb9a8cee3e"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/final-checks.noindex-MwMiIu/types.stderr",
+        "kind": "file",
+        "mode": 33152,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "output": "tests/user-raycast-svg-text-outline-native.test.ts(481,70): error TS2722: Cannot invoke an object which is possibly 'undefined'.\ntests/user-raycast-svg-text-render-native.test.ts(740,70): error TS2722: Cannot invoke an object which is possibly 'undefined'.\n",
+    "resolution": "Two fixture UID assertions use the optional Node API call. All other retirement/root guards and behavioral expectations remain unchanged; final types and native tests passed afterward."
+  },
+  "preflightFailure": {
+    "exitCode": 1,
+    "session": 31438,
+    "phase": "before snapshot",
+    "failure": "pin asserted isFile for a tracked submodule directory",
+    "sourceSHA": "22bb4883e8f98be7083baebe612f3f46374518da5b3572d2a7bbfdc606b7de3b",
+    "nativeOrTestLaunched": false,
+    "secondaryReadonlyInspectionFailure": "git stage listing exceeded default maxBuffer; repeated with explicit 8 MiB bound"
+  },
+  "originalGreenBeforeOptionalUIDTypingFix": {
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/native-green.noindex-JbHVK1",
+    "resultPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/native-green.noindex-JbHVK1/result.json",
+    "phase": "green",
+    "startedAt": "2026-11-12T17:01:30.728Z",
+    "endedAt": "2026-11-12T17:01:41.973Z",
+    "head": "f3d930f7c0bfd6c4b36c40e2a13846deaf2c986c",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "tests/user-raycast-svg-text-outline-native.test.ts",
+      "tests/user-raycast-svg-text-render-native.test.ts"
+    ],
+    "expectedCode": 0,
+    "code": 0,
+    "signal": null,
+    "error": null,
+    "retired": true,
+    "repositoryUnchanged": true,
+    "temporaryEntries": [],
+    "stdout": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/native-green.noindex-JbHVK1/stdout.tap",
+      "kind": "file",
+      "mode": 33152,
+      "bytes": 1278603,
+      "sha256": "c8a709b0362fc48c7b0e53d7018b5f7665b2f8b3d2f60fb2ee91e491f7293f4d"
+    },
+    "stderr": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/native-green.noindex-JbHVK1/stderr.log",
+      "kind": "file",
+      "mode": 33152,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scope": "Fixed source/native fixtures only; no app/native-addon/installed/human/full-goal acceptance"
+  },
+  "evidence": [
+    {
+      "path": ".beads/reports/launcher-svg-soft-hyphens/reference.json.gz",
+      "bytes": 23838,
+      "sha256": "c88dc9af49eaa21281bb235607d526a167c9521d447ddca4a1c3251be7448c6b",
+      "uncompressed": {
+        "bytes": 1839627,
+        "sha256": "64ac863d4c14be596e6b371d3709e2efba633255708a5226625a02526b12df07"
+      }
+    },
+    {
+      "path": ".beads/reports/launcher-svg-soft-hyphens/native-red.tap.gz",
+      "bytes": 50654,
+      "sha256": "603919d08d55a0b830b4761f58c2f2b10b08a7ebbba6e4431420d5bb485e9900",
+      "uncompressed": {
+        "bytes": 1280754,
+        "sha256": "69314241dbe2ed876405c98b2c1a0d10d2808a09715e44b6fa1cd4fbda3625ec"
+      }
+    },
+    {
+      "path": ".beads/reports/launcher-svg-soft-hyphens/native-green.tap.gz",
+      "bytes": 51938,
+      "sha256": "e967fc335aa1e2c523d910fe2e155a808c94f39c027551ba936c317779245d7a",
+      "uncompressed": {
+        "bytes": 1278619,
+        "sha256": "5f1f9a1dac29ad6c9054e660f961fece7ab165bbe02597577f7893494f9a0b79"
+      }
+    },
+    {
+      "path": ".beads/reports/launcher-svg-soft-hyphens/helper-regressions.tap",
+      "bytes": 2984,
+      "sha256": "451370ce644036e2e81c38562478d5338258d8b45dab3f0b5f0cf98598cf93fb"
+    }
+  ],
+  "primaryReferences": [
+    "https://www.w3.org/TR/SVG2/text.html#TextLayoutAlgorithm",
+    "https://www.w3.org/TR/css-text-3/#hyphenation",
+    "https://www.unicode.org/reports/tr14/#SoftHyphen"
+  ],
+  "limitations": [
+    "The eight dx/dy browser frames are outside the existing admitted model; no new relative-attribute support is claimed.",
+    "Browser fi/fSHYi pixels differ in this reference; no equivalent native pixel-difference claim is made. Literal input is verified independently.",
+    "Universal compilation targets macOS 12; only the host arm64 native fixture executed. The production bridge was never loaded.",
+    "The private signed package remains at native source606f8ebb and does not contain this later fix.",
+    "Broader text/SVG/native/signed/installed/provider/human and full-goal acceptance remain incomplete."
+  ],
+  "fullGoalComplete": false
+}

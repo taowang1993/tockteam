@@ -1,0 +1,42 @@
+TAP version 13
+# Subtest: native SVG text collection preserves raw source order and ranges
+ok 1 - native SVG text collection preserves raw source order and ranges
+  ---
+  duration_ms: 4176.784166
+  type: 'test'
+  ...
+# 41 Host-derived model vectors passed through Foundation schema validation before raw text collection; no CoreGraphics, AppKit, font, image, shaping or drawing APIs
+# private .noindex root /Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/final-checks.noindex-MwMiIu/tmp/tockteam-raycast-svg-text-content-Q1z2yv.noindex (dev=16777234, ino=589298095) identity-checked then removed; compiler groups [12262] and reader groups [12287] retired by runOwned
+# Subtest: native SVG text index decodes UTF16 scalar offsets with one atomic reservation
+ok 2 - native SVG text index decodes UTF16 scalar offsets with one atomic reservation
+  ---
+  duration_ms: 4114.511833
+  type: 'test'
+  ...
+# 45 synthetic UTF16 vectors; scalar values and original unit offsets only, without normalization, font APIs, shaping, drawing, or module use
+# private .noindex root /Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/final-checks.noindex-MwMiIu/tmp/tockteam-raycast-svg-text-index-7cQChB.noindex (dev=16777234, ino=589298087) identity-checked then removed; compiler groups [12260] and reader groups [12279] retired by runOwned
+# Subtest: native SVG text positioning maps addressable characters to source coordinates
+ok 3 - native SVG text positioning maps addressable characters to source coordinates
+  ---
+  duration_ms: 1496.711167
+  type: 'test'
+  ...
+# 56 Host-derived models passed Foundation schema validation before coordinate checks, including explicit supplied-content defensive cases; collection work was separately accepted without budget charges
+# private .noindex root /Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/final-checks.noindex-MwMiIu/tmp/tockteam-raycast-svg-text-position-cHrStQ.noindex (dev=16777234, ino=589298115) identity-checked then removed; compiler groups [12315] and reader groups [12348] retired by runOwned
+# Subtest: native SVG text-space Phase I preserves scalar slots while collapsing normal whitespace
+ok 4 - native SVG text-space Phase I preserves scalar slots while collapsing normal whitespace
+  ---
+  duration_ms: 1141.685792
+  type: 'test'
+  ...
+# 47 synthetic scalar-vector cases; strict four-scalar whitespace policy only, with no font APIs, shaping, drawing, module use, or browser-parity claim
+# private .noindex root /Users/taowang/Documents/Codex/2026-10-31/read/work/svg-text-soft-hyphen.noindex-I9prZl/final-checks.noindex-MwMiIu/tmp/tockteam-raycast-svg-text-space-11dWwC.noindex (dev=16777234, ino=589298124) identity-checked then removed; compiler groups [12319] and reader groups [12336] retired by runOwned
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5747.560917
