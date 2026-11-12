@@ -1,0 +1,2776 @@
+{
+  "startedAt": "2026-11-12T15:30:59.529Z",
+  "sourceRevision": "4eaf6c867ad50d8105615a4044db1edfc25f891a",
+  "root": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/result.json",
+    "sha256": "f878d96222c9e854e088dd81e7e75f5c65ec836964097cb21cbc56f145d5baa0",
+    "sourceAsar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "9423252b0050668caa5d89b48b90b361ffafbef77eac1fac4f3f30e9d143b87a",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "47d08b798e941b8b2462bd68dd4b92f6ac9e73c18c179d0014bb72a590f11fc8",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "ecb4cd2c77d348a6d3aa33d87249778323a831d80731ce968cda421fae1ff83f",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102445791
+    }
+  },
+  "systemUrlPermissionOnly": false,
+  "storageOnly": false,
+  "imageOnly": false,
+  "nativeOnly": false,
+  "iconEditorOnly": false,
+  "artworkOnly": true,
+  "nativeOwnerOnly": false,
+  "nativeQuitOnly": false,
+  "sessions": [
+    {
+      "index": 1,
+      "rootPid": 2673,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--inspect-brk=127.0.0.1:0",
+        "--lang=en-US",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=56874",
+        "--user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data",
+        "--tockteam-launcher-packaged-smoke"
+      ],
+      "launchTiming": {
+        "spawnedAt": "2026-11-12T15:31:40.264Z",
+        "focusReadyAfterMs": 24884,
+        "requestedReadyTimeoutMs": 60000
+      },
+      "placementPath": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/placement-1.json",
+      "focus": {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "nativeLoad": {
+        "succeeded": true,
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+        "sha256": "47d08b798e941b8b2462bd68dd4b92f6ac9e73c18c179d0014bb72a590f11fc8",
+        "abiVersion": 6,
+        "constructorClosed": true,
+        "visibleMenuCreated": false,
+        "globalInputPosted": false
+      },
+      "rendererListenerOwned": true,
+      "afterNativeOnly": {
+        "checkpoint": "after-native-only-check",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "cleanQuit": true,
+      "output": "\nDebugger listening on ws://127.0.0.1:56915/ac5d2dc3-52c5-4044-b1d7-932b26ef65f4\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:56915/ac5d2dc3-52c5-4044-b1d7-932b26ef65f4\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:56874/devtools/browser/91c84a6d-2923-4967-8c49-a748c80bf02c\nDebugger attached.\nDebugger ending on ws://127.0.0.1:56915/ac5d2dc3-52c5-4044-b1d7-932b26ef65f4\nFor help, see: https://nodejs.org/en/docs/inspector\nError occurred in handler for 'launcher:theme-sync': Error: No handler registered for 'launcher:theme-sync'\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116164)\n    at Session.emit (node:events:509:28)\nError occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:111808:13)\n    at file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:111912:5\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\n",
+      "placement": {
+        "armedBeforeWindows": true,
+        "windows": [
+          {
+            "id": 1,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            },
+            "readyToShow": true,
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "closed": true
+          },
+          {
+            "id": 2,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 381,
+              "y": 222,
+              "width": 750,
+              "height": 475
+            },
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 381,
+                "y": 146,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 381,
+                "y": 146,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "readyToShow": true,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "rootPid": 4150,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--inspect-brk=127.0.0.1:0",
+        "--lang=en-US",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=57022",
+        "--user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data",
+        "--tockteam-launcher-packaged-smoke"
+      ],
+      "launchTiming": {
+        "spawnedAt": "2026-11-12T15:32:48.478Z",
+        "focusReadyAfterMs": 811,
+        "requestedReadyTimeoutMs": 60000
+      },
+      "placementPath": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/placement-2.json",
+      "focus": {
+        "checkpoint": "ready-2",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "nativeLoad": {
+        "succeeded": true,
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+        "sha256": "47d08b798e941b8b2462bd68dd4b92f6ac9e73c18c179d0014bb72a590f11fc8",
+        "abiVersion": 6,
+        "constructorClosed": true,
+        "visibleMenuCreated": false,
+        "globalInputPosted": false
+      },
+      "rendererListenerOwned": true,
+      "afterNativeOnly": {
+        "checkpoint": "after-native-only-reopen",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "cleanQuit": true,
+      "output": "\nDebugger listening on ws://127.0.0.1:57023/cbfba3a1-21c1-4493-b04e-4b65c22afee0\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:57023/cbfba3a1-21c1-4493-b04e-4b65c22afee0\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:57022/devtools/browser/f80a868e-8e79-441d-ab77-b180385dd822\nError occurred in handler for 'launcher:theme-sync': Error: No handler registered for 'launcher:theme-sync'\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116164)\n    at Session.emit (node:events:509:28)\nError occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:111808:13)\n    at file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:111912:5\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\n",
+      "placement": {
+        "armedBeforeWindows": true,
+        "windows": [
+          {
+            "id": 1,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            },
+            "readyToShow": true,
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "closed": true
+          },
+          {
+            "id": 2,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 381,
+              "y": 222,
+              "width": 750,
+              "height": 475
+            },
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 381,
+                "y": 146,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 381,
+                "y": 146,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "readyToShow": true,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ],
+  "captures": [],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "publication": false,
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-11-12T15:30:59.573Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0001.json"
+    },
+    {
+      "phase": "launch-1-bundle-validation",
+      "sequence": 2,
+      "recordedAt": "2026-11-12T15:30:59.607Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0002.json"
+    },
+    {
+      "phase": "launch-1-starting",
+      "sequence": 3,
+      "recordedAt": "2026-11-12T15:31:40.228Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0003.json"
+    },
+    {
+      "phase": "launch-1-ready",
+      "sequence": 4,
+      "recordedAt": "2026-11-12T15:32:10.133Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0004.json"
+    },
+    {
+      "phase": "native-artwork-first-state-check",
+      "sequence": 5,
+      "recordedAt": "2026-11-12T15:32:10.133Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0005.json"
+    },
+    {
+      "phase": "native-artwork-input-fixtures",
+      "sequence": 6,
+      "recordedAt": "2026-11-12T15:32:10.178Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0006.json"
+    },
+    {
+      "phase": "native-artwork-drawing-jobs",
+      "sequence": 7,
+      "recordedAt": "2026-11-12T15:32:10.192Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0007.json"
+    },
+    {
+      "phase": "native-artwork-output-pixels",
+      "sequence": 8,
+      "recordedAt": "2026-11-12T15:32:10.419Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0008.json"
+    },
+    {
+      "phase": "launch-1-quitting",
+      "sequence": 9,
+      "recordedAt": "2026-11-12T15:32:11.348Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0009.json"
+    },
+    {
+      "phase": "launch-1-stopped",
+      "sequence": 10,
+      "recordedAt": "2026-11-12T15:32:11.683Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0010.json"
+    },
+    {
+      "phase": "launch-2-bundle-validation",
+      "sequence": 11,
+      "recordedAt": "2026-11-12T15:32:11.684Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0011.json"
+    },
+    {
+      "phase": "launch-2-starting",
+      "sequence": 12,
+      "recordedAt": "2026-11-12T15:32:48.446Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0012.json"
+    },
+    {
+      "phase": "launch-2-ready",
+      "sequence": 13,
+      "recordedAt": "2026-11-12T15:32:52.802Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0013.json"
+    },
+    {
+      "phase": "native-artwork-reopen-state-check",
+      "sequence": 14,
+      "recordedAt": "2026-11-12T15:32:52.803Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0014.json"
+    },
+    {
+      "phase": "launch-2-quitting",
+      "sequence": 15,
+      "recordedAt": "2026-11-12T15:32:52.836Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0015.json"
+    },
+    {
+      "phase": "launch-2-stopped",
+      "sequence": 16,
+      "recordedAt": "2026-11-12T15:32:53.132Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0016.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 17,
+      "recordedAt": "2026-11-12T15:32:53.162Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0017.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 18,
+      "recordedAt": "2026-11-12T15:32:53.163Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0018.json"
+    },
+    {
+      "phase": "cleanup-source-payload-validation",
+      "sequence": 19,
+      "recordedAt": "2026-11-12T15:32:53.207Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0019.json"
+    },
+    {
+      "phase": "cleanup-source-bundle-validation",
+      "sequence": 20,
+      "recordedAt": "2026-11-12T15:32:53.221Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0020.json"
+    },
+    {
+      "phase": "cleanup-protected-files",
+      "sequence": 21,
+      "recordedAt": "2026-11-12T15:33:24.282Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/proof-phase-0021.json"
+    }
+  ],
+  "firstRun": {
+    "installed": false,
+    "enabled": false,
+    "ownedRaycastChildren": 0
+  },
+  "artwork": {
+    "succeeded": true,
+    "pid": 2673,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "sha256": "47d08b798e941b8b2462bd68dd4b92f6ac9e73c18c179d0014bb72a590f11fc8",
+    "abiVersion": 6,
+    "inputs": [
+      {
+        "id": "asymmetric-tight",
+        "width": 12,
+        "height": 20,
+        "sha256": "cc4cba8ffb093e4959757ec762f1f6ee2a3e33a4e50791c929077843ff6f0ceb"
+      },
+      {
+        "id": "asymmetric-padded",
+        "width": 30,
+        "height": 40,
+        "sha256": "3635550154654415a7ac66da43e645750d3abe4764da21f5bba23de7385e67a8"
+      },
+      {
+        "id": "transparent-blank",
+        "width": 8,
+        "height": 8,
+        "sha256": "25acce418126bf46a067ae33dbc0478cd4298edb5cb0aeffa33e6f648dd1bc2c"
+      },
+      {
+        "id": "malformed-decode",
+        "width": 12,
+        "height": 20,
+        "sha256": "ae702abca7c69f32367011752d86bd9e7487ab9b487361ec58cef915c14b7c7c"
+      }
+    ],
+    "mixed": {
+      "admitted": 8,
+      "symbolJobs": 4,
+      "artworkJobs": 4,
+      "symbolBusy": true,
+      "artworkBusy": true,
+      "outputs": [
+        {
+          "id": "initial-mixed-0",
+          "bytes": 1910,
+          "sha256": "63bf4985042215fb36b751080f9578dfd2d92b75076e004dc649c88edb3ab523",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-1",
+          "bytes": 1908,
+          "sha256": "4a60f2156eb0882d1ef65a2ebf68c2e3de684699be320f418e7b332218e4c207",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-2",
+          "bytes": 1882,
+          "sha256": "6a9501393f20e914020678ff66317593b059d1eb28b614b31afa20e3eb810482",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-3",
+          "bytes": 1907,
+          "sha256": "106394a7d83f8f85bafbf514416e3b6bfacf05137a27e655e678e5345ffb0aab",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-4",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-5",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-6",
+          "bytes": 286,
+          "sha256": "15f3bd26fbea007df1d6438f722641af9e17a6c8bcd544b8e572d07aa33bbbb4",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-7",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        }
+      ]
+    },
+    "afterFailures": {
+      "admitted": 8,
+      "symbolJobs": 4,
+      "artworkJobs": 4,
+      "symbolBusy": true,
+      "artworkBusy": true,
+      "outputs": [
+        {
+          "id": "after-failures-0",
+          "bytes": 1910,
+          "sha256": "63bf4985042215fb36b751080f9578dfd2d92b75076e004dc649c88edb3ab523",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-1",
+          "bytes": 1908,
+          "sha256": "4a60f2156eb0882d1ef65a2ebf68c2e3de684699be320f418e7b332218e4c207",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-2",
+          "bytes": 1882,
+          "sha256": "6a9501393f20e914020678ff66317593b059d1eb28b614b31afa20e3eb810482",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-3",
+          "bytes": 1907,
+          "sha256": "106394a7d83f8f85bafbf514416e3b6bfacf05137a27e655e678e5345ffb0aab",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-4",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-5",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-6",
+          "bytes": 286,
+          "sha256": "15f3bd26fbea007df1d6438f722641af9e17a6c8bcd544b8e572d07aa33bbbb4",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-7",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        }
+      ]
+    },
+    "queuedJobs": 43,
+    "malformedDecodeRejected": true,
+    "missingSymbolRejected": true,
+    "invalidArgumentsRejected": true,
+    "recoveredArtwork": {
+      "id": "recovered-artwork",
+      "bytes": 657,
+      "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+      "pixels": [
+        80,
+        80
+      ]
+    },
+    "allQueuedJobsSettled": true,
+    "symbolGlyphIdentityVerified": true,
+    "cancellationVerified": false,
+    "pendingEnvironmentTeardownVerified": false,
+    "fullNativeArtworkMatrix": false,
+    "visibleMenuCreated": false,
+    "globalInputPosted": false,
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "inputPngs": [
+      {
+        "id": "asymmetric-tight",
+        "file": "native-input-asymmetric-tight.png",
+        "bytes": 111,
+        "sha256": "cc4cba8ffb093e4959757ec762f1f6ee2a3e33a4e50791c929077843ff6f0ceb"
+      },
+      {
+        "id": "asymmetric-padded",
+        "file": "native-input-asymmetric-padded.png",
+        "bytes": 135,
+        "sha256": "3635550154654415a7ac66da43e645750d3abe4764da21f5bba23de7385e67a8"
+      },
+      {
+        "id": "transparent-blank",
+        "file": "native-input-transparent-blank.png",
+        "bytes": 83,
+        "sha256": "25acce418126bf46a067ae33dbc0478cd4298edb5cb0aeffa33e6f648dd1bc2c"
+      },
+      {
+        "id": "malformed-decode",
+        "file": "native-input-malformed-decode.png",
+        "bytes": 58,
+        "sha256": "ae702abca7c69f32367011752d86bd9e7487ab9b487361ec58cef915c14b7c7c"
+      }
+    ],
+    "outputPngs": [
+      {
+        "id": "asymmetric-tight",
+        "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+        "file": "native-output-asymmetric-tight.png",
+        "bytes": 657
+      },
+      {
+        "id": "asymmetric-padded",
+        "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+        "file": "native-output-asymmetric-padded.png",
+        "bytes": 657
+      },
+      {
+        "id": "transparent-blank",
+        "sha256": "15f3bd26fbea007df1d6438f722641af9e17a6c8bcd544b8e572d07aa33bbbb4",
+        "file": "native-output-transparent-blank.png",
+        "bytes": 286
+      },
+      {
+        "id": "symbol-slate",
+        "sha256": "63bf4985042215fb36b751080f9578dfd2d92b75076e004dc649c88edb3ab523",
+        "file": "native-output-symbol-slate.png",
+        "bytes": 1910
+      },
+      {
+        "id": "symbol-gray",
+        "sha256": "4a60f2156eb0882d1ef65a2ebf68c2e3de684699be320f418e7b332218e4c207",
+        "file": "native-output-symbol-gray.png",
+        "bytes": 1908
+      },
+      {
+        "id": "symbol-zinc",
+        "sha256": "6a9501393f20e914020678ff66317593b059d1eb28b614b31afa20e3eb810482",
+        "file": "native-output-symbol-zinc.png",
+        "bytes": 1882
+      },
+      {
+        "id": "symbol-brown",
+        "sha256": "106394a7d83f8f85bafbf514416e3b6bfacf05137a27e655e678e5345ffb0aab",
+        "file": "native-output-symbol-brown.png",
+        "bytes": 1907
+      },
+      {
+        "id": "symbol-red",
+        "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+        "file": "native-output-symbol-red.png",
+        "bytes": 1847
+      },
+      {
+        "id": "symbol-orange",
+        "sha256": "59fd6c2cc96ffd4464c11750f0638c4725da42acfd009fbebfb317631282d511",
+        "file": "native-output-symbol-orange.png",
+        "bytes": 1881
+      },
+      {
+        "id": "symbol-amber",
+        "sha256": "5dcfa5c8305ef0a76269d612f49673325edde544c88c3fd2d3f100848f3060e1",
+        "file": "native-output-symbol-amber.png",
+        "bytes": 1874
+      },
+      {
+        "id": "symbol-yellow",
+        "sha256": "f0c3165cd2398fc5cb4ee8ed631451ca02a75b51a42cd589adf062d322b1b5a2",
+        "file": "native-output-symbol-yellow.png",
+        "bytes": 1883
+      },
+      {
+        "id": "symbol-lime",
+        "sha256": "7c42aabfb740ee8200c45f9cf0fe2758db9c89891541448a0d2c8620b6f105d5",
+        "file": "native-output-symbol-lime.png",
+        "bytes": 1929
+      },
+      {
+        "id": "symbol-green",
+        "sha256": "d19d7cd2e57b5270928803925451aff6f3b2fb25ca8cea9b2bc2f43719c662a6",
+        "file": "native-output-symbol-green.png",
+        "bytes": 1897
+      },
+      {
+        "id": "symbol-mint",
+        "sha256": "b194189e4fc7360417f4efafb2476d443712a5e08d2f82662f785699a8622eb8",
+        "file": "native-output-symbol-mint.png",
+        "bytes": 1902
+      },
+      {
+        "id": "symbol-teal",
+        "sha256": "19d7343a55928a564bb07ee7b1854ff31ad532b09ffc15e9f62fef5a0c248050",
+        "file": "native-output-symbol-teal.png",
+        "bytes": 1898
+      },
+      {
+        "id": "symbol-cyan",
+        "sha256": "e8c28079f81dc0c55b6c2c743c031114f647e79af184b92841a25e6055eeee7f",
+        "file": "native-output-symbol-cyan.png",
+        "bytes": 1901
+      },
+      {
+        "id": "symbol-blue",
+        "sha256": "3995d66fddecbeab22227a7319fb17b50e87b164b0228a71c6f5e77b9dc82574",
+        "file": "native-output-symbol-blue.png",
+        "bytes": 1860
+      },
+      {
+        "id": "symbol-indigo",
+        "sha256": "68488656d88cfd42d3929d8e0a61f5073d2a9ee6ada1d34bfd8eac882ff181e7",
+        "file": "native-output-symbol-indigo.png",
+        "bytes": 1882
+      },
+      {
+        "id": "symbol-violet",
+        "sha256": "c86ba327ec2b01ec542882d6828911f95a65c3e5cba539652bea27cb8665861e",
+        "file": "native-output-symbol-violet.png",
+        "bytes": 1840
+      },
+      {
+        "id": "symbol-purple",
+        "sha256": "03aa5d97386841e9ddea7cd00714bffad072115431fe29da383658de7391af98",
+        "file": "native-output-symbol-purple.png",
+        "bytes": 1831
+      },
+      {
+        "id": "symbol-pink",
+        "sha256": "815419c82f18e515e3247f017a5214fea24b22168d3af9ca1dc52bf507fc4e0f",
+        "file": "native-output-symbol-pink.png",
+        "bytes": 1860
+      },
+      {
+        "id": "glyph-circle",
+        "sha256": "d0a60e89f65ec420922354834687449d0c4ec2f62030b2519a8eb1f89b3e1334",
+        "file": "native-output-glyph-circle.png",
+        "bytes": 2416
+      },
+      {
+        "id": "glyph-circle-fill",
+        "sha256": "091ae1bcd51099c841651709a3bafe92ad363acf29545461330816b6e7e9ea6e",
+        "file": "native-output-glyph-circle-fill.png",
+        "bytes": 1816
+      },
+      {
+        "id": "glyph-square-fill",
+        "sha256": "c1f665d623f62315f9ef758c93c046e8065e826ae36d5b84c6a774260d29e271",
+        "file": "native-output-glyph-square-fill.png",
+        "bytes": 1356
+      }
+    ],
+    "imageAnalysis": [
+      {
+        "id": "asymmetric-tight",
+        "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 21,
+          "top": 9,
+          "right": 58,
+          "bottom": 70
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            240,
+            16,
+            32,
+            255
+          ],
+          "topRight": [
+            16,
+            32,
+            240,
+            255
+          ],
+          "bottomLeft": [
+            24,
+            216,
+            48,
+            255
+          ],
+          "bottomRight": [
+            240,
+            216,
+            16,
+            255
+          ],
+          "tile": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "center": [
+            157,
+            169,
+            65,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "asymmetric-padded",
+        "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 21,
+          "top": 9,
+          "right": 58,
+          "bottom": 70
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            240,
+            16,
+            32,
+            255
+          ],
+          "topRight": [
+            16,
+            32,
+            240,
+            255
+          ],
+          "bottomLeft": [
+            24,
+            216,
+            48,
+            255
+          ],
+          "bottomRight": [
+            240,
+            216,
+            16,
+            255
+          ],
+          "tile": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "center": [
+            157,
+            169,
+            65,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "transparent-blank",
+        "sha256": "15f3bd26fbea007df1d6438f722641af9e17a6c8bcd544b8e572d07aa33bbbb4",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": null,
+        "allTransparent": true,
+        "samples": {
+          "topLeft": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "topRight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "bottomLeft": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "bottomRight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "tile": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "center": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-slate",
+        "sha256": "63bf4985042215fb36b751080f9578dfd2d92b75076e004dc649c88edb3ab523",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "topRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "tile": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-gray",
+        "sha256": "4a60f2156eb0882d1ef65a2ebf68c2e3de684699be320f418e7b332218e4c207",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            75,
+            85,
+            99,
+            255
+          ],
+          "topRight": [
+            75,
+            85,
+            99,
+            255
+          ],
+          "bottomLeft": [
+            75,
+            85,
+            99,
+            255
+          ],
+          "bottomRight": [
+            75,
+            85,
+            99,
+            255
+          ],
+          "tile": [
+            75,
+            85,
+            99,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-zinc",
+        "sha256": "6a9501393f20e914020678ff66317593b059d1eb28b614b31afa20e3eb810482",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            82,
+            82,
+            91,
+            255
+          ],
+          "topRight": [
+            82,
+            82,
+            91,
+            255
+          ],
+          "bottomLeft": [
+            82,
+            82,
+            91,
+            255
+          ],
+          "bottomRight": [
+            82,
+            82,
+            91,
+            255
+          ],
+          "tile": [
+            82,
+            82,
+            91,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-brown",
+        "sha256": "106394a7d83f8f85bafbf514416e3b6bfacf05137a27e655e678e5345ffb0aab",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            146,
+            64,
+            14,
+            255
+          ],
+          "topRight": [
+            146,
+            64,
+            14,
+            255
+          ],
+          "bottomLeft": [
+            146,
+            64,
+            14,
+            255
+          ],
+          "bottomRight": [
+            146,
+            64,
+            14,
+            255
+          ],
+          "tile": [
+            146,
+            64,
+            14,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-red",
+        "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            220,
+            38,
+            38,
+            255
+          ],
+          "topRight": [
+            220,
+            38,
+            38,
+            255
+          ],
+          "bottomLeft": [
+            220,
+            38,
+            38,
+            255
+          ],
+          "bottomRight": [
+            220,
+            38,
+            38,
+            255
+          ],
+          "tile": [
+            220,
+            38,
+            38,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-orange",
+        "sha256": "59fd6c2cc96ffd4464c11750f0638c4725da42acfd009fbebfb317631282d511",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            194,
+            65,
+            12,
+            255
+          ],
+          "topRight": [
+            194,
+            65,
+            12,
+            255
+          ],
+          "bottomLeft": [
+            194,
+            65,
+            12,
+            255
+          ],
+          "bottomRight": [
+            194,
+            65,
+            12,
+            255
+          ],
+          "tile": [
+            194,
+            65,
+            12,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-amber",
+        "sha256": "5dcfa5c8305ef0a76269d612f49673325edde544c88c3fd2d3f100848f3060e1",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            180,
+            83,
+            9,
+            255
+          ],
+          "topRight": [
+            180,
+            83,
+            9,
+            255
+          ],
+          "bottomLeft": [
+            180,
+            83,
+            9,
+            255
+          ],
+          "bottomRight": [
+            180,
+            83,
+            9,
+            255
+          ],
+          "tile": [
+            180,
+            83,
+            9,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-yellow",
+        "sha256": "f0c3165cd2398fc5cb4ee8ed631451ca02a75b51a42cd589adf062d322b1b5a2",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            161,
+            98,
+            7,
+            255
+          ],
+          "topRight": [
+            161,
+            98,
+            7,
+            255
+          ],
+          "bottomLeft": [
+            161,
+            98,
+            7,
+            255
+          ],
+          "bottomRight": [
+            161,
+            98,
+            7,
+            255
+          ],
+          "tile": [
+            161,
+            98,
+            7,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-lime",
+        "sha256": "7c42aabfb740ee8200c45f9cf0fe2758db9c89891541448a0d2c8620b6f105d5",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            77,
+            124,
+            15,
+            255
+          ],
+          "topRight": [
+            77,
+            124,
+            15,
+            255
+          ],
+          "bottomLeft": [
+            77,
+            124,
+            15,
+            255
+          ],
+          "bottomRight": [
+            77,
+            124,
+            15,
+            255
+          ],
+          "tile": [
+            77,
+            124,
+            15,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-green",
+        "sha256": "d19d7cd2e57b5270928803925451aff6f3b2fb25ca8cea9b2bc2f43719c662a6",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            21,
+            128,
+            61,
+            255
+          ],
+          "topRight": [
+            21,
+            128,
+            61,
+            255
+          ],
+          "bottomLeft": [
+            21,
+            128,
+            61,
+            255
+          ],
+          "bottomRight": [
+            21,
+            128,
+            61,
+            255
+          ],
+          "tile": [
+            21,
+            128,
+            61,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-mint",
+        "sha256": "b194189e4fc7360417f4efafb2476d443712a5e08d2f82662f785699a8622eb8",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            4,
+            120,
+            87,
+            255
+          ],
+          "topRight": [
+            4,
+            120,
+            87,
+            255
+          ],
+          "bottomLeft": [
+            4,
+            120,
+            87,
+            255
+          ],
+          "bottomRight": [
+            4,
+            120,
+            87,
+            255
+          ],
+          "tile": [
+            4,
+            120,
+            87,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-teal",
+        "sha256": "19d7343a55928a564bb07ee7b1854ff31ad532b09ffc15e9f62fef5a0c248050",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            15,
+            118,
+            110,
+            255
+          ],
+          "topRight": [
+            15,
+            118,
+            110,
+            255
+          ],
+          "bottomLeft": [
+            15,
+            118,
+            110,
+            255
+          ],
+          "bottomRight": [
+            15,
+            118,
+            110,
+            255
+          ],
+          "tile": [
+            15,
+            118,
+            110,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-cyan",
+        "sha256": "e8c28079f81dc0c55b6c2c743c031114f647e79af184b92841a25e6055eeee7f",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            14,
+            116,
+            144,
+            255
+          ],
+          "topRight": [
+            14,
+            116,
+            144,
+            255
+          ],
+          "bottomLeft": [
+            14,
+            116,
+            144,
+            255
+          ],
+          "bottomRight": [
+            14,
+            116,
+            144,
+            255
+          ],
+          "tile": [
+            14,
+            116,
+            144,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-blue",
+        "sha256": "3995d66fddecbeab22227a7319fb17b50e87b164b0228a71c6f5e77b9dc82574",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            37,
+            99,
+            235,
+            255
+          ],
+          "topRight": [
+            37,
+            99,
+            235,
+            255
+          ],
+          "bottomLeft": [
+            37,
+            99,
+            235,
+            255
+          ],
+          "bottomRight": [
+            37,
+            99,
+            235,
+            255
+          ],
+          "tile": [
+            37,
+            99,
+            235,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-indigo",
+        "sha256": "68488656d88cfd42d3929d8e0a61f5073d2a9ee6ada1d34bfd8eac882ff181e7",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            79,
+            70,
+            229,
+            255
+          ],
+          "topRight": [
+            79,
+            70,
+            229,
+            255
+          ],
+          "bottomLeft": [
+            79,
+            70,
+            229,
+            255
+          ],
+          "bottomRight": [
+            79,
+            70,
+            229,
+            255
+          ],
+          "tile": [
+            79,
+            70,
+            229,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-violet",
+        "sha256": "c86ba327ec2b01ec542882d6828911f95a65c3e5cba539652bea27cb8665861e",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            124,
+            58,
+            237,
+            255
+          ],
+          "topRight": [
+            124,
+            58,
+            237,
+            255
+          ],
+          "bottomLeft": [
+            124,
+            58,
+            237,
+            255
+          ],
+          "bottomRight": [
+            124,
+            58,
+            237,
+            255
+          ],
+          "tile": [
+            124,
+            58,
+            237,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-purple",
+        "sha256": "03aa5d97386841e9ddea7cd00714bffad072115431fe29da383658de7391af98",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            147,
+            51,
+            234,
+            255
+          ],
+          "topRight": [
+            147,
+            51,
+            234,
+            255
+          ],
+          "bottomLeft": [
+            147,
+            51,
+            234,
+            255
+          ],
+          "bottomRight": [
+            147,
+            51,
+            234,
+            255
+          ],
+          "tile": [
+            147,
+            51,
+            234,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-pink",
+        "sha256": "815419c82f18e515e3247f017a5214fea24b22168d3af9ca1dc52bf507fc4e0f",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            190,
+            24,
+            93,
+            255
+          ],
+          "topRight": [
+            190,
+            24,
+            93,
+            255
+          ],
+          "bottomLeft": [
+            190,
+            24,
+            93,
+            255
+          ],
+          "bottomRight": [
+            190,
+            24,
+            93,
+            255
+          ],
+          "tile": [
+            190,
+            24,
+            93,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "glyph-circle",
+        "sha256": "d0a60e89f65ec420922354834687449d0c4ec2f62030b2519a8eb1f89b3e1334",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "glyph": {
+          "whitePixels": 175,
+          "bounds": {
+            "left": 23,
+            "top": 24,
+            "right": 55,
+            "bottom": 56
+          }
+        },
+        "samples": {
+          "topLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "topRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "tile": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "center": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "glyph-circle-fill",
+        "sha256": "091ae1bcd51099c841651709a3bafe92ad363acf29545461330816b6e7e9ea6e",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "glyph": {
+          "whitePixels": 819,
+          "bounds": {
+            "left": 23,
+            "top": 24,
+            "right": 55,
+            "bottom": 56
+          }
+        },
+        "samples": {
+          "topLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "topRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "tile": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "glyph-square-fill",
+        "sha256": "c1f665d623f62315f9ef758c93c046e8065e826ae36d5b84c6a774260d29e271",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "glyph": {
+          "whitePixels": 850,
+          "bounds": {
+            "left": 24,
+            "top": 27,
+            "right": 54,
+            "bottom": 54
+          }
+        },
+        "samples": {
+          "topLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "topRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "tile": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "pixels": {
+      "passed": true,
+      "paletteCount": 18,
+      "artworkBounds": {
+        "asymmetric-tight": {
+          "left": 21,
+          "top": 9,
+          "right": 58,
+          "bottom": 70
+        },
+        "asymmetric-padded": {
+          "left": 21,
+          "top": 9,
+          "right": 58,
+          "bottom": 70
+        }
+      },
+      "symbolExtentRange": {
+        "min": 68,
+        "max": 68
+      },
+      "glyphs": [
+        {
+          "id": "glyph-circle",
+          "whitePixels": 175,
+          "whiteArea": 0.16069788797061524,
+          "centerFilled": false
+        },
+        {
+          "id": "glyph-circle-fill",
+          "whitePixels": 819,
+          "whiteArea": 0.7520661157024794,
+          "centerFilled": true
+        },
+        {
+          "id": "glyph-square-fill",
+          "whitePixels": 850,
+          "whiteArea": 0.9792626728110599,
+          "centerFilled": true
+        }
+      ],
+      "tolerance": 2
+    },
+    "pixelCasesPassed": true
+  },
+  "reopened": {
+    "installed": false,
+    "enabled": false,
+    "ownedRaycastChildren": 0,
+    "drawingMatrixReplayed": false
+  },
+  "remainingOwned": [],
+  "processTree": [
+    {
+      "pid": 2673,
+      "parent": 2151,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:31:40 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop --use-mock-keychain --tockteam-launcher-installed-first-use-smoke --inspect-brk=127.0.0.1:0 --lang=en-US --remote-debugging-address=127.0.0.1 --remote-debugging-port=56874 --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data --tockteam-launcher-packaged-smoke"
+    },
+    {
+      "pid": 2909,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:05 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=gpu-process --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,9718818500956791929,15496508577129743607,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,3043500244411435988,11775509647086725255,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=37"
+    },
+    {
+      "pid": 2911,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:05 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data --shared-files --field-trial-handle=1718379636,r,9718818500956791929,15496508577129743607,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,3043500244411435988,11775509647086725255,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=39"
+    },
+    {
+      "pid": 2916,
+      "parent": 2673,
+      "group": 2916,
+      "birth": "Thu Nov 12 23:32:05 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --import /private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data/tmp/tockteam-trusted-raycast-aUaJ22/resolution.mjs /private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data/tmp/tockteam-trusted-raycast-aUaJ22/child.mjs"
+    },
+    {
+      "pid": 2919,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:05 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=56874 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789780663610790 --launch-time-ticks=4716861897640 --shared-files --field-trial-handle=1718379636,r,9718818500956791929,15496508577129743607,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,3043500244411435988,11775509647086725255,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=75"
+    },
+    {
+      "pid": 2925,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:05 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/dsh-runtime/lib/bin.js --profile desktop"
+    },
+    {
+      "pid": 2929,
+      "parent": 2673,
+      "group": 2929,
+      "birth": "Thu Nov 12 23:32:05 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 2944,
+      "parent": 2673,
+      "group": 2944,
+      "birth": "Thu Nov 12 23:32:06 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --import /private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data/tmp/tockteam-trusted-raycast-Aq5es5/resolution.mjs /private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data/tmp/tockteam-trusted-raycast-Aq5es5/child.mjs"
+    },
+    {
+      "pid": 2979,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "/usr/bin/mdfind kMDItemKind == 'Application'"
+    },
+    {
+      "pid": 2980,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 3231,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 3232,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 3233,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 3234,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 3235,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 3236,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 3237,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 3238,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 3244,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 3434,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 3435,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 3436,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 3437,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 3438,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 3439,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 3440,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 3441,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:08 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 3523,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 3524,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 3525,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 3526,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 3527,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 3528,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 3529,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 3530,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 3617,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 3618,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 3693,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 3709,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=56874 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=9 --time-ticks-at-unix-epoch=-1789780663610790 --launch-time-ticks=4716866085251 --shared-files --field-trial-handle=1718379636,r,9718818500956791929,15496508577129743607,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,3043500244411435988,11775509647086725255,4 --trace-process-track-uuid=3190708994745248135 --seatbelt-client=91"
+    },
+    {
+      "pid": 3710,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "(mdfind)"
+    },
+    {
+      "pid": 3918,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 3919,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 3920,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 3921,
+      "parent": 2673,
+      "group": 2673,
+      "birth": "Thu Nov 12 23:32:09 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 4150,
+      "parent": 2151,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:48 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop --use-mock-keychain --tockteam-launcher-installed-first-use-smoke --inspect-brk=127.0.0.1:0 --lang=en-US --remote-debugging-address=127.0.0.1 --remote-debugging-port=57022 --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data --tockteam-launcher-packaged-smoke"
+    },
+    {
+      "pid": 4165,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:49 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=gpu-process --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,18286368023715631600,6776146738512135747,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,11459204716178605923,8686616279954430311,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=37"
+    },
+    {
+      "pid": 4166,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:49 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data --shared-files --field-trial-handle=1718379636,r,18286368023715631600,6776146738512135747,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,11459204716178605923,8686616279954430311,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=41"
+    },
+    {
+      "pid": 4169,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:49 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=57022 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789780663611021 --launch-time-ticks=4716905860605 --shared-files --field-trial-handle=1718379636,r,18286368023715631600,6776146738512135747,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,11459204716178605923,8686616279954430311,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=74"
+    },
+    {
+      "pid": 4172,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:49 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/dsh-runtime/lib/bin.js --profile desktop"
+    },
+    {
+      "pid": 4202,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:51 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=57022 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1789780663611021 --launch-time-ticks=4716907903277 --shared-files --field-trial-handle=1718379636,r,18286368023715631600,6776146738512135747,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,11459204716178605923,8686616279954430311,4 --trace-process-track-uuid=3190708990997080739 --seatbelt-client=88"
+    },
+    {
+      "pid": 4395,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:51 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 4396,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:51 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 4397,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:51 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 4398,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:51 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 4399,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:51 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 4468,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:51 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --enable-blink-features --disable-blink-features --remote-debugging-port=57022 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=8 --time-ticks-at-unix-epoch=-1789780663611021 --launch-time-ticks=4716908358746 --shared-files --field-trial-handle=1718379636,r,18286368023715631600,6776146738512135747,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,11459204716178605923,8686616279954430311,4 --trace-process-track-uuid=3190708993808206286 --tockteam-web-clip-guest --seatbelt-client=89"
+    },
+    {
+      "pid": 4667,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:52 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 4668,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:52 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 4669,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:52 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 4730,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:52 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-oA65EO/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=57022 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=9 --time-ticks-at-unix-epoch=-1789780663611021 --launch-time-ticks=4716908747914 --shared-files --field-trial-handle=1718379636,r,18286368023715631600,6776146738512135747,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,11459204716178605923,8686616279954430311,4 --trace-process-track-uuid=3190708994745248135 --seatbelt-client=95"
+    },
+    {
+      "pid": 4912,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:52 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 4913,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:52 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 4914,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:52 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 4915,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:52 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 4916,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:52 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 4918,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:52 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 4919,
+      "parent": 4150,
+      "group": 4150,
+      "birth": "Thu Nov 12 23:32:52 2026",
+      "command": "(plutil)"
+    }
+  ],
+  "unownedGroupMatches": [],
+  "unownedMarkerMatches": [],
+  "asarUnchanged": true,
+  "nativeUnchanged": true,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "sourceBundleMatches": true,
+  "securityAgentAppeared": false,
+  "changedProtectedFiles": [],
+  "endedAt": "2026-11-12T15:33:27.776Z"
+}

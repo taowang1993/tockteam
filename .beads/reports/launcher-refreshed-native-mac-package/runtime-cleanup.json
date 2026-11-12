@@ -1,0 +1,80 @@
+{
+  "recordedAt": "2026-11-12T15:56:26.696Z",
+  "manifest": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/archive-manifest.json",
+    "bytes": 1412087,
+    "sha256": "a3bd39b9b715670c5e19d3b307ac9e2f998e0ecc485b860ab9569295180da0f8"
+  },
+  "preflight": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-closeout.noindex-q5NGZl/runtime-removal-preflight.json",
+    "bytes": 568,
+    "sha256": "fd3dff42ffb5fcafc3f5b6b633eda4c7b2d92b8cff493349087e477e21cb912b"
+  },
+  "removed": [
+    {
+      "sourcePath": "/Users/taowang/projects/tockteam/.cache/raycast-native-artwork-supervision.noindex-rXqjfk",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "589289155",
+        "uid": "501",
+        "mode": "16832",
+        "nlink": "8",
+        "size": "256",
+        "mtimeNs": "1794497607960150638",
+        "ctimeNs": "1794497607960150638"
+      },
+      "counts": {
+        "files": 5,
+        "directories": 4,
+        "symlinks": 0
+      },
+      "absent": true,
+      "census": {
+        "at": "2026-11-12T15:56:26.218Z",
+        "observedActorIdentities": 109,
+        "matches": [],
+        "targetedHistoricalPidQueries": false,
+        "signalsSent": false
+      }
+    },
+    {
+      "sourcePath": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "589289346",
+        "uid": "501",
+        "mode": "16832",
+        "nlink": "32",
+        "size": "1024",
+        "mtimeNs": "1794497607776490876",
+        "ctimeNs": "1794497607776490876"
+      },
+      "counts": {
+        "files": 344,
+        "directories": 144,
+        "symlinks": 945
+      },
+      "absent": true,
+      "census": {
+        "at": "2026-11-12T15:56:26.690Z",
+        "observedActorIdentities": 109,
+        "matches": [],
+        "targetedHistoricalPidQueries": false,
+        "signalsSent": false
+      }
+    }
+  ],
+  "postCensus": {
+    "at": "2026-11-12T15:56:26.727Z",
+    "observedActorIdentities": 109,
+    "matches": [],
+    "targetedHistoricalPidQueries": false,
+    "signalsSent": false
+  },
+  "rawEvidenceAndProfilesArchived": true,
+  "symlinkTargetsNeverTraversed": true,
+  "originalOuterProofSucceeded": false,
+  "originalOwnedChildGroupRetirementCertified": false,
+  "appReplayed": false,
+  "wholeGoalComplete": false
+}

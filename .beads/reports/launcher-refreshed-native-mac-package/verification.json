@@ -1,0 +1,298 @@
+{
+  "schema": "refreshed-private-native-mac-package/v1",
+  "recordedAt": "2026-11-12T15:57:47.952Z",
+  "sourceRevision": "4eaf6c867ad50d8105615a4044db1edfc25f891a",
+  "productNativeSourceRevision": "606f8ebba8a5ef0c5e7963769ea17bd40d4d5ec4",
+  "proofToolingSourceRevision": "f0c8e6691c0f7196f3c8028f00b34325deba9cd5",
+  "beadsIssue": "tockteam-qwzg.8.14.13.6.22",
+  "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/TockTeam Desktop.app",
+  "package": {
+    "source": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/result.json",
+    "sha256": "f878d96222c9e854e088dd81e7e75f5c65ec836964097cb21cbc56f145d5baa0",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "ecb4cd2c77d348a6d3aa33d87249778323a831d80731ce968cda421fae1ff83f",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102445791
+    },
+    "oneChangedRuntimeMember": "dist/user-raycast/menu-native.node",
+    "signedNativeSha256": "47d08b798e941b8b2462bd68dd4b92f6ac9e73c18c179d0014bb72a590f11fc8",
+    "asarSha256": "9423252b0050668caa5d89b48b90b361ffafbef77eac1fac4f3f30e9d143b87a",
+    "systemInstallation": false
+  },
+  "consumer": {
+    "checksPassed": true,
+    "cleanupPassed": true,
+    "twoCleanAppQuits": true,
+    "ownedUserExtensionCommandChildren": 0,
+    "queuedJobs": 43,
+    "outputFrames": 24,
+    "pixelCasesPassed": true,
+    "securityAgentAppeared": false,
+    "visibleMenuCreated": false,
+    "globalInputPosted": false
+  },
+  "originalOuter": {
+    "workerCloseResult": {
+      "code": 0,
+      "signal": null
+    },
+    "stopped": false,
+    "verificationProcessComplete": false,
+    "verificationJsonProduced": false,
+    "groupRetirementCertified": false,
+    "rawReceiptPreserved": true,
+    "explanation": "The local wrapper omitted cleanup:stop on normal completion; its strict success conditions remain unmet."
+  },
+  "supplemental": {
+    "assessment": "saved-assessment.json",
+    "currentActorAbsenceVerified": true,
+    "observedActorIdentities": 109,
+    "protectedFileCount": 17121,
+    "closureFileCount": 672,
+    "sourceAndPrivateBundleUnchanged": true,
+    "runtimeCleanup": "runtime-cleanup.json",
+    "removedRootCount": 2,
+    "removedEntries": 1442,
+    "appReplayed": false
+  },
+  "archive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz",
+    "manifest": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/archive-manifest.json",
+      "bytes": 1412087,
+      "sha256": "a3bd39b9b715670c5e19d3b307ac9e2f998e0ecc485b860ab9569295180da0f8"
+    },
+    "sourceEntries": 1506,
+    "regularFileBytes": 77560986,
+    "symlinkRecords": 945,
+    "symlinksRecreatedOrTraversed": false,
+    "destinationEntriesVerified": 563,
+    "sourceWalkUnchanged": true,
+    "finalTreeReadback": true,
+    "frozen": true
+  },
+  "correctiveFutureSupervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-closeout.noindex-q5NGZl/owned-supervisor-corrected.mjs",
+    "sha256": "13bfc9add7e84eb711902412f8e8845480d137f2c666f4c3809f1ad5ffd2f7b0",
+    "insertion": "cleanup: stop",
+    "syntaxChecked": true,
+    "executed": false
+  },
+  "validation": {
+    "assessmentExitCode": 0,
+    "archiveExitCode": 0,
+    "cleanupExitCode": 0,
+    "references": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ],
+    "originalWrapperToolingFindingRetained": true
+  },
+  "limits": {
+    "actualSvgPixelsVerified": false,
+    "fullNativeArtworkMatrix": false,
+    "cancellationVerified": false,
+    "pendingEnvironmentTeardownVerified": false,
+    "x86RuntimeExecutionVerified": false,
+    "humanAcceptance": false,
+    "automationPermissionQueried": false,
+    "wholeGoalComplete": false,
+    "remainingBroadFamilies": 13,
+    "originalGroups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "approvedAdjacentControls": 6
+  },
+  "artifacts": [
+    {
+      "name": "package-proof.json",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/result.json",
+      "sha256": "f878d96222c9e854e088dd81e7e75f5c65ec836964097cb21cbc56f145d5baa0",
+      "bytes": 42110
+    },
+    {
+      "name": "repack-receipt.json",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/repack-receipt.json",
+      "sha256": "e0bead14d4f96439038777137835f8a3f648761642b9868b15bb45b83db17427",
+      "bytes": 41387
+    },
+    {
+      "name": "compile-receipt.json",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/native-build-inputs/compile-receipt.json",
+      "sha256": "3551b37368d73495ccc541c9d49bc8bbac4daaab3c9d95fd632cbbd0729c5951",
+      "bytes": 14888
+    },
+    {
+      "name": "consumer-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/result.json",
+      "sha256": "da209ea148c1c0bd8a219b42e835df0dd766b56660432ca4b59e60ebd011e9cf",
+      "bytes": 80557
+    },
+    {
+      "name": "supervisor-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/03-artwork-supervisor-root/supervisor-result.json",
+      "sha256": "79810291188cdbd561fb64a22b3e3577ad0724703b7342dabbf82ee4625fa44f",
+      "bytes": 26009
+    },
+    {
+      "name": "saved-assessment.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-closeout.noindex-q5NGZl/saved-assessment.json",
+      "sha256": "e0c30e877a68d713e569d6157aa668020ea2fa5409e5a62edb0efd739ff0be42",
+      "bytes": 17913
+    },
+    {
+      "name": "runtime-cleanup.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-closeout.noindex-q5NGZl/runtime-cleanup.json",
+      "sha256": "fd7ec3bedafd6ca78a64dd28f545b52745c50e4ab44999bbdfbcafd67a27432e",
+      "bytes": 2391
+    },
+    {
+      "name": "native-output-asymmetric-tight.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-asymmetric-tight.png",
+      "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+      "bytes": 657
+    },
+    {
+      "name": "native-output-asymmetric-padded.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-asymmetric-padded.png",
+      "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+      "bytes": 657
+    },
+    {
+      "name": "native-output-transparent-blank.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-transparent-blank.png",
+      "sha256": "15f3bd26fbea007df1d6438f722641af9e17a6c8bcd544b8e572d07aa33bbbb4",
+      "bytes": 286
+    },
+    {
+      "name": "native-output-symbol-slate.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-slate.png",
+      "sha256": "63bf4985042215fb36b751080f9578dfd2d92b75076e004dc649c88edb3ab523",
+      "bytes": 1910
+    },
+    {
+      "name": "native-output-symbol-gray.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-gray.png",
+      "sha256": "4a60f2156eb0882d1ef65a2ebf68c2e3de684699be320f418e7b332218e4c207",
+      "bytes": 1908
+    },
+    {
+      "name": "native-output-symbol-zinc.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-zinc.png",
+      "sha256": "6a9501393f20e914020678ff66317593b059d1eb28b614b31afa20e3eb810482",
+      "bytes": 1882
+    },
+    {
+      "name": "native-output-symbol-brown.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-brown.png",
+      "sha256": "106394a7d83f8f85bafbf514416e3b6bfacf05137a27e655e678e5345ffb0aab",
+      "bytes": 1907
+    },
+    {
+      "name": "native-output-symbol-red.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-red.png",
+      "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+      "bytes": 1847
+    },
+    {
+      "name": "native-output-symbol-orange.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-orange.png",
+      "sha256": "59fd6c2cc96ffd4464c11750f0638c4725da42acfd009fbebfb317631282d511",
+      "bytes": 1881
+    },
+    {
+      "name": "native-output-symbol-amber.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-amber.png",
+      "sha256": "5dcfa5c8305ef0a76269d612f49673325edde544c88c3fd2d3f100848f3060e1",
+      "bytes": 1874
+    },
+    {
+      "name": "native-output-symbol-yellow.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-yellow.png",
+      "sha256": "f0c3165cd2398fc5cb4ee8ed631451ca02a75b51a42cd589adf062d322b1b5a2",
+      "bytes": 1883
+    },
+    {
+      "name": "native-output-symbol-lime.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-lime.png",
+      "sha256": "7c42aabfb740ee8200c45f9cf0fe2758db9c89891541448a0d2c8620b6f105d5",
+      "bytes": 1929
+    },
+    {
+      "name": "native-output-symbol-green.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-green.png",
+      "sha256": "d19d7cd2e57b5270928803925451aff6f3b2fb25ca8cea9b2bc2f43719c662a6",
+      "bytes": 1897
+    },
+    {
+      "name": "native-output-symbol-mint.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-mint.png",
+      "sha256": "b194189e4fc7360417f4efafb2476d443712a5e08d2f82662f785699a8622eb8",
+      "bytes": 1902
+    },
+    {
+      "name": "native-output-symbol-teal.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-teal.png",
+      "sha256": "19d7343a55928a564bb07ee7b1854ff31ad532b09ffc15e9f62fef5a0c248050",
+      "bytes": 1898
+    },
+    {
+      "name": "native-output-symbol-cyan.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-cyan.png",
+      "sha256": "e8c28079f81dc0c55b6c2c743c031114f647e79af184b92841a25e6055eeee7f",
+      "bytes": 1901
+    },
+    {
+      "name": "native-output-symbol-blue.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-blue.png",
+      "sha256": "3995d66fddecbeab22227a7319fb17b50e87b164b0228a71c6f5e77b9dc82574",
+      "bytes": 1860
+    },
+    {
+      "name": "native-output-symbol-indigo.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-indigo.png",
+      "sha256": "68488656d88cfd42d3929d8e0a61f5073d2a9ee6ada1d34bfd8eac882ff181e7",
+      "bytes": 1882
+    },
+    {
+      "name": "native-output-symbol-violet.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-violet.png",
+      "sha256": "c86ba327ec2b01ec542882d6828911f95a65c3e5cba539652bea27cb8665861e",
+      "bytes": 1840
+    },
+    {
+      "name": "native-output-symbol-purple.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-purple.png",
+      "sha256": "03aa5d97386841e9ddea7cd00714bffad072115431fe29da383658de7391af98",
+      "bytes": 1831
+    },
+    {
+      "name": "native-output-symbol-pink.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-symbol-pink.png",
+      "sha256": "815419c82f18e515e3247f017a5214fea24b22168d3af9ca1dc52bf507fc4e0f",
+      "bytes": 1860
+    },
+    {
+      "name": "native-output-glyph-circle.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-glyph-circle.png",
+      "sha256": "d0a60e89f65ec420922354834687449d0c4ec2f62030b2519a8eb1f89b3e1334",
+      "bytes": 2416
+    },
+    {
+      "name": "native-output-glyph-circle-fill.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-glyph-circle-fill.png",
+      "sha256": "091ae1bcd51099c841651709a3bafe92ad363acf29545461330816b6e7e9ea6e",
+      "bytes": 1816
+    },
+    {
+      "name": "native-output-glyph-square-fill.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-archive.noindex-BVIavz/04-artwork-consumer-root/unpublished/native-output-glyph-square-fill.png",
+      "sha256": "c1f665d623f62315f9ef758c93c046e8065e826ae36d5b84c6a774260d29e271",
+      "bytes": 1356
+    }
+  ]
+}

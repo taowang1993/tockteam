@@ -1,0 +1,531 @@
+{
+  "schema": "raycast-native-artwork-saved-assessment/v1",
+  "recordedAt": "2026-11-12T15:47:07.862Z",
+  "sourceRevision": "4eaf6c867ad50d8105615a4044db1edfc25f891a",
+  "terminal": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-artwork-supervision.noindex-rXqjfk/supervisor-result.json",
+    "bytes": 26009,
+    "sha256": "79810291188cdbd561fb64a22b3e3577ad0724703b7342dabbf82ee4625fa44f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "589292340",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26009",
+      "mtimeNs": "1794497607960809557",
+      "ctimeNs": "1794497607960809557"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/result.json",
+    "bytes": 80557,
+    "sha256": "da209ea148c1c0bd8a219b42e835df0dd766b56660432ca4b59e60ebd011e9cf",
+    "identity": {
+      "dev": "16777234",
+      "ino": "589292339",
+      "uid": "501",
+      "mode": "33152",
+      "size": "80557",
+      "mtimeNs": "1794497607777008628",
+      "ctimeNs": "1794497607777008628"
+    }
+  },
+  "scope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-artwork-direct.noindex-bN13Vx/scope.json",
+    "bytes": 25885,
+    "sha256": "889e4ca2d6c244ab23a9b1cf86033ba0d41083848378878c2307574f97025656",
+    "identity": {
+      "dev": "16777234",
+      "ino": "589289157",
+      "uid": "501",
+      "mode": "33152",
+      "size": "25885",
+      "mtimeNs": "1794497386073282819",
+      "ctimeNs": "1794497386073282819"
+    }
+  },
+  "active": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-artwork-direct.noindex-bN13Vx/active.json",
+    "bytes": 1877,
+    "sha256": "b3ce25d9e85afb8aab38cd767b009a359d03317ce27c7f9286cb1360c86411d6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "589289158",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1877",
+      "mtimeNs": "1794497386077616586",
+      "ctimeNs": "1794497386077616586"
+    }
+  },
+  "closure": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-artwork-direct.noindex-bN13Vx/closure.json",
+    "bytes": 297192,
+    "sha256": "757aea15d4ffdfee36fdee4783774a01a6b6f997538b1da8f43d50905ced8587",
+    "identity": {
+      "dev": "16777234",
+      "ino": "589289154",
+      "uid": "501",
+      "mode": "33152",
+      "size": "297192",
+      "mtimeNs": "1794497385752220888",
+      "ctimeNs": "1794497385752220888"
+    }
+  },
+  "protectedFiles": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-artwork-direct.noindex-bN13Vx/protected-files.json",
+    "bytes": 8065255,
+    "sha256": "72323b722e7931adc3815a838f991658251a78605ea0ccf3b1cf7b94404bcd99",
+    "identity": {
+      "dev": "16777234",
+      "ino": "589289153",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8065255",
+      "mtimeNs": "1794497385738740835",
+      "ctimeNs": "1794497385738740835"
+    }
+  },
+  "package": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FxRyew/result.json",
+    "bytes": 42110,
+    "sha256": "f878d96222c9e854e088dd81e7e75f5c65ec836964097cb21cbc56f145d5baa0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "589288411",
+      "uid": "501",
+      "mode": "33152",
+      "size": "42110",
+      "mtimeNs": "1794496385412940383",
+      "ctimeNs": "1794496385416410491"
+    }
+  },
+  "protectedFileCount": 17121,
+  "closureFileCount": 672,
+  "codePinCount": 25,
+  "pngPins": [
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-input-asymmetric-tight.png",
+      "bytes": 111,
+      "sha256": "cc4cba8ffb093e4959757ec762f1f6ee2a3e33a4e50791c929077843ff6f0ceb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292085",
+        "uid": "501",
+        "mode": "33152",
+        "size": "111",
+        "mtimeNs": "1794497530178802374",
+        "ctimeNs": "1794497530178802374"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-input-asymmetric-padded.png",
+      "bytes": 135,
+      "sha256": "3635550154654415a7ac66da43e645750d3abe4764da21f5bba23de7385e67a8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292086",
+        "uid": "501",
+        "mode": "33152",
+        "size": "135",
+        "mtimeNs": "1794497530183045224",
+        "ctimeNs": "1794497530183045224"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-input-transparent-blank.png",
+      "bytes": 83,
+      "sha256": "25acce418126bf46a067ae33dbc0478cd4298edb5cb0aeffa33e6f648dd1bc2c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292087",
+        "uid": "501",
+        "mode": "33152",
+        "size": "83",
+        "mtimeNs": "1794497530186743364",
+        "ctimeNs": "1794497530186743364"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-input-malformed-decode.png",
+      "bytes": 58,
+      "sha256": "ae702abca7c69f32367011752d86bd9e7487ab9b487361ec58cef915c14b7c7c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292088",
+        "uid": "501",
+        "mode": "33152",
+        "size": "58",
+        "mtimeNs": "1794497530189753459",
+        "ctimeNs": "1794497530189753459"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-asymmetric-tight.png",
+      "bytes": 657,
+      "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292092",
+        "uid": "501",
+        "mode": "33152",
+        "size": "657",
+        "mtimeNs": "1794497530420049656",
+        "ctimeNs": "1794497530420049656"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-asymmetric-padded.png",
+      "bytes": 657,
+      "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292093",
+        "uid": "501",
+        "mode": "33152",
+        "size": "657",
+        "mtimeNs": "1794497530424085880",
+        "ctimeNs": "1794497530424085880"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-transparent-blank.png",
+      "bytes": 286,
+      "sha256": "15f3bd26fbea007df1d6438f722641af9e17a6c8bcd544b8e572d07aa33bbbb4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292094",
+        "uid": "501",
+        "mode": "33152",
+        "size": "286",
+        "mtimeNs": "1794497530427875687",
+        "ctimeNs": "1794497530427875687"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-slate.png",
+      "bytes": 1910,
+      "sha256": "63bf4985042215fb36b751080f9578dfd2d92b75076e004dc649c88edb3ab523",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292095",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1910",
+        "mtimeNs": "1794497530430906282",
+        "ctimeNs": "1794497530430906282"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-gray.png",
+      "bytes": 1908,
+      "sha256": "4a60f2156eb0882d1ef65a2ebf68c2e3de684699be320f418e7b332218e4c207",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292096",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1908",
+        "mtimeNs": "1794497530434842048",
+        "ctimeNs": "1794497530434842048"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-zinc.png",
+      "bytes": 1882,
+      "sha256": "6a9501393f20e914020678ff66317593b059d1eb28b614b31afa20e3eb810482",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292097",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1882",
+        "mtimeNs": "1794497530437765476",
+        "ctimeNs": "1794497530437765476"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-brown.png",
+      "bytes": 1907,
+      "sha256": "106394a7d83f8f85bafbf514416e3b6bfacf05137a27e655e678e5345ffb0aab",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292098",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1907",
+        "mtimeNs": "1794497530440820821",
+        "ctimeNs": "1794497530440820821"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-red.png",
+      "bytes": 1847,
+      "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292099",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1847",
+        "mtimeNs": "1794497530443861458",
+        "ctimeNs": "1794497530443861458"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-orange.png",
+      "bytes": 1881,
+      "sha256": "59fd6c2cc96ffd4464c11750f0638c4725da42acfd009fbebfb317631282d511",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292100",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1881",
+        "mtimeNs": "1794497530447754515",
+        "ctimeNs": "1794497530447754515"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-amber.png",
+      "bytes": 1874,
+      "sha256": "5dcfa5c8305ef0a76269d612f49673325edde544c88c3fd2d3f100848f3060e1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292101",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1874",
+        "mtimeNs": "1794497530450802111",
+        "ctimeNs": "1794497530450802111"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-yellow.png",
+      "bytes": 1883,
+      "sha256": "f0c3165cd2398fc5cb4ee8ed631451ca02a75b51a42cd589adf062d322b1b5a2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292102",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1883",
+        "mtimeNs": "1794497530453795956",
+        "ctimeNs": "1794497530453795956"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-lime.png",
+      "bytes": 1929,
+      "sha256": "7c42aabfb740ee8200c45f9cf0fe2758db9c89891541448a0d2c8620b6f105d5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292103",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1929",
+        "mtimeNs": "1794497530456893426",
+        "ctimeNs": "1794497530456893426"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-green.png",
+      "bytes": 1897,
+      "sha256": "d19d7cd2e57b5270928803925451aff6f3b2fb25ca8cea9b2bc2f43719c662a6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292104",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1897",
+        "mtimeNs": "1794497530459926522",
+        "ctimeNs": "1794497530459926522"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-mint.png",
+      "bytes": 1902,
+      "sha256": "b194189e4fc7360417f4efafb2476d443712a5e08d2f82662f785699a8622eb8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292105",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1902",
+        "mtimeNs": "1794497530462800825",
+        "ctimeNs": "1794497530462800825"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-teal.png",
+      "bytes": 1898,
+      "sha256": "19d7343a55928a564bb07ee7b1854ff31ad532b09ffc15e9f62fef5a0c248050",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292106",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1898",
+        "mtimeNs": "1794497530465836878",
+        "ctimeNs": "1794497530465836878"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-cyan.png",
+      "bytes": 1901,
+      "sha256": "e8c28079f81dc0c55b6c2c743c031114f647e79af184b92841a25e6055eeee7f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292107",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1901",
+        "mtimeNs": "1794497530468820265",
+        "ctimeNs": "1794497530468820265"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-blue.png",
+      "bytes": 1860,
+      "sha256": "3995d66fddecbeab22227a7319fb17b50e87b164b0228a71c6f5e77b9dc82574",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292108",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1860",
+        "mtimeNs": "1794497530471843319",
+        "ctimeNs": "1794497530471843319"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-indigo.png",
+      "bytes": 1882,
+      "sha256": "68488656d88cfd42d3929d8e0a61f5073d2a9ee6ada1d34bfd8eac882ff181e7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292109",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1882",
+        "mtimeNs": "1794497530474914456",
+        "ctimeNs": "1794497530474914456"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-violet.png",
+      "bytes": 1840,
+      "sha256": "c86ba327ec2b01ec542882d6828911f95a65c3e5cba539652bea27cb8665861e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292110",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1840",
+        "mtimeNs": "1794497530477744633",
+        "ctimeNs": "1794497530477744633"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-purple.png",
+      "bytes": 1831,
+      "sha256": "03aa5d97386841e9ddea7cd00714bffad072115431fe29da383658de7391af98",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292111",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1831",
+        "mtimeNs": "1794497530480752978",
+        "ctimeNs": "1794497530480752978"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-symbol-pink.png",
+      "bytes": 1860,
+      "sha256": "815419c82f18e515e3247f017a5214fea24b22168d3af9ca1dc52bf507fc4e0f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292112",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1860",
+        "mtimeNs": "1794497530483755532",
+        "ctimeNs": "1794497530483755532"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-glyph-circle.png",
+      "bytes": 2416,
+      "sha256": "d0a60e89f65ec420922354834687449d0c4ec2f62030b2519a8eb1f89b3e1334",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292113",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2416",
+        "mtimeNs": "1794497530486839669",
+        "ctimeNs": "1794497530486839669"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-glyph-circle-fill.png",
+      "bytes": 1816,
+      "sha256": "091ae1bcd51099c841651709a3bafe92ad363acf29545461330816b6e7e9ea6e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292114",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1816",
+        "mtimeNs": "1794497530489883723",
+        "ctimeNs": "1794497530489883723"
+      }
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-oA65EO/unpublished/native-output-glyph-square-fill.png",
+      "bytes": 1356,
+      "sha256": "c1f665d623f62315f9ef758c93c046e8065e826ae36d5b84c6a774260d29e271",
+      "identity": {
+        "dev": "16777234",
+        "ino": "589292115",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1356",
+        "mtimeNs": "1794497530492910276",
+        "ctimeNs": "1794497530492910276"
+      }
+    }
+  ],
+  "consumerChecksPassed": true,
+  "consumerCleanupPassed": true,
+  "twoCleanAppQuits": true,
+  "zeroExtensionChildren": true,
+  "queuedJobs": 43,
+  "outputFrames": 24,
+  "pixelCasesPassed": true,
+  "originalOuterProofSucceeded": false,
+  "originalOuterStoppedFlag": false,
+  "originalOuterVerificationProcessComplete": false,
+  "toolingFinding": "Normal capture success did not call stop: superviseMainDisplayCapture calls stop on interruption, and cleanup on every outcome. The local wrapper omitted cleanup:stop. Original receipts and failing assertion are retained.",
+  "postHocCensus": {
+    "recordedAt": "2026-11-12T15:47:07.649Z",
+    "observedActorIdentities": 109,
+    "identityMatches": [],
+    "markerMatches": [],
+    "targetedPidQueries": false,
+    "signalsSent": false
+  },
+  "currentActorAbsenceVerified": true,
+  "originalOwnedChildGroupRetirementCertified": false,
+  "appReplayed": false,
+  "producerReplayed": false,
+  "sourceAndPrivateBundleUnchanged": true,
+  "rawPerSessionNormalExitRetained": false,
+  "quitEvidence": "Retained cleanQuit follows authenticated shutdownAndWait checking closeCode0.",
+  "actualSvgPixelsVerified": false,
+  "fullNativeArtworkMatrix": false,
+  "systemInstallation": false,
+  "automationPermissionQueried": false,
+  "wholeGoalComplete": false
+}
