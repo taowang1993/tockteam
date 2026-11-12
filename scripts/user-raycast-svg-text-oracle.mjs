@@ -28,7 +28,7 @@ export function validateOracleOutput(path) {
 }
 
 export async function runSVGTextOracle(output,playwrightModule,corpus='default') {
-  assert.ok(corpus==='default'||corpus==='bidi'||corpus==='color','Oracle corpus must be default or bidi or color')
+  assert.ok(corpus==='default'||corpus==='bidi'||corpus==='color'||corpus==='soft-hyphen','Oracle corpus must be default or bidi or color or soft-hyphen')
   validateOracleOutput(output)
   const binding=resolvePlaywrightBinding(playwrightModule)
   assert.equal(process.platform,'darwin');assert.equal(process.execPath,join(repo,'.stage/node-runtime/bin/node'))
@@ -36,6 +36,13 @@ export async function runSVGTextOracle(output,playwrightModule,corpus='default')
   const before=snapshot();save(join(output,'oracle-repository-before.json'),before)
   assert.equal(rows().filter(security).length,0,'Existing SecurityAgent requires examination')
   const root=fs.mkdtempSync('/private/var/tmp/tockteam-svg-oracle.noindex-'),identity=fs.lstatSync(root)
+  const guardRuntimeRoot=()=>{
+    const current=fs.lstatSync(root)
+    assert.ok(current.isDirectory()&&!current.isSymbolicLink()&&current.dev===identity.dev&&current.ino===identity.ino
+      &&current.uid===identity.uid&&current.uid===process.getuid()&&current.mode===identity.mode&&(current.mode&0o777)===0o700,'Oracle runtime directory changed')
+    assert.equal(fs.realpathSync(root),root,'Oracle runtime directory must be canonical')
+  }
+  guardRuntimeRoot()
   const userData=join(root,'profile'),entry=join(root,'entry.cjs'),html=join(root,'scene.html')
   let binary,args,proof
   try {
@@ -62,7 +69,7 @@ app.whenReady().then(async()=>{nativeTheme.themeSource='dark';if(app.dock)app.do
   proof={schema:'tockteam-svg-text-oracle/v1',scope:'Offline first-party Chromium reference; no product/Raycast/native/human acceptance',startedAt:new Date().toISOString(),binary:pin(binary),args,playwright:binding.proof,home:process.env.HOME,observed:[],removed:false,retired:false}
   if(corpus!=='default')proof.corpus=corpus
   } catch(error) {
-    const stat=fs.lstatSync(root);assert.equal(stat.dev,identity.dev);assert.equal(stat.ino,identity.ino);assert.ok(stat.isDirectory()&&!stat.isSymbolicLink())
+    guardRuntimeRoot()
     fs.rmSync(root,{recursive:true});save(join(output,'oracle-setup-error.json'),{phase:'before-spawn',error:String(error),root,removed:!fs.existsSync(root),launched:false});throw error
   }
   let child,retire,closed,outcome,stderr='',stdout='',endpoint,browser,page,watch,timer,error,stopping
@@ -87,6 +94,85 @@ app.whenReady().then(async()=>{nativeTheme.themeSource='dark';if(app.dock)app.do
       proof.result=await page.evaluate(async(corpus)=>{
         const frames=[];const xml=body=>'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">'+body+'</svg>'
         const render=async(name,body)=>{const image=new Image();image.src='data:image/svg+xml;base64,'+btoa(Array.from(new TextEncoder().encode(xml(body)),v=>String.fromCharCode(v)).join(''));await image.decode();const canvas=document.createElement('canvas');canvas.width=canvas.height=32;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);const rgba=Array.from(ctx.getImageData(0,0,32,32).data);frames.push({name,svg:xml(body),rgba});return rgba}
+        if(corpus==='soft-hyphen'){
+          const fixed=[
+            ["plain-ab","<text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text>"],
+            ["ab-with-soft-hyphen","<text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A\u00adB</text>"],
+            ["soft-hyphen-only","<text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">\u00ad</text>"],
+            ["soft-hyphen-leading","<text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">\u00adAB</text>"],
+            ["soft-hyphen-trailing","<text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB\u00ad</text>"],
+            ["soft-hyphen-explicit-x-2-16-24","<text x=\"2 16 24\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A\u00adB</text>"],
+            ["plain-x-2-24","<text x=\"2 24\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text>"],
+            ["plain-x-2-16","<text x=\"2 16\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text>"],
+            ["soft-hyphen-explicit-dx-0-4-8","<text x=\"2\" y=\"24\" dx=\"0 4 8\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A\u00adB</text>"],
+            ["plain-dx-0-12","<text x=\"2\" y=\"24\" dx=\"0 12\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text>"],
+            ["plain-dx-0-8","<text x=\"2\" y=\"24\" dx=\"0 8\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text>"],
+            ["plain-dx-0-4","<text x=\"2\" y=\"24\" dx=\"0 4\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text>"],
+            ["soft-hyphen-blue-tspan","<text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A<tspan fill=\"blue\">\u00ad</tspan>B</text>"],
+            ["plain-ab-red-blue-red-spans","<text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A<tspan fill=\"blue\">B</tspan></text>"],
+            ["soft-hyphen-end-anchor-x28","<text x=\"28\" y=\"24\" text-anchor=\"end\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A\u00adB</text>"],
+            ["plain-end-anchor-x28","<text x=\"28\" y=\"24\" text-anchor=\"end\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text>"],
+            ["leading-soft-hyphen-end-tspan-root-start-x28","<text x=\"28\" y=\"24\" text-anchor=\"start\" font-family=\"monospace\" font-size=\"12\" fill=\"red\"><tspan text-anchor=\"end\">\u00ad</tspan>AB</text>"],
+            ["plain-end-control-x28","<text x=\"28\" y=\"24\" text-anchor=\"end\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text>"],
+            ["plain-start-control-x28","<text x=\"28\" y=\"24\" text-anchor=\"start\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text>"],
+            ["soft-hyphen-explicit-dy-0-4-8","<text x=\"2\" y=\"12\" dy=\"0 4 8\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A\u00adB</text>"],
+            ["plain-dy-0-12","<text x=\"2\" y=\"12\" dy=\"0 12\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text>"],
+            ["plain-dy-0-8","<text x=\"2\" y=\"12\" dy=\"0 8\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text>"],
+            ["plain-dy-0-4","<text x=\"2\" y=\"12\" dy=\"0 4\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">AB</text>"],
+            ["soft-hyphen-positioned-tspan","<text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A<tspan x=\"16\">\u00ad</tspan>B</text>"],
+            ["plain-positioned-tspan-b","<text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A<tspan x=\"16\">B</tspan></text>"],
+            ["lrm-soft-hyphen-b","<text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A\u200e\u00adB</text>"],
+            ["lrm-b","<text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A\u200eB</text>"],
+            ["serif-fi","<text x=\"2\" y=\"24\" font-family=\"serif\" font-size=\"20\" fill=\"red\">fi</text>"],
+            ["serif-f-soft-hyphen-i","<text x=\"2\" y=\"24\" font-family=\"serif\" font-size=\"20\" fill=\"red\">f\u00adi</text>"],
+            ["soft-hyphen-between-spaces","<text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A \u00ad B</text>"],
+            ["plain-one-space","<text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A B</text>"],
+            ["plain-two-space-width","<text x=\"2\" y=\"24\" font-family=\"monospace\" font-size=\"12\" fill=\"red\">A \u00a0B</text>"]
+          ]
+          const pairs=[
+            ["plain-ab","ab-with-soft-hyphen"],
+            ["plain-ab","soft-hyphen-only"],
+            ["plain-ab","soft-hyphen-leading"],
+            ["plain-ab","soft-hyphen-trailing"],
+            ["soft-hyphen-explicit-x-2-16-24","plain-x-2-24"],
+            ["soft-hyphen-explicit-x-2-16-24","plain-x-2-16"],
+            ["soft-hyphen-explicit-dx-0-4-8","plain-dx-0-12"],
+            ["soft-hyphen-explicit-dx-0-4-8","plain-dx-0-8"],
+            ["soft-hyphen-explicit-dx-0-4-8","plain-dx-0-4"],
+            ["soft-hyphen-blue-tspan","plain-ab-red-blue-red-spans"],
+            ["soft-hyphen-end-anchor-x28","plain-end-anchor-x28"],
+            ["leading-soft-hyphen-end-tspan-root-start-x28","plain-end-control-x28"],
+            ["leading-soft-hyphen-end-tspan-root-start-x28","plain-start-control-x28"],
+            ["soft-hyphen-explicit-dy-0-4-8","plain-dy-0-12"],
+            ["soft-hyphen-explicit-dy-0-4-8","plain-dy-0-8"],
+            ["soft-hyphen-explicit-dy-0-4-8","plain-dy-0-4"],
+            ["soft-hyphen-positioned-tspan","plain-positioned-tspan-b"],
+            ["lrm-soft-hyphen-b","lrm-b"],
+            ["serif-fi","serif-f-soft-hyphen-i"],
+            ["soft-hyphen-blue-tspan","plain-ab"],
+            ["soft-hyphen-between-spaces","plain-one-space"],
+            ["soft-hyphen-between-spaces","plain-two-space-width"]
+          ]
+          const measurements=[]
+          for(const [name,body] of fixed){
+            await render(name,body)
+            const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg')
+            svg.setAttribute('width','32');svg.setAttribute('height','32');svg.style.position='absolute';svg.style.left='-1000px';svg.style.top='-1000px';svg.innerHTML=body;document.body.appendChild(svg)
+            try{
+              const textNodes=Array.from(svg.querySelectorAll('text,tspan')).map((element,nodeIndex)=>{
+                const count=element.getNumberOfChars();if(count>32)throw Error('Soft-hyphen DOM character count exceeded bound')
+                const characters=Array.from({length:count},(_,index)=>{
+                  try{const start=element.getStartPositionOfChar(index),end=element.getEndPositionOfChar(index),box=element.getExtentOfChar(index);return{index,start:{x:start.x,y:start.y},end:{x:end.x,y:end.y},box:{x:box.x,y:box.y,width:box.width,height:box.height}}}
+                  catch(error){return{index,exception:{name:error?.name??'Error',message:String(error?.message??error)}}}
+                })
+                const box=element.getBBox()
+                return{nodeIndex,node:element.localName,text:element.textContent,count,advance:element.getComputedTextLength(),box:{x:box.x,y:box.y,width:box.width,height:box.height},characters}
+              })
+              measurements.push({frame:name,textNodes})
+            }finally{svg.remove()}
+          }
+          return {geometry:[innerWidth,innerHeight,devicePixelRatio],theme:document.documentElement.style.colorScheme,skin:document.documentElement.dataset.tockteamSkin??null,node:typeof window.require,frames,softHyphenMeasurements:measurements,softHyphenComparisonPairs:pairs.map(([a,b])=>({a,b}))}
+        }
         if(corpus==='color'){
           const text=(content,attrs='')=>`<text x="2" y="24" font-family="sans-serif" font-size="20" ${attrs}>${content}</text>`
           const fixed=[
@@ -251,12 +337,16 @@ app.whenReady().then(async()=>{nativeTheme.themeSource='dark';if(app.dock)app.do
         return {geometry:[innerWidth,innerHeight,devicePixelRatio],theme:document.documentElement.style.colorScheme,skin:document.documentElement.dataset.tockteamSkin??null,node:typeof window.require,advance,frames,baselineMeasurements,fontBaselineMeasurements,nonLatinBaselineMeasurements,nonLatinBaselineComparisonPairs}
       },corpus)
       assert.deepEqual(proof.result.geometry,[1512,949,2]);assert.equal(proof.result.theme,'dark');assert.equal(proof.result.skin,null);assert.equal(proof.result.node,'undefined')
-      for(const frame of proof.result.frames){assert.equal(frame.rgba.length,4096);if(corpus!=='color')assert.ok(frame.rgba.some((v,i)=>i%4===3&&v>0))}
+      for(const frame of proof.result.frames){assert.equal(frame.rgba.length,4096);if(corpus!=='color'&&!(corpus==='soft-hyphen'&&frame.name==='soft-hyphen-only'))assert.ok(frame.rgba.some((v,i)=>i%4===3&&v>0))}
       const compare=(a,b)=>{const x=proof.result.frames.find(f=>f.name===a).rgba,y=proof.result.frames.find(f=>f.name===b).rgba;return{a,b,differingBytes:x.reduce((n,v,i)=>n+(v!==y[i]),0),maximumDifference:Math.max(...x.map((v,i)=>Math.abs(v-y[i])))}}
       if(corpus==='color'){
         assert.equal(proof.result.frames.length,12)
         proof.colorMeasurements=proof.result.colorMeasurements
         proof.comparisons=proof.result.colorComparisonPairs.map(({a,b})=>compare(a,b))
+      }else if(corpus==='soft-hyphen'){
+        assert.equal(proof.result.frames.length,32)
+        proof.softHyphenMeasurements=proof.result.softHyphenMeasurements
+        proof.comparisons=proof.result.softHyphenComparisonPairs.map(({a,b})=>compare(a,b))
       }else if(corpus==='bidi'){
         assert.equal(proof.result.frames.length,14)
         proof.bidiMeasurements=proof.result.bidiMeasurements
@@ -273,17 +363,21 @@ app.whenReady().then(async()=>{nativeTheme.themeSource='dark';if(app.dock)app.do
     })()
     await Promise.race([work,new Promise((_,rej)=>{timer=setTimeout(()=>rej(Error('Oracle work deadline exceeded')),45000)})])
   } catch(e){error??=e} finally {
-    clearTimeout(timer);clearInterval(watch);await browser?.close().catch(()=>{})
+    clearTimeout(timer)
+    try {
+    await browser?.close().catch(()=>{})
     try{await stop()}catch(e){error??=e}
     proof.outcome=outcome??null;proof.retired=!!child&&hasOwnedChildRetired(child,{group:true});proof.observed=[...observed.values()]
     try {const current=rows();proof.remaining=current.filter(r=>observed.has(r.pid+':'+r.birth));proof.markers=current.filter(r=>r.command.includes(root)&&!observed.has(r.pid+':'+r.birth));proof.securityAgent=current.filter(security);proof.censusComplete=true}
     catch(e){error??=e;proof.censusComplete=false;proof.censusError=String(e)}
     proof.requests=fs.existsSync(join(root,'requests.json'))?JSON.parse(fs.readFileSync(join(root,'requests.json'))):null
     proof.diagnostics={stdout,stderr};proof.source=pin(fileURLToPath(import.meta.url));proof.finishedAt=new Date().toISOString();proof.error=error?String(error):null
-    try{if(proof.retired&&proof.censusComplete&&!proof.remaining.length&&!proof.markers.length&&!proof.securityAgent.length){const s=fs.lstatSync(root);assert.equal(s.dev,identity.dev);assert.equal(s.ino,identity.ino);assert.ok(s.isDirectory()&&!s.isSymbolicLink());fs.rmSync(root,{recursive:true});proof.removed=!fs.existsSync(root)}}catch(e){error??=e;proof.cleanupError=String(e)}
+    try{if(proof.retired&&proof.censusComplete&&!proof.remaining.length&&!proof.markers.length&&!proof.securityAgent.length&&!proof.securityIncident){guardRuntimeRoot();fs.rmSync(root,{recursive:true});proof.removed=!fs.existsSync(root)}}catch(e){error??=e;proof.cleanupError=String(e)}
     try{const after=snapshot();save(join(output,'oracle-repository-after.json'),after);proof.repositoryUnchanged=JSON.stringify(after)===JSON.stringify(before)}catch(e){error??=e;proof.repositoryUnchanged=false;proof.repositoryError=String(e)}
+    try{sample()}catch(e){error??=e}
     proof.error=error?String(error):null
     save(join(output,'oracle.json'),proof)
+    } finally {clearInterval(watch)}
   }
   assert.equal(proof.error,null,proof.error??'');assert.ok(proof.retired&&proof.removed&&proof.repositoryUnchanged);assert.deepEqual(proof.requests,[])
   return proof
