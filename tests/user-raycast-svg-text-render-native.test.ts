@@ -29,6 +29,7 @@ int main() {
     NSData *modelBytes=[NSJSONSerialization dataWithJSONObject:input[@"model"] options:0 error:nil];
     auto model=UserRaycastMenuSVG::read(modelBytes);
     bool walked=false; size_t alphaPixels=0; NSMutableData *pixels=nil;
+    NSMutableArray *characters=[NSMutableArray array];
     Owned<CGColorSpaceRef> color(CGColorSpaceCreateWithName(kCGColorSpaceSRGB));
     Owned<CGContextRef> context(color.value ? CGBitmapContextCreate(nullptr,32,32,8,128,color.value,kCGImageAlphaPremultipliedLast|kCGBitmapByteOrder32Big) : nullptr);
     if (context.value) {
@@ -36,6 +37,12 @@ int main() {
       if (model) {
         Sink sink{context.value,color.value};
         auto fonts=UserRaycastMenuSVGTextNative::services();
+        auto native=fonts.text;
+        fonts.text=[&](NSString *text,const std::vector<UserRaycastMenuSVGTextOutline::Run>& runs,const UserRaycastMenuSVGFont::Reserve& reserve) {
+          auto shaped=native(text,runs,reserve);
+          if (shaped) { NSMutableArray *indices=[NSMutableArray array]; for (const auto& glyph:shaped->glyphs) [indices addObject:@(glyph.character)]; [characters addObject:indices]; }
+          return shaped;
+        };
         walked=UserRaycastMenuSVGWalk::walk(*model,sink,fonts.metrics,fonts.text);
       }
       CGContextFlush(context.value);
@@ -48,7 +55,7 @@ int main() {
     NSDictionary *output=@{
       @"name":input[@"name"] ?: @"", @"read":@(model.has_value()), @"walked":@(walked), @"width":@32, @"height":@32,
       @"stride":@128, @"alphaPixels":@(alphaPixels),
-      @"pixels":pixels ? [pixels base64EncodedStringWithOptions:0] : @""
+      @"pixels":pixels ? [pixels base64EncodedStringWithOptions:0] : @"", @"characters":characters
     };
     NSData *result=[NSJSONSerialization dataWithJSONObject:output options:0 error:nil];
     if (!result) { std::cout << "null\n"; continue; }
@@ -58,10 +65,20 @@ int main() {
 }`
 
 type Completed = Readonly<{ code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }>
-type Observation = Readonly<{ name: string; read: boolean; walked: boolean; width: number; height: number; stride: number; alphaPixels: number; pixels: string }>
-type Vector = Readonly<{ name: string; svg: string; read?: boolean; walked: boolean; sameAs?: string; tolerance?: number; cropAt?: number; corrupt?: 'child-index' | 'oversized' }>
+type Observation = Readonly<{ name: string; read: boolean; walked: boolean; width: number; height: number; stride: number; alphaPixels: number; pixels: string; characters: readonly (readonly number[])[] }>
+type Vector = Readonly<{ name: string; svg: string; read?: boolean; walked: boolean; sameAs?: string; sameAlphaAs?: string; paintChannels?: readonly ('red' | 'blue')[]; characters?: readonly (readonly number[])[]; tolerance?: number; cropAt?: number; corrupt?: 'child-index' | 'oversized' }>
 const fixedSVG = '<svg><text x="2" y="24" font-family="sans-serif" font-size="20">A</text></svg>'
 const vectorSpecs: readonly Vector[] = [
+  { name: 'plain AV fill at the middle anchor', svg: '<svg><text x="16" y="24" text-anchor="middle" font-family="sans-serif" font-size="20" fill="red">AV</text></svg>', walked: true },
+  { name: 'uniform AV fill at the middle anchor', svg: '<svg><text x="16" y="24" text-anchor="middle" font-family="sans-serif" font-size="20" fill="red">A<tspan>V</tspan></text></svg>', walked: true, sameAlphaAs: 'plain AV fill at the middle anchor', paintChannels: ['red'] },
+  { name: 'solid Tspan fill preserves the centered AV silhouette', svg: '<svg><text x="16" y="24" text-anchor="middle" font-family="sans-serif" font-size="20" fill="red">A<tspan fill="blue">V</tspan></text></svg>', walked: true, sameAlphaAs: 'uniform AV fill at the middle anchor', paintChannels: ['red', 'blue'] },
+  { name: 'Tspan currentColor preserves the centered AV silhouette', svg: '<svg><text x="16" y="24" text-anchor="middle" font-family="sans-serif" font-size="20" fill="currentColor" color="red">A<tspan color="blue">V</tspan></text></svg>', walked: true, sameAlphaAs: 'uniform AV fill at the middle anchor', paintChannels: ['red', 'blue'] },
+  { name: 'ligature stays within a DOM text node', svg: '<svg><text x="2" y="24" font-family="Hoefler Text, serif" font-size="20">fi</text></svg>', walked: true, characters: [[0]] },
+  { name: 'ligature cannot cross a differently painted text node', svg: '<svg><text x="2" y="24" font-family="Hoefler Text, serif" font-size="20" fill="red">f<tspan fill="blue">i</tspan></text></svg>', walked: true, characters: [[0, 1]], paintChannels: ['red', 'blue'] },
+  { name: 'colored positioned chunks complete their strokes in order', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" fill="red" stroke="black" stroke-width="2">A<tspan x="5" fill="blue">B</tspan></text></svg>', walked: true, sameAs: 'separate colored chunks have the same stroke order', tolerance: 1 },
+  { name: 'separate colored chunks have the same stroke order', svg: '<svg><g font-family="sans-serif" font-size="20" stroke="black" stroke-width="2"><text x="2" y="24" fill="red">A</text><text x="5" y="24" fill="blue">B</text></g></svg>', walked: true },
+  { name: 'root opacity covers colored spans once', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" fill="red" opacity=".5">A<tspan fill="blue">B</tspan></text></svg>', walked: true, sameAs: 'group opacity covers the same colored spans' },
+  { name: 'group opacity covers the same colored spans', svg: '<svg><g opacity=".5"><text x="2" y="24" font-family="sans-serif" font-size="20" fill="red">A<tspan fill="blue">B</tspan></text></g></svg>', walked: true },
   { name: 'single visible ASCII glyph', svg: fixedSVG, walked: true },
   { name: 'leading and trailing XML spaces collapse and trim to the same glyph', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20">  A  </text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
   { name: 'inherited family and size match direct text style', svg: '<svg><g font-family="sans-serif" font-size="20"><text x="2" y="24">A</text></g></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
@@ -80,7 +97,7 @@ const vectorSpecs: readonly Vector[] = [
   { name: 'letter-spaced white text fill', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" letter-spacing="2px" fill="white">AA</text></svg>', walked: true },
   { name: 'left clip produces the corresponding cropped glyph frame', svg: '<svg><defs><clipPath id="left"><rect x="0" y="0" width="12" height="32"/></clipPath></defs><text clip-path="url(#left)" x="2" y="24" font-family="sans-serif" font-size="20">A</text></svg>', walked: true, cropAt: 12 },
   { name: 'left mask produces the corresponding cropped glyph frame', svg: '<svg><defs><mask id="left" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="12" height="32"><rect x="0" y="0" width="12" height="32" fill="white"/></mask></defs><text mask="url(#left)" x="2" y="24" font-family="sans-serif" font-size="20">A</text></svg>', walked: true, cropAt: 12 },
-  { name: 'styled Tspan fails closed', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20">A<tspan fill="red">B</tspan></text></svg>', walked: false },
+  { name: 'styled Tspan paints', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20">A<tspan fill="red">B</tspan></text></svg>', walked: true },
   { name: 'unsupported baseline fails closed', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" dominant-baseline="middle">A</text></svg>', walked: false },
   { name: 'uniform Tspan retains the plain glyph frame', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20"><tspan>A</tspan></text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
   { name: 'Tspan font relative to the same parent font retains the frame', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20"><tspan font-size="1em">A</tspan></text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
@@ -142,7 +159,7 @@ async function runOwned(child: ChildProcess, input: string, timeoutMs: number, o
 
 const mode = process.env.TOCKTEAM_RAYCAST_TEXT_RENDER_MODE
 test('first-party SVG text produces native pixels through the Host walker', { skip: process.platform !== 'darwin' || (mode !== 'compile' && mode !== 'run'), timeout: 120_000 }, async t => {
-  assert.ok(vectors.length >= 12 && vectors.length <= 42, 'fixed text corpus remains bounded and representative')
+  assert.ok(vectors.length >= 12 && vectors.length <= 64, 'fixed text corpus remains bounded and representative')
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-text-render-'))
   const root = `${temporary}.noindex`
   const temporaryIdentity = lstatSync(temporary)
@@ -185,7 +202,7 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
     const lines = result.stdout.trimEnd().split('\n')
     assert.equal(lines.length, vectors.length, 'native fixture emits one bounded observation per fixed case')
     const actual = lines.map(line => JSON.parse(line) as Observation)
-    t.diagnostic('native Host-walk observations: ' + JSON.stringify(actual.map(({ name, read, walked, width, height, stride, alphaPixels, pixels }) => ({ name, read, walked, width, height, stride, alphaPixels, pixels }))))
+    t.diagnostic('native Host-walk observations: ' + JSON.stringify(actual))
     const byName = new Map(actual.map(row => [row.name, row]))
     assert.equal(byName.size, vectors.length, 'every observation name is unique')
     const pixelsByName = new Map<string, Buffer>()
@@ -194,6 +211,7 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
       assert.ok(row, vector.name + ': native observation exists')
       assert.equal(row.read, vector.read ?? true, vector.name + ': strict native reader admission')
       assert.equal(row.walked, vector.walked, vector.name + ': Host walker result')
+      if (vector.characters) assert.deepEqual(row.characters, vector.characters, vector.name + ': actual CoreText glyph ownership')
       assert.equal(row.width, 32); assert.equal(row.height, 32); assert.equal(row.stride, 128)
       const pixels = Buffer.from(row.pixels, 'base64')
       assert.equal(pixels.length, 32 * 32 * 4, vector.name + ': private context returns exactly 32x32 RGBA')
@@ -216,6 +234,15 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
         assert.equal(byName.get(vector.name)!.alphaPixels,byName.get(vector.sameAs)!.alphaPixels)
       } else assert.deepEqual(actualPixels, referencePixels, `${vector.name}: equivalent SVG inputs produce identical full pixel frames`)
     }
+    for (const vector of vectors) if (vector.sameAlphaAs) {
+      const pixels = pixelsByName.get(vector.name)!, reference = pixelsByName.get(vector.sameAlphaAs)
+      assert.ok(reference, vector.name + ': full-chunk alpha reference exists')
+      for (let i = 3; i < pixels.length; i += 4) assert.ok(Math.abs(pixels[i]! - reference[i]!) <= 1, vector.name + ': alpha outline remains within one rounding unit')
+    }
+    for (const vector of vectors) for (const color of vector.paintChannels ?? []) {
+      const pixels = pixelsByName.get(vector.name)!, channel = color === 'red' ? 0 : 2
+      assert.ok(pixels.some((value, i) => i % 4 === channel && value > 0 && pixels[i - channel + 3]! > 0 && pixels[i - channel + (color === 'red' ? 2 : 0)] === 0), vector.name + ': ' + color + ' paint appears')
+    }
     const baseline = pixelsByName.get('single visible ASCII glyph')!
     for (const vector of vectors) if (vector.cropAt !== undefined) {
       const cropped = pixelsByName.get(vector.name)!, edge = vector.cropAt
@@ -233,7 +260,7 @@ test('first-party SVG text produces native pixels through the Host walker', { sk
       assert.ok(retained > 0, vector.name + ': clipped region retains glyph coverage')
       assert.ok(removed > 0, vector.name + ': crop removes glyph coverage present in the un-clipped reference')
     }
-    t.diagnostic(`selected opt-in run completed: ${vectors.length} fixed ASCII text cases through the strict reader, Walk::walk and fresh TextNative services; equivalence frames compare identical SVG semantics, crop checks use the un-clipped frame; no Draw::render call`)
+    t.diagnostic(`selected opt-in run completed: ${vectors.length} fixed SVG text cases through the strict reader, Walk::walk and fresh TextNative services; equivalence frames compare identical SVG semantics, crop checks use the un-clipped frame; no Draw::render call`)
   } finally {
     const after = lstatSync(root)
     assert.equal(after.dev, identity.dev, 'private root device identity is unchanged before removal')

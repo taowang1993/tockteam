@@ -67,6 +67,9 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
     for (const auto& style:styles) {
       auto font=fonts->copyFont(style.font,reserve); if (!font.value || !reserve(4)) return {};
       [string addAttribute:(__bridge NSString *)kCTFontAttributeName value:(__bridge id)font.value range:style.range];
+      // Distinct DOM text nodes cannot share a ligature. Keep their identity
+      // in the attributed line, including nodes with identical font styles.
+      [string addAttribute:@"TockTeamSVGTextChunk" value:@(style.source) range:style.range];
       if (style.spacing) [string addAttribute:(__bridge NSString *)kCTKernAttributeName value:@(style.spacing) range:style.range];
     }
     // One attributed line preserves bidi ordering and shaping across spans;
@@ -79,6 +82,7 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
     CFArrayRef runs=CTLineGetGlyphRuns(line.value);
     if (!runs || CFArrayGetCount(runs)>4096 || !reserve(size_t(CFArrayGetCount(runs)))) return {};
     Outline outline{{},reserve}; outline.commands=[NSMutableArray array];
+    std::vector<UserRaycastMenuSVGTextOutline::Glyph> ownership;
     size_t remaining=size_t(count);
     for (CFIndex r=0;r<CFArrayGetCount(runs);++r) {
       auto run=static_cast<CTRunRef>(CFArrayGetValueAtIndex(runs,r));
@@ -88,6 +92,12 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
       remaining-=size_t(length);
       if (!length) continue;
       NSDictionary *runAttributes=(__bridge NSDictionary *)CTRunGetAttributes(run);
+      CFRange source=CTRunGetStringRange(run);
+      if (source.location<0 || source.length<0 || source.location>=CFIndex(text.length) || source.length>CFIndex(text.length)-source.location) return {};
+      auto owner=std::upper_bound(styles.begin(),styles.end(),NSUInteger(source.location),[](NSUInteger offset,const UserRaycastMenuSVGTextOutline::Run& style) { return offset<style.range.location; });
+      if (owner==styles.begin()) return {}; --owner;
+      if (NSUInteger(source.location)-owner->range.location+NSUInteger(source.length)>owner->range.length
+        || ![runAttributes[@"TockTeamSVGTextChunk"] isEqual:@(owner->source)]) return {};
       CTFontRef actual=(__bridge CTFontRef)runAttributes[(__bridge NSString *)kCTFontAttributeName];
       if (!actual || CFGetTypeID(actual)!=CTFontGetTypeID()) return {};
       // Color fonts may expose a monochrome outline as well as color layers.
@@ -101,7 +111,7 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
       CTRunGetPositions(run,CFRangeMake(0,length),positions.data());
       CTRunGetStringIndices(run,CFRangeMake(0,length),indices.data());
       for (size_t i=0;i<size_t(length);++i) {
-        if (indices[i]<0 || indices[i]>=CFIndex(text.length) || !bounded(positions[i].x) || !bounded(positions[i].y) || !reserve(1)) return {};
+        if (indices[i]<source.location || indices[i]>=source.location+source.length || !bounded(positions[i].x) || !bounded(positions[i].y) || !reserve(1)) return {};
         Owned<CGPathRef> path(CTFontCreatePathForGlyph(actual,glyphs[i],nullptr));
         if (!path.value) {
           CGRect box=CTFontGetBoundingRectsForGlyphs(actual,kCTFontOrientationHorizontal,&glyphs[i],nullptr,1);
@@ -110,13 +120,15 @@ inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycas
           if (!CGRectIsEmpty(box)) return {};
           continue;
         }
+        NSUInteger start=outline.commands.count;
         outline.origin=positions[i]; outline.positioned=false;
         CGPathApply(path.value,&outline,append);
         if (!outline.valid) return {};
+        if (outline.commands.count>start) ownership.push_back({NSMakeRange(start,outline.commands.count-start),NSUInteger(indices[i])});
       }
     }
     if (remaining || !reserve(outline.commands.count)) return {};
-    return UserRaycastMenuSVGTextOutline::Shaped{outline.commands.copy,advance};
+    return UserRaycastMenuSVGTextOutline::Shaped{outline.commands.copy,advance,std::move(ownership)};
   };
 }
 struct Services {

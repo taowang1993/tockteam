@@ -115,6 +115,67 @@ template<class Sink> struct Walker {
   using Bounds=UserRaycastMenuSVGBounds::Bounds;
   using Measure=std::function<std::optional<Bounds>()>;
   using Draw=std::function<bool(Sink&)>;
+  struct Shape {
+    UserRaycastMenuSVGPrimitives::Primitive primitive;
+    UserRaycastMenuSVGGradient::Paint fill,stroke;
+    UserRaycastMenuSVGPaint::Stroke metrics;
+  };
+  bool prepare(Shape& shape,const Matrix& matrix) {
+    auto& primitive=shape.primitive; auto& metrics=shape.metrics;
+    const auto& fill=shape.fill; const auto& stroke=shape.stroke;
+    bool phaseResolved=false;
+    auto space=UserRaycastMenuSVGStrokeSpace::resolve(matrix,rootOutput,metrics.nonScaling);
+    if (!space) return false;
+    metrics.space=*space;
+    if (stroke.kind!=UserRaycastMenuSVGGradient::Kind::None && metrics.width && metrics.cap) {
+      bool isPath=primitive.kind==UserRaycastMenuSVGPrimitives::Kind::Path;
+      if (isPath && !budget.shape(primitive.path.count)) return false;
+      auto parts=isPath ? UserRaycastMenuSVGWork::pathParts(primitive) : std::optional<UserRaycastMenuSVGWork::PathParts>{};
+      if (isPath && !parts) return false;
+      const auto& v=primitive.values;
+      bool pointLine=primitive.kind==UserRaycastMenuSVGPrimitives::Kind::Line && v[0]==v[2] && v[1]==v[3];
+      metrics.pointStroke=pointLine || (parts && parts->nonzero.empty());
+      if (parts && !metrics.pointStroke && parts->changed) {
+        if (!budget.shape(primitive.path.count+parts->nonzero.size())) return false;
+        NSArray *center=UserRaycastMenuSVGWork::centerPath(primitive,*parts);
+        if (!budget.shape(center.count)) return false;
+        metrics.centerPath=center;
+      }
+      size_t count=pointLine ? 1 : parts ? parts->points.size() : 0;
+      if (metrics.pointStroke && !count) {
+        metrics.phase=0; phaseResolved=true;
+      } else if (count) {
+        if (!metrics.dashes.empty() && !budget.shape(2*metrics.dashes.size()+1)) return false;
+        auto coverage=UserRaycastMenuSVGWork::pointCoverage(metrics); if (!coverage) return false;
+        metrics.phase=coverage->phase; phaseResolved=true;
+        if (coverage->painted) {
+          if (!budget.shape((metrics.cap==1 ? 6 : 10)*count)) return false;
+          if (pointLine) metrics.capDots.push_back({v[0],v[1]});
+          else metrics.capDots=std::move(parts->points);
+          for (auto& center:metrics.capDots) {
+            auto mapped=UserRaycastMenuSVGStrokeSpace::capPoint(*space,center[0],center[1],metrics.width);
+            if (!mapped) return false;
+            center=*mapped;
+          }
+        }
+      }
+    }
+    if (budget.nodes>8192-resources.work
+      || !shapeBounds(primitive,matrix,stroke.kind!=UserRaycastMenuSVGGradient::Kind::None && (!metrics.pointStroke || !metrics.capDots.empty()),metrics)
+      || !paintBounds(fill,matrix) || !paintBounds(stroke,matrix)
+      || (metrics.nonScaling && !paintBounds(stroke,metrics.space.path))) return false;
+    if (!metrics.pointStroke && !phaseResolved) { auto phase=UserRaycastMenuSVGWork::dashPhase(metrics); if (!phase) return false; metrics.phase=*phase; }
+    if (!metrics.pointStroke && stroke.kind!=UserRaycastMenuSVGGradient::Kind::None) {
+      auto center=primitive; if (metrics.centerPath) center.path=metrics.centerPath;
+      auto expanded=UserRaycastMenuSVGWork::dashCommands(center,metrics,metrics.space.path);
+      if (!expanded || !budget.shape(*expanded)) return false;
+    }
+    size_t commands=primitive.kind==UserRaycastMenuSVGPrimitives::Kind::Path ? primitive.path.count : primitive.kind==UserRaycastMenuSVGPrimitives::Kind::Rectangle ? 10 : primitive.kind==UserRaycastMenuSVGPrimitives::Kind::Ellipse ? 6 : 2;
+    if (!budget.shape(commands)) return false;
+    size_t strokeCommands=metrics.centerPath ? metrics.centerPath.count : commands;
+    if (!metrics.pointStroke && metrics.nonScaling && metrics.width && stroke.kind!=UserRaycastMenuSVGGradient::Kind::None && !budget.shape(strokeCommands)) return false;
+    return true;
+  }
   bool charge() {
     if (resources.work>8192 || budget.nodes>=8192-resources.work) return false;
     ++budget.nodes; return true;
@@ -212,9 +273,7 @@ template<class Sink> struct Walker {
     bool image=[kind isEqual:@"image"];
     std::optional<UserRaycastMenuSVGImage::Placement> picture;
     std::optional<UserRaycastMenuSVGPrimitives::Primitive> primitive;
-    std::optional<UserRaycastMenuSVGGradient::Paint> fill,stroke;
-    std::optional<UserRaycastMenuSVGPaint::Stroke> metrics;
-    bool phaseResolved=false;
+    std::vector<Shape> shapes;
     if (image) {
       picture=images.resolve(index,width,height,em,ex); if (!picture) return false;
       if (picture->empty) return true;
@@ -223,68 +282,39 @@ template<class Sink> struct Walker {
       for (double x:{0.0,double(picture->raster->width)}) for (double y:{0.0,double(picture->raster->height)}) if (!point(*mapped,x,y)) return false;
       if (!budget.image(picture->raster->width*picture->raster->height*picture->raster->frames) || !budget.shape(6)) return false;
     } else if (!container) {
-      primitive=resources.primitive(index,*context,width,height); if (!primitive) return false;
+      UserRaycastMenuSVGTextOutline::Painting painting;
+      primitive=resources.primitive(index,*context,width,height,UserRaycastMenuSVGPrimitives::Purpose::Paint,false,&painting); if (!primitive) return false;
       if (primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Empty) return true;
       auto bounds=UserRaycastMenuSVGBounds::resolve(*primitive); if (!bounds) return false;
-      fill=UserRaycastMenuSVGGradient::resolve(resources,style[@"fill"],style[@"color"],[style[@"fill-opacity"] doubleValue],bounds->box,width,height,refs.fill);
-      stroke=UserRaycastMenuSVGGradient::resolve(resources,style[@"stroke"],style[@"color"],[style[@"stroke-opacity"] doubleValue],bounds->box,width,height,refs.stroke);
-      metrics=UserRaycastMenuSVGPaint::stroke(style,width,height,em,ex,
+      auto fill=UserRaycastMenuSVGGradient::resolve(resources,style[@"fill"],style[@"color"],[style[@"fill-opacity"] doubleValue],bounds->box,width,height,refs.fill);
+      auto stroke=UserRaycastMenuSVGGradient::resolve(resources,style[@"stroke"],style[@"color"],[style[@"stroke-opacity"] doubleValue],bounds->box,width,height,refs.stroke);
+      auto metrics=UserRaycastMenuSVGPaint::stroke(style,width,height,em,ex,
         primitive->kind!=UserRaycastMenuSVGPrimitives::Kind::Line && stroke && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None);
-      if (metrics) {
-        auto space=UserRaycastMenuSVGStrokeSpace::resolve(matrix,rootOutput,metrics->nonScaling);
-        if (!space) return false;
-        metrics->space=*space;
-        if (stroke && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && metrics->width && metrics->cap) {
-          bool isPath=primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Path;
-          if (isPath && !budget.shape(primitive->path.count)) return false;
-          auto parts=isPath ? UserRaycastMenuSVGWork::pathParts(*primitive) : std::optional<UserRaycastMenuSVGWork::PathParts>{};
-          if (isPath && !parts) return false;
-          const auto& v=primitive->values;
-          bool pointLine=primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Line && v[0]==v[2] && v[1]==v[3];
-          metrics->pointStroke=pointLine || (parts && parts->nonzero.empty());
-          if (parts && !metrics->pointStroke && parts->changed) {
-            if (!budget.shape(primitive->path.count+parts->nonzero.size())) return false;
-            NSArray *center=UserRaycastMenuSVGWork::centerPath(*primitive,*parts);
-            if (!budget.shape(center.count)) return false;
-            metrics->centerPath=center;
+      if (!fill || !stroke || !metrics) return false;
+      auto add=[&](const UserRaycastMenuSVGPrimitives::Primitive& path,const UserRaycastMenuSVGGradient::Paint& ink,const UserRaycastMenuSVGGradient::Paint& edge) {
+        Shape shape{path,ink,edge,*metrics}; if (!prepare(shape,matrix)) return false;
+        shapes.push_back(std::move(shape)); return true;
+      };
+      if (painting.empty()) { if (!add(*primitive,*fill,*stroke)) return false; }
+      else {
+        const UserRaycastMenuSVGGradient::Paint none;
+        auto slice=[&](NSRange range) -> std::optional<UserRaycastMenuSVGPrimitives::Primitive> {
+          if (!budget.shape(range.length)) return {};
+          auto result=*primitive; result.path=[primitive->path subarrayWithRange:range]; return result;
+        };
+        // SVG chunks finish their fills and stroke before the next chunk.
+        // Every part stays inside the existing root opacity/clip/mask scope.
+        for (const auto& chunk:painting) {
+          for (const auto& part:chunk.fills) if (!part.color.none) {
+            auto path=slice(part.commands); if (!path) return false;
+            UserRaycastMenuSVGGradient::Paint ink; ink.kind=UserRaycastMenuSVGGradient::Kind::Solid; ink.color=part.color;
+            if (!add(*path,ink,none)) return false;
           }
-          size_t count=pointLine ? 1 : parts ? parts->points.size() : 0;
-          if (metrics->pointStroke && !count) {
-            // Move-only geometry has no stroke to dash or outline.
-            metrics->phase=0; phaseResolved=true;
-          } else if (count) {
-            if (!metrics->dashes.empty() && !budget.shape(2*metrics->dashes.size()+1)) return false;
-            auto coverage=UserRaycastMenuSVGWork::pointCoverage(*metrics); if (!coverage) return false;
-            metrics->phase=coverage->phase; phaseResolved=true;
-            if (coverage->painted) {
-              if (!budget.shape((metrics->cap==1 ? 6 : 10)*count)) return false;
-              if (pointLine) metrics->capDots.push_back({v[0],v[1]});
-              else metrics->capDots=std::move(parts->points);
-              for (auto& center:metrics->capDots) {
-                auto mapped=UserRaycastMenuSVGStrokeSpace::capPoint(*space,center[0],center[1],metrics->width);
-                if (!mapped) return false;
-                center=*mapped;
-              }
-            }
+          if (stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && metrics->width) {
+            auto path=slice(chunk.commands); if (!path || !add(*path,none,*stroke)) return false;
           }
         }
       }
-      if (!fill||!stroke||!metrics || budget.nodes>8192-resources.work
-        || !shapeBounds(*primitive,matrix,stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && (!metrics->pointStroke || !metrics->capDots.empty()),*metrics)
-        || !paintBounds(*fill,matrix) || !paintBounds(*stroke,matrix)
-        || (metrics->nonScaling && !paintBounds(*stroke,metrics->space.path))) return false;
-      if (!metrics->pointStroke && !phaseResolved) { auto phase=UserRaycastMenuSVGWork::dashPhase(*metrics); if (!phase) return false; metrics->phase=*phase; }
-      if (!metrics->pointStroke && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None) {
-        auto center=*primitive; if (metrics->centerPath) center.path=metrics->centerPath;
-        auto expanded=UserRaycastMenuSVGWork::dashCommands(center,*metrics,metrics->space.path);
-        if (!expanded || !budget.shape(*expanded)) return false;
-      }
-      size_t commands=primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Path ? primitive->path.count : primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Rectangle ? 10 : primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Ellipse ? 6 : 2;
-      if (!budget.shape(commands)) return false;
-      // The fixed-width path is copied into host coordinates before dashing
-      // or outlining. Reserve its input commands before entering the sink.
-      size_t strokeCommands=metrics->centerPath ? metrics->centerPath.count : commands;
-      if (!metrics->pointStroke && metrics->nonScaling && metrics->width && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && !budget.shape(strokeCommands)) return false;
     }
     if (opacity<1 && !budget.layer()) return false;
     if (!sink.push(clip,opacity)) return false;
@@ -305,7 +335,8 @@ template<class Sink> struct Walker {
         return true;
       }
       if (image) return destination.image(*picture,matrix,node[@"image"][@"encoded"]);
-      return destination.paint(*primitive,matrix,*fill,*stroke,*metrics,[style[@"fill-rule"] isEqual:@"evenodd"],budget);
+      for (const auto& shape:shapes) if (!destination.paint(shape.primitive,matrix,shape.fill,shape.stroke,shape.metrics,[style[@"fill-rule"] isEqual:@"evenodd"],budget)) return false;
+      return true;
     };
     return effects(style,matrix,width,height,refs,depth,measure,content);
   }
