@@ -1,0 +1,14 @@
+{
+  "privateCustody": {
+    "bytes": 13584,
+    "sha256": "734ee41781e46addf778831c77772207f9f3f30472b619043a2c16e0a53d8833"
+  },
+  "pins": 9,
+  "allPhysicalIdentityAndBytePinsStillMatch": true,
+  "assessment": {
+    "bytes": 2910,
+    "sha256": "b70b9af3d4a49c3fb8aaa0697a62b9ad3d76f899dd6cb2bd4b4dad2e93982bfc"
+  },
+  "sdkHeaderPinsCapturedDuringOfflineAssessment": true,
+  "historicalSdkHeaderByteClaim": false
+}

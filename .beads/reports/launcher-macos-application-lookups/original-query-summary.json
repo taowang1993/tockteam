@@ -1,0 +1,71 @@
+{
+  "issue": "tockteam-qwzg.8.9.34",
+  "sourceRevision": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+  "recipeSha256": "46c911703ac235a73e877c9e7a9fb50d9296d49284cf057d3a95ccbcb774bdca",
+  "executionFinished": true,
+  "originalComparisons": [
+    {
+      "key": "fileSuitable",
+      "status": "inconclusive"
+    },
+    {
+      "key": "urlSuitable",
+      "status": "inconclusive"
+    },
+    {
+      "key": "fileDefault",
+      "status": "inconclusive"
+    },
+    {
+      "key": "urlDefault",
+      "status": "inconclusive"
+    }
+  ],
+  "originalFrontmost": {
+    "status": "matched"
+  },
+  "helperRequestCount": 4,
+  "helperCloseCompleted": true,
+  "fixtureRootRemoved": true,
+  "finalInputRecheck": {
+    "passed": true,
+    "head": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+    "sourceAndToolPins": 17,
+    "appRootRechecked": true,
+    "helperAndASARRechecked": true,
+    "oracleRechecked": true
+  },
+  "oracleRetirement": {
+    "retired": true,
+    "status": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "outer": {
+    "status": {
+      "code": 0,
+      "signal": null
+    },
+    "ownedGroupRetired": true,
+    "securityAgentAppeared": false,
+    "errors": []
+  },
+  "helperExecutable": {
+    "bytes": 147600,
+    "sha256": "052f644f434691d9a561678cee2e52d0d5260b0df2f718c62284b41d7b4d1498"
+  },
+  "basePackageProofSha256": "c2b65f898210d24a068754d0f00a1c61795622b1a5a7cfc8750eebd39ecba6a9",
+  "rawHelper": {
+    "bytes": 8620,
+    "sha256": "752e2bab54b95781b381644680bbd3ce4979484b1979e84f8ade0d01efb2aca6"
+  },
+  "rawOracle": {
+    "bytes": 3816,
+    "sha256": "d8f105bdf47c7bd0c47e229d3da56d98e187e272c802e4fc0b33dd8512f96f2e"
+  },
+  "actualAppLaunched": false,
+  "applicationOpening": false,
+  "permissionQuery": false,
+  "wholeGoalComplete": false
+}

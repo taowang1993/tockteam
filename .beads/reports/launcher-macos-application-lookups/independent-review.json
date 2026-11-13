@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "issue": "tockteam-qwzg.8.9.34",
+  "assessor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-offline-assessment.noindex-V6qiYO/assess-saved.mjs",
+    "sha256": "00a528eeb04dc6f8b7ae12bfe86cddb2f16c11ddf7c1e7383b9659ce85d4b063"
+  },
+  "assessment": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-offline-assessment.noindex-V6qiYO/assessment.json",
+    "sha256": "b70b9af3d4a49c3fb8aaa0697a62b9ad3d76f899dd6cb2bd4b4dad2e93982bfc"
+  },
+  "run": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-offline-assessment.noindex-V6qiYO/assessment-run.json",
+    "sha256": "da068f1b8c17ac34da558f9245a4925a8ef3e28e5c9457207404e34c4c9b8272",
+    "code": 0
+  },
+  "privateCustody": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-offline-assessment.noindex-V6qiYO/private-custody.json",
+    "sha256": "734ee41781e46addf778831c77772207f9f3f30472b619043a2c16e0a53d8833"
+  },
+  "outcome": "finite fixture AC supported, subject to allowlisted publication after retirement",
+  "doNotClaim": [
+    "direct API flags corrected",
+    "universal role filter proven",
+    "all candidate metadata audited",
+    "application opened",
+    "native query replayed",
+    "whole goal complete"
+  ],
+  "review": {
+    "readOnly": true,
+    "appRun": false,
+    "nativeQueryRun": false,
+    "beadsWrite": false
+  }
+}

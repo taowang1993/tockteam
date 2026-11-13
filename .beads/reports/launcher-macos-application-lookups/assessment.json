@@ -1,0 +1,100 @@
+{
+  "schema": "saved-application-lookups-offline-assessment/v1",
+  "issue": "tockteam-qwzg.8.9.34",
+  "originalDirectComparisonFlags": [
+    {
+      "key": "fileSuitable",
+      "status": "inconclusive"
+    },
+    {
+      "key": "urlSuitable",
+      "status": "inconclusive"
+    },
+    {
+      "key": "fileDefault",
+      "status": "inconclusive"
+    },
+    {
+      "key": "urlDefault",
+      "status": "inconclusive"
+    }
+  ],
+  "originalFlagsPreserved": true,
+  "numericBooleanDecoding": "Only exact true/false/0/1 from the saved oracle records",
+  "savedDataExactMatches": [
+    "urlSuitable",
+    "fileDefault",
+    "urlDefault"
+  ],
+  "urlSuitable": {
+    "helperUnique": 10,
+    "oracleUnique": 10,
+    "savedCanonicalSetsEqual": true
+  },
+  "fileSuitable": {
+    "helperUnique": 20,
+    "oracleUnique": 21,
+    "helperOnly": 0,
+    "oracleOnly": 1,
+    "directSavedSetsEqual": false,
+    "candidateSpecificOfflineReconciliation": {
+      "status": "role-qualified",
+      "helperUnique": 20,
+      "qualifiedOracleUnique": 20,
+      "canonicalSetsEqual": true,
+      "explanation": "The sole extra candidate declares None for the text extension; the SDK says that role makes no support claim. Only that candidate is excluded for this saved fixture.",
+      "universalRoleFilterProven": false,
+      "overlappingCandidateMetadataAudited": false
+    }
+  },
+  "frontmost": {
+    "originalStatus": "matched",
+    "fourSavedCanonicalPathsAgree": true,
+    "identityPublished": false
+  },
+  "rawPins": [
+    {
+      "name": "raw-helper-results.json",
+      "sha256": "752e2bab54b95781b381644680bbd3ce4979484b1979e84f8ade0d01efb2aca6"
+    },
+    {
+      "name": "raw-launchservices-results.json",
+      "sha256": "d8f105bdf47c7bd0c47e229d3da56d98e187e272c802e4fc0b33dd8512f96f2e"
+    },
+    {
+      "name": "run-result.json",
+      "sha256": "463d9e72b88c209a764b487c0ab24ba4fc571ca8f973cf67a8231535969d5be0"
+    },
+    {
+      "name": "query-outer-result.json",
+      "sha256": "beeefe326dbd8f370141535406c72dd5eeea22ff8072e1570b9f2bd403ad2912"
+    },
+    {
+      "name": "private-file-suitable-extra.json",
+      "sha256": "42cf078461b4df4d6d383428851a3e327f1edd11404270abb210db37903c1fc1"
+    }
+  ],
+  "sourceMetadata": {
+    "bytes": 4455,
+    "sha256": "b712c89f49ea88317cc31206d35c264e4f61a574a8ffe5c60530d07f406a9d25",
+    "savedMetadataExactlyMatchesSourcePlist": true
+  },
+  "sdkHeaders": [
+    {
+      "name": "LSConstants.h",
+      "bytes": 4036,
+      "sha256": "2e31eed1a9cf3b988f20c7c985690dff36ca07e5ee70d9ac69ce41ab345a7d00"
+    },
+    {
+      "name": "NSWorkspace.h",
+      "bytes": 45949,
+      "sha256": "be46224f91d11b7d0e25a0ed80dda5c1a9e52c404038a5a7ebfc25794befff30"
+    }
+  ],
+  "originalQueryCleanupAccepted": true,
+  "nativeQueryReplayed": false,
+  "applicationOpened": false,
+  "directApiFlagsCorrected": false,
+  "freshFullDesktopBundleHash": false,
+  "wholeGoalComplete": false
+}

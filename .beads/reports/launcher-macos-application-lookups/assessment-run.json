@@ -1,0 +1,7 @@
+{
+  "code": 0,
+  "sourceSha256": "00a528eeb04dc6f8b7ae12bfe86cddb2f16c11ddf7c1e7383b9659ce85d4b063",
+  "stdout": "{\"assessment\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/application-lookup-offline-assessment.noindex-V6qiYO/assessment.json\",\"exactSavedDataMatches\":3,\"candidateSpecificRoleQualified\":true,\"originalFlagsUnchanged\":true}\n",
+  "stderr": "",
+  "nativeQueryReplayed": false
+}
