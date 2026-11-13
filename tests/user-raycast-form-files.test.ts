@@ -10,7 +10,7 @@ import type { BrowserWindow } from 'electron'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastCommandOwner } from '../src/user-raycast-command-owner.ts'
-import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { UserRaycastManager, type UserRaycastCommandLaunchOrigin, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import type { UserRaycastFilePickerOptions } from '../src/user-raycast-files.ts'
 import { requestUserRaycastFileSelection } from '../src/user-raycast-file-picker.ts'
 import { runUserRaycastMacFileDialog } from '../src/user-raycast-file-picker-mac.ts'
@@ -21,7 +21,7 @@ const react = pathToFileURL(require.resolve('react')).href
 const hooks = registerHooks({ resolve(specifier, context, next) { return specifier === 'react' ? { url: react, shortCircuit: true } : next(specifier, context) } })
 const api = await import('../src/trusted-raycast-compat-api.ts').finally(() => hooks.deregister())
 const owner = { webContentsId: 17 }, artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
-async function fixture(t: TestContext, body: string, options: { chooseFiles?: (owner: Readonly<{ webContentsId: number }>, options: UserRaycastFilePickerOptions, isCurrent: () => boolean, signal: AbortSignal) => Promise<readonly string[] | null> } = {}) {
+async function fixture(t: TestContext, body: string, options: { chooseFiles?: (owner: Readonly<{ webContentsId: number }>, options: UserRaycastFilePickerOptions, isCurrent: () => boolean, signal: AbortSignal, origin: UserRaycastCommandLaunchOrigin) => Promise<readonly string[] | null> } = {}) {
   assert.equal(typeof (api.Form as unknown as { FilePicker?: unknown }).FilePicker, 'function', 'Public Form.FilePicker is missing')
   const childObserver = observeSpawnedChildren(t)
   const retirements: CapturedChildRetirement[] = []
@@ -72,8 +72,32 @@ async function fixture(t: TestContext, body: string, options: { chooseFiles?: (o
   let sequence = 0
   const field = (id = 'files') => { const found = nodes('raycast-text-field').find(node => node.props.id === id); assert.ok(found); return found }
   const choose = (id = 'files') => commandOwner.send(owner, { sessionId: latest().sessionId, revision: latest().revision, eventId: field(id).props.fieldEventId, requestId: `files-${++sequence}`, kind: 'fileRequested' } as any)
-  return { commandOwner, messages, errors, latest, nodes, field, act, choose, open }
+  return { commandOwner, messages, errors, latest, nodes, field, act, choose, open, candidate: chosen }
 }
+
+test('FilePicker provider receives the immutable launch origin of its owning command session', { timeout: 20000 }, async t => {
+  const observed: UserRaycastCommandLaunchOrigin[] = []
+  const f = await fixture(t, `exports.default=function Edit(){return React.createElement(Form,null,React.createElement(Form.FilePicker,{id:'files'}))}`, { chooseFiles: async (actual, _options, current, signal, origin) => {
+    assert.deepEqual(actual, owner); assert.equal(current(), true); assert.equal(signal.aborted, false)
+    observed.push(origin)
+    return null
+  } })
+  const expected = () => ({ extensionId: f.candidate.extensionId, command: f.candidate.command, digest: f.candidate.digest, sessionId: f.latest().sessionId, mode: 'view', launchType: 'userInitiated' })
+  await f.choose()
+  assert.deepEqual(observed, [expected()])
+  assert.equal(Object.isFrozen(observed[0]), true)
+  assert.equal(Reflect.set(observed[0]!, 'command', 'forged'), false)
+  await f.choose()
+  assert.equal(observed[1], observed[0], 'Repeated requests retain the exact owning session origin')
+  const previousSessionId = f.latest().sessionId
+  await f.open()
+  await f.choose()
+  assert.notEqual(f.latest().sessionId, previousSessionId)
+  assert.deepEqual(observed[2], expected())
+  assert.notEqual(observed[2], observed[0], 'Replacement commands receive their own origin')
+  assert.equal(Object.isFrozen(observed[2]), true)
+  assert.deepEqual(f.errors, [])
+})
 
 test('FilePicker submits private typed path arrays while the inert field exposes only display names', { timeout: 20000 }, async t => {
   const f = await fixture(t, `exports.default=function Edit(){const[answer,setAnswer]=React.useState('Ready');return React.createElement(React.Fragment,null,React.createElement(Form,{actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Submit Files',onSubmit:values=>{if(!Array.isArray(values.files)||values.files.join('|')!=='/private/fixture-only/Étude 李.md|/private/fixture-only/other.txt'||!Array.isArray(values.empty)||values.empty.length)throw Error('Files lost their private typed values');values.files.push('/private/fixture-only/callback-only');setAnswer('Private Arrays Received')}}))},React.createElement(Form.FilePicker,{id:'files',title:'Attachments',defaultValue:['/private/fixture-only/Étude 李.md','/private/fixture-only/other.txt']}),React.createElement(Form.FilePicker,{id:'empty',title:'Optional Files'})),React.createElement(List,null,React.createElement(List.Item,{title:answer})))}`)
