@@ -1,0 +1,180 @@
+// Private, manual-only FilePicker scene. The fixture and sample inputs are
+// first-party, fixed, and read-only; this module never opens a picker itself.
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { constants as fsConstants, closeSync, fstatSync, lstatSync, openSync, realpathSync, readdirSync, readSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+
+export const OWNED_FILE_PICKER_FIXTURE_ID = 'owned-file-picker-proof'
+export const OWNED_FILE_PICKER_COMMAND = 'check-files'
+export const OWNED_FILE_PICKER_DIGEST = '9fff0a3d830a2a143bdfd76ff9286164aedea300efdc894c08f189ae333ebab4'
+
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
+const expectedMembers = Object.freeze({
+  'package.json': { bytes: 434, sha256: 'f78d6e2aed2943530c36f2cf4d4f841fe43a59cfde57cc61983a25f5d023ad09' },
+  'check-files.js': { bytes: 2832, sha256: '9e238137bd301b8d8712021886c4c29e8194d41bf789dd4e8a6466886a05fc34' },
+  'replacement.js': { bytes: 2832, sha256: 'c48c22b42821a23b1ba07089c4351f95349f22f90488966e55aa32c0174b0c7f' },
+})
+const expectedSampleFiles = Object.freeze({
+  '.hidden.txt': '1346a861565f64e57d5fb51b7d5ac00c50220614d9712445f980a24d19047123',
+  'second.txt': '1346a861565f64e57d5fb51b7d5ac00c50220614d9712445f980a24d19047123',
+  'visible.txt': '1346a861565f64e57d5fb51b7d5ac00c50220614d9712445f980a24d19047123',
+})
+const filePickerPath = (inputRoot, name) => join(inputRoot, 'sample', name)
+const MAX_PINNED_FIXTURE_BYTES = 4096
+
+function ownedPrivateDirectory(path, label) {
+  const stat = lstatSync(path)
+  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === process.getuid?.()
+    && (stat.mode & 0o077) === 0, `${label} must be an owned private directory`)
+  assert.equal(resolve(path), path, `${label} must be canonical`)
+  assert.equal(realpathSync(path), path, `${label} must not resolve through a symlink`)
+  return { dev: stat.dev, ino: stat.ino, uid: stat.uid, mode: stat.mode, mtimeMs: stat.mtimeMs, ctimeMs: stat.ctimeMs }
+}
+
+function sameFileIdentity(stat) {
+  return [stat.dev, stat.ino, stat.uid, stat.mode, stat.nlink, stat.size, stat.mtimeMs, stat.ctimeMs]
+}
+
+export function readPinnedOwnedFile(path, expected, label = 'FilePicker input') {
+  assert.ok(Number.isSafeInteger(expected?.bytes) && expected.bytes >= 0 && expected.bytes <= MAX_PINNED_FIXTURE_BYTES,
+    `${label} expected size must stay within the fixture read bound`)
+  assert.match(expected?.sha256 ?? '', /^[a-f0-9]{64}$/u, `${label} SHA-256 pin must be canonical`)
+  const before = lstatSync(path)
+  assert.ok(before.isFile() && !before.isSymbolicLink() && before.nlink === 1 && before.uid === process.getuid?.()
+    && (before.mode & 0o077) === 0, `${label} must be an owned private regular file`)
+  assert.equal(before.size, expected.bytes, `${label} size changed before reading`)
+  assert.equal(resolve(path), path, `${label} path must be canonical`)
+  assert.ok(Number.isInteger(fsConstants.O_NOFOLLOW) && Number.isInteger(fsConstants.O_NONBLOCK), 'No-follow bounded file reads are unavailable')
+  const descriptor = openSync(path, fsConstants.O_RDONLY | fsConstants.O_NOFOLLOW | fsConstants.O_NONBLOCK)
+  let bytes
+  try {
+    const opened = fstatSync(descriptor)
+    assert.ok(opened.isFile() && !opened.isSymbolicLink(), `${label} opened object must be a regular file`)
+    assert.deepEqual(sameFileIdentity(opened), sameFileIdentity(before), `${label} changed between lstat and open`)
+    const buffer = Buffer.alloc(expected.bytes + 1)
+    let total = 0
+    while (total < buffer.length) {
+      const count = readSync(descriptor, buffer, total, Math.min(1024, buffer.length - total), null)
+      if (count === 0) break
+      total += count
+    }
+    assert.equal(total, expected.bytes, `${label} byte count changed or exceeded its bound`)
+    const afterDescriptor = fstatSync(descriptor)
+    const afterPath = lstatSync(path)
+    assert.deepEqual(sameFileIdentity(afterDescriptor), sameFileIdentity(before), `${label} changed while being read`)
+    assert.deepEqual(sameFileIdentity(afterPath), sameFileIdentity(before), `${label} path changed while being read`)
+    bytes = Buffer.from(buffer.subarray(0, total))
+  } finally {
+    closeSync(descriptor)
+  }
+  assert.equal(sha256(bytes), expected.sha256, `${label} source digest changed`)
+  return { bytes, identity: { dev: before.dev, ino: before.ino, uid: before.uid, mode: before.mode, mtimeMs: before.mtimeMs, ctimeMs: before.ctimeMs, bytes: before.size, sha256: expected.sha256 } }
+}
+
+function checkedInputRoot(inputRoot) {
+  assert.equal(typeof inputRoot, 'string', 'FilePicker input root must be supplied')
+  assert.equal(resolve(inputRoot), inputRoot, 'FilePicker input root must be canonical')
+  return inputRoot
+}
+
+/** Record the fixed input identity both before and after the manual app flow. */
+export function snapshotOwnedFilePickerInputs(inputRoot) {
+  inputRoot = checkedInputRoot(inputRoot)
+  const root = ownedPrivateDirectory(inputRoot, 'FilePicker input root')
+  const extensionPath = join(inputRoot, 'extension')
+  const samplePath = join(inputRoot, 'sample')
+  const extension = ownedPrivateDirectory(extensionPath, 'FilePicker extension source')
+  const sample = ownedPrivateDirectory(samplePath, 'FilePicker sample source')
+  assert.deepEqual(readdirSync(extensionPath).sort(), Object.keys(expectedMembers).sort(), 'FilePicker extension source entries changed')
+  assert.deepEqual(readdirSync(samplePath).sort(), ['.hidden.txt', 'Sample Folder', 'second.txt', 'visible.txt'], 'FilePicker sample entries changed')
+  const members = Object.fromEntries(Object.entries(expectedMembers).map(([name, pin]) => [name,
+    readPinnedOwnedFile(join(extensionPath, name), pin, `FilePicker extension ${name}`).identity]))
+  const files = Object.fromEntries(Object.entries(expectedSampleFiles).map(([name, digest]) => [name,
+    readPinnedOwnedFile(filePickerPath(inputRoot, name), { bytes: 28, sha256: digest }, `FilePicker sample ${name}`).identity]))
+  const folderPath = filePickerPath(inputRoot, 'Sample Folder')
+  const folder = ownedPrivateDirectory(folderPath, 'FilePicker sample folder')
+  assert.deepEqual(readdirSync(folderPath), [], 'FilePicker sample folder must stay empty')
+  const planPath = join(inputRoot, 'fixture-plan.json')
+  const { bytes: planBytes, identity: planIdentity } = readPinnedOwnedFile(planPath,
+    { bytes: 3958, sha256: '8c9062e90467438bba5b29075d652efdc01d89979a5ce269dd5e86df439d4262' }, 'FilePicker fixture plan')
+  const plan = JSON.parse(planBytes.toString('utf8'))
+  assert.equal(plan.id, OWNED_FILE_PICKER_FIXTURE_ID)
+  assert.equal(plan.extension, extensionPath)
+  assert.equal(plan.sample, samplePath)
+  assert.deepEqual(plan.members, Object.entries(expectedMembers).map(([name, pin]) => ({ name, ...pin })).sort((a, b) => a.name.localeCompare(b.name)))
+  assert.deepEqual(plan.staged, ['check-files', 'replacement'].map(command => ({ command, title: command === 'check-files' ? 'Check File Picker' : 'Replacement File Picker', digest: OWNED_FILE_PICKER_DIGEST, mode: 'view' })))
+  return Object.freeze({ root, extension, sample, members, files, folder, plan: planIdentity })
+}
+
+/** Copy only the exact approved extension members into the disposable fixture root. */
+export function prepareOwnedFilePickerFixture(fixtureRoot, inputRoot) {
+  inputRoot = checkedInputRoot(inputRoot)
+  const before = snapshotOwnedFilePickerInputs(inputRoot)
+  const root = ownedPrivateDirectory(fixtureRoot, 'Staged FilePicker fixture root')
+  assert.deepEqual(readdirSync(fixtureRoot), [], 'Staged FilePicker fixture root must start empty')
+  for (const [name, pin] of Object.entries(expectedMembers)) {
+    const { bytes } = readPinnedOwnedFile(join(inputRoot, 'extension', name), pin, `FilePicker extension ${name}`)
+    writeFileSync(join(fixtureRoot, name), bytes, { mode: 0o600, flag: 'wx' })
+  }
+  const staged = Object.fromEntries(Object.entries(expectedMembers).map(([name, pin]) => {
+    const { identity } = readPinnedOwnedFile(join(fixtureRoot, name), pin, `Staged FilePicker ${name}`)
+    return [name, identity]
+  }))
+  assert.deepEqual(snapshotOwnedFilePickerInputs(inputRoot), before, 'FilePicker inputs changed while staging')
+  const after = ownedPrivateDirectory(fixtureRoot, 'Staged FilePicker fixture root')
+  assert.deepEqual([after.dev, after.ino, after.uid, after.mode], [root.dev, root.ino, root.uid, root.mode],
+    'Staged FilePicker fixture root identity changed while writing')
+  return Object.freeze({ id: OWNED_FILE_PICKER_FIXTURE_ID, command: OWNED_FILE_PICKER_COMMAND,
+    digest: OWNED_FILE_PICKER_DIGEST, sourceRoot: inputRoot, source: before, staged })
+}
+
+/** Observe only the exact user-visible success descriptions; never actuate the sheet. */
+export async function runOwnedFilePickerProof({ page, phase, activeChildren, signal, waitMs = 20 * 60_000 }) {
+  assert.ok(page && typeof page.getByText === 'function')
+  assert.equal(typeof phase, 'function')
+  assert.equal(typeof activeChildren, 'function')
+  const waitForText = async (text, stage) => {
+    signal.throwIfAborted()
+    phase(stage)
+    let onAbort
+    const aborted = new Promise((_, reject) => {
+      onAbort = () => reject(signal.reason ?? Error('Manual FilePicker proof interrupted'))
+      signal.addEventListener('abort', onAbort, { once: true })
+      if (signal.aborted) onAbort()
+    })
+    try {
+      const locator = page.getByText(text, { exact: true })
+      await Promise.race([locator.waitFor({ state: 'visible', timeout: waitMs }), aborted])
+      assert.equal(await locator.count(), 1, `Expected one visible FilePicker status: ${text}`)
+      signal.throwIfAborted()
+    } finally {
+      signal.removeEventListener('abort', onAbort)
+    }
+  }
+  await waitForText('File Picker Ready', 'file-picker-command-ready')
+  const children = activeChildren()
+  assert.equal(children.length, 1, 'Exactly one owned command child must run the FilePicker fixture')
+  await waitForText('Fixture Selections Verified', 'file-picker-selections-verified')
+  assert.deepEqual(activeChildren(), children, 'The FilePicker command child changed after selection verification')
+  await waitForText('Cancel Kept Selections', 'file-picker-cancel-preserved-selections')
+  assert.deepEqual(activeChildren(), children, 'The FilePicker command child changed after cancellation verification')
+  return Object.freeze({
+    command: OWNED_FILE_PICKER_COMMAND,
+    fixtureDigest: OWNED_FILE_PICKER_DIGEST,
+    statuses: ['File Picker Ready', 'Fixture Selections Verified', 'Cancel Kept Selections'],
+    childWitnesses: children,
+    runnerSentPickerInput: false,
+    nativeCancelEventObserved: false,
+    nativeDialogOpenAndCancelIndependentlyObserved: false,
+    verificationScope: 'Exact selected values and per-field change counts; the operator performs the sheet open/cancel steps.',
+  })
+}
+
+/** Assemble immutable observations without mutating the frozen scene result. */
+export function assembleOwnedFilePickerReport(flow, { sourceInputsAfterInteraction, childWitnesses } = {}) {
+  assert.ok(flow && typeof flow === 'object' && Object.isFrozen(flow), 'FilePicker flow result must be frozen')
+  assert.ok(sourceInputsAfterInteraction && typeof sourceInputsAfterInteraction === 'object', 'FilePicker source snapshot is required')
+  assert.ok(Array.isArray(childWitnesses) && childWitnesses.length === 1, 'Exactly one FilePicker child witness is required')
+  return Object.freeze({ ...flow, sourceInputsAfterInteraction, childWitnesses: [...childWitnesses] })
+}

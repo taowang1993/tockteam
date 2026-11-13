@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, linkSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { cp } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -9,7 +9,7 @@ import { runInNewContext } from 'node:vm'
 import test from 'node:test'
 import ts from 'typescript'
 // @ts-expect-error Reusable first-party private app proof helper.
-const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, verifyPackagedSymbolJobs, createPrivateMacInstallation, createPackagedProofProgress, supervisePackagedProof, packagedProofFiles, packagedProofScene, observePackagedExtensionChildren } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
+const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, verifyPackagedSymbolJobs, createPrivateMacInstallation, createPackagedProofProgress, supervisePackagedProof, packagedProofFiles, packagedProofScene, observePackagedExtensionChildren, assertOwnedFilePickerMode } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
 const { superviseMainDisplayCapture } = await import('../scripts/tocktutor-main-display-proof.mjs')
 // First-party installer with an inert signature-free fixture check.
 const { validateMacBundle } = await import('../scripts/install-mac.mjs')
@@ -21,6 +21,206 @@ const { assertReviewedInstalledPackage, reviewedInstalledPackage, reviewedInstal
 const { readBundledInstalledInputs } = await import('../scripts/raycast-bundled-installed-proof-scene.mjs')
 
 const repo=resolve(import.meta.dirname,'..')
+test('owned foreground FilePicker is exclusive and requires the separate single-install gates', () => {
+  assert.equal(packagedProofScene({ ownedFilePickerOnly: true }), 'owned-file-picker')
+  for (const other of ['formEditingOnly', 'ownedWindowCloseOnly', 'collectionChoicesOnly']) {
+    assert.throws(() => packagedProofScene({ ownedFilePickerOnly: true, [other]: true }), /exclusive proof scene/u)
+  }
+  const admitted = { scene: 'owned-file-picker', foregroundMainDisplayApproved: true,
+    mainDisplayAuthorized: true, disposableInstalled: true, singleInstall: true,
+    inputRoot: '/private/tmp/raycast-owned-file-picker-inputs.noindex-Fixture' }
+  assert.equal(assertOwnedFilePickerMode(admitted), true)
+  for (const key of ['foregroundMainDisplayApproved', 'mainDisplayAuthorized', 'disposableInstalled', 'singleInstall']) {
+    assert.throws(() => assertOwnedFilePickerMode({ ...admitted, [key]: false }), /Foreground approval|requires --main-display-authorized/u)
+  }
+  assert.throws(() => assertOwnedFilePickerMode({ ...admitted, inputRoot: undefined }), /canonical.*input-root/u)
+  assert.throws(() => assertOwnedFilePickerMode({ ...admitted, inputRoot: 'relative/fixture' }), /canonical.*input-root/u)
+  for (const inputRoot of [null, '', 'relative/fixture', admitted.inputRoot]) {
+    assert.throws(() => assertOwnedFilePickerMode({ scene: 'form-editing', inputRoot }), /input-root.*exclusive/u)
+  }
+  assert.throws(() => assertOwnedFilePickerMode({ scene: 'form-editing', foregroundMainDisplayApproved: true }), /exclusive/u)
+  assert.equal(assertOwnedFilePickerMode({ scene: 'form-editing' }), false)
+})
+
+test('owned FilePicker reader bounds bytes and refuses wrong digests, symlinks, and hardlinks', async t => {
+  // @ts-expect-error Scene-only first-party bounded fixture reader.
+  const { readPinnedOwnedFile } = await import('../scripts/raycast-owned-file-picker-proof-scene.mjs')
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'raycast-owned-file-picker-fixture-')))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const bytes = Buffer.from('ok')
+  const pin = { bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') }
+  const validPath = join(root, 'valid.txt')
+  writeFileSync(validPath, bytes, { mode: 0o600, flag: 'wx' })
+  assert.deepEqual(readPinnedOwnedFile(validPath, pin).bytes, bytes)
+  assert.throws(() => readPinnedOwnedFile(validPath, { ...pin, bytes: 4097 }), /fixture read bound/u)
+
+  const wrongDigestPath = join(root, 'wrong-digest.txt')
+  writeFileSync(wrongDigestPath, Buffer.from('no'), { mode: 0o600, flag: 'wx' })
+  assert.throws(() => readPinnedOwnedFile(wrongDigestPath, pin), /source digest changed/u)
+
+  const oversizedPath = join(root, 'oversized.txt')
+  writeFileSync(oversizedPath, Buffer.from('okay'), { mode: 0o600, flag: 'wx' })
+  assert.throws(() => readPinnedOwnedFile(oversizedPath, pin), /size changed before reading/u)
+
+  const symlinkPath = join(root, 'symlink.txt')
+  symlinkSync(validPath, symlinkPath)
+  assert.throws(() => readPinnedOwnedFile(symlinkPath, pin), /owned private regular file/u)
+
+  const hardlinkPath = join(root, 'hardlink.txt')
+  linkSync(validPath, hardlinkPath)
+  assert.throws(() => readPinnedOwnedFile(hardlinkPath, pin), /owned private regular file/u)
+})
+
+test('owned FilePicker snapshot validates source directory entries before file reads', async t => {
+  // @ts-expect-error First-party manual scene with bounded fixture-only reads.
+  const { snapshotOwnedFilePickerInputs } = await import('../scripts/raycast-owned-file-picker-proof-scene.mjs')
+  const inputRoot = realpathSync(mkdtempSync(join(tmpdir(), 'raycast-owned-picker-inputs-')))
+  t.after(() => rmSync(inputRoot, { recursive: true, force: true }))
+  for (const name of ['extension', 'sample']) mkdirSync(join(inputRoot, name), { mode: 0o700 })
+  assert.throws(() => snapshotOwnedFilePickerInputs(inputRoot), /extension source entries changed/u)
+})
+
+test('owned FilePicker report assembly preserves the frozen observation result', async () => {
+  // @ts-expect-error Manual-only first-party fixture report helper; load only in this scene test.
+  const { assembleOwnedFilePickerReport } = await import('../scripts/raycast-owned-file-picker-proof-scene.mjs')
+  const flow = Object.freeze({ command: 'check-files', fixtureDigest: '9fff0a3d830a2a143bdfd76ff9286164aedea300efdc894c08f189ae333ebab4',
+    statuses: ['File Picker Ready', 'Fixture Selections Verified', 'Cancel Kept Selections'], childWitnesses: ['original'],
+    runnerSentPickerInput: false, nativeCancelEventObserved: false, nativeDialogOpenAndCancelIndependentlyObserved: false,
+    verificationScope: 'The operator performs the sheet open/cancel steps.' })
+  const sourceInputsAfterInteraction = Object.freeze({ files: ['same-pinned-inputs'] })
+  const childWitnesses = Object.freeze([{ pid: 123, group: 123 }])
+  const report = assembleOwnedFilePickerReport(flow, { sourceInputsAfterInteraction, childWitnesses })
+  assert.notEqual(report, flow)
+  assert.equal(flow.childWitnesses[0], 'original')
+  assert.equal(report.childWitnesses[0], childWitnesses[0])
+  assert.equal(report.sourceInputsAfterInteraction, sourceInputsAfterInteraction)
+  assert.equal(Object.isFrozen(flow), true)
+})
+
+test('owned FilePicker observer waits for the three statuses without sending picker input', async () => {
+  // @ts-expect-error Manual-only first-party observation helper.
+  const { runOwnedFilePickerProof } = await import('../scripts/raycast-owned-file-picker-proof-scene.mjs')
+  const statuses: string[] = [], phases: string[] = [], children = [{ pid: 123, group: 123 }]
+  const page = { getByText: (text: string, options: unknown) => {
+    assert.deepEqual(options, { exact: true })
+    return { waitFor: async (wait: unknown) => { assert.deepEqual(wait, { state: 'visible', timeout: 100 }); statuses.push(text) }, count: async () => 1 }
+  } }
+  const result = await runOwnedFilePickerProof({ page, phase: (value: string) => phases.push(value),
+    activeChildren: () => children, signal: new AbortController().signal, waitMs: 100 })
+  assert.deepEqual(statuses, ['File Picker Ready', 'Fixture Selections Verified', 'Cancel Kept Selections'])
+  assert.deepEqual(phases, ['file-picker-command-ready', 'file-picker-selections-verified', 'file-picker-cancel-preserved-selections'])
+  assert.deepEqual(result.childWitnesses, children)
+  assert.equal(result.runnerSentPickerInput, false)
+  assert.equal(result.nativeCancelEventObserved, false)
+  assert.equal(result.nativeDialogOpenAndCancelIndependentlyObserved, false)
+  assert.equal(Object.isFrozen(result), true)
+})
+
+test('owned FilePicker observer refuses interrupted, ambiguous, and replaced command observations', async () => {
+  // @ts-expect-error Manual-only first-party observation helper.
+  const { runOwnedFilePickerProof } = await import('../scripts/raycast-owned-file-picker-proof-scene.mjs')
+  const controller = new AbortController(); controller.abort(Error('Fixture interrupted'))
+  let reads = 0
+  await assert.rejects(runOwnedFilePickerProof({ page: { getByText: () => { reads++; throw Error('Unexpected read') } },
+    phase: () => {}, activeChildren: () => [], signal: controller.signal, waitMs: 100 }), /Fixture interrupted/u)
+  assert.equal(reads, 0)
+  for (const scenario of ['ambiguous', 'replacement']) {
+    let observations = 0
+    const page = { getByText: () => ({ waitFor: async () => {}, count: async () => scenario === 'ambiguous' ? 2 : 1 }) }
+    await assert.rejects(runOwnedFilePickerProof({ page, phase: () => {},
+      activeChildren: () => [{ pid: ++observations === 1 ? 123 : 456, group: 123 }],
+      signal: new AbortController().signal, waitMs: 100 }), /Expected one visible FilePicker status|command child changed/u)
+  }
+})
+
+test('owned FilePicker CLI validates inputs before allocating any proof root', async t => {
+  // @ts-expect-error First-party fixed input reader; no app or picker is loaded.
+  const { snapshotOwnedFilePickerInputs } = await import('../scripts/raycast-owned-file-picker-proof-scene.mjs')
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'raycast-file-picker-admission-')))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const nonprivate = join(root, 'nonprivate'), stale = join(root, 'stale')
+  mkdirSync(nonprivate, { mode: 0o755 }); chmodSync(nonprivate, 0o755)
+  mkdirSync(stale, { mode: 0o700 })
+  for (const name of ['extension', 'sample']) mkdirSync(join(stale, name), { mode: 0o700 })
+  const source = ts.createSourceFile('proof.mjs', readFileSync(join(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), 'utf8'), ts.ScriptTarget.ES2024, true, ts.ScriptKind.JS)
+  const mains = source.statements.filter((node): node is ts.FunctionDeclaration => ts.isFunctionDeclaration(node) && node.name?.text === 'main')
+  assert.equal(mains.length, 1)
+  const code = ts.transpileModule('(' + mains[0]!.getText(source) + ')', { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText
+  for (const [inputRoot, refusal] of [[join(root, 'missing'), /ENOENT/u], [nonprivate, /owned private directory/u], [stale, /extension source entries changed/u]] as const) {
+    let allocations = 0, nativeCommands = 0
+    const values = { 'main-display-authorized': true, 'foreground-main-display-approved': true, 'owned-file-picker-only': true,
+      'owned-file-picker-input-root': inputRoot, 'disposable-installed': true, 'single-install': true }
+    const context = {
+      assert, join, resolve, repo, process: { platform: 'darwin' }, parseArgs: () => ({ values }),
+      packagedProofScene, assertOwnedFilePickerMode, assertSystemUrlPermissionMode: () => false, assertSystemUrlDeliveryMode: () => false,
+      dateProofAppearances: { 'default-dark': { activeId: null, fallbackTheme: 'dark' } },
+      require: (name: string) => { assert.equal(name, './raycast-owned-file-picker-proof-scene.mjs'); return { snapshotOwnedFilePickerInputs } },
+      readPrivateMacProof: () => ({ inspection: { appPath: '/fixture-only/app.asar' }, privateApp: '/fixture-only/App', bundle: {} }),
+      fileHash: () => 'a'.repeat(64), resolvePlaywrightBinding: () => ({}),
+      createPrivateMacInstallation: () => { throw Error('Unexpected installation') },
+      execFileSync: () => { nativeCommands++; return '' },
+      realpathSync: (path: string) => path,
+      mkdtempSync: () => { allocations++; throw Error('Allocated before input validation') },
+    }
+    const run = runInNewContext(code, context)
+    await assert.rejects(run(), refusal)
+    assert.equal(allocations, 0, 'Invalid inputs must be refused before an allocation')
+    assert.equal(nativeCommands, 0, 'Invalid inputs must be refused before native tool calls')
+  }
+})
+
+test('owned FilePicker setup failure holds changed roots and preserves their bytes', async t => {
+  // @ts-expect-error Private setup ownership helper; inert temporary directories only.
+  const { createOwnedFilePickerSetupOwnership } = await import('../scripts/raycast-owned-file-picker-setup.mjs')
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'raycast-file-picker-setup-')))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const owner = createOwnedFilePickerSetupOwnership({ root })
+  owner.publish()
+  const staging = join(root, 'partial-staging'), moved = join(root, 'original-staging')
+  mkdirSync(staging, { mode: 0o700 }); owner.registerDirectory(staging, 'partial-fixture-staging')
+  renameSync(staging, moved); mkdirSync(staging, { mode: 0o700 })
+  writeFileSync(join(staging, 'partial.txt'), 'preserve replacement bytes', { mode: 0o600, flag: 'wx' })
+  const ownership = owner.recordFailure(Error('Injected setup failure'))
+  const receipt = JSON.parse(readFileSync(owner.receiptPath, 'utf8'))
+  assert.equal(ownership.status, 'held-for-review'); assert.equal(ownership.receiptWritten, true)
+  assert.equal(receipt.appSpawned, false); assert.match(receipt.failure, /Injected setup failure/u)
+  assert.equal(receipt.roots.find((row: { path: string }) => row.path === root)?.status, 'held-identity-confirmed')
+  assert.equal(receipt.roots.find((row: { path: string }) => row.path === staging)?.status, 'held-identity-changed')
+  assert.equal(existsSync(moved), true)
+  assert.equal(readFileSync(join(staging, 'partial.txt'), 'utf8'), 'preserve replacement bytes')
+})
+
+test('owned FilePicker setup preserves an externally changed ownership receipt', async t => {
+  // @ts-expect-error Private setup ownership helper; inert temporary directories only.
+  const { createOwnedFilePickerSetupOwnership } = await import('../scripts/raycast-owned-file-picker-setup.mjs')
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'raycast-file-picker-receipt-')))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const owner = createOwnedFilePickerSetupOwnership({ root })
+  owner.publish()
+  const child = join(root, 'partial'); mkdirSync(child, { mode: 0o700 })
+  writeFileSync(owner.receiptPath, 'External receipt bytes', { flag: 'w' })
+  assert.throws(() => owner.registerDirectory(child, 'partial-fixture'), /receipt.*changed/u)
+  const failure = owner.recordFailure(Error('Ownership interrupted'))
+  assert.equal(failure.receiptWritten, false)
+  assert.equal(readFileSync(owner.receiptPath, 'utf8'), 'External receipt bytes')
+})
+
+test('owned FilePicker setup transfers confirmed roots once to the runtime supervisor', async t => {
+  // @ts-expect-error Private setup ownership helper; inert temporary directories only.
+  const { createOwnedFilePickerSetupOwnership } = await import('../scripts/raycast-owned-file-picker-setup.mjs')
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'raycast-file-picker-transfer-')))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const owner = createOwnedFilePickerSetupOwnership({ root }), child = join(root, 'fixture')
+  owner.publish(); mkdirSync(child, { mode: 0o700 }); owner.registerDirectory(child, 'fixture-root')
+  const transferred = owner.transferToSupervisor()
+  assert.equal(transferred.phase, 'supervisor-owns-runtime-cleanup')
+  assert.equal(transferred.roots.length, 2); assert.equal(transferred.appSpawned, false)
+  const receipt = readFileSync(owner.receiptPath, 'utf8')
+  assert.throws(() => owner.registerDirectory(child, 'late-root'), /already transferred/u)
+  assert.equal(owner.recordFailure(Error('Late setup report')).status, 'already-transferred')
+  assert.equal(readFileSync(owner.receiptPath, 'utf8'), receipt)
+})
+
 test('packaged symbol job proof refuses plain Node before reading files', async () => {
   assert.equal(typeof verifyPackagedSymbolJobs, 'function')
   await assert.rejects(verifyPackagedSymbolJobs('/not/a/native/file', '0'.repeat(64)), /macOS Electron Main/u)
