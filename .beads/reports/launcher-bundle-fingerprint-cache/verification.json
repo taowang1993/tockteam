@@ -1,0 +1,49 @@
+{
+  "schema": "shared-bundle-fingerprint-cache-verification/v1",
+  "headBefore": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+  "source": {
+    "path": "scripts/raycast-private-bundle.mjs",
+    "bytes": 8835,
+    "sha256": "00a1ddc0fc1df6fa6c813e871a389a0dac90a3a531d8b429d79e35bbf0407c0b"
+  },
+  "test": {
+    "path": "tests/raycast-private-bundle.test.ts",
+    "bytes": 14381,
+    "sha256": "76582647698616389df36eebb29dd64b896300313c551260a29aac6d93a63fed"
+  },
+  "red": {
+    "passes": 7,
+    "failures": 2,
+    "actualMissingBehaviors": [
+      "Repeated file reads",
+      "Snapshot export"
+    ]
+  },
+  "intermediateRefusalDiagnosticRegression": {
+    "detected": true,
+    "corrected": true,
+    "refusalPredicateWeakened": false,
+    "rawAttemptPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/bundle-cache-repository-green.json"
+  },
+  "green": {
+    "bundle": 9,
+    "selectedInstallation": 14,
+    "skips": 0,
+    "typesExit": 0,
+    "typesStdoutBytes": 0,
+    "typesStderrBytes": 0,
+    "allObservedJobGroupsRetired": true
+  },
+  "prototype": {
+    "sha256": "c20102c0724c5db7317b878f2208e9a5fd21bd2b587b5d7e09e27c9e7352cde4",
+    "sharedDelta": "Context string on the existing identity refusal only",
+    "healthyPathSourceEquivalenceVerified": true
+  },
+  "resourceBounds": {
+    "cachedFiles": 600000,
+    "treeEntries": 350000,
+    "treeBytes": 4294967296,
+    "linkTextBytes": 4096
+  },
+  "wholeGoalComplete": false
+}

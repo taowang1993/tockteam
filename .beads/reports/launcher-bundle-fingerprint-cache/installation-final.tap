@@ -1,0 +1,25 @@
+✔ private Mac installation exposes its owned container separately from the proof root (2.926708ms)
+✔ private Mac installation preserves its source and profile through reinstall and forced rollback (32.333958ms)
+▶ private installation rejects non-private, symlinked, or replaced owner roots before touching their data
+  ✔ non-private root (1.324625ms)
+  ✔ symlink root (1.350959ms)
+  ✔ replaced owner root (2.320834ms)
+✔ private installation rejects non-private, symlinked, or replaced owner roots before touching their data (5.234333ms)
+▶ private installation refuses foreign Applications and Backups entries without deleting them
+  ✔ Applications entry (7.062875ms)
+  ✔ Backups entry (18.442916ms)
+✔ private installation refuses foreign Applications and Backups entries without deleting them (25.748584ms)
+▶ private installation validates source and installed ASAR before reinstall or removal
+  ✔ source payload (6.391291ms)
+  ✔ installed payload (6.274792ms)
+✔ private installation validates source and installed ASAR before reinstall or removal (12.945291ms)
+✔ a failed bundle copy preserves the existing private installation and profile (6.703625ms)
+✔ aborting an in-flight bundle copy waits for transaction settlement before owned removal (10.021292ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 519.126792

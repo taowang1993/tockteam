@@ -162,3 +162,80 @@ test('private bundle fingerprint preserves its legacy format while bounding larg
   `],{cwd:repo,env:process.env,encoding:'utf8',timeout:15000,maxBuffer:65536})
   assert.equal(probe.status,0,probe.stderr||probe.error?.message)
 })
+
+test('private bundle cache reuses unchanged bytes while retaining tree custody checks',t=>{
+  const f=privateBundle(t)
+  const probe=spawnSync(process.execPath,['--input-type=module','-e',`
+    import assert from 'node:assert/strict'
+    import fs from 'node:fs'
+    import { syncBuiltinESMExports } from 'node:module'
+    const { fingerprintMacBundle } = await import(${JSON.stringify(new URL('../scripts/raycast-private-bundle.mjs',import.meta.url).href)})
+    const app=${JSON.stringify(f.app)},files=${JSON.stringify([f.executable,f.asar,f.alternate])},handles=new Set()
+    const open=fs.openSync,read=fs.readSync,close=fs.closeSync,realpath=fs.realpathSync
+    let reads=0,realpaths=[]
+    fs.openSync=(path,...args)=>{const fd=open(path,...args);if(files.includes(path))handles.add(fd);return fd}
+    fs.readSync=(fd,...args)=>{if(handles.has(fd))reads++;return read(fd,...args)}
+    fs.closeSync=fd=>{try{return close(fd)}finally{handles.delete(fd)}}
+    fs.realpathSync=(path,...args)=>{realpaths.push(path);return realpath(path,...args)}
+    syncBuiltinESMExports()
+    const first=fingerprintMacBundle(app)
+    reads=0;realpaths=[]
+    assert.deepEqual(fingerprintMacBundle(app),first)
+    assert.equal(reads,0,'An unchanged tree must reuse its verified file hashes')
+    for(const path of files)assert.equal(realpaths.includes(path),false,'The verified directory walk covers ordinary-file ancestors')
+    assert.equal(handles.size,0)
+    fs.writeFileSync(files[1],'changed after the cache was populated')
+    assert.notEqual(fingerprintMacBundle(app).sha256,first.sha256)
+    assert.ok(reads>0,'Changed identity must trigger fresh file reads')
+  `],{cwd:repo,env:process.env,encoding:'utf8',timeout:15000,maxBuffer:65536})
+  assert.equal(probe.status,0,probe.stderr||probe.error?.message)
+})
+
+test('private bundle snapshots retain full modes and metadata from the sealed walk',t=>{
+  const f=privateBundle(t)
+  const probe=spawnSync(process.execPath,['--input-type=module','-e',`
+    import assert from 'node:assert/strict'
+    import fs from 'node:fs'
+    import { join } from 'node:path'
+    const helper=await import(${JSON.stringify(new URL('../scripts/raycast-private-bundle.mjs',import.meta.url).href)})
+    assert.equal(typeof helper.snapshotMacBundle,'function')
+    const app=${JSON.stringify(f.app)},target=${JSON.stringify(f.asar)}
+    fs.chmodSync(target,0o4600)
+    const snapshot=helper.snapshotMacBundle(app)
+    assert.deepEqual(snapshot.bundle,helper.fingerprintMacBundle(app))
+    assert.equal(snapshot.entries.size,8)
+    for(const[relative,row]of snapshot.entries){
+      const path=relative?join(app,relative):app,stat=fs.lstatSync(path)
+      assert.equal(row.rawMode,stat.mode)
+      assert.equal(row.mode,stat.mode&0o777)
+      assert.equal(row.uid,String(stat.uid));assert.equal(row.dev,String(stat.dev));assert.equal(row.ino,String(stat.ino));assert.equal(row.nlink,String(stat.nlink))
+      assert.equal(row.kind,stat.isDirectory()?'directory':stat.isSymbolicLink()?'symlink':'file')
+      if(row.kind==='symlink')assert.equal(row.linkText,fs.readlinkSync(path))
+      if(row.kind==='file'){assert.equal(row.bytes,stat.size);assert.match(row.sha256,/^[a-f0-9]{64}$/u)}
+    }
+    assert.ok(snapshot.entries.get('Contents/Resources/app.asar').rawMode&0o4000)
+  `],{cwd:repo,env:process.env,encoding:'utf8',timeout:15000,maxBuffer:65536})
+  assert.equal(probe.status,0,probe.stderr||probe.error?.message)
+})
+
+test('a cached bundle still rejects an ancestor replaced during its metadata walk',t=>{
+  const f=privateBundle(t)
+  const probe=spawnSync(process.execPath,['--input-type=module','-e',`
+    import assert from 'node:assert/strict'
+    import fs from 'node:fs'
+    import { syncBuiltinESMExports } from 'node:module'
+    const { fingerprintMacBundle } = await import(${JSON.stringify(new URL('../scripts/raycast-private-bundle.mjs',import.meta.url).href)})
+    const app=${JSON.stringify(f.app)},target=${JSON.stringify(f.asar)},parent=${JSON.stringify(f.resources)}
+    fingerprintMacBundle(app)
+    const lstat=fs.lstatSync;let replaced=false
+    fs.lstatSync=(path,...args)=>{
+      const stat=lstat(path,...args)
+      if(path===target&&!replaced){replaced=true;fs.renameSync(parent,parent+'.saved');fs.symlinkSync('Resources.saved',parent)}
+      return stat
+    }
+    syncBuiltinESMExports()
+    assert.throws(()=>fingerprintMacBundle(app),/changed|directory|traverse|link|identity/iu)
+    assert.equal(replaced,true)
+  `],{cwd:repo,env:process.env,encoding:'utf8',timeout:15000,maxBuffer:65536})
+  assert.equal(probe.status,0,probe.stderr||probe.error?.message)
+})

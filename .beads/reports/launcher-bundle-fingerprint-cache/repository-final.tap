@@ -1,0 +1,17 @@
+✔ private bundle fingerprint gives a stable sorted inventory for an independent copy (8.83925ms)
+✔ private bundle digest covers executable bytes, modes, and symlink targets independently of ASAR (3.161459ms)
+✔ private bundle fingerprint rejects noncanonical roots, escaping links, and special files (4.511375ms)
+✔ private bundle fingerprint rejects a file changed while sealing and closes its descriptor (27.395041ms)
+✔ private bundle fingerprint rejects a directory changed while sealing (28.490208ms)
+✔ private bundle fingerprint preserves its legacy format while bounding large-file reads (30.429542ms)
+✔ private bundle cache reuses unchanged bytes while retaining tree custody checks (33.40575ms)
+✔ private bundle snapshots retain full modes and metadata from the sealed walk (29.651333ms)
+✔ a cached bundle still rejects an ancestor replaced during its metadata walk (31.695167ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 256.764333

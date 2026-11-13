@@ -1,0 +1,39 @@
+{
+  "schema": "cache-prototype-package-proof-reference/v1",
+  "privateResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-kmTvyn/result.json",
+    "bytes": 18288,
+    "sha256": "0dac46c335411f499b47f2d9a800319702a407cbafeb3ba24f0dee1e3d61d702"
+  },
+  "outer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/repack-optimized-outer-result.json",
+    "bytes": 2977,
+    "sha256": "f91fbd6bcf7c3b2f5b21de583a7db037d16e8cd1d88b2dd9e3574f6a31fdf734",
+    "code": 0,
+    "ownedGroupRetired": true,
+    "securityAgentAppeared": false
+  },
+  "bundle": {
+    "files": 233158,
+    "bytes": 3105870127
+  },
+  "progressSeconds": {
+    "baseSeal": 37,
+    "copyCompleted": 79,
+    "copyVerified": 122,
+    "signatureVerificationCompleted": 210,
+    "baseFinalSealVerified": 234
+  },
+  "appLaunched": false,
+  "wholeAppBuiltFromCurrentSource": false,
+  "sourceRevision": "4eaf6c867ad50d8105615a4044db1edfc25f891a",
+  "inheritedNativeSourceRevision": "a604b6ab000bc4bc0d8ad303dac5d6a47b7c959a",
+  "refreshedFrontendSourceRevision": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+  "earlierFailedAttempt": {
+    "outerSHA": "8b9e301ae10c3eb65ef61ad721f9dda91c3ac2bb62dd97c1bf4e80e235984b10",
+    "deadlineSeconds": 300,
+    "accepted": false,
+    "positiveGroupRetirement": true,
+    "partialOutputRetained": true
+  }
+}

@@ -1,0 +1,99 @@
+✔ private bundle fingerprint gives a stable sorted inventory for an independent copy (7.860458ms)
+✔ private bundle digest covers executable bytes, modes, and symlink targets independently of ASAR (2.671916ms)
+✔ private bundle fingerprint rejects noncanonical roots, escaping links, and special files (5.456916ms)
+✔ private bundle fingerprint rejects a file changed while sealing and closes its descriptor (27.01325ms)
+✔ private bundle fingerprint rejects a directory changed while sealing (28.498542ms)
+✔ private bundle fingerprint preserves its legacy format while bounding large-file reads (28.1635ms)
+✖ private bundle cache reuses unchanged bytes while retaining tree custody checks (28.319625ms)
+✖ private bundle snapshots retain full modes and metadata from the sealed walk (27.573958ms)
+✔ a cached bundle still rejects an ancestor replaced during its metadata walk (29.0525ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 240.36
+
+✖ failing tests:
+
+test at tests/raycast-private-bundle.test.ts:166:1
+✖ private bundle cache reuses unchanged bytes while retaining tree custody checks (28.319625ms)
+  AssertionError [ERR_ASSERTION]: node:internal/modules/run_main:107
+      triggerUncaughtException(
+      ^
+  
+  AssertionError [ERR_ASSERTION]: An unchanged tree must reuse its verified file hashes
+  
+  6 !== 0
+  
+      at file:///Users/taowang/projects/tockteam/[eval1]:17:12 {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+  
+  Node.js v24.20.0
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-private-bundle.test.ts:191:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/raycast-private-bundle.test.ts:194:1
+✖ private bundle snapshots retain full modes and metadata from the sealed walk (27.573958ms)
+  AssertionError [ERR_ASSERTION]: node:internal/modules/run_main:107
+      triggerUncaughtException(
+      ^
+  
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at file:///Users/taowang/projects/tockteam/[eval1]:6:12 {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+  
+  Node.js v24.20.0
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-private-bundle.test.ts:218:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

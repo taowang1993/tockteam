@@ -1,0 +1,17 @@
+{
+  "args": [
+    "--test",
+    "tests/raycast-private-bundle.test.ts"
+  ],
+  "code": 1,
+  "signal": null,
+  "ownedGroupRetired": true,
+  "stdout": {
+    "bytes": 3611,
+    "sha256": "0e5f572835e9d9c01cac1575fd275737a7a62dd1d9fef9af67b9d9fa78d28e4f"
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

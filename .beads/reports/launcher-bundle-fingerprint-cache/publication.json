@@ -1,0 +1,58 @@
+{
+  "schema": "shared-bundle-cache-evidence-publication/v1",
+  "headBefore": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+  "files": [
+    {
+      "file": "repository-red.tap",
+      "bytes": 3611,
+      "sha256": "0e5f572835e9d9c01cac1575fd275737a7a62dd1d9fef9af67b9d9fa78d28e4f"
+    },
+    {
+      "file": "repository-red.status.json",
+      "bytes": 372,
+      "sha256": "5fa4379b931c399199c40582fcd617853235450d3b5270d5b3158c777c23dc7f"
+    },
+    {
+      "file": "repository-final.tap",
+      "bytes": 1019,
+      "sha256": "852bccf1126c08703ca87630ea06fd24bfd85253101c85508bf2159f11141e9e"
+    },
+    {
+      "file": "repository-final.status.json",
+      "bytes": 372,
+      "sha256": "99efd6bb8b6710e48a777209cf584bb08456b86abfa2da767220b55fc11c008f"
+    },
+    {
+      "file": "installation-final.tap",
+      "bytes": 1409,
+      "sha256": "c7bc8e42059a073569e4f8bb29bd753130f8095d8773732968da4eff1893628f"
+    },
+    {
+      "file": "installation-final.status.json",
+      "bytes": 513,
+      "sha256": "49192e020b00f61277b70fb58e740fbad22cfedecff35de2feb91d204f38f5c3"
+    },
+    {
+      "file": "types-final.status.json",
+      "bytes": 436,
+      "sha256": "f558c79bb62530c8eb1c19a97bec537526e97eb1e661e34d7bc32b0644792832"
+    },
+    {
+      "file": "verification.json",
+      "bytes": 1486,
+      "sha256": "c17a7a8a5dd1a8c982de554ebc466d07aa3edd01dd3ba4d91169bf1689d2686f"
+    },
+    {
+      "file": "prototype-package-proof-pin.json",
+      "bytes": 1408,
+      "sha256": "9b94d36f582f8a849e4ff449d67a6f424afc3e951f380971b3551a4651fd4399"
+    },
+    {
+      "file": "report.md",
+      "bytes": 2279,
+      "sha256": "ebac7b453cb201a8e28c51e09ee81bac510203588ddd1f5dd9e7a57223797e1e"
+    }
+  ],
+  "localOnly": true,
+  "wholeGoalComplete": false
+}
