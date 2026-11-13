@@ -1,0 +1,73 @@
+{
+  "schema": "clipboard-acceptance-scope-grounding/v1",
+  "sourceHead": "ac3f83d8a69c7d59ecb4c51765fb1951c9a6bcde",
+  "sourcePins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/compatibility-ledger.json",
+      "bytes": 792583,
+      "sha256": "468efe9ec735522e9fdcb83334f57484421dfd82d606a4c5c1d794840f769c70"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+      "bytes": 675225,
+      "sha256": "c602a05c27804d38e4c3b5c6a18489dbfd9530b0a36f6574fd83ad9769d8865d"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.agents/references/tocklauncher.md",
+      "bytes": 138629,
+      "sha256": "fb16c7b503d635ca83d7e6d2fb100d30b75a34dced2ddb58524a26382c302cd2"
+    }
+  ],
+  "requirement": {
+    "group": "clipboard-selection",
+    "members": [
+      "Clipboard copy/read/readText/clear/paste supported forms",
+      "getSelectedText/getSelectedFinderItems",
+      "frontmost pre-launch ownership and cancellation",
+      "actual native results and permission failures"
+    ],
+    "originalLimits": "Clipboard .8.32 in_progress: off-Main raster/PDF first-page preparation verified; no full NSImage/vector/animation/native fidelity guarantee. PDF recognition requires a byte-zero header; encrypted, unsupported or over-budget PDF remains a file copy with URL/full path. CoreGraphics drawing has no completion status and damaged accepted data may be blank/partial. Optional file content reading/decoding now uses an owned separate process with a 2,000ms preparation budget, 32MiB output cap and 2s/3s CPU limits; retirement follows before fallback. These are not hard caller, kernel-I/O, shutdown or resident-memory limits. Canonical native reference preparation still performs Foundation directory metadata inference asynchronously and cannot be forcibly cancelled. Two receipt reservations and Node heap flags do not bound aggregate/native memory; buffers can coexist. Normal and proof-emergency exits keep Main alive until worker retirement is confirmed. A successful external Paste may hold its receipt in target readiness until the later currentness/finally cleanup; the broker is not a complete native-receipt drain guarantee. Actual Clipboard/Electron/signed/installed/human proof remains open; no clear/write rollback or universal privacy promise. History 1–5 and full target/OS-input lifecycle remain open. Finder .8.34 has finite source/private/Host/public-AE fixture evidence; actual Finder/Automation/fidelity/installed acceptance remains open. Paste .8.35 has external app SDK/private/Main/PSN source and controlled fixture evidence; own TockTeam browser-document Paste source is now verified separately; immutable note/selection binding is not promised. The five-second signal is a late-commit guard, not hard query/preparation/caller cancellation. Actual native permission/focus/input/fidelity, screenshot and installed/human acceptance remain open. Selected text now has finite private source/transport/Host target and AX implementation evidence, but actual AX permission/fidelity, atomic pre-launch selection capture, Electron/signed/installed/human proof remain open under .8.33.",
+    "clauseIndex": 78,
+    "clause": "Clipboard copy/read/readText/clear/paste supported forms",
+    "requirementAcceptance": "full-acceptance-unverified"
+  },
+  "tracker": {
+    "id": "tockteam-qwzg.8.32",
+    "statusBefore": "in_progress",
+    "statusAfter": "in_progress",
+    "acceptanceBefore": "Pinned SDK2.0.3/Electron42.3/public native contracts; public failing checks before implementation. Bounded own-data content, immutable wire, numbers/Unicode/HTML/PathLike/options/aliases and onCopy acknowledgement ordering. Prepare every representation and privacy marker before one-item publication; clear/write is not an all-or-nothing rollback promise. Current approved action/session/revision/one-slot ownership in API/real first-party child/Manager/selected Main fake-native tests. First-party private universal compilation, plain-Node write refusal, pure full-path/image representation checks and compiler group cleanup. Preserve bundled three features/settings/data; independent all-three-reference review/compiler/regressions. Keep issue in_progress for hard filesystem-I/O/shutdown and decoder resource acceptance, remaining image formats and guarded actual Clipboard/Electron/signed/installed/human acceptance. No user clipboard/Keychain/foreground/GUI/account effects, product build/stage/install/push/worktree. Paste/selection and full parent scope remain open.",
+    "acceptanceAfter": "Pinned SDK2.0.3/Electron42.3/public native contracts; public failing checks before implementation. Bounded own-data content, immutable wire, numbers/Unicode/HTML/PathLike/options/aliases and onCopy acknowledgement ordering. Prepare every representation and privacy marker before one-item publication; clear/write is not an all-or-nothing rollback promise. Current approved action/session/revision/one-slot ownership in API/real first-party child/Manager/selected Main fake-native tests. First-party private universal compilation, plain-Node write refusal, pure full-path/image representation checks and compiler group cleanup. Preserve bundled three features/settings/data; independent all-three-reference review/compiler/regressions. Keep issue in_progress for observed filesystem-I/O/shutdown and decoder resource behavior, acceptance of the documented operating-system limits, supported-image capability/refusal behavior and guarded actual Clipboard/Electron/signed/installed/human acceptance. Record bounded input/output/CPU controls and positive worker retirement without promising hard RSS, kernel-I/O, caller-time or shutdown deadlines. No exhaustive codec census is inferred from supported clipboard forms. No user clipboard/Keychain/foreground/GUI/account effects, product build/stage/install/push/worktree. Paste/selection and full parent scope remain open."
+  },
+  "decision": {
+    "hardOsDeadlines": "Document existing limits; no new hard guarantee inferred.",
+    "formats": "Verify supported-form behavior and observed advertised decoder capabilities; no invented exhaustive list.",
+    "resourceCustody": "Retain limits, stale-result refusal and positive worker retirement.",
+    "remaining": "Real native Clipboard/Electron results, permissions, signed/installed and human acceptance remain required."
+  },
+  "counts": {
+    "originalGroups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "approvedAdjacentControls": 6,
+    "broadFamiliesRemaining": 13
+  },
+  "sourceCodeChanged": false,
+  "ledgerBytesUnchanged": true,
+  "statusesClosed": 0,
+  "newExclusions": 0,
+  "freshRuntimeTestsRun": false,
+  "appOrClipboardAction": false,
+  "review": {
+    "confirmedFindings": 1,
+    "sourceDefectsEstablished": 0,
+    "referencesApplied": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ],
+    "reviewers": [
+      "Root",
+      "/root/submenu_launch_review"
+    ]
+  }
+}
