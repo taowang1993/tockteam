@@ -3,14 +3,14 @@
 import assert from 'node:assert/strict'
 import type { ChildProcess } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 // @ts-expect-error First-party macOS compiler resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
-import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
+import { spawnOwnedChild as spawn, stopOwnedChild, hasOwnedChildRetired } from '../src/user-raycast-process.ts'
 
 const nativeSource = String.raw`#import <Foundation/Foundation.h>
 #include "user-raycast-menu-svg-draw.h"
@@ -340,6 +340,8 @@ test('opt-in fixed CoreGraphics path geometry is captured without rendering', {
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-fixed-geometry-')), root = temporary + '.noindex'
   renameSync(temporary, root); chmodSync(root, 0o700)
   const rootIdentity = lstatSync(root), compilerPids: number[] = [], childPids: number[] = []
+  const ownedChildren: ChildProcess[] = []
+  let workFailed = false
   try {
     const [clang, sdk] = userRaycastMacToolchain(), modules = join(root, 'modules'), source = join(root, 'geometry.mm'), binary = join(root, 'geometry')
     // Preserve HOME without inheriting dynamic-loader overrides into the private processes.
@@ -348,6 +350,7 @@ test('opt-in fixed CoreGraphics path geometry is captured without rendering', {
     const compiler = spawn(join(dirname(clang), 'clang++'), ['-arch', 'arm64', '-arch', 'x86_64', '-std=c++17', '-mmacosx-version-min=12.0', '-fobjc-arc', '-Wall', '-Wextra', '-Werror', '-isysroot', sdk, '-I' + fileURLToPath(new URL('../src/', import.meta.url)), '-framework', 'Foundation', '-framework', 'AppKit', '-framework', 'CoreGraphics', '-framework', 'CoreText', source, '-o', binary], {
       shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: environment,
     })
+    ownedChildren.push(compiler)
     const built = await runOwned(compiler, '', 60_000, 2 * 1024 * 1024, pid => compilerPids.push(pid))
     assert.equal(built.code, 0, 'Fixed native geometry compiler failed: ' + built.stdout + built.stderr); assert.equal(built.stderr, '')
     const binaryBytes = readFileSync(binary)
@@ -357,6 +360,7 @@ test('opt-in fixed CoreGraphics path geometry is captured without rendering', {
     const selected = vectors
     const input = selected.map(vector => JSON.stringify(vector)).join('\n') + '\n'
     const reader = spawn(binary, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: environment })
+    ownedChildren.push(reader)
     const result = await runOwned(reader, input, 20_000, 4 * 1024 * 1024, pid => childPids.push(pid))
     assert.equal(result.code, 0, 'Fixed native geometry child failed: ' + result.stderr); assert.equal(result.stderr, '')
     const actual = result.stdout.trimEnd().split('\n').map(line => JSON.parse(line) as Observation)
@@ -370,11 +374,20 @@ test('opt-in fixed CoreGraphics path geometry is captured without rendering', {
     t.diagnostic('fixed native geometry summaries: ' + JSON.stringify(summary))
     if (failures.length) throw new AggregateError(failures, failures.length + ' fixed native geometry cases failed')
     t.diagnostic(selected.length + ' fixed native path cases; finite orientation and work boundaries only; no simplicity certificate or rendering')
-  } finally {
-    const after = lstatSync(root)
-    assert.equal(after.dev, rootIdentity.dev, 'private root device identity unchanged'); assert.equal(after.ino, rootIdentity.ino, 'private root inode identity unchanged')
-    assert.ok(after.isDirectory() && !after.isSymbolicLink(), 'private root remains the original real directory')
-    rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
-    t.diagnostic('private .noindex root identity-checked and removed; compiler [' + compilerPids.join(',') + '] and child [' + childPids.join(',') + '] retired by runOwned')
+  } catch (error) { workFailed = true; throw error } finally {
+    const retired = ownedChildren.every(child => hasOwnedChildRetired(child, { group: true }))
+    if (!retired) {
+      t.diagnostic('retained private root ' + root + ': owned process-group retirement remains unproved')
+      if (!workFailed) throw Error('Native fixture retirement remains unproved; private root retained')
+    } else {
+      const after = lstatSync(root)
+      assert.equal(after.dev, rootIdentity.dev, 'private root device identity unchanged'); assert.equal(after.ino, rootIdentity.ino, 'private root inode identity unchanged')
+      assert.ok(after.isDirectory() && !after.isSymbolicLink(), 'private root remains the original real directory')
+      assert.equal(after.uid, rootIdentity.uid); assert.equal(after.uid, process.getuid?.())
+      assert.equal(after.mode, rootIdentity.mode); assert.equal(after.mode & 0o777, 0o700)
+      assert.equal(realpathSync(root), root)
+      rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
+      t.diagnostic('private .noindex root identity-checked and removed; compiler [' + compilerPids.join(',') + '] and child [' + childPids.join(',') + '] positively retired')
+    }
   }
 })

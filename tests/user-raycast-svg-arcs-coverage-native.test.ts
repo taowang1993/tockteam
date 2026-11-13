@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import type { ChildProcess } from 'node:child_process'
-import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -10,7 +10,7 @@ import { test } from 'node:test'
 import { userRaycastSVGModel } from '../src/user-raycast-svg-model.ts'
 // @ts-expect-error First-party macOS compiler resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
-import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
+import { spawnOwnedChild as spawn, stopOwnedChild, hasOwnedChildRetired } from '../src/user-raycast-process.ts'
 
 // Independent straight-corner reference uses three rectangles. SVG arcs at
 // zero curvature retains the clipped-miter corner, here below its limit.
@@ -550,11 +550,14 @@ const mode=process.env.TOCKTEAM_RAYCAST_ARCS_COVERAGE_MODE
 test('fixed first-party SVG arcs Sink pixel coverage', { skip: process.platform!=='darwin' || (mode!=='compile' && mode!=='run'), timeout:120_000 }, async t => {
   const temporary=mkdtempSync(join(tmpdir(),'tockteam-svg-arcs-coverage-')), root=`${temporary}.noindex`
   let identity: ReturnType<typeof lstatSync> | undefined; const pids:number[]=[]
+  const ownedChildren: ChildProcess[]=[]
+  let workFailed=false
   try {
     identity=lstatSync(temporary); renameSync(temporary,root); chmodSync(root,0o700)
     const [clang,sdk]=userRaycastMacToolchain(), modules=join(root,'modules'), source=join(root,'arcs.mm'), binary=join(root,'arcs')
     mkdirSync(modules); writeFileSync(source,nativeSource)
     const compiler=spawn(join(dirname(clang),'clang++'),['-arch','arm64','-arch','x86_64','-std=c++17','-mmacosx-version-min=12.0','-fobjc-arc','-Wall','-Wextra','-Werror','-isysroot',sdk,`-I${fileURLToPath(new URL('../src/',import.meta.url))}`,'-framework','Foundation','-framework','CoreGraphics','-framework','AppKit','-framework','CoreText',source,'-o',binary],{shell:false,detached:true,stdio:['ignore','pipe','pipe'],env:{PATH:'/usr/bin:/bin:/usr/sbin:/sbin',...(process.env.HOME?{HOME:process.env.HOME}:{}),TMPDIR:root,CLANG_MODULE_CACHE_PATH:modules}})
+    ownedChildren.push(compiler)
     const built=await runOwned(compiler,60_000,2*1024*1024,pid=>pids.push(pid))
     assert.equal(built.code,0,`universal Foundation/CoreGraphics fixture compiler failed: ${built.stdout}${built.stderr}`); assert.equal(built.stderr,'')
     const binaryBytes=readFileSync(binary)
@@ -563,6 +566,7 @@ test('fixed first-party SVG arcs Sink pixel coverage', { skip: process.platform!
     t.diagnostic('universal arcs fixture: '+JSON.stringify({bytes:binaryBytes.length,sha256:createHash('sha256').update(binaryBytes).digest('hex'),architectures:['arm64','x86_64'],mode}))
     if(mode==='compile') { t.diagnostic('fixture compile-only; no behavioral result'); return }
     const reader=spawn(binary,['--fixed-arcs-sink-coverage'],{shell:false,detached:true,stdio:['ignore','pipe','pipe'],env:{PATH:'/usr/bin:/bin:/usr/sbin:/sbin',...(process.env.HOME?{HOME:process.env.HOME}:{}),TMPDIR:root,CLANG_MODULE_CACHE_PATH:modules}})
+    ownedChildren.push(reader)
     const result=await runOwned(reader,20_000,256*1024,pid=>pids.push(pid)); assert.equal(result.code,0,result.stderr); assert.equal(result.stderr,'')
     const rows=result.stdout.trimEnd().split('\n').map(line=>JSON.parse(line) as NativeRow)
     t.diagnostic('fixed Sink pixels: '+JSON.stringify(rows))
@@ -620,10 +624,21 @@ test('fixed first-party SVG arcs Sink pixel coverage', { skip: process.platform!
       assert.ok(covered>0,`${name}: selected stroke has covered pixels`)
       assert.equal(pixel(row,29,29)[3],0,`${name}: outside sample remains empty`)
     }
-  } finally {
-    assert.ok(identity,`private root identity unavailable; retained at ${root}`)
-    const after=lstatSync(root); assert.equal(after.dev,identity.dev); assert.equal(after.ino,identity.ino); assert.ok(after.isDirectory()&&!after.isSymbolicLink())
-    rmSync(root,{recursive:true}); assert.equal(existsSync(root),false)
-    t.diagnostic(`private .noindex root identity checked and removed; owned compiler/reader child groups retired by runOwned [${pids.join(', ')}]`)
+  } catch (error) { workFailed=true; throw error } finally {
+    const retired=ownedChildren.every(child=>hasOwnedChildRetired(child,{group:true}))
+    if(!retired) {
+      t.diagnostic('retained private root '+root+': owned process-group retirement remains unproved')
+      if(!workFailed) throw Error('Native fixture retirement remains unproved; private root retained')
+    } else {
+      assert.ok(identity,'private root identity unavailable; retained at '+root)
+      const after=lstatSync(root)
+      assert.equal(after.dev,identity.dev); assert.equal(after.ino,identity.ino)
+      assert.ok(after.isDirectory()&&!after.isSymbolicLink())
+      assert.equal(after.uid,identity.uid); assert.equal(after.uid,process.getuid?.())
+      assert.equal(after.mode,identity.mode); assert.equal(after.mode&0o777,0o700)
+      assert.equal(realpathSync(root),root)
+      rmSync(root,{recursive:true}); assert.equal(existsSync(root),false)
+      t.diagnostic('private .noindex root identity checked and removed; owned compiler/reader child groups retired ['+pids.join(', ')+']')
+    }
   }
 })

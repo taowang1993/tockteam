@@ -3,14 +3,14 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import type { ChildProcess } from 'node:child_process'
-import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 // @ts-expect-error First-party macOS compiler resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
-import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
+import { spawnOwnedChild as spawn, stopOwnedChild, hasOwnedChildRetired } from '../src/user-raycast-process.ts'
 
 const nativeSource = String.raw`#import <Foundation/Foundation.h>
 #include <CoreGraphics/CoreGraphics.h>
@@ -360,6 +360,8 @@ test('opt-in fixed first-party CoreGraphics fill coverage characterization', {
   let root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-coverage-'))
   let identity: ReturnType<typeof lstatSync> | undefined
   const compilerPids: number[] = [], readerPids: number[] = []
+  const ownedChildren: ChildProcess[] = []
+  let workFailed = false
   try {
     identity = lstatSync(root)
     renameSync(root, `${root}.noindex`); root += '.noindex'
@@ -370,6 +372,7 @@ test('opt-in fixed first-party CoreGraphics fill coverage characterization', {
     const compiler = spawn(join(dirname(clang), 'clang++'), ['-arch', 'arm64', '-arch', 'x86_64', '-std=c++17', '-mmacosx-version-min=12.0', '-fobjc-arc', '-Wall', '-Wextra', '-Werror', '-isysroot', sdk, '-I' + fileURLToPath(new URL('../src/', import.meta.url)), '-framework', 'Foundation', '-framework', 'CoreGraphics', '-framework', 'AppKit', '-framework', 'CoreText', source, '-o', binary], {
       shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: environment,
     })
+    ownedChildren.push(compiler)
     const built = await runOwned(compiler, '', 60_000, 2 * 1024 * 1024, pid => compilerPids.push(pid))
     assert.equal(built.code, 0, `Foundation/CoreGraphics universal compiler failed: ${built.stdout}${built.stderr}`)
     assert.equal(built.stderr, '')
@@ -383,6 +386,7 @@ test('opt-in fixed first-party CoreGraphics fill coverage characterization', {
       return
     }
     const reader = spawn(binary, ['--fixed-coverage-characterization'], { shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: environment })
+    ownedChildren.push(reader)
     const result = await runOwned(reader, '', 20_000, 1024 * 1024, pid => readerPids.push(pid))
     assert.equal(result.code, 0, `Fixed coverage reader failed: ${result.stderr}`); assert.equal(result.stderr, '')
     const rows = result.stdout.trimEnd().split('\n').map(line => JSON.parse(line) as NativeRow)
@@ -422,14 +426,23 @@ test('opt-in fixed first-party CoreGraphics fill coverage characterization', {
       summaries.push({ name: row.name, aaDifferenceBytes, plainUnionDifferenceBytes, highResolutionPixels: binaryMask.length, reducedPixels: reduced.length })
     }
     t.diagnostic('fixed mask coverage characterization: ' + JSON.stringify(summaries))
-  } finally {
-    // Without an initial identity, keep custody explicit rather than deleting
-    // a directory whose ownership could not be established.
-    assert.ok(identity, `Private root identity unavailable; retained at ${root}`)
-    const after = lstatSync(root)
-    assert.equal(after.dev, identity.dev, 'private root device identity unchanged'); assert.equal(after.ino, identity.ino, 'private root inode identity unchanged')
-    assert.ok(after.isDirectory() && !after.isSymbolicLink(), 'private root remains the original real directory')
-    rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
-    t.diagnostic(`private .noindex root identity-checked and removed; compiler [${compilerPids.join(', ')}] and reader [${readerPids.join(', ')}] retired by runOwned`)
+  } catch (error) { workFailed = true; throw error } finally {
+    const retired = ownedChildren.every(child => hasOwnedChildRetired(child, { group: true }))
+    if (!retired) {
+      t.diagnostic('retained private root ' + root + ': owned process-group retirement remains unproved')
+      if (!workFailed) throw Error('Native fixture retirement remains unproved; private root retained')
+    } else {
+      // Without an initial identity, keep custody explicit rather than deleting
+      // a directory whose ownership could not be established.
+      assert.ok(identity, 'Private root identity unavailable; retained at ' + root)
+      const after = lstatSync(root)
+      assert.equal(after.dev, identity.dev, 'private root device identity unchanged'); assert.equal(after.ino, identity.ino, 'private root inode identity unchanged')
+      assert.ok(after.isDirectory() && !after.isSymbolicLink(), 'private root remains the original real directory')
+      assert.equal(after.uid, identity.uid); assert.equal(after.uid, process.getuid?.())
+      assert.equal(after.mode, identity.mode); assert.equal(after.mode & 0o777, 0o700)
+      assert.equal(realpathSync(root), root)
+      rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
+      t.diagnostic('private .noindex root identity-checked and removed; compiler [' + compilerPids.join(', ') + '] and reader [' + readerPids.join(', ') + '] positively retired')
+    }
   }
 })
