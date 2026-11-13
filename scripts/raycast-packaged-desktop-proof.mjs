@@ -533,7 +533,6 @@ async function main(){
   let child,sender,launched,browser,page,cdp,imageServer,reviewedFixtures,securityAgentAppeared=false
   const systemUrlChildren=new Set()
   const appExits=new WeakMap(),observed=new Map(),commandSceneChildren=new Map(),progress=createPackagedProofProgress(root,{baseline:census()})
-  if(ownedFilePickerOnly)setupOwnership.registerDirectory(join(root,'supervisor-progress'),'supervisor-progress-root')
   const observeCommandSceneChildren=rows=>observePackagedExtensionChildren(collectInstalledProcesses(rows,observed),commandSceneChildren)
   const activeChildren=()=>observeCommandSceneChildren(census()).map(identity)
   const phase=name=>{const event=progress.phase(name);(report.progress??=[]).push(event)}

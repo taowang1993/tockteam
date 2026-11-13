@@ -169,6 +169,36 @@ test('owned FilePicker CLI validates inputs before allocating any proof root', a
   }
 })
 
+test('owned FilePicker progress uses its registered profile root before app launch', async t => {
+  // @ts-expect-error Private setup ownership helper; inert temporary directories only.
+  const { createOwnedFilePickerSetupOwnership } = await import('../scripts/raycast-owned-file-picker-setup.mjs')
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'raycast-file-picker-progress-')))
+  const initial = lstatSync(root)
+  t.after(() => {
+    const current = lstatSync(root)
+    for (const key of ['dev', 'ino', 'uid', 'mode'] as const) assert.equal(current[key], initial[key])
+    rmSync(root, { recursive: true, force: false })
+  })
+  const owner = createOwnedFilePickerSetupOwnership({ root })
+  owner.publish()
+  const source = readFileSync(join(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), 'utf8')
+  const start = source.indexOf('const appExits=new WeakMap()')
+  const end = source.indexOf('const observeCommandSceneChildren=', start)
+  assert.ok(start >= 0 && end > start, 'Locate the real prelaunch progress setup')
+  const context = { root, join, census: () => [], createPackagedProofProgress,
+    ownedFilePickerOnly: true, setupOwnership: owner,
+    progress: undefined as { phase(name: string): { path: string } } | undefined }
+  runInNewContext(source.slice(start, end) + '\nglobalThis.progress = progress', context, { timeout: 1000 })
+  assert.ok(context.progress)
+  const event = context.progress.phase('fixture-prepared')
+  assert.equal(existsSync(event.path), true)
+  assert.equal(event.path.startsWith(root + '/'), true)
+  const handoff = owner.transferToSupervisor()
+  assert.deepEqual(handoff.roots.map((row: { path: string }) => row.path), [root])
+  assert.equal(existsSync(join(root, 'supervisor-progress')), false)
+  assert.equal(handoff.appSpawned, false)
+})
+
 test('owned FilePicker setup failure holds changed roots and preserves their bytes', async t => {
   // @ts-expect-error Private setup ownership helper; inert temporary directories only.
   const { createOwnedFilePickerSetupOwnership } = await import('../scripts/raycast-owned-file-picker-setup.mjs')
