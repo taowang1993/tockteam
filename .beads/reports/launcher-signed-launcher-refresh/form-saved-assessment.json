@@ -1,0 +1,101 @@
+{
+  "schema": "signed-form-saved-assessment/v1",
+  "scene": "form-editing",
+  "sceneEvidenceAccepted": true,
+  "normalCliExitVerified": true,
+  "ownedGroupRetired": true,
+  "securityAgentAppeared": false,
+  "appProcessExitVerified": false,
+  "originalOuterFlagsChanged": false,
+  "originalOuter": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-form-preferences.noindex-wZVf6I/form-editing-outer-result.json",
+    "bytes": 42904,
+    "sha256": "e735b3d80bc91e7fe4b7fa7a87d764615780fd048e8c97f9acfaf1a9bb08dba0",
+    "originalScenePassed": false,
+    "originalErrors": [
+      {
+        "phase": "outer-run",
+        "message": "The expression evaluated to a falsy value:\n\n  assert.ok(report.progress.some(row => row.phase === spec.checkpoint))\n",
+        "stack": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(report.progress.some(row => row.phase === spec.checkpoint))\n\n    at validateReport (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-form-preferences.noindex-wZVf6I/run-actual.mjs:234:10)\n    at capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-form-preferences.noindex-wZVf6I/run-actual.mjs:485:25)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async superviseMainDisplayCapture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-form-preferences.noindex-wZVf6I/owned-job-supervisor.mjs:16:12)\n    at async main (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-form-preferences.noindex-wZVf6I/run-actual.mjs:522:5)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-form-preferences.noindex-wZVf6I/run-actual.mjs:561:1"
+      }
+    ]
+  },
+  "report": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UoIFU4/transition.noindex/result.json",
+    "bytes": 42206,
+    "sha256": "14bea87e59a4de88061a3a8b3ade5dd7e72e8c2f8913431afc056a6d4707cc16"
+  },
+  "visualQa": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-scene-result-reader.noindex-wZ9qxU/form-visual-qa.json",
+    "bytes": 2222,
+    "sha256": "1a76df60bb40113e0427caaeb2146c32cd54f4ed90af04649888ed328574aee3"
+  },
+  "reader": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-scene-result-reader.noindex-wZ9qxU/scene-result-reader.mjs",
+    "sha256": "a159bbd5defe4f48bda7991c3f647ab44f876c0993eb9cab2b78f9e80531debc"
+  },
+  "repoHead": "3fe0599b14c402e4dc91711be7f324a6d71618c1",
+  "packageProofSha256": "0dac46c335411f499b47f2d9a800319702a407cbafeb3ba24f0dee1e3d61d702",
+  "formRuntimeRecipeSha256": "a44eb16741caac5540c6c7c3f99d712d4426809f7e8b35e45d09cea6bfec1003",
+  "sourceInputPinsStable": 1592,
+  "captureReadbacks": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UoIFU4/transition.noindex/unpublished/packaged-form-editing-initial.png",
+      "bytes": 532431,
+      "sha256": "d54f38b32da0435426fed981de35306ccdb75119992b57b56bbf730711821e83",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UoIFU4/transition.noindex/unpublished/packaged-form-editing-pending.png",
+      "bytes": 533109,
+      "sha256": "b842427631c4359da3ead1fcf7a380c347b335f630d859b7c08965ebfb5f2a76",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UoIFU4/transition.noindex/unpublished/packaged-form-editing-validation.png",
+      "bytes": 547034,
+      "sha256": "60f64ce7df35800a5e6404b6878b1f97673a25f96e2c9f21e7de809fb332d667",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UoIFU4/transition.noindex/unpublished/packaged-form-editing-accepted.png",
+      "bytes": 540888,
+      "sha256": "13c1a0fb34ae2c48e42748735fe40c5187f07faf6140132f496c7fc9aa52f1ab",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UoIFU4/transition.noindex/unpublished/packaged-form-editing-reset.png",
+      "bytes": 545865,
+      "sha256": "659d2da9930a8fa574f00b7647a271f7c49de3ac1ab6c88627a7babaac816fb6",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UoIFU4/transition.noindex/unpublished/packaged-form-editing-keypad.png",
+      "bytes": 546027,
+      "sha256": "89af179ceb0a68664938fc9d6f621bfe8cca04ce14fdee015e4632e75ef6abb9",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "currentSignedFormAccepted": true,
+  "interpretation": "Separate saved-data assessment corrects two reader schema mistakes. Original outer failure and all raw records remain unchanged. No app or producer was rerun.",
+  "wholeAppBuiltFromCurrentSource": false,
+  "wholeGoalComplete": false
+}

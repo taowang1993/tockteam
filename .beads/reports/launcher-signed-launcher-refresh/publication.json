@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "issue": "tockteam-qwzg.8.5.3",
+  "files": [
+    {
+      "name": "assess-form.mjs",
+      "bytes": 4207,
+      "sha256": "9b96f03170d8e00c7dbe3235f3f346ff128f2661fdae1bfb50180f36085bf550"
+    },
+    {
+      "name": "compile-inputs-bound-v4.json.gz",
+      "bytes": 207925,
+      "sha256": "b2cf6463f719e3a376f381f42ae98c3c422b64dededc23f20d02be1c8748fb68"
+    },
+    {
+      "name": "compile-outer-result-v3.json",
+      "bytes": 2875,
+      "sha256": "478ef5b050280b15d71a946e516a5c485a93e97cf8a028de500f0f1eb8fd5c0f"
+    },
+    {
+      "name": "compile-outer-result-v4.json",
+      "bytes": 2091,
+      "sha256": "47c7cd81aa8fe13aebc2759d99ecfa3980a9f38b31ab50ecea906f9a396a6664"
+    },
+    {
+      "name": "compile-outer-result.json",
+      "bytes": 2421,
+      "sha256": "ded2912de9ac9736d2d63338ef5bbf73ef289811ca8109d6a229ef636ddc96af"
+    },
+    {
+      "name": "compile-result-v4.json",
+      "bytes": 90649,
+      "sha256": "1b20d659ef2ba9a409caf49ba765ca4b0b0c2d2fea41f6d06ec9c103a00748b3"
+    },
+    {
+      "name": "compile-root-assessment-v4.json",
+      "bytes": 2257,
+      "sha256": "93ce6d1bc1e5cd9af86756531101291326af9e87a3a210edf520217f5f17494b"
+    },
+    {
+      "name": "compiler-source-launch-review-v4.json",
+      "bytes": 970,
+      "sha256": "02cbae5854601fe53dfdb9e63e27b70c2c250f8574af3ee790b745a2a2b8e50a"
+    },
+    {
+      "name": "final-review.json",
+      "bytes": 997,
+      "sha256": "91e6fbd686589871e2aed3d3d451670eab670affba067120c4724a8843657682"
+    },
+    {
+      "name": "form-launch-inputs.json.gz",
+      "bytes": 123380,
+      "sha256": "c8d5ba5cbb9d48ebf5eb93474cd26c1e38d721eb9ebbbe00229956c5bef19e39"
+    },
+    {
+      "name": "form-outer-result.json",
+      "bytes": 42904,
+      "sha256": "e735b3d80bc91e7fe4b7fa7a87d764615780fd048e8c97f9acfaf1a9bb08dba0"
+    },
+    {
+      "name": "form-result.json.gz",
+      "bytes": 5772,
+      "sha256": "a08744459d64516223b299b476723351472b21757af98bdae3e73bcae79300e6"
+    },
+    {
+      "name": "form-saved-assessment.json",
+      "bytes": 5129,
+      "sha256": "558186ecb7b5a133233295761ce7f234dffa0a8b28d43a5699f1e149f5d9706c"
+    },
+    {
+      "name": "form-visual-qa.json",
+      "bytes": 2222,
+      "sha256": "1a76df60bb40113e0427caaeb2146c32cd54f4ed90af04649888ed328574aee3"
+    },
+    {
+      "name": "images/packaged-form-editing-accepted.png",
+      "bytes": 540888,
+      "sha256": "13c1a0fb34ae2c48e42748735fe40c5187f07faf6140132f496c7fc9aa52f1ab"
+    },
+    {
+      "name": "images/packaged-form-editing-initial.png",
+      "bytes": 532431,
+      "sha256": "d54f38b32da0435426fed981de35306ccdb75119992b57b56bbf730711821e83"
+    },
+    {
+      "name": "images/packaged-form-editing-keypad.png",
+      "bytes": 546027,
+      "sha256": "89af179ceb0a68664938fc9d6f621bfe8cca04ce14fdee015e4632e75ef6abb9"
+    },
+    {
+      "name": "images/packaged-form-editing-pending.png",
+      "bytes": 533109,
+      "sha256": "b842427631c4359da3ead1fcf7a380c347b335f630d859b7c08965ebfb5f2a76"
+    },
+    {
+      "name": "images/packaged-form-editing-reset.png",
+      "bytes": 545865,
+      "sha256": "659d2da9930a8fa574f00b7647a271f7c49de3ac1ab6c88627a7babaac816fb6"
+    },
+    {
+      "name": "images/packaged-form-editing-validation.png",
+      "bytes": 547034,
+      "sha256": "60f64ce7df35800a5e6404b6878b1f97673a25f96e2c9f21e7de809fb332d667"
+    },
+    {
+      "name": "images/packaged-preferences-cold-reopen.png",
+      "bytes": 687133,
+      "sha256": "8c0e1bf46d03962aa484145bebdf45f0d933eb59869691c76592b659593836a3"
+    },
+    {
+      "name": "images/packaged-preferences-reset.png",
+      "bytes": 709013,
+      "sha256": "5f58e58cdd69e4d5ce97ec2b830df7081d05095da6865fa65df3f159adb90f18"
+    },
+    {
+      "name": "images/packaged-preferences-saved.png",
+      "bytes": 732005,
+      "sha256": "352b013ddee09cd96aff5d37ed3ef587a220c3d420fb30a82d8d99869ef1d8eb"
+    },
+    {
+      "name": "package-result.json",
+      "bytes": 18288,
+      "sha256": "0dac46c335411f499b47f2d9a800319702a407cbafeb3ba24f0dee1e3d61d702"
+    },
+    {
+      "name": "preferences-launch-inputs.json.gz",
+      "bytes": 124918,
+      "sha256": "950bdf48af8cabb858fd75e5f76f4884cc0c365c0f6783ca922ec375aa6767a0"
+    },
+    {
+      "name": "preferences-outer-result.json",
+      "bytes": 49656,
+      "sha256": "ce6ab3d8db912f140f177a6a248578e01d4ecb794df3523c251be1e963b16c03"
+    },
+    {
+      "name": "preferences-result.json.gz",
+      "bytes": 6192,
+      "sha256": "46a6817364be51858a44b60161afe561b56141f993a23b253cd73c3d53176453"
+    },
+    {
+      "name": "preferences-run-actual.mjs",
+      "bytes": 29569,
+      "sha256": "0040fe84d993d569029cfef8cab5666d2f24a51152e7a1cd4fbc85db71804cde"
+    },
+    {
+      "name": "preferences-visual-qa.json",
+      "bytes": 1659,
+      "sha256": "429cf7add8adcb07efe01cc2f5c6c1590899e27a6cf6bcf2117555f1e1b27b44"
+    },
+    {
+      "name": "reader-source-lineage.json",
+      "bytes": 1504,
+      "sha256": "4b876a91b0c9de8ac30ae787599110770c8cf70fb5672e518b233adf911cbfa6"
+    },
+    {
+      "name": "repack-optimized-inputs-bound.json.gz",
+      "bytes": 2701,
+      "sha256": "c54502221d85823c778e0b8d514b2d30223077ca30fd6aebc802da31c2632b4d"
+    },
+    {
+      "name": "repack-optimized-outer-result.json",
+      "bytes": 2977,
+      "sha256": "f91fbd6bcf7c3b2f5b21de583a7db037d16e8cd1d88b2dd9e3574f6a31fdf734"
+    },
+    {
+      "name": "repack-optimized-source-launch-review.json",
+      "bytes": 2220,
+      "sha256": "92cdef0f59cee9fa2502a01a3fb57397190c6ee81ceb481765d0d189874a85a3"
+    },
+    {
+      "name": "repack-outer-result.json",
+      "bytes": 2286,
+      "sha256": "8b9e301ae10c3eb65ef61ad721f9dda91c3ac2bb62dd97c1bf4e80e235984b10"
+    },
+    {
+      "name": "report.md",
+      "bytes": 4122,
+      "sha256": "11fbbc4635591bb8fff32b6654db03365dbc89418abc3f6f443298b85123c5d6"
+    },
+    {
+      "name": "scene-result-reader.mjs",
+      "bytes": 15083,
+      "sha256": "a159bbd5defe4f48bda7991c3f647ab44f876c0993eb9cab2b78f9e80531debc"
+    },
+    {
+      "name": "static-payload-pins.json",
+      "bytes": 7305,
+      "sha256": "d472e20fbff443bf3bfe397542fe70f564a58919c92ffd1eb3919adf1a211ea3"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 3516,
+      "sha256": "8e1d0f0a97b3a60bcfbba1e9620156654d82c79c2cb518083c688a2c43504ea9"
+    }
+  ],
+  "finalIndependentReviewCompleted": true,
+  "appReplayedForBookkeeping": false,
+  "wholeGoalComplete": false
+}

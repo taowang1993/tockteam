@@ -1,0 +1,22 @@
+{
+  "runnerPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/run-private-repack-optimized.mjs",
+  "runnerSHA": "fc98795f8d23b9cd515529c4d3b692e19ab539397d97f20c92783d808e5e3a7d",
+  "recipeSHA": "ea507a1169048cfaec7b65f976a991cd484526b0f59a97ab2d6be3c53267a4cc",
+  "producerSHA": "a2f44beb3b36ee8b9f486d8f03053053b3a27438af8c2e9f75f4051a4c5b225a",
+  "args": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/repack-launcher-optimized.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/repack-optimized-inputs-bound.json",
+    "ea507a1169048cfaec7b65f976a991cd484526b0f59a97ab2d6be3c53267a4cc"
+  ],
+  "status": {
+    "code": 0,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "securityAgentAppeared": false,
+  "errors": [],
+  "stdout": "{\"phase\":\"base-seal-start\",\"elapsedMs\":0.3239170000000229}\n{\"phase\":\"base-seal-complete\",\"elapsedMs\":37341.816667}\n{\"phase\":\"owned-private-output\",\"work\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-kmTvyn\",\"identity\":{\"path\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-kmTvyn\",\"dev\":\"16777234\",\"ino\":\"589968793\",\"uid\":\"501\",\"mode\":448}}\n{\"phase\":\"clone-private-base-start\",\"elapsedMs\":37389.662958}\n{\"phase\":\"clone-private-base-complete\",\"elapsedMs\":78652.099}\n{\"phase\":\"private-copy-verified\",\"elapsedMs\":121740.790125}\n{\"phase\":\"read-base-plist-start\",\"elapsedMs\":122267.71345800001}\n{\"phase\":\"read-base-plist-complete\",\"elapsedMs\":122553.919208}\n{\"phase\":\"update-asar-integrity-start\",\"elapsedMs\":122555.03554200001}\n{\"phase\":\"update-asar-integrity-complete\",\"elapsedMs\":122841.30262500001}\n{\"phase\":\"sign-private-launcher-refresh-start\",\"elapsedMs\":134491.409875}\n{\"phase\":\"sign-private-launcher-refresh-complete\",\"elapsedMs\":182937.012583}\n{\"phase\":\"verify-private-launcher-signature-start\",\"elapsedMs\":182937.14041700002}\n{\"phase\":\"verify-private-launcher-signature-complete\",\"elapsedMs\":210018.1385}\n{\"phase\":\"inspect-private-signature-start\",\"elapsedMs\":210018.281583}\n{\"phase\":\"inspect-private-signature-complete\",\"elapsedMs\":211380.94987500002}\n{\"phase\":\"verify-final-plist-start\",\"elapsedMs\":211381.12008300002}\n{\"phase\":\"verify-final-plist-complete\",\"elapsedMs\":211663.652292}\n{\"phase\":\"base-final-seal-verified\",\"elapsedMs\":233924.980625}\n{\"resultPath\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-kmTvyn/result.json\",\"result\":{\"bytes\":18288,\"sha256\":\"0dac46c335411f499b47f2d9a800319702a407cbafeb3ba24f0dee1e3d61d702\"},\"actualChangedMembers\":[\"dist/launcher.js\",\"dist/launcher.js.map\"],\"installed\":false,\"launched\":false}\n",
+  "stderr": "",
+  "appStarted": false,
+  "wholeGoalComplete": false
+}

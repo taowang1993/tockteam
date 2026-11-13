@@ -1,0 +1,60 @@
+{
+  "schema": "root-private-launcher-compile-assessment/v1",
+  "accepted": true,
+  "recipeSHA": "563938a20ff2923afdd715056d2d340a8fdd6368f78d69c6c99adcfe298a2330",
+  "sourceRevision": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+  "sourceMap": {
+    "baseSha256": "d87a77e6c8219bb77336a2e397c4e71015f55ef4c5798dd42e6d413a4769b5c0",
+    "rows": 194,
+    "pathsNormalizedForDifferentLogicalOutput": true,
+    "embeddedSourceChanges": [
+      "../../../../../../projects/tockteam/src/launcher-user-raycast-preferences.ts",
+      "../../../../../../projects/tockteam/src/user-raycast-renderer.ts"
+    ],
+    "virtualUpstreamRowsValidated": 19
+  },
+  "esbuild": {
+    "version": "0.25.12",
+    "metafileInputs": 1810,
+    "metafileOutputs": [
+      "dist/launcher.js",
+      "dist/launcher.js.map"
+    ]
+  },
+  "css": {
+    "identicalToBase": true,
+    "oldBytes": 1568811,
+    "newBytes": 1568811,
+    "oldSHA": "ccf61e659eced1fcb35f4a23f19c5e6649220355b1b8a7a288695d328caccb46",
+    "newSHA": "ccf61e659eced1fcb35f4a23f19c5e6649220355b1b8a7a288695d328caccb46"
+  },
+  "outputs": [
+    {
+      "member": "dist/launcher.js",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-output-v4/launcher.js",
+      "bytes": 1176267,
+      "sha256": "bcd301cd00b1b2310128a890bd34ead7c8eb05b51856c6af3a6495265ddd3473"
+    },
+    {
+      "member": "dist/launcher.js.map",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-output-v4/launcher.js.map",
+      "bytes": 2248005,
+      "sha256": "2872aaf75f4e05b084e1837b0e384ea423f730709b7ab82b0e255d207ba8f7f4"
+    },
+    {
+      "member": "dist/launcher.css",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-output-v4/launcher.css",
+      "bytes": 1568811,
+      "sha256": "ccf61e659eced1fcb35f4a23f19c5e6649220355b1b8a7a288695d328caccb46"
+    }
+  ],
+  "outer": {
+    "code": 0,
+    "ownedGroupRetired": true,
+    "securityAgentAppeared": false,
+    "runnerSHA": "c3452a5d334afe9c88eab4073e6edb5e463387df3092263f2856d708d72c16ab"
+  },
+  "wholeAppBuiltFromCurrentSource": false,
+  "priorV2V3Accepted": false,
+  "appLaunched": false
+}

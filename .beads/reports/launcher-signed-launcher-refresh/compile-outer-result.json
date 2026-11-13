@@ -1,0 +1,27 @@
+{
+  "runnerPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/run-private-compile.mjs",
+  "runnerSHA": "d5f985dd91c5dcb44be06cca333499677697dacc1a6c4454f0b0b75d7cfbbd2c",
+  "recipeSHA": "1f7d85ffa17478ad380ef15e031f6a5a3c4c7cd29cd4686eeabedb005858b700",
+  "producerSHA": "06ffac3ba872852ef1bed5c2b1bc566a6a70ab99c6ae222d6c333efe4a88fc43",
+  "args": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-launcher.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-inputs-bound-v2.json",
+    "1f7d85ffa17478ad380ef15e031f6a5a3c4c7cd29cd4686eeabedb005858b700"
+  ],
+  "status": {
+    "code": 1,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "securityAgentAppeared": false,
+  "errors": [
+    {
+      "phase": "compile",
+      "error": "AssertionError [ERR_ASSERTION]: \n  dist/launcher.js      1.1mb ⚠️\n  dist/launcher.js.map  2.1mb\n\n⚡ Done in 123ms\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: esbuild input lacks preflight pin: node_modules/.pnpm/uuid@14.0.0/node_modules/uuid/dist/max.js\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-launcher.mjs:341:10 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n\n+ actual - expected\n\n  {\n+   code: 1,\n-   code: 0,\n    signal: null\n  }\n\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/run-private-compile.mjs:78:10"
+    }
+  ],
+  "stdout": "",
+  "stderr": "\n  dist/launcher.js      1.1mb ⚠️\n  dist/launcher.js.map  2.1mb\n\n⚡ Done in 123ms\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: esbuild input lacks preflight pin: node_modules/.pnpm/uuid@14.0.0/node_modules/uuid/dist/max.js\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-launcher.mjs:341:10 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n",
+  "appStarted": false,
+  "wholeGoalComplete": false
+}

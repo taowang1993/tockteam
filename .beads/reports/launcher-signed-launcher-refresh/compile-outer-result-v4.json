@@ -1,0 +1,22 @@
+{
+  "runnerPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/run-private-compile.mjs",
+  "runnerSHA": "c3452a5d334afe9c88eab4073e6edb5e463387df3092263f2856d708d72c16ab",
+  "recipeSHA": "563938a20ff2923afdd715056d2d340a8fdd6368f78d69c6c99adcfe298a2330",
+  "producerSHA": "cd1c88e2767a8f82a0d3cbcca7e87feb646c24342a461ed119807f42ef1df63c",
+  "args": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-launcher.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-inputs-bound-v4.json",
+    "563938a20ff2923afdd715056d2d340a8fdd6368f78d69c6c99adcfe298a2330"
+  ],
+  "status": {
+    "code": 0,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "securityAgentAppeared": false,
+  "errors": [],
+  "stdout": "{\"complete\":true,\"head\":\"81ae4068533e5a7349992082aec58ed5798c9bb2\",\"outputs\":[{\"member\":\"dist/launcher.js\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-output-v4/launcher.js\",\"bytes\":1176267,\"sha256\":\"bcd301cd00b1b2310128a890bd34ead7c8eb05b51856c6af3a6495265ddd3473\"},{\"member\":\"dist/launcher.js.map\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-output-v4/launcher.js.map\",\"bytes\":2248005,\"sha256\":\"2872aaf75f4e05b084e1837b0e384ea423f730709b7ab82b0e255d207ba8f7f4\"},{\"member\":\"dist/launcher.css\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-output-v4/launcher.css\",\"bytes\":1568811,\"sha256\":\"ccf61e659eced1fcb35f4a23f19c5e6649220355b1b8a7a288695d328caccb46\"}],\"sourceMapChanges\":2,\"outputDirectory\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-output-v4\"}\n",
+  "stderr": "\n  dist/launcher.js      1.1mb ⚠️\n  dist/launcher.js.map  2.1mb\n\n⚡ Done in 116ms\n",
+  "appStarted": false,
+  "wholeGoalComplete": false
+}

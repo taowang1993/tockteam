@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "issue": "tockteam-qwzg.8.5.3",
+  "scope": "Current launcher-only signed private refresh and selected Form/Preferences consumer checks",
+  "wholeGoalComplete": false,
+  "wholeAppBuiltFromCurrentSource": false,
+  "provenance": {
+    "mainSource": "4eaf6c867ad50d8105615a4044db1edfc25f891a",
+    "nativeSource": "a604b6ab000bc4bc0d8ad303dac5d6a47b7c959a",
+    "frontendCompileHead": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+    "productRendererContent": "83d30db606e6b9ac0083c00ced2403090fc612c1",
+    "formVerificationHead": "3fe0599b14c402e4dc91711be7f324a6d71618c1",
+    "preferencesVerificationHead": "ea8c3156a25a06bf3cffe24adf3297ae57859648",
+    "betweenConsumerHeads": "Nine allowlisted lookup evidence files only; every1592 original Form input rechecked"
+  },
+  "packageProof": {
+    "bytes": 18288,
+    "sha256": "0dac46c335411f499b47f2d9a800319702a407cbafeb3ba24f0dee1e3d61d702",
+    "bundleSha256": "e26fcc473323c89fc3186a5d86c36d890f1363f29125b5d71480750089c178d5",
+    "unindexedOldPayloadRetained": true,
+    "systemInstalled": false,
+    "notarized": false
+  },
+  "compile": {
+    "canonical": true,
+    "metafileInputs": 1810,
+    "sourceMapRows": 194,
+    "changedEmbeddedProductSources": 2,
+    "exactVirtualLucideSources": 19,
+    "cssEqualsBase": true,
+    "onlyChangedMemberContents": [
+      "dist/launcher.js",
+      "dist/launcher.js.map"
+    ]
+  },
+  "physicalChanges": [
+    "Contents/Info.plist",
+    "Contents/MacOS/TockTeam Desktop",
+    "Contents/Resources/app.asar",
+    "Contents/_CodeSignature/CodeResources"
+  ],
+  "form": {
+    "cliExit": 0,
+    "originalOuterSuccess": false,
+    "originalOuterFlagsChanged": false,
+    "savedAssessmentAccepted": true,
+    "savedAssessmentSha256": "558186ecb7b5a133233295761ce7f234dffa0a8b28d43a5699f1e149f5d9706c",
+    "sourcePins": 1592,
+    "sessions": 1,
+    "captures": 6,
+    "allOriginalsInspected": true,
+    "ownedGroupRetired": true
+  },
+  "preferences": {
+    "outerExit": 0,
+    "cliExit": 0,
+    "checksPassed": true,
+    "cleanupPassed": true,
+    "sourcePins": 1607,
+    "sessions": 2,
+    "captures": 3,
+    "allOriginalsInspected": true,
+    "ownedGroupRetired": true,
+    "reportSha256": "bfb176485e3ba765e92d15ff1d04681eb74375ee565c8e18f3bf6c2ad7813b22",
+    "rawAppNormalExits": [
+      {
+        "code": 0,
+        "signal": null
+      },
+      {
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "appProcessExitVerified": false,
+  "rawNormalAppExitEvidence": "The raw CLI reports contain normalExit0 for each of three app sessions; conservative outer appProcessExitVerified flags remain false.",
+  "securityAgentAppeared": false,
+  "protectedAndSourceUnchanged": true,
+  "originalFailuresRetained": [
+    "Compiler v2 unused UUID missing-pin failure",
+    "Compiler v3 transitive CSS missing-pin failure",
+    "First repack300s timeout/partial root held unused",
+    "Original Form outer schema-validation failure after successful CLI"
+  ],
+  "review": {
+    "sourceBuildLaunchAllThreeReferencesApplied": true,
+    "sourceBuildLaunchConfirmedFindings": 0,
+    "formSavedEvidenceAndVisualIndependentFindings": 0,
+    "finalPreferencesPublicationReviewRequired": true,
+    "finalPreferencesPublicationReviewCompleted": true,
+    "finalPreferencesPublicationConfirmedFindings": 0,
+    "finalReviewRecord": "final-review.json"
+  },
+  "nativePickerVerified": false,
+  "physicalKeyboardVerified": false,
+  "voiceOverVerified": false,
+  "humanAcceptance": false,
+  "productionDeployment": false
+}

@@ -1,0 +1,31 @@
+{
+  "runnerPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/run-private-repack.mjs",
+  "runnerSHA": "0d985068673131729e8ff157233314045a7f0c0332387183a27222b47216bb80",
+  "recipeSHA": "0110f9788a5ef1c28f59641422e7b2e050288b447bb9f9301275ef5ff69de5b1",
+  "producerSHA": "ac7f8b92a94c315bc84de9cdaae6dc82237c0f7e5d96e01ad5e6587b33769988",
+  "args": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/repack-launcher.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/repack-inputs-bound.json",
+    "0110f9788a5ef1c28f59641422e7b2e050288b447bb9f9301275ef5ff69de5b1"
+  ],
+  "status": {
+    "code": null,
+    "signal": "SIGTERM"
+  },
+  "ownedGroupRetired": true,
+  "securityAgentAppeared": false,
+  "errors": [
+    {
+      "phase": "repack",
+      "error": "AssertionError [ERR_ASSERTION]: Private repack deadline exceeded\n    at inspect (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/run-private-repack.mjs:68:24)\n    at Timeout._onTimeout (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/owned-job-supervisor.mjs:15:39)\n    at listOnTimeout (node:internal/timers:685:17)\n    at process.processTimers (node:internal/timers:618:7)"
+    },
+    {
+      "phase": "terminal",
+      "error": "AssertionError [ERR_ASSERTION]: Private repack deadline exceeded\n    at inspect (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/run-private-repack.mjs:68:24)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/run-private-repack.mjs:89:9\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    }
+  ],
+  "stdout": "{\"phase\":\"owned-private-output\",\"work\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-q8WtbY\",\"identity\":{\"path\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-q8WtbY\",\"dev\":\"16777234\",\"ino\":\"589672636\",\"uid\":\"501\",\"mode\":448}}\n",
+  "stderr": "",
+  "appStarted": false,
+  "wholeGoalComplete": false
+}

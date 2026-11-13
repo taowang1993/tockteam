@@ -1,0 +1,27 @@
+{
+  "runnerPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/run-private-compile.mjs",
+  "runnerSHA": "0fb0666b821295642627e47d0cc13b911e26a1f0bf1b042808064fc3c8122a66",
+  "recipeSHA": "39b4f790ad488d8188a157bb3bac0f1c06305d82dde3f613538a1ccd504bfced",
+  "producerSHA": "c9c621cc7d329463a8f69cf53b196a2a904de63398a9de76e247366f76b7fa00",
+  "args": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-launcher.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-inputs-bound-v3.json",
+    "39b4f790ad488d8188a157bb3bac0f1c06305d82dde3f613538a1ccd504bfced"
+  ],
+  "status": {
+    "code": 1,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "securityAgentAppeared": false,
+  "errors": [
+    {
+      "phase": "compile",
+      "error": "AssertionError [ERR_ASSERTION]: \n  dist/launcher.js      1.1mb ⚠️\n  dist/launcher.js.map  2.1mb\n\n⚡ Done in 113ms\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Tailwind observed unpinned file: /Users/taowang/projects/tockteam/plugins/tocktutor/node_modules/.pnpm/@milkdown+kit@7.22.2_@codemirror+language@6.12.3_@codemirror+state@6.6.0_@codemirror+view@6.41.1_typescript@5.9.3/node_modules/@milkdown/kit/lib/prose/view/style/prosemirror.css\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-launcher.mjs:349:12 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n\n+ actual - expected\n\n  {\n+   code: 1,\n-   code: 0,\n    signal: null\n  }\n\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/run-private-compile.mjs:78:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    }
+  ],
+  "stdout": "",
+  "stderr": "\n  dist/launcher.js      1.1mb ⚠️\n  dist/launcher.js.map  2.1mb\n\n⚡ Done in 113ms\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Tailwind observed unpinned file: /Users/taowang/projects/tockteam/plugins/tocktutor/node_modules/.pnpm/@milkdown+kit@7.22.2_@codemirror+language@6.12.3_@codemirror+state@6.6.0_@codemirror+view@6.41.1_typescript@5.9.3/node_modules/@milkdown/kit/lib/prose/view/style/prosemirror.css\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/compile-launcher.mjs:349:12 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n",
+  "appStarted": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "optimized-private-launcher-repack-source-launch-review/v1",
+  "head": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+  "frontendHead": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+  "pins": [
+    {
+      "path": "repack-launcher-optimized.mjs",
+      "sha256": "a2f44beb3b36ee8b9f486d8f03053053b3a27438af8c2e9f75f4051a4c5b225a"
+    },
+    {
+      "path": "repack-optimized-inputs-bound.json",
+      "sha256": "ea507a1169048cfaec7b65f976a991cd484526b0f59a97ab2d6be3c53267a4cc"
+    },
+    {
+      "path": "run-private-repack-optimized.mjs",
+      "sha256": "fc98795f8d23b9cd515529c4d3b692e19ab539397d97f20c92783d808e5e3a7d"
+    }
+  ],
+  "root": {
+    "allThreeReferences": true,
+    "findings": []
+  },
+  "independent": {
+    "agent": "/root/submenu_launch_review",
+    "allThreeReferences": true,
+    "findings": [],
+    "earlierCommonVariableConcernWithdrawn": true,
+    "executed": false
+  },
+  "prefix": {
+    "code": 0,
+    "ownedGroupRetired": true,
+    "progressWritten": false,
+    "externalImports": false
+  },
+  "command": {
+    "file": "/usr/bin/env",
+    "args": [
+      "-i",
+      "HOME=/Users/taowang",
+      "TMPDIR=/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/repack-optimized-tmp",
+      "PATH=/Users/taowang/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/usr/bin:/bin",
+      "LANG=C",
+      "LC_ALL=C",
+      "NODE_DISABLE_COMPILE_CACHE=1",
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--experimental-strip-types",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/private-launcher-refresh.noindex-LeDaaI/run-private-repack-optimized.mjs",
+      "fc98795f8d23b9cd515529c4d3b692e19ab539397d97f20c92783d808e5e3a7d"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam"
+  },
+  "oldActualRepackFailurePreserved": true,
+  "partialq8WtbYUnused": true,
+  "scope": "one fresh private49 clone/packed launcher JS+map only/CSS unchanged/plist integrity/adhocsign/strictverify; no app/install",
+  "deadlineMs": 1200000,
+  "deadlineReason": "real233158-file/3.102GB bundle with bounded snapshot cache/full identity traversal; runtime will be measured",
+  "wholeAppBuiltFromCurrentSource": false
+}

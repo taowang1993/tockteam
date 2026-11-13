@@ -1,0 +1,32 @@
+{
+  "allOriginalsInspected": true,
+  "accepted": true,
+  "reviewer": "Root",
+  "method": "Direct inspection of all three original PNGs via view_image",
+  "captures": [
+    {
+      "file": "packaged-preferences-saved.png",
+      "bytes": 732005,
+      "sha256": "352b013ddee09cd96aff5d37ed3ef587a220c3d420fb30a82d8d99869ef1d8eb",
+      "note": "Saved feedback, Unicode display name and literal escaped metadata are visible; the saved password is represented by its placeholder. File/folder values use the owned fixture; this image shows a scrolled portion of the editor."
+    },
+    {
+      "file": "packaged-preferences-cold-reopen.png",
+      "bytes": 687133,
+      "sha256": "8c0e1bf46d03962aa484145bebdf45f0d933eb59869691c76592b659593836a3",
+      "note": "After an app restart, the selected disabled installation and the saved Unicode name, password placeholder and explicit dropdown value are retained. Lower fields are below this viewport."
+    },
+    {
+      "file": "packaged-preferences-reset.png",
+      "bytes": 709013,
+      "sha256": "5f58e58cdd69e4d5ce97ec2b830df7081d05095da6865fa65df3f159adb90f18",
+      "note": "Reset restores the name default while preserving other saved values and the updated command label; focus is visibly on the editor heading, with no pending Save action."
+    }
+  ],
+  "scope": "Selected dark composed signed-app preferences save/reset/cold-reopen fixture; viewport scroll is retained. Automated value/validation/stale-save/focus assertions are separate.",
+  "nativePickerVerified": false,
+  "voiceOverVerified": false,
+  "physicalKeyboardVerified": false,
+  "humanAcceptance": false,
+  "wholeGoalComplete": false
+}

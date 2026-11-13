@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "issue": "tockteam-qwzg.8.5.3",
+  "reviewer": "Independent /root/submenu_launch_review",
+  "references": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "reviewedPayloadFiles": 37,
+  "reviewedPayloadBytes": 6138146,
+  "reviewedManifestSha256": "5c2d7f47a9d296f2eef01782b4580b98ed92f7a36b8351480b2cf025e3695894",
+  "reviewedReportSha256": "11fbbc4635591bb8fff32b6654db03365dbc89418abc3f6f443298b85123c5d6",
+  "reviewedVerificationSha256": "af79e754ccde0c82a66aee3295a36b73ffd297753d09d6114e44aabc9275b763",
+  "allPayloadBytesAndHashesMatched": true,
+  "allThreePreferencesOriginalsInspected": true,
+  "remainingMaterialBlockers": 0,
+  "originalFormOuterFailurePreserved": true,
+  "outerAppExitFlagPreservedFalse": true,
+  "wholeGoalComplete": false,
+  "noExecutionReplay": true,
+  "finalizationDelta": "Append this review record and its completed-review fields, then regenerate the manifest; no raw evidence or report changes."
+}

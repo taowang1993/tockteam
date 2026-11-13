@@ -1,0 +1,23 @@
+{
+  "origin": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-form-preferences.noindex-wZVf6I/run-actual.mjs",
+  "originalRunnerSha256": "ce702e76b650c6d7120367f02e50dadba7d826ce5f4e7d3dcae85ffd2eceffb5",
+  "excludedOriginalMain": true,
+  "originalFailureNotUpgraded": true,
+  "pureReaderOnly": true,
+  "edits": [
+    [
+      "  assert.ok(report.progress.some(row => row.phase === spec.checkpoint))\n",
+      ""
+    ],
+    [
+      "  assert.ok(report.privateInstallation?.profilePreserved?.entries > 0)\n  assert.equal(report.privateInstallation?.profilePreserved?.sha256?.length, 64)\n",
+      "  // Signed scenes return before the optional app-replacement transition.\n  assert.equal(report.privateInstallation?.profilePreserved, undefined)\n"
+    ],
+    [
+      "    assert.equal(session.nativeLoad?.performed, false)\n",
+      "    assert.equal(session.nativeLoad?.performed, false)\n    const checkpoint = session[spec.checkpoint]\n    assert.ok(checkpoint && typeof checkpoint === 'object')\n    assert.equal(checkpoint.checkpoint, 'after-' + scene + (index > 0 ? '-reopen' : ''))\n    assert.equal(checkpoint.focusedWindowCount, 0)\n    assert.ok(Array.isArray(checkpoint.windows) && checkpoint.windows.length > 0)\n    assert.ok(checkpoint.windows.every(window => window.focused === false))\n"
+    ]
+  ],
+  "readerSha256": "a159bbd5defe4f48bda7991c3f647ab44f876c0993eb9cab2b78f9e80531debc",
+  "formRecipeSha256": "a44eb16741caac5540c6c7c3f99d712d4426809f7e8b35e45d09cea6bfec1003"
+}

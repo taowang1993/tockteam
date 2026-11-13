@@ -1,0 +1,50 @@
+{
+  "allOriginalsInspected": true,
+  "accepted": true,
+  "reviewer": "Root",
+  "method": "Direct visual inspection of all six original PNG files via view_image; no contact sheet or edited image",
+  "captures": [
+    {
+      "file": "packaged-form-editing-initial.png",
+      "bytes": 532431,
+      "sha256": "d54f38b32da0435426fed981de35306ccdb75119992b57b56bbf730711821e83",
+      "note": "Initial seeded draft is focused; no stale focus IPC error banner."
+    },
+    {
+      "file": "packaged-form-editing-pending.png",
+      "bytes": 533109,
+      "sha256": "b842427631c4359da3ead1fcf7a380c347b335f630d859b7c08965ebfb5f2a76",
+      "note": "Held edit remains seedxy and shows First Edit Pending without clearing the field."
+    },
+    {
+      "file": "packaged-form-editing-validation.png",
+      "bytes": 547034,
+      "sha256": "60f64ce7df35800a5e6404b6878b1f97673a25f96e2c9f21e7de809fb332d667",
+      "note": "Expected password-required field error and rejected-submit feedback remain visible; draft SEEDXY is retained."
+    },
+    {
+      "file": "packaged-form-editing-accepted.png",
+      "bytes": 540888,
+      "sha256": "13c1a0fb34ae2c48e42748735fe40c5187f07faf6140132f496c7fc9aa52f1ab",
+      "note": "Accepted submission replaces validation feedback; password is masked, notes remain multiline and checkbox is checked."
+    },
+    {
+      "file": "packaged-form-editing-reset.png",
+      "bytes": 545865,
+      "sha256": "659d2da9930a8fa574f00b7647a271f7c49de3ac1ab6c88627a7babaac816fb6",
+      "note": "RESTORE NAME is restored and focused with the password, notes and checkbox retained."
+    },
+    {
+      "file": "packaged-form-editing-keypad.png",
+      "bytes": 546027,
+      "sha256": "89af179ceb0a68664938fc9d6f621bfe8cca04ce14fdee015e4632e75ef6abb9",
+      "note": "Keypad flow shows the second checkbox change and third accepted submission; password remains masked."
+    }
+  ],
+  "scope": "Dark canonical composed signed-app Form Editing fixture; geometry emulated1512x949DPR2. Automated callback/caret/Tab/result assertions are separate.",
+  "nativeSheetVerified": false,
+  "physicalKeyboardVerified": false,
+  "voiceOverVerified": false,
+  "humanAcceptance": false,
+  "wholeGoalComplete": false
+}
