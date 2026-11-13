@@ -21,6 +21,61 @@ const { assertReviewedInstalledPackage, reviewedInstalledPackage, reviewedInstal
 const { readBundledInstalledInputs } = await import('../scripts/raycast-bundled-installed-proof-scene.mjs')
 
 const repo=resolve(import.meta.dirname,'..')
+async function exerciseManualFilePickerWindow(options: { owned?: boolean; rejectUpdate?: boolean; ignoreUpdate?: boolean } = {}) {
+  const source=readFileSync(join(repo,'scripts/raycast-packaged-desktop-proof.mjs'),'utf8')
+  const begin=source.indexOf('    if(savedMenuRestoreOnly||systemUrlPermissionOnly)')
+  const end=source.indexOf('    launched.assertRendererCdp();',begin)
+  assert.ok(begin>=0&&end>begin)
+  const values: Record<string, unknown>={'window.hideWindowOn':['blur','escapePressed']}
+  const calls: string[]=[]
+  let visible=false
+  const settings={
+    getSnapshot: async()=>{calls.push('snapshot');return {values:structuredClone(values)}},
+    updateSetting: async(key: string,value: unknown)=>{
+      calls.push('update:'+key)
+      if(options.rejectUpdate)return {ok:false}
+      if(!options.ignoreUpdate)values[key]=structuredClone(value)
+      return {ok:true}
+    },
+  }
+  const launcher={settings,show:async()=>{calls.push('show');visible=true;return {visible:true}}}
+  const session: Record<string,unknown>={}
+  const execute=()=>runInNewContext('(async()=>{'+source.slice(begin,end)+'})()',{
+    savedMenuRestoreOnly:false,systemUrlPermissionOnly:false,coldCommandLinkOnly:false,
+    ownedFilePickerOnly:options.owned!==false,session,
+    launched:{workbench:{evaluate:(expression: string)=>runInNewContext(expression,{window:{dshDesktop:{launcher}}})}},
+  })
+  return {execute,calls,values,session,blur:()=>{if((values['window.hideWindowOn'] as string[]).includes('blur'))visible=false;return visible}}
+}
+
+test('owned FilePicker private test window stays visible while the operator reads instructions', async()=>{
+  const proof=await exerciseManualFilePickerWindow()
+  await proof.execute()
+  assert.deepEqual(proof.values['window.hideWindowOn'],[])
+  assert.equal(proof.blur(),true,'Returning to instructions must not hide the disposable test window')
+  assert.deepEqual(proof.calls,['snapshot','update:window.hideWindowOn','snapshot','show'])
+  const ordinary=await exerciseManualFilePickerWindow({owned:false})
+  await ordinary.execute()
+  assert.deepEqual(ordinary.calls,['show'])
+  assert.deepEqual(ordinary.values['window.hideWindowOn'],['blur','escapePressed'])
+})
+
+test('owned FilePicker private window preparation refuses rejected or ineffective settings updates', async()=>{
+  for(const options of [{rejectUpdate:true},{ignoreUpdate:true}]){
+    const proof=await exerciseManualFilePickerWindow(options)
+    await assert.rejects(proof.execute(),/private FilePicker window/iu)
+    assert.equal(proof.calls.includes('show'),false)
+  }
+})
+
+test('owned FilePicker extended display marker is exclusive and boolean',()=>{
+  const admitted={scene:'owned-file-picker',foregroundMainDisplayApproved:true,mainDisplayAuthorized:true,
+    disposableInstalled:true,singleInstall:true,inputRoot:'/private/tmp/raycast-owned-file-picker-inputs.noindex-Fixture',extendedDisplay:true}
+  assert.equal(assertOwnedFilePickerMode(admitted),true)
+  assert.throws(()=>assertOwnedFilePickerMode({scene:'form-editing',extendedDisplay:true}),/extended display.*exclusive/iu)
+  assert.throws(()=>assertOwnedFilePickerMode({...admitted,extendedDisplay:'true'}),/extended display.*boolean/iu)
+})
+
 test('owned foreground FilePicker is exclusive and requires the separate single-install gates', () => {
   assert.equal(packagedProofScene({ ownedFilePickerOnly: true }), 'owned-file-picker')
   for (const other of ['formEditingOnly', 'ownedWindowCloseOnly', 'collectionChoicesOnly']) {

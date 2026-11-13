@@ -106,6 +106,48 @@ test('foreground manual FilePicker launch requires the exact isolated first-use 
   assert.throws(() => resolvePackagedLaunchEnvironment({...launchOptions,foregroundManualFilePicker:false,env:{TOCKTEAM_INSTALLED_SMOKE:'1',[LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV]:'1'}},bounded), /Foreground FilePicker marker/u)
 })
 
+test('extended display is opt-in only for the approved foreground manual FilePicker launch', () => {
+  const userData='/private/tmp/raycast-packaged-desktop.noindex-A1b2C3/user-data'
+  const launchOptions={authorization:'user-approved-main-display',foregroundManualFilePicker:true,inactiveVisualProof:false,
+    workbenchOnly:true,preserveHome:true,flag:'--tockteam-launcher-installed-smoke',env:{TOCKTEAM_INSTALLED_SMOKE:'1'}}
+  const input={platform:'darwin',userData,port:43210,extraArgs:[LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG],launchOptions:{...launchOptions,extendedDisplay:true}}
+
+  assert.equal(assertForegroundManualFilePickerLaunch(input),true)
+  const bounded=smokeEnvironment({},userData)
+  const extended=resolvePackagedLaunchEnvironment(input.launchOptions,bounded)
+  assert.equal(extended.TOCKTEAM_LAUNCHER_SMOKE_EXTENDED_DISPLAY,'1')
+  assert.equal(extended.TOCKTEAM_LAUNCHER_SMOKE_REQUIRE_EXTENDED_DISPLAY,'1')
+  assert.deepEqual(bounded,smokeEnvironment({},userData))
+
+  for (const options of [launchOptions,{...launchOptions,extendedDisplay:false}]) {
+    const mainDisplay=resolvePackagedLaunchEnvironment(options,bounded)
+    assert.equal(mainDisplay.TOCKTEAM_LAUNCHER_SMOKE_EXTENDED_DISPLAY,'0')
+    assert.equal(mainDisplay.TOCKTEAM_LAUNCHER_SMOKE_REQUIRE_EXTENDED_DISPLAY,'0')
+  }
+
+  assert.throws(() => resolvePackagedLaunchEnvironment({authorization:'user-approved-main-display',extendedDisplay:true},bounded), /extended display|foreground.*FilePicker/iu)
+  assert.throws(() => assertForegroundManualFilePickerLaunch({...input,launchOptions:{...launchOptions,extendedDisplay:true,foregroundManualFilePicker:false}}), /extended display|foreground.*FilePicker/iu)
+  assert.throws(() => resolvePackagedLaunchEnvironment({...launchOptions,extendedDisplay:'true'} as never,bounded), /extendedDisplay.*boolean|boolean.*extendedDisplay/iu)
+  assert.throws(() => assertForegroundManualFilePickerLaunch({...input,launchOptions:{...launchOptions,extendedDisplay:1} as never}), /extendedDisplay.*boolean|boolean.*extendedDisplay/iu)
+
+  for (const patch of [
+    {platform:'linux'},
+    {platform:'darwin',launchOptions:{...input.launchOptions,authorization:undefined}},
+    {platform:'darwin',launchOptions:{...input.launchOptions,workbenchOnly:false}},
+    {platform:'darwin',launchOptions:{...input.launchOptions,preserveHome:false}},
+    {platform:'darwin',launchOptions:{...input.launchOptions,inactiveVisualProof:true}},
+    {platform:'darwin',launchOptions:{...input.launchOptions,inactiveVisualProof:undefined}},
+    {platform:'darwin',launchOptions:{...input.launchOptions,focusProofTimeoutMs:10000}},
+    {platform:'darwin',launchOptions:{...input.launchOptions,flag:'--tockteam-launcher-packaged-smoke'}},
+    {platform:'darwin',launchOptions:{...input.launchOptions,env:{TOCKTEAM_INSTALLED_SMOKE:'1',TOCKTEAM_PACKAGED_SMOKE:'1'}}},
+    {platform:'darwin',launchOptions:{...input.launchOptions,anotherProof:true}},
+    {platform:'darwin',userData:'/tmp/user-data'},
+    {platform:'darwin',port:0},
+    {platform:'darwin',extraArgs:[LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG,'--toggle']},
+    {platform:'darwin',extraArgs:[LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG,'--tockteam-launcher-open-url-command-link-proof']},
+  ]) assert.throws(() => assertForegroundManualFilePickerLaunch({...input,...patch}), /foreground|FilePicker|private profile|dedicated proof argument|valid loopback port/iu)
+})
+
 test('foreground FilePicker mode rejects unsupported hosts before child spawn', { skip: process.platform === 'darwin' }, async t => {
   let spawnCount = 0
   t.mock.method(childProcess, 'spawn', (() => { spawnCount += 1; throw new Error('unsupported foreground mode reached spawn') }) as typeof childProcess.spawn)

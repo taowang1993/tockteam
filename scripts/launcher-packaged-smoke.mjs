@@ -221,7 +221,15 @@ export function smokeEnvironment(overrides = {}, disposableRoot = undefined, tem
   return environment
 }
 
+function foregroundFilePickerExtendedDisplay(launchOptions) {
+  if (launchOptions?.extendedDisplay === undefined) return false
+  assert.equal(typeof launchOptions.extendedDisplay, 'boolean', 'extendedDisplay must be a boolean')
+  assert.equal(launchOptions.foregroundManualFilePicker, true, 'Extended display requires the dedicated foreground FilePicker mode')
+  return launchOptions.extendedDisplay
+}
+
 export function resolvePackagedLaunchEnvironment(launchOptions = {}, environment = {}) {
+  const extendedDisplay = foregroundFilePickerExtendedDisplay(launchOptions)
   if (launchOptions.onSpawn !== undefined) assert.equal(typeof launchOptions.onSpawn, 'function', 'onSpawn must be a function')
   const mainDisplayAuthorized = launchOptions.authorization === 'user-approved-main-display'
   const foregroundManualFilePicker = launchOptions.foregroundManualFilePicker === true
@@ -257,18 +265,19 @@ export function resolvePackagedLaunchEnvironment(launchOptions = {}, environment
     resolved.HOME = process.env.HOME
   }
   if (mainDisplayAuthorized) {
-    resolved.TOCKTEAM_LAUNCHER_SMOKE_EXTENDED_DISPLAY = '0'
-    resolved.TOCKTEAM_LAUNCHER_SMOKE_REQUIRE_EXTENDED_DISPLAY = '0'
+    resolved.TOCKTEAM_LAUNCHER_SMOKE_EXTENDED_DISPLAY = extendedDisplay ? '1' : '0'
+    resolved.TOCKTEAM_LAUNCHER_SMOKE_REQUIRE_EXTENDED_DISPLAY = extendedDisplay ? '1' : '0'
   }
   return resolved
 }
 
 export function assertForegroundManualFilePickerLaunch({ userData, port, extraArgs, launchOptions, platform = process.platform } = {}) {
+  foregroundFilePickerExtendedDisplay(launchOptions)
   if (launchOptions?.foregroundManualFilePicker !== undefined) {
     assert.equal(typeof launchOptions.foregroundManualFilePicker, 'boolean', 'foregroundManualFilePicker must be a boolean')
   }
   if (launchOptions?.foregroundManualFilePicker !== true) return false
-  const allowedOptions = new Set(['authorization', 'env', 'flag', 'foregroundManualFilePicker', 'inactiveVisualProof', 'onSpawn', 'preserveHome', 'workbenchOnly'])
+  const allowedOptions = new Set(['authorization', 'env', 'extendedDisplay', 'flag', 'foregroundManualFilePicker', 'inactiveVisualProof', 'onSpawn', 'preserveHome', 'workbenchOnly'])
   assert.ok(launchOptions !== null && typeof launchOptions === 'object'
     && Object.keys(launchOptions).every(key => allowedOptions.has(key)), 'Foreground FilePicker launch cannot combine another proof or launch option')
   if (launchOptions.onSpawn !== undefined) assert.equal(typeof launchOptions.onSpawn, 'function', 'onSpawn must be a function')

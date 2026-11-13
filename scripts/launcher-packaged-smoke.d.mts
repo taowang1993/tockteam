@@ -37,6 +37,7 @@ export interface PackagedLaunchOptions {
   env?: NodeJS.ProcessEnv
   inactiveVisualProof?: boolean
   foregroundManualFilePicker?: boolean
+  extendedDisplay?: boolean
   preserveHome?: boolean
   workbenchOnly?: boolean
   focusProofTimeoutMs?: number
