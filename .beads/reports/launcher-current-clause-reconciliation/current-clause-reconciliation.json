@@ -91,16 +91,16 @@
       "tests/user-raycast-menu-build.test.ts"
     ],
     "currentAllowed": {
-      "sourceHead": "91854d34a42d23625136d821063e7f87e06f3250",
-      "receipt": "current-allowed-root-source",
-      "selectedPaths": 1013,
-      "inventoryPaths": 1016,
+      "sourceHead": "14a8bcbb66773913cfc2fea7ffb1ceb85dae49e9",
+      "receipt": "current-allowed-root-source-14a8",
+      "selectedPaths": 1035,
+      "inventoryPaths": 1038,
       "merged": {
-        "tests": 6975,
-        "pass": 6954,
+        "tests": 7195,
+        "pass": 7173,
         "fail": 0,
         "cancelled": 0,
-        "skipped": 21,
+        "skipped": 22,
         "todo": 0
       },
       "restricted": [
@@ -3377,6 +3377,211 @@
       "limit": "Only the selected installed menu-mode Toast renderer/API suppression is verified. No physical status-item visibility, menu click, OS Notification Center, VoiceOver, human, real-provider, release or full SDK acceptance. The signed artifact predates the unrelated SVG header fix; this PNG/named-symbol fixture does not exercise SVG text.",
       "originalWorkerOutcomePreserved": true,
       "applicationReplayed": false
+    },
+    "current-allowed-root-source-14a8": {
+      "tier": "source-test",
+      "sourceHead": "14a8bcbb66773913cfc2fea7ffb1ceb85dae49e9",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/source-cohort-diagnostics-draft.noindex-7vQp2K/merged-source-acceptance.json",
+        "bytes": 10846,
+        "sha256": "22a3587e5a25c1eb5f0c26a5e575d4e1a969d97eb278e22323ce0cefb2d562d5"
+      },
+      "verification": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/source-acceptance-audit.noindex-R2k7Vm/audit.md",
+        "bytes": 3418,
+        "sha256": "38fb2a4f4fa1c73b2794c172ca167b36bfcfe92a3936cd07d08f9e56adb70747"
+      },
+      "clauses": [
+        128
+      ],
+      "observation": "The current 1,035-file allowed selection passed at 14a8bcbb. Default: 7,146 passes and 49 conditional skips. The exact separate 27-case fixtures replace their default skips once, yielding 7,173 distinct passes, 22 conditional or platform skips, and zero failures, cancellations, or TODOs. All 2,429 observed actor identities retired; both disposable fixture roots were separately removed. Protected files and cache root names were unchanged.",
+      "limit": "Allowed source scope only. Original child exits are 0 and wrapper residue exits are 1; positive retirement is recorded separately. The two prohibited selectors, the display-held selector, final coordinated build/stage, native effects, provider accounts, accessibility, and human acceptance remain separate. This receipt does not relabel inherited source anchors, signed payloads, Desktop or installed scenes, or whole-goal completion."
+    },
+    "retained-signed-form-refresh": {
+      "tier": "installed",
+      "proofHead": "3fe0599b14c402e4dc91711be7f324a6d71618c1",
+      "clauses": [
+        22,
+        23,
+        24
+      ],
+      "issue": "tockteam-qwzg.8.5.3",
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-signed-launcher-refresh/form-saved-assessment.json",
+        "bytes": 5129,
+        "sha256": "558186ecb7b5a133233295761ce7f234dffa0a8b28d43a5699f1e149f5d9706c"
+      },
+      "verification": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-signed-launcher-refresh/verification.json",
+        "bytes": 3516,
+        "sha256": "8e1d0f0a97b3a60bcfbba1e9620156654d82c79c2cb518083c688a2c43504ea9"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-signed-launcher-refresh/report.md",
+        "bytes": 4122,
+        "sha256": "11fbbc4635591bb8fff32b6654db03365dbc89418abc3f6f443298b85123c5d6"
+      },
+      "originalOuter": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-signed-launcher-refresh/form-outer-result.json",
+        "bytes": 42904,
+        "sha256": "e735b3d80bc91e7fe4b7fa7a87d764615780fd048e8c97f9acfaf1a9bb08dba0"
+      },
+      "rawConsumer": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UoIFU4/transition.noindex/result.json",
+        "bytes": 42206,
+        "sha256": "14bea87e59a4de88061a3a8b3ade5dd7e72e8c2f8913431afc056a6d4707cc16"
+      },
+      "provenance": {
+        "mainSource": "4eaf6c867ad50d8105615a4044db1edfc25f891a",
+        "nativeSource": "a604b6ab000bc4bc0d8ad303dac5d6a47b7c959a",
+        "frontendCompileHead": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+        "productRendererContent": "83d30db606e6b9ac0083c00ced2403090fc612c1",
+        "formVerificationHead": "3fe0599b14c402e4dc91711be7f324a6d71618c1",
+        "preferencesVerificationHead": "ea8c3156a25a06bf3cffe24adf3297ae57859648",
+        "betweenConsumerHeads": "Nine allowlisted lookup evidence files only; every1592 original Form input rechecked"
+      },
+      "originalOuterSuccess": false,
+      "originalOuterFlagsChanged": false,
+      "captures": 6,
+      "observation": "One disposable Applications copy rendered text, password, textarea and checkbox fields. Six retained captures and the separate saved-data assessment verify pending draft/caret/focus, validation, masked password, accepted submission, reset/refocus and keypad/checkbox behavior. The actual CLI and cleanup passed; no app was replayed for the reader correction.",
+      "limit": "Finite Default Dark first-party Form scene in its recorded signed payload. The original outer failure and conservative appProcessExitVerified flag remain. No current whole-app, native FilePicker, physical keyboard/IME, VoiceOver or human/full acceptance is inferred."
+    },
+    "retained-signed-preferences-refresh": {
+      "tier": "installed",
+      "proofHead": "ea8c3156a25a06bf3cffe24adf3297ae57859648",
+      "clauses": [
+        65,
+        66,
+        67,
+        68
+      ],
+      "issue": "tockteam-qwzg.8.5.3",
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-signed-launcher-refresh/preferences-outer-result.json",
+        "bytes": 49656,
+        "sha256": "ce6ab3d8db912f140f177a6a248578e01d4ecb794df3523c251be1e963b16c03"
+      },
+      "verification": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-signed-launcher-refresh/verification.json",
+        "bytes": 3516,
+        "sha256": "8e1d0f0a97b3a60bcfbba1e9620156654d82c79c2cb518083c688a2c43504ea9"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-signed-launcher-refresh/report.md",
+        "bytes": 4122,
+        "sha256": "11fbbc4635591bb8fff32b6654db03365dbc89418abc3f6f443298b85123c5d6"
+      },
+      "provenance": {
+        "mainSource": "4eaf6c867ad50d8105615a4044db1edfc25f891a",
+        "nativeSource": "a604b6ab000bc4bc0d8ad303dac5d6a47b7c959a",
+        "frontendCompileHead": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+        "productRendererContent": "83d30db606e6b9ac0083c00ced2403090fc612c1",
+        "formVerificationHead": "3fe0599b14c402e4dc91711be7f324a6d71618c1",
+        "preferencesVerificationHead": "ea8c3156a25a06bf3cffe24adf3297ae57859648",
+        "betweenConsumerHeads": "Nine allowlisted lookup evidence files only; every1592 original Form input rechecked"
+      },
+      "appProcessExitVerified": false,
+      "captures": 3,
+      "sessions": 2,
+      "observation": "Two app sessions in one disposable Applications copy verify management-editor save, reset and cold reopen, validation/stale-save draft retention, Unicode/literal help, password placeholder/redaction and scoped persistence. Three retained original captures were inspected in the accepted refresh assessment.",
+      "limit": "Management editor and owned fixture values only. Raw normal app exits are separately recorded while the conservative outer flag remains false. This does not verify command-initiated openExtensionPreferences, native picker buttons, physical input, VoiceOver, human acceptance or the full signed product."
+    },
+    "retained-macos-readonly-application-lookups": {
+      "tier": "signed-runtime-native-helper",
+      "clauses": [
+        82
+      ],
+      "issue": "tockteam-qwzg.8.9.34",
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-macos-application-lookups/assessment.json",
+        "bytes": 2910,
+        "sha256": "b70b9af3d4a49c3fb8aaa0697a62b9ad3d76f899dd6cb2bd4b4dad2e93982bfc"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-macos-application-lookups/report.md",
+        "bytes": 3200,
+        "sha256": "a55f429c0a5e409acece4e23e142f340f245c8e95617d56b0d0c8f5e27fab3f5"
+      },
+      "originalSummary": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-macos-application-lookups/original-query-summary.json",
+        "bytes": 1771,
+        "sha256": "6c09963794804ed213c4a647d1bbda5e8e58aac74d5a64a043e8b17cac97887c"
+      },
+      "observation": "The unchanged signed helper and an independent Launch Services oracle performed four suitable/default lookups for one owned text file and example.com. URL handlers match10/10 and both defaults match. All20 file-helper paths overlap21 oracle paths; excluding only the one role-None candidate for this fixture reconciles20/20 offline.",
+      "limit": "Only the suitable/default portions of clause82 receive this receipt. Original four direct comparison flags remain inconclusive because captured numeric1 was compared with Boolean true. The separate exact-encoding assessment preserves them. No universal role filter, all-application/frontmost SDK mode, native opening, installed scene, broader metadata audit or whole-goal claim is added. Private application identities remain unpublished."
+    },
+    "retained-eight-action-finite-acceptances": {
+      "tier": "source-fixture",
+      "sourceHead": "41bee1024197498ee72003fc43717959c2c72b22",
+      "clauses": [
+        41,
+        42,
+        47,
+        50
+      ],
+      "acceptedLeaves": [
+        "tockteam-qwzg.8.9.2",
+        "tockteam-qwzg.8.9.4",
+        "tockteam-qwzg.8.9.6",
+        "tockteam-qwzg.8.9.12",
+        "tockteam-qwzg.8.9.14",
+        "tockteam-qwzg.8.9.16",
+        "tockteam-qwzg.8.9.18",
+        "tockteam-qwzg.8.9.22"
+      ],
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/remaining-acceptance-current.noindex-tcz6ZH/eight-action-verifications.md",
+        "bytes": 4113,
+        "sha256": "db80b7ed9bcf42c8c4db1e8dff7685b910cb42e4c556bbfdead45eba2ba468c5"
+      },
+      "assessments": [
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/remaining-acceptance-current.noindex-tcz6ZH/chosen-application-root-acceptance.json",
+          "bytes": 1561,
+          "sha256": "30ad99629a754869333372a1111acfc5925fc4e2a993bc29b77a66bd64a3ca03"
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/remaining-acceptance-current.noindex-tcz6ZH/three-action-root-acceptance.json",
+          "bytes": 1780,
+          "sha256": "7b0cb834721505e7ace2c845fcac918e55364a286065fca74c13fea843160c59"
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/remaining-acceptance-current.noindex-tcz6ZH/four-action-root-acceptance.json",
+          "bytes": 6668,
+          "sha256": "e71605da7e53ca50466b4547e467691ade7742cb27c7fcb60fc15b0e3a90bc3a"
+        }
+      ],
+      "capturesInspectedPreviously": 8,
+      "observation": "Retained historical source/publication records, original PNGs and separate corrected Root assessments verify only the eight finite simulated acknowledgements, static flattened groups, Push callbacks, shortcut dispatch and caution-style leaves. The .9.21 public implementation task supplies evidence to the separate .9.22 bounded acceptance role.",
+      "limit": "Historical finite source-fixture provenance only. No current Main, native effect, installed, full-SDK, physical-input, human, parent-family or whole-goal acceptance follows. The literal no-simulation-closure bars on .9.10/.9.20 remain. The historical receipt’s old pending question/runtime instructions are superseded by the current handoff; do not execute its saved commands or probe its PIDs."
+    },
+    "retained-native-menu-svg-image-samples": {
+      "tier": "signed-runtime-native-helper",
+      "proofHead": "837343ec0f1dbc6f32db1c45c35245f96ec328c7",
+      "clauses": [
+        110,
+        111
+      ],
+      "issue": "tockteam-qwzg.8.14.15",
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-private-native-svg-artwork/verification.json",
+        "bytes": 24625,
+        "sha256": "aaffd2d7fee0d7634303415c95bbe31e03f9b102495b3335c9e550d91e9532c5"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-private-native-svg-artwork/report.md",
+        "bytes": 4419,
+        "sha256": "1ee5985ee3fecb74665edbcb93fcf40de886be863c0f307ba0975709a63e4992"
+      },
+      "savedPackageAssessment": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-private-native-svg-artwork/package-saved-assessment.json",
+        "bytes": 2758,
+        "sha256": "50bcff1f3c91b4710ff94e3d91a09879ea93bdd3ad97a1319fee2775be37a5f6"
+      },
+      "fixedCases": 20,
+      "appKitSamples": 80,
+      "observation": "Production Host normalization and menu ABI6 create/update/close produced NSStatusItem and NSMenuItem images. Twenty fixed SVG cases yielded80 sampled AppKit images in light and dark appearances, including admitted source/fallback slots, tints, masks, gradients/clipping and text/control comparisons. Both app sessions quit normally and all123 observed actors retired.",
+      "limit": "Fixed menu-image samples with the menu closed; not on-screen/open-menu tracking or full cross-consumer fidelity. The original compile’s missing historical compiler digest and original producer-wrapper failure remain qualified by the accepted saved assessment. Rows110/111 remain partial; physical keyboard, VoiceOver, system installation, provider/human and full-goal gates remain open."
     }
   },
   "clauses": [
@@ -4849,7 +5054,9 @@
           "current-installed-form-keypad"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "retained-signed-form-refresh"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -4915,7 +5122,9 @@
           "current-installed-form-keypad"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "retained-signed-form-refresh"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -4979,7 +5188,9 @@
           "current-installed-form-editing"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "retained-signed-form-refresh"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -6066,7 +6277,8 @@
       },
       "otherReceipts": [
         "signed-web-chooser",
-        "current-clipboard-quit-receipts"
+        "current-clipboard-quit-receipts",
+        "retained-eight-action-finite-acceptances"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -6132,7 +6344,8 @@
         ]
       },
       "otherReceipts": [
-        "current-date-parser-and-browser"
+        "current-date-parser-and-browser",
+        "retained-eight-action-finite-acceptances"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -6445,7 +6658,9 @@
           "current-installed-extension-action-scopes"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "retained-eight-action-finite-acceptances"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -6647,7 +6862,9 @@
           "current-installed-extension-action-scopes"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "retained-eight-action-finite-acceptances"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -7631,7 +7848,8 @@
         ]
       },
       "otherReceipts": [
-        "signed-owned-app-catalog"
+        "signed-owned-app-catalog",
+        "retained-signed-preferences-refresh"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -7712,7 +7930,9 @@
           "current-installed-preferences-editor"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "retained-signed-preferences-refresh"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -7803,7 +8023,8 @@
         ]
       },
       "otherReceipts": [
-        "current-signed-command-preferences-package"
+        "current-signed-command-preferences-package",
+        "retained-signed-preferences-refresh"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -7868,7 +8089,9 @@
           "current-installed-preferences-editor"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "retained-signed-preferences-refresh"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -8920,7 +9143,8 @@
       "otherReceipts": [
         "signed-owned-app-catalog",
         "signed-application-modes",
-        "signed-web-chooser"
+        "signed-web-chooser",
+        "retained-macos-readonly-application-lookups"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -11276,7 +11500,8 @@
       },
       "otherReceipts": [
         "finder-component-pixels",
-        "current-wider-browser-rasters"
+        "current-wider-browser-rasters",
+        "retained-native-menu-svg-image-samples"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -11367,7 +11592,8 @@
       "otherReceipts": [
         "finder-component-pixels",
         "signed-native-glyphs",
-        "current-wider-browser-rasters"
+        "current-wider-browser-rasters",
+        "retained-native-menu-svg-image-samples"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -12482,7 +12708,8 @@
       },
       "otherReceipts": [
         "current-release-gates",
-        "current-allowed-root-source"
+        "current-allowed-root-source",
+        "current-allowed-root-source-14a8"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -12678,15 +12905,10 @@
   "tracker": {
     "compatibility": {
       "total": 39,
-      "in_progress": 13,
-      "closed": 24,
-      "open": 2,
+      "in_progress": 12,
+      "closed": 26,
+      "open": 1,
       "remaining": [
-        {
-          "id": "tockteam-qwzg.8.37",
-          "title": "Complete Independent PKCE and Token Ownership",
-          "status": "in_progress"
-        },
         {
           "id": "tockteam-qwzg.8.27",
           "title": "Let Extension Commands Close Their Own Launcher Window",
@@ -12705,16 +12927,11 @@
         {
           "id": "tockteam-qwzg.8.9",
           "title": "Complete Action Convenience Behaviors and Acknowledged Native Effects",
-          "status": "open"
+          "status": "in_progress"
         },
         {
           "id": "tockteam-qwzg.8.8",
           "title": "Render Bounded Detail Markdown and Metadata",
-          "status": "in_progress"
-        },
-        {
-          "id": "tockteam-qwzg.8.7",
-          "title": "Complete List and Grid Filtering, Selection and Layout",
           "status": "in_progress"
         },
         {
@@ -14116,5 +14333,180 @@
     "signedProduct": "aae4bd2f03574331018cb551a610e71029fd2c16",
     "sourceAuditReexecuted": false,
     "fullAcceptanceUnchanged": true
+  },
+  "currentAllowedSource14a8Amendment": {
+    "previousLedger": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+      "bytes": 675225,
+      "sha256": "c602a05c27804d38e4c3b5c6a18489dbfd9530b0a36f6574fd83ad9769d8865d",
+      "gitBlob": "59f9263ff275d02da876122480c7f97eba745287"
+    },
+    "sourceHead": "14a8bcbb66773913cfc2fea7ffb1ceb85dae49e9",
+    "addedReceipts": [
+      "current-allowed-root-source-14a8"
+    ],
+    "clausesWithAdditionalSourceReceipt": [
+      128
+    ],
+    "previousCurrentAllowed": {
+      "sourceHead": "91854d34a42d23625136d821063e7f87e06f3250",
+      "receipt": "current-allowed-root-source",
+      "selectedPaths": 1013,
+      "inventoryPaths": 1016,
+      "merged": {
+        "tests": 6975,
+        "pass": 6954,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 21,
+        "todo": 0
+      },
+      "restricted": [
+        "tests/trusted-raycast-native-effects.test.ts",
+        "tests/user-raycast-menu-build.test.ts"
+      ],
+      "displayHeld": [
+        "tests/tocktutor-graph-validation-contrast.test.ts"
+      ],
+      "allowedSourcePassed": true,
+      "wholeSourceGateComplete": false
+    },
+    "historicalAnchorsUnchanged": true,
+    "scopeUnchanged": true,
+    "desktopInstalledTotalsUnchanged": true,
+    "fullAcceptance": false,
+    "publicationPending": false
+  },
+  "retainedReceiptReconciliationAmendment": {
+    "baseDraft": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-ledger-source-checkpoint.noindex-7Z3Q8G/current-clause-reconciliation.json",
+      "bytes": 678336,
+      "sha256": "6a952e49e9f4db13c0cd9dec545c1234cd69f5c1f6bdc540eb4c81070e4d6469"
+    },
+    "addedReceipts": [
+      "retained-signed-form-refresh",
+      "retained-signed-preferences-refresh",
+      "retained-macos-readonly-application-lookups",
+      "retained-eight-action-finite-acceptances",
+      "retained-native-menu-svg-image-samples"
+    ],
+    "affectedClauseIndexes": [
+      22,
+      23,
+      24,
+      41,
+      42,
+      47,
+      50,
+      65,
+      66,
+      67,
+      68,
+      82,
+      110,
+      111
+    ],
+    "mappingBasis": "Root interpretation of existing clause text and the finite behaviors explicitly recorded in accepted reports. The reports did not themselves assign these numeric clauses. Attachments are supplementary otherReceipts only; no acceptance status or Desktop/installed receipt list is changed.",
+    "scopePreserved": true,
+    "sourceAnchorsPreserved": true,
+    "desktopInstalledStatusesAndTotalsUnchanged": true,
+    "fullAcceptance": false,
+    "publicationPending": false
+  },
+  "trackerReconciliationAmendment": {
+    "source": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/remaining-family-census.noindex-0Bh8dV/issues.json",
+      "bytes": 5346912,
+      "sha256": "d3f920a82ba9e4756b0a37b104e75e20a78835fe0daa50adc071f252ecdf9468"
+    },
+    "recordedAt": "2026-11-13T10:06:50.581Z",
+    "previousCompatibility": {
+      "total": 39,
+      "in_progress": 13,
+      "closed": 24,
+      "open": 2,
+      "remaining": [
+        {
+          "id": "tockteam-qwzg.8.37",
+          "title": "Complete Independent PKCE and Token Ownership",
+          "status": "in_progress"
+        },
+        {
+          "id": "tockteam-qwzg.8.27",
+          "title": "Let Extension Commands Close Their Own Launcher Window",
+          "status": "in_progress"
+        },
+        {
+          "id": "tockteam-qwzg.8.14",
+          "title": "Generalize Explicit Extension Menus and Bounded Refresh",
+          "status": "in_progress"
+        },
+        {
+          "id": "tockteam-qwzg.8.13",
+          "title": "Launch Installed Commands Through the Public SDK",
+          "status": "in_progress"
+        },
+        {
+          "id": "tockteam-qwzg.8.9",
+          "title": "Complete Action Convenience Behaviors and Acknowledged Native Effects",
+          "status": "open"
+        },
+        {
+          "id": "tockteam-qwzg.8.8",
+          "title": "Render Bounded Detail Markdown and Metadata",
+          "status": "in_progress"
+        },
+        {
+          "id": "tockteam-qwzg.8.7",
+          "title": "Complete List and Grid Filtering, Selection and Layout",
+          "status": "in_progress"
+        },
+        {
+          "id": "tockteam-qwzg.8.5",
+          "title": "Conduct Raycast Compatibility to Verified Completion",
+          "status": "in_progress"
+        },
+        {
+          "id": "tockteam-qwzg.8.4",
+          "title": "Reconcile Remaining Tinycast Coverage and Source Ownership",
+          "status": "in_progress"
+        },
+        {
+          "id": "tockteam-qwzg.8.2",
+          "title": "Complete the Shared SDK Data, Feedback and Environment Contract",
+          "status": "open"
+        },
+        {
+          "id": "tockteam-qwzg.8.3",
+          "title": "Support Controlled Form Editing and Typed Submission",
+          "status": "in_progress"
+        },
+        {
+          "id": "tockteam-qwzg.8.35",
+          "title": "Complete Owned Clipboard Paste",
+          "status": "in_progress"
+        },
+        {
+          "id": "tockteam-qwzg.8.34",
+          "title": "Complete Owned Finder Selection Reads",
+          "status": "in_progress"
+        },
+        {
+          "id": "tockteam-qwzg.8.33",
+          "title": "Complete Owned Selected-Text Reads",
+          "status": "in_progress"
+        },
+        {
+          "id": "tockteam-qwzg.8.32",
+          "title": "Complete Owned Clipboard Clear and Structured Copies",
+          "status": "in_progress"
+        }
+      ]
+    },
+    "countsOnly": true,
+    "issueStatusesChanged": false,
+    "clauseStatusesChanged": false,
+    "authorityInferred": false,
+    "sourceVerificationHead": "14a8bcbb66773913cfc2fea7ffb1ceb85dae49e9"
   }
 }
