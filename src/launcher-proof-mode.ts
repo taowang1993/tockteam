@@ -17,6 +17,13 @@ export const LAUNCHER_OWNED_PREFERENCES_PROOF_FLAG = '--tockteam-launcher-owned-
 export const LAUNCHER_OWNED_FINDER_ARTWORK_PROOF_FLAG = '--tockteam-launcher-owned-finder-artwork-proof'
 export const LAUNCHER_OWNED_FINDER_PRESENTATIONS_PROOF_FLAG = '--tockteam-launcher-owned-finder-presentations-proof'
 export const LAUNCHER_OWNED_HUD_PROOF_FLAG = '--tockteam-launcher-owned-hud-proof'
+export const LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG = '--tockteam-launcher-owned-file-picker-proof'
+export const LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV = 'TOCKTEAM_LAUNCHER_FILE_PICKER_FOREGROUND_APPROVED'
+export const LAUNCHER_OWNED_FILE_PICKER_FIXTURE = Object.freeze({
+  extensionId: 'owned-file-picker-proof',
+  commands: Object.freeze(['check-files', 'replacement'] as const),
+  digest: '9fff0a3d830a2a143bdfd76ff9286164aedea300efdc894c08f189ae333ebab4',
+})
 export const LAUNCHER_OWNED_HUD_FIXTURE = Object.freeze({
   extensionId: 'owned-hud-proof',
   command: 'show',
@@ -67,6 +74,8 @@ export type LauncherProofModeOptions = Readonly<{
   argv: readonly string[]
   packagedSmokeEnabled: boolean
   inactiveRequested: boolean
+  // A separately authorized wrapper supplies this marker; it is not user consent.
+  foregroundApprovalRequested?: boolean
   hiddenRequested?: boolean
   denyEffectsRequested: boolean
   ipcConnected: boolean
@@ -89,6 +98,7 @@ export type LauncherProofMode = Readonly<{
   ownedFinderArtwork?: typeof LAUNCHER_OWNED_FINDER_ARTWORK_FIXTURE
   ownedFinderPresentations?: typeof LAUNCHER_OWNED_FINDER_PRESENTATIONS_FIXTURE
   ownedHud?: typeof LAUNCHER_OWNED_HUD_FIXTURE
+  ownedFilePicker?: typeof LAUNCHER_OWNED_FILE_PICKER_FIXTURE
 }>
 
 const validNonce = (value: string | undefined): boolean => typeof value === 'string' && /^[0-9a-f]{64}$/u.test(value)
@@ -106,9 +116,12 @@ export function resolveLauncherProofMode(options: LauncherProofModeOptions): Lau
   const coldCommandLinkRequested = options.argv.includes(LAUNCHER_COLD_COMMAND_LINK_PROOF_FLAG)
   const warmCommandLinkRequested = options.argv.includes(LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG)
   const openUrlCommandLinkRequested = options.argv.includes(LAUNCHER_OPEN_URL_COMMAND_LINK_PROOF_FLAG)
+  const ownedFilePickerRequested = options.argv.includes(LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG)
   const ownedProofs = ownedCommandProofs.filter(([flag]) => options.argv.includes(flag))
   const [ownedProof] = ownedProofs
-  if ([coldCommandLinkRequested, warmCommandLinkRequested, openUrlCommandLinkRequested].filter(Boolean).length + ownedProofs.length > 1) throw new Error('select one Launcher proof mode')
+  if ([coldCommandLinkRequested, warmCommandLinkRequested, openUrlCommandLinkRequested, ownedFilePickerRequested].filter(Boolean).length + ownedProofs.length > 1) throw new Error('select one Launcher proof mode')
+  if (options.foregroundApprovalRequested === true && !ownedFilePickerRequested) throw new Error('file-picker proof approval requires its dedicated mode')
+  if (ownedFilePickerRequested && !installedFirstUse) throw new Error('file-picker proof requires installed first-use')
   if (coldCommandLinkRequested && !installedFirstUse) throw new Error('cold command-link proof requires installed first-use')
   if (ownedProof && !installedFirstUse) throw new Error(ownedProof[2] + ' proof requires installed first-use')
   const receiverProof = warmCommandLinkRequested ? 'warm' : openUrlCommandLinkRequested ? 'open-url' : undefined
@@ -126,6 +139,22 @@ export function resolveLauncherProofMode(options: LauncherProofModeOptions): Lau
     return Object.freeze({ installedFirstUse: false, inactive: true, hidden: true })
   }
   if (!installedFirstUse) return Object.freeze({ installedFirstUse: false, inactive: options.inactiveRequested && !options.isPackaged, hidden: false })
+  if (ownedFilePickerRequested) {
+    const dataArgs = options.argv.filter(argument => argument === '--user-data-dir' || argument.startsWith('--user-data-dir='))
+    if (options.isPackaged !== true || options.packagedSmokeEnabled !== true || options.inactiveRequested !== false
+      || options.foregroundApprovalRequested !== true || options.denyEffectsRequested !== true
+      || options.ipcConnected !== true || !validNonce(options.nonce)
+      || options.explicitUserDataDir !== true || typeof options.userDataDir !== 'string'
+      || !/^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/user-data$/u.test(options.userDataDir)
+      || dataArgs.length !== 1 || dataArgs[0] !== '--user-data-dir=' + options.userDataDir
+      || options.argv.filter(argument => argument === LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG).length !== 1
+      || options.argv.filter(argument => argument === LAUNCHER_INSTALLED_FIRST_USE_FLAG).length !== 1
+      || options.argv.slice(1).some(argument => argument === '--toggle' || !argument.startsWith('-')
+        || argument.startsWith('--tockteam-launcher-') && argument.includes('-proof') && argument !== LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG)) {
+      throw new Error('file-picker proof requires foreground approval, denied effects, authenticated packaged isolation and one dedicated mode')
+    }
+    return Object.freeze({ installedFirstUse: true, inactive: false, hidden: false, ownedFilePicker: LAUNCHER_OWNED_FILE_PICKER_FIXTURE })
+  }
   if (!options.isPackaged || !options.packagedSmokeEnabled || !options.inactiveRequested || !options.denyEffectsRequested || !options.ipcConnected || !validNonce(options.nonce)) {
     throw new Error('installed first-use proof requires packaged smoke, inactive mode, denied effects, authenticated IPC, and a valid nonce')
   }
