@@ -152,6 +152,134 @@ test('owned FilePicker report assembly preserves the frozen observation result',
   assert.equal(Object.isFrozen(flow), true)
 })
 
+test('owned FilePicker opens its form before asking for manual selections', async () => {
+  const source = readFileSync(join(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), 'utf8')
+  const begin = source.indexOf('      commandReport.sessionIndex=session.index')
+  const end = source.indexOf('      const sourceInputsAfterInteraction=', begin)
+  assert.ok(begin >= 0 && end > begin)
+  let ready = false, observed = false
+  const notices: { phase: string; actions: string[]; automatedPickerInput: boolean }[] = []
+  const childWitnesses = [{ pid: 123, group: 123 }]
+  const commandPreparation = Object.freeze({ commandReadyObserved: true, runnerSentPickerInput: false, childWitnesses })
+  const result = await runInNewContext('(async()=>{' + source.slice(begin, end) + ';return commandReport})()', {
+    assert, commandReport: {}, session: { index: 1 }, page: {}, phase: () => {},
+    activeChildren: () => [], signal: new AbortController().signal,
+    ownedFilePickerScene: {
+      openOwnedFilePickerCommand: async () => { ready = true; return commandPreparation },
+      runOwnedFilePickerProof: async () => { assert.equal(ready, true); observed = true; return Object.freeze({ childWitnesses }) },
+    },
+    console: { log: (line: string) => {
+      assert.equal(ready, true, 'Manual instructions must wait until the fixed FilePicker form is ready')
+      notices.push(JSON.parse(line))
+    } },
+  })
+  assert.equal(observed, true)
+  assert.equal(result.commandPreparation, commandPreparation)
+  assert.equal(notices.length, 1)
+  const notice = notices[0]
+  assert.ok(notice)
+  assert.equal(notice.phase, 'manual-file-picker-actions-required')
+  assert.equal(notice.automatedPickerInput, false)
+  assert.equal(notice.actions.some(action => action.includes('open Check File Picker')), false)
+})
+
+async function exerciseFilePickerCommandStart(options: {
+  existingChild?: boolean; changedOwner?: boolean; selectedCount?: number; readyCount?: number;
+  readyChildren?: number; abortAfterSearch?: boolean; refuseOpen?: boolean; signal?: AbortSignal
+} = {}) {
+  // @ts-expect-error App-scoped first-party scene setup; no native chooser is used.
+  const { openOwnedFilePickerCommand } = await import('../scripts/raycast-owned-file-picker-proof-scene.mjs')
+  const controller = new AbortController(), calls: string[] = [], phases: string[] = []
+  let opened = false, searched = false
+  const child = { pid: 123, group: 123 }
+  const page = {
+    locator: (selector: string) => {
+      if (selector === '#launcher-search') return {
+        waitFor: async () => {},
+        fill: async (text: string) => {
+          assert.equal(text, 'Check File Picker'); searched = true; calls.push('search')
+          if (options.abortAfterSearch) controller.abort(Error('FilePicker setup interrupted'))
+        },
+        press: async (key: string) => {
+          assert.equal(key, 'Enter'); calls.push('open')
+          if (options.refuseOpen) throw Error('Command open refused')
+          opened = true
+        },
+      }
+      assert.equal(selector, '[data-result-id="user-raycast:legacy:check-files"][aria-selected="true"]')
+      return { waitFor: async () => {}, count: async () => options.selectedCount ?? 1 }
+    },
+    getByText: (text: string, matching: unknown) => {
+      assert.equal(text, 'File Picker Ready'); assert.deepEqual(matching, { exact: true })
+      return { waitFor: async () => { assert.equal(opened, true) }, count: async () => options.readyCount ?? 1 }
+    },
+  }
+  const activeChildren = () => opened ? Array.from({ length: options.readyChildren ?? 1 }, () => child)
+    : options.existingChild || (options.changedOwner && searched) ? [child] : []
+  return { calls, phases, execute: () => openOwnedFilePickerCommand({ page,
+    phase: (value: string) => phases.push(value), activeChildren,
+    signal: options.signal ?? controller.signal, waitMs: 100 }) }
+}
+
+test('owned FilePicker refuses a command replacement after its automatic setup', async () => {
+  const source = readFileSync(join(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), 'utf8')
+  const begin = source.indexOf('      commandReport.sessionIndex=session.index')
+  const end = source.indexOf('      const sourceInputsAfterInteraction=', begin)
+  assert.ok(begin >= 0 && end > begin)
+  const execute = () => runInNewContext('(async()=>{' + source.slice(begin, end) + '})()', {
+    assert, commandReport: {}, session: { index: 1 }, page: {}, phase: () => {},
+    activeChildren: () => [], signal: new AbortController().signal, console: { log: () => {} },
+    ownedFilePickerScene: {
+      openOwnedFilePickerCommand: async () => ({ childWitnesses: [{ pid: 123, group: 123 }] }),
+      runOwnedFilePickerProof: async () => ({ childWitnesses: [{ pid: 456, group: 456 }] }),
+    },
+  })
+  await assert.rejects(execute(), /command child changed after automatic setup/u)
+})
+
+test('owned FilePicker setup opens only its fixed form and leaves native choices manual', async () => {
+  const proof = await exerciseFilePickerCommandStart()
+  const result = await proof.execute()
+  assert.deepEqual(proof.calls, ['search', 'open'])
+  assert.deepEqual(proof.phases, ['file-picker-command-opening', 'file-picker-command-ready-observed'])
+  assert.equal(result.command, 'check-files')
+  assert.equal(result.commandOpenRequestedByRunner, true)
+  assert.equal(result.commandReadyObserved, true)
+  assert.equal(result.runnerSentPickerInput, false)
+  assert.deepEqual(result.childWitnesses, [{ pid: 123, group: 123 }])
+  assert.equal(Object.isFrozen(result), true)
+})
+
+test('owned FilePicker setup refuses interrupted or changed owners before opening', async () => {
+  const controller = new AbortController(); controller.abort(Error('Already interrupted'))
+  for (const [options, message] of [
+    [{ signal: controller.signal }, /Already interrupted/u],
+    [{ existingChild: true }, /inactive command owner/u],
+    [{ changedOwner: true }, /owner changed before opening/u],
+    [{ abortAfterSearch: true }, /setup interrupted/u],
+    [{ selectedCount: 0 }, /exact selected FilePicker command/u],
+    [{ selectedCount: 2 }, /exact selected FilePicker command/u],
+  ] as const) {
+    const proof = await exerciseFilePickerCommandStart(options)
+    await assert.rejects(proof.execute(), message)
+    assert.equal(proof.calls.includes('open'), false)
+    assert.equal(proof.phases.includes('file-picker-command-ready-observed'), false)
+  }
+})
+
+test('owned FilePicker setup does not announce readiness for a failed or ambiguous form', async () => {
+  for (const [options, message] of [
+    [{ refuseOpen: true }, /Command open refused/u],
+    [{ readyCount: 2 }, /one ready FilePicker form/u],
+    [{ readyChildren: 0 }, /Exactly one owned command child/u],
+    [{ readyChildren: 2 }, /Exactly one owned command child/u],
+  ] as const) {
+    const proof = await exerciseFilePickerCommandStart(options)
+    await assert.rejects(proof.execute(), message)
+    assert.equal(proof.phases.includes('file-picker-command-ready-observed'), false)
+  }
+})
+
 test('owned FilePicker observer waits for the three statuses without sending picker input', async () => {
   // @ts-expect-error Manual-only first-party observation helper.
   const { runOwnedFilePickerProof } = await import('../scripts/raycast-owned-file-picker-proof-scene.mjs')

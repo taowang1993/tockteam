@@ -1,5 +1,5 @@
-// Private, manual-only FilePicker scene. The fixture and sample inputs are
-// first-party, fixed, and read-only; this module never opens a picker itself.
+// Private FilePicker scene. App-scoped setup opens the fixed first-party form;
+// native picker choices remain manual. This module never opens a picker itself.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { constants as fsConstants, closeSync, fstatSync, lstatSync, openSync, realpathSync, readdirSync, readSync, writeFileSync } from 'node:fs'
@@ -127,6 +127,39 @@ export function prepareOwnedFilePickerFixture(fixtureRoot, inputRoot) {
     'Staged FilePicker fixture root identity changed while writing')
   return Object.freeze({ id: OWNED_FILE_PICKER_FIXTURE_ID, command: OWNED_FILE_PICKER_COMMAND,
     digest: OWNED_FILE_PICKER_DIGEST, sourceRoot: inputRoot, source: before, staged })
+}
+
+/** Open only the pinned legacy fixture command through its own launcher UI. */
+export async function openOwnedFilePickerCommand({ page, phase, activeChildren, signal, waitMs = 15_000 }) {
+  assert.ok(page && typeof page.locator === 'function' && typeof page.getByText === 'function')
+  assert.equal(typeof phase, 'function')
+  assert.equal(typeof activeChildren, 'function')
+  assert.ok(Number.isSafeInteger(waitMs) && waitMs > 0 && waitMs <= 15_000)
+  signal.throwIfAborted()
+  assert.deepEqual(activeChildren(), [], 'FilePicker setup requires an inactive command owner')
+  phase('file-picker-command-opening')
+  const search = page.locator('#launcher-search')
+  await search.waitFor({ state: 'visible', timeout: waitMs })
+  signal.throwIfAborted()
+  await search.fill('Check File Picker', { timeout: waitMs })
+  signal.throwIfAborted()
+  const selected = page.locator('[data-result-id="user-raycast:legacy:check-files"][aria-selected="true"]')
+  await selected.waitFor({ state: 'visible', timeout: waitMs })
+  assert.equal(await selected.count(), 1, 'Expected the exact selected FilePicker command')
+  signal.throwIfAborted()
+  assert.deepEqual(activeChildren(), [], 'FilePicker command owner changed before opening')
+  await search.press('Enter', { timeout: waitMs })
+  signal.throwIfAborted()
+  const ready = page.getByText('File Picker Ready', { exact: true })
+  await ready.waitFor({ state: 'visible', timeout: waitMs })
+  assert.equal(await ready.count(), 1, 'Expected one ready FilePicker form')
+  signal.throwIfAborted()
+  const children = activeChildren()
+  assert.equal(children.length, 1, 'Exactly one owned command child must open the FilePicker form')
+  phase('file-picker-command-ready-observed')
+  return Object.freeze({ command: OWNED_FILE_PICKER_COMMAND, fixtureDigest: OWNED_FILE_PICKER_DIGEST,
+    commandOpenRequestedByRunner: true, commandReadyObserved: true, childWitnesses: children,
+    runnerSentPickerInput: false })
 }
 
 /** Observe only the exact user-visible success descriptions; never actuate the sheet. */
