@@ -16,10 +16,11 @@ import { LAUNCHER_OS_ASSETS } from '../src/launcher-os-assets.ts'
 import { LAUNCHER_TERMINAL_ASSETS } from '../src/launcher-terminal-assets.ts'
 import { LAUNCHER_WORKFLOW_ASSETS } from '../src/launcher-workflow-assets.ts'
 import { LAUNCHER_CSP } from '../src/launcher-security.ts'
+import { LAUNCHER_INSTALLED_FIRST_USE_FLAG, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
 import { hasOwnedChildRetired } from '../src/user-raycast-process.ts'
 import { currentTarget, launchPackaged, packagedBuilderConfig, resolvePackagedLaunchEnvironment, smokeEnvironment, stopPackagedChild } from '../scripts/launcher-packaged-smoke.mjs'
 
-const { CdpPage } = await import(new URL('../scripts/launcher-packaged-smoke.mjs', import.meta.url).href)
+const { CdpPage, assertForegroundManualFilePickerLaunch } = await import(new URL('../scripts/launcher-packaged-smoke.mjs', import.meta.url).href)
 
 test('approved main-display launches override both display selectors after smoke defaults', () => {
   const bounded = smokeEnvironment({}, '/tmp/tockteam-private-workbench')
@@ -71,6 +72,55 @@ test('workbench-only launches require explicit main-display approval and authent
   assert.equal(resolvePackagedLaunchEnvironment({
     ...approved, flag: '--tockteam-launcher-installed-smoke', env: { TOCKTEAM_INSTALLED_SMOKE: '1' },
   }, bounded).TOCKTEAM_LAUNCHER_SMOKE_REQUIRE_EXTENDED_DISPLAY, '0')
+})
+
+test('foreground manual FilePicker launch requires the exact isolated first-use contract', () => {
+  const userData='/private/tmp/raycast-packaged-desktop.noindex-A1b2C3/user-data'
+  const launchOptions={authorization:'user-approved-main-display',foregroundManualFilePicker:true,inactiveVisualProof:false,
+    workbenchOnly:true,preserveHome:true,flag:'--tockteam-launcher-installed-smoke',env:{TOCKTEAM_INSTALLED_SMOKE:'1'}}
+  const input={platform:'darwin',userData,port:43210,extraArgs:[LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG],launchOptions}
+  assert.equal(assertForegroundManualFilePickerLaunch(input),true)
+  const bounded=smokeEnvironment({},userData)
+  const resolved=resolvePackagedLaunchEnvironment(launchOptions,bounded)
+  assert.equal(resolved.HOME,process.env.HOME)
+  assert.equal(resolved.TMPDIR,bounded.TMPDIR)
+  assert.equal(resolved.TOCKTEAM_LAUNCHER_SMOKE_EXTENDED_DISPLAY,'0')
+  assert.equal(bounded.HOME,userData+'/home')
+  for (const patch of [
+    {platform:'linux'},
+    {platform:'darwin',launchOptions:{...launchOptions,authorization:undefined}},
+    {platform:'darwin',launchOptions:{...launchOptions,foregroundManualFilePicker:'true'}},
+    {platform:'darwin',launchOptions:{...launchOptions,workbenchOnly:false}},
+    {platform:'darwin',launchOptions:{...launchOptions,preserveHome:false}},
+    {platform:'darwin',launchOptions:{...launchOptions,inactiveVisualProof:true}},
+    {platform:'darwin',launchOptions:{...launchOptions,inactiveVisualProof:undefined}},
+    {platform:'darwin',launchOptions:{...launchOptions,focusProofTimeoutMs:10000}},
+    {platform:'darwin',launchOptions:{...launchOptions,flag:'--tockteam-launcher-packaged-smoke'}},
+    {platform:'darwin',launchOptions:{...launchOptions,env:{TOCKTEAM_INSTALLED_SMOKE:'1',TOCKTEAM_PACKAGED_SMOKE:'1'}}},
+    {platform:'darwin',launchOptions:{...launchOptions,anotherProof:true}},
+    {platform:'darwin',userData:'/tmp/user-data'},
+    {platform:'darwin',port:0},
+    {platform:'darwin',extraArgs:[LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG,'--toggle']},
+    {platform:'darwin',extraArgs:[LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG,'--tockteam-launcher-open-url-command-link-proof']},
+  ]) assert.throws(() => assertForegroundManualFilePickerLaunch({...input,...patch}), /foreground|FilePicker|private profile|dedicated proof argument|valid loopback port/iu)
+  assert.throws(() => resolvePackagedLaunchEnvironment({...launchOptions,foregroundManualFilePicker:false,env:{TOCKTEAM_INSTALLED_SMOKE:'1',[LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV]:'1'}},bounded), /Foreground FilePicker marker/u)
+})
+
+test('foreground FilePicker mode rejects unsupported hosts before child spawn', { skip: process.platform === 'darwin' }, async t => {
+  let spawnCount = 0
+  t.mock.method(childProcess, 'spawn', (() => { spawnCount += 1; throw new Error('unsupported foreground mode reached spawn') }) as typeof childProcess.spawn)
+  syncBuiltinESMExports()
+  try {
+    await assert.rejects(launchPackaged('/not-an-executable', '/private/tmp/raycast-packaged-desktop.noindex-A1b2C3/user-data', 43210,
+      [LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG], {
+        authorization: 'user-approved-main-display', foregroundManualFilePicker: true, inactiveVisualProof: false,
+        workbenchOnly: true, preserveHome: true, flag: '--tockteam-launcher-installed-smoke', env: { TOCKTEAM_INSTALLED_SMOKE: '1' },
+      } as never), /macOS-only/u)
+    assert.equal(spawnCount, 0)
+  } finally {
+    t.mock.restoreAll()
+    syncBuiltinESMExports()
+  }
 })
 
 test('packaged launch rejects a supplied non-function startup observer', () => {
@@ -181,6 +231,98 @@ for (const failure of ['sync', 'async', 'closed-before-ready']) test(`startup ob
     assert.equal(signalMock.mock.callCount(), 0)
     if (mac) assert.equal(hasOwnedChildRetired(child as unknown as ChildProcess, { group: true }), true)
   } finally {
+    t.mock.restoreAll()
+    syncBuiltinESMExports()
+    await rm(privateRoot, { recursive: true, force: true })
+  }
+})
+
+for (const mutation of ['none', 'arguments', 'options'] as const) test('foreground FilePicker launch uses owned cleanup without activating the inactive focus channel'
+  + (mutation === 'none' ? '' : ` when the caller changes ${mutation}`), { skip: process.platform !== 'darwin' }, async t => {
+  const privateRoot = await mkdtemp('/private/tmp/raycast-packaged-desktop.noindex-')
+  const userData = join(privateRoot, 'user-data')
+  const { child } = inertPackagedChild()
+  Object.defineProperty(child, 'pid', { value: 424242 })
+  const signals: string[] = []
+  Object.assign(child, { kill(signal: string) {
+    signals.push(signal)
+    child.exitCode = 0
+    child.connected = false
+    child.emit('close', 0)
+    return true
+  } })
+  mockPackagedProcessCensus(t)
+  const processKill = t.mock.method(process, 'kill', () => { throw new Error('Foreground FilePicker fake-child test must not signal an OS process') })
+  let spawnInput: { args: string[]; options: { cwd: string; detached: boolean; env: NodeJS.ProcessEnv; stdio: string[] } } | undefined
+  let observed = false
+  t.mock.method(childProcess, 'spawn', ((_executable: string, args: string[], options: { cwd: string; detached: boolean; env: NodeJS.ProcessEnv; stdio: string[] }) => {
+    spawnInput = { args, options }
+    return child
+  }) as unknown as typeof childProcess.spawn)
+  const staleEnvironmentKeys = [
+    'TOCKTEAM_PACKAGED_SMOKE', 'TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF',
+    'TOCKTEAM_LAUNCHER_HIDDEN_VISUAL_PROOF', LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV,
+    'TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE', 'TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF',
+  ]
+  const staleEnv = new Map<string, string | undefined>(staleEnvironmentKeys.map(key => [key, process.env[key]] as const))
+  try {
+    process.env.TOCKTEAM_PACKAGED_SMOKE = '1'
+    process.env.TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF = '1'
+    process.env.TOCKTEAM_LAUNCHER_HIDDEN_VISUAL_PROOF = '1'
+    process.env[LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV] = 'stale'
+    process.env.TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE = 'stale'
+    process.env.TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF = '0'
+    syncBuiltinESMExports()
+    const extraArgs: string[] = [LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG]
+    const launchOptions = {
+      authorization: 'user-approved-main-display', foregroundManualFilePicker: true, inactiveVisualProof: false,
+      workbenchOnly: true, preserveHome: true, flag: '--tockteam-launcher-installed-smoke',
+      env: { TOCKTEAM_INSTALLED_SMOKE: '1' },
+      onSpawn: async (actual: unknown) => {
+        assert.equal(actual, child)
+        assert.equal(child.listenerCount('message'), 0, 'foreground launch must not install the inactive focus-proof client')
+        observed = true
+        throw new Error('stop at the owned spawn boundary')
+      },
+    }
+    const launching = launchPackaged('/not-an-executable', userData, 43210, extraArgs, launchOptions)
+    if (mutation === 'arguments') extraArgs.push('--no-sandbox')
+    if (mutation === 'options') {
+      launchOptions.preserveHome = false
+      launchOptions.env.TOCKTEAM_INSTALLED_SMOKE = '0'
+      launchOptions.onSpawn = async () => { throw new Error('caller replaced the startup observer') }
+    }
+    await assert.rejects(launching, /stop at the owned spawn boundary/u)
+    assert.equal(observed, true)
+    assert.ok(spawnInput)
+    const { args, options } = spawnInput
+    assert.deepEqual(args.slice(0, 3), ['--use-mock-keychain', LAUNCHER_INSTALLED_FIRST_USE_FLAG, LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG])
+    assert.ok(args.includes('--tockteam-launcher-installed-smoke'))
+    assert.equal(args.includes('--tockteam-launcher-packaged-smoke'), false)
+    assert.equal(args.includes('--toggle'), false)
+    assert.equal(args.includes('--no-sandbox'), false, 'Changing caller arguments during setup cannot add Chromium switches')
+    assert.deepEqual(args.filter(argument => argument.includes('-proof')), [LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG])
+    assert.ok(args.includes(`--user-data-dir=${userData}`))
+    assert.ok(args.includes('--remote-debugging-address=127.0.0.1'))
+    assert.ok(args.includes('--remote-debugging-port=43210'))
+    assert.deepEqual(options.stdio, ['ignore', 'pipe', 'pipe', 'ipc'])
+    assert.equal(options.detached, true, 'the foreground command must use the tracked detached-child path')
+    assert.equal(options.env.HOME, process.env.HOME)
+    assert.equal(options.env.TOCKTEAM_INSTALLED_SMOKE, '1')
+    assert.equal(options.env[LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV], '1')
+    assert.equal(options.env.TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF, '1')
+    assert.match(options.env.TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE ?? '', /^[a-f0-9]{64}$/u)
+    assert.equal(options.env.TOCKTEAM_PACKAGED_SMOKE, undefined)
+    assert.equal(options.env.TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF, undefined)
+    assert.equal(options.env.TOCKTEAM_LAUNCHER_HIDDEN_VISUAL_PROOF, undefined)
+    assert.equal(signals.length, 1)
+    assert.equal(hasOwnedChildRetired(child as unknown as ChildProcess, { group: true }), true)
+    assert.equal(processKill.mock.callCount(), 0)
+  } finally {
+    for (const [key, value] of staleEnv) {
+      if (value === undefined) delete process.env[key]
+      else process.env[key] = value
+    }
     t.mock.restoreAll()
     syncBuiltinESMExports()
     await rm(privateRoot, { recursive: true, force: true })

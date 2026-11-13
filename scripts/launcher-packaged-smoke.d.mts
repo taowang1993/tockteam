@@ -36,6 +36,7 @@ export interface PackagedLaunchOptions {
   flag?: string
   env?: NodeJS.ProcessEnv
   inactiveVisualProof?: boolean
+  foregroundManualFilePicker?: boolean
   preserveHome?: boolean
   workbenchOnly?: boolean
   focusProofTimeoutMs?: number
@@ -43,6 +44,14 @@ export interface PackagedLaunchOptions {
 }
 
 export function resolvePackagedLaunchEnvironment(options?: PackagedLaunchOptions, environment?: NodeJS.ProcessEnv): NodeJS.ProcessEnv
+
+export function assertForegroundManualFilePickerLaunch(input: Readonly<{
+  userData: string
+  port: number
+  extraArgs: readonly string[]
+  launchOptions: PackagedLaunchOptions
+  platform?: NodeJS.Platform
+}>): boolean
 
 export function prepareSmokeEnvironmentRoots(disposableRoot: string, temporaryRoot?: string): Promise<readonly string[]>
 
