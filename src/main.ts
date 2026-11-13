@@ -2982,10 +2982,14 @@ function initializeLauncher(): void {
           dialogOwner: window,
           isCurrent: () => !quitting && (!trustedRaycastDenyEffectsProofEnabled || proofCommand) && fieldIsCurrent()
             && !window.isDestroyed() && window.webContents === contents && !contents.isDestroyed() && contents.id === owner.webContentsId && proofOwnerIsCurrent(),
-          choose: options => {
+          choose: async options => {
             // Recheck focus at the queued open; the sheet may take focus after this call.
             if (fixture && (!proofOwnerIsCurrent() || !window.isFocused())) throw new Error('File selection is unavailable')
-            return showUserRaycastFormOpenDialog(window, options, signal)
+            const release = launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
+              ? launcherController?.retainForDialog(owner.webContentsId) : () => {}
+            if (!release) throw new Error('File selection is unavailable')
+            try { return await showUserRaycastFormOpenDialog(window, options, signal) }
+            finally { release() }
           },
         })
       },

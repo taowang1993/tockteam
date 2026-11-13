@@ -33,13 +33,14 @@ const foregroundProof = () => proofModes.resolveLauncherProofMode({
 const proofOrigin = Object.freeze({ extensionId: proofModes.LAUNCHER_OWNED_FILE_PICKER_FIXTURE.extensionId, digest: proofModes.LAUNCHER_OWNED_FILE_PICKER_FIXTURE.digest, command: 'check-files', sessionId: 'a1234567-b123-4123-8123-123456789abc', mode: 'view', launchType: 'userInitiated' })
 
 function ownedPicker(mode: proofModes.LauncherProofMode = foregroundProof(), denyEffects = true) {
-  const state = { focused: true, current: true, destroyed: false, contentsDestroyed: false, role: 'launcher', mainFrame: {}, url: 'file:///private/fixture-only/launcher.html', onOpen: () => {}, result: { canceled: true, filePaths: [] as string[] } }
+  const state = { focused: true, current: true, destroyed: false, contentsDestroyed: false, role: 'launcher', held: 0, mainFrame: {}, url: 'file:///private/fixture-only/launcher.html', onOpen: () => {}, result: { canceled: true, filePaths: [] as string[] } }
   const window = { isDestroyed: () => state.destroyed, isFocused: () => state.focused, webContents: { id: 17, isDestroyed: () => state.contentsDestroyed, getURL: () => state.url, get mainFrame() { return state.mainFrame } } }
   const calls: unknown[][] = []
   const context = {
     quitting: false, trustedRaycastDenyEffectsProofEnabled: denyEffects, launcherProofMode: mode,
     isOwnedFilePickerProofOrigin: proofModes.isOwnedFilePickerProofOrigin,
     launcherWindowRegistry: { roleOf: (actual: unknown) => actual === window ? state.role : undefined },
+    launcherController: { retainForDialog: (id: number) => { assert.equal(id, 17); state.held++; return () => { state.held-- } } },
     BrowserWindow: { getAllWindows: () => [window] }, requestUserRaycastFileSelection,
     showUserRaycastFormOpenDialog: async (...args: unknown[]) => { calls.push(args); state.onOpen(); return state.result },
   }
@@ -139,6 +140,7 @@ test('production file selection is bound to the current launcher window and fini
     quitting: false,
     trustedRaycastDenyEffectsProofEnabled: false,
     launcherProofMode: { installedFirstUse: false, inactive: false, hidden: false },
+    launcherWindowRegistry: { roleOf: () => undefined },
     BrowserWindow: { getAllWindows: () => [window] },
     showUserRaycastFormOpenDialog: show,
     requestUserRaycastFileSelection,
@@ -163,6 +165,7 @@ test('production file selection keeps dialog custody until an aborted native dia
     quitting: false,
     trustedRaycastDenyEffectsProofEnabled: false,
     launcherProofMode: { installedFirstUse: false, inactive: false, hidden: false },
+    launcherWindowRegistry: { roleOf: () => undefined },
     BrowserWindow: { getAllWindows: () => [window] },
     showUserRaycastFormOpenDialog: async (actual: unknown, _options: unknown) => {
       assert.equal(actual, window)
@@ -218,4 +221,58 @@ test('the native Mac panel uses the presentation guard and the exact packaged di
     ['/private/fixture-dist/user-raycast/file-dialog-native.node', window, options.properties, signal],
     [window, options],
   ])
+})
+
+test('FilePicker keeps its launcher visible until the original native sheet settles, including after abort', async () => {
+  let held = 0, visible = true
+  const blur = () => { if (held === 0) visible = false }
+  const window = { isDestroyed: () => false, webContents: { id: 17, isDestroyed: () => false } }
+  const started = Promise.withResolvers<void>(), native = Promise.withResolvers<{ canceled: boolean; filePaths: string[] }>()
+  const context = {
+    ...proofModes,
+    quitting: false, trustedRaycastDenyEffectsProofEnabled: false,
+    launcherProofMode: { installedFirstUse: false, inactive: false, hidden: false },
+    launcherWindowRegistry: { roleOf: (actual: unknown) => actual === window ? 'launcher' : undefined },
+    launcherController: { retainForDialog: (id: number) => { assert.equal(id, 17); held++; return () => { held-- } } },
+    BrowserWindow: { getAllWindows: () => [window] }, requestUserRaycastFileSelection,
+    showUserRaycastFormOpenDialog: async () => { started.resolve(); blur(); return native.promise },
+  }
+  const choose = runInNewContext(binding(), context), controller = new AbortController()
+  const choice = choose({ webContentsId: 17 }, { canChooseFiles: true }, () => true, controller.signal)
+  void choice.catch(() => {})
+  try {
+    await started.promise
+    assert.equal(visible, true, 'Opening the native sheet must not hide the launcher on blur')
+    assert.equal(held, 1)
+    controller.abort()
+    await assert.rejects(choice, /cancelled/u)
+    blur(); assert.equal(visible, true, 'Logical abort keeps the window held until native completion')
+    assert.equal(held, 1)
+    native.resolve({ canceled: false, filePaths: ['/private/fixture-only/late.txt'] })
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(held, 0)
+    blur(); assert.equal(visible, false, 'Normal hide-on-blur resumes after the original sheet settles')
+  } finally {
+    native.resolve({ canceled: true, filePaths: [] })
+    await choice.catch(() => {})
+    await new Promise(resolve => setImmediate(resolve))
+  }
+})
+
+test('FilePicker releases its launcher on native failure and refuses an unavailable launcher owner', async () => {
+  const failed = ownedPicker()
+  failed.state.onOpen = () => { assert.equal(failed.state.held, 1); throw Error('Fixture native failure') }
+  await assert.rejects(failed.call(), /Fixture native failure/u)
+  assert.equal(failed.state.held, 0)
+  for (const launcherController of [undefined, { retainForDialog: () => { throw Error('Dialog owner is unavailable') } }]) {
+    const unavailable = ownedPicker()
+    const choose = runInNewContext(binding(), { ...unavailable.context, launcherController })
+    await assert.rejects(choose({ webContentsId: 17 }, { canChooseFiles: true }, () => true, new AbortController().signal, proofOrigin), /unavailable/u)
+    assert.equal(unavailable.calls.length, 0)
+  }
+  const otherWindow = ownedPicker({ installedFirstUse: false, inactive: false, hidden: false }, false)
+  otherWindow.state.role = 'settings'
+  assert.equal(await otherWindow.call(), null)
+  assert.equal(otherWindow.state.held, 0)
+  assert.equal(otherWindow.calls.length, 1)
 })
