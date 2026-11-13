@@ -15,10 +15,11 @@ import { commandOwnerCommands } from './user-raycast-command-owner-proof.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { LAUNCHER_COLD_COMMAND_LINK_FIXTURE, LAUNCHER_COLD_COMMAND_LINK_PROOF_FLAG, LAUNCHER_INSTALLED_FIRST_USE_FLAG, LAUNCHER_OPEN_URL_COMMAND_LINK_PROOF_FLAG, LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG, LAUNCHER_OWNED_FINDER_ARTWORK_PROOF_FLAG, LAUNCHER_OWNED_FINDER_PRESENTATIONS_PROOF_FLAG, LAUNCHER_OWNED_HUD_PROOF_FLAG, LAUNCHER_OWNED_PREFERENCES_PROOF_FLAG, LAUNCHER_OWNED_WINDOW_CLOSE_PROOF_FLAG, LAUNCHER_OWNED_WINDOW_OPTIONS_PROOF_FLAG, LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
 import { resolvePlaywrightBinding, pngDimensions } from './capture-tocktutor.mjs'
-import { createPrivateMacInstallation } from './raycast-private-installation.mjs'
+import { adoptPrivateMacInstallation, createPrivateMacInstallation } from './raycast-private-installation.mjs'
 import { fingerprintMacBundle, fingerprintMacBundleFile } from './raycast-private-bundle.mjs'
 import { prepareBuildStorageProof, runBuildStorageProof } from './raycast-build-storage-proof-scene.mjs'
 import { createOwnedFilePickerSetupOwnership } from './raycast-owned-file-picker-setup.mjs'
+import { readOwnedFilePickerPreparation, writeOwnedFilePickerPreparation } from './raycast-owned-file-picker-preparation.mjs'
 import { readPrivateSavedMenuRestoreModule, verifyPackagedSavedMenuRestore } from './raycast-saved-menu-restore-proof-scene.mjs'
 import { observeOwnedHudWindow } from './raycast-owned-hud-observation.mjs'
 import { assertSystemUrlDeliveryMode, assertSystemUrlPermissionMode } from './raycast-system-url-delivery-proof.mjs'
@@ -87,18 +88,26 @@ export function packagedProofScene({ storageOnly = false, imageOnly = false, nat
 }
 
 /** A mode flag records the caller's separate approval step; it does not query or grant macOS permission. */
-export function assertOwnedFilePickerMode({ scene, foregroundMainDisplayApproved = false, mainDisplayAuthorized = false, disposableInstalled = false, singleInstall = false, inputRoot, extendedDisplay = false } = {}) {
+export function assertOwnedFilePickerMode({ scene, foregroundMainDisplayApproved = false, mainDisplayAuthorized = false, disposableInstalled = false, singleInstall = false, inputRoot, extendedDisplay = false, prepareOnly = false, preparedPath, preparedSha256 } = {}) {
   const selected = scene === 'owned-file-picker'
   assert.equal(typeof extendedDisplay, 'boolean', 'Owned FilePicker extended display marker must be a boolean')
   assert.ok(!extendedDisplay || selected, 'Owned FilePicker extended display marker is exclusive to its scene')
-  assert.equal(foregroundMainDisplayApproved, selected, 'Foreground approval flag is exclusive to the owned FilePicker scene')
+  assert.equal(typeof prepareOnly, 'boolean', 'Owned FilePicker preparation marker must be a boolean')
+  assert.ok(!prepareOnly || selected, 'Owned FilePicker preparation is exclusive to its scene')
+  assert.equal(foregroundMainDisplayApproved, selected && !prepareOnly, 'Foreground approval flag is exclusive to the owned FilePicker runtime')
+  assert.ok(!prepareOnly || !mainDisplayAuthorized, 'File-only preparation must not assert foreground display approval')
+  if (preparedPath !== undefined || preparedSha256 !== undefined) {
+    assert.ok(selected && !prepareOnly, 'Prepared FilePicker input is exclusive to its runtime')
+    assert.ok(typeof preparedPath === 'string' && preparedPath.length > 0 && isAbsolute(preparedPath) && resolve(preparedPath) === preparedPath, 'Prepared FilePicker path must be canonical and absolute')
+    assert.match(preparedSha256 ?? '', /^[a-f0-9]{64}$/u, 'Prepared FilePicker requires a SHA-256 digest')
+  }
   if (selected) {
     assert.ok(typeof inputRoot === 'string' && inputRoot.length > 0 && resolve(inputRoot) === inputRoot,
       'The owned FilePicker scene requires a nonempty canonical --owned-file-picker-input-root')
   } else {
     assert.ok(inputRoot === undefined, '--owned-file-picker-input-root is exclusive to the owned FilePicker scene')
   }
-  if (selected) assert.ok(mainDisplayAuthorized && disposableInstalled && singleInstall,
+  if (selected) assert.ok((prepareOnly || mainDisplayAuthorized) && disposableInstalled && singleInstall,
     'Owned FilePicker requires --main-display-authorized, --foreground-main-display-approved, --disposable-installed, and --single-install')
   return selected
 }
@@ -293,8 +302,14 @@ const profileInventory = root => {
   visit('');return entries
 }
 
+const protectedProofPaths = () => {
+  const tracked=execFileSync('/usr/bin/git',['ls-files','-z'],{cwd:repo,maxBuffer:4*1024*1024,timeout:30000}).toString().split('\0').filter(Boolean)
+  const outputs=packagedProofFiles(join(repo,'dist')).map(path=>path.slice(repo.length+1))
+  return [...new Set([...tracked,...outputs])].filter(path=>lstatSync(join(repo,path)).isFile()).map(path=>join(repo,path))
+}
+
 async function main(){
-  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'foreground-main-display-approved':{type:'boolean'},'owned-file-picker-only':{type:'boolean'},'owned-file-picker-extended-display':{type:'boolean'},'owned-file-picker-input-root':{type:'string'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'wider-raster-images':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-svg-artwork-only':{type:'boolean'},'native-svg-observer':{type:'string'},'native-svg-observer-sha256':{type:'string'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'command-nicknames-only':{type:'boolean'},'command-visibility-only':{type:'boolean'},'command-arguments-only':{type:'boolean'},'form-editing-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'},'no-view-lifecycle-only':{type:'boolean'},'no-view-feedback-only':{type:'boolean'},'no-view-scheduler-only':{type:'boolean'},'bundled-installed-only':{type:'boolean'},'reviewed-installed-only':{type:'boolean'},'reviewed-installed-guards-only':{type:'boolean'},'reviewed-installed-color-menu-only':{type:'boolean'},'reviewed-installed-notion-default-only':{type:'boolean'},'reviewed-runtime-approved':{type:'boolean'},'cold-command-link-only':{type:'boolean'},'warm-command-link-only':{type:'boolean'},'open-url-command-link-only':{type:'boolean'},'system-url-helper-proof':{type:'string'},'system-url-helper-proof-sha256':{type:'string'},'system-url-delivery-approved':{type:'boolean'},'system-url-permission-only':{type:'boolean'},'system-url-permission-helper-proof':{type:'string'},'system-url-permission-helper-proof-sha256':{type:'string'},'system-url-permission-approved':{type:'boolean'},'date-controls-only':{type:'boolean'},'form-presentation-only':{type:'boolean'},'preferences-editor-only':{type:'boolean'},'command-preferences-only':{type:'boolean'},'extension-actions-only':{type:'boolean'},'sdk-storage-only':{type:'boolean'},'sdk-environment-only':{type:'boolean'},'sdk-toast-only':{type:'boolean'},'sdk-toast-expiry-only':{type:'boolean'},'sdk-toast-menu-only':{type:'boolean'},'date-appearance':{type:'string'},'owned-window-close-only':{type:'boolean'},'owned-window-options-only':{type:'boolean'},'owned-finder-artwork-only':{type:'boolean'},'owned-finder-presentations-only':{type:'boolean'},'owned-hud-only':{type:'boolean'},'collection-viewport-only':{type:'boolean'},'collection-grid-only':{type:'boolean'},'collection-grid-artwork-source':{type:'string'},'detail-only':{type:'boolean'},'detail-media-only':{type:'boolean'},'install-approval-only':{type:'boolean'},'submenu-form-only':{type:'boolean'},'collection-choices-only':{type:'boolean'},'collection-grid-color-svg-only':{type:'boolean'},'collection-empty-view-only':{type:'boolean'}}})
+  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'foreground-main-display-approved':{type:'boolean'},'owned-file-picker-only':{type:'boolean'},'owned-file-picker-extended-display':{type:'boolean'},'owned-file-picker-input-root':{type:'string'},'prepare-owned-file-picker':{type:'boolean'},'prepared-owned-file-picker':{type:'string'},'prepared-owned-file-picker-sha256':{type:'string'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'wider-raster-images':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-svg-artwork-only':{type:'boolean'},'native-svg-observer':{type:'string'},'native-svg-observer-sha256':{type:'string'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'command-nicknames-only':{type:'boolean'},'command-visibility-only':{type:'boolean'},'command-arguments-only':{type:'boolean'},'form-editing-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'},'no-view-lifecycle-only':{type:'boolean'},'no-view-feedback-only':{type:'boolean'},'no-view-scheduler-only':{type:'boolean'},'bundled-installed-only':{type:'boolean'},'reviewed-installed-only':{type:'boolean'},'reviewed-installed-guards-only':{type:'boolean'},'reviewed-installed-color-menu-only':{type:'boolean'},'reviewed-installed-notion-default-only':{type:'boolean'},'reviewed-runtime-approved':{type:'boolean'},'cold-command-link-only':{type:'boolean'},'warm-command-link-only':{type:'boolean'},'open-url-command-link-only':{type:'boolean'},'system-url-helper-proof':{type:'string'},'system-url-helper-proof-sha256':{type:'string'},'system-url-delivery-approved':{type:'boolean'},'system-url-permission-only':{type:'boolean'},'system-url-permission-helper-proof':{type:'string'},'system-url-permission-helper-proof-sha256':{type:'string'},'system-url-permission-approved':{type:'boolean'},'date-controls-only':{type:'boolean'},'form-presentation-only':{type:'boolean'},'preferences-editor-only':{type:'boolean'},'command-preferences-only':{type:'boolean'},'extension-actions-only':{type:'boolean'},'sdk-storage-only':{type:'boolean'},'sdk-environment-only':{type:'boolean'},'sdk-toast-only':{type:'boolean'},'sdk-toast-expiry-only':{type:'boolean'},'sdk-toast-menu-only':{type:'boolean'},'date-appearance':{type:'string'},'owned-window-close-only':{type:'boolean'},'owned-window-options-only':{type:'boolean'},'owned-finder-artwork-only':{type:'boolean'},'owned-finder-presentations-only':{type:'boolean'},'owned-hud-only':{type:'boolean'},'collection-viewport-only':{type:'boolean'},'collection-grid-only':{type:'boolean'},'collection-grid-artwork-source':{type:'string'},'detail-only':{type:'boolean'},'detail-media-only':{type:'boolean'},'install-approval-only':{type:'boolean'},'submenu-form-only':{type:'boolean'},'collection-choices-only':{type:'boolean'},'collection-grid-color-svg-only':{type:'boolean'},'collection-empty-view-only':{type:'boolean'}}})
   const singleInstall=values['single-install']===true
   const reviewedInstalledOnly=values['reviewed-installed-only']===true
   const reviewedInstalledGuardsOnly=values['reviewed-installed-guards-only']===true
@@ -315,8 +330,10 @@ async function main(){
   const foregroundMainDisplayApproved=values['foreground-main-display-approved']===true
   const ownedFilePickerExtendedDisplay=values['owned-file-picker-extended-display']===true
   const ownedFilePickerInputRoot=values['owned-file-picker-input-root']
+  const prepareOwnedFilePickerOnly=values['prepare-owned-file-picker']===true
+  const preparedOwnedFilePickerPath=values['prepared-owned-file-picker'],preparedOwnedFilePickerSha256=values['prepared-owned-file-picker-sha256']
   const ownedFilePickerOnly=assertOwnedFilePickerMode({scene,foregroundMainDisplayApproved,extendedDisplay:ownedFilePickerExtendedDisplay,mainDisplayAuthorized:values['main-display-authorized']===true,
-    disposableInstalled,singleInstall,inputRoot:ownedFilePickerInputRoot})
+    disposableInstalled,singleInstall,inputRoot:ownedFilePickerInputRoot,prepareOnly:prepareOwnedFilePickerOnly,preparedPath:preparedOwnedFilePickerPath,preparedSha256:preparedOwnedFilePickerSha256})
   const savedMenuRestoreOnly=scene==='saved-menu-restore'
   const bundledInstalledOnly=scene==='bundled-installed'
   const coldCommandLinkOnly=scene==='cold-command-link'
@@ -440,7 +457,8 @@ async function main(){
   assert.ok(!(emptyNative&&disposableInstalled),'Native-only scenes require the direct private signed app')
   assert.ok(nativeSVGArtworkOnly||(values['native-svg-observer']===undefined&&values['native-svg-observer-sha256']===undefined),'Native SVG observer options require --native-svg-artwork-only')
   if(nativeSVGArtworkOnly)assert.ok(typeof values['native-svg-observer']==='string'&&typeof values['native-svg-observer-sha256']==='string','A private SVG observer proof is required')
-  assert.equal(values['main-display-authorized'],true,'Requires direct human main-display authorization');assert.equal(process.platform,'darwin')
+  if(!prepareOwnedFilePickerOnly)assert.equal(values['main-display-authorized'],true,'Requires direct human main-display authorization')
+  assert.equal(process.platform,'darwin')
   const nativeSVGScene=nativeSVGArtworkOnly?await import('./raycast-native-svg-artwork-proof-scene.mjs'):undefined
   const nativeSVGObserver=nativeSVGArtworkOnly?nativeSVGScene.readPrivateNativeSVGObserver(values['native-svg-observer'],values['native-svg-observer-sha256']):undefined
   const reviewedScene=reviewedInstalled?await import('./raycast-reviewed-installed-proof-scene.mjs'):undefined
@@ -470,18 +488,26 @@ async function main(){
   const reviewedGuards=reviewedInstalledGuards?await import('./raycast-reviewed-installed-guards.mjs'):undefined
   reviewedScene?.assertReviewedInstalledPackage(pkg,asarSha256,reviewedPackage)
   const bundledIdentities=bundledScene?.readBundledInstalledInputs(pkg.privateApp,asarSha256)
+  const filePickerPreparationBindings=ownedFilePickerOnly?{
+    sourceRevision:execFileSync('/usr/bin/git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),
+    packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256']},
+    playwrightModule:values['playwright-module']??null,extendedDisplay:ownedFilePickerExtendedDisplay,home:process.env.HOME,node:process.execPath,
+  }:undefined
+  const preparedOwnedFilePicker=preparedOwnedFilePickerPath?readOwnedFilePickerPreparation({path:preparedOwnedFilePickerPath,sha256:preparedOwnedFilePickerSha256,
+    bindings:filePickerPreparationBindings,inputRoot:ownedFilePickerInputRoot,inputSnapshot:ownedFilePickerInputSnapshot,protectedPaths:protectedProofPaths()}):undefined
   let privateInstall,root,profileRoot
   if(ownedFilePickerOnly){
-    profileRoot=mkdtempSync('/tmp/raycast-packaged-desktop.noindex-')
+    profileRoot=preparedOwnedFilePicker?.profileRoot??mkdtempSync('/tmp/raycast-packaged-desktop.noindex-')
     pendingOwnedFilePickerProfileRoot=profileRoot
     profileRoot=realpathSync(profileRoot)
     pendingOwnedFilePickerProfileRoot=profileRoot
-    setupOwnership=createOwnedFilePickerSetupOwnership({root:profileRoot})
+    setupOwnership=createOwnedFilePickerSetupOwnership({root:profileRoot,receiptName:preparedOwnedFilePicker?'runtime-prelaunch-ownership.json':undefined})
     pendingOwnedFilePickerSetup=setupOwnership
     setupOwnership.publish()
-    const installationRoot=mkdtempSync(join(repo,'.cache/raycast-installed-proof.noindex-'))
+    const installationRoot=preparedOwnedFilePicker?dirname(preparedOwnedFilePicker.root):mkdtempSync(join(repo,'.cache/raycast-installed-proof.noindex-'))
     setupOwnership.registerDirectory(installationRoot,'private-installation-root')
-    privateInstall=createPrivateMacInstallation({root:installationRoot,source:pkg.privateApp,asarSha256,bundle:pkg.bundle})
+    const installationOptions={root:installationRoot,source:pkg.privateApp,asarSha256,bundle:pkg.bundle}
+    privateInstall=preparedOwnedFilePicker?await adoptPrivateMacInstallation({...installationOptions,prepared:preparedOwnedFilePicker.installationReference}):createPrivateMacInstallation(installationOptions)
     setupOwnership.registerDirectory(privateInstall.root,'private-installation-transition-root')
     setupOwnership.registerDirectory(join(privateInstall.root,'Applications'),'private-installation-applications')
     setupOwnership.registerDirectory(privateInstall.backupDirectory,'private-installation-backups')
@@ -495,10 +521,10 @@ async function main(){
   if(!ownedFilePickerOnly)profileRoot=(ownedWindowCloseOnly||ownedWindowOptionsOnly||ownedFinderArtworkOnly||ownedFinderPresentationsOnly||ownedHudOnly||commandPreferencesOnly)&&privateInstall?realpathSync(mkdtempSync('/tmp/raycast-packaged-desktop.noindex-')):root
   const userData=join(profileRoot,'user-data'),fixture=join(root,'first-party-command'),output=join(root,'unpublished'),deadline=Date.now()+(privateInstall?1800000:600000)
   for(const path of emptyNative||savedMenuRestoreOnly||bundledInstalledOnly||systemUrlPermissionOnly?[userData,output]:[userData,fixture,output]){
-    mkdirSync(path,{mode:0o700})
+    if(!preparedOwnedFilePicker)mkdirSync(path,{mode:0o700})
     if(ownedFilePickerOnly)setupOwnership.registerDirectory(path,path===userData?'private-user-data-root':path===fixture?'first-party-fixture-root':'unpublished-output-root')
   }
-  if(!emptyNative&&!savedMenuRestoreOnly&&!systemUrlPermissionOnly)save(join(userData,'skins.json'),datePreferences ?? {activeId:null,fallbackTheme:'dark'})
+  if(!preparedOwnedFilePicker&&!emptyNative&&!savedMenuRestoreOnly&&!systemUrlPermissionOnly)save(join(userData,'skins.json'),datePreferences ?? {activeId:null,fallbackTheme:'dark'})
   if(bundledScene)await bundledScene.prepareBundledInstalledProof(userData)
   const storageFixtures=storageOnly?prepareBuildStorageProof(userData):undefined
   const imageScene=imageOnly?await import('./raycast-image-proof-scene.mjs'):undefined
@@ -509,16 +535,20 @@ async function main(){
   const artworkScene=artworkOnly?await import('./raycast-native-artwork-proof-scene.mjs'):undefined
   let install,candidate,ownedFilePickerInputs
   if(ownedFilePickerOnly){
-    const preparedInputs=ownedFilePickerScene.prepareOwnedFilePickerFixture(fixture,ownedFilePickerInputRoot)
+    const preparedInputs=preparedOwnedFilePicker?.inputs??ownedFilePickerScene.prepareOwnedFilePickerFixture(fixture,ownedFilePickerInputRoot)
     assert.deepEqual(preparedInputs.source,ownedFilePickerInputSnapshot,'Owned FilePicker inputs changed after pre-allocation validation')
     ownedFilePickerInputs=preparedInputs
     const extensionStateParent=join(userData,'launcher')
-    mkdirSync(extensionStateParent,{mode:0o700})
+    if(!preparedOwnedFilePicker)mkdirSync(extensionStateParent,{mode:0o700})
     setupOwnership.registerDirectory(extensionStateParent,'extension-state-parent')
     install=new UserRaycastInstall(join(userData,'launcher/user-raycast-install'))
-    candidate=install.prepare(fixture,ownedFilePickerScene.OWNED_FILE_PICKER_COMMAND)
+    if(preparedOwnedFilePicker){
+      const state=install.status()
+      assert.deepEqual([state.installed,state.enabled,state.digest,state.candidate?.command],[true,true,ownedFilePickerScene.OWNED_FILE_PICKER_DIGEST,ownedFilePickerScene.OWNED_FILE_PICKER_COMMAND],'Prepared FilePicker approval state changed')
+      candidate=state.candidate
+    }else candidate=install.prepare(fixture,ownedFilePickerScene.OWNED_FILE_PICKER_COMMAND)
     assert.equal(candidate.digest,ownedFilePickerScene.OWNED_FILE_PICKER_DIGEST,'Owned FilePicker command digest changed')
-    install.approve(candidate.digest);install.enable()
+    if(!preparedOwnedFilePicker){install.approve(candidate.digest);install.enable()}
     setupOwnership.registerDirectory(join(userData,'launcher/user-raycast-install'),'approved-extension-install-root')
   }
   if(!storageOnly&&!emptyNative&&!savedMenuRestoreOnly&&!signedCommandScene&&!bundledInstalledOnly&&!reviewedInstalled&&!systemUrlPermissionOnly){
@@ -528,11 +558,24 @@ async function main(){
   }
   install=new UserRaycastInstall(join(userData,'launcher/user-raycast-install'));candidate=install.prepare(fixture,'show');install.approve(candidate.digest);if(!iconEditorOnly)install.enable()
   }
-  const tracked=execFileSync('/usr/bin/git',['ls-files','-z'],{cwd:repo,maxBuffer:4*1024*1024,timeout:30000}).toString().split('\0').filter(Boolean),outputs=packagedProofFiles(join(repo,'dist')).map(path=>path.slice(repo.length+1))
-  const protectedFiles=[...new Set([...tracked,...outputs])].filter(path=>lstatSync(join(repo,path)).isFile()).map(path=>({path:join(repo,path),sha256:fileHash(join(repo,path))}))
-  save(join(root,'protected-files.json'),protectedFiles)
+  const protectedFiles=preparedOwnedFilePicker?.protectedFiles??protectedProofPaths().map(path=>({path,sha256:fileHash(path)}))
+  if(!preparedOwnedFilePicker)save(join(root,'protected-files.json'),protectedFiles)
+  if(prepareOwnedFilePickerOnly){
+    const controller=new AbortController(),handlers=new Map(['SIGINT','SIGTERM','SIGHUP'].map(signal=>[signal,()=>controller.abort(Error('File-only preparation interrupted: '+signal))]))
+    for(const [signal,handler]of handlers)process.on(signal,handler)
+    try{
+      console.log(JSON.stringify({phase:'preparing-owned-file-picker-installation',root,isolatedProfileRoot:profileRoot,appSpawned:false}))
+      await privateInstall.install(controller.signal)
+      const installationReference=await privateInstall.prepareForHandoff(controller.signal)
+      const prepared=writeOwnedFilePickerPreparation({root,profileRoot,inputs:ownedFilePickerInputs,installationReference,bindings:filePickerPreparationBindings,protectedFiles})
+      console.log(JSON.stringify({phase:'owned-file-picker-prepared',...prepared,root,isolatedProfileRoot:profileRoot,appSpawned:false,foregroundApprovalAsserted:false,checksPassed:false,nativeAcceptance:false}))
+      pendingOwnedFilePickerSetup=undefined;pendingOwnedFilePickerProfileRoot=undefined
+      return
+    }finally{for(const [signal,handler]of handlers)process.removeListener(signal,handler)}
+  }
   const report={startedAt:new Date().toISOString(),sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),root,authorization:ownedFilePickerExtendedDisplay?{text:'You can use the extended display now.',date:'2026-11-13',provider:'user-authorized-extended-display',extendedDisplayGuardUsed:true}:{text:'You can use the main display.',date:'2026-10-26',provider:'user-authorized-main-display',extendedDisplayGuardUsed:false},packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256'],sourceAsar,sourceNative,asar,asarSha256,nativePath,nativeSha256,bundle:pkg.bundle},privateInstallation:privateInstall?{source:pkg.privateApp,destination:runtimeApp,systemInstallation:false,singleInstall,sameArtifactReinstall:!singleInstall,skippedTransitionRequest:singleInstall?'same-artifact-reinstall-and-forced-final-validation-rollback':null,transactions:[]}:undefined,systemUrlPermissionOnly,permissionPromptApproval:systemUrlPermissionOnly?permissionApproval:undefined,storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeSVGArtworkOnly,nativeSVGObserver,nativeOwnerOnly,nativeQuitOnly,nativeOwnerModule,iconFixtures,commandDigest:candidate?.digest,ownedFilePickerOnly,foregroundApprovalAssertion:ownedFilePickerOnly?{requiredFlag:'--foreground-main-display-approved',supplied:true,extendedDisplayRequested:ownedFilePickerExtendedDisplay,permissionStateQueried:false,approvalReceiptVerified:false}:undefined,ownedFilePicker:ownedFilePickerOnly?{fixture:ownedFilePickerInputs,manualInteractionOnly:true,manualInteractionScope:'native-picker-and-normal-quit',commandSetupMode:'owned-renderer',normalQuitRequired:true,mainFaultObserver:'not-installed',nativeCancelEventObserved:false,manualCancelConfirmation:'not-collected-by-runner'}:undefined,sessions:[],captures:[],errors:[],failedRequests:[],checksPassed:false,cleanupPassed:false,publication:false}
   if(profileRoot!==root)report.isolatedProfileRoot=profileRoot
+  if(preparedOwnedFilePicker)report.privateInstallation.preparedCopy={path:preparedOwnedFilePickerPath,sha256:preparedOwnedFilePickerSha256,adoptedWithoutRecopy:true}
   let child,sender,launched,browser,page,cdp,imageServer,reviewedFixtures,securityAgentAppeared=false
   const systemUrlChildren=new Set()
   const appExits=new WeakMap(),observed=new Map(),commandSceneChildren=new Map(),progress=createPackagedProofProgress(root,{baseline:census()})
@@ -818,7 +861,11 @@ async function main(){
       report.checksPassed=true
       return
     }
-    if(privateInstall){phase('initial-installation');report.privateInstallation.transactions.push({phase:'initial',...await privateInstall.install(signal)});assert.equal(fileHash(nativePath),nativeSha256)}
+    if(privateInstall){
+      if(privateInstall.adoptedPreparedCopy){phase('prepared-installation-adopted');report.privateInstallation.transactions.push({phase:'prepared-adoption',destination:runtimeApp,asarSha256,adoptedWithoutRecopy:true})}
+      else{phase('initial-installation');report.privateInstallation.transactions.push({phase:'initial',...await privateInstall.install(signal)})}
+      assert.equal(fileHash(nativePath),nativeSha256)
+    }
     if(systemUrlPermissionOnly){
       const session=await start(signal,1)
       const original=child

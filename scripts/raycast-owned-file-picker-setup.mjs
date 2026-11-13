@@ -29,9 +29,10 @@ function writeAll(fd, bytes) {
   }
 }
 
-export function createOwnedFilePickerSetupOwnership({ root } = {}) {
+export function createOwnedFilePickerSetupOwnership({ root, receiptName = RECEIPT_NAME } = {}) {
+  assert.ok([RECEIPT_NAME, 'runtime-prelaunch-ownership.json'].includes(receiptName), 'Unexpected FilePicker ownership receipt name')
   const rootIdentity = directoryIdentity(root, 'FilePicker setup receipt root')
-  const receiptPath = join(root, RECEIPT_NAME)
+  const receiptPath = join(root, receiptName)
   const roots = [{ path: root, purpose: 'profile-and-proof-root', identity: rootIdentity, status: 'owned' }]
   let receiptIdentity
   let receiptVersion
