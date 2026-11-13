@@ -294,7 +294,7 @@ import { createDesktopAppUpdater, type DesktopAppUpdater } from './app-update.ts
 import { migrateLegacyDesktopState } from './data-root.ts'
 import { RuntimeStartCancelledError, RuntimeStartGate } from './runtime-start-gate.ts'
 import { installLauncherFocusProof, type LauncherFocusProofApp, type LauncherFocusProofChannel } from './launcher-focus-proof.ts'
-import { isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, isOwnedHudProofPresentation, resolveLauncherProofMode } from './launcher-proof-mode.ts'
+import { isOwnedFilePickerProofOrigin, isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, isOwnedHudProofPresentation, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, resolveLauncherProofMode } from './launcher-proof-mode.ts'
 import {
   handleUnexpectedRuntimeExit,
   stopLiveRuntimeForMarketplace,
@@ -330,6 +330,7 @@ const launcherProofMode = resolveLauncherProofMode({
   explicitUserDataDir: app.commandLine.hasSwitch('user-data-dir'),
   userDataDir: app.commandLine.getSwitchValue('user-data-dir'),
   inactiveRequested: process.env.TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF === '1',
+  foregroundApprovalRequested: process.env[LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV] === '1',
   hiddenRequested: launcherHiddenVisualProofRequest === '1',
   ipcConnected: typeof process.send === 'function' && process.connected === true,
   isPackaged: app.isPackaged,
@@ -2967,15 +2968,25 @@ function initializeLauncher(): void {
         formats: () => clipboard.availableFormats(), text: () => clipboard.readText(), html: () => clipboard.readHTML(),
         fileURL: () => clipboard.read('public.file-url'),
       }),
-      chooseFiles: async (owner, options, fieldIsCurrent, signal) => {
+      chooseFiles: async (owner, options, fieldIsCurrent, signal, origin) => {
         const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
         if (!window) throw new Error('File selection is unavailable')
+        const fixture = launcherProofMode.ownedFilePicker, proofCommand = isOwnedFilePickerProofOrigin(launcherProofMode, origin)
+        const contents = window.webContents, frame = fixture ? contents.mainFrame : undefined, url = fixture ? contents.getURL() : undefined
+        const proofOwnerIsCurrent = () => !fixture || proofCommand
+          && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
+          && contents.mainFrame === frame && contents.getURL() === url
+        if (fixture && (!proofOwnerIsCurrent() || !window.isFocused())) throw new Error('File selection is unavailable')
         return requestUserRaycastFileSelection(options, {
           signal,
           dialogOwner: window,
-          isCurrent: () => !quitting && !trustedRaycastDenyEffectsProofEnabled && fieldIsCurrent()
-            && !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId,
-          choose: options => showUserRaycastFormOpenDialog(window, options, signal),
+          isCurrent: () => !quitting && (!trustedRaycastDenyEffectsProofEnabled || proofCommand) && fieldIsCurrent()
+            && !window.isDestroyed() && window.webContents === contents && !contents.isDestroyed() && contents.id === owner.webContentsId && proofOwnerIsCurrent(),
+          choose: options => {
+            // Recheck focus at the queued open; the sheet may take focus after this call.
+            if (fixture && (!proofOwnerIsCurrent() || !window.isFocused())) throw new Error('File selection is unavailable')
+            return showUserRaycastFormOpenDialog(window, options, signal)
+          },
         })
       },
       ...callbacks,

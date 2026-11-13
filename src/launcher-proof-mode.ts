@@ -6,6 +6,7 @@ import { isUserRaycastDeepLinkProtocol, parseUserRaycastDeepLink } from './user-
 import type { UserRaycastCandidate } from './user-raycast-install.ts'
 import type { UserRaycastCommandLaunch } from './user-raycast-launch.ts'
 import type { UserRaycastHudPresenter } from './user-raycast-hud-contract.ts'
+import type { UserRaycastCommandLaunchOrigin } from './user-raycast-manager.ts'
 
 export const LAUNCHER_INSTALLED_FIRST_USE_FLAG = '--tockteam-launcher-installed-first-use-smoke'
 export const LAUNCHER_COLD_COMMAND_LINK_PROOF_FLAG = '--tockteam-launcher-cold-command-link-proof'
@@ -192,6 +193,13 @@ export function resolveLauncherProofMode(options: LauncherProofModeOptions): Lau
 }
 
 type FinderProofCommand = Pick<UserRaycastCandidate, 'extensionId' | 'command' | 'digest'>
+
+export function isOwnedFilePickerProofOrigin(mode: LauncherProofMode, origin: UserRaycastCommandLaunchOrigin | undefined): boolean {
+  const fixture = mode.ownedFilePicker
+  return mode.installedFirstUse && !mode.inactive && !mode.hidden && fixture !== undefined && !!origin
+    && origin.extensionId === fixture.extensionId && origin.digest === fixture.digest
+    && fixture.commands.some(command => origin.command === command) && origin.mode === 'view' && origin.launchType === 'userInitiated'
+}
 
 function matchesProofCommand(candidate: FinderProofCommand, fixture: FinderProofCommand): boolean {
   return candidate.extensionId === fixture.extensionId && candidate.command === fixture.command && candidate.digest === fixture.digest

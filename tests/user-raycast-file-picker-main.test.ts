@@ -4,13 +4,14 @@ import { join } from 'node:path'
 import { runInNewContext } from 'node:vm'
 import { test } from 'node:test'
 import ts from 'typescript'
+import * as proofModes from '../src/launcher-proof-mode.ts'
 import { requestUserRaycastFileSelection } from '../src/user-raycast-file-picker.ts'
 
-function binding(name: 'chooseFiles' | 'showUserRaycastFormOpenDialog' = 'chooseFiles'): string {
+function binding(name: 'chooseFiles' | 'showUserRaycastFormOpenDialog' | 'launcherProofMode' = 'chooseFiles'): string {
   const source = ts.createSourceFile('main.ts', readFileSync(new URL('../src/main.ts', import.meta.url), 'utf8'), ts.ScriptTarget.ES2024, true)
   const found: string[] = []
   const visit = (node: ts.Node): void => {
-    if (name === 'showUserRaycastFormOpenDialog' && ts.isVariableDeclaration(node) && node.name.getText(source) === name && node.initializer) {
+    if (name !== 'chooseFiles' && ts.isVariableDeclaration(node) && node.name.getText(source) === name && node.initializer) {
       found.push(node.initializer.getText(source))
     }
     if (name === 'chooseFiles' && ts.isNewExpression(node) && node.expression.getText(source) === 'UserRaycastManager') {
@@ -23,6 +24,107 @@ function binding(name: 'chooseFiles' | 'showUserRaycastFormOpenDialog' = 'choose
   return ts.transpileModule(`(${found[0]})`, { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText
 }
 
+const proofUserDataDir = '/private/tmp/raycast-packaged-desktop.noindex-Picker1/user-data'
+const foregroundProof = () => proofModes.resolveLauncherProofMode({
+  isPackaged: true, packagedSmokeEnabled: true, inactiveRequested: false, foregroundApprovalRequested: true,
+  denyEffectsRequested: true, ipcConnected: true, nonce: 'a'.repeat(64), explicitUserDataDir: true, userDataDir: proofUserDataDir,
+  argv: ['electron', proofModes.LAUNCHER_INSTALLED_FIRST_USE_FLAG, '--user-data-dir=' + proofUserDataDir, proofModes.LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG],
+})
+const proofOrigin = Object.freeze({ extensionId: proofModes.LAUNCHER_OWNED_FILE_PICKER_FIXTURE.extensionId, digest: proofModes.LAUNCHER_OWNED_FILE_PICKER_FIXTURE.digest, command: 'check-files', sessionId: 'a1234567-b123-4123-8123-123456789abc', mode: 'view', launchType: 'userInitiated' })
+
+function ownedPicker(mode: proofModes.LauncherProofMode = foregroundProof(), denyEffects = true) {
+  const state = { focused: true, current: true, destroyed: false, contentsDestroyed: false, role: 'launcher', mainFrame: {}, url: 'file:///private/fixture-only/launcher.html', onOpen: () => {}, result: { canceled: true, filePaths: [] as string[] } }
+  const window = { isDestroyed: () => state.destroyed, isFocused: () => state.focused, webContents: { id: 17, isDestroyed: () => state.contentsDestroyed, getURL: () => state.url, get mainFrame() { return state.mainFrame } } }
+  const calls: unknown[][] = []
+  const context = {
+    quitting: false, trustedRaycastDenyEffectsProofEnabled: denyEffects, launcherProofMode: mode,
+    isOwnedFilePickerProofOrigin: proofModes.isOwnedFilePickerProofOrigin,
+    launcherWindowRegistry: { roleOf: (actual: unknown) => actual === window ? state.role : undefined },
+    BrowserWindow: { getAllWindows: () => [window] }, requestUserRaycastFileSelection,
+    showUserRaycastFormOpenDialog: async (...args: unknown[]) => { calls.push(args); state.onOpen(); return state.result },
+  }
+  const choose = runInNewContext(binding(), context) as (...args: unknown[]) => Promise<unknown>
+  const call = (origin: unknown = proofOrigin, signal = new AbortController().signal, owner = { webContentsId: 17 }) => choose(owner, { canChooseFiles: true }, () => state.current, signal, origin)
+  return { call, state, calls, context, window }
+}
+
+test('Main admits the owned FilePicker only after parsing the explicit foreground marker', () => {
+  const env = { TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF: '1', TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE: 'a'.repeat(64) } as Record<string, string | undefined>
+  const context = {
+    ...proofModes,
+    app: { isPackaged: true, commandLine: { hasSwitch: () => true, getSwitchValue: () => proofUserDataDir } },
+    launcherHiddenVisualProofRequest: undefined, launcherPackagedSmokeEnabled: true,
+    process: { connected: true, send: () => {}, env, argv: ['electron', proofModes.LAUNCHER_INSTALLED_FIRST_USE_FLAG, '--user-data-dir=' + proofUserDataDir, proofModes.LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG] },
+  }
+  env[proofModes.LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV] = '1'
+  assert.deepEqual(runInNewContext(binding('launcherProofMode'), context), foregroundProof())
+  for (const marker of [undefined, '0', 'yes']) {
+    env[proofModes.LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV] = marker
+    assert.throws(() => runInNewContext(binding('launcherProofMode'), context), /file-picker proof/u)
+  }
+  env[proofModes.LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV] = '1'
+  context.process.argv.pop()
+  env.TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF = '1'
+  assert.throws(() => runInNewContext(binding('launcherProofMode'), context), /approval requires its dedicated mode/u)
+})
+
+test('Main limits the owned FilePicker to the pinned current command and focused owner', async () => {
+  for (const command of proofModes.LAUNCHER_OWNED_FILE_PICKER_FIXTURE.commands) {
+    const f = ownedPicker()
+    const controller = new AbortController()
+    assert.equal(await f.call({ ...proofOrigin, command }, controller.signal), null)
+    assert.equal(f.calls.length, 1); assert.equal(f.calls[0]![0], f.window); assert.equal(f.calls[0]![2], controller.signal)
+  }
+  for (const patch of [{ extensionId: 'foreign' }, { digest: 'f'.repeat(64) }, { command: 'other' }, { mode: 'menu-bar' }, { mode: 'no-view' }, { launchType: 'background' }]) {
+    const f = ownedPicker()
+    await assert.rejects(f.call({ ...proofOrigin, ...patch }), /unavailable/u)
+    assert.equal(f.calls.length, 0)
+  }
+  for (const key of ['focused', 'current', 'destroyed', 'contentsDestroyed'] as const) {
+    const f = ownedPicker(); f.state[key] = key === 'destroyed' || key === 'contentsDestroyed'
+    await assert.rejects(f.call(), /unavailable/u); assert.equal(f.calls.length, 0)
+  }
+  const wrongOwner = ownedPicker()
+  await assert.rejects(wrongOwner.call(proofOrigin, undefined, { webContentsId: 99 }), /unavailable/u); assert.equal(wrongOwner.calls.length, 0)
+  const quitting = ownedPicker(); quitting.context.quitting = true
+  await assert.rejects(quitting.call(), /unavailable/u); assert.equal(quitting.calls.length, 0)
+  const aborted = ownedPicker(), controller = new AbortController(); controller.abort()
+  await assert.rejects(aborted.call(proofOrigin, controller.signal), /unavailable/u); assert.equal(aborted.calls.length, 0)
+  const missingOrigin = ownedPicker()
+  await assert.rejects(missingOrigin.call(null), /unavailable/u); assert.equal(missingOrigin.calls.length, 0)
+  const inactive = ownedPicker({ installedFirstUse: true, inactive: true, hidden: false })
+  await assert.rejects(inactive.call(), /unavailable/u); assert.equal(inactive.calls.length, 0)
+  const wrongRole = ownedPicker(); wrongRole.state.role = 'settings'
+  await assert.rejects(wrongRole.call(), /unavailable/u); assert.equal(wrongRole.calls.length, 0)
+  const ordinary = ownedPicker({ installedFirstUse: false, inactive: false, hidden: false }, false); ordinary.state.focused = false
+  assert.equal(await ordinary.call({ ...proofOrigin, extensionId: 'ordinary' }), null); assert.equal(ordinary.calls.length, 1)
+})
+
+test('Main checks owned FilePicker focus immediately before opening and retains its result after sheet focus', async () => {
+  const queued = ownedPicker(), pending = queued.call(); queued.state.focused = false
+  await assert.rejects(pending, /unavailable/u); assert.equal(queued.calls.length, 0)
+  const changedRole = ownedPicker(), changedRolePending = changedRole.call(); changedRole.state.role = 'settings'
+  await assert.rejects(changedRolePending, /unavailable/u); assert.equal(changedRole.calls.length, 0)
+  const opened = ownedPicker(); opened.state.result = { canceled: false, filePaths: ['/private/fixture-only/selected.txt'] }
+  opened.state.onOpen = () => { opened.state.focused = false }
+  assert.deepEqual(await opened.call(), ['/private/fixture-only/selected.txt']); assert.equal(opened.calls.length, 1)
+  for (const key of ['current', 'destroyed', 'contentsDestroyed'] as const) {
+    const f = ownedPicker(); f.state.onOpen = () => { f.state[key] = key !== 'current' }
+    await assert.rejects(f.call(), /unavailable/u); assert.equal(f.calls.length, 1)
+  }
+  const aborted = ownedPicker(), controller = new AbortController(); aborted.state.onOpen = () => controller.abort()
+  await assert.rejects(aborted.call(proofOrigin, controller.signal), /cancelled|unavailable/u); assert.equal(aborted.calls.length, 1)
+  for (const change of [
+    (f: ReturnType<typeof ownedPicker>) => { f.state.role = 'settings' },
+    (f: ReturnType<typeof ownedPicker>) => { f.state.mainFrame = {} },
+    (f: ReturnType<typeof ownedPicker>) => { f.state.url = 'file:///private/fixture-only/replacement.html' },
+    (f: ReturnType<typeof ownedPicker>) => { f.window.webContents = { ...f.window.webContents } },
+  ]) {
+    const f = ownedPicker(); f.state.onOpen = () => change(f)
+    await assert.rejects(f.call(), /unavailable/u); assert.equal(f.calls.length, 1)
+  }
+})
+
 test('production file selection is bound to the current launcher window and finite native dialog flags', async () => {
   const calls: unknown[] = [], window = { isDestroyed: () => false, webContents: { id: 17, isDestroyed: () => false } }
   const controller = new AbortController()
@@ -33,8 +135,10 @@ test('production file selection is bound to the current launcher window and fini
     return { canceled: true, filePaths: [] }
   }
   const context = {
+    ...proofModes,
     quitting: false,
     trustedRaycastDenyEffectsProofEnabled: false,
+    launcherProofMode: { installedFirstUse: false, inactive: false, hidden: false },
     BrowserWindow: { getAllWindows: () => [window] },
     showUserRaycastFormOpenDialog: show,
     requestUserRaycastFileSelection,
@@ -55,8 +159,10 @@ test('production file selection keeps dialog custody until an aborted native dia
   const firstDialogStarted = Promise.withResolvers<void>()
   let dialogCalls = 0
   const context = {
+    ...proofModes,
     quitting: false,
     trustedRaycastDenyEffectsProofEnabled: false,
+    launcherProofMode: { installedFirstUse: false, inactive: false, hidden: false },
     BrowserWindow: { getAllWindows: () => [window] },
     showUserRaycastFormOpenDialog: async (actual: unknown, _options: unknown) => {
       assert.equal(actual, window)
