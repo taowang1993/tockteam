@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import vm from 'node:vm'
 import ts from 'typescript'
-import { resolveLauncherProofMode } from '../src/launcher-proof-mode.ts'
+import { LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, resolveLauncherProofMode } from '../src/launcher-proof-mode.ts'
 
 const mainUrl = new URL('../src/main.ts', import.meta.url)
 const nonce = 'a'.repeat(64)
@@ -43,7 +43,7 @@ async function evaluateConfig(env: Record<string, string | undefined> = {}, patc
   const extracted = statementsBetween(source, 'launcherOsFixtureEnabled', 'launcherProofMode')
   const fakeProcess = { argv: patch.argv ?? ['electron'], env: { ...env }, connected: patch.connected ?? true, send: () => true, platform: 'linux' }
   const app = { isPackaged: patch.packaged ?? false, commandLine: { appendSwitch: () => {}, hasSwitch: () => false, getSwitchValue: () => '' } }
-  const context = { app, process: fakeProcess, launcherPackagedSmokeEnabled: false,
+  const context = { app, process: fakeProcess, launcherPackagedSmokeEnabled: false, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV,
     resolveLauncherProofMode: proofResolver }
   const prefix = `const launcherPackagedSmokeEnabled = ${patch.packagedSmoke ?? false};\n`
   vm.runInNewContext(transpile(prefix + extracted + '\nglobalThis.__result = launcherProofMode;'), context, { timeout: 1000 })
