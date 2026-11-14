@@ -139,7 +139,7 @@ test('actual CLI preparation returns before the runtime and retains failure cust
   const begin = source.indexOf('  if(prepareOwnedFilePickerOnly){')
   const end = source.indexOf('  const report={startedAt:', begin)
   assert.ok(begin >= 0 && end > begin)
-  assert.ok(source.indexOf('  try{await superviseMainDisplayCapture', end) > end)
+  assert.ok(source.indexOf('await superviseMainDisplayCapture(', end) > end)
   const failure = new Error('Inert preparation failed')
   for (const fail of [false, true]) {
     const calls: string[] = [], notices: Record<string, unknown>[] = []

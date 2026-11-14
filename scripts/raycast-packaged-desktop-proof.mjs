@@ -584,7 +584,20 @@ async function main(){
   const phase=name=>{const event=progress.phase(name);(report.progress??=[]).push(event)}
   const cleanupPhase=name=>{try{if(!securityAgentAppeared)phase(name)}catch(error){report.progressFailure??=String(error)}}
   phase('prepared')
-  const inspect=()=>{assert.ok(Date.now()<deadline,'Packaged Desktop proof deadline exceeded');const rows=census();if(imageOnly||signedCommandScene||reviewedInstalled||systemUrlPermissionOnly)observeCommandSceneChildren(rows);else collectInstalledProcesses(rows,observed);try{progress.inspectSecurityAgent(rows)}catch(error){securityAgentAppeared=true;report.interruption=error.proofInterruption;throw error}for(const index of [1,2]){const path=join(root,`main-fault-${index}.json`);if(existsSync(path)){report.mainFault={path,...read(path)};throw Error(`Packaged Main fault recorded: ${path}`)}}}
+  const runtimeInterruptionController=new AbortController()
+  let runtimeInterruption
+  const runtimeSignalHandlers=['SIGINT','SIGTERM','SIGHUP'].map(signal=>{
+    const handler=()=>{
+      if(runtimeInterruption)return
+      runtimeInterruption=Error('Packaged Desktop proof interrupted: '+signal)
+      report.operatorInterruption={signal,recordedAt:new Date().toISOString()}
+      report.checksPassed=false;report.failure??=runtimeInterruption.stack??String(runtimeInterruption)
+      runtimeInterruptionController.abort(runtimeInterruption)
+      try{phase('operator-interrupted-'+signal)}catch(error){report.progressFailure??=String(error)}
+    }
+    return [signal,handler]
+  })
+  const inspect=()=>{assert.ok(Date.now()<deadline,'Packaged Desktop proof deadline exceeded');const rows=census();if(imageOnly||signedCommandScene||reviewedInstalled||systemUrlPermissionOnly)observeCommandSceneChildren(rows);else collectInstalledProcesses(rows,observed);try{progress.inspectSecurityAgent(rows)}catch(error){securityAgentAppeared=true;report.interruption=error.proofInterruption;throw error}if(runtimeInterruption)throw runtimeInterruption;for(const index of [1,2]){const path=join(root,`main-fault-${index}.json`);if(existsSync(path)){report.mainFault={path,...read(path)};throw Error(`Packaged Main fault recorded: ${path}`)}}}
   const stop=async()=>{
     cleanupPhase('cleanup-stop-processes')
     try {
@@ -633,6 +646,7 @@ async function main(){
     const launchOptions=ownedFilePickerOnly
       ?{authorization:'user-approved-main-display',foregroundManualFilePicker:true,extendedDisplay:ownedFilePickerExtendedDisplay,inactiveVisualProof:false,preserveHome:true,workbenchOnly:true,flag:'--tockteam-launcher-installed-smoke',env:{TOCKTEAM_INSTALLED_SMOKE:'1'},onSpawn:async actual=>{child=actual;observeAppSpawn(child)}}
       :{authorization:'user-approved-main-display',inactiveVisualProof:true,preserveHome:true,workbenchOnly:true,focusProofTimeoutMs:60000,onSpawn}
+    signal.throwIfAborted()
     launched=await launchPackaged(executable,userData,port,ownedFilePickerOnly?startupArgs:appArgs,launchOptions)
     if(ownedFilePickerOnly)assert.equal(launched.child,child,'Foreground FilePicker spawn callback must retain the launched child handle')
     await observeOwnedChild(child)
@@ -844,7 +858,9 @@ async function main(){
   }
   if(ownedFilePickerOnly)report.ownedFilePicker.prelaunchOwnership=setupOwnership.transferToSupervisor()
   if(ownedFilePickerOnly){pendingOwnedFilePickerSetup=undefined;pendingOwnedFilePickerProfileRoot=undefined}
-  try{await superviseMainDisplayCapture({inspect,stop,capture:async signal=>{try{
+  try{
+    for(const [signal,handler]of runtimeSignalHandlers)process.on(signal,handler)
+    await superviseMainDisplayCapture({inspect,stop,capture:async supervisedSignal=>{const signal=AbortSignal.any([supervisedSignal,runtimeInterruptionController.signal]);try{signal.throwIfAborted()
     if(savedMenuRestoreOnly){
       const session=await start(signal,1)
       const countExtensionChildren=()=>collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command)).length
@@ -1183,6 +1199,8 @@ async function main(){
     await transitionPrivateInstall(signal)
     const second=await start(signal,2);if(storageOnly){report.reopened=await runBuildStorageProof(page,{fixtures:storageFixtures,phase,shot,reopened:true});second.afterReopen=await launched.focus.checkpoint('after-storage-reopen')}else if(iconEditorOnly){assertIconEditorCommandsInactive();report.reopened=await iconScene.runIconEditorProof(page,{phase,shot,reopened:true});report.reopened.ownedRaycastChildren=assertIconEditorCommandsInactive();report.reopened.commandDidNotAutoRun=true;second.afterIconEditor=await launched.focus.checkpoint('after-icon-editor-reopen')}else if(emptyNative){report.reopened=await assertNativeOnlyEmptyState(nativeQuitOnly?'native-quit-reopen-state-check':nativeOwnerOnly?'native-owner-reopen-state-check':artworkOnly?'native-artwork-reopen-state-check':'native-only-reopen-state-check');if(artworkOnly||nativeSVGArtworkOnly||nativeOwnerOnly||nativeQuitOnly)report.reopened.drawingMatrixReplayed=false;second.afterNativeOnly=await launched.focus.checkpoint('after-native-only-reopen')}else{phase('reopen-metadata-check');const state=await page.evaluate(()=>window.tockteamLauncher.userRaycastState());assert.equal(state.installed,true);assert.equal(state.enabled,true);assert.equal(state.launch.command,'show');assert.equal(collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command)).length,0);await page.locator('#launcher-search').fill('Target Command');await page.getByRole('option').filter({hasText:'Target Command'}).first().waitFor();await page.getByText('Target Draft: Packaged Target Only 李',{exact:true}).waitFor();await shot('packaged-command-reopened.png');report.reopened={selectedPrimary:state.launch.command,installed:true,enabled:true,metadataPreserved:true,commandDidNotAutoRun:true};second.afterReopen=await launched.focus.checkpoint('after-reopen')}await shutdown(second);assert.deepEqual(report.errors,[]);assert.deepEqual(report.failedRequests,[]);report.checksPassed=true
   }catch(error){if(page&&!page.isClosed())report.failureVisibleText=await page.locator('body').innerText({timeout:1000}).catch(()=>null);report.failureOutput=launched?.output();throw error}}})}catch(error){report.failure=error.stack??String(error)}finally{
+    try{
+    if(runtimeInterruption)report.checksPassed=false
     try{progress.checkpoint(report)}catch(error){report.progressFailure??=String(error)}
     await progress.finalize(report,async()=>{
     try {await stop()}
@@ -1204,8 +1222,10 @@ async function main(){
     report.sourceNativeUnchanged=fileHash(sourceNative)===nativeSha256
     if(pkg.bundle)try{cleanupPhase('cleanup-source-bundle-validation');assert.deepEqual(fingerprintMacBundle(pkg.privateApp),pkg.bundle,'Source bundle changed');report.sourceBundleMatches=true}catch(error){report.sourceBundleMatches=false;report.payloadFailure=String(error)}
     cleanupPhase('cleanup-protected-files');report.securityAgentAppeared=securityAgentAppeared;report.changedProtectedFiles=protectedFiles.filter(file=>!existsSync(file.path)||fileHash(file.path)!==file.sha256);report.endedAt=new Date().toISOString()
+    if(runtimeInterruption)report.checksPassed=false
     })
     console.log(JSON.stringify({phase:'terminal',result:join(root,'result.json'),checksPassed:report.checksPassed,cleanupPassed:report.cleanupPassed,failure:report.failure}))
+    }finally{for(const [signal,handler]of runtimeSignalHandlers)process.removeListener(signal,handler)}
   }
   if(!report.checksPassed||!report.cleanupPassed||report.progressFailure||securityAgentAppeared||report.changedProtectedFiles.length||!report.asarUnchanged||!report.nativeUnchanged||!report.sourceAsarUnchanged||!report.sourceNativeUnchanged||report.sourceBundleMatches===false)process.exitCode=1
 }
