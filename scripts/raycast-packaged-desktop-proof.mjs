@@ -543,9 +543,9 @@ async function main(){
     setupOwnership.registerDirectory(extensionStateParent,'extension-state-parent')
     install=new UserRaycastInstall(join(userData,'launcher/user-raycast-install'))
     if(preparedOwnedFilePicker){
-      const state=install.status()
-      assert.deepEqual([state.installed,state.enabled,state.digest,state.candidate?.command],[true,true,ownedFilePickerScene.OWNED_FILE_PICKER_DIGEST,ownedFilePickerScene.OWNED_FILE_PICKER_COMMAND],'Prepared FilePicker approval state changed')
-      candidate=state.candidate
+      const state=install.status(),current=install.installedIdentity()
+      assert.deepEqual([state.installed,state.enabled,state.digest,current?.candidate.command],[true,true,ownedFilePickerScene.OWNED_FILE_PICKER_DIGEST,ownedFilePickerScene.OWNED_FILE_PICKER_COMMAND],'Prepared FilePicker approval state changed')
+      candidate=current.candidate
     }else candidate=install.prepare(fixture,ownedFilePickerScene.OWNED_FILE_PICKER_COMMAND)
     assert.equal(candidate.digest,ownedFilePickerScene.OWNED_FILE_PICKER_DIGEST,'Owned FilePicker command digest changed')
     if(!preparedOwnedFilePicker){install.approve(candidate.digest);install.enable()}
