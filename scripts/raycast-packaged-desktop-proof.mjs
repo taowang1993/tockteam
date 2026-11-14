@@ -1193,7 +1193,7 @@ async function main(){
       report.processTree=[...observed.values()]
       const groups=new Set(report.processTree.map(row=>row.group))
       report.unownedGroupMatches=rows.filter(row=>!observed.has(identity(row))&&groups.has(row.group))
-      report.unownedMarkerMatches=rows.filter(row=>!observed.has(identity(row))&&(row.command.includes(root)||row.command.includes(profileRoot)))
+      report.unownedMarkerMatches=rows.filter(row=>row.pid!==process.pid&&!observed.has(identity(row))&&(row.command.includes(root)||row.command.includes(profileRoot)))
       report.cleanupPassed=report.cleanupFailure===undefined&&report.remainingOwned.length===0&&report.unownedGroupMatches.length===0&&report.unownedMarkerMatches.length===0
     } catch(error){report.cleanupFailure??=String(error)}
     // Copy removal is allowed only after the complete observed app tree has stopped.
