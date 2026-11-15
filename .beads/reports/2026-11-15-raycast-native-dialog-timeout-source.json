@@ -26,7 +26,7 @@
       "passed": 62,
       "commands": [
         ".stage/node-runtime/bin/node --test --test-concurrency=1 tests/raycast-owned-file-picker-preparation.test.ts tests/raycast-owned-file-picker-lifecycle.test.ts tests/raycast-owned-file-picker-timeout.test.ts",
-        ".stage/node-runtime/bin/node --test --test-concurrency=1 --test-name-pattern=<eight-targeted-checks> tests/raycast-packaged-desktop-proof.test.ts tests/launcher-packaged.test.ts"
+        ".stage/node-runtime/bin/node --test --test-concurrency=1 --test-name-pattern='owned Main permits only|native FilePicker observer release|native FilePicker timeout mode|owned FilePicker CLI preserves|owned FilePicker timeout requires|foreground manual FilePicker|extended display is opt-in only|file sheet observation admits only' tests/raycast-packaged-desktop-proof.test.ts tests/launcher-packaged.test.ts"
       ],
       "terminalChunks": [
         "9f9ee1",
@@ -58,7 +58,8 @@
       "terminalChunk": "c6e81b",
       "exitCode": 0,
       "moduleLoaded": false
-    }
+    },
+    "workingDirectory": "/Users/taowang/projects/tockteam"
   },
   "rawEvidenceRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8",
   "remaining": [
