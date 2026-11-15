@@ -9,6 +9,150 @@ export const OWNED_FILE_PICKER_FIXTURE_ID = 'owned-file-picker-proof'
 export const OWNED_FILE_PICKER_COMMAND = 'check-files'
 export const OWNED_FILE_PICKER_DIGEST = '9fff0a3d830a2a143bdfd76ff9286164aedea300efdc894c08f189ae333ebab4'
 
+// Serialized into the existing authenticated owned-Main inspector. The native
+// observer is verification-only and cannot open, close or focus a file dialog.
+export function observeOwnedFilePickerSheet(userData, observerProof, operation) {
+  const check = (condition, message) => { if (!condition) throw Error(message) }
+  check(process.platform === 'darwin' && process.type === 'browser' && process.connected === true,
+    'File sheet observation requires the owned macOS Electron Main')
+  check(['arm', 'read', 'release'].includes(operation), 'Invalid file sheet observation operation')
+  const fs = process.getBuiltinModule('fs'), paths = process.getBuiltinModule('path')
+  const { createHash } = process.getBuiltinModule('crypto'), { createRequire } = process.getBuiltinModule('module')
+  const { pathToFileURL } = process.getBuiltinModule('url'), require = createRequire(process.execPath)
+  const { app, BrowserWindow } = require('electron')
+  check(app.isPackaged && app.isReady(), 'File sheet observation requires the ready packaged app')
+  check(typeof userData === 'string' && /^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/user-data$/u.test(userData)
+    && app.getPath('userData') === userData, 'File sheet observation requires its private profile')
+  const flag = '--tockteam-launcher-owned-file-picker-proof'
+  check(process.argv.filter(value => value === flag).length === 1
+    && process.argv.includes('--tockteam-launcher-installed-first-use')
+    && process.argv[1] === '--use-mock-keychain'
+    && process.argv.filter(value => value === '--user-data-dir' || value.startsWith('--user-data-dir=')).length === 1
+    && process.argv.includes('--user-data-dir=' + userData)
+    && !process.argv.includes('--toggle')
+    && !process.argv.some(value => value.startsWith('--tockteam-launcher-') && value.includes('-proof') && value !== flag),
+  'File sheet observation requires the dedicated file-picker mode')
+  check(process.env.TOCKTEAM_INSTALLED_SMOKE === '1'
+    && process.env.TOCKTEAM_LAUNCHER_FILE_PICKER_FOREGROUND_APPROVED === '1'
+    && process.env.TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF === '1'
+    && /^[a-f0-9]{64}$/u.test(process.env.TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE ?? '')
+    && process.env.TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF !== '1'
+    && process.env.TOCKTEAM_LAUNCHER_HIDDEN_VISUAL_PROOF !== '1',
+  'File sheet observation requires the approved foreground isolation')
+  check(observerProof && Object.keys(observerProof).sort().join(',') === 'bytes,path,sha256'
+    && typeof observerProof.path === 'string' && paths.isAbsolute(observerProof.path)
+    && paths.basename(observerProof.path) === 'native-menu-observer.node'
+    && Number.isSafeInteger(observerProof.bytes) && observerProof.bytes > 0 && observerProof.bytes <= 8 * 1024 * 1024
+    && typeof observerProof.sha256 === 'string' && /^[a-f0-9]{64}$/u.test(observerProof.sha256),
+  'Invalid private file sheet observer pin')
+  const key = Symbol.for('tockteam.owned-file-picker-sheet-observation')
+  let witness = app[key]
+  if (operation === 'arm') check(witness === undefined, 'A file sheet observation is already active')
+  else check(witness, 'File sheet observation is not armed')
+  const url = pathToFileURL(paths.join(app.getAppPath(), 'dist', 'launcher.html')).href
+  let window
+  if (operation === 'arm') {
+    const windows = BrowserWindow.getAllWindows().filter(value => !value.isDestroyed()
+      && !value.webContents.isDestroyed() && value.webContents.getURL() === url)
+    check(windows.length === 1, 'Expected one owned file-picker window')
+    window = windows[0]
+    check(window.isVisible() && window.isFocused() && window.isFocusable(), 'Owned file-picker window must be visible and focused')
+  } else {
+    window = witness.window
+    check(witness.userData === userData && witness.url === url
+      && witness.observerPath === observerProof.path && witness.observerSha256 === observerProof.sha256,
+    'File sheet observation owner or pin changed')
+    if (!window.isDestroyed()) {
+      check(window.webContents === witness.contents && !witness.contents.isDestroyed()
+        && witness.contents.mainFrame === witness.frame && witness.contents.getURL() === url,
+      'File sheet observation owner changed')
+    }
+  }
+  const identity = stat => ['dev', 'ino', 'uid', 'mode', 'nlink', 'size', 'mtimeNs', 'ctimeNs'].map(name => String(stat[name])).join(':')
+  const before = fs.lstatSync(observerProof.path, { bigint: true })
+  check(before.isFile() && !before.isSymbolicLink() && before.nlink === 1n && before.uid === BigInt(process.getuid())
+    && (Number(before.mode) & 0o077) === 0 && before.size === BigInt(observerProof.bytes)
+    && fs.realpathSync(observerProof.path) === observerProof.path, 'Private file sheet observer identity changed')
+  check(operation === 'arm' || identity(before) === witness.pinIdentity, 'Private file sheet observer changed after arming')
+  const descriptor = fs.openSync(observerProof.path, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW | fs.constants.O_NONBLOCK)
+  let bytes
+  try {
+    check(identity(fs.fstatSync(descriptor, { bigint: true })) === identity(before), 'Private file sheet observer changed before reading')
+    const buffer = Buffer.alloc(observerProof.bytes + 1)
+    let length = 0
+    while (length < buffer.length) {
+      const count = fs.readSync(descriptor, buffer, length, buffer.length - length, length)
+      if (count === 0) break
+      length += count
+    }
+    check(length === observerProof.bytes, 'Private file sheet observer size changed while reading')
+    bytes = buffer.subarray(0, length)
+    check(identity(fs.fstatSync(descriptor, { bigint: true })) === identity(before), 'Private file sheet observer changed while reading')
+  } finally { fs.closeSync(descriptor) }
+  check(identity(fs.lstatSync(observerProof.path, { bigint: true })) === identity(before)
+    && createHash('sha256').update(bytes).digest('hex') === observerProof.sha256, 'Private file sheet observer digest changed')
+  const observer = require(observerProof.path)
+  for (const name of ['beginFileDialogObservation', 'inspectFileDialogObservation', 'releaseFileDialogObservation'])
+    check(typeof Object.getOwnPropertyDescriptor(observer, name)?.value === 'function', 'Pinned file sheet observer operation is unavailable')
+  if (witness) check(observer === witness.observer, 'Loaded file sheet observer changed')
+  const parse = (serialized, expectedOperation = operation) => {
+    check(typeof serialized === 'string' && Buffer.byteLength(serialized) <= 16384, 'Native file sheet snapshot exceeded its bound')
+    const snapshot = JSON.parse(serialized)
+    // Preserve a recoverable native lease ID even if another snapshot field is
+    // malformed. An unparseable response stays fenced until app teardown.
+    if (expectedOperation === 'arm' && Number.isSafeInteger(snapshot?.observationId)
+      && snapshot.observationId >= 1 && snapshot.observationId <= 32) witness.observationId = snapshot.observationId
+    const booleans = ['panelObserved', 'parentListedInAppWindows', 'parentVisible', 'parentKey', 'panelVisible', 'panelAttached',
+      'panelListedByParent', 'panelHasParent', 'panelIsAttachedSheet', 'panelKey', 'differentSheetPresent']
+    const keys = ['observationId', 'parentSheetCount', 'flags', ...booleans, ...(expectedOperation === 'release' ? ['released'] : [])].sort()
+    check(snapshot && Object.keys(snapshot).sort().join(',') === keys.join(',')
+      && Number.isSafeInteger(snapshot.observationId) && snapshot.observationId >= 1 && snapshot.observationId <= 32
+      && Number.isSafeInteger(snapshot.parentSheetCount) && snapshot.parentSheetCount >= 0 && snapshot.parentSheetCount <= 16
+      && booleans.every(name => typeof snapshot[name] === 'boolean')
+      && (expectedOperation !== 'release' || snapshot.released === true), 'Invalid native file sheet snapshot')
+    if (snapshot.panelObserved) check(snapshot.flags
+      && Object.keys(snapshot.flags).sort().join(',') === 'allowsMultipleSelection,canChooseDirectories,canChooseFiles,showsHiddenFiles'
+      && Object.values(snapshot.flags).every(value => typeof value === 'boolean'), 'Invalid native file sheet flags')
+    else check(snapshot.flags === null && !snapshot.panelVisible && !snapshot.panelAttached && !snapshot.panelListedByParent
+      && !snapshot.panelHasParent && !snapshot.panelIsAttachedSheet && !snapshot.panelKey, 'Invalid unobserved file sheet snapshot')
+    return snapshot
+  }
+  let snapshot
+  if (operation === 'arm') {
+    // Keep custody before parsing so a failed readback can still be released.
+    const serialized = observer.beginFileDialogObservation(window.getNativeWindowHandle())
+    witness = { userData, url, window, contents: window.webContents, frame: window.webContents.mainFrame,
+      windowId: window.id, webContentsId: window.webContents.id, observer, observerPath: observerProof.path,
+      observerSha256: observerProof.sha256, pinIdentity: identity(before), observationId: undefined }
+    Object.defineProperty(app, key, { value: witness, configurable: true })
+    try {
+      snapshot = parse(serialized)
+      check(!snapshot.panelObserved && snapshot.parentSheetCount === 0 && !snapshot.differentSheetPresent
+        && snapshot.parentListedInAppWindows && snapshot.parentVisible && snapshot.parentKey, 'File sheet observation requires an empty focused owner baseline')
+    } catch (error) {
+      if (Number.isSafeInteger(witness.observationId)) {
+        try {
+          const released = observer.releaseFileDialogObservation(witness.observationId)
+          delete app[key]
+          const cleanup = parse(released, 'release')
+          check(cleanup.observationId === witness.observationId, 'Native file sheet observation identity changed during release')
+        } catch (cleanupError) { throw new AggregateError([error, cleanupError], 'File sheet observation failed and release was not verified') }
+      }
+      throw error
+    }
+  } else {
+    check(Number.isSafeInteger(witness.observationId), 'Native file sheet observation identity is unavailable')
+    const serialized = operation === 'release' ? observer.releaseFileDialogObservation(witness.observationId)
+      : observer.inspectFileDialogObservation(witness.observationId)
+    if (operation === 'release') delete app[key]
+    snapshot = parse(serialized)
+    check(snapshot.observationId === witness.observationId, 'Native file sheet observation identity changed')
+  }
+  return { succeeded: true, pid: process.pid, executable: process.execPath,
+    windowId: witness.windowId, webContentsId: witness.webContentsId, ownerDestroyed: window.isDestroyed(), snapshot }
+}
+
+
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
 const expectedMembers = Object.freeze({
   'package.json': { bytes: 434, sha256: 'f78d6e2aed2943530c36f2cf4d4f841fe43a59cfde57cc61983a25f5d023ad09' },

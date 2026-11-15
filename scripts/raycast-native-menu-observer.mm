@@ -6,7 +6,9 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <cstdint>
 #include <iterator>
+#include <memory>
 
 static NSMutableArray<NSMutableDictionary *> *records;
 static NSStatusItem *(*originalAdd)(id, SEL, CGFloat);
@@ -30,6 +32,116 @@ static napi_value json(napi_env env, id object) {
   NSData *bytes = [NSJSONSerialization dataWithJSONObject:object options:0 error:NULL];
   if (!bytes || bytes.length > 131072) return failure(env, "Native verification result is invalid");
   napi_value result; napi_create_string_utf8(env, (const char *)bytes.bytes, bytes.length, &result); return result;
+}
+
+// Separate from the status-item hooks: these functions only read one window's
+// original file sheet. They never open, dismiss, focus or retarget a window.
+struct FileDialogObservation {
+  napi_env env;
+  uint32_t id;
+  __strong NSWindow *owner;
+  __strong NSOpenPanel *panel = nil;
+};
+static std::unique_ptr<FileDialogObservation> fileDialogObservation;
+static uint32_t fileDialogObservationSequence = 0;
+static void clearFileDialogObservation(void *) { fileDialogObservation.reset(); }
+
+static NSWindow *fileDialogOwner(napi_env env, napi_value handle) {
+  bool buffer = false;
+  void *bytes = nullptr;
+  size_t length = 0;
+  uintptr_t address = 0;
+  if (napi_is_buffer(env, handle, &buffer) != napi_ok || !buffer
+      || napi_get_buffer_info(env, handle, &bytes, &length) != napi_ok || length != sizeof(address)) return nil;
+  std::memcpy(&address, bytes, sizeof(address));
+  if (!address) return nil;
+  // A caller-supplied pointer is compared with live objects, never dereferenced.
+  for (NSWindow *window in NSApp.windows)
+    if (reinterpret_cast<uintptr_t>((__bridge void *)window.contentView) == address) return window;
+  return nil;
+}
+
+static NSDictionary *fileDialogSnapshot(FileDialogObservation &observation) {
+  NSWindow *owner = observation.owner;
+  NSArray<NSWindow *> *sheets = owner.sheets;
+  if (sheets.count > 16) return nil;
+  if (!observation.panel && sheets.count) {
+    if (sheets.count != 1 || ![sheets[0] isKindOfClass:NSOpenPanel.class]) return nil;
+    observation.panel = (NSOpenPanel *)sheets[0];
+  }
+  NSOpenPanel *panel = observation.panel;
+  bool different = false;
+  for (NSWindow *sheet in sheets) if (sheet != panel) different = true;
+  if (owner.attachedSheet && owner.attachedSheet != panel) different = true;
+  id flags = panel ? @{
+    @"canChooseFiles": @(panel.canChooseFiles), @"canChooseDirectories": @(panel.canChooseDirectories),
+    @"showsHiddenFiles": @(panel.showsHiddenFiles), @"allowsMultipleSelection": @(panel.allowsMultipleSelection)
+  } : (id)NSNull.null;
+  return @{
+    @"observationId": @(observation.id), @"panelObserved": @(panel != nil),
+    @"parentListedInAppWindows": @([NSApp.windows containsObject:owner]), @"parentVisible": @(owner.isVisible),
+    @"parentKey": @(owner.isKeyWindow), @"parentSheetCount": @(sheets.count),
+    @"panelVisible": @(panel.isVisible), @"panelAttached": @(panel && panel.sheetParent == owner),
+    @"panelListedByParent": @(panel && [sheets containsObject:panel]), @"panelHasParent": @(panel.sheetParent != nil),
+    @"panelIsAttachedSheet": @(panel && owner.attachedSheet == panel), @"panelKey": @(panel.isKeyWindow),
+    @"differentSheetPresent": @(different), @"flags": flags
+  };
+}
+
+static napi_value beginFileDialogObservation(napi_env env, napi_callback_info info) {
+  @autoreleasepool { @try {
+    if (!admitted(env)) return nullptr;
+    if (fileDialogObservation) return failure(env, "A file dialog observation is already active");
+    if (fileDialogObservationSequence >= 32) return failure(env, "File dialog observation budget exhausted");
+    size_t count = 2;
+    napi_value args[2];
+    if (napi_get_cb_info(env, info, &count, args, nullptr, nullptr) != napi_ok || count != 1)
+      return failure(env, "Expected one owned window handle");
+    NSWindow *owner = fileDialogOwner(env, args[0]);
+    if (!owner) return failure(env, "Owned file dialog window is unavailable");
+    auto observation = std::make_unique<FileDialogObservation>();
+    observation->env = env;
+    observation->id = ++fileDialogObservationSequence;
+    observation->owner = owner;
+    NSDictionary *snapshot = fileDialogSnapshot(*observation);
+    if (!snapshot) return failure(env, "Owned file dialog sheet is ambiguous");
+    napi_value result = json(env, snapshot);
+    if (!result) return nullptr;
+    if (napi_add_env_cleanup_hook(env, clearFileDialogObservation, nullptr) != napi_ok)
+      return failure(env, "File dialog observation cleanup is unavailable");
+    fileDialogObservation = std::move(observation);
+    return result;
+  } @catch (NSException *) { return failure(env, "Owned file dialog observation failed"); } }
+}
+
+static napi_value readFileDialogObservation(napi_env env, napi_callback_info info, bool release) {
+  @autoreleasepool { @try {
+    if (!admitted(env)) return nullptr;
+    size_t count = 2;
+    napi_value args[2];
+    double id = 0;
+    if (napi_get_cb_info(env, info, &count, args, nullptr, nullptr) != napi_ok || count != 1
+        || napi_get_value_double(env, args[0], &id) != napi_ok || !fileDialogObservation
+        || fileDialogObservation->env != env || id != fileDialogObservation->id)
+      return failure(env, "File dialog observation is no longer current");
+    NSDictionary *snapshot = fileDialogSnapshot(*fileDialogObservation);
+    if (!snapshot) return failure(env, "Owned file dialog sheet is ambiguous");
+    NSMutableDictionary *result = [snapshot mutableCopy];
+    if (release) {
+      if (napi_remove_env_cleanup_hook(env, clearFileDialogObservation, nullptr) != napi_ok)
+        return failure(env, "File dialog observation cleanup could not be removed");
+      // Releasing an observer does not dismiss the original panel.
+      fileDialogObservation.reset();
+      result[@"released"] = @YES;
+    }
+    return json(env, result);
+  } @catch (NSException *) { return failure(env, "Owned file dialog observation failed"); } }
+}
+static napi_value inspectFileDialogObservation(napi_env env, napi_callback_info info) {
+  return readFileDialogObservation(env, info, false);
+}
+static napi_value releaseFileDialogObservation(napi_env env, napi_callback_info info) {
+  return readFileDialogObservation(env, info, true);
 }
 static NSArray *units(NSString *text) { NSMutableArray *values=[NSMutableArray array];for(NSUInteger i=0;i<text.length;i++)[values addObject:@([text characterAtIndex:i])];return values; }
 static NSArray *rect(NSRect value) { return @[@(value.origin.x), @(value.origin.y), @(value.size.width), @(value.size.height)]; }
@@ -221,4 +333,7 @@ static napi_value restore(napi_env env, napi_callback_info) {
     NSUInteger count=records.count;records=nil;return json(env,@{@"restored":@YES,@"removed":@(count)});
   }
 }
-NAPI_MODULE_INIT(){napi_property_descriptor methods[]={{"install",nullptr,install,nullptr,nullptr,nullptr,napi_default,nullptr},{"inspect",nullptr,inspect,nullptr,nullptr,nullptr,napi_default,nullptr},{"sampleFinderArtwork",nullptr,sampleFinderArtwork,nullptr,nullptr,nullptr,napi_default,nullptr},{"sampleSVGArtwork",nullptr,sampleSVGArtwork,nullptr,nullptr,nullptr,napi_default,nullptr},{"key",nullptr,key,nullptr,nullptr,nullptr,napi_default,nullptr},{"restore",nullptr,restore,nullptr,nullptr,nullptr,napi_default,nullptr}};if(napi_define_properties(env,exports,6,methods)!=napi_ok)return nullptr;return exports;}
+NAPI_MODULE_INIT(){napi_property_descriptor methods[]={{"install",nullptr,install,nullptr,nullptr,nullptr,napi_default,nullptr},{"inspect",nullptr,inspect,nullptr,nullptr,nullptr,napi_default,nullptr},{"sampleFinderArtwork",nullptr,sampleFinderArtwork,nullptr,nullptr,nullptr,napi_default,nullptr},{"sampleSVGArtwork",nullptr,sampleSVGArtwork,nullptr,nullptr,nullptr,napi_default,nullptr},{"key",nullptr,key,nullptr,nullptr,nullptr,napi_default,nullptr},{"restore",nullptr,restore,nullptr,nullptr,nullptr,napi_default,nullptr},
+  {"beginFileDialogObservation",nullptr,beginFileDialogObservation,nullptr,nullptr,nullptr,napi_default,nullptr},
+  {"inspectFileDialogObservation",nullptr,inspectFileDialogObservation,nullptr,nullptr,nullptr,napi_default,nullptr},
+  {"releaseFileDialogObservation",nullptr,releaseFileDialogObservation,nullptr,nullptr,nullptr,napi_default,nullptr}};if(napi_define_properties(env,exports,std::size(methods),methods)!=napi_ok)return nullptr;return exports;}
