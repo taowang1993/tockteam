@@ -107,6 +107,34 @@ export function snapshotOwnedFilePickerInputs(inputRoot) {
   return Object.freeze({ root, extension, sample, members, files, folder, plan: planIdentity })
 }
 
+/** Compare after manual selection, retaining all raw snapshots in the report.
+ * Only the three data files and the selected empty folder may differ in ctime.
+ * This does not establish unchanged xattrs or identify why metadata changed.
+ * Admission, staging, executable inputs and each bounded read stay strict.
+ */
+export function compareOwnedFilePickerInputsAfterInteraction(before, after) {
+  const names = Object.keys(expectedSampleFiles)
+  const comparable = snapshot => {
+    assert.deepEqual(Object.keys(snapshot.files).sort(), [...names].sort(), 'FilePicker sample names changed')
+    const withoutCtime = identity => {
+      assert.ok(Number.isFinite(identity.ctimeMs), 'FilePicker sample ctime must be finite')
+      const { ctimeMs, ...rest } = identity
+      return rest
+    }
+    return { ...snapshot,
+      files: Object.fromEntries(names.map(name => [name, withoutCtime(snapshot.files[name])])),
+      folder: withoutCtime(snapshot.folder),
+    }
+  }
+  assert.deepEqual(comparable(after), comparable(before), 'FilePicker contents or protected input identities changed')
+  const sampleCtimeChanges = [...names.map(name => [name, before.files[name], after.files[name]]),
+    ['Sample Folder', before.folder, after.folder]]
+    .filter(([, previous, current]) => previous.ctimeMs !== current.ctimeMs)
+    .map(([name, previous, current]) => Object.freeze({ name, beforeCtimeMs: previous.ctimeMs, afterCtimeMs: current.ctimeMs }))
+  return Object.freeze({ sampleCtimeChanges: Object.freeze(sampleCtimeChanges),
+    metadataScope: 'Only selected data-sample ctimes may differ; extended attributes and the origin of metadata changes are unverified.' })
+}
+
 /** Copy only the exact approved extension members into the disposable fixture root. */
 export function prepareOwnedFilePickerFixture(fixtureRoot, inputRoot) {
   inputRoot = checkedInputRoot(inputRoot)

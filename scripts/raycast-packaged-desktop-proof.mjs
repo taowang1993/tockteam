@@ -946,7 +946,7 @@ async function main(){
       const flow=await ownedFilePickerScene.runOwnedFilePickerProof({page,phase,activeChildren,signal})
       assert.deepEqual(flow.childWitnesses,commandReport.commandPreparation.childWitnesses,'FilePicker command child changed after automatic setup')
       const sourceInputsAfterInteraction=ownedFilePickerScene.snapshotOwnedFilePickerInputs(ownedFilePickerInputRoot)
-      assert.deepEqual(sourceInputsAfterInteraction,ownedFilePickerInputs.source,'FilePicker fixture or sample inputs changed during the interaction')
+      commandReport.inputComparisonAfterInteraction=ownedFilePickerScene.compareOwnedFilePickerInputsAfterInteraction(ownedFilePickerInputs.source,sourceInputsAfterInteraction)
       commandReport.childWitnesses=[...commandSceneChildren.values()]
       assert.equal(commandReport.childWitnesses.length,1,'One owned extension command child must witness the manual scene')
       commandReport.flow=ownedFilePickerScene.assembleOwnedFilePickerReport(flow,{sourceInputsAfterInteraction,childWitnesses:commandReport.childWitnesses})
@@ -967,7 +967,7 @@ async function main(){
       await waitFor(()=>activeChildren(),rows=>rows.length===0,10000)
       assert.deepEqual(activeChildren(),[],'The FilePicker extension child must retire with the app')
       const inputsAfterQuit=ownedFilePickerScene.snapshotOwnedFilePickerInputs(ownedFilePickerInputRoot)
-      assert.deepEqual(inputsAfterQuit,ownedFilePickerInputs.source,'FilePicker input identities changed before app quit')
+      commandReport.inputComparisonAfterQuit=ownedFilePickerScene.compareOwnedFilePickerInputsAfterInteraction(ownedFilePickerInputs.source,inputsAfterQuit)
       commandReport.inputsAfterQuit=inputsAfterQuit
       await cdp?.detach().catch(()=>{});cdp=undefined
       await browser?.close().catch(()=>{});browser=undefined

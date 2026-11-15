@@ -135,6 +135,112 @@ test('owned FilePicker snapshot validates source directory entries before file r
   assert.throws(() => snapshotOwnedFilePickerInputs(inputRoot), /extension source entries changed/u)
 })
 
+function filePickerInputSnapshot() {
+  const directory = { dev: 1, ino: 2, uid: 501, mode: 0o40700, mtimeMs: 1000, ctimeMs: 1000 }
+  const file = { dev: 1, ino: 3, uid: 501, mode: 0o100600, mtimeMs: 1000, ctimeMs: 1000,
+    bytes: 28, sha256: 'a'.repeat(64) }
+  return {
+    root: { ...directory }, extension: { ...directory }, sample: { ...directory },
+    members: { 'package.json': { ...file }, 'check-files.js': { ...file }, 'replacement.js': { ...file } },
+    files: { '.hidden.txt': { ...file }, 'second.txt': { ...file }, 'visible.txt': { ...file } },
+    folder: { ...directory }, plan: { ...file },
+  }
+}
+
+test('owned FilePicker CLI preserves chosen sample contents across metadata-only changes', async () => {
+  // @ts-expect-error First-party scene; this check exercises both actual CLI checkpoints without an app.
+  const scene = await import('../scripts/raycast-owned-file-picker-proof-scene.mjs')
+  const source = readFileSync(join(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), 'utf8')
+  for (const [variable, next, comparison] of [
+    ['sourceInputsAfterInteraction', '      commandReport.childWitnesses=', 'inputComparisonAfterInteraction'],
+    ['inputsAfterQuit', '      await cdp?.detach()', 'inputComparisonAfterQuit'],
+  ] as const) {
+    const before = filePickerInputSnapshot(), after = structuredClone(before)
+    for (const file of Object.values(after.files)) file.ctimeMs = 2000
+    after.folder.ctimeMs = 3000
+    const begin = source.indexOf('      const ' + variable + '=')
+    const end = source.indexOf(next, begin)
+    assert.ok(begin >= 0 && end > begin)
+    const commandReport: Record<string, unknown> = {}
+    assert.doesNotThrow(() => runInNewContext(source.slice(begin, end), {
+      assert, ownedFilePickerInputRoot: '/fixture-only', ownedFilePickerInputs: { source: before }, commandReport,
+      ownedFilePickerScene: { ...scene, snapshotOwnedFilePickerInputs: () => after },
+    }), `${variable} must distinguish selected sample metadata from changed contents`)
+    assert.equal((commandReport[comparison] as { sampleCtimeChanges: unknown[] }).sampleCtimeChanges.length, 4)
+    if (variable === 'inputsAfterQuit') assert.equal(commandReport.inputsAfterQuit, after, 'Keep the raw observed timestamps')
+  }
+})
+
+test('owned FilePicker reports only the four selected data-sample ctime deltas without rewriting snapshots', async () => {
+  // @ts-expect-error First-party scene comparison; no app, picker or external fixture is loaded.
+  const { compareOwnedFilePickerInputsAfterInteraction } = await import('../scripts/raycast-owned-file-picker-proof-scene.mjs')
+  const before = filePickerInputSnapshot(), after = structuredClone(before)
+  assert.deepEqual(compareOwnedFilePickerInputsAfterInteraction(before, after).sampleCtimeChanges, [])
+  for (const file of Object.values(after.files)) file.ctimeMs = 2000
+  after.folder.ctimeMs = 3000
+  const rawBefore = JSON.stringify(before), rawAfter = JSON.stringify(after)
+  const result = compareOwnedFilePickerInputsAfterInteraction(before, after)
+  assert.deepEqual(result.sampleCtimeChanges, [
+    { name: '.hidden.txt', beforeCtimeMs: 1000, afterCtimeMs: 2000 },
+    { name: 'second.txt', beforeCtimeMs: 1000, afterCtimeMs: 2000 },
+    { name: 'visible.txt', beforeCtimeMs: 1000, afterCtimeMs: 2000 },
+    { name: 'Sample Folder', beforeCtimeMs: 1000, afterCtimeMs: 3000 },
+  ])
+  assert.match(result.metadataScope, /extended attributes.*unverified/u)
+  assert.ok(Object.isFrozen(result) && Object.isFrozen(result.sampleCtimeChanges))
+  for (const row of result.sampleCtimeChanges) assert.ok(Object.isFrozen(row))
+  assert.equal(JSON.stringify(before), rawBefore)
+  assert.equal(JSON.stringify(after), rawAfter)
+})
+
+test('owned FilePicker metadata comparison rejects all other data or protected source changes', async () => {
+  // @ts-expect-error First-party scene comparison; snapshots have already passed the strict bounded reader.
+  const { compareOwnedFilePickerInputsAfterInteraction: compare } = await import('../scripts/raycast-owned-file-picker-proof-scene.mjs')
+  const before = filePickerInputSnapshot()
+  for (const name of ['.hidden.txt', 'second.txt', 'visible.txt'] as const) {
+    for (const key of ['dev', 'ino', 'uid', 'mode', 'bytes', 'mtimeMs', 'sha256'] as const) {
+      const after = structuredClone(before)
+      const file = after.files[name]
+      file.ctimeMs++
+      if (key === 'sha256') file[key] = 'b'.repeat(64)
+      else file[key]++
+      assert.throws(() => compare(before, after), /contents or protected input identities changed/u, name + ':' + key)
+    }
+  }
+  for (const key of ['dev', 'ino', 'uid', 'mode', 'mtimeMs'] as const) {
+    const after = structuredClone(before)
+    after.folder.ctimeMs++
+    after.folder[key]++
+    assert.throws(() => compare(before, after), /contents or protected input identities changed/u, 'folder:' + key)
+  }
+  for (const key of ['root', 'extension', 'sample', 'plan'] as const) {
+    const after = structuredClone(before)
+    after[key].ctimeMs++
+    assert.throws(() => compare(before, after), /contents or protected input identities changed/u, key)
+  }
+  for (const key of ['package.json', 'check-files.js', 'replacement.js'] as const) {
+    const after = structuredClone(before)
+    after.members[key].ctimeMs++
+    assert.throws(() => compare(before, after), /contents or protected input identities changed/u, key)
+  }
+  for (const mutate of [
+    (after: ReturnType<typeof filePickerInputSnapshot>) => { delete (after.files as Partial<typeof after.files>)['visible.txt'] },
+    (after: ReturnType<typeof filePickerInputSnapshot>) => { Object.assign(after.files, { 'other.txt': after.files['visible.txt'] }) },
+  ]) {
+    const after = structuredClone(before); mutate(after)
+    assert.throws(() => compare(before, after), /sample names changed/u)
+  }
+  for (const invalid of [NaN, Infinity, undefined]) {
+    const after = structuredClone(before)
+    Object.assign(after.files['visible.txt'], { ctimeMs: invalid })
+    assert.throws(() => compare(before, after), /sample ctime must be finite/u)
+    assert.throws(() => compare(after, before), /sample ctime must be finite/u)
+    const folderAfter = structuredClone(before)
+    Object.assign(folderAfter.folder, { ctimeMs: invalid })
+    assert.throws(() => compare(before, folderAfter), /sample ctime must be finite/u)
+  }
+})
+
 test('owned FilePicker report assembly preserves the frozen observation result', async () => {
   // @ts-expect-error Manual-only first-party fixture report helper; load only in this scene test.
   const { assembleOwnedFilePickerReport } = await import('../scripts/raycast-owned-file-picker-proof-scene.mjs')
