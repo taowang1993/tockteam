@@ -148,6 +148,29 @@ test('extended display is opt-in only for the approved foreground manual FilePic
   ]) assert.throws(() => assertForegroundManualFilePickerLaunch({...input,...patch}), /foreground|FilePicker|private profile|dedicated proof argument|valid loopback port/iu)
 })
 
+test('file sheet observation admits only its separately selected owned loopback inspector', () => {
+  const userData = '/private/tmp/raycast-packaged-desktop.noindex-A1b2C3/user-data'
+  const launchOptions = { authorization: 'user-approved-main-display', foregroundManualFilePicker: true,
+    nativeFilePickerObservation: true, inactiveVisualProof: false, workbenchOnly: true, preserveHome: true,
+    flag: '--tockteam-launcher-installed-smoke', env: { TOCKTEAM_INSTALLED_SMOKE: '1' } }
+  const input = { platform: 'darwin', userData, port: 43210, launchOptions,
+    extraArgs: [LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG, '--inspect=127.0.0.1:0'] }
+  assert.equal(assertForegroundManualFilePickerLaunch(input), true)
+  for (const patch of [
+    { launchOptions: { ...launchOptions, foregroundManualFilePicker: false } },
+    { launchOptions: { ...launchOptions, nativeFilePickerObservation: false } },
+    { launchOptions: { ...launchOptions, nativeFilePickerObservation: 'true' } },
+    { launchOptions: { ...launchOptions, nativeFilePickerObservation: undefined } },
+    { extraArgs: [LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG] },
+    { extraArgs: [LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG, '--inspect=0.0.0.0:0'] },
+    { extraArgs: [LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG, '--inspect=127.0.0.1:9229'] },
+    { extraArgs: [LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG, '--inspect-brk=127.0.0.1:0'] },
+    { extraArgs: ['--inspect=127.0.0.1:0', LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG] },
+    { extraArgs: [...input.extraArgs, '--inspect=127.0.0.1:0'] },
+    { extraArgs: [...input.extraArgs, '--toggle'] },
+  ]) assert.throws(() => assertForegroundManualFilePickerLaunch({ ...input, ...patch }), /FilePicker|file.*observation/iu)
+})
+
 test('foreground FilePicker mode rejects unsupported hosts before child spawn', { skip: process.platform === 'darwin' }, async t => {
   let spawnCount = 0
   t.mock.method(childProcess, 'spawn', (() => { spawnCount += 1; throw new Error('unsupported foreground mode reached spawn') }) as typeof childProcess.spawn)

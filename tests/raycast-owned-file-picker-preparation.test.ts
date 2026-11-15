@@ -34,6 +34,16 @@ import { fingerprintMacBundle } from '../scripts/raycast-private-bundle.mjs'
 const repo = resolve(import.meta.dirname, '..')
 type ProtectedFile = { path: string; sha256: string }
 type InputSnapshot = { files: { path: string; sha256: string }[] }
+type NativeObserverIdentity = {
+  dev: string
+  ino: string
+  uid: string
+  mode: string
+  size: string
+  mtimeNs: string
+  ctimeNs: string
+}
+type NativeObserver = { path: string; bytes: number; sha256: string; identity: NativeObserverIdentity }
 type Inputs = {
   id: 'owned-file-picker-proof'
   command: 'check-files'
@@ -49,6 +59,8 @@ type Bindings = {
   extendedDisplay: true
   home: '/Users/taowang'
   node: string
+  nativeTimeout?: true
+  nativeObserver?: NativeObserver
 }
 type InstallationReference = {
   schema: 'private-mac-installation-prepared-reference/v1'
@@ -78,6 +90,7 @@ type FilePickerEnvelope = {
   profileRoot: string
   inputs: Inputs
   installationReference: InstallationReference
+  bindings: Bindings
   protectedFiles: ProtectedFile[]
 }
 type Writer = (options: WriteOptions) => ManifestReference
@@ -236,6 +249,28 @@ async function prepareFixture(t: TestContext) {
   }
 }
 
+function nativeObserverBindings(fixture: Awaited<ReturnType<typeof prepareFixture>>) {
+  const path = join(fixture.root, 'native-menu-observer.node')
+  const bytes = Buffer.from('Inert Native Observer Fixture')
+  writeFileSync(path, bytes, { mode: 0o600, flag: 'wx' })
+  const stat = lstatSync(path, { bigint: true })
+  const observer: NativeObserver = {
+    path,
+    bytes: bytes.length,
+    sha256: sha256(bytes),
+    identity: {
+      dev: stat.dev.toString(),
+      ino: stat.ino.toString(),
+      uid: stat.uid.toString(),
+      mode: stat.mode.toString(),
+      size: stat.size.toString(),
+      mtimeNs: stat.mtimeNs.toString(),
+      ctimeNs: stat.ctimeNs.toString(),
+    },
+  }
+  return { path, bytes, observer, bindings: { ...fixture.bindings, nativeTimeout: true, nativeObserver: observer } satisfies Bindings }
+}
+
 function assertManifestReference(reference: ManifestReference, root: string): void {
   assert.deepEqual(Object.keys(reference).sort(), ['path', 'sha256'])
   assert.equal(reference.path, join(root, 'prepared-file-picker.json'))
@@ -259,6 +294,7 @@ function assertEnvelope(actual: FilePickerEnvelope, expected: ReturnType<typeof 
   assert.equal(actual.profileRoot, expected.profileRoot)
   assert.deepEqual(actual.inputs, expected.inputs)
   assert.deepEqual(actual.installationReference, expected.installationReference)
+  assert.deepEqual(actual.bindings, expected.bindings)
   assert.deepEqual(actual.protectedFiles, expected.protectedFiles)
 }
 
@@ -287,6 +323,109 @@ test('writer and repeatable reader round-trip the inert prepared installation wi
   assert.deepEqual(second, first, 'Reader can repeat before a later adoption step')
   assert.equal(lstatSync(destination).ino, installedBefore.ino, 'Preparation does not recopy or replace the app')
   assert.equal(fixture.copyCount.value, 1)
+})
+
+test('native timeout preparation bindings round-trip the inert observer file', async t => {
+  const fixture = await prepareFixture(t)
+  const native = nativeObserverBindings(fixture)
+  const bindings = native.bindings
+  assert.equal(bindings.nativeObserver?.identity.size, String(native.bytes.length))
+
+  const reference = writer()({ ...fixture.writeOptions, bindings })
+  assertManifestReference(reference, fixture.root)
+  const actual = reader()({ ...fixture.readOptions({ bindings }), ...reference })
+  assert.equal(actual.root, fixture.root)
+  assert.deepEqual(actual.bindings, bindings)
+  assert.deepEqual(readFileSync(native.path), native.bytes)
+})
+
+test('writer rejects incomplete, malformed, false, or stray native timeout preparation bindings', async t => {
+  const cases: { name: string; alter: (bindings: Bindings) => Bindings }[] = [
+    {
+      name: 'native timeout with omitted observer',
+      alter: bindings => {
+        const { nativeObserver: _observer, ...rest } = bindings
+        return rest
+      },
+    },
+    {
+      name: 'observer without native timeout',
+      alter: bindings => {
+        const { nativeTimeout: _timeout, ...rest } = bindings
+        return rest
+      },
+    },
+    {
+      name: 'false timeout marker',
+      alter: bindings => {
+        const { nativeObserver: _observer, ...rest } = bindings
+        return { ...rest, nativeTimeout: false } as unknown as Bindings
+      },
+    },
+    {
+      name: 'unexpected binding field',
+      alter: bindings => ({ ...bindings, unexpectedNativeBinding: true } as unknown as Bindings),
+    },
+    {
+      name: 'observer with a different basename',
+      alter: bindings => ({ ...bindings, nativeObserver: { ...bindings.nativeObserver!, path: `${bindings.nativeObserver!.path}.bad` } }),
+    },
+    {
+      name: 'observer path is not absolute',
+      alter: bindings => ({ ...bindings, nativeObserver: { ...bindings.nativeObserver!, path: 'native-menu-observer.node' } }),
+    },
+    {
+      name: 'observer byte count is zero',
+      alter: bindings => ({ ...bindings, nativeObserver: { ...bindings.nativeObserver!, bytes: 0 } }),
+    },
+    {
+      name: 'observer byte count exceeds eight MiB',
+      alter: bindings => ({ ...bindings, nativeObserver: { ...bindings.nativeObserver!, bytes: 8 * 1024 * 1024 + 1 } }),
+    },
+    {
+      name: 'observer digest is not lowercase hexadecimal SHA-256',
+      alter: bindings => ({ ...bindings, nativeObserver: { ...bindings.nativeObserver!, sha256: 'A'.repeat(64) } }),
+    },
+    {
+      name: 'observer identity is missing a required key',
+      alter: bindings => {
+        const { ctimeNs: _ctimeNs, ...identity } = bindings.nativeObserver!.identity
+        return { ...bindings, nativeObserver: { ...bindings.nativeObserver!, identity } as NativeObserver }
+      },
+    },
+    {
+      name: 'observer identity contains a non-unsigned decimal value',
+      alter: bindings => ({ ...bindings, nativeObserver: { ...bindings.nativeObserver!, identity: { ...bindings.nativeObserver!.identity, mtimeNs: '-1' } } }),
+    },
+    {
+      name: 'observer identity value is not a string',
+      alter: bindings => ({ ...bindings, nativeObserver: { ...bindings.nativeObserver!, identity: { ...bindings.nativeObserver!.identity, mtimeNs: 1 as unknown as string } } }),
+    },
+    {
+      name: 'observer identity byte size differs from the byte count',
+      alter: bindings => ({ ...bindings, nativeObserver: { ...bindings.nativeObserver!, identity: { ...bindings.nativeObserver!.identity, size: '1' } } }),
+    },
+  ]
+
+  for (const scenario of cases) {
+    await t.test(scenario.name, async t => {
+      const fixture = await prepareFixture(t)
+      const native = nativeObserverBindings(fixture)
+      const bindings = scenario.alter(native.bindings)
+      assert.throws(() => writer()({ ...fixture.writeOptions, bindings }))
+    })
+  }
+})
+
+test('reader rejects changed native observer bindings after preparation', async t => {
+  const fixture = await prepareFixture(t)
+  const native = nativeObserverBindings(fixture)
+  const reference = writer()({ ...fixture.writeOptions, bindings: native.bindings })
+  const changedBindings: Bindings = {
+    ...native.bindings,
+    nativeObserver: { ...native.observer, sha256: '0'.repeat(64) },
+  }
+  assert.throws(() => reader()({ ...fixture.readOptions({ bindings: changedBindings }), ...reference }))
 })
 
 test('reader rejects a wrong digest, binding, input root, or source snapshot', async t => {

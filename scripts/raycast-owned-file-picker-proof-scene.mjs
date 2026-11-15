@@ -1,5 +1,5 @@
-// Private FilePicker scene. App-scoped setup opens the fixed first-party form;
-// native picker choices remain manual. This module never opens a picker itself.
+// Private FilePicker scenes. File choices remain manual; the separately selected
+// timeout scene opens the fixed empty chooser and supplies no native input.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { constants as fsConstants, closeSync, fstatSync, lstatSync, openSync, realpathSync, readdirSync, readSync, writeFileSync } from 'node:fs'
@@ -152,6 +152,129 @@ export function observeOwnedFilePickerSheet(userData, observerProof, operation) 
     windowId: witness.windowId, webContentsId: witness.webContentsId, ownerDestroyed: window.isDestroyed(), snapshot }
 }
 
+export async function runOwnedFilePickerTimeoutProof({ page, phase, activeChildren, signal, observe, onEvidence = () => {}, waitMs = 90000 }) {
+  assert.ok(Number.isSafeInteger(waitMs) && waitMs > 0 && waitMs <= 90000, 'Invalid native file-picker timeout observation bound')
+  signal.throwIfAborted()
+  const evidence = { checksPassed: false, nativeSheetObserved: false, originalNativeSheetDetached: false,
+    timeoutMessageObserved: false, originalChildRetired: false, completeFilePickerAcceptance: false,
+    runnerSelectedFiles: false, observations: [], childWitnesses: [...activeChildren()] }
+  assert.equal(evidence.childWitnesses.length, 1, 'Exactly one original FilePicker command child is required')
+  const publish = () => onEvidence(evidence)
+  const deadline = Date.now() + waitMs
+  // Each poll authenticates a new Main inspector connection. One second is
+  // enough to observe a 60-second request without flooding its bounded log.
+  const pause = end => new Promise(resolve => setTimeout(resolve, Math.min(1000, Math.max(1, end - Date.now()))))
+  let armed, armedLease = false, failure
+  const sameOwner = value => {
+    assert.equal(value.succeeded, true)
+    assert.equal(value.ownerDestroyed, false, 'The timeout must keep its original owner window')
+    if (armed) for (const key of ['pid', 'executable', 'windowId', 'webContentsId']) assert.equal(value[key], armed[key], 'Native file-picker observation owner changed')
+    if (armed) assert.equal(value.snapshot.observationId, armed.snapshot.observationId, 'Native file-picker observation identity changed')
+    assert.equal(value.snapshot.differentSheetPresent, false, 'Another native sheet replaced the original file dialog')
+    return value
+  }
+  const take = async operation => {
+    if (operation !== 'release') signal.throwIfAborted()
+    const value = await observe(operation)
+    if (operation === 'arm') armedLease = true
+    // Keep raw readback before validation, including a failed or replaced owner.
+    const previous = evidence.observations.at(-1)
+    if (!previous || operation !== 'read' || JSON.stringify(previous.value) !== JSON.stringify(value)) {
+      assert.ok(evidence.observations.length < 128, 'Native file-picker observation budget exceeded')
+      evidence.observations.push({ operation, observedAt: new Date().toISOString(), value })
+      publish()
+    }
+    return sameOwner(value)
+  }
+  const detached = snapshot => snapshot.panelObserved && !snapshot.panelVisible && !snapshot.panelAttached
+    && !snapshot.panelListedByParent && !snapshot.panelHasParent && !snapshot.panelIsAttachedSheet && !snapshot.panelKey
+    && snapshot.parentSheetCount === 0
+  try {
+    const error = page.getByText('File selection timed out', { exact: true })
+    assert.equal(await error.isVisible(), false, 'A stale timeout error was already visible before the file request')
+    phase('file-picker-native-timeout-arming')
+    armed = await take('arm')
+    assert.equal(armed.snapshot.panelObserved, false)
+    phase('file-picker-native-timeout-opening')
+    await page.getByRole('button', { name: 'Choose Files', exact: true }).click()
+    const pendingDeadline = Math.min(deadline, Date.now() + 10000)
+    while (!evidence.nativeSheetObserved) {
+      const current = await take('read'), snapshot = current.snapshot
+      if (snapshot.panelObserved && snapshot.panelVisible && snapshot.panelAttached && snapshot.panelListedByParent
+        && snapshot.panelHasParent && snapshot.panelIsAttachedSheet && snapshot.parentSheetCount === 1
+        && snapshot.parentListedInAppWindows && snapshot.parentVisible) {
+        assert.deepEqual(snapshot.flags, { canChooseFiles: true, canChooseDirectories: false, showsHiddenFiles: false, allowsMultipleSelection: false })
+        assert.deepEqual(activeChildren(), evidence.childWitnesses, 'The original command child changed before its native sheet was observed')
+        evidence.nativeSheetObserved = true
+        evidence.pending = current
+        phase('file-picker-native-pending-observed'); publish()
+        break
+      }
+      assert.ok(Date.now() < pendingDeadline, 'The original native file sheet was not observed pending')
+      await pause(pendingDeadline)
+    }
+    phase('file-picker-native-timeout-waiting')
+    while (true) {
+      const current = await take('read')
+      if (await error.isVisible()) {
+        assert.equal(await error.count(), 1, 'Expected one original command timeout error')
+        evidence.timeoutMessageObserved = true
+      }
+      evidence.originalNativeSheetDetached = detached(current.snapshot)
+      const children = activeChildren()
+      if (children.length) assert.deepEqual(children, evidence.childWitnesses, 'Another command child replaced the original timeout owner')
+      evidence.originalChildRetired = children.length === 0
+      publish()
+      if (evidence.timeoutMessageObserved && evidence.originalNativeSheetDetached && evidence.originalChildRetired) {
+        evidence.finished = current
+        phase('file-picker-native-timeout-dismissed')
+        break
+      }
+      assert.ok(Date.now() < deadline, 'Native file-picker timeout teardown was not fully observed')
+      await pause(deadline)
+    }
+  } catch (error) { failure = error }
+  finally {
+    if (armedLease) try {
+      // Releasing this read-only observer never closes the dialog itself.
+      evidence.released = await take('release')
+      assert.equal(evidence.released.snapshot.released, true)
+      if (!failure) assert.ok(detached(evidence.released.snapshot), 'The original native file sheet reappeared before observer release')
+    } catch (error) { failure = failure ? new AggregateError([failure, error], 'Native file-picker check and observer release failed') : error }
+  }
+  evidence.checksPassed = !failure
+  publish()
+  if (failure) { Object.assign(failure, { filePickerTimeoutEvidence: evidence }); throw failure }
+  return evidence
+}
+
+// Called only after the timeout scene has released its read-only native observer.
+export function requestOwnedFilePickerQuit(userData, windowId) {
+  const check = (value, message) => { if (!value) throw Error(message) }
+  check(process.platform === 'darwin' && process.type === 'browser' && process.connected === true,
+    'File-picker quit requires the owned macOS Electron Main')
+  const { createRequire } = process.getBuiltinModule('module'), { join } = process.getBuiltinModule('path')
+  const { pathToFileURL } = process.getBuiltinModule('url')
+  const { app, BrowserWindow } = createRequire(process.execPath)('electron')
+  check(app.isPackaged && app.isReady() && app.getPath('userData') === userData
+    && typeof userData === 'string' && /^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/user-data$/u.test(userData),
+  'File-picker quit requires the ready private packaged app')
+  check(process.argv.includes('--tockteam-launcher-owned-file-picker-proof')
+    && process.env.TOCKTEAM_INSTALLED_SMOKE === '1' && process.env.TOCKTEAM_LAUNCHER_FILE_PICKER_FOREGROUND_APPROVED === '1'
+    && process.env.TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF === '1'
+    && app[Symbol.for('tockteam.owned-file-picker-sheet-observation')] === undefined,
+  'File-picker quit requires its approved mode and released observer')
+  const url = pathToFileURL(join(app.getAppPath(), 'dist', 'launcher.html')).href
+  const windows = BrowserWindow.getAllWindows().filter(window => !window.isDestroyed()
+    && !window.webContents.isDestroyed() && window.webContents.getURL() === url)
+  check(windows.length === 1 && windows[0].id === windowId, 'File-picker quit owner changed')
+  const key = Symbol.for('tockteam.owned-file-picker-quit-request')
+  check(app[key] === undefined, 'File-picker quit was already requested')
+  Object.defineProperty(app, key, { value: true })
+  // Let the existing inspector finish its owned-PID postcheck before normal quit.
+  setTimeout(() => app.quit(), 2000)
+  return { succeeded: true, pid: process.pid, executable: process.execPath, windowId, normalQuitRequested: true }
+}
 
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
 const expectedMembers = Object.freeze({

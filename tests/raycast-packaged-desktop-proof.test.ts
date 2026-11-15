@@ -76,6 +76,21 @@ test('owned FilePicker extended display marker is exclusive and boolean',()=>{
   assert.throws(()=>assertOwnedFilePickerMode({...admitted,extendedDisplay:'true'}),/extended display.*boolean/iu)
 })
 
+test('native FilePicker timeout mode requires a separately pinned observer before setup', () => {
+  const admitted = { scene: 'owned-file-picker', foregroundMainDisplayApproved: true, mainDisplayAuthorized: true,
+    disposableInstalled: true, singleInstall: true, inputRoot: '/private/tmp/owned-inputs', nativeTimeout: true,
+    nativeObserverPath: '/private/tmp/owned-observer/native-menu-observer.node', nativeObserverSha256: 'a'.repeat(64) }
+  assert.equal(assertOwnedFilePickerMode(admitted), true)
+  for (const patch of [
+    { nativeObserverPath: undefined }, { nativeObserverSha256: undefined }, { nativeObserverSha256: 'invalid' },
+    { nativeObserverPath: 'relative/native-menu-observer.node' }, { nativeObserverPath: '/private/tmp/other.node' },
+    { nativeTimeout: 'true' }, { nativeTimeout: false },
+    { scene: 'form-editing', inputRoot: undefined, foregroundMainDisplayApproved: false },
+  ]) assert.throws(() => assertOwnedFilePickerMode({ ...admitted, ...patch }), /native|observer|FilePicker/iu)
+  assert.equal(assertOwnedFilePickerMode({ ...admitted, prepareOnly: true,
+    foregroundMainDisplayApproved: false, mainDisplayAuthorized: false }), true)
+})
+
 test('owned foreground FilePicker is exclusive and requires the separate single-install gates', () => {
   assert.equal(packagedProofScene({ ownedFilePickerOnly: true }), 'owned-file-picker')
   for (const other of ['formEditingOnly', 'ownedWindowCloseOnly', 'collectionChoicesOnly']) {
@@ -151,15 +166,17 @@ test('owned FilePicker CLI preserves chosen sample contents across metadata-only
   // @ts-expect-error First-party scene; this check exercises both actual CLI checkpoints without an app.
   const scene = await import('../scripts/raycast-owned-file-picker-proof-scene.mjs')
   const source = readFileSync(join(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), 'utf8')
-  for (const [variable, next, comparison] of [
-    ['sourceInputsAfterInteraction', '      commandReport.childWitnesses=', 'inputComparisonAfterInteraction'],
-    ['inputsAfterQuit', '      await cdp?.detach()', 'inputComparisonAfterQuit'],
+  for (const [variable, next, comparison, indent] of [
+    ['sourceInputsAfterInteraction', 'commandReport.childWitnesses=', 'inputComparisonAfterInteraction', '      '],
+    ['inputsAfterQuit', 'await cdp?.detach()', 'inputComparisonAfterQuit', '      '],
+    ['sourceInputsAfterInteraction', 'commandReport.normalQuitRequest=', 'inputComparisonAfterInteraction', '        '],
+    ['inputsAfterQuit', 'session.applicationOutput=', 'inputComparisonAfterQuit', '        '],
   ] as const) {
     const before = filePickerInputSnapshot(), after = structuredClone(before)
     for (const file of Object.values(after.files)) file.ctimeMs = 2000
     after.folder.ctimeMs = 3000
-    const begin = source.indexOf('      const ' + variable + '=')
-    const end = source.indexOf(next, begin)
+    const begin = source.indexOf('\n' + indent + 'const ' + variable + '=')
+    const end = source.indexOf('\n' + indent + next, begin)
     assert.ok(begin >= 0 && end > begin)
     const commandReport: Record<string, unknown> = {}
     assert.doesNotThrow(() => runInNewContext(source.slice(begin, end), {
@@ -261,7 +278,7 @@ test('owned FilePicker report assembly preserves the frozen observation result',
 test('owned FilePicker opens its form before asking for manual selections', async () => {
   const source = readFileSync(join(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), 'utf8')
   const begin = source.indexOf('      commandReport.sessionIndex=session.index')
-  const end = source.indexOf('      const sourceInputsAfterInteraction=', begin)
+  const end = source.indexOf('\n      const sourceInputsAfterInteraction=', begin)
   assert.ok(begin >= 0 && end > begin)
   let ready = false, observed = false
   const notices: { phase: string; actions: string[]; automatedPickerInput: boolean }[] = []
@@ -269,7 +286,7 @@ test('owned FilePicker opens its form before asking for manual selections', asyn
   const commandPreparation = Object.freeze({ commandReadyObserved: true, runnerSentPickerInput: false, childWitnesses })
   const result = await runInNewContext('(async()=>{' + source.slice(begin, end) + ';return commandReport})()', {
     assert, commandReport: {}, session: { index: 1 }, page: {}, phase: () => {},
-    activeChildren: () => [], signal: new AbortController().signal,
+    activeChildren: () => [], signal: new AbortController().signal, ownedFilePickerNativeTimeout: false,
     ownedFilePickerScene: {
       openOwnedFilePickerCommand: async () => { ready = true; return commandPreparation },
       runOwnedFilePickerProof: async () => { assert.equal(ready, true); observed = true; return Object.freeze({ childWitnesses }) },
@@ -330,11 +347,11 @@ async function exerciseFilePickerCommandStart(options: {
 test('owned FilePicker refuses a command replacement after its automatic setup', async () => {
   const source = readFileSync(join(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), 'utf8')
   const begin = source.indexOf('      commandReport.sessionIndex=session.index')
-  const end = source.indexOf('      const sourceInputsAfterInteraction=', begin)
+  const end = source.indexOf('\n      const sourceInputsAfterInteraction=', begin)
   assert.ok(begin >= 0 && end > begin)
   const execute = () => runInNewContext('(async()=>{' + source.slice(begin, end) + '})()', {
     assert, commandReport: {}, session: { index: 1 }, page: {}, phase: () => {},
-    activeChildren: () => [], signal: new AbortController().signal, console: { log: () => {} },
+    activeChildren: () => [], signal: new AbortController().signal, ownedFilePickerNativeTimeout: false, console: { log: () => {} },
     ownedFilePickerScene: {
       openOwnedFilePickerCommand: async () => ({ childWitnesses: [{ pid: 123, group: 123 }] }),
       runOwnedFilePickerProof: async () => ({ childWitnesses: [{ pid: 456, group: 456 }] }),
@@ -420,6 +437,116 @@ test('owned FilePicker observer refuses interrupted, ambiguous, and replaced com
       activeChildren: () => [{ pid: ++observations === 1 ? 123 : 456, group: 123 }],
       signal: new AbortController().signal, waitMs: 100 }), /Expected one visible FilePicker status|command child changed/u)
   }
+})
+
+test('owned FilePicker timeout requires the original pending sheet, timeout error, dismissal and command retirement', async () => {
+  // @ts-expect-error First-party owned native observation scene; this test supplies simulated readbacks.
+  const scene = await import('../scripts/raycast-owned-file-picker-proof-scene.mjs')
+  assert.equal(typeof scene.runOwnedFilePickerTimeoutProof, 'function')
+  const child = { pid: 123, group: 123 }, phases: string[] = [], operations: string[] = []
+  let reads = 0, clicks = 0
+  const native = { observationId: 1, panelObserved: false, parentListedInAppWindows: true, parentVisible: true, parentKey: true,
+    parentSheetCount: 0, panelVisible: false, panelAttached: false, panelListedByParent: false,
+    panelHasParent: false, panelIsAttachedSheet: false, panelKey: false, differentSheetPresent: false, flags: null as unknown }
+  const flags = { canChooseFiles: true, canChooseDirectories: false, showsHiddenFiles: false, allowsMultipleSelection: false }
+  const result = await scene.runOwnedFilePickerTimeoutProof({
+    signal: new AbortController().signal, phase: (value: string) => phases.push(value), waitMs: 1000,
+    activeChildren: () => reads < 2 ? [child] : [],
+    observe: async (operation: string) => {
+      operations.push(operation)
+      const snapshot = operation === 'arm' ? native : ++reads === 1
+        ? { ...native, panelObserved: true, parentKey: false, parentSheetCount: 1, panelVisible: true,
+          panelAttached: true, panelListedByParent: true, panelHasParent: true, panelIsAttachedSheet: true, panelKey: true, flags }
+        : { ...native, panelObserved: true, flags, ...(operation === 'release' ? { released: true } : {}) }
+      return { succeeded: true, pid: 99, executable: '/owned/electron', windowId: 1, webContentsId: 2, ownerDestroyed: false, snapshot }
+    },
+    page: {
+      getByRole: (role: string, options: unknown) => {
+        assert.equal(role, 'button'); assert.deepEqual(options, { name: 'Choose Files', exact: true })
+        return { click: async () => { clicks++ } }
+      },
+      getByText: (text: string, options: unknown) => {
+        assert.equal(text, 'File selection timed out'); assert.deepEqual(options, { exact: true })
+        return { isVisible: async () => reads >= 2, count: async () => 1 }
+      },
+    },
+  })
+  assert.equal(clicks, 1)
+  assert.equal(operations[0], 'arm'); assert.equal(operations.at(-1), 'release')
+  assert.equal(result.checksPassed, true)
+  assert.equal(result.nativeSheetObserved, true)
+  assert.equal(result.originalNativeSheetDetached, true)
+  assert.equal(result.timeoutMessageObserved, true)
+  assert.equal(result.originalChildRetired, true)
+  assert.equal(result.completeFilePickerAcceptance, false)
+  assert.ok(phases.includes('file-picker-native-pending-observed'))
+})
+
+test('native FilePicker observer release remains available after the proof signal is aborted', async () => {
+  const source = ts.createSourceFile('proof.mjs', readFileSync(join(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), 'utf8'), ts.ScriptTarget.ES2024, true, ts.ScriptKind.JS)
+  const callbacks: ts.Expression[] = []
+  const visit = (node: ts.Node): void => {
+    if (ts.isPropertyAssignment(node) && node.name.getText(source) === 'observe'
+      && node.initializer.getText(source).includes('evaluateOwnedMain(ownedFilePickerScene.observeOwnedFilePickerSheet')) callbacks.push(node.initializer)
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+  assert.equal(callbacks.length, 1)
+  const controller = new AbortController(); controller.abort(Error('proof interrupted'))
+  const seen: string[] = []
+  const observe = runInNewContext('(' + callbacks[0]!.getText(source) + ')', {
+    AbortController, signal: controller.signal, userData: '/owned/profile', path: '/owned/native-menu-observer.node', bytes: 1, sha256: 'a'.repeat(64),
+    ownedFilePickerScene: { observeOwnedFilePickerSheet: () => {} },
+    evaluateOwnedMain: async (_fn: unknown, inputs: unknown[], _phase: string, signal: AbortSignal) => {
+      signal.throwIfAborted()
+      seen.push(String(inputs[2])); return 'released'
+    },
+  }) as (operation: string) => Promise<string>
+  await assert.rejects(observe('read'), /proof interrupted/u)
+  assert.equal(await observe('release'), 'released')
+  assert.deepEqual(seen, ['release'])
+})
+
+test('owned Main permits only observer release through an interruption and keeps the security guard', async () => {
+  const source = ts.createSourceFile('proof.mjs', readFileSync(join(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), 'utf8'), ts.ScriptTarget.ES2024, true, ts.ScriptKind.JS)
+  const arrows = new Map<string, ts.Expression>()
+  const visit = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer
+      && (node.name.text === 'evaluateOwnedMain' || node.name.text === 'inspect'
+        && node.initializer.getText(source).includes('Packaged Desktop proof deadline exceeded'))) arrows.set(node.name.text, node.initializer)
+    ts.forEachChild(node, visit)
+  }
+  visit(source); assert.equal(arrows.size, 2)
+  const release = function observeOwnedFilePickerSheet() {}
+  const row = { pid: 4242, parent: 17, group: 4242 }, calls: string[] = []
+  const context = {
+    assert, URL, Buffer, JSON, Date, phase: () => {}, process: { pid: 17 }, deadline: Date.now() + 10000,
+    child: { pid: 4242, exitCode: null, signalCode: null }, executable: '/owned/electron',
+    census: () => [row], observed: new Set(['original-owner']), identity: () => 'original-owner',
+    imageOnly: false, signedCommandScene: false, reviewedInstalled: false, systemUrlPermissionOnly: false,
+    collectInstalledProcesses: () => {}, report: {}, root: '/owned/proof', join, existsSync: () => false,
+    runtimeInterruption: Error('proof interrupted'), securityAgentAppeared: false,
+    progress: { inspectSecurityAgent: () => {} }, ownedFilePickerNativeTimeout: true,
+    ownedFilePickerScene: { observeOwnedFilePickerSheet: release },
+    launched: { output: () => 'Debugger listening on ws://127.0.0.1:12345/abcde' },
+    execFileSync: () => 'p4242\nn127.0.0.1:12345\n',
+    CdpPage: { connect: async () => ({ call: async () => { calls.push('native'); return { result: { value: {
+      succeeded: true, pid: 4242, executable: '/owned/electron',
+    } } } }, close: () => { calls.push('close') } }) },
+    inspect: undefined as unknown,
+  }
+  context.inspect = runInNewContext('(' + arrows.get('inspect')!.getText(source) + ')', context)
+  const evaluate = runInNewContext('(' + arrows.get('evaluateOwnedMain')!.getText(source) + ')', context) as
+    (fn: () => void, inputs: unknown[], phase: string, signal: AbortSignal, options: Record<string, boolean>) => Promise<unknown>
+  const signal = new AbortController().signal
+  await evaluate(release, ['/owned/profile', {}, 'release'], 'release', signal, { observerReleaseCleanup: true })
+  assert.deepEqual(calls, ['native', 'close'])
+  await assert.rejects(evaluate(release, ['/owned/profile', {}, 'arm'], 'arm', signal, { observerReleaseCleanup: true }), /observer release/u)
+  await assert.rejects(evaluate(() => {}, ['/owned/profile', {}, 'release'], 'release', signal, { observerReleaseCleanup: true }), /observer release/u)
+  calls.length = 0
+  context.progress.inspectSecurityAgent = () => { throw Error('SecurityAgent appeared') }
+  await assert.rejects(evaluate(release, ['/owned/profile', {}, 'release'], 'release', signal, { observerReleaseCleanup: true }), /SecurityAgent/u)
+  assert.deepEqual(calls, [], 'Interruption cleanup must preserve the SecurityAgent refusal')
 })
 
 test('owned FilePicker CLI validates inputs before allocating any proof root', async t => {

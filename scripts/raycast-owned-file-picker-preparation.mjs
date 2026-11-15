@@ -38,13 +38,27 @@ function locations(root, profileRoot) {
     directories: [outer, root, profileRoot, join(profileRoot, 'user-data'), join(root, 'first-party-command'), join(root, 'unpublished')] }
 }
 function bindingsShape(value) {
-  closed(value, ['sourceRevision', 'packageProof', 'playwrightModule', 'extendedDisplay', 'home', 'node'])
+  const nativeTimeout = value?.nativeTimeout === true
+  closed(value, ['sourceRevision', 'packageProof', 'playwrightModule', 'extendedDisplay', 'home', 'node',
+    ...(nativeTimeout ? ['nativeTimeout', 'nativeObserver'] : [])])
   assert.match(value.sourceRevision, /^[a-f0-9]{40}$/u)
   closed(value.packageProof, ['path', 'sha256']); canonicalPath(value.packageProof.path); digest(value.packageProof.sha256)
   assert.ok(value.playwrightModule === null || typeof value.playwrightModule === 'string')
   if (value.playwrightModule !== null) canonicalPath(value.playwrightModule)
   assert.equal(typeof value.extendedDisplay, 'boolean')
   canonicalPath(value.home); canonicalPath(value.node)
+  if (nativeTimeout) {
+    const observer = value.nativeObserver
+    closed(observer, ['path', 'bytes', 'sha256', 'identity'])
+    canonicalPath(observer.path); digest(observer.sha256)
+    assert.equal(basename(observer.path), 'native-menu-observer.node', 'Prepared native observer basename changed')
+    assert.ok(Number.isSafeInteger(observer.bytes) && observer.bytes > 0 && observer.bytes <= 8 * 1024 * 1024,
+      'Prepared native observer exceeds its byte bound')
+    const keys = ['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs']
+    closed(observer.identity, keys)
+    for (const key of keys) assert.match(observer.identity[key], /^(?:0|[1-9]\d*)$/u, 'Prepared native observer identity must be canonical')
+    assert.equal(observer.identity.size, String(observer.bytes), 'Prepared native observer size binding changed')
+  }
 }
 function inputsShape(inputs) {
   closed(inputs, ['id', 'command', 'digest', 'sourceRoot', 'source', 'staged'])

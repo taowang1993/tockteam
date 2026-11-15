@@ -276,8 +276,13 @@ export function assertForegroundManualFilePickerLaunch({ userData, port, extraAr
   if (launchOptions?.foregroundManualFilePicker !== undefined) {
     assert.equal(typeof launchOptions.foregroundManualFilePicker, 'boolean', 'foregroundManualFilePicker must be a boolean')
   }
+  if (launchOptions?.nativeFilePickerObservation !== undefined) {
+    assert.equal(typeof launchOptions.nativeFilePickerObservation, 'boolean', 'Native file sheet observation marker must be a boolean')
+    assert.ok(launchOptions.nativeFilePickerObservation !== true || launchOptions.foregroundManualFilePicker === true,
+      'Native file sheet observation requires the foreground FilePicker mode')
+  }
   if (launchOptions?.foregroundManualFilePicker !== true) return false
-  const allowedOptions = new Set(['authorization', 'env', 'extendedDisplay', 'flag', 'foregroundManualFilePicker', 'inactiveVisualProof', 'onSpawn', 'preserveHome', 'workbenchOnly'])
+  const allowedOptions = new Set(['authorization', 'env', 'extendedDisplay', 'flag', 'foregroundManualFilePicker', 'inactiveVisualProof', 'nativeFilePickerObservation', 'onSpawn', 'preserveHome', 'workbenchOnly'])
   assert.ok(launchOptions !== null && typeof launchOptions === 'object'
     && Object.keys(launchOptions).every(key => allowedOptions.has(key)), 'Foreground FilePicker launch cannot combine another proof or launch option')
   if (launchOptions.onSpawn !== undefined) assert.equal(typeof launchOptions.onSpawn, 'function', 'onSpawn must be a function')
@@ -289,7 +294,9 @@ export function assertForegroundManualFilePickerLaunch({ userData, port, extraAr
   assert.equal(launchOptions.focusProofTimeoutMs, undefined, 'Foreground FilePicker launch cannot use an inactive focus timeout')
   assert.equal(launchOptions.flag, installedSmokeFlag, 'Foreground FilePicker launch requires the installed-smoke flag')
   assert.deepEqual(launchOptions.env, { TOCKTEAM_INSTALLED_SMOKE: '1' }, 'Foreground FilePicker launch requires the exact installed-smoke environment')
-  assert.deepEqual(extraArgs, [LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG], 'Foreground FilePicker launch accepts only its dedicated proof argument')
+  const observationArgs = launchOptions.nativeFilePickerObservation === true ? ['--inspect=127.0.0.1:0'] : []
+  assert.deepEqual(extraArgs, [LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG, ...observationArgs],
+    'Foreground FilePicker launch accepts only its dedicated proof argument and selected file sheet observation')
   assert.equal(typeof userData, 'string')
   assert.match(userData, ownedFilePickerUserDataPath, 'Foreground FilePicker launch requires the exact private profile path')
   assert.equal(resolve(userData), userData, 'Foreground FilePicker profile path must be canonical')

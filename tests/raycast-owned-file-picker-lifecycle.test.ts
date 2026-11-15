@@ -128,7 +128,7 @@ function fixture(options: {
   const observe = runInNewContext('(' + filePickerScene.observeOwnedFilePickerSheet.toString() + ')', context) as
     (profile: string, proof: typeof observerProof, operation: 'arm' | 'read' | 'release') => Record<string, unknown>
   const counters = () => ({ beginCalls, inspectCalls, releaseCalls, observerLoads })
-  return { observe, app, first, state: () => ({ windows, setWindows: (next: typeof windows) => { windows = next }, fileIdentity, setFileIdentity: (next: typeof fileIdentity) => { fileIdentity = next } }), processMock, counters }
+  return { observe, app, first, context, state: () => ({ windows, setWindows: (next: typeof windows) => { windows = next }, fileIdentity, setFileIdentity: (next: typeof fileIdentity) => { fileIdentity = next } }), processMock, counters }
 }
 
 const observationKey = Symbol.for('tockteam.owned-file-picker-sheet-observation')
@@ -332,4 +332,28 @@ test('owned FilePicker observer clears the app lease after native release even i
     assert.equal(f.counters().releaseCalls, 1)
     assert.equal((f.app as Record<PropertyKey, unknown>)[observationKey], undefined)
   }
+})
+
+test('owned FilePicker normal quit requires its original private owner and a released observer', () => {
+  const f = fixture(), timers: (() => void)[] = []
+  let quits = 0
+  Object.assign(f.app, { quit: () => { quits++ } })
+  const requestQuit = runInNewContext('(' + filePickerScene.requestOwnedFilePickerQuit.toString() + ')', {
+    ...f.context, setTimeout: (callback: () => void, delay: number) => { assert.equal(delay, 2000); timers.push(callback) },
+  }) as (profile: string, windowId: number) => Record<string, unknown>
+  assert.throws(() => requestQuit('/private/tmp/foreign/user-data', 41), /private packaged app/u)
+  assert.throws(() => requestQuit(userData, 99), /owner changed/u)
+  f.observe(userData, observerProof, 'arm')
+  assert.throws(() => requestQuit(userData, 41), /released observer/u)
+  assert.equal(timers.length, 0)
+  f.observe(userData, observerProof, 'release')
+  const result = requestQuit(userData, 41)
+  assert.equal(result.succeeded, true)
+  assert.equal(result.normalQuitRequested, true)
+  assert.equal(result.windowId, 41)
+  assert.equal(quits, 0, 'The owned inspector must finish before app quit')
+  assert.equal(timers.length, 1)
+  assert.throws(() => requestQuit(userData, 41), /already requested/u)
+  timers[0]!()
+  assert.equal(quits, 1)
 })

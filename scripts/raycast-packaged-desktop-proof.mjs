@@ -88,8 +88,15 @@ export function packagedProofScene({ storageOnly = false, imageOnly = false, nat
 }
 
 /** A mode flag records the caller's separate approval step; it does not query or grant macOS permission. */
-export function assertOwnedFilePickerMode({ scene, foregroundMainDisplayApproved = false, mainDisplayAuthorized = false, disposableInstalled = false, singleInstall = false, inputRoot, extendedDisplay = false, prepareOnly = false, preparedPath, preparedSha256 } = {}) {
+export function assertOwnedFilePickerMode({ scene, foregroundMainDisplayApproved = false, mainDisplayAuthorized = false, disposableInstalled = false, singleInstall = false, inputRoot, extendedDisplay = false, prepareOnly = false, preparedPath, preparedSha256, nativeTimeout = false, nativeObserverPath, nativeObserverSha256 } = {}) {
   const selected = scene === 'owned-file-picker'
+  assert.equal(typeof nativeTimeout, 'boolean', 'Native FilePicker timeout marker must be a boolean')
+  if (nativeTimeout) {
+    assert.ok(selected, 'Native FilePicker timeout is exclusive to its owned scene')
+    assert.ok(typeof nativeObserverPath === 'string' && isAbsolute(nativeObserverPath) && resolve(nativeObserverPath) === nativeObserverPath
+      && nativeObserverPath.endsWith('/native-menu-observer.node'), 'Native FilePicker timeout requires its pinned private observer path')
+    assert.match(nativeObserverSha256 ?? '', /^[a-f0-9]{64}$/u, 'Native FilePicker timeout requires its observer SHA-256')
+  } else assert.ok(nativeObserverPath === undefined && nativeObserverSha256 === undefined, 'Native observer options require the native FilePicker timeout mode')
   assert.equal(typeof extendedDisplay, 'boolean', 'Owned FilePicker extended display marker must be a boolean')
   assert.ok(!extendedDisplay || selected, 'Owned FilePicker extended display marker is exclusive to its scene')
   assert.equal(typeof prepareOnly, 'boolean', 'Owned FilePicker preparation marker must be a boolean')
@@ -309,7 +316,7 @@ const protectedProofPaths = () => {
 }
 
 async function main(){
-  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'foreground-main-display-approved':{type:'boolean'},'owned-file-picker-only':{type:'boolean'},'owned-file-picker-extended-display':{type:'boolean'},'owned-file-picker-input-root':{type:'string'},'prepare-owned-file-picker':{type:'boolean'},'prepared-owned-file-picker':{type:'string'},'prepared-owned-file-picker-sha256':{type:'string'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'wider-raster-images':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-svg-artwork-only':{type:'boolean'},'native-svg-observer':{type:'string'},'native-svg-observer-sha256':{type:'string'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'command-nicknames-only':{type:'boolean'},'command-visibility-only':{type:'boolean'},'command-arguments-only':{type:'boolean'},'form-editing-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'},'no-view-lifecycle-only':{type:'boolean'},'no-view-feedback-only':{type:'boolean'},'no-view-scheduler-only':{type:'boolean'},'bundled-installed-only':{type:'boolean'},'reviewed-installed-only':{type:'boolean'},'reviewed-installed-guards-only':{type:'boolean'},'reviewed-installed-color-menu-only':{type:'boolean'},'reviewed-installed-notion-default-only':{type:'boolean'},'reviewed-runtime-approved':{type:'boolean'},'cold-command-link-only':{type:'boolean'},'warm-command-link-only':{type:'boolean'},'open-url-command-link-only':{type:'boolean'},'system-url-helper-proof':{type:'string'},'system-url-helper-proof-sha256':{type:'string'},'system-url-delivery-approved':{type:'boolean'},'system-url-permission-only':{type:'boolean'},'system-url-permission-helper-proof':{type:'string'},'system-url-permission-helper-proof-sha256':{type:'string'},'system-url-permission-approved':{type:'boolean'},'date-controls-only':{type:'boolean'},'form-presentation-only':{type:'boolean'},'preferences-editor-only':{type:'boolean'},'command-preferences-only':{type:'boolean'},'extension-actions-only':{type:'boolean'},'sdk-storage-only':{type:'boolean'},'sdk-environment-only':{type:'boolean'},'sdk-toast-only':{type:'boolean'},'sdk-toast-expiry-only':{type:'boolean'},'sdk-toast-menu-only':{type:'boolean'},'date-appearance':{type:'string'},'owned-window-close-only':{type:'boolean'},'owned-window-options-only':{type:'boolean'},'owned-finder-artwork-only':{type:'boolean'},'owned-finder-presentations-only':{type:'boolean'},'owned-hud-only':{type:'boolean'},'collection-viewport-only':{type:'boolean'},'collection-grid-only':{type:'boolean'},'collection-grid-artwork-source':{type:'string'},'detail-only':{type:'boolean'},'detail-media-only':{type:'boolean'},'install-approval-only':{type:'boolean'},'submenu-form-only':{type:'boolean'},'collection-choices-only':{type:'boolean'},'collection-grid-color-svg-only':{type:'boolean'},'collection-empty-view-only':{type:'boolean'}}})
+  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'foreground-main-display-approved':{type:'boolean'},'owned-file-picker-only':{type:'boolean'},'owned-file-picker-timeout':{type:'boolean'},'owned-file-picker-observer':{type:'string'},'owned-file-picker-observer-sha256':{type:'string'},'owned-file-picker-extended-display':{type:'boolean'},'owned-file-picker-input-root':{type:'string'},'prepare-owned-file-picker':{type:'boolean'},'prepared-owned-file-picker':{type:'string'},'prepared-owned-file-picker-sha256':{type:'string'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'wider-raster-images':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-svg-artwork-only':{type:'boolean'},'native-svg-observer':{type:'string'},'native-svg-observer-sha256':{type:'string'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'command-nicknames-only':{type:'boolean'},'command-visibility-only':{type:'boolean'},'command-arguments-only':{type:'boolean'},'form-editing-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'},'no-view-lifecycle-only':{type:'boolean'},'no-view-feedback-only':{type:'boolean'},'no-view-scheduler-only':{type:'boolean'},'bundled-installed-only':{type:'boolean'},'reviewed-installed-only':{type:'boolean'},'reviewed-installed-guards-only':{type:'boolean'},'reviewed-installed-color-menu-only':{type:'boolean'},'reviewed-installed-notion-default-only':{type:'boolean'},'reviewed-runtime-approved':{type:'boolean'},'cold-command-link-only':{type:'boolean'},'warm-command-link-only':{type:'boolean'},'open-url-command-link-only':{type:'boolean'},'system-url-helper-proof':{type:'string'},'system-url-helper-proof-sha256':{type:'string'},'system-url-delivery-approved':{type:'boolean'},'system-url-permission-only':{type:'boolean'},'system-url-permission-helper-proof':{type:'string'},'system-url-permission-helper-proof-sha256':{type:'string'},'system-url-permission-approved':{type:'boolean'},'date-controls-only':{type:'boolean'},'form-presentation-only':{type:'boolean'},'preferences-editor-only':{type:'boolean'},'command-preferences-only':{type:'boolean'},'extension-actions-only':{type:'boolean'},'sdk-storage-only':{type:'boolean'},'sdk-environment-only':{type:'boolean'},'sdk-toast-only':{type:'boolean'},'sdk-toast-expiry-only':{type:'boolean'},'sdk-toast-menu-only':{type:'boolean'},'date-appearance':{type:'string'},'owned-window-close-only':{type:'boolean'},'owned-window-options-only':{type:'boolean'},'owned-finder-artwork-only':{type:'boolean'},'owned-finder-presentations-only':{type:'boolean'},'owned-hud-only':{type:'boolean'},'collection-viewport-only':{type:'boolean'},'collection-grid-only':{type:'boolean'},'collection-grid-artwork-source':{type:'string'},'detail-only':{type:'boolean'},'detail-media-only':{type:'boolean'},'install-approval-only':{type:'boolean'},'submenu-form-only':{type:'boolean'},'collection-choices-only':{type:'boolean'},'collection-grid-color-svg-only':{type:'boolean'},'collection-empty-view-only':{type:'boolean'}}})
   const singleInstall=values['single-install']===true
   const reviewedInstalledOnly=values['reviewed-installed-only']===true
   const reviewedInstalledGuardsOnly=values['reviewed-installed-guards-only']===true
@@ -328,12 +335,15 @@ async function main(){
   const scene=packagedProofScene({storageOnly:values['build-storage-only']===true,imageOnly:values['image-only']===true,nativeOnly:values['native-only']===true,iconEditorOnly:values['icon-editor-only']===true,artworkOnly:values['artwork-only']===true,nativeSVGArtworkOnly:values['native-svg-artwork-only']===true,nativeOwnerOnly:values['native-owner-only']===true,nativeQuitOnly:values['native-quit-only']===true,savedMenuRestoreOnly:values['saved-menu-restore-only']===true,backgroundRefreshOnly:values['background-refresh-only']===true,commandNicknamesOnly:values['command-nicknames-only']===true,commandVisibilityOnly:values['command-visibility-only']===true,commandArgumentsOnly:values['command-arguments-only']===true,formEditingOnly:values['form-editing-only']===true,searchFallbacksOnly:values['search-fallbacks-only']===true,noViewLifecycleOnly:values['no-view-lifecycle-only']===true,noViewFeedbackOnly:values['no-view-feedback-only']===true,noViewSchedulerOnly:values['no-view-scheduler-only']===true,bundledInstalledOnly:values['bundled-installed-only']===true,reviewedInstalledOnly,reviewedInstalledGuardsOnly,reviewedInstalledColorMenuOnly,reviewedInstalledNotionDefaultOnly,coldCommandLinkOnly:values['cold-command-link-only']===true,warmCommandLinkOnly:values['warm-command-link-only']===true,openUrlCommandLinkOnly:values['open-url-command-link-only']===true,systemUrlPermissionOnly:values['system-url-permission-only']===true,dateControlsOnly:values['date-controls-only']===true,formPresentationOnly:values['form-presentation-only']===true,preferencesEditorOnly:values['preferences-editor-only']===true,commandPreferencesOnly:values['command-preferences-only']===true,extensionActionsOnly:values['extension-actions-only']===true,sdkStorageOnly:values['sdk-storage-only']===true,sdkEnvironmentOnly:values['sdk-environment-only']===true,sdkToastOnly:values['sdk-toast-only']===true,sdkToastExpiryOnly:values['sdk-toast-expiry-only']===true,sdkToastMenuOnly:values['sdk-toast-menu-only']===true,ownedWindowCloseOnly:values['owned-window-close-only']===true,ownedWindowOptionsOnly:values['owned-window-options-only']===true,ownedFinderArtworkOnly:values['owned-finder-artwork-only']===true,ownedFinderPresentationsOnly:values['owned-finder-presentations-only']===true,ownedHudOnly:values['owned-hud-only']===true,collectionViewportOnly:values['collection-viewport-only']===true,collectionGridOnly:values['collection-grid-only']===true,collectionGridArtworkOnly:collectionGridArtworkSource!==undefined,detailOnly:values['detail-only']===true,detailMediaOnly:values['detail-media-only']===true,installApprovalOnly:values['install-approval-only']===true,submenuFormOnly:values['submenu-form-only']===true,collectionChoicesOnly:values['collection-choices-only']===true,collectionGridColorSvgOnly:values['collection-grid-color-svg-only']===true,collectionEmptyViewOnly:values['collection-empty-view-only']===true,ownedFilePickerOnly:values['owned-file-picker-only']===true}),storageOnly=scene==='storage',imageOnly=scene==='images',nativeOnly=scene==='native',iconEditorOnly=scene==='icon-editor',artworkOnly=scene==='native-artwork',nativeSVGArtworkOnly=scene==='native-svg-artwork',nativeOwnerOnly=scene==='native-owner',nativeQuitOnly=scene==='native-quit'
   const disposableInstalled=values['disposable-installed']===true
   const foregroundMainDisplayApproved=values['foreground-main-display-approved']===true
+  const ownedFilePickerNativeTimeout=values['owned-file-picker-timeout']===true
+  const ownedFilePickerObserverPath=values['owned-file-picker-observer'],ownedFilePickerObserverSha256=values['owned-file-picker-observer-sha256']
   const ownedFilePickerExtendedDisplay=values['owned-file-picker-extended-display']===true
   const ownedFilePickerInputRoot=values['owned-file-picker-input-root']
   const prepareOwnedFilePickerOnly=values['prepare-owned-file-picker']===true
   const preparedOwnedFilePickerPath=values['prepared-owned-file-picker'],preparedOwnedFilePickerSha256=values['prepared-owned-file-picker-sha256']
   const ownedFilePickerOnly=assertOwnedFilePickerMode({scene,foregroundMainDisplayApproved,extendedDisplay:ownedFilePickerExtendedDisplay,mainDisplayAuthorized:values['main-display-authorized']===true,
-    disposableInstalled,singleInstall,inputRoot:ownedFilePickerInputRoot,prepareOnly:prepareOwnedFilePickerOnly,preparedPath:preparedOwnedFilePickerPath,preparedSha256:preparedOwnedFilePickerSha256})
+    disposableInstalled,singleInstall,inputRoot:ownedFilePickerInputRoot,prepareOnly:prepareOwnedFilePickerOnly,preparedPath:preparedOwnedFilePickerPath,preparedSha256:preparedOwnedFilePickerSha256,
+    nativeTimeout:ownedFilePickerNativeTimeout,nativeObserverPath:ownedFilePickerObserverPath,nativeObserverSha256:ownedFilePickerObserverSha256})
   const savedMenuRestoreOnly=scene==='saved-menu-restore'
   const bundledInstalledOnly=scene==='bundled-installed'
   const coldCommandLinkOnly=scene==='cold-command-link'
@@ -478,6 +488,8 @@ async function main(){
   const nativeOwnerModule=(nativeOwnerOnly||nativeQuitOnly)?nativeOwnerScene.readPrivateNativeOwnerModule(values['native-owner-module'],values['native-owner-module-sha256']):undefined
   const nativeQuitScene=nativeQuitOnly?await import('./raycast-native-quit-proof-scene.mjs'):undefined
   const ownedFilePickerScene=ownedFilePickerOnly?await import('./raycast-owned-file-picker-proof-scene.mjs'):undefined
+  const filePickerNativeObserver=ownedFilePickerNativeTimeout
+    ?(await import('./raycast-native-svg-artwork-proof-scene.mjs')).readPrivateNativeSVGObserver(ownedFilePickerObserverPath,ownedFilePickerObserverSha256):undefined
   // Validate every externally supplied fixture byte and directory identity
   // before creating any disposable installation, profile, or proof root.
   const ownedFilePickerInputSnapshot=ownedFilePickerOnly?ownedFilePickerScene.snapshotOwnedFilePickerInputs(ownedFilePickerInputRoot):undefined
@@ -492,6 +504,7 @@ async function main(){
     sourceRevision:execFileSync('/usr/bin/git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),
     packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256']},
     playwrightModule:values['playwright-module']??null,extendedDisplay:ownedFilePickerExtendedDisplay,home:process.env.HOME,node:process.execPath,
+    ...(ownedFilePickerNativeTimeout?{nativeTimeout:true,nativeObserver:filePickerNativeObserver}:{}),
   }:undefined
   const preparedOwnedFilePicker=preparedOwnedFilePickerPath?readOwnedFilePickerPreparation({path:preparedOwnedFilePickerPath,sha256:preparedOwnedFilePickerSha256,
     bindings:filePickerPreparationBindings,inputRoot:ownedFilePickerInputRoot,inputSnapshot:ownedFilePickerInputSnapshot,protectedPaths:protectedProofPaths()}):undefined
@@ -573,7 +586,7 @@ async function main(){
       return
     }finally{for(const [signal,handler]of handlers)process.removeListener(signal,handler)}
   }
-  const report={startedAt:new Date().toISOString(),sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),root,authorization:ownedFilePickerExtendedDisplay?{text:'You can use the extended display now.',date:'2026-11-13',provider:'user-authorized-extended-display',extendedDisplayGuardUsed:true}:{text:'You can use the main display.',date:'2026-10-26',provider:'user-authorized-main-display',extendedDisplayGuardUsed:false},packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256'],sourceAsar,sourceNative,asar,asarSha256,nativePath,nativeSha256,bundle:pkg.bundle},privateInstallation:privateInstall?{source:pkg.privateApp,destination:runtimeApp,systemInstallation:false,singleInstall,sameArtifactReinstall:!singleInstall,skippedTransitionRequest:singleInstall?'same-artifact-reinstall-and-forced-final-validation-rollback':null,transactions:[]}:undefined,systemUrlPermissionOnly,permissionPromptApproval:systemUrlPermissionOnly?permissionApproval:undefined,storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeSVGArtworkOnly,nativeSVGObserver,nativeOwnerOnly,nativeQuitOnly,nativeOwnerModule,iconFixtures,commandDigest:candidate?.digest,ownedFilePickerOnly,foregroundApprovalAssertion:ownedFilePickerOnly?{requiredFlag:'--foreground-main-display-approved',supplied:true,extendedDisplayRequested:ownedFilePickerExtendedDisplay,permissionStateQueried:false,approvalReceiptVerified:false}:undefined,ownedFilePicker:ownedFilePickerOnly?{fixture:ownedFilePickerInputs,manualInteractionOnly:true,manualInteractionScope:'native-picker-and-normal-quit',commandSetupMode:'owned-renderer',normalQuitRequired:true,mainFaultObserver:'not-installed',nativeCancelEventObserved:false,manualCancelConfirmation:'not-collected-by-runner'}:undefined,sessions:[],captures:[],errors:[],failedRequests:[],checksPassed:false,cleanupPassed:false,publication:false}
+  const report={startedAt:new Date().toISOString(),sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),root,authorization:ownedFilePickerExtendedDisplay?{text:'You can use the extended display now.',date:'2026-11-13',provider:'user-authorized-extended-display',extendedDisplayGuardUsed:true}:{text:'You can use the main display.',date:'2026-10-26',provider:'user-authorized-main-display',extendedDisplayGuardUsed:false},packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256'],sourceAsar,sourceNative,asar,asarSha256,nativePath,nativeSha256,bundle:pkg.bundle},privateInstallation:privateInstall?{source:pkg.privateApp,destination:runtimeApp,systemInstallation:false,singleInstall,sameArtifactReinstall:!singleInstall,skippedTransitionRequest:singleInstall?'same-artifact-reinstall-and-forced-final-validation-rollback':null,transactions:[]}:undefined,systemUrlPermissionOnly,permissionPromptApproval:systemUrlPermissionOnly?permissionApproval:undefined,storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeSVGArtworkOnly,nativeSVGObserver,nativeOwnerOnly,nativeQuitOnly,nativeOwnerModule,iconFixtures,commandDigest:candidate?.digest,ownedFilePickerOnly,foregroundApprovalAssertion:ownedFilePickerOnly?{requiredFlag:'--foreground-main-display-approved',supplied:true,extendedDisplayRequested:ownedFilePickerExtendedDisplay,permissionStateQueried:false,approvalReceiptVerified:false}:undefined,ownedFilePicker:ownedFilePickerOnly?{fixture:ownedFilePickerInputs,manualInteractionOnly:!ownedFilePickerNativeTimeout,manualInteractionScope:ownedFilePickerNativeTimeout?'no-file-choices; owned-renderer-open-and-timeout':'native-picker-and-normal-quit',commandSetupMode:'owned-renderer',normalQuitRequired:true,...(ownedFilePickerNativeTimeout?{nativeTimeout:true,nativeObserver:filePickerNativeObserver,normalQuitMode:'owned-main'}:{}),mainFaultObserver:'not-installed',nativeCancelEventObserved:false,manualCancelConfirmation:'not-collected-by-runner'}:undefined,sessions:[],captures:[],errors:[],failedRequests:[],checksPassed:false,cleanupPassed:false,publication:false}
   if(profileRoot!==root)report.isolatedProfileRoot=profileRoot
   if(preparedOwnedFilePicker)report.privateInstallation.preparedCopy={path:preparedOwnedFilePickerPath,sha256:preparedOwnedFilePickerSha256,adoptedWithoutRecopy:true}
   let child,sender,launched,browser,page,cdp,imageServer,reviewedFixtures,securityAgentAppeared=false
@@ -597,7 +610,7 @@ async function main(){
     }
     return [signal,handler]
   })
-  const inspect=()=>{assert.ok(Date.now()<deadline,'Packaged Desktop proof deadline exceeded');const rows=census();if(imageOnly||signedCommandScene||reviewedInstalled||systemUrlPermissionOnly)observeCommandSceneChildren(rows);else collectInstalledProcesses(rows,observed);try{progress.inspectSecurityAgent(rows)}catch(error){securityAgentAppeared=true;report.interruption=error.proofInterruption;throw error}if(runtimeInterruption)throw runtimeInterruption;for(const index of [1,2]){const path=join(root,`main-fault-${index}.json`);if(existsSync(path)){report.mainFault={path,...read(path)};throw Error(`Packaged Main fault recorded: ${path}`)}}}
+  const inspect=(observerReleaseCleanup=false)=>{assert.ok(Date.now()<deadline,'Packaged Desktop proof deadline exceeded');const rows=census();if(imageOnly||signedCommandScene||reviewedInstalled||systemUrlPermissionOnly)observeCommandSceneChildren(rows);else collectInstalledProcesses(rows,observed);try{progress.inspectSecurityAgent(rows)}catch(error){securityAgentAppeared=true;report.interruption=error.proofInterruption;throw error}if(runtimeInterruption&&!observerReleaseCleanup)throw runtimeInterruption;for(const index of [1,2]){const path=join(root,`main-fault-${index}.json`);if(existsSync(path)){report.mainFault={path,...read(path)};throw Error(`Packaged Main fault recorded: ${path}`)}}}
   const stop=async()=>{
     cleanupPhase('cleanup-stop-processes')
     try {
@@ -638,16 +651,16 @@ async function main(){
     const beforeEntryReviewed=reviewedFixtures ? reviewedScene.reviewedInstalledBeforeEntry(reviewedFixtures) : ''
     assert.equal(Boolean(beforeEntryReviewed),reviewedInstalled)
     phase(`launch-${index}-starting`)
-    const appArgs=ownedFilePickerOnly?[...startupArgs]:['--inspect-brk=127.0.0.1:0','--lang=en-US',...startupArgs]
+    const appArgs=ownedFilePickerOnly?[...startupArgs,...(ownedFilePickerNativeTimeout?['--inspect=127.0.0.1:0']:[])]:['--inspect-brk=127.0.0.1:0','--lang=en-US',...startupArgs]
     if(!ownedFilePickerOnly&&(imageOnly||bundledInstalledOnly||reviewedInstalled||installedIconEditor||coldCommandLinkOnly||warmCommandLinkOnly||openUrlCommandLinkOnly
       ||signedProof?.singleDisposableInstall||scene==='collection-viewport'||scene==='collection-grid-artwork'||scene==='detail'||scene==='install-approval'))appArgs.push('--no-proxy-server')
     const beforeEntry=ownedFilePickerOnly?undefined:`(()=>{(${recordPackagedMainFaults.toString()})(process,${writeFault});const electron=process.getBuiltinModule('module').createRequire(process.execPath)('electron');const placement=(${installInstalledPrimaryPlacement.toString()})(electron,${writePlacement});${beforeEntryNative}${beforeEntryReviewed}${beforeEntrySigned}return placement})()`
     const onSpawn=async actual=>{child=actual;observeAppSpawn(child);if(!ownedFilePickerOnly)await armInstalledBeforeEntry(child,0,beforeEntry,{signal,onFailure:stop,excludedPorts:[port]})}
     const launchOptions=ownedFilePickerOnly
-      ?{authorization:'user-approved-main-display',foregroundManualFilePicker:true,extendedDisplay:ownedFilePickerExtendedDisplay,inactiveVisualProof:false,preserveHome:true,workbenchOnly:true,flag:'--tockteam-launcher-installed-smoke',env:{TOCKTEAM_INSTALLED_SMOKE:'1'},onSpawn:async actual=>{child=actual;observeAppSpawn(child)}}
+      ?{authorization:'user-approved-main-display',foregroundManualFilePicker:true,...(ownedFilePickerNativeTimeout?{nativeFilePickerObservation:true}:{}),extendedDisplay:ownedFilePickerExtendedDisplay,inactiveVisualProof:false,preserveHome:true,workbenchOnly:true,flag:'--tockteam-launcher-installed-smoke',env:{TOCKTEAM_INSTALLED_SMOKE:'1'},onSpawn:async actual=>{child=actual;observeAppSpawn(child)}}
       :{authorization:'user-approved-main-display',inactiveVisualProof:true,preserveHome:true,workbenchOnly:true,focusProofTimeoutMs:60000,onSpawn}
     signal.throwIfAborted()
-    launched=await launchPackaged(executable,userData,port,ownedFilePickerOnly?startupArgs:appArgs,launchOptions)
+    launched=await launchPackaged(executable,userData,port,appArgs,launchOptions)
     if(ownedFilePickerOnly)assert.equal(launched.child,child,'Foreground FilePicker spawn callback must retain the launched child handle')
     await observeOwnedChild(child)
     const session={index,rootPid:child.pid,args:child.spawnargs.slice(1),launchTiming:launched.launchTiming,...(ownedFilePickerOnly?{foregroundManual:true}:{placementPath,focus:await launched.focus.checkpoint('ready-'+index)})};if(!skipNativeLoad){session.nativeLoad=read(nativeProofPath);assert.equal(session.nativeLoad.succeeded,true);assert.equal(session.nativeLoad.constructorClosed,true);assert.equal(session.nativeLoad.sha256,nativeSha256)}else session.nativeLoad={performed:false,reason:ownedFilePickerOnly?'Manual FilePicker scene':signedProof?signedProof.label+' scene':reviewedInstalled?'Reviewed installed command scene':bundledInstalledOnly?'Bundled command scene':savedMenuRestoreOnly?'Saved-menu restore scene':systemUrlPermissionOnly?'System URL permission-only scene':imageOnly?'Image-only scene':'Storage-only scene'};report.sessions.push(session)
@@ -734,9 +747,13 @@ async function main(){
     return bytes
   }
   const assertNativeOnlyEmptyState=async name=>{phase(name);const state=await page.evaluate(()=>window.tockteamLauncher.userRaycastState());assert.equal(state.installed,false);assert.equal(state.enabled,false);const ownedChildren=collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command));assert.equal(ownedChildren.length,0);return{installed:false,enabled:false,ownedRaycastChildren:0}}
-  const evaluateOwnedMain=async(proofFunction,inputs,phaseName,signal)=>{
-    phase(phaseName);signal.throwIfAborted();inspect()
+  const evaluateOwnedMain=async(proofFunction,inputs,phaseName,signal,{announce=true,observerReleaseCleanup=false}={})=>{
+    if(announce)phase(phaseName)
     assert.equal(typeof proofFunction,'function');assert.ok(Array.isArray(inputs)&&inputs.length<=4)
+    assert.equal(typeof observerReleaseCleanup,'boolean')
+    if(observerReleaseCleanup)assert.ok(ownedFilePickerNativeTimeout&&proofFunction===ownedFilePickerScene.observeOwnedFilePickerSheet
+      &&inputs.length===3&&inputs[2]==='release','Interrupted Main cleanup permits only the owned native observer release')
+    signal.throwIfAborted();inspect(observerReleaseCleanup)
     assert.ok(child&&child.exitCode===null&&child.signalCode===null,'Main proof requires the current live app handle')
     const live=census().find(row=>row.pid===child.pid&&row.parent===process.pid&&row.group===child.pid&&observed.has(identity(row)))
     assert.ok(live,'Current owned Main identity missing')
@@ -753,7 +770,7 @@ async function main(){
       const response=await client.call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true})
       assert.equal(response.exceptionDetails,undefined,'Packaged Main proof failed')
       const value=response.result?.value;assert.equal(value?.succeeded,true);assert.equal(value.pid,child.pid);assert.equal(value.executable,executable)
-      assert.ok(census().some(row=>identity(row)===identity(live)),'Main identity changed during proof');signal.throwIfAborted();inspect()
+      assert.ok(census().some(row=>identity(row)===identity(live)),'Main identity changed during proof');signal.throwIfAborted();inspect(observerReleaseCleanup)
       return value
     }finally{client?.close()}
   }
@@ -937,6 +954,34 @@ async function main(){
       const session=await start(signal,1,[LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG])
       commandReport.sessionIndex=session.index
       commandReport.commandPreparation=await ownedFilePickerScene.openOwnedFilePickerCommand({page,phase,activeChildren,signal})
+      if(ownedFilePickerNativeTimeout){
+        const {path,bytes,sha256}=filePickerNativeObserver
+        commandReport.timeoutObservation=await ownedFilePickerScene.runOwnedFilePickerTimeoutProof({page,phase,activeChildren,signal,
+          observe:operation=>evaluateOwnedMain(ownedFilePickerScene.observeOwnedFilePickerSheet,[userData,{path,bytes,sha256},operation],
+            'owned-file-picker-sheet-'+operation,operation==='release'?new AbortController().signal:signal,{announce:operation!=='read',observerReleaseCleanup:operation==='release'}),
+          onEvidence:value=>{commandReport.timeoutObservation=value},
+        })
+        assert.deepEqual(commandReport.timeoutObservation.childWitnesses,commandReport.commandPreparation.childWitnesses)
+        const sourceInputsAfterInteraction=ownedFilePickerScene.snapshotOwnedFilePickerInputs(ownedFilePickerInputRoot)
+        commandReport.inputComparisonAfterInteraction=ownedFilePickerScene.compareOwnedFilePickerInputsAfterInteraction(ownedFilePickerInputs.source,sourceInputsAfterInteraction)
+        commandReport.normalQuitRequest=await evaluateOwnedMain(ownedFilePickerScene.requestOwnedFilePickerQuit,
+          [userData,commandReport.timeoutObservation.finished.windowId],'owned-file-picker-timeout-normal-quit',signal)
+        assert.equal(commandReport.normalQuitRequest.normalQuitRequested,true)
+        session.normalExit=await waitForAppExit(child,signal)
+        commandReport.normalExit=session.normalExit;commandReport.normalExitObserved=true
+        await waitFor(()=>activeChildren(),rows=>rows.length===0,10000)
+        assert.deepEqual(activeChildren(),[])
+        const inputsAfterQuit=ownedFilePickerScene.snapshotOwnedFilePickerInputs(ownedFilePickerInputRoot)
+        commandReport.inputComparisonAfterQuit=ownedFilePickerScene.compareOwnedFilePickerInputsAfterInteraction(ownedFilePickerInputs.source,inputsAfterQuit)
+        commandReport.inputsAfterQuit=inputsAfterQuit
+        session.applicationOutput=launched.output()
+        assert.ok(Buffer.byteLength(session.applicationOutput)<=32000)
+        await cdp?.detach().catch(()=>{});cdp=undefined
+        await browser?.close().catch(()=>{});browser=undefined
+        assert.deepEqual(report.errors,[]);assert.deepEqual(report.failedRequests,[])
+        report.checksPassed=true
+        return
+      }
       commandReport.operatorActions=[
         'Select visible.txt in Files Only, Sample Folder in Folders Only, and .hidden.txt, second.txt, and Sample Folder in Multiple Files and Folders; submit Verify Fixture Selections.',
         'Reopen Files Only, cancel its native sheet without changing the other fields, then submit Verify Cancel Kept Selections.',
