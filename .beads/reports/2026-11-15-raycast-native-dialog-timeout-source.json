@@ -1,0 +1,71 @@
+{
+  "schema": "raycast-native-dialog-timeout-source/v1",
+  "date": "2026-11-15",
+  "sourceRevision": "a299324e1fe693363dec5b428abf079b411af06a",
+  "observerCommit": "3b7da3fb",
+  "scope": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "adjacentControls": 6,
+    "fullAcceptance": false,
+    "nativeRuntimePerformed": false,
+    "nativeObserverLoaded": false,
+    "productCodeChanged": false
+  },
+  "compiled": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/observer-build.noindex-4IdFl0/native-menu-observer.node",
+    "sha256": "d517d378577e94f5bb0438eaab9b5d8a4ca9dfe49d946ca141b9d9b04d7c32fe",
+    "bytes": 96680,
+    "sourceSha256": "57df1baa072d27a467ef93f486f1d19f8d4780163095843642dcf19199201e04",
+    "compilerRetired": true
+  },
+  "verification": {
+    "finalFocused": {
+      "tests": 62,
+      "passed": 62,
+      "commands": [
+        ".stage/node-runtime/bin/node --test --test-concurrency=1 tests/raycast-owned-file-picker-preparation.test.ts tests/raycast-owned-file-picker-lifecycle.test.ts tests/raycast-owned-file-picker-timeout.test.ts",
+        ".stage/node-runtime/bin/node --test --test-concurrency=1 --test-name-pattern=<eight-targeted-checks> tests/raycast-packaged-desktop-proof.test.ts tests/launcher-packaged.test.ts"
+      ],
+      "terminalChunks": [
+        "9f9ee1",
+        "dc9cca"
+      ],
+      "exitCodes": [
+        0,
+        0
+      ]
+    },
+    "earlierBroad": {
+      "tests": 142,
+      "passed": 142,
+      "terminalChunk": "32f9e0",
+      "exitCode": 0,
+      "scope": "Before the final interruption-routing and preparation-schema changes; the later focused checks cover those changes."
+    },
+    "typecheck": {
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit",
+      "terminalChunk": "e4ff20",
+      "exitCode": 0
+    },
+    "whitespace": {
+      "terminalChunk": "39f77d",
+      "exitCode": 0
+    },
+    "nativeCompile": {
+      "originalSession": 46884,
+      "terminalChunk": "c6e81b",
+      "exitCode": 0,
+      "moduleLoaded": false
+    }
+  },
+  "rawEvidenceRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8",
+  "remaining": [
+    "Actual native timeout execution on the supported owned app path",
+    "Native owner-window close and command replacement",
+    "Focused-control, physical-display and accessibility acceptance",
+    "Other original compatibility and final release gates"
+  ],
+  "goalService": "User cleared the goal service, then authorized continuation in chat; no replacement goal was created."
+}
