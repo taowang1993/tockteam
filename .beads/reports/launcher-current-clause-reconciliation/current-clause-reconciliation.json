@@ -3582,6 +3582,46 @@
       "appKitSamples": 80,
       "observation": "Production Host normalization and menu ABI6 create/update/close produced NSStatusItem and NSMenuItem images. Twenty fixed SVG cases yielded80 sampled AppKit images in light and dark appearances, including admitted source/fallback slots, tints, masks, gradients/clipping and text/control comparisons. Both app sessions quit normally and all123 observed actors retired.",
       "limit": "Fixed menu-image samples with the menu closed; not on-screen/open-menu tracking or full cross-consumer fidelity. The original compile’s missing historical compiler digest and original producer-wrapper failure remain qualified by the accepted saved assessment. Rows110/111 remain partial; physical keyboard, VoiceOver, system installation, provider/human and full-goal gates remain open."
+    },
+    "current-manual-native-file-picker-values": {
+      "tier": "installed",
+      "partialCoverage": true,
+      "signedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+      "proofHead": "11d574e6069225cf012fe1979f8b13b5f006a958",
+      "clauses": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/file-picker-metadata-ready.noindex-9RBlhI/owned-file-picker-outer-result.json",
+        "bytes": 74058,
+        "sha256": "9edfd8757cc046eac59c0be02737462818fbd9c73331aa431773e7397858d97e"
+      },
+      "appReceipt": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-8m9A3Q/transition.noindex/result.json",
+        "bytes": 41772,
+        "sha256": "f537c4ca6cf40a30d35735e8e58b71abc5b6a233d43623d7e593521eb56bcb73"
+      },
+      "verification": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-15-raycast-manual-file-picker-values.json",
+        "bytes": 4997,
+        "sha256": "89e9de345c3ffcdbc927c9225c45199e76121eb6b618c26e202395f53826ce50"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-15-raycast-manual-file-picker-values.md",
+        "bytes": 3775,
+        "sha256": "20daff8338b041a88690875784ce64bd14358b3be6e9496a75c7e9c1c373c5b2"
+      },
+      "humanNativeCancelConfirmation": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/file-picker-metadata-ready.noindex-9RBlhI/authentic-cancel-confirmation.json",
+        "bytes": 624,
+        "sha256": "d9392b4d5d57f29e796aae7f7b0c059277699b6c93c16f90c21c28cc7a2b7c22"
+      },
+      "fullRunAccepted": true,
+      "observation": "One signed private Applications copy passed exact file/folder/hidden/multiple values, unchanged values and one change callback per field, normal quit and complete34actor cleanup. Human confirmed physical iPad visibility and actual native open/cancel. No runner picker input.",
+      "limit": "Partial first-party evidence. Success callbacks returned false and displayed a misleading fixture banner. No independent native Cancel/sheet event, modality/focus, timeout/close/replacement, native-load, current whole-app build or full acceptance; original flags remain unchanged."
     }
   },
   "clauses": [
@@ -5643,7 +5683,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "current-manual-native-file-picker-values"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -5703,7 +5745,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "current-manual-native-file-picker-values"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -5763,7 +5807,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "current-manual-native-file-picker-values"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -5827,7 +5873,8 @@
         "current-browser-form-file-keys",
         "current-source-owned-mac-file-sheet",
         "current-source-file-picker-timeout",
-        "current-signed-file-picker-timeout-package"
+        "current-signed-file-picker-timeout-package",
+        "current-manual-native-file-picker-values"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14508,5 +14555,18 @@
     "clauseStatusesChanged": false,
     "authorityInferred": false,
     "sourceVerificationHead": "14a8bcbb66773913cfc2fea7ffb1ceb85dae49e9"
+  },
+  "manualNativeFilePickerValuesAmendment": {
+    "priorLedger": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/file-picker-metadata-ready.noindex-9RBlhI/ledger.before-manual-native.json",
+      "bytes": 694579,
+      "sha256": "2124bf391b4f8a1f4e7a1881a230728b2984919c36151a4960db89d1cd4589c4"
+    },
+    "receipt": "current-manual-native-file-picker-values",
+    "proofHead": "11d574e6069225cf012fe1979f8b13b5f006a958",
+    "sourceAuditReexecuted": false,
+    "clauseAcceptanceStatusesChanged": false,
+    "totalsChanged": false,
+    "wholeGoalComplete": false
   }
 }
