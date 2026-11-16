@@ -3705,6 +3705,34 @@
       "limit": "Existing signed package only; wholeAppBuiltFromCurrentSource is false. Both hideEventAt fields are null; hidden-state readback does not prove physical window-hide completion or WindowServer/compositor completion. Suspended focus was explicitly prepared in the DOM; native focus delivery is not proven. No physical keyboard delivery, VoiceOver, physical geometry, or hands-on acceptance; partial navigation evidence only. The report retains the generic desktop:tocktutor-dispatch-next sender rejection with unattributed cause; no universally clean process-log claim is made. Hard network isolation is unproven.",
       "signedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
       "wholeAppBuiltFromCurrentSource": false
+    },
+    "current-native-file-picker-timeout": {
+      "tier": "installed",
+      "partialCoverage": true,
+      "signedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+      "proofHead": "0f8fc4aa5a4b070f79bc610184aaf11a06073982",
+      "wholeAppBuiltFromCurrentSource": false,
+      "clauses": [
+        32,
+        34
+      ],
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HFl2pt/transition.noindex/result.json",
+        "bytes": 59595,
+        "sha256": "a68f0a4aeece42009d1ce4657367dfa26c76d890e2f51814da785bfd9bdd2a5b"
+      },
+      "verification": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-16-raycast-native-file-dialog-timeout.json",
+        "bytes": 5526,
+        "sha256": "44b8cc737cfc71b5679502e4cd6b458720aa7f76f6dec8b89dc764c894116843"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-16-raycast-native-file-dialog-timeout.md",
+        "bytes": 4595,
+        "sha256": "c737e5264e76f8636d9662bbc0310afb26743a2ddbc85da06f441dfc73d9eefa"
+      },
+      "observation": "One original Files Only native NSOpenPanel was observed pending/key/attached with files enabled and directories/hidden/multiple disabled; after the real60second timeout its exact retained panel was hidden/detached/unparented, the timeout error appeared and original child retired. Observer released, app quit normally0, all51observed actors retired, source/inputs unchanged.",
+      "limit": "Partial actual native timeout only. No new values/defaults/controlled updates/ref/change/blur/typed submit evidence; nativeCancelEventObserved:false. Owner-window close and command replacement, default/control/physical focus, VoiceOver, human and full feature/goal acceptance remain unverified."
     }
   },
   "clauses": [
@@ -5832,7 +5860,8 @@
         "receipts": []
       },
       "otherReceipts": [
-        "current-manual-native-file-picker-values"
+        "current-manual-native-file-picker-values",
+        "current-native-file-picker-timeout"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -5960,7 +5989,8 @@
         "current-source-owned-mac-file-sheet",
         "current-source-file-picker-timeout",
         "current-signed-file-picker-timeout-package",
-        "current-manual-native-file-picker-values"
+        "current-manual-native-file-picker-values",
+        "current-native-file-picker-timeout"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14674,6 +14704,20 @@
     "sourceAuditReexecuted": false,
     "clauseAcceptanceStatusesChanged": false,
     "totalsChanged": false,
+    "wholeGoalComplete": false
+  },
+  "nativeFilePickerTimeoutAcceptance": {
+    "priorLedger": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/ledger.before-native-timeout.json",
+      "bytes": 704358,
+      "sha256": "8bb6663e574e89c37c04a572a8d276bc4d84bb32d668c0da1d55730c7ac69d5c"
+    },
+    "receipt": "current-native-file-picker-timeout",
+    "proofHead": "0f8fc4aa5a4b070f79bc610184aaf11a06073982",
+    "sourceAuditReexecuted": false,
+    "clauseAcceptanceStatusesChanged": false,
+    "totalsChanged": false,
+    "ownerCloseAndReplacementAccepted": false,
     "wholeGoalComplete": false
   }
 }
