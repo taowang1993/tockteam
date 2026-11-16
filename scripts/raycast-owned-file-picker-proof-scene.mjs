@@ -265,7 +265,7 @@ export async function runOwnedFilePickerTimeoutProof({ page, phase, activeChildr
     armed = await take('arm')
     assert.equal(armed.snapshot.panelObserved, false)
     phase('file-picker-native-timeout-opening')
-    await page.getByRole('button', { name: 'Choose Files', exact: true }).click()
+    await page.getByRole('button', { name: 'Files Only', exact: true }).click()
     const pendingDeadline = Math.min(deadline, Date.now() + 10000)
     while (!evidence.nativeSheetObserved) {
       const current = await take('read'), snapshot = current.snapshot

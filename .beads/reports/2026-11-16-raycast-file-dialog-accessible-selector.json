@@ -1,0 +1,222 @@
+{
+  "schema": "owned-file-picker-accessible-selector-correction/v1",
+  "session": 13078,
+  "terminalExit": 1,
+  "terminalChunk": "d874ce",
+  "resultPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-V5FMUd/transition.noindex/result.json",
+  "resultSha256": "c14e032150f17781207b8a68e3588add0a177230cdd2efd0110eeb5d0dccff37",
+  "sourceRevision": "ead1ca0618a767df4f7783aca5815cf2a17382b9",
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "observedActors": 71,
+  "remainingOwned": [],
+  "unownedGroupMatches": [],
+  "unownedMarkerMatches": [],
+  "changedProtectedFiles": [],
+  "sourceBundleMatches": true,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "securityAgentAppeared": false,
+  "temporaryAppExists": false,
+  "sourceComparison": {
+    "sampleCtimeChanges": [],
+    "metadataScope": "Only selected data-sample ctimes may differ; extended attributes and the origin of metadata changes are unverified."
+  },
+  "windowActivation": {
+    "succeeded": true,
+    "pid": 21518,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-V5FMUd/transition.noindex/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "windowId": 2,
+    "webContentsId": 3,
+    "before": {
+      "visible": true,
+      "focused": true,
+      "focusable": true
+    },
+    "after": {
+      "visible": true,
+      "focused": true,
+      "focusable": true
+    },
+    "activationRequested": true,
+    "ready": true,
+    "defaultFocusBehaviorTested": false
+  },
+  "timeoutObservation": {
+    "checksPassed": false,
+    "nativeSheetObserved": false,
+    "originalNativeSheetDetached": false,
+    "timeoutMessageObserved": false,
+    "originalChildRetired": false,
+    "completeFilePickerAcceptance": false,
+    "runnerSelectedFiles": false,
+    "observations": [
+      {
+        "operation": "arm",
+        "observedAt": "2026-11-16T04:42:01.711Z",
+        "value": {
+          "succeeded": true,
+          "pid": 21518,
+          "executable": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-V5FMUd/transition.noindex/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+          "windowId": 2,
+          "webContentsId": 3,
+          "ownerDestroyed": false,
+          "snapshot": {
+            "panelListedByParent": false,
+            "panelVisible": false,
+            "parentListedInAppWindows": true,
+            "parentKey": true,
+            "parentSheetCount": 0,
+            "panelAttached": false,
+            "differentSheetPresent": false,
+            "observationId": 1,
+            "panelHasParent": false,
+            "parentVisible": true,
+            "panelIsAttachedSheet": false,
+            "panelObserved": false,
+            "panelKey": false,
+            "flags": null
+          }
+        }
+      },
+      {
+        "operation": "release",
+        "observedAt": "2026-11-16T04:42:16.921Z",
+        "value": {
+          "succeeded": true,
+          "pid": 21518,
+          "executable": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-V5FMUd/transition.noindex/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+          "windowId": 2,
+          "webContentsId": 3,
+          "ownerDestroyed": false,
+          "snapshot": {
+            "panelListedByParent": false,
+            "released": true,
+            "panelVisible": false,
+            "parentListedInAppWindows": true,
+            "parentKey": true,
+            "parentSheetCount": 0,
+            "panelAttached": false,
+            "differentSheetPresent": false,
+            "observationId": 1,
+            "panelHasParent": false,
+            "parentVisible": true,
+            "panelIsAttachedSheet": false,
+            "panelObserved": false,
+            "panelKey": false,
+            "flags": null
+          }
+        }
+      }
+    ],
+    "childWitnesses": [
+      "22841:Mon Nov 16 12:42:00 2026"
+    ],
+    "released": {
+      "succeeded": true,
+      "pid": 21518,
+      "executable": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-V5FMUd/transition.noindex/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+      "windowId": 2,
+      "webContentsId": 3,
+      "ownerDestroyed": false,
+      "snapshot": {
+        "panelListedByParent": false,
+        "released": true,
+        "panelVisible": false,
+        "parentListedInAppWindows": true,
+        "parentKey": true,
+        "parentSheetCount": 0,
+        "panelAttached": false,
+        "differentSheetPresent": false,
+        "observationId": 1,
+        "panelHasParent": false,
+        "parentVisible": true,
+        "panelIsAttachedSheet": false,
+        "panelObserved": false,
+        "panelKey": false,
+        "flags": null
+      }
+    }
+  },
+  "nativeObserverLoaded": true,
+  "originalOwnerNativeKeyObserved": true,
+  "nativeSheetObserved": false,
+  "nativeTimeoutAccepted": false,
+  "failure": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Choose Files', exact: true })\u001b[22m\n\n    at Module.runOwnedFilePickerTimeoutProof (/Users/taowang/projects/tockteam/scripts/raycast-owned-file-picker-proof-scene.mjs:268:75)\n    at capture (/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:962:42)\n    at superviseMainDisplayCapture (/Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:880:5)",
+  "failureVisibleText": "TockLauncher\nBack to Search\nCheck File Picker\n\nVerification\n\nFile Picker Ready\n\nFiles Only\nChoose Files\nNo Files Selected\nFolders Only\nChoose Folders\nNo Files Selected\nMultiple Files and Folders\nChoose Files or Folders\nNo Files Selected\nVerify Fixture Selections\nVerify Cancel Kept Selections\nVerify Empty Fields\nActions⌘ K",
+  "errors": [],
+  "failedRequests": [],
+  "endedAt": "2026-11-16T04:43:33.638Z",
+  "fullGoalComplete": false,
+  "confirmedFindings": 1,
+  "fixedFindings": 1,
+  "unresolvedFindings": 0,
+  "correction": {
+    "scope": "One verification-only selector literal and corresponding test expectations",
+    "beforeAccessibleName": "Choose Files",
+    "afterAccessibleName": "Files Only",
+    "visibleCaptionUnchanged": "Choose Files",
+    "productAccessibilityUnchanged": true,
+    "frontendSourceMatchesPackagedRevision": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+    "frontendGitDiffEmpty": true,
+    "noDependenciesAdded": true,
+    "productNativePackageFixtureUnchanged": true
+  },
+  "verification": {
+    "red": {
+      "chunk": "0c2c68",
+      "exit": 1,
+      "tests": 1,
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-name-pattern=\"timeout scene clicks the rendered FilePicker\" tests/raycast-owned-file-picker-timeout.test.ts",
+      "receipt": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selector-regression/red-public-error.log"
+    },
+    "green": {
+      "chunk": "07cdbb",
+      "exit": 0,
+      "tests": 1,
+      "receipt": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selector-regression/green.log"
+    },
+    "focused": {
+      "focused-tests": {
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-concurrency=1 --test-name-pattern=\"owned FilePicker timeout|timeout scene clicks|native FilePicker|owned Main permits only observer release\" tests/raycast-owned-file-picker-timeout.test.ts tests/raycast-packaged-desktop-proof.test.ts",
+        "exit": 0,
+        "stdoutSha256": "a39c346349bb9da7c34fe7aaf0887ebad173185ea566b98543803c07c5600cbd",
+        "receiptPrefix": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selector-source-checks/focused-tests"
+      },
+      "noemit": {
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/lib/tsc.js --noEmit",
+        "exit": 0,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "receiptPrefix": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selector-source-checks/noemit"
+      },
+      "diff-check": {
+        "command": "/usr/bin/git diff --check",
+        "exit": 0,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "receiptPrefix": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selector-source-checks/diff-check"
+      }
+    },
+    "realRendererAndAccessibleRoleLookup": true,
+    "nativeReadbacksSimulated": true,
+    "actualRendererErrorMessageDelivery": true
+  },
+  "review": {
+    "root": true,
+    "independent": true,
+    "referencesApplied": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ],
+    "currentDiffFindings": 0,
+    "unresolvedFindings": 0
+  },
+  "nativeRetryAfterCorrectionPerformed": false,
+  "scopeCounts": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "adjacentControls": 6
+  },
+  "ledgerModified": false
+}

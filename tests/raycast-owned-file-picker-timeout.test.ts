@@ -1,7 +1,16 @@
 import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
 import test from 'node:test'
 // @ts-expect-error The scene is a first-party JavaScript proof module; this suite supplies simulated native readbacks.
 import * as filePickerScene from '../scripts/raycast-owned-file-picker-proof-scene.mjs'
+import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
+import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
+import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
+
+const workbenchRequire = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))
+const { JSDOM } = workbenchRequire('jsdom')
+const { getByRole, queryByRole } = workbenchRequire('@testing-library/dom')
+const flush = () => new Promise(resolve => setImmediate(resolve))
 
 const child = { pid: 101, group: 101 }
 const foreignChild = { pid: 202, group: 202 }
@@ -41,7 +50,7 @@ function setup(options: {
     },
     getByRole: (role: string, matching: unknown) => {
       assert.equal(role, 'button')
-      assert.deepEqual(matching, { name: 'Choose Files', exact: true })
+      assert.deepEqual(matching, { name: 'Files Only', exact: true })
       return { click: async () => { clicks++; options.onClick?.() } }
     },
   }
@@ -180,4 +189,66 @@ test('owned FilePicker timeout cancellation releases the armed observer and neve
   assert.equal((evidence.released as Record<string, unknown>).snapshot && ((evidence.released as Record<string, unknown>).snapshot as Record<string, unknown>).released, true)
   assert.equal(evidence.checksPassed, false)
   assert.deepEqual(phases, ['file-picker-native-timeout-arming', 'file-picker-native-timeout-opening'])
+})
+
+test('timeout scene clicks the rendered FilePicker through its accessible name and observes its retired child', async t => {
+  const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document
+  let listener: ((message: UserRaycastMessage) => void) | undefined
+  const events: any[] = [], children = [
+    { type: 'raycast-text-field', props: { id: 'files-only', title: 'Files Only', fieldKind: 'file', fieldEventId: 'files-only', value: null, fileNames: '[]', canChooseFiles: true, canChooseDirectories: false, showHiddenFiles: false, allowMultipleSelection: false, focusRequest: 0 }, children: [] },
+    { type: 'raycast-text-field', props: { id: 'other-files', title: 'Other Files', fieldKind: 'file', fieldEventId: 'other-files', value: null, fileNames: '[]', canChooseFiles: true, canChooseDirectories: false, showHiddenFiles: false, allowMultipleSelection: false, focusRequest: 0 }, children: [] },
+  ]
+  const bridge = {
+    userRaycastState: async () => ({ digest: 'a'.repeat(64), enabled: true, installed: true, hasPrevious: false }),
+    userRaycastOpen: async () => listener?.({ type: 'ready', extensionId: 'timeout-fixture', sessionId: 'timeout-session', revision: 0,
+      root: { type: 'root', props: { searchable: false }, children: [{ type: 'raycast-form', props: { formId: 'timeout-form' }, children }] } }),
+    userRaycastClose: async () => {}, userRaycastEvent: async (event: any) => { events.push(event) },
+    onUserRaycastView: (callback: (message: UserRaycastMessage) => void) => { listener = callback; return () => { listener = undefined } },
+  } as unknown as LauncherPreloadBridge
+  const view = createUserRaycastView(document, bridge, () => {})
+  document.body.append(view.element)
+  t.after(() => { view.dispose(); dom.window.close() })
+  await flush()
+  document.querySelector<HTMLButtonElement>('button[data-user-raycast-action="open"]')!.click()
+  await flush()
+
+  const filePicker = getByRole(document.body, 'button', { name: 'Files Only', exact: true }) as HTMLButtonElement
+  assert.equal(filePicker.textContent, 'Choose Files', 'The visible caption differs from the rendered control accessible name')
+  assert.equal(queryByRole(document.body, 'button', { name: 'Choose Files', exact: true }), null,
+    'Visible caption text does not replace the FilePicker button accessible name')
+  const clickTargets: HTMLButtonElement[] = [], operations: string[] = [], phases: string[] = []
+  let reads = 0
+  const page = {
+    getByText: (text: string, matching: unknown) => {
+      assert.equal(text, 'File selection timed out'); assert.deepEqual(matching, { exact: true })
+      const matches = () => [...document.body.querySelectorAll<HTMLElement>('*')].filter(element => element.childElementCount === 0 && element.textContent === text)
+      return { isVisible: async () => matches().length > 0, count: async () => matches().length }
+    },
+    getByRole: (role: string, matching: unknown) => {
+      const target = getByRole(document.body, role, matching) as HTMLButtonElement
+      return { click: async () => { clickTargets.push(target); target.click(); await flush() } }
+    },
+  }
+  const result = await filePickerScene.runOwnedFilePickerTimeoutProof({
+    page,
+    phase: (value: string) => phases.push(value),
+    activeChildren: () => reads < 2 ? [child] : [],
+    signal: new AbortController().signal,
+    observe: async (operation: string) => {
+      operations.push(operation)
+      if (operation === 'arm') return ownerResult(operation, snapshot())
+      if (operation === 'read' && reads++ === 0) return ownerResult(operation, pendingSheet())
+      if (operation === 'read') listener?.({ type: 'error', extensionId: 'timeout-fixture', sessionId: 'timeout-session', revision: 0, message: 'File selection timed out' })
+      return ownerResult(operation, detachedSheet())
+    },
+    waitMs: 100,
+  })
+  assert.equal(result.checksPassed, true)
+  assert.equal(result.nativeSheetObserved, true)
+  assert.equal(result.originalNativeSheetDetached, true)
+  assert.equal(result.originalChildRetired, true)
+  assert.deepEqual(operations, ['arm', 'read', 'read', 'release'])
+  assert.deepEqual(clickTargets, [filePicker], 'The timeout scene must click only the exact FilePicker control')
+  assert.deepEqual(events.filter(event => event.kind === 'fileRequested').map(event => event.eventId), ['files-only'])
+  assert.deepEqual(phases, ['file-picker-native-timeout-arming', 'file-picker-native-timeout-opening', 'file-picker-native-pending-observed', 'file-picker-native-timeout-waiting', 'file-picker-native-timeout-dismissed'])
 })

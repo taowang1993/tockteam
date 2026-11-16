@@ -462,7 +462,7 @@ test('owned FilePicker timeout requires the original pending sheet, timeout erro
     },
     page: {
       getByRole: (role: string, options: unknown) => {
-        assert.equal(role, 'button'); assert.deepEqual(options, { name: 'Choose Files', exact: true })
+        assert.equal(role, 'button'); assert.deepEqual(options, { name: 'Files Only', exact: true })
         return { click: async () => { clicks++ } }
       },
       getByText: (text: string, options: unknown) => {
