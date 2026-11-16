@@ -499,8 +499,8 @@ export async function requestOwnedFilePickerInterruption(userData, kind, windowI
       const bridge=window.tockteamLauncher, digest='9fff0a3d830a2a143bdfd76ff9286164aedea300efdc894c08f189ae333ebab4';
       if(!bridge)throw Error('Owned launcher bridge unavailable');
       const state=await bridge.userRaycastState();
-      if(!state.installed||!state.enabled||state.digest!==digest)throw Error('Approved file-picker fixture changed');
-      await bridge.userRaycastOpen({digest,arguments:{}});return {opened:true};
+      if(!state.installed||!state.enabled||state.digest!==digest||state.selectedId!=='legacy')throw Error('Approved file-picker fixture changed');
+      await bridge.userRaycastOpen({digest,arguments:{},installationId:state.selectedId});return {opened:true};
     })()`)
     check(opened?.opened === true && !window.isDestroyed() && window.webContents === contents
       && !contents.isDestroyed() && contents.mainFrame === witness.frame && contents.getURL() === url,

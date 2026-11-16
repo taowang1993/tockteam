@@ -6,6 +6,8 @@ import { pathToFileURL } from 'node:url'
 import { runInNewContext } from 'node:vm'
 import test from 'node:test'
 import { LAUNCHER_INSTALLED_FIRST_USE_FLAG, LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
+import { USER_RAYCAST_IPC, type UserRaycastStatus } from '../src/user-raycast-contract.ts'
+import { registerUserRaycastIpcHandlers } from '../src/user-raycast-ipc.ts'
 // @ts-expect-error The scene is a first-party JavaScript proof module; namespace import keeps absent exports observable.
 import * as filePickerScene from '../scripts/raycast-owned-file-picker-proof-scene.mjs'
 
@@ -192,6 +194,51 @@ test('owned FilePicker replacement restarts only the fixed approved test through
   assert.ok(scripts[0]!.includes(filePickerScene.OWNED_FILE_PICKER_DIGEST))
   await assert.rejects(interruptOwner(f, 'replacement'), /already/u)
   f.observe(userData, observerProof, 'release')
+})
+
+test('owned FilePicker replacement includes its fixed installation identity through the real open IPC handler', async () => {
+  for (const selectedId of ['legacy', 'a'.repeat(64)]) {
+    const f = interruptionFixture(), digest = filePickerScene.OWNED_FILE_PICKER_DIGEST as string
+    const extension = { command: 'check-files', digest, extensionId: 'owned-file-picker-proof', title: 'Check File Picker' }
+    const state: UserRaycastStatus = { digest, installed: true, enabled: true, hasPrevious: false, selectedId,
+      installations: [{ id: selectedId, digest, installed: true, enabled: true, hasPrevious: false, extension }] }
+    const sender = f.first.contents, event = { sender }
+    const handlers = new Map<string, (...args: unknown[]) => unknown>()
+    let bridgeRequests = 0, opened = 0
+    type IpcArgs = Parameters<typeof registerUserRaycastIpcHandlers>[0]
+    const dispose = registerUserRaycastIpcHandlers({
+      guard: { assert: (raw: unknown) => { assert.equal((raw as typeof event).sender, sender); return { role: 'launcher', webContentsId: sender.id } } } as unknown as IpcArgs['guard'],
+      ipcMain: { handle: (name: string, handler: (...args: unknown[]) => unknown) => { handlers.set(name, handler) },
+        removeHandler: (name: string) => { handlers.delete(name) } } as IpcArgs['ipcMain'],
+      getState: () => state, choose: async () => extension,
+      sourcePrepare: async () => { throw Error('Source preparation is outside this check') },
+      sourceBuild: async () => state, approve: async () => state, mutate: () => state,
+      open: async (owner, request) => {
+        assert.equal(owner.webContentsId, sender.id)
+        assert.deepEqual(request, { digest, arguments: {}, installationId: 'legacy' })
+        opened++
+      }, send: () => {}, close: async () => {},
+    })
+    const bridge = { userRaycastState: async () => state, userRaycastOpen: async (request: unknown) => {
+      bridgeRequests++
+      // Electron IPC delivers a cloned request to Main, outside the renderer realm.
+      return handlers.get(USER_RAYCAST_IPC.open)!(event, structuredClone(request))
+    } }
+    Object.assign(f.first.contents, { executeJavaScript: async (script: string) =>
+      await runInNewContext(script, { window: { tockteamLauncher: bridge } }) })
+    ;(f.processMock.env as Record<string, string>).TOCKTEAM_LAUNCHER_FILE_PICKER_INTERRUPTION = 'replacement'
+    f.observe(userData, observerProof, 'arm')
+    try {
+      if (selectedId === 'legacy') {
+        assert.equal((await interruptOwner(f, 'replacement')).interruptionRequested, true)
+        assert.equal(bridgeRequests, 1); assert.equal(opened, 1)
+      } else {
+        await assert.rejects(interruptOwner(f, 'replacement'), /fixture changed/u)
+        assert.equal(bridgeRequests, 0); assert.equal(opened, 0)
+      }
+    } finally { f.observe(userData, observerProof, 'release'); dispose() }
+    assert.equal(handlers.size, 0)
+  }
 })
 
 test('owned FilePicker interruption refuses unapproved modes, changed owners and a missing pending sheet', async () => {
