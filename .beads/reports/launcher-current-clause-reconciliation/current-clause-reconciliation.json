@@ -3622,6 +3622,89 @@
       "fullRunAccepted": true,
       "observation": "One signed private Applications copy passed exact file/folder/hidden/multiple values, unchanged values and one change callback per field, normal quit and complete34actor cleanup. Human confirmed physical iPad visibility and actual native open/cancel. No runner picker input.",
       "limit": "Partial first-party evidence. Success callbacks returned false and displayed a misleading fixture banner. No independent native Cancel/sheet event, modality/focus, timeout/close/replacement, native-load, current whole-app build or full acceptance; original flags remain unchanged."
+    },
+    "retained-swift-sdk-9887": {
+      "tier": "source-fixture",
+      "partialCoverage": true,
+      "proofHead": "fa963e2b82b3eb514c06f22fe56c174e57b4532c",
+      "clauses": [
+        117
+      ],
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/owned-swift-fixture.noindex-HnScxs/run/result.json",
+        "bytes": 4734,
+        "sha256": "0e75d354853d7efdc4d193b590586375ddfc90087ad98f9832ad8ad10dd1a395"
+      },
+      "verification": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-16-raycast-retained-finite-acceptances.json",
+        "bytes": 9000,
+        "sha256": "bd634a7c6a01740a149393786a022801146ec4d23969d65ce42eb81add263f45"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-16-raycast-retained-finite-acceptances.md",
+        "bytes": 4868,
+        "sha256": "4fcf2d95356a0eae1792562f8c43175530935cc6136737fb41f62c79dcc43902"
+      },
+      "observation": "Raycast SDK 2.0.3 Swift macro/code-generation and Xcode build passed; Unicode round-trip, expected SwiftError, immediate and delayed child identity, approved private execution, input pins and normal retirement passed. Universal 552064-byte Mach-O contains x86_64 and arm64 slices; execution was on this Mac only.",
+      "limit": "No signed-application or installed Desktop claim. No proof of execution on another architecture or arbitrary community Swift/Rust helpers. SourceBuilder public-source provenance remains unverified. No provider, physical, accessibility, or human acceptance; hard network and Keychain isolation were not established. Finite clause evidence only; clause 117 remains incomplete.",
+      "firstPartyFixture": true,
+      "installedDesktopAcceptance": false
+    },
+    "retained-date-appearances-light-jade": {
+      "tier": "installed",
+      "partialCoverage": true,
+      "proofHead": "fa963e2b82b3eb514c06f22fe56c174e57b4532c",
+      "clauses": [
+        28,
+        29,
+        30
+      ],
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-date-appearances.noindex-dBlVha/installed-appearances.json",
+        "bytes": 8450,
+        "sha256": "d1a27716da294973fa53cbc490c13ab37b682018fe652d1648a9b7da23b9bcc2"
+      },
+      "verification": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-16-raycast-retained-finite-acceptances.json",
+        "bytes": 9000,
+        "sha256": "bd634a7c6a01740a149393786a022801146ec4d23969d65ce42eb81add263f45"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-16-raycast-retained-finite-acceptances.md",
+        "bytes": 4868,
+        "sha256": "4fcf2d95356a0eae1792562f8c43175530935cc6136737fb41f62c79dcc43902"
+      },
+      "observation": "All eight original screenshots were viewed; owned groups retired, pins remained stable, and no SecurityAgent was observed. Finite scenes covered the listed supported date controls, expressions, cancellation and renderer accessibility semantics.",
+      "limit": "Existing signed package only; wholeAppBuiltFromCurrentSource is false. Emulated viewport geometry; physical macOS geometry and the system date popover are unverified. No macOS VoiceOver or hands-on acceptance; untested grammar/calendar behavior remains open. Both reports retain the generic desktop:tocktutor-dispatch-next sender rejection with unattributed cause; no universally clean process-log claim is made. Partial finite evidence only; no full date-family acceptance. Do not link clause 42, which is Clipboard.",
+      "signedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+      "wholeAppBuiltFromCurrentSource": false
+    },
+    "retained-window-options-4748": {
+      "tier": "installed",
+      "partialCoverage": true,
+      "proofHead": "fa963e2b82b3eb514c06f22fe56c174e57b4532c",
+      "clauses": [
+        58
+      ],
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-window-options.noindex-Ew2oUh/terminal-receipt.json",
+        "bytes": 7557,
+        "sha256": "8a0d3d1fa9816eebf2f98c3d17e634d7e79cf4752391ad0835b2889010e0d4c4"
+      },
+      "verification": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-16-raycast-retained-finite-acceptances.json",
+        "bytes": 9000,
+        "sha256": "bd634a7c6a01740a149393786a022801146ec4d23969d65ce42eb81add263f45"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-16-raycast-retained-finite-acceptances.md",
+        "bytes": 4868,
+        "sha256": "4fcf2d95356a0eae1792562f8c43175530935cc6136737fb41f62c79dcc43902"
+      },
+      "observation": "Exit 0. Ordinary close, suspended close, Back and Back to Search passed in the finite installed scene. Three distinct command children, two hidden-state readbacks of the same window, three Root-viewed screenshots, and cleanup were recorded.",
+      "limit": "Existing signed package only; wholeAppBuiltFromCurrentSource is false. Both hideEventAt fields are null; hidden-state readback does not prove physical window-hide completion or WindowServer/compositor completion. Suspended focus was explicitly prepared in the DOM; native focus delivery is not proven. No physical keyboard delivery, VoiceOver, physical geometry, or hands-on acceptance; partial navigation evidence only. The report retains the generic desktop:tocktutor-dispatch-next sender rejection with unattributed cause; no universally clean process-log claim is made. Hard network isolation is unproven.",
+      "signedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+      "wholeAppBuiltFromCurrentSource": false
     }
   },
   "clauses": [
@@ -5488,7 +5571,8 @@
         ]
       },
       "otherReceipts": [
-        "current-date-parser-and-browser"
+        "current-date-parser-and-browser",
+        "retained-date-appearances-light-jade"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -5555,7 +5639,8 @@
         ]
       },
       "otherReceipts": [
-        "current-date-parser-and-browser"
+        "current-date-parser-and-browser",
+        "retained-date-appearances-light-jade"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -5622,7 +5707,8 @@
         ]
       },
       "otherReceipts": [
-        "current-date-parser-and-browser"
+        "current-date-parser-and-browser",
+        "retained-date-appearances-light-jade"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -7421,7 +7507,9 @@
           "current-installed-window-options-before-back"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "retained-window-options-4748"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -12064,7 +12152,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "retained-swift-sdk-9887"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -14564,6 +14654,23 @@
     },
     "receipt": "current-manual-native-file-picker-values",
     "proofHead": "11d574e6069225cf012fe1979f8b13b5f006a958",
+    "sourceAuditReexecuted": false,
+    "clauseAcceptanceStatusesChanged": false,
+    "totalsChanged": false,
+    "wholeGoalComplete": false
+  },
+  "retainedFiniteAcceptanceReconciliation": {
+    "priorLedger": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/accepted-receipt-link-audit/ledger.before-retained-reconciliation.json",
+      "bytes": 697710,
+      "sha256": "fa813bcf5269ea979a055120711cdf948de3c890e76c62ba381c9d1bebcddd97"
+    },
+    "receipts": [
+      "retained-swift-sdk-9887",
+      "retained-date-appearances-light-jade",
+      "retained-window-options-4748"
+    ],
+    "proofHead": "fa963e2b82b3eb514c06f22fe56c174e57b4532c",
     "sourceAuditReexecuted": false,
     "clauseAcceptanceStatusesChanged": false,
     "totalsChanged": false,
