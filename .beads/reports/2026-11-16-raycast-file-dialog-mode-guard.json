@@ -1,0 +1,76 @@
+{
+  "schema": "owned-file-picker-mode-guard-failure/v1",
+  "session": 71295,
+  "terminalExit": 1,
+  "terminalChunk": "13c037",
+  "resultPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-1CtEUz/transition.noindex/result.json",
+  "resultSha256": "f2d98151d4b52af25d997dd6f706126459ee0931fce788f36db2004759c47c79",
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "observedActors": 53,
+  "remainingOwned": [],
+  "unownedGroupMatches": [],
+  "unownedMarkerMatches": [],
+  "changedProtectedFiles": [],
+  "sourceBundleMatches": true,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "asarUnchanged": true,
+  "nativeUnchanged": true,
+  "securityAgentAppeared": false,
+  "temporaryAppExists": false,
+  "launchedArguments": [
+    "--use-mock-keychain",
+    "--tockteam-launcher-installed-first-use-smoke",
+    "--tockteam-launcher-owned-file-picker-proof",
+    "--inspect=127.0.0.1:0",
+    "--remote-debugging-address=127.0.0.1",
+    "--remote-debugging-port=61411",
+    "--user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-lyiXHs/user-data",
+    "--tockteam-launcher-installed-smoke"
+  ],
+  "failedCheck": "The verifier expected --tockteam-launcher-installed-first-use but the real canonical launch flag is --tockteam-launcher-installed-first-use-smoke.",
+  "failureReachedBeforeDialogOpen": true,
+  "nativeSheetObserved": false,
+  "nativeAcceptance": false,
+  "originalManualValuesEvidenceUnchanged": true,
+  "endedAt": "2026-11-16T01:19:02.280Z",
+  "fixRevision": "4a64e7adc98982c1f2400b46704c8eda58969cb8",
+  "sourceInputComparisonAfterFailure": {
+    "sampleCtimeChanges": [],
+    "metadataScope": "Only selected data-sample ctimes may differ; extended attributes and the origin of metadata changes are unverified."
+  },
+  "verification": {
+    "red": {
+      "chunk": "5042b2",
+      "exit": 1,
+      "symptom": "File sheet observation requires the dedicated file-picker mode"
+    },
+    "green": {
+      "chunk": "303482",
+      "exit": 0,
+      "tests": 19,
+      "command": ".stage/node-runtime/bin/node --test --test-concurrency=1 tests/raycast-owned-file-picker-lifecycle.test.ts tests/raycast-owned-file-picker-timeout.test.ts"
+    },
+    "typecheck": {
+      "chunk": "9ca38e",
+      "exit": 0,
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit"
+    },
+    "whitespace": {
+      "chunk": "f55c6a",
+      "exit": 0
+    }
+  },
+  "review": {
+    "referencesApplied": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ],
+    "confirmedFindings": 1,
+    "unresolvedFindings": 0
+  },
+  "nativeRetryPerformed": false,
+  "fullGoalComplete": false
+}
