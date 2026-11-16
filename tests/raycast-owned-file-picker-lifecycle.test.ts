@@ -40,6 +40,8 @@ const ownerFixture = (id: number) => {
     id, webContents: contents,
     isDestroyed: () => state.destroyed, isVisible: () => state.visible,
     isFocused: () => state.focused, isFocusable: () => state.focusable,
+    show: () => { state.visible = true },
+    focus: () => { state.focused = true },
     getNativeWindowHandle: () => { state.handleReads++; return Buffer.from([1, 2, 3]) },
   }
   return { state, frame, contents, window }
@@ -61,6 +63,7 @@ function fixture(options: {
   const stat = () => ({ ...fileIdentity, isFile: () => true, isSymbolicLink: () => false })
   const app = {
     isPackaged: true, isReady: () => true,
+    focus: (options: unknown) => assert.deepEqual(JSON.parse(JSON.stringify(options)), { steal: true }),
     getPath: (name: string) => { assert.equal(name, 'userData'); return userData },
     getAppPath: () => '/owned/app',
   }
@@ -126,14 +129,91 @@ function fixture(options: {
       throw Error('Unexpected builtin: ' + name)
     },
   }
-  const context = { process: processMock, Buffer }
+  const context = { process: processMock, Buffer, Date: { now: () => Date.now() }, setTimeout: (fn: () => void, ms: number) => setTimeout(fn, ms) }
   const observe = runInNewContext('(' + filePickerScene.observeOwnedFilePickerSheet.toString() + ')', context) as
     (profile: string, proof: typeof observerProof, operation: 'arm' | 'read' | 'release') => Record<string, unknown>
   const counters = () => ({ beginCalls, inspectCalls, releaseCalls, observerLoads })
-  return { observe, app, first, context, state: () => ({ windows, setWindows: (next: typeof windows) => { windows = next }, fileIdentity, setFileIdentity: (next: typeof fileIdentity) => { fileIdentity = next } }), processMock, counters }
+  const activate = () => {
+    assert.equal(typeof filePickerScene.activateOwnedFilePickerWindow, 'function', 'The owned window activation export must be available')
+    return runInNewContext('(' + filePickerScene.activateOwnedFilePickerWindow.toString() + ')', context)(userData)
+  }
+  return { observe, activate, app, first, context, state: () => ({ windows, setWindows: (next: typeof windows) => { windows = next }, fileIdentity, setFileIdentity: (next: typeof fileIdentity) => { fileIdentity = next } }), processMock, counters }
 }
 
 const observationKey = Symbol.for('tockteam.owned-file-picker-sheet-observation')
+
+test('owned FilePicker activation waits for its original window without reopening the command', async () => {
+  const f = fixture(), calls: string[] = []
+  f.first.state.visible = false; f.first.state.focused = false
+  f.app.focus = options => { assert.deepEqual(JSON.parse(JSON.stringify(options)), { steal: true }); calls.push('app.focus') }
+  f.first.window.show = () => { calls.push('window.show'); f.first.state.visible = true }
+  f.first.window.focus = () => { calls.push('window.focus') }
+  f.context.setTimeout = fn => { calls.push('wait'); f.first.state.focused = true; fn(); return 0 as unknown as NodeJS.Timeout }
+  const result = JSON.parse(JSON.stringify(await f.activate()))
+  assert.deepEqual(calls, ['app.focus', 'window.show', 'window.focus', 'wait'])
+  assert.deepEqual(result.before, { visible: false, focused: false, focusable: true })
+  assert.deepEqual(result.after, { visible: true, focused: true, focusable: true })
+  assert.equal(result.ready, true); assert.equal(result.activationRequested, true)
+  assert.equal(result.windowId, 41); assert.equal(result.webContentsId, 141)
+  assert.equal(result.defaultFocusBehaviorTested, false)
+  assert.equal(f.counters().observerLoads, 0)
+  await assert.rejects(f.activate(), /already/u)
+})
+
+test('owned FilePicker activation records a nonfocusable owner without changing it', async () => {
+  const f = fixture(); f.first.state.focusable = false
+  f.app.focus = () => { throw Error('Must not activate a nonfocusable window') }
+  f.first.window.show = f.first.window.focus = () => { throw Error('Must not mutate a nonfocusable window') }
+  const result = JSON.parse(JSON.stringify(await f.activate()))
+  assert.equal(result.ready, false); assert.equal(result.activationRequested, false)
+  assert.deepEqual(result.before, { visible: true, focused: true, focusable: false })
+  assert.deepEqual(result.after, result.before)
+  assert.equal(f.counters().observerLoads, 0)
+})
+
+test('owned FilePicker activation times out with real state and keeps observer arming strict', async () => {
+  const f = fixture(); f.first.state.focused = false
+  let elapsed = 0
+  f.first.window.focus = () => {}
+  f.context.Date.now = () => elapsed
+  f.context.setTimeout = (fn, ms) => { elapsed += ms; fn(); return 0 as unknown as NodeJS.Timeout }
+  const result = JSON.parse(JSON.stringify(await f.activate()))
+  assert.equal(result.ready, false); assert.equal(result.activationRequested, true)
+  assert.ok(elapsed > 0 && elapsed <= 5000)
+  assert.deepEqual(result.after, { visible: true, focused: false, focusable: true })
+  assert.throws(() => f.observe(userData, observerProof, 'arm'), /visible and focused/u)
+  assert.equal(f.counters().observerLoads, 0)
+})
+
+test('owned FilePicker activation refuses changed owners while waiting', async () => {
+  const f = fixture(); f.first.state.focused = false
+  f.first.window.focus = () => {}
+  const replacement = ownerFixture(42)
+  f.context.setTimeout = fn => { f.state().setWindows([replacement.window]); fn(); return 0 as unknown as NodeJS.Timeout }
+  await assert.rejects(f.activate(), /owner changed/u)
+  assert.equal(replacement.state.focused, true)
+  assert.equal(f.counters().observerLoads, 0)
+})
+
+test('owned FilePicker activation refuses foreign, unapproved or already observing sessions before effects', async () => {
+  for (const mutate of [
+    (f: ReturnType<typeof fixture>) => { f.processMock.platform = 'linux' },
+    (f: ReturnType<typeof fixture>) => { f.processMock.connected = false },
+    (f: ReturnType<typeof fixture>) => { f.processMock.argv = (f.processMock.argv as string[]).filter(x => x !== LAUNCHER_INSTALLED_FIRST_USE_FLAG) },
+    (f: ReturnType<typeof fixture>) => { f.processMock.argv = (f.processMock.argv as string[]).filter(x => x !== LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG) },
+    (f: ReturnType<typeof fixture>) => { (f.processMock.env as Record<string, string>).TOCKTEAM_LAUNCHER_FILE_PICKER_FOREGROUND_APPROVED = '0' },
+    (f: ReturnType<typeof fixture>) => { (f.processMock.env as Record<string, string>).TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF = '1' },
+    (f: ReturnType<typeof fixture>) => { (f.processMock.env as Record<string, string>).TOCKTEAM_LAUNCHER_HIDDEN_VISUAL_PROOF = '1' },
+    (f: ReturnType<typeof fixture>) => { f.first.state.url = 'file:///foreign/launcher.html' },
+    (f: ReturnType<typeof fixture>) => { f.state().setWindows([f.first.window, ownerFixture(42).window]) },
+    (f: ReturnType<typeof fixture>) => { Object.defineProperty(f.app, observationKey, { value: {} }) },
+  ]) {
+    const f = fixture(); mutate(f)
+    f.app.focus = () => { throw Error('Forbidden activation effect') }
+    await assert.rejects(f.activate(), error => !String(error).includes('Forbidden activation effect'))
+    assert.equal(f.counters().observerLoads, 0)
+  }
+})
 
 test('owned FilePicker observer binds arm, read, and release to the original window', () => {
   const f = fixture()
@@ -245,6 +325,19 @@ test('owned FilePicker observer refuses duplicate arm and read or release before
   assert.throws(() => armed.observe(userData, observerProof, 'arm'))
   assert.equal(armed.counters().beginCalls, 1)
   armed.observe(userData, observerProof, 'release')
+})
+
+test('owned FilePicker observer records each real window precondition before refusing native access', () => {
+  for (const key of ['visible', 'focused', 'focusable'] as const) {
+    const f = fixture(); f.first.state[key] = false
+    assert.throws(() => f.observe(userData, observerProof, 'arm'), (error: unknown) => {
+      const message = String((error as Error).message), start = message.indexOf('{')
+      assert.ok(start >= 0, 'The refused window must retain all three boolean observations')
+      assert.deepEqual(JSON.parse(message.slice(start)), { visible: key !== 'visible', focused: key !== 'focused', focusable: key !== 'focusable' })
+      return true
+    })
+    assert.equal(f.counters().observerLoads, 0)
+  }
 })
 
 test('owned FilePicker observer retains a failed read lease for release and rejects observer identity drift', () => {

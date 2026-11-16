@@ -26,6 +26,7 @@ function setup(options: {
   onClick?: () => void
   activeChildren?: () => typeof child[]
   waitMs?: number
+  expectedOwner?: Record<string, unknown>
 }) {
   const operations: string[] = [], phases: string[] = []
   let errorVisibleCalls = 0, clicks = 0
@@ -49,6 +50,7 @@ function setup(options: {
     signal: new AbortController().signal,
     observe: async (operation: string) => { operations.push(operation); return options.observe(operation) },
     waitMs: options.waitMs ?? 100,
+    expectedOwner: options.expectedOwner,
   })
   return { run, operations, phases, clicks: () => clicks }
 }
@@ -125,6 +127,19 @@ test('owned FilePicker timeout rejects owner or observation identity changes', a
     assert.match(String((caught as Error).message), /owner changed|identity changed/u)
     assert.equal(evidence.nativeSheetObserved, false)
     assert.equal(proof.operations.at(-1), 'release')
+  }
+})
+
+test('owned FilePicker timeout releases an arm that differs from its prepared window before opening', async () => {
+  const expectedOwner = { pid: 500, executable: '/private/owned/electron', windowId: 11, webContentsId: 12 }
+  for (const change of [{ pid: 999 }, { executable: '/foreign/electron' }, { windowId: 99 }, { webContentsId: 99 }]) {
+    const proof = setup({ expectedOwner, observe: async operation => ownerResult(operation, snapshot(), change) })
+    const { evidence } = await rejectedEvidence(proof.run)
+    assert.equal(proof.clicks(), 0)
+    assert.deepEqual(proof.operations, ['arm', 'release'])
+    const observations = evidence.observations as { operation: string, value: { snapshot: { released?: boolean } } }[]
+    assert.equal(observations[1]!.operation, 'release')
+    assert.equal(observations[1]!.value.snapshot.released, true)
   }
 })
 

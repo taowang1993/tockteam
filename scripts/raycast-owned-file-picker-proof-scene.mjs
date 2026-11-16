@@ -9,6 +9,72 @@ export const OWNED_FILE_PICKER_FIXTURE_ID = 'owned-file-picker-proof'
 export const OWNED_FILE_PICKER_COMMAND = 'check-files'
 export const OWNED_FILE_PICKER_DIGEST = '9fff0a3d830a2a143bdfd76ff9286164aedea300efdc894c08f189ae333ebab4'
 
+// One-time preparation through the existing authenticated owned-Main inspector.
+// Do not call launcher.show here: its focusSearch event closes the open form.
+// This is explicit verification setup, not evidence of default focus behavior.
+export async function activateOwnedFilePickerWindow(userData) {
+  const check = (condition, message) => { if (!condition) throw Error(message) }
+  check(process.platform === 'darwin' && process.type === 'browser' && process.connected === true,
+    'File-picker activation requires the owned macOS Electron Main')
+  const { createRequire } = process.getBuiltinModule('module'), { join } = process.getBuiltinModule('path')
+  const { pathToFileURL } = process.getBuiltinModule('url')
+  const { app, BrowserWindow } = createRequire(process.execPath)('electron')
+  check(app.isPackaged && app.isReady() && typeof userData === 'string'
+    && /^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/user-data$/u.test(userData)
+    && app.getPath('userData') === userData, 'File-picker activation requires the ready private packaged app')
+  const flag = '--tockteam-launcher-owned-file-picker-proof'
+  check(process.argv.filter(value => value === flag).length === 1
+    && process.argv.includes('--tockteam-launcher-installed-first-use-smoke')
+    && process.argv[1] === '--use-mock-keychain'
+    && process.argv.filter(value => value === '--user-data-dir' || value.startsWith('--user-data-dir=')).length === 1
+    && process.argv.includes('--user-data-dir=' + userData)
+    && !process.argv.includes('--toggle')
+    && !process.argv.some(value => value.startsWith('--tockteam-launcher-') && value.includes('-proof') && value !== flag),
+  'File-picker activation requires the dedicated file-picker mode')
+  check(process.env.TOCKTEAM_INSTALLED_SMOKE === '1'
+    && process.env.TOCKTEAM_LAUNCHER_FILE_PICKER_FOREGROUND_APPROVED === '1'
+    && process.env.TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF === '1'
+    && /^[a-f0-9]{64}$/u.test(process.env.TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE ?? '')
+    && process.env.TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF !== '1'
+    && process.env.TOCKTEAM_LAUNCHER_HIDDEN_VISUAL_PROOF !== '1',
+  'File-picker activation requires the approved foreground isolation')
+  check(app[Symbol.for('tockteam.owned-file-picker-sheet-observation')] === undefined
+    && app[Symbol.for('tockteam.owned-file-picker-quit-request')] === undefined,
+  'File-picker activation must precede observation and quit')
+  const key = Symbol.for('tockteam.owned-file-picker-window-activation')
+  check(app[key] === undefined, 'File-picker activation was already requested')
+  const url = pathToFileURL(join(app.getAppPath(), 'dist', 'launcher.html')).href
+  const owners = () => BrowserWindow.getAllWindows().filter(value => !value.isDestroyed()
+    && !value.webContents.isDestroyed() && value.webContents.getURL() === url)
+  const windows = owners()
+  check(windows.length === 1, 'Expected one owned file-picker window for activation')
+  const window = windows[0], contents = window.webContents, frame = contents.mainFrame
+  const state = () => {
+    const current = owners()
+    check(current.length === 1 && current[0] === window && window.webContents === contents
+      && contents.mainFrame === frame, 'File-picker activation owner changed')
+    return { visible: window.isVisible(), focused: window.isFocused(), focusable: window.isFocusable() }
+  }
+  const before = state()
+  Object.defineProperty(app, key, { value: true })
+  let after = before
+  const activationRequested = before.focusable
+  if (activationRequested) {
+    app.focus({ steal: true })
+    window.show()
+    window.focus()
+    const deadline = Date.now() + 5000
+    after = state()
+    while (!(after.visible && after.focused && after.focusable) && after.focusable && Date.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 50))
+      after = state()
+    }
+  }
+  return { succeeded: true, pid: process.pid, executable: process.execPath,
+    windowId: window.id, webContentsId: contents.id, before, after, activationRequested,
+    ready: after.visible && after.focused && after.focusable, defaultFocusBehaviorTested: false }
+}
+
 // Serialized into the existing authenticated owned-Main inspector. The native
 // observer is verification-only and cannot open, close or focus a file dialog.
 export function observeOwnedFilePickerSheet(userData, observerProof, operation) {
@@ -56,7 +122,8 @@ export function observeOwnedFilePickerSheet(userData, observerProof, operation) 
       && !value.webContents.isDestroyed() && value.webContents.getURL() === url)
     check(windows.length === 1, 'Expected one owned file-picker window')
     window = windows[0]
-    check(window.isVisible() && window.isFocused() && window.isFocusable(), 'Owned file-picker window must be visible and focused')
+    const state = { visible: window.isVisible(), focused: window.isFocused(), focusable: window.isFocusable() }
+    check(state.visible && state.focused && state.focusable, 'Owned file-picker window must be visible and focused: ' + JSON.stringify(state))
   } else {
     window = witness.window
     check(witness.userData === userData && witness.url === url
@@ -152,7 +219,7 @@ export function observeOwnedFilePickerSheet(userData, observerProof, operation) 
     windowId: witness.windowId, webContentsId: witness.webContentsId, ownerDestroyed: window.isDestroyed(), snapshot }
 }
 
-export async function runOwnedFilePickerTimeoutProof({ page, phase, activeChildren, signal, observe, onEvidence = () => {}, waitMs = 90000 }) {
+export async function runOwnedFilePickerTimeoutProof({ page, phase, activeChildren, signal, observe, expectedOwner, onEvidence = () => {}, waitMs = 90000 }) {
   assert.ok(Number.isSafeInteger(waitMs) && waitMs > 0 && waitMs <= 90000, 'Invalid native file-picker timeout observation bound')
   signal.throwIfAborted()
   const evidence = { checksPassed: false, nativeSheetObserved: false, originalNativeSheetDetached: false,
@@ -168,6 +235,8 @@ export async function runOwnedFilePickerTimeoutProof({ page, phase, activeChildr
   const sameOwner = value => {
     assert.equal(value.succeeded, true)
     assert.equal(value.ownerDestroyed, false, 'The timeout must keep its original owner window')
+    if (expectedOwner) for (const key of ['pid', 'executable', 'windowId', 'webContentsId'])
+      assert.equal(value[key], expectedOwner[key], 'Native file-picker observation differs from its prepared owner')
     if (armed) for (const key of ['pid', 'executable', 'windowId', 'webContentsId']) assert.equal(value[key], armed[key], 'Native file-picker observation owner changed')
     if (armed) assert.equal(value.snapshot.observationId, armed.snapshot.observationId, 'Native file-picker observation identity changed')
     assert.equal(value.snapshot.differentSheetPresent, false, 'Another native sheet replaced the original file dialog')

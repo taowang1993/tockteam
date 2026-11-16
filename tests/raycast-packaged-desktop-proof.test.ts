@@ -482,6 +482,34 @@ test('owned FilePicker timeout requires the original pending sheet, timeout erro
   assert.ok(phases.includes('file-picker-native-pending-observed'))
 })
 
+test('native FilePicker CLI records its scoped window preparation before opening a dialog and refuses unready state', async () => {
+  const source = ts.createSourceFile('proof.mjs', readFileSync(join(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), 'utf8'), ts.ScriptTarget.ES2024, true, ts.ScriptKind.JS)
+  const branches: ts.Block[] = []
+  const visit = (node: ts.Node): void => {
+    if (ts.isIfStatement(node) && node.expression.getText(source) === 'ownedFilePickerNativeTimeout'
+      && ts.isBlock(node.thenStatement) && node.thenStatement.getText(source).includes('runOwnedFilePickerTimeoutProof')) branches.push(node.thenStatement)
+    ts.forEachChild(node, visit)
+  }
+  visit(source); assert.equal(branches.length, 1)
+  const block = branches[0]!, end = block.statements.findIndex(node => node.getText(source).startsWith('assert.deepEqual(commandReport.timeoutObservation.childWitnesses'))
+  assert.ok(end > 0)
+  const code = block.statements.slice(0, end).map(node => node.getText(source)).join('\n')
+  for (const ready of [true, false]) {
+    const events: string[] = [], report: Record<string, unknown> = {}, activation = { ready, before: { focused: false }, after: { focused: ready } }
+    const activate = () => {}, observer = () => {}
+    const run = runInNewContext('(async()=>{' + code + '})', {
+      assert, commandReport: report, filePickerNativeObserver: { path: '/owned/observer', bytes: 1, sha256: 'a'.repeat(64) },
+      userData: '/owned/profile', page: {}, phase: () => {}, activeChildren: () => [], signal: new AbortController().signal, AbortController,
+      ownedFilePickerScene: { activateOwnedFilePickerWindow: activate, observeOwnedFilePickerSheet: observer,
+        runOwnedFilePickerTimeoutProof: async ({ observe, expectedOwner }: { observe: (operation: string) => Promise<unknown>, expectedOwner: unknown }) => { assert.equal(expectedOwner, activation); events.push('dialog'); return observe('arm') } },
+      evaluateOwnedMain: async (fn: unknown) => { if (fn === activate) { events.push('activate'); return activation }; assert.equal(fn, observer); events.push('arm'); return {} },
+    }) as () => Promise<unknown>
+    if (ready) { await run(); assert.deepEqual(events, ['activate', 'dialog', 'arm']) }
+    else { await assert.rejects(run(), /window.*ready/iu); assert.deepEqual(events, ['activate']) }
+    assert.equal(report.windowActivation, activation)
+  }
+})
+
 test('native FilePicker observer release remains available after the proof signal is aborted', async () => {
   const source = ts.createSourceFile('proof.mjs', readFileSync(join(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), 'utf8'), ts.ScriptTarget.ES2024, true, ts.ScriptKind.JS)
   const callbacks: ts.Expression[] = []

@@ -955,8 +955,12 @@ async function main(){
       commandReport.sessionIndex=session.index
       commandReport.commandPreparation=await ownedFilePickerScene.openOwnedFilePickerCommand({page,phase,activeChildren,signal})
       if(ownedFilePickerNativeTimeout){
+        commandReport.windowActivation=await evaluateOwnedMain(ownedFilePickerScene.activateOwnedFilePickerWindow,[userData],
+          'owned-file-picker-window-activation',signal)
+        assert.equal(commandReport.windowActivation.ready,true,'Owned file-picker window is not ready: '+JSON.stringify(commandReport.windowActivation))
         const {path,bytes,sha256}=filePickerNativeObserver
         commandReport.timeoutObservation=await ownedFilePickerScene.runOwnedFilePickerTimeoutProof({page,phase,activeChildren,signal,
+          expectedOwner:commandReport.windowActivation,
           observe:operation=>evaluateOwnedMain(ownedFilePickerScene.observeOwnedFilePickerSheet,[userData,{path,bytes,sha256},operation],
             'owned-file-picker-sheet-'+operation,operation==='release'?new AbortController().signal:signal,{announce:operation!=='read',observerReleaseCleanup:operation==='release'}),
           onEvidence:value=>{commandReport.timeoutObservation=value},

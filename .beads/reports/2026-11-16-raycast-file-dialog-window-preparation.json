@@ -1,0 +1,115 @@
+{
+  "schema": "owned-file-picker-window-preparation/v1",
+  "session": 12453,
+  "terminalExit": 1,
+  "terminalChunk": "3e749b",
+  "resultPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-GyOYIW/transition.noindex/result.json",
+  "resultSha256": "4f04d19f64870252397deebb966c5cba03862aead087d89af22fd022d09f817c",
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "observedActors": 60,
+  "remainingOwned": [],
+  "unownedGroupMatches": [],
+  "unownedMarkerMatches": [],
+  "changedProtectedFiles": [],
+  "sourceBundleMatches": true,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "securityAgentAppeared": false,
+  "temporaryAppExists": false,
+  "sourceComparison": {
+    "sampleCtimeChanges": [],
+    "metadataScope": "Only selected data-sample ctimes may differ; extended attributes and the origin of metadata changes are unverified."
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: Packaged Main proof failed\n+ actual - expected\n\n+ {\n+   columnNumber: 58,\n+   exception: {\n+     className: 'Error',\n+     description: 'Error: Owned file-picker window must be visible and focused\\n' +\n+       '    at check (<anonymous>:2:65)\\n' +\n+       '    at observeOwnedFilePickerSheet (<anonymous>:46:5)\\n' +\n+       '    at <anonymous>:140:3',\n+     objectId: '5173222519387058859.1.2',\n+     subtype: 'error',\n+     type: 'object'\n+   },\n+   exceptionId: 1,\n+   lineNumber: 1,\n+   scriptId: '226',\n+   text: 'Uncaught'\n+ }\n- undefined\n\n    at evaluateOwnedMain (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:771:14)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at take (file:///Users/taowang/projects/tockteam/scripts/raycast-owned-file-picker-proof-scene.mjs:178:19)\n    at Module.runOwnedFilePickerTimeoutProof (file:///Users/taowang/projects/tockteam/scripts/raycast-owned-file-picker-proof-scene.mjs:196:13)\n    at capture (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:959:42)\n    at superviseMainDisplayCapture (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:880:5)",
+  "actualFailingCondition": "window.isVisible() && window.isFocused() && window.isFocusable()",
+  "individualBooleanValuesObserved": false,
+  "modeGuardPassed": true,
+  "nativeSheetObserved": false,
+  "observations": [],
+  "nativeAcceptance": false,
+  "endedAt": "2026-11-16T01:40:07.304Z",
+  "failedRunSourceRevision": "fe363659137f2adec0a712ee8ea36e90debf9036",
+  "correction": {
+    "scope": "Verification-only owned window preparation; production app and fixture unchanged",
+    "rawPreconditionsRecorded": true,
+    "oneShotAppScopedActivation": true,
+    "boundedWaitMs": 5000,
+    "readonlyObserverRemainsReadonly": true,
+    "defaultFocusBehaviorTested": false,
+    "firstArmBoundToPreparedOwner": true
+  },
+  "verification": {
+    "activationRed": {
+      "chunk": "aadf6c",
+      "exit": 1,
+      "tests": 6
+    },
+    "activationGreen": {
+      "chunk": "22634b",
+      "exit": 0,
+      "tests": 6
+    },
+    "ownerBindingRed": {
+      "chunk": "a7bbef",
+      "exit": 1,
+      "tests": 2
+    },
+    "ownerBindingGreen": {
+      "chunk": "b860dd",
+      "exit": 0,
+      "tests": 2
+    },
+    "final": {
+      "lifecycle-timeout": {
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test tests/raycast-owned-file-picker-lifecycle.test.ts tests/raycast-owned-file-picker-timeout.test.ts",
+        "exit": 0,
+        "stdoutSha256": "8f3d0b1b9f7c42935ca58fca29e6c9ba814ce48dce7b6dbced6a65d858812e0a",
+        "receiptPrefix": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/activation-source-checks-final/lifecycle-timeout"
+      },
+      "packaged-proof": {
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-name-pattern=\"native FilePicker|owned Main permits only observer release\" tests/raycast-packaged-desktop-proof.test.ts",
+        "exit": 0,
+        "stdoutSha256": "4565917814aa03814a650ebb67a1b94986873cbbeeffbe1da7795e08ef7ecd12",
+        "receiptPrefix": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/activation-source-checks-final/packaged-proof"
+      },
+      "noemit": {
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/lib/tsc.js --noEmit",
+        "exit": 0,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "receiptPrefix": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/activation-source-checks-final/noemit"
+      },
+      "diff-check": {
+        "command": "git diff --check",
+        "exit": 0,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "receiptPrefix": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/activation-source-checks-final/diff-check"
+      }
+    },
+    "unchangedPreparationSuite": {
+      "tests": 35,
+      "exit": 0,
+      "receiptPrefix": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/activation-source-checks/lifecycle.actual",
+      "runBeforeFinalOwnerBindingChange": true
+    }
+  },
+  "review": {
+    "referencesApplied": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ],
+    "confirmedFindings": 1,
+    "fixedFindings": 1,
+    "unresolvedFindings": 0,
+    "rootAndIndependentReview": true
+  },
+  "nativeRetryPerformedAfterCorrection": false,
+  "fullGoalComplete": false,
+  "scopeCounts": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "adjacentControls": 6
+  }
+}
