@@ -42,6 +42,7 @@ const ownerFixture = (id: number) => {
     isFocused: () => state.focused, isFocusable: () => state.focusable,
     show: () => { state.visible = true },
     focus: () => { state.focused = true },
+    close: () => { state.destroyed = true },
     getNativeWindowHandle: () => { state.handleReads++; return Buffer.from([1, 2, 3]) },
   }
   return { state, frame, contents, window }
@@ -141,6 +142,74 @@ function fixture(options: {
 }
 
 const observationKey = Symbol.for('tockteam.owned-file-picker-sheet-observation')
+
+const interruptionFixture = () => fixture({ inspect: () => snapshotJson({ ...observed(),
+  flags: { canChooseFiles: true, canChooseDirectories: false, showsHiddenFiles: false, allowsMultipleSelection: false } }) })
+const interruptOwner = (f: ReturnType<typeof fixture>, kind: string, windowId = 41) => {
+  assert.equal(typeof filePickerScene.requestOwnedFilePickerInterruption, 'function')
+  return runInNewContext('(' + filePickerScene.requestOwnedFilePickerInterruption.toString() + ')', f.context)(userData, kind, windowId)
+}
+
+test('owned FilePicker interruption closes only its attested owner and permits normal quit after release', async () => {
+  const f = interruptionFixture()
+  ;(f.processMock.env as Record<string, string>).TOCKTEAM_LAUNCHER_FILE_PICKER_INTERRUPTION = 'owner-close'
+  f.observe(userData, observerProof, 'arm')
+  const result = await interruptOwner(f, 'owner-close')
+  assert.equal(result.succeeded, true); assert.equal(result.kind, 'owner-close')
+  assert.equal(result.windowId, 41); assert.equal(result.webContentsId, 141)
+  assert.equal(result.interruptionRequested, true); assert.equal(f.first.state.destroyed, true)
+  f.observe(userData, observerProof, 'release')
+  let timers = 0
+  f.context.setTimeout = (_fn, ms) => { assert.equal(ms, 2000); timers++; return 0 as unknown as NodeJS.Timeout }
+  const quit = runInNewContext('(' + filePickerScene.requestOwnedFilePickerQuit.toString() + ')', f.context)
+  assert.equal(quit(userData, 41).normalQuitRequested, true)
+  assert.equal(timers, 1)
+})
+
+test('owned FilePicker closed-owner quit refuses a newly opened launcher window', async () => {
+  const f = interruptionFixture()
+  ;(f.processMock.env as Record<string, string>).TOCKTEAM_LAUNCHER_FILE_PICKER_INTERRUPTION = 'owner-close'
+  f.observe(userData, observerProof, 'arm')
+  await interruptOwner(f, 'owner-close')
+  f.observe(userData, observerProof, 'release')
+  f.state().setWindows([ownerFixture(42).window])
+  let timers = 0
+  f.context.setTimeout = () => { timers++; return 0 as unknown as NodeJS.Timeout }
+  const quit = runInNewContext('(' + filePickerScene.requestOwnedFilePickerQuit.toString() + ')', f.context)
+  assert.throws(() => quit(userData, 41), /owner changed/u)
+  assert.equal(timers, 0)
+})
+
+test('owned FilePicker replacement restarts only the fixed approved test through its existing bridge', async () => {
+  const f = interruptionFixture(), scripts: string[] = []
+  ;(f.processMock.env as Record<string, string>).TOCKTEAM_LAUNCHER_FILE_PICKER_INTERRUPTION = 'replacement'
+  Object.assign(f.first.contents, { executeJavaScript: async (script: string) => { scripts.push(script); return { opened: true } } })
+  f.observe(userData, observerProof, 'arm')
+  const result = await interruptOwner(f, 'replacement')
+  assert.equal(result.interruptionRequested, true); assert.equal(result.kind, 'replacement')
+  assert.equal(f.first.state.destroyed, false); assert.equal(scripts.length, 1)
+  assert.match(scripts[0]!, /userRaycastOpen/u)
+  assert.ok(scripts[0]!.includes(filePickerScene.OWNED_FILE_PICKER_DIGEST))
+  await assert.rejects(interruptOwner(f, 'replacement'), /already/u)
+  f.observe(userData, observerProof, 'release')
+})
+
+test('owned FilePicker interruption refuses unapproved modes, changed owners and a missing pending sheet', async () => {
+  for (const mutate of [
+    (_f: ReturnType<typeof fixture>) => {},
+    (f: ReturnType<typeof fixture>) => { (f.processMock.env as Record<string, string>).TOCKTEAM_LAUNCHER_FILE_PICKER_INTERRUPTION = 'replacement' },
+    (f: ReturnType<typeof fixture>) => { (f.processMock.env as Record<string, string>).TOCKTEAM_LAUNCHER_FILE_PICKER_INTERRUPTION = 'owner-close'; f.first.state.url = 'file:///changed' },
+  ]) {
+    const f = interruptionFixture(); f.observe(userData, observerProof, 'arm'); mutate(f)
+    await assert.rejects(interruptOwner(f, 'owner-close'))
+    assert.equal(f.first.state.destroyed, false)
+  }
+  const f = fixture({ inspect: () => snapshotJson(baseline()) })
+  ;(f.processMock.env as Record<string, string>).TOCKTEAM_LAUNCHER_FILE_PICKER_INTERRUPTION = 'owner-close'
+  f.observe(userData, observerProof, 'arm')
+  await assert.rejects(interruptOwner(f, 'owner-close'), /pending/u)
+  assert.equal(f.first.state.destroyed, false)
+})
 
 test('owned FilePicker activation waits for its original window without reopening the command', async () => {
   const f = fixture(), calls: string[] = []

@@ -1,5 +1,5 @@
 // Private FilePicker scenes. File choices remain manual; the separately selected
-// timeout scene opens the fixed empty chooser and supplies no native input.
+// lifecycle scenes open only the fixed empty chooser and supply no native input.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { constants as fsConstants, closeSync, fstatSync, lstatSync, openSync, realpathSync, readdirSync, readSync, writeFileSync } from 'node:fs'
@@ -317,7 +317,200 @@ export async function runOwnedFilePickerTimeoutProof({ page, phase, activeChildr
   return evidence
 }
 
-// Called only after the timeout scene has released its read-only native observer.
+/** Separate approved interruption cases; the accepted timeout scene is never replayed. */
+export async function runOwnedFilePickerInterruptionProof({ kind, page, phase, activeChildren, signal, observe, interrupt,
+  expectedOwner, onEvidence = () => {}, waitMs = 30000 }) {
+  assert.ok(['owner-close', 'replacement'].includes(kind), 'Invalid native FilePicker interruption case')
+  assert.ok(Number.isSafeInteger(waitMs) && waitMs > 0 && waitMs <= 30000, 'Invalid native interruption observation bound')
+  assert.equal(typeof interrupt, 'function'); assert.ok(expectedOwner)
+  signal.throwIfAborted()
+  const evidence = { kind, checksPassed: false, nativeSheetObserved: false, originalNativeSheetDetached: false,
+    originalChildRetired: false, ownerDestroyedObserved: false, replacementChildObserved: false,
+    childWitnesses: [...activeChildren()], replacementChildren: [], observations: [],
+    completeFilePickerAcceptance: false, runnerSelectedFiles: false }
+  assert.equal(evidence.childWitnesses.length, 1, 'Exactly one original FilePicker command child is required')
+  assert.ok(evidence.childWitnesses.every(value => typeof value === 'string' && value.length > 0))
+  const publish = () => onEvidence(evidence), deadline = Date.now() + waitMs
+  const withinDeadline = () => assert.ok(Date.now() < deadline, 'Native interruption observation exceeded its time bound')
+  const pause = end => new Promise(resolve => setTimeout(resolve, Math.min(1000, Math.max(1, end - Date.now()))))
+  let armed, lease = false, interrupted = false, failure
+  const invoke = async (callback, cleanup = false) => {
+    const controller = new AbortController()
+    const requestSignal = cleanup ? controller.signal : AbortSignal.any([signal, controller.signal])
+    requestSignal.throwIfAborted()
+    let timer, onAbort
+    const aborted = new Promise((_, reject) => {
+      onAbort = () => reject(requestSignal.reason ?? Error('Native interruption request aborted'))
+      requestSignal.addEventListener('abort', onAbort, { once: true })
+      timer = setTimeout(() => controller.abort(Error('Native interruption request exceeded its time bound')),
+        Math.max(1, cleanup ? Math.min(waitMs, 10000) : deadline - Date.now()))
+    })
+    try { return await Promise.race([Promise.resolve().then(() => callback(requestSignal)), aborted]) }
+    finally { clearTimeout(timer); requestSignal.removeEventListener('abort', onAbort) }
+  }
+  const take = async operation => {
+    if (operation !== 'release') { signal.throwIfAborted(); withinDeadline() }
+    const value = await invoke(requestSignal => {
+      // A lost arm response may still have allocated the original native lease.
+      if (operation === 'arm') lease = true
+      return observe(operation, requestSignal)
+    }, operation === 'release')
+    const previous = evidence.observations.at(-1)
+    if (!previous || operation !== 'read' || JSON.stringify(previous.value) !== JSON.stringify(value)) {
+      assert.ok(evidence.observations.length < 128, 'Native interruption observation budget exceeded')
+      evidence.observations.push({ operation, observedAt: new Date().toISOString(), value }); publish()
+    }
+    assert.equal(value.succeeded, true)
+    for (const key of ['pid', 'executable', 'windowId', 'webContentsId'])
+      assert.equal(value[key], expectedOwner[key], 'Native interruption owner changed')
+    if (armed) assert.equal(value.snapshot.observationId, armed.snapshot.observationId, 'Native interruption observation identity changed')
+    assert.equal(value.snapshot.differentSheetPresent, false, 'Another sheet replaced the original native panel')
+    if (!interrupted || kind === 'replacement') assert.equal(value.ownerDestroyed, false, 'Original FilePicker owner was unexpectedly destroyed')
+    if (operation !== 'release') withinDeadline()
+    return value
+  }
+  const detached = snapshot => snapshot.panelObserved && !snapshot.panelVisible && !snapshot.panelAttached
+    && !snapshot.panelListedByParent && !snapshot.panelHasParent && !snapshot.panelIsAttachedSheet
+    && !snapshot.panelKey && snapshot.parentSheetCount === 0
+  try {
+    phase('file-picker-' + kind + '-arming'); armed = await take('arm')
+    assert.equal(armed.snapshot.panelObserved, false)
+    await invoke(() => page.getByRole('button', { name: 'Files Only', exact: true }).click({ timeout: Math.max(1, deadline - Date.now()) }))
+    const pendingDeadline = Math.min(deadline, Date.now() + 10000)
+    while (true) {
+      const value = await take('read'), snapshot = value.snapshot
+      assert.ok(Date.now() < pendingDeadline, 'The original native file sheet was not observed within the pending bound')
+      if (snapshot.panelObserved && snapshot.panelVisible && snapshot.panelAttached && snapshot.panelListedByParent
+        && snapshot.panelHasParent && snapshot.panelIsAttachedSheet && snapshot.parentSheetCount === 1
+        && snapshot.parentListedInAppWindows && snapshot.parentVisible) {
+        assert.deepEqual(snapshot.flags, { canChooseFiles: true, canChooseDirectories: false, showsHiddenFiles: false, allowsMultipleSelection: false })
+        assert.deepEqual(activeChildren(), evidence.childWitnesses, 'Original FilePicker command changed before interruption')
+        evidence.nativeSheetObserved = true; evidence.pending = value; publish(); break
+      }
+      assert.ok(Date.now() < pendingDeadline, 'The original native file sheet was not observed pending')
+      await pause(pendingDeadline)
+    }
+    phase('file-picker-' + kind + '-interrupting'); interrupted = true
+    withinDeadline()
+    evidence.interruption = await invoke(requestSignal => interrupt(requestSignal)); publish()
+    withinDeadline()
+    assert.equal(evidence.interruption.succeeded, true)
+    assert.equal(evidence.interruption.kind, kind); assert.equal(evidence.interruption.interruptionRequested, true)
+    for (const key of ['pid', 'executable', 'windowId', 'webContentsId'])
+      assert.equal(evidence.interruption[key], expectedOwner[key], 'Native interruption request owner changed')
+    while (true) {
+      const value = await take('read'), children = activeChildren()
+      assert.ok(children.every(child => typeof child === 'string' && child.length > 0))
+      evidence.originalNativeSheetDetached = detached(value.snapshot)
+      evidence.originalChildRetired = !children.includes(evidence.childWitnesses[0])
+      evidence.ownerDestroyedObserved = value.ownerDestroyed === true
+      const replacements = children.filter(child => !evidence.childWitnesses.includes(child))
+      if (kind === 'owner-close') assert.deepEqual(replacements, [], 'Another command appeared during owner-window close')
+      else if (replacements.length) {
+        assert.equal(replacements.length, 1, 'Unexpected replacement command children')
+        if (evidence.replacementChildren.length) assert.deepEqual(replacements, evidence.replacementChildren, 'Replacement command changed')
+        evidence.replacementChildren = [...replacements]; evidence.replacementChildObserved = true
+      }
+      publish()
+      const ownerSettled = kind === 'owner-close'
+        ? value.ownerDestroyed && !value.snapshot.parentVisible && !value.snapshot.parentKey && children.length === 0
+        : !value.ownerDestroyed && children.length === 1 && evidence.replacementChildObserved
+      if (evidence.originalNativeSheetDetached && evidence.originalChildRetired && ownerSettled) {
+        evidence.finished = value; phase('file-picker-' + kind + '-detached'); break
+      }
+      assert.ok(Date.now() < deadline, 'Native interruption teardown was not fully observed')
+      await pause(deadline)
+    }
+  } catch (error) { failure = error }
+  finally {
+    if (lease) try {
+      evidence.released = await take('release')
+      assert.equal(evidence.released.snapshot.released, true)
+      if (!failure) assert.ok(detached(evidence.released.snapshot), 'The original panel reappeared before observer release')
+    } catch (error) { failure = failure ? new AggregateError([failure, error], 'Native interruption and observer release failed') : error }
+  }
+  evidence.checksPassed = !failure; publish()
+  if (failure) { Object.assign(failure, { filePickerInterruptionEvidence: evidence }); throw failure }
+  return evidence
+}
+
+// Separate from the read-only observer. Only the new, explicitly selected
+// interruption mode may close this owned window or restart its fixed fixture.
+export async function requestOwnedFilePickerInterruption(userData, kind, windowId) {
+  const check = (condition, message) => { if (!condition) throw Error(message) }
+  check(process.platform === 'darwin' && process.type === 'browser' && process.connected === true,
+    'File-picker interruption requires the owned macOS Main')
+  check(['owner-close', 'replacement'].includes(kind) && Number.isSafeInteger(windowId) && windowId > 0,
+    'Invalid FilePicker interruption request')
+  const { createRequire } = process.getBuiltinModule('module'), { join } = process.getBuiltinModule('path')
+  const { pathToFileURL } = process.getBuiltinModule('url')
+  const { app, BrowserWindow } = createRequire(process.execPath)('electron')
+  check(app.isPackaged && app.isReady() && typeof userData === 'string'
+    && /^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/user-data$/u.test(userData)
+    && app.getPath('userData') === userData, 'File-picker interruption requires its ready private app')
+  const flag = '--tockteam-launcher-owned-file-picker-proof'
+  check(process.argv[1] === '--use-mock-keychain'
+    && process.argv.filter(value => value === flag).length === 1
+    && process.argv.includes('--tockteam-launcher-installed-first-use-smoke')
+    && process.argv.filter(value => value === '--user-data-dir' || value.startsWith('--user-data-dir=')).length === 1
+    && process.argv.includes('--user-data-dir=' + userData) && !process.argv.includes('--toggle')
+    && !process.argv.some(value => value.startsWith('--tockteam-launcher-') && value.includes('-proof') && value !== flag)
+    && process.env.TOCKTEAM_INSTALLED_SMOKE === '1'
+    && process.env.TOCKTEAM_LAUNCHER_FILE_PICKER_FOREGROUND_APPROVED === '1'
+    && process.env.TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF === '1'
+    && process.env.TOCKTEAM_LAUNCHER_FILE_PICKER_INTERRUPTION === kind
+    && /^[a-f0-9]{64}$/u.test(process.env.TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE ?? '')
+    && process.env.TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF !== '1'
+    && process.env.TOCKTEAM_LAUNCHER_HIDDEN_VISUAL_PROOF !== '1',
+  'File-picker interruption requires its separately approved mode')
+  const key = Symbol.for('tockteam.owned-file-picker-interruption')
+  check(app[key] === undefined, 'File-picker interruption was already requested')
+  const witness = app[Symbol.for('tockteam.owned-file-picker-sheet-observation')]
+  const url = pathToFileURL(join(app.getAppPath(), 'dist', 'launcher.html')).href
+  const window = witness?.window, contents = witness?.contents
+  check(witness && witness.userData === userData && witness.url === url && witness.windowId === windowId
+    && window && !window.isDestroyed() && window.id === windowId
+    && contents === window.webContents && !contents.isDestroyed() && contents.id === witness.webContentsId
+    && contents.mainFrame === witness.frame && contents.getURL() === url
+    && BrowserWindow.getAllWindows().filter(value => !value.isDestroyed() && !value.webContents.isDestroyed()
+      && value.webContents.getURL() === url).length === 1, 'File-picker interruption owner changed')
+  const inspect = Object.getOwnPropertyDescriptor(witness.observer, 'inspectFileDialogObservation')?.value
+  check(typeof inspect === 'function' && Number.isSafeInteger(witness.observationId), 'Native observation is not armed')
+  const raw = inspect(witness.observationId)
+  check(typeof raw === 'string' && Buffer.byteLength(raw) <= 16384, 'Native interruption snapshot exceeded its bound')
+  const snapshot = JSON.parse(raw)
+  const booleans = ['panelObserved', 'parentListedInAppWindows', 'parentVisible', 'parentKey', 'panelVisible',
+    'panelAttached', 'panelListedByParent', 'panelHasParent', 'panelIsAttachedSheet', 'panelKey', 'differentSheetPresent']
+  check(snapshot && Object.keys(snapshot).sort().join(',') === [...booleans, 'observationId', 'parentSheetCount', 'flags'].sort().join(',')
+    && booleans.every(name => typeof snapshot[name] === 'boolean')
+    && snapshot.observationId === witness.observationId && snapshot.panelObserved && snapshot.parentSheetCount === 1
+    && snapshot.panelVisible && snapshot.panelAttached && snapshot.panelListedByParent && snapshot.panelHasParent
+    && snapshot.panelIsAttachedSheet && snapshot.parentListedInAppWindows && snapshot.parentVisible
+    && !snapshot.differentSheetPresent && snapshot.flags
+    && Object.keys(snapshot.flags).sort().join(',') === 'allowsMultipleSelection,canChooseDirectories,canChooseFiles,showsHiddenFiles'
+    && snapshot.flags.canChooseFiles === true && snapshot.flags.canChooseDirectories === false
+    && snapshot.flags.showsHiddenFiles === false && snapshot.flags.allowsMultipleSelection === false,
+  'File-picker interruption requires its original pending Files Only sheet')
+  const webContentsId = witness.webContentsId
+  Object.defineProperty(app, key, { value: { kind, userData, window, windowId, webContentsId } })
+  if (kind === 'owner-close') window.close()
+  else {
+    const opened = await contents.executeJavaScript(`(async()=>{
+      const bridge=window.tockteamLauncher, digest='9fff0a3d830a2a143bdfd76ff9286164aedea300efdc894c08f189ae333ebab4';
+      if(!bridge)throw Error('Owned launcher bridge unavailable');
+      const state=await bridge.userRaycastState();
+      if(!state.installed||!state.enabled||state.digest!==digest)throw Error('Approved file-picker fixture changed');
+      await bridge.userRaycastOpen({digest,arguments:{}});return {opened:true};
+    })()`)
+    check(opened?.opened === true && !window.isDestroyed() && window.webContents === contents
+      && !contents.isDestroyed() && contents.mainFrame === witness.frame && contents.getURL() === url,
+    'Replacement command owner changed')
+  }
+  return { succeeded: true, pid: process.pid, executable: process.execPath, kind, windowId, webContentsId,
+    interruptionRequested: true, nativeBeforeAction: snapshot }
+}
+
+// Called only after the scene has released its read-only native observer.
 export function requestOwnedFilePickerQuit(userData, windowId) {
   const check = (value, message) => { if (!value) throw Error(message) }
   check(process.platform === 'darwin' && process.type === 'browser' && process.connected === true,
@@ -336,7 +529,11 @@ export function requestOwnedFilePickerQuit(userData, windowId) {
   const url = pathToFileURL(join(app.getAppPath(), 'dist', 'launcher.html')).href
   const windows = BrowserWindow.getAllWindows().filter(window => !window.isDestroyed()
     && !window.webContents.isDestroyed() && window.webContents.getURL() === url)
-  check(windows.length === 1 && windows[0].id === windowId, 'File-picker quit owner changed')
+  const interruption = app[Symbol.for('tockteam.owned-file-picker-interruption')]
+  const closedOwner = process.env.TOCKTEAM_LAUNCHER_FILE_PICKER_INTERRUPTION === 'owner-close'
+    && interruption?.kind === 'owner-close' && interruption.userData === userData
+    && interruption.windowId === windowId && interruption.window.isDestroyed() && windows.length === 0
+  check((windows.length === 1 && windows[0].id === windowId) || closedOwner, 'File-picker quit owner changed')
   const key = Symbol.for('tockteam.owned-file-picker-quit-request')
   check(app[key] === undefined, 'File-picker quit was already requested')
   Object.defineProperty(app, key, { value: true })

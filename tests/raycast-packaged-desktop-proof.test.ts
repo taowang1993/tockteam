@@ -91,6 +91,123 @@ test('native FilePicker timeout mode requires a separately pinned observer befor
     foregroundMainDisplayApproved: false, mainDisplayAuthorized: false }), true)
 })
 
+test('native FilePicker interruption mode shares the pinned observer gates and is exclusive with timeout', () => {
+  const admitted = { scene: 'owned-file-picker', foregroundMainDisplayApproved: true, mainDisplayAuthorized: true,
+    disposableInstalled: true, singleInstall: true, inputRoot: '/private/tmp/owned-inputs', nativeInterruption: 'owner-close',
+    nativeObserverPath: '/private/tmp/owned-observer/native-menu-observer.node', nativeObserverSha256: 'a'.repeat(64) }
+  assert.equal(assertOwnedFilePickerMode(admitted), true)
+  for (const kind of ['replacement', 'both']) assert.equal(assertOwnedFilePickerMode({ ...admitted, nativeInterruption: kind }), true)
+  for (const patch of [
+    { nativeInterruption: '' }, { nativeInterruption: false }, { nativeInterruption: 'unknown' },
+    { nativeTimeout: true }, { nativeObserverPath: undefined }, { nativeObserverSha256: undefined },
+    { scene: 'form-editing', inputRoot: undefined, foregroundMainDisplayApproved: false },
+  ]) assert.throws(() => assertOwnedFilePickerMode({ ...admitted, ...patch }), /native|observer|FilePicker/iu)
+})
+
+test('owned FilePicker interruption CLI keeps each selected kind as a separate sequential report case', () => {
+  const source = readFileSync(join(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), 'utf8')
+  assert.match(source, /'owned-file-picker-interruption':\{type:'string'\}/u)
+  assert.match(source, /process\.env\.TOCKTEAM_LAUNCHER_FILE_PICKER_INTERRUPTION=filePickerInterruptionKind/u)
+  assert.match(source, /ownedFilePickerNativeInterruption==='both'\?\['owner-close','replacement'\]/u)
+  assert.match(source, /runOwnedFilePickerInterruptionProof\(\{kind,page,phase,activeChildren,signal/u)
+  assert.match(source, /nativeInterruption:ownedFilePickerNativeInterruption,nativeObserver:filePickerNativeObserver,interruptionRuns:\[\]/u)
+})
+
+test('owned FilePicker interruption CLI retires each run before the next and refuses raw census leftovers', async () => {
+  const source = ts.createSourceFile('proof.mjs', readFileSync(join(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), 'utf8'), ts.ScriptTarget.ES2024, true, ts.ScriptKind.JS)
+  let branch: ts.IfStatement | undefined
+  const findBranch = (node: ts.Node): void => {
+    if (ts.isIfStatement(node) && node.expression.getText(source) === 'ownedFilePickerOnly&&ownedFilePickerNativeInterruption!==undefined') branch = node
+    ts.forEachChild(node, findBranch)
+  }
+  findBranch(source); assert.ok(branch)
+  const code = branch!.thenStatement.getText(source).slice(1, -1)
+  const execute = async (rawRows: Array<Record<string, unknown>>, options: { failKind?: string; incompleteKind?: string } = {}) => {
+    const events: string[] = []
+    const report: { ownedFilePicker: { interruptionRuns?: unknown[] }; sessions: { index: number }[];
+      errors: string[]; failedRequests: unknown[]; checksPassed?: boolean } = {
+      ownedFilePicker: {}, sessions: [], errors: [], failedRequests: [],
+    }
+    const observed = new Map<string, Record<string, unknown>>()
+    const identity = (row: Record<string, unknown>) => `${row.pid}:${row.birth}`
+    let currentIndex = 0, currentChildren: string[] = []
+    const activation = () => {}, observer = () => {}, interruptRequest = () => {}, quitRequest = () => {}
+    const scene = {
+      openOwnedFilePickerCommand: async () => { events.push(`open:${currentIndex}`); return { childWitnesses: [`command-${currentIndex}`] } },
+      activateOwnedFilePickerWindow: activation, observeOwnedFilePickerSheet: observer,
+      requestOwnedFilePickerInterruption: interruptRequest, requestOwnedFilePickerQuit: quitRequest,
+      runOwnedFilePickerInterruptionProof: async ({ kind, observe, interrupt, onEvidence, signal }: { kind: string; observe: (operation: string, signal?: AbortSignal) => Promise<unknown>; interrupt: (signal?: AbortSignal) => Promise<unknown>; onEvidence: (value: unknown) => void; signal: AbortSignal }) => {
+        events.push(`proof:${kind}`); await observe('arm', signal); await observe('read', signal); await interrupt(signal); await observe('release', new AbortController().signal)
+        if (options.failKind === kind) throw Error('simulated first-case failure')
+        const evidence = { kind, checksPassed: options.incompleteKind !== kind, childWitnesses: [`command-${currentIndex}`], finished: { windowId: currentIndex } }
+        onEvidence(evidence); return evidence
+      },
+      snapshotOwnedFilePickerInputs: () => ({ stable: true }),
+      compareOwnedFilePickerInputsAfterInteraction: () => ({ unchanged: true }),
+    }
+    const sourceAssert = { equal: assert.equal, ok: assert.ok, deepEqual: (actual: unknown, expected: unknown, message?: string) =>
+      assert.deepEqual(JSON.parse(JSON.stringify(actual)), JSON.parse(JSON.stringify(expected)), message) }
+    const context: Record<string, any> = {
+      assert: sourceAssert, Buffer, AbortController, report, commandReport: report.ownedFilePicker,
+      ownedFilePickerNativeInterruption: 'both', ownedFilePickerScene: scene,
+      LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG: '--owned-picker', signal: new AbortController().signal,
+      page: {}, phase: events.push.bind(events), activeChildren: () => [...currentChildren],
+      ownedFilePickerInputRoot: '/fixture', ownedFilePickerInputs: { source: { stable: true } },
+      filePickerNativeObserver: { path: '/private/observer.node', bytes: 1, sha256: 'a'.repeat(64) },
+      userData: '/private/profile', ownedFilePickerOnly: true,
+      evaluateOwnedMain: async (fn: unknown, inputs: unknown[], _phase: string, activeSignal: AbortSignal, opts: { observerReleaseCleanup?: boolean } = {}) => {
+        if (fn === activation) { events.push(`activate:${currentIndex}`); return { ready: true, windowId: currentIndex } }
+        if (fn === observer) { const operation = String(inputs[2]); events.push(`observe:${currentIndex}:${operation}`); assert.equal(opts.observerReleaseCleanup, operation === 'release'); activeSignal.throwIfAborted(); return { succeeded: true } }
+        if (fn === interruptRequest) { events.push(`interrupt:${currentIndex}`); return { succeeded: true } }
+        assert.equal(fn, quitRequest); events.push(`quit:${currentIndex}`); return { normalQuitRequested: true }
+      },
+      start: async (_signal: AbortSignal, index: number) => {
+        events.push(`start:${index}`); currentIndex = index; currentChildren = [`command-${index}`]
+        const row = { pid: 100 + index, parent: 17, group: 100 + index, birth: `app-${index}`, command: '/private/app' }
+        observed.set(identity(row), row); context.child = { pid: row.pid }
+        context.launched = { output: () => 'bounded output', workbench: { close: () => events.push(`workbench-close:${index}`) } }
+        const session = { index }; report.sessions.push(session); return session
+      },
+      child: undefined, launched: undefined,
+      waitForAppExit: async () => { events.push(`exit:${currentIndex}`); currentChildren = []; return { code: 0, signal: null } },
+      waitFor: async (read: () => unknown, predicate: (value: any) => boolean) => { const value = read(); assert.ok(predicate(value)); return value },
+      collectInstalledProcesses: () => [], census: () => rawRows, observed, identity,
+      root: '/private/proof-root', profileRoot: '/private/profile-root', process: { pid: 17 },
+      stopTrackedChild: async (actual: { pid: number }) => events.push(`stop:${actual.pid}`),
+      cdp: { detach: async () => events.push(`cdp-close:${currentIndex}`) },
+      browser: { close: async () => events.push(`browser-close:${currentIndex}`) },
+    }
+    let error: unknown
+    try { await runInNewContext('(async()=>{' + code + '})()', context) } catch (caught) { error = caught }
+    return { events, report, observed, error }
+  }
+
+  const clean = await execute([])
+  assert.equal(clean.report.checksPassed, true)
+  assert.deepEqual(clean.events.filter(event => event.startsWith('start:')), ['start:1', 'start:2'])
+  assert.ok(clean.events.indexOf('stop:101') < clean.events.indexOf('start:2'), 'First owned group retirement must precede the next launch')
+
+  const orphan = { pid: 999, parent: 1, group: 101, birth: 'new-orphan', command: '/unrelated/orphan' }
+  for (const rawRows of [
+    [orphan],
+    [{ pid: 998, parent: 1, group: 998, birth: 'profile-marker', command: '/private/profile-root/stray-marker' }],
+  ]) {
+    const result = await execute(rawRows)
+    assert.ok(result.error, 'Raw orphan groups and private-profile markers must fail the transition')
+    assert.equal(result.events.filter(event => event.startsWith('start:')).length, 1,
+      'A raw orphan group or unobserved profile marker must stop the next launch')
+    assert.ok(!result.events.includes('stop:999') && !result.events.includes('stop:998'), 'Never signal an unowned census actor')
+  }
+
+  const failedFirst = await execute([], { failKind: 'owner-close' })
+  assert.match(String(failedFirst.error), /simulated first-case failure/u)
+  assert.equal(failedFirst.events.filter(event => event.startsWith('start:')).length, 1, 'A failed first case must prevent the second launch')
+  const incomplete = await execute([], { incompleteKind: 'replacement' })
+  assert.ok(incomplete.error, 'Every selected case must pass before the report can pass')
+  assert.equal(incomplete.report.checksPassed, false)
+  assert.equal(incomplete.report.ownedFilePicker.interruptionRuns?.length, 2)
+})
+
 test('owned foreground FilePicker is exclusive and requires the separate single-install gates', () => {
   assert.equal(packagedProofScene({ ownedFilePickerOnly: true }), 'owned-file-picker')
   for (const other of ['formEditingOnly', 'ownedWindowCloseOnly', 'collectionChoicesOnly']) {
@@ -166,25 +283,58 @@ test('owned FilePicker CLI preserves chosen sample contents across metadata-only
   // @ts-expect-error First-party scene; this check exercises both actual CLI checkpoints without an app.
   const scene = await import('../scripts/raycast-owned-file-picker-proof-scene.mjs')
   const source = readFileSync(join(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), 'utf8')
-  for (const [variable, next, comparison, indent] of [
-    ['sourceInputsAfterInteraction', 'commandReport.childWitnesses=', 'inputComparisonAfterInteraction', '      '],
-    ['inputsAfterQuit', 'await cdp?.detach()', 'inputComparisonAfterQuit', '      '],
-    ['sourceInputsAfterInteraction', 'commandReport.normalQuitRequest=', 'inputComparisonAfterInteraction', '        '],
-    ['inputsAfterQuit', 'session.applicationOutput=', 'inputComparisonAfterQuit', '        '],
+  const parsed = ts.createSourceFile('proof.mjs', source, ts.ScriptTarget.ES2024, true, ts.ScriptKind.JS)
+  const checkpoints = new Map<string, Array<{ mode: string; code: string }>>([
+    ['sourceInputsAfterInteraction', []], ['inputsAfterQuit', []],
+  ])
+  const modeFor = (node: ts.Node): string | undefined => {
+    for (let current: ts.Node | undefined = node.parent; current; current = current.parent) {
+      if (!ts.isIfStatement(current)) continue
+      const expression = current.expression.getText(parsed)
+      if (expression.includes('ownedFilePickerNativeInterruption')) return 'interruption'
+      if (expression === 'ownedFilePickerNativeTimeout') return 'timeout'
+      if (expression === 'ownedFilePickerOnly') return 'manual'
+    }
+    return undefined
+  }
+  const visit = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && checkpoints.has(node.name.text)
+      && node.initializer?.getText(parsed).includes('snapshotOwnedFilePickerInputs')
+      && ts.isBlock(node.parent.parent.parent)) {
+      const statement = node.parent.parent, statements = node.parent.parent.parent.statements, index = statements.indexOf(statement)
+      const mode = modeFor(node)
+      if (mode) {
+        let end = index + 1
+        const expected = node.name.text === 'sourceInputsAfterInteraction' ? 'inputComparisonAfterInteraction' : 'inputComparisonAfterQuit'
+        while (end < statements.length && end <= index + 3 && !statements[end]!.getText(parsed).includes(expected)) end++
+        if (end < statements.length && statements[end]!.getText(parsed).includes(expected)) {
+          if (node.name.text === 'inputsAfterQuit' && end + 1 < statements.length
+            && statements[end + 1]!.getText(parsed).includes('.inputsAfterQuit=')) end++
+          checkpoints.get(node.name.text)!.push({ mode, code: statements.slice(index, end + 1).map(statement => statement.getText(parsed)).join('\n') })
+        }
+      }
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(parsed)
+  assert.deepEqual([...checkpoints.get('sourceInputsAfterInteraction')!.map(row => row.mode)].sort(), ['interruption', 'manual', 'timeout'])
+  assert.deepEqual([...checkpoints.get('inputsAfterQuit')!.map(row => row.mode)].sort(), ['interruption', 'manual', 'timeout'])
+  for (const [variable, comparison] of [
+    ['sourceInputsAfterInteraction', 'inputComparisonAfterInteraction'], ['inputsAfterQuit', 'inputComparisonAfterQuit'],
   ] as const) {
     const before = filePickerInputSnapshot(), after = structuredClone(before)
     for (const file of Object.values(after.files)) file.ctimeMs = 2000
     after.folder.ctimeMs = 3000
-    const begin = source.indexOf('\n' + indent + 'const ' + variable + '=')
-    const end = source.indexOf('\n' + indent + next, begin)
-    assert.ok(begin >= 0 && end > begin)
-    const commandReport: Record<string, unknown> = {}
-    assert.doesNotThrow(() => runInNewContext(source.slice(begin, end), {
-      assert, ownedFilePickerInputRoot: '/fixture-only', ownedFilePickerInputs: { source: before }, commandReport,
-      ownedFilePickerScene: { ...scene, snapshotOwnedFilePickerInputs: () => after },
-    }), `${variable} must distinguish selected sample metadata from changed contents`)
-    assert.equal((commandReport[comparison] as { sampleCtimeChanges: unknown[] }).sampleCtimeChanges.length, 4)
-    if (variable === 'inputsAfterQuit') assert.equal(commandReport.inputsAfterQuit, after, 'Keep the raw observed timestamps')
+    for (const { mode, code } of checkpoints.get(variable)!) {
+      const owner: Record<string, unknown> = {}
+      assert.doesNotThrow(() => runInNewContext(code, {
+        assert, ownedFilePickerInputRoot: '/fixture-only', ownedFilePickerInputs: { source: before }, commandReport: owner, run: owner,
+        session: {}, cdp: undefined, browser: undefined,
+        ownedFilePickerScene: { ...scene, snapshotOwnedFilePickerInputs: () => after },
+      }), `${mode} ${variable} must distinguish selected sample metadata from changed contents`)
+      assert.equal((owner[comparison] as { sampleCtimeChanges: unknown[] }).sampleCtimeChanges.length, 4)
+      if (variable === 'inputsAfterQuit') assert.equal(owner.inputsAfterQuit, after, `${mode} must retain raw observed timestamps`)
+    }
   }
 })
 
@@ -519,20 +669,84 @@ test('native FilePicker observer release remains available after the proof signa
     ts.forEachChild(node, visit)
   }
   visit(source)
-  assert.equal(callbacks.length, 1)
+  assert.equal(callbacks.length, 2, 'Timeout and interruption each retain their source-owned observer callback')
   const controller = new AbortController(); controller.abort(Error('proof interrupted'))
-  const seen: string[] = []
-  const observe = runInNewContext('(' + callbacks[0]!.getText(source) + ')', {
-    AbortController, signal: controller.signal, userData: '/owned/profile', path: '/owned/native-menu-observer.node', bytes: 1, sha256: 'a'.repeat(64),
-    ownedFilePickerScene: { observeOwnedFilePickerSheet: () => {} },
-    evaluateOwnedMain: async (_fn: unknown, inputs: unknown[], _phase: string, signal: AbortSignal) => {
-      signal.throwIfAborted()
-      seen.push(String(inputs[2])); return 'released'
-    },
-  }) as (operation: string) => Promise<string>
-  await assert.rejects(observe('read'), /proof interrupted/u)
-  assert.equal(await observe('release'), 'released')
-  assert.deepEqual(seen, ['release'])
+  for (const [index, callback] of callbacks.entries()) {
+    const seen: Array<{ operation: string; aborted: boolean; cleanup: unknown }> = []
+    const observe = runInNewContext('(' + callback.getText(source) + ')', {
+      AbortController, signal: controller.signal, kind: 'owner-close', userData: '/owned/profile', path: '/owned/native-menu-observer.node', bytes: 1, sha256: 'a'.repeat(64),
+      ownedFilePickerScene: { observeOwnedFilePickerSheet: () => {} },
+      evaluateOwnedMain: async (_fn: unknown, inputs: unknown[], _phase: string, activeSignal: AbortSignal, options: { observerReleaseCleanup?: boolean }) => {
+        seen.push({ operation: String(inputs[2]), aborted: activeSignal.aborted, cleanup: options.observerReleaseCleanup })
+        activeSignal.throwIfAborted()
+        return 'released'
+      },
+    }) as (operation: string, requestSignal: AbortSignal) => Promise<string>
+    await assert.rejects(observe('read', controller.signal), /proof interrupted/u, `callback ${index} must reject an ordinary read after abort`)
+    assert.equal(await observe('release', new AbortController().signal), 'released')
+    assert.deepEqual(seen, [
+      { operation: 'read', aborted: true, cleanup: false },
+      { operation: 'release', aborted: false, cleanup: true },
+    ])
+  }
+})
+
+test('owned Main bounds CDP connect and evaluate work on abort and closes only its owned client', async () => {
+  const source = ts.createSourceFile('proof.mjs', readFileSync(join(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), 'utf8'), ts.ScriptTarget.ES2024, true, ts.ScriptKind.JS)
+  let expression: ts.Expression | undefined
+  const visit = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.name.text === 'evaluateOwnedMain') expression = node.initializer
+    ts.forEachChild(node, visit)
+  }
+  visit(source); assert.ok(expression)
+  const release = function ownedProof() {}
+  const row = { pid: 4242, parent: 17, group: 4242 }
+  const makeEvaluate = (connect: () => Promise<unknown>) => {
+    const context: Record<string, unknown> = {
+      assert, URL, Buffer, JSON, Date, phase: () => {}, process: { pid: 17 }, deadline: Date.now() + 10000,
+      child: { pid: 4242, exitCode: null, signalCode: null }, executable: '/owned/electron',
+      census: () => [row], observed: new Set(['owner']), identity: () => 'owner',
+      imageOnly: false, signedCommandScene: false, reviewedInstalled: false, systemUrlPermissionOnly: false,
+      collectInstalledProcesses: () => [], report: {}, root: '/owned/proof', join, existsSync: () => false,
+      runtimeInterruption: undefined, securityAgentAppeared: false,
+      progress: { inspectSecurityAgent: () => {} }, ownedFilePickerNativeTimeout: false, ownedFilePickerNativeMode: true,
+      ownedFilePickerScene: { observeOwnedFilePickerSheet: release },
+      launched: { output: () => 'Debugger listening on ws://127.0.0.1:12345/abcde' },
+      execFileSync: () => 'p4242\nn127.0.0.1:12345\n',
+      CdpPage: { connect }, inspect: () => {},
+    }
+    return runInNewContext('(' + expression!.getText(source) + ')', context) as
+      (fn: () => void, inputs: unknown[], phase: string, signal: AbortSignal, options?: Record<string, boolean>) => Promise<unknown>
+  }
+  const bounded = async <T>(promise: Promise<T>) => {
+    let timer: NodeJS.Timeout | undefined
+    try { return await Promise.race([
+      promise,
+      new Promise<never>((_, reject) => { timer = setTimeout(() => reject(Error('abort response exceeded test bound')), 500) }),
+    ]) } finally { clearTimeout(timer) }
+  }
+
+  for (const stage of ['connect', 'evaluate'] as const) {
+    const controller = new AbortController(), calls: string[] = []
+    let signalStarted!: () => void
+    const started = new Promise<void>(resolve => { signalStarted = resolve })
+    let releaseConnect!: (client: unknown) => void
+    const client = { call: async () => { calls.push('call'); signalStarted(); return new Promise(() => {}) }, close: () => calls.push('close') }
+    const connect = stage === 'connect'
+      ? async () => { calls.push('connect'); signalStarted(); return new Promise(resolve => { releaseConnect = resolve }) }
+      : async () => { calls.push('connect'); signalStarted(); return client }
+    const evaluate = makeEvaluate(connect)
+    const result = evaluate(release, ['/owned/profile', {}, 'arm'], 'arm', controller.signal)
+    await started
+    if (stage === 'evaluate') await new Promise(resolve => setImmediate(resolve))
+    controller.abort(Error('proof interrupted'))
+    await assert.rejects(bounded(result), /proof interrupted/u, `${stage} should reject promptly after abort`)
+    if (stage === 'connect') {
+      releaseConnect(client)
+      await new Promise(resolve => setImmediate(resolve))
+    }
+    assert.equal(calls.filter(call => call === 'close').length, 1, `${stage} must close only the owned CDP client`)
+  }
 })
 
 test('owned Main permits only observer release through an interruption and keeps the security guard', async () => {
@@ -554,7 +768,7 @@ test('owned Main permits only observer release through an interruption and keeps
     imageOnly: false, signedCommandScene: false, reviewedInstalled: false, systemUrlPermissionOnly: false,
     collectInstalledProcesses: () => {}, report: {}, root: '/owned/proof', join, existsSync: () => false,
     runtimeInterruption: Error('proof interrupted'), securityAgentAppeared: false,
-    progress: { inspectSecurityAgent: () => {} }, ownedFilePickerNativeTimeout: true,
+    progress: { inspectSecurityAgent: () => {} }, ownedFilePickerNativeTimeout: true, ownedFilePickerNativeMode: true,
     ownedFilePickerScene: { observeOwnedFilePickerSheet: release },
     launched: { output: () => 'Debugger listening on ws://127.0.0.1:12345/abcde' },
     execFileSync: () => 'p4242\nn127.0.0.1:12345\n',
@@ -569,6 +783,11 @@ test('owned Main permits only observer release through an interruption and keeps
   const signal = new AbortController().signal
   await evaluate(release, ['/owned/profile', {}, 'release'], 'release', signal, { observerReleaseCleanup: true })
   assert.deepEqual(calls, ['native', 'close'])
+  calls.length = 0
+  context.ownedFilePickerNativeTimeout = false
+  await evaluate(release, ['/owned/profile', {}, 'release'], 'release', signal, { observerReleaseCleanup: true })
+  assert.deepEqual(calls, ['native', 'close'], 'Interruption mode keeps the same observer release path')
+  context.ownedFilePickerNativeTimeout = true
   await assert.rejects(evaluate(release, ['/owned/profile', {}, 'arm'], 'arm', signal, { observerReleaseCleanup: true }), /observer release/u)
   await assert.rejects(evaluate(() => {}, ['/owned/profile', {}, 'release'], 'release', signal, { observerReleaseCleanup: true }), /observer release/u)
   calls.length = 0
