@@ -1,0 +1,85 @@
+{
+  "schema": "owned-file-picker-screen-lock-failure/v1",
+  "session": 4458,
+  "terminalExit": 1,
+  "terminalChunk": "9771c4",
+  "resultPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-bwepHL/transition.noindex/result.json",
+  "resultSha256": "4c77c3f1e4d40e9983e462a070c198be4f34913d88f1a473f458053f718d184f",
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "observedActors": 53,
+  "processTreeType": "array",
+  "remainingOwned": [],
+  "unownedGroupMatches": [],
+  "unownedMarkerMatches": [],
+  "changedProtectedFiles": [],
+  "sourceBundleMatches": true,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "securityAgentAppeared": false,
+  "temporaryAppExists": false,
+  "sourceComparison": {
+    "sampleCtimeChanges": [],
+    "metadataScope": "Only selected data-sample ctimes may differ; extended attributes and the origin of metadata changes are unverified."
+  },
+  "windowActivation": {
+    "succeeded": true,
+    "pid": 14933,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-bwepHL/transition.noindex/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "windowId": 2,
+    "webContentsId": 3,
+    "before": {
+      "visible": true,
+      "focused": false,
+      "focusable": true
+    },
+    "after": {
+      "visible": true,
+      "focused": false,
+      "focusable": true
+    },
+    "activationRequested": true,
+    "ready": false,
+    "defaultFocusBehaviorTested": false
+  },
+  "nativeSheetObserved": false,
+  "nativeObserverLoaded": false,
+  "nativeAcceptance": false,
+  "screenLockDiagnostic": {
+    "currentUid": 501,
+    "onConsoleUid": 501,
+    "onConsole": true,
+    "screenLocked": true,
+    "lockTime": 1794792596,
+    "toolChunk": "20c067",
+    "readOnly": true,
+    "nativeGuardStatusClaimed": false
+  },
+  "endedAt": "2026-11-16T02:16:35.943Z",
+  "recordedAt": "2026-11-16T02:19:26.070Z",
+  "sourceRevision": "8638556de92d3c56ca81353d73eb3468b234b6d5",
+  "confirmedProductFindings": 0,
+  "diagnosis": {
+    "environmentBlocker": "Current matching console session is screen locked; the visible focusable owned window remained unfocused",
+    "productionFixtureFocusGatePreserved": true,
+    "sourceReferences": [
+      "src/main.ts:2979",
+      "src/main.ts:2987"
+    ],
+    "observerNeverLoaded": true,
+    "nativeDialogNeverOpened": true,
+    "focusOrLockControlsBypassed": false,
+    "osStateModified": false
+  },
+  "sameApprovedWorkflowContinues": true,
+  "macUnlockQuestionPending": true,
+  "newEffectsApprovalRequested": false,
+  "completedManualSelectionsReplayed": false,
+  "scope": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "adjacentControls": 6
+  },
+  "fullGoalComplete": false
+}
