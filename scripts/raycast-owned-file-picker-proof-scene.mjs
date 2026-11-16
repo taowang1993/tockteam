@@ -25,7 +25,7 @@ export function observeOwnedFilePickerSheet(userData, observerProof, operation) 
     && app.getPath('userData') === userData, 'File sheet observation requires its private profile')
   const flag = '--tockteam-launcher-owned-file-picker-proof'
   check(process.argv.filter(value => value === flag).length === 1
-    && process.argv.includes('--tockteam-launcher-installed-first-use')
+    && process.argv.includes('--tockteam-launcher-installed-first-use-smoke')
     && process.argv[1] === '--use-mock-keychain'
     && process.argv.filter(value => value === '--user-data-dir' || value.startsWith('--user-data-dir=')).length === 1
     && process.argv.includes('--user-data-dir=' + userData)

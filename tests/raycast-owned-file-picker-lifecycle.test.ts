@@ -5,6 +5,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { runInNewContext } from 'node:vm'
 import test from 'node:test'
+import { LAUNCHER_INSTALLED_FIRST_USE_FLAG, LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
 // @ts-expect-error The scene is a first-party JavaScript proof module; namespace import keeps absent exports observable.
 import * as filePickerScene from '../scripts/raycast-owned-file-picker-proof-scene.mjs'
 
@@ -97,8 +98,9 @@ function fixture(options: {
   }
   const processMock: Record<string, unknown> = {
     platform: 'darwin', type: 'browser', connected: true, pid: 123, execPath: '/owned/electron',
-    argv: ['electron', '--use-mock-keychain', '--tockteam-launcher-installed-first-use',
-      '--tockteam-launcher-owned-file-picker-proof', '--user-data-dir=' + userData],
+    argv: ['electron', '--use-mock-keychain', LAUNCHER_INSTALLED_FIRST_USE_FLAG,
+      LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG, '--inspect=127.0.0.1:0', '--remote-debugging-address=127.0.0.1',
+      '--remote-debugging-port=43210', '--user-data-dir=' + userData, '--tockteam-launcher-installed-smoke'],
     env: {
       TOCKTEAM_INSTALLED_SMOKE: '1',
       TOCKTEAM_LAUNCHER_FILE_PICKER_FOREGROUND_APPROVED: '1',
@@ -195,7 +197,8 @@ test('owned FilePicker observer rejects invalid process, app, profile, and mode 
     assert.equal(f.counters().observerLoads, 0)
   }
   for (const mutate of [
-    (f: ReturnType<typeof fixture>) => { f.processMock.argv = ['electron', '--use-mock-keychain', '--tockteam-launcher-installed-first-use', '--user-data-dir=' + userData] },
+    (f: ReturnType<typeof fixture>) => { f.processMock.argv = ['electron', '--use-mock-keychain', LAUNCHER_INSTALLED_FIRST_USE_FLAG, '--user-data-dir=' + userData] },
+    (f: ReturnType<typeof fixture>) => { f.processMock.argv = (f.processMock.argv as string[]).filter(value => value !== LAUNCHER_INSTALLED_FIRST_USE_FLAG) },
     (f: ReturnType<typeof fixture>) => { (f.processMock.env as Record<string, string>).TOCKTEAM_LAUNCHER_FILE_PICKER_FOREGROUND_APPROVED = '0' },
     (f: ReturnType<typeof fixture>) => { (f.processMock.env as Record<string, string>).TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE = 'bad' },
     (f: ReturnType<typeof fixture>) => { (f.processMock.env as Record<string, string>).TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF = '1' },
