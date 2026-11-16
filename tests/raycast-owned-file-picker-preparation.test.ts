@@ -60,6 +60,7 @@ type Bindings = {
   home: '/Users/taowang'
   node: string
   nativeTimeout?: true
+  nativeInterruption?: 'owner-close' | 'replacement' | 'both'
   nativeObserver?: NativeObserver
 }
 type InstallationReference = {
@@ -271,6 +272,12 @@ function nativeObserverBindings(fixture: Awaited<ReturnType<typeof prepareFixtur
   return { path, bytes, observer, bindings: { ...fixture.bindings, nativeTimeout: true, nativeObserver: observer } satisfies Bindings }
 }
 
+function nativeInterruptionBindings(fixture: Awaited<ReturnType<typeof prepareFixture>>, nativeInterruption: 'owner-close' | 'replacement' | 'both') {
+  const native = nativeObserverBindings(fixture)
+  const { nativeTimeout: _timeout, ...base } = native.bindings
+  return { ...native, bindings: { ...base, nativeInterruption } satisfies Bindings }
+}
+
 function assertManifestReference(reference: ManifestReference, root: string): void {
   assert.deepEqual(Object.keys(reference).sort(), ['path', 'sha256'])
   assert.equal(reference.path, join(root, 'prepared-file-picker.json'))
@@ -337,6 +344,71 @@ test('native timeout preparation bindings round-trip the inert observer file', a
   assert.equal(actual.root, fixture.root)
   assert.deepEqual(actual.bindings, bindings)
   assert.deepEqual(readFileSync(native.path), native.bytes)
+})
+
+test('native interruption preparation bindings round-trip all inert observer variants', async t => {
+  for (const nativeInterruption of ['owner-close', 'replacement', 'both'] as const) await t.test(nativeInterruption, async t => {
+    const fixture = await prepareFixture(t)
+    const native = nativeInterruptionBindings(fixture, nativeInterruption)
+    const reference = writer()({ ...fixture.writeOptions, bindings: native.bindings })
+    assertManifestReference(reference, fixture.root)
+    const actual = reader()({ ...fixture.readOptions({ bindings: native.bindings }), ...reference })
+    assert.equal(actual.root, fixture.root)
+    assert.deepEqual(actual.bindings, native.bindings)
+    assert.deepEqual(readFileSync(native.path), native.bytes, 'The observer fixture stays inert data')
+  })
+})
+
+test('writer rejects incomplete, malformed, conflicting, or stray native interruption bindings', async t => {
+  const cases: { name: string; alter: (bindings: Bindings) => Bindings }[] = [
+    {
+      name: 'native interruption with omitted observer',
+      alter: bindings => {
+        const { nativeObserver: _observer, ...rest } = bindings
+        return rest
+      },
+    },
+    {
+      name: 'observer without native interruption',
+      alter: bindings => {
+        const { nativeInterruption: _interruption, ...rest } = bindings
+        return rest
+      },
+    },
+    {
+      name: 'false native interruption marker',
+      alter: bindings => ({ ...bindings, nativeInterruption: false } as unknown as Bindings),
+    },
+    {
+      name: 'empty native interruption marker',
+      alter: bindings => ({ ...bindings, nativeInterruption: '' } as unknown as Bindings),
+    },
+    {
+      name: 'unknown native interruption marker',
+      alter: bindings => ({ ...bindings, nativeInterruption: 'close' } as unknown as Bindings),
+    },
+    {
+      name: 'timeout and interruption markers together',
+      alter: bindings => ({ ...bindings, nativeTimeout: true }),
+    },
+    {
+      name: 'unexpected interruption binding field',
+      alter: bindings => ({ ...bindings, unexpectedNativeBinding: true } as unknown as Bindings),
+    },
+    {
+      name: 'native interruption reuses strict observer digest validation',
+      alter: bindings => ({ ...bindings, nativeObserver: { ...bindings.nativeObserver!, sha256: 'A'.repeat(64) } }),
+    },
+  ]
+
+  for (const scenario of cases) {
+    await t.test(scenario.name, async t => {
+      const fixture = await prepareFixture(t)
+      const native = nativeInterruptionBindings(fixture, 'owner-close')
+      const bindings = scenario.alter(native.bindings)
+      assert.throws(() => writer()({ ...fixture.writeOptions, bindings }))
+    })
+  }
 })
 
 test('writer rejects incomplete, malformed, false, or stray native timeout preparation bindings', async t => {

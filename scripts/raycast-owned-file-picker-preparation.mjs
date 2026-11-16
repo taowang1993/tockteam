@@ -38,16 +38,23 @@ function locations(root, profileRoot) {
     directories: [outer, root, profileRoot, join(profileRoot, 'user-data'), join(root, 'first-party-command'), join(root, 'unpublished')] }
 }
 function bindingsShape(value) {
-  const nativeTimeout = value?.nativeTimeout === true
+  const objectLike = value !== null && (typeof value === 'object' || typeof value === 'function')
+  const hasNativeTimeout = objectLike && Object.hasOwn(value, 'nativeTimeout')
+  const hasNativeInterruption = objectLike && Object.hasOwn(value, 'nativeInterruption')
+  assert.ok(!(hasNativeTimeout && hasNativeInterruption), 'Prepared native timeout and interruption bindings are mutually exclusive')
+  if (hasNativeTimeout) assert.equal(value.nativeTimeout, true, 'Prepared native timeout marker must be true')
+  if (hasNativeInterruption) assert.ok(value.nativeInterruption === 'owner-close' || value.nativeInterruption === 'replacement' || value.nativeInterruption === 'both',
+    'Prepared native interruption must name an owned interruption mode')
+  const nativeMode = hasNativeTimeout || hasNativeInterruption
   closed(value, ['sourceRevision', 'packageProof', 'playwrightModule', 'extendedDisplay', 'home', 'node',
-    ...(nativeTimeout ? ['nativeTimeout', 'nativeObserver'] : [])])
+    ...(hasNativeTimeout ? ['nativeTimeout', 'nativeObserver'] : hasNativeInterruption ? ['nativeInterruption', 'nativeObserver'] : [])])
   assert.match(value.sourceRevision, /^[a-f0-9]{40}$/u)
   closed(value.packageProof, ['path', 'sha256']); canonicalPath(value.packageProof.path); digest(value.packageProof.sha256)
   assert.ok(value.playwrightModule === null || typeof value.playwrightModule === 'string')
   if (value.playwrightModule !== null) canonicalPath(value.playwrightModule)
   assert.equal(typeof value.extendedDisplay, 'boolean')
   canonicalPath(value.home); canonicalPath(value.node)
-  if (nativeTimeout) {
+  if (nativeMode) {
     const observer = value.nativeObserver
     closed(observer, ['path', 'bytes', 'sha256', 'identity'])
     canonicalPath(observer.path); digest(observer.sha256)
