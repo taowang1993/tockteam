@@ -1,0 +1,122 @@
+{
+  "title": "Command Preferences API Source Check",
+  "sourceRevision": "183f339ccca98fb68d7e2130853b13402f60d8b7",
+  "findingCount": 1,
+  "findings": [
+    {
+      "id": "missing-open-command-preferences-export",
+      "status": "fixed-source-verified",
+      "summary": "The public compatibility API lacked openCommandPreferences despite the pinned API declaration exposing it; the implementation now delegates to the existing captured provider and enforces owner freshness.",
+      "tests": {
+        "red": {
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-concurrency=1 tests/user-raycast-open-command-preferences-api.test.ts",
+          "exit": 1,
+          "stdout": {
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/command-preferences-api-tests/red.stdout",
+            "bytes": 6171,
+            "sha256": "422c06f4f9e574d2ef39ad556516c5be887275a2efeb182427932cf8a38dd141"
+          },
+          "stderr": {
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/command-preferences-api-tests/red.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "green": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/command-preferences-api-tests/green-api.log",
+          "bytes": 1156,
+          "sha256": "28abb014ee75971c5b282b17f38bd15838fc9eed9a5e79f08d4a05b7c1745618",
+          "tests": 11,
+          "passed": 11,
+          "failed": 0
+        },
+        "related": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/command-preferences-api-tests/related-green.log",
+          "bytes": 1930,
+          "sha256": "b008d692985722175887bbac7f77532af57cd645f43027eeac33d084290d0c25",
+          "tests": 18,
+          "passed": 18,
+          "failed": 0
+        },
+        "noEmit": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/command-preferences-api-tests/noemit.log",
+          "bytes": 0,
+          "exit": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-compat-api.ts",
+        "sha256": "3657d980d002f8c3635208a1432812fe85b42ce3157c9e6049d2885c761b6442"
+      },
+      "test": {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-open-command-preferences-api.test.ts",
+        "sha256": "c9cef4ae34302a44f7e75c7c2bea8e7240d0f98c0ad181e2014244907f23a291"
+      },
+      "sdk": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-api-2.0.3-static-reference.noindex-daBoVX/raycast-api-2.0.3-index.d.ts",
+        "bytes": 317955,
+        "sha256": "1784c5f2adec5676e34d75950ebe25c12c4615df0d91a4ed596903a18bf4a2b3"
+      },
+      "severity": "P2",
+      "affectedPath": "src/trusted-raycast-compat-api.ts"
+    }
+  ],
+  "review": {
+    "references": 3,
+    "remainingFindings": 0
+  },
+  "scope": {
+    "sourceOnly": true,
+    "packagedRuntimeVerified": false,
+    "wholeGoalComplete": false,
+    "parentIssue": "tockteam-qwzg.8.2",
+    "fullScope": {
+      "groups": 37,
+      "clauses": 131,
+      "exclusions": 3,
+      "controls": 6,
+      "families": 13
+    },
+    "clause67Changed": false,
+    "installedExtensionPreferencesReceiptChanged": false,
+    "priorSignedProductContainsNewMethod": false
+  },
+  "limits": [
+    "No application package was built for this source change; only private first-party Host code was bundled for the compiled-child check.",
+    "A future private package runtime check and broader final acceptance remain open."
+  ],
+  "compiledChild": {
+    "test": "openCommandPreferences waits for the Host-owned settings provider before continuing",
+    "command": "./.stage/node-runtime/bin/node --test --test-concurrency=1 --test-timeout=30000 --test-name-pattern=\"openCommandPreferences waits for the Host-owned settings provider before continuing\" tests/user-raycast-preferences-open-child.test.ts",
+    "log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/command-preferences-api-tests/compiled-child-green.log",
+      "bytes": 346,
+      "sha256": "8157a60bb069b458acd9616052e914921af3f16c510c95f030ac93c5826df41c"
+    },
+    "pass": 1,
+    "exitCode": 0,
+    "childPid": 86584,
+    "childRetirementAsserted": true,
+    "temporaryRoot": "tockteam-raycast-preferences-open-child-MQypAG",
+    "temporaryRootRemoved": true,
+    "firstPartyFixtureExecuted": true,
+    "hostBundleBuiltOnlyInPrivateOutput": true,
+    "officialRaycastToolsUsed": false,
+    "nativeCompilerUsed": false,
+    "guiOrNativeEffect": false,
+    "applicationPackageRebuilt": false
+  },
+  "integrationTest": {
+    "path": "/Users/taowang/projects/tockteam/tests/user-raycast-preferences-open-child.test.ts",
+    "bytes": 14998,
+    "sha256": "87b035739db0879c3dbcbc9506d55a0f8d348f8ae85486cd6208f4425fa8f97b"
+  },
+  "integrationNoEmit": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/command-preferences-api-tests/compiled-child-noemit.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exitCode": 0
+  },
+  "focusedCheckTotal": 30
+}

@@ -67,13 +67,14 @@ async function fixture(t: TestContext, code: (root: string) => string,
   return { root, install, candidate, messages, errors, retirements, makeManager, makeManagerWithSharedOptions }
 }
 
-test('openExtensionPreferences waits for the Host-owned settings provider before continuing', async t => {
+for (const method of ['openExtensionPreferences', 'openCommandPreferences'] as const) {
+test(`${method} waits for the Host-owned settings provider before continuing`, async t => {
   const gate = deferred<void>(), started = deferred<unknown>(), marker = 'after-preferences-open'
   const f = await fixture(t, root => `
     const fs = require('node:fs');
-    const { openExtensionPreferences, showHUD } = require('@raycast/api');
+    const { ${method}, showHUD } = require('@raycast/api');
     exports.default = async () => {
-      await openExtensionPreferences();
+      await ${method}();
       fs.writeFileSync(${JSON.stringify(join(root, marker))}, 'resolved');
       await showHUD('done');
     };
@@ -106,6 +107,7 @@ test('openExtensionPreferences waits for the Host-owned settings provider before
     await opening?.catch(() => {})
   }
 })
+}
 
 test('an unavailable or failed settings provider rejects inside the child API', async t => {
   for (const [name, provider] of [
