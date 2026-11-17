@@ -3733,6 +3733,47 @@
       },
       "observation": "One original Files Only native NSOpenPanel was observed pending/key/attached with files enabled and directories/hidden/multiple disabled; after the real60second timeout its exact retained panel was hidden/detached/unparented, the timeout error appeared and original child retired. Observer released, app quit normally0, all51observed actors retired, source/inputs unchanged.",
       "limit": "Partial actual native timeout only. No new values/defaults/controlled updates/ref/change/blur/typed submit evidence; nativeCancelEventObserved:false. Owner-window close and command replacement, default/control/physical focus, VoiceOver, human and full feature/goal acceptance remain unverified."
+    },
+    "current-native-file-picker-interruptions": {
+      "tier": "installed",
+      "partialCoverage": true,
+      "signedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+      "proofHead": "fbc6ec0ff1ede2ead07b30010493acd7814f65a1",
+      "ownerCloseProofHead": "dbfc92002ea6463ff1156ef2f8b9655f3c96f504",
+      "wholeAppBuiltFromCurrentSource": false,
+      "clauses": [
+        32,
+        34
+      ],
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-RoqFZt/transition.noindex/result.json",
+        "bytes": 66493,
+        "sha256": "3c40ec394c1be3d33669ed3aa6b246e82790afc6215b06b76fddb755d765cf81"
+      },
+      "relatedReceipts": [
+        {
+          "kind": "owner-close finite subcase only",
+          "receipt": {
+            "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-S4Kqgb/transition.noindex/result.json",
+            "bytes": 89212,
+            "sha256": "4d3388a3bb401c35fa2a13c3165d9e047a00bddb00caf960a3f39622ff40cccd"
+          },
+          "enclosingChecksPassed": false,
+          "finiteSubcaseChecksPassed": true
+        }
+      ],
+      "verification": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-native-file-dialog-interruptions.json",
+        "bytes": 8505,
+        "sha256": "89746c929fc35c4a85592c5f1c975330f65ff739b8cfc001e6e8fdfd068a5a65"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-native-file-dialog-interruptions.md",
+        "bytes": 3984,
+        "sha256": "def2caf4e53d3b09a05512cdcbc57cfaf8a1d99f6229ed148674d49ae752b628"
+      },
+      "observation": "The exact original Files Only native sheet was observed pending and then hidden/detached/unparented on owner-window close and on restart of the same approved command. The original command child retired in both cases; restart preserved its owner and produced one new child. Read-only observers released, case apps quit normally, and complete aggregate cleanup passed. Owner-close remains a passing subcase of a failed aggregate; its later failed replacement is never relabeled.",
+      "limit": "Partial native lifecycle and Files Only flags only. Owner-close native parent remained listed in app windows; no native window-removal/compositor claim. No other flag combinations, file selections, defaults/controlled updates/ref/change/blur/typed submit, native cancel event, default/control/physical focus, VoiceOver, human or full feature/goal acceptance. Existing package not wholly built from proof HEAD; teardown and unattributed sender-unavailable output remain qualified."
     }
   },
   "clauses": [
@@ -5861,7 +5902,8 @@
       },
       "otherReceipts": [
         "current-manual-native-file-picker-values",
-        "current-native-file-picker-timeout"
+        "current-native-file-picker-timeout",
+        "current-native-file-picker-interruptions"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -5990,7 +6032,8 @@
         "current-source-file-picker-timeout",
         "current-signed-file-picker-timeout-package",
         "current-manual-native-file-picker-values",
-        "current-native-file-picker-timeout"
+        "current-native-file-picker-timeout",
+        "current-native-file-picker-interruptions"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14718,6 +14761,22 @@
     "clauseAcceptanceStatusesChanged": false,
     "totalsChanged": false,
     "ownerCloseAndReplacementAccepted": false,
+    "wholeGoalComplete": false
+  },
+  "nativeFilePickerInterruptionAcceptance": {
+    "priorLedger": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/ledger.before-native-interruptions.json",
+      "bytes": 706896,
+      "sha256": "034831c3146726cad152035c27e58cc593e0764678670da5be2123c571756007"
+    },
+    "receipt": "current-native-file-picker-interruptions",
+    "ownerCloseProofHead": "dbfc92002ea6463ff1156ef2f8b9655f3c96f504",
+    "replacementProofHead": "fbc6ec0ff1ede2ead07b30010493acd7814f65a1",
+    "priorAcceptedTimeoutRetained": "current-native-file-picker-timeout",
+    "sourceAuditReexecuted": false,
+    "clauseAcceptanceStatusesChanged": false,
+    "totalsChanged": false,
+    "finiteNativeLifecycleLeafCasesComplete": true,
     "wholeGoalComplete": false
   }
 }
