@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "kind": "private-sdk-api-refresh",
+  "date": "2026-11-18",
+  "publicationStatus": "root-reviewed-finite-proof",
+  "scope": {
+    "purpose": "Refresh the first-party SDK API member in one fresh private inherited signed app and verify its package statically.",
+    "api": "openCommandPreferences",
+    "ledgerMutation": false,
+    "installed": false,
+    "appLaunched": false,
+    "guiAcceptance": false,
+    "nativeAcceptance": false,
+    "wholeProductAcceptance": false,
+    "wholeGoalComplete": false,
+    "packagedMainAcceptance": false,
+    "claim": "Refreshed SDK API in an actual packaged Node command child with current source Manager and fake Host provider; packaged Main not used."
+  },
+  "source": {
+    "revision": "9cd4a8013388cc81600b4acf0247649bda323738",
+    "focusedChecks": 22,
+    "noEmitExit": 0,
+    "review": {
+      "threeReferences": 3,
+      "unresolvedFindings": 0,
+      "boundsFindingsFixed": 2,
+      "unresolvedShippingSourceFindings": 0,
+      "archivedInputFinding": {
+        "severity": "P3",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/sdk-api-child-diagnostic.noindex-qAGyUX/package-sdk-child-check.ts",
+        "line": 107,
+        "issue": "The completed diagnostic retains an unused started deferred after switching its wait to a condition loop.",
+        "disposition": "Accepted non-blocking historical-input cosmetic issue; the consumed hash-pinned input remains unchanged and is not maintained or shipped repository code.",
+        "blocksFiniteAcceptance": false
+      }
+    }
+  },
+  "base": {
+    "signedGoldResult": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-b2ScJu/result.json",
+      "bytes": 16936,
+      "sha256": "1c56fb9116e2d1a25c6709b08af2b5b47ce0b697deb6627e7cc08ea8d30508a2"
+    },
+    "sourceRevision": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+    "inheritedMainRevision": "8725b694cd7d222e8b214de6d06711b57e0f569a",
+    "nativeRevision": "a604b6ab000bc4bc0d8ad303dac5d6a47b7c959a",
+    "frontendRevision": "81ae4068533e5a7349992082aec58ed5798c9bb2"
+  },
+  "refresh": {
+    "originalHandle": 86517,
+    "terminalCode": 0,
+    "terminalChunk": "e2bb31",
+    "rootAcceptancePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/sdk-api-refresh.noindex-07JOhG/refresh-terminal-root-acceptance.json",
+    "rootAcceptanceSha256": "a937a8f334195c9faab750f00fc8021cefe790dc04380c8760f930d8acd95bfb",
+    "outerResultPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/sdk-api-refresh.noindex-07JOhG/refresh-outer-result.json",
+    "outerResultSha256": "f4998cf6dd912c73990416d259ecb3086f32547c8ae4e9098ddd585f0a34bcf2",
+    "specSha256": "367d723770386261478bee663fe362d8ef8ad036776044ae73870ee3c2ad6acb",
+    "runnerSha256": "93f00678ed5d4eecfbad5e19f5e96b38fc2da472cc3859b3ff9adda1adfee8f7",
+    "producerSha256": "0dc7f9ef418785654061abff2b05541f82f8874d471408338591d8871fd1d31d",
+    "result": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-QRPp13/result.json",
+      "bytes": 20461,
+      "sha256": "b4f4026367ca2202bb10bf9e67bf03276ec5bb8bdda7c441b636125a46b6314f"
+    },
+    "package": {
+      "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-QRPp13/TockTeam Desktop.app",
+      "apiPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-QRPp13/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "apiBytes": 202219,
+      "apiSha256": "867ba530cb8ebb62c18bcd09e768dccb3258afdaf2200ba5e06297c848d5a3a2",
+      "actualChangedMembers": [
+        "dist/user-raycast/api.mjs"
+      ],
+      "physicalChanges": [
+        "Contents/Info.plist",
+        "Contents/MacOS/TockTeam Desktop",
+        "Contents/Resources/app.asar",
+        "Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+        "Contents/_CodeSignature/CodeResources"
+      ],
+      "packedPayloadPreserved": true,
+      "packedPayloadSha256": "25c3c97b6d18ca58c6def05b6dca28dc2ae7e1b2c87e0399e36ac1faa96d6e5c",
+      "archiveBytes": 49726784,
+      "archiveSha256": "2bd9a1c0e19fe86b57923d487817de3ba352430f99cbc8c568cb6b87773783fc",
+      "bundleSha256": "26643d6153eb635660747db1971cf7e38abded33cc1eee8e67158accafd3bd30",
+      "signatureVerified": true,
+      "staticAssetsAndNoticesVerified": true,
+      "sourceUnchanged": true,
+      "sharedOutputsUnchanged": true,
+      "innerActors": 10,
+      "allInnerGroupsRetired": true,
+      "outerGroupRetired": true,
+      "securityObservations": 0,
+      "officialSdkTools": false,
+      "nativeCompilation": false,
+      "installed": false,
+      "launched": false,
+      "wholeAppBuiltFromCurrentSource": false
+    }
+  },
+  "packagedChild": {
+    "status": "passed",
+    "originalHandle": 32115,
+    "terminalCode": 0,
+    "terminalChunk": "7e9c5a",
+    "rootAcceptancePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/sdk-api-child-diagnostic.noindex-qAGyUX/root-terminal-acceptance.json",
+    "rootAcceptanceBytes": 2127,
+    "rootAcceptanceSha256": "7b27dbbcaa20f23bd4c146b24f9edc76bcc53aff48fece7cf10892e6ca475d6c",
+    "outerResultPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/sdk-api-child-diagnostic.noindex-qAGyUX/package-child-outer-result.json",
+    "outerResultBytes": 5791,
+    "outerResultSha256": "a97e3506d5b16970ea668f672e03186ba018be4b244946c916269f0a0456ffec",
+    "checksPassed": true,
+    "cleanupPassed": true,
+    "outerGroupRetired": true,
+    "childGroupsRetired": true,
+    "securityObservations": 0,
+    "observedCommandChildren": 1,
+    "providerCall": {
+      "ownerWebContentsId": 901,
+      "extensionId": "sdk-api-child-6487",
+      "command": "run",
+      "digest": "7844684130256ff7d634c69e706cfbf06a1c1b48f5e1daeca33bbdc97de343b8",
+      "sessionId": "8b19b65d-9af5-4658-9840-9a3a490de1c9",
+      "mode": "no-view",
+      "launchType": "userInitiated"
+    },
+    "providerHeldMarkerAbsent": true,
+    "successAfterProviderResolution": true,
+    "outcomeSucceeded": true,
+    "fixtureRemoved": true,
+    "packageUnchanged": true,
+    "goldUnchanged": true,
+    "allSourceAndProtectedPinsMatch": true,
+    "actualPackagedNodeChild": true,
+    "currentSourceManagerUsed": true,
+    "packagedMainUsed": false,
+    "electronLaunched": false,
+    "nativeEffectsInvoked": false,
+    "appLaunched": false,
+    "wholeAppBuiltFromCurrentSource": false,
+    "wholeGoalComplete": false,
+    "firstFailure": {
+      "originalHandle": 42601,
+      "terminalCode": 1,
+      "cause": "10-second provider wait timeout; cause unconfirmed; no messages retained in first harness",
+      "cleanupPassed": true,
+      "ownedGroupRetired": true,
+      "securityObservations": 0,
+      "logPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/sdk-api-refresh.noindex-07JOhG/original-package-child-check.log",
+      "logBytes": 385,
+      "logSha256": "a2a0c12debb639e4748491acca399461e4b9d3ad5c2d877e3fb90bfca8877409",
+      "outerResultPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/sdk-api-refresh.noindex-07JOhG/package-child-outer-result.json",
+      "outerResultBytes": 2870,
+      "outerResultSha256": "0e2faa8f4d77be0ef4bb2a03d176e15fc354bf567034fbe99a5b7be0881d7d4a"
+    },
+    "diagnosticScope": "Changed messages retention and condition waiting only; no package or fixture behavior change. Does not establish a source bug or a fixed timing defect."
+  },
+  "scopeLimits": [
+    "Package inherits gold; wholeAppBuiltFromCurrentSource is false.",
+    "Static package inspection is not packaged Main or GUI acceptance.",
+    "No install, app launch, native effect, or native compilation occurred during package refresh.",
+    "No completion claim for clause 67, parent .8.2, .8.13 command launch, inter-extension inventory, all 37 groups/131 clauses, or full goal.",
+    "First packaged-child attempt timed out waiting for the fake provider; cause unconfirmed and no messages retained. The later diagnostic run passed after changing retention/condition waiting; do not infer a source or timing defect.",
+    "The child check used the current source Manager and the actual packaged Node runtime/API/child, not packaged Main.",
+    "No ledger mutation or clause/status promotion; this is not full clause, family, product, or goal acceptance."
+  ],
+  "evidencePins": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/sdk-api-refresh.noindex-07JOhG/refresh-terminal-root-acceptance.json",
+      "bytes": 1860,
+      "sha256": "a937a8f334195c9faab750f00fc8021cefe790dc04380c8760f930d8acd95bfb"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/sdk-api-refresh.noindex-07JOhG/refresh-outer-result.json",
+      "bytes": 4022,
+      "sha256": "f4998cf6dd912c73990416d259ecb3086f32547c8ae4e9098ddd585f0a34bcf2"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-QRPp13/result.json",
+      "bytes": 20461,
+      "sha256": "b4f4026367ca2202bb10bf9e67bf03276ec5bb8bdda7c441b636125a46b6314f"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/sdk-api-child-diagnostic.noindex-qAGyUX/root-terminal-acceptance.json",
+      "bytes": 2127,
+      "sha256": "7b27dbbcaa20f23bd4c146b24f9edc76bcc53aff48fece7cf10892e6ca475d6c"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/sdk-api-child-diagnostic.noindex-qAGyUX/package-child-outer-result.json",
+      "bytes": 5791,
+      "sha256": "a97e3506d5b16970ea668f672e03186ba018be4b244946c916269f0a0456ffec"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/sdk-api-refresh.noindex-07JOhG/original-package-child-check.log",
+      "bytes": 385,
+      "sha256": "a2a0c12debb639e4748491acca399461e4b9d3ad5c2d877e3fb90bfca8877409"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/sdk-api-refresh.noindex-07JOhG/package-child-outer-result.json",
+      "bytes": 2870,
+      "sha256": "0e2faa8f4d77be0ef4bb2a03d176e15fc354bf567034fbe99a5b7be0881d7d4a"
+    }
+  ],
+  "reviewSummary": {
+    "confirmedFindings": 3,
+    "fixedSourceFindings": 2,
+    "acceptedArchivedInputFindings": 1,
+    "unresolvedShippingSourceFindings": 0,
+    "acceptanceBlockers": 0
+  }
+}
