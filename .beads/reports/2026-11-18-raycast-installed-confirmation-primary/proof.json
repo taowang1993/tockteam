@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "current-installed-confirmation-primary-session",
+  "tier": "installed",
+  "status": "partial",
+  "clauses": [
+    71
+  ],
+  "proofHead": "d564402a40845aaf78b28ef7571a3264e16aaf42",
+  "signedProduct": "9cd4a8013388cc81600b4acf0247649bda323738",
+  "wholeAppBuiltFromCurrentSource": false,
+  "wholeGoalComplete": false,
+  "fixture": {
+    "installationId": "legacy",
+    "extensionId": "owned-finder-presentations-proof",
+    "command": "show",
+    "title": "Show Finder Confirmation",
+    "digest": "e547e9559fe2c9e75ec5159859638cf2ad7c7c7eb5bb8fefff7f73a1350c02d1",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "bd8aec3ba9fbd46476e16466f2520a028638f12c3f43f3287ab56d7a2154651b",
+      "files": 7,
+      "directories": 3,
+      "symlinks": 0,
+      "bytes": 3834
+    },
+    "fixturePreparationScope": "Existing fixed first-party fixture; confirmationPrimaryOnly:true; sourceExecuted:false; observerBuilt:false; fixture had no primary Action.onAction callback."
+  },
+  "runtime": {
+    "rawResult": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-m348AF/transition.noindex/result.json",
+      "bytes": 44962,
+      "sha256": "b19c3a4079b2564ed24362409ec4792aefe4fb0dc15e0655506e02b4626db535"
+    },
+    "terminalSummary": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-primary-tests/terminal-acceptance-summary.json",
+      "bytes": 2971,
+      "sha256": "429a5b677c6c25b5490eba22bb35430d44eb451befd17067cd866f586270bfbd"
+    },
+    "sourceCheckpoint": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-primary-tests/source-checkpoint.json",
+      "bytes": 1553,
+      "sha256": "fe0442bb16ba6277459375831b7d27a5ac9b80c8e0fbc95de7570b8de3a39154"
+    },
+    "runtimeLaunchSpec": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-primary-tests/runtime-launch-spec.json",
+      "bytes": 4321,
+      "sha256": "ccecb988c36405096301afdd71d2b652e79ad0d381c86d50f799a15a963f725a"
+    },
+    "packageProof": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-QRPp13/result.json",
+      "bytes": 20461,
+      "sha256": "b4f4026367ca2202bb10bf9e67bf03276ec5bb8bdda7c441b636125a46b6314f",
+      "inheritedSourceRevision": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+      "signatureVerified": true,
+      "wholeAppBuiltFromCurrentSource": false,
+      "sourceRevision": "9cd4a8013388cc81600b4acf0247649bda323738",
+      "sdkApiSourceRevision": "9cd4a8013388cc81600b4acf0247649bda323738"
+    },
+    "terminal": {
+      "originalHandle": 2911,
+      "code": 0,
+      "chunk": "49a223"
+    },
+    "checksPassed": true,
+    "cleanupPassed": true,
+    "systemInstallation": false,
+    "singleFreshPrivateApplicationsCopy": true,
+    "sourceRevision": "d564402a40845aaf78b28ef7571a3264e16aaf42",
+    "packagedMainUsed": true,
+    "packagedMainScope": "Actual packaged Main accepted the confirmation request and returned the true result; the corresponding original first-party child action outcomes succeeded. This is separate from the earlier API-only packaged Node child check."
+  },
+  "observation": {
+    "mode": "Two Confirm choices in the same original first-party command session; action completion only.",
+    "mainPid": 9558,
+    "child": "10735:Wed Nov 18 03:48:54 2026",
+    "sessionId": "26cadd72-3cd0-4229-aef7-ae38bb70372d",
+    "replies": [
+      {
+        "requestId": "alert-1",
+        "revision": 0,
+        "succeeded": true,
+        "result": true
+      },
+      {
+        "requestId": "alert-2",
+        "revision": 1,
+        "succeeded": true,
+        "result": true
+      }
+    ],
+    "actionOutcomes": [
+      {
+        "revision": 0,
+        "eventId": "action-0",
+        "succeeded": true,
+        "message": ""
+      },
+      {
+        "revision": 1,
+        "eventId": "action-0",
+        "succeeded": true,
+        "message": ""
+      }
+    ],
+    "primaryActionCallback": "not present in fixture; no callback-count claim",
+    "confirmationWindow": {
+      "visible": true,
+      "launcherParent": true,
+      "focusable": false,
+      "focused": false,
+      "modal": false,
+      "customHtml": true,
+      "appKit": false
+    },
+    "preserved": {
+      "selectedId": "legacy",
+      "digest": "e547e9559fe2c9e75ec5159859638cf2ad7c7c7eb5bb8fefff7f73a1350c02d1",
+      "enabled": true,
+      "sessionContinued": true
+    },
+    "systemInstallation": false
+  },
+  "captures": [
+    {
+      "file": "confirmation-primary-first-dark.png",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-confirmation-primary/confirmation-primary-first-dark.png",
+      "sourcePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-m348AF/transition.noindex/unpublished/confirmation-primary-first-dark.png",
+      "bytes": 64769,
+      "sha256": "f8916e11bc7a9d44e21f249b89e40683338617f78100a49cf2eab92779fbf6ca",
+      "cssPixels": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "pngPixels": [
+        3024,
+        1898
+      ],
+      "colorScheme": "dark",
+      "skin": null,
+      "geometryEmulated": true,
+      "state": "Owned Finder confirmation visible with Dismiss and Confirm buttons"
+    },
+    {
+      "file": "confirmation-primary-session-preserved-dark.png",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-confirmation-primary/confirmation-primary-session-preserved-dark.png",
+      "sourcePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-m348AF/transition.noindex/unpublished/confirmation-primary-session-preserved-dark.png",
+      "bytes": 436942,
+      "sha256": "c1a3d11000c0eb68eb4ba1a16ec2d031871a3ac131be5ddf0d23f0b2aa166456",
+      "cssPixels": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "pngPixels": [
+        3024,
+        1898
+      ],
+      "colorScheme": "dark",
+      "skin": null,
+      "geometryEmulated": true,
+      "state": "Original command remains and reports Confirmed Finder artwork."
+    }
+  ],
+  "repeatCapture": {
+    "sourcePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-m348AF/transition.noindex/unpublished/confirmation-primary-repeat-dark.png",
+    "sha256": "f8916e11bc7a9d44e21f249b89e40683338617f78100a49cf2eab92779fbf6ca",
+    "bytes": 64769,
+    "byteIdenticalToFirst": true,
+    "published": false
+  },
+  "cleanup": {
+    "observedActorsRetired": 48,
+    "remainingOwned": [],
+    "unownedGroupMatches": [],
+    "unownedMarkerMatches": [],
+    "changedProtectedFiles": [],
+    "securityAgentAppeared": false,
+    "normalExit": {
+      "code": 0,
+      "signal": null
+    },
+    "temporaryInstallRemoved": true,
+    "backupsRemoved": true,
+    "sourcePreserved": true,
+    "profilePreservedEntries": 1378,
+    "profilePreservedSha256": "fe222fbffbd7dd03894e053f7cd33d5ce711f16602fbc063e640db5a7880cafb",
+    "sourceBundleUnchanged": true,
+    "sourceAsarUnchanged": true,
+    "nativeUnchanged": true,
+    "environmentRootRemoved": {
+      "identityAndEmptyChecked": true
+    },
+    "runtimeWorkspaceRemoved": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-KFC1oC/user-data/tmp/tockteam-user-raycast-lXzmd6",
+      "removed": true
+    },
+    "retainedEvidenceRoot": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-m348AF/transition.noindex/first-party-command",
+      "retained": true,
+      "expectedFiles": 7
+    }
+  },
+  "sourceChecks": {
+    "sourceRevision": "d564402a40845aaf78b28ef7571a3264e16aaf42",
+    "focusedTestsPassed": 9,
+    "noEmitExitCode": 0,
+    "whitespaceExitCode": 0,
+    "review": {
+      "reviewReferencesApplied": 3,
+      "rootReview": true,
+      "independentReviewer": true,
+      "unresolvedFindings": 0
+    },
+    "pins": {
+      "sourceCheckpoint": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-primary-tests/source-checkpoint.json",
+        "bytes": 1553,
+        "sha256": "fe0442bb16ba6277459375831b7d27a5ac9b80c8e0fbc95de7570b8de3a39154"
+      },
+      "noEmit": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-primary-tests/noemit.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "greenWithOutcomes": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-primary-tests/green-with-outcomes.log",
+        "bytes": 917,
+        "sha256": "3696655e4d60e76c6f7f6d01cf584f21ea26e8ce84c2a408c6bd7e2a27cf6c90"
+      },
+      "redCommand": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-primary-tests/command.txt",
+        "bytes": 87,
+        "sha256": "11373e63c08fea565329901b329c3df4bcc5385c60a37ee0898aebe20473e6d4"
+      },
+      "redStdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-primary-tests/stdout.txt",
+        "bytes": 4509,
+        "sha256": "11c49c88e7449880485012cd09dba2c4969ae5e5c6951f83023dc4460a38d712"
+      },
+      "redStderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-primary-tests/stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "redExitCode": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-primary-tests/exit-code.txt",
+        "bytes": 2,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "greenExistingScene": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-primary-tests/green-existing-scene.log",
+        "bytes": 195,
+        "sha256": "aba783dd632fc0a4102b87eea9a6454be5ad9b2f819aba1908fc24dd5c5c452d"
+      },
+      "outcomeObserverRed": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-primary-tests/outcome-red.log",
+        "bytes": 1377,
+        "sha256": "f8f272b7d2bae447e012de030394bba6c898a92205343eb9d3ef42babbe8215a"
+      }
+    },
+    "expectedPreImplementationRed": {
+      "exitCode": 1,
+      "missing": "primary fixture/mode/CLI admission",
+      "status": "expected-red-before-implementation"
+    },
+    "greenCheckCounts": {
+      "primaryAndCancel": 8,
+      "existingFinderScene": 1,
+      "total": 9
+    }
+  },
+  "mainOutput": {
+    "rendererErrors": [],
+    "failedRequests": [],
+    "caveat": "Raw Main output contains an unattributed desktop:tocktutor-dispatch-next sender-unavailable refusal; empty rendererErrors and failedRequests do not establish universally clean application output."
+  },
+  "limitations": [
+    "Finite partial installed-tier confirmation-primary boolean result and action-completion proof only; one private Applications copy, not system Applications.",
+    "This run exercised actual packaged Main confirmation handling and actual true replies plus first-party child action outcomes; it does not establish the full Main behavior matrix.",
+    "Custom HTML confirmation in a nonmodal, nonfocusable, unfocused Electron window; not AppKit/native-modal behavior.",
+    "Geometry was emulated at 1512×949 CSS px and 2× device scale.",
+    "Only two Confirm replies; no Dismiss, menu, primary-action callback, sibling, light appearance, menu observer, native focus, remembered choice, physical input, VoiceOver, human, full family, or whole-goal acceptance.",
+    "The package was inherited, not wholly built from current source.",
+    "Main retains an unattributed sender-unavailable refusal; no universally clean app-output claim."
+  ],
+  "report": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-confirmation-primary.md",
+    "bytes": 3850,
+    "sha256": "470705d5011ecbf4a1307ff7f4e6f495c7ea03daddb96d33f5220984374f7263"
+  },
+  "publication": {
+    "method": "publishTrustedRaycastProofExclusive",
+    "allowlist": [
+      "confirmation-primary-first-dark.png",
+      "confirmation-primary-session-preserved-dark.png",
+      "proof.json"
+    ],
+    "proofLast": true,
+    "existingDestinationRefused": true
+  },
+  "visualReview": {
+    "rootInspectedFiles": [
+      "confirmation-primary-first-dark.png",
+      "confirmation-primary-session-preserved-dark.png"
+    ],
+    "count": 2,
+    "repeatByteIdenticalToFirst": true,
+    "repeatSeparatelyInspected": false,
+    "geometryEmulated": true
+  },
+  "priorAcceptedCancelReport": {
+    "report": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-installed-confirmation-cancel.md",
+      "bytes": 3460,
+      "sha256": "96cdb1392458480b49e5fd06fb8a0b74e47f5d6b943c4c96f3b741206b1c4d61"
+    },
+    "proof": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-installed-confirmation-cancel/proof.json",
+      "bytes": 10160,
+      "sha256": "cbad0767b7af9b352be6cc1805bbdcf1cd6a41dccebc1a6190024a4474635316"
+    },
+    "relationship": "Separate prior partial cancellation receipt; not replayed or relabeled by this report."
+  },
+  "inheritedSignedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+  "packageProvenance": {
+    "producerSourceRevision": "9cd4a8013388cc81600b4acf0247649bda323738",
+    "sdkApiSourceRevision": "9cd4a8013388cc81600b4acf0247649bda323738",
+    "inheritedPackageSourceRevision": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+    "inheritedMainSourceRevision": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+    "nativeSourceRevision": "a604b6ab000bc4bc0d8ad303dac5d6a47b7c959a",
+    "frontendSourceRevision": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+    "wholeAppBuiltFromCurrentSource": false
+  }
+}

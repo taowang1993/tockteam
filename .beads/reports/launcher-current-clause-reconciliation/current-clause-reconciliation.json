@@ -3877,6 +3877,59 @@
       },
       "observation": "One fresh private Applications copy received two successful Cancel responses (false) in the same child/session; the command state remained visible after dismissal and the selected legacy installation remained enabled and unchanged.",
       "limit": "Finite private installed proof of two nonmodal, nonfocusable HTML BrowserWindow confirmations only. No AppKit/native modal, focus/default controls, physical input, remembered choices, VoiceOver or human acceptance. Full acceptance remains unverified."
+    },
+    "current-installed-confirmation-primary-session": {
+      "tier": "installed",
+      "status": "partial",
+      "signedProduct": "9cd4a8013388cc81600b4acf0247649bda323738",
+      "inheritedSignedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+      "proofHead": "d564402a40845aaf78b28ef7571a3264e16aaf42",
+      "sourceRevision": "d564402a40845aaf78b28ef7571a3264e16aaf42",
+      "clauses": [
+        71
+      ],
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-confirmation-primary/proof.json",
+        "bytes": 14257,
+        "sha256": "b5bee336d8ec064deca17527c59b9774e0d6f5c7145134286dde9e29d2543d26"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-confirmation-primary.md",
+        "bytes": 3850,
+        "sha256": "470705d5011ecbf4a1307ff7f4e6f495c7ea03daddb96d33f5220984374f7263"
+      },
+      "captures": [
+        {
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-confirmation-primary/confirmation-primary-first-dark.png",
+          "bytes": 64769,
+          "sha256": "f8916e11bc7a9d44e21f249b89e40683338617f78100a49cf2eab92779fbf6ca",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-confirmation-primary/confirmation-primary-session-preserved-dark.png",
+          "bytes": 436942,
+          "sha256": "c1a3d11000c0eb68eb4ba1a16ec2d031871a3ac131be5ddf0d23f0b2aa166456",
+          "pixels": [
+            3024,
+            1898
+          ]
+        }
+      ],
+      "packageProof": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-QRPp13/result.json",
+        "bytes": 20461,
+        "sha256": "b4f4026367ca2202bb10bf9e67bf03276ec5bb8bdda7c441b636125a46b6314f",
+        "inheritedSourceRevision": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+        "signatureVerified": true,
+        "wholeAppBuiltFromCurrentSource": false,
+        "sourceRevision": "9cd4a8013388cc81600b4acf0247649bda323738",
+        "sdkApiSourceRevision": "9cd4a8013388cc81600b4acf0247649bda323738"
+      },
+      "observation": "One fresh private Applications copy received two successful Confirm results (true) in the same original child/session, at alert-1 revision 0 and alert-2 revision 1. Both corresponding child action-0 outcomes succeeded; selected legacy installation/digest/enabled and post-confirm command state were preserved. No primaryAction.onAction callback exists in the fixed fixture.",
+      "limit": "Finite PARTIAL private installed proof of unfocused, nonfocusable, nonmodal custom HTML Electron confirmations and action completion only; geometry is emulated. No full Main matrix, primary callback count, AppKit/native-modal/default focus/remembered choice/physical input/VoiceOver/human/full-family acceptance. App output retains an unattributed sender-unavailable refusal; renderer errors and failed requests being empty do not establish universal error-free output."
     }
   },
   "clauses": [
@@ -8614,7 +8667,8 @@
         "receipts": []
       },
       "otherReceipts": [
-        "current-installed-confirmation-cancel-session"
+        "current-installed-confirmation-cancel-session",
+        "current-installed-confirmation-primary-session"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14926,6 +14980,20 @@
     "receipt": "current-installed-confirmation-cancel-session",
     "proofHead": "351e72243cb34be0135efb2a77e1c62c646c3a0a",
     "signedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+    "sourceAuditReexecuted": false,
+    "partialClause": 71,
+    "wholeGoalComplete": false
+  },
+  "installedConfirmationPrimaryAcceptance": {
+    "priorLedger": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-primary-tests/ledger.before-installed-confirmation-primary.json",
+      "bytes": 719299,
+      "sha256": "3b87d93d72cf8ab46252192a1f5ea3d04c6b18794ba6c3f82bca03e42f9c61fe"
+    },
+    "receipt": "current-installed-confirmation-primary-session",
+    "proofHead": "d564402a40845aaf78b28ef7571a3264e16aaf42",
+    "signedProduct": "9cd4a8013388cc81600b4acf0247649bda323738",
+    "inheritedSignedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
     "sourceAuditReexecuted": false,
     "partialClause": 71,
     "wholeGoalComplete": false
