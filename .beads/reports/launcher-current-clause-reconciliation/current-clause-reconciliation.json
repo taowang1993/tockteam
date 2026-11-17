@@ -3829,6 +3829,54 @@
       },
       "observation": "Retained first-party modern Action.OpenWith and legacy OpenWithAction child/Manager/inert-renderer chooser proof: six observations, three fake opening requests, zero native calls/errors, Manager closed, capture client exit0 and cleanupPending:false. Loading/search/Back/refusal/legacy accepted/callback failure/private lookup/retry/empty/recovery evidence stays at its original finite source-fixture scope.",
       "limit": "Historical source-fixture/publication provenance only. App metadata and opening acknowledgments are simulated; no actual OS app/file/clipboard/account effect, product Main, installed, current-source reproof, human, parent-family or whole-goal acceptance. Viewport geometry was emulated. The public STOP receipt is a transcription, not a persisted raw SDK ToolResult. Old actors/clocks remain retired; do not poll/replay them. Clauses44–46 already have their cited source/test evidence and are unchanged."
+    },
+    "current-installed-confirmation-cancel-session": {
+      "tier": "installed",
+      "status": "partial",
+      "signedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+      "proofHead": "351e72243cb34be0135efb2a77e1c62c646c3a0a",
+      "sourceRevision": "351e72243cb34be0135efb2a77e1c62c646c3a0a",
+      "clauses": [
+        71
+      ],
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-installed-confirmation-cancel/proof.json",
+        "sha256": "cbad0767b7af9b352be6cc1805bbdcf1cd6a41dccebc1a6190024a4474635316",
+        "bytes": 10160
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-installed-confirmation-cancel.md",
+        "sha256": "96cdb1392458480b49e5fd06fb8a0b74e47f5d6b943c4c96f3b741206b1c4d61",
+        "bytes": 3460
+      },
+      "captures": [
+        {
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-installed-confirmation-cancel/confirmation-cancel-first-dark.png",
+          "sha256": "f8916e11bc7a9d44e21f249b89e40683338617f78100a49cf2eab92779fbf6ca",
+          "bytes": 64769,
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-installed-confirmation-cancel/confirmation-cancel-session-preserved-dark.png",
+          "sha256": "ab4b467063703473c837dc5f4ae7247af73098dab03dacecade16019504d430f",
+          "bytes": 437019,
+          "pixels": [
+            3024,
+            1898
+          ]
+        }
+      ],
+      "packageProof": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-b2ScJu/result.json",
+        "sha256": "1c56fb9116e2d1a25c6709b08af2b5b47ce0b697deb6627e7cc08ea8d30508a2",
+        "inheritedSourceRevision": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+        "wholeAppBuiltFromCurrentSource": false
+      },
+      "observation": "One fresh private Applications copy received two successful Cancel responses (false) in the same child/session; the command state remained visible after dismissal and the selected legacy installation remained enabled and unchanged.",
+      "limit": "Finite private installed proof of two nonmodal, nonfocusable HTML BrowserWindow confirmations only. No AppKit/native modal, focus/default controls, physical input, remembered choices, VoiceOver or human acceptance. Full acceptance remains unverified."
     }
   },
   "clauses": [
@@ -8565,7 +8613,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "current-installed-confirmation-cancel-session"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -14866,5 +14916,18 @@
     "reason": "Restore one missing reference to already accepted finite source-fixture evidence; not new implementation, runtime or OS-effect evidence.",
     "statusesTotalsScopeOldReceiptsAndAnchorsUnchanged": true,
     "runtimeReplayed": false
+  },
+  "installedConfirmationCancelAcceptance": {
+    "priorLedger": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-cancel-tests/ledger.before-installed-confirmation-cancel.json",
+      "bytes": 716079,
+      "sha256": "7dd287d6b2b7235ab725212edf4057ac0af3703b000a120342d1f59acefb1ebd"
+    },
+    "receipt": "current-installed-confirmation-cancel-session",
+    "proofHead": "351e72243cb34be0135efb2a77e1c62c646c3a0a",
+    "signedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+    "sourceAuditReexecuted": false,
+    "partialClause": 71,
+    "wholeGoalComplete": false
   }
 }
