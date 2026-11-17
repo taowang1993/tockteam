@@ -156,7 +156,7 @@ export async function readLoadedRenderer(page, cdp) {
   }
 }
 
-async function readMarkdown() {
+export async function readMarkdown() {
   await document.fonts.ready
   const region = document.querySelector('[aria-label="Extension Detail"]')
   const body = region.querySelector('[data-slot="detail-text"]')
@@ -176,7 +176,7 @@ async function readMarkdown() {
     horizontalRules: body.querySelectorAll('hr').length,
     table: [...body.querySelectorAll('table th, table td')].map(cell => cell.textContent),
     unavailable: [...body.querySelectorAll('[data-slot="detail-link-unavailable"],[data-slot="detail-image-unavailable"]')].map(node => node.textContent),
-    activeHtml: region.querySelectorAll('script,img,a,iframe,svg,[href],[src],[onerror]').length,
+    activeHtml: body.querySelectorAll('script,img,a,iframe,svg,[href],[src],[onerror]').length,
     bodyText: body.textContent,
   }
 }

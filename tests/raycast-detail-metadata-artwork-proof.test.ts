@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict'
 import { mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import vm from 'node:vm'
 import test from 'node:test'
 // @ts-expect-error First-party JavaScript proof module has no declaration file.
-import { prepareDetailProof } from '../scripts/raycast-detail-proof-scene.mjs'
+import { prepareDetailProof, readMarkdown } from '../scripts/raycast-detail-proof-scene.mjs'
+
+const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 
 function element(type: unknown, props: Record<string, unknown> | null, children: unknown[]) {
   const resolvedProps = { ...(props ?? {}) }
@@ -118,5 +121,38 @@ test('detail proof fixture carries colored metadata label and tag artwork in bot
     assertArtwork(selectedDetail.props.metadata, 'selected second-row detail')
   } finally {
     rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('Detail markdown readback excludes metadata artwork while detecting active body markup', async () => {
+  const dom = new JSDOM(`<!doctype html><main aria-label="Extension Detail">
+    <article data-slot="detail-text">
+      <h1>Readable Markdown</h1>
+      <p><strong>Bold</strong> <em>Italic</em> <code>Inline Code</code></p>
+      <blockquote>A quoted note.</blockquote>
+      <ol start="3"><li>First item<ul><li>Nested item</li></ul></li><li>Second item</li></ol>
+      <pre><code>const value = 1;</code></pre>
+      <hr>
+      <table><thead><tr><th>Name</th><th>State</th></tr></thead><tbody><tr><td>Fixture</td><td>Ready</td></tr></tbody></table>
+    </article>
+    <aside aria-label="Detail Metadata"><img alt="Metadata label icon"><img alt="Metadata tag icon"></aside>
+  </main>`, { runScripts: 'outside-only', pretendToBeVisual: true })
+  Object.defineProperty(dom.window.document, 'fonts', { configurable: true, value: { ready: Promise.resolve() } })
+
+  try {
+    const read = dom.window.eval(`(${readMarkdown.toString()})`) as () => Promise<{ activeHtml: number }>
+    assert.equal((await read()).activeHtml, 0, 'sibling metadata artwork is outside the markdown safety count')
+
+    dom.window.document.querySelector('[data-slot="detail-text"]')!.insertAdjacentHTML('beforeend', `
+      <script>window.__detailScriptRan = true</script>
+      <img src="inert:body-image" onerror="void 0">
+      <a href="#active">active link</a>
+      <iframe></iframe><svg></svg>
+      <div href="#attribute"></div><div src="inert:attribute"></div><div onerror="void 0"></div>`)
+    const withActiveMarkup = await read()
+    assert.equal(withActiveMarkup.activeHtml, 8, 'active markup in the markdown body remains counted')
+    assert.equal(dom.window.__detailScriptRan, undefined, 'the inert test realm does not execute fixture scripts')
+  } finally {
+    dom.window.close()
   }
 })
