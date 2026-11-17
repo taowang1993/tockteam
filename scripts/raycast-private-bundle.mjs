@@ -7,6 +7,10 @@ const FILE_CACHE_LIMIT = 600_000
 const TREE_ENTRY_LIMIT = 350_000
 const TREE_BYTE_LIMIT = 4 * 1024 ** 3
 const LINK_TEXT_LIMIT = 4096
+const SDK_API_BYTE_LIMIT = 8 * 1024 ** 2
+const ASAR_HEADER_BYTE_LIMIT = 64 * 1024 ** 2
+const ASAR_BLOCK_BYTE_SIZE = 4 * 1024 ** 2
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
 const fileCache = new Map()
 const identity = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))
 const cacheIdentity = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs', 'nlink'].map(key => [key, String(stat[key])]))
@@ -93,6 +97,67 @@ export function snapshotMacBundle(app) {
   const entries = new Map()
   const bundle = sealMacBundle(app, entries)
   return { bundle, entries }
+}
+
+/** Refresh only the existing unpacked SDK API's integrity record, retaining every packed byte. */
+export function refreshUnpackedSdkApiArchive(archive, originalApi, replacementApi) {
+  assert.equal(arguments.length, 3, 'The SDK archive member is fixed')
+  assert.ok(Buffer.isBuffer(archive) && archive.length >= 16 && archive.length <= 256 * 1024 ** 2, 'Invalid ASAR byte bound')
+  const utf8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
+  for (const bytes of [originalApi, replacementApi]) {
+    assert.ok(Buffer.isBuffer(bytes) && bytes.length > 0 && bytes.length <= SDK_API_BYTE_LIMIT, 'Invalid SDK API byte bound')
+    utf8.decode(bytes)
+  }
+  assert.ok(!originalApi.equals(replacementApi), 'The replacement SDK API must change')
+  assert.equal(archive.readUInt32LE(0), 4, 'Invalid ASAR size pickle')
+  const headerSize = archive.readUInt32LE(4), jsonSize = archive.readUInt32LE(12)
+  assert.ok(headerSize >= 8 && headerSize <= ASAR_HEADER_BYTE_LIMIT && headerSize % 4 === 0, 'Invalid ASAR header bound')
+  assert.ok(8 + headerSize <= archive.length, 'Truncated ASAR header')
+  assert.equal(archive.readUInt32LE(8), headerSize - 4, 'Invalid ASAR header pickle')
+  assert.ok(jsonSize >= 2 && 8 + Math.ceil(jsonSize / 4) * 4 === headerSize, 'Invalid ASAR JSON length')
+  const originalHeader = archive.subarray(16, 16 + jsonSize)
+  const header = JSON.parse(utf8.decode(originalHeader))
+  const object = value => value !== null && typeof value === 'object' && !Array.isArray(value)
+  assert.ok(object(header) && object(header.files), 'Invalid ASAR root')
+  let directory = header
+  for (const name of ['dist', 'user-raycast']) {
+    assert.ok(Object.hasOwn(directory.files, name), 'Missing SDK API directory')
+    directory = directory.files[name]
+    assert.ok(object(directory) && object(directory.files) && !Object.hasOwn(directory, 'link'), 'Invalid SDK API directory')
+  }
+  assert.ok(Object.hasOwn(directory.files, 'api.mjs'), 'Missing SDK API member')
+  const member = directory.files['api.mjs']
+  assert.ok(object(member) && member.unpacked === true && !['files', 'link', 'offset'].some(key => Object.hasOwn(member, key)), 'Require the existing unpacked SDK API file')
+  assert.equal(member.size, originalApi.length, 'SDK API size differs from the archive')
+  const integrity = member.integrity
+  assert.ok(object(integrity) && integrity.algorithm === 'SHA256', 'Require SHA256 SDK API integrity')
+  assert.equal(integrity.blockSize, ASAR_BLOCK_BYTE_SIZE, 'Require the fixed ASAR integrity block size')
+  const blocks = bytes => {
+    const hashes = []
+    // ASAR includes the final empty block when the file exactly fills a block.
+    for (let offset = 0; offset <= bytes.length; offset += integrity.blockSize) hashes.push(sha256(bytes.subarray(offset, offset + integrity.blockSize)))
+    return hashes
+  }
+  assert.equal(integrity.hash, sha256(originalApi), 'SDK API digest differs from the archive')
+  assert.deepEqual(integrity.blocks, blocks(originalApi), 'SDK API blocks differ from the archive')
+  member.size = replacementApi.length
+  member.integrity = { ...integrity, hash: sha256(replacementApi), blocks: blocks(replacementApi) }
+  const json = Buffer.from(JSON.stringify(header)), updatedHeaderSize = 8 + Math.ceil(json.length / 4) * 4
+  assert.ok(updatedHeaderSize <= ASAR_HEADER_BYTE_LIMIT, 'Updated ASAR header exceeds its bound')
+  const payload = archive.subarray(8 + headerSize)
+  assert.ok(8 + updatedHeaderSize + payload.length <= 256 * 1024 ** 2, 'Updated ASAR exceeds its byte bound')
+  const prefixAndHeader = Buffer.alloc(8 + updatedHeaderSize)
+  prefixAndHeader.writeUInt32LE(4, 0)
+  prefixAndHeader.writeUInt32LE(updatedHeaderSize, 4)
+  prefixAndHeader.writeUInt32LE(updatedHeaderSize - 4, 8)
+  prefixAndHeader.writeUInt32LE(json.length, 12)
+  json.copy(prefixAndHeader, 16)
+  const updated = Buffer.concat([prefixAndHeader, payload])
+  return {
+    archive: updated, headerHash: sha256(json), originalHeaderHash: sha256(originalHeader),
+    packedPayloadSha256: sha256(payload), originalPackedPayloadPreserved: true,
+    changedMembers: ['dist/user-raycast/api.mjs'],
+  }
 }
 
 function sealMacBundle(app, entries) {
