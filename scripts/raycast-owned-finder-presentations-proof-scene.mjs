@@ -80,7 +80,7 @@ export function ownedFinderPresentationsFixtureDigest() {
   return digestFiles(fixtureFiles())
 }
 
-export async function prepareOwnedFinderPresentationsProof(fixture, userData) {
+function prepareOwnedFinderPresentationsFixture(fixture, userData) {
   assert.equal(realpathSync(fixture), fixture)
   assert.deepEqual(readdirSync(fixture), [], 'Finder presentations fixture directory must be empty')
   const files = fixtureFiles()
@@ -104,14 +104,23 @@ export async function prepareOwnedFinderPresentationsProof(fixture, userData) {
     assert.equal(install.launchInfo(command)?.digest, digest, `${command} must share the exact approved bundle`)
   }
   return {
-    fixture, install, observer: await buildNativeMenuObserver(dirname(fixture)),
+    fixture, install,
     identity: { installationId: 'legacy', extensionId, command: 'show', title: viewTitle, digest, sourceSeal },
     startupArgs: [LAUNCHER_OWNED_FINDER_PRESENTATIONS_PROOF_FLAG],
   }
 }
 
+export async function prepareOwnedFinderPresentationsProof(fixture, userData) {
+  return { ...prepareOwnedFinderPresentationsFixture(fixture, userData),
+    observer: await buildNativeMenuObserver(dirname(fixture)) }
+}
+
+export function prepareOwnedFinderConfirmationCancelProof(fixture, userData) {
+  return { ...prepareOwnedFinderPresentationsFixture(fixture, userData), confirmationCancelOnly: true }
+}
+
 // Runs in the verified private Main. Inspect the exact owned window and its fixture's child replies.
-function finderConfirmationWindow(title, childPid) {
+export function finderConfirmationWindow(title, childPid) {
   const require = process.getBuiltinModule('module').createRequire(process.execPath)
   const { BrowserWindow } = require('electron')
   const sha = text => process.getBuiltinModule('crypto').createHash('sha256').update(text).digest('hex')
@@ -130,7 +139,8 @@ function finderConfirmationWindow(title, childPid) {
       if (typeof chunk === 'string' && chunk.length <= 1536 && chunk.startsWith(prefix) && replies.length < 8) {
         try {
           const frame = JSON.parse(chunk)
-          replies.push({ requestId: frame.requestId, succeeded: frame.succeeded,
+          replies.push({ requestId: frame.requestId, sessionId: frame.sessionId, revision: frame.revision,
+            succeeded: frame.succeeded, ...(typeof frame.result === 'boolean' ? { result: frame.result } : {}),
             ...(typeof frame.message === 'string' ? { message: frame.message } : {}) })
         } catch { /* A failed observation cannot alter the child pipe. */ }
       }
@@ -173,7 +183,8 @@ function menuPixels(sample, appearance) {
   return { ...sample, painted, tinted, corners, rgbaSha256: hash(rgba) }
 }
 
-async function captureConfirmation(launcher, { inspectConfirmation, shot, appearance, choice, activate }) {
+async function captureConfirmation(launcher, { inspectConfirmation, shot, appearance, choice, activate,
+  file = 'finder-confirmation-' + appearance + '.png' }) {
   const before = await inspectConfirmation('finder-confirmation-before-' + appearance)
   await activate()
   const observed = await waitFor(() => inspectConfirmation('finder-confirmation-window-' + appearance),
@@ -204,7 +215,7 @@ async function captureConfirmation(launcher, { inspectConfirmation, shot, appear
     assert.deepEqual([art.kind, art.mask, art.radius, art.tint], ['primary', 'circle', '50%', 'rgb(' + tint[appearance].join(', ') + ')'])
     assert.match(art.source, /^data:image\/png;base64,/u)
     assert.ok(art.width >= 16 && art.height >= 16 && art.y >= 0 && art.y + art.height <= 949)
-    const png = await shot('finder-confirmation-' + appearance + '.png', appearance, target, native.urlSha256)
+    const png = await shot(file, appearance, target, native.urlSha256)
     const coordinates = [0.28, 0.5, 0.72]
     const points = coordinates.flatMap((x, column) => coordinates.map((y, row) => ({
       name: 'confirmation-art-' + column + '-' + row, x: art.x + x * art.width, y: art.y + y * art.height,
@@ -257,12 +268,63 @@ export async function runOwnedFinderPresentationsProof(page, { fixtures, phase, 
     await waitFor(observe, rows => rows.length === 0, 15000)
   }
   assert.deepEqual(observe(), [])
-  assert.equal(observer.compilerRetired, true)
-  assert.equal((await inspectMenu('install')).installed, true)
-  assert.deepEqual((await inspectMenu('inspect')).records, [])
+  if (fixtures.confirmationCancelOnly === true) assert.equal(observer, undefined)
+  else {
+    assert.equal(observer.compilerRetired, true)
+    assert.equal((await inspectMenu('install')).installed, true)
+    assert.deepEqual((await inspectMenu('inspect')).records, [])
+  }
   page.on('request', onRequest)
   context.on('page', onPage)
   try {
+    if (fixtures.confirmationCancelOnly === true) {
+      phase('confirmation-cancel-open')
+      await launch('show', viewTitle)
+      await row.getByText('Ready to open Finder confirmation.', { exact: true }).waitFor()
+      const originalChildren = observe()
+      assert.equal(originalChildren.length, 1)
+      const [originalChild] = originalChildren
+      const before = await inspectConfirmation('confirmation-cancel-reply-probe', Number.parseInt(originalChild, 10))
+      assert.equal(before.window, null); assert.deepEqual(before.replies, [])
+      const first = await captureConfirmation(page, { inspectConfirmation, shot, appearance: 'dark', choice: false, activate,
+        file: 'confirmation-cancel-first-dark.png' })
+      await row.getByText('Dismissed Finder artwork.', { exact: true }).waitFor()
+      const firstReply = await waitFor(() => inspectConfirmation('confirmation-cancel-first-reply'),
+        value => value.replies.length === 1, 5000)
+      assert.deepEqual(observe(), originalChildren)
+
+      phase('confirmation-cancel-repeat')
+      const repeat = await captureConfirmation(page, { inspectConfirmation, shot, appearance: 'dark', choice: false, activate,
+        file: 'confirmation-cancel-repeat-dark.png' })
+      const completed = await waitFor(() => inspectConfirmation('confirmation-cancel-repeat-reply'),
+        value => value.replies.length === 2, 5000)
+      assert.equal(completed.window, null)
+      assert.equal(completed.pid, before.pid); assert.equal(completed.executable, before.executable)
+      const [firstResult, repeatResult] = completed.replies
+      assert.deepEqual(firstResult, firstReply.replies[0])
+      for (const reply of completed.replies) {
+        assert.equal(reply.succeeded, true); assert.equal(reply.result, false)
+        assert.equal(typeof reply.sessionId, 'string'); assert.ok(reply.sessionId.length > 0 && reply.sessionId.length <= 128)
+        assert.equal(typeof reply.requestId, 'string'); assert.ok(reply.requestId.length > 0 && reply.requestId.length <= 128)
+        assert.ok(Number.isSafeInteger(reply.revision) && reply.revision >= 0)
+      }
+      assert.equal(repeatResult.sessionId, firstResult.sessionId)
+      assert.notEqual(repeatResult.requestId, firstResult.requestId)
+      assert.ok(repeatResult.revision >= firstResult.revision)
+      assert.deepEqual(observe(), originalChildren)
+      await row.getByText('Dismissed Finder artwork.', { exact: true }).waitFor()
+      const preserved = await page.evaluate(() => window.tockteamLauncher.userRaycastState())
+      assert.deepEqual([preserved.selectedId, preserved.digest, preserved.enabled], [identity.installationId, identity.digest, true])
+      await shot('confirmation-cancel-session-preserved-dark.png', 'dark')
+      await back()
+      assert.equal(children.size, 1); assert.equal(extraPages.size, 2)
+      assert.ok([...extraPages].every(target => target.isClosed()))
+      assert.deepEqual(fingerprintMacBundle(fixtures.fixture), identity.sourceSeal)
+      assert.deepEqual([observe(), errors, requests], [[], [], []])
+      return { confirmationCancelOnly: true, children: [originalChild], originalChild, sessionId: firstResult.sessionId,
+        confirmation: { first, repeat, replies: completed.replies }, preserved: { selectedId: preserved.selectedId, digest: preserved.digest, enabled: preserved.enabled },
+        menuObserverBuilt: false, menuCommandRun: false, modalVerified: false, physicalFocusVerified: false, errors, requests }
+    }
     phase('finder-menu-start')
     let samplingError
     const sampling = setInterval(() => {
