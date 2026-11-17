@@ -9,7 +9,7 @@ import { runInNewContext } from 'node:vm'
 import test from 'node:test'
 import ts from 'typescript'
 // @ts-expect-error Reusable first-party private app proof helper.
-const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, verifyPackagedSymbolJobs, createPrivateMacInstallation, createPackagedProofProgress, supervisePackagedProof, packagedProofFiles, packagedProofScene, observePackagedExtensionChildren, assertOwnedFilePickerMode } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
+const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, verifyPackagedSymbolJobs, createPrivateMacInstallation, createPackagedProofProgress, supervisePackagedProof, packagedProofFiles, packagedProofScene, observePackagedExtensionChildren, assertOwnedFilePickerMode, assertOwnedApplicationOpenMode, assertFinderConfirmationCancelMode, assertFinderConfirmationPrimaryMode } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
 const { superviseMainDisplayCapture } = await import('../scripts/tocktutor-main-display-proof.mjs')
 // First-party installer with an inert signature-free fixture check.
 const { validateMacBundle } = await import('../scripts/install-mac.mjs')
@@ -708,7 +708,7 @@ test('owned Main bounds CDP connect and evaluate work on abort and closes only i
       census: () => [row], observed: new Set(['owner']), identity: () => 'owner',
       imageOnly: false, signedCommandScene: false, reviewedInstalled: false, systemUrlPermissionOnly: false,
       collectInstalledProcesses: () => [], report: {}, root: '/owned/proof', join, existsSync: () => false,
-      runtimeInterruption: undefined, securityAgentAppeared: false,
+      ownedViewer: undefined, runtimeInterruption: undefined, securityAgentAppeared: false,
       progress: { inspectSecurityAgent: () => {} }, ownedFilePickerNativeTimeout: false, ownedFilePickerNativeMode: true,
       ownedFilePickerScene: { observeOwnedFilePickerSheet: release },
       launched: { output: () => 'Debugger listening on ws://127.0.0.1:12345/abcde' },
@@ -767,7 +767,7 @@ test('owned Main permits only observer release through an interruption and keeps
     census: () => [row], observed: new Set(['original-owner']), identity: () => 'original-owner',
     imageOnly: false, signedCommandScene: false, reviewedInstalled: false, systemUrlPermissionOnly: false,
     collectInstalledProcesses: () => {}, report: {}, root: '/owned/proof', join, existsSync: () => false,
-    runtimeInterruption: Error('proof interrupted'), securityAgentAppeared: false,
+    ownedViewer: undefined as { inspect: () => void } | undefined, runtimeInterruption: Error('proof interrupted'), securityAgentAppeared: false,
     progress: { inspectSecurityAgent: () => {} }, ownedFilePickerNativeTimeout: true, ownedFilePickerNativeMode: true,
     ownedFilePickerScene: { observeOwnedFilePickerSheet: release },
     launched: { output: () => 'Debugger listening on ws://127.0.0.1:12345/abcde' },
@@ -794,6 +794,9 @@ test('owned Main permits only observer release through an interruption and keeps
   context.progress.inspectSecurityAgent = () => { throw Error('SecurityAgent appeared') }
   await assert.rejects(evaluate(release, ['/owned/profile', {}, 'release'], 'release', signal, { observerReleaseCleanup: true }), /SecurityAgent/u)
   assert.deepEqual(calls, [], 'Interruption cleanup must preserve the SecurityAgent refusal')
+  context.ownedViewer = { inspect: () => { throw Error('Viewer failed') } }
+  await assert.rejects(evaluate(release, ['/owned/profile', {}, 'release'], 'release', signal, { observerReleaseCleanup: true }), /SecurityAgent/u)
+  assert.deepEqual(calls, [], 'A viewer failure cannot bypass the SecurityAgent observation')
 })
 
 test('owned FilePicker CLI validates inputs before allocating any proof root', async t => {
@@ -815,7 +818,7 @@ test('owned FilePicker CLI validates inputs before allocating any proof root', a
       'owned-file-picker-input-root': inputRoot, 'disposable-installed': true, 'single-install': true }
     const context = {
       assert, join, resolve, repo, process: { platform: 'darwin' }, parseArgs: () => ({ values }),
-      packagedProofScene, assertOwnedFilePickerMode, assertSystemUrlPermissionMode: () => false, assertSystemUrlDeliveryMode: () => false,
+      packagedProofScene, assertOwnedFilePickerMode, assertOwnedApplicationOpenMode, assertFinderConfirmationCancelMode, assertFinderConfirmationPrimaryMode, assertSystemUrlPermissionMode: () => false, assertSystemUrlDeliveryMode: () => false,
       dateProofAppearances: { 'default-dark': { activeId: null, fallbackTheme: 'dark' } },
       require: (name: string) => { assert.equal(name, './raycast-owned-file-picker-proof-scene.mjs'); return { snapshotOwnedFilePickerInputs } },
       readPrivateMacProof: () => ({ inspection: { appPath: '/fixture-only/app.asar' }, privateApp: '/fixture-only/App', bundle: {} }),
