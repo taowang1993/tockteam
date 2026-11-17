@@ -3774,6 +3774,41 @@
       },
       "observation": "The exact original Files Only native sheet was observed pending and then hidden/detached/unparented on owner-window close and on restart of the same approved command. The original command child retired in both cases; restart preserved its owner and produced one new child. Read-only observers released, case apps quit normally, and complete aggregate cleanup passed. Owner-close remains a passing subcase of a failed aggregate; its later failed replacement is never relabeled.",
       "limit": "Partial native lifecycle and Files Only flags only. Owner-close native parent remained listed in app windows; no native window-removal/compositor claim. No other flag combinations, file selections, defaults/controlled updates/ref/change/blur/typed submit, native cancel event, default/control/physical focus, VoiceOver, human or full feature/goal acceptance. Existing package not wholly built from proof HEAD; teardown and unattributed sender-unavailable output remain qualified."
+    },
+    "current-signed-detail-metadata-artwork": {
+      "tier": "desktop",
+      "status": "PARTIAL",
+      "proofHead": "f62d5a55c44411c967e366eb092ef68c70cbc952",
+      "signedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+      "wholeAppBuiltFromCurrentSource": false,
+      "clauses": [
+        21
+      ],
+      "acceptedLeaf": "tockteam-qwzg.8.8.13",
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-detail-metadata-artwork/proof.json",
+        "bytes": 14587,
+        "sha256": "dcaaf1af7cdf8a5be3ece090b67e475e9bcc06dd19e3c9b30fe92ff39b3fc2e7"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-detail-metadata-artwork.md",
+        "bytes": 4198,
+        "sha256": "64aeaad4a10b2ad28381894bc2a893aa085dc2e5f899dac5023bb9f41aa2b5e7"
+      },
+      "captures": [
+        {
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-detail-metadata-artwork/packaged-detail-standalone-metadata-artwork-dark.png",
+          "bytes": 604037,
+          "sha256": "9b368c9d4c6367dba934cab4c1d3bd55ff5f2702a0dfd1aa528a4255f7c63fc6"
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-detail-metadata-artwork/packaged-detail-selected-metadata-artwork-dark.png",
+          "bytes": 541548,
+          "sha256": "a81603ac8ba924d2f63f08171e1513e916eead9b8c0236858c35d5dd45625f75"
+        }
+      ],
+      "observation": "One actual inactive signed Desktop command rendered red label text, blue decoded Star icons and a translucent blue tag background in BOTH standalone Detail and selected SECOND-row Detail. Exact1512x949/dpr2 dark/no-skin PNGs were visually inspected; all47observed actors retired, normalquit0, source bundle and protected inputs unchanged.",
+      "limit": "Finite first-party dark fixture only; computed-style RGBA plus browser paint, geometry emulated. Inherited signed gold is not a whole build from current HEAD. No light/named-theme, full ImageLike/cross-consumer/native-color fidelity, installed/physical/default-focus/VoiceOver/human/parent/full-goal acceptance. Raw Main output retains unattributed tocktutor sender-unavailable refusal; empty renderer errors do not mean universally error-free Main output. Original failed3856 remains failed and separately pinned."
     }
   },
   "clauses": [
@@ -5179,7 +5214,8 @@
         "receipts": []
       },
       "otherReceipts": [
-        "finder-component-pixels"
+        "finder-component-pixels",
+        "current-signed-detail-metadata-artwork"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14778,5 +14814,21 @@
     "totalsChanged": false,
     "finiteNativeLifecycleLeafCasesComplete": true,
     "wholeGoalComplete": false
+  },
+  "detailMetadataArtworkAcceptance": {
+    "date": "2026-11-17",
+    "proofHead": "f62d5a55c44411c967e366eb092ef68c70cbc952",
+    "priorLedger": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/ledger.before-detail-artwork.json",
+      "bytes": 710483,
+      "sha256": "93a21a16396b41925194542f49155ddf2d9ae0b77cf5bc5db16e57d75a78123f"
+    },
+    "receipt": "current-signed-detail-metadata-artwork",
+    "clauses": [
+      21
+    ],
+    "scopeUnchanged": true,
+    "statusesAndTotalsUnchanged": true,
+    "observation": "Add one bounded PARTIAL Desktop receipt and one clause21 otherReceipts link; retain every prior receipt, source anchor, status, total, exclusion and approved control. No accepted scene replay for reporting."
   }
 }

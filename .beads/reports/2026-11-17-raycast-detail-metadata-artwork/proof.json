@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "status": "PARTIAL",
+  "tier": "desktop",
+  "task": "tockteam-qwzg.8.8.13",
+  "clauses": [
+    21
+  ],
+  "recordedAt": "2026-11-17T09:38:33.492Z",
+  "execution": {
+    "session": 91049,
+    "terminal": {
+      "exitCode": 0,
+      "chunkId": "385e3c"
+    },
+    "startedAt": "2026-11-17T09:34:27.687Z",
+    "endedAt": "2026-11-17T09:35:05.880Z",
+    "raw": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-MVEzYP/result.json",
+      "bytes": 41821,
+      "sha256": "63b2af8976969a31d7897431e1b6806d632a4ff859310f1ceab95fd4313e8e7a"
+    },
+    "runtimeLog": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/detail-artwork-runtime-retry.log",
+      "bytes": 389,
+      "sha256": "b9c04a6640164a0d6dd892adb98671c8145ac33ff111541f8674b15e8e8256b0"
+    },
+    "sourceRevision": "f62d5a55c44411c967e366eb092ef68c70cbc952",
+    "fixture": {
+      "installationId": "legacy",
+      "extensionId": "detail-compatibility-proof",
+      "command": "show",
+      "digest": "2859898259e2e584a3ed053a85603aa651c6795eb680f01bcbf3b67ed0a7cba3",
+      "sourceSeal": {
+        "schemaVersion": 1,
+        "sha256": "453e7b69216abf7641e06a5866559c50dcd1b2d142e695342d6aa34786bde9d8",
+        "files": 2,
+        "directories": 1,
+        "symlinks": 0,
+        "bytes": 4039
+      }
+    },
+    "loadedRenderer": {
+      "url": "file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-b2ScJu/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.js",
+      "bytes": 1176267,
+      "sha256": "bcd301cd00b1b2310128a890bd34ead7c8eb05b51856c6af3a6495265ddd3473"
+    },
+    "children": [
+      "79751:Tue Nov 17 17:34:46 2026"
+    ],
+    "childWitnesses": [
+      {
+        "pid": 79751,
+        "parent": 78657,
+        "group": 79751,
+        "birth": "Tue Nov 17 17:34:46 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-b2ScJu/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /private/tmp/raycast-packaged-desktop.noindex-MVEzYP/user-data/tmp/tockteam-user-raycast-qEbroT/child.mjs"
+      }
+    ],
+    "normalExit": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "package": {
+    "proof": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-b2ScJu/result.json",
+      "bytes": 16936,
+      "sha256": "1c56fb9116e2d1a25c6709b08af2b5b47ce0b697deb6627e7cc08ea8d30508a2"
+    },
+    "sourceRevision": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+    "inheritedMainSourceRevision": "8725b694cd7d222e8b214de6d06711b57e0f569a",
+    "nativeSourceRevision": "a604b6ab000bc4bc0d8ad303dac5d6a47b7c959a",
+    "refreshedFrontendSourceRevision": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+    "wholeAppBuiltFromCurrentSource": false,
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "f94aef54b75e42f92b2bb51df344cb210b2687e34e2380d800e97262a2ada8d5",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3114878580
+    },
+    "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-b2ScJu/TockTeam Desktop.app",
+    "disposableInstallation": false
+  },
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false,
+    "mode": "inactive app-scoped only; preserved HOME and first --use-mock-keychain; both BrowserWindows nonfocusable and shown inactive",
+    "focusCheckpoints": [
+      {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      {
+        "checkpoint": "after-detail",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "armedBeforeWindows": true,
+      "windows": [
+        {
+          "id": 1,
+          "visibleBeforePlacement": false,
+          "focusable": false,
+          "primaryDisplayId": 1,
+          "displayId": 1,
+          "bounds": {
+            "x": 0,
+            "y": 33,
+            "width": 1280,
+            "height": 840
+          },
+          "readyToShow": true,
+          "showAttempt": {
+            "method": "showInactive",
+            "requestedMethod": "showInactive",
+            "visibleAfterReturn": true,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            }
+          },
+          "firstShow": {
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            }
+          },
+          "closed": true
+        },
+        {
+          "id": 2,
+          "visibleBeforePlacement": false,
+          "focusable": false,
+          "primaryDisplayId": 1,
+          "displayId": 1,
+          "bounds": {
+            "x": 381,
+            "y": 222,
+            "width": 750,
+            "height": 475
+          },
+          "showAttempt": {
+            "method": "showInactive",
+            "requestedMethod": "showInactive",
+            "visibleAfterReturn": true,
+            "bounds": {
+              "x": 381,
+              "y": 146,
+              "width": 750,
+              "height": 475
+            }
+          },
+          "firstShow": {
+            "displayId": 1,
+            "bounds": {
+              "x": 381,
+              "y": 146,
+              "width": 750,
+              "height": 475
+            }
+          },
+          "readyToShow": true,
+          "closed": true
+        }
+      ]
+    }
+  },
+  "observations": {
+    "standalone": {
+      "selected": false,
+      "width": 1512,
+      "height": 949,
+      "dpr": 2,
+      "appearance": "dark",
+      "skinId": null,
+      "rootCount": 1,
+      "metadataCount": 1,
+      "errors": 0,
+      "label": {
+        "text": "Colored Label",
+        "color": "rgb(255, 0, 0)",
+        "colorRgba": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "background": "rgba(0, 0, 0, 0)",
+        "backgroundRgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "icon": {
+          "width": 16,
+          "height": 16,
+          "insideViewport": true,
+          "decoded": true,
+          "naturalWidth": 24,
+          "naturalHeight": 24,
+          "tintRgba": [
+            73,
+            73,
+            255,
+            255
+          ],
+          "maskPresent": true
+        }
+      },
+      "tag": {
+        "text": "Artwork Tag",
+        "color": "rgb(0, 0, 255)",
+        "colorRgba": [
+          0,
+          0,
+          255,
+          255
+        ],
+        "background": "color(srgb 0 0 1 / 0.16)",
+        "backgroundRgba": [
+          0,
+          0,
+          255,
+          41
+        ],
+        "icon": {
+          "width": 16,
+          "height": 16,
+          "insideViewport": true,
+          "decoded": true,
+          "naturalWidth": 24,
+          "naturalHeight": 24,
+          "tintRgba": [
+            73,
+            73,
+            255,
+            255
+          ],
+          "maskPresent": true
+        }
+      },
+      "ready": true
+    },
+    "selected": {
+      "selected": true,
+      "width": 1512,
+      "height": 949,
+      "dpr": 2,
+      "appearance": "dark",
+      "skinId": null,
+      "rootCount": 1,
+      "metadataCount": 1,
+      "errors": 0,
+      "label": {
+        "text": "Colored Label",
+        "color": "rgb(255, 0, 0)",
+        "colorRgba": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "background": "rgba(0, 0, 0, 0)",
+        "backgroundRgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "icon": {
+          "width": 16,
+          "height": 16,
+          "insideViewport": true,
+          "decoded": true,
+          "naturalWidth": 24,
+          "naturalHeight": 24,
+          "tintRgba": [
+            73,
+            73,
+            255,
+            255
+          ],
+          "maskPresent": true
+        }
+      },
+      "tag": {
+        "text": "Artwork Tag",
+        "color": "rgb(0, 0, 255)",
+        "colorRgba": [
+          0,
+          0,
+          255,
+          255
+        ],
+        "background": "color(srgb 0 0 1 / 0.16)",
+        "backgroundRgba": [
+          0,
+          0,
+          255,
+          41
+        ],
+        "icon": {
+          "width": 16,
+          "height": 16,
+          "insideViewport": true,
+          "decoded": true,
+          "naturalWidth": 24,
+          "naturalHeight": 24,
+          "tintRgba": [
+            73,
+            73,
+            255,
+            255
+          ],
+          "maskPresent": true
+        }
+      },
+      "ready": true
+    }
+  },
+  "captures": [
+    {
+      "file": "packaged-detail-standalone-metadata-artwork-dark.png",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-detail-metadata-artwork/packaged-detail-standalone-metadata-artwork-dark.png",
+      "source": "/private/tmp/raycast-packaged-desktop.noindex-MVEzYP/unpublished/packaged-detail-standalone-metadata-artwork-dark.png",
+      "sha256": "9b368c9d4c6367dba934cab4c1d3bd55ff5f2702a0dfd1aa528a4255f7c63fc6",
+      "bytes": 604037,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "geometryEmulated": true,
+      "route": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-b2ScJu/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+      "mode": "composed-packaged-launcher",
+      "colorScheme": "dark",
+      "skinId": null,
+      "bodySkinId": null,
+      "visualReview": "Root inspected the exact full PNG: blue Star outlines, red Colored Label text, blue Artwork Tag text on a translucent blue background; both rows visible without clipping."
+    },
+    {
+      "file": "packaged-detail-selected-metadata-artwork-dark.png",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-detail-metadata-artwork/packaged-detail-selected-metadata-artwork-dark.png",
+      "source": "/private/tmp/raycast-packaged-desktop.noindex-MVEzYP/unpublished/packaged-detail-selected-metadata-artwork-dark.png",
+      "sha256": "a81603ac8ba924d2f63f08171e1513e916eead9b8c0236858c35d5dd45625f75",
+      "bytes": 541548,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "geometryEmulated": true,
+      "route": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-b2ScJu/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+      "mode": "composed-packaged-launcher",
+      "colorScheme": "dark",
+      "skinId": null,
+      "bodySkinId": null,
+      "visualReview": "Root inspected the exact full PNG: blue Star outlines, red Colored Label text, blue Artwork Tag text on a translucent blue background; both rows visible without clipping."
+    }
+  ],
+  "captureAllowlist": [
+    "packaged-detail-standalone-metadata-artwork-dark.png",
+    "packaged-detail-selected-metadata-artwork-dark.png"
+  ],
+  "visualReview": {
+    "inspectedBy": "Root",
+    "count": 2,
+    "geometryEmulated": true,
+    "scope": "Browser paint observed in separately labeled dark/no-skin standalone and selected SECOND-row Detail. Canvas RGBA samples computed CSS, not onscreen pixel identity; emulated viewport does not prove native fit or physical display visibility."
+  },
+  "cleanup": {
+    "checksPassed": true,
+    "cleanupPassed": true,
+    "observedActors": 47,
+    "remainingOwned": [],
+    "unownedGroupMatches": [],
+    "unownedMarkerMatches": [],
+    "changedProtectedFiles": [],
+    "asarUnchanged": true,
+    "nativeUnchanged": true,
+    "sourceAsarUnchanged": true,
+    "sourceNativeUnchanged": true,
+    "sourceBundleMatches": true,
+    "securityAgentAppeared": false,
+    "normalExit": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "diagnostics": {
+    "rendererErrors": [],
+    "failedRequests": [],
+    "mainOutputCaveat": "Raw Main output includes an unattributed desktop:tocktutor-dispatch-next sender-unavailable rejection. Empty renderer diagnostics do not mean all Main output was error free; no sender inference or guard relaxation is accepted."
+  },
+  "sourceChecks": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/detail-artwork-tests/body-scope-source-checkpoint.json",
+    "bytes": 3961,
+    "sha256": "01513d1cdc80db3c63e28baab951ba5762178958bafa290a554f1bfd3f7ff66b"
+  },
+  "earlierFailedAttempt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/detail-artwork-tests/first-runtime-failed-cleaned.json",
+    "bytes": 1293,
+    "sha256": "36f5fec386a6fcd4f4d150dcb35baeb114ccb14dd90eb84b268e794994caa6f4"
+  },
+  "sourceReview": {
+    "confirmedFindings": 2,
+    "fixedFindings": 2,
+    "remainingFindings": 0,
+    "independentReviewer": "/root/native_timeout_review",
+    "references": 3
+  },
+  "publication": {
+    "method": "publishTrustedRaycastProofExclusive",
+    "files": [
+      "packaged-detail-standalone-metadata-artwork-dark.png",
+      "packaged-detail-selected-metadata-artwork-dark.png",
+      "proof.json"
+    ],
+    "existingDestinationsRefused": true,
+    "proofWrittenLast": true
+  },
+  "limits": [
+    "Finite first-party fixture samples only: Color.Red label, Color.Blue Star tint and dark member of an explicit light/dark tag color.",
+    "Dark/no-skin only; no light or named-theme acceptance. Icons decoded at24x24 and laid out16x16. Icon auto-contrast yielded RGBA73,73,255,255 while tag adjustContrast:false kept0,0,255,255.",
+    "Inherited signed gold is not a whole product built from current source HEAD. No new build/repack/SDK/native compilation or system installation.",
+    "No installed tier, full ImageLike/cross-consumer/native color fidelity, physical input/default focus/native fit/VoiceOver/human/parent-family/whole-goal acceptance.",
+    "Existing semantic steps were setup for the new artwork sample; previously accepted receipts and exact37/131/three exclusions/six controls remain unchanged.",
+    "Both runtimes are terminal/consumed; never poll retired handles/PIDs or replay this accepted scene for freshness."
+  ]
+}
