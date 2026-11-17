@@ -3809,6 +3809,26 @@
       ],
       "observation": "One actual inactive signed Desktop command rendered red label text, blue decoded Star icons and a translucent blue tag background in BOTH standalone Detail and selected SECOND-row Detail. Exact1512x949/dpr2 dark/no-skin PNGs were visually inspected; all47observed actors retired, normalquit0, source bundle and protected inputs unchanged.",
       "limit": "Finite first-party dark fixture only; computed-style RGBA plus browser paint, geometry emulated. Inherited signed gold is not a whole build from current HEAD. No light/named-theme, full ImageLike/cross-consumer/native-color fidelity, installed/physical/default-focus/VoiceOver/human/parent/full-goal acceptance. Raw Main output retains unattributed tocktutor sender-unavailable refusal; empty renderer errors do not mean universally error-free Main output. Original failed3856 remains failed and separately pinned."
+    },
+    "retained-open-with-chooser-source": {
+      "tier": "source-fixture",
+      "status": "PARTIAL",
+      "clauses": [
+        41
+      ],
+      "acceptedLeaf": "tockteam-qwzg.8.9.28",
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-17-raycast-open-with.md",
+        "bytes": 11196,
+        "sha256": "66ef0fc36ef627ed1aa52aafbd0bee2b1b9da7a04ccc60aa07cd97d47c1fe675"
+      },
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-17-raycast-open-with/proof.json",
+        "bytes": 34626,
+        "sha256": "9211abf607c32aee44c5cbae56f92ab051969908f30f49b3c0ffea5bc8c49449"
+      },
+      "observation": "Retained first-party modern Action.OpenWith and legacy OpenWithAction child/Manager/inert-renderer chooser proof: six observations, three fake opening requests, zero native calls/errors, Manager closed, capture client exit0 and cleanupPending:false. Loading/search/Back/refusal/legacy accepted/callback failure/private lookup/retry/empty/recovery evidence stays at its original finite source-fixture scope.",
+      "limit": "Historical source-fixture/publication provenance only. App metadata and opening acknowledgments are simulated; no actual OS app/file/clipboard/account effect, product Main, installed, current-source reproof, human, parent-family or whole-goal acceptance. Viewport geometry was emulated. The public STOP receipt is a transcription, not a persisted raw SDK ToolResult. Old actors/clocks remain retired; do not poll/replay them. Clauses44–46 already have their cited source/test evidence and are unchanged."
     }
   },
   "clauses": [
@@ -6520,7 +6540,8 @@
       "otherReceipts": [
         "signed-web-chooser",
         "current-clipboard-quit-receipts",
-        "retained-eight-action-finite-acceptances"
+        "retained-eight-action-finite-acceptances",
+        "retained-open-with-chooser-source"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14830,5 +14851,20 @@
     "scopeUnchanged": true,
     "statusesAndTotalsUnchanged": true,
     "observation": "Add one bounded PARTIAL Desktop receipt and one clause21 otherReceipts link; retain every prior receipt, source anchor, status, total, exclusion and approved control. No accepted scene replay for reporting."
+  },
+  "retainedOpenWithSourceReceiptReconciliation": {
+    "date": "2026-11-17",
+    "priorLedger": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/ledger.before-open-with-link.json",
+      "bytes": 713720,
+      "sha256": "80f5f87e60ba0f2571089f6347b06b5c37836e8c524194049be949df940787a7"
+    },
+    "receipt": "retained-open-with-chooser-source",
+    "clauses": [
+      41
+    ],
+    "reason": "Restore one missing reference to already accepted finite source-fixture evidence; not new implementation, runtime or OS-effect evidence.",
+    "statusesTotalsScopeOldReceiptsAndAnchorsUnchanged": true,
+    "runtimeReplayed": false
   }
 }
