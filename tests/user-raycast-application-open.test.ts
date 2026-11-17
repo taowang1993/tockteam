@@ -17,10 +17,11 @@ import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures
 
 type Application = Readonly<{ kind: 'name' | 'bundleId' | 'path'; value: string }>
 type ApplicationOpen = (target: string, application: Application, isCurrent: () => boolean) => void | Promise<void>
+type ApplicationOpenFactory = NonNullable<ConstructorParameters<typeof UserRaycastManager>[0]['openApplicationForSession']>
 type ViewNode = { type: string; props: Record<string, unknown>; children: Array<ViewNode | string> }
 const nodes = (node: ViewNode): ViewNode[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
 after(() => stop())
-async function fixture(t: TestContext, source: string, opening?: ApplicationOpen | false, mode: 'view' | 'no-view' = 'view') {
+async function fixture(t: TestContext, source: string, opening?: ApplicationOpen | false, mode: 'view' | 'no-view' = 'view', openingForSession?: ApplicationOpenFactory) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-application-open-')), runtime = join(root, 'runtime'), folder = join(root, 'command'), fixturePath = join(root, 'Private Note #1.txt'), appPath = join(root, 'Fake Application.app')
   const owner = { webContentsId: 29 }, install = new UserRaycastInstall(join(root, 'installed'))
   const children = observeSpawnedChildren(t), retirements = new Set<CapturedChildRetirement>()
@@ -29,6 +30,7 @@ async function fixture(t: TestContext, source: string, opening?: ApplicationOpen
     presentHud: inertUserRaycastHudPresenter,
     onMessage: (_owner, message) => { messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
     onSession: () => { if (manager.childPid) retirements.add(children.capture(manager.childPid)) },
+    ...(openingForSession ? { openApplicationForSession: openingForSession } : {}),
     ...(opening === false ? {} : { openApplication: async (actualOwner: { webContentsId: number }, target: string, application: Application, isCurrent: () => boolean) => { assert.deepEqual(actualOwner, owner); assert.equal(isCurrent(), true); requests.push({ target, application: { ...application } }); await opening?.(target, application, isCurrent) } }),
     copyText: (_owner, text) => { otherEffects.push(text) }, openWebURL: (_owner, url) => { otherEffects.push(url) }, showInFinder: (_owner, path) => { otherEffects.push(path) }, openFile: (_owner, path) => { otherEffects.push(path) }, trashPaths: (_owner, paths) => { otherEffects.push(...paths) },
   })
@@ -63,6 +65,41 @@ test('open API accepts an explicit application through a private acknowledged Ho
   assert.ok(f.messages.some(message => message.type === 'toast' && message.title === 'Application Accepted'))
   assert.equal(JSON.stringify(f.latest().root).includes(f.fixturePath), false)
   assert.equal(readFileSync(f.fixturePath, 'utf8'), 'Private fixture only')
+})
+
+test('application opening binds the admitted owner, command and copied assets to each original session', async t => {
+  const contexts: Parameters<ApplicationOpenFactory>[] = [], calls: Array<{ target: string; current: () => boolean }> = []
+  const f = await fixture(t, `exports.default=()=>React.createElement(Detail,{actions:React.createElement(ActionPanel,null,React.createElement(Action.Open,{title:'Open Asset',target:api.environment.assetsPath+'/fixture.txt',application:appPath}))});`, undefined, 'view',
+    (...context) => {
+      contexts.push(context)
+      return (owner, target, application, current) => {
+        assert.deepEqual(owner, context[0]); assert.equal(current(), true)
+        assert.equal(target, join(context[3], 'fixture.txt')); assert.equal(application.kind, 'path')
+        calls.push({ target, current })
+      }
+    })
+  assert.equal(contexts.length, 1)
+  assert.deepEqual(contexts[0]![0], f.owner); assert.equal(contexts[0]![1], 'view')
+  assert.equal(contexts[0]![2].extensionId, 'application-open-fixture'); assert.equal(contexts[0]![2].command, 'run')
+  assert.match(contexts[0]![2].digest, /^[a-f0-9]{64}$/u)
+  assert.match(contexts[0]![3], /\/tockteam-user-raycast-[^/]+\/source\/assets$/u)
+  await f.invoke('Open Asset')
+  assert.equal(calls.length, 1); assert.equal(calls[0]!.current(), false)
+  assert.deepEqual(f.requests, [], 'The session provider must replace the generic opening adapter')
+  const originalSession = f.latest().sessionId
+  await f.manager.close(); await f.manager.start(f.owner)
+  await f.wait(() => f.latest().sessionId !== originalSession)
+  await f.invoke('Open Asset')
+  assert.equal(contexts.length, 2); assert.equal(calls.length, 2)
+  assert.notEqual(contexts[0]![3], contexts[1]![3], 'A restarted command must have its own copied assets')
+  assert.equal(calls[0]!.current(), false); assert.deepEqual(f.requests, [])
+})
+
+test('an unavailable session opening provider cannot fall back to a broader generic adapter', async t => {
+  const f = await fixture(t, `exports.default=()=>React.createElement(Detail,{actions:React.createElement(ActionPanel,null,React.createElement(Action.Open,{title:'Open',target:fixturePath,application:appPath,onOpen:()=>showHUD('Must Not Run')}))});`, undefined, 'view', () => undefined)
+  const result = await f.invoke('Open', false)
+  assert.match(result.message!, /unavailable/u); assert.deepEqual(f.requests, [])
+  assert.equal(f.messages.some(message => message.title === 'Must Not Run'), false)
 })
 
 for (const [name, expression, kind] of [

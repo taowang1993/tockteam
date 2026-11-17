@@ -294,7 +294,7 @@ import { createDesktopAppUpdater, type DesktopAppUpdater } from './app-update.ts
 import { migrateLegacyDesktopState } from './data-root.ts'
 import { RuntimeStartCancelledError, RuntimeStartGate } from './runtime-start-gate.ts'
 import { installLauncherFocusProof, type LauncherFocusProofApp, type LauncherFocusProofChannel } from './launcher-focus-proof.ts'
-import { isOwnedFilePickerProofOrigin, isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, isOwnedHudProofPresentation, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, resolveLauncherProofMode } from './launcher-proof-mode.ts'
+import { isOwnedApplicationOpenProofRequest, isOwnedFilePickerProofOrigin, isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, isOwnedHudProofPresentation, LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, resolveLauncherProofMode } from './launcher-proof-mode.ts'
 import {
   handleUnexpectedRuntimeExit,
   stopLiveRuntimeForMarketplace,
@@ -331,6 +331,7 @@ const launcherProofMode = resolveLauncherProofMode({
   userDataDir: app.commandLine.getSwitchValue('user-data-dir'),
   inactiveRequested: process.env.TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF === '1',
   foregroundApprovalRequested: process.env[LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV] === '1',
+  applicationOpenApprovalRequested: process.env[LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV] === '1',
   hiddenRequested: launcherHiddenVisualProofRequest === '1',
   ipcConnected: typeof process.send === 'function' && process.connected === true,
   isPackaged: app.isPackaged,
@@ -3019,6 +3020,27 @@ function initializeLauncher(): void {
           || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
         open: async (args, signal) => { await execFileAsync('/usr/bin/open', [...args], { shell: false, signal, timeout: 5000, maxBuffer: 4096 }) },
       }),
+      openApplicationForSession: launcherProofMode.ownedApplicationOpen ? (capturedOwner, mode, candidate, assetsPath) => {
+        const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed()
+          && window.webContents.id === capturedOwner.webContentsId)
+        const contents = window?.webContents, frame = contents?.mainFrame, url = contents?.getURL()
+        const viewerPath = join(dirname(app.getPath('userData')), 'owned-viewer', 'TockLauncher File Check.app')
+        const installationIsCurrent = () => {
+          try { return userRaycastCatalog === credentialCatalog && credentialCatalog?.idOf(install) === 'legacy' }
+          catch { return false }
+        }
+        return (owner, target, application, actionIsCurrent) => requestUserRaycastApplicationOpen(target, application, {
+          isCurrent: () => trustedRaycastDenyEffectsProofEnabled && !quitting && !userRaycastSourceBusy && !userRaycastSelection?.busy
+            && owner.webContentsId === capturedOwner.webContentsId && actionIsCurrent()
+            && mode === 'view' && command.mode === 'view' && command.launchType === 'userInitiated'
+            && installationIsCurrent()
+            && window !== undefined && !window.isDestroyed() && contents !== undefined && !contents.isDestroyed()
+            && window.webContents === contents && contents.id === owner.webContentsId && contents.mainFrame === frame && contents.getURL() === url
+            && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
+            && isOwnedApplicationOpenProofRequest(candidate, assetsPath, target, application, viewerPath),
+          open: async (args, signal) => { await execFileAsync('/usr/bin/open', [...args], { shell: false, signal, timeout: 5000, maxBuffer: 4096 }) },
+        })
+      } : undefined,
       trashPaths: (owner, paths, actionIsCurrent) => requestUserRaycastTrash(paths, {
         isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (command.mode === 'menu-bar'
           || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
