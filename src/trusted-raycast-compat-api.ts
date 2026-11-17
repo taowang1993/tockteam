@@ -825,6 +825,14 @@ export async function openExtensionPreferences(): Promise<void> {
   catch (error) { if (owner !== compatibilityOwner) throw Error('Extension preferences are no longer current'); throw error }
   if (owner !== compatibilityOwner) throw Error('Extension preferences are no longer current')
 }
+export async function openCommandPreferences(): Promise<void> {
+  if (arguments.length) throw Error('openCommandPreferences accepts no arguments')
+  const provider = preferenceOpener, owner = compatibilityOwner
+  if (!provider) return unsupported('openCommandPreferences')
+  try { await provider() }
+  catch (error) { if (owner !== compatibilityOwner) throw Error('Command preferences are no longer current'); throw error }
+  if (owner !== compatibilityOwner) throw Error('Command preferences are no longer current')
+}
 let preferences: Record<string, unknown> | undefined
 export function getPreferenceValues<T>(): T {
   preferences ??= (() => { try { const parsed: unknown = JSON.parse(process.env.TRUSTED_RAYCAST_PREFERENCES ?? '{}'); return parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed as Record<string, unknown> : {} } catch { return {} } })()
