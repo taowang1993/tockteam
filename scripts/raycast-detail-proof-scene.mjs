@@ -34,13 +34,21 @@ const markdown = [
 ].join('\n')
 
 const commandSource = `const React = require('react')
-const { Detail, List, Action, ActionPanel, useNavigation } = require('@raycast/api')
+const { Detail, List, Action, ActionPanel, useNavigation, Icon, Color } = require('@raycast/api')
 const h = React.createElement
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms))
 const label = (title, text) => h(Detail.Metadata.Label, { title, text })
 const metadata = (...rows) => h(Detail.Metadata, null, ...rows)
 const tag = (text, onAction) => h(Detail.Metadata.TagList.Item, { text, onAction })
 const tags = (...items) => h(Detail.Metadata.TagList, { title: 'Proof Tags' }, ...items)
+const artwork = () => [
+  h(Detail.Metadata.Label, { title: 'Artwork Label', text: { value: 'Colored Label', color: Color.Red },
+    icon: { source: Icon.Star, tintColor: Color.Blue } }),
+  h(Detail.Metadata.TagList, { title: 'Artwork Tags' }, h(Detail.Metadata.TagList.Item, {
+    text: 'Artwork Tag', icon: { source: Icon.Star, tintColor: Color.Blue },
+    color: { light: Color.Red, dark: Color.Blue, adjustContrast: false },
+  })),
+]
 
 function SelectedDetails() {
   const [selection, setSelection] = React.useState('Waiting for First Row')
@@ -67,6 +75,7 @@ function SelectedDetails() {
         label('Retired Tag Calls', 'Retired Tag Calls ' + retiredCalls),
         label('Current Tag Calls', 'Current Tag Calls ' + currentCalls),
         tags(tag('Current Tag', () => setCurrentCalls(count => count + 1))),
+        ...artwork(),
       ),
     }) }),
   )
@@ -93,6 +102,7 @@ exports.default = function Command() {
       h(Detail.Metadata.Separator),
       label('Tag Status', status),
       tags(tag('Static <b>Tag</b>'), tag('Retry Tag', retry)),
+      ...artwork(),
     ),
     actions: h(ActionPanel, null,
       h(Action, { title: 'Show Selected Detail', onAction: () => push(h(SelectedDetails)) }),
@@ -102,14 +112,14 @@ exports.default = function Command() {
 }
 `
 
-const digest = '3c1bb330830d40c0fe356a44fe78924477c41b459ee040b19483fff2740f3d33'
+const digest = '2859898259e2e584a3ed053a85603aa651c6795eb680f01bcbf3b67ed0a7cba3'
 const sourceSeal = {
   schemaVersion: 1,
-  sha256: 'ef42d20f1355cff509b18ed2c581036d4c9d0c18916d941212fc1a06fbc08a2b',
+  sha256: '453e7b69216abf7641e06a5866559c50dcd1b2d142e695342d6aa34786bde9d8',
   files: 2,
   directories: 1,
   symlinks: 0,
-  bytes: 3546,
+  bytes: 4039,
 }
 
 export function prepareDetailProof(fixture, userData) {
@@ -193,6 +203,65 @@ function readSelectedDetail() {
   }
 }
 
+export async function readDetailMetadataArtwork(selected = false) {
+  await document.fonts.ready
+  const roots = document.querySelectorAll(selected ? '[aria-label="Selected Item Detail"]' : '[aria-label="Extension Detail"]')
+  const root = roots.length === 1 ? roots[0] : null
+  const panels = root?.querySelectorAll('[aria-label="Detail Metadata"]') ?? []
+  const panel = panels.length === 1 ? panels[0] : null
+  const row = [...(panel?.querySelectorAll('dl') ?? [])].find(node => node.querySelector('dt')?.textContent === 'Artwork Label')
+  const label = row?.querySelector('dd[data-slot="detail-metadata-value"]')
+  const tag = [...(panel?.querySelectorAll('[data-slot="detail-metadata-value"]') ?? [])].find(node => node.textContent === 'Artwork Tag')
+  const rgba = color => {
+    const canvas = document.createElement('canvas'); canvas.width = canvas.height = 1
+    const context = canvas.getContext('2d', { willReadFrequently: true })
+    if (!context) return null
+    context.fillStyle = color; context.fillRect(0, 0, 1, 1)
+    return [...context.getImageData(0, 0, 1, 1).data]
+  }
+  const value = node => {
+    if (!node) return null
+    const frame = node.querySelector('[data-slot="detail-metadata-icon"]'), image = frame?.querySelector('img')
+    const paint = frame?.querySelector('[data-grid-image-tint]'), rect = frame?.getBoundingClientRect(), style = getComputedStyle(node)
+    return { text: node.textContent, color: style.color, colorRgba: rgba(style.color),
+      background: style.backgroundColor, backgroundRgba: rgba(style.backgroundColor),
+      icon: frame && image && paint && rect ? { width: rect.width, height: rect.height,
+        insideViewport: rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight,
+        decoded: image.complete && image.naturalWidth > 0 && image.naturalHeight > 0,
+        naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
+        tintRgba: rgba(getComputedStyle(paint).backgroundColor), maskPresent: getComputedStyle(paint).maskImage !== 'none' } : null }
+  }
+  const observed = { selected, width: innerWidth, height: innerHeight, dpr: devicePixelRatio,
+    appearance: document.documentElement.style.colorScheme, skinId: document.documentElement.dataset.tockteamSkin ?? null,
+    rootCount: roots.length, metadataCount: panels.length, errors: root?.querySelectorAll('[data-detail-metadata-error="true"]').length ?? 0,
+    label: value(label), tag: value(tag) }
+  return { ...observed, ready: observed.rootCount === 1 && observed.metadataCount === 1 && observed.errors === 0
+    && observed.label?.icon?.decoded === true && observed.tag?.icon?.decoded === true }
+}
+
+async function observeMetadataArtwork(page, selected, phase, shot) {
+  const scope = selected ? 'selected' : 'standalone'
+  phase('detail-' + scope + '-metadata-artwork')
+  const value = await waitFor(() => page.evaluate(readDetailMetadataArtwork, selected), value => value.ready, 10000)
+  assert.deepEqual([value.width, value.height, value.dpr], [1512, 949, 2])
+  assert.equal(value.appearance, 'dark'); assert.equal(value.skinId, null)
+  assert.equal(value.label.text, 'Colored Label'); assert.equal(value.tag.text, 'Artwork Tag')
+  const red = color => color?.length === 4 && color[0] > color[1] && color[0] > color[2] && color[3] === 255
+  const blue = color => color?.length === 4 && color[2] > color[0] && color[2] > color[1] && color[3] === 255
+  assert.ok(red(value.label.colorRgba), 'The label must paint red text')
+  assert.ok(blue(value.tag.colorRgba), 'The dark appearance must paint the tag blue')
+  const background = value.tag.backgroundRgba
+  assert.ok(background?.length === 4 && background[2] > background[0] && background[2] > background[1]
+    && background[3] > 0 && background[3] < 255, 'The dark tag background must retain its translucent blue color')
+  for (const item of [value.label, value.tag]) {
+    assert.deepEqual([item.icon.width, item.icon.height], [16, 16])
+    assert.equal(item.icon.insideViewport, true); assert.equal(item.icon.maskPresent, true)
+    assert.ok(blue(item.icon.tintRgba), 'Both decoded icon masks must paint blue')
+  }
+  await shot('packaged-detail-' + scope + '-metadata-artwork-dark.png')
+  return value
+}
+
 export async function runDetailProof(page, { fixtures, phase, shot, activeChildren, cdp }) {
   const { fixture, identity } = fixtures
   const search = page.locator('#launcher-search')
@@ -234,6 +303,7 @@ export async function runDetailProof(page, { fixtures, phase, shot, activeChildr
     await panel.getByText('Static <b>Tag</b>', { exact: true }).waitFor()
     assert.equal(await panel.getByRole('button', { name: 'Static <b>Tag</b>', exact: true }).count(), 0)
     await shot('packaged-detail-commonmark.png')
+    const standaloneArtwork = await observeMetadataArtwork(page, false, phase, shot)
     let narrow
     try {
       await cdp.send('Emulation.setDeviceMetricsOverride', { width: 480, height: 949, deviceScaleFactor: 2, mobile: false })
@@ -298,6 +368,7 @@ export async function runDetailProof(page, { fixtures, phase, shot, activeChildr
     const completed = await waitFor(() => page.evaluate(readSelectedDetail), state => state.counts.includes('Current Tag Calls 1'), 5000)
     await retiredAlert.waitFor({ state: 'hidden' })
     assert.deepEqual(completed.counts, ['Retired Tag Calls 0', 'Current Tag Calls 1'])
+    const selectedArtwork = await observeMetadataArtwork(page, true, phase, shot)
     await shot('packaged-detail-selected-tag.png')
 
     await button('Back').click()
@@ -317,7 +388,7 @@ export async function runDetailProof(page, { fixtures, phase, shot, activeChildr
     await waitFor(activeChildren, children => children.length === 0, 15000)
     assert.deepEqual(fingerprintMacBundle(fixture), identity.sourceSeal)
     assert.deepEqual(externalRequests, [])
-    return { children: [child], loadedRenderer, semantic, narrow,
+    return { children: [child], loadedRenderer, semantic, narrow, metadataArtwork: { standalone: standaloneArtwork, selected: selectedArtwork },
       retry: { initialTag, firstPending, failed, secondPending, recovered },
       stale: { before, changed, elapsedMs, acknowledged, retiredError, completed }, back, deepRejection, externalRequests }
   } finally {
