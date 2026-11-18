@@ -1,0 +1,9 @@
+# Window-Close Component Acceptance
+
+The documented `closeMainWindow` component behavior is verified. Default, immediate and suspended options, exact-owner hide, sibling refusal, query/root transitions, caller continuation after Main reported the window hidden, and Back flows have retained owned Desktop and installed evidence. This reconciliation adds no new runtime result and does not replay the accepted checks.
+
+The component’s generic final keyboard/accessibility/human gates are retained under the open release issue `tockteam-qwzg.7` and final clauses 128–130. The approved plan places the coordinated current-build, Desktop and disposable-install barrier there. Keeping those shared gates on the component as a prerequisite for that same release barrier creates a circular completion dependency. None of those gates is waived: only the verified component may close, while full clause 58 and overall acceptance remain unverified.
+
+The accepted [Window Options report](/Users/taowang/Documents/Codex/2026-10-31/read/work/current-window-options.noindex-Ew2oUh/report.md) records actual Main hidden-state readbacks, normal quits and cleanup. `hideEventAt` remains null; physical input, WindowServer, VoiceOver and human acceptance are not claimed. Tinycast lists the public API without specifying an additional compositor event. The inherited package is not a whole-current-source build.
+
+Root and an independent reviewer applied all three review references and found zero material issues with this explicit gate migration. The [proof JSON](2026-11-18-raycast-window-close-component-acceptance.json) preserves both exact original acceptance texts, their revised locations, the primary plan/Tinycast pins and retained receipt hashes. The compatibility ledger, its prior receipts, clause statuses, scope and three exclusions remain unchanged.
