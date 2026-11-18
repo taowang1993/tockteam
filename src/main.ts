@@ -3020,7 +3020,7 @@ function initializeLauncher(): void {
             const matches = request.kind === 'text' ? value === (content === undefined ? null : text)
               : value !== null && typeof value === 'object' && value.text === text && value.html === content?.html && value.file === content?.file
             const privacyMatches = typeof copied === 'object' && copied.kind === 'copy' && copied.concealed
-              ? clipboard.availableFormats().includes('org.nspasteboard.ConcealedType') : true
+              ? clipboard.has('org.nspasteboard.ConcealedType') : true
             const image = content?.file === join(assetsPath, 'clipboard-image.png') ? clipboard.readImage().getSize() : undefined
             if (!live() || !matches || !privacyMatches || image && (image.width !== 1 || image.height !== 1)
               || content === undefined && clipboard.availableFormats().length !== 0) throw Error('Clipboard did not match the expected fixture')

@@ -47,7 +47,7 @@ function fixture(t: TestContext) {
   const candidate: Parameters<Factory>[2] = install.snapshotTo(snapshot, 'show'), assets = join(snapshot, 'assets')
   const owner = { webContentsId: 71 }, frame = {}, catalog = { idOf: () => 'legacy' }
   const state = { closed: false, contentsClosed: false, current: true, frame, url: 'file:///owned/launcher.html', role: 'launcher',
-    value: undefined as Value, formats: [] as string[], imageWidth: 1, imageHeight: 1 }
+    value: undefined as Value, formats: [] as string[], concealedMarker: false, imageWidth: 1, imageHeight: 1 }
   const contents = { id: 71, get mainFrame() { return state.frame }, isDestroyed: () => state.contentsClosed, getURL: () => state.url }
   const window = { webContents: contents, isDestroyed: () => state.closed }
   const calls: string[] = [], wires: UserRaycastClipboardWrite[] = []
@@ -61,8 +61,9 @@ function fixture(t: TestContext) {
     readUserRaycastClipboard, requestUserRaycastClipboardWrite, snapshotUserRaycastClipboardWrite,
     trustedCandidateRoot: '/owned/trusted', userRaycastClipboardPreparer: {},
     clipboard: {
-      writeText: (text: string) => { calls.push('copy'); state.value = { text }; state.formats = ['text/plain'] },
+      writeText: (text: string) => { calls.push('copy'); state.value = { text }; state.formats = ['text/plain']; state.concealedMarker = false },
       availableFormats: () => { calls.push('formats'); return state.formats },
+      has: (format: string) => { calls.push(`has:${format}`); return format === 'org.nspasteboard.ConcealedType' && state.concealedMarker },
       readText: () => { calls.push('text'); return state.value?.text ?? '' },
       readHTML: () => { calls.push('html'); return state.value?.html ?? '' },
       read: () => { calls.push('file'); return state.value?.file ? pathToFileURL(state.value.file).href : '' },
@@ -75,8 +76,9 @@ function fixture(t: TestContext) {
         ...(request.content.html === undefined ? {} : { html: request.content.html }),
         ...(request.content.file === undefined ? {} : { file: request.content.file }) }
       state.formats = request.kind === 'clear' ? [] : ['text/plain',
-        ...(request.content.html === undefined ? [] : ['text/html']),
-        ...(request.concealed ? ['org.nspasteboard.ConcealedType'] : [])]
+        ...(request.kind === 'copy' && request.content.html !== undefined ? ['text/html'] : []),
+        ...(request.kind === 'copy' && request.concealed ? ['org.nspasteboard.ConcealedType'] : [])]
+      state.concealedMarker = request.kind === 'copy' && request.concealed
       return true
     },
   }
@@ -154,6 +156,7 @@ test('reads return only the expected owned value and verify rich privacy and ima
   await assert.rejects(async () => f.read(p), /expected fixture/u)
   await p.write!(f.owner, { kind: 'copy', content: { text: 'Owned Rich Clipboard Text', html: '<p>Owned <strong>Rich Clipboard Text</strong></p>' }, concealed: true }, f.current)
   f.state.formats = ['text/plain', 'text/html']
+  f.state.concealedMarker = false
   await assert.rejects(async () => f.read(p, 'content'), /expected fixture/u)
   await p.write!(f.owner, { kind: 'copy', content: { file: join(f.assets, 'clipboard-image.png') }, concealed: false }, f.current)
   f.state.imageWidth = 2
@@ -161,6 +164,17 @@ test('reads return only the expected owned value and verify rich privacy and ima
   await p.write!(f.owner, { kind: 'clear' }, f.current)
   f.state.formats = ['unknown/type']
   await assert.rejects(async () => f.read(p), /expected fixture/u)
+})
+
+test('rich clipboard proof reads the concealed marker separately from standard available formats', async t => {
+  const f = fixture(t), p = f.bind()
+  const expected = { text: 'Owned Rich Clipboard Text', html: '<p>Owned <strong>Rich Clipboard Text</strong></p>' }
+  await p.write!(f.owner, { kind: 'copy', content: expected, concealed: true }, f.current)
+  f.state.formats = ['text/plain', 'text/html']
+  assert.deepEqual(f.state.formats, ['text/plain', 'text/html'])
+  assert.equal(f.state.concealedMarker, true)
+  assert.deepEqual(await f.read(p, 'content'), expected)
+  assert.ok(f.calls.includes('has:org.nspasteboard.ConcealedType'), 'Main must query the native marker independently')
 })
 
 test('quitting, source changes, background commands and aborted reads retain no clipboard authority', async t => {
