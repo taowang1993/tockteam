@@ -3985,6 +3985,62 @@
       },
       "observation": "One private Applications copy used current Action.Open, legacy OpenAction, and direct open(target, explicit owned .app path) in the same original SDK session. Three Main replies and child outcomes succeeded and matched three actual viewer open-file receipts for the same 73-byte test document; current/legacy callbacks verified the original target. Both normal quits and full observed cleanup passed.",
       "limit": "Finite PARTIAL actual explicit-owned-application-path evidence only. No OpenWith chooser, default app, name/bundle-ID, Finder/Trash, clipboard, physical/WindowServer/accessibility/VoiceOver/human or full-family acceptance. Viewer visible/focused was observed but its display location was not recorded; launcher capture geometry is emulated. Main retains an unattributed sender-unavailable warning; empty renderer errors do not establish universally clean application output."
+    },
+    "current-installed-owned-clipboard-copy-clear": {
+      "tier": "installed",
+      "status": "partial",
+      "signedProduct": "d97f3fab00f590402f7e2ad0f60732bbb811974c",
+      "inheritedSignedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+      "proofHead": "d97f3fab00f590402f7e2ad0f60732bbb811974c",
+      "sourceRevision": "d97f3fab00f590402f7e2ad0f60732bbb811974c",
+      "clauses": [
+        41,
+        78,
+        81
+      ],
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-clipboard/proof.json",
+        "bytes": 12075,
+        "sha256": "f79660b67e7dc539e7191ec756490a18b67869e6a8854fed9a4aaad820ca9662"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-clipboard.md",
+        "bytes": 6859,
+        "sha256": "41440da7b03f739a5fe11d7d82a3b8130e25fd57e11dcc220e60ea459ad9ff10"
+      },
+      "captures": [
+        {
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-clipboard/owned-clipboard-ready-dark.png",
+          "bytes": 592910,
+          "sha256": "1b5bd0932881efc19c551e8226db042b01c61470a66147127d9e7bacd9966396",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-clipboard/owned-clipboard-completed-dark.png",
+          "bytes": 596879,
+          "sha256": "e4c26c91b2075db3e72ea7cf17b213e4be116ae063ee97edf9cd262d85f983cb",
+          "pixels": [
+            3024,
+            1898
+          ]
+        }
+      ],
+      "packageProof": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-C2hoNN/result.json",
+        "bytes": 21802,
+        "sha256": "b0d7cfde87c0d06f32d714202febe04f0b40321a32b619a81a71e9c288b6f89a",
+        "sourceRevision": "d97f3fab00f590402f7e2ad0f60732bbb811974c",
+        "sdkApiSourceRevision": "9cd4a8013388cc81600b4acf0247649bda323738",
+        "nativeSourceRevision": "a604b6ab000bc4bc0d8ad303dac5d6a47b7c959a",
+        "frontendSourceRevision": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+        "signatureVerified": true,
+        "wholeAppBuiltFromCurrentSource": false
+      },
+      "observation": "One private Applications copy and original SDK session passed eight current/legacy plain copy callbacks, number, rich text/HTML/privacy, owned text/image files, clear and final text. All exact native requests, replies, child outcomes and provider-derived SDK readback statuses succeeded. Normal quit and complete observed cleanup passed.",
+      "limit": "Finite positive Main/SDK path evidence only. No independent OS pasteboard observer, image pixel proof, permission-denial, paste, selected-text, Finder selection, exhaustive formats, physical placement, accessibility/VoiceOver/human or full-family acceptance. Geometry emulated; retained unattributed Main sender-unavailable warning. Original clipboard not saved/restored; wholeAppBuiltFromCurrentSource:false."
     }
   },
   "clauses": [
@@ -6698,7 +6754,8 @@
         "current-clipboard-quit-receipts",
         "retained-eight-action-finite-acceptances",
         "retained-open-with-chooser-source",
-        "current-installed-owned-application-open"
+        "current-installed-owned-application-open",
+        "current-installed-owned-clipboard-copy-clear"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9295,7 +9352,8 @@
         ]
       },
       "otherReceipts": [
-        "current-clipboard-quit-receipts"
+        "current-clipboard-quit-receipts",
+        "current-installed-owned-clipboard-copy-clear"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9498,7 +9556,9 @@
           "current-seven-guarded"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "current-installed-owned-clipboard-copy-clear"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [
@@ -15068,6 +15128,22 @@
     "partialClauses": [
       41,
       85
+    ],
+    "sourceAuditReexecuted": false,
+    "wholeGoalComplete": false
+  },
+  "installedClipboardAcceptance": {
+    "priorLedger": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/clipboard-publication.noindex-Mp9PIN/ledger.before.json",
+      "bytes": 727332,
+      "sha256": "ecf2673963026ec4fae657f6f85ee2afa4ae6a7132bda9400904060a6adf770a"
+    },
+    "receipt": "current-installed-owned-clipboard-copy-clear",
+    "proofHead": "d97f3fab00f590402f7e2ad0f60732bbb811974c",
+    "partialClauses": [
+      41,
+      78,
+      81
     ],
     "sourceAuditReexecuted": false,
     "wholeGoalComplete": false

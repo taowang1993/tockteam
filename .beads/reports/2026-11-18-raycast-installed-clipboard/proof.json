@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "current-installed-owned-clipboard-copy-clear",
+  "tier": "installed",
+  "status": "partial",
+  "publication": {
+    "method": "existing exclusive proof-last publisher",
+    "allowlist": [
+      "owned-clipboard-ready-dark.png",
+      "owned-clipboard-completed-dark.png",
+      "proof.json"
+    ],
+    "rawRunnerPublication": false
+  },
+  "sourceRevision": "d97f3fab00f590402f7e2ad0f60732bbb811974c",
+  "wholeAppBuiltFromCurrentSource": false,
+  "wholeGoalComplete": false,
+  "scope": {
+    "summary": "Finite current Main/provider proof for eight clipboard copy/read/readText/clear cases in one private installed application copy and one original command session.",
+    "systemInstallation": false,
+    "singlePrivateInstallation": true,
+    "fullProductBuildPerformed": false,
+    "fixture": {
+      "extensionId": "owned-clipboard-proof",
+      "command": "show",
+      "title": "Show Clipboard Proof",
+      "mode": "view",
+      "digest": "607018cca62a997cee05eb8c79dfa3716ed1cc6b956574882b34a696b3f4d8d0"
+    },
+    "originalClipboardContentsPreserved": false,
+    "clipboardBackupOrRestorePerformed": false,
+    "finalExpectedText": "TockLauncher Clipboard Check Complete"
+  },
+  "authorization": {
+    "originalApprovalCall": "814664",
+    "consumed": true,
+    "requestedEffects": "Replace clipboard with fixed test data, clear it, and finish with known test text.",
+    "rawRunAssertion": {
+      "requiredFlag": "--owned-clipboard-approved",
+      "supplied": true,
+      "approvalReceiptVerified": false,
+      "originalContentsPreserved": false
+    }
+  },
+  "package": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-C2hoNN/result.json",
+    "sha256": "b0d7cfde87c0d06f32d714202febe04f0b40321a32b619a81a71e9c288b6f89a",
+    "signatureVerified": true,
+    "wholeAppBuiltFromCurrentSource": false,
+    "fullProductBuildPerformed": false,
+    "mainSourceRevision": "d97f3fab00f590402f7e2ad0f60732bbb811974c",
+    "sdkApiSourceRevision": "9cd4a8013388cc81600b4acf0247649bda323738",
+    "nativeSourceRevision": "a604b6ab000bc4bc0d8ad303dac5d6a47b7c959a",
+    "refreshedFrontendSourceRevision": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+    "originalPackedPayloadPreserved": true
+  },
+  "observation": {
+    "sessionId": "6435c068-7388-4d40-b1cf-377b5fa77239",
+    "sameOriginalSession": true,
+    "appPid": 69909,
+    "commandChild": "71086:Wed Nov 18 15:42:17 2026",
+    "steps": [
+      {
+        "caseId": "current-action-copy",
+        "api": "current Action.CopyToClipboard",
+        "status": "Current Action Copy Succeeded",
+        "revision": 0,
+        "eventId": "action-0",
+        "requestId": "native-1",
+        "requestMatchesExpected": true,
+        "requestSucceeded": true,
+        "childOutcomeSucceeded": true
+      },
+      {
+        "caseId": "legacy-action-copy",
+        "api": "legacy CopyToClipboardAction",
+        "status": "Legacy Action Copy Succeeded",
+        "revision": 1,
+        "eventId": "action-1",
+        "requestId": "native-2",
+        "requestMatchesExpected": true,
+        "requestSucceeded": true,
+        "childOutcomeSucceeded": true
+      },
+      {
+        "caseId": "direct-number-copy",
+        "api": "Clipboard.copy(42)",
+        "status": "Direct Number Copy Succeeded",
+        "revision": 2,
+        "eventId": "action-2",
+        "requestId": "native-3",
+        "requestMatchesExpected": true,
+        "requestSucceeded": true,
+        "childOutcomeSucceeded": true
+      },
+      {
+        "caseId": "rich-text-copy",
+        "api": "rich text/HTML with concealed/transient options",
+        "status": "Rich Text Copy Succeeded",
+        "revision": 3,
+        "eventId": "action-3",
+        "requestId": "native-4",
+        "requestMatchesExpected": true,
+        "requestSucceeded": true,
+        "childOutcomeSucceeded": true
+      },
+      {
+        "caseId": "owned-text-file-copy",
+        "api": "owned text asset file copy",
+        "status": "Owned Text File Copy Succeeded",
+        "revision": 4,
+        "eventId": "action-4",
+        "requestId": "native-5",
+        "requestMatchesExpected": true,
+        "requestSucceeded": true,
+        "childOutcomeSucceeded": true,
+        "targetPath": "/private/tmp/raycast-packaged-desktop.noindex-roJgq1/user-data/tmp/tockteam-user-raycast-moq4ii/source/assets/clipboard-document.txt"
+      },
+      {
+        "caseId": "owned-image-file-copy",
+        "api": "owned image asset file copy",
+        "status": "Owned Image File Copy Succeeded",
+        "revision": 5,
+        "eventId": "action-5",
+        "requestId": "native-6",
+        "requestMatchesExpected": true,
+        "requestSucceeded": true,
+        "childOutcomeSucceeded": true,
+        "targetPath": "/private/tmp/raycast-packaged-desktop.noindex-roJgq1/user-data/tmp/tockteam-user-raycast-moq4ii/source/assets/clipboard-image.png"
+      },
+      {
+        "caseId": "clipboard-clear",
+        "api": "Clipboard.clear()",
+        "status": "Clipboard Clear Succeeded",
+        "revision": 6,
+        "eventId": "action-6",
+        "requestId": "native-7",
+        "requestMatchesExpected": true,
+        "requestSucceeded": true,
+        "childOutcomeSucceeded": true
+      },
+      {
+        "caseId": "final-text-copy",
+        "api": "final text copy/readText",
+        "status": "Final Text Copy Succeeded",
+        "revision": 7,
+        "eventId": "action-7",
+        "requestId": "native-8",
+        "requestMatchesExpected": true,
+        "requestSucceeded": true,
+        "childOutcomeSucceeded": true
+      }
+    ],
+    "oneOriginalSession": true,
+    "nativeRequestsAndAcksObserved": true,
+    "sdkReadbackStatusesPassed": true,
+    "readbackSource": "App clipboard provider flow; values are not independently recorded.",
+    "clipboardValuesRecorded": false,
+    "clipboardReadValuesRecorded": false,
+    "independentOsClipboardObservation": false,
+    "imagePixelProof": false,
+    "completionStatus": "TockLauncher Clipboard Check Complete"
+  },
+  "captures": [
+    {
+      "file": "owned-clipboard-ready-dark.png",
+      "bytes": 592910,
+      "sha256": "1b5bd0932881efc19c551e8226db042b01c61470a66147127d9e7bacd9966396",
+      "cssPixels": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "pngPixels": [
+        3024,
+        1898
+      ],
+      "colorScheme": "dark",
+      "geometryEmulated": true,
+      "skin": null,
+      "mode": "composed-packaged-launcher",
+      "bodySkin": null,
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-clipboard/owned-clipboard-ready-dark.png"
+    },
+    {
+      "file": "owned-clipboard-completed-dark.png",
+      "bytes": 596879,
+      "sha256": "e4c26c91b2075db3e72ea7cf17b213e4be116ae063ee97edf9cd262d85f983cb",
+      "cssPixels": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "pngPixels": [
+        3024,
+        1898
+      ],
+      "colorScheme": "dark",
+      "geometryEmulated": true,
+      "skin": null,
+      "mode": "composed-packaged-launcher",
+      "bodySkin": null,
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-clipboard/owned-clipboard-completed-dark.png"
+    }
+  ],
+  "cleanup": {
+    "passed": true,
+    "observedActorsRetired": 42,
+    "mainExit": {
+      "code": 0,
+      "signal": null
+    },
+    "securityAgentAppeared": false,
+    "remainingOwned": [],
+    "unownedGroupMatches": [],
+    "unownedMarkerMatches": [],
+    "changedProtectedFiles": [],
+    "temporaryApplicationRemoved": true,
+    "backupCopiesRemoved": true,
+    "profilePreservedEntries": 1374,
+    "profilePreservedSha256": "1e3b5aa7490c213676554cd2e45bffd05b37c54e14822d7cacc90ca3f8b1bab2",
+    "sourceBundleUnchanged": true,
+    "sourceAsarUnchanged": true,
+    "sourceNativeUnchanged": true,
+    "allRecordedSourcePreservationFlagsPassed": true
+  },
+  "mainOutput": {
+    "senderUnavailableWarning": "Error occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable",
+    "cleanOutputClaim": false
+  },
+  "priorAttempts": [
+    {
+      "handle": 88163,
+      "terminalChunk": "70cf42",
+      "code": 1,
+      "consumed": true,
+      "promotedToPass": false,
+      "raw": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-MVQ0a3/transition.noindex/result.json",
+        "bytes": 7213,
+        "sha256": "4033ac848316dc731446e9e0476e33447b40f09ba2b04cb7b8f215aeea649bb3"
+      },
+      "limit": "Inert setup failure before app start; no clipboard effect."
+    },
+    {
+      "handle": 11937,
+      "terminalChunk": "6e4377",
+      "code": 1,
+      "consumed": true,
+      "promotedToPass": false,
+      "raw": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-2pdHKA/transition.noindex/result.json",
+        "bytes": 31618,
+        "sha256": "014cc6d70cc285dd65e910419932cca110599d461152b350274952b0f2616747"
+      },
+      "limit": "First three statuses/native-copy waits only; rich marker proof failed; partial writes occurred, no full eight-case acceptance."
+    }
+  ],
+  "evidence": {
+    "rawRuntimeResult": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-b35Jax/transition.noindex/result.json",
+      "bytes": 43182,
+      "sha256": "5fc95831f15d124640507736d5fc96d7ba2b19926ecaa0f4bebe220ca56a4b4f",
+      "terminal": {
+        "handle": 99116,
+        "chunk": "8cd579",
+        "code": 0,
+        "consumed": true
+      }
+    },
+    "packageReceipt": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-C2hoNN/result.json",
+      "bytes": 21802,
+      "sha256": "b0d7cfde87c0d06f32d714202febe04f0b40321a32b619a81a71e9c288b6f89a"
+    },
+    "approvalCall": "814664",
+    "launchSpec": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-clipboard-native-marker.noindex-4YsvMR/launch-spec.json",
+      "bytes": 25484,
+      "sha256": "acb6b31ff37c9ad5fe74ca1b6deead6bc401e7cf8ce0a21807474fbfa717415f"
+    },
+    "userApproval": {
+      "approval": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-clipboard-native-marker.noindex-4YsvMR/effect-approval.json",
+        "bytes": 3344,
+        "sha256": "56d435974d3f4980b5b594377f262ffc847868538886f525cf1c2811a67aa80f"
+      },
+      "consumption": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-clipboard-native-marker.noindex-4YsvMR/effect-approval-consumption.json",
+        "bytes": 478,
+        "sha256": "2e29ba2ee6ef64c5db83438c74a9c3f6480a04d18bb7323c35736af2c783f324"
+      }
+    },
+    "sourceCompilerClosure": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-clipboard-marker-main-refresh.noindex-YMZHpO/compile-spec.json",
+      "bytes": 1160793,
+      "sha256": "e29c6e20d5a732978232a963982f4c1e6b097d1751ccee95394dbede781fce33"
+    }
+  },
+  "limitations": [
+    "Eight fixed cases in one private install and one Main session only.",
+    "Provider-derived readback/status checks, not an independent OS clipboard observer; raw values are not recorded.",
+    "No image pixel proof.",
+    "No paste, selected-text, Finder-selection, permission-denial, all-format, human, or whole-goal acceptance claim.",
+    "Whole app was not built from current source; no full product build is claimed."
+  ],
+  "sourceFreezeReleased": true,
+  "rootValidation": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-clipboard-native-marker.noindex-4YsvMR/terminal-acceptance-summary.json",
+    "bytes": 12076,
+    "sha256": "d13bc484c8c6c2c9d2bb1dbdd2c70c04159039c8ebc177dbf1d1531a219cf3a0",
+    "criticalPinsVerified": 23,
+    "compileSourcePinsVerified": 1567,
+    "capturesVisuallyReviewed": true,
+    "unrelatedMainWarningRetained": true
+  }
+}
