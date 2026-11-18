@@ -14,7 +14,7 @@ const check = scope => { assert.ok(Date.now()+5000<scope.workEnd); for (const pi
 const pins = result => Object.keys(result.metafile.inputs).filter(name => name !== '<stdin>').map(name => { const path = resolve(repo, name); return { path, sha256: hash(readFileSync(path)) } })
 
 /** Extract unchanged production bindings, not a second implementation of state/dispatch/mutations. */
-export function argumentMainBindings({ commandOwner = false, installationSelection = false, nativeMenu = false, menuRefresh = false, alerts = false, windowCloser = false, selectionReads = false } = {}) {
+export function argumentMainBindings({ commandOwner = false, installationSelection = false, nativeMenu = false, menuRefresh = false, alerts = false, windowCloser = false, selectionReads = false, workbenchEffects = false } = {}) {
   const source = ts.createSourceFile('main.ts', readFileSync(join(repo, 'src/main.ts'), 'utf8'), ts.ScriptTarget.ES2024, true), found = { state: [], open: [], mutate: [], files: [], ...(commandOwner ? { owner: [], close: [] } : {}), ...(installationSelection ? { catalog: [], selection: [], select: [], preferencesGet: [], preferencesUpdate: [], preferencesPick: [], flush: [] } : {}), ...(nativeMenu ? { menuSetup: [], destroyMenu: [], restoreMenus: [] } : {}), ...(menuRefresh ? { refreshSetup: [] } : {}), ...(alerts ? { alertSetup: [], alertPresenter: [] } : {}), ...(windowCloser ? { windowCloserSetup: [], windowCloser: [] } : {}) }
   const shortcutPresenters = []
   const visit = node => {
@@ -51,10 +51,15 @@ export function argumentMainBindings({ commandOwner = false, installationSelecti
     if (ts.isNewExpression(node) && node.expression.getText(source) === 'UserRaycastManager' && ts.isObjectLiteralExpression(node.arguments[0])) for (const property of node.arguments[0].properties) {
       if (ts.isPropertyAssignment(property) && property.name.getText(source) === 'chooseFiles') found.files.push(property.initializer.getText(source))
       if (alerts && ts.isPropertyAssignment(property) && property.name.getText(source) === 'presentAlert') found.alertPresenter.push(property.initializer.getText(source))
+      if (workbenchEffects && ts.isPropertyAssignment(property)) {
+        const key = { selectionReadForSession: 'workbenchSelectionRead', pasteClipboardForSession: 'workbenchPasteClipboard' }[property.name.getText(source)]
+        if (key) (found[key] ??= []).push(property.initializer.getText(source))
+      }
     }
     ts.forEachChild(node, visit)
   }
   visit(source)
+  if (workbenchEffects) for (const name of ['workbenchSelectionRead', 'workbenchPasteClipboard']) assert.equal(found[name]?.length, 1, name)
   if (selectionReads) for (const name of ['selectionHelper', 'applicationSetup', 'selectionSetup', 'selectionCaptureOrigin', 'selectionWindowClear', 'selectionBeforeShow', 'selectionFlush']) assert.equal(found[name]?.length, 1, name)
   for (const values of Object.values(found)) assert.equal(values.length, 1)
   assert.equal(shortcutPresenters.length, 1, 'presentCommandShortcuts')
