@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "current-installed-owned-application-open",
+  "tier": "installed",
+  "status": "partial",
+  "sourceRevision": "ca2c9b15677b11c05d8e896016a49051f05c88f2",
+  "sourceFreezeReleased": true,
+  "wholeAppBuiltFromCurrentSource": false,
+  "wholeGoalComplete": false,
+  "scope": {
+    "summary": "Finite actual Main and native viewer proof for three owned-document opens by explicit application path in one private Applications copy.",
+    "systemInstallation": false,
+    "selectedApplicationKind": "path",
+    "nativeOpenObserved": true,
+    "openWithChooserTested": false,
+    "defaultApplicationTested": false
+  },
+  "fixture": {
+    "extensionId": "owned-application-open-proof",
+    "command": "show",
+    "mode": "view",
+    "digest": "058b72c32de9af7dcfc2e205a9e694899da5f832c1a29612c107d09a392d0d92",
+    "viewerApp": "/private/tmp/raycast-packaged-desktop.noindex-q7gofR/owned-viewer/TockLauncher File Check.app",
+    "document": {
+      "basename": "owned-document.txt",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-q7gofR/user-data/tmp/tockteam-user-raycast-DnWUze/source/assets/owned-document.txt",
+      "bytes": 73,
+      "sha256": "d33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754"
+    },
+    "callbacks": {
+      "currentActionOpen": "onOpen checked the exact original target and updated the status.",
+      "legacyOpenAction": "onOpen checked the exact original target and updated the status.",
+      "directOpen": "Called open(target, appPath) with the same target and viewer path."
+    }
+  },
+  "observation": {
+    "sessionId": "da06b3a1-b217-4f7b-a242-d52db45016c8",
+    "sameOriginalSession": true,
+    "originalCommandChild": "35660:Wed Nov 18 08:31:34 2026",
+    "steps": [
+      {
+        "title": "Open With Viewer",
+        "api": "current Action.Open",
+        "status": "Current Action.Open Succeeded",
+        "revision": 0,
+        "eventId": "action-0",
+        "requestId": "native-1",
+        "requestSucceeded": true,
+        "childOutcomeSucceeded": true,
+        "viewerSequence": 1
+      },
+      {
+        "title": "Legacy Open With Viewer",
+        "api": "legacy OpenAction",
+        "status": "Legacy OpenAction Succeeded",
+        "revision": 1,
+        "eventId": "action-1",
+        "requestId": "native-2",
+        "requestSucceeded": true,
+        "childOutcomeSucceeded": true,
+        "viewerSequence": 2
+      },
+      {
+        "title": "Open With Viewer API",
+        "api": "direct open(target, appPath)",
+        "status": "Direct Open API Succeeded",
+        "revision": 2,
+        "eventId": "action-2",
+        "requestId": "native-3",
+        "requestSucceeded": true,
+        "childOutcomeSucceeded": true,
+        "viewerSequence": 3
+      }
+    ],
+    "viewerReceipts": {
+      "ready": {
+        "visible": false,
+        "focused": false
+      },
+      "receivedCount": 3,
+      "allReceivedSameTarget": true,
+      "allReceivedBytes": 73,
+      "allReceivedSha256": "d33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754",
+      "allReceivedVisible": true,
+      "allReceivedFocused": true,
+      "normalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "displayIdOrPlacementRecorded": false
+    },
+    "launcherStatus": {
+      "before": "File Opening Ready",
+      "after": "Direct Open API Succeeded",
+      "afterActionLabel": "Action Complete"
+    }
+  },
+  "evidence": {
+    "rawRuntimeResult": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-9hWWK7/transition.noindex/result.json",
+      "bytes": 51308,
+      "sha256": "1ed7a9a0f2394e2eef2519073d61d3172534c02eb26d98937afff1dec4cf8eab",
+      "terminal": {
+        "handle": 14605,
+        "chunk": "a2fd88",
+        "code": 0,
+        "consumed": true
+      }
+    },
+    "terminalAcceptanceSummary": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-open-session-tests/terminal-acceptance-summary.json",
+      "bytes": 13286,
+      "sha256": "a6c312d210c09a3842c74a8e2d680b5b415865b42a39d0d4a0580a18a0f9a09c"
+    },
+    "signedPackage": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-s4pxHb/result.json",
+      "bytes": 21730,
+      "sha256": "91f75b562fa84da115c06e99abb55c73000f7d0fcff40faf2ae1826cef702e22",
+      "signatureVerified": true,
+      "wholeAppBuiltFromCurrentSource": false,
+      "mainSourceRevision": "ca2c9b15677b11c05d8e896016a49051f05c88f2",
+      "sdkApiSourceRevision": "9cd4a8013388cc81600b4acf0247649bda323738",
+      "nativeSourceRevision": "a604b6ab000bc4bc0d8ad303dac5d6a47b7c959a",
+      "frontendSourceRevision": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+      "asarSha256": "b0e384555c40b5b16170d79cb9927412ebd67b2b02215a8ef61fc0ddef788e09",
+      "nativeSha256": "895eac165f6ad382a6833a037aa4e69eb68624e662038c456fbbe4f028fb786f",
+      "packageBundleSha256": "0a17e39803d21e964b1526333888f2fce4b0d2221441f0034d92022cc614f64f"
+    },
+    "preparedViewer": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-open-viewer-validation.noindex-1Dnywi/prepared.json",
+      "bytes": 21308,
+      "sha256": "8c23675c1e9bee3834d1b0010f5b13f146686af5c46be9a0cad4f849544a72cb",
+      "viewerSignatureVerified": true,
+      "viewerBundleSha256": "1a2c23cb574c389c97f990db6d94c7f988e38863b3af55a561a074c6db408474"
+    },
+    "readOnlyViewerValidation": {
+      "inner": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-open-viewer-validation.noindex-1Dnywi/validation-result.json",
+        "bytes": 6196,
+        "sha256": "38022e577bb84ec41c6a753f4f07fc851c3cacc71f1a5b43984a1876ecf6551d",
+        "failure": null,
+        "sourcePinsChecked": 18262,
+        "rawSourceSignatureReverified": false,
+        "appLaunched": false,
+        "nativeAcceptance": false
+      },
+      "outer": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-open-viewer-validation.noindex-1Dnywi/validation-outer-result.json",
+        "bytes": 1521,
+        "sha256": "9b5e62292a89dd7a561d227d4a7a65035bc53858843bef46181e36f0b67301c8",
+        "failure": null,
+        "ownedGroupRetired": true,
+        "securityObservations": 0
+      }
+    },
+    "launchSpec": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-open-session-tests/runtime-launch-spec-ready.json",
+      "bytes": 10156,
+      "sha256": "3ba101ed8fadca001958af8e5b998ebaa49e2296fd1a92225fe8010430b15cda"
+    },
+    "userApproval": {
+      "approval": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-open-session-tests/effect-approval.json",
+        "bytes": 1046,
+        "sha256": "fccb622342074e98f4ff4acd4ff6862cec179e59d07200f0bffce5a2c23369ea",
+        "questionItemId": "[\"request_user_input_async\",\"call_5325eff36c0242c6816be730aa715564\",0]",
+        "question": "May I run the automatic file-opening check on your Mac’s main screen now? It opens only our test document three times in a temporary viewer, then quits and removes both test apps. No file choices are needed. Please keep the Mac unlocked.",
+        "answer": "Run the Opening Check",
+        "approved": true
+      },
+      "consumption": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-open-session-tests/effect-approval-consumption.json",
+        "bytes": 330,
+        "sha256": "101afae3c97697cd25a6acbe9a44bf5e0669c25d9cd4ae72cf2a36b912e4195a",
+        "originalHandle": 14605,
+        "consumed": true
+      },
+      "rawResultAssertion": {
+        "requiredFlag": "--owned-application-open-approved",
+        "supplied": true,
+        "approvalReceiptVerified": false
+      }
+    }
+  },
+  "cleanup": {
+    "observedActorsRetired": 48,
+    "mainExit": {
+      "code": 0,
+      "signal": null
+    },
+    "viewerExit": {
+      "code": 0,
+      "signal": null
+    },
+    "securityAgentAppeared": false,
+    "remainingOwned": [],
+    "unownedGroupMatches": [],
+    "unownedMarkerMatches": [],
+    "changedProtectedFiles": [],
+    "mainAppRemoved": true,
+    "viewerAppRemoved": true,
+    "mainProfilePreservedEntries": 1373,
+    "mainProfilePreservedSha256": "23262288b0d605fcabf39b89877cf5a696b9539e6b47823c39869c8e10241754",
+    "sourceBundleUnchanged": true,
+    "sourceAsarUnchanged": true,
+    "sourceNativeUnchanged": true,
+    "allSourcePinsVerified": 18262,
+    "gitClean": true
+  },
+  "captures": [
+    {
+      "publicationPath": "2026-11-18-raycast-installed-application-open/owned-application-open-ready-dark.png",
+      "sourcePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-9hWWK7/transition.noindex/unpublished/owned-application-open-ready-dark.png",
+      "bytes": 443137,
+      "sha256": "e4cc986ed8acc012db5fbeae86c7de3efe1d38fae93b1858e76958f8b663a555",
+      "cssPixels": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "pngPixels": [
+        3024,
+        1898
+      ],
+      "colorScheme": "dark",
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "state": "File Opening Ready",
+      "rootViewed": true,
+      "skin": null,
+      "bodySkin": null
+    },
+    {
+      "publicationPath": "2026-11-18-raycast-installed-application-open/owned-application-open-completed-dark.png",
+      "sourcePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-9hWWK7/transition.noindex/unpublished/owned-application-open-completed-dark.png",
+      "bytes": 444587,
+      "sha256": "e884a905b13e4b304d6ecd48f5febb01766fad31790c8527433cfb6d853ffd8f",
+      "cssPixels": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "pngPixels": [
+        3024,
+        1898
+      ],
+      "colorScheme": "dark",
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "state": "Direct Open API Succeeded; Action Complete",
+      "rootViewed": true,
+      "skin": null,
+      "bodySkin": null
+    }
+  ],
+  "history": {
+    "preparationFailuresRemainFailed": true,
+    "r1RawSourceSignatureFailure": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-open-viewer-preparation.noindex-T5Kh8i/preparation-result.json",
+      "sha256": "79cb670abd7737fec4fe2d115d8c19151e657b67737a8361cd85758607721288",
+      "message": "code has no resources but signature indicates they must be present"
+    },
+    "r2LinkCountFailure": {
+      "innerPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-open-viewer-preparation-r2.noindex-3KDo9g/preparation-result.json",
+      "innerSha256": "1cf66bc84af0f87336aaf1e1d2da557d0c72790c1c420466bc4b85b768cfcc46",
+      "outerPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-open-viewer-preparation-r2.noindex-3KDo9g/preparation-outer-result.json",
+      "outerSha256": "e8556d5676e86f5b1820db2ac8b2353610873c0bae68f1392cd953094f2b7442",
+      "diagnosisPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-open-viewer-preparation-r2.noindex-3KDo9g/root-failure-diagnosis.json",
+      "diagnosisSha256": "bcc48b473dd27162dcb5924ec7c406fd23232530c9d0276919eb8cbf6091f1b5",
+      "explanation": "Contents/Resources nlink changed 59 to 60 because the permitted app.asar file was added; the original preparation assertion counted only new directories.",
+      "all15InnerActorsSucceededAndRetired": true,
+      "deepStrictSignatureVerificationSucceeded": true
+    },
+    "successorReadOnlyValidation": "Validated the existing signed viewer without recloning or resigning it."
+  },
+  "mainOutput": {
+    "warnings": [
+      "Error occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable"
+    ],
+    "rendererErrors": [],
+    "failedRequests": [],
+    "universallyCleanOutputClaim": false
+  },
+  "sourceChecks": {
+    "previouslyCommittedChecksAtCa2": "passed before this native run",
+    "freshChecksClaimed": false,
+    "note": "Previously committed ca2 source checks are not rerun or represented as new checks by this report."
+  },
+  "analysis": {
+    "confirmedNewProductBugs": 0,
+    "historicalPreparationFalseNegativeCorrectedSeparately": true,
+    "fullSdkFamilyPromotion": false
+  },
+  "limitations": [
+    "Explicit owned application path only; no Open With chooser, default application, name or bundle-ID selection.",
+    "No Finder, Trash, clipboard, account, or global-input behavior is established.",
+    "Viewer receipts report visible and focused, but no viewer display ID or explicit placement was recorded; actual display location is unverified.",
+    "Captures are launcher-only, dark, and use emulated 1512x949 CSS-pixel geometry at 2x scale; they are not captures of the viewer window.",
+    "No physical geometry, VoiceOver, or human acceptance claim.",
+    "The whole app was not built from current source; no full SDK family or whole-goal completion is claimed.",
+    "The raw Main warning remains despite empty rendererErrors and failedRequests."
+  ],
+  "publication": {
+    "method": "publishTrustedRaycastProofExclusive",
+    "reportPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-application-open.md",
+    "proofPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-application-open/proof.json",
+    "allowlist": [
+      "owned-application-open-ready-dark.png",
+      "owned-application-open-completed-dark.png",
+      "proof.json"
+    ],
+    "proofLinkedLast": true
+  },
+  "clauses": [
+    41,
+    85
+  ],
+  "recordedInvocation": {
+    "reuse": "Existing scripts/raycast-packaged-desktop-proof.mjs original-process supervision, SecurityAgent interruption, private installation, app-scoped CDP, capture and cleanup",
+    "viewer": "Original owned viewer child, hidden startup, exact three matching open-file receipts then normal IPC quit",
+    "requiredNormalExitCode": 0,
+    "wholeAppBuiltFromCurrentSource": false,
+    "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "argv": [
+      "scripts/raycast-packaged-desktop-proof.mjs",
+      "--main-display-authorized",
+      "--disposable-installed",
+      "--single-install",
+      "--owned-application-open-only",
+      "--owned-application-open-approved",
+      "--package-proof=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-s4pxHb/result.json",
+      "--package-proof-sha256=91f75b562fa84da115c06e99abb55c73000f7d0fcff40faf2ae1826cef702e22",
+      "--owned-application-open-prepared=/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-open-viewer-validation.noindex-1Dnywi/prepared.json",
+      "--owned-application-open-prepared-sha256=8c23675c1e9bee3834d1b0010f5b13f146686af5c46be9a0cad4f849544a72cb",
+      "--playwright-module=/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json"
+    ],
+    "consumed": true,
+    "rerunAuthorized": false
+  }
+}

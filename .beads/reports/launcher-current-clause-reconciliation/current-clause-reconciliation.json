@@ -3930,6 +3930,61 @@
       },
       "observation": "One fresh private Applications copy received two successful Confirm results (true) in the same original child/session, at alert-1 revision 0 and alert-2 revision 1. Both corresponding child action-0 outcomes succeeded; selected legacy installation/digest/enabled and post-confirm command state were preserved. No primaryAction.onAction callback exists in the fixed fixture.",
       "limit": "Finite PARTIAL private installed proof of unfocused, nonfocusable, nonmodal custom HTML Electron confirmations and action completion only; geometry is emulated. No full Main matrix, primary callback count, AppKit/native-modal/default focus/remembered choice/physical input/VoiceOver/human/full-family acceptance. App output retains an unattributed sender-unavailable refusal; renderer errors and failed requests being empty do not establish universal error-free output."
+    },
+    "current-installed-owned-application-open": {
+      "tier": "installed",
+      "status": "partial",
+      "signedProduct": "ca2c9b15677b11c05d8e896016a49051f05c88f2",
+      "inheritedSignedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+      "proofHead": "ca2c9b15677b11c05d8e896016a49051f05c88f2",
+      "sourceRevision": "ca2c9b15677b11c05d8e896016a49051f05c88f2",
+      "clauses": [
+        41,
+        85
+      ],
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-application-open/proof.json",
+        "bytes": 15452,
+        "sha256": "d92106045302f5952eb9bd0a660c3e2e4745cc3e2dbf910de96fb96675edefc1"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-application-open.md",
+        "bytes": 4031,
+        "sha256": "105c4f7813dd6c43e18e5bca5546aaf47f477f3321767a68b8bc0ec376772df7"
+      },
+      "captures": [
+        {
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-application-open/owned-application-open-ready-dark.png",
+          "bytes": 443137,
+          "sha256": "e4cc986ed8acc012db5fbeae86c7de3efe1d38fae93b1858e76958f8b663a555",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-application-open/owned-application-open-completed-dark.png",
+          "bytes": 444587,
+          "sha256": "e884a905b13e4b304d6ecd48f5febb01766fad31790c8527433cfb6d853ffd8f",
+          "pixels": [
+            3024,
+            1898
+          ]
+        }
+      ],
+      "packageProof": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-s4pxHb/result.json",
+        "bytes": 21730,
+        "sha256": "91f75b562fa84da115c06e99abb55c73000f7d0fcff40faf2ae1826cef702e22",
+        "sourceRevision": "ca2c9b15677b11c05d8e896016a49051f05c88f2",
+        "sdkApiSourceRevision": "9cd4a8013388cc81600b4acf0247649bda323738",
+        "nativeSourceRevision": "a604b6ab000bc4bc0d8ad303dac5d6a47b7c959a",
+        "frontendSourceRevision": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+        "signatureVerified": true,
+        "wholeAppBuiltFromCurrentSource": false
+      },
+      "observation": "One private Applications copy used current Action.Open, legacy OpenAction, and direct open(target, explicit owned .app path) in the same original SDK session. Three Main replies and child outcomes succeeded and matched three actual viewer open-file receipts for the same 73-byte test document; current/legacy callbacks verified the original target. Both normal quits and full observed cleanup passed.",
+      "limit": "Finite PARTIAL actual explicit-owned-application-path evidence only. No OpenWith chooser, default app, name/bundle-ID, Finder/Trash, clipboard, physical/WindowServer/accessibility/VoiceOver/human or full-family acceptance. Viewer visible/focused was observed but its display location was not recorded; launcher capture geometry is emulated. Main retains an unattributed sender-unavailable warning; empty renderer errors do not establish universally clean application output."
     }
   },
   "clauses": [
@@ -6642,7 +6697,8 @@
         "signed-web-chooser",
         "current-clipboard-quit-receipts",
         "retained-eight-action-finite-acceptances",
-        "retained-open-with-chooser-source"
+        "retained-open-with-chooser-source",
+        "current-installed-owned-application-open"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9702,7 +9758,8 @@
         "receipts": []
       },
       "otherReceipts": [
-        "signed-web-chooser"
+        "signed-web-chooser",
+        "current-installed-owned-application-open"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14996,6 +15053,23 @@
     "inheritedSignedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
     "sourceAuditReexecuted": false,
     "partialClause": 71,
+    "wholeGoalComplete": false
+  },
+  "installedApplicationOpenAcceptance": {
+    "priorLedger": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-open-session-tests/ledger.before-installed-application-open.json",
+      "bytes": 723241,
+      "sha256": "afb68146d22a29070fc940c754865121261e605b8375f3d6beebe56a776dab84"
+    },
+    "receipt": "current-installed-owned-application-open",
+    "proofHead": "ca2c9b15677b11c05d8e896016a49051f05c88f2",
+    "signedProduct": "ca2c9b15677b11c05d8e896016a49051f05c88f2",
+    "inheritedSignedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+    "partialClauses": [
+      41,
+      85
+    ],
+    "sourceAuditReexecuted": false,
     "wholeGoalComplete": false
   }
 }
