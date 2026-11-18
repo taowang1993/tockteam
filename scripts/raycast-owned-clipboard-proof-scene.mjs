@@ -9,7 +9,7 @@ import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 const extensionId = 'owned-clipboard-proof'
 const command = 'show'
 const title = 'Show Clipboard Proof'
-const seededSkin = '{"activeId":null,"fallbackTheme":"dark"}'
+const seededSkin = Object.freeze({ activeId: null, fallbackTheme: 'dark' })
 const finalText = 'TockLauncher Clipboard Check Complete'
 const clipboardDocumentText = 'Owned Clipboard Proof Document.\nSynthetic first-party fixture.\n'
 const clipboardDocumentSha256 = '66ef90586aebdbfdfdeafac55dfde694659ab6cbb7a99c70dfd0962cdb7afdda'
@@ -203,7 +203,10 @@ function validateRoots(fixture, userData) {
   const skinPath = join(userData, 'skins.json')
   const skin = lstatSync(skinPath)
   assert.ok(skin.isFile() && skin.uid === process.getuid() && (skin.mode & 0o777) === 0o600)
-  assert.equal(readFileSync(skinPath, 'utf8'), seededSkin, 'Owned clipboard proof must start with the dark theme seed')
+  let skinValue
+  try { skinValue = JSON.parse(readFileSync(skinPath, 'utf8')) }
+  catch { throw new Error('Owned clipboard proof must start with the dark theme seed') }
+  assert.deepEqual(skinValue, seededSkin, 'Owned clipboard proof must start with the dark theme seed')
 }
 
 /** Prepare inert first-party source bytes and a typed install; clipboard calls exist only in view actions. */

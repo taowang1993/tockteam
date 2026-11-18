@@ -607,7 +607,7 @@ async function main(){
   const runtimeApp=privateInstall?.destination??pkg.privateApp,executable=join(runtimeApp,'Contents/MacOS/TockTeam Desktop'),asar=join(runtimeApp,'Contents/Resources/app.asar'),nativePath=join(runtimeApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node')
   // Signed owned-command proofs require a dedicated temporary profile.
   if(ownedApplicationOpenOnly)profileRoot=ownedApplicationOpenPreparation.root.path
-  else if(!ownedFilePickerOnly)profileRoot=(ownedWindowCloseOnly||ownedWindowOptionsOnly||ownedFinderArtworkOnly||ownedFinderPresentationsOnly||ownedHudOnly||commandPreferencesOnly)&&privateInstall?realpathSync(mkdtempSync('/tmp/raycast-packaged-desktop.noindex-')):root
+  else if(!ownedFilePickerOnly)profileRoot=(ownedWindowCloseOnly||ownedWindowOptionsOnly||ownedFinderArtworkOnly||ownedFinderPresentationsOnly||ownedHudOnly||ownedClipboardOnly||commandPreferencesOnly)&&privateInstall?realpathSync(mkdtempSync('/tmp/raycast-packaged-desktop.noindex-')):root
   const userData=join(profileRoot,'user-data'),fixture=join(root,'first-party-command'),output=join(root,'unpublished'),deadline=Date.now()+(privateInstall?1800000:600000)
   for(const path of emptyNative||savedMenuRestoreOnly||bundledInstalledOnly||systemUrlPermissionOnly?[userData,output]:[userData,fixture,output]){
     if(!preparedOwnedFilePicker)mkdirSync(path,{mode:0o700})

@@ -107,14 +107,14 @@ function makeTestRoot(t: TestContext): string {
   return root
 }
 
-function createFixtureRoots(root: string, name: string): FixtureRoots {
+function createFixtureRoots(root: string, name: string, skins = '{"activeId":null,"fallbackTheme":"dark"}'): FixtureRoots {
   const directory = join(root, name)
   const fixture = join(directory, 'fixture')
   const userData = join(directory, 'userData')
   mkdirSync(directory, { mode: 0o700 })
   mkdirSync(fixture, { mode: 0o700 })
   mkdirSync(userData, { mode: 0o700 })
-  writeFileSync(join(userData, 'skins.json'), '{"activeId":null,"fallbackTheme":"dark"}', { flag: 'wx', mode: 0o600 })
+  writeFileSync(join(userData, 'skins.json'), skins, { flag: 'wx', mode: 0o600 })
   return { fixture, userData }
 }
 
@@ -194,6 +194,31 @@ test('rejects noncanonical, nonempty, and unseeded preparation roots before writ
   assert.throws(() => prepareProof(invalidRoots.fixture, invalidRoots.userData), /only the seeded theme file/u)
   assert.deepEqual(readdirSync(invalidRoots.fixture), [])
   assert.equal(existsSync(join(invalidRoots.userData, 'launcher')), false)
+})
+
+test('accepts the actual pretty dark-theme seed but rejects changed values and extra keys before writing', t => {
+  const root = makeTestRoot(t)
+  const actualRunnerSeed = `${JSON.stringify({ activeId: null, fallbackTheme: 'dark' }, null, 2)}\n`
+  const validRoots = createFixtureRoots(root, 'prepare-pretty-seed', actualRunnerSeed)
+  const prepared = prepareProof(validRoots.fixture, validRoots.userData)
+  assert.equal(prepared.identity.extensionId, 'owned-clipboard-proof')
+  assert.equal(prepared.identity.command, 'show')
+  assert.equal(prepared.identity.digest, EXPECTED_CLIPBOARD_FIXTURE_DIGEST)
+  assert.deepEqual(readdirSync(validRoots.fixture).sort(), ['assets', 'package.json', 'show.js'])
+
+  const invalidSeeds = [
+    ['changed-active-id', JSON.stringify({ activeId: 'other', fallbackTheme: 'dark' }, null, 2) + '\n'],
+    ['light-theme', JSON.stringify({ activeId: null, fallbackTheme: 'light' }, null, 2) + '\n'],
+    ['extra-seed-key', JSON.stringify({ activeId: null, fallbackTheme: 'dark', extra: false }, null, 2) + '\n'],
+  ] as const
+  for (const [name, seed] of invalidSeeds) {
+    const roots = createFixtureRoots(root, `prepare-${name}`, seed)
+    assert.throws(() => prepareProof(roots.fixture, roots.userData), /dark theme seed/u, name)
+    assert.deepEqual(readdirSync(roots.fixture), [], `${name} must be rejected before fixture writes`)
+    assert.deepEqual(readdirSync(roots.userData), ['skins.json'], `${name} must not create install state`)
+    assert.equal(readFileSync(join(roots.userData, 'skins.json'), 'utf8'), seed)
+    assert.equal(existsSync(join(roots.userData, 'launcher')), false)
+  }
 })
 
 function isFakeNode(value: unknown): value is FakeNode {
