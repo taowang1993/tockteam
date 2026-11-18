@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "d97f3fab00f590402f7e2ad0f60732bbb811974c",
+  "evidenceCommit": "c9edab3b651f09d4bedea360547188dd042187cf",
+  "component": "tockteam-qwzg.8.32",
+  "sharedRelease": "tockteam-qwzg.7",
+  "scope": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "adjacentControls": 6,
+    "unchanged": true
+  },
+  "criteria": {
+    "originalComponent": "Pinned SDK2.0.3/Electron42.3/public native contracts; public failing checks before implementation. Bounded own-data content, immutable wire, numbers/Unicode/HTML/PathLike/options/aliases and onCopy acknowledgement ordering. Prepare every representation and privacy marker before one-item publication; clear/write is not an all-or-nothing rollback promise. Current approved action/session/revision/one-slot ownership in API/real first-party child/Manager/selected Main fake-native tests. First-party private universal compilation, plain-Node write refusal, pure full-path/image representation checks and compiler group cleanup. Preserve bundled three features/settings/data; independent all-three-reference review/compiler/regressions. Keep issue in_progress for observed filesystem-I/O/shutdown and decoder resource behavior, acceptance of the documented operating-system limits, supported-image capability/refusal behavior and guarded actual Clipboard/Electron/signed/installed/human acceptance. Record bounded input/output/CPU controls and positive worker retirement without promising hard RSS, kernel-I/O, caller-time or shutdown deadlines. No exhaustive codec census is inferred from supported clipboard forms. No user clipboard/Keychain/foreground/GUI/account effects, product build/stage/install/push/worktree. Paste/selection and full parent scope remain open.",
+    "revisedComponent": "Pinned SDK2.0.3/Electron42.3/public native contracts; public failing checks before implementation. Bounded own-data content, immutable wire, numbers/Unicode/HTML/PathLike/options/aliases and onCopy acknowledgement ordering. Prepare every representation and privacy marker before one-item publication; clear/write is not an all-or-nothing rollback promise. Current approved action/session/revision/one-slot ownership in API/real first-party child/Manager/selected Main fake-native tests. First-party private universal compilation, plain-Node write refusal, pure full-path/image representation checks and compiler group cleanup. Preserve bundled three features/settings/data; independent all-three-reference review/compiler/regressions. Component acceptance combines the retained observed filesystem-I/O/shutdown, image capability/refusal and documented operating-system limits in .8.32.1-.4 with the guarded actual Main/SDK clipboard copy/read/readText/clear result in .8.32.5. Shared coordinated final build/Desktop/installed/keyboard/accessibility/human release gates remain required under tockteam-qwzg.7 and clauses 128-130; closing this component does not satisfy them. Actual OS permission-denial events remain unverified under clause 81; deterministic false/throw tests establish only public fail-closed behavior. Clauses 78/81 and wider clipboard-selection acceptance stay open. Record bounded input/output/CPU controls and positive worker retirement without promising hard RSS, kernel-I/O, caller-time or shutdown deadlines. No exhaustive codec census is inferred from supported clipboard forms. The no-effect rule governed preparation. The later explicit .8.32.5 clipboard approval authorized only its fixed test replacement/clear/readbacks in a temporary installed copy, without saving/restoring original clipboard contents. This grants no additional Keychain, account, foreground/input, build, install, push or worktree authority. Paste/selection and full parent scope remain open.",
+    "originalRelease": "Disposable installed proof, reproducible matrix, preserved old data and no universal compatibility claim. The coordinated final source/build/stage and owned Desktop/disposable-install barrier, including the existing keyboard/accessibility/human release gates previously recorded on tockteam-qwzg.8.27, remains required here under final clauses 128-130. Component closure does not satisfy or waive this final barrier, any unverified native effect, or provider prerequisite.",
+    "revisedRelease": "Disposable installed proof, reproducible matrix, preserved old data and no universal compatibility claim. The coordinated final source/build/stage and owned Desktop/disposable-install barrier, including the existing keyboard/accessibility/human release gates previously recorded on tockteam-qwzg.8.27, remains required here under final clauses 128-130. Component closure does not satisfy or waive this final barrier, any unverified native effect, or provider prerequisite. The same shared final release gates for the bounded clipboard copy/clear component tockteam-qwzg.8.32 are retained here; .8.32.1-.5 do not replace the coordinated current-source release barrier. Actual OS permission-denial coverage remains open in frozen clause81, and paste/selected-text/Finder-selection remain required in their own components. No gate or exclusion is waived."
+  },
+  "receipts": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-installed-clipboard/proof.json",
+      "bytes": 12075,
+      "sha256": "f79660b67e7dc539e7191ec756490a18b67869e6a8854fed9a4aaad820ca9662"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-clipboard-scope-grounding/report.md",
+      "bytes": 3214,
+      "sha256": "245fb83807c96c97b7557713f08757f6b5d3d2ee4e6955d59d61099014c2edd7"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-clipboard-file-input-boundaries/report.md",
+      "bytes": 2879,
+      "sha256": "9186eef9cedaf4a05675abf2962d3c4dbd95ea8446162bd72cad2c41a9660d95"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-clipboard-imageio-formats/report.md",
+      "bytes": 3120,
+      "sha256": "574a848bfb6eaebf06fbf47bd99748c7134da58a985a6d263d336d46712e120e"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-clipboard-read-time-mutation/report.md",
+      "bytes": 3556,
+      "sha256": "42e7e2d5b01a684c586e5f4c604f68c45f64222870afe057734fe1ad6c843b52"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-remaining-acceptance/report.md",
+      "bytes": 6478,
+      "sha256": "abbc7ec8c55d730edc232ca7f2c3a6b17d2887e53ed6c7b04b2a71ba8d9dd522"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-18-raycast-window-close-component-acceptance.json",
+      "bytes": 6229,
+      "sha256": "807ad975bfce90307d0beb98e044e2b099f56f5ecba069c20dcf0ff5ea34fab1"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/plans/2026-09-29-user-installable-raycast-compatibility.md",
+      "bytes": 28852,
+      "sha256": "e9c001d8f3eb0c92add9c369182bd3a96ded754d8299d5076a40ed58d28f299d"
+    }
+  ],
+  "decision": "Only the bounded copy/clear component can close. Native success8/8 plus .32.1-.4 finite limits and existing fail-closed source tests satisfy it. Final release gates explicitly remain required in .7/128-130; actual OS permission-denial remains unverified under81 and wider supported forms/Paste under78.",
+  "limits": {
+    "newTestsOrRuntime": false,
+    "priorFailuresPreserved": true,
+    "independentOsClipboardObserver": false,
+    "imagePixelProof": false,
+    "wholeCurrentSourceBuild": false,
+    "clauses78and81": "full-acceptance-unverified",
+    "wholeGoalComplete": false,
+    "noNewExclusion": true
+  },
+  "review": {
+    "rootAllThreeReferences": true,
+    "independentAllThreeReferences": true,
+    "confirmedFindings": 0
+  }
+}
