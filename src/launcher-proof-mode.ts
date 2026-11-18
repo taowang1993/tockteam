@@ -9,6 +9,8 @@ import type { UserRaycastCandidate } from './user-raycast-install.ts'
 import type { UserRaycastCommandLaunch } from './user-raycast-launch.ts'
 import type { UserRaycastHudPresenter } from './user-raycast-hud-contract.ts'
 import type { UserRaycastCommandLaunchOrigin } from './user-raycast-manager.ts'
+import type { UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
+import { snapshotUserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
 
 export const LAUNCHER_INSTALLED_FIRST_USE_FLAG = '--tockteam-launcher-installed-first-use-smoke'
 export const LAUNCHER_COLD_COMMAND_LINK_PROOF_FLAG = '--tockteam-launcher-cold-command-link-proof'
@@ -24,10 +26,17 @@ export const LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG = '--tockteam-launcher-owned-
 export const LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV = 'TOCKTEAM_LAUNCHER_FILE_PICKER_FOREGROUND_APPROVED'
 export const LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FLAG = '--tockteam-launcher-owned-application-open-proof'
 export const LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV = 'TOCKTEAM_LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED'
+export const LAUNCHER_OWNED_CLIPBOARD_PROOF_FLAG = '--tockteam-launcher-owned-clipboard-proof'
+export const LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV = 'TOCKTEAM_LAUNCHER_OWNED_CLIPBOARD_APPROVED'
 export const LAUNCHER_OWNED_APPLICATION_OPEN_FIXTURE = Object.freeze({
   extensionId: 'owned-application-open-proof',
   command: 'show',
   digest: '058b72c32de9af7dcfc2e205a9e694899da5f832c1a29612c107d09a392d0d92',
+})
+export const LAUNCHER_OWNED_CLIPBOARD_FIXTURE = Object.freeze({
+  extensionId: 'owned-clipboard-proof',
+  command: 'show',
+  digest: '607018cca62a997cee05eb8c79dfa3716ed1cc6b956574882b34a696b3f4d8d0',
 })
 export const LAUNCHER_OWNED_FILE_PICKER_FIXTURE = Object.freeze({
   extensionId: 'owned-file-picker-proof',
@@ -87,6 +96,8 @@ export type LauncherProofModeOptions = Readonly<{
   // A separately authorized wrapper supplies this marker; it is not user consent.
   foregroundApprovalRequested?: boolean
   applicationOpenApprovalRequested?: boolean
+  // Wrapper mode marker only; it does not represent user consent to clipboard access.
+  clipboardApprovalRequested?: boolean
   hiddenRequested?: boolean
   denyEffectsRequested: boolean
   ipcConnected: boolean
@@ -111,6 +122,7 @@ export type LauncherProofMode = Readonly<{
   ownedHud?: typeof LAUNCHER_OWNED_HUD_FIXTURE
   ownedFilePicker?: typeof LAUNCHER_OWNED_FILE_PICKER_FIXTURE
   ownedApplicationOpen?: typeof LAUNCHER_OWNED_APPLICATION_OPEN_FIXTURE
+  ownedClipboard?: typeof LAUNCHER_OWNED_CLIPBOARD_FIXTURE
 }>
 
 const validNonce = (value: string | undefined): boolean => typeof value === 'string' && /^[0-9a-f]{64}$/u.test(value)
@@ -122,6 +134,7 @@ const ownedCommandProofs = [
   [LAUNCHER_OWNED_FINDER_PRESENTATIONS_PROOF_FLAG, { ownedFinderPresentations: LAUNCHER_OWNED_FINDER_PRESENTATIONS_FIXTURE }, 'owned Finder presentations'],
   [LAUNCHER_OWNED_HUD_PROOF_FLAG, { ownedHud: LAUNCHER_OWNED_HUD_FIXTURE }, 'owned HUD'],
   [LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FLAG, { ownedApplicationOpen: LAUNCHER_OWNED_APPLICATION_OPEN_FIXTURE }, 'owned application open'],
+  [LAUNCHER_OWNED_CLIPBOARD_PROOF_FLAG, { ownedClipboard: LAUNCHER_OWNED_CLIPBOARD_FIXTURE }, 'owned clipboard'],
 ] as const
 
 export function resolveLauncherProofMode(options: LauncherProofModeOptions): LauncherProofMode {
@@ -131,6 +144,7 @@ export function resolveLauncherProofMode(options: LauncherProofModeOptions): Lau
   const openUrlCommandLinkRequested = options.argv.includes(LAUNCHER_OPEN_URL_COMMAND_LINK_PROOF_FLAG)
   const ownedFilePickerRequested = options.argv.includes(LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG)
   const ownedApplicationOpenRequested = options.argv.includes(LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FLAG)
+  const ownedClipboardRequested = options.argv.includes(LAUNCHER_OWNED_CLIPBOARD_PROOF_FLAG)
   const ownedProofs = ownedCommandProofs.filter(([flag]) => options.argv.includes(flag))
   const [ownedProof] = ownedProofs
   if ([coldCommandLinkRequested, warmCommandLinkRequested, openUrlCommandLinkRequested, ownedFilePickerRequested].filter(Boolean).length + ownedProofs.length > 1) throw new Error('select one Launcher proof mode')
@@ -140,6 +154,12 @@ export function resolveLauncherProofMode(options: LauncherProofModeOptions): Lau
     || options.argv.filter(argument => argument === LAUNCHER_INSTALLED_FIRST_USE_FLAG).length !== 1
     || options.argv.slice(1).some(argument => argument.startsWith('--tockteam-launcher-') && argument.includes('-proof')
       && argument !== LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FLAG))) throw new Error('application-open proof requires approval and one dedicated mode')
+  if (options.clipboardApprovalRequested === true && !ownedClipboardRequested) throw new Error('clipboard proof approval requires its dedicated mode')
+  if (ownedClipboardRequested && (options.clipboardApprovalRequested !== true
+    || options.argv.filter(argument => argument === LAUNCHER_INSTALLED_FIRST_USE_FLAG).length !== 1
+    || options.argv.filter(argument => argument === LAUNCHER_OWNED_CLIPBOARD_PROOF_FLAG).length !== 1
+    || options.argv.slice(1).some(argument => argument.startsWith('--tockteam-launcher-') && argument.includes('-proof')
+      && argument !== LAUNCHER_OWNED_CLIPBOARD_PROOF_FLAG))) throw new Error('clipboard proof requires approval and one dedicated mode')
   if (ownedFilePickerRequested && !installedFirstUse) throw new Error('file-picker proof requires installed first-use')
   if (coldCommandLinkRequested && !installedFirstUse) throw new Error('cold command-link proof requires installed first-use')
   if (ownedProof && !installedFirstUse) throw new Error(ownedProof[2] + ' proof requires installed first-use')
@@ -234,6 +254,51 @@ export function isOwnedApplicationOpenProofRequest(candidate: Pick<UserRaycastCa
       && viewer.isDirectory() && realpathSync(viewerPath) === viewerPath
       && createHash('sha256').update(readTrustedRaycastFile(target, 256)).digest('hex') === 'd33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754'
   } catch { return false }
+}
+
+const ownedClipboardDocumentSha256 = '66ef90586aebdbfdfdeafac55dfde694659ab6cbb7a99c70dfd0962cdb7afdda'
+const ownedClipboardImageSha256 = '431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460'
+const ownedClipboardPlainText = new Set([
+  'Owned Current Action Clipboard Text',
+  'Owned Legacy Action Clipboard Text',
+  'TockLauncher Clipboard Check Complete',
+])
+
+function hasOwnedClipboardAsset(assetsPath: string, basename: string, expectedSha256: string): boolean {
+  const path = join(assetsPath, basename)
+  try {
+    const assets = lstatSync(assetsPath), file = lstatSync(path)
+    return assets.isDirectory() && realpathSync(assetsPath) === assetsPath
+      && file.isFile() && file.nlink === 1 && realpathSync(path) === path
+      && createHash('sha256').update(readTrustedRaycastFile(path, 128)).digest('hex') === expectedSha256
+  } catch { return false }
+}
+
+export function isOwnedClipboardProofRequest(candidate: Pick<UserRaycastCandidate, 'extensionId' | 'command' | 'digest' | 'mode'>,
+  assetsPath: string, request: UserRaycastClipboardWrite | string): boolean {
+  const fixture = LAUNCHER_OWNED_CLIPBOARD_FIXTURE
+  if (candidate.mode !== undefined || !matchesProofCommand(candidate, fixture)) return false
+  if (typeof request === 'string') return ownedClipboardPlainText.has(request)
+
+  const write = snapshotUserRaycastClipboardWrite(request)
+  if (!write) return false
+  if (write.kind === 'clear') return true
+  if (Object.hasOwn(write.content, 'file')) {
+    if (write.concealed !== false || Object.keys(write.content).length !== 1 || typeof write.content.file !== 'string') return false
+    if (write.content.file === join(assetsPath, 'clipboard-document.txt')) {
+      return hasOwnedClipboardAsset(assetsPath, 'clipboard-document.txt', ownedClipboardDocumentSha256)
+    }
+    if (write.content.file === join(assetsPath, 'clipboard-image.png')) {
+      return hasOwnedClipboardAsset(assetsPath, 'clipboard-image.png', ownedClipboardImageSha256)
+    }
+    return false
+  }
+  const content = write.content
+  const keys = Object.keys(content)
+  if (write.concealed === false && keys.length === 1 && keys[0] === 'text' && content.text === '42') return true
+  return write.concealed === true && keys.length === 2 && keys.includes('text') && keys.includes('html')
+    && content.text === 'Owned Rich Clipboard Text'
+    && content.html === '<p>Owned <strong>Rich Clipboard Text</strong></p>'
 }
 
 export function isOwnedHudProofPresentation(candidate: Pick<UserRaycastCandidate, 'extensionId' | 'command' | 'digest' | 'mode'>,

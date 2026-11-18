@@ -20,7 +20,7 @@ import { loadTrustedRaycastCanIUsePreferences, saveTrustedRaycastCanIUsePreferen
 import { trustedRaycastCandidateRoot, trustedRaycastDataPaths } from './trusted-raycast-paths.ts'
 import { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
 import { UserRaycastInstallSelection } from './user-raycast-install-selection.ts'
-import { requestUserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
+import { requestUserRaycastClipboardWrite, snapshotUserRaycastClipboardWrite, type UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
 import { writeUserRaycastMacClipboard } from './user-raycast-mac-clipboard.ts'
 import { createUserRaycastClipboardPreparer } from './user-raycast-clipboard-preparer.ts'
 import { pasteUserRaycastMacClipboard } from './user-raycast-paste.ts'
@@ -294,7 +294,7 @@ import { createDesktopAppUpdater, type DesktopAppUpdater } from './app-update.ts
 import { migrateLegacyDesktopState } from './data-root.ts'
 import { RuntimeStartCancelledError, RuntimeStartGate } from './runtime-start-gate.ts'
 import { installLauncherFocusProof, type LauncherFocusProofApp, type LauncherFocusProofChannel } from './launcher-focus-proof.ts'
-import { isOwnedApplicationOpenProofRequest, isOwnedFilePickerProofOrigin, isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, isOwnedHudProofPresentation, LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, resolveLauncherProofMode } from './launcher-proof-mode.ts'
+import { isOwnedApplicationOpenProofRequest, isOwnedClipboardProofRequest, isOwnedFilePickerProofOrigin, isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, isOwnedHudProofPresentation, LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV, LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, resolveLauncherProofMode } from './launcher-proof-mode.ts'
 import {
   handleUnexpectedRuntimeExit,
   stopLiveRuntimeForMarketplace,
@@ -332,6 +332,7 @@ const launcherProofMode = resolveLauncherProofMode({
   inactiveRequested: process.env.TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF === '1',
   foregroundApprovalRequested: process.env[LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV] === '1',
   applicationOpenApprovalRequested: process.env[LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV] === '1',
+  clipboardApprovalRequested: process.env[LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV] === '1',
   hiddenRequested: launcherHiddenVisualProofRequest === '1',
   ipcConnected: typeof process.send === 'function' && process.connected === true,
   isPackaged: app.isPackaged,
@@ -2969,6 +2970,64 @@ function initializeLauncher(): void {
         formats: () => clipboard.availableFormats(), text: () => clipboard.readText(), html: () => clipboard.readHTML(),
         fileURL: () => clipboard.read('public.file-url'),
       }),
+      clipboardForSession: launcherProofMode.ownedClipboard ? (capturedOwner, mode, candidate, assetsPath) => {
+        const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed()
+          && window.webContents.id === capturedOwner.webContentsId)
+        const contents = window?.webContents, frame = contents?.mainFrame, url = contents?.getURL()
+        let expected: UserRaycastClipboardWrite | string | undefined
+        const current = (owner: UserRaycastOwner, isCurrent: () => boolean) => {
+          let installationIsCurrent = false
+          try { installationIsCurrent = userRaycastCatalog === credentialCatalog && credentialCatalog?.idOf(install) === 'legacy' }
+          catch { /* A removed installation cannot retain clipboard authority. */ }
+          return trustedRaycastDenyEffectsProofEnabled && !quitting && !userRaycastSourceBusy && !userRaycastSelection?.busy
+            && owner.webContentsId === capturedOwner.webContentsId && isCurrent()
+            && mode === 'view' && command.mode === 'view' && command.launchType === 'userInitiated' && installationIsCurrent
+            && window !== undefined && !window.isDestroyed() && contents !== undefined && !contents.isDestroyed()
+            && window.webContents === contents && contents.id === owner.webContentsId && contents.mainFrame === frame && contents.getURL() === url
+            && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
+        }
+        return {
+          copyText: (owner, text, actionIsCurrent) => {
+            const live = () => current(owner, actionIsCurrent) && isOwnedClipboardProofRequest(candidate, assetsPath, text)
+            if (!live()) throw Error('Copy is unavailable for this owner')
+            expected = undefined
+            clipboard.writeText(text)
+            if (!live() || clipboard.readText() !== text) throw Error('Copy was not accepted')
+            expected = text
+          },
+          write: async (owner, request, actionIsCurrent) => {
+            const copied = snapshotUserRaycastClipboardWrite(request)
+            const live = () => copied !== undefined && current(owner, actionIsCurrent) && isOwnedClipboardProofRequest(candidate, assetsPath, copied)
+            if (!live()) throw Error('Clipboard write is unavailable for this owner')
+            expected = undefined
+            await requestUserRaycastClipboardWrite(copied, {
+              isCurrent: live,
+              write: (wire, isCurrent) => writeUserRaycastMacClipboard(join(trustedCandidateRoot, 'user-raycast', 'clipboard-native.node'), wire, isCurrent, userRaycastClipboardPreparer),
+            })
+            expected = copied
+          },
+          read: (owner, request, readIsCurrent, signal) => {
+            const copied = expected
+            const live = () => !signal.aborted && copied !== undefined && expected === copied && current(owner, readIsCurrent)
+              && isOwnedClipboardProofRequest(candidate, assetsPath, copied)
+            if (!live()) throw Error('Clipboard read is unavailable for this owner')
+            const value = readUserRaycastClipboard(request, {
+              signal, isCurrent: live, formats: () => clipboard.availableFormats(), text: () => clipboard.readText(),
+              html: () => clipboard.readHTML(), fileURL: () => clipboard.read('public.file-url'),
+            })
+            const content = typeof copied === 'string' ? { text: copied } : copied?.kind === 'copy' ? copied.content : undefined
+            const text = content?.text ?? content?.file ?? ''
+            const matches = request.kind === 'text' ? value === (content === undefined ? null : text)
+              : value !== null && typeof value === 'object' && value.text === text && value.html === content?.html && value.file === content?.file
+            const privacyMatches = typeof copied === 'object' && copied.kind === 'copy' && copied.concealed
+              ? clipboard.availableFormats().includes('org.nspasteboard.ConcealedType') : true
+            const image = content?.file === join(assetsPath, 'clipboard-image.png') ? clipboard.readImage().getSize() : undefined
+            if (!live() || !matches || !privacyMatches || image && (image.width !== 1 || image.height !== 1)
+              || content === undefined && clipboard.availableFormats().length !== 0) throw Error('Clipboard did not match the expected fixture')
+            return value
+          },
+        }
+      } : undefined,
       chooseFiles: async (owner, options, fieldIsCurrent, signal, origin) => {
         const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
         if (!window) throw new Error('File selection is unavailable')
