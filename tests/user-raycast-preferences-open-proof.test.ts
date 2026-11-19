@@ -49,7 +49,8 @@ function mainRegistrationExpressions(names: readonly string[]): Record<string, s
   return result
 }
 
-test('saved caller settings flow through the real menu child, Host, IPC, preload and dialog after caller teardown', { timeout: 30000 }, async t => {
+for (const preferenceMethod of ['openExtensionPreferences', 'openCommandPreferences'] as const) {
+test(`saved caller settings flow through the real menu child, Host, IPC, preload and dialog after caller teardown via ${preferenceMethod}`, { timeout: 30000, concurrency: false }, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-preferences-open-proof-'))
   const runtime = join(root, 'runtime'), primarySource = join(root, 'primary-source'), callerSource = join(root, 'caller-source')
   mkdirSync(primarySource); mkdirSync(callerSource)
@@ -92,10 +93,12 @@ test('saved caller settings flow through the real menu child, Host, IPC, preload
     preferences: [
       { name: 'note', type: 'textfield', title: 'Note', default: 'Original Note' },
       { name: 'secret', type: 'password', title: 'Secret', default: 'Original Secret' },
-    ], commands: [{ name: 'run', mode: 'menu-bar' }], icon: 'icon.png' }))
+    ], commands: [{ name: 'run', mode: 'menu-bar', preferences: [
+      { name: 'commandNote', type: 'textfield', title: 'Command Note', default: 'Original Command Note' },
+    ] }], icon: 'icon.png' }))
   writeFileSync(join(callerSource, 'icon.png'), readFileSync(resolve('assets/icon.png')))
   const marker = join(root, 'continued-after-settings')
-  writeFileSync(join(callerSource, 'run.js'), `const React=require('react'),api=require('@raycast/api'),fs=require('node:fs');global.fetch=()=>{throw Error('Network prohibited')};exports.default=()=>React.createElement(api.MenuBarExtra,{title:'Caller Menu'},React.createElement(api.MenuBarExtra.Item,{title:'Preferences',onAction:async()=>{await api.openExtensionPreferences();fs.writeFileSync(${JSON.stringify(marker)},'continued')}}));`)
+  writeFileSync(join(callerSource, 'run.js'), `const React=require('react'),api=require('@raycast/api'),fs=require('node:fs');global.fetch=()=>{throw Error('Network prohibited')};exports.default=()=>React.createElement(api.MenuBarExtra,{title:'Caller Menu'},React.createElement(api.MenuBarExtra.Item,{title:'Preferences',onAction:async()=>{await api.${preferenceMethod}();fs.writeFileSync(${JSON.stringify(marker)},'continued')}}));`)
   const callerCandidate = await catalog.prepare(callerSource, 'run'), adopted = await catalog.approve(callerCandidate.digest)
   const callerId = adopted.id, caller = catalog.installation(callerId); caller.enable()
   await catalog.select('legacy', primaryCandidate.digest)
@@ -205,16 +208,20 @@ test('saved caller settings flow through the real menu child, Host, IPC, preload
   assert.ok(hostView.passwords.includes('secret'))
   const secret = dialog.element.querySelector<HTMLInputElement>('input[name="secret"]')!
   const note = dialog.element.querySelector<HTMLInputElement>('input[name="note"]')!
+  const commandNote = dialog.element.querySelector<HTMLInputElement>('input[name="commandNote"]')!
   assert.equal(secret.value, ''); assert.equal(secret.placeholder, 'Saved Password')
   assert.equal(note.value, 'Original Note')
+  assert.equal(commandNote.value, 'Original Command Note')
   assert.equal(dialog.element.textContent?.includes('Original Secret'), false)
   note.value = 'Changed Note'; note.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
+  commandNote.value = 'Changed Command Note'; commandNote.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
   secret.value = 'Changed Secret'; secret.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
   dialog.element.querySelector<HTMLButtonElement>('[data-user-raycast-preference-action="save"]')!.click()
   await updateStarted.promise; await updateDone.promise
   await until(() => dialog.element.textContent?.includes('Saved. Open the command again') === true, 'preference save acknowledgement')
   const saved = caller.preferences('run', callerCandidate.digest)
   assert.equal(saved.values.note, 'Changed Note'); assert.equal(saved.values.secret, 'Changed Secret')
+  assert.equal(saved.values.commandNote, 'Changed Command Note')
   assert.deepEqual(primary.preferences('primary', primaryCandidate.digest), baselinePrimary, 'Saving the caller never changes primary settings')
   assert.equal(catalog.selected().id, 'legacy')
   assert.equal(owner.liveCommandCount, 0, 'Saving tears down the original caller runtime before completing')
@@ -229,3 +236,4 @@ test('saved caller settings flow through the real menu child, Host, IPC, preload
   assert.deepEqual(launcherSends.map(row => (row.value as { type: string }).type), ['open', 'close'])
   assert.equal(retainedDialogs, 0)
 })
+}
