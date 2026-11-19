@@ -249,6 +249,8 @@ export async function captureOwnedWorkbenchEffectsPreview(root, scope) {
       proof.steps.push({ index, title: item.title, sessionId: state.sessions.at(-1), outcome: state.outcomes.at(-1), receiverMatches: true, native: index > 0 ? state.requests.at(-1) : state.selections.at(-1) })
       await page.evaluate(() => window.workbenchProof.showResult())
       if (index === 0 || index === 5) {
+        await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1512, height: 949, deviceScaleFactor: 2, mobile: false })
+        await page.waitForFunction(() => innerWidth === 1512 && innerHeight === 949 && devicePixelRatio === 2)
         await page.evaluate(() => document.fonts.ready)
         const visible = await page.evaluate(() => ({ geometry: [innerWidth, innerHeight, devicePixelRatio], colorScheme: document.documentElement.style.colorScheme, skin: document.documentElement.dataset.tockteamSkin ?? null, bodySkin: document.body.dataset.tockteamSkin ?? null, text: document.body.innerText }))
         assert.deepEqual(visible.geometry, [1512, 949, 2]); assert.equal(visible.colorScheme, 'dark'); assert.equal(visible.skin, null); assert.equal(visible.bodySkin, null)
