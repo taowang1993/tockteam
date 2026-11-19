@@ -4,8 +4,12 @@ import { spawnSync } from 'node:child_process'
 import { runInNewContext } from 'node:vm'
 import ts from 'typescript'
 import { createLauncherIpcGuard, createLauncherUrlPolicy } from '../src/launcher-security.ts'
+import { EventEmitter } from 'node:events'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 // @ts-expect-error First-party capture supervisor.
-import { mainDisplayProofScene } from '../scripts/user-raycast-main-display-proof.mjs'
+import { armMainDisplayWindows, mainDisplayProofScene } from '../scripts/user-raycast-main-display-proof.mjs'
 // @ts-expect-error First-party effect proof.
 import { assertOwnedWorkbenchEffectsApproval, ownedWorkbenchEffectsMain, ownedWorkbenchEffectsScope } from '../scripts/raycast-owned-workbench-effects-proof.mjs'
 
@@ -59,4 +63,19 @@ test('the generated session owner matches the identity returned by the real IPC 
   assert.equal(owners.length, 1)
   const actual = runInNewContext(ts.transpileModule(`(${owners[0]})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, { window })
   assert.deepEqual(JSON.parse(JSON.stringify(actual)), guard.assert({ sender, senderFrame: frame }))
+})
+
+for (const receiverFirst of [true, false]) test(`two owned windows may finish loading ${receiverFirst ? 'receiver' : 'launcher'} first without colliding with the display receipt`, t => {
+  const root = mkdtempSync(join(tmpdir(), 'workbench-display.noindex-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const app = new EventEmitter()
+  const screen = { getPrimaryDisplay: () => ({ id: 1, workArea: { x: 0, y: 33, width: 1512, height: 949 } }), getDisplayMatching: () => ({ id: 1 }) }
+  const window = (id: number) => ({ id, webContents: new EventEmitter(), setPosition: (_x: number, _y: number) => {}, getBounds: () => ({ x: 0, y: 33, width: 760, height: 440 }) })
+  const launcher = window(1), receiver = window(2)
+  armMainDisplayWindows(app, screen, root)
+  app.emit('browser-window-created', {}, launcher)
+  app.emit('browser-window-created', {}, receiver)
+  for (const loaded of receiverFirst ? [receiver, launcher] : [launcher, receiver]) assert.doesNotThrow(() => loaded.webContents.emit('did-finish-load'))
+  assert.equal(JSON.parse(readFileSync(join(root, 'display.json'), 'utf8')).windowId, 1)
+  assert.equal(JSON.parse(readFileSync(join(root, 'display-window-2.json'), 'utf8')).windowId, 2)
 })

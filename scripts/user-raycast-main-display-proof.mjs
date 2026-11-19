@@ -59,18 +59,27 @@ const freePort = () => new Promise((resolve, reject) => {
   server.listen(0, '127.0.0.1', () => { const port = server.address().port; server.close(error => error ? reject(error) : resolve(port)) })
 })
 
-export async function bootRaycastMainDisplay(root) {
-  const { app, screen } = await import('electron')
-  assert.ok(app.commandLine.hasSwitch('use-mock-keychain'))
-  assert.equal(app.getPath('userData'), join(root, 'user-data'))
+export function armMainDisplayWindows(app, screen, root) {
+  let firstWindow
   app.on('browser-window-created', (_event, window) => {
+    firstWindow ??= window
+    const canonical = window === firstWindow
     const primary = screen.getPrimaryDisplay()
     window.setPosition(primary.workArea.x, primary.workArea.y)
     window.webContents.once('did-finish-load', () => {
       const actual = screen.getDisplayMatching(window.getBounds())
-      save(join(root, 'display.json'), { provider: 'user-authorized-main-display', primaryDisplayId: primary.id, displayId: actual.id, windowId: window.id, bounds: window.getBounds(), workArea: primary.workArea, onMainDisplay: actual.id === primary.id })
+      const record = { provider: 'user-authorized-main-display', primaryDisplayId: primary.id, displayId: actual.id, windowId: window.id, bounds: window.getBounds(), workArea: primary.workArea, onMainDisplay: actual.id === primary.id }
+      save(join(root, 'display-window-' + window.id + '.json'), record)
+      if (canonical) save(join(root, 'display.json'), record)
     })
   })
+}
+
+export async function bootRaycastMainDisplay(root) {
+  const { app, screen } = await import('electron')
+  assert.ok(app.commandLine.hasSwitch('use-mock-keychain'))
+  assert.equal(app.getPath('userData'), join(root, 'user-data'))
+  armMainDisplayWindows(app, screen, root)
   await import(pathToFileURL(join(root, 'entry.mjs')).href)
 }
 
