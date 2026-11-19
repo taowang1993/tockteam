@@ -86,7 +86,7 @@ async function run() {
   await app.whenReady();
   const window=new BrowserWindow({show:false,width:1512,height:949,title:'Workbench Selection and Paste Check',webPreferences:{preload:join(prepared.scene,'preload.cjs'),contextIsolation:true,sandbox:true,nodeIntegration:false}});
   const workbench=new BrowserWindow({show:false,width:760,height:440,title:'Owned Test Document',webPreferences:{contextIsolation:true,sandbox:true,nodeIntegration:false}});
-  const owner={webContentsId:window.webContents.id},contents=workbench.webContents,documentUrl=prepared.receiverUrl;
+  const owner={role:'launcher',webContentsId:window.webContents.id},contents=workbench.webContents,documentUrl=prepared.receiverUrl;
   const launcherWindowRegistry={roleOf:actual=>actual===window?'launcher':undefined};
   const urlPolicy=createLauncherUrlPolicy({launcherHtmlPath:join(prepared.scene,'fixture.html')});
   const guard=createLauncherIpcGuard({launcherSession:window.webContents.session,resolveWindow:sender=>sender===window.webContents?window:null,roleOf:()=> 'launcher',urlPolicy});

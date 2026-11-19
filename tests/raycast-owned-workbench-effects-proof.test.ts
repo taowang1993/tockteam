@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { spawnSync } from 'node:child_process'
+import { runInNewContext } from 'node:vm'
+import ts from 'typescript'
+import { createLauncherIpcGuard, createLauncherUrlPolicy } from '../src/launcher-security.ts'
 // @ts-expect-error First-party capture supervisor.
 import { mainDisplayProofScene } from '../scripts/user-raycast-main-display-proof.mjs'
 // @ts-expect-error First-party effect proof.
@@ -38,4 +41,22 @@ test('main-display permission cannot launch the workbench clipboard and focus ch
   assert.equal(result.status, 1)
   assert.match(result.stderr, /Fresh selection\/Paste effect approval is required/)
   assert.doesNotMatch(result.stdout, /owned-root|preparing|capturing/)
+})
+
+test('the generated session owner matches the identity returned by the real IPC guard', () => {
+  const urlPolicy = createLauncherUrlPolicy({ launcherHtmlPath: '/private/fixture/launcher.html' })
+  const session = {}, frame = { url: urlPolicy.entryUrl }
+  const sender = { id: 61, mainFrame: frame, session, getURL: () => frame.url }
+  const window = { webContents: sender, isDestroyed: () => false }
+  const guard = createLauncherIpcGuard({ launcherSession: session, resolveWindow: () => window, roleOf: () => 'launcher', urlPolicy })
+  const source = ts.createSourceFile('owned-entry.ts', ownedWorkbenchEffectsMain('/private/fixture', {}), ts.ScriptTarget.ES2024, true)
+  const owners: string[] = []
+  const visit = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'owner' && node.initializer) owners.push(node.initializer.getText(source))
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+  assert.equal(owners.length, 1)
+  const actual = runInNewContext(ts.transpileModule(`(${owners[0]})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, { window })
+  assert.deepEqual(JSON.parse(JSON.stringify(actual)), guard.assert({ sender, senderFrame: frame }))
 })
