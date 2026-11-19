@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
@@ -22,6 +22,10 @@ import { createLauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import { USER_RAYCAST_PREFERENCE_IPC } from '../src/user-raycast-preference-contract.ts'
 import * as dialogModule from '../src/launcher-user-raycast-preferences.ts'
 import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
+// @ts-expect-error First-party packaged scene preparer is JavaScript.
+import { prepareCommandPreferencesProof } from '../scripts/raycast-command-preferences-proof-scene.mjs'
+// @ts-expect-error Existing fixture seal helper is JavaScript.
+import { fingerprintMacBundle } from '../scripts/raycast-private-bundle.mjs'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 type NodeValue = { type: string; props: Record<string, unknown>; children: Array<NodeValue | string> }
@@ -32,6 +36,68 @@ async function until(predicate: () => boolean, label: string): Promise<void> {
   while (!predicate() && Date.now() < end) await new Promise(resolve => setTimeout(resolve, 8))
   assert.ok(predicate(), `Timed out waiting for ${label}`)
 }
+
+test('command-preferences scene prepares a second exact API fixture without replacing the original install', { timeout: 15000 }, async t => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'tockteam-command-preferences-scene-')))
+  const fixture = join(root, 'fixture'), userData = join(root, 'user-data')
+  mkdirSync(fixture, { mode: 0o700 }); mkdirSync(userData, { mode: 0o700 })
+  writeFileSync(join(userData, 'skins.json'), '{"activeId":null,"fallbackTheme":"dark"}', { flag: 'wx', mode: 0o600 })
+  t.after(() => {
+    rmSync(root, { recursive: true, force: true })
+    assert.equal(existsSync(root), false, 'The private scene-preparation root is removed')
+  })
+
+  const prepared = await prepareCommandPreferencesProof(fixture, userData) as {
+    install: {
+      status: () => { enabled: boolean }
+      preferences: (command: string, digest: string) => { values: Record<string, unknown> }
+    }
+    commandInstall: {
+      status: () => { enabled: boolean }
+      preferences: (command: string, digest: string) => {
+        definitions: Array<{ name: string; title?: string; defaultValue?: unknown }>
+        values: Record<string, unknown>
+      }
+      launchInfo: (command: string) => { digest: string } | undefined
+    }
+    peer: {
+      status: () => { enabled: boolean }
+      preferences: (command: string, digest: string) => { values: Record<string, unknown> }
+    }
+    peerView: unknown
+    catalog: { selected: () => { id: string } }
+    identity: {
+      target: { id: string; digest: string; command: string }
+      commandTarget: { id: string; digest: string; command: string }
+      peer: { id: string; digest: string; command: string }
+      sourceSeal: unknown
+    }
+  }
+
+  assert.equal(prepared.install.status().enabled, true, 'The original preferences fixture remains enabled')
+  assert.equal(prepared.identity.target.command, 'open')
+  assert.equal(prepared.identity.target.digest, 'e2fee41f4ce7897e118dfb38471dad155547636b1c89cde5de2ada578fcf7375')
+  assert.ok(prepared.commandInstall, 'The scene prepares a distinct command-preferences fixture install')
+  assert.notEqual(prepared.commandInstall, prepared.install, 'Command preferences use a distinct fixed fixture install')
+  assert.notEqual(prepared.identity.commandTarget.id, prepared.identity.target.id)
+  assert.deepEqual(prepared.identity.commandTarget, {
+    id: prepared.identity.commandTarget.id,
+    digest: '08255c843ae1792cfda68414acd7e523250412bec44f168cacb26bdeb12f81b5',
+    command: 'open',
+  })
+  assert.equal(prepared.commandInstall.launchInfo('open')?.digest, prepared.identity.commandTarget.digest)
+  assert.equal(prepared.commandInstall.status().enabled, true, 'The new exact command fixture is enabled')
+  assert.deepEqual(prepared.commandInstall.preferences('open', prepared.identity.commandTarget.digest).definitions.map(definition => [
+    definition.name, definition.title, definition.defaultValue,
+  ]), [['note', 'Command Note', 'Synthetic Command Default']])
+  assert.deepEqual(prepared.commandInstall.preferences('open', prepared.identity.commandTarget.digest).values, { note: 'Synthetic Command Default' })
+
+  assert.equal(prepared.peer.status().enabled, false, 'The legacy management selection remains inert')
+  assert.equal(prepared.catalog.selected().id, 'legacy')
+  assert.deepEqual(prepared.peer.preferences(prepared.identity.peer.command, prepared.identity.peer.digest), prepared.peerView)
+  assert.deepEqual(prepared.install.preferences('open', prepared.identity.target.digest).values, { display: 'Synthetic Preference Default' })
+  assert.deepEqual(fingerprintMacBundle(fixture), prepared.identity.sourceSeal, 'Preparation keeps its pinned fixture source seal stable')
+})
 function mainRegistrationExpressions(names: readonly string[]): Record<string, string> {
   const source = ts.createSourceFile('main.ts', readFileSync(resolve('src/main.ts'), 'utf8'), ts.ScriptTarget.ES2024, true)
   const result: Record<string, string> = {}

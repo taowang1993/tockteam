@@ -87,10 +87,13 @@ test('Main refuses preference publication for stale source, denied native effect
   }
 })
 
-test('inactive Main permits only the exact owned preferences fixture to open its editor', async () => {
+for (const kind of ['extension', 'command'] as const) test(`inactive Main permits only the exact owned ${kind} preferences fixture to open its editor`, async () => {
   let options: Record<string, unknown> | undefined
   class FakeCommandOwner { constructor(value: Record<string, unknown>) { options = value } }
-  const fixture = { extensionId: 'owned-preferences-proof', command: 'open', digest: 'a'.repeat(64) }
+  const extensionFixture = { extensionId: 'owned-preferences-proof', command: 'open', digest: 'a'.repeat(64) }
+  const commandFixture = { extensionId: 'owned-command-preferences-proof', command: 'open', digest: 'c'.repeat(64) }
+  const fixture = kind === 'extension' ? extensionFixture : commandFixture
+  const otherFixture = kind === 'extension' ? commandFixture : extensionFixture
   const origin: UserRaycastCommandLaunchOrigin = { ...fixture, sessionId: 'fixture-session', mode: 'no-view', launchType: 'userInitiated' }
   const launcher = { webContents: { id: 71, isDestroyed: () => false }, isDestroyed: () => false }
   const calls: unknown[][] = []
@@ -99,7 +102,9 @@ test('inactive Main permits only the exact owned preferences fixture to open its
     userRaycastSelection: { openPreferences: async (...args: unknown[]) => { calls.push(args.slice(0, 3)) } },
     launcherController: { retainForDialog: () => () => {} }, syncCommandShortcuts: () => {},
     userRaycastSourceBusy: false, trustedRaycastDenyEffectsProofEnabled: true, quitting: false,
-    launcherProofMode: { installedFirstUse: true, ownedPreferences: fixture as typeof fixture | undefined },
+    launcherProofMode: { installedFirstUse: true,
+      ownedPreferences: extensionFixture as typeof fixture | undefined,
+      ownedCommandPreferences: commandFixture as typeof fixture | undefined },
     BrowserWindow: { getAllWindows: () => [launcher] }, launcherWindowRegistry: { roleOf: () => 'launcher' },
     randomBytes: () => ({ toString: () => 'e'.repeat(32) }), USER_RAYCAST_PREFERENCE_IPC: { view: 'prefs:view' },
   }
@@ -108,11 +113,12 @@ test('inactive Main permits only the exact owned preferences fixture to open its
   const open = options?.openPreferences as (owner: { webContentsId: number }, install: unknown, origin: UserRaycastCommandLaunchOrigin, isCurrent: () => boolean, signal: AbortSignal) => Promise<void>
   const signal = new AbortController().signal, install = { id: 'source-install' }, owner = { webContentsId: 71 }
   await open(owner, install, origin, () => true, signal)
-  for (const patch of [{ command: 'refuse' }, { digest: 'b'.repeat(64) }, { extensionId: 'other' }, { mode: 'view' }, { launchType: 'background' }] as const) {
+  for (const patch of [{ command: 'refuse' }, { digest: 'b'.repeat(64) }, { extensionId: 'other' },
+    { extensionId: otherFixture.extensionId }, { digest: otherFixture.digest }, { mode: 'view' }, { launchType: 'background' }] as const) {
     await assert.rejects(open(owner, install, { ...origin, ...patch }, () => true, signal), /no longer current/u)
   }
   await assert.rejects(open(owner, install, origin, () => false, signal), /no longer current/u)
-  context.launcherProofMode.ownedPreferences = undefined
+  context.launcherProofMode[kind === 'extension' ? 'ownedPreferences' : 'ownedCommandPreferences'] = undefined
   await assert.rejects(open(owner, install, origin, () => true, signal), /no longer current/u)
   assert.deepEqual(calls, [[install, 'open', fixture.digest]])
 })

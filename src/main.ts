@@ -2788,9 +2788,11 @@ function initializeLauncher(): void {
       },
       openPreferences: async (owner, install, origin, isCurrent, signal) => {
         if (!userRaycastSelection) throw Error('Extension preferences are unavailable')
-        const fixture = trustedRaycastDenyEffectsProofEnabled ? launcherProofMode.ownedPreferences : undefined
-        const proofCommand = fixture !== undefined && origin.mode === 'no-view' && origin.launchType === 'userInitiated'
-          && origin.extensionId === fixture.extensionId && origin.command === fixture.command && origin.digest === fixture.digest
+        const fixtures = trustedRaycastDenyEffectsProofEnabled
+          ? [launcherProofMode.ownedPreferences, launcherProofMode.ownedCommandPreferences] : []
+        const proofCommand = origin.mode === 'no-view' && origin.launchType === 'userInitiated'
+          && fixtures.some(fixture => fixture !== undefined && origin.extensionId === fixture.extensionId
+            && origin.command === fixture.command && origin.digest === fixture.digest)
         const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed()
           && window.webContents.id === owner.webContentsId && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
         const current = () => !quitting && !userRaycastSourceBusy && (!trustedRaycastDenyEffectsProofEnabled || proofCommand) && !signal.aborted && isCurrent()

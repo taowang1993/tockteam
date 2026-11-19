@@ -174,8 +174,13 @@ test('owned preferences proof admits only its dedicated inactive installed profi
   assert.equal(proof.ownedPreferences?.command, 'open')
   assert.match(proof.ownedPreferences?.digest ?? '', /^[a-f0-9]{64}$/u)
   assert.ok(Object.isFrozen(proof.ownedPreferences))
+  assert.equal(proof.ownedCommandPreferences?.extensionId, 'owned-command-preferences-proof')
+  assert.equal(proof.ownedCommandPreferences?.command, 'open')
+  assert.equal(proof.ownedCommandPreferences?.digest, '08255c843ae1792cfda68414acd7e523250412bec44f168cacb26bdeb12f81b5')
+  assert.ok(Object.isFrozen(proof.ownedCommandPreferences))
   assert.equal(proof.installedFirstUse && proof.inactive && !proof.hidden, true)
   assert.equal(resolveLauncherProofMode(base).ownedPreferences, undefined)
+  assert.equal(resolveLauncherProofMode(base).ownedCommandPreferences, undefined)
 
   for (const patch of [{ argv: ['electron', flag] }, { explicitUserDataDir: false }, { userDataDir: '/private/tmp/ordinary-profile' },
     { isPackaged: false }, { packagedSmokeEnabled: false }, { ipcConnected: false }, { denyEffectsRequested: false },

@@ -64,6 +64,11 @@ export const LAUNCHER_OWNED_PREFERENCES_FIXTURE = Object.freeze({
   command: 'open',
   digest: 'e2fee41f4ce7897e118dfb38471dad155547636b1c89cde5de2ada578fcf7375',
 })
+export const LAUNCHER_OWNED_COMMAND_PREFERENCES_FIXTURE = Object.freeze({
+  extensionId: 'owned-command-preferences-proof',
+  command: 'open',
+  digest: '08255c843ae1792cfda68414acd7e523250412bec44f168cacb26bdeb12f81b5',
+})
 export const LAUNCHER_OWNED_FINDER_ARTWORK_FIXTURE = Object.freeze({
   extensionId: 'owned-finder-artwork-proof',
   command: 'show',
@@ -117,6 +122,7 @@ export type LauncherProofMode = Readonly<{
   openUrlCommandLink?: LauncherColdCommandLinkProof
   ownedWindowClose?: typeof LAUNCHER_OWNED_WINDOW_CLOSE_FIXTURE | typeof LAUNCHER_OWNED_WINDOW_OPTIONS_FIXTURE
   ownedPreferences?: typeof LAUNCHER_OWNED_PREFERENCES_FIXTURE
+  ownedCommandPreferences?: typeof LAUNCHER_OWNED_COMMAND_PREFERENCES_FIXTURE
   ownedFinderArtwork?: typeof LAUNCHER_OWNED_FINDER_ARTWORK_FIXTURE
   ownedFinderPresentations?: typeof LAUNCHER_OWNED_FINDER_PRESENTATIONS_FIXTURE
   ownedHud?: typeof LAUNCHER_OWNED_HUD_FIXTURE
@@ -129,7 +135,8 @@ const validNonce = (value: string | undefined): boolean => typeof value === 'str
 const ownedCommandProofs = [
   [LAUNCHER_OWNED_WINDOW_CLOSE_PROOF_FLAG, { ownedWindowClose: LAUNCHER_OWNED_WINDOW_CLOSE_FIXTURE }, 'owned window close'],
   [LAUNCHER_OWNED_WINDOW_OPTIONS_PROOF_FLAG, { ownedWindowClose: LAUNCHER_OWNED_WINDOW_OPTIONS_FIXTURE }, 'owned window close'],
-  [LAUNCHER_OWNED_PREFERENCES_PROOF_FLAG, { ownedPreferences: LAUNCHER_OWNED_PREFERENCES_FIXTURE }, 'owned preferences'],
+  [LAUNCHER_OWNED_PREFERENCES_PROOF_FLAG, { ownedPreferences: LAUNCHER_OWNED_PREFERENCES_FIXTURE,
+    ownedCommandPreferences: LAUNCHER_OWNED_COMMAND_PREFERENCES_FIXTURE }, 'owned preferences'],
   [LAUNCHER_OWNED_FINDER_ARTWORK_PROOF_FLAG, { ownedFinderArtwork: LAUNCHER_OWNED_FINDER_ARTWORK_FIXTURE }, 'owned Finder artwork'],
   [LAUNCHER_OWNED_FINDER_PRESENTATIONS_PROOF_FLAG, { ownedFinderPresentations: LAUNCHER_OWNED_FINDER_PRESENTATIONS_FIXTURE }, 'owned Finder presentations'],
   [LAUNCHER_OWNED_HUD_PROOF_FLAG, { ownedHud: LAUNCHER_OWNED_HUD_FIXTURE }, 'owned HUD'],
