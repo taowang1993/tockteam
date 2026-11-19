@@ -48,6 +48,9 @@ test('external preparation requires separate reviewed receiver and existing nati
   const scope = ownedExternalEffectsScope(values)
   assert.deepEqual(scope.externalEffectsApproval, approval)
   assert.equal(Object.keys(scope.externalEffectInputs).length, 4)
+  assert.deepEqual(scope.externalEffectCaseIndexes, [0, 1])
+  assert.deepEqual(ownedExternalEffectsScope({ ...values, 'external-paste-only': true }).externalEffectCaseIndexes, [1])
+  assert.throws(() => ownedExternalEffectsScope({ ...values, 'external-paste-only': 'yes' }), /case/i)
   for (const key of ['native', 'preparer', 'selection-helper', 'receiver']) {
     assert.throws(() => ownedExternalEffectsScope({ ...values, ['external-' + key + '-sha256']: 'bad' }), /reviewed external inputs/i)
   }

@@ -44,3 +44,14 @@ test('display authority alone cannot launch a separate receiver', async () => {
   await assert.rejects(startOwnedExternalReceiver({ approved: false, prepared: {}, onSpawn: () => { spawned = true }, signal: new AbortController().signal }), /external receiver.*approval/i)
   assert.equal(spawned, false)
 })
+
+test('paste-only continuation has a distinct idle-only command and exact empty-field receipt', () => {
+  const protocol = createOwnedExternalReceiverProtocol(owner)
+  protocol.accept(frame('ready', 0, 'idle'))
+  protocol.command('arm-paste-only')
+  protocol.accept(frame('armed', 1, 'paste'))
+  assert.equal(protocol.snapshot().phase, 'paste')
+  assert.throws(() => protocol.command('arm-paste-only'), /phase/)
+  protocol.command('quit')
+  protocol.accept(frame('quitting', 2, 'paste'))
+})

@@ -88,7 +88,7 @@ export async function bootRaycastMainDisplay(root) {
 
 async function main() {
   const workbenchOptions = { 'workbench-effects-approved': { type: 'boolean' }, ...Object.fromEntries(['native', 'preparer'].flatMap(key => ['path', 'sha256'].map(field => ['workbench-' + key + '-' + field, { type: 'string' }]))) }
-  const externalOptions = { 'external-effects-approved': { type: 'boolean' }, ...Object.fromEntries(['native', 'preparer', 'selection-helper', 'receiver'].flatMap(key => ['path', 'sha256'].map(field => ['external-' + key + '-' + field, { type: 'string' }]))) }
+  const externalOptions = { 'external-effects-approved': { type: 'boolean' }, 'external-paste-only': { type: 'boolean' }, ...Object.fromEntries(['native', 'preparer', 'selection-helper', 'receiver'].flatMap(key => ['path', 'sha256'].map(field => ['external-' + key + '-' + field, { type: 'string' }]))) }
   const { values } = parseArgs({ options: { 'main-display-authorized': { type: 'boolean' }, 'authorization-text': { type: 'string' }, 'authorization-date': { type: 'string' }, 'playwright-module': { type: 'string' }, scene: { type: 'string', default: 'command-owner' }, 'native-interaction-approved': { type: 'boolean' }, 'native-authorization-text': { type: 'string' }, 'native-authorization-date': { type: 'string' }, 'reviewed-runtime-approved': { type: 'boolean' }, 'reviewed-proof': { type: 'string' }, 'reviewed-folder': { type: 'string' }, 'reviewed-command': { type: 'string' }, 'chrome-fixtures': { type: 'string' }, ...workbenchOptions, ...externalOptions } })
   assert.equal(values['main-display-authorized'], true, 'Requires direct human main-display authorization')
   assert.ok(values['authorization-text']?.trim() && /^\d{4}-\d{2}-\d{2}$/u.test(values['authorization-date'] ?? ''), 'Record the direct human authorization text and date')
@@ -97,6 +97,7 @@ async function main() {
   if (values['workbench-effects-approved']) assert.equal(values.scene, 'workbench-effects', 'Selection/Paste approval is scene-specific')
   const workbenchScope = values.scene === 'workbench-effects' ? ownedWorkbenchEffectsScope(values) : undefined
   if (values['external-effects-approved']) assert.equal(values.scene, 'external-effects', 'External selection/Paste approval is scene-specific')
+  if (values['external-paste-only']) assert.equal(values.scene, 'external-effects', 'External case selector is scene-specific')
   const externalScope = values.scene === 'external-effects' ? ownedExternalEffectsScope(values) : undefined
   if (values.scene === 'native-interaction') {
     assert.equal(values['native-interaction-approved'], true, 'Requires separate native interaction approval')
@@ -125,7 +126,7 @@ async function main() {
   let electronChild, captureChild, nativeExecutable, externalPrepared, securityAgentAppeared = false
   if (scope.nativeInteractionApproval) report.nativeInteractionAuthorization = scope.nativeInteractionApproval
   if (workbenchScope) report.workbenchEffectsAuthorization = { ...workbenchScope.workbenchEffectsApproval, approvalReceiptVerified: false, originalClipboardSavedOrRestored: false }
-  if (externalScope) report.externalEffectsAuthorization = { ...externalScope.externalEffectsApproval, approvalReceiptVerified: false, originalClipboardSavedOrRestored: false }
+  if (externalScope) report.externalEffectsAuthorization = { ...externalScope.externalEffectsApproval, caseIndexes: externalScope.externalEffectCaseIndexes, approvalReceiptVerified: false, originalClipboardSavedOrRestored: false }
   const observe = () => {
     assert.ok(Date.now() < scope.workEnd, 'Main-display proof deadline exceeded')
     const rows = census()

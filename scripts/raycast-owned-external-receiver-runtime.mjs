@@ -22,9 +22,10 @@ export function createOwnedExternalReceiverProtocol(owner) {
     command(operation) {
       assert.ok(ready && !quitting, 'External receiver is not ready or is quitting')
       assert.equal(pending, undefined, 'External receiver command is pending')
-      assert.ok(['arm-selection', 'arm-paste', 'snapshot', 'quit'].includes(operation), 'Invalid external receiver operation')
+      assert.ok(['arm-selection', 'arm-paste', 'arm-paste-only', 'snapshot', 'quit'].includes(operation), 'Invalid external receiver operation')
       if (operation === 'arm-selection') assert.equal(phase, 'idle', 'External receiver phase mismatch')
       if (operation === 'arm-paste') assert.equal(phase, 'selection', 'External receiver phase mismatch')
+      if (operation === 'arm-paste-only') assert.equal(phase, 'idle', 'External receiver phase mismatch')
       if (operation === 'snapshot') assert.notEqual(phase, 'idle', 'External receiver phase mismatch')
       assert.ok(sequence < 64, 'External receiver command bound exceeded')
       pending = { sequence: ++sequence, operation }
@@ -48,7 +49,7 @@ export function createOwnedExternalReceiverProtocol(owner) {
         assert.ok(pending, 'Unsolicited external receiver frame')
         assert.equal(frame.sequence, pending.sequence, 'External receiver sequence mismatch')
         const status = pending.operation === 'quit' ? 'quitting' : pending.operation === 'snapshot' ? 'snapshot' : 'armed'
-        const nextPhase = pending.operation === 'arm-selection' ? 'selection' : pending.operation === 'arm-paste' ? 'paste' : phase
+        const nextPhase = pending.operation === 'arm-selection' ? 'selection' : ['arm-paste', 'arm-paste-only'].includes(pending.operation) ? 'paste' : phase
         assert.equal(frame.status, status, 'External receiver response mismatch')
         assert.equal(frame.phase, nextPhase, 'External receiver phase mismatch')
         if (status === 'armed') {

@@ -38,7 +38,8 @@ export function ownedExternalEffectsScope(values) {
     assert.ok(typeof path === 'string' && isAbsolute(path) && /^[a-f0-9]{64}$/u.test(sha256 ?? ''), 'Expected reviewed external inputs')
     inputs[key] = { path, sha256 }
   }
-  return { externalEffectsApproval: approval, externalEffectInputs: inputs }
+  assert.ok(values['external-paste-only'] === undefined || typeof values['external-paste-only'] === 'boolean', 'Invalid external case selector')
+  return { externalEffectsApproval: approval, externalEffectInputs: inputs, externalEffectCaseIndexes: values['external-paste-only'] === true ? [1] : [0, 1] }
 }
 
 /** A helper result is usable only while its original receiver child and private pipe remain live. */
@@ -115,7 +116,7 @@ async function run(){
   const proof={rootPid:process.pid,groups:[],sessions:[],outcomes:[],statusTexts:[],requests:[],selections:[],targets:[],helperQueries:[],errors:[],unrelatedCalls:0,captures:0,retirements:0,cleanup:false,nativePermissionPreflightPassed:false};
   const write=()=>writeFileSync(join(root,'manager-proof.json'),JSON.stringify(proof,null,2),{mode:0o600});
   const deny=()=>{proof.unrelatedCalls++;write();throw Error('Unrelated effects are prohibited')};
-  let quitting=false,manager,receiver,opening=false,step=-1,captured;
+  let quitting=false,manager,receiver,opening=false,step=(prepared.externalEffectCaseIndexes?.[0]??0)-1,captured;
   const command={mode:'view',launchType:'userInitiated'},trustedRaycastDenyEffectsProofEnabled=false;
   const trustedRaycastOrigin=new TrustedRaycastOrigin(),lifetime=new AbortController();
   const trustedCandidateRoot=join(root,'production');
@@ -182,7 +183,7 @@ async function run(){
     guard.assert(event);assert.ok(fixedCurrent());receiver.inspect();
     if(operation==='capture-next'){
       assert.ok(!opening&&manager.childPid===undefined&&step<1);step++;
-      const armed=await receiver.command(step===0?'arm-selection':'arm-paste');assert.ok(armed.visible&&armed.focused);
+      const armed=await receiver.command(step===0?'arm-selection':prepared.externalEffectCaseIndexes?.length===1?'arm-paste-only':'arm-paste');assert.ok(armed.visible&&armed.focused);
       await userRaycastSelections.capture();
       const selected=await userRaycastSelections.targetForSession('view','userInitiated')(()=>fixedCurrent(),lifetime.signal);
       const target=assertOwnedExternalTarget(selected.target,receiver.identity(),captured);proof.targets.push({step,...target});
@@ -243,6 +244,7 @@ export async function prepareOwnedExternalEffectsPreview(root, scope) {
   prepared.commandDigest = candidate.digest
   prepared.commandPins = [...ownedExternalEffectsFixtureFiles().keys()].map(name => ({ name, sha256: hash(readFileSync(join(command, name))) }))
   prepared.selectionCase = OWNED_EXTERNAL_EFFECTS_SELECTION_CASE; prepared.pasteCase = OWNED_EXTERNAL_EFFECTS_PASTE_CASE
+  prepared.externalEffectCaseIndexes = scope.externalEffectCaseIndexes ?? [0, 1]
   prepared.externalEffectsApproval = scope.externalEffectsApproval ?? { approved: false, kind: 'external-selection-paste' }
   prepared.home = process.env.HOME; prepared.mode = 'owned-external-selection-paste'
   prepared.projectionMethod = 'Separate owned application, exact selected Main factories, SDK/Manager, production AX helper and native captured-process/PSN Paste. Not full Desktop, installed, Finder or human acceptance.'
@@ -298,12 +300,14 @@ export async function captureOwnedExternalEffectsPreview(root, scope) {
   assertOwnedExternalEffectsApproval(scope.externalEffectsApproval)
   const prepared = read(join(root, 'prepared.json')), plan = read(join(root, 'capture-plan.json'))
   assert.deepEqual(prepared.externalEffectsApproval, scope.externalEffectsApproval)
+  assert.deepEqual(prepared.externalEffectCaseIndexes, scope.externalEffectCaseIndexes)
+  assert.ok(JSON.stringify(prepared.externalEffectCaseIndexes) === '[0,1]' || JSON.stringify(prepared.externalEffectCaseIndexes) === '[1]', 'Invalid external case selector')
   for (const pin of [...scope.sourceReadonlyPins, ...prepared.effectInputPins, ...prepared.externalInputPins, ...prepared.mainInputPins, ...prepared.preloadInputPins, ...prepared.inputPins]) assert.equal(hash(readFileSync(pin.path)), pin.sha256, pin.path)
   assert.equal(hash(readFileSync(join(root, 'entry.mjs'))), prepared.entrySha256)
   const endpoint = new URL(plan.owned.cdpEndpoint)
   assert.ok(endpoint.protocol === 'http:' && endpoint.hostname === '127.0.0.1' && endpoint.port && endpoint.pathname === '/' && !endpoint.username && !endpoint.password && !endpoint.search && !endpoint.hash)
   const binding = resolvePlaywrightBinding(plan.playwrightModule), output = join(root, 'unpublished'); mkdirSync(output, { mode: 0o700 })
-  const proof = { mode: prepared.mode, scope: prepared.projectionMethod, themes: [{ mode: 'dark', skinId: null }], captures: [], steps: [], errors: [], requests: [], managerClosed: false, captureChecksPassed: false, originalClipboardSavedOrRestored: false, independentClipboardRead: false, publication: false }
+  const proof = { mode: prepared.mode, scope: prepared.projectionMethod, testedCaseIndexes: prepared.externalEffectCaseIndexes, themes: [{ mode: 'dark', skinId: null }], captures: [], steps: [], errors: [], requests: [], managerClosed: false, captureChecksPassed: false, originalClipboardSavedOrRestored: false, independentClipboardRead: false, publication: false }
   let browser, timer
   try {
     browser = await binding.chromium.connectOverCDP(plan.owned.cdpEndpoint, { timeout: 10000 })
@@ -315,13 +319,14 @@ export async function captureOwnedExternalEffectsPreview(root, scope) {
     const cdp = await page.context().newCDPSession(page)
     await page.evaluate(() => { const theme = window.collectionFilterThemes.variants.find(t => t.file === 'builtin-dark'); if (!theme) throw Error('Dark fixture theme is unavailable'); window.collectionFilterThemes.apply(theme) })
     const snapshot = () => page.evaluate(() => window.externalProof.snapshot())
-    for (const [index, item] of [OWNED_EXTERNAL_EFFECTS_SELECTION_CASE, OWNED_EXTERNAL_EFFECTS_PASTE_CASE].entries()) {
+    for (const [ordinal, index] of prepared.externalEffectCaseIndexes.entries()) {
+      const item = [OWNED_EXTERNAL_EFFECTS_SELECTION_CASE, OWNED_EXTERNAL_EFFECTS_PASTE_CASE][index]
       check(scope); await page.evaluate(() => window.externalProof.captureNext())
       await page.locator('[data-user-raycast-action="open"]').click()
       await page.locator('[data-item-id="' + item.id + '"]').click()
       await page.getByRole('button', { name: 'Actions', exact: true }).click()
       await page.getByRole('dialog', { name: 'Extension Actions', exact: true }).getByRole('option', { name: item.actionTitle, exact: true }).click()
-      const state = await waitForOwnedExternalEffectsStep(page, index, item.successStatus); assert.equal(state.unrelatedCalls, 0); assert.deepEqual(state.errors, [])
+      const state = await waitForOwnedExternalEffectsStep(page, ordinal, item.successStatus); assert.equal(state.unrelatedCalls, 0); assert.deepEqual(state.errors, [])
       assert.equal(state.outcomes.at(-1).succeeded, true); assert.equal(state.receiverState.fieldMatches, true); assert.equal(state.nativePermissionPreflightPassed, true)
       if (index === 0) { assert.equal(state.selections.at(-1).externalAxTarget, true); assert.equal(state.launcherFocused, true) }
       else { assert.equal(state.requests.at(-1).externalNativeTarget, true); assert.equal(state.requests.at(-1).launcherHidden, true) }
@@ -342,7 +347,7 @@ export async function captureOwnedExternalEffectsPreview(root, scope) {
       await page.evaluate(() => window.externalProof.retire())
       await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
     }
-    const final = await snapshot(); assert.equal(new Set(final.sessions).size, 2); assert.equal(final.retirements, 2); assert.equal(final.requests.length, 1); assert.equal(final.selections.length, 1)
+    const final = await snapshot(); assert.equal(new Set(final.sessions).size, prepared.externalEffectCaseIndexes.length); assert.equal(final.retirements, prepared.externalEffectCaseIndexes.length); assert.equal(final.requests.length, 1); assert.equal(final.selections.length, prepared.externalEffectCaseIndexes.includes(0) ? 1 : 0)
     proof.commandChildGroups = final.groups; assert.deepEqual(proof.errors, []); assert.deepEqual(proof.requests, [])
     await page.evaluate(() => window.externalProof.finish())
     const terminal = read(join(root, 'manager-proof.json')); assert.equal(terminal.cleanup, true); assert.deepEqual(terminal.receiver.exit, { code: 0, signal: null }); assert.equal(terminal.receiver.closed, true)

@@ -349,6 +349,19 @@ test('an inactive receiver can report fixed field matches while the launcher has
   assert.deepEqual(harness.app.exitCodes, [])
 })
 
+test('a fixed paste-only continuation arms the blank owned field without replaying selection', async () => {
+  const harness = createHarness()
+  await harness.ready()
+  harness.send(command(1, 'arm-paste-only'))
+  await settleReceiver()
+  assert.equal(lastReceipt(harness)?.status, 'armed')
+  assert.equal(lastReceipt(harness)?.phase, 'paste')
+  assert.equal(lastReceipt(harness)?.fieldMatches, false)
+  assert.equal(harness.counters.clipboard, 0)
+  assert.equal(harness.counters.focus, 1)
+  assert.deepEqual(harness.app.exitCodes, [])
+})
+
 test('arms the fixed selection and paste phases, then reports only exact-match booleans', async () => {
   const harness = createHarness()
   await harness.ready()

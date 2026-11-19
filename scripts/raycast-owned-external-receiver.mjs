@@ -284,9 +284,9 @@ async function armSelection(sequence) {
   emitFrame('armed', { sequence, fieldMatches: true, selectionMatches: true })
 }
 
-async function armPaste(sequence) {
+async function armPaste(sequence, fromIdle = false) {
   if (fatal || quitting) return
-  if (!ready || phase !== 'selection') throw new Error('phase')
+  if (!ready || phase !== (fromIdle ? 'idle' : 'selection')) throw new Error('phase')
   assertWindowDocument()
   mainWindow.show()
   mainWindow.focus()
@@ -334,7 +334,7 @@ function plainDataMessage(message) {
       && Number.isSafeInteger(message.sequence)
       && message.sequence >= 1
       && message.sequence <= MAX_COMMAND_SEQUENCE
-      && ['arm-selection', 'arm-paste', 'snapshot', 'quit'].includes(message.operation)
+      && ['arm-selection', 'arm-paste', 'arm-paste-only', 'snapshot', 'quit'].includes(message.operation)
   } catch { return false }
 }
 
@@ -368,6 +368,7 @@ function handleParentMessage(message) {
   Promise.resolve().then(async () => {
     if (message.operation === 'arm-selection') await armSelection(message.sequence)
     else if (message.operation === 'arm-paste') await armPaste(message.sequence)
+    else if (message.operation === 'arm-paste-only') await armPaste(message.sequence, true)
     else if (message.operation === 'snapshot') await snapshot(message.sequence)
   }).catch(error => {
     if (!fatal && !quitting) fail(error instanceof Error && SAFE_ERRORS.has(error.message) ? error.message : 'runtime', message.sequence)
