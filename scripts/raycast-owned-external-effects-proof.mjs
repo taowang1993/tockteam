@@ -56,6 +56,27 @@ export function ownedExternalSelectionDiagnostic(value) {
     ...(value && typeof value === 'object' && ['permission', 'target', 'no-selection', 'unavailable'].includes(value.unavailable) ? { unavailable: value.unavailable } : {}) }
 }
 
+export function ownedExternalAxQueryResult(value) {
+  if (!value || typeof value !== 'object' || !('axDiagnostic' in value)) return { result: value }
+  const invalid = () => { throw Error('Invalid owned AX diagnostic') }
+  const fields = (object, keys) => {
+    if (!object || typeof object !== 'object' || ![Object.prototype, null].includes(Object.getPrototypeOf(object))
+      || Reflect.ownKeys(object).length !== keys.length) invalid()
+    const result = {}
+    for (const key of keys) {
+      const property = Object.getOwnPropertyDescriptor(object, key)
+      if (!property?.enumerable || !Object.hasOwn(property, 'value')) invalid()
+      result[key] = property.value
+    }
+    return result
+  }
+  const outer = fields(value, ['unavailable', 'axDiagnostic']), diagnostic = fields(outer.axDiagnostic, ['stage', 'status'])
+  if (outer.unavailable !== 'unavailable' || !['application', 'application-timeout', 'focused-element', 'focused-element-value',
+    'focused-timeout', 'selected-text', 'selected-text-value', 'text-encoding'].includes(diagnostic.stage)
+    || !Number.isSafeInteger(diagnostic.status) || diagnostic.status < -100000 || diagnostic.status > 0) invalid()
+  return { result: { unavailable: 'unavailable' }, diagnostic }
+}
+
 export function ownedExternalEffectsMain(root, prepared) {
   const bindings = argumentMainBindings({ workbenchEffects: true })
   return `import assert from 'node:assert/strict';
@@ -79,6 +100,7 @@ import {createLauncherIpcGuard,createLauncherUrlPolicy,applyLauncherSessionPolic
 ${assertOwnedExternalEffectsApproval.toString()}
 ${assertOwnedExternalTarget.toString()}
 ${ownedExternalSelectionDiagnostic.toString()}
+${ownedExternalAxQueryResult.toString()}
 let emergencyStop=async()=>{};
 async function run(){
   const root=${JSON.stringify(root)},prepared=${JSON.stringify(prepared)};
@@ -108,10 +130,11 @@ async function run(){
     }
     assert.equal(request.kind,'selected-text');assert.equal(step,0);assert.ok(captured);
     assertOwnedExternalTarget(request.target,receiver.identity(),captured);
-    const result=await helper.query(request,signal);
+    const observed=ownedExternalAxQueryResult(await helper.query(request,signal)),result=observed.result;
     assertOwnedExternalTarget(request.target,receiver.identity(),captured);
     proof.helperQueries.push({kind:request.kind,step,matchesExpected:result===OWNED_EXTERNAL_EFFECTS_SELECTED_TEXT,
-      ...(result&&typeof result==='object'&&typeof result.unavailable==='string'?{unavailable:result.unavailable}:{} )});write();return result;
+      ...(result&&typeof result==='object'&&typeof result.unavailable==='string'?{unavailable:result.unavailable}:{} ),
+      ...(observed.diagnostic?{axDiagnostic:observed.diagnostic}:{})});write();return result;
   }});
   const userRaycastClipboardPreparer=createUserRaycastClipboardPreparer({nodePath:prepared.nodePath,workerPath:join(trustedCandidateRoot,'user-raycast','clipboard-preparer.mjs')});
   const expectedTexts=new Set([prepared.selectionCase.successStatus,prepared.pasteCase.successStatus]);
@@ -168,9 +191,9 @@ async function run(){
       assert.equal(native.pasteAbiVersion,1);const token=native.preparePasteTarget(JSON.stringify(target));try{proof.nativePermissionPreflightPassed=true}finally{native.discardPasteTarget(token)}
       if(step===0){
         assert.ok(fixedCurrent());assertOwnedExternalTarget(target,receiver.identity(),captured);
-        const value=await helper.query({kind:'selected-text',target},lifetime.signal);
+        const observed=ownedExternalAxQueryResult(await helper.query({kind:'selected-text',target},lifetime.signal)),value=observed.result;
         assert.ok(fixedCurrent());assertOwnedExternalTarget(target,receiver.identity(),captured);
-        proof.preFocusSelection=ownedExternalSelectionDiagnostic(value);
+        proof.preFocusSelection={...ownedExternalSelectionDiagnostic(value),...(observed.diagnostic?{axDiagnostic:observed.diagnostic}:{})};
       }
       proof.captures++;proof.receiver=receiver.evidence();write();window.show();window.focus();return{step};
     }
