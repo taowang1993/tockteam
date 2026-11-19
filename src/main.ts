@@ -2696,7 +2696,7 @@ function initializeLauncher(): void {
     roots: () => repository.getSetting('extension[ApplicationSearch].macOsFolders',
       LAUNCHER_DISCOVERY_DEFAULTS(platform, app.getPath('home'), app.getPath('appData')).ApplicationSearch.macOsFolders),
   })
-  const userRaycastSelections = createUserRaycastSelectedTextReader({ helperPath: join(trustedCandidateRoot, 'user-raycast', 'applications-helper'), query: userRaycastApplicationHelper.query })
+  const userRaycastSelections = createUserRaycastSelectedTextReader({ helperPath: join(trustedCandidateRoot, 'user-raycast', 'applications-helper'), query: userRaycastApplicationHelper.query, captureSelection: userRaycastApplicationHelper.captureSelection })
   const googleTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'google-translate')
   const kaomojiTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'kaomoji-search')
   const canIUseTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'can-i-use')
@@ -3559,8 +3559,8 @@ function initializeLauncher(): void {
   }
   const nextController = new LauncherOverlayController({
     beforeShow: captureCommandOrigin,
-    // The macOS panel takes key focus itself. Activating Desktop here would
-    // remove the captured application's focused AX element before SDK reads.
+    // The macOS panel takes key focus itself while preserving the original
+    // application's context for the captured command.
     createWindow: () => createLauncherWindow({ launcherSession, urlPolicy }),
     getDisplayWorkArea: () => resolveLauncherDisplayWorkArea(
       screen.getAllDisplays(),

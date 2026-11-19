@@ -120,21 +120,21 @@ async function run(){
   const trustedRaycastOrigin=new TrustedRaycastOrigin(),lifetime=new AbortController();
   const trustedCandidateRoot=join(root,'production');
   const helper=createUserRaycastApplicationHelper(join(trustedCandidateRoot,'user-raycast','applications-helper'));
-  const userRaycastSelections=createUserRaycastSelectedTextReader({helperPath:join(trustedCandidateRoot,'user-raycast','applications-helper'),query:async(request,signal)=>{
+  const userRaycastSelections=createUserRaycastSelectedTextReader({helperPath:join(trustedCandidateRoot,'user-raycast','applications-helper'),query:async()=>forbid(),captureSelection:async(excludeProcessId,signal)=>{
     assert.ok(receiver&&!quitting);receiver.inspect();assert.ok(trustedRaycastOrigin.current===undefined);
-    if(request.kind==='selection-target'){
-      assert.equal(request.excludeProcessId,process.pid);assert.ok(step===0||step===1);
-      const result=await helper.query(request,signal);
-      const target=assertOwnedExternalTarget(result,receiver.identity(),captured);captured??=target;
-      proof.helperQueries.push({kind:request.kind,step,targetMatches:true});write();return target;
-    }
-    assert.equal(request.kind,'selected-text');assert.equal(step,0);assert.ok(captured);
-    assertOwnedExternalTarget(request.target,receiver.identity(),captured);
-    const observed=ownedExternalAxQueryResult(await helper.query(request,signal)),result=observed.result;
-    assertOwnedExternalTarget(request.target,receiver.identity(),captured);
-    proof.helperQueries.push({kind:request.kind,step,matchesExpected:result===OWNED_EXTERNAL_EFFECTS_SELECTED_TEXT,
-      ...(result&&typeof result==='object'&&typeof result.unavailable==='string'?{unavailable:result.unavailable}:{} ),
-      ...(observed.diagnostic?{axDiagnostic:observed.diagnostic}:{})});write();return result;
+    assert.equal(excludeProcessId,process.pid);assert.ok(step===0||step===1);
+    const lease=await helper.captureSelection(excludeProcessId,signal);
+    const target=assertOwnedExternalTarget(lease.target,receiver.identity(),captured);captured??=target;
+    proof.helperQueries.push({kind:'selection-target',step,targetMatches:true,retainedField:true});write();
+    return {target,read:async(readSignal)=>{
+      assert.equal(step,0);receiver.inspect();assert.ok(trustedRaycastOrigin.current===undefined);
+      assertOwnedExternalTarget(target,receiver.identity(),captured);
+      const observed=ownedExternalAxQueryResult(await lease.read(readSignal)),result=observed.result;
+      assertOwnedExternalTarget(target,receiver.identity(),captured);
+      proof.helperQueries.push({kind:'selected-text',step,retainedField:true,matchesExpected:result===OWNED_EXTERNAL_EFFECTS_SELECTED_TEXT,
+        ...(result&&typeof result==='object'&&typeof result.unavailable==='string'?{unavailable:result.unavailable}:{} ),
+        ...(observed.diagnostic?{axDiagnostic:observed.diagnostic}:{})});write();return result;
+    }};
   }});
   const userRaycastClipboardPreparer=createUserRaycastClipboardPreparer({nodePath:prepared.nodePath,workerPath:join(trustedCandidateRoot,'user-raycast','clipboard-preparer.mjs')});
   const expectedTexts=new Set([prepared.selectionCase.successStatus,prepared.pasteCase.successStatus]);

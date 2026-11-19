@@ -191,20 +191,37 @@ static NSArray *allApplications(NSArray *roots) {
   }
   return result;
 }
-static id selectedText(NSDictionary *target) {
-  if (!AXIsProcessTrusted()) return @{@"unavailable": @"permission"};
-  if (!TockTeamCurrentSelectionTarget(target)) return @{@"unavailable": @"target"};
+// Capture only the field reference while its application is still focused.
+// Text is requested later, through the same owned process and original AX object.
+static AXUIElementRef selectedField(NSDictionary *target, NSString **unavailable) {
+  *unavailable = @"unavailable";
+  if (!AXIsProcessTrusted()) { *unavailable = @"permission"; return NULL; }
+  if (!TockTeamCurrentSelectionTarget(target)) { *unavailable = @"target"; return NULL; }
   pid_t pid = [target[@"pid"] intValue], focusedPID = 0;
   AXUIElementRef application = AXUIElementCreateApplication(pid);
-  CFTypeRef focused = NULL, value = NULL;
+  CFTypeRef focused = NULL;
   @try {
     if (!application || AXUIElementSetMessagingTimeout(application, 2) != kAXErrorSuccess
       || AXUIElementCopyAttributeValue(application, kAXFocusedUIElementAttribute, &focused) != kAXErrorSuccess || !focused
-      || CFGetTypeID(focused) != AXUIElementGetTypeID()) return @{@"unavailable": @"unavailable"};
-    if (AXUIElementGetPid((AXUIElementRef)focused, &focusedPID) != kAXErrorSuccess || focusedPID != pid) return @{@"unavailable": @"target"};
-    if (AXUIElementSetMessagingTimeout((AXUIElementRef)focused, 2) != kAXErrorSuccess) return @{@"unavailable": @"unavailable"};
+      || CFGetTypeID(focused) != AXUIElementGetTypeID()) return NULL;
+    if (AXUIElementGetPid((AXUIElementRef)focused, &focusedPID) != kAXErrorSuccess || focusedPID != pid
+      || !TockTeamCurrentSelectionTarget(target)) { *unavailable = @"target"; return NULL; }
+    if (AXUIElementSetMessagingTimeout((AXUIElementRef)focused, 2) != kAXErrorSuccess) return NULL;
+    AXUIElementRef result = (AXUIElementRef)focused; focused = NULL;
+    return result;
+  } @finally { if (focused) CFRelease(focused); if (application) CFRelease(application); }
+}
+static id selectedTextInField(NSDictionary *target, AXUIElementRef focused) {
+  if (!AXIsProcessTrusted()) return @{@"unavailable": @"permission"};
+  if (!TockTeamCurrentSelectionTarget(target)) return @{@"unavailable": @"target"};
+  pid_t focusedPID = 0;
+  if (!focused || AXUIElementGetPid(focused, &focusedPID) != kAXErrorSuccess || focusedPID != [target[@"pid"] intValue]) return @{@"unavailable": @"target"};
+  CFTypeRef value = NULL;
+  @try {
     AXError status = AXUIElementCopyAttributeValue((AXUIElementRef)focused, kAXSelectedTextAttribute, &value);
-    if (!TockTeamCurrentSelectionTarget(target)) return @{@"unavailable": @"target"};
+    if (!AXIsProcessTrusted()) return @{@"unavailable": @"permission"};
+    if (!TockTeamCurrentSelectionTarget(target) || AXUIElementGetPid(focused, &focusedPID) != kAXErrorSuccess
+      || focusedPID != [target[@"pid"] intValue]) return @{@"unavailable": @"target"};
     if (status == kAXErrorNoValue || status == kAXErrorAttributeUnsupported) return @{@"unavailable": @"no-selection"};
     if (status != kAXErrorSuccess || !value || CFGetTypeID(value) != CFStringGetTypeID()) return @{@"unavailable": @"unavailable"};
     NSString *result = [(__bridge NSString *)value copy];
@@ -212,7 +229,13 @@ static id selectedText(NSDictionary *target) {
     NSData *bytes = [result dataUsingEncoding:NSUTF8StringEncoding allowLossyConversion:NO];
     if (!bytes || bytes.length > ByteLimit) return @{@"unavailable": @"unavailable"};
     return result;
-  } @finally { if (value) CFRelease(value); if (focused) CFRelease(focused); if (application) CFRelease(application); }
+  } @finally { if (value) CFRelease(value); }
+}
+static id selectedText(NSDictionary *target) {
+  NSString *unavailable = nil;
+  AXUIElementRef focused = selectedField(target, &unavailable);
+  @try { return focused ? selectedTextInField(target, focused) : @{@"unavailable": unavailable}; }
+  @finally { if (focused) CFRelease(focused); }
 }
 static id selectedFinderItems(NSDictionary *target) {
   if (![target[@"bundleId"] isEqualToString:@"com.apple.finder"] || ![target[@"path"] isEqualToString:@"/System/Library/CoreServices/Finder.app"]) return @{@"unavailable": @"target"};
@@ -306,9 +329,63 @@ static id lookup(NSDictionary *request) {
   fail(2);
   return nil;
 }
-int main(void) {
+static void writeBoundedResult(id result, NSUInteger limit) {
+  NSData *output = [NSJSONSerialization dataWithJSONObject:result options:NSJSONWritingFragmentsAllowed | NSJSONWritingWithoutEscapingSlashes error:NULL];
+  if (!output || output.length > limit) fail(3);
+  if (fwrite(output.bytes, 1, output.length, stdout) != output.length || fputc('\n', stdout) == EOF || fflush(stdout) != 0) fail(4);
+}
+static void writeResult(id result) { writeBoundedResult(result, ByteLimit); }
+static void writeSelectionResult(uint64_t sequence, id value) {
+  NSData *payload = [NSJSONSerialization dataWithJSONObject:value options:NSJSONWritingFragmentsAllowed | NSJSONWritingWithoutEscapingSlashes error:NULL];
+  if (!payload || payload.length > ByteLimit) fail(3);
+  writeBoundedResult(@{@"sequence": @(sequence), @"value": value}, ByteLimit + 128);
+}
+static NSDictionary *selectionFrame(void) {
+  NSMutableData *input = [NSMutableData data];
+  for (;;) {
+    int next = fgetc(stdin);
+    if (next == EOF) { if (ferror(stdin) || input.length) fail(2); return nil; }
+    if (next == '\n') break;
+    if (input.length >= ByteLimit) fail(3);
+    unsigned char byte = (unsigned char)next; [input appendBytes:&byte length:1];
+  }
+  id frame = [NSJSONSerialization JSONObjectWithData:input options:0 error:NULL];
+  if (![frame isKindOfClass:NSDictionary.class]) fail(2);
+  return frame;
+}
+static int selectionSession(void) {
+  NSDictionary *capture = selectionFrame();
+  if (!capture || !keys(capture, @[@"sequence", @"kind", @"excludeProcessId"]) || ![capture[@"kind"] isEqual:@"capture"]
+    || !TockTeamProcessID(capture[@"excludeProcessId"]) || ![capture[@"sequence"] isEqual:@1]
+    || CFGetTypeID((__bridge CFTypeRef)capture[@"sequence"]) == CFBooleanGetTypeID()) fail(2);
+  id target = lookup(@{@"kind": @"selection-target", @"excludeProcessId": capture[@"excludeProcessId"]});
+  AXUIElementRef focused = NULL; NSString *unavailable = @"target";
+  @try {
+    if ([target isKindOfClass:NSDictionary.class]) {
+      focused = selectedField(target, &unavailable);
+      if (NSWorkspace.sharedWorkspace.frontmostApplication.processIdentifier != [target[@"pid"] intValue]
+        || !TockTeamCurrentSelectionTarget(target)) { if (focused) CFRelease(focused); focused = NULL; target = NSNull.null; unavailable = @"target"; }
+    }
+    writeSelectionResult(1, target);
+    uint64_t sequence = 1;
+    for (;;) {
+      @autoreleasepool {
+        NSDictionary *frame = selectionFrame();
+        if (!frame) return 0;
+        if (++sequence > 9007199254740991ULL || !keys(frame, @[@"sequence", @"kind"]) || ![frame[@"kind"] isEqual:@"read"]
+          || ![frame[@"sequence"] isKindOfClass:NSNumber.class] || CFGetTypeID((__bridge CFTypeRef)frame[@"sequence"]) == CFBooleanGetTypeID()
+          || [frame[@"sequence"] doubleValue] != (double)sequence) fail(2);
+        id value = focused ? selectedTextInField(target, focused) : @{@"unavailable": unavailable};
+        writeSelectionResult(sequence, value);
+      }
+    }
+  } @finally { if (focused) CFRelease(focused); }
+}
+int main(int argc, const char *argv[]) {
   @autoreleasepool {
     @try {
+      if (argc == 2 && strcmp(argv[1], "--selection-session") == 0) return selectionSession();
+      if (argc != 1) fail(2);
       NSMutableData *input = [NSMutableData data];
       char buffer[4096];
       ssize_t count;
@@ -321,9 +398,7 @@ int main(void) {
       id request = [NSJSONSerialization JSONObjectWithData:input options:0 error:NULL];
       if (![request isKindOfClass:NSDictionary.class] || ![request[@"kind"] isKindOfClass:NSString.class]) fail(2);
       id result = lookup(request);
-      NSData *output = [NSJSONSerialization dataWithJSONObject:result options:NSJSONWritingFragmentsAllowed | NSJSONWritingWithoutEscapingSlashes error:NULL];
-      if (!output || output.length > ByteLimit) fail(3);
-      if (fwrite(output.bytes, 1, output.length, stdout) != output.length || fputc('\n', stdout) == EOF) fail(4);
+      writeResult(result);
       return 0;
     } @catch (NSException *error) { fail(4); }
   }

@@ -1,6 +1,7 @@
 import { isUserRaycastFilePath } from './user-raycast-contract.ts'
 import { resolve } from 'node:path'
 import { createUserRaycastApplicationHelper } from './user-raycast-application-helper.ts'
+import type { UserRaycastSelectionCapture, UserRaycastSelectionLease } from './user-raycast-selection-helper.ts'
 import { isUserRaycastSelectionRequest, snapshotUserRaycastSelectionResult, type UserRaycastSelectionRequest, type UserRaycastSelectionResult } from './user-raycast-selection.ts'
 
 export type UserRaycastSelectionTarget = Readonly<{ pid: number; startedAt: number; bundleId: string; path: string }>
@@ -9,7 +10,7 @@ export type UserRaycastNativeSelectionRequest = Readonly<{ kind: 'selection-targ
 export type UserRaycastOwnedSelectionTarget = Readonly<{ target: UserRaycastSelectionTarget; signal: AbortSignal; isCurrent: () => boolean }>
 export type UserRaycastSelectionTargetReader = (isCurrent: () => boolean, signal: AbortSignal) => Promise<UserRaycastOwnedSelectionTarget>
 type Read = (request: UserRaycastSelectionRequest, isCurrent: () => boolean, signal: AbortSignal) => Promise<UserRaycastSelectionResult>
-type Options = Readonly<{ helperPath: string; platform?: NodeJS.Platform; ownProcessId?: number; query?: (request: UserRaycastNativeSelectionRequest, signal: AbortSignal) => Promise<unknown> }>
+type Options = Readonly<{ helperPath: string; platform?: NodeJS.Platform; ownProcessId?: number; query?: (request: UserRaycastNativeSelectionRequest, signal: AbortSignal) => Promise<unknown>; captureSelection?: UserRaycastSelectionCapture }>
 
 export function snapshotUserRaycastSelectionTarget(value: unknown): UserRaycastSelectionTarget | undefined {
   if (!value || typeof value !== 'object' || ![Object.prototype, null].includes(Object.getPrototypeOf(value)) || Reflect.ownKeys(value).length !== 4) return
@@ -33,24 +34,26 @@ export function createUserRaycastSelectedTextReader(options: Options): Readonly<
   if (!Number.isSafeInteger(ownProcessId) || ownProcessId < 1 || ownProcessId > 0x7fffffff) throw Error('Invalid selected text owner process')
   const helper = options.query ? undefined : createUserRaycastApplicationHelper(options.helperPath)
   const query = options.query ?? helper!.query
+  const captureSelection = options.captureSelection
   const lifetime = new AbortController(), active = new Set<Promise<unknown>>()
-  let opening = new AbortController(), captured: UserRaycastSelectionTarget | undefined, closed = false
-  const clear = (): void => { captured = undefined; opening.abort(); opening = new AbortController() }
+  let opening = new AbortController(), captured: UserRaycastSelectionTarget | undefined, capturedLease: UserRaycastSelectionLease | undefined, closed = false
+  const clear = (): void => { captured = undefined; capturedLease = undefined; opening.abort(); opening = new AbortController() }
   const check = (isCurrent: () => boolean, signal: AbortSignal): void => {
     if (closed) throw Error('Selection is closed')
     if (platform !== 'darwin') throw Error('Selection is unsupported on this platform')
     if (signal.aborted || !isCurrent()) throw Error('Selection is no longer current')
   }
-  const run = (request: UserRaycastNativeSelectionRequest, signal: AbortSignal, current: () => boolean): Promise<unknown> => {
+  const perform = (operation: () => Promise<unknown>, signal: AbortSignal, current: () => boolean): Promise<unknown> => {
     check(current, signal)
     if (active.size >= 8) return Promise.reject(Error('Selection is busy'))
     const work = Promise.resolve().then(async () => {
       check(current, signal)
-      try { return await query(Object.freeze(request), signal) }
+      try { return await operation() }
       catch { check(current, signal); throw Error('Selection could not be read from the captured application') }
     }).finally(() => active.delete(work))
     active.add(work); return work
   }
+  const run = (request: UserRaycastNativeSelectionRequest, signal: AbortSignal, current: () => boolean): Promise<unknown> => perform(() => query(Object.freeze(request), signal), signal, current)
   const target = async (signal: AbortSignal, current: () => boolean): Promise<UserRaycastSelectionTarget | undefined> => {
     const value = await run({ kind: 'selection-target', excludeProcessId: ownProcessId }, signal, current)
     check(current, signal)
@@ -75,7 +78,16 @@ export function createUserRaycastSelectedTextReader(options: Options): Readonly<
       clear()
       if (closed || platform !== 'darwin') return
       const signal = AbortSignal.any([opening.signal, lifetime.signal])
-      try { const result = await target(signal, () => !signal.aborted); if (!signal.aborted && !closed) captured = result }
+      try {
+        if (captureSelection) {
+          const lease = await perform(() => captureSelection(ownProcessId, signal), signal, () => !signal.aborted) as UserRaycastSelectionLease
+          const result = snapshotUserRaycastSelectionTarget(lease.target)
+          if (!signal.aborted && !closed && result && result.pid !== ownProcessId && typeof lease.read === 'function') { captured = result; capturedLease = lease }
+        } else {
+          const result = await target(signal, () => !signal.aborted)
+          if (!signal.aborted && !closed) captured = result
+        }
+      }
       catch { /* A failed opening never keeps an older application's target. */ }
     },
     close: async () => {
@@ -85,6 +97,7 @@ export function createUserRaycastSelectedTextReader(options: Options): Readonly<
     },
     forSession: (mode, launchType = 'userInitiated') => {
       const readTarget = targetForSession(mode, launchType)
+      const lease = mode !== 'menu-bar' && launchType !== 'background' ? capturedLease : undefined
       return async (request, isCurrent, ownerSignal) => {
         check(isCurrent, ownerSignal)
         if (!isUserRaycastSelectionRequest(request)) throw Error('Invalid selection request')
@@ -92,7 +105,8 @@ export function createUserRaycastSelectedTextReader(options: Options): Readonly<
         check(isCurrent, signal)
         const finder = request.kind === 'finder', label = finder ? 'Finder selection' : 'Selected text'
         if (finder && (selected.bundleId !== 'com.apple.finder' || selected.path !== '/System/Library/CoreServices/Finder.app')) throw Error('Finder must be frontmost before opening this command')
-        const value = await run({ kind: finder ? 'selected-finder-items' : 'selected-text', target: selected }, signal, isCurrent)
+        const value = !finder && lease ? await perform(() => lease.read(signal), signal, isCurrent)
+          : await run({ kind: finder ? 'selected-finder-items' : 'selected-text', target: selected }, signal, isCurrent)
         check(isCurrent, signal)
         const result = snapshotUserRaycastSelectionResult(request, value)
         if (result !== undefined) return result

@@ -3,14 +3,16 @@ import { isAbsolute } from 'node:path'
 import { stopOwnedChild, spawnOwnedChild as spawn } from './user-raycast-process.ts'
 import type { NativeApplicationRequest } from './user-raycast-applications.ts'
 import type { UserRaycastNativeSelectionRequest } from './user-raycast-selected-text.ts'
+import { createUserRaycastSelectionHelper, type UserRaycastSelectionCapture } from './user-raycast-selection-helper.ts'
 
 type Request = NativeApplicationRequest | UserRaycastNativeSelectionRequest
 type Owned = { child: ChildProcess; stopping?: Promise<void> }
 
 /** One Desktop owner for the fixed read-only helper; failed retirement never loses its process handle. */
-export function createUserRaycastApplicationHelper(helperPath: string): Readonly<{ query: (request: Request, signal: AbortSignal) => Promise<unknown>; close: () => Promise<void> }> {
+export function createUserRaycastApplicationHelper(helperPath: string): Readonly<{ query: (request: Request, signal: AbortSignal) => Promise<unknown>; captureSelection: UserRaycastSelectionCapture; close: () => Promise<void> }> {
   if (!isAbsolute(helperPath) || helperPath.includes('\0')) throw Error('Invalid application helper path')
   const children = new Set<Owned>(), active = new Set<Promise<unknown>>(), lifetime = new AbortController()
+  const selections = createUserRaycastSelectionHelper(helperPath)
   let closed = false, cleanupPending = false, closing: Promise<void> | undefined
   const retire = (entry: Owned): Promise<void> => {
     if (!children.has(entry)) return Promise.resolve()
@@ -64,12 +66,15 @@ export function createUserRaycastApplicationHelper(helperPath: string): Readonly
     return work
   }
   return {
-    query,
+    query, captureSelection: selections.captureSelection,
     close: () => {
       if (closing) return closing
       closed = true; lifetime.abort()
       closing = (async () => {
+        const selectionClose = selections.close()
+        void selectionClose.catch(() => {})
         await Promise.allSettled([...children].map(retire))
+        await selectionClose
         if (children.size) throw Error('Mac read helper cleanup is still pending')
         await Promise.allSettled([...active])
         if (children.size) throw Error('Mac read helper cleanup is still pending')

@@ -11,14 +11,14 @@ const evaluate = (source: string, context: object): any => runInNewContext(ts.tr
 
 test('Main gives both readers one fixed helper owner and waits for capture before launcher opening', async () => {
   const calls: string[] = [], captures = [Promise.withResolvers<void>(), Promise.withResolvers<void>(), Promise.withResolvers<void>()]
-  const helper = { query: async () => { throw Error('Native helper execution prohibited') } }
+  const helper = { query: async () => { throw Error('Native helper execution prohibited') }, captureSelection: async () => { throw Error('Native selection capture prohibited') } }
   const applications = { capture: () => { calls.push('applications'); return captures[0]!.promise } }
   const selections = { capture: () => { calls.push('selection'); return captures[1]!.promise } }
   const context = {
     join, trustedCandidateRoot: '/fixture/runtime', repository: {}, platform: 'darwin',
     createUserRaycastApplicationHelper: (path: string) => { assert.equal(path, '/fixture/runtime/user-raycast/applications-helper'); return helper },
     createUserRaycastApplicationReader: (options: { query: unknown; helperPath: string }) => { assert.equal(options.query, helper.query); assert.equal(options.helperPath, '/fixture/runtime/user-raycast/applications-helper'); return applications },
-    createUserRaycastSelectedTextReader: (options: { query: unknown; helperPath: string }) => { assert.equal(options.query, helper.query); assert.equal(options.helperPath, '/fixture/runtime/user-raycast/applications-helper'); return selections },
+    createUserRaycastSelectedTextReader: (options: { query: unknown; helperPath: string; captureSelection: unknown }) => { assert.equal(options.query, helper.query); assert.equal(options.captureSelection, helper.captureSelection); assert.equal(options.helperPath, '/fixture/runtime/user-raycast/applications-helper'); return selections },
     userRaycastApplicationHelper: helper, userRaycastApplications: applications, userRaycastSelections: selections,
     process: { platform: 'darwin' }, trustedRaycastDenyEffectsProofEnabled: false,
     trustedRaycastOrigin: { capture: (_callback: () => unknown) => { calls.push('legacy'); return captures[2]!.promise } },
