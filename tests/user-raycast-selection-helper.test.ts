@@ -17,6 +17,7 @@ import {createInterface} from 'node:readline';
 import {appendFileSync} from 'node:fs';
 if(process.argv[2]!=='--selection-session')process.exit(2);
 const target=${JSON.stringify(target)},mode=${JSON.stringify(mode)},receiptPath=${JSON.stringify(receiptPath)};let reads=0;
+if(mode==='stall')await new Promise(resolve=>setTimeout(resolve,1200));
 for await(const line of createInterface({input:process.stdin})){
  const r=JSON.parse(line);
  if(r.kind==='capture'||r.kind==='read')appendFileSync(receiptPath,r.kind+'\\n');
@@ -33,7 +34,9 @@ for await(const line of createInterface({input:process.stdin})){
   const helper = createUserRaycastApplicationHelper(path)
   t.after(async () => { try { await helper.close() } finally { await rm(root, { recursive: true, force: true }) } })
   const seen = async (kind: 'capture' | 'read'): Promise<void> => {
-    for (let attempt = 0; attempt < 100; attempt++) {
+    // Allow slow fixture startup while staying below the real five-second request deadline.
+    const until = performance.now() + 3000
+    while (performance.now() < until) {
       const received = (await readFile(receiptPath, 'utf8')).split('\n')
       if (received.includes(kind)) return
       await new Promise(resolve => setTimeout(resolve, 10))
