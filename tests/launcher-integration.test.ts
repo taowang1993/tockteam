@@ -26,7 +26,7 @@ test('main does not spawn Windows system helpers by a bare search-path name', ()
   assert.doesNotMatch(main, /execFileAsync\('(powershell|explorer)\.exe'/u)
 })
 
-test('main captures native origin before centralized cross-display activation', () => {
+test('main captures native origin before showing the launcher panel', () => {
   const source = ts.createSourceFile('main.ts', main, ts.ScriptTarget.ES2024, true), captures: ts.Expression[] = []
   const findCapture = (node: ts.Node): void => {
     if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'captureCommandOrigin' && node.initializer) captures.push(node.initializer)
@@ -42,7 +42,7 @@ test('main captures native origin before centralized cross-display activation', 
   findCall(captures[0]!)
   assert.equal(calls, 1, 'The opening callback itself must capture the native origin')
   assert.match(main, /beforeShow: captureCommandOrigin/u)
-  assert.match(main, /focusApp: async \(\) => \{[\s\S]*?app\.focus\(\{ steal: true \}\)[\s\S]*?screen\.getDisplayMatching\(workbench\.getBounds\(\)\)\.id[\s\S]*?screen\.getDisplayNearestPoint\(screen\.getCursorScreenPoint\(\)\)\.id[\s\S]*?setImmediate\(resolve\)/u)
+  assert.match(main, /createWindow: \(\) => createLauncherWindow\(\{ launcherSession, urlPolicy \}\)/u)
   assert.match(main, /return globalShortcut\.register\(accelerator, callback\)/u)
   assert.doesNotMatch(main, /trustedRaycastPriorCaptureTimer|captureTranslatePriorApp/u)
 })

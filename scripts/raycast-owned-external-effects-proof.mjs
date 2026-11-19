@@ -116,7 +116,7 @@ async function run(){
   const userRaycastClipboardPreparer=createUserRaycastClipboardPreparer({nodePath:prepared.nodePath,workerPath:join(trustedCandidateRoot,'user-raycast','clipboard-preparer.mjs')});
   const expectedTexts=new Set([prepared.selectionCase.successStatus,prepared.pasteCase.successStatus]);
   await app.whenReady();
-  const window=new BrowserWindow({show:false,width:1512,height:949,title:'External Selection and Paste Check',webPreferences:{preload:join(prepared.scene,'preload.cjs'),contextIsolation:true,sandbox:true,nodeIntegration:false}});
+  const window=new BrowserWindow({show:false,width:1512,height:949,title:'External Selection and Paste Check',...(process.platform==='darwin'?{type:'panel'}:{}),webPreferences:{preload:join(prepared.scene,'preload.cjs'),contextIsolation:true,sandbox:true,nodeIntegration:false}});
   const owner={role:'launcher',webContentsId:window.webContents.id};
   const launcherWindowRegistry={roleOf:actual=>actual===window?'launcher':undefined};
   const urlPolicy=createLauncherUrlPolicy({launcherHtmlPath:join(prepared.scene,'fixture.html')});
@@ -174,7 +174,7 @@ async function run(){
       }
       proof.captures++;proof.receiver=receiver.evidence();write();window.show();window.focus();return{step};
     }
-    if(operation==='snapshot'){const state=await receiver.command('snapshot');proof.receiver=receiver.evidence();write();return{...proof,receiverState:state,launcherVisible:window.isVisible(),childPid:manager.childPid}}
+    if(operation==='snapshot'){const state=await receiver.command('snapshot');proof.receiver=receiver.evidence();write();return{...proof,receiverState:state,launcherVisible:window.isVisible(),launcherFocused:window.isFocused(),childPid:manager.childPid}}
     if(operation==='show-result'){window.showInactive();return}
     if(operation==='retire'){await close();assert.equal(manager.childPid,undefined);proof.retirements++;write();return}
     if(operation==='finish'){await close();await userRaycastSelections.close();await helper.close();await userRaycastClipboardPreparer.close();proof.receiver=await receiver.quit();proof.cleanup=true;write();setTimeout(()=>app.quit(),25);return}
@@ -300,7 +300,7 @@ export async function captureOwnedExternalEffectsPreview(root, scope) {
       await page.getByRole('dialog', { name: 'Extension Actions', exact: true }).getByRole('option', { name: item.actionTitle, exact: true }).click()
       const state = await waitForOwnedExternalEffectsStep(page, index, item.successStatus); assert.equal(state.unrelatedCalls, 0); assert.deepEqual(state.errors, [])
       assert.equal(state.outcomes.at(-1).succeeded, true); assert.equal(state.receiverState.fieldMatches, true); assert.equal(state.nativePermissionPreflightPassed, true)
-      if (index === 0) assert.equal(state.selections.at(-1).externalAxTarget, true)
+      if (index === 0) { assert.equal(state.selections.at(-1).externalAxTarget, true); assert.equal(state.launcherFocused, true) }
       else { assert.equal(state.requests.at(-1).externalNativeTarget, true); assert.equal(state.requests.at(-1).launcherHidden, true) }
       proof.steps.push({ index, title: item.title, sessionId: state.sessions.at(-1), outcome: state.outcomes.at(-1), target: state.targets.at(-1), receiver: state.receiverState, native: index === 0 ? state.selections.at(-1) : state.requests.at(-1) })
       await page.evaluate(() => window.externalProof.showResult())

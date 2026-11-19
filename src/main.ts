@@ -3559,15 +3559,9 @@ function initializeLauncher(): void {
   }
   const nextController = new LauncherOverlayController({
     beforeShow: captureCommandOrigin,
+    // The macOS panel takes key focus itself. Activating Desktop here would
+    // remove the captured application's focused AX element before SDK reads.
     createWindow: () => createLauncherWindow({ launcherSession, urlPolicy }),
-    focusApp: async () => {
-      app.focus({ steal: true })
-      const workbench = mainWindow
-      if (workbench !== undefined && !workbench.isDestroyed()
-        && screen.getDisplayMatching(workbench.getBounds()).id !== screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).id) {
-        await new Promise<void>(resolve => setImmediate(resolve))
-      }
-    },
     getDisplayWorkArea: () => resolveLauncherDisplayWorkArea(
       screen.getAllDisplays(),
       screen.getPrimaryDisplay().id,
