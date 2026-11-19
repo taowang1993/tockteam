@@ -32,6 +32,7 @@ async function cleanupDecision(rows: ProcessRow[], cleanupFailure?: string) {
   let removals = 0
   const context = {
     report, observed, identity, root, profileRoot, process: { pid: verifier.pid },
+    ownedApplicationOpenOnly: false,
     census: () => rows,
     collectInstalledProcesses: (fresh: ProcessRow[]) => fresh.filter(row => observed.has(identity(row))),
     asar: '/inert/asar', nativePath: '/inert/native', asarSha256: 'asar', nativeSha256: 'native',

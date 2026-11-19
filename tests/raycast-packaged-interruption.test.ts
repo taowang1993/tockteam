@@ -130,6 +130,7 @@ const sandbox = {
   asar, nativePath, sourceAsar, sourceNative, asarSha256, nativeSha256, pkg,
   protectedFiles, stop, report, createPackagedProofProgress, join, console, Date,
   setupOwnership, runtimeApp, ownedFilePickerOnly,
+  ownedApplicationOpenOnly: false, ownedViewer: undefined,
   pendingOwnedFilePickerSetup, pendingOwnedFilePickerProfileRoot,
   AbortController, AbortSignal,
 }

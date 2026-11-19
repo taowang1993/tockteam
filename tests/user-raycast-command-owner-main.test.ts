@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
 import { test } from 'node:test'
 import ts from 'typescript'
+import { resolveLauncherProofMode } from '../src/launcher-proof-mode.ts'
 
 function mainOptions(mode: 'view' | 'no-view' | 'menu-bar') {
   const source = ts.createSourceFile('main.ts', readFileSync(resolve('src/main.ts'), 'utf8'), ts.ScriptTarget.ES2024, true), choices: string[] = []
@@ -17,10 +18,15 @@ function mainOptions(mode: 'view' | 'no-view' | 'menu-bar') {
     forSession: () => async () => { throw Error('Selected-text reads are prohibited in this first-party fixture') },
     targetForSession: () => ({ isCurrent: () => false, pasteClipboard: denyUnrequestedRead }),
   }
+  const launcherProofMode = resolveLauncherProofMode({ isPackaged: true, argv: [], packagedSmokeEnabled: false,
+    inactiveRequested: false, foregroundApprovalRequested: false, applicationOpenApprovalRequested: false,
+    clipboardApprovalRequested: false, hiddenRequested: false, denyEffectsRequested: false,
+    ipcConnected: false, nonce: undefined, explicitUserDataDir: false, userDataDir: '' })
   const context = { install, userRaycastInstall: { fixture: 'Unrelated Selected Install' }, userRaycastCatalog, userRaycastSelections,
     trustedRaycastOrigin: { current: undefined }, oauthRegistration: () => undefined,
     trustedCandidateRoot: '/first-party/runtime', runtimePaths: () => ({ nodeBinary: process.execPath }), join, app: { isPackaged: true }, process: { env: {} }, launcherThemeProjector: { get: () => ({ mode: 'dark' }) }, command: { mode, launchType: 'userInitiated' }, callbacks,
-    userRaycastHud, userRaycast: { menuActive: true }, trustedRaycastDenyEffectsProofEnabled: false, BrowserWindow: { getAllWindows: () => [] }, clipboard: { writeText: (text: string) => clipboard.push(text), readText: () => clipboard.at(-1) },
+    userRaycastHud, userRaycast: { menuActive: true }, launcherProofMode, trustedRaycastDenyEffectsProofEnabled: false,
+    BrowserWindow: { getAllWindows: () => [] }, clipboard: { writeText: (text: string) => clipboard.push(text), readText: () => clipboard.at(-1) },
   }
   const code = ts.transpileModule(`(${choices[0]})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
   return { options: runInNewContext(code, context) as any, forwarded, clipboard, callbacks, install, hudCalls }

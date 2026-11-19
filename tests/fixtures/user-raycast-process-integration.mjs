@@ -15,6 +15,7 @@ const sourceConfig = {
 const source = Object.fromEntries(Object.entries(sourceConfig).map(([key, path]) => [key, readFileSync(new URL(path, repo), 'utf8')]))
 const helperSource = readFileSync(new URL('scripts/trusted-raycast-process.mjs', repo), 'utf8')
 const bridgeSource = stripTypeScriptTypes(readFileSync(new URL('src/user-raycast-process.ts', repo), 'utf8'), { mode: 'strip', sourceUrl: 'file:///fake/repo/src/user-raycast-process.ts' })
+const selectionSource = stripTypeScriptTypes(readFileSync(new URL('src/user-raycast-selection-helper.ts', repo), 'utf8'), { mode: 'strip', sourceUrl: 'file:///fake/repo/src/user-raycast-selection-helper.ts' })
 const temporarySource = readFileSync(new URL('scripts/user-raycast-owned-temporary.mjs', repo), 'utf8')
 const helperFileName = 'trusted-raycast-process.mjs', bridgeFileName = 'user-raycast-process.ts', temporaryFileName = 'user-raycast-owned-temporary.mjs'
 
@@ -101,6 +102,10 @@ async function evaluate(name, imports, globals = {}) {
     context, identifier: temporaryIdentifier,
     initializeImportMeta(meta, currentModule) { meta.url = currentModule.identifier },
   })
+  const selectionModule = new SourceTextModule(selectionSource, {
+    context, identifier: 'file:///fake/repo/src/user-raycast-selection-helper.ts',
+    initializeImportMeta(meta, currentModule) { meta.url = currentModule.identifier },
+  })
   const loadFirstParty = async (specifier, referencingModule) => {
     if (specifier.startsWith('node:')) {
       if (specifier === 'node:child_process') return childProcessModule
@@ -111,6 +116,7 @@ async function evaluate(name, imports, globals = {}) {
     if (specifier.endsWith('trusted-raycast-process.mjs')) return helperModule
     if (specifier.endsWith('user-raycast-process.ts')) return bridgeModule
     if (specifier.endsWith('user-raycast-owned-temporary.mjs')) return temporaryModule
+    if (specifier.endsWith('user-raycast-selection-helper.ts')) return selectionModule
     const mock = modules.get(specifier)
     if (mock) return mock
     throw Error(`Blocked file import: ${specifier} from ${referencingModule.identifier}`)
