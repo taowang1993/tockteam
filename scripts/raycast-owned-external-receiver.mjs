@@ -404,7 +404,6 @@ function rejectPermission(_webContents, _permission, callback) {
 }
 
 function rejectPermissionCheck() {
-  fail('permission')
   return false
 }
 

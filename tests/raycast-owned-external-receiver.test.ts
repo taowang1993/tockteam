@@ -317,6 +317,19 @@ test('starts hidden with accessibility enabled and does not touch or focus the r
   })
 })
 
+test('routine permission status checks are denied without aborting the inactive receiver', async () => {
+  const harness = createHarness()
+  await harness.ready()
+  for (const permission of ['clipboard-read', 'clipboard-sanitized-write', 'geolocation', 'media']) {
+    assert.equal(harness.permissionCheck()?.({}, permission), false)
+  }
+  assert.deepEqual(harness.app.exitCodes, [])
+  assert.equal(lastReceipt(harness)?.status, 'ready')
+  assert.equal(harness.counters.show, 0)
+  assert.equal(harness.counters.focus, 0)
+  assert.equal(harness.counters.clipboard, 0)
+})
+
 test('an inactive receiver can report fixed field matches while the launcher has focus', async () => {
   const harness = createHarness()
   await harness.ready()
