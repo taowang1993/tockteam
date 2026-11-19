@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "owned-desktop-workbench-selection-paste-35-2",
+  "tier": "owned-desktop",
+  "status": "partial",
+  "publication": {
+    "method": "existing exclusive proof-last publisher",
+    "rawRunnerPublication": false
+  },
+  "sourceRevision": "6af3f542a546eadbcadd0c1b163102c970ee876e",
+  "wholeGoalComplete": false,
+  "scope": {
+    "summary": "Successful finite selected-Main result for one owned DOM selection read and five native paste-provider calls.",
+    "mainDisplayId": 1,
+    "packagedOrInstalled": false,
+    "fullDesktop": false,
+    "fullProductBuildPerformed": false,
+    "fixture": {
+      "extensionId": "owned-workbench-effects-proof",
+      "command": "show",
+      "mode": "view",
+      "digest": "dc78b021155f9ef97ff22802f73d952efae341ffb0e6b64ab94911219462ffa6"
+    },
+    "receiver": {
+      "url": "file:///private/tmp/raycast-main-display.noindex-Si2nn6/scene-1795053823527-2081/owned-target.html",
+      "initialValue": "Before [Owned Selected Text 李] After",
+      "selectedText": "Owned Selected Text 李",
+      "selectionMatchesExpected": true
+    }
+  },
+  "authorization": {
+    "effectApprovalCall": "call_0794f45c97be43cea7595d788c8f5338",
+    "answer": "Run the Selection and Paste Check",
+    "date": "2026-11-19",
+    "unlockConfirmationCall": "call_a292be0b15964ac485143ab6084e4272",
+    "unlockAnswer": "Mac Is Unlocked",
+    "scopeUnchanged": true,
+    "clipboardBackupOrRestore": false,
+    "rawApprovalReceiptVerified": false
+  },
+  "terminal": {
+    "originalHandle": 19478,
+    "exitCode": 0,
+    "finalChunk": "edf183",
+    "consumed": true,
+    "replayAllowed": false,
+    "normalAppExit": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "observation": {
+    "distinctSdkSessions": 6,
+    "allSixOutcomesSucceeded": true,
+    "allSixStatusesMatched": true,
+    "steps": [
+      {
+        "index": 0,
+        "caseId": "read-selected-text",
+        "title": "Read Selected Text",
+        "sessionId": "9634accf-2c65-4f87-bedb-7fcd7c3e2776",
+        "eventId": "action-5",
+        "outcomeSucceeded": true,
+        "receiverMatchesExpected": true,
+        "status": "Selected Text Matched",
+        "effect": "Owned DOM selected-text read"
+      },
+      {
+        "index": 1,
+        "caseId": "current-paste",
+        "title": "Current Paste",
+        "text": "Owned Current Paste 李",
+        "sessionId": "531757f5-6f5c-4b01-8b23-50597340c9bd",
+        "eventId": "action-0",
+        "outcomeSucceeded": true,
+        "nativePasteProviderSucceeded": true,
+        "launcherHidden": true,
+        "status": "Current Paste Succeeded",
+        "receiverMatchesExpected": true
+      },
+      {
+        "index": 2,
+        "caseId": "legacy-paste",
+        "title": "Legacy Paste",
+        "text": "Owned Legacy Paste 李",
+        "sessionId": "c6495ed4-eba6-404f-ac7f-38d090dce0ff",
+        "eventId": "action-1",
+        "outcomeSucceeded": true,
+        "nativePasteProviderSucceeded": true,
+        "launcherHidden": true,
+        "status": "Legacy Paste Succeeded",
+        "receiverMatchesExpected": true
+      },
+      {
+        "index": 3,
+        "caseId": "direct-paste",
+        "title": "Direct Clipboard Paste",
+        "text": "Owned Direct Paste 李",
+        "sessionId": "4628035c-046a-4c2d-8d15-5fd9c7704018",
+        "eventId": "action-2",
+        "outcomeSucceeded": true,
+        "nativePasteProviderSucceeded": true,
+        "launcherHidden": true,
+        "status": "Direct Paste Succeeded",
+        "receiverMatchesExpected": true
+      },
+      {
+        "index": 4,
+        "caseId": "number-paste",
+        "title": "Number Clipboard Paste",
+        "input": 42,
+        "normalizedText": "42",
+        "sessionId": "29d6c935-be17-422c-b12e-012c0bcd1126",
+        "eventId": "action-3",
+        "outcomeSucceeded": true,
+        "nativePasteProviderSucceeded": true,
+        "launcherHidden": true,
+        "status": "Number Paste Succeeded",
+        "receiverMatchesExpected": true
+      },
+      {
+        "index": 5,
+        "caseId": "paste-text-alias",
+        "title": "Paste Text Alias",
+        "text": "TockLauncher Paste Check Complete",
+        "sessionId": "a8a372ce-e72a-47a1-9a1e-f1cd06db5fa3",
+        "eventId": "action-4",
+        "outcomeSucceeded": true,
+        "nativePasteProviderSucceeded": true,
+        "launcherHidden": true,
+        "status": "Paste Text Succeeded",
+        "receiverMatchesExpected": true
+      }
+    ],
+    "selectionReadCount": 1,
+    "nativePasteProviderCount": 5,
+    "allSixGroupsObserved": true,
+    "explicitRetirements": 6,
+    "managerClosed": true,
+    "unrelatedCalls": 0,
+    "errors": [],
+    "finalClipboard": {
+      "lastOwnWrite": "TockLauncher Paste Check Complete",
+      "postRunReadPerformed": false,
+      "originalContentsSavedOrRestored": false,
+      "independentObserver": false
+    }
+  },
+  "captures": [
+    {
+      "file": "owned-workbench-selection-dark.png",
+      "bytes": 201473,
+      "sha256": "22923f4015c4c884fab4a227c4ed6ee05e400a09a93cad11d1fe6aa2ec48f5fc",
+      "colorScheme": "dark",
+      "skinId": null,
+      "geometryEmulated": true,
+      "visibleSelectionStatus": "Selected Text Matched",
+      "visiblePasteCompletion": false,
+      "visibleReceiver": false,
+      "staleHeading": "Command Inputs — No Native Effects · Built-In Dark",
+      "headingIsFixtureLabelDefect": true,
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-owned-workbench-effects/owned-workbench-selection-dark.png",
+      "cssPixels": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "pngPixels": [
+        3024,
+        1898
+      ],
+      "visibleRoute": "file:///private/tmp/raycast-main-display.noindex-Si2nn6/scene-1795053823527-2081/fixture.html",
+      "bodySkin": null,
+      "sceneMode": "owned-workbench-selection-paste",
+      "actualDomDatasetRecorded": false,
+      "rendererModeFromSource": "isolated-command-arguments",
+      "routeEvidence": "Driver selected the exact owned fixture.html URL from prepared.scene."
+    },
+    {
+      "file": "owned-workbench-paste-dark.png",
+      "bytes": 249045,
+      "sha256": "40349f0b7d9457c84e7fdb6b68c003451ee670ca8f25cbe377d42be3b377d2bb",
+      "colorScheme": "dark",
+      "skinId": null,
+      "geometryEmulated": true,
+      "viewport": "General settings controls and installed digest; paste completion and receiver are below the viewport.",
+      "visiblePasteCompletion": false,
+      "visibleReceiver": false,
+      "staleHeading": "Command Inputs — No Native Effects · Built-In Dark",
+      "headingIsFixtureLabelDefect": true,
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-owned-workbench-effects/owned-workbench-paste-dark.png",
+      "cssPixels": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "pngPixels": [
+        3024,
+        1898
+      ],
+      "visibleRoute": "file:///private/tmp/raycast-main-display.noindex-Si2nn6/scene-1795053823527-2081/fixture.html",
+      "bodySkin": null,
+      "sceneMode": "owned-workbench-selection-paste",
+      "actualDomDatasetRecorded": false,
+      "rendererModeFromSource": "isolated-command-arguments",
+      "routeEvidence": "Driver selected the exact owned fixture.html URL from prepared.scene."
+    }
+  ],
+  "cleanup": {
+    "passed": true,
+    "observedActors": 18,
+    "commandGroupsObserved": 6,
+    "explicitCommandGroupRetirements": 6,
+    "securityAgentAppeared": false,
+    "remainingOwned": [],
+    "unownedMarkerMatches": [],
+    "changedProtectedFiles": [],
+    "normalAppExit": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "priorAttempts": [
+    {
+      "handle": 61997,
+      "result": "CDP startup timed out before capture or paste actions; cleanup passed; failed run retained.",
+      "countedTowardThisResult": false,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/workbench-effect-launch.noindex-egvGt7/terminal-cdp-startup-failure.json",
+        "bytes": 2034,
+        "sha256": "30035265a14cce1b16e57e05de6a1e838a3e61f379b88d8fb8bf3f7dada48d03"
+      }
+    },
+    {
+      "handle": 37336,
+      "result": "Six positive steps were recorded, but final capture failed geometry validation at 1512 x 917 instead of 1512 x 949; cleanup passed; failed run retained.",
+      "countedTowardThisResult": false,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/workbench-effect-launch.noindex-egvGt7/terminal-final-geometry-failure.json",
+        "bytes": 5271,
+        "sha256": "727b5bf9c76889b918248f907ea70007e94cc24880c486ff48e551055f0c9df4"
+      }
+    },
+    {
+      "handle": 93472,
+      "result": "Locked/no-action attempt; receiver focus failed; cleanup passed; failed run retained.",
+      "countedTowardThisResult": false,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/workbench-effect-launch.noindex-egvGt7/terminal-receiver-focus-failure.json",
+        "bytes": 2037,
+        "sha256": "f5d060f2628720c5d178238c916e827159a73209c0dbdba1d5a68b29b27eece4"
+      }
+    }
+  ],
+  "captureLimitations": [
+    "Selection capture shows the selected-text success status.",
+    "Paste capture viewport shows general settings and installed digest; completion status and receiver are below the viewport.",
+    "Both captures have the stale fixture heading 'Command Inputs — No Native Effects · Built-In Dark'; this is not evidence that native effects were absent.",
+    "Accepted handle 19478 was not rerun."
+  ],
+  "limitations": [
+    "Owned document and selected Main route only; not full Desktop or installed-app behavior.",
+    "No external AX or PSN observer, Finder behavior, or global-key behavior.",
+    "No native permission-denial case.",
+    "No independent clipboard read, post-run clipboard read, or backup/restore.",
+    "No pixel-level proof of paste or image pixel proof.",
+    "Capture geometry was emulated; no physical-geometry or human-acceptance claim.",
+    "No full compatibility-goal completion claim."
+  ],
+  "evidence": {
+    "rawRuntimeResult": {
+      "path": "/private/tmp/raycast-main-display.noindex-Si2nn6/result.json",
+      "bytes": 4171152,
+      "sha256": "225fa77ba84c4e87dc3d2b214cfdef9c71d117c052213e1a3b0c2317b2d13ec0"
+    },
+    "innerProof": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-owned-workbench-effects/runtime-proof.json",
+      "bytes": 9065,
+      "sha256": "5c873692fa54cc0904bf470881ab94b719716a234f9e6915309b3eb46311184e",
+      "originalPath": "/private/tmp/raycast-main-display.noindex-Si2nn6/unpublished/proof.json"
+    },
+    "managerProof": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-owned-workbench-effects/manager-proof.json",
+      "bytes": 3105,
+      "sha256": "10bafb0785e879083e343e20a183603983acdd524ecc3c9455380d02ff2540bb",
+      "originalPath": "/private/tmp/raycast-main-display.noindex-Si2nn6/manager-proof.json"
+    },
+    "terminalAcceptanceSummary": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/workbench-effect-launch.noindex-egvGt7/terminal-accepted-summary.json",
+      "bytes": 5109,
+      "sha256": "73730ea405ab4d7290d55cbb43e59a57fa1503202c14243c7ec9e26d4946de55",
+      "originalHandle": 19478,
+      "finalChunk": "edf183",
+      "exitCode": 0,
+      "consumed": true
+    },
+    "approval": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/workbench-effect-launch.noindex-egvGt7/effect-approval.json",
+      "bytes": 1079,
+      "sha256": "cbcb6923f525b2b27babf320969f3a0a4c051746b813e66869167d23cb331c14",
+      "questionItemId": "[\"request_user_input_async\",\"call_0794f45c97be43cea7595d788c8f5338\",0]",
+      "approved": true,
+      "answer": "Run the Selection and Paste Check"
+    },
+    "unlockConfirmation": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/workbench-effect-launch.noindex-egvGt7/unlocked-approval-consumption.json",
+      "bytes": 567,
+      "sha256": "1fe5921f81c3196abf91b978f895a19cf90ba64df7d8c487ad28631fe6681b95",
+      "questionItemId": "[\"request_user_input_async\",\"call_a292be0b15964ac485143ab6084e4272\",0]",
+      "answer": "Mac Is Unlocked"
+    },
+    "durableRuntimeArchives": [
+      {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-owned-workbench-effects/runtime-result.json.gz",
+        "bytes": 737231,
+        "sha256": "cfc3f553ec471058359927d524b3a75858e7323228aba7ad13cf0e288ca7fe94",
+        "original": {
+          "path": "/private/tmp/raycast-main-display.noindex-Si2nn6/result.json",
+          "bytes": 4171152,
+          "sha256": "225fa77ba84c4e87dc3d2b214cfdef9c71d117c052213e1a3b0c2317b2d13ec0"
+        },
+        "compression": "gzip"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-owned-workbench-effects/failed-startup-result.json.gz",
+        "bytes": 737026,
+        "sha256": "f86b0b9a8caa492be00db8be5878c0878885d3a507890ec306d0c71a147d0849",
+        "original": {
+          "path": "/private/tmp/raycast-main-display.noindex-KNZev0/result.json",
+          "bytes": 4168499,
+          "sha256": "c31cae197959779211310013ba037826a9a34f2fe01e9770e3511f394110dac0"
+        },
+        "compression": "gzip"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-owned-workbench-effects/failed-geometry-result.json.gz",
+        "bytes": 738264,
+        "sha256": "865927748dd9cf71d7025541ff1c67f02fa0ae0069f6937355157dfa9f919317",
+        "original": {
+          "path": "/private/tmp/raycast-main-display.noindex-a8eYki/result.json",
+          "bytes": 4175128,
+          "sha256": "bdd83158ca14141c43f507db867b5d803dc1b86212a4003f4c56f21a4d423e03"
+        },
+        "compression": "gzip"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-owned-workbench-effects/failed-locked-result.json.gz",
+        "bytes": 738439,
+        "sha256": "ca43884d4beeb62f1477b32cd87c4462120dae18695c8ca678dae07f43937223",
+        "original": {
+          "path": "/private/tmp/raycast-main-display.noindex-fnS1FL/result.json",
+          "bytes": 4174204,
+          "sha256": "e7b3a818c5f8d7dce53f86ccad7c5a432202189024959072f26ae4ca6e374a72"
+        },
+        "compression": "gzip"
+      }
+    ],
+    "nativeInputs": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/workbench-native-inputs.noindex-s3Sdu0/inputs.json",
+      "bytes": 1003,
+      "sha256": "e2f2300b1f81a896fd2b52f568502fbb53025014a341e4e45578f4766bf38d5c"
+    },
+    "preparedSource": {
+      "path": "/private/tmp/raycast-main-display.noindex-Si2nn6/prepared.json",
+      "bytes": 484719,
+      "sha256": "71706d55307425e088fcfb852942bb07ec0ca5653db4263acf65208d8e009920"
+    }
+  },
+  "sourceFreezeReleased": true,
+  "rootReview": {
+    "allThreeReferences": true,
+    "independentAllThreeReferences": true,
+    "materialFindings": 0,
+    "capturesVisuallyReviewed": true,
+    "functionalScopeAccepted": true,
+    "uiCompletionNotClaimed": true,
+    "knownFixtureLabelDefect": true,
+    "captureFramingLimitExplicit": true
+  }
+}

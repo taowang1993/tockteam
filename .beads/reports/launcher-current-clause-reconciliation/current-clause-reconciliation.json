@@ -4041,6 +4041,51 @@
       },
       "observation": "One private Applications copy and original SDK session passed eight current/legacy plain copy callbacks, number, rich text/HTML/privacy, owned text/image files, clear and final text. All exact native requests, replies, child outcomes and provider-derived SDK readback statuses succeeded. Normal quit and complete observed cleanup passed.",
       "limit": "Finite positive Main/SDK path evidence only. No independent OS pasteboard observer, image pixel proof, permission-denial, paste, selected-text, Finder selection, exhaustive formats, physical placement, accessibility/VoiceOver/human or full-family acceptance. Geometry emulated; retained unattributed Main sender-unavailable warning. Original clipboard not saved/restored; wholeAppBuiltFromCurrentSource:false."
+    },
+    "owned-desktop-workbench-selection-paste-35-2": {
+      "tier": "desktop",
+      "status": "partial",
+      "proofHead": "6af3f542a546eadbcadd0c1b163102c970ee876e",
+      "sourceRevision": "6af3f542a546eadbcadd0c1b163102c970ee876e",
+      "clauses": [
+        41,
+        78,
+        79,
+        80,
+        81
+      ],
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-owned-workbench-effects/proof.json",
+        "bytes": 15496,
+        "sha256": "530fce5ea68c63c9da25d32d11143d33ecb54ab3f73410bac9e2a247ad6222ea"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-owned-workbench-effects.md",
+        "bytes": 5309,
+        "sha256": "7c400d0e60096ff584a898609979ee2616366a98367e9657dbf7eae2f13796e9"
+      },
+      "captures": [
+        {
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-owned-workbench-effects/owned-workbench-selection-dark.png",
+          "bytes": 201473,
+          "sha256": "22923f4015c4c884fab4a227c4ed6ee05e400a09a93cad11d1fe6aa2ec48f5fc",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-owned-workbench-effects/owned-workbench-paste-dark.png",
+          "bytes": 249045,
+          "sha256": "40349f0b7d9457c84e7fdb6b68c003451ee670ca8f25cbe377d42be3b377d2bb",
+          "pixels": [
+            3024,
+            1898
+          ]
+        }
+      ],
+      "observation": "Six separate real first-party SDK sessions in an owned Electron receiver: exact selected text and five current/legacy/direct/number/alias Paste insertions verified by receiver DOM equality plus corresponding provider and SDK outcomes. Explicit six owner retirements, normal app exit0/null and whole observed cleanup passed.",
+      "limit": "Selected production Main bindings and native Clipboard/Paste adapter in an owned BrowserWindow only. No full Desktop, installed, external AX/PSN, Finder, global key, actual permission-denial/cancellation, independent Clipboard read, physical/human or full-family claim. Captures are emulated dark viewports: selection status visible, final paste viewport shows general settings; receiver/completion not visible and inherited No Native Effects heading is stale. Captures do not prove insertion pixels."
     }
   },
   "clauses": [
@@ -6755,7 +6800,8 @@
         "retained-eight-action-finite-acceptances",
         "retained-open-with-chooser-source",
         "current-installed-owned-application-open",
-        "current-installed-owned-clipboard-copy-clear"
+        "current-installed-owned-clipboard-copy-clear",
+        "owned-desktop-workbench-selection-paste-35-2"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9353,7 +9399,8 @@
       },
       "otherReceipts": [
         "current-clipboard-quit-receipts",
-        "current-installed-owned-clipboard-copy-clear"
+        "current-installed-owned-clipboard-copy-clear",
+        "owned-desktop-workbench-selection-paste-35-2"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9424,7 +9471,9 @@
           "current-seven-guarded"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "owned-desktop-workbench-selection-paste-35-2"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -9485,7 +9534,8 @@
         "receipts": []
       },
       "otherReceipts": [
-        "signed-application-modes"
+        "signed-application-modes",
+        "owned-desktop-workbench-selection-paste-35-2"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9557,7 +9607,8 @@
         ]
       },
       "otherReceipts": [
-        "current-installed-owned-clipboard-copy-clear"
+        "current-installed-owned-clipboard-copy-clear",
+        "owned-desktop-workbench-selection-paste-35-2"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15143,6 +15194,24 @@
     "partialClauses": [
       41,
       78,
+      81
+    ],
+    "sourceAuditReexecuted": false,
+    "wholeGoalComplete": false
+  },
+  "ownedWorkbenchSelectionPasteAcceptance": {
+    "priorLedger": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/workbench-evidence-publication.noindex-tpjTMK/ledger.before.json",
+      "bytes": 731193,
+      "sha256": "69e26fd8e5c98f7fcff90cd896bc619678f2a1dadb3b28d9e5e71fec68f6f08f"
+    },
+    "receipt": "owned-desktop-workbench-selection-paste-35-2",
+    "proofHead": "6af3f542a546eadbcadd0c1b163102c970ee876e",
+    "partialClauses": [
+      41,
+      78,
+      79,
+      80,
       81
     ],
     "sourceAuditReexecuted": false,

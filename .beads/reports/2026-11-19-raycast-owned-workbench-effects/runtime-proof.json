@@ -1,0 +1,176 @@
+{
+  "mode": "owned-workbench-selection-paste",
+  "scope": "Actual owned BrowserWindow selection/insertion, unchanged selected Main factories, SDK/Manager and production clipboard/Paste adapters. Not full Desktop, installed, external AX/PSN, Finder, or human acceptance.",
+  "themes": [
+    {
+      "mode": "dark",
+      "skinId": null
+    }
+  ],
+  "captures": [
+    {
+      "file": "owned-workbench-selection-dark.png",
+      "bytes": 201473,
+      "sha256": "22923f4015c4c884fab4a227c4ed6ee05e400a09a93cad11d1fe6aa2ec48f5fc",
+      "visible": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "text": "Command Inputs — No Native Effects · Built-In Dark\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: dc78b021155f9ef97ff22802f73d952efae341ffb0e6b64ab94911219462ffa6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nAction Complete\n\nWorkbench Effects Proof Status\nWorkbench Effects Ready\nCurrent Paste\nCurrent Paste Ready\nPaste Current Text\nLegacy Paste\nLegacy Paste Ready\nPaste Legacy Text\nDirect Clipboard Paste\nDirect Paste Ready\nPaste Direct Text\nNumber Clipboard Paste\nNumber Paste Ready\nPaste Number\nPaste Text Alias\nPaste Text Ready\nPaste Completion Text\nRead Selected Text\nSelected Text Matched\nRead Selected Text\nActions⌘ K"
+      },
+      "geometryEmulated": true
+    },
+    {
+      "file": "owned-workbench-paste-dark.png",
+      "bytes": 249045,
+      "sha256": "40349f0b7d9457c84e7fdb6b68c003451ee670ca8f25cbe377d42be3b377d2bb",
+      "visible": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "text": "Command Inputs — No Native Effects · Built-In Dark\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: dc78b021155f9ef97ff22802f73d952efae341ffb0e6b64ab94911219462ffa6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nAction Complete\n\nWorkbench Effects Proof Status\nWorkbench Effects Ready\nCurrent Paste\nCurrent Paste Ready\nPaste Current Text\nLegacy Paste\nLegacy Paste Ready\nPaste Legacy Text\nDirect Clipboard Paste\nDirect Paste Ready\nPaste Direct Text\nNumber Clipboard Paste\nNumber Paste Ready\nPaste Number\nPaste Text Alias\nPaste Text Succeeded\nPaste Completion Text\nRead Selected Text\nSelected Text Ready\nRead Selected Text\nActions⌘ K"
+      },
+      "geometryEmulated": true
+    }
+  ],
+  "steps": [
+    {
+      "index": 0,
+      "title": "Read Selected Text",
+      "sessionId": "9634accf-2c65-4f87-bedb-7fcd7c3e2776",
+      "outcome": {
+        "sessionId": "9634accf-2c65-4f87-bedb-7fcd7c3e2776",
+        "eventId": "action-5",
+        "revision": 0,
+        "succeeded": true,
+        "messageEmpty": true
+      },
+      "receiverMatches": true,
+      "native": {
+        "step": 0,
+        "sessionId": "9634accf-2c65-4f87-bedb-7fcd7c3e2776",
+        "matchesExpected": true
+      }
+    },
+    {
+      "index": 1,
+      "title": "Current Paste",
+      "sessionId": "531757f5-6f5c-4b01-8b23-50597340c9bd",
+      "outcome": {
+        "sessionId": "531757f5-6f5c-4b01-8b23-50597340c9bd",
+        "eventId": "action-0",
+        "revision": 0,
+        "succeeded": true,
+        "messageEmpty": true
+      },
+      "receiverMatches": true,
+      "native": {
+        "step": 1,
+        "sessionId": "531757f5-6f5c-4b01-8b23-50597340c9bd",
+        "succeeded": true,
+        "launcherHidden": true
+      }
+    },
+    {
+      "index": 2,
+      "title": "Legacy Paste",
+      "sessionId": "c6495ed4-eba6-404f-ac7f-38d090dce0ff",
+      "outcome": {
+        "sessionId": "c6495ed4-eba6-404f-ac7f-38d090dce0ff",
+        "eventId": "action-1",
+        "revision": 0,
+        "succeeded": true,
+        "messageEmpty": true
+      },
+      "receiverMatches": true,
+      "native": {
+        "step": 2,
+        "sessionId": "c6495ed4-eba6-404f-ac7f-38d090dce0ff",
+        "succeeded": true,
+        "launcherHidden": true
+      }
+    },
+    {
+      "index": 3,
+      "title": "Direct Clipboard Paste",
+      "sessionId": "4628035c-046a-4c2d-8d15-5fd9c7704018",
+      "outcome": {
+        "sessionId": "4628035c-046a-4c2d-8d15-5fd9c7704018",
+        "eventId": "action-2",
+        "revision": 0,
+        "succeeded": true,
+        "messageEmpty": true
+      },
+      "receiverMatches": true,
+      "native": {
+        "step": 3,
+        "sessionId": "4628035c-046a-4c2d-8d15-5fd9c7704018",
+        "succeeded": true,
+        "launcherHidden": true
+      }
+    },
+    {
+      "index": 4,
+      "title": "Number Clipboard Paste",
+      "sessionId": "29d6c935-be17-422c-b12e-012c0bcd1126",
+      "outcome": {
+        "sessionId": "29d6c935-be17-422c-b12e-012c0bcd1126",
+        "eventId": "action-3",
+        "revision": 0,
+        "succeeded": true,
+        "messageEmpty": true
+      },
+      "receiverMatches": true,
+      "native": {
+        "step": 4,
+        "sessionId": "29d6c935-be17-422c-b12e-012c0bcd1126",
+        "succeeded": true,
+        "launcherHidden": true
+      }
+    },
+    {
+      "index": 5,
+      "title": "Paste Text Alias",
+      "sessionId": "a8a372ce-e72a-47a1-9a1e-f1cd06db5fa3",
+      "outcome": {
+        "sessionId": "a8a372ce-e72a-47a1-9a1e-f1cd06db5fa3",
+        "eventId": "action-4",
+        "revision": 0,
+        "succeeded": true,
+        "messageEmpty": true
+      },
+      "receiverMatches": true,
+      "native": {
+        "step": 5,
+        "sessionId": "a8a372ce-e72a-47a1-9a1e-f1cd06db5fa3",
+        "succeeded": true,
+        "launcherHidden": true
+      }
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "managerClosed": true,
+  "captureChecksPassed": true,
+  "originalClipboardSavedOrRestored": false,
+  "independentClipboardRead": false,
+  "publication": false,
+  "commandChildGroups": [
+    2158,
+    2173,
+    2214,
+    2227,
+    2241,
+    2253
+  ]
+}

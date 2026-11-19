@@ -1,0 +1,133 @@
+{
+  "rootPid": 2129,
+  "groups": [
+    2158,
+    2173,
+    2214,
+    2227,
+    2241,
+    2253
+  ],
+  "sessions": [
+    "9634accf-2c65-4f87-bedb-7fcd7c3e2776",
+    "531757f5-6f5c-4b01-8b23-50597340c9bd",
+    "c6495ed4-eba6-404f-ac7f-38d090dce0ff",
+    "4628035c-046a-4c2d-8d15-5fd9c7704018",
+    "29d6c935-be17-422c-b12e-012c0bcd1126",
+    "a8a372ce-e72a-47a1-9a1e-f1cd06db5fa3"
+  ],
+  "outcomes": [
+    {
+      "sessionId": "9634accf-2c65-4f87-bedb-7fcd7c3e2776",
+      "eventId": "action-5",
+      "revision": 0,
+      "succeeded": true,
+      "messageEmpty": true
+    },
+    {
+      "sessionId": "531757f5-6f5c-4b01-8b23-50597340c9bd",
+      "eventId": "action-0",
+      "revision": 0,
+      "succeeded": true,
+      "messageEmpty": true
+    },
+    {
+      "sessionId": "c6495ed4-eba6-404f-ac7f-38d090dce0ff",
+      "eventId": "action-1",
+      "revision": 0,
+      "succeeded": true,
+      "messageEmpty": true
+    },
+    {
+      "sessionId": "4628035c-046a-4c2d-8d15-5fd9c7704018",
+      "eventId": "action-2",
+      "revision": 0,
+      "succeeded": true,
+      "messageEmpty": true
+    },
+    {
+      "sessionId": "29d6c935-be17-422c-b12e-012c0bcd1126",
+      "eventId": "action-3",
+      "revision": 0,
+      "succeeded": true,
+      "messageEmpty": true
+    },
+    {
+      "sessionId": "a8a372ce-e72a-47a1-9a1e-f1cd06db5fa3",
+      "eventId": "action-4",
+      "revision": 0,
+      "succeeded": true,
+      "messageEmpty": true
+    }
+  ],
+  "statusTexts": [
+    {
+      "sessionId": "9634accf-2c65-4f87-bedb-7fcd7c3e2776",
+      "text": "Selected Text Matched"
+    },
+    {
+      "sessionId": "531757f5-6f5c-4b01-8b23-50597340c9bd",
+      "text": "Current Paste Succeeded"
+    },
+    {
+      "sessionId": "c6495ed4-eba6-404f-ac7f-38d090dce0ff",
+      "text": "Legacy Paste Succeeded"
+    },
+    {
+      "sessionId": "4628035c-046a-4c2d-8d15-5fd9c7704018",
+      "text": "Direct Paste Succeeded"
+    },
+    {
+      "sessionId": "29d6c935-be17-422c-b12e-012c0bcd1126",
+      "text": "Number Paste Succeeded"
+    },
+    {
+      "sessionId": "a8a372ce-e72a-47a1-9a1e-f1cd06db5fa3",
+      "text": "Paste Text Succeeded"
+    }
+  ],
+  "requests": [
+    {
+      "step": 1,
+      "sessionId": "531757f5-6f5c-4b01-8b23-50597340c9bd",
+      "succeeded": true,
+      "launcherHidden": true
+    },
+    {
+      "step": 2,
+      "sessionId": "c6495ed4-eba6-404f-ac7f-38d090dce0ff",
+      "succeeded": true,
+      "launcherHidden": true
+    },
+    {
+      "step": 3,
+      "sessionId": "4628035c-046a-4c2d-8d15-5fd9c7704018",
+      "succeeded": true,
+      "launcherHidden": true
+    },
+    {
+      "step": 4,
+      "sessionId": "29d6c935-be17-422c-b12e-012c0bcd1126",
+      "succeeded": true,
+      "launcherHidden": true
+    },
+    {
+      "step": 5,
+      "sessionId": "a8a372ce-e72a-47a1-9a1e-f1cd06db5fa3",
+      "succeeded": true,
+      "launcherHidden": true
+    }
+  ],
+  "selections": [
+    {
+      "step": 0,
+      "sessionId": "9634accf-2c65-4f87-bedb-7fcd7c3e2776",
+      "matchesExpected": true
+    }
+  ],
+  "errors": [],
+  "unrelatedCalls": 0,
+  "captures": 6,
+  "retirements": 6,
+  "cleanup": true
+}
