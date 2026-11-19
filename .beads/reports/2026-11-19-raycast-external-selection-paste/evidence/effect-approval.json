@@ -1,0 +1,7 @@
+{
+  "questionItemId": "[\"request_user_input_async\",\"call_d0a312a480a54943b202ca7334a8020c\",0]",
+  "question": "May I run the separate-app check on your Mac’s main screen now? It will briefly bring two temporary test windows forward, read only “Owned External Selected Text 李,” and paste “TockLauncher External Paste Check Complete 李” into our test document. It will replace your clipboard without saving or restoring it; if it fails, test text may remain. I’ll quit the test apps and remove the temporary app afterward. No file choices are needed. Please keep the Mac unlocked for about two minutes.",
+  "answer": "Run the Separate-App Check",
+  "date": "2026-11-19",
+  "approved": true
+}

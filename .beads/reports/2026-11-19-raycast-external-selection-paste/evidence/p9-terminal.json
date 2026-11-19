@@ -1,0 +1,46 @@
+{
+  "originalHandle": 15118,
+  "terminalChunk": "369b23",
+  "code": 0,
+  "consumed": true,
+  "result": {
+    "path": "/private/tmp/raycast-main-display.noindex-Dd6eiQ/result.json",
+    "bytes": 4182921,
+    "sha256": "48b1ee15f5eb03bfaf53e022cc0e766ff19c19f1891adc0f38ca680da87d6d00"
+  },
+  "manager": {
+    "path": "/private/tmp/raycast-main-display.noindex-Dd6eiQ/manager-proof.json",
+    "bytes": 3920,
+    "sha256": "14f3bfd0ba5a743c9775b8f0a21f4c67f1b9adfdfa61f7568fbb694229c6b221"
+  },
+  "capture": {
+    "path": "/private/tmp/raycast-main-display.noindex-Dd6eiQ/unpublished/proof.json",
+    "bytes": 7226,
+    "sha256": "e404be9c712fa13611019b9c2990ebfe909973e7924535f4590cc072d5fc956e"
+  },
+  "screenshot": {
+    "path": "/private/tmp/raycast-main-display.noindex-Dd6eiQ/unpublished/owned-external-paste-dark.png",
+    "bytes": 197740,
+    "sha256": "44ec3a05ae2eccf4055d19e71b93b0b89d28bf50f39b40a5424ab6c004d7baf5"
+  },
+  "sourceHead": "268b9520b3b7c5401d72e241231b8989610f57e7",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "normalAppExitVerified": true,
+  "observedActors": 20,
+  "allOriginalGroupsRetired": true,
+  "receiverRemoved": true,
+  "securityAgentAppeared": false,
+  "protectedChanges": 0,
+  "testedCaseIndexes": [
+    1
+  ],
+  "sdkPasteSucceeded": true,
+  "exactReceiverReadbackMatched": true,
+  "launcherHiddenAtNativeCompletion": true,
+  "selectionReplay": false,
+  "independentClipboardRead": false,
+  "clipboardSavedOrRestored": false,
+  "sourceUnchanged": true,
+  "sourceFreezeReleased": true
+}

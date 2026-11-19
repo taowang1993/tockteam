@@ -1,0 +1,66 @@
+{
+  "sourceHead": "268b9520b3b7c5401d72e241231b8989610f57e7",
+  "task": "tockteam-qwzg.8.35.4",
+  "pins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-owned-external-effects-proof.mjs",
+      "bytes": 35650,
+      "sha256": "19e63de3022cda438cc2ff025d327ff61c7a9f0f4bd159e9410d2f7175e8536f"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-owned-external-receiver-runtime.mjs",
+      "bytes": 12436,
+      "sha256": "5c28f3a16f04f919d49bab1e481771ccde344c2c3ef1305fe2cd05f7582e42e8"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-owned-external-receiver.mjs",
+      "bytes": 18461,
+      "sha256": "33b412179e7d705037ef1e9357fdbbac0cbc423f95d03c1e7165d9ddff49bb81"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-main-display-proof.mjs",
+      "bytes": 21255,
+      "sha256": "d3226c1bebb7006ac183d6440f8ea4d03ed1496f7df3c4834e2fc4cffb60bd5d"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-owned-external-effects-proof.test.ts",
+      "bytes": 8641,
+      "sha256": "f7fded1e70f5c0bb6963ecaa88a8a9d1fc59f1f3911ffaa4b8ed04e959b12edb"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-owned-external-receiver-runtime.test.ts",
+      "bytes": 3392,
+      "sha256": "aac4870df0acc53ba593dc6c730624c7308ea276281fb6ec5b824dbb660faf1f"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-owned-external-receiver.test.ts",
+      "bytes": 24189,
+      "sha256": "a3c0120eef68b7912427f7c441be460ea85bad23d0f882e77ed66ceb42ef976c"
+    }
+  ],
+  "red": {
+    "chunk": "be043d",
+    "code": 1,
+    "pass": 19,
+    "fail": 3
+  },
+  "green": {
+    "chunk": "3e8b92",
+    "code": 0,
+    "pass": 32
+  },
+  "noEmit": {
+    "handle": 38960,
+    "chunk": "6b6e62",
+    "code": 0
+  },
+  "allThreeReferenceReview": {
+    "rootConfirmedFindings": 0,
+    "independentConfirmedFindings": 0,
+    "agent": "/root/native_timeout_review"
+  },
+  "sameGenuineD0Approval": true,
+  "selectionReplay": false,
+  "nativeProductSourceChanged": false,
+  "nativeCompilation": false
+}

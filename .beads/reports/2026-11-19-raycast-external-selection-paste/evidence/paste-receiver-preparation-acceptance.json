@@ -1,0 +1,29 @@
+{
+  "originalHandle": 96764,
+  "terminalChunk": "fb0c6c",
+  "code": 0,
+  "consumed": true,
+  "outer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-receiver-paste-only.noindex-OiYlUP/preparation-outer-result.json",
+    "bytes": 2152,
+    "sha256": "33b2299a39a2ec04b0616103bd2a03d0f3ce4986c8e72ca69ba9e016aab3712a"
+  },
+  "inner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-receiver-paste-only.noindex-OiYlUP/preparation-result.json",
+    "bytes": 24542,
+    "sha256": "0f6e4f1301f88c6232a848f4aabc5561417135f2c8cca7e88055c65c6d37e30f"
+  },
+  "prepared": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-receiver-paste-only.noindex-OiYlUP/prepared.json",
+    "bytes": 11009,
+    "sha256": "032798eb8603eb875278842fdb39e58e0f94bd2e3de50989c54f7835befdd136"
+  },
+  "actors": 14,
+  "allPreparationActorsRetired": true,
+  "sourcePinsVerified": 18332,
+  "sourceHead": "268b9520b3b7c5401d72e241231b8989610f57e7",
+  "sourceUnchanged": true,
+  "signatureVerified": true,
+  "appLaunched": false,
+  "nativeAcceptance": false
+}

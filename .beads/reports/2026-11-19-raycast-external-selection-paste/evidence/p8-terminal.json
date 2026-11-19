@@ -1,0 +1,33 @@
+{
+  "originalHandle": 32176,
+  "terminalChunk": "8a9aae",
+  "code": 1,
+  "consumed": true,
+  "result": {
+    "path": "/private/tmp/raycast-main-display.noindex-auqdjF/result.json",
+    "bytes": 4188935,
+    "sha256": "7f532e2578f01be458aa962c9515571c01f15d3ec6ef389968aa878d46021e68"
+  },
+  "manager": {
+    "path": "/private/tmp/raycast-main-display.noindex-auqdjF/manager-proof.json",
+    "bytes": 3245,
+    "sha256": "7f0ac914a3b12b5562065dfe71c1301279973aaa550e861d05ad1ba266e34978"
+  },
+  "sourceHead": "ea86c9788ad1b6eb7c82d13f09c99d6e35461ed5",
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "normalAppExitVerified": false,
+  "observedActors": 20,
+  "allOriginalGroupsRetired": true,
+  "receiverRemoved": true,
+  "securityAgentAppeared": false,
+  "protectedChanges": 0,
+  "nativePermissionPreflightPassed": true,
+  "selectionSdkOutcomeSucceeded": true,
+  "selectionStatusMatched": true,
+  "retainedFieldNativeReadMatched": true,
+  "selectionSessionRetired": true,
+  "pasteAttempted": false,
+  "failureAt": "receiver arm-paste window-state before Paste session",
+  "sourceFreezeReleased": true
+}

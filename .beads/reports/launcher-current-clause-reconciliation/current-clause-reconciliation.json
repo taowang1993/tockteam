@@ -4107,6 +4107,31 @@
       },
       "observation": "Actual separate owned app reached ready and exact process capture; production ABI3 no-prompt combined AX/post-event preflight refused before any public SDK session, selected-text helper query, clipboard preparation/write or Paste. All16observedactors/originalgroups retired; temporary app removed; no SecurityAgent or protected changes.",
       "limit": "Native permission refusal before SDK session only. No successful AX/PSN/Paste, public API error delivery, installed/full Desktop/human/full-goal acceptance. Failed run remains failed, normalAppExitVerified:false. Separate current-host Accessibility:false and user-reported Electron Is On do not identify TCC permission owner."
+    },
+    "owned-external-selection-and-paste-native-results": {
+      "tier": "desktop",
+      "status": "partial",
+      "sourceRevision": "268b9520b3b7c5401d72e241231b8989610f57e7",
+      "proofHead": "268b9520b3b7c5401d72e241231b8989610f57e7",
+      "clauses": [
+        41,
+        78,
+        79,
+        80,
+        81
+      ],
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/proof.json",
+        "bytes": 20259,
+        "sha256": "e32e925dfb7f867d45bc40b0ae6a822e3e8a8794935bd5098525c42de6691444"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste.md",
+        "bytes": 4432,
+        "sha256": "46aa0e5d534a20bb772e41e4b1ec613592d2bcc55934ada548bb71381c2c7cbd"
+      },
+      "observation": "P8 real SDK selected-text matched via retained original external AX field after launcher focus; session retired. Its overall aggregate failed before Paste. P9 remaining fixed SDK/native Paste passed exact receiver document readback, launcher hiding, callback/outcome and normal host/receiver exits; zero selection replay. Each runtime fully cleaned its own original observed tree.",
+      "limit": "Finite owned-app selection plus one Unicode plain-text external Paste across separate sessions. P8 failed aggregate remains false. No full Main/installed/Finder/human/VoiceOver/other-OS/full-goal acceptance."
     }
   },
   "clauses": [
@@ -6822,7 +6847,8 @@
         "retained-open-with-chooser-source",
         "current-installed-owned-application-open",
         "current-installed-owned-clipboard-copy-clear",
-        "owned-desktop-workbench-selection-paste-35-2"
+        "owned-desktop-workbench-selection-paste-35-2",
+        "owned-external-selection-and-paste-native-results"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9421,7 +9447,8 @@
       "otherReceipts": [
         "current-clipboard-quit-receipts",
         "current-installed-owned-clipboard-copy-clear",
-        "owned-desktop-workbench-selection-paste-35-2"
+        "owned-desktop-workbench-selection-paste-35-2",
+        "owned-external-selection-and-paste-native-results"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9493,7 +9520,8 @@
         ]
       },
       "otherReceipts": [
-        "owned-desktop-workbench-selection-paste-35-2"
+        "owned-desktop-workbench-selection-paste-35-2",
+        "owned-external-selection-and-paste-native-results"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9556,7 +9584,8 @@
       },
       "otherReceipts": [
         "signed-application-modes",
-        "owned-desktop-workbench-selection-paste-35-2"
+        "owned-desktop-workbench-selection-paste-35-2",
+        "owned-external-selection-and-paste-native-results"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9630,7 +9659,8 @@
       "otherReceipts": [
         "current-installed-owned-clipboard-copy-clear",
         "owned-desktop-workbench-selection-paste-35-2",
-        "owned-external-selection-paste-native-permission-refusal"
+        "owned-external-selection-paste-native-permission-refusal",
+        "owned-external-selection-and-paste-native-results"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15254,5 +15284,21 @@
     "publicSdkSessionReached": false,
     "sourceAuditReexecuted": false,
     "wholeGoalComplete": false
+  },
+  "ownedExternalSelectionPasteAcceptance": {
+    "receipt": "owned-external-selection-and-paste-native-results",
+    "clauses": [
+      41,
+      78,
+      79,
+      80,
+      81
+    ],
+    "finiteOnly": true,
+    "priorStatusesTotalsAnchorsAndScopeUnchanged": true,
+    "selectedTextSourceHead": "ea86c9788ad1b6eb7c82d13f09c99d6e35461ed5",
+    "pasteSourceHead": "268b9520b3b7c5401d72e241231b8989610f57e7",
+    "preservedFailedAggregate": true,
+    "nativeSelectionReplay": false
   }
 }

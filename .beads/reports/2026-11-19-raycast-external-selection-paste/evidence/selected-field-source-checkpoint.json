@@ -1,0 +1,92 @@
+{
+  "sourceHead": "ea86c9788ad1b6eb7c82d13f09c99d6e35461ed5",
+  "pins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/main.ts",
+      "bytes": 335094,
+      "sha256": "db2b16de9c975ce89aeb8a4dbed0b3556ad444cb01e816b35cc38afe4411eba4"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-application-helper.ts",
+      "bytes": 5095,
+      "sha256": "4b56eff96c03fdcc1cc72151da81de1df7e75f30a523b622f0e2f48766a3d559"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-selected-text.ts",
+      "bytes": 9622,
+      "sha256": "66bedc7baf76b4c8349b3a080175dee70cb5676fa9140ae73d11d14fee96525c"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-selection-helper.ts",
+      "bytes": 7442,
+      "sha256": "1dbf2a6245e29df701e92cab519d0d29ce6071814379d95b225b3bc3a2fedfc5"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-applications.m",
+      "bytes": 23682,
+      "sha256": "ae5b4b57d9b58ce7541fccc645ddaf72427320fbab494eb22ceeba62b7ed6136"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-owned-external-effects-proof.mjs",
+      "bytes": 34718,
+      "sha256": "21de07ea5ced71f47b971254895e4a2e8dc3a56b43c637622fe8de0a7ea1f1a5"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-selected-text-main.test.ts",
+      "bytes": 7803,
+      "sha256": "8dcd79e3bc55d1447ecd0ec8ac56c0e853f100df11e49d5aa16788594f160dad"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-selected-text-lease.test.ts",
+      "bytes": 6391,
+      "sha256": "eb5be9b5e12b87e1df32dae420c22131783fa33db6d7e7b121bc1e1cb71950b2"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-selection-helper.test.ts",
+      "bytes": 6546,
+      "sha256": "ed3f77fedf7835cdd866d3cdf26a60bf7a31d294c1d80273f5d79715c3a71289"
+    }
+  ],
+  "readerRed": {
+    "chunk": "c9f372",
+    "code": 1,
+    "fail": 3
+  },
+  "transportRed": {
+    "chunk": "d10393",
+    "code": 1,
+    "fail": 6
+  },
+  "boundaryRed": {
+    "handle": 38183,
+    "chunk": "8b8d17",
+    "code": 1
+  },
+  "focused": {
+    "handle": 62508,
+    "chunk": "0cc068",
+    "code": 0,
+    "pass": 59
+  },
+  "finalChangedTests": {
+    "handle": 15756,
+    "chunk": "1be89e",
+    "code": 0,
+    "pass": 18,
+    "standInConfirmedRequestBeforeCancel": true
+  },
+  "noEmit": {
+    "handle": 25232,
+    "chunk": "936f96",
+    "code": 0
+  },
+  "allThreeReferenceReview": {
+    "rootConfirmedFindings": 0,
+    "independentAgent": "/root/native_timeout_review",
+    "independentConfirmedFindings": 0,
+    "testsAgent": "/root/owned_open_fixture",
+    "rootVerified": true
+  },
+  "nativeCompiled": false,
+  "nativeAcceptance": false
+}

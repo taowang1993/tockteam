@@ -1,0 +1,44 @@
+{
+  "sourceHead": "ea86c9788ad1b6eb7c82d13f09c99d6e35461ed5",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "args": [
+    "/Users/taowang/projects/tockteam/scripts/user-raycast-main-display-proof.mjs",
+    "--scene=external-effects",
+    "--external-native-path=/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-effects-native-inputs.noindex-pDt2tv/clipboard-native.node",
+    "--external-native-sha256=9af0eea4a71847e0c03a9883e999971ccc6ff45d841f760af7d5ac7e82b104c8",
+    "--external-preparer-path=/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-effects-native-inputs.noindex-pDt2tv/clipboard-preparer.mjs",
+    "--external-preparer-sha256=98dc15e6dd4cbf58766a2d1920dca25fe700473e3512175ca14a1049773b3f74",
+    "--external-selection-helper-path=/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selected-field-lease.noindex-BMxOGb/applications-helper",
+    "--external-selection-helper-sha256=b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2",
+    "--external-receiver-path=/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-receiver-selected-field.noindex-O0d56A/prepared.json",
+    "--external-receiver-sha256=95d66f1f80ccacc5b4513102b1a83eb2be0ebaa977ee462c1ce083d25b201c21",
+    "--playwright-module=/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "--main-display-authorized",
+    "--authorization-text=May I run the separate-app check on your Mac’s main screen now? It will briefly bring two temporary test windows forward, read only “Owned External Selected Text 李,” and paste “TockLauncher External Paste Check Complete 李” into our test document. It will replace your clipboard without saving or restoring it; if it fails, test text may remain. I’ll quit the test apps and remove the temporary app afterward. No file choices are needed. Please keep the Mac unlocked for about two minutes. User answer: Run the Separate-App Check; genuine reply [\"request_user_input_async\",\"call_d0a312a480a54943b202ca7334a8020c\",0]",
+    "--authorization-date=2026-11-19",
+    "--external-effects-approved",
+    "--native-authorization-text=May I run the separate-app check on your Mac’s main screen now? It will briefly bring two temporary test windows forward, read only “Owned External Selected Text 李,” and paste “TockLauncher External Paste Check Complete 李” into our test document. It will replace your clipboard without saving or restoring it; if it fails, test text may remain. I’ll quit the test apps and remove the temporary app afterward. No file choices are needed. Please keep the Mac unlocked for about two minutes. User answer: Run the Separate-App Check; genuine reply [\"request_user_input_async\",\"call_d0a312a480a54943b202ca7334a8020c\",0]",
+    "--native-authorization-date=2026-11-19"
+  ],
+  "cwd": "/Users/taowang/projects/tockteam",
+  "authority": "[\"request_user_input_async\",\"call_d0a312a480a54943b202ca7334a8020c\",0]",
+  "sourceFreeze": "from launch through original terminal and full cleanup",
+  "clipboardBackupOrRestore": false,
+  "independentClipboardRead": false,
+  "previousAttempt": 23840,
+  "sameApprovedWorkflow": true,
+  "receiverReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-receiver-selected-field.noindex-O0d56A/prepared.json",
+    "bytes": 11009,
+    "sha256": "95d66f1f80ccacc5b4513102b1a83eb2be0ebaa977ee462c1ce083d25b201c21"
+  },
+  "launchHold": "verify current unlocked console before running same approved workflow",
+  "beforeFocusDiagnostic": "One value-free comparison of the same approved fixed selection before launcher focus, later real SDK action unchanged",
+  "launcherPolicy": "Mac panel takes key focus without application activation, matching currentMain",
+  "selectionHelper": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selected-field-lease.noindex-BMxOGb/applications-helper",
+    "bytes": 164944,
+    "sha256": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2"
+  },
+  "selectedFieldLease": "Current production first-party helper captures only original focused field reference before launcher; isolated lazy text read on real SDK request, no cache/retarget/fallback"
+}

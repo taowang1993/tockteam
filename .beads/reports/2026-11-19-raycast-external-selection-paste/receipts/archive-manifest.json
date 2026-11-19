@@ -1,0 +1,102 @@
+{
+  "archives": [
+    {
+      "original": {
+        "path": "/private/tmp/raycast-main-display.noindex-kTrA4R/result.json",
+        "bytes": 4189141,
+        "sha256": "48bffa388da9b0c0635c8700e0c0311cb152cc881abf66d44a85885126e0fbb8"
+      },
+      "gzip": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/receipts/p7-result.json.gz",
+        "bytes": 719497,
+        "sha256": "cff02b5f2fbdfc5b9b727e8e973675020c7dc068ff6c6cca627be4b9802c85a2"
+      },
+      "gzipRelativeFilename": "p7-result.json.gz",
+      "roundTripByteEqual": true
+    },
+    {
+      "original": {
+        "path": "/private/tmp/raycast-main-display.noindex-kTrA4R/manager-proof.json",
+        "bytes": 3422,
+        "sha256": "3542af5c429c3e2a411210b7c7b98a853b818bbb6d01da023444522e6855d1d4"
+      },
+      "gzip": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/receipts/p7-manager-proof.json.gz",
+        "bytes": 867,
+        "sha256": "ea4acf2baa22cf8d16fcf8b2185c5713fafd4dfb762177909b3196e5b31049c1"
+      },
+      "gzipRelativeFilename": "p7-manager-proof.json.gz",
+      "roundTripByteEqual": true
+    },
+    {
+      "original": {
+        "path": "/private/tmp/raycast-main-display.noindex-auqdjF/result.json",
+        "bytes": 4188935,
+        "sha256": "7f532e2578f01be458aa962c9515571c01f15d3ec6ef389968aa878d46021e68"
+      },
+      "gzip": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/receipts/p8-result.json.gz",
+        "bytes": 719838,
+        "sha256": "c003d91bcaaba186ea4a24197d8ebd811b54662d0ba75c20f7b8d2c81cb10ac8"
+      },
+      "gzipRelativeFilename": "p8-result.json.gz",
+      "roundTripByteEqual": true
+    },
+    {
+      "original": {
+        "path": "/private/tmp/raycast-main-display.noindex-auqdjF/manager-proof.json",
+        "bytes": 3245,
+        "sha256": "7f0ac914a3b12b5562065dfe71c1301279973aaa550e861d05ad1ba266e34978"
+      },
+      "gzip": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/receipts/p8-manager-proof.json.gz",
+        "bytes": 893,
+        "sha256": "38ffce956b8df85ce84ab1bd720d950877f924a2b6568da20a1dba6fc6d50866"
+      },
+      "gzipRelativeFilename": "p8-manager-proof.json.gz",
+      "roundTripByteEqual": true
+    },
+    {
+      "original": {
+        "path": "/private/tmp/raycast-main-display.noindex-Dd6eiQ/result.json",
+        "bytes": 4182921,
+        "sha256": "48b1ee15f5eb03bfaf53e022cc0e766ff19c19f1891adc0f38ca680da87d6d00"
+      },
+      "gzip": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/receipts/p9-result.json.gz",
+        "bytes": 718714,
+        "sha256": "9a4bea947602cb2f4348b8feaa91edefb7a08e62a3627456ea6d143d14a49787"
+      },
+      "gzipRelativeFilename": "p9-result.json.gz",
+      "roundTripByteEqual": true
+    },
+    {
+      "original": {
+        "path": "/private/tmp/raycast-main-display.noindex-Dd6eiQ/manager-proof.json",
+        "bytes": 3920,
+        "sha256": "14f3bfd0ba5a743c9775b8f0a21f4c67f1b9adfdfa61f7568fbb694229c6b221"
+      },
+      "gzip": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/receipts/p9-manager-proof.json.gz",
+        "bytes": 823,
+        "sha256": "a6a81d0101c1c99fd17c02259b258b2e40a93a17a7d5339810de8edd4be77602"
+      },
+      "gzipRelativeFilename": "p9-manager-proof.json.gz",
+      "roundTripByteEqual": true
+    },
+    {
+      "original": {
+        "path": "/private/tmp/raycast-main-display.noindex-Dd6eiQ/unpublished/proof.json",
+        "bytes": 7226,
+        "sha256": "e404be9c712fa13611019b9c2990ebfe909973e7924535f4590cc072d5fc956e"
+      },
+      "gzip": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/receipts/p9-unpublished-proof.json.gz",
+        "bytes": 2043,
+        "sha256": "301c0fa9958ac4b8a1cc6eb95747b55d1ba8bb850ea8c2d2e88b301519f7cb94"
+      },
+      "gzipRelativeFilename": "p9-unpublished-proof.json.gz",
+      "roundTripByteEqual": true
+    }
+  ]
+}

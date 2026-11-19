@@ -1,0 +1,72 @@
+{
+  "schema": "owned-private-selected-field-compile/v1",
+  "sourceHead": "ea86c9788ad1b6eb7c82d13f09c99d6e35461ed5",
+  "planSHA256": "0f5ae3f5e312c5ca05386a058a7dcf88ab70574d4965f6fd62f931a57653958b",
+  "jobs": [
+    {
+      "command": "/Library/Developer/CommandLineTools/usr/bin/clang",
+      "args": [
+        "-arch",
+        "arm64",
+        "-arch",
+        "x86_64",
+        "-mmacosx-version-min=12.0",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+        "-O2",
+        "-fobjc-arc",
+        "-Wall",
+        "-Wextra",
+        "-I",
+        "/Users/taowang/projects/tockteam/src",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "AppKit",
+        "-framework",
+        "ApplicationServices",
+        "-framework",
+        "CoreServices",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selected-field-lease.noindex-BMxOGb/applications-lease.m",
+        "-o",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selected-field-lease.noindex-BMxOGb/applications-helper"
+      ],
+      "label": "private first-party retained selected-field compile",
+      "pid": 45610,
+      "code": 0,
+      "signal": null,
+      "outputBytes": 2530,
+      "stdout": "",
+      "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selected-field-lease.noindex-BMxOGb/applications-lease.m:79:99: warning: comparison of integers of different signs: 'off_t' (aka 'long long') and 'const NSUInteger' (aka 'const unsigned long') [-Wsign-compare]\n   79 |   if (fstat(fd, &before) != 0 || !S_ISREG(before.st_mode) || before.st_size < 0 || before.st_size > PlistByteLimit\n      |                                                                                    ~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~\n/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selected-field-lease.noindex-BMxOGb/applications-lease.m:173:33: warning: unused parameter 'url' [-Wunused-parameter]\n  173 |       errorHandler:^BOOL(NSURL *url, NSError *error) { failed = YES; return NO; }];\n      |                                 ^\n/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selected-field-lease.noindex-BMxOGb/applications-lease.m:173:47: warning: unused parameter 'error' [-Wunused-parameter]\n  173 |       errorHandler:^BOOL(NSURL *url, NSError *error) { failed = YES; return NO; }];\n      |                                               ^\n3 warnings generated.\n/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selected-field-lease.noindex-BMxOGb/applications-lease.m:79:99: warning: comparison of integers of different signs: 'off_t' (aka 'long long') and 'const NSUInteger' (aka 'const unsigned long') [-Wsign-compare]\n   79 |   if (fstat(fd, &before) != 0 || !S_ISREG(before.st_mode) || before.st_size < 0 || before.st_size > PlistByteLimit\n      |                                                                                    ~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~\n/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selected-field-lease.noindex-BMxOGb/applications-lease.m:173:33: warning: unused parameter 'url' [-Wunused-parameter]\n  173 |       errorHandler:^BOOL(NSURL *url, NSError *error) { failed = YES; return NO; }];\n      |                                 ^\n/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selected-field-lease.noindex-BMxOGb/applications-lease.m:173:47: warning: unused parameter 'error' [-Wunused-parameter]\n  173 |       errorHandler:^BOOL(NSURL *url, NSError *error) { failed = YES; return NO; }];\n      |                                               ^\n3 warnings generated.\n",
+      "processGroupRetired": true
+    },
+    {
+      "command": "/usr/bin/lipo",
+      "args": [
+        "-archs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selected-field-lease.noindex-BMxOGb/applications-helper"
+      ],
+      "label": "inspect selected-field universal architectures without executing it",
+      "pid": 45651,
+      "code": 0,
+      "signal": null,
+      "outputBytes": 13,
+      "stdout": "x86_64 arm64\n",
+      "stderr": "",
+      "processGroupRetired": true
+    }
+  ],
+  "failure": null,
+  "artifact": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selected-field-lease.noindex-BMxOGb/applications-helper",
+    "bytes": 164944,
+    "sha256": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2",
+    "mode": 448
+  },
+  "securityObservations": [],
+  "allOriginalJobGroupsRetired": true,
+  "appLaunched": false,
+  "nativeProgramExecuted": false,
+  "clipboardAccess": false,
+  "privateFirstPartyTask": "tockteam-qwzg.8.33.5"
+}

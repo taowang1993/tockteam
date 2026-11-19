@@ -1,0 +1,34 @@
+{
+  "originalHandle": 23840,
+  "terminalChunk": "8c4a9c",
+  "code": 1,
+  "consumed": true,
+  "result": {
+    "path": "/private/tmp/raycast-main-display.noindex-kTrA4R/result.json",
+    "bytes": 4189141,
+    "sha256": "48bffa388da9b0c0635c8700e0c0311cb152cc881abf66d44a85885126e0fbb8"
+  },
+  "manager": {
+    "path": "/private/tmp/raycast-main-display.noindex-kTrA4R/manager-proof.json",
+    "bytes": 3422,
+    "sha256": "3542af5c429c3e2a411210b7c7b98a853b818bbb6d01da023444522e6855d1d4"
+  },
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "normalAppExitVerified": false,
+  "observedActors": 24,
+  "allOriginalGroupsRetired": true,
+  "externalReceiverRemoved": true,
+  "securityAgentAppeared": false,
+  "changedProtectedFiles": 0,
+  "nativePermissionPreflightPassed": true,
+  "preFocusSelectionMatches": true,
+  "axDiagnostic": {
+    "stage": "focused-element",
+    "status": -25212
+  },
+  "sdkSelectionSucceeded": false,
+  "clipboardOrPasteAttempted": false,
+  "sourceUnchanged": true,
+  "sourceFreezeReleased": true
+}

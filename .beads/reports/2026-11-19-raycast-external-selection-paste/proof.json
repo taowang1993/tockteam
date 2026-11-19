@@ -1,0 +1,485 @@
+{
+  "schema": "owned-external-selection-paste-finite-evidence/v1",
+  "sourceHead": "268b9520b3b7c5401d72e241231b8989610f57e7",
+  "selectedTextSourceHead": "ea86c9788ad1b6eb7c82d13f09c99d6e35461ed5",
+  "finiteSelectionAndPasteSucceeded": true,
+  "fullGoalAcceptance": false,
+  "installedAcceptance": false,
+  "authorization": {
+    "approvalQuestionItemId": "[\"request_user_input_async\",\"call_d0a312a480a54943b202ca7334a8020c\",0]",
+    "answer": "Run the Separate-App Check",
+    "date": "2026-11-19",
+    "approvalReceiptVerifiedInRun": false,
+    "clipboardSavedOrRestored": false
+  },
+  "archives": [
+    {
+      "original": {
+        "path": "/private/tmp/raycast-main-display.noindex-kTrA4R/result.json",
+        "bytes": 4189141,
+        "sha256": "48bffa388da9b0c0635c8700e0c0311cb152cc881abf66d44a85885126e0fbb8"
+      },
+      "gzip": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/receipts/p7-result.json.gz",
+        "bytes": 719497,
+        "sha256": "cff02b5f2fbdfc5b9b727e8e973675020c7dc068ff6c6cca627be4b9802c85a2"
+      },
+      "gzipRelativeFilename": "p7-result.json.gz",
+      "roundTripByteEqual": true
+    },
+    {
+      "original": {
+        "path": "/private/tmp/raycast-main-display.noindex-kTrA4R/manager-proof.json",
+        "bytes": 3422,
+        "sha256": "3542af5c429c3e2a411210b7c7b98a853b818bbb6d01da023444522e6855d1d4"
+      },
+      "gzip": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/receipts/p7-manager-proof.json.gz",
+        "bytes": 867,
+        "sha256": "ea4acf2baa22cf8d16fcf8b2185c5713fafd4dfb762177909b3196e5b31049c1"
+      },
+      "gzipRelativeFilename": "p7-manager-proof.json.gz",
+      "roundTripByteEqual": true
+    },
+    {
+      "original": {
+        "path": "/private/tmp/raycast-main-display.noindex-auqdjF/result.json",
+        "bytes": 4188935,
+        "sha256": "7f532e2578f01be458aa962c9515571c01f15d3ec6ef389968aa878d46021e68"
+      },
+      "gzip": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/receipts/p8-result.json.gz",
+        "bytes": 719838,
+        "sha256": "c003d91bcaaba186ea4a24197d8ebd811b54662d0ba75c20f7b8d2c81cb10ac8"
+      },
+      "gzipRelativeFilename": "p8-result.json.gz",
+      "roundTripByteEqual": true
+    },
+    {
+      "original": {
+        "path": "/private/tmp/raycast-main-display.noindex-auqdjF/manager-proof.json",
+        "bytes": 3245,
+        "sha256": "7f0ac914a3b12b5562065dfe71c1301279973aaa550e861d05ad1ba266e34978"
+      },
+      "gzip": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/receipts/p8-manager-proof.json.gz",
+        "bytes": 893,
+        "sha256": "38ffce956b8df85ce84ab1bd720d950877f924a2b6568da20a1dba6fc6d50866"
+      },
+      "gzipRelativeFilename": "p8-manager-proof.json.gz",
+      "roundTripByteEqual": true
+    },
+    {
+      "original": {
+        "path": "/private/tmp/raycast-main-display.noindex-Dd6eiQ/result.json",
+        "bytes": 4182921,
+        "sha256": "48b1ee15f5eb03bfaf53e022cc0e766ff19c19f1891adc0f38ca680da87d6d00"
+      },
+      "gzip": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/receipts/p9-result.json.gz",
+        "bytes": 718714,
+        "sha256": "9a4bea947602cb2f4348b8feaa91edefb7a08e62a3627456ea6d143d14a49787"
+      },
+      "gzipRelativeFilename": "p9-result.json.gz",
+      "roundTripByteEqual": true
+    },
+    {
+      "original": {
+        "path": "/private/tmp/raycast-main-display.noindex-Dd6eiQ/manager-proof.json",
+        "bytes": 3920,
+        "sha256": "14f3bfd0ba5a743c9775b8f0a21f4c67f1b9adfdfa61f7568fbb694229c6b221"
+      },
+      "gzip": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/receipts/p9-manager-proof.json.gz",
+        "bytes": 823,
+        "sha256": "a6a81d0101c1c99fd17c02259b258b2e40a93a17a7d5339810de8edd4be77602"
+      },
+      "gzipRelativeFilename": "p9-manager-proof.json.gz",
+      "roundTripByteEqual": true
+    },
+    {
+      "original": {
+        "path": "/private/tmp/raycast-main-display.noindex-Dd6eiQ/unpublished/proof.json",
+        "bytes": 7226,
+        "sha256": "e404be9c712fa13611019b9c2990ebfe909973e7924535f4590cc072d5fc956e"
+      },
+      "gzip": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/receipts/p9-unpublished-proof.json.gz",
+        "bytes": 2043,
+        "sha256": "301c0fa9958ac4b8a1cc6eb95747b55d1ba8bb850ea8c2d2e88b301519f7cb94"
+      },
+      "gzipRelativeFilename": "p9-unpublished-proof.json.gz",
+      "roundTripByteEqual": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/evidence/effect-approval.json",
+      "bytes": 709,
+      "sha256": "48db54a3eab9f900910a4ac17464ec3e86140d582b8445df1b3180bd78f867b3",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-effects-live-check.noindex-CERj16/effect-approval.json",
+        "bytes": 709,
+        "sha256": "48db54a3eab9f900910a4ac17464ec3e86140d582b8445df1b3180bd78f867b3"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/evidence/p8-approved-launch.json",
+      "bytes": 4586,
+      "sha256": "8465dcb9dc6fbec8685607721c52d6cd6cba740fb39ac5a86be6c973c5ba5ab5",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-effects-live-check.noindex-CERj16/approved-selected-field-launch.json",
+        "bytes": 4586,
+        "sha256": "8465dcb9dc6fbec8685607721c52d6cd6cba740fb39ac5a86be6c973c5ba5ab5"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/evidence/p9-approved-launch.json",
+      "bytes": 4626,
+      "sha256": "e1fc0a45b61e044fc5c42dcf1c29a3ed58076c2e55401341dc3fad973e58f1f7",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-effects-live-check.noindex-CERj16/approved-paste-only-launch.json",
+        "bytes": 4626,
+        "sha256": "e1fc0a45b61e044fc5c42dcf1c29a3ed58076c2e55401341dc3fad973e58f1f7"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/evidence/p7-terminal.json",
+      "bytes": 1024,
+      "sha256": "57b3979dff98e4a9ef691cd5fae0ec73183303a96d50b168e08f1626ede22fef",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-effects-live-check.noindex-CERj16/terminal-23840-focused-element-no-value.json",
+        "bytes": 1024,
+        "sha256": "57b3979dff98e4a9ef691cd5fae0ec73183303a96d50b168e08f1626ede22fef"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/evidence/p8-terminal.json",
+      "bytes": 1107,
+      "sha256": "0d33a31cda38b8ae7add84a642f83b34af6922a13fac90a59c6d109655948525",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-effects-live-check.noindex-CERj16/terminal-32176-selection-pass-paste-arm-failure.json",
+        "bytes": 1107,
+        "sha256": "0d33a31cda38b8ae7add84a642f83b34af6922a13fac90a59c6d109655948525"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/evidence/p9-terminal.json",
+      "bytes": 1529,
+      "sha256": "07f7377f03ddd29b126660a48fae194deb37d1daaabbf5c5cf9dd1f9cad4ddbf",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-effects-live-check.noindex-CERj16/terminal-15118-external-paste-pass.json",
+        "bytes": 1529,
+        "sha256": "07f7377f03ddd29b126660a48fae194deb37d1daaabbf5c5cf9dd1f9cad4ddbf"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/evidence/selected-field-source-checkpoint.json",
+      "bytes": 2772,
+      "sha256": "17a94377c37fe87a22e46dbea4a37e2510c80ebf633bad5ea2f4ccbac599aa1e",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selected-field-lease.noindex-BMxOGb/source-checkpoint.json",
+        "bytes": 2772,
+        "sha256": "17a94377c37fe87a22e46dbea4a37e2510c80ebf633bad5ea2f4ccbac599aa1e"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/evidence/selected-field-compile-acceptance.json",
+      "bytes": 885,
+      "sha256": "87cbb1e293096a29dbec982ad2a19e631b6afbff22824bd91338519b29e5a103",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selected-field-lease.noindex-BMxOGb/root-compile-acceptance.json",
+        "bytes": 885,
+        "sha256": "87cbb1e293096a29dbec982ad2a19e631b6afbff22824bd91338519b29e5a103"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/evidence/selected-field-compile-result.json",
+      "bytes": 4972,
+      "sha256": "f7cb788541ef2fb32beae2e351f4fe26733e6a8820dfe8687d1153c002d66b2b",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/selected-field-lease.noindex-BMxOGb/compile-result.json",
+        "bytes": 4972,
+        "sha256": "f7cb788541ef2fb32beae2e351f4fe26733e6a8820dfe8687d1153c002d66b2b"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/evidence/paste-continuation-source-checkpoint.json",
+      "bytes": 2139,
+      "sha256": "b87282113565e7c998abf9857df6a7b95b02e32f1cb6253daa6f0f3443ff5340",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-receiver-paste-only.noindex-OiYlUP/source-checkpoint.json",
+        "bytes": 2139,
+        "sha256": "b87282113565e7c998abf9857df6a7b95b02e32f1cb6253daa6f0f3443ff5340"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/evidence/paste-receiver-preparation-acceptance.json",
+      "bytes": 1218,
+      "sha256": "4896693b2db0c2585f91c54a01a1f06cfdcd87904c0f8c67e6198ad38ad5d374",
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-receiver-paste-only.noindex-OiYlUP/root-preparation-acceptance.json",
+        "bytes": 1218,
+        "sha256": "4896693b2db0c2585f91c54a01a1f06cfdcd87904c0f8c67e6198ad38ad5d374"
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/artifacts/owned-external-selection-dark.png",
+      "bytes": 198002,
+      "sha256": "66de3b3e4e4d92ff7f3abad5def8b5db1e5bd4fd310898fff75706fece1b23f3",
+      "original": {
+        "path": "/private/tmp/raycast-main-display.noindex-auqdjF/unpublished/owned-external-selection-dark.png",
+        "bytes": 198002,
+        "sha256": "66de3b3e4e4d92ff7f3abad5def8b5db1e5bd4fd310898fff75706fece1b23f3"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste/artifacts/owned-external-paste-dark.png",
+      "bytes": 197740,
+      "sha256": "44ec3a05ae2eccf4055d19e71b93b0b89d28bf50f39b40a5424ab6c004d7baf5",
+      "original": {
+        "path": "/private/tmp/raycast-main-display.noindex-Dd6eiQ/unpublished/owned-external-paste-dark.png",
+        "bytes": 197740,
+        "sha256": "44ec3a05ae2eccf4055d19e71b93b0b89d28bf50f39b40a5424ab6c004d7baf5"
+      }
+    }
+  ],
+  "screenshotGeometry": {
+    "css": [
+      1512,
+      949
+    ],
+    "device": [
+      3024,
+      1898
+    ],
+    "scale": 2,
+    "emulated": true,
+    "dark": true,
+    "skin": null
+  },
+  "historicalAttempts": [
+    {
+      "id": "P7",
+      "sourceHead": "e01de0e09868a695d5f24eca8ce26fc8f2d679e1",
+      "rawResult": {
+        "path": "/private/tmp/raycast-main-display.noindex-kTrA4R/result.json",
+        "bytes": 4189141,
+        "sha256": "48bffa388da9b0c0635c8700e0c0311cb152cc881abf66d44a85885126e0fbb8"
+      },
+      "archivedResult": {
+        "path": "receipts/p7-result.json.gz",
+        "bytes": 719497,
+        "sha256": "cff02b5f2fbdfc5b9b727e8e973675020c7dc068ff6c6cca627be4b9802c85a2"
+      },
+      "managerProof": {
+        "path": "/private/tmp/raycast-main-display.noindex-kTrA4R/manager-proof.json",
+        "bytes": 3422,
+        "sha256": "3542af5c429c3e2a411210b7c7b98a853b818bbb6d01da023444522e6855d1d4"
+      },
+      "archivedManagerProof": {
+        "path": "receipts/p7-manager-proof.json.gz",
+        "bytes": 867,
+        "sha256": "ea4acf2baa22cf8d16fcf8b2185c5713fafd4dfb762177909b3196e5b31049c1"
+      },
+      "terminal": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-effects-live-check.noindex-CERj16/terminal-23840-focused-element-no-value.json",
+        "bytes": 1024,
+        "sha256": "57b3979dff98e4a9ef691cd5fae0ec73183303a96d50b168e08f1626ede22fef"
+      },
+      "checksPassed": false,
+      "cleanupPassed": true,
+      "normalAppExitVerified": false,
+      "observedActors": 24,
+      "allOriginalGroupsRetired": true,
+      "receiverRemoved": true,
+      "diagnostic": {
+        "stage": "focused-element",
+        "status": -25212
+      },
+      "preFocusSelectionMatches": true,
+      "sdkSelectionSucceeded": false,
+      "clipboardOrPasteAttempted": false,
+      "outcome": {
+        "sessionId": "06ab333b-4a12-4a0d-934d-c858a019b957",
+        "eventId": "action-0",
+        "revision": 0,
+        "succeeded": false,
+        "messageEmpty": false
+      },
+      "helperQueries": [
+        {
+          "kind": "selection-target",
+          "step": 0,
+          "targetMatches": true
+        },
+        {
+          "kind": "selected-text",
+          "step": 0,
+          "matchesExpected": false,
+          "unavailable": "unavailable",
+          "axDiagnostic": {
+            "stage": "focused-element",
+            "status": -25212
+          }
+        }
+      ]
+    },
+    {
+      "id": "P8",
+      "sourceHead": "ea86c9788ad1b6eb7c82d13f09c99d6e35461ed5",
+      "rawResult": {
+        "path": "/private/tmp/raycast-main-display.noindex-auqdjF/result.json",
+        "bytes": 4188935,
+        "sha256": "7f532e2578f01be458aa962c9515571c01f15d3ec6ef389968aa878d46021e68"
+      },
+      "archivedResult": {
+        "path": "receipts/p8-result.json.gz",
+        "bytes": 719838,
+        "sha256": "c003d91bcaaba186ea4a24197d8ebd811b54662d0ba75c20f7b8d2c81cb10ac8"
+      },
+      "managerProof": {
+        "path": "/private/tmp/raycast-main-display.noindex-auqdjF/manager-proof.json",
+        "bytes": 3245,
+        "sha256": "7f0ac914a3b12b5562065dfe71c1301279973aaa550e861d05ad1ba266e34978"
+      },
+      "archivedManagerProof": {
+        "path": "receipts/p8-manager-proof.json.gz",
+        "bytes": 893,
+        "sha256": "38ffce956b8df85ce84ab1bd720d950877f924a2b6568da20a1dba6fc6d50866"
+      },
+      "terminal": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-effects-live-check.noindex-CERj16/terminal-32176-selection-pass-paste-arm-failure.json",
+        "bytes": 1107,
+        "sha256": "0d33a31cda38b8ae7add84a642f83b34af6922a13fac90a59c6d109655948525"
+      },
+      "checksPassed": false,
+      "cleanupPassed": true,
+      "normalAppExitVerified": false,
+      "observedActors": 20,
+      "allOriginalGroupsRetired": true,
+      "receiverRemoved": true,
+      "selectedTextAction": {
+        "outcome": {
+          "sessionId": "c2f227a5-31a9-4996-b7c5-93ea2c0852ee",
+          "eventId": "action-0",
+          "revision": 0,
+          "succeeded": true,
+          "messageEmpty": true
+        },
+        "status": {
+          "sessionId": "c2f227a5-31a9-4996-b7c5-93ea2c0852ee",
+          "text": "External Selected Text Matched"
+        },
+        "selection": {
+          "step": 0,
+          "sessionId": "c2f227a5-31a9-4996-b7c5-93ea2c0852ee",
+          "externalAxTarget": true,
+          "matchesExpected": true
+        },
+        "helperQueries": [
+          {
+            "kind": "selection-target",
+            "step": 0,
+            "targetMatches": true,
+            "retainedField": true
+          },
+          {
+            "kind": "selected-text",
+            "step": 0,
+            "retainedField": true,
+            "matchesExpected": true
+          }
+        ],
+        "nativeFieldMatch": true,
+        "sessionRetired": true,
+        "retirements": 1
+      },
+      "stoppingFailure": "receiver arm-paste window-state before Paste session",
+      "receiver": {
+        "pending": {
+          "sequence": 3,
+          "operation": "arm-paste"
+        },
+        "failure": "External receiver refused: window-state",
+        "exit": {
+          "code": 1,
+          "signal": null
+        },
+        "groupRetired": true
+      },
+      "pasteAttempted": false
+    }
+  ],
+  "p9": {
+    "originalHandle": 15118,
+    "terminalChunk": "369b23",
+    "exitCode": 0,
+    "testedCaseIndexes": [
+      1
+    ],
+    "checksPassed": true,
+    "cleanupPassed": true,
+    "normalAppExitVerified": true,
+    "observedActors": 20,
+    "originalGroupsRetired": true,
+    "receiverRemoved": true,
+    "nativeReadback": {
+      "index": 1,
+      "title": "External Clipboard Paste",
+      "sessionId": "d44fb576-1487-433b-afe7-4ced276f63a4",
+      "outcome": {
+        "sessionId": "d44fb576-1487-433b-afe7-4ced276f63a4",
+        "eventId": "action-1",
+        "revision": 0,
+        "succeeded": true,
+        "messageEmpty": true
+      },
+      "target": {
+        "step": 1,
+        "pid": 47316,
+        "startedAt": 1795086430178926,
+        "bundleId": "com.tockteam.ownedexternal.gy93pa",
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-gy93Pa/owned-receiver/TockLauncher External Check.app"
+      },
+      "receiver": {
+        "type": "owned-external-receiver",
+        "nonce": "774f45ccefc2ad8cbae402bcceb64adf",
+        "pid": 47316,
+        "executable": "/private/tmp/raycast-packaged-desktop.noindex-gy93Pa/owned-receiver/TockLauncher External Check.app/Contents/MacOS/Electron",
+        "status": "snapshot",
+        "sequence": 2,
+        "phase": "paste",
+        "visible": true,
+        "focused": true,
+        "fieldMatches": true,
+        "selectionMatches": false
+      },
+      "native": {
+        "step": 1,
+        "sessionId": "d44fb576-1487-433b-afe7-4ced276f63a4",
+        "externalNativeTarget": true,
+        "succeeded": true,
+        "launcherHidden": true
+      }
+    },
+    "managerSelectionCount": 0,
+    "helperTextReadCount": 0,
+    "originalClipboardSavedOrRestored": false,
+    "independentClipboardRead": false
+  },
+  "report": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-selection-paste.md",
+    "bytes": 4432,
+    "sha256": "46aa0e5d534a20bb772e41e4b1ec613592d2bcc55934ada548bb71381c2c7cbd"
+  },
+  "limits": [
+    "P8 overall checksPassed and normalAppExitVerified remain false; its accepted selection step is retained separately.",
+    "P9 is only the remaining Paste case, not a replay of selection.",
+    "Source checkpoint compile flags describe their original pre-compile phase; actual universal compile receipt is separately retained.",
+    "Screenshots are emulated viewport references, with headings and receiver document outside the image.",
+    "No full Main/installed/human/VoiceOver/Finder/other-OS/full-goal acceptance."
+  ]
+}
