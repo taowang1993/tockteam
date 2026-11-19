@@ -45,21 +45,27 @@ async function waitForChildren(children: ChildProcess[], count: number): Promise
   assert.equal(children.length, count)
 }
 
-async function waitForFile(path: string): Promise<void> {
-  for (let attempt = 0; attempt < 80 && !existsSync(path); attempt++) await new Promise(resolve => setTimeout(resolve, 5))
-  assert.equal(existsSync(path), true)
+async function waitForPid(path: string): Promise<number> {
+  for (let attempt = 0; attempt < 80; attempt++) {
+    if (existsSync(path)) {
+      const pid = Number(readFileSync(path, 'utf8'))
+      if (Number.isSafeInteger(pid) && pid > 0) return pid
+    }
+    await new Promise(resolve => setTimeout(resolve, 5))
+  }
+  throw Error('Owned descendant did not publish a valid PID')
 }
 
 test('deadline resolves without an image only after the complete worker group is retired', { timeout: 15_000 }, async t => {
   let descendantPid = 0
   const f = fixture(t, root => {
     const pidFile = join(root, 'descendant.pid')
-    return `import { spawn } from 'node:child_process';import { writeFileSync } from 'node:fs';process.stdin.resume();process.stdin.on('end',()=>{const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{detached:false,stdio:'ignore'});writeFileSync(${JSON.stringify(pidFile)},String(child.pid));setInterval(()=>{},1000)})`
+    return `import { spawn } from 'node:child_process';import { writeFileSync, renameSync } from 'node:fs';process.stdin.resume();process.stdin.on('end',()=>{const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{detached:false,stdio:'ignore'});child.once('spawn',()=>{const ready=${JSON.stringify(pidFile)};writeFileSync(ready+'.pending',String(child.pid),{flag:'wx'});renameSync(ready+'.pending',ready)});setInterval(()=>{},1000)})`
   }, { timeoutMs: 500 })
   const pending = f.preparer.prepareImage(request, () => true)
   await waitForChildren(f.children, 1)
   const pidFile = join(f.root, 'descendant.pid')
-  await waitForFile(pidFile); descendantPid = Number(readFileSync(pidFile, 'utf8'))
+  descendantPid = await waitForPid(pidFile)
   assert.ok(Number.isInteger(descendantPid) && descendantPid > 0)
   t.diagnostic(`Owned descendant PID: ${descendantPid}`)
   assert.equal(await pending, undefined)
