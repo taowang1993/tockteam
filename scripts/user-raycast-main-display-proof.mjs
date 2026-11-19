@@ -16,6 +16,8 @@ import { prepareFormKeysPreview } from './user-raycast-form-keys-proof.mjs'
 import { prepareInstallationPreview } from './user-raycast-installation-proof.mjs'
 import { prepareNativeInteractionPreview } from './user-raycast-native-interaction-proof.mjs'
 import { ownedWorkbenchEffectsScope, prepareOwnedWorkbenchEffectsPreview } from './raycast-owned-workbench-effects-proof.mjs'
+import { ownedExternalEffectsScope, prepareOwnedExternalEffectsPreview } from './raycast-owned-external-effects-proof.mjs'
+import { removeOwnedExternalReceiverApp } from './raycast-owned-external-receiver-runtime.mjs'
 import { resolvePlaywrightBinding } from './capture-tocktutor.mjs'
 import { collectMainDisplayProcesses, superviseMainDisplayCapture } from './tocktutor-main-display-proof.mjs'
 import { spawnOwnedChild as spawn, stopOwnedChild, watchTrackedChild, hasOwnedChildRetired } from './trusted-raycast-process.mjs'
@@ -37,6 +39,7 @@ export function mainDisplayProofScene(name) {
   if (name === 'arguments') return { script: 'user-raycast-argument-proof.mjs', prepare: prepareArgumentPreview }
   if (name === 'native-interaction') return { script: 'user-raycast-native-interaction-proof.mjs', prepare: prepareNativeInteractionPreview, workMs: 30 * 60 * 1000 }
   if (name === 'workbench-effects') return { script: 'raycast-owned-workbench-effects-proof.mjs', prepare: prepareOwnedWorkbenchEffectsPreview }
+  if (name === 'external-effects') return { script: 'raycast-owned-external-effects-proof.mjs', prepare: prepareOwnedExternalEffectsPreview }
   if (name === 'native-menu') return { script: 'raycast-native-menu-proof.mjs', prepare: prepareNativeMenuPreview }
   if (name === 'reviewed-command') return { script: 'user-raycast-reviewed-command-proof.mjs', prepare: prepareReviewedCommandPreview }
   if (name === 'form-keys') return { script: 'user-raycast-form-keys-proof.mjs', prepare: prepareFormKeysPreview }
@@ -85,13 +88,16 @@ export async function bootRaycastMainDisplay(root) {
 
 async function main() {
   const workbenchOptions = { 'workbench-effects-approved': { type: 'boolean' }, ...Object.fromEntries(['native', 'preparer'].flatMap(key => ['path', 'sha256'].map(field => ['workbench-' + key + '-' + field, { type: 'string' }]))) }
-  const { values } = parseArgs({ options: { 'main-display-authorized': { type: 'boolean' }, 'authorization-text': { type: 'string' }, 'authorization-date': { type: 'string' }, 'playwright-module': { type: 'string' }, scene: { type: 'string', default: 'command-owner' }, 'native-interaction-approved': { type: 'boolean' }, 'native-authorization-text': { type: 'string' }, 'native-authorization-date': { type: 'string' }, 'reviewed-runtime-approved': { type: 'boolean' }, 'reviewed-proof': { type: 'string' }, 'reviewed-folder': { type: 'string' }, 'reviewed-command': { type: 'string' }, 'chrome-fixtures': { type: 'string' }, ...workbenchOptions } })
+  const externalOptions = { 'external-effects-approved': { type: 'boolean' }, ...Object.fromEntries(['native', 'preparer', 'selection-helper', 'receiver'].flatMap(key => ['path', 'sha256'].map(field => ['external-' + key + '-' + field, { type: 'string' }]))) }
+  const { values } = parseArgs({ options: { 'main-display-authorized': { type: 'boolean' }, 'authorization-text': { type: 'string' }, 'authorization-date': { type: 'string' }, 'playwright-module': { type: 'string' }, scene: { type: 'string', default: 'command-owner' }, 'native-interaction-approved': { type: 'boolean' }, 'native-authorization-text': { type: 'string' }, 'native-authorization-date': { type: 'string' }, 'reviewed-runtime-approved': { type: 'boolean' }, 'reviewed-proof': { type: 'string' }, 'reviewed-folder': { type: 'string' }, 'reviewed-command': { type: 'string' }, 'chrome-fixtures': { type: 'string' }, ...workbenchOptions, ...externalOptions } })
   assert.equal(values['main-display-authorized'], true, 'Requires direct human main-display authorization')
   assert.ok(values['authorization-text']?.trim() && /^\d{4}-\d{2}-\d{2}$/u.test(values['authorization-date'] ?? ''), 'Record the direct human authorization text and date')
   assert.equal(process.platform, 'darwin')
   const scene = mainDisplayProofScene(values.scene)
   if (values['workbench-effects-approved']) assert.equal(values.scene, 'workbench-effects', 'Selection/Paste approval is scene-specific')
   const workbenchScope = values.scene === 'workbench-effects' ? ownedWorkbenchEffectsScope(values) : undefined
+  if (values['external-effects-approved']) assert.equal(values.scene, 'external-effects', 'External selection/Paste approval is scene-specific')
+  const externalScope = values.scene === 'external-effects' ? ownedExternalEffectsScope(values) : undefined
   if (values.scene === 'native-interaction') {
     assert.equal(values['native-interaction-approved'], true, 'Requires separate native interaction approval')
     assert.ok(values['native-authorization-text']?.trim() && /^\d{4}-\d{2}-\d{2}$/u.test(values['native-authorization-date'] ?? ''), 'Record the fresh native interaction approval text and date')
@@ -111,13 +117,15 @@ async function main() {
   if (values.scene === 'reviewed-command') scope.reviewed = { approved: true, proof: values['reviewed-proof'], folder: values['reviewed-folder'], command: values['reviewed-command'], chromeFixtures: values['chrome-fixtures'] }
   if (values.scene === 'native-interaction') scope.nativeInteractionApproval = { approved: true, text: values['native-authorization-text'], date: values['native-authorization-date'] }
   if (workbenchScope) Object.assign(scope, workbenchScope)
+  if (externalScope) Object.assign(scope, externalScope)
   save(join(root, 'scope.json'), scope)
   const report = { startedAt: new Date(now).toISOString(), privateRoot: root, scene: values.scene, revision: execFileSync('/usr/bin/git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim(), authorization: { text: values['authorization-text'], date: values['authorization-date'], provider: 'user-authorized-main-display', extendedDisplayGuardUsed: false }, playwright: binding.proof, launched: false, checksPassed: false, cleanupPassed: false, publication: false }
   const observed = new Map(), owned = [], output = []
   const preexistingSecurity = new Set(census().filter(row => /\/SecurityAgent(?:\s|$)/u.test(row.command)).map(identity))
-  let electronChild, captureChild, nativeExecutable, securityAgentAppeared = false
+  let electronChild, captureChild, nativeExecutable, externalPrepared, securityAgentAppeared = false
   if (scope.nativeInteractionApproval) report.nativeInteractionAuthorization = scope.nativeInteractionApproval
   if (workbenchScope) report.workbenchEffectsAuthorization = { ...workbenchScope.workbenchEffectsApproval, approvalReceiptVerified: false, originalClipboardSavedOrRestored: false }
+  if (externalScope) report.externalEffectsAuthorization = { ...externalScope.externalEffectsApproval, approvalReceiptVerified: false, originalClipboardSavedOrRestored: false }
   const observe = () => {
     assert.ok(Date.now() < scope.workEnd, 'Main-display proof deadline exceeded')
     const rows = census()
@@ -166,12 +174,13 @@ async function main() {
     try { await superviseMainDisplayCapture({ capture: () => scene.prepare(root, scope), inspect: observePreparation, stop: async () => { stop(); await stopOwned() } }) }
     finally { stop() }
     const prepared = read(join(root, 'prepared.json')), entry = join(root, 'main-display-entry.mjs')
+    if (externalScope) externalPrepared = prepared.receiverPreparation
     writeFileSync(entry, `import{bootRaycastMainDisplay}from ${JSON.stringify(pathToFileURL(import.meta.filename).href)};await bootRaycastMainDisplay(${JSON.stringify(root)});\n`, { mode: 0o600, flag: 'wx' })
     const userData = join(root, 'user-data'), temporary = join(root, 'tmp'), port = await freePort()
     mkdirSync(userData, { mode: 0o700 }); mkdirSync(temporary, { mode: 0o700 })
     const spec = mainDisplayLaunchSpec({ authorized: true, entry, userData, temporary, port, env: process.env })
     const executable = realpathSync(join(repo, 'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'))
-    if (values.scene === 'native-interaction' || workbenchScope) { nativeExecutable = executable; observe() }
+    if (values.scene === 'native-interaction' || workbenchScope || externalScope) { nativeExecutable = executable; observe() }
     electronChild = spawn(executable, spec.args, { cwd: repo, env: spec.env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
     report.launched = true; own(electronChild)
     report.launch = { executable, sha256: hash(readFileSync(executable)), args: spec.args, rootPid: electronChild.pid, preservedHome: spec.env.HOME }
@@ -191,7 +200,7 @@ async function main() {
       await new Promise((resolve, reject) => { captureChild.once('error', reject); captureChild.once('close', (code, signal) => code === 0 && !signal ? resolve() : reject(Error(`Capture exited ${code}/${signal}: ${output.join('').slice(-8000)}`))) })
       const proof = read(join(root, 'unpublished/proof.json'))
       assert.equal(proof.captureChecksPassed, true); assert.equal(values.scene === 'native-interaction' ? proof.nativeMenuClosed : proof.managerClosed, true)
-      if (workbenchScope) {
+      if (workbenchScope || externalScope) {
         const end = Date.now() + 5000
         while (electronChild.exitCode === null && electronChild.signalCode === null) { assert.ok(Date.now() < end, 'The workbench app did not quit normally'); await wait(25) }
         assert.equal(electronChild.exitCode, 0); assert.equal(electronChild.signalCode, null)
@@ -210,12 +219,16 @@ async function main() {
     }
     report.processTree = [...observed.values()]
     report.remainingOwned = collectMainDisplayProcesses(rows, observed)
-    report.unownedMarkerMatches = rows.filter(row => !observed.has(identity(row)) && row.command.includes(root))
+    report.unownedMarkerMatches = rows.filter(row => !observed.has(identity(row)) && (row.command.includes(root) || externalPrepared && row.command.includes(externalPrepared.root.path)))
     report.ownedGroupCertificates = owned.map(item => ({ pid: item.child.pid, identity: item.identity, retired: hasOwnedChildRetired(item.child, { group: true }) }))
-    report.normalAppExitVerified = workbenchScope !== undefined && report.normalAppExit?.code === 0 && report.normalAppExit.signal === null
+    report.normalAppExitVerified = (workbenchScope !== undefined || externalScope !== undefined) && report.normalAppExit?.code === 0 && report.normalAppExit.signal === null
     report.cleanupPassed = !report.cleanupFailure && report.ownedGroupCertificates.every(item => item.retired) && report.remainingOwned.length === 0 && report.unownedMarkerMatches.length === 0
     report.securityAgentAppeared = securityAgentAppeared
     report.changedProtectedFiles = protectedFiles.filter(pin => !existsSync(pin.path) || hash(readFileSync(pin.path)) !== pin.sha256)
+    if (externalPrepared && report.cleanupPassed && !securityAgentAppeared) {
+      try { report.externalReceiverCleanup = removeOwnedExternalReceiverApp(externalPrepared) }
+      catch (error) { report.cleanupPassed = false; report.cleanupFailure ??= String(error) }
+    }
     report.protectedFiles = protectedFiles
     report.output = output.join(''); report.endedAt = new Date().toISOString()
     save(join(root, 'result.json'), report)
