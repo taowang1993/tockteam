@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "owned-external-selection-paste-native-permission-refusal",
+  "tier": "owned-desktop",
+  "status": "partial",
+  "publication": {
+    "rawRunnerPublication": false,
+    "candidateOnly": false,
+    "publicationKind": "reviewed exclusive evidence publication",
+    "screenshots": [],
+    "destination": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-permission-refusal",
+    "report": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-permission-refusal.md"
+  },
+  "sourceRevision": "92dbfbdbb6790d2dadee0825f01d3b8e305922c9",
+  "wholeAppBuiltFromCurrentSource": false,
+  "wholeGoalComplete": false,
+  "taskLeaf": {
+    "id": "tockteam-qwzg.8.35.3",
+    "status": "in_progress",
+    "complete": false
+  },
+  "scopeBaseline": {
+    "broadFamilies": 39,
+    "closedFamilies": 28,
+    "unfinishedFamilies": 11,
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "controls": 6,
+    "changed": false
+  },
+  "authorization": {
+    "effectApprovalCall": "call_d0a312a480a54943b202ca7334a8020c",
+    "unlockConfirmationCall": "call_dc37ab8d0fc243a5917b3d94288c0646",
+    "sameUnfinishedWorkflow": true,
+    "consumedAttempt": true,
+    "clipboardBackupOrRestore": false,
+    "sourceReceipts": [
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-effects-live-check.noindex-CERj16/effect-approval.json",
+        "bytes": 709,
+        "sha256": "48db54a3eab9f900910a4ac17464ec3e86140d582b8445df1b3180bd78f867b3"
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-effects-live-check.noindex-CERj16/unlock-confirmation.json",
+        "bytes": 382,
+        "sha256": "5f6c687444324c5dd456d77e83b9aa63f20af69410fa2a0114a852f8f0e7f2fa"
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-effects-live-check.noindex-CERj16/accessibility-ui-user-report.json",
+        "bytes": 262,
+        "sha256": "c5ec7d169fdbe9cee228403c64642cabd36aee0f3a9c0d930ae947354d15f477"
+      }
+    ]
+  },
+  "reviewReferences": {
+    "allThreeReviewReferences": true,
+    "rootReview": true,
+    "independentReview": true
+  },
+  "sourcePermissionBehavior": {
+    "browserPermissionCheck": {
+      "granted": false,
+      "fatal": false
+    },
+    "browserPermissionRequest": {
+      "granted": false,
+      "fatal": true
+    },
+    "nativeAxPastePreflightPrompts": false
+  },
+  "attempt": {
+    "originalHandle": 41823,
+    "terminalChunk": "4cc8ce",
+    "exitCode": 1,
+    "consumed": true,
+    "scene": "external-effects",
+    "mainProcessLaunched": true,
+    "sourceRevision": "92dbfbdbb6790d2dadee0825f01d3b8e305922c9",
+    "rawReceipt": {
+      "path": "/private/tmp/raycast-main-display.noindex-kxFGU1/result.json",
+      "bytes": 4182327,
+      "sha256": "17f2c611edcd5c43a06d4efa83b3c30aa30555a5e7dbf2be77c2f11b1c17f85a"
+    },
+    "managerProof": {
+      "path": "/private/tmp/raycast-main-display.noindex-kxFGU1/manager-proof.json",
+      "bytes": 1944,
+      "sha256": "14f04b1828c131c0362223bf4cce7aa3a2ee88398a4c1ff2ea8a121b0f8eac18"
+    },
+    "terminalAcceptance": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-effects-live-check.noindex-CERj16/terminal-41823-native-permission-refusal.json",
+      "bytes": 1052,
+      "sha256": "312a8d3a35dd59ff829849b7894b30410056d48fe1bddfbc27086092c1ff1e65"
+    }
+  },
+  "nativePreflight": {
+    "physicalBundleSealPassed": true,
+    "receiverReachedReady": true,
+    "externalTestTargetCaptured": true,
+    "productionAddonAbi": 3,
+    "productionAddonLoaded": true,
+    "combinedAXAndPostEventPreflight": "refused",
+    "preflightChecks": [
+      "AXIsProcessTrusted",
+      "CGPreflightPostEventAccess"
+    ],
+    "failedCheckAttribution": "unknown; error text does not identify which check failed",
+    "nativePreflightPrompts": false,
+    "receiverArmedOnlyWithFixedKnownDomSelection": true,
+    "publicSdkSessions": 0,
+    "selectedTextHelperQueries": 0,
+    "clipboardPreparation": false,
+    "clipboardWrite": false,
+    "pasteDispatch": false
+  },
+  "cleanup": {
+    "observedActors": 16,
+    "allOriginalGroupsRetired": true,
+    "securityAgentAppeared": false,
+    "remainingOwned": [],
+    "unownedMarkerMatches": [],
+    "protectedChanges": [],
+    "temporaryReceiverAppRemoved": true,
+    "normalAppExitVerified": false,
+    "cleanupPassed": true
+  },
+  "separateBackgroundStatusProbe": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/accessibility-status-retry.noindex-J4ZGMx/result.json",
+    "sha256": "e989ffa74c82972ff71f34979e3b29ae078acbe65238e858cb9c52858e47abfd",
+    "command": "generic Electron 42.3.0 executable",
+    "exitCode": 0,
+    "signal": null,
+    "processGroupRetired": true,
+    "trustedAccessibility": false,
+    "promptRequested": false,
+    "appName": "Electron",
+    "activationPolicy": "prohibited",
+    "windowsCreated": 0,
+    "clipboardAccess": false,
+    "tccResponsibleUiEntryIdentified": false,
+    "bytes": 1709
+  },
+  "latestUserReportedStatus": {
+    "call": "call_390949c1224448a4ae7731a7ed3bf151",
+    "response": "Electron Is On",
+    "reportedUiEntryDoesNotOverrideProbe": true,
+    "responsiblePathIdentified": false
+  },
+  "priorAttempts": [
+    {
+      "originalHandle": 92449,
+      "terminalChunk": "f374c5",
+      "exitCode": 1,
+      "failure": "Virtual ASAR file stats invalidated the raw macOS bundle seal before receiver spawn",
+      "receipt": {
+        "path": "/private/tmp/raycast-main-display.noindex-teRdW5/result.json",
+        "bytes": 4174956,
+        "sha256": "d860f02c744ccb90bf08840e787dee5fa6b0b9abb5fb45113cde1ed74d6b5e90"
+      },
+      "cleanupPassed": true,
+      "promoted": false
+    },
+    {
+      "originalHandle": 29558,
+      "terminalChunk": "964ce0",
+      "exitCode": 1,
+      "failure": "Receiver browser permission check aborted before readiness; production AX/Paste preflight was not reached",
+      "receipt": {
+        "path": "/private/tmp/raycast-main-display.noindex-n7dq6P/result.json",
+        "bytes": 4176439,
+        "sha256": "1ea0ed17ddd343f3f605792bb55f497d35fc7fe3913834a9b21d20078e3969b3"
+      },
+      "cleanupPassed": true,
+      "promoted": false
+    },
+    {
+      "probe": "accessibility-status.noindex-cBb2oM",
+      "result": "result.json exists, but contains no AX status result",
+      "receiptPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/accessibility-status.noindex-cBb2oM/result.json",
+      "promoted": false,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/accessibility-status.noindex-cBb2oM/result.json",
+        "bytes": 1468,
+        "sha256": "44f57dd1e881eb4e63f61cf2a9bf2c807da01d1ff42a974096ae9521740b5ecb"
+      }
+    }
+  ],
+  "sourceVerificationHistory": [
+    {
+      "change": "original-fs fix for earlier virtual-ASAR failure",
+      "red": "05075f",
+      "green": "19 checks, 31016d",
+      "noEmitExitCode": 0,
+      "allThreeReviewReferences": true,
+      "rootReview": true,
+      "independentReview": true,
+      "reviewFindings": 0
+    },
+    {
+      "change": "receiver browser-status callback and fatal permission-request refusal path",
+      "red": "52cb03",
+      "green": "19 checks, 36cb91",
+      "noEmitJob": "12561",
+      "terminalChunk": "8d3ffd",
+      "noEmitExitCode": 0,
+      "allThreeReviewReferences": true,
+      "rootReview": true,
+      "independentReview": true,
+      "reviewFindings": 0
+    }
+  ],
+  "limits": [
+    "This is partial owned-desktop native-permission refusal evidence, not positive AX or PSN evidence.",
+    "No public SDK session, selected-text helper query, clipboard preparation/write, or Paste dispatch occurred in attempt 41823.",
+    "The combined permission error does not identify which preflight check failed.",
+    "The separate background probe observed appName Electron but does not identify the TCC prompt UI owner or responsible path.",
+    "The latest user report says Electron Is On; the reported UI entry does not override the false probe or identify the responsible path.",
+    "No screenshots, pixel-level proof, human visual acceptance, other-OS claim, installed-app claim, full Desktop claim, or whole-goal completion is made.",
+    "The effect attempt is consumed; no clipboard backup or restore was performed.",
+    "Earlier failed attempts remain unpromoted and are preserved as failures."
+  ],
+  "currentBackgroundStatusProbe": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/accessibility-current-status.noindex-chaqBP/result.json",
+      "bytes": 2664,
+      "sha256": "d1f389154356da522631cd0ba60aa67db8615b4a9ddedd4a06523e91c9269b2f"
+    },
+    "originalTerminalChunk": "82fcdf",
+    "exitCode": 0,
+    "signal": null,
+    "processGroupRetired": true,
+    "trustedAccessibility": false,
+    "promptRequested": false,
+    "windowsCreated": 0,
+    "clipboardAccess": false,
+    "activationPolicy": "prohibited",
+    "observedAncestorApplications": [
+      "Electron",
+      "owned Node",
+      "ChatGPT nested CodexCLI",
+      "ChatGPT"
+    ],
+    "tccResponsibleUiEntryIdentified": false
+  },
+  "archiveManifest": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-permission-refusal/archives/archive-manifest.json",
+    "bytes": 4588,
+    "sha256": "b531e621f7f0ff79386e068083ae1d4b0487ee234fd409cf337513034f892d45"
+  },
+  "durableArtifacts": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-permission-refusal/authorization.json",
+      "bytes": 1482,
+      "sha256": "3676a93b33ec96a754246e2b06d0969f7086a5da464e21ac793a4c16d28da56d"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-permission-refusal/terminal-acceptance.json",
+      "bytes": 1052,
+      "sha256": "312a8d3a35dd59ff829849b7894b30410056d48fe1bddfbc27086092c1ff1e65"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-permission-refusal/archives/29558-n7dq6P-result.json.gz",
+      "bytes": 718078,
+      "sha256": "28f47beca58b8ad2ff82e7c9d0d149eace6eb3e65c9dc74cdcba01223fadad94"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-permission-refusal/archives/41823-kxFGU1-manager-proof.json.gz",
+      "bytes": 664,
+      "sha256": "0d7f4d1b2eda6bd012554727115b9c5728d16d47859af1b10709cf73ebc842e6"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-permission-refusal/archives/41823-kxFGU1-result.json.gz",
+      "bytes": 718650,
+      "sha256": "e654211f92e0ce32d3295a2be9aea30bd2c96d4b9cacf385f80b3836ea28087a"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-permission-refusal/archives/92449-teRdW5-result.json.gz",
+      "bytes": 717715,
+      "sha256": "b2392329f3853bcbaf3a336979cf8a2be861cb71b4de36df1dd6a766279f5692"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-permission-refusal/archives/accessibility-current-status-chaqBP-result.json.gz",
+      "bytes": 773,
+      "sha256": "7649d552295a342a64ed6aa85e264803851e4aa640267b53053f1cf916f1882a"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-permission-refusal/archives/accessibility-status-cBb2oM-result.json.gz",
+      "bytes": 651,
+      "sha256": "4590a951b943232dc954a9cbe81a057c8ec032c38d9d6f6fec10f1cf9a71d49d"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-permission-refusal/archives/accessibility-status-retry-J4ZGMx-result.json.gz",
+      "bytes": 624,
+      "sha256": "b937a7ff9791986cfdde78c103b7f5f0f9953862e1a76f3946fa4e01f6777cec"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-permission-refusal/archives/archive-manifest.json",
+      "bytes": 4588,
+      "sha256": "b531e621f7f0ff79386e068083ae1d4b0487ee234fd409cf337513034f892d45"
+    }
+  ],
+  "observationWindow": "Historical attempt41823 and subsequent no-prompt probes through82fcdf/Electron Is On reply, before later explicit consent or effects attempts."
+}

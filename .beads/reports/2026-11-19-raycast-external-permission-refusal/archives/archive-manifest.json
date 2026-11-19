@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "compression": "gzip",
+  "runtime": {
+    "node": "v24.20.0"
+  },
+  "archiveCount": 7,
+  "totalOriginalBytes": 12541507,
+  "totalGzipBytes": 2157155,
+  "accessibilityStatusSummary": {
+    "firstProbe": {
+      "resultJsonPresent": true,
+      "axStatusResultPresent": false
+    },
+    "retry": {
+      "sha256": "e989ffa74c82972ff71f34979e3b29ae078acbe65238e858cb9c52858e47abfd",
+      "exitCode": 0,
+      "trustedAccessibility": false,
+      "promptRequested": false
+    },
+    "current": {
+      "terminalChunk": "82fcdf",
+      "exitCode": 0,
+      "trustedAccessibility": false,
+      "promptRequested": false,
+      "appName": "Electron",
+      "ancestryObserved": [
+        "Electron",
+        "Node",
+        "ChatGPT CodexCLI",
+        "ChatGPT"
+      ],
+      "tccAttributionEstablished": false
+    }
+  },
+  "archives": [
+    {
+      "label": "virtual-asar-pre-receiver-failure-92449",
+      "originalPath": "/private/tmp/raycast-main-display.noindex-teRdW5/result.json",
+      "originalBytes": 4174956,
+      "originalSha256": "d860f02c744ccb90bf08840e787dee5fa6b0b9abb5fb45113cde1ed74d6b5e90",
+      "gzipRelativeFilename": "92449-teRdW5-result.json.gz",
+      "gzipBytes": 717715,
+      "gzipSha256": "b2392329f3853bcbaf3a336979cf8a2be861cb71b4de36df1dd6a766279f5692",
+      "roundTripByteEqual": true
+    },
+    {
+      "label": "receiver-browser-permission-check-failure-29558",
+      "originalPath": "/private/tmp/raycast-main-display.noindex-n7dq6P/result.json",
+      "originalBytes": 4176439,
+      "originalSha256": "1ea0ed17ddd343f3f605792bb55f497d35fc7fe3913834a9b21d20078e3969b3",
+      "gzipRelativeFilename": "29558-n7dq6P-result.json.gz",
+      "gzipBytes": 718078,
+      "gzipSha256": "28f47beca58b8ad2ff82e7c9d0d149eace6eb3e65c9dc74cdcba01223fadad94",
+      "roundTripByteEqual": true
+    },
+    {
+      "label": "native-ax-post-event-preflight-refusal-41823",
+      "originalPath": "/private/tmp/raycast-main-display.noindex-kxFGU1/result.json",
+      "originalBytes": 4182327,
+      "originalSha256": "17f2c611edcd5c43a06d4efa83b3c30aa30555a5e7dbf2be77c2f11b1c17f85a",
+      "gzipRelativeFilename": "41823-kxFGU1-result.json.gz",
+      "gzipBytes": 718650,
+      "gzipSha256": "e654211f92e0ce32d3295a2be9aea30bd2c96d4b9cacf385f80b3836ea28087a",
+      "roundTripByteEqual": true
+    },
+    {
+      "label": "native-refusal-manager-proof-41823",
+      "originalPath": "/private/tmp/raycast-main-display.noindex-kxFGU1/manager-proof.json",
+      "originalBytes": 1944,
+      "originalSha256": "14f04b1828c131c0362223bf4cce7aa3a2ee88398a4c1ff2ea8a121b0f8eac18",
+      "gzipRelativeFilename": "41823-kxFGU1-manager-proof.json.gz",
+      "gzipBytes": 664,
+      "gzipSha256": "0d7f4d1b2eda6bd012554727115b9c5728d16d47859af1b10709cf73ebc842e6",
+      "roundTripByteEqual": true
+    },
+    {
+      "label": "first-background-status-probe-failure",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/accessibility-status.noindex-cBb2oM/result.json",
+      "originalBytes": 1468,
+      "originalSha256": "44f57dd1e881eb4e63f61cf2a9bf2c807da01d1ff42a974096ae9521740b5ecb",
+      "gzipRelativeFilename": "accessibility-status-cBb2oM-result.json.gz",
+      "gzipBytes": 651,
+      "gzipSha256": "4590a951b943232dc954a9cbe81a057c8ec032c38d9d6f6fec10f1cf9a71d49d",
+      "roundTripByteEqual": true
+    },
+    {
+      "label": "background-accessibility-status-retry",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/accessibility-status-retry.noindex-J4ZGMx/result.json",
+      "originalBytes": 1709,
+      "originalSha256": "e989ffa74c82972ff71f34979e3b29ae078acbe65238e858cb9c52858e47abfd",
+      "gzipRelativeFilename": "accessibility-status-retry-J4ZGMx-result.json.gz",
+      "gzipBytes": 624,
+      "gzipSha256": "b937a7ff9791986cfdde78c103b7f5f0f9953862e1a76f3946fa4e01f6777cec",
+      "roundTripByteEqual": true
+    },
+    {
+      "label": "current-background-accessibility-status",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/accessibility-current-status.noindex-chaqBP/result.json",
+      "originalBytes": 2664,
+      "originalSha256": "d1f389154356da522631cd0ba60aa67db8615b4a9ddedd4a06523e91c9269b2f",
+      "gzipRelativeFilename": "accessibility-current-status-chaqBP-result.json.gz",
+      "gzipBytes": 773,
+      "gzipSha256": "7649d552295a342a64ed6aa85e264803851e4aa640267b53053f1cf916f1882a",
+      "roundTripByteEqual": true
+    }
+  ]
+}

@@ -4086,6 +4086,27 @@
       ],
       "observation": "Six separate real first-party SDK sessions in an owned Electron receiver: exact selected text and five current/legacy/direct/number/alias Paste insertions verified by receiver DOM equality plus corresponding provider and SDK outcomes. Explicit six owner retirements, normal app exit0/null and whole observed cleanup passed.",
       "limit": "Selected production Main bindings and native Clipboard/Paste adapter in an owned BrowserWindow only. No full Desktop, installed, external AX/PSN, Finder, global key, actual permission-denial/cancellation, independent Clipboard read, physical/human or full-family claim. Captures are emulated dark viewports: selection status visible, final paste viewport shows general settings; receiver/completion not visible and inherited No Native Effects heading is stale. Captures do not prove insertion pixels."
+    },
+    "owned-external-selection-paste-native-permission-refusal": {
+      "tier": "desktop",
+      "status": "partial",
+      "proofHead": "92dbfbdbb6790d2dadee0825f01d3b8e305922c9",
+      "sourceRevision": "92dbfbdbb6790d2dadee0825f01d3b8e305922c9",
+      "clauses": [
+        81
+      ],
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-permission-refusal/proof.json",
+        "bytes": 12648,
+        "sha256": "2ee51a161efbd04ec6e9a3b40a5ac173ae17f4b8e6c2790e777bad28edf66417"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-19-raycast-external-permission-refusal.md",
+        "bytes": 5242,
+        "sha256": "b999d262ba62923872c1777c254291b8f0fbc493c1484d8eef53c22c8721199e"
+      },
+      "observation": "Actual separate owned app reached ready and exact process capture; production ABI3 no-prompt combined AX/post-event preflight refused before any public SDK session, selected-text helper query, clipboard preparation/write or Paste. All16observedactors/originalgroups retired; temporary app removed; no SecurityAgent or protected changes.",
+      "limit": "Native permission refusal before SDK session only. No successful AX/PSN/Paste, public API error delivery, installed/full Desktop/human/full-goal acceptance. Failed run remains failed, normalAppExitVerified:false. Separate current-host Accessibility:false and user-reported Electron Is On do not identify TCC permission owner."
     }
   },
   "clauses": [
@@ -9608,7 +9629,8 @@
       },
       "otherReceipts": [
         "current-installed-owned-clipboard-copy-clear",
-        "owned-desktop-workbench-selection-paste-35-2"
+        "owned-desktop-workbench-selection-paste-35-2",
+        "owned-external-selection-paste-native-permission-refusal"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15214,6 +15236,22 @@
       80,
       81
     ],
+    "sourceAuditReexecuted": false,
+    "wholeGoalComplete": false
+  },
+  "ownedExternalPermissionRefusalAcceptance": {
+    "priorLedger": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/external-refusal-publication.noindex-CbuVtY/ledger.before.json",
+      "bytes": 734537,
+      "sha256": "3debfcc631c80f79aa9b861b66afb4712d05b4a8456bde3db672986c96ec5a67"
+    },
+    "receipt": "owned-external-selection-paste-native-permission-refusal",
+    "proofHead": "92dbfbdbb6790d2dadee0825f01d3b8e305922c9",
+    "partialClauses": [
+      81
+    ],
+    "nativeSuccess": false,
+    "publicSdkSessionReached": false,
     "sourceAuditReexecuted": false,
     "wholeGoalComplete": false
   }

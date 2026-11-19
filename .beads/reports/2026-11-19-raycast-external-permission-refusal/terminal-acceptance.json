@@ -1,0 +1,27 @@
+{
+  "originalHandle": 41823,
+  "terminalChunk": "4cc8ce",
+  "code": 1,
+  "consumed": true,
+  "receipt": {
+    "path": "/private/tmp/raycast-main-display.noindex-kxFGU1/result.json",
+    "bytes": 4182327,
+    "sha256": "17f2c611edcd5c43a06d4efa83b3c30aa30555a5e7dbf2be77c2f11b1c17f85a"
+  },
+  "managerProof": {
+    "path": "/private/tmp/raycast-main-display.noindex-kxFGU1/manager-proof.json",
+    "sha256": "14f04b1828c131c0362223bf4cce7aa3a2ee88398a4c1ff2ea8a121b0f8eac18"
+  },
+  "failure": "Production native combined AXIsProcessTrusted/CGPreflightPostEventAccess preflight refused before clipboard preparation, AX text read or paste dispatch. Error text alone does not identify which check failed.",
+  "cleanupPassed": true,
+  "observedActors": 16,
+  "receiverAppRemoved": true,
+  "securityAgentAppeared": false,
+  "physicalBundleSealPassed": true,
+  "receiverReachedReady": true,
+  "externalTargetCaptured": true,
+  "nativeAddonLoaded": true,
+  "noSelectedTextOrClipboardAction": true,
+  "sourceFreezeReleased": true,
+  "fullGoalComplete": false
+}
