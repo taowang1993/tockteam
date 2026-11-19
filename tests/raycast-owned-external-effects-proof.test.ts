@@ -6,13 +6,24 @@ import ts from 'typescript'
 // @ts-expect-error First-party proof scene router.
 import { mainDisplayProofScene } from '../scripts/user-raycast-main-display-proof.mjs'
 // @ts-expect-error First-party proof-only helpers.
-import { assertOwnedExternalEffectsApproval, assertOwnedExternalTarget, ownedExternalEffectsMain, ownedExternalEffectsScope } from '../scripts/raycast-owned-external-effects-proof.mjs'
+import { assertOwnedExternalEffectsApproval, assertOwnedExternalTarget, ownedExternalEffectsMain, ownedExternalEffectsScope, ownedExternalSelectionDiagnostic } from '../scripts/raycast-owned-external-effects-proof.mjs'
 // @ts-expect-error Existing exact Main source extraction.
 import { argumentMainBindings } from '../scripts/user-raycast-argument-proof.mjs'
 
 const approval = { approved: true, kind: 'external-selection-paste', text: 'Run the External Test App Check', date: '2026-11-19' }
 const receiver = { pid: 72, alive: true, connected: true, bundleId: 'com.tockteam.ownedexternal.fixture', path: '/private/tmp/raycast-packaged-desktop.noindex-fixture/owned-receiver/TockLauncher External Check.app' }
 const target = { pid: receiver.pid, startedAt: 1720000000000001, bundleId: receiver.bundleId, path: receiver.path }
+
+test('pre-focus selection diagnostics never include unexpected selected text in errors', () => {
+  const unexpected = 'Unintended Private Test Phrase'
+  assert.throws(() => ownedExternalSelectionDiagnostic(unexpected), (error: unknown) => {
+    assert.match(String(error), /External diagnostic text did not match/)
+    assert.equal(String(error).includes(unexpected), false)
+    return true
+  })
+  assert.deepEqual(ownedExternalSelectionDiagnostic('Owned External Selected Text 李'), { matchesExpected: true })
+  assert.deepEqual(ownedExternalSelectionDiagnostic({ unavailable: 'unavailable' }), { matchesExpected: false, unavailable: 'unavailable' })
+})
 
 test('the external scene has separate approval before any root or application is created', () => {
   const scene = mainDisplayProofScene('external-effects')

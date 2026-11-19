@@ -12,6 +12,7 @@ import { snapshotUserRaycastSelectionTarget } from '../src/user-raycast-selected
 import { readOwnedExternalReceiverPreparation } from './raycast-owned-external-receiver-runtime.mjs'
 import {
   LAUNCHER_OWNED_EXTERNAL_EFFECTS_FIXTURE,
+  OWNED_EXTERNAL_EFFECTS_SELECTED_TEXT,
   OWNED_EXTERNAL_EFFECTS_SELECTION_CASE,
   OWNED_EXTERNAL_EFFECTS_PASTE_CASE,
   ownedExternalEffectsFixtureFiles,
@@ -49,6 +50,12 @@ export function assertOwnedExternalTarget(value, receiver, captured) {
   return target
 }
 
+export function ownedExternalSelectionDiagnostic(value) {
+  if (typeof value === 'string' && value !== OWNED_EXTERNAL_EFFECTS_SELECTED_TEXT) throw Error('External diagnostic text did not match')
+  return { matchesExpected: value === OWNED_EXTERNAL_EFFECTS_SELECTED_TEXT,
+    ...(value && typeof value === 'object' && ['permission', 'target', 'no-selection', 'unavailable'].includes(value.unavailable) ? { unavailable: value.unavailable } : {}) }
+}
+
 export function ownedExternalEffectsMain(root, prepared) {
   const bindings = argumentMainBindings({ workbenchEffects: true })
   return `import assert from 'node:assert/strict';
@@ -71,6 +78,7 @@ import {USER_RAYCAST_IPC} from './src/user-raycast-contract.ts';
 import {createLauncherIpcGuard,createLauncherUrlPolicy,applyLauncherSessionPolicy} from './src/launcher-security.ts';
 ${assertOwnedExternalEffectsApproval.toString()}
 ${assertOwnedExternalTarget.toString()}
+${ownedExternalSelectionDiagnostic.toString()}
 let emergencyStop=async()=>{};
 async function run(){
   const root=${JSON.stringify(root)},prepared=${JSON.stringify(prepared)};
@@ -158,6 +166,12 @@ async function run(){
       // This checks both native permissions without prompting, writing a clipboard item, activating, or posting events.
       const native=userRaycastMacClipboardBridge(join(trustedCandidateRoot,'user-raycast','clipboard-native.node'));
       assert.equal(native.pasteAbiVersion,1);const token=native.preparePasteTarget(JSON.stringify(target));try{proof.nativePermissionPreflightPassed=true}finally{native.discardPasteTarget(token)}
+      if(step===0){
+        assert.ok(fixedCurrent());assertOwnedExternalTarget(target,receiver.identity(),captured);
+        const value=await helper.query({kind:'selected-text',target},lifetime.signal);
+        assert.ok(fixedCurrent());assertOwnedExternalTarget(target,receiver.identity(),captured);
+        proof.preFocusSelection=ownedExternalSelectionDiagnostic(value);
+      }
       proof.captures++;proof.receiver=receiver.evidence();write();window.show();window.focus();return{step};
     }
     if(operation==='snapshot'){const state=await receiver.command('snapshot');proof.receiver=receiver.evidence();write();return{...proof,receiverState:state,launcherVisible:window.isVisible(),childPid:manager.childPid}}
@@ -227,6 +241,36 @@ export async function prepareOwnedExternalEffectsPreview(root, scope) {
   writeFileSync(join(root, 'prepared.json'), JSON.stringify(prepared, null, 2) + '\n', { mode: 0o600 }); check(scope)
 }
 
+export async function waitForOwnedExternalEffectsStep(page, index, status, timeoutMs = 15000) {
+  assert.ok(Number.isInteger(timeoutMs) && timeoutMs > 0 && timeoutMs <= 15000)
+  const deadline = Date.now() + timeoutMs
+  // Two steps and the final read use at most 59 of the receiver's 60 snapshots.
+  // Playwright's waitForFunction treats a Promise as truthy before it resolves.
+  for (let attempt = 0; attempt < 29; attempt++) {
+    let state, timer
+    const remaining = deadline - Date.now()
+    if (remaining <= 0) throw Error('External action did not complete before its deadline')
+    try {
+      state = await Promise.race([
+        page.evaluate(() => window.externalProof.snapshot()),
+        new Promise((_, reject) => { timer = setTimeout(() => reject(Error('External action did not complete before its deadline')), remaining) }),
+      ])
+    } finally { clearTimeout(timer) }
+    if (Date.now() >= deadline) throw Error('External action did not complete before its deadline')
+    assert.equal(state.unrelatedCalls, 0); assert.deepEqual(state.errors, [])
+    assert.ok(state.outcomes.length <= index + 1, 'Unexpected external action outcome')
+    if (state.outcomes.length === index + 1) {
+      const outcome = state.outcomes.at(-1), sessionId = state.sessions.at(-1)
+      assert.ok(state.sessions.length === index + 1 && outcome.sessionId === sessionId, 'External action session did not match')
+      assert.equal(outcome.succeeded, true, 'External action did not succeed')
+      if (state.receiverState.fieldMatches && state.statusTexts.some(v => v.sessionId === sessionId && v.text === status)) return state
+    }
+    if (attempt === 28 || Date.now() + 500 >= deadline) break
+    await page.waitForTimeout(500)
+  }
+  throw Error('External action did not complete with its receiver readback')
+}
+
 export async function captureOwnedExternalEffectsPreview(root, scope) {
   assertOwnedExternalEffectsApproval(scope.externalEffectsApproval)
   const prepared = read(join(root, 'prepared.json')), plan = read(join(root, 'capture-plan.json'))
@@ -254,9 +298,7 @@ export async function captureOwnedExternalEffectsPreview(root, scope) {
       await page.locator('[data-item-id="' + item.id + '"]').click()
       await page.getByRole('button', { name: 'Actions', exact: true }).click()
       await page.getByRole('dialog', { name: 'Extension Actions', exact: true }).getByRole('option', { name: item.actionTitle, exact: true }).click()
-      await page.waitForFunction(({ index, status }) => window.externalProof.snapshot().then(s => s.outcomes.length === index + 1 && s.outcomes.at(-1).succeeded && s.statusTexts.some(v => v.sessionId === s.sessions.at(-1) && v.text === status)), { index, status: item.successStatus }, { polling: 250 })
-      await page.waitForFunction(() => window.externalProof.snapshot().then(s => s.receiverState.fieldMatches), undefined, { polling: 250 })
-      const state = await snapshot(); assert.equal(state.unrelatedCalls, 0); assert.deepEqual(state.errors, [])
+      const state = await waitForOwnedExternalEffectsStep(page, index, item.successStatus); assert.equal(state.unrelatedCalls, 0); assert.deepEqual(state.errors, [])
       assert.equal(state.outcomes.at(-1).succeeded, true); assert.equal(state.receiverState.fieldMatches, true); assert.equal(state.nativePermissionPreflightPassed, true)
       if (index === 0) assert.equal(state.selections.at(-1).externalAxTarget, true)
       else { assert.equal(state.requests.at(-1).externalNativeTarget, true); assert.equal(state.requests.at(-1).launcherHidden, true) }
