@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url'
 import { build, stop } from 'esbuild'
 import { argumentMainBindings, prepareArgumentPreview } from './user-raycast-argument-proof.mjs'
 import { resolvePlaywrightBinding, pngDimensions } from './capture-tocktutor.mjs'
+import { waitForHostFunction } from './user-raycast-proof-waits.mjs'
 import {
   LAUNCHER_OWNED_WORKBENCH_EFFECTS_FIXTURE,
   OWNED_WORKBENCH_EFFECTS_CASES,
@@ -240,10 +241,12 @@ export async function captureOwnedWorkbenchEffectsPreview(root, scope) {
       await page.locator('[data-item-id="' + item.id + '"]').click()
       await page.getByRole('button', { name: 'Actions', exact: true }).click()
       await page.getByRole('dialog', { name: 'Extension Actions', exact: true }).getByRole('option', { name: item.actionTitle, exact: true }).click()
-      await page.waitForFunction(({ index, status }) => window.workbenchProof.snapshot().then(s => s.outcomes.length === index + 1 && s.outcomes.at(-1).succeeded && s.statusTexts.some(v => v.sessionId === s.sessions.at(-1) && v.text === status)), { index, status: item.successStatus })
-      await page.waitForFunction(({ index, text }) => window.workbenchProof.snapshot().then(s => index === 0 || s.receiverValue === text), { index, text: item.text })
+      await waitForHostFunction(page, ({ index, status }) => window.workbenchProof.snapshot().then(s => s.outcomes.length === index + 1 && s.outcomes.at(-1).succeeded && s.statusTexts.some(v => v.sessionId === s.sessions.at(-1) && v.text === status)), { index, status: item.successStatus }, plan.captureDeadline)
+      await waitForHostFunction(page, ({ index, text }) => window.workbenchProof.snapshot().then(s => index === 0 || s.receiverValue === text), { index, text: item.text }, plan.captureDeadline)
       const state = await snapshot(); assert.equal(state.receiverUrlMatches, true); assert.equal(state.unrelatedCalls, 0); assert.deepEqual(state.errors, [])
+      assert.equal(state.outcomes.length, index + 1); assert.equal(state.outcomes.at(-1).sessionId, state.sessions.at(-1))
       assert.equal(state.outcomes.at(-1).succeeded, true)
+      assert.ok(state.statusTexts.some(value => value.sessionId === state.sessions.at(-1) && value.text === item.successStatus))
       if (index > 0) { assert.equal(state.receiverValue, item.text); assert.equal(state.requests.at(-1).succeeded, true); assert.equal(state.requests.at(-1).launcherHidden, true) }
       else assert.equal(state.selections.at(-1).matchesExpected, true)
       proof.steps.push({ index, title: item.title, sessionId: state.sessions.at(-1), outcome: state.outcomes.at(-1), receiverMatches: true, native: index > 0 ? state.requests.at(-1) : state.selections.at(-1) })
