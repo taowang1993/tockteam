@@ -1,0 +1,208 @@
+{
+  "schema": "owned-current-mac-release-provenance-files/v1",
+  "files": [
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-root-prefs-integrated.noindex-kicNJN/execution-plan.json",
+      "path": "evidence/provenance/source/execution-plan.json",
+      "bytes": 1155,
+      "sha256": "8861e75819e175fc08de556ddfc355e4d25b39a55c7ce9301661cdbb73ff4c29",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-root-prefs-integrated.noindex-kicNJN/run-root.mjs",
+      "path": "evidence/provenance/source/run-root.mjs",
+      "bytes": 11745,
+      "sha256": "cf7c37f22c632cbfa4f63dcb56f1e9dacf027f97c9a8e03dd463344e67eb5e3e",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-release-build-corrected.noindex-8G5a8P/owner.json",
+      "path": "evidence/provenance/build/owner.json",
+      "bytes": 4166,
+      "sha256": "6b5e208b3aaa11649b1448b9ac630df04840b5b3e90a8e5fffdb8f3439ee5a3f",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-release-build-corrected.noindex-8G5a8P/immutablelaunch-plan.json",
+      "path": "evidence/provenance/build/immutablelaunch-plan.json",
+      "bytes": 708,
+      "sha256": "284479bc6b97491b0f34d5e723391ccc10306176e69e87a884055a45fea84959",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-release-build-corrected.noindex-8G5a8P/build-worker.mjs",
+      "path": "evidence/provenance/build/build-worker.mjs",
+      "bytes": 36305,
+      "sha256": "d259dbf8459060617eff80a4532f8a97c3fa154c5cd1460e9b329cc99012de8a",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-release-build-corrected.noindex-8G5a8P/build-supervisor.mjs",
+      "path": "evidence/provenance/build/build-supervisor.mjs",
+      "bytes": 24432,
+      "sha256": "7b7017c312998e4d122886a567b76410a3cc0298eeeede4838f2fbdadeba05a5",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-release-build-corrected.noindex-8G5a8P/prepare-inputs.mjs",
+      "path": "evidence/provenance/build/prepare-inputs.mjs",
+      "bytes": 44207,
+      "sha256": "8987611d62a073ed149404180ecbc9049b93130e811ba4a69c55546155c5895f",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-package-preparation.noindex-cgWWyB/owner.json",
+      "path": "evidence/provenance/package/owner.json",
+      "bytes": 1270,
+      "sha256": "e9a30624cf5ad21167e142887ab8d93ba41f42e1c3bb353ae89ea91c1c0bc00a",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-package-preparation.noindex-cgWWyB/package-launch-plan.json",
+      "path": "evidence/provenance/package/package-launch-plan.json",
+      "bytes": 1679,
+      "sha256": "6c45262a389efcfc581e8473741923321fd557f825766578f319684787794fbf",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-package-preparation.noindex-cgWWyB/package-worker.mjs",
+      "path": "evidence/provenance/package/package-worker.mjs",
+      "bytes": 26919,
+      "sha256": "0ac9246a94b0f396440cc3a67f0267aae12ffd5c71695fec34389c4f1f770154",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-package-preparation.noindex-cgWWyB/package-supervisor.mjs",
+      "path": "evidence/provenance/package/package-supervisor.mjs",
+      "bytes": 29880,
+      "sha256": "e1ecf9e5d810ac07e27147ce12c58d29dc05cd2aa71502cd21959734efc9d578",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-package-preparation.noindex-cgWWyB/prepare-package-inputs.mjs",
+      "path": "evidence/provenance/package/prepare-package-inputs.mjs",
+      "bytes": 31249,
+      "sha256": "7c1b741b3befe8ee7b2a89e20d3417b4e6f1888792b11380acd5443fdd0e5b70",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-signed-package-receipt.noindex-73NCvw/plan.json",
+      "path": "evidence/provenance/copy/plan.json",
+      "bytes": 947,
+      "sha256": "207a9ae38f9978c2a9e522bafb25a87424828034a04b4ab53c0fa791059c00a3",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-signed-package-receipt.noindex-73NCvw/verify-copy.mjs",
+      "path": "evidence/provenance/copy/verify-copy.mjs",
+      "bytes": 10335,
+      "sha256": "ba7fd8d7c9cdbf9520f7c7166f7989be16a95928ec39441e3849cb081b5eeabd",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-packaged-preferences-signed.noindex-CKQ5Jw/owner.json",
+      "path": "evidence/provenance/preferences/owner.json",
+      "bytes": 2554,
+      "sha256": "2b22c6a64b88cc2f753795897240ce64bcf77c08f3f321a532500d95d3549198",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-packaged-preferences-signed.noindex-CKQ5Jw/command-preferences.plan.json",
+      "path": "evidence/provenance/preferences/plan.json",
+      "bytes": 581,
+      "sha256": "1debc5f6f53e8ca196951dafb47b6d643c02215c04fac3d705c1fe7c8b896489",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-packaged-preferences-signed.noindex-CKQ5Jw/ui-tools.json",
+      "path": "evidence/provenance/preferences/ui-tools.json",
+      "bytes": 76028,
+      "sha256": "75e1e14ba41656e347f3498652665a7479530f84071420134d151c01b5c0a971",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-packaged-preferences-signed.noindex-CKQ5Jw/prepare-and-admit.mjs",
+      "path": "evidence/provenance/preferences/prepare-and-admit.mjs",
+      "bytes": 7591,
+      "sha256": "9df268b6e17b76fd3c5553b7e43120ff31a5c80423805b6c377e3c393617fc56",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-packaged-preferences-signed.noindex-CKQ5Jw/ui-proof-worker.mjs",
+      "path": "evidence/provenance/preferences/ui-proof-worker.mjs",
+      "bytes": 29268,
+      "sha256": "09b4ea972f98133cc5a2743ab93b4a5472ee76f8e925ec499480fa5a3b39f6b1",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-packaged-preferences-signed.noindex-CKQ5Jw/ui-proof-supervisor.mjs",
+      "path": "evidence/provenance/preferences/ui-proof-supervisor.mjs",
+      "bytes": 19433,
+      "sha256": "a28423c99abe7ef79ed3685a780db6fbcd2a00823d31eb922a1973549321389c",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-packaged-preferences-signed.noindex-CKQ5Jw/accept-terminal.mjs",
+      "path": "evidence/provenance/preferences/accept-terminal.mjs",
+      "bytes": 7115,
+      "sha256": "aed05cf821f4d3a65766e75db760afc5a5df881cca898e5631f8c50cce39df3b",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-packaged-ui-checks.noindex-d8J1MF/owner.json",
+      "path": "evidence/provenance/common/owner.json",
+      "bytes": 2545,
+      "sha256": "0eef1d36cc00b76ef6a1e94c1df8537263502e7c435bf9e888e7935c9a32f8c0",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-packaged-ui-checks.noindex-d8J1MF/common-default.plan.json",
+      "path": "evidence/provenance/common/plan.json",
+      "bytes": 576,
+      "sha256": "22ffbce9b729ccfd913525daa408405eaa940fcaeee78fd7da089f45325a15db",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-packaged-ui-checks.noindex-d8J1MF/ui-tools.json",
+      "path": "evidence/provenance/common/ui-tools.json",
+      "bytes": 76028,
+      "sha256": "75e1e14ba41656e347f3498652665a7479530f84071420134d151c01b5c0a971",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-packaged-ui-checks.noindex-d8J1MF/prepare-ui-admission.mjs",
+      "path": "evidence/provenance/common/prepare-ui-admission.mjs",
+      "bytes": 7088,
+      "sha256": "d95a1ef5f2bce8168d370538844ff2a5f7d166dbe818c19a25a527e873b97d76",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-packaged-ui-checks.noindex-d8J1MF/prepare-ui-tools.mjs",
+      "path": "evidence/provenance/common/prepare-ui-tools.mjs",
+      "bytes": 4027,
+      "sha256": "1b1d7a41a8a348ed7cee855a6da8288889594d415ca2ff761e35cba696e101bd",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-packaged-ui-checks.noindex-d8J1MF/ui-proof-worker.mjs",
+      "path": "evidence/provenance/common/ui-proof-worker.mjs",
+      "bytes": 29043,
+      "sha256": "a25f02814ad9c4c98223efa959c1fae6d226fc5aabfd783058cea48740dc203b",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-packaged-ui-checks.noindex-d8J1MF/ui-proof-supervisor.mjs",
+      "path": "evidence/provenance/common/ui-proof-supervisor.mjs",
+      "bytes": 19433,
+      "sha256": "a28423c99abe7ef79ed3685a780db6fbcd2a00823d31eb922a1973549321389c",
+      "byteIdentical": true
+    },
+    {
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-packaged-ui-checks.noindex-d8J1MF/accept-common-terminal.mjs",
+      "path": "evidence/provenance/common/accept-common-terminal.mjs",
+      "bytes": 8499,
+      "sha256": "8f40933c6aff8d95964e4d8124aaeff78edd75d9dc0c3049757bdb4b803217de",
+      "byteIdentical": true
+    }
+  ]
+}

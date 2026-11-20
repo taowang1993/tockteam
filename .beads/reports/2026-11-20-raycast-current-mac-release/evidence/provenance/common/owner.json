@@ -1,0 +1,49 @@
+{
+  "schema": "owned-current-packaged-ui-owner/v1",
+  "ready": true,
+  "root": "/Users/taowang/projects/tockteam",
+  "head": "6f6d359f45be8876dc6f5ba6a8cb0dff32e1f8b5",
+  "workIdentity": {
+    "dev": 16777234,
+    "ino": 612240713,
+    "uid": 501,
+    "gid": 20,
+    "mode": 16832
+  },
+  "workerSha256": "a25f02814ad9c4c98223efa959c1fae6d226fc5aabfd783058cea48740dc203b",
+  "supervisorSha256": "a28423c99abe7ef79ed3685a780db6fbcd2a00823d31eb922a1973549321389c",
+  "packageInputs": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-package-preparation.noindex-cgWWyB/package-input-manifest.json",
+    "sha256": "05042b2284b6a89deb47d3e4c73e4da56906a03aa3cff78fde375cf22a71557e"
+  },
+  "buildInputs": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-release-build-corrected.noindex-8G5a8P/input-manifest.json",
+    "sha256": "5c881881aadf6709bfe8d3ef3b8bccd6cfe1a6ceca0cabd7e07eb6f6f32cb258"
+  },
+  "buildAfter": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-release-build-corrected.noindex-8G5a8P/after.json",
+    "sha256": "f0db62471a619cb48684c814dc635ae4f42e09549a3a8eef748e4a238b5a984f"
+  },
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-q6ou9m/result.json",
+    "sha256": "123a592eb64d2b501fcb83a174f6526235f94880d5ab50209bc0704358ed7815"
+  },
+  "playwrightBindings": [
+    {
+      "name": "playwright",
+      "version": "1.65.0-alpha-2026-10-30",
+      "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+      "sha256": "fe3c6792e66cbf7277d6da6d744afe78db8cfa12138129b6eaa3a83cc1d2da37"
+    },
+    {
+      "name": "playwright-core",
+      "version": "1.65.0-alpha-2026-10-30",
+      "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright-core/1.65.0-alpha-2026-10-30/b247dbe3d0ec2f7b8bca774ffbbf3ebe0d504be8e4f4bd9639d3fc51c3b24263/node_modules/playwright-core/package.json",
+      "sha256": "29b0cb546167aafa439b2a62e4af8caad9f61fce428d34a43b144ce07d69070f"
+    }
+  ],
+  "uiTools": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-packaged-ui-checks.noindex-d8J1MF/ui-tools.json",
+    "sha256": "75e1e14ba41656e347f3498652665a7479530f84071420134d151c01b5c0a971"
+  }
+}

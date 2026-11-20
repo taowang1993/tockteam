@@ -4132,6 +4132,34 @@
       },
       "observation": "P8 real SDK selected-text matched via retained original external AX field after launcher focus; session retired. Its overall aggregate failed before Paste. P9 remaining fixed SDK/native Paste passed exact receiver document readback, launcher hiding, callback/outcome and normal host/receiver exits; zero selection replay. Each runtime fully cleaned its own original observed tree.",
       "limit": "Finite owned-app selection plus one Unicode plain-text external Paste across separate sessions. P8 failed aggregate remains false. No full Main/installed/Finder/human/VoiceOver/other-OS/full-goal acceptance."
+    },
+    "current-6f6d-source-package-and-private-install": {
+      "tier": "installed",
+      "status": "partial",
+      "sourceRevision": "6f6d359f45be8876dc6f5ba6a8cb0dff32e1f8b5",
+      "proofHead": "6f6d359f45be8876dc6f5ba6a8cb0dff32e1f8b5",
+      "clauses": [
+        67,
+        88,
+        91,
+        92,
+        116,
+        128,
+        129,
+        130
+      ],
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-20-raycast-current-mac-release/proof.json",
+        "bytes": 38434,
+        "sha256": "0b78f93fe9e148921496e57bd0e9f036ecbc821f9068deae922cff72647eb4fe"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-20-raycast-current-mac-release.md",
+        "bytes": 6507,
+        "sha256": "050a3a083eac0d6348255c4dbd37fab4ba6d2338c25c591bde3e3aba25a08f04"
+      },
+      "observation": "Current bounded root source gate passed 7,438 tests with 49 skips and three held selectors. Two builds reproduced 208 compiled files; guarded staging changed exactly three allowed files. Current ad-hoc package passed static verification; guarded Main exercised both preference APIs, refusal and separate saves. A separate composed private-install run passed initial install, same-artifact reinstall, forced-validation rollback and metadata-preserving reopen with two helper-verified clean shutdowns. Original groups retired and separately documented empty-directory cleanup completed.",
+      "limit": "Finite current-source and disposable own-app routes. Original outer exit 1 qualifications remain preserved. COMMON normalExit fields are absent and handled Main IPC refusals remain. Screenshots use emulated geometry. No ordinary profile or system installation, full pinned-command matrix refresh, real native effects/permission-denial, provider, keyboard, VoiceOver, physical geometry, human or whole-goal acceptance is inferred."
     }
   },
   "clauses": [
@@ -8596,7 +8624,8 @@
       },
       "otherReceipts": [
         "current-signed-command-preferences-package",
-        "retained-signed-preferences-refresh"
+        "retained-signed-preferences-refresh",
+        "current-6f6d-source-package-and-private-install"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10149,7 +10178,9 @@
           "current-installed-command-arguments"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "current-6f6d-source-package-and-private-install"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -10393,7 +10424,9 @@
           "current-installed-command-arguments"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "current-6f6d-source-package-and-private-install"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -10479,7 +10512,9 @@
           "current-installed-command-arguments"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "current-6f6d-source-package-and-private-install"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -12540,7 +12575,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "current-6f6d-source-package-and-private-install"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -13300,7 +13337,8 @@
       "otherReceipts": [
         "current-release-gates",
         "current-allowed-root-source",
-        "current-allowed-root-source-14a8"
+        "current-allowed-root-source-14a8",
+        "current-6f6d-source-package-and-private-install"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13362,7 +13400,8 @@
         ]
       },
       "otherReceipts": [
-        "current-release-gates"
+        "current-release-gates",
+        "current-6f6d-source-package-and-private-install"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13414,7 +13453,8 @@
       "otherReceipts": [
         "current-release-gates",
         "current-signed-notice-readback",
-        "current-f25-notice-retention"
+        "current-f25-notice-retention",
+        "current-6f6d-source-package-and-private-install"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15300,5 +15340,17 @@
     "pasteSourceHead": "268b9520b3b7c5401d72e241231b8989610f57e7",
     "preservedFailedAggregate": true,
     "nativeSelectionReplay": false
+  },
+  "current6f6dReleaseVerificationAcceptance": {
+    "receipt": "current-6f6d-source-package-and-private-install",
+    "sourceRevision": "6f6d359f45be8876dc6f5ba6a8cb0dff32e1f8b5",
+    "qualifiedCurrentVerification": true,
+    "priorLedger": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+      "bytes": 739048,
+      "sha256": "d17d970bd0c249b950c22acee366dcb31c871c8547bba9b62f9b5df6556edc48"
+    },
+    "priorStatusesTotalsAnchorsAndScopeUnchanged": true,
+    "wholeGoalComplete": false
   }
 }

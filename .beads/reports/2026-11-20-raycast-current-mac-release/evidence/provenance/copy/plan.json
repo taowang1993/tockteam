@@ -1,0 +1,33 @@
+{
+  "schema": "owned-current-package-signature-copy-plan/v1",
+  "startedAt": "2026-11-20T00:19:23.673Z",
+  "head": "6f6d359f45be8876dc6f5ba6a8cb0dff32e1f8b5",
+  "sourceResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-q6ou9m/result.json",
+    "sha256": "123a592eb64d2b501fcb83a174f6526235f94880d5ab50209bc0704358ed7815"
+  },
+  "sourceBundle": {
+    "schemaVersion": 1,
+    "sha256": "23d99ac98073e9792e2a37fdc94624bc33c63ca190787c8fd6b4c6d2a7a0af96",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102447300
+  },
+  "sourceIdentity": {
+    "dev": 16777234,
+    "ino": 611947536,
+    "uid": 501,
+    "gid": 20,
+    "mode": 16877
+  },
+  "workIdentity": {
+    "dev": 16777234,
+    "ino": 612272150,
+    "uid": 501,
+    "gid": 20,
+    "mode": 16832
+  },
+  "mode": "copy-signed-artifact-and-verify; no signing/build/install/app execution",
+  "homePreserved": true
+}

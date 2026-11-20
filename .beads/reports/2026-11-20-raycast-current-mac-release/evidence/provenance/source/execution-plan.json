@@ -1,0 +1,25 @@
+{
+  "task": "tockteam-qwzg.7.3.6",
+  "head": "6f6d359f45be8876dc6f5ba6a8cb0dff32e1f8b5",
+  "files": 1073,
+  "admitted": 1070,
+  "held": [
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts",
+    "tests/tocktutor-graph-validation-contrast.test.ts"
+  ],
+  "inventorySha256": "82294c2ed43688e2f90b5318ee4b760c7770eaa539dd4cbc2e33c86f5998c7f9",
+  "runnerSha256": "cf7c37f22c632cbfa4f63dcb56f1e9dacf027f97c9a8e03dd463344e67eb5e3e",
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-root-prefs-integrated.noindex-kicNJN/run-root.mjs",
+    "current-root",
+    "/private/var/tmp"
+  ],
+  "sourceChecks": [
+    "selection-test-readiness.noindex-xUIQix/root-source-checkpoint.json",
+    "preferences-main-integration.noindex-dcTQhI/root-source-checkpoint.json"
+  ],
+  "delta": "Only inventorySHA changes fromreviewedGMsuRo. Allfixture readiness/currentMainprefs guard batch nowcommitted. Allpriorfailed/incomplete source runs remainimmutable/retired.",
+  "noGUIOrNativeEffects": true
+}

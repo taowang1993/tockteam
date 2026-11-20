@@ -1,0 +1,33 @@
+{
+  "schema": "owned-current-mac-package-launch-plan/v1",
+  "ready": true,
+  "phase": "package",
+  "root": "/Users/taowang/projects/tockteam",
+  "head": "6f6d359f45be8876dc6f5ba6a8cb0dff32e1f8b5",
+  "workIdentity": {
+    "dev": 16777234,
+    "ino": 611450028,
+    "uid": 501,
+    "gid": 20,
+    "mode": 16832
+  },
+  "workerSHA": "0ac9246a94b0f396440cc3a67f0267aae12ffd5c71695fec34389c4f1f770154",
+  "ownerSHA": "e9a30624cf5ad21167e142887ab8d93ba41f42e1c3bb353ae89ea91c1c0bc00a",
+  "supervisorSHA": "e1ecf9e5d810ac07e27147ce12c58d29dc05cd2aa71502cd21959734efc9d578",
+  "sourceGateProof": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-root-prefs-integrated.noindex-kicNJN/root-terminal-acceptance.json",
+    "sha256": "f1d68c2dc9da13932224a3cacbf06ba1ed1db45394da8de41d606fd2c9e53155"
+  },
+  "packageInputs": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-package-preparation.noindex-cgWWyB/package-input-manifest.json",
+    "sha256": "05042b2284b6a89deb47d3e4c73e4da56906a03aa3cff78fde375cf22a71557e"
+  },
+  "buildAfter": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-release-build-corrected.noindex-8G5a8P/after.json",
+    "sha256": "f0db62471a619cb48684c814dc635ae4f42e09549a3a8eef748e4a238b5a984f"
+  },
+  "buildInputs": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/current-release-build-corrected.noindex-8G5a8P/input-manifest.json",
+    "sha256": "5c881881aadf6709bfe8d3ef3b8bccd6cfe1a6ceca0cabd7e07eb6f6f32cb258"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "owned-current-packaged-ui-plan/v1",
+  "ready": true,
+  "root": "/Users/taowang/projects/tockteam",
+  "head": "6f6d359f45be8876dc6f5ba6a8cb0dff32e1f8b5",
+  "workIdentity": {
+    "dev": 16777234,
+    "ino": 612240713,
+    "uid": 501,
+    "gid": 20,
+    "mode": 16832
+  },
+  "phase": "common-default",
+  "ownerSha256": "0eef1d36cc00b76ef6a1e94c1df8537263502e7c435bf9e888e7935c9a32f8c0",
+  "workerSha256": "a25f02814ad9c4c98223efa959c1fae6d226fc5aabfd783058cea48740dc203b",
+  "supervisorSha256": "a28423c99abe7ef79ed3685a780db6fbcd2a00823d31eb922a1973549321389c"
+}
