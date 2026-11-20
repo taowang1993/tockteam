@@ -4160,6 +4160,38 @@
       },
       "observation": "Current bounded root source gate passed 7,438 tests with 49 skips and three held selectors. Two builds reproduced 208 compiled files; guarded staging changed exactly three allowed files. Current ad-hoc package passed static verification; guarded Main exercised both preference APIs, refusal and separate saves. A separate composed private-install run passed initial install, same-artifact reinstall, forced-validation rollback and metadata-preserving reopen with two helper-verified clean shutdowns. Original groups retired and separately documented empty-directory cleanup completed.",
       "limit": "Finite current-source and disposable own-app routes. Original outer exit 1 qualifications remain preserved. COMMON normalExit fields are absent and handled Main IPC refusals remain. Screenshots use emulated geometry. No ordinary profile or system installation, full pinned-command matrix refresh, real native effects/permission-denial, provider, keyboard, VoiceOver, physical geometry, human or whole-goal acceptance is inferred."
+    },
+    "current-native-file-picker-finite-reconciliation": {
+      "status": "partial",
+      "tier": "installed",
+      "partialCoverage": true,
+      "evidenceHead": "1545e783cd41b470cdca1d64d4b0a4f5d15a5a12",
+      "clauses": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "verification": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-20-raycast-file-picker-reconciliation/proof.json",
+        "bytes": 16071,
+        "sha256": "5be35e486a3da19f47c8bb08de6d3625a347c02fe272a5bcd91e3480b22daa3a"
+      },
+      "report": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-20-raycast-file-picker-reconciliation.md",
+        "bytes": 3677,
+        "sha256": "e8317bbdc78b2ad09033e42ddea6bc1013cefcc31bc264bea71c4dd562f7517f"
+      },
+      "acceptedExistingReceipts": [
+        "current-manual-native-file-picker-values",
+        "current-native-file-picker-timeout",
+        "current-native-file-picker-interruptions"
+      ],
+      "finiteTask": "tockteam-qwzg.8.3.11",
+      "finiteCriteriaCovered": true,
+      "wholeAppBuiltFromCurrentSource": false,
+      "observation": "Accepted retained manual values/cancel plus native window-focus/document-sheet modality and timeout/owner-close/standalone-replacement teardown.",
+      "limit": "The combined35497 aggregate remains FAILED; only its owner-close subcase counts. No new run, current-package native proof, control/default/physical focus, VoiceOver, broader human or full-feature/goal acceptance."
     }
   },
   "clauses": [
@@ -6226,7 +6258,8 @@
         "receipts": []
       },
       "otherReceipts": [
-        "current-manual-native-file-picker-values"
+        "current-manual-native-file-picker-values",
+        "current-native-file-picker-finite-reconciliation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -6290,7 +6323,8 @@
       "otherReceipts": [
         "current-manual-native-file-picker-values",
         "current-native-file-picker-timeout",
-        "current-native-file-picker-interruptions"
+        "current-native-file-picker-interruptions",
+        "current-native-file-picker-finite-reconciliation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -6352,7 +6386,8 @@
         "receipts": []
       },
       "otherReceipts": [
-        "current-manual-native-file-picker-values"
+        "current-manual-native-file-picker-values",
+        "current-native-file-picker-finite-reconciliation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -6420,7 +6455,8 @@
         "current-signed-file-picker-timeout-package",
         "current-manual-native-file-picker-values",
         "current-native-file-picker-timeout",
-        "current-native-file-picker-interruptions"
+        "current-native-file-picker-interruptions",
+        "current-native-file-picker-finite-reconciliation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15351,6 +15387,23 @@
       "sha256": "d17d970bd0c249b950c22acee366dcb31c871c8547bba9b62f9b5df6556edc48"
     },
     "priorStatusesTotalsAnchorsAndScopeUnchanged": true,
+    "wholeGoalComplete": false
+  },
+  "retainedNativeFilePickerFiniteReconciliation": {
+    "priorLedger": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+      "bytes": 742062,
+      "sha256": "545e582a424d0a932141dcb21a5081c77c55fb62173acb945d0f680a9bdb385e"
+    },
+    "receipt": "current-native-file-picker-finite-reconciliation",
+    "finiteTask": "tockteam-qwzg.8.3.11",
+    "finiteTaskCriteriaCovered": true,
+    "sourceAuditReexecuted": false,
+    "nativeEffectsReexecuted": false,
+    "priorReceiptBodiesUnchanged": true,
+    "clauseAcceptanceStatusesChanged": false,
+    "totalsChanged": false,
+    "globalReleaseAndHumanGatesRemainOpen": true,
     "wholeGoalComplete": false
   }
 }

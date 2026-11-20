@@ -1,0 +1,86 @@
+{
+  "schema": "retained-file-picker-archive-manifest/v1",
+  "archives": [
+    {
+      "id": "manual-outer",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/file-picker-metadata-ready.noindex-9RBlhI/owned-file-picker-outer-result.json",
+      "originalBytes": 74058,
+      "originalSha256": "9edfd8757cc046eac59c0be02737462818fbd9c73331aa431773e7397858d97e",
+      "archivePath": "receipts/manual-outer.json.gz",
+      "archiveBytes": 10563,
+      "archiveSha256": "3338f1b40d8c406f2b85ec405c406a59991a68ca45a584dfef0ce204156d36ad"
+    },
+    {
+      "id": "manual-app",
+      "originalPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-8m9A3Q/transition.noindex/result.json",
+      "originalBytes": 41772,
+      "originalSha256": "f537c4ca6cf40a30d35735e8e58b71abc5b6a233d43623d7e593521eb56bcb73",
+      "archivePath": "receipts/manual-app.json.gz",
+      "archiveBytes": 6072,
+      "archiveSha256": "3ac070a07967dbcbb1b6812ed04166d477ef5f5a2d2df7ced0607628e53d7ff5"
+    },
+    {
+      "id": "manual-cancel-confirmation",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/file-picker-metadata-ready.noindex-9RBlhI/authentic-cancel-confirmation.json",
+      "originalBytes": 624,
+      "originalSha256": "d9392b4d5d57f29e796aae7f7b0c059277699b6c93c16f90c21c28cc7a2b7c22",
+      "archivePath": "receipts/manual-cancel-confirmation.json.gz",
+      "archiveBytes": 438,
+      "archiveSha256": "b4d16aee935cda74bc2cc8379d9ae1d59c6c39c6f4f7a0dcb4acc44588332050"
+    },
+    {
+      "id": "timeout-summary",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/native-timeout-acceptance-summary.json",
+      "originalBytes": 10302,
+      "originalSha256": "e74537f60bf76d622b6fdf25a4d8857c7b8a30519e8395b7ad45504f7934b9d5",
+      "archivePath": "receipts/timeout-summary.json.gz",
+      "archiveBytes": 1645,
+      "archiveSha256": "6566fa7f075aebe4c767cfedb1062f8de2f927f71ae8ec3b071ef2ad450bd61f"
+    },
+    {
+      "id": "timeout-app",
+      "originalPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HFl2pt/transition.noindex/result.json",
+      "originalBytes": 59595,
+      "originalSha256": "a68f0a4aeece42009d1ce4657367dfa26c76d890e2f51814da785bfd9bdd2a5b",
+      "archivePath": "receipts/timeout-app.json.gz",
+      "archiveBytes": 7136,
+      "archiveSha256": "5defb9668548d89156b48a15e8dce30ef140cd2be24607f08e1568964610aa1a"
+    },
+    {
+      "id": "owner-close-failed-aggregate-summary",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/interruption-terminal-summary.json",
+      "originalBytes": 11008,
+      "originalSha256": "e0201aa2a6ff4b1d6104e264830217650578d14e70f856b176dbb2e1032c4e31",
+      "archivePath": "receipts/owner-close-failed-aggregate-summary.json.gz",
+      "archiveBytes": 1996,
+      "archiveSha256": "b57705fd51a6d41272c697a6cf27b8ae6fb528af493276ea8b8d7735a3b36017"
+    },
+    {
+      "id": "owner-close-failed-aggregate-app",
+      "originalPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-S4Kqgb/transition.noindex/result.json",
+      "originalBytes": 89212,
+      "originalSha256": "4d3388a3bb401c35fa2a13c3165d9e047a00bddb00caf960a3f39622ff40cccd",
+      "archivePath": "receipts/owner-close-failed-aggregate-app.json.gz",
+      "archiveBytes": 9912,
+      "archiveSha256": "39781621bea8430a35be69ae4234a802ca79a0b68e8e50b3d33c4695d5ff3bdf"
+    },
+    {
+      "id": "replacement-summary",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/replacement-terminal-acceptance-summary.json",
+      "originalBytes": 10549,
+      "originalSha256": "87101e1ce3fdeaca84879ada5e060bcdfa762257db17f180d7066d8322a33a85",
+      "archivePath": "receipts/replacement-summary.json.gz",
+      "archiveBytes": 2063,
+      "archiveSha256": "bc1c3cba40f6d5f214c54bddf625024ee291f321d9ab068dc494dd1c9f96d59b"
+    },
+    {
+      "id": "replacement-app",
+      "originalPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-RoqFZt/transition.noindex/result.json",
+      "originalBytes": 66493,
+      "originalSha256": "3c40ec394c1be3d33669ed3aa6b246e82790afc6215b06b76fddb755d765cf81",
+      "archivePath": "receipts/replacement-app.json.gz",
+      "archiveBytes": 8263,
+      "archiveSha256": "6300b2f4a9a16a3bcb69a9fe07b83d41ec1a287a48374f776fd1ed3cba5a372d"
+    }
+  ]
+}
