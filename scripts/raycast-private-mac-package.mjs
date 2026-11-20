@@ -82,7 +82,7 @@ async function main() {
   execFileSync('/usr/bin/codesign', ['--verify', '--deep', '--strict', privateApp], { timeout: 60000 })
   for (const file of inputs) assert.equal(pin(file.path).sha256, file.sha256)
   const bundle = fingerprintMacBundle(privateApp)
-  await save(join(work, 'result.json'), { built: true, launched: false, installed: false, work, executable, privateApp, inspection, bundle, homePreserved: process.env.HOME === home, adHoc: true, notarized: false })
+  await save(join(work, 'result.json'), { built: true, launched: false, installed: false, work, executable, privateApp, inspection, bundle, homePreserved: process.env.HOME === home, adHoc: true, signatureVerified: true, notarized: false })
   console.log(JSON.stringify({ phase: 'package-ready', work, result: join(work, 'result.json'), executable }))
 }
 
