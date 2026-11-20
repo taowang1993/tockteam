@@ -294,7 +294,7 @@ import { createDesktopAppUpdater, type DesktopAppUpdater } from './app-update.ts
 import { migrateLegacyDesktopState } from './data-root.ts'
 import { RuntimeStartCancelledError, RuntimeStartGate } from './runtime-start-gate.ts'
 import { installLauncherFocusProof, type LauncherFocusProofApp, type LauncherFocusProofChannel } from './launcher-focus-proof.ts'
-import { isOwnedApplicationOpenProofRequest, isOwnedClipboardProofRequest, isOwnedFilePickerProofOrigin, isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, isOwnedHudProofPresentation, LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV, LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, resolveLauncherProofMode } from './launcher-proof-mode.ts'
+import { isOwnedApplicationOpenProofRequest, isOwnedClipboardProofRequest, isOwnedFilePickerProofOrigin, isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, isOwnedHudProofPresentation, isOwnedPreferencePickerProofCandidate, isOwnedPreferencePickerProofSelection, LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV, LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV, resolveLauncherProofMode } from './launcher-proof-mode.ts'
 import {
   handleUnexpectedRuntimeExit,
   stopLiveRuntimeForMarketplace,
@@ -331,6 +331,7 @@ const launcherProofMode = resolveLauncherProofMode({
   userDataDir: app.commandLine.getSwitchValue('user-data-dir'),
   inactiveRequested: process.env.TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF === '1',
   foregroundApprovalRequested: process.env[LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV] === '1',
+  preferencePickersApprovalRequested: process.env[LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV] === '1',
   applicationOpenApprovalRequested: process.env[LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV] === '1',
   clipboardApprovalRequested: process.env[LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV] === '1',
   hiddenRequested: launcherHiddenVisualProofRequest === '1',
@@ -2900,9 +2901,19 @@ function initializeLauncher(): void {
           && command.mode === 'view' && command.launchType === 'userInitiated' && isOwnedFinderPresentationAlert(request)
         return userRaycastAlerts.present(owner, request, current, signal, command.mode === 'menu-bar', inactive)
       },
-      preferenceApplication: (owner, path, isCurrent, signal) => userRaycastApplications.application(path, () => !quitting && !trustedRaycastDenyEffectsProofEnabled && isCurrent()
-        && (command.mode === 'menu-bar' || command.scheduled === true && command.mode === 'no-view' && command.launchType === 'background'
-          || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)), signal),
+      preferenceApplication: (owner, path, isCurrent, signal) => {
+        const proofCurrent = () => {
+          try {
+            return command.mode === 'view' && command.launchType === 'userInitiated' && command.scheduled !== true
+              && isOwnedPreferencePickerProofSelection(launcherProofMode, install.inventory()?.candidate, app.getPath('userData'), 'fixtureApplication', path)
+              && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed()
+                && window.webContents.id === owner.webContentsId && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
+          } catch { return false }
+        }
+        return userRaycastApplications.application(path, () => !quitting && (!trustedRaycastDenyEffectsProofEnabled || proofCurrent()) && isCurrent()
+          && (command.mode === 'menu-bar' || command.scheduled === true && command.mode === 'no-view' && command.launchType === 'background'
+            || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)), signal)
+      },
       applicationLookupForSession: (capturedOwner, mode, candidate, assetsPath) => {
         const read = userRaycastApplications.forSession(mode)
         const presentations = launcherProofMode.ownedFinderPresentations
@@ -3944,15 +3955,32 @@ function initializeLauncher(): void {
     },
     preferencesPick: (owner, request) => {
       if (!userRaycastSelection) throw Error('Local extension preferences are unavailable')
-      const current = () => !quitting && !trustedRaycastDenyEffectsProofEnabled && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
+      const proofCandidate = () => {
+        try {
+          const candidate = userRaycastCatalog?.installation(request.id).inventory()?.candidate
+          return candidate?.command === request.command && candidate.digest === request.digest
+            && ['fixtureFile', 'fixtureFolder', 'fixtureApplication'].includes(request.name)
+            && isOwnedPreferencePickerProofCandidate(launcherProofMode, candidate) ? candidate : undefined
+        } catch { return undefined }
+      }
+      const proofSelection = (path: string) => isOwnedPreferencePickerProofSelection(launcherProofMode,
+        proofCandidate(), app.getPath('userData'), request.name, path)
+      const current = () => !quitting && (!trustedRaycastDenyEffectsProofEnabled || proofCandidate() !== undefined)
+        && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed()
+          && window.webContents.id === owner.webContentsId && (!trustedRaycastDenyEffectsProofEnabled
+            || launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'))
       return userRaycastSelection.pickPreferences(request, owner.webContentsId, current, (kind, isCurrent, signal) => requestUserRaycastPreferenceSelection(kind, {
         signal, isCurrent,
-        choose: options => {
+        choose: async options => {
           const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
           if (!window || !isCurrent() || signal.aborted) throw Error('Preference chooser owner changed')
-          return showDesktopOpenDialog(window, options)
+          const result = await showDesktopOpenDialog(window, options)
+          if (trustedRaycastDenyEffectsProofEnabled && !result.canceled
+            && (result.filePaths.length !== 1 || !proofSelection(result.filePaths[0]!))) throw Error('Preference picker proof requires its fixed private sample')
+          return result
         },
-        application: (path, live, signal) => userRaycastApplications.application(path, live, signal),
+        application: (path, live, signal) => userRaycastApplications.application(path,
+          () => live() && (!trustedRaycastDenyEffectsProofEnabled || proofSelection(path)), signal),
       }))
     },
     choose: async owner => {

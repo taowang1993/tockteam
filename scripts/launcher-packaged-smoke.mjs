@@ -17,7 +17,13 @@ import { runCanIUseInstalledSmoke } from './trusted-raycast-can-i-use-installed-
 import { LAUNCHER_CSP, LAUNCHER_SESSION_PARTITION } from '../src/launcher-security.ts'
 import { canonicalPath, pathContained } from './path-identity.mjs'
 import { createFocusProofClient } from './trusted-raycast-focus-proof-client.ts'
-import { LAUNCHER_INSTALLED_FIRST_USE_FLAG, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
+import {
+  LAUNCHER_INSTALLED_FIRST_USE_FLAG,
+  LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV,
+  LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG,
+  LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV,
+  LAUNCHER_OWNED_PREFERENCE_PICKERS_PROOF_FLAG,
+} from '../src/launcher-proof-mode.ts'
 
 export { canonicalPath, pathContained }
 
@@ -40,6 +46,7 @@ const installedSmokeFlag = '--tockteam-launcher-installed-smoke'
 const smokeMarker = 'TOCKTEAM_PACKAGED_SMOKE '
 const smokeTimeoutMs = 120_000
 const ownedFilePickerUserDataPath = /^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/user-data$/u
+const ownedPreferencePickersUserDataPath = ownedFilePickerUserDataPath
 
 /** Parse only absolute Windows paths emitted by `where.exe`; this is pure so it can be regression-tested off-host. */
 export function parseWindowsGitPaths(output) {
@@ -132,6 +139,7 @@ const smokeOverrideKeys = Object.freeze([
   'TOCKTEAM_WEB_HOST',
   'TOCKTEAM_WEB_PORT',
   'TOCKTEAM_WEB_OPEN',
+  LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV,
   'TOCKTEAM_TUI_CWD',
   'TOCKTEAM_TUI_SESSION_ID',
   'DSH_SOURCE',
@@ -228,12 +236,37 @@ function foregroundFilePickerExtendedDisplay(launchOptions) {
   return launchOptions.extendedDisplay
 }
 
+function foregroundManualMode(launchOptions = {}) {
+  if (launchOptions.foregroundManualFilePicker !== undefined) {
+    assert.equal(typeof launchOptions.foregroundManualFilePicker, 'boolean', 'foregroundManualFilePicker must be a boolean')
+  }
+  if (launchOptions.foregroundManualPreferencePickers !== undefined) {
+    assert.equal(typeof launchOptions.foregroundManualPreferencePickers, 'boolean', 'foregroundManualPreferencePickers must be a boolean')
+  }
+  const filePicker = launchOptions.foregroundManualFilePicker === true
+  const preferencePickers = launchOptions.foregroundManualPreferencePickers === true
+  assert.ok(!(filePicker && preferencePickers), 'Foreground FilePicker and preference-picker modes are mutually exclusive')
+  return filePicker ? 'filePicker' : preferencePickers ? 'preferencePickers' : undefined
+}
+
+function assertForegroundApprovalMarkers(launchOptions, mode) {
+  const requestedEnvironment = launchOptions?.env
+  if (requestedEnvironment?.[LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV] === '1') {
+    assert.equal(mode, 'filePicker', 'Foreground FilePicker marker requires its dedicated launch mode')
+  }
+  if (requestedEnvironment?.[LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV] === '1') {
+    assert.equal(mode, 'preferencePickers', 'Preference-picker marker requires its dedicated launch mode')
+  }
+}
+
 export function resolvePackagedLaunchEnvironment(launchOptions = {}, environment = {}) {
   const extendedDisplay = foregroundFilePickerExtendedDisplay(launchOptions)
   if (launchOptions.onSpawn !== undefined) assert.equal(typeof launchOptions.onSpawn, 'function', 'onSpawn must be a function')
   const mainDisplayAuthorized = launchOptions.authorization === 'user-approved-main-display'
-  const foregroundManualFilePicker = launchOptions.foregroundManualFilePicker === true
-  if (launchOptions.foregroundManualFilePicker !== undefined) assert.equal(typeof launchOptions.foregroundManualFilePicker, 'boolean', 'foregroundManualFilePicker must be a boolean')
+  const manualMode = foregroundManualMode(launchOptions)
+  const foregroundManualFilePicker = manualMode === 'filePicker'
+  const foregroundManualPreferencePickers = manualMode === 'preferencePickers'
+  assertForegroundApprovalMarkers(launchOptions, manualMode)
   if (foregroundManualFilePicker) {
     const requestedEnvironment = launchOptions.env
     assert.ok(mainDisplayAuthorized && launchOptions.workbenchOnly === true && launchOptions.inactiveVisualProof === false
@@ -242,8 +275,17 @@ export function resolvePackagedLaunchEnvironment(launchOptions = {}, environment
       && requestedEnvironment !== null && typeof requestedEnvironment === 'object'
       && Object.keys(requestedEnvironment).length === 1 && requestedEnvironment.TOCKTEAM_INSTALLED_SMOKE === '1',
     'Foreground FilePicker launch requires the exact approved installed-smoke first-use options')
+  } else if (foregroundManualPreferencePickers) {
+    const requestedEnvironment = launchOptions.env
+    assert.ok(mainDisplayAuthorized && launchOptions.workbenchOnly === true && launchOptions.inactiveVisualProof === false
+      && launchOptions.preserveHome === true && launchOptions.focusProofTimeoutMs === undefined
+      && launchOptions.flag === installedSmokeFlag
+      && requestedEnvironment !== null && typeof requestedEnvironment === 'object'
+      && Object.keys(requestedEnvironment).length === 1 && requestedEnvironment.TOCKTEAM_INSTALLED_SMOKE === '1',
+    'Foreground preference-picker launch requires the exact approved installed-smoke first-use options')
   } else if (launchOptions.env !== undefined) {
     assert.notEqual(launchOptions.env?.[LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV], '1', 'Foreground FilePicker marker requires its dedicated launch mode')
+    assert.notEqual(launchOptions.env?.[LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV], '1', 'Preference-picker marker requires its dedicated launch mode')
   }
   if (launchOptions.focusProofTimeoutMs !== undefined) {
     assert.ok(mainDisplayAuthorized && launchOptions.workbenchOnly === true && launchOptions.inactiveVisualProof === true
@@ -255,12 +297,12 @@ export function resolvePackagedLaunchEnvironment(launchOptions = {}, environment
     const requestedEnvironment = launchOptions.env ?? { TOCKTEAM_PACKAGED_SMOKE: '1' }
     const packagedSmoke = flag === smokeFlag && requestedEnvironment.TOCKTEAM_PACKAGED_SMOKE === '1'
       || flag === installedSmokeFlag && requestedEnvironment.TOCKTEAM_INSTALLED_SMOKE === '1'
-    assert.ok(mainDisplayAuthorized && (launchOptions.inactiveVisualProof === true || foregroundManualFilePicker) && packagedSmoke,
+    assert.ok(mainDisplayAuthorized && (launchOptions.inactiveVisualProof === true || foregroundManualFilePicker || foregroundManualPreferencePickers) && packagedSmoke,
       'Workbench-only launch requires approved main display and an authenticated first-use proof mode')
   }
   const resolved = { ...environment }
   if (launchOptions.preserveHome === true) {
-    assert.ok(mainDisplayAuthorized && (launchOptions.inactiveVisualProof === true || foregroundManualFilePicker) && typeof process.env.HOME === 'string' && isAbsolute(process.env.HOME),
+    assert.ok(mainDisplayAuthorized && (launchOptions.inactiveVisualProof === true || foregroundManualFilePicker || foregroundManualPreferencePickers) && typeof process.env.HOME === 'string' && isAbsolute(process.env.HOME),
       'Preserving HOME requires an authorized package check')
     resolved.HOME = process.env.HOME
   }
@@ -271,37 +313,54 @@ export function resolvePackagedLaunchEnvironment(launchOptions = {}, environment
   return resolved
 }
 
-export function assertForegroundManualFilePickerLaunch({ userData, port, extraArgs, launchOptions, platform = process.platform } = {}) {
-  foregroundFilePickerExtendedDisplay(launchOptions)
-  if (launchOptions?.foregroundManualFilePicker !== undefined) {
-    assert.equal(typeof launchOptions.foregroundManualFilePicker, 'boolean', 'foregroundManualFilePicker must be a boolean')
+function assertForegroundManualLaunch(input, kind) {
+  const { userData, port, extraArgs, launchOptions, platform = process.platform } = input
+  const manualMode = foregroundManualMode(launchOptions)
+  assertForegroundApprovalMarkers(launchOptions, manualMode)
+  if (kind === 'filePicker') {
+    foregroundFilePickerExtendedDisplay(launchOptions)
+    if (launchOptions?.nativeFilePickerObservation !== undefined) {
+      assert.equal(typeof launchOptions.nativeFilePickerObservation, 'boolean', 'Native file sheet observation marker must be a boolean')
+      assert.ok(launchOptions.nativeFilePickerObservation !== true || manualMode === 'filePicker',
+        'Native file sheet observation requires the foreground FilePicker mode')
+    }
   }
-  if (launchOptions?.nativeFilePickerObservation !== undefined) {
-    assert.equal(typeof launchOptions.nativeFilePickerObservation, 'boolean', 'Native file sheet observation marker must be a boolean')
-    assert.ok(launchOptions.nativeFilePickerObservation !== true || launchOptions.foregroundManualFilePicker === true,
-      'Native file sheet observation requires the foreground FilePicker mode')
-  }
-  if (launchOptions?.foregroundManualFilePicker !== true) return false
-  const allowedOptions = new Set(['authorization', 'env', 'extendedDisplay', 'flag', 'foregroundManualFilePicker', 'inactiveVisualProof', 'nativeFilePickerObservation', 'onSpawn', 'preserveHome', 'workbenchOnly'])
+  if (manualMode !== kind) return false
+
+  const filePicker = kind === 'filePicker'
+  const label = filePicker ? 'Foreground FilePicker' : 'Foreground preference-picker'
+  const proofFlag = filePicker ? LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG : LAUNCHER_OWNED_PREFERENCE_PICKERS_PROOF_FLAG
+  const userDataPattern = filePicker ? ownedFilePickerUserDataPath : ownedPreferencePickersUserDataPath
+  const allowedOptions = new Set(['authorization', 'env', 'flag', 'inactiveVisualProof', 'onSpawn', 'preserveHome', 'workbenchOnly',
+    ...(filePicker ? ['extendedDisplay', 'foregroundManualFilePicker', 'nativeFilePickerObservation'] : ['foregroundManualPreferencePickers'])])
   assert.ok(launchOptions !== null && typeof launchOptions === 'object'
-    && Object.keys(launchOptions).every(key => allowedOptions.has(key)), 'Foreground FilePicker launch cannot combine another proof or launch option')
+    && Object.keys(launchOptions).every(key => allowedOptions.has(key)), `${label} launch cannot combine another proof or launch option`)
   if (launchOptions.onSpawn !== undefined) assert.equal(typeof launchOptions.onSpawn, 'function', 'onSpawn must be a function')
-  assert.equal(platform, 'darwin', 'Foreground FilePicker launch is macOS-only')
-  assert.equal(launchOptions.authorization, 'user-approved-main-display', 'Foreground FilePicker launch requires main-display authorization')
-  assert.equal(launchOptions.inactiveVisualProof, false, 'Foreground FilePicker launch must not use the inactive focus proof')
-  assert.equal(launchOptions.workbenchOnly, true, 'Foreground FilePicker launch must use the workbench-only route')
-  assert.equal(launchOptions.preserveHome, true, 'Foreground FilePicker launch must preserve HOME')
-  assert.equal(launchOptions.focusProofTimeoutMs, undefined, 'Foreground FilePicker launch cannot use an inactive focus timeout')
-  assert.equal(launchOptions.flag, installedSmokeFlag, 'Foreground FilePicker launch requires the installed-smoke flag')
-  assert.deepEqual(launchOptions.env, { TOCKTEAM_INSTALLED_SMOKE: '1' }, 'Foreground FilePicker launch requires the exact installed-smoke environment')
-  const observationArgs = launchOptions.nativeFilePickerObservation === true ? ['--inspect=127.0.0.1:0'] : []
-  assert.deepEqual(extraArgs, [LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG, ...observationArgs],
-    'Foreground FilePicker launch accepts only its dedicated proof argument and selected file sheet observation')
+  assert.equal(platform, 'darwin', `${label} launch is macOS-only`)
+  assert.equal(launchOptions.authorization, 'user-approved-main-display', `${label} launch requires main-display authorization`)
+  assert.equal(launchOptions.inactiveVisualProof, false, `${label} launch must not use the inactive focus proof`)
+  assert.equal(launchOptions.workbenchOnly, true, `${label} launch must use the workbench-only route`)
+  assert.equal(launchOptions.preserveHome, true, `${label} launch must preserve HOME`)
+  assert.equal(launchOptions.focusProofTimeoutMs, undefined, `${label} launch cannot use an inactive focus timeout`)
+  assert.equal(launchOptions.flag, installedSmokeFlag, `${label} launch requires the installed-smoke flag`)
+  assert.deepEqual(launchOptions.env, { TOCKTEAM_INSTALLED_SMOKE: '1' }, `${label} launch requires the exact installed-smoke environment`)
+  const observationArgs = filePicker && launchOptions.nativeFilePickerObservation === true ? ['--inspect=127.0.0.1:0'] : []
+  assert.deepEqual(extraArgs, [proofFlag, ...observationArgs],
+    filePicker ? 'Foreground FilePicker launch accepts only its dedicated proof argument and selected file sheet observation'
+      : 'Foreground preference-picker launch accepts only its dedicated proof argument')
   assert.equal(typeof userData, 'string')
-  assert.match(userData, ownedFilePickerUserDataPath, 'Foreground FilePicker launch requires the exact private profile path')
-  assert.equal(resolve(userData), userData, 'Foreground FilePicker profile path must be canonical')
-  assert.ok(Number.isSafeInteger(port) && port > 0 && port <= 65535, 'Foreground FilePicker launch requires one valid loopback port')
+  assert.match(userData, userDataPattern, `${label} launch requires the exact private profile path`)
+  assert.equal(resolve(userData), userData, `${label} profile path must be canonical`)
+  assert.ok(Number.isSafeInteger(port) && port > 0 && port <= 65535, `${label} launch requires one valid loopback port`)
   return true
+}
+
+export function assertForegroundManualFilePickerLaunch(input = {}) {
+  return assertForegroundManualLaunch(input, 'filePicker')
+}
+
+export function assertForegroundManualPreferencePickersLaunch(input = {}) {
+  return assertForegroundManualLaunch(input, 'preferencePickers')
 }
 
 export async function withSmokeEnvironment(operation, disposableRoot = undefined) {
@@ -1092,31 +1151,36 @@ export async function inspectPackage(outputDir, target, options = {}) {
 }
 
 export async function launchPackaged(executable, userData, port, extraArgs = [], launchOptions = {}) {
-  if (launchOptions.foregroundManualFilePicker !== undefined) {
-    assert.equal(typeof launchOptions.foregroundManualFilePicker, 'boolean', 'foregroundManualFilePicker must be a boolean')
-  }
-  const foregroundManualFilePicker = launchOptions.foregroundManualFilePicker === true
-  if (foregroundManualFilePicker) {
+  const manualMode = foregroundManualMode(launchOptions)
+  const foregroundManualFilePicker = manualMode === 'filePicker'
+  const foregroundManualPreferencePickers = manualMode === 'preferencePickers'
+  const foregroundManual = manualMode !== undefined
+  if (foregroundManual) {
     // Keep the admitted foreground request stable across profile preparation.
     extraArgs = Object.freeze([...extraArgs])
-    const snapshot = { ...launchOptions, foregroundManualFilePicker: true }
+    const snapshot = {
+      ...launchOptions,
+      ...(foregroundManualFilePicker ? { foregroundManualFilePicker: true } : {}),
+      ...(foregroundManualPreferencePickers ? { foregroundManualPreferencePickers: true } : {}),
+    }
     snapshot.env = Object.freeze({ ...snapshot.env })
     launchOptions = Object.freeze(snapshot)
   }
   assertForegroundManualFilePickerLaunch({ userData, port, extraArgs, launchOptions })
+  assertForegroundManualPreferencePickersLaunch({ userData, port, extraArgs, launchOptions })
   const childFlag = launchOptions.flag ?? smokeFlag
   const childEnvironment = launchOptions.env ?? { TOCKTEAM_PACKAGED_SMOKE: '1' }
   const inactiveVisualProof = launchOptions.inactiveVisualProof === true
-  const guardedMac = (inactiveVisualProof || foregroundManualFilePicker) && process.platform === 'darwin'
+  const guardedMac = (inactiveVisualProof || foregroundManual) && process.platform === 'darwin'
   const workbenchOnly = launchOptions.workbenchOnly === true
   const focusProofNonce = inactiveVisualProof ? randomBytes(32).toString('hex') : undefined
   const foregroundFilePickerNonce = foregroundManualFilePicker ? randomBytes(32).toString('hex') : undefined
+  const foregroundPreferencePickersNonce = foregroundManualPreferencePickers ? randomBytes(32).toString('hex') : undefined
   const temporaryRoot = process.platform === 'linux' ? await mkdtemp(join(tmpdir(), 'tt-')) : undefined
   await prepareSmokeEnvironmentRoots(userData, temporaryRoot)
   const childArgs = [
     ...(process.platform === 'darwin' ? ['--use-mock-keychain'] : []),
-    ...(inactiveVisualProof ? [LAUNCHER_INSTALLED_FIRST_USE_FLAG] : []),
-    ...(foregroundManualFilePicker ? [LAUNCHER_INSTALLED_FIRST_USE_FLAG] : []),
+    ...(inactiveVisualProof || foregroundManual ? [LAUNCHER_INSTALLED_FIRST_USE_FLAG] : []),
     ...extraArgs,
     `--remote-debugging-address=127.0.0.1`,
     `--remote-debugging-port=${String(port)}`,
@@ -1136,24 +1200,37 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
         TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF: '1',
       } : {}),
       ...(foregroundManualFilePicker ? {
-        [LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV]: '1',
         TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE: foregroundFilePickerNonce,
+        TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF: '1',
+      } : {}),
+      ...(foregroundManualPreferencePickers ? {
+        TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE: foregroundPreferencePickersNonce,
         TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF: '1',
       } : {}),
     }, userData, temporaryRoot)
     if (foregroundManualFilePicker) {
+      environment[LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV] = '1'
+      delete environment[LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV]
+    } else if (foregroundManualPreferencePickers) {
+      environment[LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV] = '1'
+      delete environment[LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV]
+    } else {
+      delete environment[LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV]
+      delete environment[LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV]
+    }
+    if (foregroundManual) {
       delete environment.TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF
       delete environment.TOCKTEAM_LAUNCHER_HIDDEN_VISUAL_PROOF
       delete environment.TOCKTEAM_PACKAGED_SMOKE
     } else {
       delete environment[LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV]
+      delete environment[LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV]
     }
     child = spawn(executable, childArgs, {
       cwd: root,
       detached: true,
       env: resolvePackagedLaunchEnvironment(launchOptions, environment),
-      stdio: inactiveVisualProof ? ['ignore', 'pipe', 'pipe', 'ipc']
-        : foregroundManualFilePicker ? ['ignore', 'pipe', 'pipe', 'ipc']
+      stdio: inactiveVisualProof || foregroundManual ? ['ignore', 'pipe', 'pipe', 'ipc']
           : ['ignore', 'pipe', 'pipe'],
     })
     if (guardedMac) guardedPackagedChildren.add(child)

@@ -1,4 +1,4 @@
-import { lstatSync, realpathSync } from 'node:fs'
+import { lstatSync, readdirSync, realpathSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 import type { UserRaycastAlertDisplayRequest } from './user-raycast-alert-presentation.ts'
@@ -24,6 +24,13 @@ export const LAUNCHER_OWNED_FINDER_PRESENTATIONS_PROOF_FLAG = '--tockteam-launch
 export const LAUNCHER_OWNED_HUD_PROOF_FLAG = '--tockteam-launcher-owned-hud-proof'
 export const LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG = '--tockteam-launcher-owned-file-picker-proof'
 export const LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV = 'TOCKTEAM_LAUNCHER_FILE_PICKER_FOREGROUND_APPROVED'
+export const LAUNCHER_OWNED_PREFERENCE_PICKERS_PROOF_FLAG = '--tockteam-launcher-owned-preference-pickers-proof'
+export const LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV = 'TOCKTEAM_LAUNCHER_PREFERENCE_PICKERS_FOREGROUND_APPROVED'
+export const LAUNCHER_OWNED_PREFERENCE_PICKERS_FIXTURE = Object.freeze({
+  extensionId: 'owned-preference-picker-proof',
+  command: 'check-preference-pickers',
+  digest: 'e3fad0d149eec406c8ff6355a0ea256f6cb542589ba9f7452a4ab37f6a27ec00',
+})
 export const LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FLAG = '--tockteam-launcher-owned-application-open-proof'
 export const LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV = 'TOCKTEAM_LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED'
 export const LAUNCHER_OWNED_CLIPBOARD_PROOF_FLAG = '--tockteam-launcher-owned-clipboard-proof'
@@ -100,6 +107,7 @@ export type LauncherProofModeOptions = Readonly<{
   inactiveRequested: boolean
   // A separately authorized wrapper supplies this marker; it is not user consent.
   foregroundApprovalRequested?: boolean
+  preferencePickersApprovalRequested?: boolean
   applicationOpenApprovalRequested?: boolean
   // Wrapper mode marker only; it does not represent user consent to clipboard access.
   clipboardApprovalRequested?: boolean
@@ -127,6 +135,7 @@ export type LauncherProofMode = Readonly<{
   ownedFinderPresentations?: typeof LAUNCHER_OWNED_FINDER_PRESENTATIONS_FIXTURE
   ownedHud?: typeof LAUNCHER_OWNED_HUD_FIXTURE
   ownedFilePicker?: typeof LAUNCHER_OWNED_FILE_PICKER_FIXTURE
+  ownedPreferencePickers?: typeof LAUNCHER_OWNED_PREFERENCE_PICKERS_FIXTURE
   ownedApplicationOpen?: typeof LAUNCHER_OWNED_APPLICATION_OPEN_FIXTURE
   ownedClipboard?: typeof LAUNCHER_OWNED_CLIPBOARD_FIXTURE
 }>
@@ -150,12 +159,14 @@ export function resolveLauncherProofMode(options: LauncherProofModeOptions): Lau
   const warmCommandLinkRequested = options.argv.includes(LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG)
   const openUrlCommandLinkRequested = options.argv.includes(LAUNCHER_OPEN_URL_COMMAND_LINK_PROOF_FLAG)
   const ownedFilePickerRequested = options.argv.includes(LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG)
+  const preferencePickersRequested = options.argv.includes(LAUNCHER_OWNED_PREFERENCE_PICKERS_PROOF_FLAG)
   const ownedApplicationOpenRequested = options.argv.includes(LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FLAG)
   const ownedClipboardRequested = options.argv.includes(LAUNCHER_OWNED_CLIPBOARD_PROOF_FLAG)
   const ownedProofs = ownedCommandProofs.filter(([flag]) => options.argv.includes(flag))
   const [ownedProof] = ownedProofs
-  if ([coldCommandLinkRequested, warmCommandLinkRequested, openUrlCommandLinkRequested, ownedFilePickerRequested].filter(Boolean).length + ownedProofs.length > 1) throw new Error('select one Launcher proof mode')
+  if ([coldCommandLinkRequested, warmCommandLinkRequested, openUrlCommandLinkRequested, ownedFilePickerRequested, preferencePickersRequested].filter(Boolean).length + ownedProofs.length > 1) throw new Error('select one Launcher proof mode')
   if (options.foregroundApprovalRequested === true && !ownedFilePickerRequested) throw new Error('file-picker proof approval requires its dedicated mode')
+  if (options.preferencePickersApprovalRequested === true && !preferencePickersRequested) throw new Error('preference picker proof approval requires its dedicated mode')
   if (options.applicationOpenApprovalRequested === true && !ownedApplicationOpenRequested) throw new Error('application-open proof approval requires its dedicated mode')
   if (ownedApplicationOpenRequested && (options.applicationOpenApprovalRequested !== true
     || options.argv.filter(argument => argument === LAUNCHER_INSTALLED_FIRST_USE_FLAG).length !== 1
@@ -168,6 +179,7 @@ export function resolveLauncherProofMode(options: LauncherProofModeOptions): Lau
     || options.argv.slice(1).some(argument => argument.startsWith('--tockteam-launcher-') && argument.includes('-proof')
       && argument !== LAUNCHER_OWNED_CLIPBOARD_PROOF_FLAG))) throw new Error('clipboard proof requires approval and one dedicated mode')
   if (ownedFilePickerRequested && !installedFirstUse) throw new Error('file-picker proof requires installed first-use')
+  if (preferencePickersRequested && !installedFirstUse) throw new Error('preference picker proof requires installed first-use')
   if (coldCommandLinkRequested && !installedFirstUse) throw new Error('cold command-link proof requires installed first-use')
   if (ownedProof && !installedFirstUse) throw new Error(ownedProof[2] + ' proof requires installed first-use')
   const receiverProof = warmCommandLinkRequested ? 'warm' : openUrlCommandLinkRequested ? 'open-url' : undefined
@@ -185,6 +197,22 @@ export function resolveLauncherProofMode(options: LauncherProofModeOptions): Lau
     return Object.freeze({ installedFirstUse: false, inactive: true, hidden: true })
   }
   if (!installedFirstUse) return Object.freeze({ installedFirstUse: false, inactive: options.inactiveRequested && !options.isPackaged, hidden: false })
+  if (preferencePickersRequested) {
+    const dataArgs = options.argv.filter(argument => argument === '--user-data-dir' || argument.startsWith('--user-data-dir='))
+    if (options.isPackaged !== true || options.packagedSmokeEnabled !== true || options.inactiveRequested !== false
+      || options.preferencePickersApprovalRequested !== true || options.denyEffectsRequested !== true
+      || options.ipcConnected !== true || !validNonce(options.nonce)
+      || options.explicitUserDataDir !== true || typeof options.userDataDir !== 'string'
+      || !/^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/user-data$/u.test(options.userDataDir)
+      || dataArgs.length !== 1 || dataArgs[0] !== '--user-data-dir=' + options.userDataDir
+      || options.argv.filter(argument => argument === LAUNCHER_OWNED_PREFERENCE_PICKERS_PROOF_FLAG).length !== 1
+      || options.argv.filter(argument => argument === LAUNCHER_INSTALLED_FIRST_USE_FLAG).length !== 1
+      || options.argv.slice(1).some(argument => argument === '--toggle' || !argument.startsWith('-')
+        || argument.startsWith('--tockteam-launcher-') && argument.includes('-proof') && argument !== LAUNCHER_OWNED_PREFERENCE_PICKERS_PROOF_FLAG)) {
+      throw new Error('preference picker proof requires foreground approval, denied effects, authenticated packaged isolation and one dedicated mode')
+    }
+    return Object.freeze({ installedFirstUse: true, inactive: false, hidden: false, ownedPreferencePickers: LAUNCHER_OWNED_PREFERENCE_PICKERS_FIXTURE })
+  }
   if (ownedFilePickerRequested) {
     const dataArgs = options.argv.filter(argument => argument === '--user-data-dir' || argument.startsWith('--user-data-dir='))
     if (options.isPackaged !== true || options.packagedSmokeEnabled !== true || options.inactiveRequested !== false
@@ -248,6 +276,46 @@ export function isOwnedFilePickerProofOrigin(mode: LauncherProofMode, origin: Us
 
 function matchesProofCommand(candidate: FinderProofCommand, fixture: FinderProofCommand): boolean {
   return candidate.extensionId === fixture.extensionId && candidate.command === fixture.command && candidate.digest === fixture.digest
+}
+
+export function isOwnedPreferencePickerProofCandidate(mode: LauncherProofMode,
+  candidate: Pick<UserRaycastCandidate, 'extensionId' | 'command' | 'digest' | 'mode'> | undefined): boolean {
+  return mode.installedFirstUse && !mode.inactive && !mode.hidden && mode.ownedPreferencePickers !== undefined
+    && candidate !== undefined && candidate.mode === undefined && matchesProofCommand(candidate, LAUNCHER_OWNED_PREFERENCE_PICKERS_FIXTURE)
+}
+
+/** The native test may inspect only the fixed samples, including before Application metadata is read. */
+export function isOwnedPreferencePickerProofSelection(mode: LauncherProofMode,
+  candidate: Pick<UserRaycastCandidate, 'extensionId' | 'command' | 'digest' | 'mode'> | undefined,
+  userData: string, name: string, selectedPath: string): boolean {
+  if (!isOwnedPreferencePickerProofCandidate(mode, candidate)
+    || !/^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/user-data$/u.test(userData)) return false
+  const root = join(userData, 'launcher', 'preference-picker-samples')
+  const uid = process.getuid?.()
+  if (uid === undefined) return false
+  const names: Record<string, string> = {
+    fixtureFile: 'Visible.txt', fixtureFolder: 'Sample Folder', fixtureApplication: 'TockLauncher Preference Check.app',
+  }
+  if (!Object.hasOwn(names, name) || selectedPath !== join(root, names[name]!)) return false
+  const directory = (path: string): boolean => {
+    const stat = lstatSync(path)
+    return stat.isDirectory() && stat.uid === uid && (stat.mode & 0o777) === 0o700 && realpathSync(path) === path
+  }
+  const file = (path: string, expectedHash: string, permissions = 0o600): boolean => {
+    const stat = lstatSync(path)
+    return stat.isFile() && stat.uid === uid && stat.nlink === 1 && (stat.mode & 0o777) === permissions
+      && realpathSync(path) === path && createHash('sha256').update(readTrustedRaycastFile(path, 4096)).digest('hex') === expectedHash
+  }
+  try {
+    if (![userData, join(userData, 'launcher'), root].every(directory)) return false
+    if (name === 'fixtureFile') return file(selectedPath, 'cda2226096a463021ee77a44943a8af2af99a87cd909946b328fa4ec7d680afd')
+    if (!directory(selectedPath)) return false
+    if (name === 'fixtureFolder') return readdirSync(selectedPath).length === 0
+    const contents = join(selectedPath, 'Contents'), executableDirectory = join(contents, 'MacOS')
+    return directory(contents) && directory(executableDirectory)
+      && file(join(contents, 'Info.plist'), '57f278dc68261af44ae9e2acc90b3ef0c72b3255731a4c4f855eb1089d522a9e')
+      && file(join(executableDirectory, 'TockLauncher Preference Check'), '0b8e6711660a12025ee5f52f88d82d01742fd63a921035e23f56df0b6c9d80dc', 0o700)
+  } catch { return false }
 }
 
 export function isOwnedApplicationOpenProofRequest(candidate: Pick<UserRaycastCandidate, 'extensionId' | 'command' | 'digest' | 'mode'>,

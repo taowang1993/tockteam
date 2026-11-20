@@ -9,7 +9,8 @@ import { argumentMainBindings } from '../scripts/user-raycast-argument-proof.mjs
 function mainPreferenceBindings(context: Record<string, unknown>) {
   const bindings = argumentMainBindings({ commandOwner: true, installationSelection: true })
   const body = `({ preferencesPick: (${bindings.preferencesPick}), close: (${bindings.close}) })`
-  return runInNewContext(body, context) as { preferencesPick: (owner: { webContentsId: number }, request: unknown) => Promise<unknown>; close: (owner: { webContentsId: number }) => Promise<void> }
+  const compiled = ts.transpileModule(body, { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText
+  return runInNewContext(compiled, context) as { preferencesPick: (owner: { webContentsId: number }, request: unknown) => Promise<unknown>; close: (owner: { webContentsId: number }) => Promise<void> }
 }
 function mainFlush(context: Record<string, unknown>): () => Promise<void> {
   const source = `(${argumentMainBindings({ installationSelection: true }).flush})`

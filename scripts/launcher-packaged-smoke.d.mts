@@ -37,6 +37,7 @@ export interface PackagedLaunchOptions {
   env?: NodeJS.ProcessEnv
   inactiveVisualProof?: boolean
   foregroundManualFilePicker?: boolean
+  foregroundManualPreferencePickers?: boolean
   extendedDisplay?: boolean
   preserveHome?: boolean
   workbenchOnly?: boolean
@@ -47,6 +48,14 @@ export interface PackagedLaunchOptions {
 export function resolvePackagedLaunchEnvironment(options?: PackagedLaunchOptions, environment?: NodeJS.ProcessEnv): NodeJS.ProcessEnv
 
 export function assertForegroundManualFilePickerLaunch(input: Readonly<{
+  userData: string
+  port: number
+  extraArgs: readonly string[]
+  launchOptions: PackagedLaunchOptions
+  platform?: NodeJS.Platform
+}>): boolean
+
+export function assertForegroundManualPreferencePickersLaunch(input: Readonly<{
   userData: string
   port: number
   extraArgs: readonly string[]
