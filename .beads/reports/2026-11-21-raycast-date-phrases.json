@@ -1,0 +1,20 @@
+{
+  "source": "ea5fc239a7214232d7ff6ca5d0780010191913e1",
+  "parent": "72a873f40bb7bf8c7b8759c3790bbf0dcbb2486f",
+  "role": "source and real first-party command through isolated DOM and Host Manager",
+  "parserRedExit": 1,
+  "commandRedExit": 1,
+  "focusedExit": 0,
+  "typecheckExit": 0,
+  "tests": 85,
+  "failed": 0,
+  "skipped": 0,
+  "focusedCommand": ".stage/node-runtime/bin/node --test --test-concurrency=1 --test-timeout=45000 --test-reporter=tap tests/user-raycast-date-expression.test.ts tests/user-raycast-date-expression-calendar.test.ts tests/user-raycast-date-expression-renderer.test.ts tests/user-raycast-date-expression-runtime.test.ts tests/user-raycast-date-suggestions.test.ts tests/user-raycast-date-controls-runtime.test.ts tests/user-raycast-date-controls-renderer.test.ts tests/user-raycast-date.test.ts tests/user-raycast-form-date.test.ts tests/user-raycast-form-date-reset.test.ts tests/user-raycast-form-date-renderer.test.ts tests/user-raycast-pick-date.test.ts tests/user-raycast-pick-date-renderer.test.ts",
+  "typecheckCommand": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit",
+  "logs": {
+    "dates-red.tap": "0fb234c7e41077f7a44660c34e34d6043ab3ed03a5210a9e970eca61fdd0125a",
+    "dates-runtime-red.tap": "4ac6c79eced6aba675aa8bdac701d805bef0ff6f790935f44d4a2039690f787a",
+    "dates-green.tap": "e9fd76e89facbc433aef5dfec0a209346a264d93987dd615d74aa3ee919f0331",
+    "dates-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

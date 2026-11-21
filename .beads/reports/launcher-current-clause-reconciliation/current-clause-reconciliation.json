@@ -4242,6 +4242,56 @@
       "normalAppExitVerified": false,
       "nativeCancelEventObserved": false,
       "metadataCreatorTraced": false
+    },
+    "native-open-with-two-chooser-deliveries": {
+      "tier": "installed",
+      "status": "partial",
+      "signedProduct": "dd16a8202bfbcac5b33066bcd9ed46669111633a",
+      "proofController": "0634db3c3ca7655b9e7e7d63d8e8f3dd3f222fff",
+      "proofHead": "72a873f40bb7bf8c7b8759c3790bbf0dcbb2486f",
+      "clauses": [
+        41,
+        43,
+        44,
+        46,
+        82,
+        85,
+        87
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-21-raycast-native-open-with/proof.json",
+        "bytes": 11808,
+        "sha256": "6bbcfd2c26db2f38ac5c6472ca0e8118716249085c68bc792cf0a1adb2ee9d6b"
+      },
+      "report": {
+        "path": ".beads/reports/2026-11-21-raycast-native-open-with/report.md",
+        "bytes": 1451,
+        "sha256": "686ada261e6280fec947cd6210b7802d9d1c95dcec7d9be7216521e141fdb38c"
+      },
+      "observation": "The modern and legacy chooser in the disposable Mac installation selected the same suitable application. Each selection produced an acknowledged open request, a successful extension callback and a separate viewer receipt for the same 73-byte file. Both apps exited normally.",
+      "limit": "These are successful local-file selections with one explicitly owned viewer. Default handlers, cancellation, Web targets, refused openings, paging and human accessibility require their own evidence. The original wrapper timed out during final cleanup. Separate checks verified the disposable copy and association were removed and all 17,593 protected files matched."
+    },
+    "public-date-phrases-without-a-preposition": {
+      "tier": "source",
+      "status": "partial",
+      "sourceRevision": "ea5fc239a7214232d7ff6ca5d0780010191913e1",
+      "clauses": [
+        28,
+        29,
+        30,
+        42
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-21-raycast-date-phrases.json",
+        "bytes": 1515,
+        "sha256": "e0bd30723e52a1fedbcf016a5fcd3d3f7e32dffb478f4e0e025c668f0ef524f0"
+      },
+      "tests": [
+        "tests/user-raycast-date-expression.test.ts",
+        "tests/user-raycast-date-expression-runtime.test.ts"
+      ],
+      "observation": "After two failing checks, the shared parser accepted integer day, week, month and year expressions without “in.” A first-party extension submitted “3 days” through Form.DatePicker and received “2 weeks” through Action.PickDate as all-day Date objects. The focused suite passed 85 checks and TypeScript exited successfully.",
+      "limit": "The runtime test used the selected Host binding, an actual command child and an isolated DOM. Installed painting, physical keyboard and VoiceOver remain separate."
     }
   },
   "clauses": [
@@ -6110,7 +6160,8 @@
       },
       "otherReceipts": [
         "current-date-parser-and-browser",
-        "retained-date-appearances-light-jade"
+        "retained-date-appearances-light-jade",
+        "public-date-phrases-without-a-preposition"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -6178,7 +6229,8 @@
       },
       "otherReceipts": [
         "current-date-parser-and-browser",
-        "retained-date-appearances-light-jade"
+        "retained-date-appearances-light-jade",
+        "public-date-phrases-without-a-preposition"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -6246,7 +6298,8 @@
       },
       "otherReceipts": [
         "current-date-parser-and-browser",
-        "retained-date-appearances-light-jade"
+        "retained-date-appearances-light-jade",
+        "public-date-phrases-without-a-preposition"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -6962,7 +7015,8 @@
         "current-installed-owned-application-open",
         "current-installed-owned-clipboard-copy-clear",
         "owned-desktop-workbench-selection-paste-35-2",
-        "owned-external-selection-and-paste-native-results"
+        "owned-external-selection-and-paste-native-results",
+        "native-open-with-two-chooser-deliveries"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -7029,7 +7083,8 @@
       },
       "otherReceipts": [
         "current-date-parser-and-browser",
-        "retained-eight-action-finite-acceptances"
+        "retained-eight-action-finite-acceptances",
+        "public-date-phrases-without-a-preposition"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -7090,7 +7145,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "native-open-with-two-chooser-deliveries"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -7151,7 +7208,8 @@
         "receipts": []
       },
       "otherReceipts": [
-        "signed-web-chooser"
+        "signed-web-chooser",
+        "native-open-with-two-chooser-deliveries"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -7273,7 +7331,8 @@
         "receipts": []
       },
       "otherReceipts": [
-        "signed-web-chooser"
+        "signed-web-chooser",
+        "native-open-with-two-chooser-deliveries"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9849,7 +9908,8 @@
         "signed-owned-app-catalog",
         "signed-application-modes",
         "signed-web-chooser",
-        "retained-macos-readonly-application-lookups"
+        "retained-macos-readonly-application-lookups",
+        "native-open-with-two-chooser-deliveries"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10039,7 +10099,8 @@
       },
       "otherReceipts": [
         "signed-web-chooser",
-        "current-installed-owned-application-open"
+        "current-installed-owned-application-open",
+        "native-open-with-two-chooser-deliveries"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10201,7 +10262,8 @@
         "receipts": []
       },
       "otherReceipts": [
-        "signed-web-chooser"
+        "signed-web-chooser",
+        "native-open-with-two-chooser-deliveries"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15480,6 +15542,19 @@
     "totalsChanged": false,
     "anchorsChanged": false,
     "scopeChanged": false,
+    "wholeGoalComplete": false
+  },
+  "nativeOpenWithAndDatePhraseEvidence": {
+    "priorLedger": {
+      "sha256": "4db97dfe0c031878954decc40aa62a81236278173b8480a8b8b49ae23971b542",
+      "bytes": 748630
+    },
+    "receipts": [
+      "native-open-with-two-chooser-deliveries",
+      "public-date-phrases-without-a-preposition"
+    ],
+    "sourceAuditReexecuted": false,
+    "clauseAcceptanceStatusesChanged": false,
     "wholeGoalComplete": false
   }
 }
