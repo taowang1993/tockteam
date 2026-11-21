@@ -1,0 +1,122 @@
+{
+  "check": "Application Picker Preferences in the Packaged Extension Runtime",
+  "recordedAt": "2026-11-21T19:48:59.847Z",
+  "productSource": "2df90e3f0438d5270aa797aa3569327ee5aab9cb",
+  "clauseEvidence": {
+    "65": "Bundle ID default",
+    "66": "Required application resolution before import",
+    "67": "Saved overrides across cold command launches and reset"
+  },
+  "tracker": "tockteam-qwzg.8.2.19",
+  "host": "UserRaycastInstall, UserRaycastManager and application reader loaded from the identified product source. A private owner and a first-party no-view command exercised the public getPreferenceValues() API at module import and invocation.",
+  "package": {
+    "bundleSha256": "d449c9eab84e11ed12fff09af75f7c7891a18d47404c1adc3327e410ed411967",
+    "evidenceSha256": "2ebec594988622e011874d56e6f070aa1b0f2a38aac8ef87a6c15793568134b8",
+    "resources": [
+      {
+        "path": "node-runtime/bin/node",
+        "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+      },
+      {
+        "path": "app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+        "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+      },
+      {
+        "path": "app.asar.unpacked/dist/user-raycast/applications-helper",
+        "sha256": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2"
+      },
+      {
+        "path": "app.asar.unpacked/dist/user-raycast/api.mjs",
+        "sha256": "867ba530cb8ebb62c18bcd09e768dccb3258afdaf2200ba5e06297c848d5a3a2"
+      },
+      {
+        "path": "app.asar.unpacked/dist/user-raycast/child.mjs",
+        "sha256": "aee327f8bdedce2a57cdff2e3085a0fa14582f5af5b97671e3dc80d2a6a82989"
+      }
+    ]
+  },
+  "extensionDigest": "acc7f1fb65b0d99c811bc12c128d04ea205dffa64e8c12446801ab8ca935f367",
+  "observations": [
+    {
+      "name": "Unambiguous Bundle ID Default",
+      "nativeRead": "all",
+      "childStarted": true,
+      "sdkAtImportAndRun": true,
+      "bundleId": "org.tockteam.test.private-default",
+      "localizedName": "Default Editor 李",
+      "fileName": "Default Editor.app"
+    },
+    {
+      "name": "Ambiguous Required Default",
+      "nativeRead": "all",
+      "childStarted": false,
+      "sdkAtImportAndRun": false,
+      "failureBeforeImport": "required extension preferences"
+    },
+    {
+      "name": "Saved Override After Restart",
+      "nativeRead": "info",
+      "childStarted": true,
+      "sdkAtImportAndRun": true,
+      "bundleId": "org.tockteam.test.private-reader",
+      "localizedName": "Private Reader 李",
+      "fileName": "Café 李.app"
+    },
+    {
+      "name": "Moved Saved Application",
+      "nativeRead": "info",
+      "childStarted": false,
+      "sdkAtImportAndRun": false,
+      "failureBeforeImport": "Application preference could not be read"
+    },
+    {
+      "name": "Restored Bundle With Updated Name",
+      "nativeRead": "info",
+      "childStarted": true,
+      "sdkAtImportAndRun": true,
+      "bundleId": "org.tockteam.test.private-reader",
+      "localizedName": "Restored Reader 李",
+      "fileName": "Café 李.app"
+    },
+    {
+      "name": "Updated In-Place Application Metadata",
+      "nativeRead": "info",
+      "childStarted": true,
+      "sdkAtImportAndRun": true,
+      "bundleId": "org.tockteam.test.private-reader",
+      "localizedName": "Current Reader 李",
+      "fileName": "Café 李.app"
+    },
+    {
+      "name": "Cleared Override Restores Default",
+      "nativeRead": "all",
+      "childStarted": true,
+      "sdkAtImportAndRun": true,
+      "bundleId": "org.tockteam.test.private-default",
+      "localizedName": "Default Editor 李",
+      "fileName": "Default Editor.app"
+    }
+  ],
+  "optionalUnsetApplicationOmitted": true,
+  "scalarDefaultRetained": true,
+  "nativeReadScope": "Three enumerations of a private catalog and four lookups of the single saved private bundle path. The fixture bundles contained only property lists.",
+  "retirement": {
+    "commandChildren": 5,
+    "nativeHelpers": 7,
+    "originalHandlesAndGroupsRetired": 12,
+    "privateScratchRemoved": true
+  },
+  "firstAttempt": {
+    "exit": 1,
+    "reason": "The probe requested a support-path locator before the first command created its directory.",
+    "tapSha256": "834ea86ee214d57f7a5946643788b3c9af0769d0ef532d3fbdc494054c58b2d5"
+  },
+  "acceptedAttempt": {
+    "exit": 0,
+    "tapSha256": "e05247bd77d7c34be5701b43cd27aad6bdf027982ce9c9f576daa08ba78077fb",
+    "driverSha256": "7ac97ebd412d3f506703192a9c25d81eba7cb804061e27950303bc830f03dde5",
+    "originalResultSha256": "069687984b60f927b83a9bdff7e45dfaa7ecab974a329cf562547ba9de43490c"
+  },
+  "independentReview": "A separate reviewer checked both attempts, seven branches, native routing and retirement against the implementation and the result.",
+  "remaining": "Installed Electron Main window ownership, native chooser focus, accessibility, and human interaction remain open. This command used the default user-initiated mode."
+}

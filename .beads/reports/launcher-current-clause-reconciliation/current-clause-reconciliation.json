@@ -4292,6 +4292,23 @@
       ],
       "observation": "After two failing checks, the shared parser accepted integer day, week, month and year expressions without “in.” A first-party extension submitted “3 days” through Form.DatePicker and received “2 weeks” through Action.PickDate as all-day Date objects. The focused suite passed 85 checks and TypeScript exited successfully.",
       "limit": "The runtime test used the selected Host binding, an actual command child and an isolated DOM. Installed painting, physical keyboard and VoiceOver remain separate."
+    },
+    "packaged-application-preferences-across-command-restarts": {
+      "tier": "signed-runtime-native-helper",
+      "status": "partial",
+      "sourceRevision": "2df90e3f0438d5270aa797aa3569327ee5aab9cb",
+      "clauses": [
+        65,
+        66,
+        67
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-22-raycast-application-preferences/proof.json",
+        "bytes": 4966,
+        "sha256": "25e4c6c43a2a6354c35bd99774ccd0cd983bfa7e1398403ca55f73eb56cb2646"
+      },
+      "observation": "Five cold command starts read the expected published and saved application values at import and invocation. An ambiguous required default and a moved saved application each stopped before import. A metadata change at the same saved path reached the next invocation. Clearing the override restored the declared default.",
+      "limit": "The no-view command used production host modules and private owner bindings with the signed helper and runtime. Installed window ownership, native chooser focus and physical accessibility remain open."
     }
   },
   "clauses": [
@@ -8594,7 +8611,8 @@
       },
       "otherReceipts": [
         "signed-owned-app-catalog",
-        "retained-signed-preferences-refresh"
+        "retained-signed-preferences-refresh",
+        "packaged-application-preferences-across-command-restarts"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8677,7 +8695,8 @@
       },
       "otherReceipts": [
         "retained-signed-preferences-refresh",
-        "native-preference-picker-partial-outcomes"
+        "native-preference-picker-partial-outcomes",
+        "packaged-application-preferences-across-command-restarts"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8772,7 +8791,8 @@
         "current-signed-command-preferences-package",
         "retained-signed-preferences-refresh",
         "current-6f6d-source-package-and-private-install",
-        "native-preference-picker-partial-outcomes"
+        "native-preference-picker-partial-outcomes",
+        "packaged-application-preferences-across-command-restarts"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
