@@ -1,0 +1,8 @@
+{
+  "name": "keyboard-voiceover-check",
+  "title": "Keyboard and VoiceOver Check",
+  "author": "Fixture Author",
+  "commands": [
+    { "name": "session", "title": "Keyboard and VoiceOver Check", "mode": "view" }
+  ]
+}

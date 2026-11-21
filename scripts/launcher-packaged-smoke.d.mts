@@ -38,6 +38,7 @@ export interface PackagedLaunchOptions {
   inactiveVisualProof?: boolean
   foregroundManualFilePicker?: boolean
   foregroundManualPreferencePickers?: boolean
+  foregroundManualKeyboardSession?: boolean
   extendedDisplay?: boolean
   preserveHome?: boolean
   workbenchOnly?: boolean
@@ -56,6 +57,14 @@ export function assertForegroundManualFilePickerLaunch(input: Readonly<{
 }>): boolean
 
 export function assertForegroundManualPreferencePickersLaunch(input: Readonly<{
+  userData: string
+  port: number
+  extraArgs: readonly string[]
+  launchOptions: PackagedLaunchOptions
+  platform?: NodeJS.Platform
+}>): boolean
+
+export function assertForegroundManualKeyboardSessionLaunch(input: Readonly<{
   userData: string
   port: number
   extraArgs: readonly string[]
