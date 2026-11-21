@@ -1,0 +1,141 @@
+{
+  "revision": "444cb4943a8f23f11c08c4671f9571f57f6efa75",
+  "productSource": "c38e02095f9c3846b2be366b617191b7990f794a",
+  "platform": "macOS arm64",
+  "productVersion": "0.1.14",
+  "changes": [
+    "Block Form submission and saved-value writes until field errors are corrected.",
+    "Show the platform submit shortcut and preserve access to secondary actions through the keyboard."
+  ],
+  "source": {
+    "testFiles": 1079,
+    "defaultFiles": 1082,
+    "heldFiles": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ],
+    "counts": {
+      "tests": 7581,
+      "pass": 7532,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "observedProcesses": 2605,
+    "allObservedRetired": true,
+    "retiredTemporaryEntries": 1490,
+    "verification": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/form-suite-async-observer.noindex-UExfiY/root-terminal-acceptance.json",
+      "sha256": "2e3ec83e0434c722121262a2b86102a533d4204bfaea993447d045725f7894e0"
+    },
+    "priorAttempt": {
+      "passed": 7532,
+      "skipped": 49,
+      "observerError": "Error: Owned child census timed out",
+      "originalGroupRetirementVerified": false,
+      "privateFixtureTreeRetained": true,
+      "receiptSha256": "c0835573fb10cda79d85c963696fd2cb4c55aaa525382c0eab72933a21692d0e"
+    }
+  },
+  "build": {
+    "reproduced": true,
+    "outputFiles": 208,
+    "stageEntries": 292383,
+    "stageChanged": 0,
+    "stageRemoved": 0,
+    "buildInputs": 139243,
+    "verification": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/form-current-build-rebind.noindex-c38e0209/root-build-acceptance.json",
+      "sha256": "9c22abf6977e15e275c4b82e6f3495d2458c1580546b91e5070d19360bcd58d4"
+    },
+    "independentReviewSha256": "c58efdacb2d72d6b4fdcb91ffb608bd76b4fe4df51277b6059cc3e5a43f2fd71"
+  },
+  "package": {
+    "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-uRm95o/output/mac-arm64/TockTeam Desktop.app",
+    "adHocSigned": true,
+    "deepStrictSignatureVerified": true,
+    "notarized": false,
+    "inputsReread": 147234,
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "970916aba0b2cb969535e1e038bc7b652d673eecb27db39ca3abb9c1b019390e",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102470438
+    },
+    "assetsVerified": 66,
+    "noticesVerified": true,
+    "originalWorkerExit": 0,
+    "originalSupervisorExit": 1,
+    "originalSupervisorFailure": "Error: Private TMP has residue; it was preserved for identity-bound review",
+    "originalGroupRetired": true,
+    "temporaryRemovedSeparately": true,
+    "installedByPackaging": false,
+    "launchedByPackaging": false,
+    "verification": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/form-primary-footer.noindex-BBk59Y/root-package-acceptance.json",
+      "sha256": "6646abbdb560400ad76d95bff496ac77b189c32f9439133ec1cb3ebbfd3ec28b"
+    }
+  },
+  "shippedBuildOutputs": [
+    {
+      "path": "dist/launcher.js",
+      "location": "app.asar",
+      "bytes": 1179377,
+      "sha256": "dc53c20f8c27a646ae79f8fb9d0412e6d1393459c07032fb8788b36c90d50922"
+    },
+    {
+      "path": "dist/launcher.js.map",
+      "location": "app.asar",
+      "bytes": 2253614,
+      "sha256": "d9cb5228632a5beb9a1e59089d6f1b4dc4981bb9ead9319bd05dd355c1646773"
+    },
+    {
+      "path": "dist/trusted-raycast-can-i-use/build.json",
+      "location": "app.asar.unpacked",
+      "bytes": 505,
+      "sha256": "bc30b16b0b69dac1394e722d56fd64a6504b91044393846d376ee9098d1137ba"
+    },
+    {
+      "path": "dist/trusted-raycast-can-i-use/child.mjs",
+      "location": "app.asar.unpacked",
+      "bytes": 267907,
+      "sha256": "4395ec99404094385895cdc587d5f14a34a1399202d4f1ef5f432dc2933bd1a3"
+    },
+    {
+      "path": "dist/trusted-raycast-kaomoji/build.json",
+      "location": "app.asar.unpacked",
+      "bytes": 510,
+      "sha256": "5efb6bd0f247dd13b6d4133c06f4b7b8b49b93e156d33ef230862eb237aa7edf"
+    },
+    {
+      "path": "dist/trusted-raycast-kaomoji/child.mjs",
+      "location": "app.asar.unpacked",
+      "bytes": 340551,
+      "sha256": "81d3f17d808f6c7ff3634cf3ddde658141079ae6bc6e0998078aea4aa5ae381f"
+    },
+    {
+      "path": "dist/trusted-raycast/build.json",
+      "location": "app.asar.unpacked",
+      "bytes": 516,
+      "sha256": "dd2102a20207896e71abe7700f41b45e24df4c280770fcebbbaebf0db8af2bdd"
+    },
+    {
+      "path": "dist/trusted-raycast/child.mjs",
+      "location": "app.asar.unpacked",
+      "bytes": 426354,
+      "sha256": "52bbd2cee726a29cdc8b7ab0b359c36b95f58f6976c5633f2f6195ded5f9353b"
+    },
+    {
+      "path": "dist/user-raycast/api.mjs",
+      "location": "app.asar.unpacked",
+      "bytes": 202571,
+      "sha256": "848ca9283b724a4858b9b89384b5c6e175c288000708e02afc2ecb32150e0ae4"
+    }
+  ],
+  "appArchiveSha256": "010d774bc1674f2db7f3901f74a0e06abac1d94d09e71d47a889a3ebc20a363a",
+  "wholeGoalComplete": false
+}
