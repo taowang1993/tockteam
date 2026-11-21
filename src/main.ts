@@ -294,7 +294,7 @@ import { createDesktopAppUpdater, type DesktopAppUpdater } from './app-update.ts
 import { migrateLegacyDesktopState } from './data-root.ts'
 import { RuntimeStartCancelledError, RuntimeStartGate } from './runtime-start-gate.ts'
 import { installLauncherFocusProof, type LauncherFocusProofApp, type LauncherFocusProofChannel } from './launcher-focus-proof.ts'
-import { isOwnedApplicationOpenProofRequest, isOwnedOpenWithProofLookup, isOwnedOpenWithProofRequest, ownedOpenWithProofViewerPath, selectOwnedOpenWithProofApplications, isOwnedClipboardProofRequest, isOwnedFilePickerProofOrigin, isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, isOwnedHudProofPresentation, isOwnedPreferencePickerProofCandidate, isOwnedPreferencePickerProofSelection, LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV, LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV, resolveLauncherProofMode } from './launcher-proof-mode.ts'
+import { isOwnedApplicationOpenProofRequest, isOwnedOpenWithProofLookup, isOwnedOpenWithProofRequest, ownedOpenWithProofViewerPath, selectOwnedOpenWithProofApplications, isOwnedClipboardProofRequest, isOwnedFilePickerProofOrigin, isOwnedKeyboardSessionConfirmation, isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, isOwnedHudProofPresentation, isOwnedPreferencePickerProofCandidate, isOwnedPreferencePickerProofSelection, LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV, LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, LAUNCHER_OWNED_KEYBOARD_SESSION_FOREGROUND_APPROVED_ENV, LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV, resolveLauncherProofMode } from './launcher-proof-mode.ts'
 import {
   handleUnexpectedRuntimeExit,
   stopLiveRuntimeForMarketplace,
@@ -332,6 +332,7 @@ const launcherProofMode = resolveLauncherProofMode({
   inactiveRequested: process.env.TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF === '1',
   foregroundApprovalRequested: process.env[LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV] === '1',
   preferencePickersApprovalRequested: process.env[LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV] === '1',
+  keyboardSessionApprovalRequested: process.env[LAUNCHER_OWNED_KEYBOARD_SESSION_FOREGROUND_APPROVED_ENV] === '1',
   applicationOpenApprovalRequested: process.env[LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV] === '1',
   clipboardApprovalRequested: process.env[LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV] === '1',
   hiddenRequested: launcherHiddenVisualProofRequest === '1',
@@ -2656,8 +2657,9 @@ function initializeLauncher(): void {
     preloadPath: join(currentDir, 'user-raycast-alert-preload.cjs'),
     createWindow: options => new BrowserWindow(options) as unknown as UserRaycastAlertWindow,
     theme: () => launcherThemeProjector.get(),
-    captureOwner: (owner, menu, inactive = false) => {
-      const allowed = () => !quitting && (!trustedRaycastDenyEffectsProofEnabled || inactive)
+    captureOwner: (owner, menu, inactive, request) => {
+      const allowed = () => !quitting && (!trustedRaycastDenyEffectsProofEnabled || inactive
+        || !menu && isOwnedKeyboardSessionConfirmation(launcherProofMode, request))
       if (!allowed() || !Number.isSafeInteger(owner.webContentsId) || owner.webContentsId === 0 || owner.webContentsId < -1) throw Error('Confirmation is unavailable for this owner')
       if (menu) return {
         workArea: screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea,
@@ -2897,6 +2899,10 @@ function initializeLauncher(): void {
         return userRaycastHud.present(owner, request, current, signal, applyCloseOptions, mode === 'menu-bar', inactive)
       },
       presentAlert: (owner, request, current, signal) => {
+        if (launcherProofMode.foregroundManualKeyboardSession
+          && (command.mode !== 'view' || command.launchType !== 'userInitiated' || command.scheduled)) {
+          throw Error('Keyboard session confirmation requires a user-initiated view.')
+        }
         const inactive = trustedRaycastDenyEffectsProofEnabled && launcherProofMode.ownedFinderPresentations !== undefined
           && command.mode === 'view' && command.launchType === 'userInitiated' && isOwnedFinderPresentationAlert(request)
         return userRaycastAlerts.present(owner, request, current, signal, command.mode === 'menu-bar', inactive)

@@ -26,6 +26,13 @@ export const LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG = '--tockteam-launcher-owned-
 export const LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV = 'TOCKTEAM_LAUNCHER_FILE_PICKER_FOREGROUND_APPROVED'
 export const LAUNCHER_OWNED_PREFERENCE_PICKERS_PROOF_FLAG = '--tockteam-launcher-owned-preference-pickers-proof'
 export const LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV = 'TOCKTEAM_LAUNCHER_PREFERENCE_PICKERS_FOREGROUND_APPROVED'
+export const LAUNCHER_OWNED_KEYBOARD_SESSION_PROOF_FLAG = '--tockteam-launcher-owned-keyboard-session-proof'
+export const LAUNCHER_OWNED_KEYBOARD_SESSION_FOREGROUND_APPROVED_ENV = 'TOCKTEAM_LAUNCHER_KEYBOARD_SESSION_FOREGROUND_APPROVED'
+export const LAUNCHER_OWNED_KEYBOARD_SESSION_FIXTURE = Object.freeze({
+  extensionId: 'keyboard-voiceover-check',
+  command: 'session',
+  digest: 'e46041f3b0dec5a26c0899776d5ab1e1cadfb0499b05b2e8c4f977feae21d042',
+})
 export const LAUNCHER_OWNED_PREFERENCE_PICKERS_FIXTURE = Object.freeze({
   extensionId: 'owned-preference-picker-proof',
   command: 'check-preference-pickers',
@@ -117,6 +124,7 @@ export type LauncherProofModeOptions = Readonly<{
   // A separately authorized wrapper supplies this marker; it is not user consent.
   foregroundApprovalRequested?: boolean
   preferencePickersApprovalRequested?: boolean
+  keyboardSessionApprovalRequested?: boolean
   applicationOpenApprovalRequested?: boolean
   // Wrapper mode marker only; it does not represent user consent to clipboard access.
   clipboardApprovalRequested?: boolean
@@ -145,6 +153,7 @@ export type LauncherProofMode = Readonly<{
   ownedHud?: typeof LAUNCHER_OWNED_HUD_FIXTURE
   ownedFilePicker?: typeof LAUNCHER_OWNED_FILE_PICKER_FIXTURE
   ownedPreferencePickers?: typeof LAUNCHER_OWNED_PREFERENCE_PICKERS_FIXTURE
+  foregroundManualKeyboardSession?: typeof LAUNCHER_OWNED_KEYBOARD_SESSION_FIXTURE
   ownedApplicationOpen?: typeof LAUNCHER_OWNED_APPLICATION_OPEN_FIXTURE
   ownedOpenWith?: typeof LAUNCHER_OWNED_OPEN_WITH_FIXTURE
   ownedClipboard?: typeof LAUNCHER_OWNED_CLIPBOARD_FIXTURE
@@ -164,6 +173,22 @@ const ownedCommandProofs = [
   [LAUNCHER_OWNED_CLIPBOARD_PROOF_FLAG, { ownedClipboard: LAUNCHER_OWNED_CLIPBOARD_FIXTURE }, 'owned clipboard'],
 ] as const
 
+function requireForegroundProof(options: LauncherProofModeOptions, flag: string, approved: boolean | undefined, label: string): void {
+  const dataArgs = options.argv.filter(argument => argument === '--user-data-dir' || argument.startsWith('--user-data-dir='))
+  if (options.isPackaged !== true || options.packagedSmokeEnabled !== true || options.inactiveRequested !== false
+    || approved !== true || options.denyEffectsRequested !== true
+    || options.ipcConnected !== true || !validNonce(options.nonce)
+    || options.explicitUserDataDir !== true || typeof options.userDataDir !== 'string'
+    || !/^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/user-data$/u.test(options.userDataDir)
+    || dataArgs.length !== 1 || dataArgs[0] !== '--user-data-dir=' + options.userDataDir
+    || options.argv.filter(argument => argument === flag).length !== 1
+    || options.argv.filter(argument => argument === LAUNCHER_INSTALLED_FIRST_USE_FLAG).length !== 1
+    || options.argv.slice(1).some(argument => argument === '--toggle' || !argument.startsWith('-')
+      || argument.startsWith('--tockteam-launcher-') && argument.includes('-proof') && argument !== flag)) {
+    throw new Error(label + ' proof requires foreground approval, denied effects, authenticated packaged isolation and one dedicated mode')
+  }
+}
+
 export function resolveLauncherProofMode(options: LauncherProofModeOptions): LauncherProofMode {
   const installedFirstUse = options.argv.includes(LAUNCHER_INSTALLED_FIRST_USE_FLAG)
   const coldCommandLinkRequested = options.argv.includes(LAUNCHER_COLD_COMMAND_LINK_PROOF_FLAG)
@@ -171,13 +196,15 @@ export function resolveLauncherProofMode(options: LauncherProofModeOptions): Lau
   const openUrlCommandLinkRequested = options.argv.includes(LAUNCHER_OPEN_URL_COMMAND_LINK_PROOF_FLAG)
   const ownedFilePickerRequested = options.argv.includes(LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG)
   const preferencePickersRequested = options.argv.includes(LAUNCHER_OWNED_PREFERENCE_PICKERS_PROOF_FLAG)
+  const keyboardSessionRequested = options.argv.includes(LAUNCHER_OWNED_KEYBOARD_SESSION_PROOF_FLAG)
   const ownedApplicationOpenRequested = options.argv.includes(LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FLAG)
   const ownedClipboardRequested = options.argv.includes(LAUNCHER_OWNED_CLIPBOARD_PROOF_FLAG)
   const ownedProofs = ownedCommandProofs.filter(([flag]) => options.argv.includes(flag))
   const [ownedProof] = ownedProofs
-  if ([coldCommandLinkRequested, warmCommandLinkRequested, openUrlCommandLinkRequested, ownedFilePickerRequested, preferencePickersRequested].filter(Boolean).length + ownedProofs.length > 1) throw new Error('select one Launcher proof mode')
+  if ([coldCommandLinkRequested, warmCommandLinkRequested, openUrlCommandLinkRequested, ownedFilePickerRequested, preferencePickersRequested, keyboardSessionRequested].filter(Boolean).length + ownedProofs.length > 1) throw new Error('select one Launcher proof mode')
   if (options.foregroundApprovalRequested === true && !ownedFilePickerRequested) throw new Error('file-picker proof approval requires its dedicated mode')
   if (options.preferencePickersApprovalRequested === true && !preferencePickersRequested) throw new Error('preference picker proof approval requires its dedicated mode')
+  if (options.keyboardSessionApprovalRequested === true && !keyboardSessionRequested) throw new Error('keyboard session approval requires its dedicated mode')
   if (options.applicationOpenApprovalRequested === true && !ownedApplicationOpenRequested) throw new Error('application-open proof approval requires its dedicated mode')
   if (ownedApplicationOpenRequested && (options.applicationOpenApprovalRequested !== true
     || options.argv.filter(argument => argument === LAUNCHER_INSTALLED_FIRST_USE_FLAG).length !== 1
@@ -191,6 +218,7 @@ export function resolveLauncherProofMode(options: LauncherProofModeOptions): Lau
       && argument !== LAUNCHER_OWNED_CLIPBOARD_PROOF_FLAG))) throw new Error('clipboard proof requires approval and one dedicated mode')
   if (ownedFilePickerRequested && !installedFirstUse) throw new Error('file-picker proof requires installed first-use')
   if (preferencePickersRequested && !installedFirstUse) throw new Error('preference picker proof requires installed first-use')
+  if (keyboardSessionRequested && !installedFirstUse) throw new Error('keyboard session proof requires installed first-use')
   if (coldCommandLinkRequested && !installedFirstUse) throw new Error('cold command-link proof requires installed first-use')
   if (ownedProof && !installedFirstUse) throw new Error(ownedProof[2] + ' proof requires installed first-use')
   const receiverProof = warmCommandLinkRequested ? 'warm' : openUrlCommandLinkRequested ? 'open-url' : undefined
@@ -209,36 +237,16 @@ export function resolveLauncherProofMode(options: LauncherProofModeOptions): Lau
   }
   if (!installedFirstUse) return Object.freeze({ installedFirstUse: false, inactive: options.inactiveRequested && !options.isPackaged, hidden: false })
   if (preferencePickersRequested) {
-    const dataArgs = options.argv.filter(argument => argument === '--user-data-dir' || argument.startsWith('--user-data-dir='))
-    if (options.isPackaged !== true || options.packagedSmokeEnabled !== true || options.inactiveRequested !== false
-      || options.preferencePickersApprovalRequested !== true || options.denyEffectsRequested !== true
-      || options.ipcConnected !== true || !validNonce(options.nonce)
-      || options.explicitUserDataDir !== true || typeof options.userDataDir !== 'string'
-      || !/^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/user-data$/u.test(options.userDataDir)
-      || dataArgs.length !== 1 || dataArgs[0] !== '--user-data-dir=' + options.userDataDir
-      || options.argv.filter(argument => argument === LAUNCHER_OWNED_PREFERENCE_PICKERS_PROOF_FLAG).length !== 1
-      || options.argv.filter(argument => argument === LAUNCHER_INSTALLED_FIRST_USE_FLAG).length !== 1
-      || options.argv.slice(1).some(argument => argument === '--toggle' || !argument.startsWith('-')
-        || argument.startsWith('--tockteam-launcher-') && argument.includes('-proof') && argument !== LAUNCHER_OWNED_PREFERENCE_PICKERS_PROOF_FLAG)) {
-      throw new Error('preference picker proof requires foreground approval, denied effects, authenticated packaged isolation and one dedicated mode')
-    }
+    requireForegroundProof(options, LAUNCHER_OWNED_PREFERENCE_PICKERS_PROOF_FLAG, options.preferencePickersApprovalRequested, 'preference picker')
     return Object.freeze({ installedFirstUse: true, inactive: false, hidden: false, ownedPreferencePickers: LAUNCHER_OWNED_PREFERENCE_PICKERS_FIXTURE })
   }
   if (ownedFilePickerRequested) {
-    const dataArgs = options.argv.filter(argument => argument === '--user-data-dir' || argument.startsWith('--user-data-dir='))
-    if (options.isPackaged !== true || options.packagedSmokeEnabled !== true || options.inactiveRequested !== false
-      || options.foregroundApprovalRequested !== true || options.denyEffectsRequested !== true
-      || options.ipcConnected !== true || !validNonce(options.nonce)
-      || options.explicitUserDataDir !== true || typeof options.userDataDir !== 'string'
-      || !/^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/user-data$/u.test(options.userDataDir)
-      || dataArgs.length !== 1 || dataArgs[0] !== '--user-data-dir=' + options.userDataDir
-      || options.argv.filter(argument => argument === LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG).length !== 1
-      || options.argv.filter(argument => argument === LAUNCHER_INSTALLED_FIRST_USE_FLAG).length !== 1
-      || options.argv.slice(1).some(argument => argument === '--toggle' || !argument.startsWith('-')
-        || argument.startsWith('--tockteam-launcher-') && argument.includes('-proof') && argument !== LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG)) {
-      throw new Error('file-picker proof requires foreground approval, denied effects, authenticated packaged isolation and one dedicated mode')
-    }
+    requireForegroundProof(options, LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG, options.foregroundApprovalRequested, 'file-picker')
     return Object.freeze({ installedFirstUse: true, inactive: false, hidden: false, ownedFilePicker: LAUNCHER_OWNED_FILE_PICKER_FIXTURE })
+  }
+  if (keyboardSessionRequested) {
+    requireForegroundProof(options, LAUNCHER_OWNED_KEYBOARD_SESSION_PROOF_FLAG, options.keyboardSessionApprovalRequested, 'keyboard session')
+    return Object.freeze({ installedFirstUse: true, inactive: false, hidden: false, foregroundManualKeyboardSession: LAUNCHER_OWNED_KEYBOARD_SESSION_FIXTURE })
   }
   if (!options.isPackaged || !options.packagedSmokeEnabled || !options.inactiveRequested || !options.denyEffectsRequested || !options.ipcConnected || !validNonce(options.nonce)) {
     throw new Error('installed first-use proof requires packaged smoke, inactive mode, denied effects, authenticated IPC, and a valid nonce')
@@ -450,4 +458,14 @@ export function isOwnedFinderPresentationAlert(request: UserRaycastAlertDisplayR
     && request.primaryAction.title === fixture.confirmTitle && request.primaryAction.style === 'default'
     && request.dismissAction.title === fixture.dismissTitle && request.dismissAction.style === 'cancel' && !request.rememberUserChoice
     && request.icon !== undefined && typeof request.resolveArtwork === 'function'
+}
+
+export function isOwnedKeyboardSessionConfirmation(mode: LauncherProofMode, request: UserRaycastAlertDisplayRequest): boolean {
+  const fixture = mode.foregroundManualKeyboardSession
+  return mode.installedFirstUse && !mode.inactive && !mode.hidden && fixture !== undefined
+    && matchesProofCommand(request.origin, fixture)
+    && request.title === 'Session Confirmation' && request.message === 'Choose an option to record a private result.'
+    && request.primaryAction.title === 'Confirm Choice' && request.primaryAction.style === 'default'
+    && request.dismissAction.title === 'Dismiss Choice' && request.dismissAction.style === 'cancel'
+    && request.rememberUserChoice && request.icon === undefined && request.resolveArtwork === undefined
 }

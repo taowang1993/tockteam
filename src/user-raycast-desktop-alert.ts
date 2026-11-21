@@ -26,7 +26,7 @@ type Owned = UserRaycastAlertPresentation & { start: () => void; started: boolea
 /** One shared Desktop queue, with early cleanup custody and no renderer-facing native API. */
 export function createUserRaycastDesktopAlerts(options: {
   preloadPath: string; theme: () => LauncherThemeProjection; createWindow: (options: BrowserWindowConstructorOptions) => UserRaycastAlertWindow;
-  captureOwner: (owner: Parameters<UserRaycastAlertPresenter>[0], menu: boolean, inactive: boolean) => UserRaycastAlertDesktopOwner;
+  captureOwner: (owner: Parameters<UserRaycastAlertPresenter>[0], menu: boolean, inactive: boolean, request: Parameters<UserRaycastAlertPresenter>[1]) => UserRaycastAlertDesktopOwner;
 }) {
   if (!isAbsolute(options.preloadPath)) throw Error('Confirmation preload must be absolute')
   const queue: Owned[] = []
@@ -34,7 +34,7 @@ export function createUserRaycastDesktopAlerts(options: {
   return {
     present: async (...[owner, value, isCurrent, signal, menu = false, inactive = false]: [...Parameters<UserRaycastAlertPresenter>, boolean?, boolean?]): Promise<UserRaycastAlertPresentation> => {
       if (menu && inactive) throw Error('An inactive confirmation requires a launcher owner')
-      const captured = options.captureOwner(owner, menu, inactive), current = () => !signal.aborted && isCurrent() && captured.current()
+      const captured = options.captureOwner(owner, menu, inactive, value), current = () => !signal.aborted && isCurrent() && captured.current()
       if (!current()) throw Error('Confirmation owner is no longer current')
       if (queue.some(entry => entry.failedCleanup)) throw Error('Previous confirmation cleanup must be retried')
       if (queue.length >= USER_RAYCAST_ALERT_LIMIT) throw Error('Desktop confirmations are busy')

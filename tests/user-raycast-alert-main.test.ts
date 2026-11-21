@@ -6,7 +6,8 @@ import { runInNewContext } from 'node:vm'
 import { test } from 'node:test'
 import { build, stop } from 'esbuild'
 import ts from 'typescript'
-import { LAUNCHER_OWNED_FINDER_PRESENTATIONS_FIXTURE, isOwnedFinderPresentationAlert } from '../src/launcher-proof-mode.ts'
+import { LAUNCHER_OWNED_FINDER_PRESENTATIONS_FIXTURE, LAUNCHER_OWNED_KEYBOARD_SESSION_FIXTURE, isOwnedFinderPresentationAlert, isOwnedKeyboardSessionConfirmation } from '../src/launcher-proof-mode.ts'
+import type { LauncherProofMode } from '../src/launcher-proof-mode.ts'
 import { userRaycastAlertDocument } from '../src/user-raycast-alert-document.ts'
 import { snapshotUserRaycastAlertOptions } from '../src/user-raycast-alert-contract.ts'
 // @ts-expect-error First-party argument proof helper extracts unchanged Main expressions.
@@ -39,7 +40,7 @@ function mainContext() {
     constructor(options: unknown) { selectedWindow = window; return window as unknown as BrowserWindow }
   }
   const context = {
-    join,
+    join, isOwnedKeyboardSessionConfirmation, launcherProofMode: { installedFirstUse: false, hidden: false, inactive: false } as LauncherProofMode,
     createUserRaycastDesktopAlerts: (options: any) => {
       capturedOptions = options
       return { ...options, present: (...args: unknown[]) => args }
@@ -82,6 +83,35 @@ test('Main captures the exact launcher owner, pins role and document, and retain
   f.setQuitting(true); assert.equal(quitting.current(), false); f.setQuitting(false)
   const proof = setup.captureOwner({ webContentsId: 41 }, false)
   f.setDenied(true); assert.equal(proof.current(), false); f.setDenied(false)
+})
+
+test('the manual keyboard command can open its own confirmation only in the active launcher view', () => {
+  const f = mainContext(), bindings = argumentMainBindings({ alerts: true })
+  f.setDenied(true)
+  f.context.launcherProofMode = { installedFirstUse: true, hidden: false, inactive: false, foregroundManualKeyboardSession: LAUNCHER_OWNED_KEYBOARD_SESSION_FIXTURE }
+  const setup = evaluate(bindings.alertSetup, f.context)
+  const request = {
+    ...snapshotUserRaycastAlertOptions({ title: 'Session Confirmation', message: 'Choose an option to record a private result.',
+      primaryAction: { title: 'Confirm Choice' }, dismissAction: { title: 'Dismiss Choice' }, rememberUserChoice: true }).request,
+    origin: { ...LAUNCHER_OWNED_KEYBOARD_SESSION_FIXTURE, sessionId: 'session-1', requestId: 'alert-1', revision: 1 },
+  }
+  const owner = { webContentsId: 41 }, current = () => true, signal = new AbortController().signal
+  const captured = setup.captureOwner(owner, false, false, request)
+  assert.equal(captured.parent, f.window)
+  assert.equal(captured.current(), true)
+  assert.throws(() => setup.captureOwner({ webContentsId: 99 }, false, false, request), /owner is unavailable/u)
+  assert.throws(() => setup.captureOwner(owner, false, false, { ...request, title: 'Another Confirmation' }), /unavailable for this owner/u)
+  assert.throws(() => setup.captureOwner(owner, true, false, request), /unavailable for this owner/u)
+  const invoke = (command: object) => evaluate(bindings.alertPresenter, {
+    ...f.context, command, isOwnedFinderPresentationAlert, userRaycastAlerts: { present: (...args: unknown[]) => args },
+  })(owner, request, current, signal)
+  assert.deepEqual(invoke({ mode: 'view', launchType: 'userInitiated' }), [owner, request, current, signal, false, false])
+  for (const command of [
+    { mode: 'menu-bar', launchType: 'userInitiated' }, { mode: 'view', launchType: 'background' },
+    { mode: 'no-view', launchType: 'userInitiated' }, { mode: 'view', launchType: 'userInitiated', scheduled: true },
+  ]) assert.throws(() => invoke(command), /user-initiated view/u)
+  f.window.webContents.mainFrame = { url: 'file:///replacement.html' }
+  assert.equal(captured.current(), false)
 })
 
 test('menu alerts use cursor display geometry with no launcher parent or controller hold', () => {
