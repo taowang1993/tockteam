@@ -10,7 +10,7 @@ const flush = () => new Promise(resolve => setImmediate(resolve))
 const field = (id: string, kind: string, value: string | boolean | readonly string[], extra = {}) => ({ type: 'raycast-text-field', props: { id, title: id === 'name' ? 'Name' : id === 'password' ? 'Password' : id === 'notes' ? 'Notes' : 'Enabled', fieldKind: kind, value, fieldEventId: `field-${id}`, focusRequest: 0, ...extra }, children: [] })
 const root = (name = 'First', extra = {}) => ({ type: 'root', props: { searchable: false }, children: [{ type: 'raycast-form', props: { formId: 'form-1' }, children: [
   field('name', 'text', name, { info: 'Your display name.', ...extra }), field('password', 'password', 'fake-only'), field('notes', 'textarea', 'Two\nLines'), field('enabled', 'checkbox', false, { label: 'Enable Notifications' }),
-  { type: 'raycast-action-panel', props: {}, children: [{ type: 'raycast-action', props: { title: 'Submit Form', actionEventId: 'action-0' }, children: [] }] },
+  { type: 'raycast-action-panel', props: {}, children: [{ type: 'raycast-action', props: { title: 'Submit Form', actionEventId: 'action-0', submitForm: true }, children: [] }] },
 ] }] })
 
 type ChoiceNode = { type: string; props: Record<string, unknown>; children: ChoiceNode[] }
@@ -397,6 +397,28 @@ test('password, textarea and checkbox use native typed controls and keyboard sub
     assert.equal(f.events.some(event => event.kind === 'action'), false, 'Plain Enter remains a textarea newline')
     area.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', ctrlKey: true, bubbles: true })); await flush()
     assert.equal(f.events.filter(event => event.kind === 'action').length, 1)
+  } finally { f.close() }
+})
+
+test('submitting a form with a field error focuses the field and allows a corrected retry', async () => {
+  const f = await setup()
+  try {
+    f.emit(1, root('First', { error: 'Review the name.' }))
+    const name = f.document.querySelector<HTMLInputElement>('input[aria-label="Name"]')!
+    const submit = () => f.document.querySelector<HTMLButtonElement>('button[data-user-raycast-action="action-0"]')!
+    submit().focus()
+    submit().click()
+    await flush()
+    assert.equal(f.events.filter(event => event.kind === 'action').length, 0, 'The invalid form dispatched a submit')
+    assert.equal(f.document.activeElement, name)
+    assert.equal(name.getAttribute('aria-invalid'), 'true')
+    assert.ok(name.getAttribute('aria-describedby')!.split(' ').some(id => f.document.getElementById(id)?.textContent === 'Review the name.'))
+
+    f.emit(2, root('Corrected'))
+    submit().click()
+    await flush()
+    assert.equal(name.getAttribute('aria-invalid'), 'false')
+    assert.deepEqual(f.events.filter(event => event.kind === 'action').map(event => event.revision), [2])
   } finally { f.close() }
 })
 

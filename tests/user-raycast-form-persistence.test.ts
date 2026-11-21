@@ -70,6 +70,54 @@ test('explicitly stored dropdown and ordered tag choices restore after accepted 
  await f.edit('locale','en');await f.edit('tags',[]);assert.equal((await f.act()).succeeded,true);await f.open();assert.equal(f.field('locale').props.value,'en');assert.deepEqual(f.field('tags').props.value,[])
 })
 
+test('field errors block only their own form and keep its last accepted values', async t => {
+ const f = await fixture(t)
+ const name = 'field-error-store'
+ f.select(name, `
+  const React = require('react')
+  const { Form, Action, ActionPanel, List } = require('@raycast/api')
+  const h = React.createElement
+  exports.default = function Edit() {
+   const [step, setStep] = React.useState(0)
+   const [answer, setAnswer] = React.useState('Ready')
+   return h(React.Fragment, null,
+    h(Form, { actions: h(ActionPanel, null,
+     h(Action.SubmitForm, { title: 'Save Choice', onSubmit: values => setAnswer(values.locale) }),
+     h(Action, { title: 'Correct Field', onAction: () => setStep(n => n + 1) })) },
+     h(Form.Dropdown, { id: 'locale', storeValue: true },
+      h(Form.Dropdown.Item, { value: 'en', title: 'English' }),
+      h(Form.Dropdown.Item, { value: 'fr', title: 'French' })),
+     h(Form.TextField, { id: 'name', error: step === 0 ? 'Enter a name.' : '' }),
+     step < 2 && h(Form.Checkbox, { id: 'required', label: 'Required', error: 'Confirm the choice.' })),
+    h(Form, { actions: h(ActionPanel, null,
+     h(Action.SubmitForm, { title: 'Save Other', onSubmit: values => setAnswer(values.name) })) },
+     h(Form.TextField, { id: 'name', defaultValue: 'Other' })),
+    h(List, null, h(List.Item, { title: answer })))
+  }`)
+ await f.open()
+ const answer = () => f.nodes('raycast-list-item')[0].props.title
+ const formId = f.nodes('raycast-form')[0].props.formId
+ const stored = () => f.cache(name).get(formId)
+ await f.edit('locale', 'fr')
+ assert.equal((await f.act('Save Other')).succeeded, true)
+ assert.equal(answer(), 'Other')
+ for (const step of [0, 1]) {
+  await f.act('Save Choice')
+  assert.equal(answer(), 'Other', `An invalid form ran its submit callback at step ${step}`)
+  assert.equal(stored(), undefined, 'An invalid submission saved a new default')
+  assert.equal((await f.act('Correct Field')).succeeded, true)
+ }
+ assert.equal((await f.act('Save Choice')).succeeded, true)
+ assert.equal(answer(), 'fr')
+ await f.open()
+ assert.equal(f.field('locale').props.value, 'fr')
+ await f.edit('locale', 'en')
+ await f.act('Save Choice')
+ assert.equal(answer(), 'Ready')
+ await f.open()
+ assert.equal(f.field('locale').props.value, 'fr', 'The last accepted choice survives an invalid submission')
+})
+
 test('false, rejected and cancelled asynchronous submissions preserve the last accepted choices',async t=>{
  const f=await fixture(t);f.select('rejected-store',shell(choices));await f.open();await f.edit('locale','fr');await f.edit('tags',['blue']);assert.equal((await f.act()).succeeded,true)
  for(const submit of ['await new Promise(r=>setTimeout(r,25));return false',"throw Error('Rejected by Fixture')"]){

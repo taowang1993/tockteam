@@ -960,14 +960,22 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     for (const field of fields.values()) flushSearch(field)
     let pending: Promise<void>
     do { pending = fieldQueue; await pending } while (pending !== fieldQueue)
-    if (submitForm !== undefined) for (const field of fields.values()) if (field.formId === submitForm && field.node.props.fieldKind === 'date') {
-      field.dateError = dateError(field); paintFieldError(field)
-      if (field.dateError) { (field.accessory?.control ?? field.input).focus(); throw new Error(field.dateError) }
+    if (disposed || active?.sessionId !== sessionId) throw new Error('Extension is no longer open')
+    if (isCurrent && !isCurrent()) throw new Error('Detail action is no longer visible')
+    if (submitForm !== undefined) for (const field of fields.values()) {
+      if (field.formId !== submitForm) continue
+      if (field.node.props.fieldKind === 'date') {
+        field.dateError = dateError(field)
+        paintFieldError(field)
+      }
+      if (field.dateError || field.node.props.error) {
+        (field.accessory?.control ?? field.input).focus()
+        if (field.dateError) throw new Error(field.dateError)
+        return
+      }
     }
     if (fieldFailures.size) throw fieldFailures.values().next().value!.error
     if (recordingBusy || storageBusy) return
-    if (disposed || active?.sessionId !== sessionId) throw new Error('Extension is no longer open')
-    if (isCurrent && !isCurrent()) throw new Error('Detail action is no longer visible')
     if (actionPending) return
     setActionPending(true)
     if (date && active.revision !== date.revision) { setActionPending(false); throw new Error('Date action changed. Open the picker again.') }

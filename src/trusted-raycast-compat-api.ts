@@ -396,7 +396,14 @@ function NavigationFormScope({ route, children }: { route: string | undefined; c
   const [scope] = React.useState(() => ({ route, slots: new Map<string, number>() }))
   return React.createElement(NavigationFormContext.Provider, { value: scope }, children)
 }
-const FormContext = React.createContext<{ values: Map<string, UserRaycastFieldValue>; dates: Map<string, unknown>; stored: Map<string, UserRaycastFieldKind>; load(): Map<string, StoredFormValue>; save?: (value: string) => void } | null>(null)
+const FormContext = React.createContext<{
+  values: Map<string, UserRaycastFieldValue>
+  dates: Map<string, unknown>
+  errors: Map<string, string>
+  stored: Map<string, UserRaycastFieldKind>
+  load(): Map<string, StoredFormValue>
+  save?: (value: string) => void
+} | null>(null)
 const DropdownDefaultContext = React.createContext<((value: string) => void) | null>(null)
 const copyFormValue = (value: UserRaycastFieldValue): UserRaycastFieldValue => Array.isArray(value) ? [...value] : value
 // Picker intent belongs only to our fresh Date objects, never to an inferred clock.
@@ -452,7 +459,14 @@ const FormRoot = (props: Record<string, unknown>) => {
     const cache = process.env.TOCKTEAM_USER_RAYCAST_ID === undefined || scope !== null && scope.route === undefined
       ? undefined : compatibility.cache?.(`form:${process.env.TOCKTEAM_USER_RAYCAST_COMMAND}`)
     let previous: Map<string, StoredFormValue> | undefined
-    return { values: new Map<string, UserRaycastFieldValue>(), dates: new Map<string, unknown>(), stored: new Map<string, UserRaycastFieldKind>(), load: () => previous ??= readStoredForm(cache?.get(formId)), ...(cache ? { save: (value: string) => { cache.set(formId, value); previous = readStoredForm(value) } } : {}) }
+    return {
+      values: new Map<string, UserRaycastFieldValue>(),
+      dates: new Map<string, unknown>(),
+      errors: new Map<string, string>(),
+      stored: new Map<string, UserRaycastFieldKind>(),
+      load: () => previous ??= readStoredForm(cache?.get(formId)),
+      ...(cache ? { save: (value: string) => { cache.set(formId, value); previous = readStoredForm(value) } } : {}),
+    }
   })
   return React.createElement(FormContext.Provider, { value: state }, element('raycast-form', process.env.TOCKTEAM_USER_RAYCAST_ID === undefined ? {} : { formId }, [props.actions as React.ReactNode, ...React.Children.toArray(props.children as React.ReactNode)]))
 }
@@ -502,9 +516,15 @@ const basicFormField = (fieldKind: UserRaycastFieldKind, fallback: UserRaycastFi
     if (collected.values.has(id)) throw new Error('Form field IDs must be unique')
     collected.values.set(id, copyFormValue(value))
     if (fieldKind === 'date') collected.dates.set(id, props.dateType)
+    if (typeof props.error === 'string' && props.error.length > 0) collected.errors.set(id, props.error)
     if (props.storeValue === true) collected.stored.set(id, fieldKind)
-    return () => { collected.values.delete(id); collected.dates.delete(id); collected.stored.delete(id) }
-  }, [collected, id, value, props.storeValue, props.dateType])
+    return () => {
+      collected.values.delete(id)
+      collected.dates.delete(id)
+      collected.errors.delete(id)
+      collected.stored.delete(id)
+    }
+  }, [collected, id, value, props.storeValue, props.dateType, props.error])
   // The reviewed bundled projection remains unchanged; callbacks stay in the private child.
   const field = element('raycast-text-field', process.env.TOCKTEAM_USER_RAYCAST_ID === undefined ? props : {
     ...props, ref: undefined, fieldKind, value, fieldEventId, focusRequest, ...(fieldKind === 'date' ? { resetRequest } : {}),
@@ -705,6 +725,8 @@ export const Action = Object.assign(action, {
   SubmitForm: (props: Record<string, unknown>) => {
     const collected = React.useContext(FormContext)
     return actionElement({ title: props.title ?? 'Submit', ...(process.env.TOCKTEAM_USER_RAYCAST_ID === undefined ? {} : { submitForm: true }), shortcut: JSON.stringify(props.shortcut ?? null), onAction: async () => {
+      const fieldError = collected?.errors.values().next().value
+      if (fieldError) throw new Error(fieldError)
       const values = Object.fromEntries(Array.from(collected?.values ?? [], ([id, value]) => [id, collected?.dates.has(id) ? decodeFormDate(value, collected.dates.get(id)) : copyFormValue(value)]))
       const stored = collected?.save && collected.stored.size ? new Map(collected.load()) : undefined
       if (stored) for (const [id, kind] of collected!.stored) stored.set(id, [kind, copyFormValue(collected!.values.get(id)!)])
