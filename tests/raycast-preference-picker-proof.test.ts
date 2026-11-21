@@ -1,17 +1,82 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, linkSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
-import test from 'node:test'
+import test, { type TestContext } from 'node:test'
 import ts from 'typescript'
 import { assertForegroundManualPreferencePickersLaunch } from '../scripts/launcher-packaged-smoke.mjs'
 import { LAUNCHER_OWNED_PREFERENCE_PICKERS_FIXTURE, LAUNCHER_OWNED_PREFERENCE_PICKERS_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
 // @ts-expect-error First-party proof preparation is JavaScript.
-const { preparePreferencePickerProof, adoptPreparedPreferencePickerProof } = await import('../scripts/raycast-preference-picker-proof-scene.mjs')
+const { preparePreferencePickerProof, adoptPreparedPreferencePickerProof, verifyPreferencePickerSamples } = await import('../scripts/raycast-preference-picker-proof-scene.mjs')
 // @ts-expect-error First-party fixture source is JavaScript.
-const { PREFERENCE_PICKER_COMMAND_SOURCE } = await import('../scripts/raycast-preference-picker-fixture.mjs')
+const { PREFERENCE_PICKER_COMMAND_SOURCE, createPreferencePickerSamples } = await import('../scripts/raycast-preference-picker-fixture.mjs')
+// @ts-expect-error First-party bundle fingerprints are JavaScript.
+const { snapshotMacBundle } = await import('../scripts/raycast-private-bundle.mjs')
 // @ts-expect-error First-party packaged proof helpers are JavaScript.
 const { packagedProofScene, assertOwnedPreferencePickersMode } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
+
+async function prepareSampleIntegrityTest(t: TestContext) {
+  const root = mkdtempSync('/private/tmp/raycast-packaged-desktop.noindex-')
+  t.after(() => rmSync(root, { recursive: true }))
+  const userData = join(root, 'user-data')
+  mkdirSync(userData, { mode: 0o700 })
+  const samples = await createPreferencePickerSamples(userData)
+  const before = snapshotMacBundle(samples.sampleRoot)
+  return { samples, before }
+}
+
+test('native sample verification records added folder metadata while preserving every original sample', { skip: process.platform !== 'darwin' }, async t => {
+  const { samples, before } = await prepareSampleIntegrityTest(t)
+  const metadata = Buffer.alloc(6148)
+  metadata.writeUInt32BE(1, 0); metadata.write('Bud1', 4, 'ascii')
+  const metadataPath = join(samples.sampleRoot, '.DS_Store')
+  writeFileSync(metadataPath, metadata, { flag: 'wx', mode: 0o644 })
+  const result = verifyPreferencePickerSamples(samples.sampleRoot, before)
+  assert.equal(result.sampleSealPreserved, false)
+  assert.equal(result.samplePayloadSealPreserved, true)
+  assert.equal(result.sampleMetadataAdded.length, 1)
+  assert.equal(result.sampleMetadataAdded[0].path, '.DS_Store')
+  assert.equal(result.sampleMetadataAdded[0].bytes, metadata.length)
+  assert.deepEqual(readFileSync(metadataPath), metadata, 'Verification must retain the metadata file untouched')
+})
+
+test('unchanged native samples retain their original raw seal', { skip: process.platform !== 'darwin' }, async t => {
+  const { samples, before } = await prepareSampleIntegrityTest(t)
+  const result = verifyPreferencePickerSamples(samples.sampleRoot, before)
+  assert.equal(result.sampleSealPreserved, true)
+  assert.equal(result.samplePayloadSealPreserved, true)
+  assert.deepEqual(result.sampleMetadataAdded, [])
+  assert.deepEqual(result.sampleSealObserved, before.bundle)
+})
+
+type IntegritySamples = { sampleRoot: string; filePath: string; folderPath: string }
+const invalidSampleChanges: Array<[string, (samples: IntegritySamples) => void]> = [
+  ['changed original file', samples => writeFileSync(samples.filePath, 'Changed test data')],
+  ['unexpected hidden file', samples => writeFileSync(join(samples.sampleRoot, '.unexpected'), 'Extra file')],
+  ['nested metadata file', samples => writeFileSync(join(samples.folderPath, '.DS_Store'), 'Nested file')],
+  ['linked metadata file', samples => {
+    rmSync(join(samples.sampleRoot, '.DS_Store'))
+    symlinkSync(samples.filePath, join(samples.sampleRoot, '.DS_Store'))
+  }],
+  ['hard-linked metadata file', samples => {
+    rmSync(join(samples.sampleRoot, '.DS_Store'))
+    linkSync(samples.filePath, join(samples.sampleRoot, '.DS_Store'))
+  }],
+  ['executable metadata file', samples => chmodSync(join(samples.sampleRoot, '.DS_Store'), 0o744)],
+  ['metadata writable by other users', samples => chmodSync(join(samples.sampleRoot, '.DS_Store'), 0o666)],
+  ['oversized metadata file', samples => writeFileSync(join(samples.sampleRoot, '.DS_Store'), Buffer.alloc(64 * 1024 + 1))],
+  ['metadata replaced by a directory', samples => {
+    rmSync(join(samples.sampleRoot, '.DS_Store'))
+    mkdirSync(join(samples.sampleRoot, '.DS_Store'), { mode: 0o700 })
+  }],
+]
+
+for (const [name, change] of invalidSampleChanges) test(`native sample verification rejects ${name} even with folder metadata`, { skip: process.platform !== 'darwin' }, async t => {
+  const { samples, before } = await prepareSampleIntegrityTest(t)
+  writeFileSync(join(samples.sampleRoot, '.DS_Store'), 'Folder metadata', { flag: 'wx', mode: 0o644 })
+  change(samples)
+  assert.throws(() => verifyPreferencePickerSamples(samples.sampleRoot, before))
+})
 
 for (const previewOnly of [false, true]) test(`preference picker ${previewOnly ? 'preview' : 'native'} preparation binds its exact inert candidate and private samples`, { skip: process.platform !== 'darwin' }, async t => {
   const root = mkdtempSync('/private/tmp/raycast-packaged-desktop.noindex-')

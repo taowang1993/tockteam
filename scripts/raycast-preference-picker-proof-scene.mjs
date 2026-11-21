@@ -7,7 +7,7 @@ import {
   LAUNCHER_OWNED_PREFERENCE_PICKERS_PROOF_FLAG,
 } from '../src/launcher-proof-mode.ts'
 import { waitFor } from './launcher-packaged-smoke.mjs'
-import { fingerprintMacBundle } from './raycast-private-bundle.mjs'
+import { fingerprintMacBundle, snapshotMacBundle } from './raycast-private-bundle.mjs'
 import {
   PREFERENCE_PICKER_EXPECTED_APPLICATION,
   PREFERENCE_PICKER_FIXTURE_MANIFEST,
@@ -148,6 +148,43 @@ export function adoptPreparedPreferencePickerProof(userData, { identity, initial
   return {catalog,install,samples,identity,initial,startupArgs:[LAUNCHER_OWNED_PREFERENCE_PICKERS_PROOF_FLAG]}
 }
 
+/** Preserve every prepared payload row and separately record bounded folder metadata. */
+export function verifyPreferencePickerSamples(sampleRoot, before) {
+  assert.equal(before.entries.has('.DS_Store'), false, 'The prepared sample baseline must not contain folder metadata')
+  let metadataStat
+  try { metadataStat = lstatSync(join(sampleRoot, '.DS_Store')) }
+  catch (error) { if (error?.code !== 'ENOENT') throw error }
+  if (metadataStat) {
+    assert.ok(metadataStat.isFile() && !metadataStat.isSymbolicLink(), 'Sample metadata must be a regular file')
+    assert.equal(metadataStat.uid, process.getuid(), 'Sample metadata must remain owned')
+    assert.equal(metadataStat.nlink, 1, 'Sample metadata must not be hard linked')
+    assert.ok(metadataStat.size <= 64 * 1024, 'Sample metadata exceeds its bound')
+    assert.equal(metadataStat.mode & 0o133, 0, 'Sample metadata must not be executable or writable by other users')
+  }
+  const after = snapshotMacBundle(sampleRoot), payload = new Map(after.entries)
+  const metadata = payload.get('.DS_Store')
+  if (metadata) {
+    assert.ok(metadataStat, 'Sample metadata appeared during verification')
+    assert.equal(metadata.kind, 'file')
+    assert.equal(metadata.ino, String(metadataStat.ino)); assert.equal(metadata.dev, String(metadataStat.dev))
+    assert.equal(metadata.uid, String(metadataStat.uid)); assert.equal(metadata.nlink, '1')
+    assert.equal(metadata.bytes, metadataStat.size); assert.equal(metadata.rawMode, metadataStat.mode)
+    payload.delete('.DS_Store')
+    const root = payload.get(''), expectedRoot = before.entries.get('')
+    const linkDelta = BigInt(root.nlink) - BigInt(expectedRoot.nlink)
+    assert.ok(linkDelta === 0n || linkDelta === 1n, 'Unexpected sample-root link-count change')
+    payload.set('', { ...root, nlink: expectedRoot.nlink })
+  } else assert.equal(metadataStat, undefined, 'Sample metadata disappeared during verification')
+  assert.deepEqual(payload, before.entries, 'All original sample payload rows must remain unchanged')
+  return {
+    sampleSealPreserved: after.bundle.sha256 === before.bundle.sha256,
+    samplePayloadSealPreserved: true,
+    sampleSealObserved: after.bundle,
+    sampleMetadataAdded: metadata ? [{ path: '.DS_Store', bytes: metadata.bytes, sha256: metadata.sha256,
+      mode: metadata.mode, uid: metadata.uid, nlink: metadata.nlink }] : [],
+  }
+}
+
 /**
  * Uses only the owned settings UI and command search. Every native panel is left
  * to the operator; the scene waits for the exact private sample path or cancel status.
@@ -161,6 +198,8 @@ export async function runPreferencePickerProof(page, { fixtures, phase, shot, ac
   assertSignal(signal)
 
   const { install, catalog, samples, identity } = fixtures
+  const sampleBefore = snapshotMacBundle(samples.sampleRoot)
+  assert.deepEqual(sampleBefore.bundle, identity.sampleSeal, 'The samples must match their prepared seal before interaction')
   const totalDeadline = Date.now() + 20 * 60_000
   const remaining = () => Math.max(0, totalDeadline - Date.now())
   const mark = async (name, instruction) => {
@@ -322,7 +361,7 @@ export async function runPreferencePickerProof(page, { fixtures, phase, shot, ac
   await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
   await wait(activeChildren, rows => rows.length === 0, 'preference-picker-command-child-retired')
   assert.deepEqual(fingerprintMacBundle(samples.extensionRoot), identity.sourceSeal, 'The fixed extension source must remain unchanged')
-  assert.deepEqual(fingerprintMacBundle(samples.sampleRoot), identity.sampleSeal, 'All selected samples and the inert app bundle must remain unchanged')
+  const sampleIntegrity = verifyPreferencePickerSamples(samples.sampleRoot, sampleBefore)
 
   return {
     identity,
@@ -345,6 +384,6 @@ export async function runPreferencePickerProof(page, { fixtures, phase, shot, ac
     runnerCancelledNativePanel: false,
     normalRetirement: activeChildren().length === 0,
     sourceSealPreserved: true,
-    sampleSealPreserved: true,
+    ...sampleIntegrity,
   }
 }
