@@ -38,6 +38,18 @@ test('shorthand dates mean Tomorrow with or without an explicit time', () => {
   assert.equal(parseUserRaycastDateExpression('tmr at10am', context()), '2026-10-20T10:00:00.000Z')
 })
 
+test('month names accept unambiguous prefixes of at least three letters in either order', () => {
+  for (const [phrase, expected] of [
+    ['5 Sept', '2027-09-05'],
+    ['Novem 4', '2026-11-04'],
+    ['5 Sept 2027 at 7pm', '2027-09-05T19:00:00.000Z'],
+  ] as const) assert.equal(parseUserRaycastDateExpression(phrase, context()), expected, phrase)
+
+  for (const phrase of ['Se 5', '5 Septx', 'next Frid']) {
+    assert.equal(parseUserRaycastDateExpression(phrase, context()), undefined, phrase)
+  }
+})
+
 test('calendar durations without a preposition are forward dates and can carry a clock', () => {
   for (const [phrase, expected] of [
     ['3 days', '2026-10-22'], ['1 week', '2026-10-26'], ['2 months', '2026-12-19'], ['1 year', '2027-10-19'],

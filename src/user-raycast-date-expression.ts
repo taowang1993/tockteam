@@ -6,18 +6,33 @@ export type UserRaycastDateCalendar = {
   parts(instant: number): UserRaycastDateParts | undefined
   instant(parts: UserRaycastDateParts, fullDay: boolean, after?: number): number | undefined
   dateOrder: 'mdy' | 'dmy' | 'ymd'
+  weekdayNames?: ReadonlyArray<Readonly<{ long: string; short: string }>>
 }
 export type UserRaycastDateExpressionContext = { now: number; calendar: UserRaycastDateCalendar; type: 'date' | 'date_time'; min?: string; max?: string }
 export type UserRaycastDateSuggestion = { id: string; title: string; value: string | null }
 
+const weekdays = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
+
+function weekdayNamesForLocale(locale?: string) {
+  const long = new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' })
+  const short = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' })
+  return Object.freeze(weekdays.map((_, index) => {
+    const day = Date.UTC(2023, 0, 1 + index) // January 1, 2023 was a Sunday.
+    return Object.freeze({ long: long.format(day), short: short.format(day) })
+  }))
+}
+
+const localWeekdayNames = weekdayNamesForLocale()
+
 /** The only production adapter that consults the local time zone. No clock is read here. */
-export function createUserRaycastLocalDateCalendar(dateOrder?: UserRaycastDateCalendar['dateOrder']): UserRaycastDateCalendar {
+export function createUserRaycastLocalDateCalendar(dateOrder?: UserRaycastDateCalendar['dateOrder'], locale?: string): UserRaycastDateCalendar {
   if (!dateOrder) {
-    const order = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date(2026, 10, 23)).filter(part => ['year', 'month', 'day'].includes(part.type)).map(part => part.type[0]).join('')
+    const order = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date(2026, 10, 23)).filter(part => ['year', 'month', 'day'].includes(part.type)).map(part => part.type[0]).join('')
     dateOrder = order === 'dmy' || order === 'ymd' ? order : 'mdy'
   }
   return {
     dateOrder,
+    weekdayNames: locale === undefined ? localWeekdayNames : weekdayNamesForLocale(locale),
     parts(instant) {
       const date = new Date(instant)
       return Number.isFinite(date.getTime()) ? { year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate(), hour: date.getHours(), minute: date.getMinutes(), second: date.getSeconds(), millisecond: date.getMilliseconds() } : undefined
@@ -82,10 +97,7 @@ const shiftMonth = (parts: UserRaycastDateParts, months: number): UserRaycastDat
   if (!Number.isFinite(first.getTime()) || !Number.isFinite(last.getTime())) return
   return { ...parts, year: first.getUTCFullYear(), month: first.getUTCMonth() + 1, day: Math.min(parts.day, last.getUTCDate()) }
 }
-const weekdays = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
-const weekdayLabel = new Intl.DateTimeFormat(undefined, { weekday: 'long', timeZone: 'UTC' })
 const months = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
-const namedIndex = (name: string, names: string[]): number => names.findIndex(item => name === item || name.length === 3 && item.startsWith(name))
 
 /** Strict, bounded grammar; partial or unknown phrases produce no suggestion. */
 function parse(text: string, context: UserRaycastDateExpressionContext, now: UserRaycastDateParts, allowTrailingClock = true): string | null | undefined {
@@ -164,9 +176,14 @@ function parse(text: string, context: UserRaycastDateExpressionContext, now: Use
     const instant = base === undefined ? NaN : base + elapsed, result = context.calendar.parts(instant)
     return result && (context.type === 'date' ? valueFor(result, true, context) : Number.isFinite(new Date(instant).getTime()) ? new Date(instant).toISOString() : undefined)
   }
-  const weekday = /^(?:(next|last|this)\s+)?([a-z]+)$/.exec(text)
+  const weekday = /^(?:(next|last|this) )?(.+)$/u.exec(text)
   if (weekday) {
-    const index = namedIndex(weekday[2]!, weekdays)
+    const name = weekday[2]!
+    const index = weekdays.findIndex((english, i) => {
+      const label = context.calendar.weekdayNames?.[i] ?? localWeekdayNames[i]!
+      return english === name || english.slice(0, 3) === name
+        || label.long.toLowerCase() === name || label.short.toLowerCase() === name
+    })
     if (index >= 0) {
       const today = civilDate(now).getUTCDay(), direction = weekday[1]
       let offset = (index - today + 7) % 7
@@ -190,7 +207,8 @@ function parse(text: string, context: UserRaycastDateExpressionContext, now: Use
   let year: number | undefined, month: number | undefined, day: number | undefined
   if (namedDay || namedMonth) {
     const match = namedDay ?? namedMonth!
-    month = namedIndex(match[namedDay ? 2 : 1]!, months) + 1
+    const name = match[namedDay ? 2 : 1]!
+    month = name.length < 3 ? 0 : months.findIndex(item => item.startsWith(name)) + 1
     day = Number(match[namedDay ? 1 : 2]); if (match[3]) year = Number(match[3])
     const suffix = /\d(st|nd|rd|th)/.exec(text)?.[1]
     const ordinal = day % 100 >= 11 && day % 100 <= 13 ? 'th' : day % 10 === 1 ? 'st' : day % 10 === 2 ? 'nd' : day % 10 === 3 ? 'rd' : 'th'
@@ -265,7 +283,11 @@ export function userRaycastDateSuggestions(context: UserRaycastDateExpressionCon
     const day = shiftDay(today, offset)
     if (!day) continue
     const value = parseUserRaycastDateExpression(dayText(day), context)
-    if (typeof value === 'string') presets.push({ id: `weekday-${offset}`, title: weekdayLabel.format(civilDate(day)), value })
+    if (typeof value === 'string') {
+      const index = civilDate(day).getUTCDay()
+      const title = (context.calendar.weekdayNames?.[index] ?? localWeekdayNames[index]!).long
+      presets.push({ id: `weekday-${offset}`, title, value })
+    }
   }
   return presets
 }

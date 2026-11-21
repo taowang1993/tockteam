@@ -163,6 +163,14 @@ test('date expressions flow through the selected Main owner for Form and PickDat
   await chooseFormPhrase('3 days', '2026-10-22')
   await submitForm({ iso: '2026-10-22T00:00:00.000Z', fullDay: true })
 
+  await chooseFormPhrase('5 Sept', '2027-09-05')
+  await submitForm({ iso: '2027-09-05T00:00:00.000Z', fullDay: true })
+
+  const wednesday = Date.UTC(2026, 9, 21)
+  const longWeekday = new Intl.DateTimeFormat(undefined, { weekday: 'long', timeZone: 'UTC' }).format(wednesday)
+  await chooseFormPhrase('next ' + longWeekday + ' 7pm', '2026-10-21T19:00:00.000Z')
+  await submitForm({ iso: '2026-10-21T19:00:00.000Z', fullDay: false })
+
   await chooseFormPhrase('tomorrow 10am', '2026-10-20T10:00:00.000Z')
   await submitForm({ iso: '2026-10-20T10:00:00.000Z', fullDay: false })
   await chooseFormPhrase('in3days', '2026-10-22')
@@ -196,7 +204,10 @@ test('date expressions flow through the selected Main owner for Form and PickDat
   pickDay.click(); await pause()
   assert.equal(sent.length, afterCalendarPick, 'a detached calendar day cannot replay the PickDate callback')
 
-  for (const [phrase, day] of [['tmr', '2026-10-20'], ['2 weeks', '2026-11-02']] as const) {
+  const shortWeekday = new Intl.DateTimeFormat(undefined, { weekday: 'short', timeZone: 'UTC' }).format(wednesday)
+  for (const [phrase, day] of [
+    ['tmr', '2026-10-20'], ['2 weeks', '2026-11-02'], ['Novem 4', '2026-11-04'], ['next ' + shortWeekday, '2026-10-21'],
+  ] as const) {
     const group = await openPicker()
     const pickInput = group.querySelector<HTMLInputElement>('[aria-label="Date and Time Date Expression"]')
     assert.ok(pickInput, 'PickDate shares the primary expression control')

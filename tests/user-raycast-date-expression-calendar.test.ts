@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import {
   createUserRaycastLocalDateCalendar,
   parseUserRaycastDateExpression,
+  userRaycastDateSuggestions,
   type UserRaycastDateExpressionContext,
 } from '../src/user-raycast-date-expression.ts'
 
@@ -53,6 +54,23 @@ test('a time-only phrase uses the still-future occurrence in a repeated hour bef
   assert.equal(parseUserRaycastDateExpression('1:30', context('2026-11-01T05:45:00.000Z')), '2026-11-01T06:30:00.000Z')
   assert.equal(parseUserRaycastDateExpression('1:30', context('2026-11-01T06:45:00.000Z')), '2026-11-02T06:30:00.000Z')
   assert.equal(parseUserRaycastDateExpression('today at1:30', context('2026-11-01T05:45:00.000Z')), '2026-11-01T05:30:00.000Z', 'an explicit calendar date keeps the normal earlier-fold interpretation')
+}))
+
+test('date fields parse the long and short weekday names displayed by the local calendar', () => inZone('UTC', () => {
+  const now = Date.parse('2026-10-19T10:00:00Z')
+  for (const [locale, long, short] of [
+    ['zh-CN', '星期三', '周三'],
+    ['fr-FR', 'mercredi', 'mer.'],
+    ['he-IL', 'יום רביעי', 'יום ד׳'],
+  ] as const) {
+    const current: UserRaycastDateExpressionContext = { now, type: 'date_time', calendar: createUserRaycastLocalDateCalendar('dmy', locale) }
+    const option = userRaycastDateSuggestions(current).find(choice => choice.value === '2026-10-21')
+    assert.equal(option?.title, long, locale)
+    for (const name of [long, short, 'Wed']) {
+      assert.equal(parseUserRaycastDateExpression(name, current), '2026-10-21', name)
+      assert.equal(parseUserRaycastDateExpression('next ' + name + ' 7pm', current), '2026-10-21T19:00:00.000Z', name)
+    }
+  }
 }))
 
 test('numeric dates use the injected order and month or year increments clamp to month end', () => inZone('UTC', () => {
