@@ -194,7 +194,7 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
     const localDate = (offset, hour = 0) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, hour, 0, 0, 0)
     const parts = date => [date.getFullYear(), date.getMonth() + 1, date.getDate(), date.getHours(), date.getMinutes(), date.getSeconds(), date.getMilliseconds()]
     const day = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()]
-    return { tomorrow: day(localDate(1)), nextDay: day(localDate(2)), tomorrowAtTen: parts(localDate(1, 10)) }
+    return { tomorrow: day(localDate(1)), nextDay: day(localDate(2)), threeDays: day(localDate(3)), tomorrowAtTen: parts(localDate(1, 10)) }
   })
 
   phase('date-controls-form-expression')
@@ -303,6 +303,19 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
 
   let currentExpressions
   if (verifyCurrentExpressions) {
+    phase('date-controls-current-form-duration')
+    const bareDuration = '3 days'
+    await expression.fill(bareDuration)
+    await expressionSuggestion.waitFor({ state: 'visible' })
+    const activeDuration = await readActiveDateChoice(cdp, expression, expressionSuggestion, 'option')
+    assert.equal(activeDuration.selected, false, 'The bare duration suggestion is unselected before Enter')
+    await expression.press('Enter')
+    await waitFor(() => timedDate.inputValue(), value => value === expectedDay(expected.threeDays), 10000)
+    await submit.click()
+    const durationRecord = await waitForResult(value => value?.calls === 5 && typeof value.iso === 'string', 'Form bare duration callback')
+    await assertLocalParts(durationRecord, { calls: 5, fullDay: true, parts: expected.threeDays }, bareDuration, false)
+    assertSingleChild(child)
+
     phase('date-controls-current-form-expression')
     await allDay.uncheck()
     await waitFor(() => timedDate.getAttribute('type'), type => type === 'datetime-local', 10000)
@@ -312,8 +325,8 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
     await capturePopup(expressionSuggestion, 'suggestions', 'packaged-date-trailing-clock.png')
     await expression.press('Enter')
     await submit.click()
-    const trailingRecord = await waitForResult(value => value?.calls === 5, 'Form trailing clock callback')
-    await assertLocalParts(trailingRecord, { calls: 5, fullDay: false, parts: expected.tomorrowAtTen }, trailingClock, true)
+    const trailingRecord = await waitForResult(value => value?.calls === 6, 'Form trailing clock callback')
+    await assertLocalParts(trailingRecord, { calls: 6, fullDay: false, parts: expected.tomorrowAtTen }, trailingClock, true)
     assertSingleChild(child)
 
     phase('date-controls-current-pick-date')
@@ -344,7 +357,7 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
     ]) {
       const group = await openPicker()
       const input = pickerExpression(group)
-      const calls = 6 + pickExpressions.length
+      const calls = 7 + pickExpressions.length
       await input.fill(phrase)
       await group.locator('[data-date-suggestion="expression"]').waitFor({ state: 'visible' })
       await input.press('Enter')
@@ -354,7 +367,7 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
       pickExpressions.push({ phrase, ...record })
       assertSingleChild(child)
     }
-    currentExpressions = { trailingClock: { phrase: trailingClock, ...trailingRecord }, pickExpressions, weekdays, rejected: ambiguous }
+    currentExpressions = { bareDuration: { phrase: bareDuration, ...durationRecord }, trailingClock: { phrase: trailingClock, ...trailingRecord }, pickExpressions, weekdays, rejected: ambiguous }
   }
 
   phase('date-controls-back-to-search')
@@ -373,7 +386,7 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
     pickDateTomorrowLocalParts: pickTomorrowParts,
     callbacks: { afterCancel: beforeCancel.calls, afterTomorrow: pickTomorrowRecord.calls, afterNoDate: clearedRecord.calls },
     expressionSuggestionShown: true,
-    realSubmitFormCallbacks: currentExpressions ? 3 : 2,
+    realSubmitFormCallbacks: currentExpressions ? 4 : 2,
     calendarGridKeyboardSelection: true,
     pickDateTomorrowAndNoDateVerified: true,
     noStaleCallbackAfterCancel: true,
