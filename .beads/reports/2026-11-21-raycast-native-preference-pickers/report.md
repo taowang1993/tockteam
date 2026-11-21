@@ -1,0 +1,9 @@
+# Native Preference Picker Outcomes
+
+The user completed the four requested file, folder, application, and Cancel choices. The saved values were read back by the actual first-party SDK command, and Back retired that command child. The original run is still a whole-run failure: handle 35712 exited outer 1 with `checksPassed: false` when its final sample seal found an extra `.DS_Store` in the fixture root.
+
+The separate qualified record verifies the five original payload files, while the raw root sample seal differs (expected 5 files/3,635 bytes; observed 6 files/9,783 bytes). The extra file is 6,148 bytes, mode 0644, owned by uid 501, single-link, SHA-256 `87e7c3f4…`; its creator is untraced. The sample-root link count changed 6→7, but the cause of that change is not established. The original app ran at source revision `085f722`. A later commit `ca51d1a` adds the sample metadata guard fix; its separate focused verification reports 152/152 checks and type-check exit 0. The native run was not replayed, so this later evidence does not promote the original attempt.
+
+Cleanup passed: the app copy was removed, the source bundle was preserved, the isolated profile was retained, and no owned or unowned process groups remained. The original run did not verify normal application quit. The user’s “Done” confirms the requested manual choices, not Command-Q. `nativeCancelEventObserved` is false. All seven images are renderer captures at a 750×475 CSS viewport and 2× scale; they are not native-panel, physical-display, or VoiceOver evidence. The full release gate and broader goal remain open.
+
+Root and independent reviews applied all three review references and found 0 confirmed material findings. Independent visual inspection found 0 actionable defects in the seven allowlisted captures. Long paths clip horizontally, and the form requires vertical scrolling; full values are verified separately by assertions and SDK readback.

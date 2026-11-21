@@ -1,0 +1,318 @@
+{
+  "archiveManifest": {
+    "entryCount": 22,
+    "path": "archive-manifest.json",
+    "sha256": "3c7d2556efc46fd6d42886078744763c866747b3458f2e8dc88217a9aef10c02"
+  },
+  "captures": {
+    "allowlistedPngCount": 7,
+    "canonicalDark": true,
+    "cssViewport": [
+      750,
+      475
+    ],
+    "description": "Renderer screenshots, not native-panel or OS-level captures.",
+    "deviceScaleFactor": 2,
+    "files": [
+      {
+        "bytes": 265497,
+        "canonicalDark": true,
+        "file": "packaged-preference-picker-ready-before-native-choice.png",
+        "geometry": [
+          750,
+          475,
+          2
+        ],
+        "geometryEmulated": false,
+        "pixels": [
+          1500,
+          950
+        ],
+        "sha256": "de83223882b8b752567785c92fe71e64d9eb08df4079ace30f3926ef2d31ff45",
+        "skin": null
+      },
+      {
+        "bytes": 251619,
+        "canonicalDark": true,
+        "file": "packaged-preference-picker-file-selected.png",
+        "geometry": [
+          750,
+          475,
+          2
+        ],
+        "geometryEmulated": false,
+        "pixels": [
+          1500,
+          950
+        ],
+        "sha256": "de9f32f6c9973c352680a3fc155bb9b2265ffe5bb1f9e3387cc8ed34b6b66102",
+        "skin": null
+      },
+      {
+        "bytes": 281733,
+        "canonicalDark": true,
+        "file": "packaged-preference-picker-folder-selected.png",
+        "geometry": [
+          750,
+          475,
+          2
+        ],
+        "geometryEmulated": false,
+        "pixels": [
+          1500,
+          950
+        ],
+        "sha256": "4a437bc090038914028febc20f456a5da3f41b582db840d779b9179ca111c4ff",
+        "skin": null
+      },
+      {
+        "bytes": 290275,
+        "canonicalDark": true,
+        "file": "packaged-preference-picker-three-choices-ready-to-cancel.png",
+        "geometry": [
+          750,
+          475,
+          2
+        ],
+        "geometryEmulated": false,
+        "pixels": [
+          1500,
+          950
+        ],
+        "sha256": "31c21653f77f4fc8d8b190dbce339d0920a86fdd5bb2a5a81ebe9fe7944d715e",
+        "skin": null
+      },
+      {
+        "bytes": 285579,
+        "canonicalDark": true,
+        "file": "packaged-preference-picker-cancel-preserved.png",
+        "geometry": [
+          750,
+          475,
+          2
+        ],
+        "geometryEmulated": false,
+        "pixels": [
+          1500,
+          950
+        ],
+        "sha256": "f8970e2cf0bd12dfa2614928a7732720ec7748753113c2fe5085928efd844fc4",
+        "skin": null
+      },
+      {
+        "bytes": 254002,
+        "canonicalDark": true,
+        "file": "packaged-preference-picker-saved.png",
+        "geometry": [
+          750,
+          475,
+          2
+        ],
+        "geometryEmulated": false,
+        "pixels": [
+          1500,
+          950
+        ],
+        "sha256": "5c9810bc479187be33f93d3bc6616ed0fb25f779e2f6cee975153990711f20b4",
+        "skin": null
+      },
+      {
+        "bytes": 134332,
+        "canonicalDark": true,
+        "file": "packaged-preference-picker-sdk-readback.png",
+        "geometry": [
+          750,
+          475,
+          2
+        ],
+        "geometryEmulated": false,
+        "pixels": [
+          1500,
+          950
+        ],
+        "sha256": "4d400063f526d8e59333277aee4a367da1a546af4c026c1fd8ede3774aad0926",
+        "skin": null
+      }
+    ],
+    "geometryEmulated": false,
+    "pixels": [
+      1500,
+      950
+    ]
+  },
+  "humanResponse": {
+    "message": "Done",
+    "normalAppQuitProof": false,
+    "scope": "completion of requested manual choices"
+  },
+  "laterGuardFix": {
+    "commit": "ca51d1a5d27d1eb03c2e79f6174bf438859c6e8d",
+    "focusedChecks": {
+      "failed": 0,
+      "independentAndRootFindings": 0,
+      "noEmitExit": 0,
+      "passed": 152,
+      "tests": 152
+    },
+    "originalScenePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/scene.before-sample-metadata-fix.mjs",
+    "originalSceneSha256": "0a2c7215441e5041069c31f64b9e8ea036b64281f520d2887945aa48a13d64cd",
+    "promotesOriginalRun": false,
+    "replayedOriginalNativeRun": false,
+    "sourcePath": "/Users/taowang/projects/tockteam/scripts/raycast-preference-picker-proof-scene.mjs",
+    "sourceRevisionExecutedByOriginalRun": "085f722b62cf7461114dd68663df70200bb767d3",
+    "sourceSha256": "98041bad74c68be6be0966c020a24ec30bf63573dc76543b05793d1258a31231",
+    "testPath": "/Users/taowang/projects/tockteam/tests/raycast-preference-picker-proof.test.ts",
+    "testSha256": "d61ce7a5ed1b8f85f669869cb97aacb74b5191621689ff904a0424934d99082c",
+    "verificationPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/sample-metadata-guard-fix-verification.json",
+    "verificationSha256": "408829605174e92408a39d66443342eb9337f47950fe86ad57d8d0dd693f9db2"
+  },
+  "originalRun": {
+    "appCopyRemoved": true,
+    "checksPassed": false,
+    "cleanupPassed": true,
+    "expectedSampleSeal": {
+      "bytes": 3635,
+      "directories": 6,
+      "files": 5,
+      "sha256": "06fa5794020d297dc281b3969c6d80aed3761ed1f2eef8e7dbbed9d3e661f2d8",
+      "symlinks": 0
+    },
+    "extraMetadata": {
+      "bytes": 6148,
+      "creatorProcessTraced": false,
+      "mode": "0644",
+      "nlink": "1",
+      "path": ".DS_Store",
+      "preservedUntouched": true,
+      "sha256": "87e7c3f4402748930b7247fab6a492fc84ab95d21f17aecc0ead6c9ea429d90c",
+      "uid": "501"
+    },
+    "failure": "The final sample-root seal assertion found an extra .DS_Store.",
+    "handle": 35712,
+    "nativeCancelEventObserved": false,
+    "normalAppExitVerified": false,
+    "observedProcessRows": 61,
+    "observedSampleSeal": {
+      "bytes": 9783,
+      "directories": 6,
+      "files": 6,
+      "sha256": "964e3b00d2bd7e2bd5899e4c84b91ba05a3ad2bfe4f71dcd1fde682509e1716c",
+      "symlinks": 0
+    },
+    "outerExit": 1,
+    "profileRetained": {
+      "entries": 1399,
+      "sha256": "cee871abff6ad9711f9e6faaaecf88b1c696c1f75e69749a6f5f484d51408496"
+    },
+    "remainingOwned": [],
+    "retiredPidsRequeried": false,
+    "sampleRootLinkCount": {
+      "causalRelationEstablished": false,
+      "observed": 7,
+      "prepared": 6
+    },
+    "sourceBundlePreserved": true,
+    "sourceRevision": "085f722b62cf7461114dd68663df70200bb767d3",
+    "terminalChunk": "c2d465",
+    "unownedGroupMatches": [],
+    "unownedMarkerMatches": [],
+    "wholeRunPassed": false
+  },
+  "published": true,
+  "qualifiedOutcomes": {
+    "actualFirstPartySDKApplicationJsonReadback": true,
+    "appLevelCancelPreservedDraftAndRevision": true,
+    "backRetiredSoleCommandChild": true,
+    "draft": "Retained Draft Edited 李",
+    "expectedApplication": {
+      "bundleId": "dev.tockteam.preference-picker-fixture",
+      "localizedName": "TockLauncher Preference Check",
+      "name": "TockLauncher Preference Check",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-Mqu3JA/user-data/launcher/preference-picker-samples/TockLauncher Preference Check.app"
+    },
+    "expectedFileValue": "/private/tmp/raycast-packaged-desktop.noindex-Mqu3JA/user-data/launcher/preference-picker-samples/Visible.txt",
+    "expectedFolderValue": "/private/tmp/raycast-packaged-desktop.noindex-Mqu3JA/user-data/launcher/preference-picker-samples/Sample Folder",
+    "isSeparateFromOriginalWholeRunStatus": true,
+    "savedScalarPaths": true
+  },
+  "references": [
+    {
+      "name": "original-run-report",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-M6y7Cz/transition.noindex/result.json",
+      "sha256": "d2e5fdaa746e0754625a73ad2d6264d723fef1d62b249007937f28fe944e187e"
+    },
+    {
+      "name": "qualified-outcomes",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/native-preference-runtime-retry.noindex-YxGvTg/root-qualified-outcomes.json",
+      "sha256": "e417bed5eecaee1e92068937d6f391e93657baf3be97d979392eb5517ec0d566"
+    },
+    {
+      "name": "original-approval",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/native-preference-runtime-retry.noindex-YxGvTg/approval.json",
+      "sha256": "07146870c7a94874b1484caa5d7b843f6a9374bdf3ccf0c6a53377390227cc17"
+    },
+    {
+      "name": "original-plan",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/native-preference-runtime-retry.noindex-YxGvTg/plan.json",
+      "sha256": "66a4efc29339666d753c38ba9aef7e9031698e0d04f2d4b3e43db686c567a7d7"
+    },
+    {
+      "name": "prepared-stage",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-M6y7Cz/transition.noindex/prepared-preference-pickers.json",
+      "sha256": "a4a1c7390cd0567273b0a98c026422ab758421ba13d8502ed5d04a2d84850037"
+    },
+    {
+      "name": "source-fix-verification",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/sample-metadata-guard-fix-verification.json",
+      "sha256": "408829605174e92408a39d66443342eb9337f47950fe86ad57d8d0dd693f9db2"
+    },
+    {
+      "name": "source-gate-at-execution",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/scoped-source-gate.json",
+      "sha256": "7a7c3962a108c53519ee481496d056f534528359a8729bde6dfb91c258e7b75b"
+    },
+    {
+      "name": "scoped-build-acceptance",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/scoped-build-proposal.noindex-tlQKXn/root-build-acceptance.json",
+      "sha256": "81c37e1753fbbe720e6752e9b209b30b2d8da46f85e7a992081c46e4ea32b0b3"
+    },
+    {
+      "name": "scoped-package-acceptance",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/scoped-package-proposal.noindex-SJhjd2/root-package-acceptance.json",
+      "sha256": "c8691e4e2e7afca868df2aa7b7e2b1766923fd4fcdca0dc78f0b9299acbf408f"
+    },
+    {
+      "name": "private-package-result",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-RpreKA/result.json",
+      "sha256": "a51a10a496eed746589ce85abdef4d151430f8923ca9b8d54f751afaf13e6383"
+    },
+    {
+      "name": "predecessor-80602-report",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-AzrgOJ/transition.noindex/result.json",
+      "sha256": "27643780996032eaf19db22af39a4de407e2820e041b1d3aa0bb7656c5947bcd"
+    }
+  ],
+  "schema": "owned-native-preference-picker-proof/v1",
+  "scope": {
+    "fullCurrentReleaseGate": false,
+    "scopedOnly": true,
+    "wholeGoalComplete": false
+  },
+  "status": "partial outcomes; original whole run failed",
+  "publication": {
+    "method": "existing exclusive proof-last publisher",
+    "originalCandidateSHA256": "d6b89dde8f992882afb2e45e694d989ec8caada22f83b3c1e0892beed33f7014",
+    "originalCandidateProofSHA256": "13876e992c3c1a9d697f181571713b98154ea1300cfa780328233c38480272e8",
+    "destinationRelativeToRepository": ".beads/reports/2026-11-21-raycast-native-preference-pickers"
+  },
+  "report": {
+    "path": "report.md",
+    "bytes": 1953,
+    "sha256": "d0ea05d769bcd1c894143a91992d817b358c10f3d0e3b641e82711014916726f"
+  },
+  "review": {
+    "path": "review.json",
+    "sha256": "361ba574176cb8df3159a0fb1d5e5464bb9191cc64abb1e11612585d62089711",
+    "totalConfirmedMaterialFindings": 0
+  }
+}

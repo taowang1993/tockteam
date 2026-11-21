@@ -1,0 +1,36 @@
+{
+  "schema": "owned-native-preference-picker-publication-review/v1",
+  "candidateSHA256": "d6b89dde8f992882afb2e45e694d989ec8caada22f83b3c1e0892beed33f7014",
+  "totalConfirmedMaterialFindings": 0,
+  "root": {
+    "allThreeReferencesApplied": true,
+    "confirmedMaterialFindings": 0,
+    "verificationReceiptSHA256": "1b3f887f6ff6585ca9ca4f193e26d69d2d7561def51e7cf32f44c4aabcbd415d"
+  },
+  "independent": {
+    "reviewer": "/root/native_timeout_review",
+    "allThreeReferencesApplied": true,
+    "confirmedMaterialFindings": 0,
+    "filesChecked": 32,
+    "byteExactGzipArchives": 22,
+    "allowlistedPngs": 7,
+    "noLaunchesOrMutations": true
+  },
+  "visual": {
+    "reviewer": "/root/owned_open_fixture",
+    "capturesInspected": 7,
+    "actionableVisualDefects": 0,
+    "limits": [
+      "Long paths clip horizontally; full values are verified by assertions and SDK JSON.",
+      "Form rows require vertical scrolling.",
+      "Renderer geometry does not establish native-panel, physical-display or VoiceOver behavior."
+    ]
+  },
+  "originalWholeRunPassed": false,
+  "normalAppExitVerified": false,
+  "nativeCancelEventObserved": false,
+  "metadataCreatorTraced": false,
+  "noHumanOrNativeReplay": true,
+  "fullCurrentReleaseGate": false,
+  "wholeGoalComplete": false
+}
