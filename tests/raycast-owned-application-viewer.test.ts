@@ -376,6 +376,25 @@ test('waits for delayed native visibility and focus while keeping queued documen
   assert.ok(received.every(receipt => receipt.visible === true && receipt.focused === true))
 })
 
+test('the chooser viewer reports where it reached while the renderer stays hidden', async () => {
+  const main = ownedApplicationViewerFiles(profileRoot, { variant: 'open-with' }).get('main.cjs')
+  assert.ok(main)
+  const harness = createViewerHarness(main)
+  const stages = () => harness.receipts.filter(receipt => receipt.status === 'startup-stage').map(receipt => receipt.stage)
+
+  assert.deepEqual(stages(), ['main-entered'])
+  harness.ready()
+  await settleViewer()
+  assert.deepEqual(stages(), ['main-entered', 'electron-ready', 'window-created'])
+  assert.equal(harness.receipts.some(receipt => receipt.status === 'ready'), false)
+  harness.loaded()
+  await settleViewer()
+  const ready = harness.receipts.at(-1)
+  assert.equal(ready?.status, 'ready')
+  assert.equal(ready.visible, false)
+  assert.equal(ready.focused, false)
+})
+
 test('the separate chooser viewer accepts only the custom-suffix document from its owned source', async () => {
   const main = ownedApplicationViewerFiles(profileRoot, { variant: 'open-with' }).get('main.cjs')
   assert.ok(main)

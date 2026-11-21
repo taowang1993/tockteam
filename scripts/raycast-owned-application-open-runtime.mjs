@@ -151,29 +151,35 @@ export async function runOwnedApplicationViewerRegistration({ prepared, approved
   return evidence
 }
 
-export async function startOwnedApplicationViewer({ prepared, approved, onSpawn, signal }) {
+export async function startOwnedApplicationViewer({ prepared, approved, onSpawn, signal, startupTimeoutMs = 10000 }) {
   assert.equal(approved, true, 'The owned viewer requires explicit effect approval')
   assert.equal(typeof onSpawn, 'function')
+  assert.ok(Number.isSafeInteger(startupTimeoutMs) && startupTimeoutMs >= 1000 && startupTimeoutMs <= 60000,
+    'Invalid owned viewer startup deadline')
   signal.throwIfAborted(); assertOwnedApplicationViewerCurrent(prepared)
   assert.ok(prepared.variant === undefined || prepared.variant === 'open-with', 'Unknown owned viewer variant')
-  const maximumDeliveries = prepared.variant === 'open-with' ? 2 : 3
+  const openWith = prepared.variant === 'open-with'
+  const maximumDeliveries = openWith ? 2 : 3
   const userData = join(prepared.root.path, 'viewer-user-data')
   await prepareSmokeEnvironmentRoots(userData)
   const env = smokeEnvironment({}, userData)
   env.HOME = prepared.home
   assert.equal(env.HOME, process.env.HOME, 'The viewer must preserve HOME')
   signal.throwIfAborted()
+  const startedAt = performance.now()
   const child = spawnOwnedChild(prepared.viewer.executable, ['--use-mock-keychain', '--user-data-dir=' + userData], {
     cwd: prepared.viewer.app, env, detached: true, stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
   })
   const stopWatching = watchTrackedChild(child)
-  const receipts = [], received = []
-  let pending = '', stderr = '', bytes = 0, failure, closed = false
-  child.once('close', () => { closed = true })
+  const receipts = [], received = [], startupStages = []
+  const expectedStartupStages = ['main-entered', 'electron-ready', 'window-created']
+  let pending = '', stderr = '', bytes = 0, failure, exit = null
+  child.once('close', (code, signal) => { exit = { code, signal } })
   child.once('error', error => { failure ??= error })
   child.stdout.setEncoding('utf8'); child.stderr.setEncoding('utf8')
   child.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-16000) })
   child.stdout.on('data', chunk => {
+    if (failure) return
     try {
       bytes += Buffer.byteLength(chunk)
       assert.ok(bytes <= 32768 && receipts.length <= 5, 'Owned viewer output exceeded its bound')
@@ -185,6 +191,13 @@ export async function startOwnedApplicationViewer({ prepared, approved, onSpawn,
         assert.equal(frame.type, 'owned-application-viewer'); assert.equal(frame.pid, child.pid)
         assert.equal(frame.executable, prepared.viewer.executable)
         if (frame.status === 'failed') throw Error('Owned viewer refused: ' + String(frame.error).slice(0, 128))
+        if (frame.status === 'startup-stage') {
+          const expected = expectedStartupStages[startupStages.length]
+          assert.ok(openWith && receipts.length === 0 && expected !== undefined && frame.stage === expected,
+            'Unexpected owned viewer startup stage')
+          startupStages.push({ stage: expected, elapsedMs: Math.round(performance.now() - startedAt) })
+          continue
+        }
         assert.ok(frame.status === 'ready' || frame.status === 'received')
         if (frame.status === 'ready') {
           assert.equal(receipts.length, 0); assert.equal(frame.visible, false); assert.equal(frame.focused, false)
@@ -202,20 +215,40 @@ export async function startOwnedApplicationViewer({ prepared, approved, onSpawn,
     } catch (error) { failure ??= error }
   })
   const inspect = () => { signal.throwIfAborted(); if (failure) throw failure }
-  const evidence = () => ({ receipts: [...receipts], received: [...received], stderr, closed, failure: failure?.message ?? null })
+  const evidence = () => ({ receipts: [...receipts], received: [...received], stderr, closed: exit !== null, failure: failure?.message ?? null,
+    ...(openWith ? { startupStages: startupStages.map(stage => ({ ...stage })), exit } : {}) })
   const snapshot = () => { inspect(); return evidence() }
+  const remainingStartupMs = () => Math.ceil(startupTimeoutMs - (performance.now() - startedAt))
+  const startupDeadlineMessage = 'Owned viewer startup deadline expired'
+  let observerTimer
   try {
-    await onSpawn(child)
-    await waitFor(() => { const value = snapshot(); assert.equal(closed, false, 'Owned viewer closed before readiness'); return value }, value => value.receipts[0]?.status === 'ready', 10000)
+    await Promise.race([
+      Promise.resolve().then(() => onSpawn(child)),
+      new Promise((_, reject) => {
+        observerTimer = setTimeout(() => reject(Error(startupDeadlineMessage)), Math.max(0, remainingStartupMs()))
+      }),
+    ])
+    clearTimeout(observerTimer)
+    const remaining = remainingStartupMs()
+    assert.ok(remaining > 0, startupDeadlineMessage)
+    await waitFor(evidence, value => signal.aborted || value.closed || value.failure !== null || value.receipts[0]?.status === 'ready',
+      remaining)
+    inspect()
+    assert.equal(exit, null, 'Owned viewer closed during startup')
+    assert.ok(remainingStartupMs() > 0, startupDeadlineMessage)
     return { child, inspect, snapshot, evidence,
-      waitForReceived: count => waitFor(() => { const value = snapshot(); assert.equal(closed, false); return value }, value => value.received.length === count, 10000),
+      waitForReceived: count => waitFor(() => { const value = snapshot(); assert.equal(value.closed, false); return value }, value => value.received.length === count, 10000),
       quit: () => { inspect(); assert.equal(child.connected, true); child.send({ type: 'owned-application-viewer-quit' }) },
     }
   } catch (error) {
-    error.viewerEvidence = evidence()
-    try { await stopWatching() } catch (cleanup) { throw new AggregateError([error, cleanup], 'Owned viewer startup and cleanup failed') }
-    throw error
-  }
+    const startupFailure = error instanceof Error ? error : Error('Owned viewer startup failed', { cause: error })
+    const viewerEvidence = evidence()
+    startupFailure.viewerEvidence = viewerEvidence
+    try { await stopWatching() } catch (cleanup) {
+      throw Object.assign(new AggregateError([startupFailure, cleanup], 'Owned viewer startup and cleanup failed'), { viewerEvidence })
+    }
+    throw startupFailure
+  } finally { clearTimeout(observerTimer) }
 }
 
 /** Observe the original child pipes without changing their request/reply behavior. */

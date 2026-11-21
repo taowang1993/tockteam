@@ -39,9 +39,12 @@ function viewerHtml() {
 }
 
 function mainSource(profileRoot, variant) {
+  const startupStage = (stage, indent = '') => variant === 'open-with'
+    ? `${indent}emitReceipt('startup-stage', { stage: '${stage}' })\n`
+    : ''
   const source = String.raw`'use strict'
 
-const fs = require('node:fs')
+${startupStage('main-entered')}const fs = require('node:fs')
 const path = require('node:path')
 const { createHash } = require('node:crypto')
 const { app, BrowserWindow, session } = require('electron')
@@ -256,7 +259,7 @@ if (!validLaunchArguments()) {
     app.on('before-quit', () => { quitting = true })
     app.whenReady().then(async () => {
       if (fatal || quitting) return
-      try {
+${startupStage('electron-ready', '      ')}      try {
         session.defaultSession.setPermissionRequestHandler((_webContents, _permission, callback) => callback(false))
         session.defaultSession.setPermissionCheckHandler(() => false)
       } catch { throw new Error('permission') }
@@ -275,7 +278,7 @@ if (!validLaunchArguments()) {
           webviewTag: false,
         },
       })
-      await mainWindow.loadFile(path.join(__dirname, 'viewer.html'))
+${startupStage('window-created', '      ')}      await mainWindow.loadFile(path.join(__dirname, 'viewer.html'))
       if (fatal || quitting) return
       ready = true
       emitReceipt('ready', { visible: mainWindow.isVisible(), focused: mainWindow.isFocused() })

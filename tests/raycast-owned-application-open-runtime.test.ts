@@ -208,6 +208,89 @@ test('temporary viewer registration refuses missing approval before touching an 
   await assert.rejects(runtime.runOwnedApplicationViewerRegistration({ approved: false }), /explicit effect approval/u)
 })
 
+function viewerStartupFixture({ timeOutObserver = false } = {}) {
+  const executable = '/owned/Contents/MacOS/Electron'
+  const prepared = { variant: 'open-with', home: '/owned-home', root: { path: '/owned-profile' },
+    viewer: { executable, app: '/owned' } }
+  class Stream extends EventEmitter { setEncoding() {} }
+  const child = Object.assign(new EventEmitter(), { pid: 472, stdout: new Stream(), stderr: new Stream() })
+  let stopped = 0
+  let elapsed = 0
+  let observedTimeout: number | undefined
+  const frame = (fields: Record<string, unknown>) => child.stdout.emit('data',
+    JSON.stringify({ type: 'owned-application-viewer', pid: child.pid, executable, ...fields }) + '\n')
+  const invoke = runInNewContext('(' + runtime.startOwnedApplicationViewer.toString() + ')', {
+    assert, join, Buffer, Error, performance: { now: () => elapsed },
+    setTimeout: (callback: () => void, timeout: number) => setTimeout(callback, timeOutObserver ? 0 : timeout),
+    clearTimeout,
+    process: { env: { HOME: prepared.home } },
+    assertOwnedApplicationViewerCurrent: () => {},
+    prepareSmokeEnvironmentRoots: async () => {},
+    smokeEnvironment: () => ({}),
+    spawnOwnedChild: () => child,
+    watchTrackedChild: () => async () => { stopped++ },
+    waitFor: async (read: () => unknown, predicate: (value: unknown) => boolean, timeout: number) => {
+      observedTimeout = timeout
+      if (!predicate(read())) throw Error('Mock startup deadline')
+    },
+  }) as (options: Record<string, unknown>) => Promise<{ evidence: () => { startupStages: Array<{ stage: string }>; receipts: Array<{ status: string }> } }>
+  const run = (onSpawn: () => void | Promise<void>, startupTimeoutMs?: number) => invoke({ prepared, approved: true, onSpawn,
+    signal: new AbortController().signal, startupTimeoutMs })
+  return {
+    run,
+    stage: (stage: string) => frame({ status: 'startup-stage', stage }),
+    ready: () => frame({ status: 'ready', visible: false, focused: false }),
+    advance: (time: number) => { elapsed += time },
+    stopped: () => stopped,
+    observedTimeout: () => observedTimeout,
+  }
+}
+
+test('the viewer controller retains bounded startup stages separately from the ready receipt', async () => {
+  const f = viewerStartupFixture()
+  const viewer = await f.run(() => {
+    f.advance(125)
+    f.stage('main-entered')
+    f.stage('electron-ready')
+    f.stage('window-created')
+    f.ready()
+  }, 45000)
+  const evidence = viewer.evidence()
+  assert.deepEqual(Array.from(evidence.startupStages, value => value.stage), ['main-entered', 'electron-ready', 'window-created'])
+  assert.deepEqual(Array.from(evidence.receipts, value => value.status), ['ready'])
+  assert.equal(f.observedTimeout(), 44875)
+  assert.equal(f.stopped(), 0)
+})
+
+test('the viewer controller captures the last valid startup stage and retires a failed start', async () => {
+  const f = viewerStartupFixture()
+  await assert.rejects(f.run(() => {
+    f.stage('main-entered')
+    f.stage('window-created')
+  }), (error: Error & { viewerEvidence?: { startupStages: Array<{ stage: string }> } }) => {
+    assert.match(error.message, /startup stage/u)
+    assert.deepEqual(Array.from(error.viewerEvidence?.startupStages ?? [], value => value.stage), ['main-entered'])
+    return true
+  })
+  assert.equal(f.observedTimeout(), 10000)
+  assert.equal(f.stopped(), 1)
+})
+
+test('the viewer startup deadline includes original-process observation', async () => {
+  const late = viewerStartupFixture()
+  await assert.rejects(late.run(() => {
+    late.advance(10001)
+    late.ready()
+  }), /startup deadline/u)
+  assert.equal(late.observedTimeout(), undefined)
+  assert.equal(late.stopped(), 1)
+
+  const stuck = viewerStartupFixture({ timeOutObserver: true })
+  await assert.rejects(stuck.run(() => new Promise(() => {})), /startup deadline/u)
+  assert.equal(stuck.observedTimeout(), undefined)
+  assert.equal(stuck.stopped(), 1)
+})
+
 function registrationFixture(t: import('node:test').TestContext, scenario = 'success') {
   const root = realpathSync(mkdtempSync('/tmp/raycast-packaged-desktop.noindex-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
