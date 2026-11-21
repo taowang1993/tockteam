@@ -185,14 +185,35 @@ function signalRoot(child, state, signal) {
   try { child.kill(signal) } catch (error) { if (error.code !== 'ESRCH') throw error }
 }
 
-function signalMembers(rows, signal) {
+function signalMembers(rows, signal, delivered) {
   // The caller supplies a fresh identity-matched census; no await separates checks from signals.
   const errors = []
   for (const row of rows) {
     mutation++
-    try { process.kill(row.pid, signal) } catch (error) { if (error.code !== 'ESRCH') errors.push(error) }
+    try {
+      process.kill(row.pid, signal)
+      delivered?.set(row.pid, row)
+    } catch (error) { if (error.code !== 'ESRCH') errors.push(error) }
   }
   if (errors.length) throw new AggregateError(errors, 'Owned child signals failed')
+}
+
+async function confirmGroupExit(groupPid, members, killRecipients) {
+  // The root's close event can precede the OS reaping a descendant that received SIGKILL.
+  for (const delay of [0, 25, 75, 150]) {
+    if (delay) await new Promise(resolve => setTimeout(resolve, delay))
+    const rows = await census()
+    const remaining = [...rows.values()].filter(row => {
+      const saved = members.get(row.pid)
+      return row.pgid === groupPid || (saved && (!row.birth || row.birth === saved.birth))
+    })
+    if (!remaining.length) return
+    if (!remaining.every(row => {
+      const recipient = killRecipients.get(row.pid)
+      return recipient && same(recipient, row)
+    })) break
+  }
+  throw Error('Trusted command descendants did not stop or their ownership is unknown')
 }
 
 /** Retire actual handles and observed descendants; uncertainty keeps the caller's custody fence. */
@@ -217,7 +238,10 @@ export function stopOwnedChild(child, graceMs = 500, group = false) {
       try { return await census() } catch (error) { errors.push(error); return undefined }
     }
     const rootSignal = signal => { try { signalRoot(child, owned, signal) } catch (error) { errors.push(error) } }
-    const memberSignal = (rows, signal) => { try { signalMembers(capture(child, owned, rows), signal) } catch (error) { errors.push(error) } }
+    const killRecipients = new Map()
+    const memberSignal = (rows, signal, delivered) => {
+      try { signalMembers(capture(child, owned, rows), signal, delivered) } catch (error) { errors.push(error) }
+    }
     const registeredGroup = group && owned.detached && Number.isSafeInteger(child.pid) && child.pid > 1
     if (group && !registeredGroup) errors.push(Error('Detached child ownership was not registered at spawn'))
     if (registeredGroup) {
@@ -229,15 +253,10 @@ export function stopOwnedChild(child, graceMs = 500, group = false) {
     if (registeredGroup) { const after = await observe(); if (after) memberSignal(after, 'SIGTERM') }
     await waitClosed(owned, Math.max(0, Math.min(2000, graceMs)))
     rootSignal('SIGKILL')
-    if (registeredGroup) { const after = await observe(); if (after) memberSignal(after, 'SIGKILL') }
+    if (registeredGroup) { const after = await observe(); if (after) memberSignal(after, 'SIGKILL', killRecipients) }
     if (!await waitClosed(owned, 2000)) errors.push(Error('Trusted command did not close'))
     if (registeredGroup) {
-      const final = await observe()
-      if (final && ([...owned.members.values()].some(saved => {
-        const current = final.get(saved.pid)
-        return current !== undefined && (!current.birth || current.birth === saved.birth)
-      })
-        || [...final.values()].some(row => row.pgid === child.pid))) errors.push(Error('Trusted command descendants did not stop or their ownership is unknown'))
+      try { await confirmGroupExit(child.pid, owned.members, killRecipients) } catch (error) { errors.push(error) }
     }
     if (errors.length) throw new AggregateError(errors, 'Trusted command cleanup did not finish')
     owned.stopped = true; owned.groupStopped = group

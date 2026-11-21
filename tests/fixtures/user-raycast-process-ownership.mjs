@@ -36,7 +36,7 @@ class FakeAbortSignal {
 
 async function makeHarness(scenario = {}) {
   const events = [], numericCalls = [], spawnCalls = [], timers = new Map(), moduleCache = new Map()
-  let nextTimer = 1, child, releaseFirstSnapshot
+  let nextTimer = 1, child, releaseFirstSnapshot, snapshotsBeforeReap
   const groupPid = 42000
   const rows = []
   const processFake = {
@@ -52,6 +52,13 @@ async function makeHarness(scenario = {}) {
       if (scenario.processSignalFailure) throw Error('Injected positive-PID signal failure')
       if (pid > 0) {
         const index = rows.findIndex(row => row.pid === pid)
+        if (index >= 0 && pid === 42001 && scenario.reapAfterSnapshots !== undefined) {
+          if (signal === 'SIGKILL') {
+            snapshotsBeforeReap = scenario.reapAfterSnapshots
+            if (scenario.missingAtKill) throw Object.assign(Error('Signal target disappeared'), { code: 'ESRCH' })
+          }
+          return true
+        }
         if (index >= 0) rows.splice(index, 1)
       }
     },
@@ -91,6 +98,10 @@ async function makeHarness(scenario = {}) {
     }
     const text = snapshotText()
     events.push(rows.length ? 'ps.snapshot:rows' : 'ps.snapshot:empty')
+    if (snapshotsBeforeReap !== undefined && --snapshotsBeforeReap === 0) {
+      rows.splice(rows.findIndex(row => row.pid === 42001), 1)
+      snapshotsBeforeReap = undefined
+    }
     const publish = () => { done(null, text, ''); query.exitCode = 0; query.emit('close', 0, null) }
     if (scenario.holdFirstSnapshot && !releaseFirstSnapshot) releaseFirstSnapshot = publish
     else queueMicrotask(publish)
@@ -299,6 +310,32 @@ test('a current birth-matched descendant is stopped and absent before custody is
   const stopped = h.events.indexOf('writer.stopped')
   const released = h.events.indexOf('lease.release')
   assert.ok(closed >= 0 && absent > closed && stopped > absent && released > stopped, 'Root close and final absence precede writer and lease release')
+})
+
+test('cleanup waits for a signalled descendant to disappear from the process table', async () => {
+  const h = await makeHarness({ descendant: true, complete: false, reapAfterSnapshots: 1 })
+  const child = h.helper.spawnOwnedChild('/fake/tool', [], { detached: true })
+  await h.helper.stopOwnedChild(child, 0, true)
+  assert.deepEqual(h.numericCalls.map(call => call.signal), ['SIGTERM', 'SIGKILL'])
+  assert.ok(h.events.lastIndexOf('ps.snapshot:empty') > h.events.lastIndexOf('ps.snapshot:rows'))
+  assert.equal(h.helper.hasOwnedChildRetired(child, { group: true }), true)
+})
+
+test('cleanup retains the group when an already signalled descendant stays visible', async () => {
+  const h = await makeHarness({ descendant: true, complete: false, reapAfterSnapshots: Infinity })
+  const child = h.helper.spawnOwnedChild('/fake/tool', [], { detached: true })
+  await assert.rejects(h.helper.stopOwnedChild(child, 0, true))
+  assert.deepEqual(h.numericCalls.map(call => call.signal), ['SIGTERM', 'SIGKILL'])
+  assert.equal(h.helper.hasOwnedChildRetired(child, { group: true }), false)
+})
+
+test('a failed SIGKILL cannot qualify a later process-table row for the exit wait', async () => {
+  const h = await makeHarness({ descendant: true, complete: false, reapAfterSnapshots: 1, missingAtKill: true })
+  const child = h.helper.spawnOwnedChild('/fake/tool', [], { detached: true })
+  await assert.rejects(h.helper.stopOwnedChild(child, 0, true))
+  assert.deepEqual(h.numericCalls.map(call => call.signal), ['SIGTERM', 'SIGKILL'])
+  assert.equal(h.events.includes('ps.snapshot:empty'), false)
+  assert.equal(h.helper.hasOwnedChildRetired(child, { group: true }), false)
 })
 
 test('a descendant PID and UID reused after root stop is not signaled and keeps custody fenced', async () => {
