@@ -1,0 +1,200 @@
+{
+  "source": "c38e02095f9c3846b2be366b617191b7990f794a",
+  "parent": "1fec17b188b8f82bfcecb0d489a4fae0324a965c",
+  "previousSignedProduct": "5a3b296384242f5277a56e314fdefecaee9c223c",
+  "references": {
+    "tinycast": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "behavior": "docs/features/extensions.md lines 299–314",
+    "publicSdk": "2.0.3",
+    "review": "Independent review of the final Form and ActionPanel changes found no actionable defect."
+  },
+  "verified": [
+    "A single Form action exposes its platform shortcut. Additional actions and a lone interactive submenu remain keyboard-accessible.",
+    "A Form with no editable fields can invoke its primary action from the command region or Back to Search. Explicit bindings take precedence. A sibling Form cannot take the focused Form’s submit key through a direct action or a submenu.",
+    "The default submit chord on an identified macOS or Windows host requires exactly Command or Control, respectively. Explicit extension shortcuts retain their separate dispatch."
+  ],
+  "tests": {
+    "passed": 326,
+    "failed": 0,
+    "skipped": 0,
+    "typecheckExit": 0,
+    "log": [
+      {
+        "name": "visibility-red.tap",
+        "sha256": "db8904f2f7a3a78bb1f45ae3c60c6b86dcd7602a65667ed60ecae610dad3f0c3"
+      },
+      {
+        "name": "keys-red.tap",
+        "sha256": "f8a78b170fe55365c44539da77dcff425607d49b2460f489acd01a4539a6ced1"
+      },
+      {
+        "name": "scopes-red.tap",
+        "sha256": "919aca8fba32a6b2d98b15783e6ba5b60e97c925d676a492a8efad98dcde4238"
+      },
+      {
+        "name": "submenu-scope-red.tap",
+        "sha256": "a7b7322d8f42741dc6c533277a8f7cef772cb674493f1451424e9af3165fa01c"
+      },
+      {
+        "name": "platform-red.tap",
+        "sha256": "298825d5b38d2d52f57711d92abe065c456ff145ce7b3922fe6713234cc476d3"
+      },
+      {
+        "name": "accepted-focused.tap",
+        "sha256": "9f07685ad772c161abf8f926d11ab49a1064c4c4c5f5902736876cc2b144074d"
+      },
+      {
+        "name": "accepted-types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "browser": {
+    "scope": "Production command renderer in headless Chromium on macOS, with a first-party bridge. Physical keys, VoiceOver and installed Electron execution remain unverified for this change.",
+    "mode": "Dark appearance, 1512 × 949 CSS pixels at 2× scale",
+    "observations": {
+      "platform": "MacIntel",
+      "empty": {
+        "directActions": 0,
+        "triggerVisible": false,
+        "cmdKExpanded": "false",
+        "menuVisibleAfterCmdK": false
+      },
+      "single": {
+        "directActions": [
+          {
+            "id": "primary-action",
+            "title": "Run Primary",
+            "aria": "Meta+Enter",
+            "hint": "⌘ ↵",
+            "visible": true
+          }
+        ],
+        "triggerVisible": false,
+        "menuVisible": false,
+        "cmdKExpanded": "false"
+      },
+      "multiple": {
+        "directActions": [
+          {
+            "id": "primary-action",
+            "title": "Run Primary",
+            "aria": "Meta+Enter",
+            "hint": "⌘ ↵",
+            "visible": true
+          },
+          {
+            "id": "secondary-action",
+            "title": "Run Secondary",
+            "aria": null,
+            "hint": null,
+            "visible": true
+          }
+        ],
+        "triggerVisible": true,
+        "menuVisible": true,
+        "menuItems": [
+          {
+            "title": "Run Primary",
+            "selected": true
+          },
+          {
+            "title": "Run Secondary",
+            "selected": false
+          }
+        ],
+        "selectedSecondaryByArrowDown": true
+      },
+      "collapsed": {
+        "directActions": [
+          {
+            "id": "primary-action",
+            "title": "Run Primary",
+            "aria": "Meta+Enter",
+            "hint": "⌘ ↵",
+            "visible": true
+          }
+        ],
+        "triggerVisible": false,
+        "menuVisible": false
+      },
+      "actionEvents": [
+        {
+          "eventId": "primary-action",
+          "revision": 1,
+          "sessionId": "primary-footer-session"
+        },
+        {
+          "eventId": "secondary-action",
+          "revision": 2,
+          "sessionId": "primary-footer-session"
+        }
+      ],
+      "bridgeLifecycle": [
+        "launching",
+        "ready",
+        "patch",
+        "outcome"
+      ]
+    },
+    "supervisedRuns": [
+      {
+        "watchPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/form-primary-footer.noindex-BBk59Y/browser-prep/watch-rNOvzd/watch.json",
+        "watchSha256": "64ff5f77fefd08045ab15de232e6b50613a61f47da539f5208cd4ccbd3be739d",
+        "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/form-primary-footer.noindex-BBk59Y/browser-prep/run-pdhof8/result.json",
+        "resultSha256": "1506341bf861cf2059e9512b429647ef37569044cbb9736840b087b5e64033c1",
+        "actors": 6,
+        "observedBrowser": false,
+        "removed": [
+          {
+            "name": "profile",
+            "entries": 72
+          },
+          {
+            "name": "tmp",
+            "entries": 1
+          }
+        ]
+      },
+      {
+        "watchPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/form-primary-footer.noindex-BBk59Y/browser-prep/watch-GLOxMw/watch.json",
+        "watchSha256": "26977dc9311017e89e1890e2212dc75358cc0ce60f0ef39618476384a9fd58e1",
+        "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/form-primary-footer.noindex-BBk59Y/browser-prep/run-nlmeuv/result.json",
+        "resultSha256": "9933ed9256840808f10346268db895fe21902bd2cc242da382722bc17a90f913",
+        "actors": 6,
+        "observedBrowser": true,
+        "removed": [
+          {
+            "name": "profile",
+            "entries": 72
+          },
+          {
+            "name": "tmp",
+            "entries": 1
+          }
+        ]
+      }
+    ],
+    "initialSupervisor": "The initial browser sequence passed. Its supervisor exited 1 because it did not retain an independent observation of the browser launch flags. The second run observed the owned browser live and exited 0.",
+    "captures": [
+      {
+        "name": "single-form-action-mac-dark-1512x949@2.png",
+        "width": 3024,
+        "height": 1898,
+        "sha256": "b86ce41d22aa8f2a2b6f5dfda8d41919b80c49fb291a3de30982b009fa31c719"
+      },
+      {
+        "name": "multiple-form-actions-secondary-selected-mac-dark-1512x949@2.png",
+        "width": 3024,
+        "height": 1898,
+        "sha256": "39edf44feec01f4730c4ecd9618f63c182290dfbbb58a5137149d1a5a31b2808"
+      },
+      {
+        "name": "collapsed-single-form-action-mac-dark-1512x949@2.png",
+        "width": 3024,
+        "height": 1898,
+        "sha256": "6bb9ef06d5cd10517fc0f49345fe7bd507faa6c2ebbf9904b6b543d056575c7a"
+      }
+    ]
+  }
+}
