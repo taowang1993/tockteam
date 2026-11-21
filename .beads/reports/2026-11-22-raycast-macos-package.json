@@ -1,0 +1,67 @@
+{
+  "revision": "c3a4acf52c18c2beece4c3581ba57e0d085b04bb",
+  "platform": "macOS arm64",
+  "productVersion": "0.1.14",
+  "source": {
+    "tests": 7564,
+    "pass": 7515,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0,
+    "heldFiles": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ],
+    "eligibleFiles": 1079,
+    "defaultFiles": 1082,
+    "receiptSha256": "ff2be12bc93e99ea6899e2a517f0103ff8d83c94dce506566f2379ece1e75c6e"
+  },
+  "build": {
+    "reproduced": true,
+    "comparedFiles": 208,
+    "stagedEntries": 292383,
+    "nodePreserved": true,
+    "receiptSha256": "9d268e12d533f8266d6a898d461a046f4b5de0acd42f80805bcbf076558517c6"
+  },
+  "package": {
+    "version": "0.1.14",
+    "adHocSignatureVerified": true,
+    "verifiedAssets": 66,
+    "noticesVerified": true,
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "d9e58b7e3c5705e8d81cac56798dc0ce72ca90cc8cef29c14b45100c52cf9b4d",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102458695
+    },
+    "resultSha256": "e2d35dc817b6c598f2afa7d67fdd07eb82d349457a8bf672335cdb775239aa31",
+    "acceptanceSha256": "d1637d8b7b28faedcf4921ecf71dfc36ad21ac037a92cf8f7427e18b98793837",
+    "independentReviewSha256": "b9d599e4880aa90d154e51e41ee426ea66be17bfc99c021b8da63e3bca5f07ff"
+  },
+  "firstAttempt": {
+    "phase": "copying-private-runtime",
+    "childSignal": "SIGTERM",
+    "observedProcessGroupRetired": true,
+    "reason": "macOS started SecurityAgent. Its requesting app could not be determined.",
+    "producedPackage": false,
+    "originalReviewSha256": "775ba31e07c771f10a36bf833d265dd5829df1996538ac6d61bfbee960bfefc2"
+  },
+  "completedAttempt": {
+    "workerExit": 0,
+    "supervisorExit": 1,
+    "originalGroupRetired": true,
+    "allRecordedProcessesExited": true,
+    "temporaryCleanup": "The wrapper reported an empty jiti directory. The directory and its empty parent were removed after identity checks. The original wrapper exit was preserved.",
+    "workerReceiptSha256": "9ee2f90c9417e04148694e1ea4f59e324b9532f4e7478495cba9139f509f56e8",
+    "supervisorReceiptSha256": "5dfd3e697e2a54ececd39560c816934b394a513d67339a66d4e9dec6f219f4c6",
+    "cleanupReceiptSha256": "1cec3a43caf336bcc997a68c8f4c4a91081de1d6d742a565db9dc940ea50d525"
+  },
+  "installedInThisRun": false,
+  "launchedInThisRun": false,
+  "notarized": false,
+  "wholeGoalComplete": false
+}
