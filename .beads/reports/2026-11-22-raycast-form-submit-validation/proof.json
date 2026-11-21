@@ -1,0 +1,73 @@
+{
+  "source": "43f921db96e5bf133fe1e9299a59d7d7538bb41a",
+  "parent": "6f297d5dc63cf724044887067201370af0e33901",
+  "clause": 24,
+  "documentation": "https://developers.raycast.com/api-reference/user-interface/form#validation",
+  "behavior": "A field error prevents the Form submit callback and saved-value writes. Clearing or removing the invalid fields permits a retry. Sibling forms remain independent.",
+  "sourceChecks": [
+    {
+      "name": "Approved extension worker and host manager",
+      "before": "The invalid form called onSubmit and changed the result to fr.",
+      "beforeExit": 1,
+      "afterExit": 0
+    },
+    {
+      "name": "Command renderer",
+      "before": "The renderer dispatched a submit event while a field had an error.",
+      "beforeExit": 1,
+      "afterExit": 0
+    }
+  ],
+  "verification": [
+    {
+      "command": ".stage/node-runtime/bin/node --test --test-concurrency=2 tests/user-raycast-form*.test.ts",
+      "passed": 221,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": ".stage/node-runtime/bin/node --test --test-concurrency=2 tests/user-raycast-action-panel*.test.ts tests/user-raycast-action-shortcuts.test.ts tests/user-raycast-submenu*.test.ts tests/user-raycast-date-controls-renderer.test.ts tests/user-raycast-date-expression-renderer.test.ts tests/user-raycast-pick-date-renderer.test.ts",
+      "passed": 94,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit",
+      "exit": 0
+    }
+  ],
+  "signedAppRevision": "5a3b296384242f5277a56e314fdefecaee9c223c",
+  "logDirectory": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/form-submit-validation.noindex-tkopb1",
+  "logSha256": {
+    "worker-red.tap": "abb831cfbe1b2a3c188cea15debb29b5c06263cf1a9418122a2a19b20bffe75b",
+    "worker-green.tap": "a407283384e937ee9f2de841a89119cc72e1a49c7120969e02805505015d212a",
+    "renderer-red.tap": "f3bf5f516d14208407e43ba49e0876141a7554da84fd43b9531e46a0ddc4e9de",
+    "renderer-green.tap": "b7703f930bae2c61146aebd9da9fb14fd135cbca07bfa2579381ad393b25aae2",
+    "forms.tap": "564a1135a109dd4176912e183b0e5aaa35debc4da7b61c94e05274bbed147f45",
+    "related.tap": "569e6ee3704fb7aba8a92414d3122bd0d8b87e8f2918892d0236c2b1b0d763e1",
+    "typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "headlessRenderer": {
+    "scope": "Production command renderer and launcher theme in headless Chromium with an isolated test bridge.",
+    "scene": "Form field validation",
+    "geometry": {
+      "css": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    "originalEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/form-submit-validation.noindex-tkopb1/browser-prep/run-DxhMdx/result.json",
+    "resultSha256": "a155941479d2d2ac7d7e13e49165dbe48bbbbcee3730f54347846e5558fde128",
+    "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/form-submit-validation.noindex-tkopb1/browser-watch-pe9fH6/watch.json",
+    "supervisorSha256": "cd765bff8708724df664df05e3318a6ad72f0829f27e5ccd0a75a554d87d1c29",
+    "correctedActionCount": 1,
+    "focusedField": "Name",
+    "screenshot": "form-validation.png",
+    "screenshotSha256": "492eeff47ba0f8c30d2f8e2e09cd348929cbc8b962482d306e6255e40601672f"
+  }
+}

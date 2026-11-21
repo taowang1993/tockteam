@@ -6,6 +6,8 @@
 
 The SDK Toast item closed after a review of its three installed-app checks and a fresh run of all 120 Toast tests. Those checks verified both action callbacks, dismissal, expiry, and suppression in background and menu commands. The final release check still covers physical keyboard operation and VoiceOver announcements. [Toast Actions](../launcher-current-sdk-toast/report.md) · [Expiry](../launcher-current-sdk-toast-expiry/report.md) · [Menu Suppression](../launcher-current-sdk-toast-menu-suppression/report.md)
 
+Source `43f921db` fixes form submission when a field has an error. An isolated extension verified that the submit callback waits for correction and that a failed attempt preserves the saved choice. Headless Chromium verified that focus returns to the invalid field and that a corrected retry sends exactly one action. All 315 focused tests and TypeScript passed. The signed Mac app contains the earlier `5a3b2963` revision. [Verification](../2026-11-22-raycast-form-submit-validation/proof.json) · [Focused Field Screenshot](../2026-11-22-raycast-form-submit-validation/form-validation.png)
+
 The ledger tracks 131 clauses across 37 groups. It contains 116 evidence entries, with desktop-app evidence for 90 clauses and installed-app evidence for 83. The scope includes three explicit exclusions and six adjacent launcher controls.
 
 The November 13 snapshot counted 13 unfinished families. Two have since closed. Extension commands can close their own launcher window, and the clipboard family covering clear and structured copies has met its criteria.
