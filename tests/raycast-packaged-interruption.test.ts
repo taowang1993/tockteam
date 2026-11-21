@@ -135,7 +135,7 @@ const sandbox = {
   reviewedInstalled, systemUrlPermissionOnly, securityAgentAppeared, privateInstall,
   asar, nativePath, sourceAsar, sourceNative, asarSha256, nativeSha256, pkg,
   protectedFiles, stop, report, createPackagedProofProgress, join, console, Date,
-  setupOwnership, runtimeApp, ownedFilePickerOnly, preferencePickersOnly: false,
+  setupOwnership, runtimeApp, ownedFilePickerOnly, preferencePickersOnly: false, keyboardSessionOnly: false,
   ownedApplicationOpenOnly: false, ownedViewer: undefined, scene: 'owned-file-picker',
   pendingOwnedFilePickerSetup, pendingOwnedFilePickerProfileRoot,
   AbortController, AbortSignal,

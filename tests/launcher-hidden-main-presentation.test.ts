@@ -7,6 +7,7 @@ import {
   LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV,
   LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV,
   LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV,
+  LAUNCHER_OWNED_KEYBOARD_SESSION_FOREGROUND_APPROVED_ENV,
   LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV,
   resolveLauncherProofMode,
 } from '../src/launcher-proof-mode.ts'
@@ -50,7 +51,7 @@ async function evaluateConfig(env: Record<string, string | undefined> = {}, patc
   const fakeProcess = { argv: patch.argv ?? ['electron'], env: { ...env }, connected: patch.connected ?? true, send: () => true, platform: 'linux' }
   const app = { isPackaged: patch.packaged ?? false, commandLine: { appendSwitch: () => {}, hasSwitch: () => false, getSwitchValue: () => '' } }
   const context = { app, process: fakeProcess, launcherPackagedSmokeEnabled: false,
-    LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV, LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV,
+    LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV, LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, LAUNCHER_OWNED_KEYBOARD_SESSION_FOREGROUND_APPROVED_ENV, LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV,
     resolveLauncherProofMode: proofResolver }
   const prefix = `const launcherPackagedSmokeEnabled = ${patch.packagedSmoke ?? false};\n`
   vm.runInNewContext(transpile(prefix + extracted + '\nglobalThis.__result = launcherProofMode;'), context, { timeout: 1000 })

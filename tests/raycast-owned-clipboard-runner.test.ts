@@ -60,7 +60,7 @@ test('the installed clipboard runner supplies a canonical private profile admitt
   const root = '/private/owned-installation/transition.noindex', expected = '/private/tmp/raycast-packaged-desktop.noindex-Clip1'
   const ordinary = { ownedWindowCloseOnly: false, ownedWindowOptionsOnly: false, ownedFinderArtworkOnly: false,
     ownedFinderPresentationsOnly: false, ownedHudOnly: false, commandPreferencesOnly: false, ownedClipboardOnly: false,
-    ownedFilePickerOnly: false, preferencePickersOnly: false, preferencePickersPreviewOnly: false,
+    ownedFilePickerOnly: false, preferencePickersOnly: false, preferencePickersPreviewOnly: false, keyboardSessionOnly: false,
     privateInstall: {}, root,
     mkdtempSync: (prefix: string) => { assert.equal(prefix, '/tmp/raycast-packaged-desktop.noindex-'); return expected },
     realpathSync: (path: string) => path }
