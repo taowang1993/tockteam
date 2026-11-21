@@ -4192,6 +4192,56 @@
       "wholeAppBuiltFromCurrentSource": false,
       "observation": "Accepted retained manual values/cancel plus native window-focus/document-sheet modality and timeout/owner-close/standalone-replacement teardown.",
       "limit": "The combined35497 aggregate remains FAILED; only its owner-close subcase counts. No new run, current-package native proof, control/default/physical focus, VoiceOver, broader human or full-feature/goal acceptance."
+    },
+    "native-preference-picker-partial-outcomes": {
+      "clauses": [
+        66,
+        67
+      ],
+      "limit": "Partial manual native preference-picker outcomes only. The original run remains a whole-run failure (outer exit 1, checksPassed false) at the sample-root seal assertion. This does not establish normal app quit, a native cancel event, cold reopen, openExtensionPreferences, default behavior, password/sensitive preference ownership, physical display, VoiceOver, or full preferences acceptance.",
+      "observation": "One approved run at source revision 085f722 manually exercised file, folder, application, and Cancel choices, saved the scalar paths, read back the exact fixture values through the first-party SDK Application command, and used Back to retire the sole command child. The run found an extra 6,148-byte .DS_Store; its creator is untraced and the observed sample-root link-count change has no established cause. A separate ca51d1a source/test guard fix passed focused checks but did not replay or promote this run.",
+      "evidenceHead": "085f722b62cf7461114dd68663df70200bb767d3",
+      "verification": {
+        "bytes": 11833,
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-21-raycast-native-preference-pickers/proof.json",
+        "sha256": "071543f329958488bcf0909f2b6a3dc64bc89ef86125904a3c47954c5336f69e"
+      },
+      "report": {
+        "bytes": 1953,
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-21-raycast-native-preference-pickers/report.md",
+        "sha256": "d0ea05d769bcd1c894143a91992d817b358c10f3d0e3b641e82711014916726f"
+      },
+      "review": {
+        "bytes": 1278,
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-21-raycast-native-preference-pickers/review.json",
+        "sha256": "361ba574176cb8df3159a0fb1d5e5464bb9191cc64abb1e11612585d62089711",
+        "confirmedMaterialFindings": 0
+      },
+      "archiveManifest": {
+        "bytes": 16760,
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-21-raycast-native-preference-pickers/archive-manifest.json",
+        "sha256": "3c7d2556efc46fd6d42886078744763c866747b3458f2e8dc88217a9aef10c02",
+        "originals": 22,
+        "allowlistedPngs": 7
+      },
+      "sourceRevision": "085f722b62cf7461114dd68663df70200bb767d3",
+      "laterSourceFix": {
+        "revision": "ca51d1a5d27d1eb03c2e79f6174bf438859c6e8d",
+        "verificationPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/sample-metadata-guard-fix-verification.json",
+        "verificationSha256": "408829605174e92408a39d66443342eb9337f47950fe86ad57d8d0dd693f9db2",
+        "replayedNativeRun": false,
+        "promotesOriginalRun": false
+      },
+      "partialCoverage": true,
+      "status": "partial",
+      "tier": "installed",
+      "originalOuterExit": 1,
+      "originalChecksPassed": false,
+      "originalWholeRunPassed": false,
+      "cleanupPassed": true,
+      "normalAppExitVerified": false,
+      "nativeCancelEventObserved": false,
+      "metadataCreatorTraced": false
     }
   },
   "clauses": [
@@ -8567,7 +8617,8 @@
         ]
       },
       "otherReceipts": [
-        "retained-signed-preferences-refresh"
+        "retained-signed-preferences-refresh",
+        "native-preference-picker-partial-outcomes"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8661,7 +8712,8 @@
       "otherReceipts": [
         "current-signed-command-preferences-package",
         "retained-signed-preferences-refresh",
-        "current-6f6d-source-package-and-private-install"
+        "current-6f6d-source-package-and-private-install",
+        "native-preference-picker-partial-outcomes"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15404,6 +15456,30 @@
     "clauseAcceptanceStatusesChanged": false,
     "totalsChanged": false,
     "globalReleaseAndHumanGatesRemainOpen": true,
+    "wholeGoalComplete": false
+  },
+  "nativePreferencePickersPartialAmendment": {
+    "clauseAcceptanceStatusesChanged": false,
+    "partialClauses": [
+      66,
+      67
+    ],
+    "excludedClauses": [
+      65,
+      68
+    ],
+    "onlyOtherReceiptsAppended": true,
+    "priorLedger": {
+      "bytes": 744579,
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+      "sha256": "77cc146f6a0202b13fc67102e710944709221ee477540eda08dda8ba87000c66"
+    },
+    "evidenceHead": "085f722b62cf7461114dd68663df70200bb767d3",
+    "receipt": "native-preference-picker-partial-outcomes",
+    "sourceAuditReexecuted": false,
+    "totalsChanged": false,
+    "anchorsChanged": false,
+    "scopeChanged": false,
     "wholeGoalComplete": false
   }
 }
