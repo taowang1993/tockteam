@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import fs, { appendFileSync, lstatSync, mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import fs, { appendFileSync, lstatSync, mkdirSync, mkdtempSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { syncBuiltinESMExports } from 'node:module'
 import { join } from 'node:path'
 import { EventEmitter } from 'node:events'
@@ -34,6 +34,42 @@ test('chooser and explicit-open preparations cannot be interchanged', t => {
   assert.throws(() => runtime.readOwnedApplicationOpenPreparation(foreign.path, foreign.sha256, { variant: 'foreign' }), /variant/u)
   assert.equal(runtime.readOwnedApplicationOpenPreparation(chooser.path, chooser.sha256, { variant: 'open-with' }).variant, 'open-with')
   assert.equal(runtime.readOwnedApplicationOpenPreparation(explicit.path, explicit.sha256).variant, undefined)
+})
+
+test('the Applications location admits only the original sealed Open With viewer', t => {
+  const root = realpathSync(mkdtempSync('/tmp/raycast-packaged-desktop.noindex-'))
+  const home = realpathSync(mkdtempSync('/tmp/owned-open-with-home-'))
+  t.after(() => { rmSync(root, { recursive: true, force: true }); rmSync(home, { recursive: true, force: true }) })
+  const previousHome = process.env.HOME
+  process.env.HOME = home
+  t.after(() => { if (previousHome === undefined) delete process.env.HOME; else process.env.HOME = previousHome })
+  const app = join(root, 'owned-viewer', 'TockLauncher File Check.app')
+  const executable = join(app, 'Contents', 'MacOS', 'Electron')
+  const applications = join(home, 'Applications')
+  const relocated = join(applications, 'TockLauncher File Check.app')
+  mkdirSync(join(app, 'Contents', 'MacOS'), { recursive: true, mode: 0o700 })
+  mkdirSync(applications, { mode: 0o700 })
+  writeFileSync(executable, 'Unit fixture, never launched.\n', { mode: 0o700 })
+  const receipt = join(home, 'preparation.json')
+  const prepared = { schema: 'owned-application-open-preparation/v1', home, variant: 'open-with',
+    appLaunched: false, nativeAcceptance: false, root: directoryIdentity(root),
+    viewer: { app, executable, identity: directoryIdentity(app), bundle: fingerprintMacBundle(app), signatureVerified: true } }
+  const bytes = JSON.stringify(prepared) + '\n'
+  writeFileSync(receipt, bytes, { flag: 'wx', mode: 0o600 })
+  const readActive = () => runtime.readOwnedApplicationOpenPreparation(receipt, hash(bytes), { variant: 'open-with', atApplications: true })
+  assert.throws(readActive)
+  renameSync(app, relocated)
+  const active = readActive()
+  assert.equal(active.root.path, root)
+  assert.equal(active.viewer.app, relocated)
+  assert.equal(active.viewer.executable, join(relocated, 'Contents', 'MacOS', 'Electron'))
+  assert.equal(active.viewer.identity.ino, prepared.viewer.identity.ino)
+  assert.doesNotThrow(() => runtime.assertOwnedApplicationViewerCurrent(active))
+  assert.throws(() => runtime.readOwnedApplicationOpenPreparation(receipt, hash(bytes), { variant: 'open-with' }))
+  renameSync(relocated, relocated + '.held')
+  mkdirSync(join(relocated, 'Contents', 'MacOS'), { recursive: true, mode: 0o700 })
+  writeFileSync(join(relocated, 'Contents', 'MacOS', 'Electron'), 'Unit fixture, never launched.\n', { mode: 0o700 })
+  assert.throws(readActive, /identity/u)
 })
 
 test('a prepared native viewer is admitted only with its original private root, sealed bundle and pinned receipt', t => {

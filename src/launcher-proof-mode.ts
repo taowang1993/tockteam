@@ -45,6 +45,10 @@ export const LAUNCHER_OWNED_OPEN_WITH_FIXTURE = Object.freeze({
   command: 'show',
   digest: 'aacd60cb93eb1784bbc79945645ac3294419a01bc6819933c77ac1a35dadd344',
 })
+
+export function ownedOpenWithProofViewerPath(home: string): string {
+  return join(home, 'Applications', 'TockLauncher File Check.app')
+}
 export const LAUNCHER_OWNED_CLIPBOARD_FIXTURE = Object.freeze({
   extensionId: 'owned-clipboard-proof',
   command: 'show',

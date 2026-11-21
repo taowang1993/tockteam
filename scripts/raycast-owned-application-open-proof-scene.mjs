@@ -5,6 +5,7 @@ import { dirname, isAbsolute, join, normalize } from 'node:path'
 import { digestFiles } from '../src/user-raycast-bundle-files.ts'
 import { UserRaycastFiles } from '../src/user-raycast-file-modes.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
+import { ownedOpenWithProofViewerPath } from '../src/launcher-proof-mode.ts'
 
 const extensionId = 'owned-application-open-proof'
 const command = 'show'
@@ -160,11 +161,12 @@ function assertCanonicalAbsolutePath(value, label) {
   }
 }
 
-function validateViewerPath(userData, viewerPath) {
+function validateViewerPath(userData, viewerPath, variant, home) {
   assertCanonicalAbsolutePath(userData, 'User data path')
   assertCanonicalAbsolutePath(viewerPath, 'Viewer application path')
   if (!viewerPath.endsWith('.app')) throw new Error('Viewer application path must end in .app')
-  const expected = join(dirname(userData), 'owned-viewer', viewerBundleName)
+  if (variant === 'open-with') assertCanonicalAbsolutePath(home, 'Home directory')
+  const expected = variant === 'open-with' ? ownedOpenWithProofViewerPath(home) : join(dirname(userData), 'owned-viewer', viewerBundleName)
   if (viewerPath !== expected) throw new Error('Viewer path must be the owned viewer application path')
 }
 
@@ -175,10 +177,10 @@ function assertPrivateDirectory(path) {
 }
 
 /** Prepare only inert, deterministic first-party bytes and their typed install metadata. */
-export function prepareOwnedApplicationOpenProof(fixture, userData, { viewerPath, variant } = {}) {
+export function prepareOwnedApplicationOpenProof(fixture, userData, { viewerPath, variant, home = process.env.HOME } = {}) {
   const files = fixtureFiles(variant)
   const selected = variant === 'open-with' ? LAUNCHER_OWNED_OPEN_WITH_PROOF_FIXTURE : LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FIXTURE
-  validateViewerPath(userData, viewerPath)
+  validateViewerPath(userData, viewerPath, variant, home)
   assertCanonicalAbsolutePath(fixture, 'Fixture path')
   for (const path of [fixture, userData]) assertPrivateDirectory(path)
   assert.deepEqual(readdirSync(fixture), [], 'Owned application fixture directory must be empty')

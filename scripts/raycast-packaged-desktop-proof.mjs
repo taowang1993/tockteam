@@ -659,7 +659,7 @@ async function main(){
   const nativeOwnerScene=(nativeOwnerOnly||nativeQuitOnly)?await import('./raycast-native-owner-proof-scene.mjs'):undefined
   const nativeOwnerModule=(nativeOwnerOnly||nativeQuitOnly)?nativeOwnerScene.readPrivateNativeOwnerModule(values['native-owner-module'],values['native-owner-module-sha256']):undefined
   const nativeQuitScene=nativeQuitOnly?await import('./raycast-native-quit-proof-scene.mjs'):undefined
-  const ownedApplicationOpenPreparation=ownedApplicationOpenOnly?readOwnedApplicationOpenPreparation(values['owned-application-open-prepared'],values['owned-application-open-prepared-sha256'],{variant:scene==='owned-open-with'?'open-with':undefined}):undefined
+  const ownedApplicationOpenPreparation=ownedApplicationOpenOnly?readOwnedApplicationOpenPreparation(values['owned-application-open-prepared'],values['owned-application-open-prepared-sha256'],{variant:scene==='owned-open-with'?'open-with':undefined,atApplications:scene==='owned-open-with'}):undefined
   const ownedFilePickerScene=ownedFilePickerOnly?await import('./raycast-owned-file-picker-proof-scene.mjs'):undefined
   const preferencePickerScene=preferencePickersOnly?await import('./raycast-preference-picker-proof-scene.mjs'):undefined
   const ownedFilePickerNativeMode=ownedFilePickerNativeTimeout||ownedFilePickerNativeInterruption!==undefined

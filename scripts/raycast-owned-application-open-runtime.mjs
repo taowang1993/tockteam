@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readSync, readdirSync, realpathSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
-import { selectOwnedOpenWithProofApplications } from '../src/launcher-proof-mode.ts'
+import { ownedOpenWithProofViewerPath, selectOwnedOpenWithProofApplications } from '../src/launcher-proof-mode.ts'
 import { snapshotUserRaycastApplications } from '../src/user-raycast-contract.ts'
 import { fingerprintMacBundle } from './raycast-private-bundle.mjs'
 import { prepareSmokeEnvironmentRoots, smokeEnvironment, waitFor } from './launcher-packaged-smoke.mjs'
@@ -12,6 +12,17 @@ import { OWNED_APPLICATION_OPEN_DOCUMENT_BASENAME, OWNED_APPLICATION_OPEN_DOCUME
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 const directoryIdentity = path => { const s = lstatSync(path); return { path, dev: s.dev, ino: s.ino, uid: s.uid, mode: s.mode & 0o777 } }
+const stagedViewerPath = root => join(root, 'owned-viewer', 'TockLauncher File Check.app')
+
+function viewerPathForPreparation(prepared) {
+  if (prepared.atApplications !== true) return stagedViewerPath(prepared.root.path)
+  assert.equal(prepared.variant, 'open-with')
+  const path = ownedOpenWithProofViewerPath(prepared.home)
+  const parent = dirname(path), stat = lstatSync(parent)
+  assert.ok(stat.isDirectory() && stat.uid === prepared.root.uid && (stat.mode & 0o022) === 0)
+  assert.equal(realpathSync(parent), parent)
+  return path
+}
 
 export function assertOwnedApplicationViewerCurrent(prepared) {
   const { root, viewer } = prepared
@@ -19,7 +30,7 @@ export function assertOwnedApplicationViewerCurrent(prepared) {
   assert.equal(realpathSync(root.path), root.path)
   assert.deepEqual(directoryIdentity(root.path), root, 'Prepared profile root identity changed')
   assert.ok(lstatSync(root.path).isDirectory() && root.uid === process.getuid() && root.mode === 0o700)
-  assert.equal(viewer.app, join(root.path, 'owned-viewer', 'TockLauncher File Check.app'))
+  assert.equal(viewer.app, viewerPathForPreparation(prepared))
   assert.equal(viewer.executable, join(viewer.app, 'Contents', 'MacOS', 'Electron'))
   assert.equal(realpathSync(viewer.app), viewer.app)
   assert.deepEqual(directoryIdentity(viewer.app), viewer.identity, 'Prepared viewer identity changed')
@@ -29,8 +40,9 @@ export function assertOwnedApplicationViewerCurrent(prepared) {
 }
 
 /** File-only admission; this verifies no macOS delivery or application execution. */
-export function readOwnedApplicationOpenPreparation(path, expectedSha256, { variant } = {}) {
+export function readOwnedApplicationOpenPreparation(path, expectedSha256, { variant, atApplications = false } = {}) {
   assert.ok(variant === undefined || variant === 'open-with', 'Unknown application-open preparation variant')
+  assert.ok(!atApplications || variant === 'open-with', 'Applications location is only for Open With')
   assert.match(expectedSha256 ?? '', /^[a-f0-9]{64}$/u)
   assert.equal(resolve(path), path); assert.equal(realpathSync(path), path)
   const fd = openSync(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
@@ -59,10 +71,21 @@ export function readOwnedApplicationOpenPreparation(path, expectedSha256, { vari
   assert.equal(prepared.appLaunched, false); assert.equal(prepared.nativeAcceptance, false)
   assert.equal(prepared.home, process.env.HOME); assert.equal(typeof prepared.home, 'string')
   assert.equal(prepared.viewer.signatureVerified, true)
-  assertOwnedApplicationViewerCurrent(prepared)
+  assert.equal(prepared.atApplications, undefined, 'Preparation must describe the original staged viewer')
+  const staged = stagedViewerPath(prepared.root.path)
+  assert.equal(prepared.viewer.app, staged)
+  assert.equal(prepared.viewer.identity.path, staged)
+  assert.equal(prepared.viewer.executable, join(staged, 'Contents', 'MacOS', 'Electron'))
+  const app = atApplications ? ownedOpenWithProofViewerPath(prepared.home) : staged
+  const active = atApplications ? { ...prepared, atApplications: true,
+    viewer: { ...prepared.viewer, app, executable: join(app, 'Contents', 'MacOS', 'Electron'),
+      identity: { ...prepared.viewer.identity, path: app } } } : prepared
+  assertOwnedApplicationViewerCurrent(active)
   assert.deepEqual(readdirSync(prepared.root.path), ['owned-viewer'], 'Prepared profile contents changed before launch')
-  assert.deepEqual(readdirSync(join(prepared.root.path, 'owned-viewer')), ['TockLauncher File Check.app'])
-  return prepared
+  const staging = dirname(staged)
+  assert.ok(lstatSync(staging).isDirectory() && realpathSync(staging) === staging)
+  assert.deepEqual(readdirSync(staging), atApplications ? [] : ['TockLauncher File Check.app'])
+  return active
 }
 
 /** Register only the sealed temporary viewer; callers retain the app until unregister succeeds. */
@@ -284,11 +307,12 @@ function assertOwnedOpenWithViewer(lookupReply, viewerPath) {
 
 /** Diagnose discovery without retaining other installed applications' metadata. */
 export function summarizeOwnedOpenWithDiscovery(value, viewerPath) {
-  assert.match(viewerPath, /^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/owned-viewer\/TockLauncher File Check\.app$/u)
+  const staged = /^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/owned-viewer\/TockLauncher File Check\.app$/u.test(viewerPath)
+  assert.ok(staged || viewerPath === ownedOpenWithProofViewerPath(process.env.HOME))
   const applications = snapshotUserRaycastApplications(value)
   assert.ok(applications, 'Native Open With lookup returned invalid metadata')
   const viewer = applications.filter(app => app.bundleId === 'dev.tockteam.owned-open-with-viewer')
-  const tmpAlias = viewerPath.slice('/private'.length)
+  const tmpAlias = staged ? viewerPath.slice('/private'.length) : undefined
   return {
     returnedCount: applications.length,
     viewerBundleCount: viewer.length,

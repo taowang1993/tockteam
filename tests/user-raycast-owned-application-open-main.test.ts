@@ -38,10 +38,11 @@ function fixture(t: TestContext, variant?: 'open-with') {
   const root = realpathSync(mkdtempSync('/tmp/raycast-packaged-desktop.noindex-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const userData = join(root, 'user-data'), source = join(root, 'fixture'), snapshot = join(root, 'source')
-  const viewer = join(root, 'owned-viewer', 'TockLauncher File Check.app')
+  const stagedViewer = join(root, 'owned-viewer', 'TockLauncher File Check.app')
+  const viewer = variant === 'open-with' ? join(root, 'Applications', 'TockLauncher File Check.app') : stagedViewer
   for (const path of [userData, source, viewer]) mkdirSync(path, { recursive: true, mode: 0o700 })
   writeFileSync(join(userData, 'skins.json'), '{"activeId":null,"fallbackTheme":"dark"}')
-  const prepared = prepareOwnedApplicationOpenProof(source, userData, { viewerPath: viewer, variant })
+  const prepared = prepareOwnedApplicationOpenProof(source, userData, { viewerPath: viewer, variant, home: root })
   const install = prepared.install, candidate: Parameters<Factory>[2] = install.snapshotTo(snapshot, 'show')
   assert.equal(candidate.mode, undefined, 'Authenticated view candidates use the existing omitted-mode encoding')
   const assets = join(snapshot, 'assets')
@@ -57,10 +58,11 @@ function fixture(t: TestContext, variant?: 'open-with') {
     trustedRaycastDenyEffectsProofEnabled: true, command: { mode: 'view', launchType: 'userInitiated' },
     quitting: false, userRaycastSourceBusy: false, userRaycastSelection: { busy: false },
     credentialCatalog: catalog, userRaycastCatalog: catalog, install,
-    app: { getPath: () => userData }, dirname, join,
+    app: { getPath: (name: 'userData' | 'home') => name === 'home' ? root : userData }, dirname, join,
     BrowserWindow: { getAllWindows: () => [window] }, launcherWindowRegistry: { roleOf: () => state.role },
     isOwnedApplicationOpenProofRequest: proofModes.isOwnedApplicationOpenProofRequest,
     isOwnedOpenWithProofRequest: proofModes.isOwnedOpenWithProofRequest,
+    ownedOpenWithProofViewerPath: proofModes.ownedOpenWithProofViewerPath,
     requestUserRaycastApplicationOpen: (path: string, application: Parameters<Provider>[2], options: Parameters<typeof requestUserRaycastApplicationOpen>[2]) =>
       requestUserRaycastApplicationOpen(path, application, { ...options, platform: 'darwin' }),
     execFileAsync: async (file: string, args: string[], options: typeof calls[number]['options']) => { calls.push({ file, args, options }) },
@@ -77,7 +79,7 @@ function fixture(t: TestContext, variant?: 'open-with') {
     return async (...args: Parameters<Provider>) => provider(...args)
   }
   const application = { kind: 'path' as const, value: viewer }
-  return { state, owner, candidate, application, target, calls, context, catalog, bind, lease: () => state.current }
+  return { state, owner, candidate, application, target, stagedViewer, calls, context, catalog, bind, lease: () => state.current }
 }
 
 function lookupFixture(t: TestContext, query?: () => Promise<void>) {
@@ -85,7 +87,11 @@ function lookupFixture(t: TestContext, query?: () => Promise<void>) {
   const expected = { path: f.application.value, name: 'TockLauncher File Check',
     localizedName: 'TockLauncher File Check', bundleId: 'dev.tockteam.owned-open-with-viewer' }
   const reader = createUserRaycastApplicationReader({ helperPath: '/fixture/applications-helper', roots: () => [], platform: 'darwin',
-    query: async request => { queries.push(request); await query?.(); return [expected, { name: 'Unrelated Editor', path: '/Applications/Unrelated.app' }] } })
+    query: async request => {
+      queries.push(request)
+      await query?.()
+      return [expected, { ...expected, path: f.stagedViewer }, { name: 'Unrelated Editor', path: '/Applications/Unrelated.app' }]
+    } })
   t.after(() => reader.close())
   type LookupFactory = NonNullable<ConstructorParameters<typeof UserRaycastManager>[0]['applicationLookupForSession']>
   const exports: { factory?: LookupFactory } = {}
@@ -162,13 +168,17 @@ test('Main discards an in-flight chooser lookup after its owner frame, draft lea
 
 test('Main routes the exact owned file and viewer through its existing bounded native adapter', async t => {
   for (const variant of [undefined, 'open-with'] as const) {
-  const f = fixture(t, variant), provider = f.bind()
-  await provider(f.owner, f.target, f.application, f.lease)
-  assert.equal(f.calls.length, 1)
-  assert.equal(f.calls[0]!.file, '/usr/bin/open')
-  assert.deepEqual([...f.calls[0]!.args], ['-a', f.application.value, '--', f.target])
-  assert.equal(f.calls[0]!.options.shell, false); assert.equal(f.calls[0]!.options.timeout, 5000)
-  assert.equal(f.calls[0]!.options.maxBuffer, 4096); assert.ok(f.calls[0]!.options.signal instanceof AbortSignal)
+    const f = fixture(t, variant), provider = f.bind()
+    if (variant === 'open-with') {
+      mkdirSync(f.stagedViewer, { recursive: true, mode: 0o700 })
+      await assert.rejects(provider(f.owner, f.target, { ...f.application, value: f.stagedViewer }, f.lease), /unavailable/u)
+    }
+    await provider(f.owner, f.target, f.application, f.lease)
+    assert.equal(f.calls.length, 1)
+    assert.equal(f.calls[0]!.file, '/usr/bin/open')
+    assert.deepEqual([...f.calls[0]!.args], ['-a', f.application.value, '--', f.target])
+    assert.equal(f.calls[0]!.options.shell, false); assert.equal(f.calls[0]!.options.timeout, 5000)
+    assert.equal(f.calls[0]!.options.maxBuffer, 4096); assert.ok(f.calls[0]!.options.signal instanceof AbortSignal)
   }
 })
 

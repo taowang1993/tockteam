@@ -31,11 +31,11 @@ type InstallView = Readonly<{
 }>
 type PreparedFixture = Readonly<{
   install: InstallView
-  identity: Readonly<{ digest: string }>
+  identity: Readonly<{ digest: string; viewerPath: string }>
   installedDocumentPath: string
 }>
 type FixtureRoots = Readonly<{ fixture: string; userData: string; viewerPath: string }>
-type PrepareFixture = (fixture: string, userData: string, options: Readonly<{ viewerPath: string; variant?: 'open-with' }>) => PreparedFixture
+type PrepareFixture = (fixture: string, userData: string, options: Readonly<{ viewerPath: string; variant?: 'open-with'; home?: string }>) => PreparedFixture
 type OpenEffect = (target: string, application: string) => Promise<void>
 type OpenCallback = (target: string) => Promise<void>
 type ActionCallback = () => Promise<void>
@@ -147,7 +147,9 @@ test('refuses a viewer path that is not the canonical owned app path before writ
 
 test('prepares a separate Open With chooser command without changing the accepted explicit-open fixture', t => {
   const root = makeTestRoot(t), roots = createFixtureRoots(root, 'prepare-open-with')
-  const prepared = prepareFixture(roots.fixture, roots.userData, { viewerPath: roots.viewerPath, variant: 'open-with' })
+  const viewerPath = join(root, 'Applications', 'TockLauncher File Check.app')
+  assert.throws(() => prepareFixture(roots.fixture, roots.userData, { viewerPath: roots.viewerPath, variant: 'open-with', home: root }), /owned viewer application path/u)
+  const prepared = prepareFixture(roots.fixture, roots.userData, { viewerPath, variant: 'open-with', home: root })
   const candidate = prepared.install.installedIdentity()?.candidate
   assert.ok(candidate)
   assert.equal(candidate.extensionId, 'owned-open-with-proof')
@@ -156,7 +158,8 @@ test('prepares a separate Open With chooser command without changing the accepte
   assert.equal(prepared.installedDocumentPath.endsWith('/assets/owned-document.tockteam-open-proof'), true)
   assert.equal(readFileSync(prepared.installedDocumentPath, 'utf8'), documentText)
   assert.equal(existsSync(join(roots.fixture, 'assets', 'owned-document.txt')), false)
-  assert.equal(existsSync(roots.viewerPath), false, 'Source preparation cannot register or launch a viewer')
+  assert.equal(prepared.identity.viewerPath, viewerPath)
+  assert.equal(existsSync(viewerPath), false, 'Source preparation cannot register or launch a viewer')
   assert.equal(fixtureDigest(), EXPECTED_FIXTURE_DIGEST, 'The previously accepted fixture stays byte-identical')
   const invalid = createFixtureRoots(root, 'prepare-unknown-variant')
   assert.throws(() => prepareFixture(invalid.fixture, invalid.userData, { viewerPath: invalid.viewerPath, variant: 'foreign' as never }), /Unknown owned application proof variant/u)

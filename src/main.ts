@@ -294,7 +294,7 @@ import { createDesktopAppUpdater, type DesktopAppUpdater } from './app-update.ts
 import { migrateLegacyDesktopState } from './data-root.ts'
 import { RuntimeStartCancelledError, RuntimeStartGate } from './runtime-start-gate.ts'
 import { installLauncherFocusProof, type LauncherFocusProofApp, type LauncherFocusProofChannel } from './launcher-focus-proof.ts'
-import { isOwnedApplicationOpenProofRequest, isOwnedOpenWithProofLookup, isOwnedOpenWithProofRequest, selectOwnedOpenWithProofApplications, isOwnedClipboardProofRequest, isOwnedFilePickerProofOrigin, isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, isOwnedHudProofPresentation, isOwnedPreferencePickerProofCandidate, isOwnedPreferencePickerProofSelection, LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV, LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV, resolveLauncherProofMode } from './launcher-proof-mode.ts'
+import { isOwnedApplicationOpenProofRequest, isOwnedOpenWithProofLookup, isOwnedOpenWithProofRequest, ownedOpenWithProofViewerPath, selectOwnedOpenWithProofApplications, isOwnedClipboardProofRequest, isOwnedFilePickerProofOrigin, isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, isOwnedHudProofPresentation, isOwnedPreferencePickerProofCandidate, isOwnedPreferencePickerProofSelection, LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV, LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV, resolveLauncherProofMode } from './launcher-proof-mode.ts'
 import {
   handleUnexpectedRuntimeExit,
   stopLiveRuntimeForMarketplace,
@@ -2922,7 +2922,7 @@ function initializeLauncher(): void {
         const proofWindow = launcherProofMode.ownedOpenWith ? BrowserWindow.getAllWindows().find(window => !window.isDestroyed()
           && !window.webContents.isDestroyed() && window.webContents.id === capturedOwner.webContentsId) : undefined
         const proofContents = proofWindow?.webContents, proofFrame = proofContents?.mainFrame, proofUrl = proofContents?.getURL()
-        const viewerPath = launcherProofMode.ownedOpenWith ? join(dirname(app.getPath('userData')), 'owned-viewer', 'TockLauncher File Check.app') : undefined
+        const viewerPath = launcherProofMode.ownedOpenWith ? ownedOpenWithProofViewerPath(app.getPath('home')) : undefined
         const proofInstallationIsCurrent = () => {
           try { return userRaycastCatalog === credentialCatalog && credentialCatalog?.idOf(install) === 'legacy' }
           catch { return false }
@@ -3116,6 +3116,7 @@ function initializeLauncher(): void {
           && window.webContents.id === capturedOwner.webContentsId)
         const contents = window?.webContents, frame = contents?.mainFrame, url = contents?.getURL()
         const viewerPath = join(dirname(app.getPath('userData')), 'owned-viewer', 'TockLauncher File Check.app')
+        const chooserViewerPath = launcherProofMode.ownedOpenWith ? ownedOpenWithProofViewerPath(app.getPath('home')) : undefined
         const installationIsCurrent = () => {
           try { return userRaycastCatalog === credentialCatalog && credentialCatalog?.idOf(install) === 'legacy' }
           catch { return false }
@@ -3129,7 +3130,7 @@ function initializeLauncher(): void {
             && window.webContents === contents && contents.id === owner.webContentsId && contents.mainFrame === frame && contents.getURL() === url
             && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
             && (isOwnedApplicationOpenProofRequest(candidate, assetsPath, target, application, viewerPath)
-              || launcherProofMode.ownedOpenWith !== undefined && isOwnedOpenWithProofRequest(candidate, assetsPath, target, application, viewerPath)),
+              || chooserViewerPath !== undefined && isOwnedOpenWithProofRequest(candidate, assetsPath, target, application, chooserViewerPath)),
           open: async (args, signal) => { await execFileAsync('/usr/bin/open', [...args], { shell: false, signal, timeout: 5000, maxBuffer: 4096 }) },
         })
       } : undefined,
