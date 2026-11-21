@@ -454,6 +454,7 @@ test('view.focus preserves focus inside the open action overlay', async () => {
   const tree = { type: 'root', props: { searchable: false }, children: [{ type: 'raycast-form', props: { formId: 'action-form' }, children: [
     field('password', 'password', 'private'),
     { type: 'raycast-action', props: { title: 'Submit Form', actionEventId: 'submit-form' }, children: [] },
+    { type: 'raycast-action', props: { title: 'Reset Form', actionEventId: 'reset-form' }, children: [] },
   ] }] }
   const f = await setup(tree)
   try {

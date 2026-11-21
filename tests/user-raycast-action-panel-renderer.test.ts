@@ -107,6 +107,158 @@ test('choosing a panel action keeps focus in a pushed Detail when disabling the 
   }
 })
 
+test('a form offers Actions only when it adds a choice beyond the primary button', async t => {
+  const save = action('save', 'Save Entry', { submitForm: true, shortcut: JSON.stringify({ modifiers: ['cmd'], key: 'k' }) })
+  const form = (multiple: boolean) => ({
+    type: 'raycast-form', props: { formId: 'editor' }, children: [
+      { type: 'raycast-text-field', props: { id: 'name', title: 'Name', fieldKind: 'text', value: '', fieldEventId: 'name' }, children: [] },
+      panel(section('Entry', save, ...(multiple ? [action('reset', 'Reset Entry')] : []))),
+    ],
+  })
+  const f = await actionPanelFixture(t, form(false))
+  const menu = f.document.querySelector<HTMLButtonElement>('button[aria-label="Actions"]')!
+  const name = f.document.querySelector<HTMLInputElement>('input[aria-label="Name"]')!
+  assert.ok(menu.closest('[hidden]'), 'A submit-only form displayed a redundant Actions button')
+  name.focus()
+  assert.equal(f.key('k', { metaKey: true }, name).defaultPrevented, true)
+  assert.equal(menu.getAttribute('aria-expanded'), 'false')
+  assert.equal(f.document.activeElement, name)
+  await flush()
+  assert.equal(f.events.some(event => event.kind === 'action'), false, 'The reserved menu shortcut cannot submit the form')
+  f.key('Enter', { metaKey: true }, name)
+  await flush()
+  assert.deepEqual(f.events.filter(event => event.kind === 'action').map(event => event.eventId), ['save'])
+
+  f.emit(form(true))
+  assert.equal(menu.closest('[hidden]'), null)
+  f.key('k', { metaKey: true }, name)
+  assert.deepEqual(f.rows().map(row => row.getAttribute('aria-label')), ['Save Entry', 'Reset Entry'])
+  f.emit(form(false))
+  assert.ok(menu.closest('[hidden]'))
+  assert.equal(menu.getAttribute('aria-expanded'), 'false')
+  assert.equal(f.document.activeElement, name, 'Collapsing the menu returns to the originating field')
+  assert.equal(f.rows().length, 0)
+
+  f.emit(detail(action('open', 'Open Entry')))
+  assert.equal(menu.closest('[hidden]'), null, 'A single Detail action still has an Actions menu')
+})
+
+test('a form with only a submenu can open it before its children arrive', async t => {
+  const form = (...actions: ReturnType<typeof action>[]) => ({ type: 'raycast-form', props: { formId: 'editor' }, children: [panel(...actions)] })
+  const submenu = (...children: ReturnType<typeof action>[]) => ({ type: 'raycast-action-submenu', props: { title: 'More', submenuEventId: 'more', searchable: true }, children })
+  const f = await actionPanelFixture(t, form())
+  const menu = f.document.querySelector<HTMLButtonElement>('button[aria-label="Actions"]')!
+  assert.ok(menu.closest('[hidden]'))
+  assert.equal(f.open().defaultPrevented, true)
+  assert.equal(menu.getAttribute('aria-expanded'), 'false')
+
+  f.emit(form(submenu()))
+  assert.equal(f.document.querySelector('form button'), null)
+  assert.equal(menu.closest('[hidden]'), null)
+  f.open()
+  assert.equal(f.document.querySelector('[role="listbox"] [role="option"]')?.getAttribute('aria-label'), 'More')
+  f.key('Enter')
+  f.emit(form(submenu(action('advanced', 'Advanced Choice'))))
+  assert.equal(f.rows()[0]?.getAttribute('aria-label'), 'Advanced Choice')
+  f.key('Enter')
+  await flush()
+  assert.deepEqual(f.events.map(event => event.eventId), ['advanced'])
+})
+
+test('the primary Form button shows the platform submit keys and keeps its declared shortcut', async t => {
+  for (const windows of [false, true]) await t.test(windows ? 'Windows' : 'macOS', async subtest => {
+    const modifier = windows ? 'ctrl' : 'cmd', aria = windows ? 'Control' : 'Meta'
+    const keys = windows ? { ctrlKey: true } : { metaKey: true }
+    const save = action('save', 'Save Entry', { submitForm: true, shortcut: JSON.stringify({ modifiers: [modifier, 'shift'], key: 's' }) })
+    const form = { type: 'raycast-form', props: { formId: 'editor' }, children: [panel(save, action('reset', 'Reset Entry'))] }
+    const f = await actionPanelFixture(subtest, form)
+    Object.defineProperty(f.dom.window.navigator, 'platform', { value: windows ? 'Win32' : 'MacIntel', configurable: true })
+    f.emit(form)
+    const primary = f.document.querySelector<HTMLButtonElement>('form button[data-user-raycast-action="save"]')!
+    assert.equal(primary.getAttribute('aria-label'), 'Save Entry')
+    assert.equal(primary.getAttribute('aria-keyshortcuts'), aria + '+Enter ' + aria + '+Shift+S')
+    assert.equal(primary.querySelector('kbd')?.textContent, windows ? 'Ctrl ↵' : '⌘ ↵')
+    assert.equal(primary.querySelector('kbd')?.getAttribute('aria-hidden'), 'true')
+    assert.equal(f.document.querySelector('form button[data-user-raycast-action="reset"] kbd'), null)
+    f.key('s', { ...keys, shiftKey: true }, primary)
+    await flush()
+    assert.deepEqual(f.events.map(event => event.eventId), ['save'])
+  })
+})
+
+test('a fieldless form can run its primary action from the focused command', async t => {
+  const form = { type: 'raycast-form', props: { formId: 'empty' }, children: [panel(action('save', 'Save Entry', { submitForm: true }))] }
+  const f = await actionPanelFixture(t, form)
+  f.view.focus()
+  assert.equal(f.document.activeElement?.textContent, 'Back to Search')
+  assert.equal(f.key('Enter', { metaKey: true, shiftKey: true }).defaultPrevented, false)
+  assert.equal(f.key('Enter', { metaKey: true, isComposing: true }).defaultPrevented, false)
+  assert.equal(f.key('Enter', { metaKey: true }).defaultPrevented, true)
+  await flush()
+  assert.deepEqual(f.events.map(event => event.eventId), ['save'])
+
+  f.view.element.focus()
+  f.key('Enter', { metaKey: true })
+  await flush()
+  assert.deepEqual(f.events.map(event => event.eventId), ['save', 'save'])
+})
+
+test('a fieldless Form keeps an explicit submit-key binding on its actual action', async t => {
+  const form = { type: 'raycast-form', props: { formId: 'editor' }, children: [panel(
+    action('first', 'First Action'), action('assigned', 'Assigned Action', { shortcut: JSON.stringify({ modifiers: ['cmd'], key: 'return' }) }),
+  )] }
+  const f = await actionPanelFixture(t, form)
+  const buttons = [...f.document.querySelectorAll<HTMLButtonElement>('form button')]
+  assert.equal(buttons[0]?.hasAttribute('aria-keyshortcuts'), false)
+  assert.equal(buttons[1]?.getAttribute('aria-keyshortcuts'), 'Meta+Enter')
+  f.view.focus()
+  f.key('Enter', { metaKey: true })
+  await flush()
+  assert.deepEqual(f.events.map(event => event.eventId), ['assigned'])
+})
+
+test('the submit keys stay with the focused Form when a sibling declares them explicitly', async t => {
+  const form = (id: string, explicit: boolean) => ({ type: 'raycast-form', props: { formId: id }, children: [
+    { type: 'raycast-text-field', props: { id, title: id, fieldKind: 'text', value: '', fieldEventId: id }, children: [] },
+    panel(action('save-' + id, 'Save ' + id, { submitForm: true, ...(explicit ? { shortcut: JSON.stringify({ modifiers: ['cmd'], key: 'return' }) } : {}) })),
+  ] })
+  const f = await actionPanelFixture(t, { type: 'root', props: {}, children: [form('First', true), form('Second', false)] })
+  const second = f.document.querySelector<HTMLInputElement>('input[aria-label="Second"]')!
+  second.focus()
+  f.key('Enter', { metaKey: true }, second)
+  await flush()
+  assert.deepEqual(f.events.filter(event => event.kind === 'action').map(event => event.eventId), ['save-Second'])
+  const submenu = { type: 'raycast-action-submenu', props: { title: 'More', submenuEventId: 'more', shortcut: JSON.stringify({ modifiers: ['cmd'], key: 'return' }) }, children: [] }
+  f.emit({ type: 'root', props: {}, children: [
+    { type: 'raycast-form', props: { formId: 'First' }, children: [panel(submenu)] }, form('Second', false),
+  ] })
+  second.focus()
+  f.key('Enter', { metaKey: true }, second)
+  await flush()
+  assert.deepEqual(f.events.filter(event => event.kind === 'action').map(event => event.eventId), ['save-Second', 'save-Second'])
+  assert.equal(f.document.querySelector('button[aria-label="Actions"]')?.getAttribute('aria-expanded'), 'false')
+})
+
+test('a field submits only for its exact platform shortcut', async t => {
+  for (const platform of ['MacIntel', 'Win32']) await t.test(platform, async subtest => {
+    const form = { type: 'raycast-form', props: { formId: 'editor' }, children: [
+      { type: 'raycast-text-field', props: { id: 'name', title: 'Name', fieldKind: 'text', value: '', fieldEventId: 'name' }, children: [] },
+      panel(action('save', 'Save Entry', { submitForm: true })),
+    ] }
+    const f = await actionPanelFixture(subtest, form)
+    Object.defineProperty(f.dom.window.navigator, 'platform', { value: platform, configurable: true })
+    const input = f.document.querySelector<HTMLInputElement>('input[aria-label="Name"]')!
+    input.focus()
+    const submitMask = platform === 'Win32' ? 2 : 1
+    for (let mask = 1; mask < 16; mask++) {
+      const modifiers = { metaKey: Boolean(mask & 1), ctrlKey: Boolean(mask & 2), altKey: Boolean(mask & 4), shiftKey: Boolean(mask & 8) }
+      assert.equal(f.key('Enter', modifiers, input).defaultPrevented, mask === submitMask, JSON.stringify(modifiers))
+      await flush()
+    }
+    assert.deepEqual(f.events.filter(event => event.kind === 'action').map(event => event.eventId), ['save'])
+  })
+})
+
 test('Form actions beyond sixteen use the existing form submission and drain the field edit first', async t => {
   const form = { type: 'raycast-form', props: { formId: 'form' }, children: [
     { type: 'raycast-text-field', props: { fieldEventId: 'name', fieldKind: 'text', title: 'Name', id: 'name', value: '' }, children: [] },

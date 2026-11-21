@@ -385,7 +385,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     return result
   }
   const actionShortcuts = new WeakMap<HTMLButtonElement, ActionShortcut>()
-  const setActionPresentation = (control: HTMLButtonElement, props: Node['props']): void => {
+  const setActionPresentation = (control: HTMLButtonElement, props: Node['props'], formPrimary = false): void => {
     const label = control.textContent ?? ''
     if (hasUserRaycastItemIcon(props)) {
       const icon = document.createElement('span'), sessionId = active?.sessionId
@@ -404,10 +404,23 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       control.style.color = 'var(--dsw-alias-state-error-primary)'
       control.setAttribute('aria-description', 'Destructive Action')
     }
-    const shortcut = actionShortcut(props.shortcut, /^Win/.test(document.defaultView!.navigator.platform))
-    if (!shortcut) return
-    actionShortcuts.set(control, shortcut); control.setAttribute('aria-keyshortcuts', shortcut.aria); control.setAttribute('aria-label', label)
-    const hint = document.createElement('kbd'); hint.setAttribute('aria-hidden', 'true'); hint.className = 'ml-2 text-xs text-muted-foreground'; hint.textContent = shortcut.label; control.append(hint)
+    const windows = /^win/i.test(document.defaultView!.navigator.platform)
+    const shortcut = actionShortcut(props.shortcut, windows)
+    const modifier = windows ? 'Control' : 'Meta'
+    const hints: Array<{ aria: string; label: string }> = []
+    if (formPrimary) hints.push({ aria: modifier + '+Enter', label: windows ? 'Ctrl ↵' : '⌘ ↵' })
+    if (shortcut && !(formPrimary && shortcut.aria === modifier + '+K')) {
+      actionShortcuts.set(control, shortcut)
+      if (shortcut.aria !== hints[0]?.aria) hints.push(shortcut)
+    }
+    if (!hints.length) return
+    control.setAttribute('aria-label', label)
+    control.setAttribute('aria-keyshortcuts', hints.map(hint => hint.aria).join(' '))
+    for (const hint of hints) {
+      const badge = document.createElement('kbd')
+      badge.setAttribute('aria-hidden', 'true'); badge.className = 'ml-2 text-xs text-muted-foreground'; badge.textContent = hint.label
+      control.append(badge)
+    }
   }
   const toasts = createUserRaycastToasts(document, {
     dismiss: async (frame, current) => {
@@ -1053,7 +1066,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const scopes: Array<{ node: Node; formId?: string }> = []
     if (actionRoot && active && !preferences.opened) {
       const projectedForms: Node[] = []; collect(actionRoot, 'raycast-form', projectedForms)
-      if (projectedForms.length) for (const node of projectedForms) scopes.push({ node, formId: String(node.props.formId) })
+      if (projectedForms.length) for (const [index, node] of projectedForms.entries()) scopes.push({ node, formId: String(node.props.formId ?? `form-${index}`) })
       else {
         const collections: Node[] = []; collect(actionRoot, 'raycast-list', collections); collect(actionRoot, 'raycast-grid', collections)
         const collection = collections[0]
@@ -1097,9 +1110,13 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
           if (disposed || preferences.opened || active?.sessionId !== sessionId || forms.get(formId) !== current || shell.parentElement !== rendered) return
           if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.getModifierState('AltGraph')) return
           const target = event.target as HTMLElement | null
+          const platform = document.defaultView!.navigator.platform
+          const submitChord = !event.altKey && !event.shiftKey && event.metaKey !== event.ctrlKey
+            && (!platform || (/^win/i.test(platform) ? event.ctrlKey : event.metaKey))
+          const bareEnter = !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey
           if (event.key === 'Enter' && event.repeat && target && target === document.activeElement && !target.closest('[hidden], [inert], [aria-hidden="true"]')
-            && (target.tagName !== 'TEXTAREA' || event.metaKey || event.ctrlKey)) { event.preventDefault(); event.stopPropagation(); return }
-          if (event.key === 'Enter' && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+            && (submitChord || bareEnter && target.tagName !== 'TEXTAREA')) { event.preventDefault(); event.stopPropagation(); return }
+          if (event.key === 'Enter' && bareEnter) {
             const checkbox = orderedFormFields(formId, sessionId).find(field => field.node.props.fieldKind === 'checkbox' && field.input === target && field.input === document.activeElement)
             if (checkbox) { event.preventDefault(); event.stopPropagation(); if (!event.repeat) checkbox.input.click(); return }
           }
@@ -1119,7 +1136,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
             event.preventDefault(); event.stopPropagation(); controls[nextIndex]!.focus()
             return
           }
-          if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) { event.preventDefault(); if (!event.repeat) current!.actions.querySelector<HTMLButtonElement>('button')?.click() }
+          if (event.key === 'Enter' && submitChord) { event.preventDefault(); if (!event.repeat) current!.actions.querySelector<HTMLButtonElement>('button')?.click() }
         })
       }
       const projected: Node[] = []
@@ -1197,11 +1214,16 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       }
       reorder(current.group, rows)
       const actions: Node[] = []; collect(form, 'raycast-action', actions)
+      const directActions = actions.slice(0, 16)
+      const windows = /^win/i.test(document.defaultView!.navigator.platform)
+      const primaryKeys = windows ? 'Control+Enter' : 'Meta+Enter'
+      const assigned = directActions.find(action => typeof action.props.actionEventId === 'string' && actionShortcut(action.props.shortcut, windows)?.aria === primaryKeys)
       current.actions.replaceChildren()
-      for (const action of actions.slice(0, 16)) if (typeof action.props.actionEventId === 'string') {
+      for (const action of directActions) if (typeof action.props.actionEventId === 'string') {
         const id = action.props.actionEventId
         const control = button(String(action.props.title ?? 'Run Action'), id, () => activateAction(action, control, sessionId, action.props.submitForm === true ? formId : undefined))
-        setActionPresentation(control, action.props); control.disabled = actionPending; current.actions.append(control)
+        setActionPresentation(control, action.props, current.actions.childElementCount === 0 && (!assigned || assigned === action))
+        control.disabled = actionPending; current.actions.append(control)
       }
     }
     for (const [id, field] of fields) if (!liveFields.has(id)) retireField(field)
@@ -1886,7 +1908,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const target = event.target as HTMLElement | null
     if (preferences.opened || target?.closest('[data-user-raycast-arguments]')) return
     const windows = /^win/i.test(document.defaultView?.navigator.platform ?? ''), primary = windows ? event.ctrlKey && !event.metaKey : event.metaKey && !event.ctrlKey
-    if (primary && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'k' && actionsMenu?.toggle()) { event.preventDefault(); event.stopPropagation(); return }
+    if (primary && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'k' && (actionsMenu?.toggle() || formMode)) { event.preventDefault(); event.stopPropagation(); return }
     if (target?.closest('[data-slot="action-panel"]') && !event.metaKey && !event.ctrlKey && !event.altKey) return
     if (!actionPending && (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'p' && searchAccessory?.row.isConnected) { event.preventDefault(); event.stopPropagation(); searchAccessory.accessory?.open(); return }
     const modifiers = Number(event.metaKey) | Number(event.ctrlKey) << 1 | Number(event.altKey) << 2 | Number(event.shiftKey) << 3
@@ -1903,14 +1925,25 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if ((event.metaKey || event.ctrlKey) && !event.altKey && ['+', '=', '-', '0'].includes(key)) return
     if (editable && (!(modifiers & 7) || navigatesControl || editsText)) return
     const physical = event.altKey && /^(Key[A-Z]|Digit[0-9])$/.test(event.code) ? event.code.replace(/^(Key|Digit)/, '').toLowerCase() : undefined
-    const control = [...toasts.element.querySelectorAll<HTMLButtonElement>('button[aria-keyshortcuts]'), ...(actionsMenu?.opened ? actionsMenu.element : rendered).querySelectorAll<HTMLButtonElement>('button[aria-keyshortcuts]')].find(control => {
+    const formSubmit = formMode && !actionsMenu?.opened && modifiers === primaryModifier && key === 'enter'
+    const ownerForm = formSubmit ? target?.closest('form') : undefined
+    let control = [...toasts.element.querySelectorAll<HTMLButtonElement>('button[aria-keyshortcuts]'), ...(actionsMenu?.opened ? actionsMenu.element : rendered).querySelectorAll<HTMLButtonElement>('button[aria-keyshortcuts]')].find(control => {
       const shortcut = actionShortcuts.get(control), row = control.closest<HTMLElement>('[data-item-id]')
       return shortcut?.modifiers === modifiers && (shortcut.key === key || shortcut.key === physical) && control.isConnected && !control.disabled && !control.closest('[hidden], [inert], [aria-hidden="true"]') && (!row || row.dataset.itemId === selectedItem)
+        && (!ownerForm || !rendered.contains(control) || ownerForm.contains(control))
     })
+    const ownerFormId = ownerForm ? [...forms].find(([, form]) => form.element === ownerForm)?.[0] : undefined
     if (!control && actionsMenu?.invokeSubmenuShortcut(event, raw => {
       const shortcut = actionShortcut(raw, windows)
       return shortcut?.modifiers === modifiers && (shortcut.key === key || shortcut.key === physical)
-    })) { event.preventDefault(); event.stopPropagation(); return }
+    }, ownerFormId)) { event.preventDefault(); event.stopPropagation(); return }
+    // A fieldless form can leave focus on Back or the command region, outside its form key handler.
+    if (!control && formSubmit && forms.size === 1 && !closeDatePicker && !actionPending
+      && target === document.activeElement && (target === close || target === element)) {
+      const [form] = forms.values()
+      const submit = form?.actions.querySelector<HTMLButtonElement>('button')
+      if (submit && canFocus(submit)) control = submit
+    }
     if (!control) return
     event.preventDefault(); event.stopPropagation(); control.click()
   }

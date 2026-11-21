@@ -37,7 +37,7 @@ async function fixture(t: any, code: string) {
   t.after(async () => { await manager.close(); view.dispose(); dom.window.close(); for (const pid of groups) { const child = retirements.get(pid); assert.ok(child); child.assertRetired({ group: true }) } rmSync(root, { recursive: true, force: true }); console.log('Stopped presentation public groups: ' + [...groups].join(',')) })
   await wait(() => Boolean(document.querySelector('[data-user-raycast-action="open"]')))
   const open = () => document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click()
-  const action = (title: string) => { const control = Array.from(document.querySelectorAll<HTMLButtonElement>('button')).find(button => button.textContent === title); assert.ok(control); control.click() }
+  const action = (title: string) => { const control = Array.from(document.querySelectorAll<HTMLButtonElement>('form button')).find(button => (button.getAttribute('aria-label') ?? button.textContent) === title); assert.ok(control); control.click() }
   return { document, dom, errors, requests, manager, open, action }
 }
 

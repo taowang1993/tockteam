@@ -82,7 +82,7 @@ test('explicit date reset clears only invalid local drafts, not valid unacknowle
 test('date validation belongs to its SubmitForm; reset actions and a separate healthy Form remain usable',async()=>{
  for(const [title,eventId]of [['Reset Date','reset-0'],['Submit Healthy Form','healthy-0']]){const f=await setup();try{
   const invalid=dates('0000-01-01T00:00:00.000Z'),first=invalid.children[0]!;first.children.push({type:'raycast-action',props:{title:'Reset Date',submitForm:false,actionEventId:'reset-0'},children:[]});invalid.children.push({type:'raycast-form',props:{formId:'form-2'},children:[{type:'raycast-action',props:{title:'Submit Healthy Form',submitForm:true,actionEventId:'healthy-0'},children:[]}]});f.emit(1,invalid)
-  Array.from(f.document.querySelectorAll<HTMLButtonElement>('button')).find(b=>b.textContent===title)!.click();await flush();assert.equal(f.events.find(e=>e.kind==='action').eventId,eventId)
+  Array.from(f.document.querySelectorAll<HTMLButtonElement>('form button')).find(b=>(b.getAttribute('aria-label') ?? b.textContent)===title)!.click();await flush();assert.equal(f.events.find(e=>e.kind==='action').eventId,eventId)
  }finally{f.close()}}
 })
 

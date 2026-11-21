@@ -254,9 +254,10 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
     frames = [{ query: '', queryGeneration: 0, selected: '', focusOnOpen: true }]; routeGeneration++; opened = true; setHidden(panel, false); trigger.setAttribute('aria-expanded', 'true'); paint()
     return true
   }
-  const findShortcutPath = (event: KeyboardEvent, match: (shortcut: unknown, event: KeyboardEvent) => boolean): string[] | undefined => {
+  const findShortcutPath = (event: KeyboardEvent, match: (shortcut: unknown, event: KeyboardEvent) => boolean, formId?: string): string[] | undefined => {
     const prefix = opened ? pathIds() : []
-    const roots: readonly (Node | string)[] = opened && currentFrame().node ? currentFrame().node!.children : scopes.map(scope => scope.node)
+    const roots: readonly (Node | string)[] = opened && currentFrame().node ? currentFrame().node!.children
+      : scopes.filter(scope => formId === undefined || scope.formId === formId).map(scope => scope.node)
     let found: string[] | undefined
     const visit = (node: Node | string, path: string[]): void => {
       if (found || typeof node === 'string' || node.type === 'raycast-detail-markdown-link' || node.type === 'raycast-detail-markdown-image') return
@@ -276,9 +277,9 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
     }
     return found
   }
-  const invokeSubmenuShortcut = (event: KeyboardEvent, match: (shortcut: unknown, event: KeyboardEvent) => boolean): boolean => {
+  const invokeSubmenuShortcut = (event: KeyboardEvent, match: (shortcut: unknown, event: KeyboardEvent) => boolean, formId?: string): boolean => {
     if (disposed || blocked || event.defaultPrevented || event.repeat || event.isComposing || event.keyCode === 229 || event.getModifierState('AltGraph')) return false
-    const path = findShortcutPath(event, match)
+    const path = findShortcutPath(event, match, formId)
     if (!path) return false
     if (!opened && !toggle()) return false
     const base = opened ? pathIds() : []
@@ -325,6 +326,12 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
     update(nextScopes: readonly Scope[], key: string) {
       if (context !== key) close(false)
       context = key; scopes = nextScopes; source = entries(nextScopes)
+      const onlyFormAction = source.length === 1 && source[0]!.formId !== undefined && source[0]!.kind === 'action'
+      setHidden(element, !source.length || onlyFormAction)
+      if (!source.length || onlyFormAction) {
+        close(onlyFormAction)
+        return
+      }
       if (opened) {
         const previous = frames, next = [previous[0] ?? { query: '', queryGeneration: 0, selected: '' }]
         let truncated = false
@@ -336,9 +343,8 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
         }
         if (truncated) { clearSearchTimer(); routeGeneration++ }
         frames = next
+        paint()
       }
-      setHidden(element, source.length === 0)
-      if (!source.length) close(false); else if (opened) paint()
     },
     setBlocked(value: boolean) {
       blocked = value; trigger.disabled = value
