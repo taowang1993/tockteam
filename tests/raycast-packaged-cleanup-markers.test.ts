@@ -41,6 +41,8 @@ async function cleanupDecision(rows: ProcessRow[], cleanupFailure?: string) {
     securityAgentAppeared: false,
     privateInstall: { removeOwnedCopies: async () => { removals++; return { temporaryInstallRemoved: true } } },
     cleanupPhase: () => {}, runtimeApp: '/inert/Test.app',
+    scene: 'owned-file-picker',
+    ownedViewer: undefined,
     fingerprintMacBundle: () => ({ fixture: true }), pkg: { bundle: { fixture: true } },
     userData: '/inert/profile/user-data', profileInventory: () => ['unchanged'], hash: () => 'profile-seal', assert,
   }

@@ -40,7 +40,12 @@ export function commandOwnerManifest() {
 export function commandOwnerMain(root, prepared) {
   const binding = argumentMainBindings({ commandOwner: true, installationSelection: prepared.installationSelection === true })
   return `import assert from 'node:assert/strict';import{readFileSync,writeFileSync}from'node:fs';import{createHash,randomBytes}from'node:crypto';import{join}from'node:path';import{app,BrowserWindow,ipcMain}from'electron';
-import{isOwnedFilePickerProofOrigin,isOwnedFinderArtworkProofLookup,isOwnedClipboardProofRequest,isOwnedApplicationOpenProofRequest,type LauncherProofMode}from'./src/launcher-proof-mode.ts';
+import {
+  isOwnedApplicationOpenProofRequest, isOwnedClipboardProofRequest, isOwnedFilePickerProofOrigin,
+  isOwnedFinderArtworkProofLookup, isOwnedOpenWithProofLookup, isOwnedOpenWithProofRequest,
+  isOwnedPreferencePickerProofCandidate, isOwnedPreferencePickerProofSelection,
+  ownedOpenWithProofViewerPath, selectOwnedOpenWithProofApplications, type LauncherProofMode,
+} from './src/launcher-proof-mode.ts';
 import type{UserRaycastClipboardWrite}from'./src/user-raycast-clipboard-write.ts';
 import type{LauncherRegistryWindow}from'./src/launcher-window-registry.ts';import type{UserRaycastStatus}from'./src/user-raycast-contract.ts';import type{UserRaycastCommandLaunchOrigin}from'./src/user-raycast-manager.ts';import type{UserRaycastOAuthRegistrationQuery}from'./src/user-raycast-oauth-credential-contract.ts';
 import{USER_RAYCAST_PREFERENCE_IPC}from'./src/user-raycast-preference-contract.ts';import{projectUserRaycastCommandShortcutState}from'./src/user-raycast-command-shortcut-state.ts';

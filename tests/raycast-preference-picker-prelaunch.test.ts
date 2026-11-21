@@ -24,20 +24,21 @@ function actualMainPrelaunchSlices() {
   const source = ts.createSourceFile(filename, readFileSync(filename, 'utf8'), ts.ScriptTarget.ES2024, true, ts.ScriptKind.JS)
   const main = source.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === 'main')
   assert.ok(main, 'Locate the real packaged-desktop CLI main()')
-  const found: { adoptionBranch?: ts.IfStatement; progressDeclaration?: ts.VariableStatement; phaseDeclaration?: ts.VariableStatement; cleanupCatch?: ts.CatchClause } = {}
+  const found: { adoptionBranch?: ts.IfStatement; progressDeclaration?: ts.VariableStatement; phaseDeclaration?: ts.VariableStatement } = {}
   const visit = (node: ts.Node) => {
     if (ts.isIfStatement(node) && node.expression.getText(source) === 'ownedFilePickerOnly'
       && node.getText(source).includes('else if(preparedPreferencePickers)')) found.adoptionBranch = node
     if (ts.isVariableStatement(node) && node.getText(source).includes('createPackagedProofProgress(root,{baseline:census()})')) found.progressDeclaration = node
     if (ts.isVariableStatement(node) && node.getText(source).includes('const phase=(name,instruction)=>')) found.phaseDeclaration = node
-    if (ts.isCatchClause(node) && node.getText(source).includes('preferencePrelaunchCleanup(error)')) found.cleanupCatch = node
     ts.forEachChild(node, visit)
   }
   visit(main)
-  const { adoptionBranch, progressDeclaration, phaseDeclaration, cleanupCatch } = found
-  assert.ok(adoptionBranch && progressDeclaration && phaseDeclaration && cleanupCatch,
-    'Pin the actual prepared-install branch, first progress setup/phase, and outer prelaunch cleanup catch')
-  assert.ok(progressDeclaration.pos < phaseDeclaration.pos && phaseDeclaration.pos < cleanupCatch.pos)
+  const { adoptionBranch, progressDeclaration, phaseDeclaration } = found
+  assert.ok(adoptionBranch && progressDeclaration && phaseDeclaration, 'Locate the prepared-install branch and first progress phase')
+  const owner = ts.findAncestor(adoptionBranch, ts.isTryStatement)
+  assert.ok(owner && ts.isTryStatement(owner) && owner.catchClause, 'Prepared-install setup must have an outer failure handler')
+  const cleanupCatch = owner.catchClause
+  assert.ok(adoptionBranch.end < progressDeclaration.pos && progressDeclaration.pos < phaseDeclaration.pos && phaseDeclaration.end < owner.tryBlock.end)
   return { source, adoptionBranch, progressDeclaration, phaseDeclaration, cleanupCatch }
 }
 
@@ -134,7 +135,7 @@ async function runActualCliPrelaunchBoundary(fixture: Awaited<ReturnType<typeof 
   const phase = phaseDeclaration.getText(source)
   const cleanup = cleanupCatch.getText(source)
   const code = `(async function actualCliPrelaunchBoundary(){
-    let privateInstall,root,profileRoot,preferencePrelaunchCleanup
+    let privateInstall,root,profileRoot,prelaunchCleanup
     const report={},preferencePickersOnly=true
     try {
       ${adoption}
