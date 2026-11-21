@@ -1,5 +1,15 @@
 # Current Clause Reconciliation
 
+## November 22, 2026
+
+**23 individual work items remain across 11 of 39 compatibility families.** The tracker lists 28 families as closed, 10 in progress and one open. Actions has six unfinished items, the shared SDK and preferences have five, Forms has three, and command launching has two. Menus, Detail, project coordination, coverage reconciliation, Paste, Finder selection and selected text each have one. The JSON ledger lists the issue IDs for each family.
+
+The ledger tracks 131 clauses across 37 groups. It contains 116 evidence entries, with desktop-app evidence for 90 clauses and installed-app evidence for 83. The scope includes three explicit exclusions and six adjacent launcher controls.
+
+The November 13 snapshot counted 13 unfinished families. Two have since closed. Extension commands can close their own launcher window, and the clipboard family covering clear and structured copies has met its criteria.
+
+## November 13, 2026
+
 The ledger now links the accepted allowed-source check at **14a8bcbb** and five retained proofs for Form, Preferences, application lookups, finite Action behaviors and native SVG images. It has **95 receipts, 131 clauses, 90 clauses with bounded Desktop evidence and 83 with bounded installed evidence**. All existing implementation, source anchors, Desktop/installed states and full-acceptance states remain unchanged. The ledger's earlier head and signed-package labels describe their original evidence; they are not relabeled as a whole app built from current source.
 
 The allowed-source inventory selected **1,035 of 1,038 files**. The default child reported 7,146 passes and 49 skips. Exactly 27 separately gated cases passed and replaced their matching source/name skips once, yielding **7,173 distinct passes, 22 conditional/platform skips and zero failures/cancellations**. Both child trees retired. Separate success-only cleanup receipts retain the original wrappers' residue exits. Full nonincremental TypeScript passed. No accepted test or producer was replayed to reconcile this ledger. The three held paths remain explicit.
@@ -14,6 +24,6 @@ The five retained proofs are supplementary otherReceipts links:
 
 The numeric clause attachments are a reconciliation of the existing clause text with those finite behaviors. The original reports did not assign these numeric clause mappings. The five links do not change Desktop/installed receipt lists or promote any full-acceptance state. Exact reverse comparisons reproduce the prior ledger, and the independent mechanical audit matched all19 explicitly pinned evidence files.
 
-The current read-only issue snapshot confirms **26 of 39 broad families closed, 12 in progress and one open: 13 remain**. The earlier 15-family tracker summary is retained verbatim in the tracker amendment; no issue status was changed by this reconciliation.
+The November 13 issue snapshot recorded **26 of 39 broad families closed, 12 in progress and one open: 13 remain**. The earlier 15-family tracker summary is retained verbatim in the tracker amendment; no issue status was changed by this reconciliation.
 
 Scope remains **37 groups, 131 clauses, exactly three exclusions and six adjacent controls**. Full requirement acceptance and whole-goal completion remain false. Wider native operation, physical input, accessibility, provider and human acceptance remain open. New confirmed product findings: **0**.
