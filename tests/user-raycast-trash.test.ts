@@ -18,6 +18,7 @@ import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures
 type ViewNode = { type: string; props: Record<string, unknown>; children: Array<ViewNode | string> }
 const nodes = (node: ViewNode): ViewNode[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
 type TrashPaths = (paths: readonly string[], isCurrent: () => boolean) => void | Promise<void>
+const fixtureEntry = Object.freeze({ dev: 1n, ino: 41n, birthtimeNs: 100n })
 after(() => stop())
 async function fixture(t: TestContext, source: string, trashPaths?: TrashPaths | false) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-trash-')), runtime = join(root, 'runtime'), folder = join(root, 'command'), fixturePath = join(root, 'Private Note #1.txt'), folderPath = join(root, 'Folder')
@@ -168,7 +169,7 @@ for (const [label, expression, check] of [
 })
 
 test('one maximum-size Trash batch uses one Host request and settles once', async t => {
-  const f = await fixture(t, `const paths=Array.from({length:64},(_,index)=>'/tmp/owned-fake-'+index);exports.default=()=>React.createElement(Detail,{actions:React.createElement(ActionPanel,null,React.createElement(Action.Trash,{paths,onTrash:actual=>{if(actual.length!==64)throw Error('Incomplete batch');return showHUD('Batch Accepted')}}))});`, (paths,isCurrent)=>requestUserRaycastTrash(paths,{isCurrent,checkExists:async()=>{},trashItem:async()=>{}}))
+  const f = await fixture(t, `const paths=Array.from({length:64},(_,index)=>'/tmp/owned-fake-'+index);exports.default=()=>React.createElement(Detail,{actions:React.createElement(ActionPanel,null,React.createElement(Action.Trash,{paths,onTrash:actual=>{if(actual.length!==64)throw Error('Incomplete batch');return showHUD('Batch Accepted')}}))});`, (paths,isCurrent)=>requestUserRaycastTrash(paths,{isCurrent,checkExists:async()=>fixtureEntry,trashItem:async()=>{}}))
   await f.invoke('Move to Trash'); assert.equal(f.requests.length,1); assert.equal(f.requests[0]!.length,64)
   assert.equal(f.messages.filter(message=>message.type==='toast'&&message.title==='Batch Accepted').length,1)
 })
@@ -212,7 +213,7 @@ test('a Trash callback cannot acquire a second native-effect slot', async t => {
 test('closing the owner during Trash preflight prevents every mutation and callback', async t => {
   let release = () => {}, completed: Promise<void> | undefined
   const dispatched: string[] = []
-  const f = await fixture(t, `exports.default=()=>React.createElement(Detail,{actions:React.createElement(ActionPanel,null,React.createElement(Action.Trash,{paths:[fixturePath,folderPath],onTrash:()=>showHUD('Must Not Run')}))});`, (paths, isCurrent) => completed = requestUserRaycastTrash(paths, { isCurrent, checkExists: () => new Promise<void>(resolve => { release = resolve }), trashItem: async path => { dispatched.push(path) } }))
+  const f = await fixture(t, `exports.default=()=>React.createElement(Detail,{actions:React.createElement(ActionPanel,null,React.createElement(Action.Trash,{paths:[fixturePath,folderPath],onTrash:()=>showHUD('Must Not Run')}))});`, (paths, isCurrent) => completed = requestUserRaycastTrash(paths, { isCurrent, checkExists: () => new Promise<void>(resolve => { release = resolve }).then(() => fixtureEntry), trashItem: async path => { dispatched.push(path) } }))
   f.begin('Move to Trash')
   try { await f.wait(() => completed !== undefined); await f.manager.closeOwner(f.owner) }
   finally { release() }
@@ -223,7 +224,7 @@ test('closing the owner during Trash preflight prevents every mutation and callb
 test('timed-out Trash work cannot borrow a new action or deliver a late callback', async t => {
   let release = () => {}, completed: Promise<void> | undefined, lease: (() => boolean) | undefined
   const dispatched: string[] = []
-  const f = await fixture(t, `const timeout=global.setTimeout;global.setTimeout=(callback,ms,...args)=>timeout(callback,ms===10000?25:ms,...args);exports.default=()=>React.createElement(Detail,{actions:React.createElement(ActionPanel,null,React.createElement(Action.Trash,{paths:fixturePath,onTrash:()=>showHUD('Must Not Run')}),React.createElement(Action,{title:'Healthy',onAction:()=>showHUD('Healthy')}))});`, (paths, isCurrent) => { lease=isCurrent; return completed=requestUserRaycastTrash(paths,{isCurrent,checkExists:()=>new Promise<void>(resolve=>release=resolve),trashItem:async path=>{dispatched.push(path)}}) })
+  const f = await fixture(t, `const timeout=global.setTimeout;global.setTimeout=(callback,ms,...args)=>timeout(callback,ms===10000?25:ms,...args);exports.default=()=>React.createElement(Detail,{actions:React.createElement(ActionPanel,null,React.createElement(Action.Trash,{paths:fixturePath,onTrash:()=>showHUD('Must Not Run')}),React.createElement(Action,{title:'Healthy',onAction:()=>showHUD('Healthy')}))});`, (paths, isCurrent) => { lease=isCurrent; return completed=requestUserRaycastTrash(paths,{isCurrent,checkExists:()=>new Promise<void>(resolve=>release=resolve).then(()=>fixtureEntry),trashItem:async path=>{dispatched.push(path)}}) })
   const pending = f.begin('Move to Trash')
   try { await f.wait(() => completed !== undefined); assert.match((await f.outcome(pending, false)).message!, /Trash timed out/); assert.equal(lease!(), false); await f.invoke('Healthy'); assert.equal(lease!(), false) }
   finally { release() }
@@ -234,7 +235,7 @@ test('timed-out Trash work cannot borrow a new action or deliver a late callback
 test('closing during an accepted first Trash dispatch prevents later items and late success', async t => {
   let release = () => {}, completed: Promise<void> | undefined
   const dispatched: string[] = []
-  const f = await fixture(t, `exports.default=()=>React.createElement(Detail,{actions:React.createElement(ActionPanel,null,React.createElement(Action.Trash,{paths:[fixturePath,folderPath],onTrash:()=>showHUD('Must Not Run')}))});`, (paths, isCurrent) => completed=requestUserRaycastTrash(paths,{isCurrent,checkExists:async()=>{},trashItem:path=>{dispatched.push(path);return new Promise<void>(resolve=>release=resolve)}}))
+  const f = await fixture(t, `exports.default=()=>React.createElement(Detail,{actions:React.createElement(ActionPanel,null,React.createElement(Action.Trash,{paths:[fixturePath,folderPath],onTrash:()=>showHUD('Must Not Run')}))});`, (paths, isCurrent) => completed=requestUserRaycastTrash(paths,{isCurrent,checkExists:async()=>fixtureEntry,trashItem:path=>{dispatched.push(path);return new Promise<void>(resolve=>release=resolve)}}))
   f.begin('Move to Trash')
   try { await f.wait(() => dispatched.length === 1); await f.manager.closeOwner(f.owner) } finally { release() }
   await assert.rejects(completed!, /no longer current/); assert.deepEqual(dispatched, [f.fixturePath])
@@ -261,16 +262,56 @@ test('the Trash Host preflights every existing fixture before simulated dispatch
 
 test('the Trash Host stops a partly refused batch, hides native details and never replays accepted items', async () => {
   const calls: string[] = [], targets = ['/tmp/private-first','/tmp/private-second','/tmp/private-third']
-  await assert.rejects(requestUserRaycastTrash(targets,{isCurrent:()=>true,checkExists:async()=>{},trashItem:async path=>{calls.push(path);if(calls.length===2)throw Error('Private failure: '+path)}}), /^Error: Trash could not be completed; some items may already be in Trash$/)
+  await assert.rejects(requestUserRaycastTrash(targets,{isCurrent:()=>true,checkExists:async()=>fixtureEntry,trashItem:async path=>{calls.push(path);if(calls.length===2)throw Error('Private failure: '+path)}}), /^Error: Trash could not be completed; some items may already be in Trash$/)
   assert.deepEqual(calls,targets.slice(0,2))
+})
+
+test('a Trash batch stops before a pending selection that now identifies a different file', async () => {
+  const paths = ['/fixture/First', '/fixture/Second', '/fixture/Third']
+  for (const changed of [{ ...fixtureEntry, ino: 42n }, { ...fixtureEntry, dev: 2n }, { ...fixtureEntry, birthtimeNs: 101n }]) {
+    const moved: string[] = []
+    const request = requestUserRaycastTrash(paths, {
+      isCurrent: () => true,
+      checkExists: async path => path === paths[1] && moved.length ? changed : fixtureEntry,
+      trashItem: async path => { moved.push(path) },
+    })
+    await assert.rejects(request, /Trash target changed/u)
+    assert.deepEqual(moved, [paths[0]])
+  }
+})
+
+test('a Trash batch keeps later items when the current file disappears or the selection closes', async () => {
+  for (const change of ['missing', 'closed'] as const) {
+    const moved: string[] = []
+    const paths = ['/fixture/First', '/fixture/Second', '/fixture/Third']
+    let current = true
+    const request = requestUserRaycastTrash(paths, {
+      isCurrent: () => current,
+      checkExists: async path => {
+        if (path === paths[1] && moved.length) {
+          if (change === 'missing') throw new Error('Missing file at ' + path)
+          current = false
+        }
+        return fixtureEntry
+      },
+      trashItem: async path => { moved.push(path) },
+    })
+    const expected = change === 'missing'
+      ? 'A Trash target changed. Some items may already be in Trash.'
+      : 'Trash action is no longer current'
+    await assert.rejects(request, { message: expected })
+    assert.deepEqual(moved, [paths[0]])
+  }
 })
 
 test('the Trash Host validates dense bounded canonical targets and snapshots an accepted batch', async () => {
   let checked = 0, current = true, release = () => {}
-  const calls: string[] = [], options = {isCurrent:()=>current,checkExists:async()=>{checked++},trashItem:async(path:string)=>{calls.push(path)}}
+  const calls: string[] = [], options = {isCurrent:()=>current,checkExists:async()=>{checked++;return fixtureEntry},trashItem:async(path:string)=>{calls.push(path)}}
   for (const paths of [[],['relative'],['/tmp/../private'],['/tmp//private'],['/tmp/\0bad'],['/tmp/\ud800'],['/tmp/same','/tmp/same'],Array(2)]) await assert.rejects(requestUserRaycastTrash(paths,options), /Invalid Trash/)
   current=false; await assert.rejects(requestUserRaycastTrash(['/tmp/file'],options), /unavailable/); assert.equal(checked,0); assert.deepEqual(calls,[]); current=true
-  const targets=['/tmp/original'],pending=requestUserRaycastTrash(targets,{...options,checkExists:()=>new Promise<void>(resolve=>release=resolve)})
+  const gate = new Promise<void>(resolve => { release = resolve })
+  const targets = ['/tmp/original']
+  const pending = requestUserRaycastTrash(targets, { ...options, checkExists: async () => { await gate; return fixtureEntry } })
   targets[0]='/tmp/changed'; release(); await pending; assert.deepEqual(calls,['/tmp/original'])
   assert.equal(isUserRaycastTrashPaths(Array.from({length:64},(_,i)=>'/tmp/'+i)),true)
   assert.equal(isUserRaycastTrashPaths(Array.from({length:65},(_,i)=>'/tmp/'+i)),false)
