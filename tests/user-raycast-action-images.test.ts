@@ -64,7 +64,8 @@ test('collection, Detail, and Form action icons render as decorative contained a
       const control = f.document.querySelector<HTMLButtonElement>(`button[data-user-raycast-action="${fixture.id}"]`)
       assert.ok(control, `${fixture.name}: action button should render`)
       assert.equal(control.getAttribute('aria-label'), `Action ${fixture.id}`, `${fixture.name}: retain the exact accessible title`)
-      assert.equal(control.getAttribute('aria-keyshortcuts'), 'Meta+J', `${fixture.name}: retain the shortcut`)
+      const expectedShortcuts = fixture.id === 'form' ? 'Meta+Enter Meta+J' : 'Meta+J'
+      assert.equal(control.getAttribute('aria-keyshortcuts'), expectedShortcuts, `${fixture.name}: retain the applicable shortcuts`)
       assert.equal(control.style.color, 'var(--dsw-alias-state-error-primary)', `${fixture.name}: retain destructive styling`)
       assert.equal(control.getAttribute('aria-description'), 'Destructive Action', `${fixture.name}: retain the destructive description`)
       assert.ok(control.textContent?.includes(`Action ${fixture.id}`), `${fixture.name}: keep the readable action title`)
