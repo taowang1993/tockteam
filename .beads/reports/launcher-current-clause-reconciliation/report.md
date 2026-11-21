@@ -2,7 +2,9 @@
 
 ## November 22, 2026
 
-**23 individual work items remain across 11 of 39 compatibility families.** The tracker lists 28 families as closed, 10 in progress and one open. Actions has six unfinished items, the shared SDK and preferences have five, Forms has three, and command launching has two. Menus, Detail, project coordination, coverage reconciliation, Paste, Finder selection and selected text each have one. The JSON ledger lists the issue IDs for each family.
+**22 individual work items remain across 11 of 39 compatibility families.** The tracker lists 28 families as closed, 10 in progress and one open. Actions has six unfinished items, the shared SDK and preferences have four, Forms has three, and command launching has two. Menus, Detail, project coordination, coverage reconciliation, Paste, Finder selection and selected text each have one. The JSON ledger lists the issue IDs for each family.
+
+The SDK Toast item closed after a review of its three installed-app checks and a fresh run of all 120 Toast tests. Those checks verified both action callbacks, dismissal, expiry, and suppression in background and menu commands. The final release check still covers physical keyboard operation and VoiceOver announcements. [Toast Actions](../launcher-current-sdk-toast/report.md) · [Expiry](../launcher-current-sdk-toast-expiry/report.md) · [Menu Suppression](../launcher-current-sdk-toast-menu-suppression/report.md)
 
 The ledger tracks 131 clauses across 37 groups. It contains 116 evidence entries, with desktop-app evidence for 90 clauses and installed-app evidence for 83. The scope includes three explicit exclusions and six adjacent launcher controls.
 
