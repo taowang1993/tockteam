@@ -13,6 +13,7 @@ import { superviseMainDisplayCapture } from './tocktutor-main-display-proof.mjs'
 import { observeOwnedChild, spawnOwnedChild, stopTrackedChild } from './trusted-raycast-process.mjs'
 import { commandOwnerCommands } from './user-raycast-command-owner-proof.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
+import { createUserRaycastApplicationHelper } from '../src/user-raycast-application-helper.ts'
 import { LAUNCHER_COLD_COMMAND_LINK_FIXTURE, LAUNCHER_COLD_COMMAND_LINK_PROOF_FLAG, LAUNCHER_INSTALLED_FIRST_USE_FLAG, LAUNCHER_OPEN_URL_COMMAND_LINK_PROOF_FLAG, LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV, LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FLAG, LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV, LAUNCHER_OWNED_CLIPBOARD_PROOF_FLAG, LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG, LAUNCHER_OWNED_FINDER_ARTWORK_PROOF_FLAG, LAUNCHER_OWNED_FINDER_PRESENTATIONS_PROOF_FLAG, LAUNCHER_OWNED_HUD_PROOF_FLAG, LAUNCHER_OWNED_PREFERENCES_PROOF_FLAG, LAUNCHER_OWNED_PREFERENCE_PICKERS_PROOF_FLAG, LAUNCHER_OWNED_WINDOW_CLOSE_PROOF_FLAG, LAUNCHER_OWNED_WINDOW_OPTIONS_PROOF_FLAG, LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
 import { resolvePlaywrightBinding, pngDimensions } from './capture-tocktutor.mjs'
 import { adoptPrivateMacInstallation, createPrivateMacInstallation } from './raycast-private-installation.mjs'
@@ -25,7 +26,8 @@ import { readPrivateSavedMenuRestoreModule, verifyPackagedSavedMenuRestore } fro
 import { observeOwnedHudWindow } from './raycast-owned-hud-observation.mjs'
 import { assertSystemUrlDeliveryMode, assertSystemUrlPermissionMode } from './raycast-system-url-delivery-proof.mjs'
 import { readSystemUrlDeliveryHelper, invokeSystemUrlDeliveryHelper, runSystemUrlDeliveryFlow, invokeSystemUrlPermissionHelper, runSystemUrlPermissionFlow } from './raycast-system-url-delivery-host.mjs'
-import { readOwnedApplicationOpenPreparation, assertOwnedApplicationViewerCurrent, startOwnedApplicationViewer, runOwnedApplicationOpenProof, runOwnedApplicationViewerRegistration } from './raycast-owned-application-open-runtime.mjs'
+import { readOwnedApplicationOpenPreparation, assertOwnedApplicationViewerCurrent, startOwnedApplicationViewer, runOwnedApplicationOpenProof, runOwnedApplicationViewerRegistration, summarizeOwnedOpenWithDiscovery } from './raycast-owned-application-open-runtime.mjs'
+import { OWNED_APPLICATION_OPEN_DOCUMENT_SHA256, OWNED_OPEN_WITH_DOCUMENT_BASENAME } from './raycast-owned-application-open-proof-scene.mjs'
 import { runOwnedClipboardProof } from './raycast-owned-clipboard-runtime.mjs'
 export { createPrivateMacInstallation } from './raycast-private-installation.mjs'
 
@@ -669,6 +671,8 @@ async function main(){
   let setupOwnership
   const pkg=readPrivateMacProof(values['package-proof'],values['package-proof-sha256'],{requireBundleSeal:disposableInstalled||signedCommandScene||systemUrlPermissionOnly||nativeSVGArtworkOnly,requireSigned:nativeSVGArtworkOnly||savedMenuRestoreOnly||signedCommandScene||bundledInstalledOnly||reviewedInstalled||installedIconEditor||systemUrlPermissionOnly}),sourceAsar=pkg.inspection.appPath,asarSha256=fileHash(sourceAsar),sourceNative=join(pkg.privateApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node'),nativeSha256=fileHash(sourceNative),binding=savedMenuRestoreOnly||systemUrlPermissionOnly?undefined:resolvePlaywrightBinding(values['playwright-module'])
   execFileSync('/usr/bin/codesign',['--verify','--deep','--strict',pkg.privateApp],{timeout:60000})
+  const applicationHelperRelative='Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper'
+  const sourceApplicationHelperSha256=scene==='owned-open-with'?fileHash(join(pkg.privateApp,applicationHelperRelative)):undefined
   const bundledScene=bundledInstalledOnly?await import('./raycast-bundled-installed-proof-scene.mjs'):undefined
   const reviewedGuards=reviewedInstalledGuards?await import('./raycast-reviewed-installed-guards.mjs'):undefined
   reviewedScene?.assertReviewedInstalledPackage(pkg,asarSha256,reviewedPackage)
@@ -810,7 +814,7 @@ async function main(){
   if(profileRoot!==root)report.isolatedProfileRoot=profileRoot
   if(preparedOwnedFilePicker)report.privateInstallation.preparedCopy={path:preparedOwnedFilePickerPath,sha256:preparedOwnedFilePickerSha256,adoptedWithoutRecopy:true}
   if(preparedPreferencePickers)report.privateInstallation.preparedPreferencePickerCopy={path:preparedPreferencePickersPath,sha256:preparedPreferencePickersSha256,adoptedWithoutRecopy:true}
-  let child,sender,launched,browser,page,cdp,imageServer,reviewedFixtures,ownedViewer,ownedViewerChild,ownedViewerRegistrationAttempted=false,ownedViewerUnregistrationConfirmed=false,securityAgentAppeared=false
+  let child,sender,launched,browser,page,cdp,imageServer,reviewedFixtures,ownedViewer,ownedViewerChild,ownedOpenWithLookupHelper,ownedViewerRegistrationAttempted=false,ownedViewerUnregistrationConfirmed=false,securityAgentAppeared=false
   const ownedViewerRegistrationChildren=new Set()
   const systemUrlChildren=new Set()
   const appExits=new WeakMap(),observed=new Map(),commandSceneChildren=new Map(),progress=createPackagedProofProgress(root,{baseline:census()})
@@ -860,6 +864,7 @@ async function main(){
     } finally {
       const retirements=[...systemUrlChildren,...ownedViewerRegistrationChildren,sender,child,ownedViewerChild].filter(Boolean).map(actual=>stopTrackedChild(actual))
       if(imageServer)retirements.push(imageServer.close())
+      if(ownedOpenWithLookupHelper)retirements.push(ownedOpenWithLookupHelper.close())
       const results=await Promise.allSettled(retirements)
       const errors=results.filter(result=>result.status==='rejected').map(result=>result.reason)
       if(errors.length)throw new AggregateError(errors,'Packaged proof process cleanup failed')
@@ -1392,7 +1397,10 @@ async function main(){
       report[signedProof.reportKey]=commandReport
       if(ownedClipboardOnly)commandReport.effectApprovalAssertion={requiredFlag:'--owned-clipboard-approved',supplied:true,approvalReceiptVerified:false,
         requestedEffects:'Replace clipboard with fixed test data, clear it, and finish with known test text.',originalContentsPreserved:false}
-      if(scene==='owned-open-with')commandReport.viewerRegistration={registerAttempted:false,unregisterAttempted:false}
+      if(scene==='owned-open-with'){
+        commandReport.viewerRegistration={registerAttempted:false,unregisterAttempted:false}
+        commandReport.lookupObservations=[]
+      }
       if(ownedApplicationOpenOnly){
         commandReport.preparation={path:values['owned-application-open-prepared'],sha256:values['owned-application-open-prepared-sha256']}
         commandReport.effectApprovalAssertion={requiredFlag:'--owned-application-open-approved',supplied:true,approvalReceiptVerified:false}
@@ -1402,6 +1410,23 @@ async function main(){
           commandReport.viewerRegistration.registerAttempted=true
           try{commandReport.viewerRegistration.register=await runViewerRegistration('register',signal)}
           catch(error){commandReport.viewerRegistration.registerFailure=String(error).slice(0,512);throw error}
+          phase('owned-open-with-discovery')
+          signal.throwIfAborted()
+          const target=fixtures.installedDocumentPath
+          assert.equal(target,join(fixtures.install.runtimeDir(),'assets',OWNED_OPEN_WITH_DOCUMENT_BASENAME))
+          assert.equal(realpathSync(target),target)
+          assert.equal(fileHash(target),OWNED_APPLICATION_OPEN_DOCUMENT_SHA256)
+          const helperPath=join(runtimeApp,applicationHelperRelative)
+          assert.equal(realpathSync(helperPath),helperPath)
+          assert.equal(fileHash(helperPath),sourceApplicationHelperSha256)
+          ownedOpenWithLookupHelper=createUserRaycastApplicationHelper(helperPath)
+          const stage='installed-fixture-before-window-launch'
+          try{
+            const applications=await ownedOpenWithLookupHelper.query({kind:'suitable',path:target},signal)
+            commandReport.nativeDiscovery={target,stage,succeeded:true,...summarizeOwnedOpenWithDiscovery(applications,fixtures.viewerPath)}
+          }catch{commandReport.nativeDiscovery={target,stage,succeeded:false,failure:'native-lookup-failed'}}
+          finally{await ownedOpenWithLookupHelper.close();ownedOpenWithLookupHelper=undefined}
+          signal.throwIfAborted()
         }
         phase('owned-application-viewer-starting')
         try{ownedViewer=await startOwnedApplicationViewer({prepared:ownedApplicationOpenPreparation,approved:true,signal,
@@ -1471,6 +1496,7 @@ async function main(){
         return observation
       }:undefined
       const runFlow=()=>proof.run(page,{fixtures,phase,shot,activeChildren,cdp,evaluateMain,applyLightAppearance,showOwnedLauncher,recordFinderMenu,observeHud,signal,viewer:ownedViewer,
+        ...(scene==='owned-open-with'?{onLookup:observation=>commandReport.lookupObservations.push(observation)}:{}),
         verifyCurrentExpressions:scene==='date-controls'&&Boolean(privateInstall)})
       if(systemUrlDelivery){
         const original=child,receiver=Object.freeze({pid:original.pid,path:runtimeApp,executable})

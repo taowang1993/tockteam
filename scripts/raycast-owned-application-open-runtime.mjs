@@ -2,6 +2,9 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readSync, readdirSync, realpathSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
+import { selectOwnedOpenWithProofApplications } from '../src/launcher-proof-mode.ts'
+import { snapshotUserRaycastApplications } from '../src/user-raycast-contract.ts'
 import { fingerprintMacBundle } from './raycast-private-bundle.mjs'
 import { prepareSmokeEnvironmentRoots, smokeEnvironment, waitFor } from './launcher-packaged-smoke.mjs'
 import { hasOwnedChildRetired, spawnOwnedChild, stopTrackedChild, watchTrackedChild } from './trusted-raycast-process.mjs'
@@ -249,6 +252,53 @@ export function observeOwnedApplicationOpen(childPid, variant) {
   return { succeeded: true, pid: process.pid, executable: process.execPath, ...(process[key] ?? { requests: [], replies: [], outcomes: [] }) }
 }
 
+function assertOwnedApplicationOpenTarget(target, userData, variant) {
+  const prefix = join(userData, 'tmp') + '/tockteam-user-raycast-'
+  assert.ok(typeof target === 'string' && target.startsWith(prefix))
+  const parts = target.slice(prefix.length).split('/')
+  assert.equal(parts.length, 4); assert.match(parts[0], /^[A-Za-z0-9]+$/u)
+  assert.deepEqual(parts.slice(1), ['source', 'assets', variant === 'open-with'
+    ? OWNED_OPEN_WITH_DOCUMENT_BASENAME : OWNED_APPLICATION_OPEN_DOCUMENT_BASENAME])
+}
+
+function readOwnedOpenWithLookup(observation, fixtures, index) {
+  assert.equal(observation.lookups.length, index); assert.equal(observation.lookupReplies.length, index)
+  const lookup = observation.lookups[index - 1], lookupReply = observation.lookupReplies[index - 1]
+  assert.ok(lookup?.request && lookupReply, 'Missing correlated Open With lookup')
+  assert.deepEqual(lookup.request, { kind: 'suitable', path: lookup.request.path })
+  assertOwnedApplicationOpenTarget(lookup.request.path, fixtures.userData, 'open-with')
+  assert.match(lookup.requestId, /^application-[1-9]\d*$/u)
+  assert.ok(typeof lookup.sessionId === 'string' && lookup.sessionId.length > 0 && lookup.sessionId.length <= 128)
+  assert.ok(Number.isSafeInteger(lookup.revision) && lookup.revision >= 0)
+  for (const key of ['requestId', 'revision', 'sessionId']) assert.equal(lookupReply[key], lookup[key])
+  assert.equal(typeof lookupReply.succeeded, 'boolean')
+  if (lookupReply.succeeded) assert.ok(Array.isArray(lookupReply.result) && lookupReply.result.length <= 1024)
+  return { lookup, lookupReply }
+}
+
+function assertOwnedOpenWithViewer(lookupReply, viewerPath) {
+  assert.equal(lookupReply.succeeded, true, 'Owned Open With lookup was rejected')
+  const expected = [{ path: viewerPath, name: 'TockLauncher File Check', localizedName: 'TockLauncher File Check', bundleId: 'dev.tockteam.owned-open-with-viewer' }]
+  assert.ok(isDeepStrictEqual(lookupReply.result, expected), 'Owned Open With lookup did not return the temporary viewer')
+}
+
+/** Diagnose discovery without retaining other installed applications' metadata. */
+export function summarizeOwnedOpenWithDiscovery(value, viewerPath) {
+  assert.match(viewerPath, /^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/owned-viewer\/TockLauncher File Check\.app$/u)
+  const applications = snapshotUserRaycastApplications(value)
+  assert.ok(applications, 'Native Open With lookup returned invalid metadata')
+  const viewer = applications.filter(app => app.bundleId === 'dev.tockteam.owned-open-with-viewer')
+  const tmpAlias = viewerPath.slice('/private'.length)
+  return {
+    returnedCount: applications.length,
+    viewerBundleCount: viewer.length,
+    exactViewerPathCount: viewer.filter(app => app.path === viewerPath).length,
+    tmpAliasViewerPathCount: viewer.filter(app => app.path === tmpAlias).length,
+    matchingViewerDisplayCount: viewer.filter(app => app.name === 'TockLauncher File Check' && app.localizedName === 'TockLauncher File Check').length,
+    admittedViewerCount: selectOwnedOpenWithProofApplications(applications, viewerPath).length,
+  }
+}
+
 export function verifyOwnedApplicationOpenStep({ observation, delivery, fixtures, index, variant }) {
   assert.ok(variant === undefined || variant === 'open-with')
   assert.ok(Number.isSafeInteger(index) && index >= 1 && index <= (variant === 'open-with' ? 2 : 3))
@@ -259,11 +309,7 @@ export function verifyOwnedApplicationOpenStep({ observation, delivery, fixtures
   for (const key of ['sessionId', 'eventId', 'requestId']) assert.ok(typeof request[key] === 'string' && request[key].length > 0 && request[key].length <= 128)
   assert.ok(Number.isSafeInteger(request.revision) && request.revision >= 0)
   assert.deepEqual(request.application, { kind: 'path', value: fixtures.viewerPath })
-  const prefix = join(fixtures.userData, 'tmp') + '/tockteam-user-raycast-'
-  assert.ok(typeof request.target === 'string' && request.target.startsWith(prefix))
-  const parts = request.target.slice(prefix.length).split('/')
-  assert.equal(parts.length, 4); assert.match(parts[0], /^[A-Za-z0-9]+$/u)
-  assert.deepEqual(parts.slice(1), ['source', 'assets', variant === 'open-with' ? OWNED_OPEN_WITH_DOCUMENT_BASENAME : OWNED_APPLICATION_OPEN_DOCUMENT_BASENAME])
+  assertOwnedApplicationOpenTarget(request.target, fixtures.userData, variant)
   assert.equal(received.target, request.target); assert.equal(received.sequence, index)
   assert.equal(received.sha256, OWNED_APPLICATION_OPEN_DOCUMENT_SHA256); assert.equal(received.bytes, Buffer.byteLength(OWNED_APPLICATION_OPEN_DOCUMENT_TEXT))
   assert.equal(received.visible, true); assert.equal(received.focused, true)
@@ -274,19 +320,15 @@ export function verifyOwnedApplicationOpenStep({ observation, delivery, fixtures
   const outcome = outcomes[0]; assert.equal(outcome.succeeded, true); assert.equal(outcome.message, '')
   let lookup, lookupReply
   if (variant === 'open-with') {
-    assert.equal(observation.lookups.length, index); assert.equal(observation.lookupReplies.length, index)
-    lookup = observation.lookups[index - 1]; lookupReply = observation.lookupReplies[index - 1]
-    assert.deepEqual(lookup.request, { kind: 'suitable', path: request.target })
-    assert.equal(lookup.sessionId, request.sessionId); assert.match(lookup.requestId, /^application-[1-9]\d*$/u)
-    assert.ok(Number.isSafeInteger(lookup.revision) && lookup.revision >= 0)
-    for (const key of ['requestId', 'revision', 'sessionId']) assert.equal(lookupReply[key], lookup[key])
-    assert.equal(lookupReply.succeeded, true)
-    assert.deepEqual(lookupReply.result, [{ path: fixtures.viewerPath, name: 'TockLauncher File Check', localizedName: 'TockLauncher File Check', bundleId: 'dev.tockteam.owned-open-with-viewer' }])
+    ({ lookup, lookupReply } = readOwnedOpenWithLookup(observation, fixtures, index))
+    assert.equal(lookup.request.path, request.target)
+    assert.equal(lookup.sessionId, request.sessionId)
+    assertOwnedOpenWithViewer(lookupReply, fixtures.viewerPath)
   }
   return { request, reply, outcome, delivery: received, ...(variant === 'open-with' ? { lookup, lookupReply } : {}) }
 }
 
-export async function runOwnedApplicationOpenProof(page, { fixtures, phase, shot, activeChildren, evaluateMain, viewer, signal, variant }) {
+export async function runOwnedApplicationOpenProof(page, { fixtures, phase, shot, activeChildren, evaluateMain, viewer, signal, variant, onLookup }) {
   assert.ok(variant === undefined || variant === 'open-with', 'Unknown application-open proof variant')
   const chooser = variant === 'open-with', commandTitle = chooser ? 'Show Open With Proof' : 'Show Application Open Proof'
   const prefix = chooser ? 'owned-open-with' : 'owned-application-open'
@@ -314,6 +356,12 @@ export async function runOwnedApplicationOpenProof(page, { fixtures, phase, shot
     await page.getByRole('button', { name: 'Actions', exact: true }).click()
     await page.getByRole('dialog', { name: 'Extension Actions', exact: true }).getByRole('option', { name: title, exact: true }).click()
     if (chooser) {
+      const observed = await waitFor(() => evaluateMain(observeOwnedApplicationOpen, [], prefix + '-lookup-' + index),
+        value => value.lookups.length >= index && value.lookupReplies.length >= index, 5500)
+      const { lookup, lookupReply } = readOwnedOpenWithLookup(observed, fixtures, index)
+      onLookup?.({ index, requestId: lookup.requestId, sessionId: lookup.sessionId, revision: lookup.revision,
+        target: lookup.request.path, succeeded: lookupReply.succeeded, returnedCount: lookupReply.succeeded ? lookupReply.result.length : null })
+      assertOwnedOpenWithViewer(lookupReply, fixtures.viewerPath)
       await page.getByText('TockLauncher File Check', { exact: true }).waitFor({ state: 'visible' })
       if (index === 1) await shot(prefix + '-chooser-dark.png')
       await page.getByRole('button', { name: 'Actions', exact: true }).click()

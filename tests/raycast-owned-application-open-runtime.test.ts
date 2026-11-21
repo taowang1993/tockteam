@@ -288,3 +288,65 @@ test('chooser delivery proof binds the lookup, accepted open and receiver to one
     (value: typeof input) => { value.delivery.received[0]!.target += '.foreign' },
   ]) { const wrong = structuredClone(input); mutate(wrong); assert.throws(() => verify(wrong)) }
 })
+
+
+test('a settled empty chooser lookup is recorded before the test can select any application', async () => {
+  const userData = '/private/tmp/raycast-packaged-desktop.noindex-Chooser1/user-data'
+  const viewerPath = '/private/tmp/raycast-packaged-desktop.noindex-Chooser1/owned-viewer/TockLauncher File Check.app'
+  const target = userData + '/tmp/tockteam-user-raycast-Run1/source/assets/owned-document.tockteam-open-proof'
+  const lookup = { sessionId: 'session-1', revision: 1, requestId: 'application-1', request: { kind: 'suitable', path: target } }
+  const { sessionId, revision, requestId } = lookup
+  const unavailable = [{
+    lookupReplies: [{ sessionId, revision, requestId, succeeded: true, result: [] }],
+    error: /Owned Open With lookup did not return the temporary viewer/u,
+  }, {
+    lookupReplies: [{ sessionId, revision, requestId, succeeded: false, message: 'private failure text' }],
+    error: /Owned Open With lookup was rejected/u,
+  }]
+  for (const { lookupReplies, error } of unavailable) {
+    let clicked = 0
+    const observations: unknown[] = []
+    const row = { waitFor: async () => {}, click: async () => { clicked++ } }
+    const button = { click: async () => {} }, search = { fill: async () => {}, press: async () => { started = true } }
+    let started = false
+    const page = {
+      locator: (selector: string) => selector === '#launcher-search' ? search : row,
+      getByRole: (role: string) => role === 'dialog' ? { getByRole: () => row } : button,
+      getByText: (title: string) => {
+        assert.notEqual(title, 'TockLauncher File Check', 'A settled empty or rejected reply must fail before waiting for a viewer row')
+        return row
+      },
+    }
+    await assert.rejects(runtime.runOwnedApplicationOpenProof(page, {
+      variant: 'open-with', fixtures: { userData, viewerPath }, phase: () => {}, shot: async () => {},
+      activeChildren: () => started ? ['472:owned-test-birth'] : [],
+      evaluateMain: async (_observer: unknown, args: unknown[]) => args.length ? undefined
+        : { lookups: [lookup], lookupReplies, requests: [], replies: [], outcomes: [] },
+      viewer: { inspect: () => {} }, signal: new AbortController().signal,
+      onLookup: (value: unknown) => observations.push(value),
+    }), error)
+    assert.deepEqual(observations, [{ index: 1, requestId, sessionId, revision, target,
+      succeeded: lookupReplies[0]!.succeeded, returnedCount: lookupReplies[0]!.succeeded ? 0 : null }])
+    assert.equal(clicked, 1, 'Only the chooser-opening action was clicked')
+  }
+})
+
+test('the native discovery summary distinguishes an empty list, an owned path alias and unrelated apps', () => {
+  const viewerPath = '/private/tmp/raycast-packaged-desktop.noindex-Chooser1/owned-viewer/TockLauncher File Check.app'
+  const viewer = { path: viewerPath, name: 'TockLauncher File Check', localizedName: 'TockLauncher File Check',
+    bundleId: 'dev.tockteam.owned-open-with-viewer' }
+  assert.equal(typeof runtime.summarizeOwnedOpenWithDiscovery, 'function', 'The proof must classify raw native discovery before Main filters it')
+  const summarize = (rows: unknown[]) => runtime.summarizeOwnedOpenWithDiscovery(rows, viewerPath)
+  const empty = { returnedCount: 0, viewerBundleCount: 0, exactViewerPathCount: 0, tmpAliasViewerPathCount: 0,
+    matchingViewerDisplayCount: 0, admittedViewerCount: 0 }
+  assert.deepEqual(summarize([]), empty)
+  const other = { path: '/Applications/Private Unrelated.app', name: 'Private Unrelated', bundleId: 'dev.unrelated.hidden' }
+  const alias = { ...viewer, path: viewer.path.replace('/private/tmp/', '/tmp/') }
+  assert.deepEqual(summarize([other, alias]), { ...empty, returnedCount: 2, viewerBundleCount: 1,
+    tmpAliasViewerPathCount: 1, matchingViewerDisplayCount: 1 })
+  assert.deepEqual(summarize([other, { ...viewer, localizedName: 'Different Display Name' }]),
+    { ...empty, returnedCount: 2, viewerBundleCount: 1, exactViewerPathCount: 1 })
+  assert.deepEqual(summarize([other, viewer]), { ...empty, returnedCount: 2, viewerBundleCount: 1,
+    exactViewerPathCount: 1, matchingViewerDisplayCount: 1, admittedViewerCount: 1 })
+  assert.throws(() => summarize([{}, other]), /invalid metadata/u)
+})
