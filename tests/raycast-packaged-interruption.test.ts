@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import type { ChildProcess } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { createInterface } from 'node:readline'
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -55,13 +55,19 @@ function actualRunnerSlices() {
     ts.forEachChild(node, findMain)
   }
   findMain(ast)
-  const finalizer = main?.body?.statements
-    .filter(ts.isTryStatement)
-    .find(node => node.finallyBlock?.getText(ast).includes('progress.finalize'))?.finallyBlock
+  const protectedTries: ts.TryStatement[] = []
+  const findProtectedTry = (node: ts.Node): void => {
+    if (ts.isFunctionLike(node)) return
+    if (ts.isTryStatement(node) && node.finallyBlock?.getText(ast).includes('progress.finalize')) protectedTries.push(node)
+    ts.forEachChild(node, findProtectedTry)
+  }
+  if (main?.body) findProtectedTry(main.body)
+  assert.equal(protectedTries.length, 1, 'main() must have one actual progress.finalize finally block')
+  const protectedTry = protectedTries[0]
+  assert.ok(protectedTry)
+  const finalizer = protectedTry.finallyBlock
   assert.ok(finalizer, 'main() must retain its actual progress.finalize finally block')
-  const protectedTry = main?.body?.statements
-    .filter(ts.isTryStatement)
-    .find(node => node.tryBlock.getText(ast).includes('await superviseMainDisplayCapture'))
+  assert.ok(protectedTry.tryBlock.getText(ast).includes('await superviseMainDisplayCapture'))
   const registration = protectedTry?.tryBlock.statements
     .find(statement => statement.getText(ast).includes('runtimeSignalHandlers') && statement.getText(ast).includes('process.on'))
     ?.getText(ast) ?? ''
@@ -129,8 +135,8 @@ const sandbox = {
   reviewedInstalled, systemUrlPermissionOnly, securityAgentAppeared, privateInstall,
   asar, nativePath, sourceAsar, sourceNative, asarSha256, nativeSha256, pkg,
   protectedFiles, stop, report, createPackagedProofProgress, join, console, Date,
-  setupOwnership, runtimeApp, ownedFilePickerOnly,
-  ownedApplicationOpenOnly: false, ownedViewer: undefined,
+  setupOwnership, runtimeApp, ownedFilePickerOnly, preferencePickersOnly: false,
+  ownedApplicationOpenOnly: false, ownedViewer: undefined, scene: 'owned-file-picker',
   pendingOwnedFilePickerSetup, pendingOwnedFilePickerProfileRoot,
   AbortController, AbortSignal,
 }
@@ -223,7 +229,7 @@ async function runSignalCase({ signal, repeatDuringCleanup = false, preexistingR
   mode?: 'interruption' | 'transfer-failure' | 'partial-registration', retireToStop?: boolean, holdCleanupMs?: number,
   lateSuccess?: boolean,
 }) {
-  const root = await mkdtemp(join(tmpdir(), 'raycast-proof-interruption-'))
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'raycast-proof-interruption-')))
   await mkdir(join(root, 'private'), { mode: 0o700 })
   const ownedRoot = join(root, 'private')
   const sentinel = JSON.stringify({ sentinel: 'keep-existing-result' })

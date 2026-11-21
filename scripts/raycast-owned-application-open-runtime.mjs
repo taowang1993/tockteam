@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync } from 'node:fs'
+import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readSync, readdirSync, realpathSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fingerprintMacBundle } from './raycast-private-bundle.mjs'
 import { prepareSmokeEnvironmentRoots, smokeEnvironment, waitFor } from './launcher-packaged-smoke.mjs'
-import { spawnOwnedChild, stopTrackedChild, watchTrackedChild } from './trusted-raycast-process.mjs'
-import { OWNED_APPLICATION_OPEN_DOCUMENT_BASENAME, OWNED_APPLICATION_OPEN_DOCUMENT_SHA256, OWNED_APPLICATION_OPEN_DOCUMENT_TEXT } from './raycast-owned-application-open-proof-scene.mjs'
+import { hasOwnedChildRetired, spawnOwnedChild, stopTrackedChild, watchTrackedChild } from './trusted-raycast-process.mjs'
+import { OWNED_APPLICATION_OPEN_DOCUMENT_BASENAME, OWNED_APPLICATION_OPEN_DOCUMENT_SHA256, OWNED_APPLICATION_OPEN_DOCUMENT_TEXT, OWNED_OPEN_WITH_DOCUMENT_BASENAME } from './raycast-owned-application-open-proof-scene.mjs'
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 const directoryIdentity = path => { const s = lstatSync(path); return { path, dev: s.dev, ino: s.ino, uid: s.uid, mode: s.mode & 0o777 } }
@@ -26,7 +26,8 @@ export function assertOwnedApplicationViewerCurrent(prepared) {
 }
 
 /** File-only admission; this verifies no macOS delivery or application execution. */
-export function readOwnedApplicationOpenPreparation(path, expectedSha256) {
+export function readOwnedApplicationOpenPreparation(path, expectedSha256, { variant } = {}) {
+  assert.ok(variant === undefined || variant === 'open-with', 'Unknown application-open preparation variant')
   assert.match(expectedSha256 ?? '', /^[a-f0-9]{64}$/u)
   assert.equal(resolve(path), path); assert.equal(realpathSync(path), path)
   const fd = openSync(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
@@ -51,6 +52,7 @@ export function readOwnedApplicationOpenPreparation(path, expectedSha256) {
   assert.equal(hash(bytes), expectedSha256, 'Prepared application-open receipt digest changed')
   const prepared = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
   assert.equal(prepared.schema, 'owned-application-open-preparation/v1')
+  assert.equal(prepared.variant, variant, 'Application-open preparation variant does not match the requested scene')
   assert.equal(prepared.appLaunched, false); assert.equal(prepared.nativeAcceptance, false)
   assert.equal(prepared.home, process.env.HOME); assert.equal(typeof prepared.home, 'string')
   assert.equal(prepared.viewer.signatureVerified, true)
@@ -60,10 +62,75 @@ export function readOwnedApplicationOpenPreparation(path, expectedSha256) {
   return prepared
 }
 
+/** Register only the sealed temporary viewer; callers retain the app until unregister succeeds. */
+export async function runOwnedApplicationViewerRegistration({ prepared, approved, operation, signal, onSpawn }) {
+  assert.equal(approved, true, 'Temporary viewer registration requires explicit effect approval')
+  assert.ok(operation === 'register' || operation === 'unregister', 'Invalid temporary viewer registration operation')
+  assert.equal(prepared?.variant, 'open-with', 'Temporary registration requires the chooser variant')
+  assert.equal(typeof onSpawn, 'function')
+  assert.equal(process.platform, 'darwin')
+  assert.ok(typeof prepared.home === 'string' && prepared.home.length > 0)
+  assert.equal(prepared.home, process.env.HOME, 'Temporary registration must preserve HOME')
+  signal.throwIfAborted(); assertOwnedApplicationViewerCurrent(prepared)
+  const temporary = join(prepared.root.path, 'registration-tmp')
+  try { mkdirSync(temporary, { mode: 0o700 }) } catch (error) { if (error.code !== 'EEXIST') throw error }
+  const stat = lstatSync(temporary)
+  assert.ok(stat.isDirectory() && stat.uid === process.getuid() && (stat.mode & 0o777) === 0o700 && realpathSync(temporary) === temporary)
+  const executable = '/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister'
+  const args = [operation === 'register' ? '-f' : '-u', prepared.viewer.app]
+  signal.throwIfAborted()
+  const child = spawnOwnedChild(executable, args, { cwd: prepared.root.path, detached: true, shell: false,
+    env: { HOME: prepared.home, PATH: '/usr/bin:/bin:/usr/sbin:/sbin', LC_ALL: 'C', LANG: 'C', TMPDIR: temporary, TMP: temporary, TEMP: temporary },
+    stdio: ['ignore', 'pipe', 'pipe'] })
+  const stopWatching = watchTrackedChild(child)
+  let stdout = '', stderr = '', exit, failure, failed = false, timer, rejectFault
+  const fault = new Promise((_, reject) => { rejectFault = reject })
+  const terminal = new Promise(resolve => child.once('close', (code, signal) => resolve({ code, signal })))
+  const fail = error => { failed = true; failure ??= error; rejectFault(error) }
+  child.once('error', fail)
+  const append = (kind, chunk) => {
+    if (failed) return
+    const current = kind === 'stdout' ? stdout : stderr
+    if (Buffer.byteLength(current) + Buffer.byteLength(chunk) > 32768) { fail(Error('Temporary viewer registration output exceeded its bound')); return }
+    if (kind === 'stdout') stdout += chunk
+    else stderr += chunk
+  }
+  child.stdout.setEncoding('utf8'); child.stderr.setEncoding('utf8')
+  child.stdout.on('data', chunk => append('stdout', chunk)); child.stderr.on('data', chunk => append('stderr', chunk))
+  const abort = () => fail(Error('Temporary viewer registration was aborted', { cause: signal.reason }))
+  signal.addEventListener('abort', abort, { once: true })
+  timer = setTimeout(() => fail(Error('Temporary viewer registration timed out')), 5000)
+  try {
+    if (signal.aborted) abort()
+    await Promise.race([Promise.resolve().then(() => onSpawn(child)), fault])
+    exit = await Promise.race([terminal, fault])
+    signal.throwIfAborted()
+    assert.deepEqual(exit, { code: 0, signal: null }, 'Temporary viewer registration did not exit normally')
+  } catch (error) { failed = true; failure ??= error }
+  finally {
+    clearTimeout(timer); signal.removeEventListener('abort', abort)
+    try { await stopWatching() } catch (error) { failure = failed ? new AggregateError([failure, error], 'Registration and owned cleanup failed') : error; failed = true }
+  }
+  const originalHandleRetired = hasOwnedChildRetired(child, { group: true })
+  let viewerUnchanged = false
+  try { assertOwnedApplicationViewerCurrent(prepared); viewerUnchanged = true }
+  catch (error) { failure = failed ? new AggregateError([failure, error], 'Registration and viewer custody failed') : error; failed = true }
+  if (!originalHandleRetired) { failed = true; failure ??= Error('Temporary viewer registration owner did not retire') }
+  const evidence = { operation, succeeded: !failed, exit, originalHandleRetired, viewerUnchanged,
+    viewerApp: prepared.viewer.app, pid: child.pid, executable, args, stdout, stderr }
+  if (failed) {
+    const error = failure instanceof Error ? failure : Error('Temporary viewer registration failed', { cause: failure })
+    error.registrationEvidence = evidence; throw error
+  }
+  return evidence
+}
+
 export async function startOwnedApplicationViewer({ prepared, approved, onSpawn, signal }) {
   assert.equal(approved, true, 'The owned viewer requires explicit effect approval')
   assert.equal(typeof onSpawn, 'function')
   signal.throwIfAborted(); assertOwnedApplicationViewerCurrent(prepared)
+  assert.ok(prepared.variant === undefined || prepared.variant === 'open-with', 'Unknown owned viewer variant')
+  const maximumDeliveries = prepared.variant === 'open-with' ? 2 : 3
   const userData = join(prepared.root.path, 'viewer-user-data')
   await prepareSmokeEnvironmentRoots(userData)
   const env = smokeEnvironment({}, userData)
@@ -96,7 +163,7 @@ export async function startOwnedApplicationViewer({ prepared, approved, onSpawn,
         if (frame.status === 'ready') {
           assert.equal(receipts.length, 0); assert.equal(frame.visible, false); assert.equal(frame.focused, false)
         } else {
-          assert.equal(receipts[0]?.status, 'ready'); assert.equal(frame.sequence, received.length + 1); assert.ok(frame.sequence <= 3)
+          assert.equal(receipts[0]?.status, 'ready'); assert.equal(frame.sequence, received.length + 1); assert.ok(frame.sequence <= maximumDeliveries)
           assert.equal(typeof frame.target, 'string'); assert.ok(frame.target.length <= 4096)
           assert.equal(frame.sha256, OWNED_APPLICATION_OPEN_DOCUMENT_SHA256)
           assert.equal(frame.bytes, Buffer.byteLength(OWNED_APPLICATION_OPEN_DOCUMENT_TEXT))
@@ -126,8 +193,9 @@ export async function startOwnedApplicationViewer({ prepared, approved, onSpawn,
 }
 
 /** Observe the original child pipes without changing their request/reply behavior. */
-export function observeOwnedApplicationOpen(childPid) {
+export function observeOwnedApplicationOpen(childPid, variant) {
   const key = Symbol.for('tockteam.private-owned-application-open-observations')
+  if (variant !== undefined && variant !== 'open-with') throw Error('Invalid application-open observer variant')
   if (childPid !== undefined) {
     if (!Number.isSafeInteger(childPid) || childPid <= 0 || process[key]
       || !process.argv.includes('--tockteam-launcher-owned-application-open-proof')) throw Error('Invalid application-open observer owner')
@@ -135,7 +203,8 @@ export function observeOwnedApplicationOpen(childPid) {
     const children = process._getActiveHandles().filter(handle => handle instanceof ChildProcess && handle.pid === childPid
       && handle.spawnargs.some(path => /\/tockteam-user-raycast-[^/]+\/child\.mjs$/u.test(path)))
     if (children.length !== 1 || !children[0].stdin?.writable) throw Error('Original application-open child is unavailable')
-    const state = process[key] = { childPid, requests: [], replies: [], outcomes: [] }
+    const extensionId = variant === 'open-with' ? 'owned-open-with-proof' : 'owned-application-open-proof'
+    const state = process[key] = { childPid, extensionId, requests: [], replies: [], outcomes: [], lookups: [], lookupReplies: [] }
     const input = children[0].stdin, write = input.write
     input.write = function (chunk, ...args) {
       const accepted = Reflect.apply(write, this, [chunk, ...args])
@@ -144,6 +213,12 @@ export function observeOwnedApplicationOpen(childPid) {
           const frame = JSON.parse(chunk)
           state.replies.push({ revision: frame.revision, eventId: frame.eventId, requestId: frame.requestId, succeeded: frame.succeeded,
             ...(typeof frame.message === 'string' ? { message: frame.message.slice(0, 512) } : {}) })
+        }
+        if (variant === 'open-with' && typeof chunk === 'string' && chunk.length <= 8192
+          && chunk.startsWith('{"type":"application-result",') && state.lookupReplies.length < 4) {
+          const frame = JSON.parse(chunk)
+          if (frame.extensionId === extensionId) state.lookupReplies.push({ sessionId: frame.sessionId, revision: frame.revision,
+            requestId: frame.requestId, succeeded: frame.succeeded, ...(frame.succeeded ? { result: frame.result } : { message: frame.message }) })
         }
       } catch { /* Observation must preserve the original pipe behavior. */ }
       return accepted
@@ -158,11 +233,13 @@ export function observeOwnedApplicationOpen(childPid) {
         for (const line of lines) {
           if (line.length > 8192 || !line.startsWith('{"type":')) continue
           const frame = JSON.parse(line)
-          if (frame.extensionId !== 'owned-application-open-proof') continue
+          if (frame.extensionId !== extensionId) continue
           if (frame.type === 'native' && frame.kind === 'openApplication' && state.requests.length < 6) {
             state.requests.push({ sessionId: frame.sessionId, revision: frame.revision, eventId: frame.eventId, requestId: frame.requestId,
               target: frame.target, application: frame.application })
-          } else if (frame.type === 'outcome' && state.outcomes.length < 6) {
+          } else if (variant === 'open-with' && frame.type === 'application-lookup' && state.lookups.length < 4) {
+            state.lookups.push({ sessionId: frame.sessionId, revision: frame.revision, requestId: frame.requestId, request: frame.request })
+          } else if (frame.type === 'outcome' && state.outcomes.length < (variant === 'open-with' ? 12 : 6)) {
             state.outcomes.push({ sessionId: frame.sessionId, revision: frame.revision, eventId: frame.eventId, succeeded: frame.succeeded, message: frame.message })
           }
         }
@@ -172,51 +249,99 @@ export function observeOwnedApplicationOpen(childPid) {
   return { succeeded: true, pid: process.pid, executable: process.execPath, ...(process[key] ?? { requests: [], replies: [], outcomes: [] }) }
 }
 
-export async function runOwnedApplicationOpenProof(page, { fixtures, phase, shot, activeChildren, evaluateMain, viewer, signal }) {
-  const commandTitle = 'Show Application Open Proof'
+export function verifyOwnedApplicationOpenStep({ observation, delivery, fixtures, index, variant }) {
+  assert.ok(variant === undefined || variant === 'open-with')
+  assert.ok(Number.isSafeInteger(index) && index >= 1 && index <= (variant === 'open-with' ? 2 : 3))
+  assert.equal(observation.requests.length, index); assert.equal(observation.replies.length, index)
+  assert.equal(delivery.received.length, index)
+  const request = observation.requests[index - 1], reply = observation.replies[index - 1], received = delivery.received[index - 1]
+  assert.ok(request && reply && received)
+  for (const key of ['sessionId', 'eventId', 'requestId']) assert.ok(typeof request[key] === 'string' && request[key].length > 0 && request[key].length <= 128)
+  assert.ok(Number.isSafeInteger(request.revision) && request.revision >= 0)
+  assert.deepEqual(request.application, { kind: 'path', value: fixtures.viewerPath })
+  const prefix = join(fixtures.userData, 'tmp') + '/tockteam-user-raycast-'
+  assert.ok(typeof request.target === 'string' && request.target.startsWith(prefix))
+  const parts = request.target.slice(prefix.length).split('/')
+  assert.equal(parts.length, 4); assert.match(parts[0], /^[A-Za-z0-9]+$/u)
+  assert.deepEqual(parts.slice(1), ['source', 'assets', variant === 'open-with' ? OWNED_OPEN_WITH_DOCUMENT_BASENAME : OWNED_APPLICATION_OPEN_DOCUMENT_BASENAME])
+  assert.equal(received.target, request.target); assert.equal(received.sequence, index)
+  assert.equal(received.sha256, OWNED_APPLICATION_OPEN_DOCUMENT_SHA256); assert.equal(received.bytes, Buffer.byteLength(OWNED_APPLICATION_OPEN_DOCUMENT_TEXT))
+  assert.equal(received.visible, true); assert.equal(received.focused, true)
+  assert.equal(reply.succeeded, true)
+  for (const key of ['requestId', 'eventId', 'revision']) assert.equal(reply[key], request[key])
+  const outcomes = observation.outcomes.filter(outcome => outcome.eventId === request.eventId && outcome.revision === request.revision && outcome.sessionId === request.sessionId)
+  assert.equal(outcomes.length, 1)
+  const outcome = outcomes[0]; assert.equal(outcome.succeeded, true); assert.equal(outcome.message, '')
+  let lookup, lookupReply
+  if (variant === 'open-with') {
+    assert.equal(observation.lookups.length, index); assert.equal(observation.lookupReplies.length, index)
+    lookup = observation.lookups[index - 1]; lookupReply = observation.lookupReplies[index - 1]
+    assert.deepEqual(lookup.request, { kind: 'suitable', path: request.target })
+    assert.equal(lookup.sessionId, request.sessionId); assert.match(lookup.requestId, /^application-[1-9]\d*$/u)
+    assert.ok(Number.isSafeInteger(lookup.revision) && lookup.revision >= 0)
+    for (const key of ['requestId', 'revision', 'sessionId']) assert.equal(lookupReply[key], lookup[key])
+    assert.equal(lookupReply.succeeded, true)
+    assert.deepEqual(lookupReply.result, [{ path: fixtures.viewerPath, name: 'TockLauncher File Check', localizedName: 'TockLauncher File Check', bundleId: 'dev.tockteam.owned-open-with-viewer' }])
+  }
+  return { request, reply, outcome, delivery: received, ...(variant === 'open-with' ? { lookup, lookupReply } : {}) }
+}
+
+export async function runOwnedApplicationOpenProof(page, { fixtures, phase, shot, activeChildren, evaluateMain, viewer, signal, variant }) {
+  assert.ok(variant === undefined || variant === 'open-with', 'Unknown application-open proof variant')
+  const chooser = variant === 'open-with', commandTitle = chooser ? 'Show Open With Proof' : 'Show Application Open Proof'
+  const prefix = chooser ? 'owned-open-with' : 'owned-application-open'
   const search = page.locator('#launcher-search')
   assert.deepEqual(activeChildren(), [])
   await search.fill(commandTitle)
   await page.locator('[data-result-id="user-raycast:legacy:show"][aria-selected="true"]').waitFor()
   await search.press('Enter')
-  await page.getByText('File Opening Ready', { exact: true }).waitFor({ state: 'visible' })
+  await page.getByText(chooser ? 'Application Chooser Ready' : 'File Opening Ready', { exact: true }).waitFor({ state: 'visible' })
   assert.equal(activeChildren().length, 1)
   const originalChild = activeChildren()[0], childPid = Number(originalChild.split(':')[0])
-  await evaluateMain(observeOwnedApplicationOpen, [childPid], 'owned-application-open-arm')
-  await shot('owned-application-open-ready-dark.png')
+  await evaluateMain(observeOwnedApplicationOpen, chooser ? [childPid, 'open-with'] : [childPid], prefix + '-arm')
+  await shot(prefix + '-ready-dark.png')
   const steps = []
-  for (const [index, title, status] of [
+  const actions = chooser ? [
+    [1, 'Choose an Application', 'Current Action.OpenWith Succeeded'],
+    [2, 'Choose an Application (Legacy)', 'Legacy OpenWithAction Succeeded'],
+  ] : [
     [1, 'Open With Viewer', 'Current Action.Open Succeeded'],
     [2, 'Legacy Open With Viewer', 'Legacy OpenAction Succeeded'],
     [3, 'Open With Viewer API', 'Direct Open API Succeeded'],
-  ]) {
-    signal.throwIfAborted(); viewer.inspect(); phase('owned-application-open-' + index)
+  ]
+  for (const [index, title, status] of actions) {
+    signal.throwIfAborted(); viewer.inspect(); phase(prefix + '-' + index)
     await page.getByRole('button', { name: 'Actions', exact: true }).click()
     await page.getByRole('dialog', { name: 'Extension Actions', exact: true }).getByRole('option', { name: title, exact: true }).click()
-    await page.getByText(status, { exact: true }).waitFor({ state: 'visible' })
-    const observation = await waitFor(() => evaluateMain(observeOwnedApplicationOpen, [], 'owned-application-open-read-' + index),
-      value => value.requests.length === index && value.replies.length === index && value.outcomes.length === index, 5000)
+    if (chooser) {
+      await page.getByText('TockLauncher File Check', { exact: true }).waitFor({ state: 'visible' })
+      if (index === 1) await shot(prefix + '-chooser-dark.png')
+      await page.getByRole('button', { name: 'Actions', exact: true }).click()
+      await page.getByRole('dialog', { name: 'Extension Actions', exact: true }).getByRole('option', { name: 'Open With TockLauncher File Check', exact: true }).click()
+    } else await page.getByText(status, { exact: true }).waitFor({ state: 'visible' })
+    const observation = await waitFor(() => evaluateMain(observeOwnedApplicationOpen, [], prefix + '-read-' + index), value => {
+      const request = value.requests[index - 1]
+      return value.requests.length === index && value.replies.length === index && request !== undefined
+        && value.outcomes.some(outcome => outcome.sessionId === request.sessionId && outcome.revision === request.revision && outcome.eventId === request.eventId)
+        && (!chooser || value.lookups.length === index && value.lookupReplies.length === index)
+    }, 5000)
     const delivery = await viewer.waitForReceived(index)
-    const request = observation.requests[index - 1], reply = observation.replies[index - 1], outcome = observation.outcomes[index - 1]
-    for (const key of ['sessionId', 'eventId', 'requestId']) assert.ok(typeof request[key] === 'string' && request[key].length > 0 && request[key].length <= 128)
-    assert.ok(Number.isSafeInteger(request.revision) && request.revision >= 0)
-    assert.deepEqual(request.application, { kind: 'path', value: fixtures.viewerPath })
-    assert.ok(request.target.startsWith(join(fixtures.userData, 'tmp') + '/tockteam-user-raycast-') && request.target.endsWith('/source/assets/' + OWNED_APPLICATION_OPEN_DOCUMENT_BASENAME))
-    assert.equal(delivery.received[index - 1].target, request.target)
-    assert.equal(reply.succeeded, true); assert.equal(outcome.succeeded, true); assert.equal(outcome.message, '')
-    assert.equal(reply.requestId, request.requestId); assert.equal(reply.eventId, request.eventId); assert.equal(reply.revision, request.revision)
-    assert.equal(outcome.eventId, request.eventId); assert.equal(outcome.revision, request.revision); assert.equal(outcome.sessionId, request.sessionId)
+    const verified = verifyOwnedApplicationOpenStep({ observation, delivery, fixtures, index, variant })
+    if (chooser) {
+      await page.getByRole('button', { name: 'Back', exact: true }).click()
+      await page.getByText(status, { exact: true }).waitFor({ state: 'visible' })
+    }
     assert.equal(activeChildren()[0].split(':')[0], String(childPid))
-    steps.push({ title, status, request, reply, outcome, delivery: delivery.received[index - 1] })
+    steps.push({ title, status, ...verified })
   }
   assert.equal(new Set(steps.map(step => step.request.sessionId)).size, 1)
   assert.equal(new Set(steps.map(step => step.request.target)).size, 1)
-  assert.equal(new Set(steps.map(step => step.request.requestId)).size, 3)
-  await shot('owned-application-open-completed-dark.png')
+  assert.equal(new Set(steps.map(step => step.request.requestId)).size, steps.length)
+  await shot(prefix + '-completed-dark.png')
   await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
   await waitFor(() => activeChildren(), value => value.length === 0, 5000)
   assert.equal(fixtures.install.status().digest, fixtures.identity.digest)
   assert.equal(fixtures.install.status().enabled, true)
   return { steps, children: [originalChild], oneOriginalSession: true, nativeDeliveryObserved: true, viewer: viewer.snapshot(),
-    openWithChooserTested: false, defaultApplicationTested: false, wholeGoalComplete: false }
+    openWithChooserTested: chooser, ...(chooser ? { actualApplicationLookupObserved: true } : {}), defaultApplicationTested: false, wholeGoalComplete: false }
 }

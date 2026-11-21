@@ -25,7 +25,7 @@ import { readPrivateSavedMenuRestoreModule, verifyPackagedSavedMenuRestore } fro
 import { observeOwnedHudWindow } from './raycast-owned-hud-observation.mjs'
 import { assertSystemUrlDeliveryMode, assertSystemUrlPermissionMode } from './raycast-system-url-delivery-proof.mjs'
 import { readSystemUrlDeliveryHelper, invokeSystemUrlDeliveryHelper, runSystemUrlDeliveryFlow, invokeSystemUrlPermissionHelper, runSystemUrlPermissionFlow } from './raycast-system-url-delivery-host.mjs'
-import { readOwnedApplicationOpenPreparation, assertOwnedApplicationViewerCurrent, startOwnedApplicationViewer, runOwnedApplicationOpenProof } from './raycast-owned-application-open-runtime.mjs'
+import { readOwnedApplicationOpenPreparation, assertOwnedApplicationViewerCurrent, startOwnedApplicationViewer, runOwnedApplicationOpenProof, runOwnedApplicationViewerRegistration } from './raycast-owned-application-open-runtime.mjs'
 import { runOwnedClipboardProof } from './raycast-owned-clipboard-runtime.mjs'
 export { createPrivateMacInstallation } from './raycast-private-installation.mjs'
 
@@ -74,7 +74,7 @@ export function assertOwnedPreferencePickersMode({ scene, approved = false, main
 export function assertOwnedApplicationOpenMode({ scene, disposableInstalled = false, singleInstall = false,
   approved = false, preparedPath, preparedSha256 } = {}) {
   assert.equal(typeof approved, 'boolean', 'Owned application opening approval must be a boolean')
-  const selected = scene === 'owned-application-open'
+  const selected = scene === 'owned-application-open' || scene === 'owned-open-with'
   if (!selected) {
     assert.ok(!approved && preparedPath === undefined && preparedSha256 === undefined,
       'Application-opening preparation and approval are exclusive to their scene')
@@ -116,8 +116,8 @@ const dateProofAppearances = {
 let pendingOwnedFilePickerSetup
 let pendingOwnedFilePickerProfileRoot
 
-export function packagedProofScene({ storageOnly = false, imageOnly = false, nativeOnly = false, iconEditorOnly = false, artworkOnly = false, nativeSVGArtworkOnly = false, nativeOwnerOnly = false, nativeQuitOnly = false, savedMenuRestoreOnly = false, backgroundRefreshOnly = false, commandNicknamesOnly = false, commandVisibilityOnly = false, commandArgumentsOnly = false, formEditingOnly = false, searchFallbacksOnly = false, noViewLifecycleOnly = false, noViewFeedbackOnly = false, noViewSchedulerOnly = false, bundledInstalledOnly = false, reviewedInstalledOnly = false, reviewedInstalledGuardsOnly = false, reviewedInstalledColorMenuOnly = false, reviewedInstalledNotionDefaultOnly = false, coldCommandLinkOnly = false, warmCommandLinkOnly = false, openUrlCommandLinkOnly = false, systemUrlPermissionOnly = false, dateControlsOnly = false, formPresentationOnly = false, preferencesEditorOnly = false, preferencePickersOnly = false, preferencePickersPreviewOnly = false, commandPreferencesOnly = false, extensionActionsOnly = false, sdkStorageOnly = false, sdkEnvironmentOnly = false, sdkToastOnly = false, sdkToastExpiryOnly = false, sdkToastMenuOnly = false, ownedWindowCloseOnly = false, ownedWindowOptionsOnly = false, ownedFinderArtworkOnly = false, ownedFinderPresentationsOnly = false, ownedHudOnly = false, ownedApplicationOpenOnly = false, ownedClipboardOnly = false, collectionViewportOnly = false, collectionGridOnly = false, collectionGridArtworkOnly = false, detailOnly = false, detailMediaOnly = false, installApprovalOnly = false, submenuFormOnly = false, collectionChoicesOnly = false, collectionGridColorSvgOnly = false, collectionEmptyViewOnly = false, ownedFilePickerOnly = false } = {}) {
-  assert.ok([storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeSVGArtworkOnly,nativeOwnerOnly,nativeQuitOnly,savedMenuRestoreOnly,backgroundRefreshOnly,commandNicknamesOnly,commandVisibilityOnly,commandArgumentsOnly,formEditingOnly,searchFallbacksOnly,noViewLifecycleOnly,noViewFeedbackOnly,noViewSchedulerOnly,bundledInstalledOnly,reviewedInstalledOnly,reviewedInstalledGuardsOnly,reviewedInstalledColorMenuOnly,reviewedInstalledNotionDefaultOnly,coldCommandLinkOnly,warmCommandLinkOnly,openUrlCommandLinkOnly,systemUrlPermissionOnly,dateControlsOnly,formPresentationOnly,preferencesEditorOnly,preferencePickersOnly,preferencePickersPreviewOnly,commandPreferencesOnly,extensionActionsOnly,sdkStorageOnly,sdkEnvironmentOnly,sdkToastOnly,sdkToastExpiryOnly,sdkToastMenuOnly,ownedWindowCloseOnly,ownedWindowOptionsOnly,ownedFinderArtworkOnly,ownedFinderPresentationsOnly,ownedHudOnly,ownedApplicationOpenOnly,ownedClipboardOnly,collectionViewportOnly,collectionGridOnly,collectionGridArtworkOnly,detailOnly,detailMediaOnly,installApprovalOnly,submenuFormOnly,collectionChoicesOnly,collectionGridColorSvgOnly,collectionEmptyViewOnly,ownedFilePickerOnly].filter(Boolean).length<=1, 'Select one exclusive proof scene')
+export function packagedProofScene({ storageOnly = false, imageOnly = false, nativeOnly = false, iconEditorOnly = false, artworkOnly = false, nativeSVGArtworkOnly = false, nativeOwnerOnly = false, nativeQuitOnly = false, savedMenuRestoreOnly = false, backgroundRefreshOnly = false, commandNicknamesOnly = false, commandVisibilityOnly = false, commandArgumentsOnly = false, formEditingOnly = false, searchFallbacksOnly = false, noViewLifecycleOnly = false, noViewFeedbackOnly = false, noViewSchedulerOnly = false, bundledInstalledOnly = false, reviewedInstalledOnly = false, reviewedInstalledGuardsOnly = false, reviewedInstalledColorMenuOnly = false, reviewedInstalledNotionDefaultOnly = false, coldCommandLinkOnly = false, warmCommandLinkOnly = false, openUrlCommandLinkOnly = false, systemUrlPermissionOnly = false, dateControlsOnly = false, formPresentationOnly = false, preferencesEditorOnly = false, preferencePickersOnly = false, preferencePickersPreviewOnly = false, commandPreferencesOnly = false, extensionActionsOnly = false, sdkStorageOnly = false, sdkEnvironmentOnly = false, sdkToastOnly = false, sdkToastExpiryOnly = false, sdkToastMenuOnly = false, ownedWindowCloseOnly = false, ownedWindowOptionsOnly = false, ownedFinderArtworkOnly = false, ownedFinderPresentationsOnly = false, ownedHudOnly = false, ownedApplicationOpenOnly = false, ownedOpenWithOnly = false, ownedClipboardOnly = false, collectionViewportOnly = false, collectionGridOnly = false, collectionGridArtworkOnly = false, detailOnly = false, detailMediaOnly = false, installApprovalOnly = false, submenuFormOnly = false, collectionChoicesOnly = false, collectionGridColorSvgOnly = false, collectionEmptyViewOnly = false, ownedFilePickerOnly = false } = {}) {
+  assert.ok([storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeSVGArtworkOnly,nativeOwnerOnly,nativeQuitOnly,savedMenuRestoreOnly,backgroundRefreshOnly,commandNicknamesOnly,commandVisibilityOnly,commandArgumentsOnly,formEditingOnly,searchFallbacksOnly,noViewLifecycleOnly,noViewFeedbackOnly,noViewSchedulerOnly,bundledInstalledOnly,reviewedInstalledOnly,reviewedInstalledGuardsOnly,reviewedInstalledColorMenuOnly,reviewedInstalledNotionDefaultOnly,coldCommandLinkOnly,warmCommandLinkOnly,openUrlCommandLinkOnly,systemUrlPermissionOnly,dateControlsOnly,formPresentationOnly,preferencesEditorOnly,preferencePickersOnly,preferencePickersPreviewOnly,commandPreferencesOnly,extensionActionsOnly,sdkStorageOnly,sdkEnvironmentOnly,sdkToastOnly,sdkToastExpiryOnly,sdkToastMenuOnly,ownedWindowCloseOnly,ownedWindowOptionsOnly,ownedFinderArtworkOnly,ownedFinderPresentationsOnly,ownedHudOnly,ownedApplicationOpenOnly,ownedOpenWithOnly,ownedClipboardOnly,collectionViewportOnly,collectionGridOnly,collectionGridArtworkOnly,detailOnly,detailMediaOnly,installApprovalOnly,submenuFormOnly,collectionChoicesOnly,collectionGridColorSvgOnly,collectionEmptyViewOnly,ownedFilePickerOnly].filter(Boolean).length<=1, 'Select one exclusive proof scene')
   if(ownedFilePickerOnly)return 'owned-file-picker'
   if(nativeSVGArtworkOnly)return 'native-svg-artwork'
   if(collectionEmptyViewOnly)return 'collection-empty-view'
@@ -135,6 +135,7 @@ export function packagedProofScene({ storageOnly = false, imageOnly = false, nat
   if(ownedFinderArtworkOnly)return 'owned-finder-artwork'
   if(ownedFinderPresentationsOnly)return 'owned-finder-presentations'
   if(ownedHudOnly)return 'owned-hud'
+  if(ownedOpenWithOnly)return 'owned-open-with'
   if(ownedApplicationOpenOnly)return 'owned-application-open'
   if(ownedClipboardOnly)return 'owned-clipboard'
   if(dateControlsOnly)return 'date-controls'
@@ -402,7 +403,7 @@ const protectedProofPaths = () => {
 }
 
 async function main(){
-  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'foreground-main-display-approved':{type:'boolean'},'owned-file-picker-only':{type:'boolean'},'owned-file-picker-timeout':{type:'boolean'},'owned-file-picker-interruption':{type:'string'},'owned-file-picker-observer':{type:'string'},'owned-file-picker-observer-sha256':{type:'string'},'owned-file-picker-extended-display':{type:'boolean'},'owned-file-picker-input-root':{type:'string'},'prepare-owned-file-picker':{type:'boolean'},'prepared-owned-file-picker':{type:'string'},'prepared-owned-file-picker-sha256':{type:'string'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'wider-raster-images':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-svg-artwork-only':{type:'boolean'},'native-svg-observer':{type:'string'},'native-svg-observer-sha256':{type:'string'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'command-nicknames-only':{type:'boolean'},'command-visibility-only':{type:'boolean'},'command-arguments-only':{type:'boolean'},'form-editing-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'},'no-view-lifecycle-only':{type:'boolean'},'no-view-feedback-only':{type:'boolean'},'no-view-scheduler-only':{type:'boolean'},'bundled-installed-only':{type:'boolean'},'reviewed-installed-only':{type:'boolean'},'reviewed-installed-guards-only':{type:'boolean'},'reviewed-installed-color-menu-only':{type:'boolean'},'reviewed-installed-notion-default-only':{type:'boolean'},'reviewed-runtime-approved':{type:'boolean'},'cold-command-link-only':{type:'boolean'},'warm-command-link-only':{type:'boolean'},'open-url-command-link-only':{type:'boolean'},'system-url-helper-proof':{type:'string'},'system-url-helper-proof-sha256':{type:'string'},'system-url-delivery-approved':{type:'boolean'},'system-url-permission-only':{type:'boolean'},'system-url-permission-helper-proof':{type:'string'},'system-url-permission-helper-proof-sha256':{type:'string'},'system-url-permission-approved':{type:'boolean'},'date-controls-only':{type:'boolean'},'form-presentation-only':{type:'boolean'},'preferences-editor-only':{type:'boolean'},'preference-pickers-only':{type:'boolean'},'preference-pickers-preview-only':{type:'boolean'},'prepare-preference-pickers':{type:'boolean'},'prepared-preference-pickers':{type:'string'},'prepared-preference-pickers-sha256':{type:'string'},'preference-pickers-approved':{type:'boolean'},'command-preferences-only':{type:'boolean'},'extension-actions-only':{type:'boolean'},'sdk-storage-only':{type:'boolean'},'sdk-environment-only':{type:'boolean'},'sdk-toast-only':{type:'boolean'},'sdk-toast-expiry-only':{type:'boolean'},'sdk-toast-menu-only':{type:'boolean'},'date-appearance':{type:'string'},'owned-window-close-only':{type:'boolean'},'owned-window-options-only':{type:'boolean'},'owned-finder-artwork-only':{type:'boolean'},'owned-finder-presentations-only':{type:'boolean'},'owned-finder-confirmation-cancel-only':{type:'boolean'},'owned-finder-confirmation-primary-only':{type:'boolean'},'owned-hud-only':{type:'boolean'},'owned-clipboard-only':{type:'boolean'},'owned-clipboard-approved':{type:'boolean'},'owned-application-open-only':{type:'boolean'},'owned-application-open-approved':{type:'boolean'},'owned-application-open-prepared':{type:'string'},'owned-application-open-prepared-sha256':{type:'string'},'collection-viewport-only':{type:'boolean'},'collection-grid-only':{type:'boolean'},'collection-grid-artwork-source':{type:'string'},'detail-only':{type:'boolean'},'detail-media-only':{type:'boolean'},'install-approval-only':{type:'boolean'},'submenu-form-only':{type:'boolean'},'collection-choices-only':{type:'boolean'},'collection-grid-color-svg-only':{type:'boolean'},'collection-empty-view-only':{type:'boolean'}}})
+  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'foreground-main-display-approved':{type:'boolean'},'owned-file-picker-only':{type:'boolean'},'owned-file-picker-timeout':{type:'boolean'},'owned-file-picker-interruption':{type:'string'},'owned-file-picker-observer':{type:'string'},'owned-file-picker-observer-sha256':{type:'string'},'owned-file-picker-extended-display':{type:'boolean'},'owned-file-picker-input-root':{type:'string'},'prepare-owned-file-picker':{type:'boolean'},'prepared-owned-file-picker':{type:'string'},'prepared-owned-file-picker-sha256':{type:'string'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'wider-raster-images':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-svg-artwork-only':{type:'boolean'},'native-svg-observer':{type:'string'},'native-svg-observer-sha256':{type:'string'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'command-nicknames-only':{type:'boolean'},'command-visibility-only':{type:'boolean'},'command-arguments-only':{type:'boolean'},'form-editing-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'},'no-view-lifecycle-only':{type:'boolean'},'no-view-feedback-only':{type:'boolean'},'no-view-scheduler-only':{type:'boolean'},'bundled-installed-only':{type:'boolean'},'reviewed-installed-only':{type:'boolean'},'reviewed-installed-guards-only':{type:'boolean'},'reviewed-installed-color-menu-only':{type:'boolean'},'reviewed-installed-notion-default-only':{type:'boolean'},'reviewed-runtime-approved':{type:'boolean'},'cold-command-link-only':{type:'boolean'},'warm-command-link-only':{type:'boolean'},'open-url-command-link-only':{type:'boolean'},'system-url-helper-proof':{type:'string'},'system-url-helper-proof-sha256':{type:'string'},'system-url-delivery-approved':{type:'boolean'},'system-url-permission-only':{type:'boolean'},'system-url-permission-helper-proof':{type:'string'},'system-url-permission-helper-proof-sha256':{type:'string'},'system-url-permission-approved':{type:'boolean'},'date-controls-only':{type:'boolean'},'form-presentation-only':{type:'boolean'},'preferences-editor-only':{type:'boolean'},'preference-pickers-only':{type:'boolean'},'preference-pickers-preview-only':{type:'boolean'},'prepare-preference-pickers':{type:'boolean'},'prepared-preference-pickers':{type:'string'},'prepared-preference-pickers-sha256':{type:'string'},'preference-pickers-approved':{type:'boolean'},'command-preferences-only':{type:'boolean'},'extension-actions-only':{type:'boolean'},'sdk-storage-only':{type:'boolean'},'sdk-environment-only':{type:'boolean'},'sdk-toast-only':{type:'boolean'},'sdk-toast-expiry-only':{type:'boolean'},'sdk-toast-menu-only':{type:'boolean'},'date-appearance':{type:'string'},'owned-window-close-only':{type:'boolean'},'owned-window-options-only':{type:'boolean'},'owned-finder-artwork-only':{type:'boolean'},'owned-finder-presentations-only':{type:'boolean'},'owned-finder-confirmation-cancel-only':{type:'boolean'},'owned-finder-confirmation-primary-only':{type:'boolean'},'owned-hud-only':{type:'boolean'},'owned-clipboard-only':{type:'boolean'},'owned-clipboard-approved':{type:'boolean'},'owned-application-open-only':{type:'boolean'},'owned-open-with-only':{type:'boolean'},'owned-application-open-approved':{type:'boolean'},'owned-application-open-prepared':{type:'string'},'owned-application-open-prepared-sha256':{type:'string'},'collection-viewport-only':{type:'boolean'},'collection-grid-only':{type:'boolean'},'collection-grid-artwork-source':{type:'string'},'detail-only':{type:'boolean'},'detail-media-only':{type:'boolean'},'install-approval-only':{type:'boolean'},'submenu-form-only':{type:'boolean'},'collection-choices-only':{type:'boolean'},'collection-grid-color-svg-only':{type:'boolean'},'collection-empty-view-only':{type:'boolean'}}})
   const singleInstall=values['single-install']===true
   const reviewedInstalledOnly=values['reviewed-installed-only']===true
   const reviewedInstalledGuardsOnly=values['reviewed-installed-guards-only']===true
@@ -418,7 +419,7 @@ async function main(){
   assert.ok(!(values['native-owner-only']===true&&values['disposable-installed']===true),'--native-owner-only cannot be combined with --disposable-installed')
   assert.ok(!(values['native-quit-only']===true&&values['disposable-installed']===true),'--native-quit-only cannot be combined with --disposable-installed')
   const collectionGridArtworkSource=values['collection-grid-artwork-source']
-  const scene=packagedProofScene({storageOnly:values['build-storage-only']===true,imageOnly:values['image-only']===true,nativeOnly:values['native-only']===true,iconEditorOnly:values['icon-editor-only']===true,artworkOnly:values['artwork-only']===true,nativeSVGArtworkOnly:values['native-svg-artwork-only']===true,nativeOwnerOnly:values['native-owner-only']===true,nativeQuitOnly:values['native-quit-only']===true,savedMenuRestoreOnly:values['saved-menu-restore-only']===true,backgroundRefreshOnly:values['background-refresh-only']===true,commandNicknamesOnly:values['command-nicknames-only']===true,commandVisibilityOnly:values['command-visibility-only']===true,commandArgumentsOnly:values['command-arguments-only']===true,formEditingOnly:values['form-editing-only']===true,searchFallbacksOnly:values['search-fallbacks-only']===true,noViewLifecycleOnly:values['no-view-lifecycle-only']===true,noViewFeedbackOnly:values['no-view-feedback-only']===true,noViewSchedulerOnly:values['no-view-scheduler-only']===true,bundledInstalledOnly:values['bundled-installed-only']===true,reviewedInstalledOnly,reviewedInstalledGuardsOnly,reviewedInstalledColorMenuOnly,reviewedInstalledNotionDefaultOnly,coldCommandLinkOnly:values['cold-command-link-only']===true,warmCommandLinkOnly:values['warm-command-link-only']===true,openUrlCommandLinkOnly:values['open-url-command-link-only']===true,systemUrlPermissionOnly:values['system-url-permission-only']===true,dateControlsOnly:values['date-controls-only']===true,formPresentationOnly:values['form-presentation-only']===true,preferencesEditorOnly:values['preferences-editor-only']===true,preferencePickersOnly:values['preference-pickers-only']===true,preferencePickersPreviewOnly:values['preference-pickers-preview-only']===true,commandPreferencesOnly:values['command-preferences-only']===true,extensionActionsOnly:values['extension-actions-only']===true,sdkStorageOnly:values['sdk-storage-only']===true,sdkEnvironmentOnly:values['sdk-environment-only']===true,sdkToastOnly:values['sdk-toast-only']===true,sdkToastExpiryOnly:values['sdk-toast-expiry-only']===true,sdkToastMenuOnly:values['sdk-toast-menu-only']===true,ownedWindowCloseOnly:values['owned-window-close-only']===true,ownedWindowOptionsOnly:values['owned-window-options-only']===true,ownedFinderArtworkOnly:values['owned-finder-artwork-only']===true,ownedFinderPresentationsOnly:values['owned-finder-presentations-only']===true,ownedHudOnly:values['owned-hud-only']===true,ownedApplicationOpenOnly:values['owned-application-open-only']===true,ownedClipboardOnly:values['owned-clipboard-only']===true,collectionViewportOnly:values['collection-viewport-only']===true,collectionGridOnly:values['collection-grid-only']===true,collectionGridArtworkOnly:collectionGridArtworkSource!==undefined,detailOnly:values['detail-only']===true,detailMediaOnly:values['detail-media-only']===true,installApprovalOnly:values['install-approval-only']===true,submenuFormOnly:values['submenu-form-only']===true,collectionChoicesOnly:values['collection-choices-only']===true,collectionGridColorSvgOnly:values['collection-grid-color-svg-only']===true,collectionEmptyViewOnly:values['collection-empty-view-only']===true,ownedFilePickerOnly:values['owned-file-picker-only']===true}),storageOnly=scene==='storage',imageOnly=scene==='images',nativeOnly=scene==='native',iconEditorOnly=scene==='icon-editor',artworkOnly=scene==='native-artwork',nativeSVGArtworkOnly=scene==='native-svg-artwork',nativeOwnerOnly=scene==='native-owner',nativeQuitOnly=scene==='native-quit'
+  const scene=packagedProofScene({storageOnly:values['build-storage-only']===true,imageOnly:values['image-only']===true,nativeOnly:values['native-only']===true,iconEditorOnly:values['icon-editor-only']===true,artworkOnly:values['artwork-only']===true,nativeSVGArtworkOnly:values['native-svg-artwork-only']===true,nativeOwnerOnly:values['native-owner-only']===true,nativeQuitOnly:values['native-quit-only']===true,savedMenuRestoreOnly:values['saved-menu-restore-only']===true,backgroundRefreshOnly:values['background-refresh-only']===true,commandNicknamesOnly:values['command-nicknames-only']===true,commandVisibilityOnly:values['command-visibility-only']===true,commandArgumentsOnly:values['command-arguments-only']===true,formEditingOnly:values['form-editing-only']===true,searchFallbacksOnly:values['search-fallbacks-only']===true,noViewLifecycleOnly:values['no-view-lifecycle-only']===true,noViewFeedbackOnly:values['no-view-feedback-only']===true,noViewSchedulerOnly:values['no-view-scheduler-only']===true,bundledInstalledOnly:values['bundled-installed-only']===true,reviewedInstalledOnly,reviewedInstalledGuardsOnly,reviewedInstalledColorMenuOnly,reviewedInstalledNotionDefaultOnly,coldCommandLinkOnly:values['cold-command-link-only']===true,warmCommandLinkOnly:values['warm-command-link-only']===true,openUrlCommandLinkOnly:values['open-url-command-link-only']===true,systemUrlPermissionOnly:values['system-url-permission-only']===true,dateControlsOnly:values['date-controls-only']===true,formPresentationOnly:values['form-presentation-only']===true,preferencesEditorOnly:values['preferences-editor-only']===true,preferencePickersOnly:values['preference-pickers-only']===true,preferencePickersPreviewOnly:values['preference-pickers-preview-only']===true,commandPreferencesOnly:values['command-preferences-only']===true,extensionActionsOnly:values['extension-actions-only']===true,sdkStorageOnly:values['sdk-storage-only']===true,sdkEnvironmentOnly:values['sdk-environment-only']===true,sdkToastOnly:values['sdk-toast-only']===true,sdkToastExpiryOnly:values['sdk-toast-expiry-only']===true,sdkToastMenuOnly:values['sdk-toast-menu-only']===true,ownedWindowCloseOnly:values['owned-window-close-only']===true,ownedWindowOptionsOnly:values['owned-window-options-only']===true,ownedFinderArtworkOnly:values['owned-finder-artwork-only']===true,ownedFinderPresentationsOnly:values['owned-finder-presentations-only']===true,ownedHudOnly:values['owned-hud-only']===true,ownedApplicationOpenOnly:values['owned-application-open-only']===true,ownedOpenWithOnly:values['owned-open-with-only']===true,ownedClipboardOnly:values['owned-clipboard-only']===true,collectionViewportOnly:values['collection-viewport-only']===true,collectionGridOnly:values['collection-grid-only']===true,collectionGridArtworkOnly:collectionGridArtworkSource!==undefined,detailOnly:values['detail-only']===true,detailMediaOnly:values['detail-media-only']===true,installApprovalOnly:values['install-approval-only']===true,submenuFormOnly:values['submenu-form-only']===true,collectionChoicesOnly:values['collection-choices-only']===true,collectionGridColorSvgOnly:values['collection-grid-color-svg-only']===true,collectionEmptyViewOnly:values['collection-empty-view-only']===true,ownedFilePickerOnly:values['owned-file-picker-only']===true}),storageOnly=scene==='storage',imageOnly=scene==='images',nativeOnly=scene==='native',iconEditorOnly=scene==='icon-editor',artworkOnly=scene==='native-artwork',nativeSVGArtworkOnly=scene==='native-svg-artwork',nativeOwnerOnly=scene==='native-owner',nativeQuitOnly=scene==='native-quit'
   const disposableInstalled=values['disposable-installed']===true
   const ownedApplicationOpenOnly=assertOwnedApplicationOpenMode({scene,disposableInstalled,singleInstall,approved:values['owned-application-open-approved']===true,
     preparedPath:values['owned-application-open-prepared'],preparedSha256:values['owned-application-open-prepared-sha256']})
@@ -497,6 +498,11 @@ async function main(){
       load:()=>import('./raycast-owned-application-open-proof-scene.mjs').then(scene=>({
         prepare:(fixture,userData)=>({...scene.prepareOwnedApplicationOpenProof(fixture,userData,{viewerPath:ownedApplicationOpenPreparation.viewer.app}),startupArgs:[LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FLAG]}),
         run:runOwnedApplicationOpenProof,
+      }))},
+    'owned-open-with': {label:'Owned Open With',reportKey:'ownedApplicationOpen',checkpoint:'afterOwnedOpenWith',singleDisposableInstall:true,
+      load:()=>import('./raycast-owned-application-open-proof-scene.mjs').then(scene=>({
+        prepare:(fixture,userData)=>({...scene.prepareOwnedApplicationOpenProof(fixture,userData,{viewerPath:ownedApplicationOpenPreparation.viewer.app,variant:'open-with'}),startupArgs:[LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FLAG]}),
+        run:(page,options)=>runOwnedApplicationOpenProof(page,{...options,variant:'open-with'}),
       }))},
     'owned-hud': {label:'Owned HUD',reportKey:'ownedHud',checkpoint:'afterOwnedHud',singleDisposableInstall:true,
       load:()=>import('./raycast-owned-hud-proof-scene.mjs').then(({prepareOwnedHudProof:prepare,runOwnedHudProof:run})=>({prepare,run}))},
@@ -602,7 +608,7 @@ async function main(){
   const nativeOwnerScene=(nativeOwnerOnly||nativeQuitOnly)?await import('./raycast-native-owner-proof-scene.mjs'):undefined
   const nativeOwnerModule=(nativeOwnerOnly||nativeQuitOnly)?nativeOwnerScene.readPrivateNativeOwnerModule(values['native-owner-module'],values['native-owner-module-sha256']):undefined
   const nativeQuitScene=nativeQuitOnly?await import('./raycast-native-quit-proof-scene.mjs'):undefined
-  const ownedApplicationOpenPreparation=ownedApplicationOpenOnly?readOwnedApplicationOpenPreparation(values['owned-application-open-prepared'],values['owned-application-open-prepared-sha256']):undefined
+  const ownedApplicationOpenPreparation=ownedApplicationOpenOnly?readOwnedApplicationOpenPreparation(values['owned-application-open-prepared'],values['owned-application-open-prepared-sha256'],{variant:scene==='owned-open-with'?'open-with':undefined}):undefined
   const ownedFilePickerScene=ownedFilePickerOnly?await import('./raycast-owned-file-picker-proof-scene.mjs'):undefined
   const preferencePickerScene=preferencePickersOnly?await import('./raycast-preference-picker-proof-scene.mjs'):undefined
   const ownedFilePickerNativeMode=ownedFilePickerNativeTimeout||ownedFilePickerNativeInterruption!==undefined
@@ -743,7 +749,8 @@ async function main(){
   if(profileRoot!==root)report.isolatedProfileRoot=profileRoot
   if(preparedOwnedFilePicker)report.privateInstallation.preparedCopy={path:preparedOwnedFilePickerPath,sha256:preparedOwnedFilePickerSha256,adoptedWithoutRecopy:true}
   if(preparedPreferencePickers)report.privateInstallation.preparedPreferencePickerCopy={path:preparedPreferencePickersPath,sha256:preparedPreferencePickersSha256,adoptedWithoutRecopy:true}
-  let child,sender,launched,browser,page,cdp,imageServer,reviewedFixtures,ownedViewer,ownedViewerChild,securityAgentAppeared=false
+  let child,sender,launched,browser,page,cdp,imageServer,reviewedFixtures,ownedViewer,ownedViewerChild,ownedViewerRegistrationAttempted=false,ownedViewerUnregistrationConfirmed=false,securityAgentAppeared=false
+  const ownedViewerRegistrationChildren=new Set()
   const systemUrlChildren=new Set()
   const appExits=new WeakMap(),observed=new Map(),commandSceneChildren=new Map(),progress=createPackagedProofProgress(root,{baseline:census()})
   const observeCommandSceneChildren=rows=>observePackagedExtensionChildren(collectInstalledProcesses(rows,observed),commandSceneChildren)
@@ -772,14 +779,25 @@ async function main(){
     }
     return [signal,handler]
   })
-  const inspect=(observerReleaseCleanup=false)=>{assert.ok(Date.now()<deadline,'Packaged Desktop proof deadline exceeded');const rows=census();if(imageOnly||signedCommandScene||reviewedInstalled||systemUrlPermissionOnly)observeCommandSceneChildren(rows);else collectInstalledProcesses(rows,observed);try{progress.inspectSecurityAgent(rows)}catch(error){securityAgentAppeared=true;report.interruption=error.proofInterruption;throw error}ownedViewer?.inspect();if(runtimeInterruption&&!observerReleaseCleanup)throw runtimeInterruption;for(const index of [1,2]){const path=join(root,`main-fault-${index}.json`);if(existsSync(path)){report.mainFault={path,...read(path)};throw Error(`Packaged Main fault recorded: ${path}`)}}}
+  const inspect=(observerReleaseCleanup=false,{registrationCleanupSignal}={})=>{
+    if(registrationCleanupSignal)registrationCleanupSignal.throwIfAborted()
+    else assert.ok(Date.now()<deadline,'Packaged Desktop proof deadline exceeded')
+    const rows=census()
+    if(imageOnly||signedCommandScene||reviewedInstalled||systemUrlPermissionOnly)observeCommandSceneChildren(rows)
+    else collectInstalledProcesses(rows,observed)
+    try{progress.inspectSecurityAgent(rows)}catch(error){securityAgentAppeared=true;report.interruption=error.proofInterruption;throw error}
+    if(registrationCleanupSignal)registrationCleanupSignal.throwIfAborted()
+    else ownedViewer?.inspect()
+    if(runtimeInterruption&&!observerReleaseCleanup&&!registrationCleanupSignal)throw runtimeInterruption
+    for(const index of [1,2]){const path=join(root,`main-fault-${index}.json`);if(existsSync(path)){report.mainFault={path,...read(path)};throw Error(`Packaged Main fault recorded: ${path}`)}}
+  }
   const stop=async()=>{
     cleanupPhase('cleanup-stop-processes')
     try {
       await browser?.close().catch(()=>{})
       launched?.workbench.close()
     } finally {
-      const retirements=[...systemUrlChildren,sender,child,ownedViewerChild].filter(Boolean).map(actual=>stopTrackedChild(actual))
+      const retirements=[...systemUrlChildren,...ownedViewerRegistrationChildren,sender,child,ownedViewerChild].filter(Boolean).map(actual=>stopTrackedChild(actual))
       if(imageServer)retirements.push(imageServer.close())
       const results=await Promise.allSettled(retirements)
       const errors=results.filter(result=>result.status==='rejected').map(result=>result.reason)
@@ -787,7 +805,7 @@ async function main(){
     }
     cleanupPhase('cleanup-settle-installation');await privateInstall?.settle()
   }
-  const observeAppSpawn=actual=>{
+  const observeAppSpawn=(actual,{registrationCleanupSignal}={})=>{
     const exit=new Promise((resolve,reject)=>{
       actual.once('error',reject)
       actual.once('close',(code,signal)=>{actual.removeListener('error',reject);resolve({code,signal})})
@@ -797,8 +815,35 @@ async function main(){
     const row=census().find(row=>row.pid===actual.pid&&row.parent===process.pid&&row.group===actual.pid)
     assert.ok(row,'Fresh packaged app identity missing')
     observed.set(identity(row),row)
-    inspect()
+    if(registrationCleanupSignal){
+      registrationCleanupSignal.throwIfAborted()
+      inspect(false,{registrationCleanupSignal})
+      registrationCleanupSignal.throwIfAborted()
+    }else inspect()
     return row
+  }
+  const runViewerRegistration=async(operation,registrationSignal,{cleanupObserver=false}={})=>{
+    assertOwnedApplicationViewerCurrent(ownedApplicationOpenPreparation)
+    if(cleanupObserver){assert.equal(operation,'unregister');registrationSignal.throwIfAborted()}
+    const evidence=await runOwnedApplicationViewerRegistration({prepared:ownedApplicationOpenPreparation,approved:true,operation,signal:registrationSignal,
+      onSpawn:actual=>{
+        ownedViewerRegistrationChildren.add(actual)
+        if(cleanupObserver){
+          registrationSignal.throwIfAborted()
+          const row=observeAppSpawn(actual,{registrationCleanupSignal:registrationSignal})
+          registrationSignal.throwIfAborted()
+          return row
+        }
+        return observeAppSpawn(actual)
+      }})
+    assert.equal(evidence.operation,operation,'Owned viewer registration operation changed')
+    assert.equal(evidence.succeeded,true,'Owned viewer registration did not succeed')
+    assert.deepEqual(evidence.exit,{code:0,signal:null},'Owned viewer registration helper did not exit normally')
+    assert.equal(evidence.originalHandleRetired,true,'Owned viewer registration helper was not retired')
+    assert.equal(evidence.viewerUnchanged,true,'Owned viewer changed during registration')
+    assert.equal(evidence.viewerApp,ownedApplicationOpenPreparation.viewer.app,'Owned viewer registration path changed')
+    if(cleanupObserver){registrationSignal.throwIfAborted();assertOwnedApplicationViewerCurrent(ownedApplicationOpenPreparation)}
+    return evidence
   }
   const start=async(signal,index,startupArgs=[],beforeEntrySigned='',filePickerInterruptionKind)=>{
     assert.equal(typeof beforeEntrySigned,'string')
@@ -1286,9 +1331,17 @@ async function main(){
       report[signedProof.reportKey]=commandReport
       if(ownedClipboardOnly)commandReport.effectApprovalAssertion={requiredFlag:'--owned-clipboard-approved',supplied:true,approvalReceiptVerified:false,
         requestedEffects:'Replace clipboard with fixed test data, clear it, and finish with known test text.',originalContentsPreserved:false}
+      if(scene==='owned-open-with')commandReport.viewerRegistration={registerAttempted:false,unregisterAttempted:false}
       if(ownedApplicationOpenOnly){
         commandReport.preparation={path:values['owned-application-open-prepared'],sha256:values['owned-application-open-prepared-sha256']}
         commandReport.effectApprovalAssertion={requiredFlag:'--owned-application-open-approved',supplied:true,approvalReceiptVerified:false}
+        if(scene==='owned-open-with'){
+          assertOwnedApplicationViewerCurrent(ownedApplicationOpenPreparation)
+          ownedViewerRegistrationAttempted=true
+          commandReport.viewerRegistration.registerAttempted=true
+          try{commandReport.viewerRegistration.register=await runViewerRegistration('register',signal)}
+          catch(error){commandReport.viewerRegistration.registerFailure=String(error).slice(0,512);throw error}
+        }
         phase('owned-application-viewer-starting')
         try{ownedViewer=await startOwnedApplicationViewer({prepared:ownedApplicationOpenPreparation,approved:true,signal,
           onSpawn:actual=>{ownedViewerChild=actual;observeAppSpawn(actual)}})}
@@ -1376,6 +1429,14 @@ async function main(){
       if(ownedApplicationOpenOnly){
         ownedViewer.quit();commandReport.viewerNormalExit=await waitForAppExit(ownedViewerChild,signal,10000)
         commandReport.viewerAfterQuit=ownedViewer.evidence()
+        if(scene==='owned-open-with'){
+          assertOwnedApplicationViewerCurrent(ownedApplicationOpenPreparation)
+          commandReport.viewerRegistration.unregisterAttempted=true
+          try{
+            commandReport.viewerRegistration.unregister=await runViewerRegistration('unregister',signal)
+            ownedViewerUnregistrationConfirmed=true
+          }catch(error){commandReport.viewerRegistration.unregisterFailure=String(error).slice(0,512);throw error}
+        }
       }
       if(ownedFinderPresentationsOnly)delete commandReport.menuReadback
       if(!preferencePickersOnly)session[signedProof.checkpoint]=await launched.focus.checkpoint('after-'+scene)
@@ -1536,13 +1597,51 @@ async function main(){
       report.unownedMarkerMatches=rows.filter(row=>row.pid!==process.pid&&!observed.has(identity(row))&&(row.command.includes(root)||row.command.includes(profileRoot)))
       report.cleanupPassed=report.cleanupFailure===undefined&&report.remainingOwned.length===0&&report.unownedGroupMatches.length===0&&report.unownedMarkerMatches.length===0
     } catch(error){report.cleanupFailure??=String(error)}
+    if(scene==='owned-open-with'&&ownedViewerRegistrationAttempted&&!ownedViewerUnregistrationConfirmed){
+      const registrationReport=report.ownedApplicationOpen?.viewerRegistration??(report.ownedApplicationOpen.viewerRegistration={registerAttempted:true,unregisterAttempted:false})
+      const ownerTreeCertain=report.cleanupPassed===true&&!securityAgentAppeared
+      if(!ownerTreeCertain){
+        report.cleanupPassed=false
+        report.cleanupFailure??='Owned Open With registration cleanup was held because process ownership or path certainty was incomplete'
+      }else{
+        try{
+          assertOwnedApplicationViewerCurrent(ownedApplicationOpenPreparation)
+          registrationReport.unregisterAttempted=true
+          const cleanupSignal=AbortSignal.timeout(30000)
+          registrationReport.unregister=await runViewerRegistration('unregister',cleanupSignal,{cleanupObserver:true})
+          ownedViewerUnregistrationConfirmed=true
+          registrationReport.cleanupSignalBoundMs=30000
+        }catch(error){
+          registrationReport.unregisterFailure=String(error).slice(0,512)
+          report.cleanupPassed=false
+          report.cleanupFailure??=String(error).slice(0,512)
+        }
+        const helperRetirements=await Promise.allSettled([...ownedViewerRegistrationChildren].map(actual=>stopTrackedChild(actual)))
+        const helperRetirementErrors=helperRetirements.filter(result=>result.status==='rejected').map(result=>result.reason)
+        if(helperRetirementErrors.length){
+          report.cleanupPassed=false
+          report.cleanupFailure??=String(new AggregateError(helperRetirementErrors,'Owned viewer registration helper cleanup failed')).slice(0,512)
+        }
+        try{
+          const rows=census()
+          report.processTree=[...observed.values()]
+          report.remainingOwned=collectInstalledProcesses(rows,observed)
+          const groups=new Set(report.processTree.map(row=>row.group))
+          report.unownedGroupMatches=rows.filter(row=>!observed.has(identity(row))&&groups.has(row.group))
+          report.unownedMarkerMatches=rows.filter(row=>row.pid!==process.pid&&!observed.has(identity(row))&&(row.command.includes(root)||row.command.includes(profileRoot)))
+          report.cleanupPassed=report.cleanupFailure===undefined&&report.remainingOwned.length===0&&report.unownedGroupMatches.length===0&&report.unownedMarkerMatches.length===0
+        }catch(error){report.cleanupPassed=false;report.cleanupFailure??=String(error).slice(0,512)}
+      }
+    }
     // Copy removal is allowed only after the complete observed app tree has stopped.
     report.asarUnchanged=existsSync(asar)&&fileHash(asar)===asarSha256
     report.nativeUnchanged=existsSync(nativePath)&&fileHash(nativePath)===nativeSha256
     if(privateInstall&&report.cleanupPassed&&!securityAgentAppeared){try{cleanupPhase('cleanup-remove-owned-copies');if(existsSync(runtimeApp))assert.deepEqual(fingerprintMacBundle(runtimeApp),pkg.bundle,'Installed bundle changed before removal');const beforeRemoval=profileInventory(userData);report.privateInstallation.removal=await privateInstall.removeOwnedCopies();assert.deepEqual(profileInventory(userData),beforeRemoval,'Private profile changed during copy removal');report.privateInstallation.removal.profilePreserved={entries:beforeRemoval.length,sha256:hash(JSON.stringify(beforeRemoval))}}catch(error){report.cleanupPassed=false;report.cleanupFailure=String(error)}}
     if(ownedApplicationOpenOnly){
       if(ownedViewer)report.ownedApplicationOpen.viewerTerminal=ownedViewer.evidence()
-      if(report.cleanupPassed&&!securityAgentAppeared){
+      const registrationCleanupConfirmed=scene!=='owned-open-with'||!ownedViewerRegistrationAttempted||ownedViewerUnregistrationConfirmed
+      if(!registrationCleanupConfirmed){report.cleanupPassed=false;report.cleanupFailure??='Owned Open With viewer was retained because unregister was not confirmed'}
+      if(report.cleanupPassed&&!securityAgentAppeared&&registrationCleanupConfirmed){
         try{assertOwnedApplicationViewerCurrent(ownedApplicationOpenPreparation);rmSync(ownedApplicationOpenPreparation.viewer.app,{recursive:true});report.ownedApplicationOpen.viewerAppRemoved=true}
         catch(error){report.cleanupPassed=false;report.cleanupFailure=String(error)}
       }

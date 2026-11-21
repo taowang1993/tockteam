@@ -14,6 +14,28 @@ import { fingerprintMacBundle } from '../scripts/raycast-private-bundle.mjs'
 const hash = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex')
 const directoryIdentity = (path: string) => { const s = lstatSync(path); return { path, dev: s.dev, ino: s.ino, uid: s.uid, mode: s.mode & 0o777 } }
 
+test('chooser and explicit-open preparations cannot be interchanged', t => {
+  const root = realpathSync(mkdtempSync('/tmp/raycast-packaged-desktop.noindex-'))
+  const evidence = realpathSync(mkdtempSync('/tmp/owned-open-with-receipts-'))
+  t.after(() => { rmSync(root, { recursive: true, force: true }); rmSync(evidence, { recursive: true, force: true }) })
+  const app = join(root, 'owned-viewer', 'TockLauncher File Check.app'), executable = join(app, 'Contents', 'MacOS', 'Electron')
+  mkdirSync(join(app, 'Contents', 'MacOS'), { recursive: true, mode: 0o700 })
+  writeFileSync(executable, 'Unit fixture, never launched.\n', { mode: 0o700 })
+  const base = { schema: 'owned-application-open-preparation/v1', home: process.env.HOME, appLaunched: false, nativeAcceptance: false,
+    root: directoryIdentity(root), viewer: { app, executable, identity: directoryIdentity(app), bundle: fingerprintMacBundle(app), signatureVerified: true } }
+  const receipt = (variant?: string) => {
+    const bytes = JSON.stringify({ ...base, ...(variant === undefined ? {} : { variant }) }) + '\n'
+    const path = join(evidence, variant ?? 'explicit')
+    writeFileSync(path, bytes, { mode: 0o600, flag: 'wx' }); return { path, sha256: hash(bytes) }
+  }
+  const explicit = receipt(), chooser = receipt('open-with'), foreign = receipt('foreign')
+  assert.throws(() => runtime.readOwnedApplicationOpenPreparation(explicit.path, explicit.sha256, { variant: 'open-with' }), /variant/u)
+  assert.throws(() => runtime.readOwnedApplicationOpenPreparation(chooser.path, chooser.sha256), /variant/u)
+  assert.throws(() => runtime.readOwnedApplicationOpenPreparation(foreign.path, foreign.sha256, { variant: 'foreign' }), /variant/u)
+  assert.equal(runtime.readOwnedApplicationOpenPreparation(chooser.path, chooser.sha256, { variant: 'open-with' }).variant, 'open-with')
+  assert.equal(runtime.readOwnedApplicationOpenPreparation(explicit.path, explicit.sha256).variant, undefined)
+})
+
 test('a prepared native viewer is admitted only with its original private root, sealed bundle and pinned receipt', t => {
   const root = realpathSync(mkdtempSync('/tmp/raycast-packaged-desktop.noindex-'))
   const evidence = realpathSync(mkdtempSync('/tmp/owned-application-open-receipts-'))
@@ -106,6 +128,36 @@ test('the passive native observer preserves the original pipe return, arguments 
   assert.throws(() => observe(child.pid), /Invalid application-open observer owner/u)
 })
 
+test('the chooser observer records only its fixed child lookup and native replies without changing the pipe', () => {
+  const writes: unknown[][] = []
+  class Child {
+    pid = 472
+    spawnargs = ['/owned/tockteam-user-raycast-Chooser1/child.mjs']
+    stdout = new EventEmitter()
+    stdin = { writable: true, write: (...args: unknown[]) => { writes.push(args); return false } }
+  }
+  const child = new Child(), owner = { pid: 900, execPath: '/owned/TockTeam Desktop', argv: ['electron', '--tockteam-launcher-owned-application-open-proof'],
+    getBuiltinModule: () => ({ ChildProcess: Child }), _getActiveHandles: () => [child] }
+  const observe = (pid?: number) => runInNewContext('(' + runtime.observeOwnedApplicationOpen.toString() + ')(' + (pid ?? 'undefined') + ',"open-with")', { process: owner }) as
+    { lookups: Array<{ request: { kind: string; path: string } }>; lookupReplies: Array<{ succeeded: boolean; result: unknown }>; requests: unknown[] }
+  observe(child.pid)
+  const identity = { extensionId: 'owned-open-with-proof', sessionId: 'session-a', revision: 1 }
+  const request = { type: 'application-lookup', ...identity, requestId: 'application-1', request: { kind: 'suitable', path: '/owned/document.tockteam-open-proof' } }
+  child.stdout.emit('data', JSON.stringify({ ...request, extensionId: 'foreign' }) + '\n')
+  child.stdout.emit('data', JSON.stringify(request) + '\n')
+  const result = [{ name: 'TockLauncher File Check', path: '/owned/TockLauncher File Check.app', bundleId: 'dev.tockteam.owned-open-with-viewer' }]
+  const reply = JSON.stringify({ type: 'application-result', ...identity, requestId: 'application-1', succeeded: true, result }) + '\n'
+  const callback = () => {}
+  assert.equal(child.stdin.write(reply, callback), false)
+  assert.deepEqual(writes, [[reply, callback]])
+  const observed = observe()
+  assert.equal(observed.lookups.length, 1)
+  assert.equal(observed.lookups[0]!.request.path, request.request.path)
+  assert.equal(observed.lookupReplies[0]!.succeeded, true)
+  assert.deepEqual(JSON.parse(JSON.stringify(observed.lookupReplies[0]!.result)), result)
+  assert.equal(observed.requests.length, 0)
+})
+
 test('the native observer refuses an absent original child, a non-proof process and an unapproved viewer start', async () => {
   const owner = { pid: 900, execPath: '/owned/TockTeam Desktop', argv: ['electron'], getBuiltinModule: () => ({ ChildProcess: class {} }), _getActiveHandles: () => [] }
   const arm = () => runInNewContext('(' + runtime.observeOwnedApplicationOpen.toString() + ')(471)', { process: owner })
@@ -113,4 +165,126 @@ test('the native observer refuses an absent original child, a non-proof process 
   owner.argv.push('--tockteam-launcher-owned-application-open-proof')
   assert.throws(arm, /Original application-open child is unavailable/u)
   await assert.rejects(runtime.startOwnedApplicationViewer({ approved: false }), /explicit effect approval/u)
+})
+
+test('temporary viewer registration refuses missing approval before touching an app or starting a process', async () => {
+  assert.equal(typeof runtime.runOwnedApplicationViewerRegistration, 'function', 'Temporary registration needs an owned and approved native boundary')
+  await assert.rejects(runtime.runOwnedApplicationViewerRegistration({ approved: false }), /explicit effect approval/u)
+})
+
+function registrationFixture(t: import('node:test').TestContext, scenario = 'success') {
+  const root = realpathSync(mkdtempSync('/tmp/raycast-packaged-desktop.noindex-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const app = join(root, 'owned-viewer', 'TockLauncher File Check.app'), executable = join(app, 'Contents', 'MacOS', 'Electron')
+  mkdirSync(join(app, 'Contents', 'MacOS'), { recursive: true, mode: 0o700 })
+  writeFileSync(executable, 'Inert registration unit fixture.\n', { mode: 0o700 })
+  const prepared = { variant: 'open-with', home: process.env.HOME, root: directoryIdentity(root),
+    viewer: { app, executable, identity: directoryIdentity(app), bundle: fingerprintMacBundle(app), signatureVerified: true } }
+  const controller = new AbortController(), calls: Array<{ executable: string; args: string[]; options: Record<string, unknown> }> = []
+  let retired = false, cleanupCalls = 0, spawned = 0
+  class Stream extends EventEmitter { setEncoding() {} }
+  class Child extends EventEmitter {
+    pid = 472
+    stdout = new Stream()
+    stderr = new Stream()
+    exitCode: number | null = null
+    signalCode: string | null = null
+  }
+  const child = new Child()
+  const close = (code: number | null, signal: string | null = null) => { child.exitCode = code; child.signalCode = signal; child.emit('close', code, signal) }
+  const invoke = runInNewContext('(' + runtime.runOwnedApplicationViewerRegistration.toString() + ')', {
+    assert, join, mkdirSync, lstatSync, realpathSync, Buffer,
+    process: { platform: 'darwin', env: { HOME: process.env.HOME }, getuid: process.getuid },
+    assertOwnedApplicationViewerCurrent: runtime.assertOwnedApplicationViewerCurrent,
+    spawnOwnedChild: (executable: string, args: string[], options: Record<string, unknown>) => {
+      calls.push({ executable, args, options })
+      queueMicrotask(() => {
+        if (scenario === 'timeout') return
+        if (scenario === 'abort') controller.abort()
+        if (scenario === 'viewer-changed') writeFileSync(prepared.viewer.executable, 'Changed bundle')
+        child.stdout.emit('data', scenario === 'overflow' ? 'x'.repeat(32769) : '')
+        close(scenario === 'exit-seven' ? 7 : 0)
+      })
+      return child
+    },
+    watchTrackedChild: (actual: Child) => {
+      assert.equal(actual, child)
+      return async () => {
+        cleanupCalls++
+        if (scenario === 'cleanup-failed') throw Error('Cleanup is uncertain')
+        if (child.exitCode === null && child.signalCode === null) close(null, 'SIGTERM')
+        retired = true
+      }
+    },
+    hasOwnedChildRetired: (actual: Child, options: { group: boolean }) => { assert.equal(actual, child); assert.equal(options.group, true); return retired },
+    setTimeout: (callback: () => void, milliseconds: number) => setTimeout(callback, scenario === 'timeout' ? 1 : milliseconds), clearTimeout,
+  }) as (options: Record<string, unknown>) => Promise<Record<string, unknown>>
+  const run = (operation = 'register') => invoke({ prepared, approved: true, operation, signal: controller.signal,
+    onSpawn: (actual: Child) => { assert.equal(actual, child); spawned++; if (scenario === 'observer-failed') throw Error('Observer refused'); if (scenario === 'observer-undefined') throw undefined } })
+  return { prepared, run, calls, child, controller, cleanupCalls: () => cleanupCalls, spawned: () => spawned }
+}
+
+test('temporary registration uses only the fixed system tool, exact owned app and preserved HOME', async t => {
+  for (const operation of ['register', 'unregister']) {
+    const f = registrationFixture(t), evidence = await f.run(operation)
+    assert.equal(f.calls.length, 1)
+    assert.equal(f.calls[0]!.executable, '/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister')
+    assert.deepEqual([...f.calls[0]!.args], [operation === 'register' ? '-f' : '-u', f.prepared.viewer.app])
+    assert.equal(f.calls[0]!.options.shell, false); assert.equal(f.calls[0]!.options.detached, true)
+    const env = f.calls[0]!.options.env as Record<string, string>
+    assert.equal(env.HOME, process.env.HOME); assert.equal(env.TMPDIR, join(f.prepared.root.path, 'registration-tmp'))
+    assert.equal(env.NODE_OPTIONS, undefined)
+    assert.equal(evidence.succeeded, true); assert.equal(evidence.operation, operation)
+    assert.deepEqual(JSON.parse(JSON.stringify(evidence.exit)), { code: 0, signal: null })
+    assert.equal(evidence.originalHandleRetired, true); assert.equal(evidence.viewerUnchanged, true)
+    assert.equal(evidence.viewerApp, f.prepared.viewer.app)
+    assert.equal(f.spawned(), 1); assert.equal(f.cleanupCalls(), 1)
+  }
+})
+
+test('registration failures retain the original failure and retire the same helper without replay', async t => {
+  for (const scenario of ['exit-seven', 'overflow', 'abort', 'timeout', 'observer-failed', 'observer-undefined', 'cleanup-failed', 'viewer-changed']) {
+    const f = registrationFixture(t, scenario)
+    await assert.rejects(f.run(), (error: Error & { registrationEvidence?: Record<string, unknown> }) => {
+      assert.equal(error.registrationEvidence?.succeeded, false)
+      assert.equal(error.registrationEvidence?.viewerApp, f.prepared.viewer.app)
+      if (scenario === 'cleanup-failed') assert.equal(error.registrationEvidence?.originalHandleRetired, false)
+      if (scenario === 'viewer-changed') assert.equal(error.registrationEvidence?.viewerUnchanged, false)
+      return true
+    }, scenario)
+    assert.equal(f.calls.length, 1, 'Cleanup cannot repeat registration')
+    assert.equal(f.cleanupCalls(), 1)
+  }
+  const invalid = registrationFixture(t)
+  await assert.rejects(invalid.run('reset'), /Invalid temporary viewer registration operation/u)
+  assert.deepEqual(invalid.calls, [])
+})
+
+test('chooser delivery proof binds the lookup, accepted open and receiver to one original target', () => {
+  assert.equal(typeof runtime.verifyOwnedApplicationOpenStep, 'function', 'Each chooser delivery needs a correlated finite proof')
+  const userData = '/private/tmp/raycast-packaged-desktop.noindex-Chooser1/user-data', viewerPath = '/private/tmp/raycast-packaged-desktop.noindex-Chooser1/owned-viewer/TockLauncher File Check.app'
+  const target = userData + '/tmp/tockteam-user-raycast-Run1/source/assets/owned-document.tockteam-open-proof'
+  const app = { path: viewerPath, name: 'TockLauncher File Check', localizedName: 'TockLauncher File Check', bundleId: 'dev.tockteam.owned-open-with-viewer' }
+  const request = { sessionId: 'session-1', revision: 2, eventId: 'action-0', requestId: 'native-1', target, application: { kind: 'path', value: viewerPath } }
+  const reply = { revision: 2, eventId: request.eventId, requestId: request.requestId, succeeded: true }
+  const outcome = { sessionId: request.sessionId, revision: 2, eventId: request.eventId, succeeded: true, message: '' }
+  const lookup = { sessionId: request.sessionId, revision: 1, requestId: 'application-1', request: { kind: 'suitable', path: target } }
+  const lookupReply = { sessionId: request.sessionId, revision: 1, requestId: lookup.requestId, succeeded: true, result: [app] }
+  const bytes = Buffer.byteLength('Owned application open proof document #1.\nSynthetic first-party fixture.\n')
+  const input = { variant: 'open-with', index: 1, fixtures: { userData, viewerPath },
+    observation: { requests: [request], replies: [reply], outcomes: [outcome], lookups: [lookup], lookupReplies: [lookupReply] },
+    delivery: { received: [{ target, bytes, sha256: 'd33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754', sequence: 1, visible: true, focused: true }] } }
+  const verify = (data = input) => runtime.verifyOwnedApplicationOpenStep(data)
+  assert.equal(verify().request.requestId, request.requestId)
+  for (const mutate of [
+    (value: typeof input) => { value.observation.replies[0]!.requestId = 'native-foreign' },
+    (value: typeof input) => { value.observation.outcomes[0]!.succeeded = false },
+    (value: typeof input) => { value.observation.outcomes.push({ ...outcome }) },
+    (value: typeof input) => { value.observation.lookupReplies[0]!.requestId = 'application-foreign' },
+    (value: typeof input) => { value.observation.lookupReplies[0]!.result[0]!.path += '-foreign.app' },
+    (value: typeof input) => { value.observation.lookups[0]!.request.kind = 'default' },
+    (value: typeof input) => { value.observation.requests[0]!.target += '/..' },
+    (value: typeof input) => { value.delivery.received[0]!.sha256 = 'f'.repeat(64) },
+    (value: typeof input) => { value.delivery.received[0]!.target += '.foreign' },
+  ]) { const wrong = structuredClone(input); mutate(wrong); assert.throws(() => verify(wrong)) }
 })
