@@ -242,28 +242,84 @@ test('the same keyed child Form stays isolated under different keyed ancestors a
  assert.equal((await f.act('Back')).succeeded,true);await openChild('Beta');assert.equal(f.field('locale').props.value,'de','Beta restores its distinct value after a cold child restart')
 })
 
-test('stable-order Forms on a keyed screen retain separate values across rerender, pop and cold restart', { timeout: 20000 }, async t => {
- const f=await fixture(t)
- const source=`const React=require('react');const{Form,Action,ActionPanel,List,useNavigation}=require('@raycast/api');
- function Screen(){const{pop}=useNavigation();const[count,setCount]=React.useState(0);const make=(key,title,initial)=>React.createElement(Form,{key,actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Save '+title,onSubmit:()=>setCount(value=>value+1)}))},React.createElement(Form.Dropdown,{id:'locale',title,defaultValue:initial,storeValue:true},...['en','fr','de'].map(value=>React.createElement(Form.Dropdown.Item,{key:value,value,title:value}))));return React.createElement(React.Fragment,null,make('first','First','en'),make('second','Second','fr'),React.createElement(List,null,React.createElement(List.Item,{title:'Saved '+count,actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Back From Forms',onAction:pop}))})));}
- exports.default=function Root(){const{push}=useNavigation();return React.createElement(List,null,React.createElement(List.Item,{title:'Open Forms',actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Open Forms',onAction:()=>push(React.createElement(Screen,{key:'settings'}))}))}));};`
- const until=async(predicate:()=>boolean,label:string)=>{const deadline=Date.now()+3000;while(!predicate()&&!f.errors.length&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,10));assert.ok(predicate(),label);assert.deepEqual(f.errors,[])}
- const enter=async()=>{assert.equal((await f.act('Open Forms')).succeeded,true);await until(()=>f.nodes('raycast-form').length===2,'the keyed screen renders both Forms')}
- f.select('stable-keyed-forms',source);await f.open();await enter()
- const ids=()=>f.nodes('raycast-form').map(node=>node.props.formId),before=ids()
- assert.equal(new Set(before).size,2,'each mounted Form has its own stored identity')
- await f.edit('locale','fr',0);assert.equal((await f.act('Save First')).succeeded,true)
- await until(()=>f.nodes('raycast-list-item').some(node=>node.props.title==='Saved 1'),'submission rerenders the still-mounted screen')
- assert.deepEqual(ids(),before,'rerender preserves stable Form order and identity')
- assert.equal(f.field('locale',1).props.value,'fr','the second Form keeps its own default through rerender')
- await f.edit('locale','de',1);assert.equal((await f.act('Save Second')).succeeded,true)
- await until(()=>f.nodes('raycast-list-item').some(node=>node.props.title==='Saved 2'),'second submission rerenders both Forms')
- assert.deepEqual(ids(),before)
- assert.equal(f.cache('stable-keyed-forms').get(before[0]),JSON.stringify([['locale','dropdown','fr']]))
- assert.equal(f.cache('stable-keyed-forms').get(before[1]),JSON.stringify([['locale','dropdown','de']]))
- assert.equal((await f.act('Back From Forms')).succeeded,true);await until(()=>f.nodes('raycast-form').length===0,'the keyed screen is popped')
- await enter();assert.deepEqual(ids(),before);assert.equal(f.field('locale',0).props.value,'fr');assert.equal(f.field('locale',1).props.value,'de')
- await f.open();await enter();assert.deepEqual(ids(),before);assert.equal(f.field('locale',0).props.value,'fr','the first ordered Form restores after a cold restart');assert.equal(f.field('locale',1).props.value,'de','the second ordered Form restores after a cold restart')
+test('keyed sibling Forms retain stored choices through reorder, pop and cold restart', { timeout: 20000 }, async t => {
+  const f = await fixture(t)
+  const source = `
+    const { createElement, Fragment, useState } = require('react')
+    const { Form, Action, ActionPanel, List, useNavigation } = require('@raycast/api')
+    function Screen() {
+      const { pop } = useNavigation()
+      const [count, setCount] = useState(0)
+      const [reversed, setReversed] = useState(false)
+      function form(key, title, initial) {
+        const submit = createElement(Action.SubmitForm, { title: 'Save ' + title, onSubmit: () => setCount(value => value + 1) })
+        const options = ['en', 'fr', 'de'].map(value => createElement(Form.Dropdown.Item, { key: value, value, title: value }))
+        return createElement(Form, { key, actions: createElement(ActionPanel, null, submit) },
+          createElement(Form.Dropdown, { id: 'locale', title, defaultValue: initial, storeValue: true }, ...options))
+      }
+      const forms = [form('first', 'First', 'en'), form('second', 'Second', 'fr')]
+      const actions = createElement(ActionPanel, null,
+        createElement(Action, { title: 'Reverse Forms', onAction: () => setReversed(value => !value) }),
+        createElement(Action, { title: 'Back From Forms', onAction: pop }))
+      return createElement(Fragment, null, ...(reversed ? forms.reverse() : forms),
+        createElement(List, null, createElement(List.Item, { title: 'Saved ' + count, actions })))
+    }
+    exports.default = function Root() {
+      const { push } = useNavigation()
+      const open = createElement(Action, { title: 'Open Forms', onAction: () => push(createElement(Screen, { key: 'settings' })) })
+      return createElement(List, null, createElement(List.Item, { title: 'Open Forms', actions: createElement(ActionPanel, null, open) }))
+    }`
+  const waitFor = async (check: () => boolean, label: string) => {
+    const deadline = Date.now() + 3000
+    while (!check() && !f.errors.length && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))
+    assert.deepEqual(f.errors, [])
+    assert.ok(check(), label)
+  }
+  const enter = async () => {
+    assert.equal((await f.act('Open Forms')).succeeded, true)
+    await waitFor(() => f.nodes('raycast-form').length === 2, 'both Forms appear')
+  }
+  const rows = () => f.nodes('raycast-form').map((form, index) => {
+    const field = f.field('locale', index)
+    return { formId: form.props.formId, title: field.props.title, value: field.props.value }
+  })
+  const save = async (title: string, count: number) => {
+    assert.equal((await f.act('Save ' + title)).succeeded, true)
+    await waitFor(() => f.nodes('raycast-list-item').some(node => node.props.title === 'Saved ' + count), 'the submitted Form rerenders')
+  }
+
+  f.select('stable-keyed-forms', source)
+  await f.open()
+  await enter()
+  const [firstId, secondId] = rows().map(row => row.formId)
+  assert.notEqual(firstId, secondId)
+  const first = { formId: firstId, title: 'First', value: 'fr' }
+  const second = { formId: secondId, title: 'Second', value: 'de' }
+  await f.edit('locale', first.value, 0)
+  await save(first.title, 1)
+  assert.deepEqual(rows(), [first, { ...second, value: 'fr' }])
+  await f.edit('locale', second.value, 1)
+  await save(second.title, 2)
+  assert.deepEqual(rows(), [first, second])
+
+  assert.equal((await f.act('Reverse Forms')).succeeded, true)
+  await waitFor(() => rows()[0]?.title === 'Second', 'the mounted Forms have swapped positions')
+  assert.deepEqual(rows(), [second, first])
+  const editedSecond = { ...second, value: 'en' }
+  await f.edit('locale', editedSecond.value, 0)
+  await save(editedSecond.title, 3)
+  assert.deepEqual(rows(), [editedSecond, first])
+  const cache = f.cache('stable-keyed-forms')
+  assert.equal(cache.get(firstId), JSON.stringify([['locale', 'dropdown', first.value]]))
+  assert.equal(cache.get(secondId), JSON.stringify([['locale', 'dropdown', editedSecond.value]]))
+
+  assert.equal((await f.act('Back From Forms')).succeeded, true)
+  await waitFor(() => f.nodes('raycast-form').length === 0, 'the keyed screen is popped')
+  await enter()
+  assert.deepEqual(rows(), [first, editedSecond])
+  await f.open()
+  await enter()
+  assert.deepEqual(rows(), [first, editedSecond])
 })
 
 test('root Forms keep legacy persistence while unnamed pushed Forms ignore and preserve old entries', { timeout: 20000 }, async t => {
