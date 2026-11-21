@@ -87,3 +87,78 @@ test('the chooser check selects a separate scene and keeps the existing effect a
   assert.equal(runner.assertOwnedApplicationOpenMode({ ...valid, scene: 'owned-open-with' }), true)
   assert.throws(() => runner.assertOwnedApplicationOpenMode({ ...valid, scene: 'owned-open-with', approved: false }), /explicit effect approval/u)
 })
+
+test('Open With waits for the owned viewer before registration and native discovery', async () => {
+  const text = readFileSync(new URL('../scripts/raycast-packaged-desktop-proof.mjs', import.meta.url), 'utf8')
+  const source = ts.createSourceFile('runner.mjs', text, ts.ScriptTarget.ES2024, true, ts.ScriptKind.JS)
+  let setup: string | undefined
+  const visit = (node: ts.Node): void => {
+    if (ts.isIfStatement(node) && node.expression.getText(source) === 'ownedApplicationOpenOnly'
+      && node.thenStatement.getText(source).includes('commandReport.viewerReady=ownedViewer.snapshot()')) {
+      assert.equal(setup, undefined)
+      setup = node.thenStatement.getText(source)
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+  assert.ok(setup)
+  const run = (scene: string, startupFailure?: Error) => {
+    const order: string[] = []
+    const signal = new AbortController().signal
+    const commandReport = { viewerRegistration: {}, viewerStartupFailure: undefined }
+    const target = '/runtime/assets/owned-document.tockteam-open-proof'
+    const nativeHelper = '/app/owned-helper'
+    const viewer = { snapshot: () => { order.push('ready'); return {} } }
+    const capture = runInNewContext('(async () => ' + setup + ')', {
+      assert, scene, signal, commandReport, values: {}, phase: () => {},
+      ownedApplicationOpenPreparation: {}, ownedViewer: undefined, ownedViewerChild: undefined,
+      ownedViewerRegistrationAttempted: false, ownedOpenWithLookupHelper: undefined,
+      assertOwnedApplicationViewerCurrent: () => {}, observeAppSpawn: () => {}, summarizeOwnedOpenWithDiscovery: () => ({}),
+      startOwnedApplicationViewer: async () => { order.push('start'); if (startupFailure) throw startupFailure; return viewer },
+      runViewerRegistration: async () => { order.push('register'); return {} },
+      fixtures: { installedDocumentPath: target, install: { runtimeDir: () => '/runtime' } },
+      join: (...parts: string[]) => parts.join('/'), realpathSync: (path: string) => path, fileHash: () => 'digest',
+      OWNED_OPEN_WITH_DOCUMENT_BASENAME: 'owned-document.tockteam-open-proof', OWNED_APPLICATION_OPEN_DOCUMENT_SHA256: 'digest',
+      runtimeApp: '/app', applicationHelperRelative: 'owned-helper', sourceApplicationHelperSha256: 'digest',
+      createUserRaycastApplicationHelper: (path: string) => {
+        assert.equal(path, nativeHelper)
+        return { query: async () => { order.push('discover'); return [] }, close: async () => { order.push('close-lookup') } }
+      },
+    }) as () => Promise<void>
+    return { capture, order, commandReport }
+  }
+  const chooser = run('owned-open-with')
+  await chooser.capture()
+  assert.deepEqual(chooser.order, ['start', 'ready', 'register', 'discover', 'close-lookup'])
+  const failed = run('owned-open-with', Error('Test startup stalled'))
+  await assert.rejects(failed.capture(), /Test startup stalled/u)
+  assert.deepEqual(failed.order, ['start'])
+  assert.match(String(failed.commandReport.viewerStartupFailure), /Test startup stalled/u)
+  const explicit = run('owned-application-open')
+  await explicit.capture()
+  assert.deepEqual(explicit.order, ['start', 'ready'])
+})
+
+test('the relocated viewer is unregistered in terminal cleanup even when registration did not start', () => {
+  const text = readFileSync(new URL('../scripts/raycast-packaged-desktop-proof.mjs', import.meta.url), 'utf8')
+  const source = ts.createSourceFile('runner.mjs', text, ts.ScriptTarget.ES2024, true, ts.ScriptKind.JS)
+  let cleanup: ts.IfStatement | undefined
+  const visit = (node: ts.Node): void => {
+    if (ts.isIfStatement(node) && node.expression.getText(source).startsWith("scene==='owned-open-with'")
+      && node.thenStatement.getText(source).includes("await runViewerRegistration('unregister',cleanupSignal")) {
+      assert.equal(cleanup, undefined)
+      cleanup = node
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+  assert.ok(cleanup)
+  const guard = cleanup.expression.getText(source)
+  assert.equal(runInNewContext(guard, {
+    scene: 'owned-open-with', ownedViewerRegistrationAttempted: false, ownedViewerUnregistrationConfirmed: false,
+  }), true)
+  const activation = text.indexOf("commandReport.viewerRegistration.register=await runViewerRegistration('register',signal)")
+  assert.ok(activation >= 0)
+  assert.equal(text.indexOf("runViewerRegistration('unregister',signal)", activation), -1,
+    'Unregister after the app trees retire, immediately before viewer removal')
+})

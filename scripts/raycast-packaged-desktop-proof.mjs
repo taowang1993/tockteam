@@ -814,7 +814,7 @@ async function main(){
   if(profileRoot!==root)report.isolatedProfileRoot=profileRoot
   if(preparedOwnedFilePicker)report.privateInstallation.preparedCopy={path:preparedOwnedFilePickerPath,sha256:preparedOwnedFilePickerSha256,adoptedWithoutRecopy:true}
   if(preparedPreferencePickers)report.privateInstallation.preparedPreferencePickerCopy={path:preparedPreferencePickersPath,sha256:preparedPreferencePickersSha256,adoptedWithoutRecopy:true}
-  let child,sender,launched,browser,page,cdp,imageServer,reviewedFixtures,ownedViewer,ownedViewerChild,ownedOpenWithLookupHelper,ownedViewerRegistrationAttempted=false,ownedViewerUnregistrationConfirmed=false,securityAgentAppeared=false
+  let child,sender,launched,browser,page,cdp,imageServer,reviewedFixtures,ownedViewer,ownedViewerChild,ownedOpenWithLookupHelper,ownedViewerUnregistrationConfirmed=false,securityAgentAppeared=false
   const ownedViewerRegistrationChildren=new Set()
   const systemUrlChildren=new Set()
   const appExits=new WeakMap(),observed=new Map(),commandSceneChildren=new Map(),progress=createPackagedProofProgress(root,{baseline:census()})
@@ -1404,9 +1404,14 @@ async function main(){
       if(ownedApplicationOpenOnly){
         commandReport.preparation={path:values['owned-application-open-prepared'],sha256:values['owned-application-open-prepared-sha256']}
         commandReport.effectApprovalAssertion={requiredFlag:'--owned-application-open-approved',supplied:true,approvalReceiptVerified:false}
+        phase('owned-application-viewer-starting')
+        try{ownedViewer=await startOwnedApplicationViewer({prepared:ownedApplicationOpenPreparation,approved:true,signal,
+          onSpawn:actual=>{ownedViewerChild=actual;observeAppSpawn(actual)}})}
+        catch(error){commandReport.viewerStartupFailure=error.viewerEvidence??String(error);throw error}
+        commandReport.viewerReady=ownedViewer.snapshot()
         if(scene==='owned-open-with'){
           assertOwnedApplicationViewerCurrent(ownedApplicationOpenPreparation)
-          ownedViewerRegistrationAttempted=true
+          phase('owned-open-with-viewer-registering')
           commandReport.viewerRegistration.registerAttempted=true
           try{commandReport.viewerRegistration.register=await runViewerRegistration('register',signal)}
           catch(error){commandReport.viewerRegistration.registerFailure=String(error).slice(0,512);throw error}
@@ -1428,11 +1433,6 @@ async function main(){
           finally{await ownedOpenWithLookupHelper.close();ownedOpenWithLookupHelper=undefined}
           signal.throwIfAborted()
         }
-        phase('owned-application-viewer-starting')
-        try{ownedViewer=await startOwnedApplicationViewer({prepared:ownedApplicationOpenPreparation,approved:true,signal,
-          onSpawn:actual=>{ownedViewerChild=actual;observeAppSpawn(actual)}})}
-        catch(error){commandReport.viewerStartupFailure=error.viewerEvidence??String(error);throw error}
-        commandReport.viewerReady=ownedViewer.snapshot()
       }
       const session=await start(signal,1,fixtures.startupArgs,proof.beforeEntry?.(fixtures,{executable,asar}))
       if(scene==='detail-media')assert.ok(session.args.includes('--tockteam-launcher-installed-first-use-smoke'), 'Detail Media link activation requires the installed first-use effect guard')
@@ -1516,14 +1516,6 @@ async function main(){
       if(ownedApplicationOpenOnly){
         ownedViewer.quit();commandReport.viewerNormalExit=await waitForAppExit(ownedViewerChild,signal,10000)
         commandReport.viewerAfterQuit=ownedViewer.evidence()
-        if(scene==='owned-open-with'){
-          assertOwnedApplicationViewerCurrent(ownedApplicationOpenPreparation)
-          commandReport.viewerRegistration.unregisterAttempted=true
-          try{
-            commandReport.viewerRegistration.unregister=await runViewerRegistration('unregister',signal)
-            ownedViewerUnregistrationConfirmed=true
-          }catch(error){commandReport.viewerRegistration.unregisterFailure=String(error).slice(0,512);throw error}
-        }
       }
       if(ownedFinderPresentationsOnly)delete commandReport.menuReadback
       if(!preferencePickersOnly)session[signedProof.checkpoint]=await launched.focus.checkpoint('after-'+scene)
@@ -1684,8 +1676,9 @@ async function main(){
       report.unownedMarkerMatches=rows.filter(row=>row.pid!==process.pid&&!observed.has(identity(row))&&(row.command.includes(root)||row.command.includes(profileRoot)))
       report.cleanupPassed=report.cleanupFailure===undefined&&report.remainingOwned.length===0&&report.unownedGroupMatches.length===0&&report.unownedMarkerMatches.length===0
     } catch(error){report.cleanupFailure??=String(error)}
-    if(scene==='owned-open-with'&&ownedViewerRegistrationAttempted&&!ownedViewerUnregistrationConfirmed){
-      const registrationReport=report.ownedApplicationOpen?.viewerRegistration??(report.ownedApplicationOpen.viewerRegistration={registerAttempted:true,unregisterAttempted:false})
+    if(scene==='owned-open-with'){
+      // The Applications location can register a viewer before the explicit register step.
+      const registrationReport=report.ownedApplicationOpen.viewerRegistration??(report.ownedApplicationOpen.viewerRegistration={registerAttempted:false,unregisterAttempted:false})
       const ownerTreeCertain=report.cleanupPassed===true&&!securityAgentAppeared
       if(!ownerTreeCertain){
         report.cleanupPassed=false
@@ -1723,16 +1716,21 @@ async function main(){
     // Copy removal is allowed only after the complete observed app tree has stopped.
     report.asarUnchanged=existsSync(asar)&&fileHash(asar)===asarSha256
     report.nativeUnchanged=existsSync(nativePath)&&fileHash(nativePath)===nativeSha256
-    if(privateInstall&&report.cleanupPassed&&!securityAgentAppeared){try{cleanupPhase('cleanup-remove-owned-copies');if(existsSync(runtimeApp))assert.deepEqual(fingerprintMacBundle(runtimeApp),pkg.bundle,'Installed bundle changed before removal');const beforeRemoval=profileInventory(userData);report.privateInstallation.removal=await privateInstall.removeOwnedCopies();assert.deepEqual(profileInventory(userData),beforeRemoval,'Private profile changed during copy removal');report.privateInstallation.removal.profilePreserved={entries:beforeRemoval.length,sha256:hash(JSON.stringify(beforeRemoval))}}catch(error){report.cleanupPassed=false;report.cleanupFailure=String(error)}}
-    if(ownedApplicationOpenOnly){
-      if(ownedViewer)report.ownedApplicationOpen.viewerTerminal=ownedViewer.evidence()
-      const registrationCleanupConfirmed=scene!=='owned-open-with'||!ownedViewerRegistrationAttempted||ownedViewerUnregistrationConfirmed
-      if(!registrationCleanupConfirmed){report.cleanupPassed=false;report.cleanupFailure??='Owned Open With viewer was retained because unregister was not confirmed'}
-      if(report.cleanupPassed&&!securityAgentAppeared&&registrationCleanupConfirmed){
-        try{assertOwnedApplicationViewerCurrent(ownedApplicationOpenPreparation);rmSync(ownedApplicationOpenPreparation.viewer.app,{recursive:true});report.ownedApplicationOpen.viewerAppRemoved=true}
-        catch(error){report.cleanupPassed=false;report.cleanupFailure=String(error)}
-      }
+    const removeOwnedViewer=()=>{
+      try{
+        cleanupPhase('cleanup-remove-owned-viewer')
+        assertOwnedApplicationViewerCurrent(ownedApplicationOpenPreparation)
+        rmSync(ownedApplicationOpenPreparation.viewer.app,{recursive:true})
+        report.ownedApplicationOpen.viewerAppRemoved=true
+      }catch(error){report.cleanupPassed=false;report.cleanupFailure=String(error)}
     }
+    if(ownedViewer)report.ownedApplicationOpen.viewerTerminal=ownedViewer.evidence()
+    if(scene==='owned-open-with'){
+      if(!ownedViewerUnregistrationConfirmed){report.cleanupPassed=false;report.cleanupFailure??='Owned Open With viewer was retained because unregister was not confirmed'}
+      if(report.cleanupPassed&&!securityAgentAppeared)removeOwnedViewer()
+    }
+    if(privateInstall&&report.cleanupPassed&&!securityAgentAppeared){try{cleanupPhase('cleanup-remove-owned-copies');if(existsSync(runtimeApp))assert.deepEqual(fingerprintMacBundle(runtimeApp),pkg.bundle,'Installed bundle changed before removal');const beforeRemoval=profileInventory(userData);report.privateInstallation.removal=await privateInstall.removeOwnedCopies();assert.deepEqual(profileInventory(userData),beforeRemoval,'Private profile changed during copy removal');report.privateInstallation.removal.profilePreserved={entries:beforeRemoval.length,sha256:hash(JSON.stringify(beforeRemoval))}}catch(error){report.cleanupPassed=false;report.cleanupFailure=String(error)}}
+    if(scene==='owned-application-open'&&report.cleanupPassed&&!securityAgentAppeared)removeOwnedViewer()
     cleanupPhase('cleanup-source-payload-validation');report.sourceAsarUnchanged=fileHash(sourceAsar)===asarSha256
     report.sourceNativeUnchanged=fileHash(sourceNative)===nativeSha256
     if(pkg.bundle)try{cleanupPhase('cleanup-source-bundle-validation');assert.deepEqual(fingerprintMacBundle(pkg.privateApp),pkg.bundle,'Source bundle changed');report.sourceBundleMatches=true}catch(error){report.sourceBundleMatches=false;report.payloadFailure=String(error)}
