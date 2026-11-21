@@ -125,9 +125,10 @@ function parse(text: string, context: UserRaycastDateExpressionContext, now: Use
   }
   const nextUnit = /^(next|last)\s+(day|week|month|year)$/.exec(text)
   const duration = nextUnit ? (nextUnit[1] === 'next' ? 'in 1 ' : '1 ') + nextUnit[2] + (nextUnit[1] === 'last' ? ' ago' : '') : text
-  const relative = /^(?:in\s*(.+)|(.+?)\s+(ago|from now))$/.exec(duration)
+  const relative = /^(?:in\s*(.+)|(.+?)\s+(ago|from now)|\d+\s*(?:day|week|month|year)s?)$/.exec(duration)
   if (relative) {
-    const source = relative[1] ?? relative[2]!, sign = relative[3] === 'ago' ? -1 : 1
+    const source = relative[1] ?? relative[2] ?? duration
+    const sign = relative[3] === 'ago' ? -1 : 1
     let index = 0, count = 0, monthCount = 0, dayCount = 0, elapsed = 0, timed = false
     const token = /(\d+(?:\.\d{1,3})?)\s*(milliseconds?|ms|minutes?|mins?|months?|mos?|seconds?|secs?|hours?|hrs?|years?|yrs?|weeks?|wks?|days?|[ywdhms])/y
     while (index < source.length) {

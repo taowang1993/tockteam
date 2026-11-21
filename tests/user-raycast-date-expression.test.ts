@@ -38,6 +38,18 @@ test('shorthand dates mean Tomorrow with or without an explicit time', () => {
   assert.equal(parseUserRaycastDateExpression('tmr at10am', context()), '2026-10-20T10:00:00.000Z')
 })
 
+test('calendar durations without a preposition are forward dates and can carry a clock', () => {
+  for (const [phrase, expected] of [
+    ['3 days', '2026-10-22'], ['1 week', '2026-10-26'], ['2 months', '2026-12-19'], ['1 year', '2027-10-19'],
+    ['3 days at 9am', '2026-10-22T09:00:00.000Z'], ['2 weeks 15:30', '2026-11-02T15:30:00.000Z'],
+  ] as const) assert.equal(parseUserRaycastDateExpression(phrase, context()), expected, phrase)
+  assert.equal(parseUserRaycastDateExpression('3 days at 9am', context({ type: 'date' })), '2026-10-22')
+  assert.equal(parseUserRaycastDateExpression('3 days', context({ max: '2026-10-21' })), undefined)
+  for (const phrase of ['3', '1.5 days', '3 dayz', '3 days later today']) {
+    assert.equal(parseUserRaycastDateExpression(phrase, context()), undefined, phrase)
+  }
+})
+
 test('a trailing clock retains the named calendar day and the exact time', () => {
   for (const [phrase, expected] of [
     ['tomorrow 10am', '2026-10-20T10:00:00.000Z'], ['25 Dec 10:30 pm', '2026-12-25T22:30:00.000Z'],
