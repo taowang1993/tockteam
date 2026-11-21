@@ -2,7 +2,7 @@ import { lstatSync, readdirSync, realpathSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 import type { UserRaycastAlertDisplayRequest } from './user-raycast-alert-presentation.ts'
-import type { UserRaycastApplication, UserRaycastApplicationLookup } from './user-raycast-contract.ts'
+import { isUserRaycastApplicationLookup, snapshotUserRaycastApplications, type UserRaycastApplication, type UserRaycastApplicationInfo, type UserRaycastApplicationLookup } from './user-raycast-contract.ts'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { isUserRaycastDeepLinkProtocol, parseUserRaycastDeepLink } from './user-raycast-deep-link.ts'
 import type { UserRaycastCandidate } from './user-raycast-install.ts'
@@ -39,6 +39,11 @@ export const LAUNCHER_OWNED_APPLICATION_OPEN_FIXTURE = Object.freeze({
   extensionId: 'owned-application-open-proof',
   command: 'show',
   digest: '058b72c32de9af7dcfc2e205a9e694899da5f832c1a29612c107d09a392d0d92',
+})
+export const LAUNCHER_OWNED_OPEN_WITH_FIXTURE = Object.freeze({
+  extensionId: 'owned-open-with-proof',
+  command: 'show',
+  digest: 'aacd60cb93eb1784bbc79945645ac3294419a01bc6819933c77ac1a35dadd344',
 })
 export const LAUNCHER_OWNED_CLIPBOARD_FIXTURE = Object.freeze({
   extensionId: 'owned-clipboard-proof',
@@ -137,6 +142,7 @@ export type LauncherProofMode = Readonly<{
   ownedFilePicker?: typeof LAUNCHER_OWNED_FILE_PICKER_FIXTURE
   ownedPreferencePickers?: typeof LAUNCHER_OWNED_PREFERENCE_PICKERS_FIXTURE
   ownedApplicationOpen?: typeof LAUNCHER_OWNED_APPLICATION_OPEN_FIXTURE
+  ownedOpenWith?: typeof LAUNCHER_OWNED_OPEN_WITH_FIXTURE
   ownedClipboard?: typeof LAUNCHER_OWNED_CLIPBOARD_FIXTURE
 }>
 
@@ -149,7 +155,8 @@ const ownedCommandProofs = [
   [LAUNCHER_OWNED_FINDER_ARTWORK_PROOF_FLAG, { ownedFinderArtwork: LAUNCHER_OWNED_FINDER_ARTWORK_FIXTURE }, 'owned Finder artwork'],
   [LAUNCHER_OWNED_FINDER_PRESENTATIONS_PROOF_FLAG, { ownedFinderPresentations: LAUNCHER_OWNED_FINDER_PRESENTATIONS_FIXTURE }, 'owned Finder presentations'],
   [LAUNCHER_OWNED_HUD_PROOF_FLAG, { ownedHud: LAUNCHER_OWNED_HUD_FIXTURE }, 'owned HUD'],
-  [LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FLAG, { ownedApplicationOpen: LAUNCHER_OWNED_APPLICATION_OPEN_FIXTURE }, 'owned application open'],
+  [LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FLAG, { ownedApplicationOpen: LAUNCHER_OWNED_APPLICATION_OPEN_FIXTURE,
+    ownedOpenWith: LAUNCHER_OWNED_OPEN_WITH_FIXTURE }, 'owned application open'],
   [LAUNCHER_OWNED_CLIPBOARD_PROOF_FLAG, { ownedClipboard: LAUNCHER_OWNED_CLIPBOARD_FIXTURE }, 'owned clipboard'],
 ] as const
 
@@ -328,6 +335,42 @@ export function isOwnedApplicationOpenProofRequest(candidate: Pick<UserRaycastCa
       && asset.isFile() && asset.nlink === 1 && realpathSync(target) === target
       && viewer.isDirectory() && realpathSync(viewerPath) === viewerPath
       && createHash('sha256').update(readTrustedRaycastFile(target, 256)).digest('hex') === 'd33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754'
+  } catch { return false }
+}
+
+/** The chooser proof can discover handlers only for its own fixed document. */
+export function isOwnedOpenWithProofLookup(candidate: Pick<UserRaycastCandidate, 'extensionId' | 'command' | 'digest' | 'mode'>,
+  assetsPath: string, request: UserRaycastApplicationLookup): boolean {
+  if (candidate.mode !== undefined || !matchesProofCommand(candidate, LAUNCHER_OWNED_OPEN_WITH_FIXTURE)
+    || !isUserRaycastApplicationLookup(request) || request.kind !== 'suitable' || !('path' in request)
+    || request.path !== join(assetsPath, 'owned-document.tockteam-open-proof')) return false
+  try {
+    const directory = lstatSync(assetsPath), file = lstatSync(request.path), uid = process.getuid?.()
+    return uid !== undefined && directory.isDirectory() && directory.uid === uid && (directory.mode & 0o777) === 0o700
+      && realpathSync(assetsPath) === assetsPath && file.isFile() && file.uid === uid && file.nlink === 1
+      && (file.mode & 0o777) === 0o600 && realpathSync(request.path) === request.path
+      && createHash('sha256').update(readTrustedRaycastFile(request.path, 256)).digest('hex') === 'd33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754'
+  } catch { return false }
+}
+
+/** Native discovery is real; only this temporary viewer may reach the proof child. */
+export function selectOwnedOpenWithProofApplications(value: unknown, viewerPath: string): readonly UserRaycastApplicationInfo[] {
+  const applications = snapshotUserRaycastApplications(value)
+  if (!applications) throw Error('Owned application lookup returned invalid metadata')
+  const matches = applications.filter(application => application.path === viewerPath
+    && application.name === 'TockLauncher File Check' && application.localizedName === 'TockLauncher File Check'
+    && application.bundleId === 'dev.tockteam.owned-open-with-viewer' && application.windowsAppId === undefined)
+  if (matches.length > 1) throw Error('Owned application lookup returned duplicate viewers')
+  return Object.freeze(matches.map(application => Object.freeze(application)))
+}
+
+export function isOwnedOpenWithProofRequest(candidate: Pick<UserRaycastCandidate, 'extensionId' | 'command' | 'digest' | 'mode'>,
+  assetsPath: string, target: string, application: UserRaycastApplication, viewerPath: string): boolean {
+  if (!isOwnedOpenWithProofLookup(candidate, assetsPath, { kind: 'suitable', path: target })
+    || application.kind !== 'path' || application.value !== viewerPath) return false
+  try {
+    const viewer = lstatSync(viewerPath)
+    return viewer.isDirectory() && viewer.uid === process.getuid?.() && realpathSync(viewerPath) === viewerPath
   } catch { return false }
 }
 

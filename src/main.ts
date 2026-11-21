@@ -294,7 +294,7 @@ import { createDesktopAppUpdater, type DesktopAppUpdater } from './app-update.ts
 import { migrateLegacyDesktopState } from './data-root.ts'
 import { RuntimeStartCancelledError, RuntimeStartGate } from './runtime-start-gate.ts'
 import { installLauncherFocusProof, type LauncherFocusProofApp, type LauncherFocusProofChannel } from './launcher-focus-proof.ts'
-import { isOwnedApplicationOpenProofRequest, isOwnedClipboardProofRequest, isOwnedFilePickerProofOrigin, isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, isOwnedHudProofPresentation, isOwnedPreferencePickerProofCandidate, isOwnedPreferencePickerProofSelection, LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV, LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV, resolveLauncherProofMode } from './launcher-proof-mode.ts'
+import { isOwnedApplicationOpenProofRequest, isOwnedOpenWithProofLookup, isOwnedOpenWithProofRequest, selectOwnedOpenWithProofApplications, isOwnedClipboardProofRequest, isOwnedFilePickerProofOrigin, isOwnedFinderArtworkProofLookup, isOwnedFinderPresentationAlert, isOwnedHudProofPresentation, isOwnedPreferencePickerProofCandidate, isOwnedPreferencePickerProofSelection, LAUNCHER_OWNED_APPLICATION_OPEN_APPROVED_ENV, LAUNCHER_OWNED_CLIPBOARD_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV, resolveLauncherProofMode } from './launcher-proof-mode.ts'
 import {
   handleUnexpectedRuntimeExit,
   stopLiveRuntimeForMarketplace,
@@ -2919,16 +2919,35 @@ function initializeLauncher(): void {
         const presentations = launcherProofMode.ownedFinderPresentations
         const finderFixture = mode === 'view' ? launcherProofMode.ownedFinderArtwork ?? presentations
           : mode === 'menu-bar' && presentations ? { ...presentations, command: presentations.menuCommand } : undefined
-        return (owner, request, isCurrent, signal) => read(request, () => {
-          if (quitting || owner.webContentsId !== capturedOwner.webContentsId || !isCurrent()) return false
-          const windowCurrent = () => BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed()
-            && window.webContents.id === owner.webContentsId
-            && (!trustedRaycastDenyEffectsProofEnabled || launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'))
-          if (trustedRaycastDenyEffectsProofEnabled) return finderFixture !== undefined && command.launchType === 'userInitiated'
-            && !signal.aborted && windowCurrent() && isOwnedFinderArtworkProofLookup(candidate, assetsPath, request, finderFixture)
-          return command.mode === 'menu-bar'
-            || command.scheduled === true && command.mode === 'no-view' && command.launchType === 'background' || windowCurrent()
-        }, signal)
+        const proofWindow = launcherProofMode.ownedOpenWith ? BrowserWindow.getAllWindows().find(window => !window.isDestroyed()
+          && !window.webContents.isDestroyed() && window.webContents.id === capturedOwner.webContentsId) : undefined
+        const proofContents = proofWindow?.webContents, proofFrame = proofContents?.mainFrame, proofUrl = proofContents?.getURL()
+        const viewerPath = launcherProofMode.ownedOpenWith ? join(dirname(app.getPath('userData')), 'owned-viewer', 'TockLauncher File Check.app') : undefined
+        const proofInstallationIsCurrent = () => {
+          try { return userRaycastCatalog === credentialCatalog && credentialCatalog?.idOf(install) === 'legacy' }
+          catch { return false }
+        }
+        return async (owner, request, isCurrent, signal) => {
+          const value = await read(request, () => {
+            if (quitting || owner.webContentsId !== capturedOwner.webContentsId || !isCurrent()) return false
+            const windowCurrent = () => BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed()
+              && window.webContents.id === owner.webContentsId
+              && (!trustedRaycastDenyEffectsProofEnabled || launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'))
+            if (trustedRaycastDenyEffectsProofEnabled && launcherProofMode.ownedOpenWith !== undefined) return mode === 'view'
+              && command.mode === 'view' && command.launchType === 'userInitiated' && command.scheduled !== true
+              && !signal.aborted && !userRaycastSourceBusy && !userRaycastSelection?.busy && proofInstallationIsCurrent()
+              && proofWindow !== undefined && !proofWindow.isDestroyed() && proofContents !== undefined && !proofContents.isDestroyed()
+              && proofWindow.webContents === proofContents && proofContents.mainFrame === proofFrame && proofContents.getURL() === proofUrl
+              && launcherWindowRegistry.roleOf(proofWindow as unknown as LauncherRegistryWindow) === 'launcher'
+              && isOwnedOpenWithProofLookup(candidate, assetsPath, request)
+            if (trustedRaycastDenyEffectsProofEnabled) return finderFixture !== undefined && command.launchType === 'userInitiated'
+              && !signal.aborted && windowCurrent() && isOwnedFinderArtworkProofLookup(candidate, assetsPath, request, finderFixture)
+            return command.mode === 'menu-bar'
+              || command.scheduled === true && command.mode === 'no-view' && command.launchType === 'background' || windowCurrent()
+          }, signal)
+          return trustedRaycastDenyEffectsProofEnabled && viewerPath !== undefined
+            ? selectOwnedOpenWithProofApplications(value, viewerPath) : value
+        }
       },
       selectionReadForSession: (capturedOwner, mode, launchType) => {
         const prior = mode !== 'menu-bar' && launchType !== 'background' ? trustedRaycastOrigin.current : undefined
@@ -3109,7 +3128,8 @@ function initializeLauncher(): void {
             && window !== undefined && !window.isDestroyed() && contents !== undefined && !contents.isDestroyed()
             && window.webContents === contents && contents.id === owner.webContentsId && contents.mainFrame === frame && contents.getURL() === url
             && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
-            && isOwnedApplicationOpenProofRequest(candidate, assetsPath, target, application, viewerPath),
+            && (isOwnedApplicationOpenProofRequest(candidate, assetsPath, target, application, viewerPath)
+              || launcherProofMode.ownedOpenWith !== undefined && isOwnedOpenWithProofRequest(candidate, assetsPath, target, application, viewerPath)),
           open: async (args, signal) => { await execFileAsync('/usr/bin/open', [...args], { shell: false, signal, timeout: 5000, maxBuffer: 4096 }) },
         })
       } : undefined,

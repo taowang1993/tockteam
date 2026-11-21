@@ -35,7 +35,7 @@ type PreparedFixture = Readonly<{
   installedDocumentPath: string
 }>
 type FixtureRoots = Readonly<{ fixture: string; userData: string; viewerPath: string }>
-type PrepareFixture = (fixture: string, userData: string, options: Readonly<{ viewerPath: string }>) => PreparedFixture
+type PrepareFixture = (fixture: string, userData: string, options: Readonly<{ viewerPath: string; variant?: 'open-with' }>) => PreparedFixture
 type OpenEffect = (target: string, application: string) => Promise<void>
 type OpenCallback = (target: string) => Promise<void>
 type ActionCallback = () => Promise<void>
@@ -45,11 +45,12 @@ type FakeProps = Readonly<Record<string, unknown> & {
   subtitle?: string
   actions?: FakeNode
   target?: string
+  path?: string
   application?: string
   onOpen?: OpenCallback
   onAction?: ActionCallback
 }>
-type FakeComponent = (() => void) & { fixtureName: string; Item?: FakeComponent; Open?: FakeComponent }
+type FakeComponent = (() => void) & { fixtureName: string; Item?: FakeComponent; Open?: FakeComponent; OpenWith?: FakeComponent }
 type FakeNode = Readonly<{ type: FakeComponent; props: FakeProps; children: readonly FakeNode[] }>
 type StateUpdate = string | ((current: string) => string)
 type FakeReact = Readonly<{
@@ -63,7 +64,7 @@ const fixtureMetadata = LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FIXTURE as Fixture
 const documentBasename = OWNED_APPLICATION_OPEN_DOCUMENT_BASENAME as string
 const documentSha256 = OWNED_APPLICATION_OPEN_DOCUMENT_SHA256 as string
 const documentText = OWNED_APPLICATION_OPEN_DOCUMENT_TEXT as string
-const commandSource = ownedApplicationOpenCommandSource as () => string
+const commandSource = ownedApplicationOpenCommandSource as (variant?: 'open-with') => string
 const fixtureDigest = ownedApplicationOpenFixtureDigest as () => string
 const prepareFixture = prepareOwnedApplicationOpenProof as PrepareFixture
 
@@ -144,6 +145,25 @@ test('refuses a viewer path that is not the canonical owned app path before writ
   assert.equal(existsSync(join(roots.userData, 'launcher')), false)
 })
 
+test('prepares a separate Open With chooser command without changing the accepted explicit-open fixture', t => {
+  const root = makeTestRoot(t), roots = createFixtureRoots(root, 'prepare-open-with')
+  const prepared = prepareFixture(roots.fixture, roots.userData, { viewerPath: roots.viewerPath, variant: 'open-with' })
+  const candidate = prepared.install.installedIdentity()?.candidate
+  assert.ok(candidate)
+  assert.equal(candidate.extensionId, 'owned-open-with-proof')
+  assert.notEqual(candidate.digest, EXPECTED_FIXTURE_DIGEST)
+  assert.equal(candidate.command, 'show')
+  assert.equal(prepared.installedDocumentPath.endsWith('/assets/owned-document.tockteam-open-proof'), true)
+  assert.equal(readFileSync(prepared.installedDocumentPath, 'utf8'), documentText)
+  assert.equal(existsSync(join(roots.fixture, 'assets', 'owned-document.txt')), false)
+  assert.equal(existsSync(roots.viewerPath), false, 'Source preparation cannot register or launch a viewer')
+  assert.equal(fixtureDigest(), EXPECTED_FIXTURE_DIGEST, 'The previously accepted fixture stays byte-identical')
+  const invalid = createFixtureRoots(root, 'prepare-unknown-variant')
+  assert.throws(() => prepareFixture(invalid.fixture, invalid.userData, { viewerPath: invalid.viewerPath, variant: 'foreign' as never }), /Unknown owned application proof variant/u)
+  assert.deepEqual(readdirSync(invalid.fixture), [])
+  assert.deepEqual(readdirSync(invalid.userData), ['skins.json'])
+})
+
 function isFakeNode(value: unknown): value is FakeNode {
   return value !== null && typeof value === 'object'
     && 'type' in value && typeof value.type === 'function'
@@ -159,12 +179,14 @@ function commandHarness(source: string, viewerPath: string, openEffect: OpenEffe
   List.Item = component('List.Item')
   const Action = component('Action')
   Action.Open = component('Action.Open')
+  Action.OpenWith = component('Action.OpenWith')
   const ActionPanel = component('ActionPanel')
   const api = {
     List,
     Action,
     ActionPanel,
     OpenAction: component('OpenAction'),
+    OpenWithAction: component('OpenWithAction'),
     environment: { assetsPath: '/private/owned-fixture/assets' },
     getPreferenceValues: () => ({ viewerPath }),
     open: async (target: string, application: string): Promise<void> => {
@@ -207,10 +229,36 @@ function commandHarness(source: string, viewerPath: string, openEffect: OpenEffe
     return main()
   }
   const all = (): FakeNode[] => collect(render())
-  const row = (): FakeNode | undefined => all().find(node => node.props.id === 'owned-application-open-status')
+  const row = (id = 'owned-application-open-status'): FakeNode | undefined => all().find(node => node.props.id === id)
   const action = (title: string): FakeNode | undefined => all().find(node => node.props.title === title)
-  return { action, row, status: () => row()?.props.subtitle, openCalls }
+  return { action, row, status: (id?: string) => row(id)?.props.subtitle, openCalls }
 }
+
+test('the new fixture offers only current and legacy chooser actions and accepts their original target callbacks', async () => {
+  const h = commandHarness(commandSource('open-with'), '/private/owned-viewer/TockLauncher File Check.app')
+  const id = 'owned-open-with-status', target = '/private/owned-fixture/assets/owned-document.tockteam-open-proof'
+  assert.equal(h.status(id), 'Application Chooser Ready')
+  for (const [title, component, status] of [
+    ['Choose an Application', 'Action.OpenWith', 'Current Action.OpenWith Succeeded'],
+    ['Choose an Application (Legacy)', 'OpenWithAction', 'Legacy OpenWithAction Succeeded'],
+  ]) {
+    const action = h.action(title!)
+    assert.ok(action)
+    assert.equal(action.type.fixtureName, component)
+    assert.equal(action.props.path, target)
+    assert.equal(action.props.target, undefined)
+    assert.equal(action.props.application, undefined, 'A chooser cannot bypass discovery with an explicit app')
+    assert.ok(action.props.onOpen)
+    const before = h.status(id)
+    await assert.rejects(action.props.onOpen(target + '.foreign'), /target changed/u)
+    assert.equal(h.status(id), before)
+    await action.props.onOpen(target)
+    assert.equal(h.status(id), status)
+  }
+  assert.equal(h.action('Open With Viewer'), undefined)
+  assert.equal(h.action('Open With Viewer API'), undefined)
+  assert.deepEqual(h.openCalls, [])
+})
 
 test('current and legacy open callbacks use the exact owned target and update their own status only for that target', async () => {
   const source = commandSource()

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { runInNewContext } from 'node:vm'
 import test from 'node:test'
+// @ts-expect-error First-party viewer fixture has no declaration file.
+import * as viewerFixture from '../scripts/raycast-owned-application-viewer.mjs'
 import {
   ownedApplicationViewerDocument,
   ownedApplicationViewerFiles,
@@ -15,6 +17,8 @@ test('generates the three private viewer resources for a canonical owned profile
 
   assert.deepEqual([...files.keys()], ['package.json', 'main.cjs', 'viewer.html'])
   assert.deepEqual(ownedApplicationViewerFiles(profileRoot), files)
+  assert.equal(createHash('sha256').update(files.get('main.cjs')!).digest('hex'), '451e048b3c9ccd309c83e333eb9ebdcfaa2d962f90f0f84fe5f0dd56e064c645',
+    'The accepted explicit-open viewer stays byte-identical at the fixed profile root')
 })
 
 type Listener = (...args: unknown[]) => unknown
@@ -75,6 +79,7 @@ function fileStat(size: bigint, options: { file?: boolean; symlink?: boolean; nl
 }
 
 type ViewerHarnessOptions = {
+  documentBasename?: string
   argv?: string[]
   home?: string
   activationDelays?: { showMs?: number; focusMs?: number }
@@ -90,7 +95,7 @@ type ViewerHarnessOptions = {
 }
 
 function createViewerHarness(mainSource: string, options: ViewerHarnessOptions = {}) {
-  const target = `${profileRoot}/user-data/tmp/tockteam-user-raycast-Run8/source/assets/${ownedApplicationViewerDocument.basename}`
+  const target = `${profileRoot}/user-data/tmp/tockteam-user-raycast-Run8/source/assets/${options.documentBasename ?? ownedApplicationViewerDocument.basename}`
   const documentBytes = Buffer.from(options.file?.bytes ?? ownedApplicationViewerDocument.text)
   const fileState = {
     bytes: documentBytes,
@@ -369,6 +374,61 @@ test('waits for delayed native visibility and focus while keeping queued documen
   assert.equal(window.showCalls, 3)
   assert.equal(window.focusCalls, 3)
   assert.ok(received.every(receipt => receipt.visible === true && receipt.focused === true))
+})
+
+test('the separate chooser viewer accepts only the custom-suffix document from its owned source', async () => {
+  const main = ownedApplicationViewerFiles(profileRoot, { variant: 'open-with' }).get('main.cjs')
+  assert.ok(main)
+  const harness = createViewerHarness(main, { documentBasename: 'owned-document.tockteam-open-proof' })
+  harness.ready(); await settleViewer(); harness.loaded(); await settleViewer()
+  assert.equal(harness.emitOpenFile(harness.target), true)
+  await settleViewer()
+  assert.equal(harness.receipts.filter(receipt => receipt.status === 'received').length, 1)
+  assert.equal(harness.receipts.some(receipt => receipt.status === 'failed'), false)
+  assert.equal(harness.receipts.at(-1)?.target, harness.target)
+  for (const documentBasename of ['owned-document.txt', 'foreign.tockteam-open-proof']) {
+    const rejected = createViewerHarness(main, { documentBasename })
+    rejected.emitOpenFile(rejected.target); await settleViewer()
+    assert.equal(rejected.receipts.at(-1)?.error, 'target')
+    assert.equal(rejected.counters.open, 0)
+  }
+  harness.emitOpenFile(harness.target); await settleViewer()
+  assert.equal(harness.receipts.filter(receipt => receipt.status === 'received').length, 2)
+  harness.emitOpenFile(harness.target); await settleViewer()
+  assert.equal(harness.receipts.at(-1)?.error, 'event-limit')
+  assert.equal(harness.counters.open, 2, 'Only the two chooser variants may open the test document')
+})
+
+test('the chooser viewer declares only its custom type and drops inherited document and URL claims', () => {
+  const convert = viewerFixture.ownedOpenWithViewerInfoPlist as (base: Record<string, unknown>) => Record<string, unknown>
+  assert.equal(typeof convert, 'function', 'The private viewer copy needs a scoped bundle metadata converter')
+  const inherited = {
+    CFBundleIdentifier: 'dev.tockteam.desktop', CFBundleName: 'TockTeam Desktop', CFBundleExecutable: 'Electron',
+    CFBundleURLTypes: [{ CFBundleURLSchemes: ['tockteam', 'raycast'] }],
+    CFBundleDocumentTypes: [{ LSItemContentTypes: ['public.plain-text'], LSHandlerRank: 'Owner' }],
+    UTImportedTypeDeclarations: [{ UTTypeIdentifier: 'dev.unrelated.document' }],
+    UTExportedTypeDeclarations: [{ UTTypeIdentifier: 'dev.unrelated.export' }],
+  }
+  const before = JSON.stringify(inherited), result = convert(inherited)
+  assert.equal(JSON.stringify(inherited), before, 'The source app metadata remains untouched')
+  assert.equal(result.CFBundleExecutable, 'Electron')
+  assert.equal(result.CFBundleIdentifier, 'dev.tockteam.owned-open-with-viewer')
+  assert.equal(result.CFBundleName, 'TockLauncher File Check')
+  assert.equal(result.CFBundleDisplayName, 'TockLauncher File Check')
+  assert.equal(Object.hasOwn(result, 'CFBundleURLTypes'), false)
+  assert.equal(Object.hasOwn(result, 'UTImportedTypeDeclarations'), false)
+  assert.deepEqual(result.CFBundleDocumentTypes, [{ CFBundleTypeName: 'TockTeam Open Proof Document', CFBundleTypeRole: 'Viewer',
+    LSHandlerRank: 'Alternate', LSItemContentTypes: ['dev.tockteam.owned-open-with-proof-document'] }])
+  assert.deepEqual(result.UTExportedTypeDeclarations, [{ UTTypeIdentifier: 'dev.tockteam.owned-open-with-proof-document',
+    UTTypeDescription: 'TockTeam Open Proof Document', UTTypeConformsTo: ['public.data', 'public.content'],
+    UTTypeTagSpecification: { 'public.filename-extension': ['tockteam-open-proof'] } }])
+  let getters = 0
+  assert.throws(() => convert({ get CFBundleName() { getters++; return 'Foreign' } }), /Invalid viewer/u)
+  assert.equal(getters, 0)
+  for (const invalid of [null, [], new Date(), new Map()]) assert.throws(() => convert(invalid as never), /plain dictionary/u)
+  assert.throws(() => convert({ [Symbol('foreign')]: 'Unknown field' }), /Invalid viewer/u)
+  assert.throws(() => convert(Object.fromEntries(Array.from({ length: 257 }, (_, index) => ['field' + index, index]))), /Invalid viewer/u)
+  assert.throws(() => ownedApplicationViewerFiles(profileRoot, { variant: 'foreign' }), /Unknown owned viewer variant/u)
 })
 
 test('bounds activation waiting and emits no receipt after timeout, quit, or window destruction', async () => {

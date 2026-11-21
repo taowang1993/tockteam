@@ -14,6 +14,7 @@ const viewerBundleName = 'TockLauncher File Check.app'
 export const OWNED_APPLICATION_OPEN_DOCUMENT_BASENAME = 'owned-document.txt'
 export const OWNED_APPLICATION_OPEN_DOCUMENT_TEXT = 'Owned application open proof document #1.\nSynthetic first-party fixture.\n'
 export const OWNED_APPLICATION_OPEN_DOCUMENT_SHA256 = 'd33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754'
+export const OWNED_OPEN_WITH_DOCUMENT_BASENAME = 'owned-document.tockteam-open-proof'
 
 const commandSource = `const React = require('react')
 const { List, ActionPanel, Action, OpenAction, open, environment, getPreferenceValues } = require('@raycast/api')
@@ -60,6 +61,40 @@ function OwnedApplicationOpenProof() {
 exports.default = OwnedApplicationOpenProof
 `
 
+const openWithCommandSource = `const React = require('react')
+const { List, ActionPanel, Action, OpenWithAction, environment } = require('@raycast/api')
+const documentPath = environment.assetsPath + '/${OWNED_OPEN_WITH_DOCUMENT_BASENAME}'
+
+function OwnedOpenWithProof() {
+  const [status, setStatus] = React.useState('Application Chooser Ready')
+  const complete = label => async target => {
+    if (target !== documentPath) throw Error('Application chooser callback target changed')
+    setStatus(label)
+  }
+  return React.createElement(List, null,
+    React.createElement(List.Item, {
+      id: 'owned-open-with-status',
+      title: 'Application Chooser Status',
+      subtitle: status,
+      actions: React.createElement(ActionPanel, null,
+        React.createElement(Action.OpenWith, {
+          title: 'Choose an Application',
+          path: documentPath,
+          onOpen: complete('Current Action.OpenWith Succeeded'),
+        }),
+        React.createElement(OpenWithAction, {
+          title: 'Choose an Application (Legacy)',
+          path: documentPath,
+          onOpen: complete('Legacy OpenWithAction Succeeded'),
+        }),
+      ),
+    }),
+  )
+}
+
+exports.default = OwnedOpenWithProof
+`
+
 const manifest = Object.freeze({
   name: extensionId,
   title: 'Owned Application Open Proof',
@@ -76,13 +111,22 @@ const manifest = Object.freeze({
   ]),
 })
 
-function fixtureFiles() {
+const openWithManifest = Object.freeze({
+  ...manifest,
+  name: 'owned-open-with-proof',
+  title: 'Owned Open With Proof',
+  commands: Object.freeze([Object.freeze({ ...manifest.commands[0], title: 'Show Open With Proof' })]),
+})
+
+function fixtureFiles(variant) {
+  if (variant !== undefined && variant !== 'open-with') throw new Error('Unknown owned application proof variant')
+  const chooser = variant === 'open-with'
   const document = Buffer.from(OWNED_APPLICATION_OPEN_DOCUMENT_TEXT)
   assert.equal(createHash('sha256').update(document).digest('hex'), OWNED_APPLICATION_OPEN_DOCUMENT_SHA256)
   return new UserRaycastFiles()
-    .set('package.json', Buffer.from(JSON.stringify(manifest)))
-    .set(`${command}.js`, Buffer.from(commandSource))
-    .set(`assets/${OWNED_APPLICATION_OPEN_DOCUMENT_BASENAME}`, document)
+    .set('package.json', Buffer.from(JSON.stringify(chooser ? openWithManifest : manifest)))
+    .set(`${command}.js`, Buffer.from(chooser ? openWithCommandSource : commandSource))
+    .set(`assets/${chooser ? OWNED_OPEN_WITH_DOCUMENT_BASENAME : OWNED_APPLICATION_OPEN_DOCUMENT_BASENAME}`, document)
 }
 
 export const LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FIXTURE = Object.freeze({
@@ -92,12 +136,20 @@ export const LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FIXTURE = Object.freeze({
   digest: digestFiles(fixtureFiles()),
 })
 
-export function ownedApplicationOpenCommandSource() {
-  return commandSource
+export const LAUNCHER_OWNED_OPEN_WITH_PROOF_FIXTURE = Object.freeze({
+  extensionId: openWithManifest.name,
+  command,
+  mode: 'view',
+  digest: digestFiles(fixtureFiles('open-with')),
+})
+
+export function ownedApplicationOpenCommandSource(variant) {
+  fixtureFiles(variant)
+  return variant === 'open-with' ? openWithCommandSource : commandSource
 }
 
-export function ownedApplicationOpenFixtureDigest() {
-  return digestFiles(fixtureFiles())
+export function ownedApplicationOpenFixtureDigest(variant) {
+  return digestFiles(fixtureFiles(variant))
 }
 
 function assertCanonicalAbsolutePath(value, label) {
@@ -123,20 +175,21 @@ function assertPrivateDirectory(path) {
 }
 
 /** Prepare only inert, deterministic first-party bytes and their typed install metadata. */
-export function prepareOwnedApplicationOpenProof(fixture, userData, { viewerPath } = {}) {
+export function prepareOwnedApplicationOpenProof(fixture, userData, { viewerPath, variant } = {}) {
+  const files = fixtureFiles(variant)
+  const selected = variant === 'open-with' ? LAUNCHER_OWNED_OPEN_WITH_PROOF_FIXTURE : LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FIXTURE
   validateViewerPath(userData, viewerPath)
   assertCanonicalAbsolutePath(fixture, 'Fixture path')
   for (const path of [fixture, userData]) assertPrivateDirectory(path)
   assert.deepEqual(readdirSync(fixture), [], 'Owned application fixture directory must be empty')
   assert.deepEqual(readdirSync(userData), ['skins.json'], 'Owned application user data must contain only the seeded theme file')
 
-  const files = fixtureFiles()
   mkdirSync(join(fixture, 'assets'), { mode: 0o700 })
   for (const [name, bytes] of files) {
     writeFileSync(join(fixture, name), bytes, { flag: 'wx', mode: 0o600 })
   }
 
-  const { digest } = LAUNCHER_OWNED_APPLICATION_OPEN_PROOF_FIXTURE
+  const { extensionId, digest } = selected
   assert.equal(digest, digestFiles(files))
   const launcher = join(userData, 'launcher')
   mkdirSync(launcher, { mode: 0o700 })
@@ -153,7 +206,7 @@ export function prepareOwnedApplicationOpenProof(fixture, userData, { viewerPath
 
   const installed = install.runtimeDir()
   assert.ok(installed)
-  const installedDocumentPath = join(installed, 'assets', OWNED_APPLICATION_OPEN_DOCUMENT_BASENAME)
+  const installedDocumentPath = join(installed, 'assets', variant === 'open-with' ? OWNED_OPEN_WITH_DOCUMENT_BASENAME : OWNED_APPLICATION_OPEN_DOCUMENT_BASENAME)
   return {
     fixture,
     userData,
