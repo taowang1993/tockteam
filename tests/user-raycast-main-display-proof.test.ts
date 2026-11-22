@@ -97,6 +97,20 @@ test('main-display permission alone cannot prepare native interaction', () => {
   assert.equal(result.stdout, '')
 })
 
+test('chooser-only mode is limited to the separately approved native-interaction scene', () => {
+  const result = spawnSync(process.execPath, ['scripts/user-raycast-main-display-proof.mjs', '--main-display-authorized', '--authorization-text=Owned Test', '--authorization-date=2026-10-29', '--scene=command-owner', '--native-chooser-only'], { cwd: new URL('..', import.meta.url), encoding: 'utf8', timeout: 5000 })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /native-chooser-only.*native-interaction/u)
+  assert.equal(result.stdout, '')
+})
+
+test('chooser-only mode does not replace the separate native interaction approval', () => {
+  const result = spawnSync(process.execPath, ['scripts/user-raycast-main-display-proof.mjs', '--main-display-authorized', '--authorization-text=Owned Test', '--authorization-date=2026-10-29', '--scene=native-interaction', '--native-chooser-only'], { cwd: new URL('..', import.meta.url), encoding: 'utf8', timeout: 5000 })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /separate native interaction approval/)
+  assert.equal(result.stdout, '')
+})
+
 test('authorized main-display proof preserves HOME and isolates Electron and temporary data', () => {
   const original = { HOME: '/Users/fixture', PATH: '/fixture/bin', NODE_OPTIONS: '--inspect', ELECTRON_RUN_AS_NODE: '1', TOCKTEAM_SOURCE_ROOT: '/unrelated', DSH_SOURCE: '/unrelated' }
   const options = { authorized: true, entry: '/tmp/scene/entry.mjs', userData: '/tmp/scene/user-data', temporary: '/tmp/scene/tmp', port: 43210, env: original }

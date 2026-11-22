@@ -89,11 +89,12 @@ export async function bootRaycastMainDisplay(root) {
 async function main() {
   const workbenchOptions = { 'workbench-effects-approved': { type: 'boolean' }, ...Object.fromEntries(['native', 'preparer'].flatMap(key => ['path', 'sha256'].map(field => ['workbench-' + key + '-' + field, { type: 'string' }]))) }
   const externalOptions = { 'external-effects-approved': { type: 'boolean' }, 'external-paste-only': { type: 'boolean' }, ...Object.fromEntries(['native', 'preparer', 'selection-helper', 'receiver'].flatMap(key => ['path', 'sha256'].map(field => ['external-' + key + '-' + field, { type: 'string' }]))) }
-  const { values } = parseArgs({ options: { 'main-display-authorized': { type: 'boolean' }, 'authorization-text': { type: 'string' }, 'authorization-date': { type: 'string' }, 'playwright-module': { type: 'string' }, scene: { type: 'string', default: 'command-owner' }, 'native-interaction-approved': { type: 'boolean' }, 'native-authorization-text': { type: 'string' }, 'native-authorization-date': { type: 'string' }, 'reviewed-runtime-approved': { type: 'boolean' }, 'reviewed-proof': { type: 'string' }, 'reviewed-folder': { type: 'string' }, 'reviewed-command': { type: 'string' }, 'chrome-fixtures': { type: 'string' }, ...workbenchOptions, ...externalOptions } })
+  const { values } = parseArgs({ options: { 'main-display-authorized': { type: 'boolean' }, 'authorization-text': { type: 'string' }, 'authorization-date': { type: 'string' }, 'playwright-module': { type: 'string' }, scene: { type: 'string', default: 'command-owner' }, 'native-interaction-approved': { type: 'boolean' }, 'native-chooser-only': { type: 'boolean' }, 'native-authorization-text': { type: 'string' }, 'native-authorization-date': { type: 'string' }, 'reviewed-runtime-approved': { type: 'boolean' }, 'reviewed-proof': { type: 'string' }, 'reviewed-folder': { type: 'string' }, 'reviewed-command': { type: 'string' }, 'chrome-fixtures': { type: 'string' }, ...workbenchOptions, ...externalOptions } })
   assert.equal(values['main-display-authorized'], true, 'Requires direct human main-display authorization')
   assert.ok(values['authorization-text']?.trim() && /^\d{4}-\d{2}-\d{2}$/u.test(values['authorization-date'] ?? ''), 'Record the direct human authorization text and date')
   assert.equal(process.platform, 'darwin')
   const scene = mainDisplayProofScene(values.scene)
+  if (values['native-chooser-only']) assert.equal(values.scene, 'native-interaction', '--native-chooser-only is available only for --scene=native-interaction')
   if (values['workbench-effects-approved']) assert.equal(values.scene, 'workbench-effects', 'Selection/Paste approval is scene-specific')
   const workbenchScope = values.scene === 'workbench-effects' ? ownedWorkbenchEffectsScope(values) : undefined
   if (values['external-effects-approved']) assert.equal(values.scene, 'external-effects', 'External selection/Paste approval is scene-specific')
@@ -117,6 +118,7 @@ async function main() {
   const now = Date.now(), workMs = scene.workMs ?? 600000, scope = { workEnd: now + workMs, captureEnd: now + workMs - 60000, sourceReadonlyPins: protectedFiles.filter(pin => /\/(?:src|scripts|tests)\//u.test(pin.path) && !pin.path.includes('/plugins/')) }
   if (values.scene === 'reviewed-command') scope.reviewed = { approved: true, proof: values['reviewed-proof'], folder: values['reviewed-folder'], command: values['reviewed-command'], chromeFixtures: values['chrome-fixtures'] }
   if (values.scene === 'native-interaction') scope.nativeInteractionApproval = { approved: true, text: values['native-authorization-text'], date: values['native-authorization-date'] }
+  if (values['native-chooser-only']) scope.nativeChooserOnly = true
   if (workbenchScope) Object.assign(scope, workbenchScope)
   if (externalScope) Object.assign(scope, externalScope)
   save(join(root, 'scope.json'), scope)
