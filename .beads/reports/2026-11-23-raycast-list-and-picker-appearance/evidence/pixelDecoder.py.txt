@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Independent, offline PNG pixel readback for signed List/Form appearance receipts."""
+import hashlib
+import json
+import os
+import struct
+import sys
+import zlib
+
+EXPECTED = [
+    "list-dark-start", "list-light-flip", "list-dark-return",
+    "picker-dark-start", "picker-light-flip", "picker-dark-return",
+]
+WIDTH, HEIGHT = 3024, 1898
+
+
+def png_rgba_pixel(data, x, y):
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("not a PNG")
+    pos, compressed, palette, transparency = 8, [], None, None
+    width = height = depth = color = interlace = None
+    while pos < len(data):
+        size = struct.unpack_from(">I", data, pos)[0]
+        kind = data[pos + 4:pos + 8]
+        body = data[pos + 8:pos + 8 + size]
+        if len(body) != size:
+            raise ValueError("truncated PNG chunk")
+        if kind == b"IHDR":
+            width, height, depth, color, comp, filt, interlace = struct.unpack(">IIBBBBB", body)
+            if comp != 0 or filt != 0 or interlace != 0:
+                raise ValueError("unsupported PNG compression/filter/interlace")
+        elif kind == b"IDAT":
+            compressed.append(body)
+        elif kind == b"PLTE":
+            palette = body
+        elif kind == b"tRNS":
+            transparency = body
+        elif kind == b"IEND":
+            break
+        pos += 12 + size
+    if (width, height) != (WIDTH, HEIGHT) or depth != 8:
+        raise ValueError(f"unexpected PNG geometry/bit depth: {width}x{height}, depth={depth}")
+    channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}.get(color)
+    if channels is None or (color == 3 and palette is None):
+        raise ValueError(f"unsupported PNG color type {color}")
+    stride = width * channels
+    raw = zlib.decompress(b"".join(compressed))
+    if len(raw) != height * (stride + 1):
+        raise ValueError("unexpected decompressed PNG length")
+    # Decode only the row containing the requested point, while reconstructing
+    # all preceding rows because PNG filters depend on the prior row.
+    previous = bytearray(stride)
+    target = None
+    offset = 0
+    for row_index in range(y + 1):
+        filt = raw[offset]
+        scan = bytearray(raw[offset + 1:offset + 1 + stride])
+        offset += stride + 1
+        for i in range(stride):
+            left = scan[i - channels] if i >= channels else 0
+            up = previous[i]
+            upper_left = previous[i - channels] if i >= channels else 0
+            if filt == 1:
+                scan[i] = (scan[i] + left) & 255
+            elif filt == 2:
+                scan[i] = (scan[i] + up) & 255
+            elif filt == 3:
+                scan[i] = (scan[i] + ((left + up) // 2)) & 255
+            elif filt == 4:
+                p = left + up - upper_left
+                pa, pb, pc = abs(p - left), abs(p - up), abs(p - upper_left)
+                predictor = left if pa <= pb and pa <= pc else up if pb <= pc else upper_left
+                scan[i] = (scan[i] + predictor) & 255
+            elif filt != 0:
+                raise ValueError(f"unknown PNG row filter {filt}")
+        previous = scan
+        if row_index == y:
+            target = scan
+    start = x * channels
+    values = target[start:start + channels]
+    if color == 6:
+        return list(values)
+    if color == 2:
+        return [*values, 255]
+    if color == 0:
+        return [values[0], values[0], values[0], 255]
+    if color == 4:
+        return [values[0], values[0], values[0], values[1]]
+    index = values[0]
+    rgba = list(palette[index * 3:index * 3 + 3]) + [255]
+    if transparency and index < len(transparency):
+        rgba[3] = transparency[index]
+    return rgba
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def main():
+    if len(sys.argv) != 3:
+        raise SystemExit("usage: python3 readback.py <result.json> <output.json>")
+    result_path, output_path = map(os.path.abspath, sys.argv[1:])
+    with open(result_path, "rb") as stream:
+        result_bytes = stream.read()
+    result = json.loads(result_bytes)
+    require(result.get("schema") == "signed-list-form-image-appearance-headless/v1", "unexpected result schema")
+    require(result.get("browser", {}).get("headless") is True, "receipt is not marked headless")
+    require(result.get("browser", {}).get("viewport") == {"width": 1512, "height": 949, "deviceScaleFactor": 2}, "unexpected viewport/scale")
+    require(result.get("browser", {}).get("externalRequestsBlocked") is True, "external requests were not recorded blocked")
+    stages = result.get("stages", [])
+    by_label = {stage.get("label"): stage for stage in stages}
+    require(len(by_label) == len(stages), "duplicate stage labels")
+    records = []
+    errors = []
+    for label in EXPECTED:
+        stage = by_label.get(label)
+        if stage is None:
+            continue
+        try:
+            require(stage.get("surface") == ("List" if label.startswith("list-") else "Form.Dropdown"), f"{label}: wrong surface")
+            mode = "light" if "light" in label else "dark"
+            require(stage.get("mode") == mode, f"{label}: wrong mode")
+            shot = stage["screenshot"]
+            image_path = os.path.abspath(shot["path"])
+            with open(image_path, "rb") as stream:
+                png = stream.read()
+            actual_hash = hashlib.sha256(png).hexdigest()
+            require(actual_hash == shot.get("sha256"), f"{label}: screenshot SHA-256 mismatch")
+            require(len(png) == shot.get("bytes"), f"{label}: screenshot byte-count mismatch")
+            require(shot.get("dimensions") == [WIDTH, HEIGHT], f"{label}: receipt dimensions mismatch")
+            expected_count = 1 if label.startswith("list-") else 2
+            require(len(stage.get("images", [])) == expected_count, f"{label}: wrong image sample count")
+            image_records = []
+            for image in stage["images"]:
+                point = image["pixel"]
+                source_group = "list" if label.startswith("list-") else "picker"
+                expected_source = result.get("fixtureSources", {}).get(source_group, {}).get(mode, {}).get("sha256")
+                require(image.get("sourceSha256") == expected_source, f"{label}/{image['name']}: source image digest does not match pinned fixture")
+                require(image.get("dimensions") == [32, 32], f"{label}/{image['name']}: source image dimensions differ")
+                # Use the exact x/y recorded by the browser sample. The receipt
+                # supplies coordinates in its own sample space; do not infer a
+                # scale factor from the viewport declaration.
+                x, y = int(point["x"]), int(point["y"])
+                actual = png_rgba_pixel(png, x, y)
+                expected = point["rgba"]
+                require(actual == expected, f"{label}/{image['name']}: decoded pixel {actual} != receipt {expected} at ({x},{y})")
+                image_records.append({"name": image["name"], "sourceSha256": image["sourceSha256"], "pngPoint": [x, y], "rgba": actual, "pixelMatchesReceipt": True})
+            records.append({"label": label, "mode": mode, "surface": stage["surface"], "sessionId": stage.get("sessionId"), "childPid": stage.get("childPid"), "screenshot": {"path": image_path, "bytes": len(png), "sha256": actual_hash, "dimensions": shot["dimensions"]}, "images": image_records})
+        except Exception as error:
+            errors.append({"label": label, "error": str(error)})
+    present = [entry["label"] for entry in records]
+    complete = present == EXPECTED
+    same_owner = bool(records) and len({entry.get("sessionId") for entry in records}) == 1 and len({entry.get("childPid") for entry in records}) == 1
+    command = result.get("command", {})
+    callbacks = {
+        "listToFormActionObserved": command.get("listToFormActionObserved") is True,
+        "actionOutcomeObserved": command.get("actionOutcomeObserved") is True,
+        "formChangeCallbackObserved": command.get("formChangeCallbackObserved") is True,
+        "sameWorkerAndSession": command.get("sameWorkerAndSession") is True,
+        "sameOwnerAcrossCapturedStages": same_owner,
+    }
+    theme_labels = [entry.get("label") for entry in result.get("themeDelivery", {}).get("projections", [])]
+    callbacks["allSixThemeProjectionsRecorded"] = theme_labels == EXPECTED
+    full_claim = complete and not errors and all(callbacks.values()) and result.get("checksPassed") is True
+    output = {
+        "schema": "signed-list-form-offline-pixel-readback/v1",
+        "sourceResult": {"path": result_path, "sha256": hashlib.sha256(result_bytes).hexdigest(), "checksPassed": result.get("checksPassed") is True},
+        "readback": "Python standard-library PNG chunk/zlib decoder; independent of Chromium canvas",
+        "sampleRule": "read exactly images[].pixel.x/y from the result against the PNG; no inferred coordinate scaling",
+        "expectedStageOrder": EXPECTED,
+        "capturedStageOrder": present,
+        "sixStagePixelEvidenceComplete": complete and not errors,
+        "commandAndCallbackEvidence": callbacks,
+        "fullRunClaimEligible": full_claim,
+        "limitations": ["This verifies screenshot bytes and listed pixels offline; it does not establish a native macOS appearance transition or independently prove the command process/session beyond the receipt fields."],
+        "stageReadbacks": records,
+        "errors": errors,
+    }
+    out_bytes = (json.dumps(output, indent=2, sort_keys=True) + "\n").encode()
+    fd = os.open(output_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "wb") as stream:
+        stream.write(out_bytes)
+    print(json.dumps({"output": output_path, "readbackSha256": hashlib.sha256(out_bytes).hexdigest(), "stages": present, "sixStagePixelEvidenceComplete": output["sixStagePixelEvidenceComplete"], "fullRunClaimEligible": full_claim, "errors": errors}, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()

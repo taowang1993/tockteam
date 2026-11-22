@@ -196,6 +196,8 @@ The same signed build discovered all 12 selected commands from nine approved out
 
 For a running extension, `environment.appearance` captures the appearance at command launch. In headless Chromium, the signed renderer from 3aa09d77 updated an Action’s light or dark icon while its command stayed open. A separate comparison on 49ddfb4d showed that an Action or Detail metadata icon recovers from a load error when the next appearance supplies a valid image. [Appearance and Image Recovery](../../.beads/reports/2026-11-23-raycast-live-appearance/report.md)
 
+List rows and Form dropdowns also follow the current theme. The signed 49dd renderer switched both the selected value’s icon and the open option’s icon without moving keyboard focus. The same extension then handled the new selection. These six screenshots use controlled theme changes in headless Chromium. [List and Form Dropdown Images](../../.beads/reports/2026-11-23-raycast-list-and-picker-appearance/report.md)
+
 `Action.OpenWith` and its legacy name `OpenWithAction` present an application chooser. In the native macOS check, both sent the selected test document to the chosen viewer, once per action. [Native Open With Verification](../../.beads/reports/2026-11-21-raycast-native-open-with/report.md)
 
 Reviewed extensions run with the launching account's local authority. The recorded controls apply to the exact reviewed outputs and calls in these checks. Live provider sessions and physical native presentation have separate acceptance gates. Linear exceeded the installed bundle limits at admission. [Build Admission](../../.beads/reports/2026-10-29-raycast-reviewed-builds.json)

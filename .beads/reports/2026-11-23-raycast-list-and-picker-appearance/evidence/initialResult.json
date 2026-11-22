@@ -1,0 +1,264 @@
+{
+  "schema": "signed-list-form-image-appearance-headless/v1",
+  "scope": "Headless Chromium loaded from the accepted signed 49dd launcher renderer; one real first-party command child changes from List to Form; theme projections are injected only through the signed onTheme callback; no Main/OS appearance transition.",
+  "package": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-q17wcl/result.json",
+    "sha256": "e3486865a1e9d6afc04960e8029a06c9a08a5553cc68319807547655a5ecbc21",
+    "rootAcceptance": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/49dd-package-stage.2KGiPz/package-tools/root-package-acceptance.json",
+      "sha256": "4f5c748e090244aa62f03ec145d6170313b6905fd1cb9f8a4610d2cf00700d42"
+    },
+    "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-q17wcl/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "launcherJsSha256": "922cd52e7f74dddf18debcc32e5e93d701647dc3454b469aa38b28b8685c0499",
+    "acceptedSourceHead": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+    "packageAcceptanceSha256": "4f5c748e090244aa62f03ec145d6170313b6905fd1cb9f8a4610d2cf00700d42"
+  },
+  "browser": {
+    "headless": true,
+    "executable": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "executableSha256": "b1d31c829102c02c86f7d2613e9a6e561aae24fb378589a8d34361100a624a36",
+    "viewport": {
+      "width": 1512,
+      "height": 949,
+      "deviceScaleFactor": 2
+    },
+    "externalRequestsBlocked": true,
+    "knownWarnings": [
+      "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
+    ]
+  },
+  "themeDelivery": {
+    "mechanism": "invoke captured window.tockteamLauncher.onTheme listener with projections",
+    "projections": [
+      {
+        "label": "list-dark-start",
+        "projection": {
+          "mode": "dark",
+          "skinId": null,
+          "revision": 1
+        },
+        "listenerCount": 1,
+        "delivery": "direct callback only; no Main IPC or OS appearance event"
+      },
+      {
+        "label": "list-light-flip",
+        "projection": {
+          "mode": "light",
+          "skinId": null,
+          "revision": 2
+        },
+        "listenerCount": 1,
+        "delivery": "direct callback only; no Main IPC or OS appearance event"
+      },
+      {
+        "label": "list-dark-return",
+        "projection": {
+          "mode": "dark",
+          "skinId": null,
+          "revision": 3
+        },
+        "listenerCount": 1,
+        "delivery": "direct callback only; no Main IPC or OS appearance event"
+      },
+      {
+        "label": "picker-dark-start",
+        "projection": {
+          "mode": "dark",
+          "skinId": null,
+          "revision": 4
+        },
+        "listenerCount": 1,
+        "delivery": "direct callback only; no Main IPC or OS appearance event"
+      }
+    ]
+  },
+  "command": {
+    "fixture": "Consumer Appearance Fixture",
+    "command": "show",
+    "environmentAppearanceAtStart": "dark",
+    "startupValueStable": true,
+    "launchDelivery": "Synthetic launching projection from the real manager onSession callback; ready, patch, outcome and field callbacks come from the real first-party child.",
+    "initialWorkerPid": 65613,
+    "initialSessionId": "b87ce9d6-98a6-42d3-9534-cdc102f25500",
+    "listToFormActionObserved": true,
+    "actionEventKind": "action",
+    "actionOutcomeObserved": true
+  },
+  "stages": [
+    {
+      "label": "list-dark-start",
+      "surface": "List",
+      "mode": "dark",
+      "hostAppearanceProjection": "dark",
+      "workerAppearanceAtLaunch": "dark",
+      "images": [
+        {
+          "name": "List Row",
+          "sourceSha256": "55143b242ec71bac6f5eda4aa2c7292a7d00eefb3ac3d13efafda76a4fc075f1",
+          "dimensions": [
+            32,
+            32
+          ],
+          "pixel": {
+            "name": "List Row",
+            "x": 72,
+            "y": 378,
+            "rgba": [
+              24,
+              48,
+              232,
+              255
+            ]
+          }
+        }
+      ],
+      "sessionId": "b87ce9d6-98a6-42d3-9534-cdc102f25500",
+      "childPid": 65613,
+      "screenshot": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/consumer-appearance/run-DMqpKa/capture-list-dark-start.png",
+        "bytes": 520872,
+        "sha256": "3153a30a84172deb61a34dd49070af1d3c924267ce14f0bf351cc821b434a1ba",
+        "dimensions": [
+          3024,
+          1898
+        ]
+      }
+    },
+    {
+      "label": "list-light-flip",
+      "surface": "List",
+      "mode": "light",
+      "hostAppearanceProjection": "light",
+      "workerAppearanceAtLaunch": "dark",
+      "images": [
+        {
+          "name": "List Row",
+          "sourceSha256": "373ddb41955fd47291e3ca4ef5684031153a8ad2f7346d95ec7675c3ee17ac6a",
+          "dimensions": [
+            32,
+            32
+          ],
+          "pixel": {
+            "name": "List Row",
+            "x": 72,
+            "y": 378,
+            "rgba": [
+              240,
+              16,
+              32,
+              255
+            ]
+          }
+        }
+      ],
+      "sessionId": "b87ce9d6-98a6-42d3-9534-cdc102f25500",
+      "childPid": 65613,
+      "screenshot": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/consumer-appearance/run-DMqpKa/capture-list-light-flip.png",
+        "bytes": 635861,
+        "sha256": "d5c3bff56f37226ce343577f210b781d96f172f976e8448111dbc9ce3130f534",
+        "dimensions": [
+          3024,
+          1898
+        ]
+      }
+    },
+    {
+      "label": "list-dark-return",
+      "surface": "List",
+      "mode": "dark",
+      "hostAppearanceProjection": "dark",
+      "workerAppearanceAtLaunch": "dark",
+      "images": [
+        {
+          "name": "List Row",
+          "sourceSha256": "55143b242ec71bac6f5eda4aa2c7292a7d00eefb3ac3d13efafda76a4fc075f1",
+          "dimensions": [
+            32,
+            32
+          ],
+          "pixel": {
+            "name": "List Row",
+            "x": 72,
+            "y": 378,
+            "rgba": [
+              24,
+              48,
+              232,
+              255
+            ]
+          }
+        }
+      ],
+      "sessionId": "b87ce9d6-98a6-42d3-9534-cdc102f25500",
+      "childPid": 65613,
+      "screenshot": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/consumer-appearance/run-DMqpKa/capture-list-dark-return.png",
+        "bytes": 520872,
+        "sha256": "3153a30a84172deb61a34dd49070af1d3c924267ce14f0bf351cc821b434a1ba",
+        "dimensions": [
+          3024,
+          1898
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "cleanup": {
+    "managerClosed": true,
+    "browserClosed": true,
+    "serverClosed": true,
+    "deadlineExpired": false,
+    "externalRequestsBlocked": true
+  },
+  "checksPassed": false,
+  "sourceBindings": [
+    {
+      "path": "src/user-raycast-install.ts",
+      "sha256": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "sha256": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c"
+    },
+    {
+      "path": "scripts/user-raycast-build.mjs",
+      "sha256": "3ae3238c82eb6fa1cc72ea00f002422c51501e064abfb01f36119d5099bac212"
+    },
+    {
+      "path": "src/launcher-contract.ts",
+      "sha256": "787d55e6e5b4bc7c86fa3f4d2aea9deaf03045f3516424b544a15598309e6b16"
+    },
+    {
+      "path": "scripts/raycast-image-proof-scene.mjs",
+      "sha256": "abc8bd94fa536f5c1cf9bd6db660d8dee10ec77cc6fd5fc9a17062090feac208"
+    },
+    {
+      "path": "plugins/trusted-raycast/vendor/google-translate.tar",
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    }
+  ],
+  "fixtureSources": {
+    "list": {
+      "light": {
+        "sha256": "373ddb41955fd47291e3ca4ef5684031153a8ad2f7346d95ec7675c3ee17ac6a",
+        "bytes": 134
+      },
+      "dark": {
+        "sha256": "55143b242ec71bac6f5eda4aa2c7292a7d00eefb3ac3d13efafda76a4fc075f1",
+        "bytes": 134
+      }
+    },
+    "picker": {
+      "light": {
+        "sha256": "c74cc9673c092a50e0799fe1c1041891af0bdb2af3269ac7a186d29137408678",
+        "bytes": 134
+      },
+      "dark": {
+        "sha256": "1664feac61e0748905416b79bfc9b304c00d835ed6b76707d2ab17c5183de66c",
+        "bytes": 134
+      }
+    }
+  },
+  "failure": "locator.evaluate: Error: strict mode violation: locator('[role=\"listbox\"] [role=\"option\"] [data-slot=\"dropdown-icon\"] img') resolved to 2 elements:\n    1) <img alt=\"\" title=\"\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAwSURBVHja7c4hAQAACAMwItA/BeHwEONmYn6105dUAgICAgICAgICAgICAgIC6cAD6C7Ml3N8bcsAAAAASUVORK5CYII=\"/> aka getByRole('option', { name: 'Source Choice' })\n    2) <img alt=\"\" title=\"\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAwSURBVHja7c4hAQAACAMwItA/BeHwEONmYn6105dUAgICAgICAgICAgICAgIC6cAD6C7Ml3N8bcsAAAAASUVORK5CYII=\"/> aka getByRole('option', { name: 'Alternate Choice' })\n\nCall log:\n  - waiting for locator('[role=\"listbox\"] [role=\"option\"] [data-slot=\"dropdown-icon\"] img')\n\n    at captureImages (/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/consumer-appearance/run.mjs:340:55)\n    at /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/consumer-appearance/run.mjs:408:3"
+}

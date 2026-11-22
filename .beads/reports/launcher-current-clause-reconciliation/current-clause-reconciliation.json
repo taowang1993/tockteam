@@ -4433,6 +4433,26 @@
       },
       "observation": "The eligible source suite plus three supervised supplements passed 7,609 of 7,622 distinct cases, with zero failures. Thirteen cases remain skipped and three files were held. Two builds reproduced all 208 distribution files. Quick staging preserved 292,383 entries. The signed macOS package passed deep signature, 66 asset and notice checks, and both changed archive members matched their build hashes.",
       "limit": "Package inspection did not launch or install the app. Physical interaction, system delivery, the installed release matrix and human acceptance remain open."
+    },
+    "signed-list-form-appearance-49dd": {
+      "tier": "browser-renderer-and-first-party-child",
+      "signedProduct": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+      "clauses": [
+        110,
+        111
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-list-and-picker-appearance/proof.json",
+        "bytes": 9273,
+        "sha256": "76eab2e3a81d75dbf69f78373cb6403802d1769b398982396eccc429ec9ccb73"
+      },
+      "report": {
+        "path": ".beads/reports/2026-11-23-raycast-list-and-picker-appearance/report.md",
+        "bytes": 2033,
+        "sha256": "d121638d968b40f421e9ebe711a769c209ed0a6b18152ac81dd30d963a03bb93"
+      },
+      "observation": "With the signed 49dd renderer, the same focused List row, selected Form value and open Form.Dropdown option switched between distinct PNG sources as the view changed dark, light and dark. The original command worker handled the List action and the alternate Dropdown selection. An independent decoder verified nine pixels in six screenshot files.",
+      "limit": "The exercise supplied renderer theme notifications in headless Chromium. Native macOS appearance delivery, physical keyboard use, VoiceOver, other image source forms and other consumers retain their own scope."
     }
   },
   "clauses": [
@@ -12442,7 +12462,8 @@
         "finder-component-pixels",
         "current-wider-browser-rasters",
         "retained-native-menu-svg-image-samples",
-        "same-command-appearance-2026-11-23"
+        "same-command-appearance-2026-11-23",
+        "signed-list-form-appearance-49dd"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -12537,7 +12558,8 @@
         "signed-native-glyphs",
         "current-wider-browser-rasters",
         "retained-native-menu-svg-image-samples",
-        "same-command-appearance-2026-11-23"
+        "same-command-appearance-2026-11-23",
+        "signed-list-form-appearance-49dd"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

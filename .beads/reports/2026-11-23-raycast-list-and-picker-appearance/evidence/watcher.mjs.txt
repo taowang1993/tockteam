@@ -1,0 +1,145 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { closeSync, chmodSync, lstatSync, mkdtempSync, openSync, writeFileSync, readFileSync, realpathSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { setTimeout as delay } from 'node:timers/promises'
+import { spawnOwnedChild, stopOwnedChild, watchTrackedChild } from '/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs'
+import { focusProofDescendants } from '/Users/taowang/projects/tockteam/scripts/trusted-raycast-focus-proof-client.ts'
+
+const repo = '/Users/taowang/projects/tockteam'
+const stagedNode = join(repo, '.stage/node-runtime/bin/node')
+const work = dirname(fileURLToPath(import.meta.url))
+const runner = join(work, 'run.mjs')
+const expectedHash = process.argv[2]
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
+const boundedError = error => String(error instanceof Error ? error.message : error).slice(0, 512)
+assert.match(expectedHash ?? '', /^[a-f0-9]{64}$/u, 'Pass the reviewed renderer runner SHA-256')
+assert.equal(sha256(readFileSync(runner)), expectedHash, 'The runner changed after review')
+assert.equal(realpathSync(process.execPath), realpathSync(stagedNode), 'Use the staged Node runtime')
+
+const assertPrivateDirectory = path => {
+  const stat = lstatSync(path)
+  assert.equal(stat.isDirectory(), true)
+  assert.equal(stat.isSymbolicLink(), false)
+  assert.equal(stat.uid, process.getuid?.())
+  assert.equal(stat.mode & 0o777, 0o700)
+}
+assertPrivateDirectory(work)
+
+const outdir = mkdtempSync(join(work, 'watch-'))
+chmodSync(outdir, 0o700)
+assertPrivateDirectory(outdir)
+const stdoutPath = join(outdir, 'stdout.log'), stderrPath = join(outdir, 'stderr.log')
+const securityAgentPresent = () => execFileSync('/bin/ps', ['-ax', '-o', 'comm='], {
+  encoding: 'utf8', timeout: 2_000, maxBuffer: 2 * 1024 * 1024,
+}).split('\n').some(line => basename(line.trim()) === 'SecurityAgent')
+assert.equal(securityAgentPresent(), false, 'A desktop permission prompt is open')
+const stdoutFd = openSync(stdoutPath, 'wx', 0o600), stderrFd = openSync(stderrPath, 'wx', 0o600)
+const child = spawnOwnedChild(process.execPath, ['--experimental-strip-types','--experimental-transform-types',runner], {
+  cwd: repo,
+  detached: true,
+  env: { ...process.env },
+  stdio: ['ignore', stdoutFd, stderrFd],
+})
+closeSync(stdoutFd); closeSync(stderrFd)
+let terminal, spawnError, stopReason, stopFailure, retirementConfirmed = false
+child.once('close', (code, signal) => { terminal = { code, signal } })
+child.once('error', error => { spawnError = boundedError(error) })
+const retire = watchTrackedChild(child)
+const seen = new Map()
+const deadline = Date.now() + 60_000
+
+let observedBrowser
+const executable = '/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell'
+
+const observe = async () => {
+  const output = execFileSync('/bin/ps', ['-Aww', '-o', 'pid=,ppid=,pgid=,command='], {
+    encoding: 'utf8', timeout: 2_000, maxBuffer: 8 * 1024 * 1024,
+  })
+  const rows = output.trimEnd().split('\n').map(line => {
+    const match = line.match(/^\s*(\d+)\s+(\d+)\s+(\d+)\s+(.+)$/)
+    assert.ok(match)
+    return { pid: Number(match[1]), ppid: Number(match[2]), pgid: Number(match[3]), command: match[4] }
+  })
+  const original = rows.find(row => row.pid === child.pid && row.command.includes(runner))
+  const related = original ? [original, ...focusProofDescendants(rows, child.pid)] : []
+  for (const row of related) {
+    if (row.command.startsWith(executable + ' ') && row.command.split(' ').includes('--use-mock-keychain')
+      && row.command.split(' ').some(arg => arg.startsWith('--user-data-dir=' + join(work, 'run-')) && arg.endsWith('/chromium-profile'))) {
+      observedBrowser ??= { pid: row.pid, ppid: row.ppid, pgid: row.pgid }
+    }
+  }
+  for (const row of rows) if (row.pgid === child.pid || row.command.includes(join(work, 'run-'))) related.push(row)
+  for (const row of related) seen.set(row.pid, { ...row })
+  return rows.filter(row => {
+    const saved = seen.get(row.pid)
+    return saved && saved.command === row.command && saved.pgid === row.pgid
+  })
+}
+
+try {
+  assert.equal(securityAgentPresent(), false, 'Refusing to start while SecurityAgent is open')
+  while (!terminal && !spawnError) {
+    await observe()
+    if (securityAgentPresent()) {
+      stopReason = 'SecurityAgent appeared'
+      break
+    }
+    if (Date.now() >= deadline) {
+      stopReason = '60-second deadline'
+      break
+    }
+    await delay(125)
+  }
+} catch (error) {
+  stopReason ??= 'process observation failed'
+  stopFailure = boundedError(error)
+}
+
+try {
+  await retire(500)
+  retirementConfirmed = true
+} catch (error) {
+  stopFailure = stopFailure ? `${stopFailure}; ${boundedError(error)}`.slice(0, 1024) : boundedError(error)
+  try { await stopOwnedChild(child, 500, true); retirementConfirmed = true } catch (cleanupError) {
+    stopFailure = `${stopFailure}; ${boundedError(cleanupError)}`.slice(0, 1024)
+  }
+}
+
+let remaining = []
+try { remaining = await observe() }
+catch (error) { stopFailure = stopFailure ? `${stopFailure}; ${boundedError(error)}`.slice(0, 1024) : boundedError(error) }
+let securityAgentAtEnd = true
+try { securityAgentAtEnd = securityAgentPresent() }
+catch (error) { stopFailure = stopFailure ? `${stopFailure}; ${boundedError(error)}`.slice(0, 1024) : boundedError(error) }
+
+const scope = Array.from(seen.values())
+const summary = {
+  schema: 'same-command-appearance-headless-watch/v1',
+  runner,
+  runnerSHA256: expectedHash,
+  terminal: terminal ?? null,
+  spawnError: spawnError ?? null,
+  stopReason: stopReason ?? null,
+  stopFailure: stopFailure ?? null,
+  actorCount: scope.length,
+  observedMockKeychainHeadlessBrowser: Boolean(observedBrowser),
+  observedBrowser,
+  remaining: remaining.map(row => ({ pid: row.pid, pgid: row.pgid })),
+  securityAgentAtEnd,
+  logs: { stdout: stdoutPath, stderr: stderrPath },
+  cleanup: { originalChildClosed: child.exitCode !== null || child.signalCode !== null, ownedGroupRetirementCallCompleted: retirementConfirmed },
+}
+writeFileSync(join(outdir, 'watch.json'), JSON.stringify(summary, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
+process.stdout.write(JSON.stringify({ outdir, ...summary }) + '\n')
+
+assert.equal(stopReason, undefined)
+assert.equal(spawnError, undefined)
+assert.deepEqual(terminal, { code: 0, signal: null })
+assert.equal(stopFailure, undefined)
+assert.equal(retirementConfirmed, true)
+assert.deepEqual(remaining, [])
+assert.ok(observedBrowser)
+assert.equal(securityAgentAtEnd, false)

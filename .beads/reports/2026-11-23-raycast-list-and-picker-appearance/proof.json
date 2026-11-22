@@ -1,0 +1,345 @@
+{
+  "schema": "tockteam-raycast-list-form-appearance/v1",
+  "source": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+  "launcherSha256": "922cd52e7f74dddf18debcc32e5e93d701647dc3454b469aa38b28b8685c0499",
+  "referenceSource": "Tinycast 6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9, docs/features/extensions.md",
+  "labels": [
+    "list-dark-start",
+    "list-light-flip",
+    "list-dark-return",
+    "picker-dark-start",
+    "picker-light-flip",
+    "picker-dark-return"
+  ],
+  "captures": [
+    {
+      "label": "list-dark-start",
+      "images": [
+        {
+          "name": "List Row",
+          "sourceSha256": "55143b242ec71bac6f5eda4aa2c7292a7d00eefb3ac3d13efafda76a4fc075f1",
+          "dimensions": [
+            32,
+            32
+          ],
+          "pixel": {
+            "name": "List Row",
+            "x": 72,
+            "y": 378,
+            "rgba": [
+              24,
+              48,
+              232,
+              255
+            ]
+          }
+        }
+      ],
+      "screen": {
+        "path": "evidence/screenshots/list-dark-start.png",
+        "bytes": 520872,
+        "sha256": "3153a30a84172deb61a34dd49070af1d3c924267ce14f0bf351cc821b434a1ba"
+      }
+    },
+    {
+      "label": "list-light-flip",
+      "images": [
+        {
+          "name": "List Row",
+          "sourceSha256": "373ddb41955fd47291e3ca4ef5684031153a8ad2f7346d95ec7675c3ee17ac6a",
+          "dimensions": [
+            32,
+            32
+          ],
+          "pixel": {
+            "name": "List Row",
+            "x": 72,
+            "y": 378,
+            "rgba": [
+              240,
+              16,
+              32,
+              255
+            ]
+          }
+        }
+      ],
+      "screen": {
+        "path": "evidence/screenshots/list-light-flip.png",
+        "bytes": 635861,
+        "sha256": "d5c3bff56f37226ce343577f210b781d96f172f976e8448111dbc9ce3130f534"
+      }
+    },
+    {
+      "label": "list-dark-return",
+      "images": [
+        {
+          "name": "List Row",
+          "sourceSha256": "55143b242ec71bac6f5eda4aa2c7292a7d00eefb3ac3d13efafda76a4fc075f1",
+          "dimensions": [
+            32,
+            32
+          ],
+          "pixel": {
+            "name": "List Row",
+            "x": 72,
+            "y": 378,
+            "rgba": [
+              24,
+              48,
+              232,
+              255
+            ]
+          }
+        }
+      ],
+      "screen": {
+        "path": "evidence/screenshots/list-dark-return.png",
+        "bytes": 520872,
+        "sha256": "3153a30a84172deb61a34dd49070af1d3c924267ce14f0bf351cc821b434a1ba"
+      }
+    },
+    {
+      "label": "picker-dark-start",
+      "images": [
+        {
+          "name": "Source Choice Option",
+          "sourceSha256": "1664feac61e0748905416b79bfc9b304c00d835ed6b76707d2ab17c5183de66c",
+          "dimensions": [
+            32,
+            32
+          ],
+          "pixel": {
+            "name": "Source Choice Option",
+            "x": 2320,
+            "y": 512,
+            "rgba": [
+              244,
+              176,
+              16,
+              255
+            ]
+          }
+        },
+        {
+          "name": "Selected Form Value",
+          "sourceSha256": "1664feac61e0748905416b79bfc9b304c00d835ed6b76707d2ab17c5183de66c",
+          "dimensions": [
+            32,
+            32
+          ],
+          "pixel": {
+            "name": "Selected Form Value",
+            "x": 76,
+            "y": 420,
+            "rgba": [
+              244,
+              176,
+              16,
+              255
+            ]
+          }
+        }
+      ],
+      "screen": {
+        "path": "evidence/screenshots/picker-dark-start.png",
+        "bytes": 560020,
+        "sha256": "e9d1f7f5a13377192c077becc793d7fd1602d2719a4f4b37f3258128a47826a8"
+      }
+    },
+    {
+      "label": "picker-light-flip",
+      "images": [
+        {
+          "name": "Source Choice Option",
+          "sourceSha256": "c74cc9673c092a50e0799fe1c1041891af0bdb2af3269ac7a186d29137408678",
+          "dimensions": [
+            32,
+            32
+          ],
+          "pixel": {
+            "name": "Source Choice Option",
+            "x": 2320,
+            "y": 512,
+            "rgba": [
+              24,
+              208,
+              56,
+              255
+            ]
+          }
+        },
+        {
+          "name": "Selected Form Value",
+          "sourceSha256": "c74cc9673c092a50e0799fe1c1041891af0bdb2af3269ac7a186d29137408678",
+          "dimensions": [
+            32,
+            32
+          ],
+          "pixel": {
+            "name": "Selected Form Value",
+            "x": 76,
+            "y": 420,
+            "rgba": [
+              24,
+              208,
+              56,
+              255
+            ]
+          }
+        }
+      ],
+      "screen": {
+        "path": "evidence/screenshots/picker-light-flip.png",
+        "bytes": 677667,
+        "sha256": "64b831cdb4ed9c606c9bfdf50f60d42ffbabc67a1a30c0b58ce3f859bc4e25e5"
+      }
+    },
+    {
+      "label": "picker-dark-return",
+      "images": [
+        {
+          "name": "Source Choice Option",
+          "sourceSha256": "1664feac61e0748905416b79bfc9b304c00d835ed6b76707d2ab17c5183de66c",
+          "dimensions": [
+            32,
+            32
+          ],
+          "pixel": {
+            "name": "Source Choice Option",
+            "x": 2320,
+            "y": 512,
+            "rgba": [
+              244,
+              176,
+              16,
+              255
+            ]
+          }
+        },
+        {
+          "name": "Selected Form Value",
+          "sourceSha256": "1664feac61e0748905416b79bfc9b304c00d835ed6b76707d2ab17c5183de66c",
+          "dimensions": [
+            32,
+            32
+          ],
+          "pixel": {
+            "name": "Selected Form Value",
+            "x": 76,
+            "y": 420,
+            "rgba": [
+              244,
+              176,
+              16,
+              255
+            ]
+          }
+        }
+      ],
+      "screen": {
+        "path": "evidence/screenshots/picker-dark-return.png",
+        "bytes": 560020,
+        "sha256": "e9d1f7f5a13377192c077becc793d7fd1602d2719a4f4b37f3258128a47826a8"
+      }
+    }
+  ],
+  "counter": {
+    "before": 1,
+    "after": 2
+  },
+  "workerLaunchAppearance": "dark",
+  "sameWorkerAndSession": true,
+  "original": {
+    "exit": 1,
+    "processes": 9,
+    "formLocatorAmbiguous": true
+  },
+  "observedProcesses": 7,
+  "originalToolSessions": {
+    "initial": {
+      "session": 54808,
+      "initial": "a3a11a",
+      "terminal": "2d36f9",
+      "exit": 1,
+      "started": "2026-11-22T20:00:04.843Z",
+      "ended": "2026-11-22T20:00:21.334Z"
+    },
+    "retry": {
+      "session": 38666,
+      "initial": "7b2b8f",
+      "terminal": "ba9fff",
+      "exit": 0,
+      "started": "2026-11-22T20:06:09.710Z",
+      "ended": "2026-11-22T20:06:26.598Z"
+    }
+  },
+  "evidence": {
+    "initialResult": {
+      "path": "evidence/initialResult.json",
+      "bytes": 10877,
+      "sha256": "9584c7a3ce1cad02525072ef87a3ca3324c405473c06976f921909f5742dd170"
+    },
+    "initialWatch": {
+      "path": "evidence/initialWatch.json",
+      "bytes": 1578,
+      "sha256": "933a1082f006a3752dbc5437002981a4869dac7dc3e38f21a597ef69703dab4f"
+    },
+    "initialRunner": {
+      "path": "evidence/initialRunner.mjs.txt",
+      "bytes": 33356,
+      "sha256": "9e3172cecde2dd85b6655c7b87994a6a71df9f08c782fd8248bb6632303f28b8"
+    },
+    "result": {
+      "path": "evidence/result.json",
+      "bytes": 17480,
+      "sha256": "ee2e0bb6451b6018f8b0449b1d64304abe9c2d057bbfef11d521b4d95a246ac7"
+    },
+    "watch": {
+      "path": "evidence/watch.json",
+      "bytes": 1596,
+      "sha256": "428fd44c3161721d0008a3b56897bc922957d1acf3e4074cbe430f1c6bce59ef"
+    },
+    "finalPlan": {
+      "path": "evidence/finalPlan.json",
+      "bytes": 6960,
+      "sha256": "c497050d372b2bcee69d798504707907ef7c76ec4f9f2c66fe8f809296e81ec4"
+    },
+    "finalRunner": {
+      "path": "evidence/finalRunner.mjs.txt",
+      "bytes": 36376,
+      "sha256": "56e4f4f53c7c69d1e3a8607760b5f1cf03085d65843419c24c05520fa76355d6"
+    },
+    "watcher": {
+      "path": "evidence/watcher.mjs.txt",
+      "bytes": 6702,
+      "sha256": "726550530d11f3d7fd18c19ee7b2b6f4a1b987229c47588e69d8248c03d94753"
+    },
+    "pixels": {
+      "path": "evidence/pixels.json",
+      "bytes": 9609,
+      "sha256": "38d40ee5a915f90a50113cf3f66d8227720dd9c7149ed3c207d39f9e6c233671"
+    },
+    "pixelDecoder": {
+      "path": "evidence/pixelDecoder.py.txt",
+      "bytes": 9954,
+      "sha256": "d6be03f5df33e24164ce66e47505eab394b64c8723289116a14497347186c3aa"
+    },
+    "package.json": {
+      "path": "evidence/fixture/package.json.txt",
+      "bytes": 179,
+      "sha256": "2ad8aee13819543ab0805cf5bed04cf20675517767511e2b1a26c93e961d23f9"
+    },
+    "show.js": {
+      "path": "evidence/fixture/show.js.txt",
+      "bytes": 2636,
+      "sha256": "9355caeead96d0f8813e3461c25c5d183eb23e3d077019a57ee40152ecca9d0a"
+    }
+  },
+  "report": {
+    "path": "report.md",
+    "bytes": 2033,
+    "sha256": "d121638d968b40f421e9ebe711a769c209ed0a6b18152ac81dd30d963a03bb93"
+  },
+  "scope": "Signed renderer with first-party command and controlled theme notifications in headless Chromium. Physical macOS appearance delivery, keyboard and VoiceOver remain open."
+}

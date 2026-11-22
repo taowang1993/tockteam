@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+The signed 49dd renderer changed the distinct light and dark images on a mounted List row and in an open Form dropdown. The focused control and original extension command survived both theme changes. A separate decoder verified nine pixels in six screenshots. Clauses 110 and 111 now link these two consumers. [List and Form Dropdown Images](../2026-11-23-raycast-list-and-picker-appearance/report.md)
+
 On signed source `49ddfb4d`, 36 opt-in cases passed after the default run. The combined result is 7,609 distinct passes, 13 skips and zero failures. Clauses 128 and 130 now link the current source, reproducible build, quick-stage and signed notice checks. Three held files and the installed and human acceptance checks retain their own scope. [Release checks](../2026-11-23-raycast-release-checks/report.md)
 
 A live appearance check now links clauses 75, 110 and 111. The same extension command kept its launch appearance while its visible Action icon changed with the theme. A second Chromium comparison showed Action and Detail metadata icons recovering after a controlled image-load error on source `49ddfb4d`. At the time of that check, the ledger linked 122 receipts. The tracker has 19 unfinished items across 11 families. [Report and screenshots](../2026-11-23-raycast-live-appearance/report.md)

@@ -1,0 +1,20 @@
+'use strict'
+const React=require('react'),{List,Form,ActionPanel,Action,environment}=require('@raycast/api')
+global.fetch=()=>{throw Error('External fetch is disabled in this fixture')}
+const started=environment.appearance
+if(!['light','dark'].includes(started))throw Error('Missing captured appearance')
+const listImage={source:{light:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAwSURBVHja7c4hAQAACAMwIhCB/uloADFuJuZX23NJJSAgICAgICAgICAgICAgkA48WGV8eX2tQK4AAAAASUVORK5CYII=",dark:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAwSURBVHja7c4hAQAACAMwYhCD/oloATFuJuZXPXtJJSAgICAgICAgICAgICAgkA48Fke8eUmpKDQAAAAASUVORK5CYII="}}
+const pickerImage={source:{light:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAwSURBVHja7c4hAQAACAMwYhCF/gloBDFuJuZXvXNJJSAgICAgICAgICAgICAgkA48mCl8eTP55mYAAAAASUVORK5CYII=",dark:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAwSURBVHja7c4hAQAACAMwItA/BeHwEONmYn6105dUAgICAgICAgICAgICAgIC6cAD6C7Ml3N8bcsAAAAASUVORK5CYII="}}
+exports.default=function ConsumerAppearance(){
+  const [screen,setScreen]=React.useState('list')
+  const [calls,setCalls]=React.useState(0)
+  const openForm=()=>{if(environment.appearance!==started)throw Error('Worker appearance changed after launch');setCalls(value=>value+1);setScreen('form')}
+  if(screen==='list')return React.createElement(List,null,React.createElement(List.Item,{id:'source-row',title:'List Source · Worker '+(started==='light'?'Light':'Dark')+' · Callbacks '+calls,icon:listImage,
+    actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Open Form Picker',onAction:openForm}))}))
+  const onChange=value=>{if(environment.appearance!==started)throw Error('Worker appearance changed after launch');setCalls(count=>count+1)}
+  return React.createElement(Form,{actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Record Form Callback',onSubmit:()=>setCalls(count=>count+1)}))},
+    React.createElement(Form.Description,{text:'Worker '+(started==='light'?'Light':'Dark')+' · Callbacks '+calls}),
+    React.createElement(Form.Dropdown,{id:'appearance-choice',title:'Appearance Choice',defaultValue:'source',autoFocus:true,onChange},
+      React.createElement(Form.Dropdown.Item,{value:'source',title:'Source Choice',icon:pickerImage}),
+      React.createElement(Form.Dropdown.Item,{value:'alternate',title:'Alternate Choice',icon:pickerImage})))
+}

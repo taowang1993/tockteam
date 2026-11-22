@@ -1,0 +1,472 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { createServer } from 'node:http'
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, extname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { createRequire } from 'node:module'
+
+const repo = '/Users/taowang/projects/tockteam'
+const privateRoot = dirname(fileURLToPath(import.meta.url))
+const runRoot = await mkdtemp(join(privateRoot, 'run-'))
+const packageRoot = '/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-q17wcl'
+const packageResult = join(packageRoot, 'result.json')
+const app = join(packageRoot, 'output/mac-arm64/TockTeam Desktop.app')
+const asarPath = join(app, 'Contents/Resources/app.asar')
+const playwrightManifest = '/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json'
+const headlessShell = '/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell'
+const expectedHeadlessShellSha256 = 'b1d31c829102c02c86f7d2613e9a6e561aae24fb378589a8d34361100a624a36'
+const expectedPackageResultSha256 = 'e3486865a1e9d6afc04960e8029a06c9a08a5553cc68319807547655a5ecbc21'
+const expectedAsarSha256 = '13a4534bf9462a6b266059a7c5020feba4fb1df8be501e70c1fb17f07b2f3df0'
+const expectedLauncherJsSha256 = '922cd52e7f74dddf18debcc32e5e93d701647dc3454b469aa38b28b8685c0499'
+const expectedRootAcceptanceSha256 = '4f5c748e090244aa62f03ec145d6170313b6905fd1cb9f8a4610d2cf00700d42'
+const rootAcceptance = '/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/49dd-package-stage.2KGiPz/package-tools/root-package-acceptance.json'
+const expected = {
+  list: { light: [240, 16, 32, 255], dark: [24, 48, 232, 255] },
+  picker: { light: [24, 208, 56, 255], dark: [244, 176, 16, 255] },
+}
+const sourcePins = {
+  'src/user-raycast-install.ts': '31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654',
+  'src/user-raycast-manager.ts': 'dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c',
+  'src/user-raycast-child.ts': '8a105382fa130bbbe615a07a5919168f582b22f3da1ff3a1f89bbcf8296c447d',
+  'src/trusted-raycast-compat-api.ts': '1c2a961d183f720f951f9fb53ed3b5be3cabfecf02854b9048a967b4facc2cc9',
+  'src/user-raycast-grid-content.ts': '037331f67d0d75b849794703234ec6c207135538b462e5e660a39f6388c138b5',
+  'src/user-raycast-item-icon.ts': 'b385a3bdeb68a301e02de0d932094caeec18ccbd7d1bbc2c5b90d22c909e3d1b',
+  'src/user-raycast-image-assets.ts': '8d770ad385804130fc4239d7c0830c7277dd69768e28fb71a78bfacaf7865de0',
+  'src/user-raycast-image-resource-target.ts': 'a4f7526536e263f91e06e619cd2b9e6049ea9516a0e3fd1addd4ea386eeb498c',
+  'src/user-raycast-grid-image-renderer.ts': '013c85a3275f14a2285ec77932995663ee99559e77aaca91242dc328400872d5',
+  'src/user-raycast-dropdown-icon-renderer.ts': '9321e9ac048c9808eb6e9031373d00ccc3273bf48abdfda4332cc801b1a1ece8',
+  'src/launcher-user-raycast-fields.ts': '1a2d57b45590a8958750c95911354bcc41e0a1d1cfb140cb76d2526e1ae8ed9d',
+  'src/user-raycast-renderer.ts': '731bca201cc278b511320106d1e7051f8ee6ff06e0ab0003adde33fb919775a8',
+  'src/user-raycast-image-browser-palette.ts': '694996790495078484b179ee2c2483017f617fc7616ba1086231b2ef262e60ca',
+  'package.json': 'e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318',
+  'pnpm-lock.yaml': '57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457',
+  'scripts/user-raycast-build.mjs': '3ae3238c82eb6fa1cc72ea00f002422c51501e064abfb01f36119d5099bac212',
+  'src/launcher-contract.ts': '787d55e6e5b4bc7c86fa3f4d2aea9deaf03045f3516424b544a15598309e6b16',
+  'scripts/raycast-image-proof-scene.mjs': 'abc8bd94fa536f5c1cf9bd6db660d8dee10ec77cc6fd5fc9a17062090feac208',
+  'plugins/trusted-raycast/vendor/google-translate.tar': '7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac',
+}
+const timeoutMs = 50_000
+const sha256 = value => createHash('sha256').update(value).digest('hex')
+const sleep = ms => new Promise(resolveSleep => setTimeout(resolveSleep, ms))
+
+function readAsarEntry(archive, member) {
+  assert.equal(archive.readUInt32LE(0), 4, 'ASAR size pickle changed')
+  const headerSize = archive.readUInt32LE(4)
+  assert.ok(headerSize >= 8 && headerSize <= 64 * 1024 * 1024)
+  assert.equal(archive.readUInt32LE(8), headerSize - 4)
+  const jsonSize = archive.readUInt32LE(12)
+  assert.ok(jsonSize >= 2 && 16 + jsonSize <= 8 + headerSize)
+  const header = JSON.parse(archive.toString('utf8', 16, 16 + jsonSize))
+  let entry = header
+  for (const segment of member.split('/')) entry = entry?.files?.[segment]
+  assert.ok(entry && typeof entry === 'object' && !entry.files && !entry.unpacked && typeof entry.offset === 'string', `Missing packed ASAR member ${member}`)
+  const offset = Number(entry.offset), size = Number(entry.size)
+  assert.ok(Number.isSafeInteger(offset) && offset >= 0 && Number.isSafeInteger(size) && size >= 0 && size <= 32 * 1024 * 1024)
+  const begin = 8 + headerSize + offset
+  assert.ok(begin + size <= archive.length)
+  return archive.subarray(begin, begin + size)
+}
+
+function mime(path) {
+  return ({ '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.woff': 'font/woff', '.svg': 'image/svg+xml', '.png': 'image/png' })[extname(path)] ?? 'application/octet-stream'
+}
+
+const deadline = Date.now() + timeoutMs
+const controller = new AbortController()
+const watchdog = setTimeout(() => controller.abort(new Error('Run deadline exceeded')), timeoutMs)
+watchdog.unref()
+let browser, context, server, manager
+let install, childPid, sessionId
+const report = {
+  schema: 'signed-list-form-image-appearance-headless/v1',
+  scope: 'Headless Chromium loaded from the accepted signed 49dd launcher renderer; one real first-party command child changes from List to Form; theme projections are injected only through the signed onTheme callback; no Main/OS appearance transition.',
+  package: { path: packageResult, sha256: null, rootAcceptance: { path: rootAcceptance, sha256: null }, app: asarPath, launcherJsSha256: null },
+  browser: { headless: true, executable: headlessShell, executableSha256: null, viewport: { width: 1512, height: 949, deviceScaleFactor: 2 }, externalRequestsBlocked: true, knownWarnings: [] },
+  themeDelivery: { mechanism: 'invoke captured window.tockteamLauncher.onTheme listener with projections', projections: [] },
+  command: { fixture: 'Consumer Appearance Fixture', command: 'show', environmentAppearanceAtStart: 'dark', startupValueStable: null },
+  stages: [], errors: [], cleanup: { managerClosed: false, browserClosed: false, serverClosed: false },
+  checksPassed: false,
+}
+
+try {
+  const packageBytes = await readFile(packageResult)
+  report.package.sha256 = sha256(packageBytes)
+  assert.equal(report.package.sha256, expectedPackageResultSha256, 'Signed package result changed')
+  const acceptanceBytes = await readFile(rootAcceptance)
+  report.package.rootAcceptance.sha256 = sha256(acceptanceBytes)
+  assert.equal(report.package.rootAcceptance.sha256, expectedRootAcceptanceSha256, 'Published package acceptance changed')
+  const acceptance = JSON.parse(acceptanceBytes.toString('utf8'))
+  assert.equal(acceptance.head, '49ddfb4d90ea213e411e5ba43d9dea622ef9ba13')
+  assert.equal(acceptance.artifactAccepted, true)
+  assert.equal(acceptance.independentlyVerifiedDeepStrictSignature, true)
+  assert.equal(acceptance.assetsVerified, true)
+  assert.equal(acceptance.noticesVerified, true)
+  assert.equal(acceptance.launched, false)
+  assert.equal(acceptance.packageResult?.sha256, expectedPackageResultSha256)
+  assert.equal(acceptance.app, app)
+  report.package.acceptedSourceHead = acceptance.head
+  report.package.packageAcceptanceSha256 = report.package.rootAcceptance.sha256
+  report.sourceBindings = []
+  for (const [path, expectedSha256] of Object.entries(sourcePins)) {
+    const actualSha256 = sha256(readFileSync(join(repo, path)))
+    assert.equal(actualSha256, expectedSha256, `49dd first-party test dependency changed: ${path}`)
+    report.sourceBindings.push({ path, sha256: actualSha256 })
+  }
+  const archive = await readFile(asarPath)
+  assert.equal(sha256(archive), expectedAsarSha256, 'Accepted 49dd ASAR changed')
+  const launcherJs = readAsarEntry(archive, 'dist/launcher.js')
+  report.package.launcherJsSha256 = sha256(launcherJs)
+  assert.equal(report.package.launcherJsSha256, expectedLauncherJsSha256, 'Signed launcher JavaScript changed')
+  const readMember = path => readAsarEntry(archive, path)
+  assert.ok(readMember('dist/launcher.html').toString('utf8').includes('<script type="module" src="./launcher.js"></script>'))
+  assert.ok(readMember('dist/launcher.css').length > 0)
+
+  const { chromium } = await import(new URL('./index.mjs', `file://${dirname(playwrightManifest)}/`).href)
+  report.browser.executableSha256 = sha256(await readFile(headlessShell))
+  assert.equal(report.browser.executableSha256, expectedHeadlessShellSha256, 'Cached headless Chromium executable changed')
+  context = await chromium.launchPersistentContext(join(runRoot, 'chromium-profile'), {
+    executablePath: headlessShell, headless: true, viewport: { width: 1512, height: 949 }, deviceScaleFactor: 2, colorScheme: 'dark',
+    args: ['--use-mock-keychain', '--disable-background-networking', '--disable-sync', '--no-first-run', '--no-default-browser-check'],
+  })
+  browser = context.browser()
+
+  const served = new Set(['dist/launcher.html', 'dist/launcher.js', 'dist/launcher.css'])
+  // Keep renderer assets on the same loopback endpoint and admit only packed launcher resources.
+  const jsonSize = archive.readUInt32LE(12)
+  const asarHeader = JSON.parse(archive.toString('utf8', 16, 16 + jsonSize))
+  const walk = (node, prefix = '') => {
+    for (const [name, entry] of Object.entries(node.files ?? {})) {
+      const member = prefix ? `${prefix}/${name}` : name
+      if (entry?.files) walk(entry, member)
+      else if (member.startsWith('dist/launcher-assets/') && entry?.unpacked !== true) served.add(member)
+    }
+  }
+  walk(asarHeader)
+  assert.ok(served.size >= 3, 'Signed renderer asset inventory is unexpectedly empty')
+  server = createServer((request, response) => {
+    try {
+      const url = new URL(request.url ?? '/', 'http://127.0.0.1')
+      const member = decodeURIComponent(url.pathname).replace(/^\//u, '')
+      if (request.method !== 'GET' || !served.has(member)) { response.writeHead(404).end(); return }
+      const bytes = readMember(member)
+      response.writeHead(200, { 'Content-Type': mime(member), 'Content-Length': bytes.length, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' })
+      response.end(bytes)
+    } catch { response.writeHead(500).end() }
+  })
+  await new Promise((resolveListen, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolveListen) })
+  const address = server.address()
+  assert.ok(address && typeof address === 'object')
+  const origin = `http://127.0.0.1:${address.port}`
+
+  const [{ UserRaycastInstall }, { UserRaycastManager }, { buildUserRaycast }, { parseLauncherSurfaceSettings }, imageScene] = await Promise.all([
+    import(`${repo}/src/user-raycast-install.ts`), import(`${repo}/src/user-raycast-manager.ts`),
+    import(`${repo}/scripts/user-raycast-build.mjs`), import(`${repo}/src/launcher-contract.ts`),
+    import(`${repo}/scripts/raycast-image-proof-scene.mjs`),
+  ])
+  const { solidPng, assertPixel, screenshotSamples } = imageScene
+  const paths = { runtime: join(runRoot, 'runtime'), source: join(runRoot, 'extension'), supportRoot: join(runRoot, 'support'), userData: join(runRoot, 'user-data') }
+  await Promise.all(Object.values(paths).map(path => mkdir(path, { recursive: true, mode: 0o700 })))
+  await buildUserRaycast(paths.runtime)
+  const listBytes = { light: solidPng(expected.list.light), dark: solidPng(expected.list.dark) }
+  const pickerBytes = { light: solidPng(expected.picker.light), dark: solidPng(expected.picker.dark) }
+  const listData = Object.fromEntries(Object.entries(listBytes).map(([mode, bytes]) => [mode, `data:image/png;base64,${bytes.toString('base64')}`]))
+  const pickerData = Object.fromEntries(Object.entries(pickerBytes).map(([mode, bytes]) => [mode, `data:image/png;base64,${bytes.toString('base64')}`]))
+  report.fixtureSources = {
+    list: Object.fromEntries(Object.entries(listBytes).map(([mode, bytes]) => [mode, { sha256: sha256(bytes), bytes: bytes.length }])),
+    picker: Object.fromEntries(Object.entries(pickerBytes).map(([mode, bytes]) => [mode, { sha256: sha256(bytes), bytes: bytes.length }])),
+  }
+  const manifest = { name: 'consumer-appearance-fixture', title: 'Consumer Appearance Fixture', author: 'First-Party Test', commands: [{ name: 'show', title: 'Show Consumer Images', mode: 'view' }] }
+  const command = `'use strict'
+const React=require('react'),{List,Form,ActionPanel,Action,environment}=require('@raycast/api')
+global.fetch=()=>{throw Error('External fetch is disabled in this fixture')}
+const started=environment.appearance
+if(!['light','dark'].includes(started))throw Error('Missing captured appearance')
+const listImage={source:{light:${JSON.stringify(listData.light)},dark:${JSON.stringify(listData.dark)}}}
+const pickerImage={source:{light:${JSON.stringify(pickerData.light)},dark:${JSON.stringify(pickerData.dark)}}}
+exports.default=function ConsumerAppearance(){
+  const [screen,setScreen]=React.useState('list')
+  const [calls,setCalls]=React.useState(0)
+  const openForm=()=>{if(environment.appearance!==started)throw Error('Worker appearance changed after launch');setCalls(value=>value+1);setScreen('form')}
+  if(screen==='list')return React.createElement(List,null,React.createElement(List.Item,{id:'source-row',title:'List Source · Worker '+(started==='light'?'Light':'Dark')+' · Callbacks '+calls,icon:listImage,
+    actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Open Form Picker',onAction:openForm}))}))
+  const onChange=value=>{if(environment.appearance!==started)throw Error('Worker appearance changed after launch');setCalls(count=>count+1)}
+  return React.createElement(Form,{actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Record Form Callback',onSubmit:()=>setCalls(count=>count+1)}))},
+    React.createElement(Form.Description,{text:'Worker '+(started==='light'?'Light':'Dark')+' · Callbacks '+calls}),
+    React.createElement(Form.Dropdown,{id:'appearance-choice',title:'Appearance Choice',defaultValue:'source',autoFocus:true,onChange},
+      React.createElement(Form.Dropdown.Item,{value:'source',title:'Source Choice',icon:pickerImage}),
+      React.createElement(Form.Dropdown.Item,{value:'alternate',title:'Alternate Choice',icon:pickerImage})))
+}
+`
+  await writeFile(join(paths.source, 'package.json'), JSON.stringify(manifest) + '\n', { mode: 0o600, flag: 'wx' })
+  await writeFile(join(paths.source, 'show.js'), command, { mode: 0o600, flag: 'wx' })
+  install = new UserRaycastInstall(paths.supportRoot)
+  const candidate = install.prepare(paths.source, 'show')
+  install.approve(candidate.digest); install.enable()
+  const owner = { webContentsId: 7642 }
+  const messages = []
+  const errors = []
+  let projectedAppearance = 'dark'
+  const startupAppearance = projectedAppearance
+  const artifact = resolve(repo, 'plugins/trusted-raycast/vendor/google-translate.tar')
+  assert.ok(existsSync(artifact), 'First-party worker artifact input is missing')
+  const page = context.pages()[0] ?? await context.newPage()
+  const externalRequests = []
+  const surfaceSettings = parseLauncherSurfaceSettings({ fuzziness: 0.5, history: [], historyEnabled: false, historyLimit: 10, locale: 'en-US', maxSearchResultItems: 50, searchEngineId: 'fuzzysort' })
+  page.on('request', request => { if (new URL(request.url()).origin !== origin) externalRequests.push(request.url()) })
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('console', message => {
+    if (message.type() !== 'error') return
+    const text = message.text()
+    if (text === "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element.") report.browser.knownWarnings.push(text)
+    else errors.push(text)
+  })
+  await page.addInitScript(({ initial, surfaceSettings }) => {
+    const views = new Set(), themeListeners = new Set()
+    const bridge = {
+      onTheme(callback) { themeListeners.add(callback); window.__themeListenerCount = themeListeners.size; return () => themeListeners.delete(callback) },
+      getTheme: async () => initial,
+      onLocale() { return () => {} }, onRefreshSearch() { return () => {} }, onResultImages() { return () => {} },
+      onTrustedRaycastView() { return () => {} }, onCommandShortcutView() { return () => {} }, onCommandShortcutRecordingView() { return () => {} },
+      onUserRaycastView(callback) { views.add(callback); return () => views.delete(callback) },
+      onUserRaycastPreferencesView() { return () => {} },
+      async getSurfaceSettings() { return surfaceSettings }, async search() { return { before: [], after: [], sections: [], resultSetId: 'appearance-proof', status: { indexedItemCount: 0, rescanStatus: 'idle' } } },
+      async recordSearch() { return surfaceSettings }, async userRaycastState() { return window.__userRaycastState },
+      async userRaycastEvent(event) { return window.__hostCall('event', event) },
+      async userRaycastClose() { return window.__hostCall('close') },
+      async userRaycastOpen(input) { return window.__hostCall('open', input) },
+      async commandInfo() { return undefined }, async invokeAction() { return { ok: true } }, async cancelAction() { return { ok: true } },
+      async getTrustedRaycastTrust() { return { trusted: false } }, async getLocalExtensionSettings() { return {} },
+      __deliverUserRaycastMessage(message) { for (const callback of [...views]) callback(message) },
+      __deliverTheme(projection) { for (const callback of [...themeListeners]) callback(projection); return themeListeners.size },
+    }
+    window.tockteamLauncher = bridge
+    window.__userRaycastState = { installed: true, enabled: true, hasPrevious: false, digest: 'pending', launch: { command: 'show', title: 'Show Consumer Images', arguments: [] } }
+  }, { initial: { mode: 'dark', skinId: null, revision: 0 }, surfaceSettings })
+
+  const hostEvents = []
+  const hostCall = async (kind, payload) => {
+    if (kind === 'event') { hostEvents.push({ kind: payload.kind, eventId: payload.eventId, value: payload.value }); return await manager.send(owner, payload) }
+    if (kind === 'close') return await manager.close()
+    if (kind === 'open') return await manager.start(owner, payload)
+    throw Error('Unsupported isolated host operation')
+  }
+  await page.exposeFunction('__hostCall', hostCall)
+  await page.goto(`${origin}/dist/launcher.html`, { waitUntil: 'load' })
+  await page.waitForFunction(() => document.documentElement.dataset.launcherReady === 'true', { timeout: 15000 })
+  const installState = install.status()
+  await page.evaluate(status => { window.__userRaycastState = status }, installState)
+  assert.deepEqual(externalRequests, [], 'Renderer attempted a non-loopback request')
+
+  let launchProjection
+  manager = new UserRaycastManager({
+    install, runtime: paths.runtime, nodePath: process.execPath, artifact,
+    appearanceForSession: () => projectedAppearance,
+    onSession: (_owner, id) => {
+      sessionId = id
+      launchProjection = { type: 'launching', extensionId: candidate.extensionId, sessionId: id, revision: 0, mode: 'view', launch: install.launchInfo('show') }
+      void page.evaluate(value => window.tockteamLauncher.__deliverUserRaycastMessage(value), launchProjection).catch(error => errors.push(String(error)))
+    },
+    onMessage: (_owner, message) => {
+      messages.push(message)
+      void page.evaluate(value => window.tockteamLauncher.__deliverUserRaycastMessage(value), message).catch(error => errors.push(String(error)))
+    },
+    onError: (_owner, error) => errors.push(error.message),
+    copyText: () => { throw Error('Native effects are unavailable in this fixture') },
+  })
+
+  report.command.launchDelivery = 'Synthetic launching projection from the real manager onSession callback; ready, patch, outcome and field callbacks come from the real first-party child.'
+  await manager.start(owner, undefined, candidate.digest, 'show')
+  await page.waitForFunction(() => document.querySelector('[data-user-raycast="true"]') !== null, undefined, { timeout: 15000 })
+  const launching = launchProjection
+  assert.ok(launching?.sessionId, 'The first-party manager did not provide its command session identity')
+  childPid = manager.childPid
+  assert.ok(Number.isSafeInteger(childPid) && childPid > 0)
+
+  const listRow = page.locator('[data-user-raycast="true"] [data-item-id="source-row"]')
+  await listRow.waitFor({ state: 'visible', timeout: 15000 })
+  await listRow.focus()
+  const listInitial = await page.evaluate(() => {
+    const row = document.querySelector('[data-user-raycast="true"] [data-item-id="source-row"]')
+    const frame = row?.querySelector('[data-slot="item-icon"]')
+    if (!(row instanceof HTMLElement) || !(frame instanceof HTMLElement)) throw Error('List image row is missing')
+    window.__consumerImageRefs = { list: { row, frame } }
+    return { focused: document.activeElement === row, title: row.textContent }
+  })
+  assert.equal(listInitial.focused, true, 'The List source row should hold focus before switching themes')
+  await page.waitForFunction(url => {
+    const image = document.querySelector('[data-user-raycast="true"] [data-item-id="source-row"] [data-slot="item-icon"] img')
+    return image?.complete && image.naturalWidth === 32 && image.currentSrc === url
+  }, listData.dark, { timeout: 10000 })
+  report.command.startupValueStable = String(listInitial.title).includes('Worker Dark')
+  assert.equal(report.command.startupValueStable, true, 'The first-party child should capture the dark worker appearance at launch')
+  report.command.initialWorkerPid = childPid
+  report.command.initialSessionId = sessionId
+
+  const assertListRetained = async () => {
+    const state = await page.evaluate(() => {
+      const refs = window.__consumerImageRefs?.list
+      const row = document.querySelector('[data-user-raycast="true"] [data-item-id="source-row"]')
+      const frame = row?.querySelector('[data-slot="item-icon"]')
+      return { sameRow: refs?.row === row, sameFrame: refs?.frame === frame, connected: Boolean(row?.isConnected && frame?.isConnected), focused: document.activeElement === row }
+    })
+    assert.deepEqual(state, { sameRow: true, sameFrame: true, connected: true, focused: true }, 'Theme projection replaced or unfocused the mounted List image row')
+    return state
+  }
+  const assertFormRetained = async () => {
+    const state = await page.evaluate(() => {
+      const refs = window.__consumerImageRefs?.form
+      const field = document.querySelector('[data-slot="form-picker"] input[role="combobox"]')
+      const listId = field?.getAttribute('aria-controls')
+      const listbox = listId ? document.getElementById(listId) : null
+      const options = [...(listbox?.querySelectorAll('[role="option"]') ?? [])]
+      const option = options.find(node => node.textContent?.trim() === 'Source Choice')
+      const optionFrame = option?.querySelector('[data-slot="dropdown-icon"]')
+      const selectedFrame = document.querySelector('[data-slot="form-picker"] [data-slot="dropdown-icon"]')
+      return { sameField: refs?.field === field, sameListbox: refs?.listbox === listbox, sameOption: refs?.option === option,
+        sameOptionFrame: refs?.optionFrame === optionFrame, sameSelectedFrame: refs?.selectedFrame === selectedFrame,
+        connected: Boolean(field?.isConnected && listbox?.isConnected && option?.isConnected && optionFrame?.isConnected && selectedFrame?.isConnected),
+        focused: document.activeElement === field, open: field?.getAttribute('aria-expanded') === 'true', value: field?.value }
+    })
+    assert.deepEqual(state, { sameField: true, sameListbox: true, sameOption: true, sameOptionFrame: true, sameSelectedFrame: true,
+      connected: true, focused: true, open: true, value: '' }, 'Theme projection replaced, closed, or unfocused the open Form dropdown')
+    return state
+  }
+  const setAppearance = async (label, mode, revision, assertRetained) => {
+    projectedAppearance = mode
+    const projection = { mode, skinId: null, revision }
+    const listenerCount = await page.evaluate(value => window.tockteamLauncher.__deliverTheme(value), projection)
+    assert.equal(listenerCount, 1, 'Expected exactly one signed renderer onTheme listener')
+    report.themeDelivery.projections.push({ label, projection, listenerCount, delivery: 'direct callback only; no Main IPC or OS appearance event' })
+    await page.waitForFunction(expectedMode => document.documentElement.style.colorScheme === expectedMode, mode)
+    await assertRetained()
+    assert.equal(manager.childPid, childPid, 'Theme projection must keep the same first-party command child')
+    assert.equal(sessionId, report.command.initialSessionId, 'Theme projection must keep the same command session')
+  }
+  const captureImages = async ({ label, surface, mode, specs, assertRetained }) => {
+    await assertRetained()
+    const imageStates = []
+    for (const spec of specs) {
+      const locator = spec.locator ?? page.locator(spec.selector)
+      const imageDeadline = Date.now() + 10000
+      let ready = false
+      while (!ready && Date.now() < imageDeadline) {
+        ready = await locator.evaluate((image, url) => image instanceof HTMLImageElement
+          && image.complete && image.naturalWidth === 32 && image.currentSrc === url, spec.url).catch(() => false)
+        if (!ready) await sleep(25)
+      }
+      assert.equal(ready, true, `${label}/${spec.name} did not decode its expected themed source`)
+      const state = await locator.evaluate((image, name) => {
+        const rect = image.getBoundingClientRect()
+        return { src: image.currentSrc, natural: [image.naturalWidth, image.naturalHeight], point: { name, x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 } }
+      }, spec.name)
+      assert.equal(state.src, spec.url)
+      assert.deepEqual(state.natural, [32, 32])
+      imageStates.push({ ...state, name: spec.name })
+    }
+    const screenshot = await page.screenshot({ type: 'png', fullPage: false, omitBackground: false })
+    const pixels = await screenshotSamples(page, screenshot, imageStates.map(({ point }) => point))
+    for (let index = 0; index < specs.length; index++) {
+      const spec = specs[index]
+      assertPixel(pixels[index].rgba, spec.expected, `${label}/${spec.name} composited Chromium pixel`)
+    }
+    const path = join(runRoot, `capture-${label}.png`)
+    await writeFile(path, screenshot, { mode: 0o600, flag: 'wx' })
+    report.stages.push({ label, surface, mode, hostAppearanceProjection: projectedAppearance, workerAppearanceAtLaunch: startupAppearance,
+      images: imageStates.map((state, index) => ({ name: state.name, sourceSha256: sha256(Buffer.from(state.src.split(',')[1], 'base64')), dimensions: state.natural, pixel: pixels[index] })),
+      sessionId, childPid, screenshot: { path, bytes: screenshot.length, sha256: sha256(screenshot), dimensions: [3024, 1898] } })
+  }
+  const listSpec = mode => ({ name: 'List Row', selector: '[data-user-raycast="true"] [data-item-id="source-row"] [data-slot="item-icon"] img',
+    url: listData[mode], expected: expected.list[mode] })
+  const pickerSpecs = mode => [
+    { name: 'Source Choice Option', locator: page.getByRole('option', { name: 'Source Choice', exact: true }).locator('[data-slot="dropdown-icon"] img'), url: pickerData[mode], expected: expected.picker[mode] },
+    { name: 'Selected Form Value', locator: page.locator('[data-slot="form-picker"] [data-slot="dropdown-icon"] img'), url: pickerData[mode], expected: expected.picker[mode] },
+  ]
+  await setAppearance('list-dark-start', 'dark', 1, assertListRetained)
+  await captureImages({ label: 'list-dark-start', surface: 'List', mode: 'dark', specs: [listSpec('dark')], assertRetained: assertListRetained })
+  await setAppearance('list-light-flip', 'light', 2, assertListRetained)
+  await captureImages({ label: 'list-light-flip', surface: 'List', mode: 'light', specs: [listSpec('light')], assertRetained: assertListRetained })
+  await setAppearance('list-dark-return', 'dark', 3, assertListRetained)
+  await captureImages({ label: 'list-dark-return', surface: 'List', mode: 'dark', specs: [listSpec('dark')], assertRetained: assertListRetained })
+
+  await page.getByRole('button', { name: 'Open Form Picker', exact: true }).click()
+  await page.waitForFunction(() => document.querySelector('[data-slot="form-picker"] input[role="combobox"]') !== null, undefined, { timeout: 10000 })
+  const picker = page.getByRole('combobox', { name: 'Appearance Choice', exact: true })
+  await picker.waitFor({ state: 'visible' })
+  await picker.click()
+  await page.waitForFunction(() => {
+    const input = document.querySelector('[data-slot="form-picker"] input[role="combobox"]')
+    const listbox = input?.getAttribute('aria-controls')
+    return input?.getAttribute('aria-expanded') === 'true' && Boolean(listbox && document.getElementById(listbox)?.querySelector('[role="option"]'))
+  })
+  const formRefs = await page.evaluate(() => {
+    const field = document.querySelector('[data-slot="form-picker"] input[role="combobox"]')
+    const listboxId = field?.getAttribute('aria-controls')
+    const listbox = listboxId ? document.getElementById(listboxId) : null
+    const option = [...(listbox?.querySelectorAll('[role="option"]') ?? [])].find(node => node.textContent?.trim() === 'Source Choice')
+    const optionFrame = option?.querySelector('[data-slot="dropdown-icon"]')
+    const selectedFrame = document.querySelector('[data-slot="form-picker"] [data-slot="dropdown-icon"]')
+    if (!(field instanceof HTMLInputElement) || !(listbox instanceof HTMLElement) || !(option instanceof HTMLElement)
+      || !(optionFrame instanceof HTMLElement) || !(selectedFrame instanceof HTMLElement)) throw Error('Open Form dropdown image controls are missing')
+    window.__consumerImageRefs.form = { field, listbox, option, optionFrame, selectedFrame }
+    return { focused: document.activeElement === field, expanded: field.getAttribute('aria-expanded'), workerText: document.querySelector('[data-slot="field-group"]')?.textContent }
+  })
+  assert.equal(formRefs.focused, true, 'The Form picker query should retain focus while its options are open')
+  assert.equal(formRefs.expanded, 'true')
+  assert.match(String(formRefs.workerText), /Worker Dark/u)
+  const openAction = hostEvents.find(event => event.kind === 'action')
+  assert.ok(openAction, 'The real first-party child action must switch the same command into Form')
+  report.command.listToFormActionObserved = true
+  report.command.actionEventKind = openAction.kind
+  for (let attempt = 0; attempt < 100 && !messages.findLast(message => message.type === 'outcome'); attempt++) await sleep(10)
+  const settledActionOutcome = messages.findLast(message => message.type === 'outcome')
+  assert.equal(settledActionOutcome?.succeeded, true, 'The List action callback must complete successfully')
+  report.command.actionOutcomeObserved = Boolean(settledActionOutcome)
+  const callbacksBeforeChoice = await page.locator('[data-slot="form-description"] p').innerText()
+  const beforeMatch = /^Worker Dark · Callbacks (\d+)$/u.exec(callbacksBeforeChoice)
+  assert.ok(beforeMatch, 'The same first-party worker must render its callback count before Form selection')
+  const callbackCountBeforeChoice = Number(beforeMatch[1])
+  report.command.workerCallbackTextBeforeChoice = callbacksBeforeChoice
+  report.command.workerCallbackCountBeforeChoice = callbackCountBeforeChoice
+
+  await setAppearance('picker-dark-start', 'dark', 4, assertFormRetained)
+  await captureImages({ label: 'picker-dark-start', surface: 'Form.Dropdown', mode: 'dark', specs: pickerSpecs('dark'), assertRetained: assertFormRetained })
+  await setAppearance('picker-light-flip', 'light', 5, assertFormRetained)
+  await captureImages({ label: 'picker-light-flip', surface: 'Form.Dropdown', mode: 'light', specs: pickerSpecs('light'), assertRetained: assertFormRetained })
+  await setAppearance('picker-dark-return', 'dark', 6, assertFormRetained)
+  await captureImages({ label: 'picker-dark-return', surface: 'Form.Dropdown', mode: 'dark', specs: pickerSpecs('dark'), assertRetained: assertFormRetained })
+
+  await page.getByRole('option', { name: 'Alternate Choice', exact: true }).click()
+  await page.waitForFunction(() => document.querySelector('[data-slot="form-picker"] input[role="combobox"]')?.value === 'Alternate Choice', undefined, { timeout: 10000 })
+  assert.ok(hostEvents.some(event => event.kind === 'fieldChanged' && event.value === 'alternate'), 'Form selection should still reach the live first-party worker after the theme transitions')
+  await page.waitForFunction(expectedCount => {
+    const text = document.querySelector('[data-slot="form-description"] p')?.textContent ?? ''
+    return text === `Worker Dark · Callbacks ${expectedCount}`
+  }, callbackCountBeforeChoice + 1, { timeout: 10000 })
+  report.command.workerCallbackTextAfterChoice = await page.locator('[data-slot="form-description"] p').innerText()
+  report.command.workerCallbackCountAfterChoice = Number(/^Worker Dark · Callbacks (\d+)$/u.exec(report.command.workerCallbackTextAfterChoice)?.[1])
+  assert.equal(report.command.workerCallbackCountAfterChoice, callbackCountBeforeChoice + 1, 'The choice callback must increment the same worker count exactly once')
+  report.command.formChangeCallbackObserved = true
+  report.command.sameWorkerAndSession = manager.childPid === childPid && report.stages.every(stage => stage.sessionId === sessionId && stage.childPid === childPid)
+  assert.equal(report.command.sameWorkerAndSession, true)
+  report.command.workerAppearanceStayedAtLaunchValue = String(await page.locator('[data-slot="field-group"]').innerText()).includes('Worker Dark')
+  assert.equal(report.command.workerAppearanceStayedAtLaunchValue, true, 'Injected view appearance must not mutate the worker launch snapshot')
+  assert.deepEqual(externalRequests, [], 'Renderer attempted a non-loopback request')
+  assert.deepEqual(errors, [], 'Headless renderer/worker reported errors')
+  report.checksPassed = true
+} catch (error) {
+  report.failure = String(error?.stack ?? error).slice(0, 6000)
+} finally {
+  clearTimeout(watchdog)
+  try { await manager?.close(); report.cleanup.managerClosed = manager?.childPid === undefined } catch (error) { report.cleanup.managerError = String(error).slice(0, 1000) }
+  try { await context?.close(); report.cleanup.browserClosed = true } catch (error) { report.cleanup.browserError = String(error).slice(0, 1000) }
+  try { await new Promise(resolveClose => server ? server.close(resolveClose) : resolveClose()); report.cleanup.serverClosed = true } catch (error) { report.cleanup.serverError = String(error).slice(0, 1000) }
+  report.cleanup.deadlineExpired = controller.signal.aborted
+  report.cleanup.externalRequestsBlocked = true
+  await writeFile(join(runRoot, 'result.json'), JSON.stringify(report, null, 2) + '\n', { mode: 0o600, flag: 'wx' })
+}
+
+assert.equal(report.checksPassed, true, report.failure ?? 'Appearance continuity proof did not pass')
+assert.deepEqual(report.cleanup, { managerClosed: true, browserClosed: true, serverClosed: true, deadlineExpired: false, externalRequestsBlocked: true })
+console.log(JSON.stringify({ checksPassed: report.checksPassed, stages: report.stages.map(({ label, surface, mode, images, sessionId, childPid }) => ({ label, surface, mode, pixels: images.map(image => image.pixel.rgba), sessionId, childPid })), report: join(runRoot, 'result.json') }))

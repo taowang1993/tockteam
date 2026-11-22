@@ -1,0 +1,285 @@
+{
+  "capturedStageOrder": [
+    "list-dark-start",
+    "list-light-flip",
+    "list-dark-return",
+    "picker-dark-start",
+    "picker-light-flip",
+    "picker-dark-return"
+  ],
+  "commandAndCallbackEvidence": {
+    "actionOutcomeObserved": true,
+    "allSixThemeProjectionsRecorded": true,
+    "formChangeCallbackObserved": true,
+    "listToFormActionObserved": true,
+    "sameOwnerAcrossCapturedStages": true,
+    "sameWorkerAndSession": true
+  },
+  "errors": [],
+  "expectedStageOrder": [
+    "list-dark-start",
+    "list-light-flip",
+    "list-dark-return",
+    "picker-dark-start",
+    "picker-light-flip",
+    "picker-dark-return"
+  ],
+  "fullRunClaimEligible": true,
+  "limitations": [
+    "This verifies screenshot bytes and listed pixels offline; it does not establish a native macOS appearance transition or independently prove the command process/session beyond the receipt fields."
+  ],
+  "readback": "Python standard-library PNG chunk/zlib decoder; independent of Chromium canvas",
+  "sampleRule": "read exactly images[].pixel.x/y from the result against the PNG; no inferred coordinate scaling",
+  "schema": "signed-list-form-offline-pixel-readback/v1",
+  "sixStagePixelEvidenceComplete": true,
+  "sourceResult": {
+    "checksPassed": true,
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/consumer-appearance-retry/run-16XhxM/result.json",
+    "sha256": "ee2e0bb6451b6018f8b0449b1d64304abe9c2d057bbfef11d521b4d95a246ac7"
+  },
+  "stageReadbacks": [
+    {
+      "childPid": 66548,
+      "images": [
+        {
+          "name": "List Row",
+          "pixelMatchesReceipt": true,
+          "pngPoint": [
+            72,
+            378
+          ],
+          "rgba": [
+            24,
+            48,
+            232,
+            255
+          ],
+          "sourceSha256": "55143b242ec71bac6f5eda4aa2c7292a7d00eefb3ac3d13efafda76a4fc075f1"
+        }
+      ],
+      "label": "list-dark-start",
+      "mode": "dark",
+      "screenshot": {
+        "bytes": 520872,
+        "dimensions": [
+          3024,
+          1898
+        ],
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/consumer-appearance-retry/run-16XhxM/capture-list-dark-start.png",
+        "sha256": "3153a30a84172deb61a34dd49070af1d3c924267ce14f0bf351cc821b434a1ba"
+      },
+      "sessionId": "58e6e582-0d18-412a-8c51-63d5cf6aa228",
+      "surface": "List"
+    },
+    {
+      "childPid": 66548,
+      "images": [
+        {
+          "name": "List Row",
+          "pixelMatchesReceipt": true,
+          "pngPoint": [
+            72,
+            378
+          ],
+          "rgba": [
+            240,
+            16,
+            32,
+            255
+          ],
+          "sourceSha256": "373ddb41955fd47291e3ca4ef5684031153a8ad2f7346d95ec7675c3ee17ac6a"
+        }
+      ],
+      "label": "list-light-flip",
+      "mode": "light",
+      "screenshot": {
+        "bytes": 635861,
+        "dimensions": [
+          3024,
+          1898
+        ],
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/consumer-appearance-retry/run-16XhxM/capture-list-light-flip.png",
+        "sha256": "d5c3bff56f37226ce343577f210b781d96f172f976e8448111dbc9ce3130f534"
+      },
+      "sessionId": "58e6e582-0d18-412a-8c51-63d5cf6aa228",
+      "surface": "List"
+    },
+    {
+      "childPid": 66548,
+      "images": [
+        {
+          "name": "List Row",
+          "pixelMatchesReceipt": true,
+          "pngPoint": [
+            72,
+            378
+          ],
+          "rgba": [
+            24,
+            48,
+            232,
+            255
+          ],
+          "sourceSha256": "55143b242ec71bac6f5eda4aa2c7292a7d00eefb3ac3d13efafda76a4fc075f1"
+        }
+      ],
+      "label": "list-dark-return",
+      "mode": "dark",
+      "screenshot": {
+        "bytes": 520872,
+        "dimensions": [
+          3024,
+          1898
+        ],
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/consumer-appearance-retry/run-16XhxM/capture-list-dark-return.png",
+        "sha256": "3153a30a84172deb61a34dd49070af1d3c924267ce14f0bf351cc821b434a1ba"
+      },
+      "sessionId": "58e6e582-0d18-412a-8c51-63d5cf6aa228",
+      "surface": "List"
+    },
+    {
+      "childPid": 66548,
+      "images": [
+        {
+          "name": "Source Choice Option",
+          "pixelMatchesReceipt": true,
+          "pngPoint": [
+            2320,
+            512
+          ],
+          "rgba": [
+            244,
+            176,
+            16,
+            255
+          ],
+          "sourceSha256": "1664feac61e0748905416b79bfc9b304c00d835ed6b76707d2ab17c5183de66c"
+        },
+        {
+          "name": "Selected Form Value",
+          "pixelMatchesReceipt": true,
+          "pngPoint": [
+            76,
+            420
+          ],
+          "rgba": [
+            244,
+            176,
+            16,
+            255
+          ],
+          "sourceSha256": "1664feac61e0748905416b79bfc9b304c00d835ed6b76707d2ab17c5183de66c"
+        }
+      ],
+      "label": "picker-dark-start",
+      "mode": "dark",
+      "screenshot": {
+        "bytes": 560020,
+        "dimensions": [
+          3024,
+          1898
+        ],
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/consumer-appearance-retry/run-16XhxM/capture-picker-dark-start.png",
+        "sha256": "e9d1f7f5a13377192c077becc793d7fd1602d2719a4f4b37f3258128a47826a8"
+      },
+      "sessionId": "58e6e582-0d18-412a-8c51-63d5cf6aa228",
+      "surface": "Form.Dropdown"
+    },
+    {
+      "childPid": 66548,
+      "images": [
+        {
+          "name": "Source Choice Option",
+          "pixelMatchesReceipt": true,
+          "pngPoint": [
+            2320,
+            512
+          ],
+          "rgba": [
+            24,
+            208,
+            56,
+            255
+          ],
+          "sourceSha256": "c74cc9673c092a50e0799fe1c1041891af0bdb2af3269ac7a186d29137408678"
+        },
+        {
+          "name": "Selected Form Value",
+          "pixelMatchesReceipt": true,
+          "pngPoint": [
+            76,
+            420
+          ],
+          "rgba": [
+            24,
+            208,
+            56,
+            255
+          ],
+          "sourceSha256": "c74cc9673c092a50e0799fe1c1041891af0bdb2af3269ac7a186d29137408678"
+        }
+      ],
+      "label": "picker-light-flip",
+      "mode": "light",
+      "screenshot": {
+        "bytes": 677667,
+        "dimensions": [
+          3024,
+          1898
+        ],
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/consumer-appearance-retry/run-16XhxM/capture-picker-light-flip.png",
+        "sha256": "64b831cdb4ed9c606c9bfdf50f60d42ffbabc67a1a30c0b58ce3f859bc4e25e5"
+      },
+      "sessionId": "58e6e582-0d18-412a-8c51-63d5cf6aa228",
+      "surface": "Form.Dropdown"
+    },
+    {
+      "childPid": 66548,
+      "images": [
+        {
+          "name": "Source Choice Option",
+          "pixelMatchesReceipt": true,
+          "pngPoint": [
+            2320,
+            512
+          ],
+          "rgba": [
+            244,
+            176,
+            16,
+            255
+          ],
+          "sourceSha256": "1664feac61e0748905416b79bfc9b304c00d835ed6b76707d2ab17c5183de66c"
+        },
+        {
+          "name": "Selected Form Value",
+          "pixelMatchesReceipt": true,
+          "pngPoint": [
+            76,
+            420
+          ],
+          "rgba": [
+            244,
+            176,
+            16,
+            255
+          ],
+          "sourceSha256": "1664feac61e0748905416b79bfc9b304c00d835ed6b76707d2ab17c5183de66c"
+        }
+      ],
+      "label": "picker-dark-return",
+      "mode": "dark",
+      "screenshot": {
+        "bytes": 560020,
+        "dimensions": [
+          3024,
+          1898
+        ],
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/consumer-appearance-retry/run-16XhxM/capture-picker-dark-return.png",
+        "sha256": "e9d1f7f5a13377192c077becc793d7fd1602d2719a4f4b37f3258128a47826a8"
+      },
+      "sessionId": "58e6e582-0d18-412a-8c51-63d5cf6aa228",
+      "surface": "Form.Dropdown"
+    }
+  ]
+}
