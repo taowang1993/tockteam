@@ -4309,6 +4309,24 @@
       },
       "observation": "Five cold command starts read the expected published and saved application values at import and invocation. An ambiguous required default and a moved saved application each stopped before import. A metadata change at the same saved path reached the next invocation. Clearing the override restored the declared default.",
       "limit": "The no-view command used production host modules and private owner bindings with the signed helper and runtime. Installed window ownership, native chooser focus and physical accessibility remain open."
+    },
+    "installed-form-and-action-date-expressions": {
+      "tier": "installed",
+      "signedProduct": "444cb4943a8f23f11c08c4671f9571f57f6efa75",
+      "proofHead": "e110e5e0d03ae4f75079d1f67a6cc8ec15307638",
+      "clauses": [
+        28,
+        29,
+        30,
+        42
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-22-raycast-installed-date-controls/proof.json",
+        "sha256": "1bc919445e4da7081fd6b1641b21de774a6de560eac65a178f46a1b179a925d8",
+        "bytes": 4090
+      },
+      "observation": "The installed extension delivered four Form submissions and five Action.PickDate callbacks. A bare duration produced a full-day date, a trailing clock produced a timed date, two local spellings preserved milliseconds, cancel kept the callback count unchanged, and the original app quit normally.",
+      "limit": "The first-party scene used app-scoped input and emulated geometry. Its screenshots show editing states. Physical keyboard input, spoken output and the system date popover require their own evidence."
     }
   },
   "clauses": [
@@ -6172,7 +6190,8 @@
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-installed-date-controls"
+          "current-installed-date-controls",
+          "installed-form-and-action-date-expressions"
         ]
       },
       "otherReceipts": [
@@ -6241,7 +6260,8 @@
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-installed-date-controls"
+          "current-installed-date-controls",
+          "installed-form-and-action-date-expressions"
         ]
       },
       "otherReceipts": [
@@ -6310,7 +6330,8 @@
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-installed-date-controls"
+          "current-installed-date-controls",
+          "installed-form-and-action-date-expressions"
         ]
       },
       "otherReceipts": [
@@ -7095,7 +7116,8 @@
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-installed-date-controls"
+          "current-installed-date-controls",
+          "installed-form-and-action-date-expressions"
         ]
       },
       "otherReceipts": [

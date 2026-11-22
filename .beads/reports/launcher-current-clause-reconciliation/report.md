@@ -16,7 +16,11 @@ The private arm64 Mac app at `444cb494` contains both Form fixes. Its full eligi
 
 The signed Mac build at `927eccc5` includes the combined keyboard and VoiceOver check. Its full eligible suite recorded 7,543 passes, 49 skips and zero failures. Two builds matched across 208 files, and staging preserved all 292,383 entries. The shipped main process file matched the build byte for byte. The source map stays in the build output. Physical keyboard operation and VoiceOver announcements await a hands-on session. [Keyboard Check Package](../2026-11-22-raycast-keyboard-macos-package/proof.json)
 
-The ledger tracks 131 clauses across 37 groups. It contains 116 evidence entries, with desktop-app evidence for 90 clauses and installed-app evidence for 83. The scope includes three explicit exclusions and six adjacent launcher controls.
+The first physical keyboard and VoiceOver session reached the installed Form. The Mac locked, and the 20-minute input window ended with all 15 interaction counters at zero. All 61 tracked processes stopped and the temporary app was removed. The physical checks remain open. [Keyboard Session Result](../2026-11-22-raycast-keyboard-operator-session/proof.json)
+
+A cold restart exposed a saved-choice defect under Forms item `.8.3.5`. When an extension revision first rendered two keyed sibling Forms in reverse order, TockLauncher restored each Form’s dropdown value into the other Form. Reordering them within a running session had passed.
+
+The ledger tracks 131 clauses across 37 groups. It contains 117 evidence entries, with desktop-app evidence for 90 clauses and installed-app evidence for 83. The scope includes three explicit exclusions and six adjacent launcher controls.
 
 The November 13 snapshot counted 13 unfinished families. Two have since closed. Extension commands can close their own launcher window, and the clipboard family covering clear and structured copies has met its criteria.
 
@@ -38,4 +42,4 @@ The numeric clause attachments are a reconciliation of the existing clause text 
 
 The November 13 issue snapshot recorded **26 of 39 broad families closed, 12 in progress and one open: 13 remain**. The earlier 15-family tracker summary is retained verbatim in the tracker amendment; no issue status was changed by this reconciliation.
 
-Scope remains **37 groups, 131 clauses, exactly three exclusions and six adjacent controls**. Full requirement acceptance and whole-goal completion remain false. Wider native operation, physical input, accessibility, provider and human acceptance remain open. New confirmed product findings: **0**.
+Scope remains **37 groups, 131 clauses, exactly three exclusions and six adjacent controls**. Full requirement acceptance and whole-goal completion remain false. Wider native operation, physical input, accessibility, provider and human acceptance remain open. The November 13 review identified zero new product defects.
