@@ -77,12 +77,21 @@ const currentF25ReviewedPackage = {
   color: { beforeLine: 108940, nativeLine: 108943 },
   notion: { beforeLine: 25408, startLine: 33807 },
 }
+const current39ReviewedPackage = {
+  proofSha256: '52b9390c3f3df228c7e3b6cc4e21028f7e275e5e1953c9fe9ab665e05622515a',
+  asarSha256: '14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909',
+  bundleSha256: '6bb00a8ee07d7508f559f1cf5389a587df9b3a77dce512a55996c9d08138b4c9',
+  mainSha256: '4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274',
+  color: { beforeLine: 109381, nativeLine: 109384 },
+  notion: { beforeLine: 25432, startLine: 33849 },
+}
 
 export function reviewedInstalledPackage(proofSha256, notionDefaultOnly = false) {
   if (proofSha256 === datePickerReviewedPackage.proofSha256) return datePickerReviewedPackage
   if (proofSha256 === menuOverlapReviewedPackage.proofSha256) return menuOverlapReviewedPackage
   if (proofSha256 === priorReviewedPackage.proofSha256) return priorReviewedPackage
   if (proofSha256 === currentF25ReviewedPackage.proofSha256) return currentF25ReviewedPackage
+  if (proofSha256 === current39ReviewedPackage.proofSha256) return current39ReviewedPackage
   const previous = notionDefaultOnly ? reviewedNotionPackage : originalReviewedPackage
   assert.equal(proofSha256, previous.proofSha256,
     notionDefaultOnly ? 'Require the exact signed Notion default package' : 'Require an exact signed reviewed command package')
