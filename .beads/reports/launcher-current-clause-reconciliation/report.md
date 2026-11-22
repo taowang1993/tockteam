@@ -22,11 +22,15 @@ The signed Mac build at `927eccc5` includes the combined keyboard and VoiceOver 
 
 The first physical keyboard and VoiceOver session reached the installed Form. The Mac locked, and the 20-minute input window ended with all 15 interaction counters at zero. All 61 tracked processes stopped and the temporary app was removed. The physical checks remain open. [Keyboard Session Result](../2026-11-22-raycast-keyboard-operator-session/proof.json)
 
-A cold restart exposed a saved-choice defect under Forms item `.8.3.5`. When an extension revision first rendered two keyed sibling Forms in reverse order, TockLauncher restored each Form’s dropdown value into the other Form. Reordering them within a running session had passed.
+A cold restart used to swap two saved dropdown choices when an extension reversed the order of its Forms. With the fix in the signed runtime at `e2dbb2dc`, **First** retained French and **Second** retained English after that update. The installed Form also exposed the labels **Language**, **Colors** and **Region** and sent the expected callbacks. [Cold Restart](../2026-11-22-raycast-signed-form-persistence/proof.json) · [Installed Form](../2026-11-22-raycast-installed-submenu-form/proof.json)
+
+Eight captures show JPEG, GIF, WebP and SVG action icons across Grid, list Actions, Detail and the picker in dark and light appearances. Both installed sessions quit normally. [Action Images](../2026-11-22-raycast-installed-wider-action-images/proof.json)
+
+The same signed app delivered eight more date callbacks. Turning off **All Day** submitted local midnight with the time flag set. Four typed phrases and the **Now**, **Today** and **Yesterday** presets reached the extension with the expected dates. The app quit normally and all 65 tracked processes stopped. Physical keyboard input, spoken feedback and the macOS system date popover still need hands-on verification. [Installed Date Phrases](../2026-11-22-raycast-installed-date-phrases/proof.json)
 
 The signed Mac app at `80bb0c87` ran a search fallback without opening a command view. The extension received the exact query and a separate argument. The run verified that neither input appeared in Launcher history and that the fallback created no refresh record. Clause 90 now links that run alongside the view fallback. Physical input and native acceptance for the command-launch item remain open. [No-View Fallback](../launcher-current-no-view-recurrence/report.md)
 
-The ledger tracks 131 clauses across 37 groups. It contains 117 evidence entries, with desktop-app evidence for 90 clauses and installed-app evidence for 83. The scope includes three explicit exclusions and six adjacent launcher controls.
+The ledger tracks 131 clauses across 37 groups. It contains 121 evidence entries, with desktop-app evidence for 90 clauses and installed-app evidence for 83. The scope includes three explicit exclusions and six adjacent launcher controls.
 
 The November 13 snapshot counted 13 unfinished families. Two have since closed. Extension commands can close their own launcher window, and the clipboard family covering clear and structured copies has met its criteria.
 

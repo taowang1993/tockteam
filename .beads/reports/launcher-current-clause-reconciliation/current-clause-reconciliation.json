@@ -4328,6 +4328,72 @@
       },
       "observation": "The installed extension delivered four Form submissions and five Action.PickDate callbacks. A bare duration produced a full-day date, a trailing clock produced a timed date, two local spellings preserved milliseconds, cancel kept the callback count unchanged, and the original app quit normally.",
       "limit": "The first-party scene used app-scoped input and emulated geometry. Its screenshots show editing states. Physical keyboard input, spoken output and the system date popover require their own evidence."
+    },
+    "current-installed-accessible-form-choices-2026-11-22": {
+      "tier": "installed",
+      "signedProduct": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+      "proofHead": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+      "clauses": [
+        25,
+        26,
+        27
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-22-raycast-installed-submenu-form/proof.json",
+        "bytes": 6750,
+        "sha256": "58c84e623641f5f413747393b7d6891c85dc821b815162b4a6a0c183c2b8d27e"
+      },
+      "observation": "The installed Form exposed the labels Language, Colors and Region, retained selections across a return from Detail, and sent the expected search, change, clear and submit callbacks. Four captures show the dropdown, tags, submenu and submitted values.",
+      "limit": "Physical keyboard input, VoiceOver and native panels remain open."
+    },
+    "current-installed-wider-action-images-2026-11-22": {
+      "tier": "installed",
+      "signedProduct": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+      "proofHead": "1fc0d176197b93b1ca1a5745b9d6f37058e5bf82",
+      "clauses": [
+        110,
+        111
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-22-raycast-installed-wider-action-images/proof.json",
+        "bytes": 12057,
+        "sha256": "33146d1d19e4f3445ff6388a2bd45d996be7dcdbe49fc30c829d738274f8ef13"
+      },
+      "observation": "Two installed sessions rendered JPEG, GIF, WebP and SVG action icons. Eight captures cover Grid, list Actions, Detail and the picker in dark and light appearances. Both sessions quit normally.",
+      "limit": "Finder, native menu and confirmation artwork have separate acceptance criteria."
+    },
+    "current-signed-keyed-form-order-cold-run-2026-11-22": {
+      "tier": "signed-runtime-with-owned-fixtures",
+      "signedProduct": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+      "proofHead": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+      "clauses": [
+        39
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-22-raycast-signed-form-persistence/proof.json",
+        "bytes": 12851,
+        "sha256": "7e04523d5e2afbed797189b46e4e6c371dfda2ce9073782c1934c0e4cf4ac02c"
+      },
+      "observation": "Two cold starts of the signed extension runtime used the same extension ID. After the extension reversed the order of its two keyed Forms, First retained French and Second retained English. Both extension children exited.",
+      "limit": "This check used the signed extension runtime with the production command manager. Launcher UI and native interaction require separate evidence."
+    },
+    "installed-date-phrases-and-timed-midnight": {
+      "tier": "installed",
+      "signedProduct": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+      "proofHead": "2cff041a2a9a6057bc79de01662a22254e330131",
+      "clauses": [
+        28,
+        29,
+        30,
+        42
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-22-raycast-installed-date-phrases/proof.json",
+        "bytes": 4193,
+        "sha256": "6f206dccafae17da0a9e3857a8fe6eec8ad62c3f0ba8ecc6dfe1a4d1c5c2a9ef"
+      },
+      "observation": "Turning off All Day submitted local midnight as a timed Date. The extension received the expected values for next friday, 25dec, in1h and10min, 8am, Now, Today and Yesterday. The app quit normally and all 65 tracked processes stopped.",
+      "limit": "Input was app-scoped. The physical keyboard, VoiceOver speech and focus, and the macOS system date popover remain open."
     }
   },
   "clauses": [
@@ -5992,13 +6058,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-installed-submenu-form-choices"
+          "current-installed-submenu-form-choices",
+          "current-installed-accessible-form-choices-2026-11-22"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-installed-submenu-form-choices"
+          "current-installed-submenu-form-choices",
+          "current-installed-accessible-form-choices-2026-11-22"
         ]
       },
       "otherReceipts": [],
@@ -6056,13 +6124,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-installed-submenu-form-choices"
+          "current-installed-submenu-form-choices",
+          "current-installed-accessible-form-choices-2026-11-22"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-installed-submenu-form-choices"
+          "current-installed-submenu-form-choices",
+          "current-installed-accessible-form-choices-2026-11-22"
         ]
       },
       "otherReceipts": [],
@@ -6120,13 +6190,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-installed-submenu-form-choices"
+          "current-installed-submenu-form-choices",
+          "current-installed-accessible-form-choices-2026-11-22"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-installed-submenu-form-choices"
+          "current-installed-submenu-form-choices",
+          "current-installed-accessible-form-choices-2026-11-22"
         ]
       },
       "otherReceipts": [],
@@ -6192,7 +6264,8 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "current-installed-date-controls",
-          "installed-form-and-action-date-expressions"
+          "installed-form-and-action-date-expressions",
+          "installed-date-phrases-and-timed-midnight"
         ]
       },
       "otherReceipts": [
@@ -6262,7 +6335,8 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "current-installed-date-controls",
-          "installed-form-and-action-date-expressions"
+          "installed-form-and-action-date-expressions",
+          "installed-date-phrases-and-timed-midnight"
         ]
       },
       "otherReceipts": [
@@ -6332,7 +6406,8 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "current-installed-date-controls",
-          "installed-form-and-action-date-expressions"
+          "installed-form-and-action-date-expressions",
+          "installed-date-phrases-and-timed-midnight"
         ]
       },
       "otherReceipts": [
@@ -6917,7 +6992,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "current-signed-keyed-form-order-cold-run-2026-11-22"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -7118,7 +7195,8 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "current-installed-date-controls",
-          "installed-form-and-action-date-expressions"
+          "installed-form-and-action-date-expressions",
+          "installed-date-phrases-and-timed-midnight"
         ]
       },
       "otherReceipts": [
@@ -12306,7 +12384,8 @@
           "current-signed-finder-artwork",
           "current-signed-finder-menu-artwork",
           "current-signed-finder-presentations",
-          "current-installed-finder-artwork"
+          "current-installed-finder-artwork",
+          "current-installed-wider-action-images-2026-11-22"
         ]
       },
       "installed": {
@@ -12314,7 +12393,8 @@
         "receipts": [
           "current-installed-action-image-variants",
           "current-installed-wider-rasters",
-          "current-installed-finder-artwork"
+          "current-installed-finder-artwork",
+          "current-installed-wider-action-images-2026-11-22"
         ]
       },
       "otherReceipts": [
@@ -12397,7 +12477,8 @@
           "current-signed-finder-artwork",
           "current-signed-finder-menu-artwork",
           "current-signed-finder-presentations",
-          "current-installed-finder-artwork"
+          "current-installed-finder-artwork",
+          "current-installed-wider-action-images-2026-11-22"
         ]
       },
       "installed": {
@@ -12405,7 +12486,8 @@
         "receipts": [
           "current-installed-action-image-variants",
           "current-installed-wider-rasters",
-          "current-installed-finder-artwork"
+          "current-installed-finder-artwork",
+          "current-installed-wider-action-images-2026-11-22"
         ]
       },
       "otherReceipts": [
