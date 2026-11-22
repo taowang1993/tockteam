@@ -32,6 +32,8 @@ export function rootSearchMainBindings(part = 'search') {
     if (part === 'search' && ts.isVariableDeclaration(node) && node.name.getText(source) === 'coreSearch') found.push(node.initializer.getText(source))
     if (part === 'rescan' && ts.isVariableDeclaration(node) && node.name.getText(source) === 'rescan'
       && node.initializer && ts.isArrowFunction(node.initializer)) found.push(node.initializer.getText(source))
+    if (part === 'runtime-start-rescan' && ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'launcherRescan'
+      && ts.findAncestor(node, parent => ts.isFunctionDeclaration(parent) && parent.name?.text === 'startRuntimeOwned')) found.push(node.getText(source))
     if (part === 'provider' && ts.isVariableDeclaration(node) && node.name.getText(source) === 'userRaycastSearch'
       && ts.isCallExpression(node.initializer) && node.initializer.expression.getText(source) === 'createUserRaycastLauncherSearch') found.push(node.initializer.getText(source))
     if (part === 'fallback-store' && ts.isVariableDeclaration(node) && node.name.getText(source) === 'commandFallbacks'

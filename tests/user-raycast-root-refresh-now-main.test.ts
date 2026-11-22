@@ -49,6 +49,11 @@ test('only the current Launcher receives the completed refresh after the latest 
   context.launcherOwnerGeneration++
   publish(2); await staleDocument
   assert.equal(messages.length, 1, 'a replaced document cannot receive the old refresh')
+
+  const startup = runInNewContext(rootSearchMainBindings('runtime-start-rescan'), { launcherRescan: rescan })
+  assert.equal(messages.length, 1, 'the current query must wait for the runtime index')
+  publish(3); await startup
+  assert.deepEqual(messages.slice(1), [{ id: 1, args: [channel] }], 'startup must refresh the visible launcher after publishing its index')
 })
 
 function mainActions(f: Awaited<ReturnType<typeof commandOwnerFixture>>) {

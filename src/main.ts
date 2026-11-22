@@ -3533,7 +3533,7 @@ function initializeLauncher(): void {
   let pendingRefreshSearchGeneration: number | undefined
   const rescan = async (owner?: LauncherActionOwner, preserveSignal?: AbortSignal, reason = 'launcher-rescan') => {
     // A later rescan can supersede this one. Its publication should still wake this document.
-    if (reason === 'installed-command-refresh-completed') pendingRefreshSearchGeneration = launcherOwnerGeneration
+    if (reason === 'installed-command-refresh-completed' || reason === 'runtime-ready') pendingRefreshSearchGeneration = launcherOwnerGeneration
     const invalidationSignal = invalidateAllLauncherProviders(reason, owner, preserveSignal)
     const rescanSignal = preserveSignal === undefined
       ? invalidationSignal
@@ -5074,7 +5074,7 @@ async function startRuntimeOwned(token: Readonly<{ isCurrent: () => boolean }>):
     await window.loadURL(url.href)
     ensureCurrent()
     flushQueuedOpenRequests()
-    await launcherRescan?.()
+    await launcherRescan?.(undefined, undefined, 'runtime-ready')
   } catch (error) {
     await stopRuntimeAndChannels({ skipStartWait: true }).catch(() => {})
     throw error
