@@ -1296,6 +1296,7 @@ test('packaged bundled inputs read identities only for reviewed archive digests'
     '9db1f9aca5d1359f40208b059a16c8d759aaeed34dbe6a24fba49416f4d8b6d6',
     '1279e9013ab68aca2f524ca237dc8e179bf79602438081d7edb3b8b05a4026e2',
     'bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189',
+    '14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909',
   ]) {
     assert.throws(() => readBundledInstalledInputs(app, sha256), { code: 'ENOENT' })
   }

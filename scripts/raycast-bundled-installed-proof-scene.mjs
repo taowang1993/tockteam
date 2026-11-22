@@ -8,33 +8,43 @@ import { trustedRaycastDataPaths } from '../src/trusted-raycast-paths.ts'
 import { waitFor } from './launcher-packaged-smoke.mjs'
 import { runBundledTrustedRaycastInstalledSmoke, runCanIUseInstalledSmoke, runTrustedRaycastInstalledRestartSmoke, waitForInstalledCommand } from './trusted-raycast-can-i-use-installed-proof.mjs'
 
-const expected = {
-  'google-translate': ['trusted-raycast', '75cd58a6df1ccf0122f07319d8206b5e95c800597ccc6ae1901c953d3c51ce2c'],
-  'kaomoji-search': ['trusted-raycast-kaomoji', '39b03d5e54c531c26ae463f9b601c539239658f303640ac40f915054d21d441f'],
-  'can-i-use': ['trusted-raycast-can-i-use', '152e1305b4f760291d0386fc57ff816efaa536f6666b114f6b9eaf065a433d54'],
+const runtimeDirectories = {
+  'google-translate': 'trusted-raycast',
+  'kaomoji-search': 'trusted-raycast-kaomoji',
+  'can-i-use': 'trusted-raycast-can-i-use',
 }
 const expectedResolution = 'e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47'
-const environmentAccessArchive = '1279e9013ab68aca2f524ca237dc8e179bf79602438081d7edb3b8b05a4026e2'
-const environmentAccessArchives = new Set([environmentAccessArchive, 'bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189'])
+const originalChildren = {
+  'google-translate': '75cd58a6df1ccf0122f07319d8206b5e95c800597ccc6ae1901c953d3c51ce2c',
+  'kaomoji-search': '39b03d5e54c531c26ae463f9b601c539239658f303640ac40f915054d21d441f',
+  'can-i-use': '152e1305b4f760291d0386fc57ff816efaa536f6666b114f6b9eaf065a433d54',
+}
 const environmentAccessChildren = {
   'google-translate': '8dceb3faaea5fefe47d10b19065b577b7e4db56dde80a85ee13b5b919b98f69c',
   'kaomoji-search': 'e26e4fd11913a82ffd79b913bf35b28a06ee0f08d4f20780eea5e64763998e76',
   'can-i-use': 'bf8f2fb0938da6034045cbe90d420bce74db523bf44569143ef7ba55a2b03bc8',
 }
+const formAndSubmenuChildren = {
+  'google-translate': '92f66cbfeb26911ffb2a817c71d6cde1611be0194e86714b98cca56f24010cdb',
+  'kaomoji-search': 'bae228467851256cf2d2f460b636f21bb7dbd85faedf34e25d90beb9758bf0c8',
+  'can-i-use': '28e9f1bcccd2fe545a247df0a110b53c6085dcdf61658f302d49559cbcde4d34',
+}
 // The audited Main in each archive denies the two system actions exercised below.
-const reviewedAsarHashes = new Set([
-  '49f8b47faf8dc53f80c4998acdfce17173cc92cca934ed7b5504d66694d2e3ab',
-  '70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9',
-  '9db1f9aca5d1359f40208b059a16c8d759aaeed34dbe6a24fba49416f4d8b6d6',
-  ...environmentAccessArchives,
+const reviewedChildrenByArchive = new Map([
+  ['49f8b47faf8dc53f80c4998acdfce17173cc92cca934ed7b5504d66694d2e3ab', originalChildren],
+  ['70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9', originalChildren],
+  ['9db1f9aca5d1359f40208b059a16c8d759aaeed34dbe6a24fba49416f4d8b6d6', originalChildren],
+  ['1279e9013ab68aca2f524ca237dc8e179bf79602438081d7edb3b8b05a4026e2', environmentAccessChildren],
+  ['bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189', environmentAccessChildren],
+  ['14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909', formAndSubmenuChildren],
 ])
 
 export function readBundledInstalledInputs(app, asarSha256) {
-  assert.ok(reviewedAsarHashes.has(asarSha256), 'Bundled command verification requires the reviewed effect guards')
-  return Object.fromEntries(Object.entries(expected).map(([id, [directory, child]]) => {
+  const expectedChildren = reviewedChildrenByArchive.get(asarSha256)
+  assert.ok(expectedChildren, 'Bundled command verification requires the reviewed effect guards')
+  return Object.fromEntries(Object.entries(runtimeDirectories).map(([id, directory]) => {
     const identity = readTrustedRaycastBuildIdentity(join(app, 'Contents/Resources/app.asar.unpacked/dist', directory), trustedRaycastDescriptors[id])
-    const expectedChild = environmentAccessArchives.has(asarSha256) ? environmentAccessChildren[id] : child
-    assert.equal(identity.childSha256, expectedChild, id)
+    assert.equal(identity.childSha256, expectedChildren[id], id)
     assert.equal(identity.resolutionSha256, expectedResolution, id)
     return [id, identity]
   }))
