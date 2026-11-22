@@ -1,0 +1,88 @@
+{
+  "issue": "tockteam-qwzg.8.9.26",
+  "title": "Carry Application Reads Through the Owned Extension Child",
+  "status": "closed",
+  "closedAt": "2026-11-22T00:58:25Z",
+  "scope": "Application lookup between the owned extension child and Manager",
+  "sourceEvidence": [
+    {
+      "path": "../2026-10-17-raycast-application-read-transport.md",
+      "sha256": "be0784ce745115fc8c6fe60f4e501d18eec395b5c4c578948d2ed12f880bcaaf"
+    },
+    {
+      "path": "../2026-10-17-raycast-application-read-runtime.md",
+      "sha256": "7a591f3db854c4dc701e860e684bb6512ab4fe40fb2516ccbf4d7948d2a75396"
+    }
+  ],
+  "runtimeBaseline": {
+    "expectedFailure": "Raycast API application lookup is not admitted by this capability",
+    "timing": "The real-child baseline was reconstructed after the initial source changes. The in-process adapter test failed before implementation."
+  },
+  "current": {
+    "realChildCasesPassed": 7,
+    "focusedChecksPassed": 104,
+    "typescriptDiagnostics": 0,
+    "provider": "first-party injected application lookups",
+    "coverage": [
+      "all, suitable, default, frontmost",
+      "startup and no-view",
+      "unavailable, refused and malformed responses",
+      "owner close and late-response suppression"
+    ]
+  },
+  "sourceSession": {
+    "type": "Original project session tool responses",
+    "file": "2026-10-07T16-35-00-599Z_01a11737-e177-7319-807e-6b8f27f8c081.jsonl",
+    "sha256": "3b9c58fbb6f64be51550853af6b75de9f59ccc21506714f1e54b49576848cec5",
+    "lineDigestIncludesNewline": true
+  },
+  "runs": [
+    {
+      "id": "9b83a7f3-576e-479f-9ab5-b345a4fbd574",
+      "trackedProcesses": 8,
+      "statusLine": 16554,
+      "statusLineSha256": "cdb363f12ace99e4f61bb615b7f7012fef45c033a822b0cfd5896611f6350e70",
+      "authorizationLine": 16558,
+      "authorizationLineSha256": "4150aa6a6276fa4acb66839d89179877e2aa141d5e98a1965284a3a6ed84c69f",
+      "authorizedAt": "2026-10-16T22:32:47.427Z",
+      "originalDeadline": "2026-10-16T22:35:04.871Z",
+      "stopLine": 16564,
+      "stopLineSha256": "e591a4e379d87087f62e701b29024dff5021ac4250542ab4033f54451d0b4c88",
+      "returnedAt": "2026-10-16T22:33:02.894Z",
+      "millisecondsBeforeDeadline": 121977,
+      "workerMembershipVerified": true,
+      "stopped": true,
+      "remaining": []
+    },
+    {
+      "id": "59e3cf93-2f33-4c80-9cc6-6947665d6bfe",
+      "trackedProcesses": 15,
+      "statusLine": 16580,
+      "statusLineSha256": "211bb596ef36d938b9d920aaabc147050632dce1bed104d076edc46dfd8fdc2a",
+      "authorizationLine": 16582,
+      "authorizationLineSha256": "de5644568a8b03782cd3b75da80bf31e605005ab1c6932971a6e5de6a35ce861",
+      "authorizedAt": "2026-10-16T22:37:17.586Z",
+      "originalDeadline": "2026-10-16T22:40:01.273Z",
+      "stopLine": 16588,
+      "stopLineSha256": "46ab0a8f0acd5122b6eb1beb0d9a24b18482d356a685aa4c05255b1015340839",
+      "returnedAt": "2026-10-16T22:37:52.504Z",
+      "millisecondsBeforeDeadline": 128769,
+      "workerMembershipVerified": true,
+      "stopped": true,
+      "remaining": []
+    }
+  ],
+  "scopeOutsideThisClosure": [
+    "Desktop Main and native discovery",
+    "installed apps and real commands",
+    "human release checks"
+  ],
+  "tracker": {
+    "unfinishedRecordsBefore": 31,
+    "unfinishedRecordsAfter": 30,
+    "unfinishedLeafItemsBefore": 22,
+    "unfinishedLeafItemsAfter": 21,
+    "unfinishedFamilies": 11,
+    "closedFamilies": 28
+  }
+}

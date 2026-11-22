@@ -15847,7 +15847,8 @@
       "in_progress": 10,
       "open": 1,
       "unfinishedFamilyCount": 11,
-      "unfinishedLeafCount": 22
+      "unfinishedLeafCount": 21,
+      "unfinishedIssueRecords": 30
     },
     "unfinishedFamilies": [
       {
@@ -15950,13 +15951,12 @@
         "id": "tockteam-qwzg.8.9",
         "title": "Complete Action Convenience Behaviors and Acknowledged Native Effects",
         "status": "in_progress",
-        "leafCount": 6,
+        "leafCount": 5,
         "leafIds": [
           "tockteam-qwzg.8.9.1",
           "tockteam-qwzg.8.9.19",
           "tockteam-qwzg.8.9.20",
           "tockteam-qwzg.8.9.23",
-          "tockteam-qwzg.8.9.26.1",
           "tockteam-qwzg.8.9.31"
         ]
       }
@@ -15982,7 +15982,6 @@
       "tockteam-qwzg.8.9.19",
       "tockteam-qwzg.8.9.20",
       "tockteam-qwzg.8.9.23",
-      "tockteam-qwzg.8.9.26.1",
       "tockteam-qwzg.8.9.31"
     ],
     "newlyClosedSincePreviousCompatibility": [
@@ -16004,7 +16003,11 @@
       "issue": "tockteam-qwzg.8.2.12",
       "previousUnfinishedLeafCount": 23,
       "closedAt": "2026-11-21T21:25:55Z",
-      "acceptedInstalledChildren": ["tockteam-qwzg.8.2.12.1", "tockteam-qwzg.8.2.12.2", "tockteam-qwzg.8.2.12.3"],
+      "acceptedInstalledChildren": [
+        "tockteam-qwzg.8.2.12.1",
+        "tockteam-qwzg.8.2.12.2",
+        "tockteam-qwzg.8.2.12.3"
+      ],
       "installedReports": [
         ".beads/reports/launcher-current-sdk-toast/report.md",
         ".beads/reports/launcher-current-sdk-toast-expiry/report.md",
@@ -16018,6 +16021,39 @@
       "logSha256": "4723f0dede8728231be65bc7fe74ae58ec35cad7ac1de9f060cd8dd180e25a98",
       "remaining": "Physical keyboard operation and VoiceOver observation of Toast announcements, actions and command focus are recorded in tockteam-qwzg.7, clauses 128–130."
     },
-    "leafDefinition": "An unfinished issue with no unfinished child; an unfinished broad family itself counts when it has no unfinished descendants."
+    "leafDefinition": "An unfinished issue with no unfinished child; an unfinished broad family itself counts when it has no unfinished descendants.",
+    "processStatus": {
+      "closedIssue": "tockteam-qwzg.8.9.26.1",
+      "closedAt": "2026-11-22T00:43:27Z",
+      "decision": "The user accepted the retrospective comparison when the original failure was missing. The original project session has since verified the failure before implementation and the passing check after the fix.",
+      "originalTestRecordLocated": true,
+      "contemporaneousFailureVerified": true,
+      "retrospectiveComparison": {
+        "beforeRevision": "05a3fe21b67d96f246b2a4dbb6152af2449c7d1a",
+        "beforeExitCode": 1,
+        "afterRevision": "f5aafe4a42cf3c3c21983b08dc773ec475de4a9a",
+        "afterExitCode": 0
+      },
+      "liveOwnedProcessStatusAndStopChecks": 2,
+      "liveCheckReport": "../2026-10-17-raycast-application-read-runtime.md",
+      "decisionProof": "../2026-11-22-raycast-process-status-decision/proof.json",
+      "unfinishedIssueRecordsBefore": 32,
+      "unfinishedIssueRecordsAfter": 31,
+      "unfinishedFamilyCount": 11,
+      "originalTestRecordMissingAtDecision": true,
+      "unfinishedLeafCountAtDecision": 22
+    },
+    "applicationReadTransport": {
+      "closedIssue": "tockteam-qwzg.8.9.26",
+      "closedAt": "2026-11-22T00:58:25Z",
+      "decisionProof": "../2026-11-22-raycast-application-read-transport/proof.json",
+      "originalStopMarginsMs": [
+        121977,
+        128769
+      ],
+      "unfinishedIssueRecordsAfter": 30,
+      "unfinishedLeafCountAfter": 21,
+      "unfinishedFamilyCount": 11
+    }
   }
 }

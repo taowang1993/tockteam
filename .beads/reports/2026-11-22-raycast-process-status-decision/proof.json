@@ -1,0 +1,97 @@
+{
+  "issue": "tockteam-qwzg.8.9.26.1",
+  "title": "Expose Live Owned-Process Proof in Verification Status",
+  "status": "closed",
+  "closedAt": "2026-11-22T00:43:27Z",
+  "decision": "Accept the comparison and record the missing original",
+  "atDecision": {
+    "originalPreimplementationTestRecord": "missing",
+    "comparisonAccepted": true
+  },
+  "originalPreimplementationTestRecord": "recovered in the project session archive",
+  "contemporaneousTestFailureVerified": true,
+  "originalEvidence": {
+    "file": "2026-10-07T16-35-00-599Z_01a11737-e177-7319-807e-6b8f27f8c081.jsonl",
+    "sha256": "3b9c58fbb6f64be51550853af6b75de9f59ccc21506714f1e54b49576848cec5",
+    "lineDigestIncludesNewline": true,
+    "timeline": [
+      {
+        "event": "Test added",
+        "line": 9119,
+        "sha256": "700105c272c7e5149fd4d6e585d789124514b9f9ec14e1ebb707e4a464517893",
+        "utc": "2026-10-09T15:12:28.697Z"
+      },
+      {
+        "event": "Original test failed",
+        "line": 9128,
+        "sha256": "65bda50f8eb458dc112ca3cb78c2e3bcc4f72ed0f41c731a4d6bb0b4411f7ad3",
+        "utc": "2026-10-09T15:12:54.738Z"
+      },
+      {
+        "event": "Runner fix submitted",
+        "line": 9129,
+        "sha256": "3397ab661ea186606362b98cbb9c2a8617ed6b38c0e573dc18fe0a099ab83cae",
+        "utc": "2026-10-09T15:13:42.935Z"
+      },
+      {
+        "event": "Original test passed",
+        "line": 9148,
+        "sha256": "f0234446d75954ab44c51b1a024fab4662d567559651da5d388d301d79172272",
+        "utc": "2026-10-09T15:16:55.829Z"
+      }
+    ],
+    "originalFailure": "TypeError: statusRun is not a function",
+    "fixedFocusedSuite": {
+      "passed": 33,
+      "failed": 0
+    }
+  },
+  "retrospectiveComparison": {
+    "test": "status verifies a live owned detached worker before work and excludes foreign process data",
+    "testSha256": "ea9800bc92e036aa5a11b1a17a75d564e26c2ef36be8c1d7d7badf0f897e8724",
+    "before": {
+      "source": "05a3fe21b67d96f246b2a4dbb6152af2449c7d1a",
+      "exit": 1,
+      "failure": "TypeError: statusRun is not a function"
+    },
+    "after": {
+      "source": "f5aafe4a42cf3c3c21983b08dc773ec475de4a9a",
+      "exit": 0,
+      "passed": 1
+    },
+    "receiptSha256": "440320b44cbb5fa54f2e5c7a837292be35d2716dad377cc769e372502c0eef63"
+  },
+  "liveChecks": {
+    "report": "../2026-10-17-raycast-application-read-runtime.md",
+    "sha256": "7a591f3db854c4dc701e860e684bb6512ab4fe40fb2516ccbf4d7948d2a75396",
+    "runs": [
+      {
+        "kind": "baseline",
+        "trackedProcesses": 8,
+        "stopped": true,
+        "remaining": []
+      },
+      {
+        "kind": "current",
+        "trackedProcesses": 15,
+        "stopped": true,
+        "remaining": []
+      }
+    ]
+  },
+  "trackerAtDecision": {
+    "before": {
+      "unfinishedRecords": 32,
+      "unfinishedLeafItems": 22,
+      "unfinishedFamilies": 11
+    },
+    "after": {
+      "unfinishedRecords": 31,
+      "unfinishedLeafItems": 22,
+      "unfinishedFamilies": 11
+    },
+    "removedLeaf": "tockteam-qwzg.8.9.26.1",
+    "addedLeaf": "tockteam-qwzg.8.9.26"
+  },
+  "scope": "This user decision and the recovered original apply to the individual process-status test. Separate original tool returns establish the parent application-read run timings."
+}
