@@ -105,10 +105,32 @@
     "evidence/first-build-comparison.json": {
       "sha256": "e1f57c67a2fdb75c5bc943a49cc7b6aba171de1360a842027658095da46c1251",
       "bytes": 1065
+    },
+    "evidence/source-supplements.json": {
+      "sha256": "3c31662e0b7915dbed55408903a1de599d933a6d2a58afee2ad50c2bd86d56a2",
+      "bytes": 6390
+    },
+    "evidence/source-supplements-cohort.tap.gz": {
+      "sha256": "6e073fc90f7a4377f229481a1eeaa27da8a084cbbfd450375add9ac6ed725f35",
+      "bytes": 2224
+    },
+    "evidence/source-supplements-local.tap.gz": {
+      "sha256": "c32e9599abdb3be41f340528728ddcb2c6891c15aeca4fc9b747c05066d6d25a",
+      "bytes": 426
     }
   },
   "comparisonNotes": {
     "firstBuild": "The first comparison used an older release. Rechecking the original outputs against the adjacent signed version identified two changes.",
     "archiveInventory": "The first archive utility applied its 4 MiB small-JSON bound to the 108661570-byte build inventory. The corrected read used a 128 MiB bound, the same pinned inventory digest, and checked the signature-verified package."
+  },
+  "combinedSourceSuite": {
+    "tests": 7619,
+    "pass": 7601,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 18,
+    "todo": 0,
+    "separatelyVerifiedDefaultSkips": 31,
+    "remainingExcludedFiles": 3
   }
 }

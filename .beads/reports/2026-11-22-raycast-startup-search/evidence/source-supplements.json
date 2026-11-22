@@ -1,0 +1,133 @@
+{
+  "sourceHead": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+  "checkout": "c86343fca4b61d9459bc44f43943bfbfddb9ce69",
+  "defaultCounts": {
+    "tests": 7619,
+    "pass": 7570,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0
+  },
+  "counts": {
+    "tests": 7619,
+    "pass": 7601,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 18,
+    "todo": 0
+  },
+  "defaultRun": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-source-suite.noindex-NwtmQi/root-terminal-acceptance.json",
+    "bytes": 2294,
+    "sha256": "b3a3b6c2186af45c8de1e0d20d3175f4a98515a2f35f5917b1a3afc004abd08b"
+  },
+  "supplements": {
+    "cohort": {
+      "counts": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/signed-release-source-supplements.noindex-Vgmme0/cohort/cohort.json",
+        "bytes": 12148,
+        "sha256": "6febbb4abdd157325327830f1eb0c6193466afd39b056a4bb3ca83b6e061145d"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/signed-release-source-supplements.noindex-Vgmme0/cohort/cohort.tap",
+        "bytes": 11112,
+        "sha256": "5d4db5faf16cfa8449cf77af29bfcda8e4eb94fc545b505c9c7bd3213fb18f06"
+      },
+      "cleanup": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/signed-release-source-supplements.noindex-Vgmme0/cohort/cohort-retirement.json",
+        "bytes": 478,
+        "sha256": "766cab0734c42c33f84dd44114a159cc59e5ccfb3b23bf5c5aa5d0a617fef7bf",
+        "entries": 1593
+      },
+      "processes": 69,
+      "terminal": {
+        "session": 54453,
+        "initial": "f56e1e",
+        "startedOutput": "",
+        "original": true,
+        "terminal": "b5bd23",
+        "exit": 1,
+        "cleanupChunk": "d671b9"
+      }
+    },
+    "local": {
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/signed-release-source-supplements.noindex-Vgmme0/local/local.json",
+        "bytes": 3852,
+        "sha256": "457e1cdc07a5e7373763682b5ad1570736115f869c604a3774d406f71c5bf6bb"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/signed-release-source-supplements.noindex-Vgmme0/local/local.tap",
+        "bytes": 1087,
+        "sha256": "6b3df7e34a9b92285f0c08ef23cb6facf49bca86b22f3e3385d047bbdcc202b2"
+      },
+      "cleanup": null,
+      "processes": 2,
+      "terminal": {
+        "session": 58597,
+        "initial": "ea6166",
+        "startedOutput": "",
+        "original": true,
+        "terminal": "e8b7df",
+        "exit": 0
+      }
+    }
+  },
+  "fourFileCaseMap": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-controlled-case-merge.noindex-C3lAFt/case-identities.json",
+    "sha256": "3609b10c97eb017825bc15c8b9eaaeb46c2a018fdbc769a06a35350335b6dd8b"
+  },
+  "localChecks": [
+    "optional local research samples match pinned source and command blobs without executing them",
+    "the actual pinned Playwright CDP failure path creates and cleans only admitted artifacts",
+    "Host activation remains live beyond fetch body timeout and disposal revokes it",
+    "configured archive preserves all 35 source files and notice/dependency inventory"
+  ],
+  "remainingSkips": [
+    "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+    "Linux trash deletion is bounded, home-derived, and no-follow",
+    "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+    "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+    "Linux trash deletion observes cancellation and does not leak descriptors",
+    "Linux trash deletion rejects a symlinked fixed directory",
+    "Linux Trash capability stays fail-closed when an open root is moved outside",
+    "foreground FilePicker mode rejects unsupported hosts before child spawn",
+    "a signal during successful consumer finalization cannot publish acceptance",
+    "reviewed Kaomoji default and search projections stay finite in disposable trust",
+    "configured unchanged component translates interactive input and revokes owner",
+    "configured isolated preview boots the staged runtime to first readiness and tears down cleanly",
+    "native menu artwork decodes and paints bounded pixels by appearance",
+    "the packaged macOS read helper and its bounded Host executor handle controlled data",
+    "fixed first-party SVG arcs Sink pixel coverage",
+    "opt-in fixed CoreGraphics path geometry is captured without rendering",
+    "opt-in fixed first-party CoreGraphics fill coverage characterization",
+    "first-party SVG text produces native pixels through the Host walker"
+  ],
+  "replacedUniqueSkips": 31,
+  "distinctObservedProcessIdentities": 2635,
+  "originalGroupsRetired": true,
+  "supplementalTemporaryDirectoriesRemoved": true,
+  "heldFiles": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "scope": "Eligible source cases on the signed release. Desktop and operating-system behavior are verified separately."
+}
