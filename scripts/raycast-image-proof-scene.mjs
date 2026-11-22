@@ -453,7 +453,7 @@ async function runPngScenes(page, { action, actionIcon, capture, gridFrame, ligh
     { name: 'dropdown-icon', selector: '[role="listbox"] [role="option"] [data-slot="dropdown-icon"] [data-grid-image-light]', expected: pairColor },
   ])
   await picker.press('Escape')
-  await action('Back to Images')
+  await form.getByRole('button', { name: 'Back to Images', exact: true }).click()
   await page.locator(gridFrame('pair')).waitFor()
 }
 
@@ -492,5 +492,6 @@ async function runRasterScenes(page, { action, actionIcon, capture, gridFrame, f
   await capture('picker', rasterSurfaces.map((specification, index) => captureRasterSurface(specification,
     '[role="listbox"] [role="option"] [data-slot="dropdown-icon"] [data-grid-image-light]', index)))
   await picker.press('Escape')
-  await back()
+  await form.getByRole('button', { name: 'Back to Images', exact: true }).click()
+  await page.locator(firstGrid).waitFor()
 }
