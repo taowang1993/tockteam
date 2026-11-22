@@ -39,6 +39,7 @@ export interface PackagedLaunchOptions {
   foregroundManualFilePicker?: boolean
   foregroundManualPreferencePickers?: boolean
   foregroundManualKeyboardSession?: boolean
+  keyboardSessionExtendedDisplay?: boolean
   extendedDisplay?: boolean
   preserveHome?: boolean
   workbenchOnly?: boolean

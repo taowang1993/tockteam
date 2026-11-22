@@ -239,6 +239,13 @@ function foregroundFilePickerExtendedDisplay(launchOptions) {
   return launchOptions.extendedDisplay
 }
 
+function foregroundManualKeyboardSessionExtendedDisplay(launchOptions) {
+  if (launchOptions?.keyboardSessionExtendedDisplay === undefined) return false
+  assert.equal(typeof launchOptions.keyboardSessionExtendedDisplay, 'boolean', 'keyboardSessionExtendedDisplay must be a boolean')
+  assert.equal(launchOptions.foregroundManualKeyboardSession, true, 'Extended display requires the dedicated keyboard-session mode')
+  return launchOptions.keyboardSessionExtendedDisplay
+}
+
 function foregroundManualMode(launchOptions = {}) {
   if (launchOptions.foregroundManualFilePicker !== undefined) {
     assert.equal(typeof launchOptions.foregroundManualFilePicker, 'boolean', 'foregroundManualFilePicker must be a boolean')
@@ -271,7 +278,8 @@ function assertForegroundApprovalMarkers(launchOptions, mode) {
 }
 
 export function resolvePackagedLaunchEnvironment(launchOptions = {}, environment = {}) {
-  const extendedDisplay = foregroundFilePickerExtendedDisplay(launchOptions)
+  const keyboardExtendedDisplay = foregroundManualKeyboardSessionExtendedDisplay(launchOptions)
+  const extendedDisplay = foregroundFilePickerExtendedDisplay(launchOptions) || keyboardExtendedDisplay
   if (launchOptions.onSpawn !== undefined) assert.equal(typeof launchOptions.onSpawn, 'function', 'onSpawn must be a function')
   const mainDisplayAuthorized = launchOptions.authorization === 'user-approved-main-display'
   const manualMode = foregroundManualMode(launchOptions)
@@ -346,6 +354,7 @@ function assertForegroundManualLaunch(input, kind) {
         'Native file sheet observation requires the foreground FilePicker mode')
     }
   }
+  if (kind === 'keyboardSession') foregroundManualKeyboardSessionExtendedDisplay(launchOptions)
   if (manualMode !== kind) return false
 
   const filePicker = kind === 'filePicker'
@@ -357,7 +366,7 @@ function assertForegroundManualLaunch(input, kind) {
   const userDataPattern = filePicker ? ownedFilePickerUserDataPath : ownedPreferencePickersUserDataPath
   const allowedOptions = new Set(['authorization', 'env', 'flag', 'inactiveVisualProof', 'onSpawn', 'preserveHome', 'workbenchOnly',
     ...(filePicker ? ['extendedDisplay', 'foregroundManualFilePicker', 'nativeFilePickerObservation']
-      : preferencePickers ? ['foregroundManualPreferencePickers'] : ['foregroundManualKeyboardSession'])])
+      : preferencePickers ? ['foregroundManualPreferencePickers'] : ['foregroundManualKeyboardSession', 'keyboardSessionExtendedDisplay'])])
   assert.ok(launchOptions !== null && typeof launchOptions === 'object'
     && Object.keys(launchOptions).every(key => allowedOptions.has(key)), `${label} launch cannot combine another proof or launch option`)
   if (launchOptions.onSpawn !== undefined) assert.equal(typeof launchOptions.onSpawn, 'function', 'onSpawn must be a function')

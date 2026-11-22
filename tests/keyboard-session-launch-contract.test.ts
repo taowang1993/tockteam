@@ -17,6 +17,7 @@ import {
   LAUNCHER_OWNED_PREFERENCE_PICKERS_FOREGROUND_APPROVED_ENV,
   LAUNCHER_OWNED_PREFERENCE_PICKERS_PROOF_FLAG,
 } from '../src/launcher-proof-mode.ts'
+import { resolveLauncherDisplayWorkArea } from '../src/launcher-window-controller.ts'
 const host = await import('../scripts/launcher-packaged-smoke.mjs')
 // @ts-expect-error The signed proof scene selector and closed CLI gate are first-party ESM helpers.
 const proof = await import('../scripts/raycast-packaged-desktop-proof.mjs')
@@ -47,6 +48,22 @@ test('keyboard session gets a dedicated foreground, preserved-HOME launch contra
   assert.equal(resolved.TOCKTEAM_LAUNCHER_SMOKE_REQUIRE_EXTENDED_DISPLAY, '0')
   const stale = host.smokeEnvironment({ [LAUNCHER_OWNED_KEYBOARD_SESSION_FOREGROUND_APPROVED_ENV]: 'stale' }, userData)
   assert.equal(stale[LAUNCHER_OWNED_KEYBOARD_SESSION_FOREGROUND_APPROVED_ENV], undefined)
+})
+
+test('the keyboard check opens only on the requested extended display', () => {
+  const launchOptions = { ...options, keyboardSessionExtendedDisplay: true }
+  const input = { platform: 'darwin' as const, userData, port, extraArgs: [LAUNCHER_OWNED_KEYBOARD_SESSION_PROOF_FLAG], launchOptions }
+  assert.equal(host.assertForegroundManualKeyboardSessionLaunch(input), true)
+  const env = host.resolvePackagedLaunchEnvironment(launchOptions, {})
+  const prefer = env.TOCKTEAM_LAUNCHER_SMOKE_EXTENDED_DISPLAY === '1'
+  const requireExtended = env.TOCKTEAM_LAUNCHER_SMOKE_REQUIRE_EXTENDED_DISPLAY === '1'
+  assert.ok(prefer && requireExtended)
+  const builtIn = { id: 1, workArea: { x: 0, y: 0, width: 1512, height: 982 } }
+  const iPad = { id: 2, workArea: { x: 1512, y: 0, width: 1366, height: 1024 } }
+  assert.deepEqual(resolveLauncherDisplayWorkArea([builtIn, iPad], builtIn.id, builtIn.workArea, prefer, requireExtended), iPad.workArea)
+  assert.throws(() => resolveLauncherDisplayWorkArea([builtIn], builtIn.id, builtIn.workArea, prefer, requireExtended), /connected extended display/u)
+  assert.equal(proof.assertKeyboardSessionExtendedDisplayMode({ scene: 'keyboard-session', requested: true }), true)
+  assert.throws(() => proof.assertKeyboardSessionExtendedDisplayMode({ scene: 'detail', requested: true }), /requires --keyboard-session-only/u)
 })
 
 test('keyboard session refuses mode mixing, global inspection, and widened launch inputs', () => {
