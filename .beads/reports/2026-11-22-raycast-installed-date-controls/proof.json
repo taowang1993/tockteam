@@ -1,0 +1,153 @@
+{
+  "title": "Installed Form and Action Date Controls",
+  "platform": "macOS arm64",
+  "packageRevision": "444cb4943a8f23f11c08c4671f9571f57f6efa75",
+  "driverRevision": "e110e5e0d03ae4f75079d1f67a6cc8ec15307638",
+  "checkoutWhenRun": "2cbe6b44c0a580502f31874035e6e849797f7399",
+  "packageEvidence": "../2026-11-22-raycast-form-macos-package/proof.json",
+  "start": "2026-11-22T00:47:48.693Z",
+  "end": "2026-11-22T00:56:02.177Z",
+  "receiptSha256": "3d476eac2e41e499adbc2939dfde73f5b79b7ea0f735849e541c2cd2da37769c",
+  "packageReceiptSha256": "841bf595155a4a635b4c3ec035ce69290741c424133a907db979ee068119471d",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "appearance": "default-dark",
+  "form": {
+    "submitted": 4,
+    "timedLocalParts": [
+      2026,
+      11,
+      23,
+      10,
+      0,
+      0,
+      0
+    ],
+    "allDayLocalParts": [
+      2026,
+      11,
+      24,
+      0,
+      0,
+      0,
+      0
+    ],
+    "calendarKeyboardSelection": true,
+    "bareDuration": {
+      "phrase": "3 days",
+      "calls": 5,
+      "iso": "2026-11-24T16:00:00.000Z",
+      "fullDay": true
+    },
+    "trailingClock": {
+      "phrase": "tomorrow 10am",
+      "calls": 6,
+      "iso": "2026-11-23T02:00:00.000Z",
+      "fullDay": false
+    }
+  },
+  "pickDate": {
+    "callbacks": {
+      "afterCancel": 2,
+      "afterTomorrow": 3,
+      "afterNoDate": 4
+    },
+    "presetTomorrowLocalParts": [
+      2026,
+      11,
+      23,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cancelDidNotInvoke": true,
+    "expressions": [
+      {
+        "phrase": "tmr",
+        "calls": 7,
+        "iso": "2026-11-22T16:00:00.000Z",
+        "fullDay": true
+      },
+      {
+        "phrase": "2026-11-23T08:30:15.123",
+        "calls": 8,
+        "iso": "2026-11-23T00:30:15.123Z",
+        "fullDay": false
+      },
+      {
+        "phrase": "2026-11-23 08:30:15.123",
+        "calls": 9,
+        "iso": "2026-11-23T00:30:15.123Z",
+        "fullDay": false
+      }
+    ],
+    "rejectedAmbiguous": "tomorrow 8am 9am"
+  },
+  "totalCallbacks": 9,
+  "childRetiredOnBack": true,
+  "cleanup": {
+    "applicationExit": {
+      "code": 0,
+      "signal": null
+    },
+    "trackedProcesses": 43,
+    "remainingProcesses": [],
+    "changedProtectedFiles": [],
+    "protectedFiles": 17621,
+    "sourceBundlePreserved": true,
+    "temporaryInstallationRemoved": true,
+    "securityAgentAppeared": false,
+    "rendererErrors": [],
+    "failedRequests": []
+  },
+  "screenshots": {
+    "geometry": "Emulated 1512 by 949 CSS pixels at 2x, inactive app on the main display.",
+    "captures": [
+      {
+        "file": "packaged-date-expression.png",
+        "sha256": "c12a6cb05d4e679793f8cb3bc0a18f62e1bade0aedb8d616b92c6ec3526ec330",
+        "bytes": 478074,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "visibleState": "An expression and its suggested timed date"
+      },
+      {
+        "file": "packaged-date-calendar.png",
+        "sha256": "0489d882566c33b7154a6d8819db6f4d5580f677182e1babe64d1e78fbea0570",
+        "bytes": 550009,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "visibleState": "Committed day and keyboard cursor in the November calendar"
+      },
+      {
+        "file": "packaged-pick-date-suggestions.png",
+        "sha256": "33100bff144edba9dce953909aa46f3b1cfd68f319e1c95c16a294fa11fefe21",
+        "bytes": 459270,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "visibleState": "Preset suggestions before committing a date"
+      },
+      {
+        "file": "packaged-date-trailing-clock.png",
+        "sha256": "687e257d63bb7c24fc4163c7fe7e6695f4a99c04bd7b37702fc29bb76dc8b44c",
+        "bytes": 486783,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "visibleState": "Editing tomorrow 10am while the previous result remains visible"
+      }
+    ],
+    "captureTiming": "The suggestion and expression screenshots show editing states. The callback values come from the extension."
+  },
+  "physicalKeyboardObserved": false,
+  "voiceOverObserved": false,
+  "macOSSystemDatePopoverTested": false
+}
