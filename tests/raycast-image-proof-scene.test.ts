@@ -8,7 +8,7 @@ import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { resolveUserRaycastImageAsset } from '../src/user-raycast-image-assets.ts'
 import { menuGIF, menuJPEG, menuWebP } from './fixtures/user-raycast-menu-rasters.ts'
 // @ts-expect-error First-party packaged image verification scene.
-const { prepareImageProofFixture, startImageProofServer } = await import('../scripts/raycast-image-proof-scene.mjs')
+const { prepareImageProofFixture, startImageProofServer, widerActionIconSpecifications } = await import('../scripts/raycast-image-proof-scene.mjs')
 // Existing first-party loopback port helper; no application launch.
 const { freePort } = await import('../scripts/launcher-packaged-smoke.mjs')
 
@@ -17,6 +17,8 @@ test('packaged image fixture admits its command and resolves its approved asset'
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const source = join(root, 'source'); mkdirSync(source, { mode: 0o700 })
   const fixture = prepareImageProofFixture(source, 'http://127.0.0.1:48888/image.png')
+  const command = readFileSync(join(source, 'show.js'), 'utf8')
+  assert.doesNotMatch(command, /SVG Action|Copy Image|Paste Image/u, 'default scene keeps its original action list')
   const install = new UserRaycastInstall(join(root, 'installed'))
   const candidate = install.prepare(source, 'show')
   assert.equal(candidate.extensionId, 'image-pixel-proof')
@@ -112,6 +114,25 @@ test('the wider raster proof uses an owned JPEG, inline GIF, and a fixed WebP en
   const fixture = prepareImageProofFixture(source, url, { widerRasters: true })
   const command = readFileSync(join(source, 'show.js'), 'utf8')
   new Script(command)
+  assert.match(command, /title: 'SVG Action'/u)
+  assert.match(command, /Action\.CopyToClipboard, \{ title: 'Copy Image', content: 'Clipboard Icon Sample'/u)
+  assert.match(command, /Action\.Paste, \{ title: 'Paste Image', content: 'Clipboard Icon Sample'/u)
+  type IconExpectation = { title: string; expectedMime: string; natural: readonly number[]; expected: readonly number[]; source: string; fetchURL?: string }
+  const light: readonly IconExpectation[] = widerActionIconSpecifications(url, 'light')
+  const dark: readonly IconExpectation[] = widerActionIconSpecifications(url, 'dark')
+  assert.deepEqual(light.map(spec => [spec.title, spec.expectedMime, spec.natural]), [
+    ['JPEG Action', 'image/jpeg', [2, 2]], ['GIF Action', 'image/gif', [2, 2]],
+    ['WebP Action', 'image/webp', [2, 2]], ['SVG Action', 'image/svg+xml', [32, 32]],
+    ['Copy Image', 'image/jpeg', [2, 2]], ['Paste Image', 'image/gif', [2, 2]],
+  ])
+  assert.deepEqual(light.filter(spec => spec.expectedMime !== 'image/svg+xml').map(spec => spec.expected), Array(5).fill([36, 104, 172, 255]))
+  assert.deepEqual(dark.filter(spec => spec.expectedMime !== 'image/svg+xml').map(spec => spec.expected), Array(5).fill([192, 255, 238, 255]))
+  const svg = light.find(spec => spec.title === 'SVG Action')
+  assert.ok(svg)
+  assert.match(resolveUserRaycastImageAsset(svg.source, join(source, 'assets')), /^data:image\/svg\+xml;base64,/u)
+  assert.deepEqual(svg.expected, [161, 26, 255, 255])
+  assert.equal(light.find(spec => spec.title === 'WebP Action')?.source, menuWebP)
+  assert.equal(light.find(spec => spec.title === 'WebP Action')?.fetchURL, url)
   assert.equal(resolveUserRaycastImageAsset(fixture.asset.name, join(source, 'assets')), menuJPEG)
   assert.ok(command.includes(menuGIF) && command.includes(url))
   const install = new UserRaycastInstall(join(root, 'installed'))

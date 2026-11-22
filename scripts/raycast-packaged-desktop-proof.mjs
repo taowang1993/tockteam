@@ -1710,7 +1710,7 @@ async function main(){
         const state=await page.evaluate(()=>window.tockteamLauncher.userRaycastState())
         assert.deepEqual([state.installed,state.enabled,state.launch.command,state.digest],[true,true,imageFixtures.command,candidate.digest])
         const priorRequests=imageServer.requests.length
-        const flow=await imageScene.runImageProof(page,{phase,shot,theme,activeChildren,widerRasters})
+        const flow=await imageScene.runImageProof(page,{phase,shot,theme,activeChildren,widerRasters,remoteURL:imageFixtures.remoteURL})
         const requests=imageServer.requests.slice(priorRequests)
         assert.ok(requests.length>0&&requests.every(request=>request.status===200),'Image fixture must receive only successful owned loopback requests')
         session.afterImages=await launched.focus.checkpoint(index===1?'after-image-flow':'after-image-reopen')

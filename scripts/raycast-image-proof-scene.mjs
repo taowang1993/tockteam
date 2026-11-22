@@ -6,11 +6,13 @@ import { join } from 'node:path'
 import { crc32, deflateSync } from 'node:zlib'
 import { waitFor } from './launcher-packaged-smoke.mjs'
 import { menuGIF, menuJPEG, menuWebP } from '../tests/fixtures/user-raycast-menu-rasters.ts'
+import { canonicalUserRaycastSVG } from '../src/user-raycast-svg.ts'
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 const loopbackColor = Object.freeze([232, 145, 24, 255])
-const rasters = Object.freeze({ JPEG: menuJPEG, GIF: menuGIF, WebP: menuWebP })
 const rasterTint = Object.freeze({ light: '#2468ac', dark: '#c0ffee', adjustContrast: false })
+const actionSVG = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" fill="#a11aff"/></svg>').toString('base64')}`
+const canonicalActionSVG = canonicalUserRaycastSVG(actionSVG)
 const decodeRaster = source => Buffer.from(source.slice(source.indexOf(',') + 1), 'base64')
 function pngChunk(type, data) {
   const name = Buffer.from(type, 'ascii'), checksumInput = Buffer.concat([name, data])
@@ -150,6 +152,7 @@ global.fetch = () => { throw Error('Host owns declared image resources') }
 const h = React.createElement
 const sources = ${JSON.stringify({ JPEG: asset, GIF: menuGIF, WebP: remoteURL })}
 const tintColor = ${JSON.stringify(rasterTint)}
+const svgIcon = ${JSON.stringify(actionSVG)}
 const names = Object.keys(sources)
 const icon = (name, source = sources[name]) => ({ source, mask: Image.Mask.Circle, tintColor })
 
@@ -166,6 +169,9 @@ function ListScene() {
       ...names.map(name => h(Action, {
         key: name, title: name + ' Action', icon: icon(name), onAction: () => setCalls(value => value + 1),
       })),
+      h(Action, { title: 'SVG Action', icon: svgIcon, onAction: () => {} }),
+      h(Action.CopyToClipboard, { title: 'Copy Image', content: 'Clipboard Icon Sample', icon: icon('JPEG') }),
+      h(Action.Paste, { title: 'Paste Image', content: 'Clipboard Icon Sample', icon: icon('GIF') }),
       h(Action, { title: 'Back to Images', onAction: pop })),
   }))
 }
@@ -203,6 +209,25 @@ exports.default = function Root() {
     command: 'show', title: manifest.title, remoteURL, remoteBytes: decodeRaster(menuWebP),
     asset: Object.freeze({ name: asset, sha256: hash(bytes), dimensions: [2, 2] }),
   })
+}
+
+/** Exact wider ActionPanel icon sources and browser-decoded expectations; the default PNG scene does not call this. */
+export function widerActionIconSpecifications(remoteURL, theme) {
+  assert.ok(theme === 'light' || theme === 'dark')
+  const fetchURL = requireLoopbackImageURL(remoteURL, true)
+  const expected = theme === 'light' ? [36, 104, 172, 255] : [192, 255, 238, 255]
+  const raster = (name, title, source, expectedMime, extra = {}) => Object.freeze({
+    name, title, source, expectedMime, natural: Object.freeze([2, 2]),
+    expected: Object.freeze([...expected]), mask: 'circle', actionPanel: true, ...extra,
+  })
+  return Object.freeze([
+    raster('JPEG', 'JPEG Action', menuJPEG, 'image/jpeg', { rasterSurface: true }),
+    raster('GIF', 'GIF Action', menuGIF, 'image/gif', { rasterSurface: true }),
+    raster('WebP', 'WebP Action', menuWebP, 'image/webp', { rasterSurface: true, fetchURL }),
+    Object.freeze({ name: 'svg-action', title: 'SVG Action', source: canonicalActionSVG, expectedMime: 'image/svg+xml', natural: Object.freeze([32, 32]), expected: Object.freeze([161, 26, 255, 255]), actionPanel: true }),
+    raster('copy-image', 'Copy Image', menuJPEG, 'image/jpeg'),
+    raster('paste-image', 'Paste Image', menuGIF, 'image/gif'),
+  ])
 }
 
 /** A single owned loopback resource, closed by the existing packaged-proof stop path. */
@@ -266,7 +291,45 @@ export async function screenshotSamples(page, bytes, points) {
   }, { png: bytes.toString('base64'), points })
 }
 
-export async function runImageProof(page, { phase, shot, theme, activeChildren, widerRasters = false }) {
+/** Serializable installed-page geometry and hit-test readback; kept pure for inert DOM coverage. */
+export function readImageProofFrames(specifications, doc = document) {
+  return specifications.map(specification => {
+    const element = doc.querySelectorAll(specification.selector)[specification.index ?? 0]
+    const image = element.querySelector('img'), bounds = element.getBoundingClientRect()
+    if (bounds.width < 8 || bounds.height < 8) throw Error('Image frame too small to sample')
+    if (specification.mustBeVisible) {
+      const owner = element.closest('[role="dialog"]')
+      const ownerBounds = owner?.getBoundingClientRect()
+      const results = owner?.querySelector('[role="listbox"]')
+      const resultsBounds = results?.getBoundingClientRect()
+      const view = doc.defaultView
+      if (!ownerBounds || bounds.x < ownerBounds.x || bounds.y < ownerBounds.y
+        || bounds.right > ownerBounds.right || bounds.bottom > ownerBounds.bottom
+        || !resultsBounds || bounds.x < resultsBounds.x || bounds.y < resultsBounds.y
+        || bounds.right > resultsBounds.right || bounds.bottom > resultsBounds.bottom
+        || bounds.x < 0 || bounds.y < 0 || bounds.right > (view?.innerWidth ?? 0) || bounds.bottom > (view?.innerHeight ?? 0)) {
+        throw Error('Requested action icon is outside the visible Action Panel viewport')
+      }
+      const topHit = doc.elementsFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)[0]
+      const visibleAtCenter = topHit !== undefined && (topHit === element || element.contains(topHit))
+      if (!visibleAtCenter) throw Error('Requested action icon is occluded in the screenshot viewport')
+    }
+    const actionIcon = element.closest('[data-slot="action-icon"]')
+    if (actionIcon && (actionIcon.getAttribute('aria-hidden') !== 'true' || (specification.source === undefined && !image.currentSrc.startsWith('data:image/png;base64,')))) {
+      throw Error('Action icons must remain decorative and receive inert image data')
+    }
+    let backdrop
+    if (specification.mask && specification.source === undefined) {
+      backdrop = { x: bounds.x - 4, y: bounds.y + bounds.height * 0.02 }
+      const backdropOwner = actionIcon?.parentElement ?? element.parentElement
+      if (doc.elementFromPoint(backdrop.x, backdrop.y) !== backdropOwner) throw Error('Mask backdrop sample must belong to the adjacent empty padding')
+    } else if (specification.mask && !doc.defaultView?.getComputedStyle(element).clipPath.startsWith('circle(')) throw Error('Raster image lost its Circle mask')
+    const observedMime = /^data:(image\/[a-z0-9.+-]+);base64,/iu.exec(image.currentSrc)?.[1]
+    return { name: specification.name, selector: specification.selector, bounds: { x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height }, backdrop, natural: [image.naturalWidth, image.naturalHeight], sourceShaInput: image.currentSrc, ...(observedMime ? { mime: observedMime } : {}) }
+  })
+}
+
+export async function runImageProof(page, { phase, shot, theme, activeChildren, widerRasters = false, remoteURL }) {
   assert.ok(theme === 'light' || theme === 'dark')
   const light = theme === 'light', red = [240, 16, 32, 255], blue = [24, 48, 232, 255]
   const pairColor = light ? red : blue, tintColor = light ? [255, 0, 0, 255] : [0, 0, 255, 255]
@@ -290,25 +353,11 @@ export async function runImageProof(page, { phase, shot, theme, activeChildren, 
           && (source === undefined || image.currentSrc === source)
       }, { selector, index, source })
     }
-    const elements = await page.evaluate(specifications => specifications.map(specification => {
-      const element = document.querySelectorAll(specification.selector)[specification.index ?? 0]
-      const image = element.querySelector('img'), bounds = element.getBoundingClientRect()
-      if (bounds.width < 8 || bounds.height < 8) throw Error('Image frame too small to sample')
-      const actionIcon = element.closest('[data-slot="action-icon"]')
-      if (actionIcon && (actionIcon.getAttribute('aria-hidden') !== 'true' || (specification.source === undefined && !image.currentSrc.startsWith('data:image/png;base64,')))) {
-        throw Error('Action icons must remain decorative and receive inert image data')
-      }
-      let backdrop
-      if (specification.mask && specification.source === undefined) {
-        backdrop = { x: bounds.x - 4, y: bounds.y + bounds.height * 0.02 }
-        const backdropOwner = actionIcon?.parentElement ?? element.parentElement
-        if (document.elementFromPoint(backdrop.x, backdrop.y) !== backdropOwner) throw Error('Mask backdrop sample must belong to the adjacent empty padding')
-      } else if (specification.mask && !getComputedStyle(element).clipPath.startsWith('circle(')) throw Error('Raster image lost its Circle mask')
-      return { name: specification.name, selector: specification.selector, bounds: { x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height }, backdrop, natural: [image.naturalWidth, image.naturalHeight], sourceShaInput: image.currentSrc }
-    }), specifications)
+    const elements = await page.evaluate(readImageProofFrames, specifications)
     for (const [index, element] of elements.entries()) {
       const source = specifications[index].source
-      assert.deepEqual(element.natural, source === undefined ? [32, 32] : [2, 2], element.name + ' real decoder dimensions')
+      assert.deepEqual(element.natural, specifications[index].natural ?? (source === undefined ? [32, 32] : [2, 2]), element.name + ' real decoder dimensions')
+      if (specifications[index].expectedMime !== undefined) assert.equal(element.mime, specifications[index].expectedMime, element.name + ' MIME from the actual renderer source')
       if (source !== undefined) assert.equal(element.sourceShaInput, source, element.name + ' exact source bytes')
       element.currentSrcSha256 = hash(element.sourceShaInput); delete element.sourceShaInput
     }
@@ -346,7 +395,7 @@ export async function runImageProof(page, { phase, shot, theme, activeChildren, 
   await page.locator(firstGrid).waitFor({ state: 'visible' })
   const [child] = await waitFor(activeChildren, children => children.length === 1, 15000)
   if (widerRasters) {
-    await runRasterScenes(page, { action, actionIcon, capture, gridFrame, firstGrid, light })
+    await runRasterScenes(page, { action, actionIcon, capture, gridFrame, firstGrid, light, remoteURL })
     result.widerRasters = true
   } else {
     await runPngScenes(page, { action, actionIcon, capture, gridFrame, light, red, blue, pairColor, tintColor })
@@ -407,35 +456,39 @@ async function runPngScenes(page, { action, actionIcon, capture, gridFrame, ligh
   await page.locator(gridFrame('pair')).waitFor()
 }
 
-async function runRasterScenes(page, { action, actionIcon, capture, gridFrame, firstGrid, light }) {
-  const expected = light ? [36, 104, 172, 255] : [192, 255, 238, 255]
-  const specs = (selector, indexed = false) => Object.entries(rasters).map(([name, source], index) => ({
-    name, source, selector: selector(name), index: indexed ? index : undefined, expected, mask: 'circle',
-  }))
+async function runRasterScenes(page, { action, actionIcon, capture, gridFrame, firstGrid, light, remoteURL }) {
+  const specifications = widerActionIconSpecifications(remoteURL, light ? 'light' : 'dark')
+  const rasterSurfaces = specifications.filter(specification => specification.rasterSurface)
+  const captureRasterSurface = (specification, selector, index) => ({ ...specification, selector, index })
   const back = async () => {
     await action('Back to Images')
     await page.locator(firstGrid).waitFor()
   }
-  await capture('grid', specs(name => gridFrame('raster-' + name.toLowerCase())))
+  await capture('grid', rasterSurfaces.map(specification => captureRasterSurface(specification,
+    gridFrame('raster-' + specification.name.toLowerCase()))))
 
   await action('Show List Images')
   const list = page.locator('[data-item-id="raster-list"]')
   await list.waitFor()
   await page.getByRole('button', { name: 'Actions', exact: true }).click()
-  await capture('list-actions', specs(name => actionIcon(name + ' Action')))
+  await capture('list-actions', specifications.filter(specification => specification.actionPanel).map(specification => ({
+    ...specification, selector: actionIcon(specification.title), mustBeVisible: true,
+  })))
   await action('WebP Action')
   await list.getByText('Raster Action Calls 1', { exact: true }).waitFor()
   await back()
 
   await action('Show Detail Images')
   await page.getByLabel('Extension Detail', { exact: true }).waitFor()
-  await capture('detail', specs(() => '[data-slot="detail-metadata-icon"] [data-grid-image-light]', true))
+  await capture('detail', rasterSurfaces.map((specification, index) => captureRasterSurface(specification,
+    '[data-slot="detail-metadata-icon"] [data-grid-image-light]', index)))
   await back()
 
   await action('Show Picker Images')
   const picker = page.getByRole('combobox', { name: 'Search Image Picker', exact: true })
   await picker.click()
-  await capture('picker', specs(() => '[role="listbox"] [role="option"] [data-slot="dropdown-icon"] [data-grid-image-light]', true))
+  await capture('picker', rasterSurfaces.map((specification, index) => captureRasterSurface(specification,
+    '[role="listbox"] [role="option"] [data-slot="dropdown-icon"] [data-grid-image-light]', index)))
   await picker.press('Escape')
   await back()
 }
