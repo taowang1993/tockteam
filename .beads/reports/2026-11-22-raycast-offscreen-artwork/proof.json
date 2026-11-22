@@ -1,0 +1,99 @@
+{
+  "title": "Offscreen macOS Artwork Checks",
+  "productSource": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+  "testFix": "c88b70a7274d85172624f68e47b73c047f438863",
+  "originalCheckout": "ae63c125f7d2023947d9258397768c1d51942afc",
+  "sourceFile": "src/user-raycast-menu-native.mm",
+  "originalWholeFile": "04b6e9ef3047360d81799848231ec3e7c52f84ffed5b01abc5c5062647c41413",
+  "currentWholeFile": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+  "reviewedGeneratedProgram": "44129802421344dd4203bd881d1b2bc616e13a3a892752981447230f646856b7",
+  "originalProgramRecord": ".beads/reports/2026-11-06-raycast-native-mask-boundary/run.stdout.txt",
+  "testFiles": [
+    "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+    "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+    "tests/user-raycast-svg-curved-outline-native.test.ts",
+    "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+    "tests/user-raycast-svg-text-render-native.test.ts"
+  ],
+  "tests": [
+    "native menu artwork decodes and paints bounded pixels by appearance",
+    "fixed first-party SVG arcs Sink pixel coverage",
+    "opt-in fixed CoreGraphics path geometry is captured without rendering",
+    "opt-in fixed first-party CoreGraphics fill coverage characterization",
+    "first-party SVG text produces native pixels through the Host walker"
+  ],
+  "files": [
+    {
+      "name": "original.tap.gz",
+      "gzipSHA256": "97faeee6e01f37b628f3bdc8c20a8f0ea795bcc10872c6940d0c3e2b5a575562",
+      "rawSHA256": "d7ae25432c59f3da74d6a3fa9ce313bd8916726e48f9604f6cc9448aef769a28",
+      "bytes": 2405905,
+      "exit": 1,
+      "passes": 4,
+      "fails": 1,
+      "observedActors": 22,
+      "cleanup": true,
+      "protected": {
+        "tracked": 17498,
+        "outputs": 208,
+        "staged": 5,
+        "changes": {
+          "tracked": [],
+          "outputs": [],
+          "staged": []
+        },
+        "newCacheRoots": [],
+        "missingCacheRoots": []
+      }
+    },
+    {
+      "name": "corrected.tap.gz",
+      "gzipSHA256": "7ae8bf49985d64d4e60085e2565afb2bda8944f0b20fc8024637fa26bcf06f0d",
+      "rawSHA256": "e9bc0abd620017ddabc2d36f04918d869c71265071f8a7d5a1c539466cf8b0ee",
+      "bytes": 17710,
+      "exit": 0,
+      "passes": 1,
+      "fails": 0,
+      "observedActors": 7,
+      "cleanup": true,
+      "protected": {
+        "tracked": 17498,
+        "outputs": 208,
+        "staged": 5,
+        "changes": {
+          "tracked": [],
+          "outputs": [],
+          "staged": []
+        },
+        "newCacheRoots": [],
+        "missingCacheRoots": []
+      }
+    }
+  ],
+  "baselineSHA256": "3c31662e0b7915dbed55408903a1de599d933a6d2a58afee2ad50c2bd86d56a2",
+  "totals": {
+    "eligible": 7619,
+    "passed": 7606,
+    "skipped": 13,
+    "fail": 0
+  },
+  "remainingSkips": [
+    "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+    "Linux trash deletion is bounded, home-derived, and no-follow",
+    "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+    "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+    "Linux trash deletion observes cancellation and does not leak descriptors",
+    "Linux trash deletion rejects a symlinked fixed directory",
+    "Linux Trash capability stays fail-closed when an open root is moved outside",
+    "foreground FilePicker mode rejects unsupported hosts before child spawn",
+    "a signal during successful consumer finalization cannot publish acceptance",
+    "reviewed Kaomoji default and search projections stay finite in disposable trust",
+    "configured unchanged component translates interactive input and revokes owner",
+    "configured isolated preview boots the staged runtime to first readiness and tears down cleanly",
+    "the packaged macOS read helper and its bounded Host executor handle controlled data"
+  ],
+  "scope": "AppKit, CoreGraphics and CoreText rendered or measured fixed first-party data offscreen on arm64. The artwork fixture compiled for arm64 and x86_64 and made 45 draws across 15 vectors.",
+  "typeScriptExit": 0,
+  "originalFailurePreserved": true,
+  "physicalDisplayObserved": false
+}
