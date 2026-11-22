@@ -2,7 +2,9 @@
 
 ## November 23, 2026
 
-A live appearance check now links clauses 75, 110 and 111. The same extension command kept its launch appearance while its visible Action icon changed with the theme. A second Chromium comparison showed Action and Detail metadata icons recovering after a controlled image-load error on source `49ddfb4d`. The ledger now links 122 receipts. The tracker has 19 unfinished items across 11 families. [Report and screenshots](../2026-11-23-raycast-live-appearance/report.md)
+On signed source `49ddfb4d`, 36 opt-in cases passed after the default run. The combined result is 7,609 distinct passes, 13 skips and zero failures. Clauses 128 and 130 now link the current source, reproducible build, quick-stage and signed notice checks. Three held files and the installed and human acceptance checks retain their own scope. [Release checks](../2026-11-23-raycast-release-checks/report.md)
+
+A live appearance check now links clauses 75, 110 and 111. The same extension command kept its launch appearance while its visible Action icon changed with the theme. A second Chromium comparison showed Action and Detail metadata icons recovering after a controlled image-load error on source `49ddfb4d`. At the time of that check, the ledger linked 122 receipts. The tracker has 19 unfinished items across 11 families. [Report and screenshots](../2026-11-23-raycast-live-appearance/report.md)
 
 ## November 22, 2026
 

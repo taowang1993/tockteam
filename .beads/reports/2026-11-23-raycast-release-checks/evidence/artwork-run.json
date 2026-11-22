@@ -1,0 +1,292 @@
+{
+  "name": "offscreen",
+  "head": "1e2501a5de2340dabcb7ac8ba145d8075fef7875",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "startedAt": "2026-11-22T19:46:58.184Z",
+  "endedAt": "2026-11-22T19:47:19.366Z",
+  "args": [
+    "--test",
+    "--test-concurrency=1",
+    "--test-timeout=345000",
+    "--test-reporter=tap",
+    "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+    "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+    "tests/user-raycast-svg-curved-outline-native.test.ts",
+    "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+    "tests/user-raycast-svg-text-render-native.test.ts"
+  ],
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "counts": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "path": "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+      "bytes": 27314,
+      "sha256": "7f4e71e3ba798b5a66e2b3ced5b8d16ced664c3e6eb37c15f3b91dabca091483",
+      "mode": 420,
+      "category": "admitted-current-source"
+    },
+    {
+      "path": "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+      "bytes": 42274,
+      "sha256": "1ab0ba0675e9c141f5ec3241c83f4279ea03e406ad0f1a97948efd2d74fc9808",
+      "mode": 420,
+      "category": "admitted-current-source"
+    },
+    {
+      "path": "tests/user-raycast-svg-curved-outline-native.test.ts",
+      "bytes": 32126,
+      "sha256": "541dc1adb57e92a3daf8404cdf816e099f793134021005954ccef3d643f29a42",
+      "mode": 420,
+      "category": "admitted-current-source"
+    },
+    {
+      "path": "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+      "bytes": 28813,
+      "sha256": "8f497f80c701c2123ba7f4cf039c40144d86f48d91b24d68dafa89fa2eb9ef84",
+      "mode": 420,
+      "category": "admitted-current-source"
+    },
+    {
+      "path": "tests/user-raycast-svg-text-render-native.test.ts",
+      "bytes": 90402,
+      "sha256": "f06c566922b6aa2285b72dde0449d9395480f003da9f9ed88157a66d32206955",
+      "mode": 420,
+      "category": "admitted-current-source"
+    }
+  ],
+  "stdout": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/offscreen/offscreen.tap",
+    "bytes": 2422282,
+    "sha256": "2d6e98ae52adce43a5c953e3f6fd7d8fdca16f46c92753db486065f1027ff867"
+  },
+  "stderr": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/offscreen/offscreen.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "integrity": {
+    "tracked": 17565,
+    "outputs": 208,
+    "staged": 5,
+    "changes": {
+      "tracked": [],
+      "outputs": [],
+      "staged": []
+    },
+    "newCacheRoots": [],
+    "missingCacheRoots": []
+  },
+  "observed": [
+    {
+      "pid": 60520,
+      "parent": 60498,
+      "group": 60520,
+      "birth": "Mon Nov 23 03:46:58 2026"
+    },
+    {
+      "pid": 60523,
+      "parent": 60520,
+      "group": 60520,
+      "birth": "Mon Nov 23 03:46:58 2026"
+    },
+    {
+      "pid": 60524,
+      "parent": 60523,
+      "group": 60524,
+      "birth": "Mon Nov 23 03:46:58 2026"
+    },
+    {
+      "pid": 60525,
+      "parent": 60524,
+      "group": 60524,
+      "birth": "Mon Nov 23 03:46:58 2026"
+    },
+    {
+      "pid": 60544,
+      "parent": 60524,
+      "group": 60524,
+      "birth": "Mon Nov 23 03:47:00 2026"
+    },
+    {
+      "pid": 60547,
+      "parent": 60524,
+      "group": 60524,
+      "birth": "Mon Nov 23 03:47:00 2026"
+    },
+    {
+      "pid": 60555,
+      "parent": 60524,
+      "group": 60524,
+      "birth": "Mon Nov 23 03:47:01 2026"
+    },
+    {
+      "pid": 60563,
+      "parent": 60523,
+      "group": 60563,
+      "birth": "Mon Nov 23 03:47:01 2026"
+    },
+    {
+      "pid": 60575,
+      "parent": 60520,
+      "group": 60520,
+      "birth": "Mon Nov 23 03:47:03 2026"
+    },
+    {
+      "pid": 60586,
+      "parent": 60575,
+      "group": 60586,
+      "birth": "Mon Nov 23 03:47:03 2026"
+    },
+    {
+      "pid": 60587,
+      "parent": 60586,
+      "group": 60586,
+      "birth": "Mon Nov 23 03:47:03 2026"
+    },
+    {
+      "pid": 60599,
+      "parent": 60586,
+      "group": 60586,
+      "birth": "Mon Nov 23 03:47:04 2026"
+    },
+    {
+      "pid": 60643,
+      "parent": 60575,
+      "group": 60643,
+      "birth": "Mon Nov 23 03:47:06 2026"
+    },
+    {
+      "pid": 60648,
+      "parent": 60575,
+      "group": 60520,
+      "birth": "Mon Nov 23 03:47:06 2026"
+    },
+    {
+      "pid": 60653,
+      "parent": 60520,
+      "group": 60520,
+      "birth": "Mon Nov 23 03:47:06 2026"
+    },
+    {
+      "pid": 60654,
+      "parent": 60653,
+      "group": 60654,
+      "birth": "Mon Nov 23 03:47:06 2026"
+    },
+    {
+      "pid": 60655,
+      "parent": 60654,
+      "group": 60654,
+      "birth": "Mon Nov 23 03:47:06 2026"
+    },
+    {
+      "pid": 60663,
+      "parent": 60654,
+      "group": 60654,
+      "birth": "Mon Nov 23 03:47:07 2026"
+    },
+    {
+      "pid": 60676,
+      "parent": 60653,
+      "group": 60676,
+      "birth": "Mon Nov 23 03:47:09 2026"
+    },
+    {
+      "pid": 60695,
+      "parent": 60520,
+      "group": 60520,
+      "birth": "Mon Nov 23 03:47:09 2026"
+    },
+    {
+      "pid": 60697,
+      "parent": 60695,
+      "group": 60697,
+      "birth": "Mon Nov 23 03:47:09 2026"
+    },
+    {
+      "pid": 60698,
+      "parent": 60697,
+      "group": 60697,
+      "birth": "Mon Nov 23 03:47:09 2026"
+    },
+    {
+      "pid": 60707,
+      "parent": 60697,
+      "group": 60697,
+      "birth": "Mon Nov 23 03:47:10 2026"
+    },
+    {
+      "pid": 60728,
+      "parent": 60695,
+      "group": 60728,
+      "birth": "Mon Nov 23 03:47:11 2026"
+    },
+    {
+      "pid": 60737,
+      "parent": 60520,
+      "group": 60520,
+      "birth": "Mon Nov 23 03:47:12 2026"
+    },
+    {
+      "pid": 60738,
+      "parent": 60737,
+      "group": 60738,
+      "birth": "Mon Nov 23 03:47:12 2026"
+    },
+    {
+      "pid": 60739,
+      "parent": 60738,
+      "group": 60738,
+      "birth": "Mon Nov 23 03:47:12 2026"
+    },
+    {
+      "pid": 60751,
+      "parent": 60738,
+      "group": 60738,
+      "birth": "Mon Nov 23 03:47:14 2026"
+    },
+    {
+      "pid": 60777,
+      "parent": 60737,
+      "group": 60777,
+      "birth": "Mon Nov 23 03:47:15 2026"
+    },
+    {
+      "pid": 60796,
+      "parent": 60737,
+      "group": 60520,
+      "birth": "Mon Nov 23 03:47:18 2026"
+    }
+  ],
+  "remaining": [],
+  "unowned": [],
+  "groupRemaining": [],
+  "originalGroupRetired": true,
+  "observation": {
+    "samplesTaken": 40,
+    "maximumScanMs": 32.62629199999901,
+    "monitorFailure": null,
+    "observerFailure": null
+  },
+  "temporary": "/private/var/tmp/tt-root.noindex-i7PzM4",
+  "temporaryIdentity": {
+    "dev": 16777234,
+    "ino": 658102864,
+    "uid": 501,
+    "gid": 20,
+    "mode": 16832
+  },
+  "retired": true,
+  "residue": [],
+  "error": null
+}

@@ -4411,6 +4411,28 @@
       ],
       "observation": "The signed renderer changed a mounted Action icon from red to blue and back while Search Actions retained focus. The same extension child read its original light appearance during a dark projection. In the separate source comparison, mounted Action and Detail metadata icons recovered after a controlled image-load error.",
       "limit": "The browser checks supplied the renderer theme changes. Native macOS appearance delivery and the other listed image consumers have separate acceptance requirements."
+    },
+    "current-49dd-source-build-stage-and-notices": {
+      "tier": "release-audit",
+      "status": "partial",
+      "sourceRevision": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+      "verificationCheckout": "1e2501a5de2340dabcb7ac8ba145d8075fef7875",
+      "clauses": [
+        128,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-release-checks/proof.json",
+        "bytes": 3402,
+        "sha256": "f11d9d5b96c4c88fb87ac67a00624e0e2d7a6c6f180d32cdcc3da4f6bfb722a6"
+      },
+      "report": {
+        "path": ".beads/reports/2026-11-23-raycast-release-checks/report.md",
+        "bytes": 2415,
+        "sha256": "7559134312260ec5487c4e15671048da634d89ba547fe4028622664d3938f493"
+      },
+      "observation": "The eligible source suite plus three supervised supplements passed 7,609 of 7,622 distinct cases, with zero failures. Thirteen cases remain skipped and three files were held. Two builds reproduced all 208 distribution files. Quick staging preserved 292,383 entries. The signed macOS package passed deep signature, 66 asset and notice checks, and both changed archive members matched their build hashes.",
+      "limit": "Package inspection did not launch or install the app. Physical interaction, system delivery, the installed release matrix and human acceptance remain open."
     }
   },
   "clauses": [
@@ -13636,7 +13658,8 @@
         "current-release-gates",
         "current-allowed-root-source",
         "current-allowed-root-source-14a8",
-        "current-6f6d-source-package-and-private-install"
+        "current-6f6d-source-package-and-private-install",
+        "current-49dd-source-build-stage-and-notices"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13647,7 +13670,7 @@
         "External final acceptance prerequisite; source/tests alone cannot satisfy this clause. Current supplied Oct29 root/command receipts are recorded by parent and are not re-run in this census."
       ],
       "releaseGate": {
-        "remaining": "Fresh allowed-source evidence at 91854d34 records 6,954 distinct passes and 21 conditional/platform skips. Exact held/restricted selectors and final coordinated build/stage remain separate; no unrestricted whole-source acceptance is inferred."
+        "remaining": "The 49dd allowed source, build and quick-stage checks passed. Thirteen conditional or platform cases and three held files retain their recorded scopes. The shared installed release and human checks remain open."
       }
     },
     {
@@ -13752,7 +13775,8 @@
         "current-release-gates",
         "current-signed-notice-readback",
         "current-f25-notice-retention",
-        "current-6f6d-source-package-and-private-install"
+        "current-6f6d-source-package-and-private-install",
+        "current-49dd-source-build-stage-and-notices"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13763,7 +13787,7 @@
         "External final acceptance prerequisite; source/tests alone cannot satisfy this clause. Current supplied Oct29 root/command receipts are recorded by parent and are not re-run in this census."
       ],
       "releaseGate": {
-        "remaining": "The corrected CommonMark notice is retained in signed f25. Actual own-scheme OS delivery, human/accessibility acceptance and final source/package reconciliation remain open."
+        "remaining": "The signed 49dd archive passed its asset and notice checks. Final reference reconciliation, own-scheme macOS delivery, the installed matrix and human accessibility acceptance remain open."
       }
     }
   ],
@@ -16240,5 +16264,25 @@
       "closedIssue": "tockteam-qwzg.8.2.19",
       "closedAt": "2026-11-22T05:56:14Z"
     }
+  },
+  "current49ddSourceBuildStage": {
+    "sourceRevision": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+    "verificationCheckout": "1e2501a5de2340dabcb7ac8ba145d8075fef7875",
+    "previousLedgerSHA256": "e9e0fa73719053431026bd9bf10d9eacb73571165f506301d726e9626aa1dfd3",
+    "receipt": "current-49dd-source-build-stage-and-notices",
+    "distinctTests": {
+      "tests": 7622,
+      "pass": 7609,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 13,
+      "todo": 0
+    },
+    "heldFiles": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ],
+    "fullAcceptance": false
   }
 }

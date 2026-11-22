@@ -1,0 +1,427 @@
+{
+  "sourceCommit": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+  "verificationCheckout": "1e2501a5de2340dabcb7ac8ba145d8075fef7875",
+  "defaultSuite": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/prepared-source-suite.noindex-pAW9GU/root-terminal-acceptance.json",
+      "sha256": "d6ad950cfa5f118b5e461bb3f058d8b3ae34a98c42c657ef43d932e982c241c7"
+    },
+    "raw": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/prepared-source-suite.noindex-pAW9GU/current-root.json",
+      "bytes": 620100,
+      "sha256": "6d492681b115da4fc3ee4ec8fae4cd939fbf923fbd210a665d7c59503ffaa0ec"
+    },
+    "tap": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/prepared-source-suite.noindex-pAW9GU/current-root.tap",
+      "bytes": 2208042,
+      "sha256": "257f1eb4850ba221b7f6dad48aebe1fa2d17ccef6f9cc7ce7a7339a2813ee871"
+    },
+    "counts": {
+      "tests": 7622,
+      "pass": 7573,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "files": 1084,
+    "heldFiles": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "supplements": {
+    "cohort": {
+      "caseCount": 27,
+      "counts": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "processes": 57,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/source/cohort/cohort.json",
+        "bytes": 10824,
+        "sha256": "499bb2cb0dd53c335bf6361751ae59a6afc2a616624ee04fdfb234a3614ffbb8"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/source/cohort/cohort.tap",
+        "bytes": 11118,
+        "sha256": "fd2e791dc066edd969af7c498f1955a1323380f7f0dc20353a8d6e17f7f2d48c"
+      },
+      "inventory": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/source/cohort/inventory-cohort.json",
+        "bytes": 266325,
+        "sha256": "aa882f24cf03cf7af394fc774caf7d9444ebde8e282810421ebfaa414f7b7a1b"
+      },
+      "runner": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/source/cohort/run.mjs",
+        "bytes": 13127,
+        "sha256": "e3c3d6535f8835737fdece6c751c595fb1aef810c4f116051852dbc0a72a14d2"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/source/cohort/cohort.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cleanup": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/source/cohort/cohort-retirement.json",
+        "bytes": 478,
+        "sha256": "49959b8af31b19fc3edda600c3cac4cc0af1edabe9ca3c3452c94c52d86cd153"
+      },
+      "session": {
+        "session": 94999,
+        "initial": "619961",
+        "terminal": "04ea32",
+        "exit": 1,
+        "start": "2026-11-22T19:55:14.104Z",
+        "end": "2026-11-22T19:55:45.893Z",
+        "cleanupChunk": "a2fccb"
+      }
+    },
+    "local": {
+      "caseCount": 4,
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "processes": 2,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/source/local/local.json",
+        "bytes": 3969,
+        "sha256": "e8b21cb92eb08be3ffce06c85ace6284a867f5be871cc278d9276eacb50e6489"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/source/local/local.tap",
+        "bytes": 1092,
+        "sha256": "1d488a8ab5684212a8ab2dde24fed12402ac910310f31bc4402365b2a9a0b482"
+      },
+      "inventory": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/source/local/inventory-local.json",
+        "bytes": 266326,
+        "sha256": "2e4032eabd629e0d59eb9e9216c08a9c2ff797e0ae6b757bb58b36ac7819de19"
+      },
+      "runner": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/source/local/run.mjs",
+        "bytes": 13890,
+        "sha256": "6eed67141b3368dfb87d3251a0232d98095e4aea20574c3157147e9b5e9ade59"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/source/local/local.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cleanup": null,
+      "session": {
+        "session": 47765,
+        "initial": "a77a50",
+        "terminal": "f7a149",
+        "exit": 0,
+        "start": "2026-11-22T19:49:56.704Z",
+        "end": "2026-11-22T19:55:02.691Z"
+      }
+    },
+    "artwork": {
+      "caseCount": 5,
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "processes": 30,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/offscreen/offscreen.json",
+        "bytes": 7283,
+        "sha256": "444caab3261baeb46ae28375609951ba16d9059209d28f33469637512ba31202"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/offscreen/offscreen.tap",
+        "bytes": 2422282,
+        "sha256": "2d6e98ae52adce43a5c953e3f6fd7d8fdca16f46c92753db486065f1027ff867"
+      },
+      "inventory": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/offscreen/inventory-offscreen.json",
+        "bytes": 266162,
+        "sha256": "b97caf348a4f7a5c243714218ce4c3fa4531b5233851cc77cbde87485af2776f"
+      },
+      "runner": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/offscreen/run.mjs",
+        "bytes": 13769,
+        "sha256": "a2b0e0663b404055f7292d8c0ba5ed8bd78d6605db4cd70861038e8d462d33f5"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/offscreen/offscreen.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cleanup": null,
+      "session": {
+        "session": 70806,
+        "initial": "b81295",
+        "terminal": "5bae35",
+        "exit": 0,
+        "start": "2026-11-22T19:46:58.049Z",
+        "end": "2026-11-22T19:47:56.936Z"
+      }
+    }
+  },
+  "replacedCases": [
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-appearance-runtime.test.ts",
+      "name": "view captures app appearance before import and a later launch gets the new snapshot",
+      "sourceSha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-appearance-runtime.test.ts",
+      "name": "no-view captures app appearance before import and a later launch gets the new snapshot",
+      "sourceSha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-appearance-runtime.test.ts",
+      "name": "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+      "sourceSha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-appearance-runtime.test.ts",
+      "name": "an unavailable appearance remains explicit and malformed provider data never spawns a command",
+      "sourceSha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "selected view manual commands receive matching truthful SDK and top-level launch information",
+      "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+      "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+      "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+      "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "rejected launch inputs never import a command or create support data and do not prevent a valid next launch",
+      "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+      "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "Open With looks up web applications privately and opens only after an application is chosen",
+      "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+      "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "empty and malformed app lists remain honest empty/error states without any native request",
+      "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "large app lists page within the action limit and search the entire admitted collection",
+      "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "Back discards a late lookup instead of reopening the chooser over the original screen",
+      "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "owner close aborts pending chooser reads and refuses late application data",
+      "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+      "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "child-only delayed choices initialize once and explicit defaults are used only when present",
+      "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "controlled values override defaults and async edits/searches retain ownership without native authority",
+      "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "opt-in remembered values survive cold starts and remain isolated by extension and command",
+      "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority",
+      "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "leaving the screen retires old dropdown handles and Back keeps the mounted selection",
+      "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+      "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "lane": "cohort",
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "the approved collection choices scene flows through its child, Manager, and actual renderer",
+      "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "lane": "local",
+      "path": "tests/raycast-compatibility-matrix.test.ts",
+      "name": "optional local research samples match pinned source and command blobs without executing them",
+      "sourceSha256": "e5dd0a592901e35eae2a8a26c319b88b1add758a74364b453d614cb4ddbef6a7"
+    },
+    {
+      "lane": "local",
+      "path": "tests/tocktutor-graph-capture-handoff.test.ts",
+      "name": "the actual pinned Playwright CDP failure path creates and cleans only admitted artifacts",
+      "sourceSha256": "cab8e17b306384214d226056e1c5b27b85e8f58c295bb874a48f652e870c8172"
+    },
+    {
+      "lane": "local",
+      "path": "tests/trusted-raycast-activation.test.ts",
+      "name": "Host activation remains live beyond fetch body timeout and disposal revokes it",
+      "sourceSha256": "4353628f74a304ce64be5bc0ef2631b74ebc826fb431d767f8820568f3c1b099"
+    },
+    {
+      "lane": "local",
+      "path": "tests/trusted-raycast-package-contract.test.ts",
+      "name": "configured archive preserves all 35 source files and notice/dependency inventory",
+      "sourceSha256": "cc3bf4423e1c4052ca992a1dce96fad2981a900eafd99a43cbe34a2f5c8b07e6"
+    },
+    {
+      "lane": "artwork",
+      "path": "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+      "name": "native menu artwork decodes and paints bounded pixels by appearance",
+      "sourceSha256": "7f4e71e3ba798b5a66e2b3ced5b8d16ced664c3e6eb37c15f3b91dabca091483"
+    },
+    {
+      "lane": "artwork",
+      "path": "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+      "name": "fixed first-party SVG arcs Sink pixel coverage",
+      "sourceSha256": "1ab0ba0675e9c141f5ec3241c83f4279ea03e406ad0f1a97948efd2d74fc9808"
+    },
+    {
+      "lane": "artwork",
+      "path": "tests/user-raycast-svg-curved-outline-native.test.ts",
+      "name": "opt-in fixed CoreGraphics path geometry is captured without rendering",
+      "sourceSha256": "541dc1adb57e92a3daf8404cdf816e099f793134021005954ccef3d643f29a42"
+    },
+    {
+      "lane": "artwork",
+      "path": "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+      "name": "opt-in fixed first-party CoreGraphics fill coverage characterization",
+      "sourceSha256": "8f497f80c701c2123ba7f4cf039c40144d86f48d91b24d68dafa89fa2eb9ef84"
+    },
+    {
+      "lane": "artwork",
+      "path": "tests/user-raycast-svg-text-render-native.test.ts",
+      "name": "first-party SVG text produces native pixels through the Host walker",
+      "sourceSha256": "f06c566922b6aa2285b72dde0449d9395480f003da9f9ed88157a66d32206955"
+    }
+  ],
+  "remainingSkips": [
+    "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+    "Linux trash deletion is bounded, home-derived, and no-follow",
+    "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+    "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+    "Linux trash deletion observes cancellation and does not leak descriptors",
+    "Linux trash deletion rejects a symlinked fixed directory",
+    "Linux Trash capability stays fail-closed when an open root is moved outside",
+    "foreground FilePicker mode rejects unsupported hosts before child spawn",
+    "a signal during successful consumer finalization cannot publish acceptance",
+    "reviewed Kaomoji default and search projections stay finite in disposable trust",
+    "configured unchanged component translates interactive input and revokes owner",
+    "configured isolated preview boots the staged runtime to first readiness and tears down cleanly",
+    "the packaged macOS read helper and its bounded Host executor handle controlled data"
+  ],
+  "counts": {
+    "tests": 7622,
+    "pass": 7609,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 13,
+    "todo": 0
+  },
+  "supplementalProcesses": 89,
+  "sourceRelease": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-23-raycast-live-appearance/proof.json",
+    "sha256": "c1ac0c2066df9674760332b8af23f02c4b5228348020af7297c53adce7ee8263"
+  },
+  "sourceVerified": true,
+  "ownedTemporaryDirectoriesRetired": true
+}

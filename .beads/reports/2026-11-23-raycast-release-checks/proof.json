@@ -1,0 +1,107 @@
+{
+  "schema": "tockteam-raycast-release-checks/v1",
+  "sourceCommit": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+  "verificationCheckout": "1e2501a5de2340dabcb7ac8ba145d8075fef7875",
+  "defaultCounts": {
+    "tests": 7622,
+    "pass": 7573,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0
+  },
+  "counts": {
+    "tests": 7622,
+    "pass": 7609,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 13,
+    "todo": 0
+  },
+  "replaced": 36,
+  "remaining": 13,
+  "heldFiles": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "rawSummary": {
+    "path": "evidence/verified-coverage.json",
+    "bytes": 22939,
+    "sha256": "7407755d881148a124b75daace5fb166edb104ebda5f1db4799af3f270776f43"
+  },
+  "artifacts": {
+    "cohort": {
+      "tap": {
+        "path": "evidence/cohort.tap.gz",
+        "bytes": 2215,
+        "sha256": "83adefe1ad518483e0ec17fe1df2dad85b0ec2a8c3891b893d228377dac191b8"
+      },
+      "tapSha256": "fd2e791dc066edd969af7c498f1955a1323380f7f0dc20353a8d6e17f7f2d48c",
+      "original": {
+        "path": "evidence/cohort-run.json",
+        "bytes": 10824,
+        "sha256": "499bb2cb0dd53c335bf6361751ae59a6afc2a616624ee04fdfb234a3614ffbb8"
+      },
+      "retirement": {
+        "path": "evidence/cohort-cleanup.json",
+        "bytes": 478,
+        "sha256": "49959b8af31b19fc3edda600c3cac4cc0af1edabe9ca3c3452c94c52d86cd153"
+      }
+    },
+    "local": {
+      "tap": {
+        "path": "evidence/local.tap.gz",
+        "bytes": 428,
+        "sha256": "df7ea5afff221cf053c78820441fce8ef24038c8eeadc1b0e020e9e1fd03b4f5"
+      },
+      "tapSha256": "1d488a8ab5684212a8ab2dde24fed12402ac910310f31bc4402365b2a9a0b482",
+      "original": {
+        "path": "evidence/local-run.json",
+        "bytes": 3969,
+        "sha256": "e8b21cb92eb08be3ffce06c85ace6284a867f5be871cc278d9276eacb50e6489"
+      }
+    },
+    "artwork": {
+      "tap": {
+        "path": "evidence/artwork.tap.gz",
+        "bytes": 77645,
+        "sha256": "9b05cbcf3d35bd3bb1cf295ce518954fdb581b7382fbfd337f3659039723eb1d"
+      },
+      "tapSha256": "2d6e98ae52adce43a5c953e3f6fd7d8fdca16f46c92753db486065f1027ff867",
+      "original": {
+        "path": "evidence/artwork-run.json",
+        "bytes": 7283,
+        "sha256": "444caab3261baeb46ae28375609951ba16d9059209d28f33469637512ba31202"
+      }
+    }
+  },
+  "report": {
+    "path": "report.md",
+    "bytes": 2415,
+    "sha256": "7559134312260ec5487c4e15671048da634d89ba547fe4028622664d3938f493"
+  },
+  "buildAndStage": {
+    "path": "evidence/reproducible-build.json",
+    "bytes": 54154,
+    "sha256": "b5e63e5082c33f772ce89ec2aadc5982d7ade886acb7a7407c7e9379ed321994"
+  },
+  "signedPackage": {
+    "path": "evidence/signed-mac-package.json",
+    "bytes": 9873,
+    "sha256": "4f5c748e090244aa62f03ec145d6170313b6905fd1cb9f8a4610d2cf00700d42"
+  },
+  "packageReview": {
+    "path": "evidence/package-review.json",
+    "bytes": 11845,
+    "sha256": "7b9c050ab03cc2e7da30eb206db290d65132110634218e25f23153b2dc87fe73"
+  },
+  "archive": {
+    "path": "evidence/archive-readback.json",
+    "bytes": 1584,
+    "sha256": "7ed55403c3a8e9a838bb0324fb83c28e7e03d01cdc7606b2e709a9f38e866d88"
+  },
+  "releaseEvidenceBase": ".beads/reports/2026-11-23-raycast-live-appearance",
+  "installedAppLaunch": false,
+  "physicalKeyboardOrVoiceOver": false
+}

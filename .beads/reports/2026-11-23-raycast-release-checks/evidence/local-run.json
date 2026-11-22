@@ -1,0 +1,118 @@
+{
+  "name": "local",
+  "head": "1e2501a5de2340dabcb7ac8ba145d8075fef7875",
+  "productHead": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "startedAt": "2026-11-22T19:49:56.535Z",
+  "endedAt": "2026-11-22T19:55:02.676Z",
+  "args": [
+    "--test",
+    "--test-concurrency=4",
+    "--test-timeout=345000",
+    "--test-reporter=tap",
+    "--test-name-pattern=^(?:optional local research samples match pinned source and command blobs without executing them|the actual pinned Playwright CDP failure path creates and cleans only admitted artifacts|Host activation remains live beyond fetch body timeout and disposal revokes it|configured archive preserves all 35 source files and notice/dependency inventory)$",
+    "tests/raycast-compatibility-matrix.test.ts",
+    "tests/tocktutor-graph-capture-handoff.test.ts",
+    "tests/trusted-raycast-activation.test.ts",
+    "tests/trusted-raycast-package-contract.test.ts"
+  ],
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "counts": {
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "path": "tests/raycast-compatibility-matrix.test.ts",
+      "bytes": 2663,
+      "sha256": "e5dd0a592901e35eae2a8a26c319b88b1add758a74364b453d614cb4ddbef6a7",
+      "mode": 420,
+      "category": "admitted-current-source"
+    },
+    {
+      "path": "tests/tocktutor-graph-capture-handoff.test.ts",
+      "bytes": 7374,
+      "sha256": "cab8e17b306384214d226056e1c5b27b85e8f58c295bb874a48f652e870c8172",
+      "mode": 420,
+      "category": "admitted-current-source"
+    },
+    {
+      "path": "tests/trusted-raycast-activation.test.ts",
+      "bytes": 4085,
+      "sha256": "4353628f74a304ce64be5bc0ef2631b74ebc826fb431d767f8820568f3c1b099",
+      "mode": 420,
+      "category": "admitted-current-source"
+    },
+    {
+      "path": "tests/trusted-raycast-package-contract.test.ts",
+      "bytes": 3577,
+      "sha256": "cc3bf4423e1c4052ca992a1dce96fad2981a900eafd99a43cbe34a2f5c8b07e6",
+      "mode": 420,
+      "category": "admitted-current-source"
+    }
+  ],
+  "stdout": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/source/local/local.tap",
+    "bytes": 1092,
+    "sha256": "1d488a8ab5684212a8ab2dde24fed12402ac910310f31bc4402365b2a9a0b482"
+  },
+  "stderr": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/release-coverage.noindex-87frNP/source/local/local.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "integrity": {
+    "tracked": 17565,
+    "outputs": 208,
+    "staged": 5,
+    "changes": {
+      "tracked": [],
+      "outputs": [],
+      "staged": []
+    },
+    "newCacheRoots": [],
+    "missingCacheRoots": []
+  },
+  "observed": [
+    {
+      "pid": 61365,
+      "parent": 61346,
+      "group": 61365,
+      "birth": "Mon Nov 23 03:49:56 2026"
+    },
+    {
+      "pid": 61370,
+      "parent": 61365,
+      "group": 61365,
+      "birth": "Mon Nov 23 03:49:56 2026"
+    }
+  ],
+  "remaining": [],
+  "unowned": [],
+  "groupRemaining": [],
+  "originalGroupRetired": true,
+  "observation": {
+    "samplesTaken": 607,
+    "maximumScanMs": 34.42920800001593,
+    "monitorFailure": null,
+    "observerFailure": null
+  },
+  "temporary": "/private/var/tmp/tt-root.noindex-O67Nj7",
+  "temporaryIdentity": {
+    "dev": 16777234,
+    "ino": 658103086,
+    "uid": 501,
+    "gid": 20,
+    "mode": 16832
+  },
+  "retired": true,
+  "residue": [],
+  "error": null
+}
