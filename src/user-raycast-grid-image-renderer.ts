@@ -5,8 +5,10 @@ import type { UserRaycastMarkdownImageSize } from './user-raycast-markdown-image
 const painters = new WeakMap<HTMLElement, () => void>()
 export const paintUserRaycastGridImage = (frame: HTMLElement): void => painters.get(frame)?.()
 
+type ImageFailureFeedback = (() => void) | { failed(): void; recovered(): void }
+
 /** Independently validate all resources before any load or CSS assignment. */
-export function createUserRaycastGridImage(document: Document, props: Record<string, unknown>, fit: string, current: () => boolean, fail: () => void, tagName: 'div' | 'span' = 'div', natural?: UserRaycastMarkdownImageSize & { alt: string; title?: string }): HTMLElement {
+export function createUserRaycastGridImage(document: Document, props: Record<string, unknown>, fit: string, current: () => boolean, feedback: ImageFailureFeedback, tagName: 'div' | 'span' = 'div', natural?: UserRaycastMarkdownImageSize & { alt: string; title?: string }): HTMLElement {
   if (!isUserRaycastGridImageProjection(props)) throw Error('Invalid Grid image projection')
   const sources: Record<string, ReturnType<typeof prepareUserRaycastBrowserImage>> = {}, templates = new Set<string>()
   for (const [key, rendering] of Object.entries(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS)) {
@@ -29,7 +31,7 @@ export function createUserRaycastGridImage(document: Document, props: Record<str
     const image = sources[key]!
     return image.resolve(image.usesPalette ? userRaycastBrowserImagePalette(document) : undefined)
   }
-  const reportFailure = (): void => { generation++; fail() }
+  let awaitingRecovery = false
   const showState = (state: 'loading' | 'unavailable'): void => {
     generation++; shownKey = undefined; shownPaint = undefined; shownSource = undefined
     frame.dataset.gridImageState = state; frame.setAttribute('role', 'img')
@@ -38,6 +40,12 @@ export function createUserRaycastGridImage(document: Document, props: Record<str
     marker.textContent = state === 'loading' ? '…' : '?'
     Object.assign(marker.style, { display: 'grid', placeItems: 'center', width: '100%', height: '100%', overflow: 'hidden' })
     frame.replaceChildren(marker)
+  }
+  const reportFailure = (): void => {
+    if (typeof feedback === 'function') { generation++; feedback(); return }
+    showState('unavailable')
+    awaitingRecovery = true
+    feedback.failed()
   }
   const fallbackKey = (): 'contentFallbackLight' | 'contentFallbackDark' => mode === 'light' ? 'contentFallbackLight' : 'contentFallbackDark'
   const showFallback = (): void => {
@@ -77,6 +85,13 @@ export function createUserRaycastGridImage(document: Document, props: Record<str
       else reportFailure()
     }
     image.addEventListener('error', failed, { once: true })
+    if (awaitingRecovery && typeof feedback !== 'function') {
+      image.addEventListener('load', () => {
+        if (!alive()) return
+        awaitingRecovery = false
+        feedback.recovered()
+      }, { once: true })
+    }
     image.src = source
     // Covers a cached decode failure after the newly returned frame is attached.
     queueMicrotask(() => { if (alive() && image.complete && image.naturalWidth === 0) failed() })

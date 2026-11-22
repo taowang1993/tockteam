@@ -131,6 +131,29 @@ test('Detail metadata icons repaint through all eight palettes while preserving 
   } finally { f.close() }
 })
 
+test('a metadata tag shows its healthy appearance after an image error in the same command', async () => {
+  const f = await setup(detailTree(tagList(tagIcon({ iconLight: vector('#247a98') }))))
+  try {
+    const tag = f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="action-0"]')!
+    tag.focus()
+    const first = tag.querySelector<HTMLImageElement>('img')!
+    first.dispatchEvent(new f.dom.window.Event('error'))
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'Some Detail metadata could not be displayed.')
+
+    f.applyTheme({ mode: 'light', skinId: null, revision: 1 })
+    await flush()
+    const healthy = tag.querySelector<HTMLImageElement>('img')
+    assert.ok(healthy, 'the healthy tag artwork must load on the mounted button')
+    assert.match(Buffer.from(healthy.src.split(',')[1]!, 'base64').toString(), /#247a98/i)
+    healthy.dispatchEvent(new f.dom.window.Event('load'))
+    assert.equal(tag.querySelector('[data-detail-metadata-error]'), null)
+    assert.equal(tag.textContent, 'Open Profile')
+    assert.equal(userRaycastUnhiddenAlert(f.document), null)
+    assert.equal(f.document.activeElement, tag)
+    assert.equal(f.events.length, 0)
+  } finally { f.close() }
+})
+
 test('Detail metadata fallback survives palette-only repaint and stale image errors cannot change replaced, reopened, or disposed views', async () => {
   const fallback = vector('#00ff00')
   const artwork = (source = png): Node => labelIcon({ iconLight: source, iconDark: source, iconFallbackLight: fallback, iconFallbackDark: fallback, iconMask: 'circle' })

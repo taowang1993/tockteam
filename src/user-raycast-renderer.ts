@@ -397,12 +397,15 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       icon.dataset.slot = 'action-icon'; icon.setAttribute('aria-hidden', 'true')
       icon.style.width = icon.style.height = '16px'; icon.className = 'inline-flex shrink-0 items-center justify-center'
       const fail = (): void => {
-        icon.dataset.actionIconError = 'true'; icon.textContent = '?'
+        icon.dataset.actionIconError = 'true'
         setFeedback(actionIconError, 'alert'); actionIconFeedbackRevision = feedbackRevision
       }
       try {
-        icon.append(createUserRaycastGridImage(document, { ...userRaycastItemIconContent(props), title: '' }, 'contain', () => !disposed && active?.sessionId === sessionId, fail, 'span'))
-      } catch { fail() }
+        icon.append(createUserRaycastGridImage(document, { ...userRaycastItemIconContent(props), title: '' }, 'contain', () => !disposed && active?.sessionId === sessionId, {
+          failed: fail,
+          recovered: () => { delete icon.dataset.actionIconError; clearActionIconFeedback() },
+        }, 'span'))
+      } catch { icon.textContent = '?'; fail() }
       control.classList.add('inline-flex', 'items-center', 'gap-2'); control.prepend(icon); control.setAttribute('aria-label', label)
     }
     if (props.style === 'destructive') {
@@ -1310,7 +1313,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         row.className = 'm-0 flex min-w-0 flex-col gap-1'; label.className = 'min-w-0 break-words text-xs text-muted-foreground'; label.textContent = String(child.props.title ?? '')
         value.className = 'm-0 min-w-0 break-words text-sm'
         const decorate = (element: HTMLElement, kind: 'label' | 'tag', props: Node['props']): void => decorateUserRaycastDetailMetadataValue(document, element, kind, props,
-          () => !disposed && active?.sessionId === sessionId, () => { setFeedback('Some Detail metadata could not be displayed.', 'alert'); detailMetadataFeedbackRevision = feedbackRevision })
+          () => !disposed && active?.sessionId === sessionId, () => { setFeedback('Some Detail metadata could not be displayed.', 'alert'); detailMetadataFeedbackRevision = feedbackRevision }, clearDetailMetadataFeedback)
         if (child.type === 'raycast-detail-label') { value.textContent = String(child.props.text ?? ''); decorate(value, 'label', child.props) }
         else if (child.type === 'raycast-detail-link' && typeof child.props.actionEventId === 'string') {
           const id = child.props.actionEventId, screen = navigationKey

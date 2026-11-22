@@ -122,6 +122,39 @@ test('action icon template and tint follow all eight theme palettes while the fo
   } finally { f.close() }
 })
 
+test('an action icon shows its healthy appearance after an image error in the same command', async () => {
+  const item = action('appearance')
+  item.props.iconLight = vector('#247a98')
+  const f = await setup({ type: 'raycast-detail', props: { markdown: 'Image Recovery' }, children: [actionPanel(item)] })
+  try {
+    const button = f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="appearance"]')!
+    button.focus()
+    const first = button.querySelector<HTMLImageElement>('img')!
+    first.dispatchEvent(new f.dom.window.Event('error'))
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'This action icon cannot be displayed.')
+
+    f.applyTheme('light')
+    await flush()
+    const stale = button.querySelector<HTMLImageElement>('img')
+    assert.ok(stale, 'the other appearance must load without a patch or reopening the command')
+    f.applyTheme('dark')
+    await flush()
+    stale.dispatchEvent(new f.dom.window.Event('load'))
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'This action icon cannot be displayed.')
+    button.querySelector('img')!.dispatchEvent(new f.dom.window.Event('error'))
+
+    f.applyTheme('light')
+    await flush()
+    const healthy = button.querySelector<HTMLImageElement>('img')!
+    assert.match(Buffer.from(healthy.src.split(',')[1]!, 'base64').toString(), /#247a98/i)
+    healthy.dispatchEvent(new f.dom.window.Event('load'))
+    assert.equal(button.querySelector('[data-action-icon-error]'), null)
+    assert.equal(userRaycastUnhiddenAlert(f.document), null)
+    assert.equal(f.document.activeElement, button)
+    assert.equal(f.events.length, 0)
+  } finally { f.close() }
+})
+
 test('action icon fallback survives palette changes and stale decode errors after appearance, patch, and disposal', async () => {
   const fallback = vector('#00ff00'), node = action('fallback')
   Object.assign(node.props, { iconFallbackLight: fallback, iconFallbackDark: fallback })

@@ -7,12 +7,12 @@ const painters = new WeakMap<HTMLElement, () => void>()
 export const paintUserRaycastDetailMetadataValue = (element: HTMLElement): void => painters.get(element)?.()
 
 /** Decorate the existing value or button without changing its callback/focus owner. */
-export function decorateUserRaycastDetailMetadataValue(document: Document, element: HTMLElement, kind: 'label' | 'tag', props: Record<string, unknown>, current: () => boolean, fail: () => void): void {
+export function decorateUserRaycastDetailMetadataValue(document: Document, element: HTMLElement, kind: 'label' | 'tag', props: Record<string, unknown>, current: () => boolean, fail: () => void, recovered: () => void): void {
   const icon = hasUserRaycastItemIcon(props), colored = USER_RAYCAST_DETAIL_METADATA_COLOR_FIELDS.some(key => Object.hasOwn(props, key))
   if (!icon && !colored) return
   element.dataset.slot = 'detail-metadata-value'
   if (kind === 'tag' && !props.text) element.setAttribute('aria-label', 'Tag')
-  const report = (): void => { element.dataset.detailMetadataError = 'true'; fail() }
+  const report = (target = element): void => { target.dataset.detailMetadataError = 'true'; fail() }
   try {
     if (!isUserRaycastDetailMetadataProjection(kind, props)) throw Error('Invalid Detail metadata')
     element.classList.add('inline-flex', 'items-center', 'gap-1')
@@ -24,7 +24,10 @@ export function decorateUserRaycastDetailMetadataValue(document: Document, eleme
       frame.style.width = frame.style.height = '16px'; frame.title = tooltip
       if (tooltip) { frame.setAttribute('role', 'img'); frame.setAttribute('aria-label', tooltip) }
       else frame.setAttribute('aria-hidden', 'true')
-      const image = createUserRaycastGridImage(document, { ...userRaycastItemIconContent(props), title: '', contentTooltip: '' }, 'contain', current, () => { frame.textContent = '?'; report() }, 'span')
+      const image = createUserRaycastGridImage(document, { ...userRaycastItemIconContent(props), title: '', contentTooltip: '' }, 'contain', current, {
+        failed: () => report(frame),
+        recovered: () => { delete frame.dataset.detailMetadataError; recovered() },
+      }, 'span')
       image.setAttribute('aria-hidden', 'true'); frame.append(image); element.append(frame)
       if (kind === 'tag' && !props.text) element.setAttribute('aria-label', tooltip || 'Tag')
     }
