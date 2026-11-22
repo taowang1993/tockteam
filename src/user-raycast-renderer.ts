@@ -376,14 +376,19 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const forms = new Map<string, { element: HTMLFormElement; group: HTMLElement; actions: HTMLElement; initialFocusPending: boolean }>()
   type FormFocus = { control: HTMLElement; formId: string; sessionId: string }
   let lastFormFocus: FormFocus | undefined
-  const button = (text: string, action: string, run: () => Promise<unknown> | void, disabled = false): HTMLButtonElement => {
+  const createButton = (text: string, action: string, onClick: () => void, disabled = false): HTMLButtonElement => {
     const result = document.createElement('button')
     result.type = 'button'; result.textContent = text; result.dataset.userRaycastAction = action
     result.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
     result.disabled = disabled || busy || recordingBusy || storageBusy || preferencesBusy
-    result.addEventListener('click', () => { if (busy || recordingBusy || storageBusy || preferencesBusy || disposed || !result.isConnected) return; void execute(run) })
+    result.addEventListener('click', () => {
+      if (busy || recordingBusy || storageBusy || preferencesBusy || disposed || !result.isConnected) return
+      onClick()
+    })
     return result
   }
+  const button = (text: string, action: string, run: () => Promise<unknown> | void, disabled = false): HTMLButtonElement =>
+    createButton(text, action, () => { void execute(run) }, disabled)
   const actionShortcuts = new WeakMap<HTMLButtonElement, ActionShortcut>()
   const setActionPresentation = (control: HTMLButtonElement, props: Node['props'], formPrimary = false): void => {
     const label = control.textContent ?? ''
@@ -1030,7 +1035,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       return value
     }
     const send = (value: string | null) => { if (!current()) { dismiss(); throw new Error('Date action changed. Open the picker again.') } dismiss(); return runAction(id, sessionId, undefined, () => control.isConnected && (!isVisible || isVisible()), { revision, value }) }
-    const apply = button('Apply Date', id, () => send(read()), true), clear = button('Clear Date', id, () => send(null)), cancel = button('Cancel', 'date-cancel', dismiss)
+    const apply = button('Apply Date', id, () => send(read()), true), clear = button('Clear Date', id, () => send(null))
+    const cancel = createButton('Cancel', 'date-cancel', dismiss)
     const validate = () => { if (!current()) return; try { read(); error.textContent = ''; apply.disabled = false } catch (failure) { error.textContent = input.value ? failure instanceof Error ? failure.message : 'Choose a valid date and time.' : ''; apply.disabled = true }; error.hidden = !error.textContent; input.setAttribute('aria-invalid', String(!error.hidden)) }
     input.addEventListener('input', validate)
     dateControl = createUserRaycastDateControl(document, input, {

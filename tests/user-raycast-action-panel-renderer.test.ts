@@ -284,6 +284,39 @@ test('date actions keep their owned picker in the panel and send its chosen valu
   assert.match(String(f.events.at(-1)?.value), /^2026-10-2[01]T/)
 })
 
+test('canceling a date picker in filtered Actions returns focus to the result', async t => {
+  const f = await actionPanelFixture(t, detail(action('other', 'Other Action'), action('date', 'Choose Date', { pickDateType: 'date' })))
+  f.open()
+  f.search('Choose Date')
+  const [option] = f.rows()
+  assert.equal(option?.getAttribute('aria-label'), 'Choose Date')
+  // Chromium ignores focus() on a disabled button, including one with a tabindex.
+  const focusOption = option.focus.bind(option)
+  option.focus = () => { if (!option.disabled) focusOption() }
+  f.key('Enter', {}, f.query())
+  await flush()
+
+  const picker = () => f.document.querySelector<HTMLElement>('[data-date-action-picker]')
+  const cancel = picker()?.querySelector<HTMLButtonElement>('[data-user-raycast-action="date-cancel"]')
+  assert.ok(cancel)
+  cancel.focus()
+  cancel.click()
+  await flush()
+  assert.equal(picker(), null)
+  assert.equal(f.query().closest<HTMLElement>('[data-slot="action-panel"]')!.hidden, false)
+  assert.equal(option.disabled, false)
+  assert.ok(f.document.activeElement === option, 'Cancel returns keyboard focus to the live filtered result')
+
+  option.click()
+  await flush()
+  const reopened = picker()
+  assert.ok(reopened)
+  const focus = f.document.activeElement
+  cancel.click()
+  assert.ok(picker() === reopened && f.document.activeElement === focus)
+  assert.deepEqual(f.events, [])
+})
+
 test('retiring the command removes its action choices while keeping the final Detail snapshot', async t => {
   const f = await actionPanelFixture(t, detail(action('retiring', 'Retiring Action')))
   f.open(); const stale = f.rows()[0]!
