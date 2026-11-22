@@ -5858,7 +5858,9 @@ async function bootstrap(): Promise<void> {
       throw new Error('legacy Desktop state migration is incomplete; refusing to start')
     }
   }
-  if (app.isPackaged && !launcherProofMode.installedFirstUse) {
+  // A packaged smoke run with a separate profile must leave the user's protocol handlers alone.
+  if (app.isPackaged && !launcherProofMode.installedFirstUse
+    && !(launcherPackagedSmokeEnabled && app.commandLine.getSwitchValue('user-data-dir'))) {
     app.setAsDefaultProtocolClient('tocktutor')
     if (process.platform === 'darwin') app.setAsDefaultProtocolClient('tockteam')
   }

@@ -134,13 +134,30 @@ test('single-instance data and macOS registration preserve both owned schemes wi
   for (const platform of ['darwin', 'linux']) for (const packaged of [false, true]) for (const proof of [false, true]) {
     const schemes: string[] = []
     const code = ts.transpileModule(commandLinkBootstrapSection('registration'), { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
-    runInNewContext(code, { app: { isPackaged: packaged, setAsDefaultProtocolClient: (scheme: string) => { schemes.push(scheme) } }, launcherProofMode: { installedFirstUse: proof }, process: { platform } })
+    runInNewContext(code, { app: { isPackaged: packaged, setAsDefaultProtocolClient: (scheme: string) => { schemes.push(scheme) } }, launcherPackagedSmokeEnabled: false, launcherProofMode: { installedFirstUse: proof }, process: { platform } })
     assert.equal(schemes.includes('tockteam'), platform === 'darwin' && packaged && !proof)
     assert.equal(schemes.includes('tocktutor'), packaged && !proof)
     assert.equal(schemes.some(scheme => scheme === 'raycast' || scheme === 'com.raycast'), false)
   }
   const metadata = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
   assert.deepEqual(metadata.build.mac.protocols.flatMap((entry: { schemes: string[] }) => entry.schemes), ['tocktutor', 'tockteam'])
+})
+
+test('isolated packaged smoke launches preserve the existing protocol handlers', () => {
+  const code = ts.transpileModule(commandLinkBootstrapSection('registration'), { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
+  const registered = (smoke: boolean, userDataDir: string) => {
+    const schemes: string[] = []
+    const app = {
+      isPackaged: true,
+      commandLine: { getSwitchValue: (name: string) => name === 'user-data-dir' ? userDataDir : '' },
+      setAsDefaultProtocolClient: (scheme: string) => schemes.push(scheme),
+    }
+    runInNewContext(code, { app, launcherPackagedSmokeEnabled: smoke, launcherProofMode: { installedFirstUse: false }, process: { platform: 'darwin' } })
+    return schemes
+  }
+  assert.deepEqual(registered(true, '/private/tmp/tockteam-smoke-profile'), [])
+  assert.deepEqual(registered(false, '/private/tmp/tockteam-smoke-profile'), ['tocktutor', 'tockteam'])
+  assert.deepEqual(registered(true, ''), ['tocktutor', 'tockteam'])
 })
 
 test('shutdown consumes new owned URLs without queueing, activating, or dispatching them', () => {
