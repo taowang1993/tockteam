@@ -15872,8 +15872,8 @@
       "in_progress": 10,
       "open": 1,
       "unfinishedFamilyCount": 11,
-      "unfinishedLeafCount": 21,
-      "unfinishedIssueRecords": 30
+      "unfinishedLeafCount": 20,
+      "unfinishedIssueRecords": 29
     },
     "unfinishedFamilies": [
       {
@@ -15976,12 +15976,11 @@
         "id": "tockteam-qwzg.8.9",
         "title": "Complete Action Convenience Behaviors and Acknowledged Native Effects",
         "status": "in_progress",
-        "leafCount": 5,
+        "leafCount": 4,
         "leafIds": [
           "tockteam-qwzg.8.9.1",
           "tockteam-qwzg.8.9.19",
           "tockteam-qwzg.8.9.20",
-          "tockteam-qwzg.8.9.23",
           "tockteam-qwzg.8.9.31"
         ]
       }
@@ -16006,7 +16005,6 @@
       "tockteam-qwzg.8.9.1",
       "tockteam-qwzg.8.9.19",
       "tockteam-qwzg.8.9.20",
-      "tockteam-qwzg.8.9.23",
       "tockteam-qwzg.8.9.31"
     ],
     "newlyClosedSincePreviousCompatibility": [
@@ -16078,6 +16076,23 @@
       ],
       "unfinishedIssueRecordsAfter": 30,
       "unfinishedLeafCountAfter": 21,
+      "unfinishedFamilyCount": 11
+    },
+    "pickDateAction": {
+      "closedIssue": "tockteam-qwzg.8.9.23",
+      "closedAt": "2026-11-22T03:32:03Z",
+      "verifiedSourceRevision": "6252d55496e73dc54db658fa2e26416f76e56ab8",
+      "focusedTestFiles": [
+        "tests/user-raycast-pick-date.test.ts",
+        "tests/user-raycast-pick-date-renderer.test.ts"
+      ],
+      "focusedPasses": 20,
+      "focusedLogSha256": "d0716fa863092f3c8bc8ae6b1c25f6b03f233842c44f8830889478252978b8c0",
+      "installedProof": "../2026-11-22-raycast-installed-date-controls/proof.json",
+      "installedProofSha256": "1bc919445e4da7081fd6b1641b21de774a6de560eac65a178f46a1b179a925d8",
+      "remaining": "Physical keyboard, VoiceOver and macOS system date popovers are tracked in tockteam-qwzg.8.3.6.5, tockteam-qwzg.8.3.6.6 and tockteam-qwzg.7.",
+      "unfinishedIssueRecordsAfter": 29,
+      "unfinishedLeafCountAfter": 20,
       "unfinishedFamilyCount": 11
     }
   }
