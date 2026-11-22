@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+The signed 39cc release ran Google Translate, Kaomoji Search, and Can I Use in a disposable installation. Two sessions exited normally and all eight extension workers matched the process record. Clause 129 links these results. The twelve external commands still have their last complete matrix on f25. [Installed command results](../2026-11-23-raycast-installed-bundled-commands/report.md)
+
 On signed source `39ccba43`, a Form dropdown moved beside its field after filtering and kept keyboard focus. Clause 27 links the before-and-after measurements. Clauses 128 and 130 link the two matching builds, signed package checks and 7,613 distinct passing tests. Thirteen tests remain skipped and three files were held. [Picker comparison](../2026-11-23-raycast-picker-placement/report.md) · [Release checks](../2026-11-23-raycast-picker-release-checks/report.md)
 
 The signed 49dd renderer changed the distinct light and dark images on a mounted List row and in an open Form dropdown. The focused control and original extension command survived both theme changes. A separate decoder verified nine pixels in six screenshots. Clauses 110 and 111 now link these two consumers. [List and Form Dropdown Images](../2026-11-23-raycast-list-and-picker-appearance/report.md)

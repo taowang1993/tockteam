@@ -1,0 +1,63 @@
+{
+  "signedSource": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "baseline": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+  "archiveSha": {
+    "prior": "bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189",
+    "current": "14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909"
+  },
+  "mainSha": {
+    "prior": "6f03987a51d2ad00e8a1cd627e3ebb56609c83c0759257a3f4a60acbbbff84f5",
+    "current": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274"
+  },
+  "commands": {
+    "google-translate": {
+      "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "sourceRevision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "priorChild": "8dceb3faaea5fefe47d10b19065b577b7e4db56dde80a85ee13b5b919b98f69c",
+      "currentChild": "92f66cbfeb26911ffb2a817c71d6cde1611be0194e86714b98cca56f24010cdb",
+      "changedSection": "src/trusted-raycast-compat-api.ts",
+      "changeBlocks": 8,
+      "patchSha": "bb07d2e65ec6752aa24716c07a561cf59ed385049c317bdbd6ee6bd4900b186e"
+    },
+    "kaomoji-search": {
+      "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "sourceRevision": "b7845053e3f39dadcf984217be5249fb51ab2ce8",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "priorChild": "e26e4fd11913a82ffd79b913bf35b28a06ee0f08d4f20780eea5e64763998e76",
+      "currentChild": "bae228467851256cf2d2f460b636f21bb7dbd85faedf34e25d90beb9758bf0c8",
+      "changedSection": "src/trusted-raycast-compat-api.ts",
+      "changeBlocks": 8,
+      "patchSha": "bb07d2e65ec6752aa24716c07a561cf59ed385049c317bdbd6ee6bd4900b186e"
+    },
+    "can-i-use": {
+      "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "sourceRevision": "186d955eda64f9e956b25a3fdf5566b1d38f57f2",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "priorChild": "bf8f2fb0938da6034045cbe90d420bce74db523bf44569143ef7ba55a2b03bc8",
+      "currentChild": "28e9f1bcccd2fe545a247df0a110b53c6085dcdf61658f302d49559cbcde4d34",
+      "changedSection": "src/trusted-raycast-compat-api.ts",
+      "changeBlocks": 8,
+      "patchSha": "bb07d2e65ec6752aa24716c07a561cf59ed385049c317bdbd6ee6bd4900b186e"
+    }
+  },
+  "effectDenials": {
+    "openCanIUse": {
+      "bytes": 204,
+      "sha256": "7ea353b3964c3b672b78a16d64b9d3d0dc18ac41513a9c77a0c0cb8d12e99683",
+      "priorOffset": 4351726,
+      "currentOffset": 4393256
+    },
+    "copyText": {
+      "bytes": 591,
+      "sha256": "421f0e841544d6de21e2d492101a032ebacb04c9f8627804b2df1dc6711e6f4b",
+      "priorOffset": 4353093,
+      "currentOffset": 4394623
+    }
+  },
+  "inactiveModeRequiresAuthenticatedIPC": true,
+  "prelaunchSelectionCleared": true,
+  "crossedPairsRejected": 2,
+  "unknownArchiveRejected": true,
+  "productLaunched": false
+}

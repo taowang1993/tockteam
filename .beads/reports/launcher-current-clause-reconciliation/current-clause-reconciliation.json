@@ -4494,6 +4494,27 @@
       },
       "observation": "The default suite and three opt-in runs passed 7,613 of 7,626 distinct cases. Two builds reproduced 208 distribution files. Staging preserved 292,383 entries. The signed Mac package passed its signature, 66 asset and notice checks. All three changed archive files matched their build hashes.",
       "limit": "Thirteen cases remain skipped and three files were held. Installed release checks, system delivery and human accessibility acceptance remain open."
+    },
+    "current-39cc-installed-bundled-commands": {
+      "tier": "installed",
+      "status": "partial",
+      "sourceRevision": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+      "verificationCheckout": "d9a50491d0429d79ac225d60afa221a4ce62f0d5",
+      "clauses": [
+        129
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-installed-bundled-commands/proof.json",
+        "bytes": 5353,
+        "sha256": "48c0cb4777f0b413b41c00a33f85dc0421e3b47288d330236c61e333fea01f08"
+      },
+      "report": {
+        "path": ".beads/reports/2026-11-23-raycast-installed-bundled-commands/report.md",
+        "bytes": 2750,
+        "sha256": "70787ad3ea531b13c2da11f4a7a5a1dd5a93c1b6276cdcd26b92f18cc50462c1"
+      },
+      "observation": "The disposable signed app ran all three bundled commands across two sessions and eight workers. Both app sessions exited normally. All four focus checks recorded zero focused windows. The copy and backups were removed.",
+      "limit": "Twelve external commands last ran together on f25c66a9. Native browser delivery, physical keyboard, VoiceOver and final human acceptance remain open. Two Main IPC sender diagnostics are retained."
     }
   },
   "clauses": [
@@ -13788,7 +13809,8 @@
       },
       "otherReceipts": [
         "current-release-gates",
-        "current-6f6d-source-package-and-private-install"
+        "current-6f6d-source-package-and-private-install",
+        "current-39cc-installed-bundled-commands"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13799,7 +13821,7 @@
         "External final acceptance prerequisite; source/tests alone cannot satisfy this clause. Current supplied Oct29 root/command receipts are recorded by parent and are not re-run in this census."
       ],
       "releaseGate": {
-        "remaining": "Final Desktop and installed coverage after remaining product changes"
+        "remaining": "The three bundled commands passed on signed 39ccba43. Coverage of the twelve selected external commands on this release and the coordinated final Desktop and human checks remain open."
       }
     },
     {
