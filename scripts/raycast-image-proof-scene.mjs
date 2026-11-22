@@ -446,7 +446,8 @@ async function runPngScenes(page, { action, actionIcon, capture, gridFrame, ligh
   await page.locator(gridFrame('pair')).waitFor()
 
   await action('Show Picker Images')
-  const picker = page.getByRole('combobox', { name: 'Search Image Picker', exact: true })
+  const form = page.getByRole('form', { name: 'Extension Form', exact: true })
+  const picker = form.getByRole('combobox', { name: 'Image Picker', exact: true })
   await picker.click()
   await capture('picker', [
     { name: 'dropdown-icon', selector: '[role="listbox"] [role="option"] [data-slot="dropdown-icon"] [data-grid-image-light]', expected: pairColor },
@@ -485,7 +486,8 @@ async function runRasterScenes(page, { action, actionIcon, capture, gridFrame, f
   await back()
 
   await action('Show Picker Images')
-  const picker = page.getByRole('combobox', { name: 'Search Image Picker', exact: true })
+  const form = page.getByRole('form', { name: 'Extension Form', exact: true })
+  const picker = form.getByRole('combobox', { name: 'Image Picker', exact: true })
   await picker.click()
   await capture('picker', rasterSurfaces.map((specification, index) => captureRasterSurface(specification,
     '[role="listbox"] [role="option"] [data-slot="dropdown-icon"] [data-grid-image-light]', index)))

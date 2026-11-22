@@ -203,7 +203,8 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     // A collapsed input-backed combobox exposes its selected value through value,
     // while the query stays independent for filtering and extension callbacks.
     if (form && !multiple && !open) search.value = select.selectedOptions[0]?.textContent ?? ''
-    search.setAttribute('aria-label', `Search ${tooltip}`); search.placeholder = String(field.node.props.placeholder ?? 'Search…')
+    search.setAttribute('aria-label', form ? tooltip : `Search ${tooltip}`)
+    search.placeholder = String(field.node.props.placeholder ?? 'Search…')
     const options = visibleOptions(), total = options.length
     highlighted = Math.max(0, Math.min(highlighted, total - 1)); list.replaceChildren(); optionControls.clear()
     const page = Math.floor(highlighted / 64)

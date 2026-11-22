@@ -79,9 +79,9 @@ export async function runSubmenuFormProof(page, { fixtures, phase, shot, activeC
   const [child] = await waitFor(activeChildren, rows => rows.length === 1, 15000)
   const form = page.getByRole('form', { name: 'Extension Form', exact: true })
   const draft = form.getByRole('textbox', { name: expected.form.draftField, exact: true })
-  const language = form.getByRole('combobox', { name: 'Search Language', exact: true })
-  const colors = form.getByRole('combobox', { name: 'Search Colors', exact: true })
-  const region = form.getByRole('combobox', { name: 'Search Region', exact: true })
+  const language = form.getByRole('combobox', { name: 'Language', exact: true })
+  const colors = form.getByRole('combobox', { name: 'Colors', exact: true })
+  const region = form.getByRole('combobox', { name: 'Region', exact: true })
   const descriptions = form.locator('[data-slot="form-description"] p')
   const text = () => descriptions.allTextContents()
   const regionTrace = async () => {
@@ -162,11 +162,11 @@ export async function runSubmenuFormProof(page, { fixtures, phase, shot, activeC
   phase('submenu-form-renderer-accessibility')
   const tree = await cdp.send('Accessibility.getFullAXTree')
   const accessibility = submenuFormAccessibility(tree.nodes)
-  for (const [name, role, value] of [['Draft Text', 'textbox', expected.form.selectedValues.draft], ['Search Language', 'combobox', '日本語'], ['Search Region', 'combobox', 'Europe']]) {
+  for (const [name, role, value] of [['Draft Text', 'textbox', expected.form.selectedValues.draft], ['Language', 'combobox', '日本語'], ['Region', 'combobox', 'Europe']]) {
     const matches = accessibility.filter(node => node.name === name)
     assert.deepEqual(matches, [{ name, role, value }])
   }
-  assert.equal(accessibility.filter(node => node.name === 'Search Colors' && node.role === 'combobox').length, 1)
+  assert.equal(accessibility.filter(node => node.name === 'Colors' && node.role === 'combobox').length, 1)
   for (const name of ['Remove Red', 'Remove Blue']) assert.equal(accessibility.filter(node => node.name === name && node.role === 'button').length, 1)
 
   phase('submenu-form-lazy-open')
@@ -276,7 +276,7 @@ export async function runSubmenuFormProof(page, { fixtures, phase, shot, activeC
 }
 
 export function submenuFormAccessibility(nodes) {
-  const names = ['Draft Text', 'Search Language', 'Search Colors', 'Search Region', 'Remove Red', 'Remove Blue']
+  const names = ['Draft Text', 'Language', 'Colors', 'Region', 'Remove Red', 'Remove Blue']
   const roles = new Set(['textbox', 'combobox', 'button'])
   return nodes.filter(node => !node.ignored && names.includes(node.name?.value) && roles.has(node.role?.value)).map(node => ({ name: node.name.value, role: node.role?.value, value: node.value?.value ?? null }))
 }

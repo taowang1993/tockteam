@@ -146,8 +146,8 @@ test('closed form choices follow field arrows while open choices own their arrow
   const f = await fixture(choiceRoot())
   try {
     const before = f.document.querySelector<HTMLInputElement>('input[aria-label="before-choice"]')
-    const language = f.document.querySelector<HTMLInputElement>('input[role="combobox"][aria-label="Search Language"]')
-    const colors = f.document.querySelector<HTMLInputElement>('input[role="combobox"][aria-label="Search Colors"]')
+    const language = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Language"]')
+    const colors = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Colors"]')
     const after = f.document.querySelector<HTMLInputElement>('input[aria-label="After Choice"]')
     assert.ok(before && language && colors && after)
     assert.equal(f.document.querySelectorAll<HTMLElement>('[data-slot="form-picker-tag"]').length, 2, 'The tag picker starts with both saved choices selected')
@@ -187,7 +187,7 @@ test('closed form choices follow field arrows while open choices own their arrow
 test('Shift+Tab closes an open TagPicker and clears its query while focus stays in the field row', async () => {
   const f = await fixture(tagPickerRoot())
   try {
-    const colors = f.document.querySelector<HTMLInputElement>('input[role="combobox"][aria-label="Search Colors"]')
+    const colors = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Colors"]')
     assert.ok(colors)
     assert.equal(f.document.querySelectorAll<HTMLElement>('[data-slot="form-picker-tag"]').length, 2, 'The TagPicker begins with both saved selections')
 
@@ -211,7 +211,7 @@ test('Tab navigation retains TagPicker controls and multiple form actions in its
   const f = await fixture(accessibleFormRoot())
   try {
     const first = f.document.querySelector<HTMLInputElement>('input[aria-label="first"]')
-    const colors = f.document.querySelector<HTMLInputElement>('input[role="combobox"][aria-label="Search Colors"]')
+    const colors = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Colors"]')
     const removeRed = f.document.querySelector<HTMLButtonElement>('button[aria-label="Remove Red"]')
     const removeBlue = f.document.querySelector<HTMLButtonElement>('button[aria-label="Remove Blue"]')
     const chevron = f.document.querySelector<HTMLButtonElement>('button[aria-label="Show Colors Choices"]')
@@ -443,8 +443,8 @@ test('keyboard submission waits for ordered field acknowledgements and uses the 
 test('keyCode 229 leaves closed and open form choices and their chevrons untouched', async () => {
   const f = await fixture(choiceRoot())
   try {
-    const language = f.document.querySelector<HTMLInputElement>('input[role="combobox"][aria-label="Search Language"]')
-    const colors = f.document.querySelector<HTMLInputElement>('input[role="combobox"][aria-label="Search Colors"]')
+    const language = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Language"]')
+    const colors = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Colors"]')
     const languageChevron = f.document.querySelector<HTMLButtonElement>('button[aria-label="Show Language Choices"]')
     assert.ok(language && colors && languageChevron)
 

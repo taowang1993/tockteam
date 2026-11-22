@@ -1193,10 +1193,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         field.label.textContent = String(node.props.fieldKind === 'checkbox' ? node.props.label ?? node.props.title ?? node.props.id : node.props.title ?? node.props.id ?? 'Field')
         field.input.setAttribute('aria-label', field.label.textContent)
         if (field.allDay) field.allDay.input.setAttribute('aria-label', `All Day for ${field.label.textContent}`)
-        if (field.search) {
-          field.search.setAttribute('aria-label', `Search ${field.label.textContent}`); field.search.placeholder = String(node.props.placeholder ?? 'Search…')
-          field.search.disabled = actionPending || queuedFields >= maxQueuedFields
-        }
+        if (field.search) field.search.disabled = actionPending || queuedFields >= maxQueuedFields
         if (field.input.tagName === 'SELECT') syncChoices(field)
         else if (node.props.fieldKind === 'file') {
           paintFileStatus(field)

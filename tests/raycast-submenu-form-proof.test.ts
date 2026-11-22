@@ -54,15 +54,15 @@ test('AX labels sharing a field name are not additional form controls', () => {
     axNode('Draft Text', 'textbox', 'Preserved Draft 雪'),
     axNode('Draft Text', 'StaticText'),
     axNode('Draft Text', 'InlineTextBox'),
-    axNode('Search Language', 'combobox', '日本語'),
-    axNode('Search Region', 'combobox', 'Europe'),
+    axNode('Language', 'combobox', '日本語'),
+    axNode('Region', 'combobox', 'Europe'),
     axNode('Remove Red', 'button'),
     axNode('Draft Text', 'textbox', 'Hidden Value', true),
   ])
   assert.deepEqual(actual, [
     { name: 'Draft Text', role: 'textbox', value: 'Preserved Draft 雪' },
-    { name: 'Search Language', role: 'combobox', value: '日本語' },
-    { name: 'Search Region', role: 'combobox', value: 'Europe' },
+    { name: 'Language', role: 'combobox', value: '日本語' },
+    { name: 'Region', role: 'combobox', value: 'Europe' },
     { name: 'Remove Red', role: 'button', value: null },
   ])
 })

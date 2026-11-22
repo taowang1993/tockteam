@@ -221,7 +221,7 @@ test('a visible Dropdown accessory receives the default form-entry focus', async
   ] }] }
   const f = await setup(tree)
   try {
-    const choice = f.document.querySelector<HTMLInputElement>('input[role="combobox"][aria-label="Search Language"]')
+    const choice = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Language"]')
     assert.ok(choice)
     assert.equal(f.document.activeElement, choice, 'Entry focus uses the visible Dropdown control instead of its hidden native select')
   } finally { f.close() }

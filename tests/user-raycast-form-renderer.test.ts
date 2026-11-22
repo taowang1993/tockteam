@@ -155,7 +155,7 @@ test('tag selections preserve selection order and pending arrays across patches 
     f.emit(1, choices('en', []))
     const select = f.document.querySelector<HTMLSelectElement>('select[aria-label="Colors"]')!
     assert.ok(select); assert.equal(select.multiple, true); assert.equal(select.selectedOptions.length, 0)
-    const search = f.document.querySelector<HTMLInputElement>('input[aria-label="Search Colors"]')!
+    const search = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Colors"]')!
     search.focus(); await flush()
     select.options[1]!.selected = true; select.dispatchEvent(new f.dom.window.Event('change', { bubbles: true })); await flush()
     select.options[0]!.selected = true; select.dispatchEvent(new f.dom.window.Event('change', { bubbles: true })); await flush()
@@ -197,7 +197,7 @@ test('local picker search matches titles, keywords and default sections without 
     const tree = choices('en', ['red']); tree.children[0]!.children[0]!.children[0]!.children[0]!.props.keywords = JSON.stringify(['British'])
     tree.children[0]!.children[1]!.children.push({ type: 'raycast-form-dropdown-item', props: { value: 'green', title: 'Green' }, children: [] })
     f.emit(1, tree)
-    const search = f.document.querySelector<HTMLInputElement>('input[aria-label="Search Language"]'), tagsSearch = f.document.querySelector<HTMLInputElement>('input[aria-label="Search Colors"]')!
+    const search = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Language"]'), tagsSearch = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Colors"]')!
     assert.ok(search, 'Choices need a labeled search control')
     const select = f.document.querySelector<HTMLSelectElement>('select[aria-label="Language"]')!, tags = f.document.querySelector<HTMLSelectElement>('select[aria-label="Colors"]')!
     const type = (input: HTMLInputElement, value: string) => { input.value = value; input.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })) }
@@ -221,7 +221,7 @@ test('remote dropdown queries keep their draft and selection through loading pat
   try {
     const tree = choices('en', ['red'], 'French', { searchable: true, filtering: false })
     f.emit(1, tree)
-    const search = f.document.querySelector<HTMLInputElement>('input[aria-label="Search Language"]')!, select = f.document.querySelector<HTMLSelectElement>('select[aria-label="Language"]')!
+    const search = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Language"]')!, select = f.document.querySelector<HTMLSelectElement>('select[aria-label="Language"]')!
     search.focus(); await flush()
     search.value = 'f'; search.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })); await flush()
     search.value = 'fr'; search.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })); search.setSelectionRange(1, 1)
@@ -240,7 +240,7 @@ test('throttled picker search coalesces typing, flushes before submit and cancel
   const f = await setup()
   try {
     const tree = choices('en', ['red'], 'French', { searchable: true, filtering: false, throttle: true }); f.emit(1, tree)
-    const search = f.document.querySelector<HTMLInputElement>('input[aria-label="Search Language"]')!
+    const search = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Language"]')!
     for (const value of ['f', 'fr', 'fre']) { search.value = value; search.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })) }
     await flush(); assert.equal(f.events.some(e => e.kind === 'fieldSearchChanged'), false, 'A throttled callback must not run for each keystroke')
     search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', ctrlKey: true, bubbles: true })); await flush(); await flush()
@@ -254,7 +254,7 @@ test('a successful search cannot acknowledge a failed selection edit', async () 
   const f = await setup(async event => { if (event.kind === 'fieldChanged') throw Error('Selection was not accepted') })
   try {
     f.emit(1, choices('en', ['red'], 'French', { searchable: true, filtering: false }))
-    const select = f.document.querySelector<HTMLSelectElement>('select[aria-label="Language"]')!, search = f.document.querySelector<HTMLInputElement>('input[aria-label="Search Language"]')!
+    const select = f.document.querySelector<HTMLSelectElement>('select[aria-label="Language"]')!, search = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Language"]')!
     select.value = 'fr'; select.dispatchEvent(new f.dom.window.Event('change', { bubbles: true })); await flush()
     search.value = 'French'; search.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })); await flush()
     f.document.querySelector<HTMLButtonElement>('button[data-user-raycast-action="action-0"]')!.click(); await flush()
@@ -283,7 +283,7 @@ test('throttled search survives a full callback queue and submission waits for i
   const f = await setup(async event => { if (event.kind === 'fieldChanged') await blocked })
   try {
     f.emit(1, choices('en', ['red'], 'French', { searchable: true, filtering: true, throttle: true }))
-    const search = f.document.querySelector<HTMLInputElement>('input[aria-label="Search Language"]')!, select = f.document.querySelector<HTMLSelectElement>('select[aria-label="Language"]')!
+    const search = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Language"]')!, select = f.document.querySelector<HTMLSelectElement>('select[aria-label="Language"]')!
     search.value = 'French'; search.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
     for (let i = 0; i < 32; i++) { select.value = i % 2 ? 'fr' : 'en'; select.dispatchEvent(new f.dom.window.Event('change', { bubbles: true })) }
     assert.equal(search.disabled, true); await new Promise(resolve => setTimeout(resolve, 350)); assert.equal(f.events.some(e => e.kind === 'fieldSearchChanged'), false)
@@ -297,7 +297,7 @@ test('throttled queries run once when idle and unmounted queries never reach the
   const f = await setup()
   try {
     f.emit(1, choices('en', ['red'], 'French', { searchable: true, filtering: true, throttle: true }))
-    const search = f.document.querySelector<HTMLInputElement>('input[aria-label="Search Language"]')!
+    const search = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Language"]')!
     search.value = 'French'; search.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })); await new Promise(resolve => setTimeout(resolve, 350)); await flush()
     assert.deepEqual(f.events.filter(e => e.kind === 'fieldSearchChanged').map(e => e.value), ['French'])
     search.value = 'stale'; search.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })); f.emit(2, root()); await new Promise(resolve => setTimeout(resolve, 350)); await flush()
@@ -310,7 +310,7 @@ test('IME composition neither submits nor searches until the completed text is c
   const f = await setup()
   try {
     f.emit(1, choices('en', [], 'French', { searchable: true, filtering: false }))
-    const search = f.document.querySelector<HTMLInputElement>('input[aria-label="Search Language"]')!
+    const search = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Language"]')!
     search.value = 'に'; search.dispatchEvent(new f.dom.window.InputEvent('input', { isComposing: true, bubbles: true }))
     search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', ctrlKey: true, isComposing: true, bubbles: true })); await flush()
     assert.equal(f.events.some(e => e.kind === 'fieldSearchChanged' || e.kind === 'action'), false)
@@ -324,7 +324,7 @@ test('empty remote search results announce absence without erasing the selected 
   try {
     const tree = choices('en', [], 'French', { searchable: true, filtering: false }); tree.children[0]!.children[0]!.children = []
     f.emit(1, tree)
-    const search = f.document.querySelector<HTMLInputElement>('input[aria-label="Search Language"]')!, select = f.document.querySelector<HTMLSelectElement>('select[aria-label="Language"]')!
+    const search = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Language"]')!, select = f.document.querySelector<HTMLSelectElement>('select[aria-label="Language"]')!
     search.value = 'Missing'; search.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })); await flush()
     assert.equal(select.value, 'en'); assert.match(select.closest('[data-slot="field"]')!.textContent ?? '', /No Matching Options/)
     assert.deepEqual(f.events.filter(e => e.kind === 'fieldSearchChanged').map(e => e.value), ['Missing'])
@@ -336,7 +336,7 @@ test('undocumented filtering flags cannot disable local tag title search or enab
   try {
     const tree = choices('en', [], 'French', {}, { filtering: false, searchable: true }); tree.children[0]!.children[1]!.children[0]!.props.keywords = '["Blue"]'
     f.emit(1, tree)
-    const search = f.document.querySelector<HTMLInputElement>('input[aria-label="Search Colors"]')!, select = f.document.querySelector<HTMLSelectElement>('select[aria-label="Colors"]')!
+    const search = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Colors"]')!, select = f.document.querySelector<HTMLSelectElement>('select[aria-label="Colors"]')!
     search.value = 'Blue'; search.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })); await flush()
     assert.deepEqual(Array.from(select.options).filter(o => !o.hidden).map(o => o.value), ['blue']); assert.equal(f.events.some(e => e.kind === 'fieldSearchChanged'), false)
   } finally { f.close() }

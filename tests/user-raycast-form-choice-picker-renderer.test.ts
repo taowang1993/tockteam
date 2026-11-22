@@ -61,23 +61,21 @@ async function setup(onEvent?: (event: any) => unknown) {
   const view = createUserRaycastView(document, bridge, () => {})
   document.body.append(view.element); await flush()
   document.querySelector<HTMLButtonElement>('button[data-user-raycast-action="open"]')!.click(); await flush()
+  const picker = (title: string) => {
+    const input = document.querySelector<HTMLInputElement>(`[data-slot="form-picker"] input[aria-label="${title}"]`)
+    assert.ok(input, `${title} picker is rendered`)
+    return input
+  }
+  const listbox = (title: string) => {
+    const list = document.getElementById(picker(title).getAttribute('aria-controls') ?? '')
+    assert.ok(list, `${title} listbox is rendered`)
+    return list
+  }
   return {
     dom, document, events, emit, outcome, view, applyTheme, closeRequests: () => closeRequests,
-    picker: (title: string) => { const input = document.querySelector<HTMLInputElement>(`input[role="combobox"][aria-label="Search ${title}"]`); assert.ok(input, `${title} search field is rendered`); return input },
-    listbox: (title: string) => {
-      const input = document.querySelector<HTMLInputElement>(`input[role="combobox"][aria-label="Search ${title}"]`)
-      assert.ok(input, `${title} search field is rendered`)
-      const listbox = document.getElementById(input.getAttribute('aria-controls') ?? '')
-      assert.ok(listbox, `${title} listbox is rendered`)
-      return listbox
-    },
-    options: (title: string) => {
-      const input = document.querySelector<HTMLInputElement>(`input[role="combobox"][aria-label="Search ${title}"]`)
-      assert.ok(input, `${title} search field is rendered`)
-      const listbox = document.getElementById(input.getAttribute('aria-controls') ?? '')
-      assert.ok(listbox, `${title} listbox is rendered`)
-      return [...listbox.querySelectorAll<HTMLButtonElement>('[role="option"]')]
-    },
+    picker,
+    listbox,
+    options: (title: string) => [...listbox(title).querySelectorAll<HTMLButtonElement>('[role="option"]')],
     query: (input: HTMLInputElement, value: string) => { input.value = value; input.dispatchEvent(new dom.window.Event('input', { bubbles: true })) },
     close: () => { view.dispose(); dom.window.close() },
   }
@@ -94,6 +92,30 @@ test('closed single-choice fields display the selected title and open with an em
     assert.equal(language.value, '')
     assert.deepEqual(f.options('Language').map(choice => choice.textContent), ['English', 'French'])
     assert.equal(f.events.some(event => event.kind === 'fieldSearchChanged'), false)
+  } finally { f.close() }
+})
+
+test('Form pickers keep their field titles as accessible names when opened or renamed', async () => {
+  const f = await setup()
+  try {
+    const pickers = [...f.document.querySelectorAll<HTMLInputElement>('[data-slot="form-picker"] input[role="combobox"]')]
+    const names = () => pickers.map(input => {
+      const label = input.labels?.[0]
+      assert.ok(label && label.control === input, 'each visible field label targets its combobox')
+      return input.getAttribute('aria-label') ?? label.textContent
+    })
+    assert.deepEqual(names(), ['Language', 'Colors'])
+    assert.equal(pickers[0]!.value, 'English')
+    pickers[0]!.click()
+    assert.equal(pickers[0]!.value, '')
+    assert.deepEqual(names(), ['Language', 'Colors'])
+
+    f.emit(1, formTree('en', ['red'], undefined, undefined,
+      { title: 'Preferred Language', placeholder: 'Filter languages' }, { title: 'Color Palette' }))
+    await flush()
+    assert.deepEqual(names(), ['Preferred Language', 'Color Palette'])
+    assert.equal(pickers[0]!.placeholder, 'Filter languages')
+    assert.deepEqual(chipLabels(f.document), ['Red'])
   } finally { f.close() }
 })
 
@@ -413,8 +435,8 @@ test('dismissing after compositionend also retires its trailing input', async ()
 test('form dropdown and tag picker expose searchable, accessible choice controls', async () => {
   const f = await setup()
   try {
-    const language = f.document.querySelector<HTMLInputElement>('input[role="combobox"][aria-label="Search Language"]')
-    const colors = f.document.querySelector<HTMLInputElement>('input[role="combobox"][aria-label="Search Colors"]')
+    const language = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Language"]')
+    const colors = f.document.querySelector<HTMLInputElement>('form[aria-label="Extension Form"] input[role="combobox"][aria-label="Colors"]')
     assert.ok(language, 'the dropdown has a visible, labeled search field')
     assert.ok(colors, 'the tag picker has a visible, labeled search field')
 
