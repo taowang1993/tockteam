@@ -1,0 +1,394 @@
+TAP version 13
+# Subtest: an open Form dropdown follows the height of patched and filtered options
+ok 1 - an open Form dropdown follows the height of patched and filtered options
+  ---
+  duration_ms: 115.287542
+  type: 'test'
+  ...
+# Subtest: a Form tag picker points to the open list and resets its arrow on dismissal
+ok 2 - a Form tag picker points to the open list and resets its arrow on dismissal
+  ---
+  duration_ms: 25.756458
+  type: 'test'
+  ...
+# Subtest: a Form dropdown that fits on neither side uses the larger space without covering its field
+ok 3 - a Form dropdown that fits on neither side uses the larger space without covering its field
+  ---
+  duration_ms: 25.286083
+  type: 'test'
+  ...
+# Subtest: resizing the window dismisses an open Form picker and retains its selection
+ok 4 - resizing the window dismisses an open Form picker and retains its selection
+  ---
+  duration_ms: 20.380209
+  type: 'test'
+  ...
+# Subtest: closed single-choice fields display the selected title and open with an empty query
+ok 5 - closed single-choice fields display the selected title and open with an empty query
+  ---
+  duration_ms: 15.533167
+  type: 'test'
+  ...
+# Subtest: Form pickers keep their field titles as accessible names when opened or renamed
+ok 6 - Form pickers keep their field titles as accessible names when opened or renamed
+  ---
+  duration_ms: 18.632125
+  type: 'test'
+  ...
+# Subtest: Left and Right step a closed Form dropdown without opening or searching
+ok 7 - Left and Right step a closed Form dropdown without opening or searching
+  ---
+  duration_ms: 27.395709
+  type: 'test'
+  ...
+# Subtest: closed TagPicker horizontal keys traverse selected chips in their value order and return to the query
+ok 8 - closed TagPicker horizontal keys traverse selected chips in their value order and return to the query
+  ---
+  duration_ms: 22.069667
+  type: 'test'
+  ...
+# Subtest: horizontal choice keys preserve open query editing, modifiers, composition and retired controls
+ok 9 - horizontal choice keys preserve open query editing, modifiers, composition and retired controls
+  ---
+  duration_ms: 21.469208
+  type: 'test'
+  ...
+# Subtest: Backspace on a focused selected tag removes that tag without leaving the Form
+ok 10 - Backspace on a focused selected tag removes that tag without leaving the Form
+  ---
+  duration_ms: 26.233583
+  type: 'test'
+  ...
+# Subtest: Backspace on a Form picker trigger stays in the field without changing its choice
+ok 11 - Backspace on a Form picker trigger stays in the field without changing its choice
+  ---
+  duration_ms: 13.608333
+  type: 'test'
+  ...
+# Subtest: tag Backspace preserves modifier, composition, prevented, pending, and retired ownership
+ok 12 - tag Backspace preserves modifier, composition, prevented, pending, and retired ownership
+  ---
+  duration_ms: 23.33325
+  type: 'test'
+  ...
+# Subtest: single-choice selection and Escape restore the selected title across closed patches and reopen
+ok 13 - single-choice selection and Escape restore the selected title across closed patches and reopen
+  ---
+  duration_ms: 28.6475
+  type: 'test'
+  ...
+# Subtest: remote search receives only real queries and a close reset while retaining field information and errors
+ok 14 - remote search receives only real queries and a close reset while retaining field information and errors
+  ---
+  duration_ms: 20.30525
+  type: 'test'
+  ...
+# Subtest: open single-choice IME input and patches preserve the query caret and focus
+ok 15 - open single-choice IME input and patches preserve the query caret and focus
+  ---
+  duration_ms: 19.002292
+  type: 'test'
+  ...
+# Subtest: closed picker text edits and composition start from the query instead of the selected label
+ok 16 - closed picker text edits and composition start from the query instead of the selected label
+  ---
+  duration_ms: 26.259125
+  type: 'test'
+  ...
+# Subtest: closing during an empty composition draft still resets the last committed query
+ok 17 - closing during an empty composition draft still resets the last committed query
+  ---
+  duration_ms: 20.107875
+  type: 'test'
+  ...
+# Subtest: late composition events cannot reopen a dismissed picker or submit its display label as a query
+ok 18 - late composition events cannot reopen a dismissed picker or submit its display label as a query
+  ---
+  duration_ms: 27.568583
+  type: 'test'
+  ...
+# Subtest: dismissing after compositionend also retires its trailing input
+ok 19 - dismissing after compositionend also retires its trailing input
+  ---
+  duration_ms: 19.447458
+  type: 'test'
+  ...
+# Subtest: form dropdown and tag picker expose searchable, accessible choice controls
+ok 20 - form dropdown and tag picker expose searchable, accessible choice controls
+  ---
+  duration_ms: 15.45375
+  type: 'test'
+  ...
+# Subtest: single selections close while ordered tag selections stay open and remain removable
+ok 21 - single selections close while ordered tag selections stay open and remain removable
+  ---
+  duration_ms: 444.112584
+  type: 'test'
+  ...
+# Subtest: keyboard choice navigation, Escape, focus exit, and IME input follow picker ownership
+ok 22 - keyboard choice navigation, Escape, focus exit, and IME input follow picker ownership
+  ---
+  duration_ms: 42.356375
+  type: 'test'
+  ...
+# Subtest: local fuzzy search keeps source section order and custom search callbacks leave filtering to the owner
+ok 23 - local fuzzy search keeps source section order and custom search callbacks leave filtering to the owner
+  ---
+  duration_ms: 41.342125
+  type: 'test'
+  ...
+# Subtest: large and disabled choice sets page in place and report loading and empty states
+ok 24 - large and disabled choice sets page in place and report loading and empty states
+  ---
+  duration_ms: 62.54425
+  type: 'test'
+  ...
+# Subtest: a pending form action disables choice, search, and chip controls until its outcome
+ok 25 - a pending form action disables choice, search, and chip controls until its outcome
+  ---
+  duration_ms: 26.358583
+  type: 'test'
+  ...
+# Subtest: unknown selected values retain their last visible label through option removal
+ok 26 - unknown selected values retain their last visible label through option removal
+  ---
+  duration_ms: 14.124292
+  type: 'test'
+  ...
+# Subtest: patches preserve typed queries and validation labels while submit waits for the current search
+ok 27 - patches preserve typed queries and validation labels while submit waits for the current search
+  ---
+  duration_ms: 26.334125
+  type: 'test'
+  ...
+# Subtest: retained tag removal buttons keep keyboard focus and current values through unrelated patches
+ok 28 - retained tag removal buttons keep keyboard focus and current values through unrelated patches
+  ---
+  duration_ms: 18.800959
+  type: 'test'
+  ...
+# Subtest: closing a saturated picker clears its filter and queues the owned empty search until edits drain
+ok 29 - closing a saturated picker clears its filter and queues the owned empty search until edits drain
+  ---
+  duration_ms: 72.068875
+  type: 'test'
+  ...
+# Subtest: form icons follow every palette and stale fallback decodes cannot repaint queries, pages, patches, reopen, or disposal
+ok 30 - form icons follow every palette and stale fallback decodes cannot repaint queries, pages, patches, reopen, or disposal
+  ---
+  duration_ms: 132.313125
+  type: 'test'
+  ...
+# Subtest: invalid choice icons announce owned feedback and a corrected patch clears only that feedback
+ok 31 - invalid choice icons announce owned feedback and a corrected patch clears only that feedback
+  ---
+  duration_ms: 19.999834
+  type: 'test'
+  ...
+# Subtest: Grid image and color tiles keep their body geometry and show icon accessories in a conditional metadata footer
+ok 32 - Grid image and color tiles keep their body geometry and show icon accessories in a conditional metadata footer
+  ---
+  duration_ms: 78.72775
+  type: 'test'
+  ...
+# Subtest: Grid accessory template and tint follow all eight palettes without replacing the focused tile or accessory
+ok 33 - Grid accessory template and tint follow all eight palettes without replacing the focused tile or accessory
+  ---
+  duration_ms: 48.684292
+  type: 'test'
+  ...
+# Subtest: Grid accessory fallback survives palette-only repaint and ignores stale image failures after theme, patch, reopen, and disposal
+ok 34 - Grid accessory fallback survives palette-only repaint and ignores stale image failures after theme, patch, reopen, and disposal
+  ---
+  duration_ms: 21.219417
+  type: 'test'
+  ...
+# Subtest: malformed and extra Grid accessory leaves load no accessory image and recover without clearing unrelated feedback
+ok 35 - malformed and extra Grid accessory leaves load no accessory image and recover without clearing unrelated feedback
+  ---
+  duration_ms: 27.825667
+  type: 'test'
+  ...
+# Subtest: Grid accessory tiles keep selection and keyboard navigation while their own actions still run
+ok 36 - Grid accessory tiles keep selection and keyboard navigation while their own actions still run
+  ---
+  duration_ms: 17.889583
+  type: 'test'
+  ...
+# Subtest: List accessories keep literal labels, tags and artwork beside Detail while its subtitle is hidden
+ok 37 - List accessories keep literal labels, tags and artwork beside Detail while its subtitle is hidden
+  ---
+  duration_ms: 115.896625
+  type: 'test'
+  ...
+# Subtest: accessory label and tag colors follow all eight appearances without replacing the focused row
+ok 38 - accessory label and tag colors follow all eight appearances without replacing the focused row
+  ---
+  duration_ms: 34.206833
+  type: 'test'
+  ...
+# Subtest: one owned clock updates all relative dates and stops when dates leave the view or the view is disposed
+ok 39 - one owned clock updates all relative dates and stops when dates leave the view or the view is disposed
+  ---
+  duration_ms: 23.067291
+  type: 'test'
+  ...
+# Subtest: accessory date labels distinguish recent, past and future instants
+ok 40 - accessory date labels distinguish recent, past and future instants
+  ---
+  duration_ms: 0.157708
+  type: 'test'
+  ...
+# Subtest: accessory decode fallback retains labels and ignores failures from a replaced theme or disposed view
+ok 41 - accessory decode fallback retains labels and ignores failures from a replaced theme or disposed view
+  ---
+  duration_ms: 15.525459
+  type: 'test'
+  ...
+# Subtest: malformed accessory packets stay inert and recover without clearing unrelated action feedback
+ok 42 - malformed accessory packets stay inert and recover without clearing unrelated action feedback
+  ---
+  duration_ms: 14.017417
+  type: 'test'
+  ...
+# Subtest: invalid live accessory colors report owned feedback and recover on a valid patch
+ok 43 - invalid live accessory colors report owned feedback and recover on a valid patch
+  ---
+  duration_ms: 11.320583
+  type: 'test'
+  ...
+# Subtest: accessory content preserves the selected row action and keyboard navigation
+ok 44 - accessory content preserves the selected row action and keyboard navigation
+  ---
+  duration_ms: 12.585791
+  type: 'test'
+  ...
+# Subtest: an initially empty collection initializes its delayed filter before its first item exists
+ok 45 - an initially empty collection initializes its delayed filter before its first item exists
+  ---
+  duration_ms: 79.670458
+  type: 'test'
+  ...
+# Subtest: List and Grid display their filter, seed its owned choice once, and keep search independent
+ok 46 - List and Grid display their filter, seed its owned choice once, and keep search independent
+  ---
+  duration_ms: 36.428458
+  type: 'test'
+  ...
+# Subtest: the filter uses a decorative Lucide chevron and mutually exclusive Tailwind visibility states
+ok 47 - the filter uses a decorative Lucide chevron and mutually exclusive Tailwind visibility states
+  ---
+  duration_ms: 13.802417
+  type: 'test'
+  ...
+# Subtest: a replacement command never reuses a disposed filter with the same local handle or misses its initial callback
+ok 48 - a replacement command never reuses a disposed filter with the same local handle or misses its initial callback
+  ---
+  duration_ms: 15.235833
+  type: 'test'
+  ...
+# Subtest: an outside pointer dismisses the filter without stealing focus from its target
+ok 49 - an outside pointer dismisses the filter without stealing focus from its target
+  ---
+  duration_ms: 12.594917
+  type: 'test'
+  ...
+# Subtest: closed filter panels remain hidden even when production flex styling overrides the hidden attribute
+ok 50 - closed filter panels remain hidden even when production flex styling overrides the hidden attribute
+  ---
+  duration_ms: 34.496833
+  type: 'test'
+  ...
+# Subtest: controlled filters do not seed a callback and pending choices survive older patches until acknowledged
+ok 51 - controlled filters do not seed a callback and pending choices survive older patches until acknowledged
+  ---
+  duration_ms: 14.197
+  type: 'test'
+  ...
+# Subtest: filter queries, focus and section identities survive loading patches without becoming main search edits
+ok 52 - filter queries, focus and section identities survive loading patches without becoming main search edits
+  ---
+  duration_ms: 18.547167
+  type: 'test'
+  ...
+# Subtest: keyboard opening, selection, Escape and composition stay owned by the filter rather than collection navigation
+ok 53 - keyboard opening, selection, Escape and composition stay owned by the filter rather than collection navigation
+  ---
+  duration_ms: 15.495583
+  type: 'test'
+  ...
+# Subtest: empty and literal option labels are honest, and detached filters cannot edit a replacement screen
+ok 54 - empty and literal option labels are honest, and detached filters cannot edit a replacement screen
+  ---
+  duration_ms: 11.673959
+  type: 'test'
+  ...
+# Subtest: collection actions wait for filter edits without losing their live handle during an owned redraw
+ok 55 - collection actions wait for filter edits without losing their live handle during an owned redraw
+  ---
+  duration_ms: 13.781916
+  type: 'test'
+  ...
+# Subtest: a queued collection action is refused if its handle, screen or owner retires during a filter edit
+ok 56 - a queued collection action is refused if its handle, screen or owner retires during a filter edit
+  ---
+  duration_ms: 35.565666
+  type: 'test'
+  ...
+# Subtest: a filter mounted during an action seeds its initial callback after that action is acknowledged
+ok 57 - a filter mounted during an action seeds its initial callback after that action is acknowledged
+  ---
+  duration_ms: 11.265458
+  type: 'test'
+  ...
+# Subtest: a rejected filter edit can recover without leaving its old failure message visible
+ok 58 - a rejected filter edit can recover without leaving its old failure message visible
+  ---
+  duration_ms: 13.261209
+  type: 'test'
+  ...
+# Subtest: large filters have finite visible option pages and search the whole admitted choice list
+ok 59 - large filters have finite visible option pages and search the whole admitted choice list
+  ---
+  duration_ms: 32.398208
+  type: 'test'
+  ...
+# Subtest: pointer selection and paging retain the query as first responder during control updates
+ok 60 - pointer selection and paging retain the query as first responder during control updates
+  ---
+  duration_ms: 20.111333
+  type: 'test'
+  ...
+# Subtest: owned collection patches never detach the live filter or interrupt its focused query
+ok 61 - owned collection patches never detach the live filter or interrupt its focused query
+  ---
+  duration_ms: 9.730083
+  type: 'test'
+  ...
+# Subtest: hover highlights a choice without detaching the pointer target or losing query focus
+ok 62 - hover highlights a choice without detaching the pointer target or losing query focus
+  ---
+  duration_ms: 9.264833
+  type: 'test'
+  ...
+# Subtest: mounted Back restores the filter query without replaying its initial change callback
+ok 63 - mounted Back restores the filter query without replaying its initial change callback
+  ---
+  duration_ms: 14.618208
+  type: 'test'
+  ...
+# Subtest: closing a view rejects late dropdown interactions without sending more events
+ok 64 - closing a view rejects late dropdown interactions without sending more events
+  ---
+  duration_ms: 7.780916
+  type: 'test'
+  ...
+1..64
+# tests 64
+# suites 0
+# pass 64
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3589.072416

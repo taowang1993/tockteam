@@ -1,0 +1,37 @@
+TAP version 13
+# Subtest: resizing the window dismisses an open Form picker and retains its selection
+not ok 1 - resizing the window dismisses an open Form picker and retains its selection
+  ---
+  duration_ms: 98.2805
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-form-choice-picker-renderer.test.ts:147:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   "Failed to execute 'contains' on 'Node': parameter 1 is not of type 'Node'."
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "Failed to execute 'contains' on 'Node': parameter 1 is not of type 'Node'."
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-form-choice-picker-renderer.test.ts:155:12)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 429.02075

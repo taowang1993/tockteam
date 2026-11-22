@@ -1,0 +1,32 @@
+'use strict'
+const React = require('react')
+const { Form } = require('@raycast/api')
+
+const shortChoices = [
+  ['short-a', 'Short Choice A'],
+  ['short-b', 'Short Choice B'],
+]
+const longChoices = Array.from({ length: 14 }, (_, index) => {
+  const number = String(index + 1).padStart(2, '0')
+  return [`long-${number}`, `Long Choice ${number}`]
+})
+
+exports.default = function FormPickerPlacementFixture() {
+  const [shortValue, setShortValue] = React.useState('short-a')
+  const [longValue, setLongValue] = React.useState('long-01')
+  const [changes, setChanges] = React.useState(0)
+  return React.createElement(Form, null,
+    React.createElement(Form.Description, { text: `Changes ${changes}; selected ${shortValue} / ${longValue}` }),
+    React.createElement(Form.Dropdown, {
+      id: 'short-choice', title: 'Short Choice', value: shortValue,
+      onChange: value => { setShortValue(value); setChanges(count => count + 1) },
+    }, shortChoices.map(([value, title]) => React.createElement(Form.Dropdown.Item, { key: value, value, title }))),
+    ...Array.from({ length: 16 }, (_, index) => React.createElement(Form.Description, {
+      key: `layout-${index + 1}`, text: `Layout Sample ${String(index + 1).padStart(2, '0')}`,
+    })),
+    React.createElement(Form.Dropdown, {
+      id: 'long-choice', title: 'Long Choice', value: longValue,
+      onChange: value => { setLongValue(value); setChanges(count => count + 1) },
+    }, longChoices.map(([value, title]) => React.createElement(Form.Dropdown.Item, { key: value, value, title }))),
+  )
+}

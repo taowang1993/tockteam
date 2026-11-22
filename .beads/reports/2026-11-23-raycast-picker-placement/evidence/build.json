@@ -1,0 +1,498 @@
+{
+  "schema": "owned-current-release-build-root-acceptance/v1",
+  "task": "tockteam-qwzg.7",
+  "head": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "createdAt": "2026-11-22T21:05:15.629Z",
+  "sourceGateProof": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/source-suite.noindex-39ccba43/root-terminal-acceptance.json",
+    "sha256": "834605694848a89c9154649c95e407f983f0d7cb6b5acbc702c5dbb32b0aa486"
+  },
+  "sourceGateDetails": {
+    "bytes": 2307,
+    "pass": 7577,
+    "skipped": 49,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "currentProductSourceHead": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "previousAcceptedBuildHead": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+  "sourceDeltaFromPreviousBuild": [
+    ".agents/references/tocklauncher.md",
+    "src/launcher-user-raycast-fields.ts",
+    "tests/user-raycast-form-choice-picker-renderer.test.ts"
+  ],
+  "sourceDeltaPaths": {
+    "bytes": 13536,
+    "sha256": "db66d7a5861c0b0bb00005fa723ad4217aa5f9d2b6b855f42e7dd79cc752ccae",
+    "total": 73,
+    "reportPaths": 70
+  },
+  "productLineage": {
+    "previousBuildHead": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+    "productHead": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+    "laterHead": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+    "previousBuildAfter": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/after.json",
+      "sha256": "5957b39a6b7aba4dc8e842ad21ff8f8cebafc1fa1f83a2bb5636e6a558bd2c91"
+    }
+  },
+  "inputs": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/input-manifest.json",
+    "sha256": "b03c47776aa5837fbcd67a83dd431ee79c530580e4c037f004058dae70300810",
+    "entries": 139463
+  },
+  "measuredDistDelta": {
+    "bytes": 1290,
+    "sha256": "cc614391660b1018353b0ebf3b25c8828c3476b66190d1344ac5cee550a105c3",
+    "paths": [
+      "dist/launcher.css",
+      "dist/launcher.js",
+      "dist/launcher.js.map"
+    ]
+  },
+  "inputManifestDetails": {
+    "bytes": 34331182
+  },
+  "buildAndStagePassed": true,
+  "buildReproducedExactly": true,
+  "allSourceDependenciesSdkAndDshCachePreserved": true,
+  "nodePreserved": true,
+  "allOriginalHandlesTerminalAndConsumed": true,
+  "distEntries": 226,
+  "distFiles": 208,
+  "distChanged": [
+    "dist/launcher.css",
+    "dist/launcher.js",
+    "dist/launcher.js.map"
+  ],
+  "distChangeDetails": [
+    {
+      "path": "dist/launcher.css",
+      "before": {
+        "path": "dist/launcher.css",
+        "kind": "file",
+        "mode": 33188,
+        "bytes": 1568811,
+        "sha256": "ccf61e659eced1fcb35f4a23f19c5e6649220355b1b8a7a288695d328caccb46"
+      },
+      "after": {
+        "path": "dist/launcher.css",
+        "kind": "file",
+        "mode": 33188,
+        "bytes": 1569280,
+        "sha256": "ea910541390a19d3ed130a7e4db70f8798d9149978cd1963ac63bf5b4581a509"
+      }
+    },
+    {
+      "path": "dist/launcher.js",
+      "before": {
+        "path": "dist/launcher.js",
+        "kind": "file",
+        "mode": 33188,
+        "bytes": 1180091,
+        "sha256": "922cd52e7f74dddf18debcc32e5e93d701647dc3454b469aa38b28b8685c0499"
+      },
+      "after": {
+        "path": "dist/launcher.js",
+        "kind": "file",
+        "mode": 33188,
+        "bytes": 1180553,
+        "sha256": "e975c4863934b3d987c681989b42bc41fbc75cd84513df1511a730f57d69c7b2"
+      }
+    },
+    {
+      "path": "dist/launcher.js.map",
+      "before": {
+        "path": "dist/launcher.js.map",
+        "kind": "file",
+        "mode": 33188,
+        "bytes": 2254903,
+        "sha256": "48b395195496a2faf5969c71e731228a49eae06bbd6a80e4341e1aa02f3167b2"
+      },
+      "after": {
+        "path": "dist/launcher.js.map",
+        "kind": "file",
+        "mode": 33188,
+        "bytes": 2255650,
+        "sha256": "ecd5880acb1340459b4469a93eb02f8de523e83e34d829ce7d80ea7a55b7d83b"
+      }
+    }
+  ],
+  "distChangeReasons": [
+    {
+      "path": "dist/launcher.css",
+      "reason": "The CSS adds Tailwind's transform utility plus initialization and declarations for five rotate/skew custom properties. Removing those seven additions reproduces the accepted CSS bytes exactly."
+    },
+    {
+      "path": "dist/launcher.js",
+      "reason": "The reviewed picker placement implementation is bundled into the launcher JavaScript."
+    },
+    {
+      "path": "dist/launcher.js.map",
+      "reason": "The launcher source map records the changed JavaScript bundle."
+    }
+  ],
+  "trustedExtensionBuilds": [
+    {
+      "extensionId": "google-translate",
+      "command": "translate",
+      "metadata": {
+        "path": "dist/trusted-raycast/build.json",
+        "bytes": 516,
+        "sha256": "e6395c095bc8c40fac6573021ac68f2b842df7f811f1d7b68b6b83e46c83ef72"
+      },
+      "child": {
+        "path": "dist/trusted-raycast/child.mjs",
+        "bytes": 427973,
+        "sha256": "92f66cbfeb26911ffb2a817c71d6cde1611be0194e86714b98cca56f24010cdb"
+      },
+      "childDigestMatchesMetadata": true,
+      "baselineMetadataSha256": "cfede6236026529eda29e88bc03e5006779801e2687b7571c64c7b800f5b06d7",
+      "currentMetadataAttestationRecomputed": true,
+      "childAndMetadataUnchangedFromAccepted49dd": true,
+      "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "metadataSha256": "cfede6236026529eda29e88bc03e5006779801e2687b7571c64c7b800f5b06d7"
+    },
+    {
+      "extensionId": "can-i-use",
+      "command": "index",
+      "metadata": {
+        "path": "dist/trusted-raycast-can-i-use/build.json",
+        "bytes": 505,
+        "sha256": "ff35dbad8ba3dacde41dd0181a839b61ac0089f347bf0d8bd2135a955637efba"
+      },
+      "child": {
+        "path": "dist/trusted-raycast-can-i-use/child.mjs",
+        "bytes": 269526,
+        "sha256": "28e9f1bcccd2fe545a247df0a110b53c6085dcdf61658f302d49559cbcde4d34"
+      },
+      "childDigestMatchesMetadata": true,
+      "baselineMetadataSha256": "874ce7a7577389c65c2754bbb804c78df476b5d286fd9d098d8c4675f06785ac",
+      "currentMetadataAttestationRecomputed": true,
+      "childAndMetadataUnchangedFromAccepted49dd": true,
+      "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "metadataSha256": "874ce7a7577389c65c2754bbb804c78df476b5d286fd9d098d8c4675f06785ac"
+    },
+    {
+      "extensionId": "kaomoji-search",
+      "command": "index",
+      "metadata": {
+        "path": "dist/trusted-raycast-kaomoji/build.json",
+        "bytes": 510,
+        "sha256": "aa1cdf14d47c7c2c6cd0061bf43b26395a42d0f47bb20ad061570530af7dd301"
+      },
+      "child": {
+        "path": "dist/trusted-raycast-kaomoji/child.mjs",
+        "bytes": 342170,
+        "sha256": "bae228467851256cf2d2f460b636f21bb7dbd85faedf34e25d90beb9758bf0c8"
+      },
+      "childDigestMatchesMetadata": true,
+      "baselineMetadataSha256": "b62daaf420702f7c3bbaab52e9fa4b711d18ef471f183eee6b026c1535295284",
+      "currentMetadataAttestationRecomputed": true,
+      "childAndMetadataUnchangedFromAccepted49dd": true,
+      "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "metadataSha256": "b62daaf420702f7c3bbaab52e9fa4b711d18ef471f183eee6b026c1535295284"
+    }
+  ],
+  "stageEntries": 292383,
+  "removedStage": 0,
+  "changedStage": [],
+  "guardedQuickStage": {
+    "passed": true,
+    "dshVersion": "0.1.2-rc.1",
+    "sourceMarker": "npm:0.1.2-rc.1:sha512-RPq48TzxvwpdT9/7W1tbhZDBMmeK+bxDrX9cqQC27Wx/LqtgJF8PSa3b3xriU8oxtvhwYmk21w2cej3uMQrnVA==",
+    "guarded": {
+      "assembly": "/Users/taowang/projects/tockteam/.cache/dsh-source/npm-0.1.2-rc.1/assembly-31935-1793331190157",
+      "cacheEntries": 16,
+      "cacheSha256": "1f1fa704b95e300648bed0662354851713be37c1a95c7ae660032fde4a675c7a",
+      "stageSource": {
+        "path": "/Users/taowang/projects/tockteam/scripts/stage-dsh.mjs",
+        "sha256": "48cf4a4ce867b467c01017a1c62b6ccee4301bf062406fd9fcb1c3705cbdefda"
+      }
+    },
+    "ordinaryStageCommandExecuted": false,
+    "cacheResolverExecuted": false,
+    "inMemoryStageTransform": {
+      "path": "/Users/taowang/projects/tockteam/scripts/stage-dsh.mjs",
+      "originalSha256": "48cf4a4ce867b467c01017a1c62b6ccee4301bf062406fd9fcb1c3705cbdefda",
+      "transformedSha256": "4eac942c9ebb6f23100d240133e9838e7e10fc4cb437f6693b109f4f17b02359",
+      "edits": [
+        "fixed-existing-npm-assembly-binding",
+        "refuse-full-stage-fallback"
+      ]
+    },
+    "hookDeregistered": true
+  },
+  "phases": [
+    {
+      "phase": "before",
+      "originalToolHandle": 3313,
+      "initialChunk": "33d682",
+      "terminalChunk": "c014d0",
+      "outerExitCode": 0,
+      "inner": {
+        "code": 0,
+        "signal": null
+      },
+      "actors": 6,
+      "originalGroupRetired": true,
+      "temporaryRetired": true,
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/supervisor-before.stdout.log",
+        "bytes": 453,
+        "sha256": "fe2e6aa33e05a8558ecb9def4c8bff4680d831fede85d4cf3d72245f8537c746",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/supervisor-before.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/before.json",
+        "sha256": "a112e54d22d55aadb11aec2550d44902dff40ed8710a832d232e96d848795167"
+      },
+      "supervisor": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/supervisor-before.json",
+        "bytes": 6631,
+        "sha256": "54b26ed3b5b82b784f60798bb84a61f904e6f620fa7427eb675c10d4e83b07f7"
+      },
+      "worker": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/before.json",
+        "bytes": 108661634,
+        "sha256": "a112e54d22d55aadb11aec2550d44902dff40ed8710a832d232e96d848795167"
+      }
+    },
+    {
+      "phase": "build1",
+      "originalToolHandle": 99887,
+      "initialChunk": "229344",
+      "terminalChunk": "c3f39e",
+      "outerExitCode": 0,
+      "inner": {
+        "code": 0,
+        "signal": null
+      },
+      "actors": 20,
+      "originalGroupRetired": true,
+      "temporaryRetired": true,
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/supervisor-build1.stdout.log",
+        "bytes": 448,
+        "sha256": "a6e9e23193dd4474d7b364ed197e6511cdde01d77403e96c363eba122037f9cb",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/supervisor-build1.stderr.log",
+        "bytes": 3268,
+        "sha256": "16c6d6db91fcd084acc11bf90420f2226981b542d8e055535a2ca74d7a05e559",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/build1.json",
+        "sha256": "e84f8af9fc2b4a377a99aeb3de781907f7875abd1eaa454d600601876aca8d47"
+      },
+      "supervisor": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/supervisor-build1.json",
+        "bytes": 39992,
+        "sha256": "795e3a45c1c4af6342dc7e627dff9e6c632820a1541c4dfd85290e2454d08b45"
+      },
+      "worker": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/build1.json",
+        "bytes": 57153,
+        "sha256": "e84f8af9fc2b4a377a99aeb3de781907f7875abd1eaa454d600601876aca8d47"
+      }
+    },
+    {
+      "phase": "build2",
+      "originalToolHandle": 32972,
+      "initialChunk": "3ee3cb",
+      "terminalChunk": "9fb86e",
+      "outerExitCode": 0,
+      "inner": {
+        "code": 0,
+        "signal": null
+      },
+      "actors": 21,
+      "originalGroupRetired": true,
+      "temporaryRetired": true,
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/supervisor-build2.stdout.log",
+        "bytes": 447,
+        "sha256": "795aa0e03018b102186a2a643c22e3bd126b37219a86360ec0bdb42f631c332d",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/supervisor-build2.stderr.log",
+        "bytes": 3269,
+        "sha256": "b11fe34cb050ed9322dc734219fb43f66af90889c9a0c3d5b16f76b25fad589e",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/build2.json",
+        "sha256": "11f4713d7f59d134e1a853854985bb3cc985ebe4c1418dac04823b547af9f79e"
+      },
+      "supervisor": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/supervisor-build2.json",
+        "bytes": 38795,
+        "sha256": "0199774fd7c970c39b97b9832b041631de1a90c800a0b16bc4924d108cc948c1"
+      },
+      "worker": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/build2.json",
+        "bytes": 57152,
+        "sha256": "11f4713d7f59d134e1a853854985bb3cc985ebe4c1418dac04823b547af9f79e"
+      }
+    },
+    {
+      "phase": "stage",
+      "originalToolHandle": 85475,
+      "initialChunk": "6d4df5",
+      "terminalChunk": "8e468d",
+      "outerExitCode": 0,
+      "inner": {
+        "code": 0,
+        "signal": null
+      },
+      "actors": 5,
+      "originalGroupRetired": true,
+      "temporaryRetired": true,
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/supervisor-stage.stdout.log",
+        "bytes": 565,
+        "sha256": "9956997b963f545e3745a8e74c2f95d0d72fb1b4795d2439da31a9ed161cf79f",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/supervisor-stage.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "quick": {
+        "dshVersion": "0.1.2-rc.1",
+        "sourceMarker": "npm:0.1.2-rc.1:sha512-RPq48TzxvwpdT9/7W1tbhZDBMmeK+bxDrX9cqQC27Wx/LqtgJF8PSa3b3xriU8oxtvhwYmk21w2cej3uMQrnVA==",
+        "guarded": {
+          "assembly": "/Users/taowang/projects/tockteam/.cache/dsh-source/npm-0.1.2-rc.1/assembly-31935-1793331190157",
+          "cacheEntries": 16,
+          "cacheSha256": "1f1fa704b95e300648bed0662354851713be37c1a95c7ae660032fde4a675c7a",
+          "stageSource": {
+            "path": "/Users/taowang/projects/tockteam/scripts/stage-dsh.mjs",
+            "sha256": "48cf4a4ce867b467c01017a1c62b6ccee4301bf062406fd9fcb1c3705cbdefda"
+          }
+        },
+        "ordinaryStageCommandExecuted": false,
+        "cacheResolverExecuted": false,
+        "inMemoryStageTransform": {
+          "path": "/Users/taowang/projects/tockteam/scripts/stage-dsh.mjs",
+          "originalSha256": "48cf4a4ce867b467c01017a1c62b6ccee4301bf062406fd9fcb1c3705cbdefda",
+          "transformedSha256": "4eac942c9ebb6f23100d240133e9838e7e10fc4cb437f6693b109f4f17b02359",
+          "edits": [
+            "fixed-existing-npm-assembly-binding",
+            "refuse-full-stage-fallback"
+          ]
+        },
+        "hookDeregistered": true
+      },
+      "quickBranchPassed": true,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/stage.json",
+        "sha256": "3b321fb54044639d2afe8a8cf1624f037d36a599e50640c9836b57ce5432518d"
+      },
+      "supervisor": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/supervisor-stage.json",
+        "bytes": 6605,
+        "sha256": "738cc74f23b2d5d39fc65f83d92d54e63d244f8b000846b98d34881dc7467ab0"
+      },
+      "worker": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/stage.json",
+        "bytes": 2077,
+        "sha256": "3b321fb54044639d2afe8a8cf1624f037d36a599e50640c9836b57ce5432518d"
+      }
+    },
+    {
+      "phase": "after",
+      "originalToolHandle": 54964,
+      "initialChunk": "df6df9",
+      "terminalChunk": "68b34b",
+      "outerExitCode": 0,
+      "inner": {
+        "code": 0,
+        "signal": null
+      },
+      "actors": 3,
+      "originalGroupRetired": true,
+      "temporaryRetired": true,
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/supervisor-after.stdout.log",
+        "bytes": 483,
+        "sha256": "5d4e774cd03cf4ff4f6d99bc34153de0ebaee97e14aad64f463a7dffacaa6f9a",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/supervisor-after.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/after.json",
+        "sha256": "c7dc30b9a6c58b10b489b4ed90cf3466d9f25e3090c29b370deba0525e435b99"
+      },
+      "supervisor": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/supervisor-after.json",
+        "bytes": 6016,
+        "sha256": "c204c114788b097c5cd1e9a1ed94e093aab0fda89f513681fa0a0cec6acca095"
+      },
+      "worker": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/after.json",
+        "bytes": 108661629,
+        "sha256": "c7dc30b9a6c58b10b489b4ed90cf3466d9f25e3090c29b370deba0525e435b99"
+      }
+    }
+  ],
+  "baseline": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/after.json",
+    "bytes": 108661641,
+    "sha256": "5957b39a6b7aba4dc8e842ad21ff8f8cebafc1fa1f83a2bb5636e6a558bd2c91",
+    "distEntries": 226,
+    "stageEntries": 292383
+  },
+  "rootReview": {
+    "allThreeReferencesApplied": true,
+    "remainingMaterialFindings": 0
+  },
+  "independentArtifactReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/independent-build-review.json",
+    "sha256": "a22c7058dabc1b301ded47b00f34da9e4aff7af9eb9aecc51d2d42df3a42d6a2",
+    "remainingMaterialFindings": 0,
+    "allThreeReferencesApplied": true,
+    "scopeLimit": "Reviewed the pinned source gate, five original build phases, complete dist and stage snapshots, exact 49dd baseline comparison, and resource/retirement receipts. This attests only to deterministic build artifacts and cleanup; it does not attest to signing, package contents, installation, runtime UI behavior, or native acceptance."
+  },
+  "packageExecuted": false,
+  "installedAppChanged": false,
+  "wholeGoalComplete": false,
+  "limits": [
+    "This receipt covers the full source build and guarded quick-stage phases only.",
+    "It does not claim package, installed-application, native-effect, or whole-goal completion."
+  ]
+}

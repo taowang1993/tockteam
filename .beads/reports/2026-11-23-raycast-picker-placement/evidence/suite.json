@@ -1,0 +1,67 @@
+{
+  "task": "tockteam-qwzg.7",
+  "component": "tockteam-qwzg.8.3.5",
+  "head": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "originalHandle": 14905,
+  "initialChunk": "f28e64",
+  "terminalChunk": "7bd89d",
+  "originalOuterExitCode": 1,
+  "innerTerminal": {
+    "code": 0,
+    "signal": null
+  },
+  "counts": {
+    "tests": 7626,
+    "pass": 7577,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0
+  },
+  "sourceGateAccepted": true,
+  "originalOuterFailurePreserved": "The test child passed. Separate receipt-bound cleanup removed the exact owned temporary files retained by the original supervisor.",
+  "originalActorCount": 2411,
+  "originalGroupRetired": true,
+  "temporaryRetired": true,
+  "retirementChunk": "4f095a",
+  "retiredEntries": 1490,
+  "retiredPidsRequeried": false,
+  "protected": {
+    "tracked": 17595,
+    "outputs": 208,
+    "staged": 5,
+    "changes": {
+      "tracked": [],
+      "outputs": [],
+      "staged": []
+    },
+    "newCacheRoots": [],
+    "missingCacheRoots": []
+  },
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "scope": "1084 eligible source files of 1087 default files.",
+  "receiptSha256": "108dcbd85584124ea26e3397fe398fa116eed70c8527108da8423a4a50fb3a0c",
+  "retirementSha256": "1c34182fc04eec0403ecb22404cf80bcab5142c1797dd23fd7f292b0c87d3041",
+  "observation": {
+    "samplesTaken": 797,
+    "maximumScanMs": 43.74204099999042,
+    "monitorFailure": null,
+    "observerFailure": null
+  },
+  "previousAcceptedSourceGate": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/prepared-source-suite.noindex-pAW9GU/root-terminal-acceptance.json",
+    "sha256": "d6ad950cfa5f118b5e461bb3f058d8b3ae34a98c42c657ef43d932e982c241c7",
+    "head": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+    "component": "tockteam-qwzg.8.9.31",
+    "tests": 7622,
+    "pass": 7573,
+    "fail": 0,
+    "skipped": 49,
+    "originalGroupRetired": true,
+    "temporaryRetired": true
+  }
+}

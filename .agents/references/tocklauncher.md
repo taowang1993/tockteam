@@ -198,6 +198,8 @@ For a running extension, `environment.appearance` captures the appearance at com
 
 List rows and Form dropdowns also follow the current theme. The signed 49dd renderer switched both the selected value’s icon and the open option’s icon without moving keyboard focus. The same extension then handled the new selection. These six screenshots use controlled theme changes in headless Chromium. [List and Form Dropdown Images](../../.beads/reports/2026-11-23-raycast-list-and-picker-appearance/report.md)
 
+Form dropdowns, tag pickers and List and Grid filters place their choices below the field when the visible options fit. A longer list can open above, and its arrow points toward the options. Filtering an open list updates its position while the search field keeps focus. Resizing the window dismisses it and preserves the selected value. [Picker Placement and Screenshots](../../.beads/reports/2026-11-23-raycast-picker-placement/report.md)
+
 `Action.OpenWith` and its legacy name `OpenWithAction` present an application chooser. In the native macOS check, both sent the selected test document to the chosen viewer, once per action. [Native Open With Verification](../../.beads/reports/2026-11-21-raycast-native-open-with/report.md)
 
 Reviewed extensions run with the launching account's local authority. The recorded controls apply to the exact reviewed outputs and calls in these checks. Live provider sessions and physical native presentation have separate acceptance gates. Linear exceeded the installed bundle limits at admission. [Build Admission](../../.beads/reports/2026-10-29-raycast-reviewed-builds.json)

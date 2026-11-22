@@ -1,0 +1,12 @@
+{
+  "name": "form-picker-placement-fixture",
+  "title": "Form Picker Placement Fixture",
+  "author": "First-Party Test",
+  "commands": [
+    {
+      "name": "placement",
+      "title": "Check Form Picker Placement",
+      "mode": "view"
+    }
+  ]
+}

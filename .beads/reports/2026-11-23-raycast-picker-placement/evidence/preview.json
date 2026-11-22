@@ -1,0 +1,291 @@
+{
+  "schema": "form-picker-placement-headless/v1",
+  "phase": "candidate",
+  "head": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "scope": "Current twice-built launcher JavaScript and CSS with unchanged HTML and assets from the previous signed package; real UserRaycastManager child renders a fixed local Form fixture. No app window, OS appearance, or system input.",
+  "package": {
+    "result": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-q17wcl/result.json",
+    "resultSha256": "e3486865a1e9d6afc04960e8029a06c9a08a5553cc68319807547655a5ecbc21",
+    "acceptance": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/49dd-package-stage.2KGiPz/package-tools/root-package-acceptance.json",
+    "acceptanceSha256": "4f5c748e090244aa62f03ec145d6170313b6905fd1cb9f8a4610d2cf00700d42",
+    "asarSha256": "13a4534bf9462a6b266059a7c5020feba4fb1df8be501e70c1fb17f07b2f3df0",
+    "launcherSha256": "922cd52e7f74dddf18debcc32e5e93d701647dc3454b469aa38b28b8685c0499"
+  },
+  "source": {
+    "path": "/Users/taowang/projects/tockteam/src/launcher-user-raycast-fields.ts",
+    "sha256": "294b9918546eb3648cad8e25e080f4b0e5dcf2b55f07a1af6be97b79fc91de9f"
+  },
+  "browser": {
+    "themeProjection": {
+      "mode": "dark",
+      "skinId": null,
+      "revision": 0
+    },
+    "cssColorScheme": "dark",
+    "executable": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "sha256": "b1d31c829102c02c86f7d2613e9a6e561aae24fb378589a8d34361100a624a36",
+    "viewport": {
+      "width": 1512,
+      "height": 949,
+      "deviceScaleFactor": 2
+    },
+    "colorScheme": "dark",
+    "skinId": null,
+    "externalRequests": [],
+    "knownWarnings": [
+      "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
+    ]
+  },
+  "fixture": {
+    "manifest": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/current-browser-preview/fixture/package.json",
+    "command": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/current-browser-preview/fixture/placement.js",
+    "manifestSha256": "3a1a401459681849d10b2c52ec924d0eef0c8d946c0f07671bbe5001dbc2475c",
+    "commandSha256": "c7d3686f17d56a1558473f01ce636d8a05e943e20d0777ee94061c2ec300bffe",
+    "callbackCount": 2,
+    "fieldChangedValues": [
+      "short-b",
+      "long-14"
+    ],
+    "selected": {
+      "short": "short-b",
+      "long": "long-14"
+    }
+  },
+  "worker": {
+    "childPid": 94918,
+    "sessionId": "42b87286-80e4-4de3-90cf-63f13ad64f88"
+  },
+  "states": [
+    {
+      "label": "short-below",
+      "viewport": {
+        "width": 1512,
+        "height": 949
+      },
+      "control": {
+        "x": 17,
+        "y": 171,
+        "top": 171,
+        "right": 1495,
+        "bottom": 209,
+        "left": 17,
+        "width": 1478,
+        "height": 38
+      },
+      "panel": {
+        "x": 1135,
+        "y": 213,
+        "top": 213,
+        "right": 1495,
+        "bottom": 287,
+        "left": 1135,
+        "width": 360,
+        "height": 74
+      },
+      "list": {
+        "x": 1144,
+        "y": 222,
+        "top": 222,
+        "right": 1486,
+        "bottom": 278,
+        "left": 1144,
+        "width": 342,
+        "height": 56
+      },
+      "options": [
+        "Short Choice A",
+        "Short Choice B"
+      ],
+      "active": true,
+      "expanded": "true",
+      "chevronTransform": "none",
+      "chevronMatrix": {
+        "a": 1,
+        "b": 0,
+        "c": 0,
+        "d": 1
+      },
+      "chevronPath": "m6 9 6 6 6-6",
+      "screenshot": "short-below.png",
+      "screenshotSha256": "cf39b82532fb0ecc30db1d49ceabb388ff58e0e0a805d743e418c7385170280b",
+      "pngDimensions": {
+        "width": 3024,
+        "height": 1898
+      }
+    },
+    {
+      "label": "long-above",
+      "viewport": {
+        "width": 1512,
+        "height": 949
+      },
+      "control": {
+        "x": 17,
+        "y": 757,
+        "top": 757,
+        "right": 1495,
+        "bottom": 795,
+        "left": 17,
+        "width": 1478,
+        "height": 38
+      },
+      "panel": {
+        "x": 1135,
+        "y": 433,
+        "top": 433,
+        "right": 1495,
+        "bottom": 753,
+        "left": 1135,
+        "width": 360,
+        "height": 320
+      },
+      "list": {
+        "x": 1144,
+        "y": 442,
+        "top": 442,
+        "right": 1486,
+        "bottom": 834,
+        "left": 1144,
+        "width": 342,
+        "height": 392
+      },
+      "options": [
+        "Long Choice 01",
+        "Long Choice 02",
+        "Long Choice 03",
+        "Long Choice 04",
+        "Long Choice 05",
+        "Long Choice 06",
+        "Long Choice 07",
+        "Long Choice 08",
+        "Long Choice 09",
+        "Long Choice 10",
+        "Long Choice 11",
+        "Long Choice 12",
+        "Long Choice 13",
+        "Long Choice 14"
+      ],
+      "active": true,
+      "expanded": "true",
+      "chevronTransform": "matrix(-1, 0, 0, -1, 0, 0)",
+      "chevronMatrix": {
+        "a": -1,
+        "b": 0,
+        "c": 0,
+        "d": -1
+      },
+      "chevronPath": "m6 9 6 6 6-6",
+      "screenshot": "long-above.png",
+      "screenshotSha256": "2394a4c28f66b550483cc61998eb5195f03da69ea388bf46d33c7dd5f465eaa9",
+      "pngDimensions": {
+        "width": 3024,
+        "height": 1898
+      }
+    },
+    {
+      "label": "filtered-short-below",
+      "viewport": {
+        "width": 1512,
+        "height": 949
+      },
+      "control": {
+        "x": 17,
+        "y": 757,
+        "top": 757,
+        "right": 1495,
+        "bottom": 795,
+        "left": 17,
+        "width": 1478,
+        "height": 38
+      },
+      "panel": {
+        "x": 1135,
+        "y": 799,
+        "top": 799,
+        "right": 1495,
+        "bottom": 845,
+        "left": 1135,
+        "width": 360,
+        "height": 46
+      },
+      "list": {
+        "x": 1144,
+        "y": 808,
+        "top": 808,
+        "right": 1486,
+        "bottom": 836,
+        "left": 1144,
+        "width": 342,
+        "height": 28
+      },
+      "options": [
+        "Long Choice 14"
+      ],
+      "active": true,
+      "expanded": "true",
+      "chevronTransform": "none",
+      "chevronMatrix": {
+        "a": 1,
+        "b": 0,
+        "c": 0,
+        "d": 1
+      },
+      "chevronPath": "m6 9 6 6 6-6",
+      "screenshot": "filtered-short-below.png",
+      "screenshotSha256": "3f62dad130c160314e9525696fbd527a6a15c6db6f3332e81533533974f4bbad",
+      "pngDimensions": {
+        "width": 3024,
+        "height": 1898
+      }
+    }
+  ],
+  "errors": [],
+  "cleanup": {
+    "managerClosed": true,
+    "browserClosed": true,
+    "serverClosed": true,
+    "profileRemoved": true,
+    "runtimeRemoved": true,
+    "fixtureCopyRemoved": true,
+    "supportRemoved": true
+  },
+  "checksPassed": true,
+  "build": {
+    "head": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+    "launcherSha256": "e975c4863934b3d987c681989b42bc41fbc75cd84513df1511a730f57d69c7b2",
+    "build2Sha256": "11f4713d7f59d134e1a853854985bb3cc985ebe4c1418dac04823b547af9f79e",
+    "cssSha256": "ea910541390a19d3ed130a7e4db70f8798d9149978cd1963ac63bf5b4581a509"
+  },
+  "sharedSourceBindings": [
+    {
+      "path": "src/user-raycast-install.ts",
+      "sha256": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "sha256": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c"
+    },
+    {
+      "path": "src/user-raycast-child.ts",
+      "sha256": "8a105382fa130bbbe615a07a5919168f582b22f3da1ff3a1f89bbcf8296c447d"
+    },
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "sha256": "1c2a961d183f720f951f9fb53ed3b5be3cabfecf02854b9048a967b4facc2cc9"
+    },
+    {
+      "path": "src/launcher-contract.ts",
+      "sha256": "787d55e6e5b4bc7c86fa3f4d2aea9deaf03045f3516424b544a15598309e6b16"
+    },
+    {
+      "path": "scripts/user-raycast-build.mjs",
+      "sha256": "3ae3238c82eb6fa1cc72ea00f002422c51501e064abfb01f36119d5099bac212"
+    },
+    {
+      "path": "plugins/trusted-raycast/vendor/google-translate.tar",
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    }
+  ],
+  "expectedDefectObserved": false,
+  "externalRequests": []
+}

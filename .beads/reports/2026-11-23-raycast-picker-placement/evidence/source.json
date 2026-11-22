@@ -1,0 +1,161 @@
+{
+  "head": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "parent": "3186aedba607a2f16fe8e38aea34fa760d658883",
+  "sourceHashes": {
+    "src/launcher-user-raycast-fields.ts": {
+      "before": "1a2d57b45590a8958750c95911354bcc41e0a1d1cfb140cb76d2526e1ae8ed9d",
+      "after": "294b9918546eb3648cad8e25e080f4b0e5dcf2b55f07a1af6be97b79fc91de9f"
+    },
+    "tests/user-raycast-form-choice-picker-renderer.test.ts": {
+      "before": "4fbe2a66bddfd822bddcb4174a6a1ff1d4f9dbccba78e568802a305df724fb21",
+      "after": "1fa3251628b4cf183dd9efc0376b8a93413e1b0d565e6a620e91444ddf26a97c"
+    }
+  },
+  "reference": {
+    "commit": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "path": "docs/features/extensions.md",
+    "line": 364
+  },
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "checks": [
+    {
+      "name": "Placement failures",
+      "phase": "before fix",
+      "argv": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-name-pattern=an open Form dropdown follows|a Form tag picker points|a Form dropdown that fits",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ],
+      "terminal": {
+        "chunk": "96cbda",
+        "exit": 1
+      },
+      "evidence": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/placement-red.tap",
+        "bytes": 2698,
+        "sha256": "f843797408c1df5f102ff6defbdf03d67567e7feca4e73c7e3dc9984831bb1cc",
+        "counts": {
+          "tests": 3,
+          "pass": 0,
+          "fail": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "name": "Placement after fix",
+      "phase": "after placement fix",
+      "argv": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-name-pattern=an open Form dropdown follows|a Form tag picker points|a Form dropdown that fits",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ],
+      "terminal": {
+        "chunk": "95d965",
+        "exit": 0
+      },
+      "evidence": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/placement-green.tap",
+        "bytes": 805,
+        "sha256": "2a99902f9e0e027dc7f992a3f2a7f0a51c91a89bc36ee7649ebb4d93ff3fa273",
+        "counts": {
+          "tests": 3,
+          "pass": 3,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "name": "Resize exception",
+      "phase": "before resize fix",
+      "argv": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-name-pattern=resizing the window dismisses",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ],
+      "terminal": {
+        "chunk": "f96885",
+        "exit": 1
+      },
+      "evidence": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/resize-red.tap",
+        "bytes": 1153,
+        "sha256": "1d026433f2e5a293592a2e76868e3874eb3305219cacfee28b691fddaa936e34",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "name": "Form, List, Grid and search dropdown regressions",
+      "phase": "after both fixes",
+      "argv": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts",
+        "tests/user-raycast-search-dropdown-renderer.test.ts",
+        "tests/user-raycast-grid-accessory-renderer.test.ts",
+        "tests/user-raycast-list-accessory-renderer.test.ts"
+      ],
+      "terminal": {
+        "handle": 78813,
+        "initial": "dfa5a8",
+        "chunk": "0fe18b",
+        "exit": 0
+      },
+      "evidence": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/all-picker-regressions.tap",
+        "bytes": 16304,
+        "sha256": "85ec1958db6495b7aa3d0cb5f017636305f3202efec23c906c095951ecb623dd",
+        "counts": {
+          "tests": 64,
+          "pass": 64,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "name": "TypeScript",
+      "phase": "after both fixes",
+      "argv": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "terminal": {
+        "handle": 30007,
+        "chunk": "bd396a",
+        "exit": 0
+      },
+      "evidence": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/final-typecheck.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "review": {
+    "scope": "Product and test diff, popup placement and resize dismissal, independently reviewed for simplicity, security and performance.",
+    "materialFindingsRemaining": 0
+  },
+  "scope": "Managed renderer and simulated viewport dimensions. Visual observation, packaging and physical interaction are separately reported."
+}

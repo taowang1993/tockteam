@@ -1,0 +1,309 @@
+{
+  "schema": "tockteam-raycast-picker-placement/v1",
+  "head": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "reference": {
+    "commit": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "path": "docs/features/extensions.md",
+    "line": 364
+  },
+  "evidence": {
+    "source": {
+      "path": "evidence/source.json",
+      "sha256": "0a0bc2e4aa0d8c0bddd8ee5fcda2ee6f7ff1c017baea14eebba85b85147c6dda",
+      "bytes": 6216
+    },
+    "suite": {
+      "path": "evidence/suite.json",
+      "sha256": "834605694848a89c9154649c95e407f983f0d7cb6b5acbc702c5dbb32b0aa486",
+      "bytes": 2307
+    },
+    "build": {
+      "path": "evidence/build.json",
+      "sha256": "1996fbbb5f59a12c66136dcd5488692c09fd93d4cf40aa2d35e0b4625f478616",
+      "bytes": 27177
+    },
+    "package": {
+      "path": "evidence/package.json",
+      "sha256": "00b439841198d1cac2ec11088c79d9d2712e8a7d47b326e93d2b1c107b60bcd2",
+      "bytes": 9012
+    },
+    "placement-red.tap": {
+      "path": "evidence/tests/placement-red.tap",
+      "sha256": "f843797408c1df5f102ff6defbdf03d67567e7feca4e73c7e3dc9984831bb1cc",
+      "bytes": 2698
+    },
+    "placement-green.tap": {
+      "path": "evidence/tests/placement-green.tap",
+      "sha256": "2a99902f9e0e027dc7f992a3f2a7f0a51c91a89bc36ee7649ebb4d93ff3fa273",
+      "bytes": 805
+    },
+    "resize-red.tap": {
+      "path": "evidence/tests/resize-red.tap",
+      "sha256": "1d026433f2e5a293592a2e76868e3874eb3305219cacfee28b691fddaa936e34",
+      "bytes": 1153
+    },
+    "all-picker-regressions.tap": {
+      "path": "evidence/tests/all-picker-regressions.tap",
+      "sha256": "85ec1958db6495b7aa3d0cb5f017636305f3202efec23c906c095951ecb623dd",
+      "bytes": 16304
+    },
+    "final-typecheck.log": {
+      "path": "evidence/tests/final-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "firstAttempt": {
+      "path": "evidence/initial-observation.json",
+      "sha256": "f8701b2a6c4a412e0bd4537911b384001b92927b058d84508f60572e0b2e55ab",
+      "bytes": 8727
+    },
+    "firstAttemptRetirement": {
+      "path": "evidence/initial-processes.json",
+      "sha256": "689c8d21d6d39682a54e19447d8ba0dd1bb78dd781f22bd31d4459ba56872a20",
+      "bytes": 1542
+    },
+    "css": {
+      "path": "evidence/css.json",
+      "sha256": "709a0e6a4a85a28f9e7e220de526dba26d0fdcb510fbf55521a850fd3eaaae7e",
+      "bytes": 837
+    },
+    "archive": {
+      "path": "evidence/archive.json",
+      "sha256": "f2fba267032521ed4f57091ecbc7351e4ddce5c1029ee20c29e8b0958819eb33",
+      "bytes": 1963
+    },
+    "preview": {
+      "path": "evidence/preview.json",
+      "sha256": "cc6d578b51b9292d151fa5022941240ebe905cee5701916ccdd82e60d33071ba",
+      "bytes": 8896
+    },
+    "previewWatcher": {
+      "path": "evidence/previewWatcher.json",
+      "sha256": "645faa48e62531cba026547369a31a471241b7d1b69c60865acb6c5c74ebef4c",
+      "bytes": 1590
+    },
+    "fixture": {
+      "path": "evidence/placement.js.txt",
+      "sha256": "c7d3686f17d56a1558473f01ce636d8a05e943e20d0777ee94061c2ec300bffe",
+      "bytes": 1549
+    },
+    "manifest": {
+      "path": "evidence/fixture-manifest.json",
+      "sha256": "3a1a401459681849d10b2c52ec924d0eef0c8d946c0f07671bbe5001dbc2475c",
+      "bytes": 249
+    }
+  },
+  "phases": {
+    "baseline": {
+      "head": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+      "result": {
+        "path": "evidence/baseline.json",
+        "sha256": "0249b8a099c74df10441b19bb181fb409ee53e1187cf2831d11a8e43c584560a",
+        "bytes": 8730
+      },
+      "retirement": {
+        "path": "evidence/baseline-processes.json",
+        "sha256": "5145017f8879bd5290a68a8f8920bdd513467d993eb81d532a21638a3fe13d99",
+        "bytes": 1575
+      },
+      "observedProcesses": 7,
+      "states": [
+        {
+          "label": "short-below",
+          "control": {
+            "x": 17,
+            "y": 171,
+            "top": 171,
+            "right": 1495,
+            "bottom": 209,
+            "left": 17,
+            "width": 1478,
+            "height": 38
+          },
+          "panel": {
+            "x": 1135,
+            "y": 213,
+            "top": 213,
+            "right": 1495,
+            "bottom": 287,
+            "left": 1135,
+            "width": 360,
+            "height": 74
+          },
+          "direction": "down",
+          "screen": {
+            "path": "screenshots/baseline-short-below.png",
+            "sha256": "cf39b82532fb0ecc30db1d49ceabb388ff58e0e0a805d743e418c7385170280b",
+            "bytes": 659060
+          }
+        },
+        {
+          "label": "long-above",
+          "control": {
+            "x": 17,
+            "y": 757,
+            "top": 757,
+            "right": 1495,
+            "bottom": 795,
+            "left": 17,
+            "width": 1478,
+            "height": 38
+          },
+          "panel": {
+            "x": 1135,
+            "y": 433,
+            "top": 433,
+            "right": 1495,
+            "bottom": 753,
+            "left": 1135,
+            "width": 360,
+            "height": 320
+          },
+          "direction": "down",
+          "screen": {
+            "path": "screenshots/baseline-long-above.png",
+            "sha256": "ddc9460a89eb2a16e336c316ad63be746cdb7266c616d29c2049526b9c2b5538",
+            "bytes": 655428
+          }
+        },
+        {
+          "label": "filtered-short-below",
+          "control": {
+            "x": 17,
+            "y": 757,
+            "top": 757,
+            "right": 1495,
+            "bottom": 795,
+            "left": 17,
+            "width": 1478,
+            "height": 38
+          },
+          "panel": {
+            "x": 1135,
+            "y": 433,
+            "top": 433,
+            "right": 1495,
+            "bottom": 479,
+            "left": 1135,
+            "width": 360,
+            "height": 46
+          },
+          "direction": "down",
+          "screen": {
+            "path": "screenshots/baseline-filtered-short-below.png",
+            "sha256": "b7c422945ebf2f91b795fc201bd0c86a9b3811fbbdae4d838ffb78e73e0e371e",
+            "bytes": 646358
+          }
+        }
+      ]
+    },
+    "candidate": {
+      "head": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+      "result": {
+        "path": "evidence/candidate.json",
+        "sha256": "a71c304b26e6e570bc98d6004ebd5d9052fa09061785f3700ef913b2c0586e70",
+        "bytes": 8462
+      },
+      "retirement": {
+        "path": "evidence/candidate-processes.json",
+        "sha256": "dd4c7d525b76a0bcd4552809b9a899d90c511152823f482fd6397ec90070fe99",
+        "bytes": 1575
+      },
+      "observedProcesses": 7,
+      "states": [
+        {
+          "label": "short-below",
+          "control": {
+            "x": 17,
+            "y": 171,
+            "top": 171,
+            "right": 1495,
+            "bottom": 209,
+            "left": 17,
+            "width": 1478,
+            "height": 38
+          },
+          "panel": {
+            "x": 1135,
+            "y": 213,
+            "top": 213,
+            "right": 1495,
+            "bottom": 287,
+            "left": 1135,
+            "width": 360,
+            "height": 74
+          },
+          "direction": "down",
+          "screen": {
+            "path": "screenshots/candidate-short-below.png",
+            "sha256": "cf39b82532fb0ecc30db1d49ceabb388ff58e0e0a805d743e418c7385170280b",
+            "bytes": 659060
+          }
+        },
+        {
+          "label": "long-above",
+          "control": {
+            "x": 17,
+            "y": 757,
+            "top": 757,
+            "right": 1495,
+            "bottom": 795,
+            "left": 17,
+            "width": 1478,
+            "height": 38
+          },
+          "panel": {
+            "x": 1135,
+            "y": 433,
+            "top": 433,
+            "right": 1495,
+            "bottom": 753,
+            "left": 1135,
+            "width": 360,
+            "height": 320
+          },
+          "direction": "up",
+          "screen": {
+            "path": "screenshots/candidate-long-above.png",
+            "sha256": "2394a4c28f66b550483cc61998eb5195f03da69ea388bf46d33c7dd5f465eaa9",
+            "bytes": 655478
+          }
+        },
+        {
+          "label": "filtered-short-below",
+          "control": {
+            "x": 17,
+            "y": 757,
+            "top": 757,
+            "right": 1495,
+            "bottom": 795,
+            "left": 17,
+            "width": 1478,
+            "height": 38
+          },
+          "panel": {
+            "x": 1135,
+            "y": 799,
+            "top": 799,
+            "right": 1495,
+            "bottom": 845,
+            "left": 1135,
+            "width": 360,
+            "height": 46
+          },
+          "direction": "down",
+          "screen": {
+            "path": "screenshots/candidate-filtered-short-below.png",
+            "sha256": "3f62dad130c160314e9525696fbd527a6a15c6db6f3332e81533533974f4bbad",
+            "bytes": 653748
+          }
+        }
+      ]
+    }
+  },
+  "report": {
+    "path": "report.md",
+    "sha256": "c37fdbd77a6b764cde1bb2ba3654105b8ce5d5acf4626a4cd2bc8f45269f484b",
+    "bytes": 3890
+  }
+}

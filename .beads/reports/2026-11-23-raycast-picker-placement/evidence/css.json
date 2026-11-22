@@ -1,0 +1,16 @@
+{
+  "rendererUse": "chevron.style.transform",
+  "from": "ccf61e659eced1fcb35f4a23f19c5e6649220355b1b8a7a288695d328caccb46",
+  "to": "ea910541390a19d3ed130a7e4db70f8798d9149978cd1963ac63bf5b4581a509",
+  "deltaBytes": 469,
+  "utility": ".transform{transform:var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)}",
+  "initial": "--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;",
+  "customProperties": [
+    "@property --tw-rotate-x{syntax:\"*\";inherits:false}",
+    "@property --tw-rotate-y{syntax:\"*\";inherits:false}",
+    "@property --tw-rotate-z{syntax:\"*\";inherits:false}",
+    "@property --tw-skew-x{syntax:\"*\";inherits:false}",
+    "@property --tw-skew-y{syntax:\"*\";inherits:false}"
+  ],
+  "otherwiseByteIdentical": true
+}
