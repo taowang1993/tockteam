@@ -1,0 +1,169 @@
+{
+  "signedSource": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+  "verificationCheckout": "6609c319be302ed44820463c1ad5348650a30697",
+  "packageReceipt": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-22-raycast-startup-search/evidence/signed-package.json",
+    "sha256": "6a6d53be7d2cf73339d78385b5f04b319ec5697eb3fe0ab22af92c8b71b3fb84"
+  },
+  "scope": "Starting focus and the first two instructions in the Keyboard and VoiceOver Check",
+  "physicalSession": {
+    "startedAt": "2026-11-22T13:32:57.951Z",
+    "endedAt": "2026-11-22T14:01:03.499Z",
+    "display": "OpenDisplay — iPad",
+    "windowCssSize": [
+      750,
+      475
+    ],
+    "originalExitCode": 1,
+    "firstSelectionTimedOut": true,
+    "observedProcessCount": 54,
+    "remainingProcesses": 0,
+    "temporaryAppRemoved": true,
+    "preservedProfileEntries": 1384,
+    "callbackCounts": {
+      "searchChoices": 0,
+      "toastRequests": 0,
+      "toastCallsReturned": 0,
+      "toastPrimary": 0,
+      "toastSecondary": 0,
+      "confirmationRequests": 0,
+      "confirmationResponses": 0,
+      "confirmationConfirmed": 0,
+      "confirmationDismissed": 0,
+      "formDateChanges": 0,
+      "formDateSubmissions": 0,
+      "actionDateChanges": 0,
+      "dropdownSearches": 0,
+      "dropdownChanges": 0,
+      "tagChanges": 0
+    },
+    "originalResult": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-omljjK/transition.noindex/result.json",
+      "sha256": "204507f22a53abd88a2b8c267aff1feb373a2c3b742ec15d2ac9c23f69933823",
+      "bytes": 32765
+    },
+    "originalCounters": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-g1R5Ga/user-data/launcher/user-raycast-install/state/keyboard-voiceover-check.support/keyboard-voiceover-sessions/session-1d685e59-39c1-46fb-83bf-c8fd1ae14c73.json",
+      "sha256": "877a89a57b1269f076067afc72b20bd1af99694f387e849cfd27b9b732994314",
+      "bytes": 705
+    },
+    "screen": {
+      "file": "installed-date-menu.png",
+      "sha256": "d7e59e01e1bfb0783efe87ef4ca08d9f9ee59dac6e8c2dd19876c2149ed2857e"
+    },
+    "operatorKeypressesObserved": false,
+    "spokenVoiceOverVerified": false
+  },
+  "headless": {
+    "scope": "Isolated Chromium with the production renderer and fixed test extension",
+    "rendererSha256": "3f679fb3f7532af40b8f09b7b8ebbd6c6cfed8a219900d47a64f785bb402a617",
+    "firstPartyInitialFrameSha256": "67f7d599dd2c2ebfdb45aa7200bf4f7e20ccbd686a79bb3aeea6d0ea20a5db0b",
+    "focusHelperSha256": "cb268c089e89c1447dbde614f765b97765dbf2c6197d34968f7ea8b9403ef5e2",
+    "originalFocusFailure": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/keyboard-first-control.noindex-EkTl8R/run-hLzLO1/result.json",
+      "sha256": "21f1c54365c00b58fa31dd48cc64891a317384224153c266ed36c162b0aacb01",
+      "bytes": 406498
+    },
+    "correctedFocusEvidence": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/keyboard-first-control.noindex-EkTl8R/run-VSMx8L/result.json",
+      "sha256": "39ebe99b93a99e0e9c079f1938c2929ecfc659d0bfde681834c8320732d0b620",
+      "bytes": 406934
+    },
+    "intermediateFocusExpectation": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/keyboard-first-control.noindex-EkTl8R/run-k5TEij/result.json",
+      "sha256": "c9ef84e2f61213d6f21d96e2af0c8bbdf715298d1bfed60cfb21a249518c8c0d",
+      "bytes": 407187
+    },
+    "keyboardTestWithStaticFrame": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/keyboard-first-control.noindex-EkTl8R/run-ewv7Tj/result.json",
+      "sha256": "875858440ca56d66d5ff773d8afc88a51410f8ba37d3e8d0039d3bffd73d0ab9"
+    },
+    "firstTwoStepsWithWorker": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/keyboard-first-control.noindex-EkTl8R/run-jzXIAh/result.json",
+      "sha256": "2501a06bbf455a39448d3524c1c4630b6100f10f7475028f7e8a5272f41c0a30"
+    },
+    "workerSupervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/keyboard-first-control.noindex-EkTl8R/watch-GPuHan/watch.json",
+      "sha256": "e29be7682757e195d5255b1a64d199e11a95f50391cc416da3ceeaae69109ea7"
+    },
+    "focusChecks": {
+      "focusedControl": "Color",
+      "dateSuggestionsClosed": true,
+      "valuesUnchanged": true,
+      "callbacksUntouched": true,
+      "visibleAndUnobscured": true,
+      "colorChoicesClosed": true,
+      "runnerTypedOrSelected": false
+    },
+    "correctedStartingView": {
+      "file": "headless-color-ready.png",
+      "sha256": "d901d06c96633908f60c2c07c747453adba55afe7ca07f8671305db8833bd7b3"
+    },
+    "initialColor": "Blue",
+    "colorChoice": "Green",
+    "focusedChip": "Remove Red",
+    "remainingTags": [
+      "blue"
+    ],
+    "workerExited": true,
+    "temporaryFixtureRemoved": true,
+    "observedProcesses": 9,
+    "fieldEvents": [
+      {
+        "kind": "fieldSearchChanged",
+        "eventId": "field-2",
+        "value": "G"
+      },
+      {
+        "kind": "fieldSearchChanged",
+        "eventId": "field-2",
+        "value": "Gr"
+      },
+      {
+        "kind": "fieldSearchChanged",
+        "eventId": "field-2",
+        "value": "Gre"
+      },
+      {
+        "kind": "fieldSearchChanged",
+        "eventId": "field-2",
+        "value": "Gree"
+      },
+      {
+        "kind": "fieldSearchChanged",
+        "eventId": "field-2",
+        "value": "Green"
+      },
+      {
+        "kind": "fieldChanged",
+        "eventId": "field-2",
+        "value": "green"
+      },
+      {
+        "kind": "fieldSearchChanged",
+        "eventId": "field-2",
+        "value": ""
+      },
+      {
+        "kind": "fieldChanged",
+        "eventId": "field-3",
+        "value": [
+          "red",
+          "blue"
+        ]
+      },
+      {
+        "kind": "fieldChanged",
+        "eventId": "field-3",
+        "value": [
+          "blue"
+        ]
+      }
+    ]
+  },
+  "operatorGuide": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/keyboard-and-voiceover-ipad-color-first.md",
+    "sha256": "b2cd1d43acc2c6d83adbde864e262a9818c42d8096c40890f0b8bba01ea69880"
+  },
+  "physicalAcceptance": "Open"
+}

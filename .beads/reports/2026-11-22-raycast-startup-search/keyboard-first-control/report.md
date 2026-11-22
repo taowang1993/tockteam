@@ -1,0 +1,7 @@
+# Keyboard and VoiceOver Check Starting Focus
+
+The signed Mac app opened the form on the iPad extended display. An app-scoped capture showed Date suggestions covering the center of **Color**. The wait for the first choice expired. All 15 fixture counters read zero. The temporary app was removed, and all 54 observed processes exited. The private evidence profile was retained. [Installed form](installed-date-menu.png)
+
+The verification runner now focuses **Color** before announcing readiness. At the same 750 × 475 CSS-pixel window size, this closed the Date list and exposed **Color** with **Blue** still selected. The first renderer test reproduced the obstruction. An intermediate test treated ordinary focus notifications as choices. The corrected test verified the Date blur and Color focus events and unchanged form values. [Corrected starting view in headless Chromium](headless-color-ready.png)
+
+The initial keyboard test sent the choice through a static extension frame, which kept displaying its original value. The follow-up connected the production renderer to the real first-party extension worker. Return opened **Color**, typing `Green` triggered the search callback, and Down Arrow and Return selected Green. In **Tags**, choosing Blue, pressing Escape, then Left Arrow twice and Backspace removed Red and kept Blue. The worker retired, its temporary fixture was removed, and all nine observed processes exited. Physical keyboard use and spoken VoiceOver still need an operator session. [Verification record](proof.json)
