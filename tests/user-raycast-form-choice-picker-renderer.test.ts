@@ -81,6 +81,85 @@ async function setup(onEvent?: (event: any) => unknown) {
   }
 }
 
+function pickerLayout(f: Awaited<ReturnType<typeof setup>>, title: string, top: number, viewportHeight: number) {
+  const input = f.picker(title)
+  const anchor = input.closest<HTMLElement>('[data-slot="form-picker"]')!
+  const list = f.listbox(title)
+  const panel = list.parentElement!
+  const arrow = anchor.querySelector<SVGElement>('button[aria-haspopup="listbox"] svg')!
+  Object.defineProperty(f.dom.window, 'innerHeight', { value: viewportHeight, configurable: true })
+  anchor.getBoundingClientRect = () => new f.dom.window.DOMRect(20, top, 400, 20)
+  // JSDOM needs layout dimensions. The rendered rows still come from the actual picker.
+  panel.getBoundingClientRect = () => {
+    const naturalHeight = 16 + 32 * list.querySelectorAll('[role="option"]').length
+    const height = Math.min(naturalHeight, parseFloat(panel.style.maxHeight || 'Infinity'))
+    return new f.dom.window.DOMRect(0, 0, 360, height)
+  }
+  return { input, panel, arrow }
+}
+
+test('an open Form dropdown follows the height of patched and filtered options', async () => {
+  const f = await setup()
+  try {
+    const { input, panel, arrow } = pickerLayout(f, 'Language', 450, 600)
+    input.click()
+    assert.equal(panel.style.top, '474px', 'both options fit below the field')
+    const languages = ['English', 'French', 'German', 'Italian', 'Japanese', 'Spanish'].map(title => option(title, title))
+    f.emit(1, formTree('English', ['red'], languages, undefined, { searchable: true, filtering: true }))
+    await flush()
+    assert.equal(panel.style.top, '238px', 'all six options fit above the field')
+    assert.equal(arrow.style.transform, 'rotate(180deg)')
+    f.query(input, 'fren')
+    assert.deepEqual(f.options('Language').map(choice => choice.textContent), ['French'])
+    assert.equal(panel.style.top, '474px', 'the filtered option fits below again')
+    assert.equal(arrow.style.transform, '')
+    assert.equal(f.document.activeElement, input)
+    f.options('Language')[0]!.click(); await flush()
+    assert.equal(f.events.findLast(event => event.kind === 'fieldChanged')?.value, 'French')
+  } finally { f.close() }
+})
+
+test('a Form tag picker points to the open list and resets its arrow on dismissal', async () => {
+  const f = await setup()
+  try {
+    const { input, panel, arrow } = pickerLayout(f, 'Colors', 550, 600)
+    input.click()
+    assert.equal(arrow.style.transform, 'rotate(180deg)', 'the list opens upward')
+    assert.equal(panel.style.top, '466px', 'the last row sits next to the field')
+    input.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    assert.equal(input.getAttribute('aria-expanded'), 'false')
+    assert.equal(arrow.style.transform, '')
+  } finally { f.close() }
+})
+
+test('a Form dropdown that fits on neither side uses the larger space without covering its field', async () => {
+  const f = await setup()
+  try {
+    const languages = Array.from({ length: 12 }, (_, i) => option(String(i), String(i)))
+    f.emit(1, formTree('0', [], languages)); await flush()
+    const { input, panel } = pickerLayout(f, 'Language', 75, 240)
+    input.click()
+    assert.equal(panel.style.top, '99px')
+    assert.equal(panel.getBoundingClientRect().height, 133)
+  } finally { f.close() }
+})
+
+test('resizing the window dismisses an open Form picker and retains its selection', async () => {
+  const f = await setup()
+  try {
+    const { input, arrow } = pickerLayout(f, 'Language', 550, 600)
+    input.click()
+    const errors: string[] = []
+    f.dom.window.addEventListener('error', (event: ErrorEvent) => { errors.push(event.message); event.preventDefault() })
+    f.dom.window.dispatchEvent(new f.dom.window.Event('resize'))
+    assert.deepEqual(errors, [])
+    assert.equal(input.getAttribute('aria-expanded'), 'false')
+    assert.equal(arrow.style.transform, '')
+    assert.equal(input.value, 'English')
+    assert.equal(f.document.activeElement, input)
+  } finally { f.close() }
+})
+
 test('closed single-choice fields display the selected title and open with an empty query', async () => {
   const f = await setup()
   try {

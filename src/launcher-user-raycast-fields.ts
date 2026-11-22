@@ -126,7 +126,8 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
   const close = (restore: boolean): void => {
     if (form && open && composition === 'owned') composition = 'dismissed'
     if (form && !disposed && open) clearQuery()
-    open = false; visibility(false); trigger.setAttribute('aria-expanded', 'false'); search.setAttribute('aria-expanded', 'false'); search.removeAttribute('aria-activedescendant')
+    open = false; visibility(false); chevron.style.transform = ''
+    trigger.setAttribute('aria-expanded', 'false'); search.setAttribute('aria-expanded', 'false'); search.removeAttribute('aria-activedescendant')
     if (!disposed) paint()
     if (restore && current()) (form ? search : trigger).focus()
   }
@@ -154,6 +155,21 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     }
     if (open && optionControls.has(highlighted)) search.setAttribute('aria-activedescendant', optionControls.get(highlighted)!.id)
     else search.removeAttribute('aria-activedescendant')
+  }
+  const placePanel = (): void => {
+    const viewport = document.defaultView!
+    const bounds = (form ? control : trigger).getBoundingClientRect()
+    const inset = 8, gap = 4
+    const below = Math.max(0, viewport.innerHeight - inset - bounds.bottom - gap)
+    const above = Math.max(0, bounds.top - gap - inset)
+    const width = Math.min(360, Math.max(0, viewport.innerWidth - 2 * inset))
+    panel.style.width = `${width}px`
+    panel.style.left = `${Math.max(inset, Math.min(bounds.right - width, viewport.innerWidth - width - inset))}px`
+    panel.style.maxHeight = `${Math.min(320, Math.max(above, below))}px`
+    const height = panel.getBoundingClientRect().height
+    const opensUp = height > below && above > below
+    panel.style.top = `${opensUp ? bounds.top - gap - height : bounds.bottom + gap}px`
+    chevron.style.transform = opensUp ? 'rotate(180deg)' : ''
   }
   const paint = (): void => {
     if (disposed) return
@@ -239,6 +255,7 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     results.textContent = field.node.props.isLoading === true ? 'Loading Options…' : total ? '' : search.value ? 'No Matching Options' : 'No Options'; results.hidden = !results.textContent
     search.setAttribute('aria-busy', String(field.node.props.isLoading === true))
     highlight()
+    if (open) placePanel()
   }
   const show = (preserveInput = false): void => {
     if (!current() || trigger.disabled) return
@@ -249,9 +266,6 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     search.setAttribute('aria-expanded', 'true')
     const options = visibleOptions(), selected = options.findIndex(option => option.value === select.value)
     highlighted = Math.max(0, selected); paint()
-    const bounds = (form ? control : trigger).getBoundingClientRect(), height = Math.min(320, Math.max(0, document.defaultView!.innerHeight - 16)), width = Math.min(360, Math.max(0, document.defaultView!.innerWidth - 16))
-    panel.style.width = `${width}px`; panel.style.maxHeight = `${height}px`; panel.style.left = `${Math.max(8, Math.min(bounds.right - width, document.defaultView!.innerWidth - width - 8))}px`
-    panel.style.top = `${bounds.bottom + height + 8 <= document.defaultView!.innerHeight ? bounds.bottom + 4 : Math.max(8, bounds.top - height - 4)}px`
     search.focus(); optionControls.get(highlighted)?.scrollIntoView?.({ block: 'nearest' })
   }
   trigger.addEventListener('click', () => open ? close(true) : show())
@@ -328,8 +342,10 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
   })
   const outside = (event: Event) => { if (open && !row.contains(event.target as globalThis.Node | null)) close(false) }
   row.addEventListener('focusout', event => { if (open && !row.contains(event.relatedTarget as globalThis.Node | null)) close(false) })
-  const scrolled = (event: Event) => { if (open && !panel.contains(event.target as globalThis.Node | null)) close(false) }
-  document.addEventListener('pointerdown', outside); document.addEventListener('scroll', scrolled, true)
-  document.defaultView!.addEventListener('resize', scrolled)
-  return { control: form ? search : trigger, update: paint, open: () => show(), dispose: () => { disposed = true; close(false); document.removeEventListener('pointerdown', outside); document.removeEventListener('scroll', scrolled, true); document.defaultView!.removeEventListener('resize', scrolled) } }
+  const viewportChanged = (event: Event) => {
+    if (open && !(event.target instanceof document.defaultView!.Node && panel.contains(event.target))) close(false)
+  }
+  document.addEventListener('pointerdown', outside); document.addEventListener('scroll', viewportChanged, true)
+  document.defaultView!.addEventListener('resize', viewportChanged)
+  return { control: form ? search : trigger, update: paint, open: () => show(), dispose: () => { disposed = true; close(false); document.removeEventListener('pointerdown', outside); document.removeEventListener('scroll', viewportChanged, true); document.defaultView!.removeEventListener('resize', viewportChanged) } }
 }
