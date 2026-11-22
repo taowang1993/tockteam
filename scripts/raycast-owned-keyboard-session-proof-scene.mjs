@@ -86,10 +86,12 @@ export function prepareKeyboardSessionProof(fixtureRoot, userData, sourceSnapsho
   assert.equal(fixture.uid, process.getuid())
   assert.equal(fixture.mode & 0o777, 0o700)
   assert.deepEqual(readdirSync(fixtureRoot), [], 'Staged extension fixture must start empty')
+  const stagedFiles = {}
   for (const [name, pin] of Object.entries(members)) {
     const { bytes } = readPinned(join(KEYBOARD_SESSION_INPUT_ROOT, name), pin, `Keyboard session ${name}`)
     writeFileSync(join(fixtureRoot, name), bytes, { mode: 0o600, flag: 'wx' })
-    readPinned(join(fixtureRoot, name), pin, `Staged Keyboard session ${name}`, 0o600)
+    const staged = readPinned(join(fixtureRoot, name), pin, `Staged Keyboard session ${name}`, 0o600)
+    stagedFiles[name] = Object.freeze({ identity: staged.identity, bytes: staged.bytes.length, sha256: staged.sha256 })
   }
   const stagedRoot = lstatSync(fixtureRoot)
   assert.deepEqual(['dev', 'ino', 'uid', 'mode'].map(key => stagedRoot[key]),
@@ -118,10 +120,38 @@ export function prepareKeyboardSessionProof(fixtureRoot, userData, sourceSnapsho
     install,
     supportPath: support.path,
     support,
+    fixtureRoot,
+    fixtureRootIdentity: statIdentity(stagedRoot),
+    stagedFiles: Object.freeze(stagedFiles),
     startupArgs: Object.freeze(['--tockteam-launcher-owned-keyboard-session-proof']),
     inputSnapshot: before,
     stagedMembers: Object.keys(members),
   })
+}
+
+/** Recheck the exact staged bytes, file identities, source pins, and enabled command before launch. */
+export function verifyPreparedKeyboardSessionProof(fixtures) {
+  assert.ok(fixtures && fixtures.identity && fixtures.install, 'Prepared Keyboard session proof is unavailable')
+  assert.deepEqual(snapshotKeyboardSessionInput(), fixtures.inputSnapshot, 'Pinned Keyboard and VoiceOver source changed after staging')
+  assert.equal(resolve(fixtures.fixtureRoot), fixtures.fixtureRoot)
+  assert.equal(realpathSync(fixtures.fixtureRoot), fixtures.fixtureRoot)
+  const root = lstatSync(fixtures.fixtureRoot)
+  assert.ok(root.isDirectory() && !root.isSymbolicLink() && root.uid === process.getuid(), 'Staged Keyboard session root changed')
+  assert.deepEqual(['dev', 'ino', 'uid', 'mode'].map(key => root[key]),
+    ['dev', 'ino', 'uid', 'mode'].map(key => fixtures.fixtureRootIdentity[key]), 'Staged Keyboard session root identity changed')
+  assert.deepEqual(readdirSync(fixtures.fixtureRoot).sort(), Object.keys(members).sort(), 'Staged Keyboard session members changed')
+  for (const [name, pin] of Object.entries(members)) {
+    const staged = readPinned(join(fixtures.fixtureRoot, name), pin, `Staged Keyboard session ${name}`, 0o600)
+    assert.deepEqual(staged.identity, fixtures.stagedFiles[name].identity, `Staged Keyboard session ${name} identity changed`)
+  }
+  const status = fixtures.install.status(), identity = fixtures.install.installedIdentity()
+  assert.deepEqual([status.installed, status.enabled, status.digest], [true, true, KEYBOARD_SESSION_DIGEST],
+    'Keyboard session extension approval changed before launch')
+  assert.deepEqual([identity?.candidate.extensionId, identity?.candidate.command, identity?.candidate.digest],
+    [KEYBOARD_SESSION_EXTENSION, KEYBOARD_SESSION_COMMAND, KEYBOARD_SESSION_DIGEST], 'Installed Keyboard session identity changed before launch')
+  assert.equal(realpathSync(fixtures.supportPath), fixtures.supportPath, 'Keyboard session support path changed')
+  return Object.freeze({ extensionId: KEYBOARD_SESSION_EXTENSION, command: KEYBOARD_SESSION_COMMAND,
+    digest: KEYBOARD_SESSION_DIGEST, fixtureRoot: fixtures.fixtureRoot, stagedMemberCount: Object.keys(members).length })
 }
 
 export async function openKeyboardSessionCommand({ page, fixtures, phase, activeChildren, signal, waitMs = 15000 }) {

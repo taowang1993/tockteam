@@ -77,10 +77,15 @@ test('keyboard scene approval is exclusive and requires the disposable single-in
   assert.equal(proof.packagedProofScene({ keyboardSessionOnly: true }), 'keyboard-session')
   assert.equal(proof.assertOwnedKeyboardSessionMode({ scene: 'keyboard-session', approved: true,
     disposableInstalled: true, singleInstall: true }), true)
+  assert.equal(proof.assertOwnedKeyboardSessionMode({ scene: 'keyboard-session', stageAndWait: true,
+    disposableInstalled: true, singleInstall: true }), true)
   assert.throws(() => proof.packagedProofScene({ keyboardSessionOnly: true, ownedClipboardOnly: true }), /one exclusive/iu)
   assert.throws(() => proof.assertOwnedKeyboardSessionMode({ scene: 'commands', approved: true }), /exclusive/iu)
+  assert.throws(() => proof.assertOwnedKeyboardSessionMode({ scene: 'commands', stageAndWait: true }), /exclusive/iu)
   assert.throws(() => proof.assertOwnedKeyboardSessionMode({ scene: 'keyboard-session', approved: false,
     disposableInstalled: true, singleInstall: true }), /foreground approval/iu)
+  assert.throws(() => proof.assertOwnedKeyboardSessionMode({ scene: 'keyboard-session', approved: true, stageAndWait: true,
+    disposableInstalled: true, singleInstall: true }), /exactly one/iu)
   assert.throws(() => proof.assertOwnedKeyboardSessionMode({ scene: 'keyboard-session', approved: true,
     disposableInstalled: false, singleInstall: true }), /disposable-installed/iu)
 })
@@ -92,6 +97,7 @@ test('the keyboard session opens the actual search result from the disposable pr
   await mkdir(profile, { mode: 0o700 })
   await mkdir(fixture, { mode: 0o700 })
   const fixtures = await keyboardScene.prepareKeyboardSessionProof(fixture, profile)
+  assert.equal(keyboardScene.verifyPreparedKeyboardSessionProof(fixtures).digest, keyboardScene.KEYBOARD_SESSION_DIGEST)
   const catalog = new UserRaycastInstallCatalog({ root: join(profile, 'launcher/user-raycast-catalog'), legacyRoot: join(profile, 'launcher/user-raycast-install') })
   const rows = await createUserRaycastLauncherSearch(() => catalog).loadIndexedItems()
   assert.equal(rows.length, 1)
@@ -292,4 +298,15 @@ test('keyboard session reports each selection only after its visible result arri
   assert.deepEqual(atStart, [])
   assert.deepEqual(afterDropdown, ['keyboard-session-dropdown-selection-observed'])
   assert.deepEqual(events, afterDropdown, 'A timed-out tag choice has no observation')
+})
+
+test('a changed staged keyboard command is refused when the operator returns', { skip: process.platform !== 'darwin' }, async t => {
+  const root = await mkdtemp('/private/tmp/raycast-packaged-desktop.noindex-')
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const profile = join(root, 'user-data'), fixture = join(root, 'first-party-command')
+  await mkdir(profile, { mode: 0o700 })
+  await mkdir(fixture, { mode: 0o700 })
+  const prepared = await keyboardScene.prepareKeyboardSessionProof(fixture, profile)
+  await writeFile(join(fixture, 'session.js'), 'changed staged fixture')
+  assert.throws(() => keyboardScene.verifyPreparedKeyboardSessionProof(prepared), /Staged Keyboard session session\.js/u)
 })
