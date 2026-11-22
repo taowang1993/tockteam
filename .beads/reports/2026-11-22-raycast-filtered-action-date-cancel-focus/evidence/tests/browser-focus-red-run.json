@@ -1,0 +1,15 @@
+{
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-name-pattern=canceling a date picker in filtered Actions returns focus to the result",
+    "tests/user-raycast-action-panel-renderer.test.ts"
+  ],
+  "started": "2026-11-22T15:34:07.684Z",
+  "ended": "2026-11-22T15:34:08.354Z",
+  "status": 1,
+  "signal": null,
+  "stdoutSha256": "a9decbe6450ef32eaaa11f7200afd31de7938285dd6e9192aa7f85b1b5aaf1d7",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "error": null
+}

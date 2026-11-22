@@ -1,0 +1,110 @@
+{
+  "schema": "tockteam-raycast-proof-draft/v1",
+  "sourceCommit": "3aa09d773cd5e991e143c52a83128390c125afa8",
+  "sourceBaseCommit": "9baf14200a8618f37b961abead0f08e92f680973",
+  "changedPaths": [
+    "src/user-raycast-renderer.ts",
+    "tests/user-raycast-action-panel-renderer.test.ts"
+  ],
+  "report": {
+    "path": "report.md",
+    "sha256": "c7fd043e00d9a5eb463a770c1b2f76ff6a54b7ae03d304439678496c511375a0"
+  },
+  "sourcePins": [
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "baseSha256": "3f679fb3f7532af40b8f09b7b8ebbd6c6cfed8a219900d47a64f785bb402a617",
+      "commitSha256": "f60db6e749d8251f4eac5a51f5b7891787cf4c76f7f03f34990ca139208cc0c8"
+    },
+    {
+      "path": "tests/user-raycast-action-panel-renderer.test.ts",
+      "commitSha256": "c1fb6e91c39b10c87ba08984c41843b9ac949ab947664399b264408162e7bb19"
+    }
+  ],
+  "evidenceManifest": {
+    "path": "evidence/manifest.json",
+    "sha256": "d668a3f3bff021875789c7703744cb49e8a63a426eed06de9691df455154abf0"
+  },
+  "browserFocus": {
+    "original": {
+      "result": "evidence/original-filtered-cancel-result.json.gz",
+      "watcher": "evidence/original-filtered-cancel-watcher.json",
+      "chromiumBodyAfterCancel": true,
+      "runnerExit": 1,
+      "ownedCleanupComplete": true
+    },
+    "corrected": {
+      "result": "evidence/corrected-date-return-result.json.gz",
+      "watcher": "evidence/corrected-date-return-watcher.json",
+      "focusTarget": "Pick Action Date",
+      "runnerExit": 0,
+      "ownedCleanupComplete": true
+    }
+  },
+  "sourceVerification": {
+    "jsdomRegressionRed": {
+      "tests": 1,
+      "pass": 0,
+      "fail": 1
+    },
+    "jsdomRegressionGreen": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    "focusedSuite": {
+      "tests": 79,
+      "pass": 79,
+      "fail": 0,
+      "skipped": 0
+    },
+    "typescriptNoEmitExitCode": 0
+  },
+  "separatePageRehearsal": {
+    "productHead": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+    "ownerBoundRoutes": 3,
+    "exactCommandCallbacks": 2,
+    "liveOSUrlDeliveries": 0,
+    "note": "Page rehearsal only; openWebURL was replaced with an in-memory recorder."
+  },
+  "scopeLimits": [
+    "No physical keyboard or VoiceOver observation.",
+    "No native window interaction.",
+    "No system browser or live OS URL delivery, so no default-browser behavior claim.",
+    "The H route rehearsal is separate evidence, not a build of source commit 3aa09d77."
+  ],
+  "publication": {
+    "destination": ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus",
+    "helper": "scripts/trusted-raycast-proof-publication.ts#publishTrustedRaycastProofExclusive"
+  },
+  "release": {
+    "sourceHead": "3aa09d773cd5e991e143c52a83128390c125afa8",
+    "records": {
+      "source": {
+        "path": "evidence/full-source.json",
+        "bytes": 2222,
+        "sha256": "fa9833d99ff242bfd440631d80f643f0a33669b158411254a7498ce8deea0041"
+      },
+      "build": {
+        "path": "evidence/reproducible-build.json",
+        "bytes": 45724,
+        "sha256": "a64b2298d5ff3310faaac483689985d0786336c5a577c68ed38400c4b972294a"
+      },
+      "package": {
+        "path": "evidence/signed-package.json",
+        "bytes": 9089,
+        "sha256": "29d1aaa1e54e9a35192112d86789cb869e7cd5a2dda5132ff09b949e71a4e7c8"
+      },
+      "packageResult": {
+        "path": "evidence/package-result.json",
+        "bytes": 2173,
+        "sha256": "4a9caccefb40ea3a50223b8e591bfde154e72d70e0f8c335e0f821b17bd3c162"
+      },
+      "archive": {
+        "path": "evidence/archive-readback.json",
+        "bytes": 1584,
+        "sha256": "592e503211f371a95700f5d73e3988856e386e0e6990658f4aa8234ac893ed7e"
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "raycast-filtered-action-date-cancel-observation/v1",
+  "sourceReceiptSha256": "2b8e0bf2d89324ffacc06b4688509a4f4cbfcb5a537447f39289d555673f181a",
+  "renderer": {
+    "sourceSha256": "3f679fb3f7532af40b8f09b7b8ebbd6c6cfed8a219900d47a64f785bb402a617",
+    "bundleSha256": "51aeaae219d478fd8bc7c7e515bc467ab76b7548391e8c623f372fde646103c2"
+  },
+  "browser": {
+    "chromiumVersion": "155.0.8059.12",
+    "chromiumRevision": "1247",
+    "customArgsFirst": "--use-mock-keychain",
+    "homePreserved": true
+  },
+  "passed": false,
+  "failure": "locator.evaluate: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox', { name: 'Search Actions', exact: true })\u001b[22m\n",
+  "observations": [
+    {
+      "label": "Cancel",
+      "targetEnabled": true,
+      "trace": [
+        {
+          "key": "Tab",
+          "active": [
+            "INPUT",
+            "Date and Time Date Expression",
+            null
+          ]
+        },
+        {
+          "key": "Tab",
+          "active": [
+            "BUTTON",
+            "Show Calendar for Date and Time",
+            null
+          ]
+        },
+        {
+          "key": "Tab",
+          "active": [
+            "INPUT",
+            "All Day",
+            null
+          ]
+        },
+        {
+          "key": "Tab",
+          "active": [
+            "BUTTON",
+            "Clear Date",
+            null
+          ]
+        }
+      ],
+      "navigation": "Tab"
+    },
+    {
+      "label": "Search Actions After Cancel",
+      "targetEnabled": true,
+      "trace": [
+        {
+          "key": "Tab",
+          "active": [
+            "BODY",
+            "Back to SearchKeyboard and VoiceOver CheckExte",
+            null
+          ]
+        }
+      ],
+      "navigation": null
+    }
+  ],
+  "cleanup": {
+    "contextClosed": true,
+    "failure": null
+  },
+  "watcher": {
+    "sourceSha256": "5de2cd1b1c9551b6e2c42f359616a971ec2327a927d979062304f409b0135bda",
+    "terminal": {
+      "code": 1,
+      "signal": null
+    },
+    "actorCount": 8,
+    "remainingCount": 0,
+    "securityAgentAtEnd": false,
+    "cleanup": {
+      "originalChildClosed": true,
+      "ownedGroupRetirementCallCompleted": true
+    }
+  }
+}

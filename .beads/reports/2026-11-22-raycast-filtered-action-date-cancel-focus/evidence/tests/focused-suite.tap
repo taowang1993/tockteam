@@ -1,0 +1,498 @@
+TAP version 13
+# Subtest: Cmd+K opens current actions with fuzzy title search, sections and all actions beyond the old footer limit
+ok 1 - Cmd+K opens current actions with fuzzy title search, sections and all actions beyond the old footer limit
+  ---
+  duration_ms: 163.537958
+  type: 'test'
+  ...
+# Subtest: Cmd+K belongs to the action panel and Return keeps the first Detail action as the primary action
+ok 2 - Cmd+K belongs to the action panel and Return keeps the first Detail action as the primary action
+  ---
+  duration_ms: 19.432375
+  type: 'test'
+  ...
+# Subtest: the panel reaches later selected-row and global actions but excludes hidden or unselected Detail actions
+ok 3 - the panel reaches later selected-row and global actions but excludes hidden or unselected Detail actions
+  ---
+  duration_ms: 24.962459
+  type: 'test'
+  ...
+# Subtest: Enter from collection search uses the same primary action as the panel when the row has no actions
+    # Subtest: List skips hidden row Detail
+    ok 1 - List skips hidden row Detail
+      ---
+      duration_ms: 41.002416
+      type: 'test'
+      ...
+    # Subtest: Grid falls back to the collection action
+    ok 2 - Grid falls back to the collection action
+      ---
+      duration_ms: 63.840167
+      type: 'test'
+      ...
+    # Subtest: List uses visible row Detail before the collection action
+    ok 3 - List uses visible row Detail before the collection action
+      ---
+      duration_ms: 17.851667
+      type: 'test'
+      ...
+    1..3
+ok 4 - Enter from collection search uses the same primary action as the panel when the row has no actions
+  ---
+  duration_ms: 123.247833
+  type: 'test'
+  ...
+# Subtest: choosing a panel action keeps focus in a pushed Detail when disabling the active control would blur it
+    # Subtest: Enter in Search Actions
+    ok 1 - Enter in Search Actions
+      ---
+      duration_ms: 16.323667
+      type: 'test'
+      ...
+    # Subtest: focused option click
+    ok 2 - focused option click
+      ---
+      duration_ms: 12.665666
+      type: 'test'
+      ...
+    1..2
+ok 5 - choosing a panel action keeps focus in a pushed Detail when disabling the active control would blur it
+  ---
+  duration_ms: 29.373209
+  type: 'test'
+  ...
+# Subtest: a form offers Actions only when it adds a choice beyond the primary button
+ok 6 - a form offers Actions only when it adds a choice beyond the primary button
+  ---
+  duration_ms: 17.848208
+  type: 'test'
+  ...
+# Subtest: a form with only a submenu can open it before its children arrive
+ok 7 - a form with only a submenu can open it before its children arrive
+  ---
+  duration_ms: 17.88875
+  type: 'test'
+  ...
+# Subtest: the primary Form button shows the platform submit keys and keeps its declared shortcut
+    # Subtest: macOS
+    ok 1 - macOS
+      ---
+      duration_ms: 12.346125
+      type: 'test'
+      ...
+    # Subtest: Windows
+    ok 2 - Windows
+      ---
+      duration_ms: 8.495792
+      type: 'test'
+      ...
+    1..2
+ok 8 - the primary Form button shows the platform submit keys and keeps its declared shortcut
+  ---
+  duration_ms: 21.166125
+  type: 'test'
+  ...
+# Subtest: a fieldless form can run its primary action from the focused command
+ok 9 - a fieldless form can run its primary action from the focused command
+  ---
+  duration_ms: 10.861459
+  type: 'test'
+  ...
+# Subtest: a fieldless Form keeps an explicit submit-key binding on its actual action
+ok 10 - a fieldless Form keeps an explicit submit-key binding on its actual action
+  ---
+  duration_ms: 9.560292
+  type: 'test'
+  ...
+# Subtest: the submit keys stay with the focused Form when a sibling declares them explicitly
+ok 11 - the submit keys stay with the focused Form when a sibling declares them explicitly
+  ---
+  duration_ms: 16.819791
+  type: 'test'
+  ...
+# Subtest: a field submits only for its exact platform shortcut
+    # Subtest: MacIntel
+    ok 1 - MacIntel
+      ---
+      duration_ms: 10.477167
+      type: 'test'
+      ...
+    # Subtest: Win32
+    ok 2 - Win32
+      ---
+      duration_ms: 12.601708
+      type: 'test'
+      ...
+    1..2
+ok 12 - a field submits only for its exact platform shortcut
+  ---
+  duration_ms: 23.38725
+  type: 'test'
+  ...
+# Subtest: Form actions beyond sixteen use the existing form submission and drain the field edit first
+ok 13 - Form actions beyond sixteen use the existing form submission and drain the field edit first
+  ---
+  duration_ms: 12.95625
+  type: 'test'
+  ...
+# Subtest: date actions keep their owned picker in the panel and send its chosen value through the existing action
+ok 14 - date actions keep their owned picker in the panel and send its chosen value through the existing action
+  ---
+  duration_ms: 28.2215
+  type: 'test'
+  ...
+# Subtest: canceling a date picker in filtered Actions returns focus to the result
+ok 15 - canceling a date picker in filtered Actions returns focus to the result
+  ---
+  duration_ms: 12.782083
+  type: 'test'
+  ...
+# Subtest: retiring the command removes its action choices while keeping the final Detail snapshot
+ok 16 - retiring the command removes its action choices while keeping the final Detail snapshot
+  ---
+  duration_ms: 12.595958
+  type: 'test'
+  ...
+# Subtest: moving focus outside dismisses the panel and leaves the new input and Cocoa editing in control
+ok 17 - moving focus outside dismisses the panel and leaves the new input and Cocoa editing in control
+  ---
+  duration_ms: 19.695958
+  type: 'test'
+  ...
+# Subtest: panel results keep action artwork, destructive styling and shortcut hints through appearance and filtering
+ok 18 - panel results keep action artwork, destructive styling and shortcut hints through appearance and filtering
+  ---
+  duration_ms: 30.358417
+  type: 'test'
+  ...
+# Subtest: changing action search retires its open date picker and its old Apply control
+ok 19 - changing action search retires its open date picker and its old Apply control
+  ---
+  duration_ms: 72.665209
+  type: 'test'
+  ...
+# Subtest: action list semantics keep named option groups and announce No Results outside the listbox
+ok 20 - action list semantics keep named option groups and announce No Results outside the listbox
+  ---
+  duration_ms: 24.451583
+  type: 'test'
+  ...
+# Subtest: filtering or dismissing a failed panel icon clears only feedback still owned by that icon
+ok 21 - filtering or dismissing a failed panel icon clears only feedback still owned by that icon
+  ---
+  duration_ms: 35.746375
+  type: 'test'
+  ...
+# Subtest: a Form Calendar shows the selected month and chooses a day through the owned field event
+ok 22 - a Form Calendar shows the selected month and chooses a day through the owned field event
+  ---
+  duration_ms: 103.028667
+  type: 'test'
+  ...
+# Subtest: Calendar navigation keeps the current value until a deliberate keyboard choice
+ok 23 - Calendar navigation keeps the current value until a deliberate keyboard choice
+  ---
+  duration_ms: 52.250625
+  type: 'test'
+  ...
+# Subtest: month buttons preserve typing focus and pending actions revoke open Calendar controls
+ok 24 - month buttons preserve typing focus and pending actions revoke open Calendar controls
+  ---
+  duration_ms: 32.223041
+  type: 'test'
+  ...
+# Subtest: Escape, Tab, outside focus, scrolling and disposal close Calendar and revoke its previous days
+ok 25 - Escape, Tab, outside focus, scrolling and disposal close Calendar and revoke its previous days
+  ---
+  duration_ms: 43.566125
+  type: 'test'
+  ...
+# Subtest: Calendar repaints current bounds, ignores old rows, and follows external value changes
+ok 26 - Calendar repaints current bounds, ignores old rows, and follows external value changes
+  ---
+  duration_ms: 39.591166
+  type: 'test'
+  ...
+# Subtest: a Calendar range error clears when current bounds admit the highlighted day
+ok 27 - a Calendar range error clears when current bounds admit the highlighted day
+  ---
+  duration_ms: 18.300041
+  type: 'test'
+  ...
+# Subtest: Calendar honors empty All Day intent and preserves exact timed clocks and repeated hours
+ok 28 - Calendar honors empty All Day intent and preserves exact timed clocks and repeated hours
+  ---
+  duration_ms: 37.9295
+  type: 'test'
+  ...
+# Subtest: Calendar disables nonexistent local times and skipped whole days
+ok 29 - Calendar disables nonexistent local times and skipped whole days
+  ---
+  duration_ms: 20.055583
+  type: 'test'
+  ...
+# Subtest: Calendar ignores composing, modified and unfocused keys; typing returns to date expressions
+ok 30 - Calendar ignores composing, modified and unfocused keys; typing returns to date expressions
+  ---
+  duration_ms: 18.480334
+  type: 'test'
+  ...
+# Subtest: PickDate Calendar uses the current action once and Escape first closes just its calendar
+ok 31 - PickDate Calendar uses the current action once and Escape first closes just its calendar
+  ---
+  duration_ms: 35.0205
+  type: 'test'
+  ...
+# Subtest: All Day preserves the local calendar day and returning to a time emits an exact midnight instant
+ok 32 - All Day preserves the local calendar day and returning to a time emits an exact midnight instant
+  ---
+  duration_ms: 88.231333
+  type: 'test'
+  ...
+# Subtest: an empty All Day preference is local until a date is chosen and reset or date-only mode controls its availability
+ok 33 - an empty All Day preference is local until a date is chosen and reset or date-only mode controls its availability
+  ---
+  duration_ms: 17.709625
+  type: 'test'
+  ...
+# Subtest: All Day Return is focused, composition-safe and repeat-safe while Tab still visits the date choice and next field
+ok 34 - All Day Return is focused, composition-safe and repeat-safe while Tab still visits the date choice and next field
+  ---
+  duration_ms: 21.349125
+  type: 'test'
+  ...
+# Subtest: changing picker modes with an invalid full-day draft keeps a visible repairable error
+ok 35 - changing picker modes with an invalid full-day draft keeps a visible repairable error
+  ---
+  duration_ms: 13.827208
+  type: 'test'
+  ...
+# Subtest: a pending day-mode edit survives older echoes and a later timed edit retains its own intent
+ok 36 - a pending day-mode edit survives older echoes and a later timed edit retains its own intent
+  ---
+  duration_ms: 16.588375
+  type: 'test'
+  ...
+# Subtest: date actions keep All Day as a draft, respect exact bounds and retire old choices on Cancel
+ok 37 - date actions keep All Day as a draft, respect exact bounds and retire old choices on Cancel
+  ---
+  duration_ms: 18.454333
+  type: 'test'
+  ...
+# Subtest: All Day cannot bypass timed bounds and a repaired timed draft can continue
+ok 38 - All Day cannot bypass timed bounds and a repaired timed draft can continue
+  ---
+  duration_ms: 11.884042
+  type: 'test'
+  ...
+# Subtest: pending actions, replaced fields and disposed views refuse old All Day controls
+ok 39 - pending actions, replaced fields and disposed views refuse old All Day controls
+  ---
+  duration_ms: 14.259958
+  type: 'test'
+  ...
+# Subtest: production CSS keeps date popup surfaces and selection states visible without a skin
+ok 40 - production CSS keeps date popup surfaces and selection states visible without a skin
+  ---
+  duration_ms: 176.536583
+  type: 'test'
+  ...
+# Subtest: leaving All Day chooses the first valid local time of a day with a skipped midnight on both surfaces
+ok 41 - leaving All Day chooses the first valid local time of a day with a skipped midnight on both surfaces
+  ---
+  duration_ms: 17.591833
+  type: 'test'
+  ...
+# Subtest: All Day retains native calendar years beyond 9999 and converts them back to exact timed instants
+ok 42 - All Day retains native calendar years beyond 9999 and converts them back to exact timed instants
+  ---
+  duration_ms: 15.138791
+  type: 'test'
+  ...
+# Subtest: All Day Form and PickDate controls preserve day intent through the selected Main owner and renderer
+ok 43 - All Day Form and PickDate controls preserve day intent through the selected Main owner and renderer
+  ---
+  duration_ms: 798.833875
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/action-date-cancel-fix.noindex-eZVvy9/focused-suite/tmp-7hOA0U/tockteam-command-owner-pAYZvw dev=16777234 ino=652267987
+# Owned date controls fixture: {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/action-date-cancel-fix.noindex-eZVvy9/focused-suite/tmp-7hOA0U/tockteam-command-owner-pAYZvw","dev":16777234,"ino":652267987}
+# Stopped command-owner groups: 76659
+# Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/action-date-cancel-fix.noindex-eZVvy9/focused-suite/tmp-7hOA0U/tockteam-command-owner-pAYZvw dev=16777234 ino=652267987
+# Removed date controls fixture: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/action-date-cancel-fix.noindex-eZVvy9/focused-suite/tmp-7hOA0U/tockteam-command-owner-pAYZvw
+# Subtest: the primary date box keeps typing focus while a phrase offers a date that can be chosen
+ok 44 - the primary date box keeps typing focus while a phrase offers a date that can be chosen
+  ---
+  duration_ms: 47.194917
+  type: 'test'
+  ...
+# Subtest: Form date phrases use the existing field queue before SubmitForm
+ok 45 - Form date phrases use the existing field queue before SubmitForm
+  ---
+  duration_ms: 51.26575
+  type: 'test'
+  ...
+# Subtest: PickDate phrases and quick choices invoke only the current owned date action
+ok 46 - PickDate phrases and quick choices invoke only the current owned date action
+  ---
+  duration_ms: 16.543541
+  type: 'test'
+  ...
+# Subtest: a Form can choose Tomorrow or No Date from an incomplete matching word
+ok 47 - a Form can choose Tomorrow or No Date from an incomplete matching word
+  ---
+  duration_ms: 16.186625
+  type: 'test'
+  ...
+# Subtest: a date the calendar cannot represent stays invalid and never clears or submits the previous value
+ok 48 - a date the calendar cannot represent stays invalid and never clears or submits the previous value
+  ---
+  duration_ms: 13.831542
+  type: 'test'
+  ...
+# Subtest: a chosen repeated-hour time keeps its second-fold instant when the native wall value matches the old first fold
+ok 49 - a chosen repeated-hour time keeps its second-fold instant when the native wall value matches the old first fold
+  ---
+  duration_ms: 15.420375
+  type: 'test'
+  ...
+# Subtest: date expressions flow through the selected Main owner for Form and PickDate callbacks
+ok 50 - date expressions flow through the selected Main owner for Form and PickDate callbacks
+  ---
+  duration_ms: 710.494167
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/action-date-cancel-fix.noindex-eZVvy9/focused-suite/tmp-7hOA0U/tockteam-command-owner-1s5hae dev=16777234 ino=652268907
+# Owned date expression fixture: {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/action-date-cancel-fix.noindex-eZVvy9/focused-suite/tmp-7hOA0U/tockteam-command-owner-1s5hae","dev":16777234,"ino":652268907}
+# Stopped command-owner groups: 76689
+# Removed owned command-owner fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/action-date-cancel-fix.noindex-eZVvy9/focused-suite/tmp-7hOA0U/tockteam-command-owner-1s5hae dev=16777234 ino=652268907
+# Removed date expression fixture: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/action-date-cancel-fix.noindex-eZVvy9/focused-suite/tmp-7hOA0U/tockteam-command-owner-1s5hae
+# Subtest: date and local date-time controls keep exact projected instants on focus, expose inclusive bounds and clear to null
+ok 51 - date and local date-time controls keep exact projected instants on focus, expose inclusive bounds and clear to null
+  ---
+  duration_ms: 94.456708
+  type: 'test'
+  ...
+# Subtest: nonexistent local times and out-of-range dates stay visible and block edits and submission without runtime errors
+ok 52 - nonexistent local times and out-of-range dates stay visible and block edits and submission without runtime errors
+  ---
+  duration_ms: 20.853333
+  type: 'test'
+  ...
+# Subtest: unchanged date projections retain exact milliseconds and late DST folds in four time zones
+ok 53 - unchanged date projections retain exact milliseconds and late DST folds in four time zones
+  ---
+  duration_ms: 57.855208
+  type: 'test'
+  ...
+# Subtest: year 1 and 10000 stay exact, while unsupported calendar years remain visible failures rather than null submissions
+ok 54 - year 1 and 10000 stay exact, while unsupported calendar years remain visible failures rather than null submissions
+  ---
+  duration_ms: 17.21425
+  type: 'test'
+  ...
+# Subtest: local edits preserve draft, focus and stable identity until controlled acknowledgement and mode changes finish before keyboard submission
+ok 55 - local edits preserve draft, focus and stable identity until controlled acknowledgement and mode changes finish before keyboard submission
+  ---
+  duration_ms: 38.759458
+  type: 'test'
+  ...
+# Subtest: switching modes with an invalid date draft fails visibly without crashing or submitting a substituted value
+ok 56 - switching modes with an invalid date draft fails visibly without crashing or submitting a substituted value
+  ---
+  duration_ms: 13.666209
+  type: 'test'
+  ...
+# Subtest: explicit date reset clears only invalid local drafts, not valid unacknowledged input or an ordinary focus patch
+ok 57 - explicit date reset clears only invalid local drafts, not valid unacknowledged input or an ordinary focus patch
+  ---
+  duration_ms: 14.180791
+  type: 'test'
+  ...
+# Subtest: date validation belongs to its SubmitForm; reset actions and a separate healthy Form remain usable
+ok 58 - date validation belongs to its SubmitForm; reset actions and a separate healthy Form remain usable
+  ---
+  duration_ms: 26.532958
+  type: 'test'
+  ...
+# Subtest: projected day-only values keep their local calendar day and wire meaning until a time is edited
+ok 59 - projected day-only values keep their local calendar day and wire meaning until a time is edited
+  ---
+  duration_ms: 13.684208
+  type: 'test'
+  ...
+# Subtest: a whole skipped local calendar day stays invalid and shows its real error instead of submitting null
+ok 60 - a whole skipped local calendar day stays invalid and shows its real error instead of submitting null
+  ---
+  duration_ms: 11.2775
+  type: 'test'
+  ...
+# Subtest: date action activation offers an explicit picker without calling the command until Apply or Clear
+ok 61 - date action activation offers an explicit picker without calling the command until Apply or Clear
+  ---
+  duration_ms: 99.594166
+  type: 'test'
+  ...
+# Subtest: date action Cancel and Escape are inert, while Clear sends a typed null and waits for the callback outcome
+ok 62 - date action Cancel and Escape are inert, while Clear sends a typed null and waits for the callback outcome
+  ---
+  duration_ms: 26.208416
+  type: 'test'
+  ...
+# Subtest: date action day mode has inclusive day bounds and Enter applies only a valid local draft
+ok 63 - date action day mode has inclusive day bounds and Enter applies only a valid local draft
+  ---
+  duration_ms: 27.585417
+  type: 'test'
+  ...
+# Subtest: date action shortcut opens a picker once without invoking its callback or swallowing ordinary typing
+ok 64 - date action shortcut opens a picker once without invoking its callback or swallowing ordinary typing
+  ---
+  duration_ms: 14.456
+  type: 'test'
+  ...
+# Subtest: date action revision patches and disposal retire the picker and cannot reuse detached controls
+ok 65 - date action revision patches and disposal retire the picker and cannot reuse detached controls
+  ---
+  duration_ms: 14.007041
+  type: 'test'
+  ...
+# Subtest: date action rejected transport re-enables the trigger without replaying a selection
+ok 66 - date action rejected transport re-enables the trigger without replaying a selection
+  ---
+  duration_ms: 15.118584
+  type: 'test'
+  ...
+# Subtest: Form date actions open a local picker and Clear uses action rather than field or submit authority
+ok 67 - Form date actions open a local picker and Clear uses action rather than field or submit authority
+  ---
+  duration_ms: 14.356416
+  type: 'test'
+  ...
+# Subtest: List date actions open a local picker and Clear uses action rather than field or submit authority
+ok 68 - List date actions open a local picker and Clear uses action rather than field or submit authority
+  ---
+  duration_ms: 16.335875
+  type: 'test'
+  ...
+# Subtest: Grid date actions open a local picker and Clear uses action rather than field or submit authority
+ok 69 - Grid date actions open a local picker and Clear uses action rather than field or submit authority
+  ---
+  duration_ms: 12.951792
+  type: 'test'
+  ...
+# Subtest: date action refuses a nonexistent local daylight-saving time before dispatch
+ok 70 - date action refuses a nonexistent local daylight-saving time before dispatch
+  ---
+  duration_ms: 18.536667
+  type: 'test'
+  ...
+1..70
+# tests 79
+# suites 0
+# pass 79
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7179.640459

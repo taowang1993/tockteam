@@ -1,0 +1,94 @@
+{
+  "schema": "tockteam-owner-bound-page-routes-rehearsal/v1",
+  "sourceReceiptSha256": "79833c19e86662177e577a64cc701408933c5eaa1ce5ca3a2644ab0796df0f51",
+  "productHead": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+  "rendererBundleSha256": "aa159b4fb650f7b6256c1e46d5c75a3da21f646885ff6b5889a6a0cc795c7dda",
+  "checksPassed": true,
+  "routeObservations": [
+    {
+      "route": "current-open",
+      "kind": "current",
+      "uniqueControl": true,
+      "clickCompleted": true,
+      "managerEvent": true,
+      "successfulOutcome": true,
+      "exactHandoff": true,
+      "exactCallback": true
+    },
+    {
+      "route": "legacy-open",
+      "kind": "legacy",
+      "uniqueControl": true,
+      "clickCompleted": true,
+      "managerEvent": true,
+      "successfulOutcome": true,
+      "exactHandoff": true,
+      "exactCallback": true
+    },
+    {
+      "route": "detail-link",
+      "kind": "detail",
+      "uniqueControl": true,
+      "clickCompleted": true,
+      "managerEvent": true,
+      "successfulOutcome": true,
+      "exactHandoff": true,
+      "exactCallback": null
+    }
+  ],
+  "handoffs": [
+    {
+      "route": "current",
+      "exactTarget": true
+    },
+    {
+      "route": "legacy",
+      "exactTarget": true
+    },
+    {
+      "route": "detail",
+      "exactTarget": true
+    }
+  ],
+  "callbacks": [
+    {
+      "route": "current-open",
+      "exactCallback": true
+    },
+    {
+      "route": "legacy-open",
+      "exactCallback": true
+    }
+  ],
+  "pageHttpRequests": [],
+  "managerErrors": [],
+  "scope": "Real Playwright Page in pinned headless Chromium; production renderer bundle; actual first-party UserRaycastManager and signed Node/API/child; exact V3 route helper; only openWebURL is replaced with an in-memory recorder. No system browser, HTTP receiver, URL request, application launch, account, clipboard, native UI or global input.",
+  "browser": {
+    "chromiumVersion": "155.0.8059.12",
+    "chromiumRevision": "1247",
+    "headless": true,
+    "customArgsFirst": "--use-mock-keychain",
+    "homePreserved": true
+  },
+  "cleanup": {
+    "managerClosed": true,
+    "contextClosed": true,
+    "temporaryDirectoriesRemoved": true
+  },
+  "watcher": {
+    "sourceSha256": "3214f570d56ad835db605d5fe2e8d87ecf87709d567f56d0ed26a293fa73ecb2",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "actorCount": 8,
+    "remainingCount": 0,
+    "securityAgentAtEnd": false,
+    "cleanup": {
+      "originalChildClosed": true,
+      "ownedGroupRetirementCallCompleted": true
+    }
+  },
+  "liveOSUrlDeliveriesInThisRun": 0,
+  "liveOSBoundary": "The owner-bound routes ran in a Playwright Page with an in-memory openWebURL recorder; no system browser or OS URL request was attempted."
+}

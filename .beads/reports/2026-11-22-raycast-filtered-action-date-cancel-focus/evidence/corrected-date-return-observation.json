@@ -1,0 +1,78 @@
+{
+  "schema": "raycast-filtered-action-date-cancel-corrected/v1",
+  "sourceReceiptSha256": "e8c93c2676ddb74ed37a8e539c671b67aa0ad6865d41090d3e9bb43a0e5c59e0",
+  "renderer": {
+    "sourceSha256": "f60db6e749d8251f4eac5a51f5b7891787cf4c76f7f03f34990ca139208cc0c8",
+    "bundleSha256": "ca5afd8ff2dca1cfc82b32ae9a6720285a5ee1489d5ea18a9b2fcd1152963e07"
+  },
+  "browser": {
+    "chromiumVersion": "155.0.8059.12",
+    "chromiumRevision": "1247",
+    "customArgsFirst": "--use-mock-keychain",
+    "homePreserved": true
+  },
+  "passed": true,
+  "focusAfterCancel": {
+    "tag": "BUTTON",
+    "name": "Pick Action Date"
+  },
+  "dateEvents": [
+    {
+      "kind": "fieldChanged",
+      "eventId": "field-1",
+      "value": "2026-11-23"
+    },
+    {
+      "kind": "datePicked",
+      "eventId": "action-2",
+      "value": "2026-11-23T02:00:00.000Z"
+    }
+  ],
+  "expectedDates": {
+    "date": "2026-11-23",
+    "timed": "2026-11-23T02:00:00.000Z"
+  },
+  "exercised": [
+    "search-action",
+    "toast-primary",
+    "toast-secondary",
+    "form-date-all-day",
+    "form-submit",
+    "action-date-cancel",
+    "action-date-timed"
+  ],
+  "visible": {
+    "search": "Search Choice 1",
+    "toast": "Primary 1 · Secondary 1 · Requests 2",
+    "formDate": "All Day",
+    "formSubmissions": 1,
+    "actionDate": "Date and Time"
+  },
+  "confirmation": {
+    "attempted": false,
+    "reason": "The in-page owner fixture has no real Main/alert presentation bridge; confirmation was not mocked or claimed."
+  },
+  "evidenceLimits": {
+    "voiceOverSpeechObservedByRunner": false,
+    "physicalKeyboardObservedByRunner": false,
+    "runnerUsedHeadlessKeyboardEvents": true
+  },
+  "cleanup": {
+    "contextClosed": true,
+    "failure": null
+  },
+  "watcher": {
+    "sourceSha256": "99d1dbe8a8f222e75f4581ae4daca1d9617602173df541ee145961422963d531",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "actorCount": 9,
+    "remainingCount": 0,
+    "securityAgentAtEnd": false,
+    "cleanup": {
+      "originalChildClosed": true,
+      "ownedGroupRetirementCallCompleted": true
+    }
+  }
+}

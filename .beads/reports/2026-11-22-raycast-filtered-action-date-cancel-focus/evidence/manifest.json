@@ -1,0 +1,169 @@
+{
+  "schema": "tockteam-date-action-cancel-evidence-manifest/v1",
+  "sourceCommit": "3aa09d773cd5e991e143c52a83128390c125afa8",
+  "entries": [
+    {
+      "key": "originalChromiumResult",
+      "sourceReceipt": "date-return-FvTSD5/run-Mn5Ki6/result.json",
+      "sourceBytes": 417171,
+      "sourceSha256": "2b8e0bf2d89324ffacc06b4688509a4f4cbfcb5a537447f39289d555673f181a",
+      "storedPath": "evidence/original-filtered-cancel-result.json.gz",
+      "storedBytes": 91169,
+      "storedSha256": "76b5f00a6fb25b93f32f07167aa5ede63a1a06a1b6991b4586f55d70a664889e",
+      "storage": "gzip-byte-exact"
+    },
+    {
+      "key": "originalChromiumWatcher",
+      "sourceReceipt": "date-return-FvTSD5/watch-iWejgh/watch.json",
+      "sourceBytes": 1694,
+      "sourceSha256": "5de2cd1b1c9551b6e2c42f359616a971ec2327a927d979062304f409b0135bda",
+      "storedPath": "evidence/original-filtered-cancel-watcher.json",
+      "storedBytes": 1694,
+      "storedSha256": "5de2cd1b1c9551b6e2c42f359616a971ec2327a927d979062304f409b0135bda",
+      "storage": "byte-exact"
+    },
+    {
+      "key": "correctedChromiumResult",
+      "sourceReceipt": "date-return-FvTSD5/run-9OGuEv/result.json",
+      "sourceBytes": 417879,
+      "sourceSha256": "e8c93c2676ddb74ed37a8e539c671b67aa0ad6865d41090d3e9bb43a0e5c59e0",
+      "storedPath": "evidence/corrected-date-return-result.json.gz",
+      "storedBytes": 91221,
+      "storedSha256": "bb0813e4cc5bd9b37662973b291e2023873b826b4b48fc4714a1c81cfff0e3ab",
+      "storage": "gzip-byte-exact"
+    },
+    {
+      "key": "correctedChromiumWatcher",
+      "sourceReceipt": "date-return-FvTSD5/watch-PyrHIH/watch.json",
+      "sourceBytes": 1694,
+      "sourceSha256": "99d1dbe8a8f222e75f4581ae4daca1d9617602173df541ee145961422963d531",
+      "storedPath": "evidence/corrected-date-return-watcher.json",
+      "storedBytes": 1694,
+      "storedSha256": "99d1dbe8a8f222e75f4581ae4daca1d9617602173df541ee145961422963d531",
+      "storage": "byte-exact"
+    },
+    {
+      "key": "browserFocusRedRun",
+      "sourceReceipt": "action-date-cancel-fix.noindex-eZVvy9/red-browser-focus/run.json",
+      "sourceBytes": 517,
+      "sourceSha256": "87dc3ba59b0e2d1da2c1d143e0a7e5e86ce38b240d460fccd13f0b644e51b6dd",
+      "storedPath": "evidence/tests/browser-focus-red-run.json",
+      "storedBytes": 517,
+      "storedSha256": "87dc3ba59b0e2d1da2c1d143e0a7e5e86ce38b240d460fccd13f0b644e51b6dd",
+      "storage": "byte-exact"
+    },
+    {
+      "key": "browserFocusRedTap",
+      "sourceReceipt": "action-date-cancel-fix.noindex-eZVvy9/red-browser-focus/stdout.tap",
+      "sourceBytes": 914,
+      "sourceSha256": "a9decbe6450ef32eaaa11f7200afd31de7938285dd6e9192aa7f85b1b5aaf1d7",
+      "storedPath": "evidence/tests/browser-focus-red.tap",
+      "storedBytes": 914,
+      "storedSha256": "a9decbe6450ef32eaaa11f7200afd31de7938285dd6e9192aa7f85b1b5aaf1d7",
+      "storage": "byte-exact"
+    },
+    {
+      "key": "browserFocusGreenRun",
+      "sourceReceipt": "action-date-cancel-fix.noindex-eZVvy9/green/run.json",
+      "sourceBytes": 517,
+      "sourceSha256": "03376de9e5507fcce936b62f4f2b6b876099bf30441923cf0248e3cd88808334",
+      "storedPath": "evidence/tests/browser-focus-green-run.json",
+      "storedBytes": 517,
+      "storedSha256": "03376de9e5507fcce936b62f4f2b6b876099bf30441923cf0248e3cd88808334",
+      "storage": "byte-exact"
+    },
+    {
+      "key": "browserFocusGreenTap",
+      "sourceReceipt": "action-date-cancel-fix.noindex-eZVvy9/green/stdout.tap",
+      "sourceBytes": 333,
+      "sourceSha256": "b0b2fae0877b35aa177b5061b7acdc68d0bcc542a35c63a0f7721f981a8e1e9b",
+      "storedPath": "evidence/tests/browser-focus-green.tap",
+      "storedBytes": 333,
+      "storedSha256": "b0b2fae0877b35aa177b5061b7acdc68d0bcc542a35c63a0f7721f981a8e1e9b",
+      "storage": "byte-exact"
+    },
+    {
+      "key": "focusedSuiteRun",
+      "sourceReceipt": "action-date-cancel-fix.noindex-eZVvy9/focused-suite/run.json",
+      "sourceBytes": 834,
+      "sourceSha256": "33b00f3e5fa506c7d432519711a63014afec57c0ee2bf9b497c96af18ff46700",
+      "storedPath": "evidence/tests/focused-suite-run.json",
+      "storedBytes": 834,
+      "storedSha256": "33b00f3e5fa506c7d432519711a63014afec57c0ee2bf9b497c96af18ff46700",
+      "storage": "byte-exact"
+    },
+    {
+      "key": "focusedSuiteTap",
+      "sourceReceipt": "action-date-cancel-fix.noindex-eZVvy9/focused-suite/stdout.tap",
+      "sourceBytes": 22516,
+      "sourceSha256": "ace4b51b942f67cd33d423be3dc219e93ef811a2c2a7dfb73053e0103559795c",
+      "storedPath": "evidence/tests/focused-suite.tap",
+      "storedBytes": 22516,
+      "storedSha256": "ace4b51b942f67cd33d423be3dc219e93ef811a2c2a7dfb73053e0103559795c",
+      "storage": "byte-exact"
+    },
+    {
+      "key": "typescriptRun",
+      "sourceReceipt": "action-date-cancel-fix.noindex-eZVvy9/typescript/run.json",
+      "sourceBytes": 405,
+      "sourceSha256": "c25cf7f38a137140160b35d7347088534c385f74bcc628d628737e3f0a3495ff",
+      "storedPath": "evidence/tests/typescript-run.json",
+      "storedBytes": 405,
+      "storedSha256": "c25cf7f38a137140160b35d7347088534c385f74bcc628d628737e3f0a3495ff",
+      "storage": "byte-exact"
+    },
+    {
+      "key": "typescriptStdout",
+      "sourceReceipt": "action-date-cancel-fix.noindex-eZVvy9/typescript/stdout.tap",
+      "sourceBytes": 0,
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storedPath": "evidence/tests/typescript.stdout",
+      "storedBytes": 0,
+      "storedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storage": "byte-exact"
+    },
+    {
+      "key": "pageRoutesResult",
+      "sourceReceipt": "current-ygKxJC/run-9yitNC/result.json",
+      "sourceBytes": 402672,
+      "sourceSha256": "79833c19e86662177e577a64cc701408933c5eaa1ce5ca3a2644ab0796df0f51",
+      "storedPath": "evidence/page-routes-result.json.gz",
+      "storedBytes": 89951,
+      "storedSha256": "6b35081bb42d9dcadcb5a591fa1146a72984dd4a798cf963a1bb7aebccdef9fb",
+      "storage": "gzip-byte-exact"
+    },
+    {
+      "key": "pageRoutesWatcher",
+      "sourceReceipt": "current-ygKxJC/watch-RhSU0A/watch.json",
+      "sourceBytes": 1617,
+      "sourceSha256": "3214f570d56ad835db605d5fe2e8d87ecf87709d567f56d0ed26a293fa73ecb2",
+      "storedPath": "evidence/page-routes-watcher.json",
+      "storedBytes": 1617,
+      "storedSha256": "3214f570d56ad835db605d5fe2e8d87ecf87709d567f56d0ed26a293fa73ecb2",
+      "storage": "byte-exact"
+    }
+  ],
+  "excerpts": [
+    {
+      "path": "evidence/original-filtered-cancel-observation.json",
+      "sourceKeys": [
+        "originalChromiumResult",
+        "originalChromiumWatcher"
+      ]
+    },
+    {
+      "path": "evidence/corrected-date-return-observation.json",
+      "sourceKeys": [
+        "correctedChromiumResult",
+        "correctedChromiumWatcher"
+      ]
+    },
+    {
+      "path": "evidence/page-routes-observation.json",
+      "sourceKeys": [
+        "pageRoutesResult",
+        "pageRoutesWatcher"
+      ]
+    }
+  ]
+}

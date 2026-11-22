@@ -1,0 +1,22 @@
+{
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "tests/user-raycast-action-panel-renderer.test.ts",
+    "tests/user-raycast-pick-date-renderer.test.ts",
+    "tests/user-raycast-date-controls-renderer.test.ts",
+    "tests/user-raycast-calendar-renderer.test.ts",
+    "tests/user-raycast-date-expression-renderer.test.ts",
+    "tests/user-raycast-form-date-renderer.test.ts",
+    "tests/user-raycast-date-expression-runtime.test.ts",
+    "tests/user-raycast-date-controls-runtime.test.ts"
+  ],
+  "started": "2026-11-22T15:34:41.376Z",
+  "ended": "2026-11-22T15:34:48.586Z",
+  "status": 0,
+  "signal": null,
+  "stdoutSha256": "ace4b51b942f67cd33d423be3dc219e93ef811a2c2a7dfb73053e0103559795c",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "error": null
+}

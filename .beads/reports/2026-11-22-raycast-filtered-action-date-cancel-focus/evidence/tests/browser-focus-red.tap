@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: canceling a date picker in filtered Actions returns focus to the result
+not ok 1 - canceling a date picker in filtered Actions returns focus to the result
+  ---
+  duration_ms: 93.897916
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-action-panel-renderer.test.ts:287:1'
+  failureType: 'testCodeFailure'
+  error: 'Cancel returns keyboard focus to the live filtered result'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-action-panel-renderer.test.ts:308:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 631.4835

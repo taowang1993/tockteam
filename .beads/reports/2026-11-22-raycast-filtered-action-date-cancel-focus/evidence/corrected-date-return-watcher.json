@@ -1,0 +1,29 @@
+{
+  "schema": "owned-keyboard-actions-dates-headless-watch/v1",
+  "runner": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/keyboard-first-control.noindex-EkTl8R/steps-3-6.noindex-XHnSfh/date-return-FvTSD5/run-worker-actions-dates.mjs",
+  "runnerSHA256": "465f5c3a7526306b2580080ebe691728735c1bd52b5a6dce5451c3dcafb342a6",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "spawnError": null,
+  "stopReason": null,
+  "stopFailure": null,
+  "actorCount": 9,
+  "observedMockKeychainHeadlessBrowser": true,
+  "observedBrowser": {
+    "pid": 76807,
+    "ppid": 76794,
+    "pgid": 76807
+  },
+  "remaining": [],
+  "securityAgentAtEnd": false,
+  "logs": {
+    "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/keyboard-first-control.noindex-EkTl8R/steps-3-6.noindex-XHnSfh/date-return-FvTSD5/watch-PyrHIH/stdout.log",
+    "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/keyboard-first-control.noindex-EkTl8R/steps-3-6.noindex-XHnSfh/date-return-FvTSD5/watch-PyrHIH/stderr.log"
+  },
+  "cleanup": {
+    "originalChildClosed": true,
+    "ownedGroupRetirementCallCompleted": true
+  }
+}
