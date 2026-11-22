@@ -13,7 +13,7 @@ import { createUserRaycastMenuArtwork, type UserRaycastMenuArtwork } from '../sr
 import { hasOwnedChildRetired, spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 import { menuGIF, menuJPEG } from './fixtures/user-raycast-menu-rasters.ts'
 
-const sourceSHA256 = '04b6e9ef3047360d81799848231ec3e7c52f84ffed5b01abc5c5062647c41413'
+const reviewedProgramSHA256 = '44129802421344dd4203bd881d1b2bc616e13a3a892752981447230f646856b7'
 const mode = process.env.TOCKTEAM_RAYCAST_ARTWORK_PIXELS_MODE
 // AppKit draws the logical upper half into the lower-indexed backing rows; the independent control verifies this mapping.
 const samplePoints = Object.freeze({ center: [16, 16], corner: [3, 3], west: [8, 16], east: [23, 16], lower: [16, 24], upper: [16, 8], outerCorner: [0, 0] } as const)
@@ -242,8 +242,9 @@ test('native menu artwork decodes and paints bounded pixels by appearance', { sk
   assert.ok(mode === 'compile' || mode === 'run', 'TOCKTEAM_RAYCAST_ARTWORK_PIXELS_MODE must be compile or run when opted in')
   const sourcePath = fileURLToPath(new URL('../src/user-raycast-menu-native.mm', import.meta.url))
   const source = readFileSync(sourcePath, 'utf8'), actualSourceSHA = createHash('sha256').update(source).digest('hex')
-  assert.equal(actualSourceSHA, sourceSHA256, 'the production extraction source must match its reviewed pin')
   const program = nativeProgram(source)
+  const programSHA256 = createHash('sha256').update(program).digest('hex')
+  assert.equal(programSHA256, reviewedProgramSHA256, 'the extracted artwork code and pixel fixture must match the reviewed program')
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-menu-artwork-pixels-')), root = `${temporary}.noindex`
   const children: ChildProcess[] = []
   let identity: { dev: bigint; ino: bigint; uid: bigint; mode: bigint; isDirectory: () => boolean; isSymbolicLink: () => boolean } | undefined
@@ -278,7 +279,7 @@ test('native menu artwork decodes and paints bounded pixels by appearance', { sk
     assert.equal(binaryBytes.readUInt32BE(4), 2, 'exactly two architecture slices are present')
     assert.deepEqual([binaryBytes.readUInt32BE(8), binaryBytes.readUInt32BE(28)].sort(), [0x01000007, 0x0100000c])
     t.diagnostic('private native binary: ' + JSON.stringify({ bytes: binaryBytes.length, sha256: createHash('sha256').update(binaryBytes).digest('hex'), architectures: ['arm64', 'x86_64'], mode }))
-    t.diagnostic(`production source sha256=${actualSourceSHA}; generated program sha256=${createHash('sha256').update(program).digest('hex')}; exact extraction ranges text/raster/artworkImage; compiler process group retired`)
+    t.diagnostic(`production source sha256=${actualSourceSHA}; generated program sha256=${programSHA256}; exact extraction ranges text/raster/artworkImage; compiler process group retired`)
     if (mode === 'compile') return
 
     const fixtureVectors = vectors()
