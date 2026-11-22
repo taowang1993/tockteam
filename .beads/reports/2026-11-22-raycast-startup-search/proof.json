@@ -117,6 +117,10 @@
     "evidence/source-supplements-local.tap.gz": {
       "sha256": "c32e9599abdb3be41f340528728ddcb2c6891c15aeca4fc9b747c05066d6d25a",
       "bytes": 426
+    },
+    "evidence/installed-browser-search.json": {
+      "sha256": "477872289042307e33ad98eb61b40729866edacf7383931954c802dee1d22587",
+      "bytes": 20316
     }
   },
   "comparisonNotes": {
@@ -132,5 +136,12 @@
     "todo": 0,
     "separatelyVerifiedDefaultSkips": 31,
     "remainingExcludedFiles": 3
+  },
+  "installedSearchAndBrowserAttempt": {
+    "installedCommandOpened": true,
+    "searchAttempts": 1,
+    "browserRequestsReceived": 0,
+    "originalCleanupCertified": false,
+    "separateCleanupRemovedBoth": true
   }
 }

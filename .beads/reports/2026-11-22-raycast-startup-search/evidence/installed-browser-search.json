@@ -1,0 +1,381 @@
+{
+  "sourceHead": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+  "version": "0.1.14",
+  "signedPackageProof": "5307c7935c3865b2b4c9e2e51ee1a81e4739941ff1ca81020f75469e357142dc",
+  "firstAttempt": {
+    "reason": "The staging adapter omitted the installed Playwright module argument. The host stopped parsing before launching an app or binding the receiver.",
+    "installationRemoved": true
+  },
+  "installedSearch": {
+    "resultId": "user-raycast:legacy:show",
+    "title": "Owned HTTP Open Proof",
+    "source": "User Extensions",
+    "attempts": 1,
+    "initialRevision": 1,
+    "completedRevision": 2,
+    "activation": "playwright-renderer-fill-selected-row-enter",
+    "detailMetadataVisible": true
+  },
+  "browser": {
+    "lastPhase": "request-current-open",
+    "accepted": 0,
+    "rejected": 0,
+    "currentCallback": null,
+    "legacyCallback": null,
+    "underlyingCaptureErrorKnown": false,
+    "openIssue": "tockteam-qwzg.8.9.1"
+  },
+  "cleanup": {
+    "originalHostCleanupPassed": false,
+    "originalAdapterCleanupHeld": true,
+    "originalGroupRetirementCertified": false,
+    "followupSignalsSent": 0,
+    "followupOpenHandleCounts": [
+      0,
+      0
+    ],
+    "ownedAppAndRootRemoved": true,
+    "ownedProfileEntriesRemoved": 1372,
+    "ownedProfileRemoved": true,
+    "sourcePreserved": true
+  },
+  "receipts": {
+    "host": {
+      "path": "/private/tmp/tockteam-owned-http-open.noindex-7TmLua/result.json",
+      "sha256": "2a4e0c6376f094251b5f133c3f8caa80d333ab71eaf0bb69f3840a320d1908fb",
+      "bytes": 8374,
+      "value": {
+        "schema": "owned-http-open-live-run/v1",
+        "startedAt": "2026-11-22T12:35:41.053Z",
+        "sourceRevision": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+        "mainSourceSha256": "dac7f693a1726abed6a10c8cfa9d7c2f13bc9a87a09622d65a92f61f2022a98b",
+        "packageProof": {
+          "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-icqfve/result.json",
+          "sha256": "5307c7935c3865b2b4c9e2e51ee1a81e4739941ff1ca81020f75469e357142dc",
+          "signatureVerified": true,
+          "sourceRevision": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+          "bundleSha256": "0469123a77b43a482fe71af11a982cf4f8e027a86b94620eadd2ab38357cab8a"
+        },
+        "packageAcceptance": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-H-G-baseline-route.noindex-1a0d9710/package-tools/root-package-acceptance.json",
+          "sha256": "6a6d53be7d2cf73339d78385b5f04b319ec5697eb3fe0ab22af92c8b71b3fb84",
+          "source": {
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-source-suite.noindex-NwtmQi/root-terminal-acceptance.json",
+            "sha256": "b3a3b6c2186af45c8de1e0d20d3175f4a98515a2f35f5917b1a3afc004abd08b"
+          },
+          "build": {
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-H-G-baseline-route.noindex-1a0d9710/root-build-acceptance.json",
+            "sha256": "d2e25d090a755ba60b5ac6629d269f59849533233cbf1c303952950c8c9fec4b"
+          }
+        },
+        "playwrightBinding": {
+          "requested": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+          "physicalInput": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+          "manifestPath": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+          "packageName": "playwright",
+          "bindings": [
+            {
+              "name": "playwright",
+              "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+              "version": "1.65.0-alpha-2026-10-30",
+              "sha256": "fe3c6792e66cbf7277d6da6d744afe78db8cfa12138129b6eaa3a83cc1d2da37"
+            },
+            {
+              "name": "playwright-core",
+              "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright-core/1.65.0-alpha-2026-10-30/b247dbe3d0ec2f7b8bca774ffbbf3ebe0d504be8e4f4bd9639d3fc51c3b24263/node_modules/playwright-core/package.json",
+              "version": "1.65.0-alpha-2026-10-30",
+              "sha256": "29b0cb546167aafa439b2a62e4af8caad9f61fce428d34a43b144ce07d69070f"
+            }
+          ],
+          "packageVersion": "1.65.0-alpha-2026-10-30",
+          "manifestSha256": "fe3c6792e66cbf7277d6da6d744afe78db8cfa12138129b6eaa3a83cc1d2da37",
+          "modulePath": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/index.js",
+          "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+          "connectOnlyApiVerified": true
+        },
+        "fixture": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/http-open-runnable-v2.noindex-6UjQqS/owned-http-open-fixture.mjs",
+          "sha256": "20334ed13bd20fb95bd26df5e5c5719423956d0237aef597c77df9fd90ac1d83",
+          "extensionId": "owned-http-open-proof",
+          "command": "show",
+          "digest": "6016dd3d0dbaaf77f7ba8c76856df5c46834b436281699f993ef8549a1c2068b",
+          "installationId": "legacy",
+          "resultId": "user-raycast:legacy:show"
+        },
+        "privateProfileSettings": {
+          "path": "/private/tmp/tockteam-owned-http-open.noindex-7TmLua/profile/user-data/launcher/settings.json",
+          "sha256": "6e1cca9cc049a16a737e43bd0c2bbb6cfa71463ecee30c9664661496e977d4ba",
+          "bytes": 90,
+          "value": false,
+          "hideWindowOn": [
+            "escapePressed"
+          ],
+          "unchangedAfterStartup": true,
+          "unchangedAfterSearch": true,
+          "startupDefaultShortcutAttemptPossible": true,
+          "osShortcutStateObserved": false,
+          "defaultBlurBehaviorOutsideCheck": true
+        },
+        "homePreserved": true,
+        "appStarted": true,
+        "displaySelection": "ordinary",
+        "launcherOpenedViaToggle": true,
+        "launcherSearchSucceeded": true,
+        "searchReadback": {
+          "method": "playwright-renderer-fill-selected-row-enter",
+          "fullTermVerified": true,
+          "focusedSearchVerified": true,
+          "exactResultId": "user-raycast:legacy:show",
+          "exactTitle": "Owned HTTP Open Proof",
+          "exactSource": "User Extensions",
+          "completedResultRevision": 2,
+          "attempts": [
+            {
+              "kind": "initial-fill",
+              "baselineRevision": 1,
+              "completedRevision": 2,
+              "last": {
+                "termMatchesExpected": true,
+                "termEmpty": false,
+                "focused": true,
+                "ready": true,
+                "revision": 2,
+                "rows": [
+                  {
+                    "idMatches": true,
+                    "titleMatches": true,
+                    "visible": true,
+                    "selected": true,
+                    "source": "user-extension",
+                    "markerMatches": true
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "operatorAppLaunchApproved": true,
+        "approvedRoutes": [
+          "current-open",
+          "legacy-open",
+          "detail-link"
+        ],
+        "appNormalExit": false,
+        "quitMethod": null,
+        "quitCommandResponseObserved": false,
+        "playwrightConnectionClosed": false,
+        "currentCallback": null,
+        "legacyCallback": null,
+        "detailRow": {
+          "visibleBefore": true,
+          "visibleAfter": false,
+          "mainRawAcknowledgementObserved": false,
+          "target": "http://127.0.0.1:54187/a69f912617d2def393874805abc5ff2a5ad0e6de81e3e84a/detail-link"
+        },
+        "commandReview": {
+          "shown": false,
+          "approvedWithVisibleButton": false,
+          "label": null
+        },
+        "commandActivation": {
+          "method": "playwright-renderer-fill-selected-row-enter",
+          "selectedResultId": "user-raycast:legacy:show",
+          "reviewPromptShown": false
+        },
+        "securityMonitor": {
+          "method": "createPackagedProofProgress+superviseMainDisplayCapture",
+          "intervalMs": 200,
+          "preflightSecurityAgentCount": 0,
+          "preflightClear": true,
+          "interruptionObserved": false,
+          "originalAppGroupRetiredBeforeCleanup": false,
+          "defaultBlurBehaviorOutsideCheck": true
+        },
+        "receiver": {
+          "origin": "http://127.0.0.1:54187",
+          "targets": {
+            "current": "http://127.0.0.1:54187/a69f912617d2def393874805abc5ff2a5ad0e6de81e3e84a/current-open",
+            "legacy": "http://127.0.0.1:54187/a69f912617d2def393874805abc5ff2a5ad0e6de81e3e84a/legacy-open",
+            "detail": "http://127.0.0.1:54187/a69f912617d2def393874805abc5ff2a5ad0e6de81e3e84a/detail-link"
+          },
+          "accepted": [],
+          "rejectedCount": 0,
+          "rejected": [],
+          "overflow": false,
+          "timedOut": false,
+          "closed": true,
+          "closeReason": "workflow-failed"
+        },
+        "appGroupRetired": false,
+        "privateAppRemoved": false,
+        "profileRemoved": false,
+        "checksPassed": false,
+        "cleanupPassed": false,
+        "failure": "Capture or cleanup failed",
+        "output": {
+          "stdout": {
+            "prefixBytes": 0,
+            "prefixSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "exceeded": false
+          },
+          "stderr": {
+            "prefixBytes": 370,
+            "prefixSha256": "860926b919d6601dcbe37af332b165a6ffdfaa18bd3a56478d124ce8c349afc3",
+            "exceeded": false
+          }
+        },
+        "processRetirementFailure": true,
+        "playwrightDisconnectHeld": true,
+        "finishedAt": "2026-11-22T12:39:21.605Z",
+        "runRoot": "/private/tmp/tockteam-owned-http-open.noindex-7TmLua"
+      }
+    },
+    "adapter": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/runs/http-open-lJE4pM/result.json",
+      "sha256": "08c47b6af1cbde41ec4a55921d21977bbc1368fa2ce7a81881550b5502d7e69c",
+      "bytes": 2683,
+      "value": {
+        "schema": "owned-http-open-staged-adapter/v1",
+        "sourceHead": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+        "rootPackageAcceptance": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-H-G-baseline-route.noindex-1a0d9710/package-tools/root-package-acceptance.json",
+          "sha256": "6a6d53be7d2cf73339d78385b5f04b319ec5697eb3fe0ab22af92c8b71b3fb84"
+        },
+        "packageAcceptance": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-H-G-baseline-route.noindex-1a0d9710/package-tools/root-package-acceptance.json",
+          "sha256": "6a6d53be7d2cf73339d78385b5f04b319ec5697eb3fe0ab22af92c8b71b3fb84"
+        },
+        "packageResult": {
+          "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-icqfve/result.json",
+          "sha256": "5307c7935c3865b2b4c9e2e51ee1a81e4739941ff1ca81020f75469e357142dc"
+        },
+        "hostPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/run-owned-http-open-v2.mjs",
+        "hostSha256": "adf927404fd8a1264e0a5f25a1262a7a312c4e935f8123b8c5ed34e4f469d87c",
+        "homePreserved": true,
+        "copyStaged": true,
+        "hostSpawned": true,
+        "hostExitCode": null,
+        "hostSignal": null,
+        "hostGroupRetired": false,
+        "hostSpawnAttempted": true,
+        "referenceClaimed": false,
+        "consentOutcome": "not-reached",
+        "appRemoved": false,
+        "installRootRemoved": false,
+        "cleanupHeld": true,
+        "cleanupFailure": null,
+        "failure": {
+          "name": "Error",
+          "message": "Owned child census timed out"
+        },
+        "installationRoot": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DcuZcU",
+        "preparedReference": {
+          "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DcuZcU/transition.noindex/owned-http-open-installation-reference.json",
+          "sha256": "56079fa703d6c7af2eba4bc5ac08416562095adb1bbf411a889cb4553ff4f4b9",
+          "preparedStateSha256": "b1bf7ebaea0e75ab76cbdacd01e3b634b6bb735769ee0f1a09656706232f877e"
+        },
+        "cleanupReason": "host process group was not certified retired; installation root preserved",
+        "sourceHeadAfter": "aa5589a540632669de105706b60648e72f779d3c",
+        "repositoryCleanAfter": true,
+        "finishedAt": "2026-11-22T12:39:21.992Z"
+      }
+    },
+    "first": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/runs/http-open-oMtPfp/result.json",
+      "sha256": "6e49a23bc59edc53568c70b6d0244b4b5385604ae7a6ed85f9f915349faf79d9",
+      "bytes": 2643,
+      "value": {
+        "schema": "owned-http-open-staged-adapter/v1",
+        "sourceHead": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+        "rootPackageAcceptance": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-H-G-baseline-route.noindex-1a0d9710/package-tools/root-package-acceptance.json",
+          "sha256": "6a6d53be7d2cf73339d78385b5f04b319ec5697eb3fe0ab22af92c8b71b3fb84"
+        },
+        "packageAcceptance": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-H-G-baseline-route.noindex-1a0d9710/package-tools/root-package-acceptance.json",
+          "sha256": "6a6d53be7d2cf73339d78385b5f04b319ec5697eb3fe0ab22af92c8b71b3fb84"
+        },
+        "packageResult": {
+          "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-icqfve/result.json",
+          "sha256": "5307c7935c3865b2b4c9e2e51ee1a81e4739941ff1ca81020f75469e357142dc"
+        },
+        "hostPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/run-owned-http-open.mjs",
+        "hostSha256": "0372ebbaa671c9324d7d0e816f3862488434922ff5a0e372610f8cf379d9c692",
+        "homePreserved": true,
+        "copyStaged": true,
+        "hostSpawned": true,
+        "hostExitCode": 1,
+        "hostSignal": null,
+        "hostGroupRetired": true,
+        "hostSpawnAttempted": true,
+        "referenceClaimed": false,
+        "consentOutcome": "no-reference-consumption-observed",
+        "appRemoved": true,
+        "installRootRemoved": true,
+        "cleanupHeld": false,
+        "cleanupFailure": null,
+        "failure": null,
+        "installationRoot": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-FyxeeX",
+        "preparedReference": {
+          "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-FyxeeX/transition.noindex/owned-http-open-installation-reference.json",
+          "sha256": "214e2a4a1fe201121026d81575a3aee32748646181f52ab13ecfd79ddb7deecb",
+          "preparedStateSha256": "86c48ee2b75dfd24141fd41da3a4f26490a8ba288a7c9f6b7b840ccb12e5c384"
+        },
+        "hostTimedOut": false,
+        "hostInterruptedBy": null,
+        "cleanupReason": "unclaimed copy removed by adapter",
+        "sourceHeadAfter": "aa5589a540632669de105706b60648e72f779d3c",
+        "repositoryCleanAfter": true,
+        "finishedAt": "2026-11-22T12:26:26.686Z"
+      }
+    },
+    "cleanup": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/runs/http-open-lJE4pM/separate-cleanup-result.json",
+      "sha256": "a246599c0242e12352e7883c6d9f233520b790592a39412f712d2cb2f0d835be",
+      "bytes": 1840,
+      "value": {
+        "productHead": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+        "host": {
+          "path": "/private/tmp/tockteam-owned-http-open.noindex-7TmLua/result.json",
+          "sha256": "2a4e0c6376f094251b5f133c3f8caa80d333ab71eaf0bb69f3840a320d1908fb"
+        },
+        "adapter": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/runs/http-open-lJE4pM/result.json",
+          "sha256": "08c47b6af1cbde41ec4a55921d21977bbc1368fa2ce7a81881550b5502d7e69c"
+        },
+        "reason": "The original host and adapter both failed to certify process-group retirement. This separate cleanup checked current exact private paths and open file handles.",
+        "originalGroupRetirementCertified": false,
+        "signalsSent": 0,
+        "processAbsenceObservations": [
+          "2026-11-22T12:47:22.982Z",
+          "2026-11-22T12:48:45.328Z",
+          "2026-11-22T12:48:45.774Z"
+        ],
+        "openHandleChecks": [
+          {
+            "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DcuZcU/transition.noindex/Applications/TockTeam Desktop.app",
+            "matches": 0,
+            "at": "2026-11-22T12:48:45.090Z"
+          },
+          {
+            "path": "/private/tmp/tockteam-owned-http-open.noindex-7TmLua/profile",
+            "matches": 0,
+            "at": "2026-11-22T12:48:45.303Z"
+          }
+        ],
+        "privateAppSeal": "0469123a77b43a482fe71af11a982cf4f8e027a86b94620eadd2ab38357cab8a",
+        "privateProfile": {
+          "files": 279,
+          "directories": 148,
+          "symlinks": 945,
+          "sha256": "c4f754399bc5f742f41b478962e827ad306eb70dab65844a642a184450e5cbc0"
+        },
+        "sourcePreserved": true,
+        "appAndInstallRootRemoved": true,
+        "privateProfileRemoved": true,
+        "rawReceiptsPreserved": true,
+        "completed": "2026-11-22T12:48:57.959Z"
+      }
+    }
+  }
+}
