@@ -1,0 +1,176 @@
+{
+  "title": "Installed Date Phrases and Timed Midnight",
+  "packageRevision": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+  "driverRevision": "2cff041a2a9a6057bc79de01662a22254e330131",
+  "packageEvidence": "../2026-11-22-raycast-signed-form-persistence/proof.json",
+  "rawRun": {
+    "sha256": "071fde07d9704c27dd6b165ec382b1b50d081551ed55e318fdb1e93842730bad",
+    "started": "2026-11-22T06:08:35.652Z",
+    "ended": "2026-11-22T06:16:07.445Z"
+  },
+  "packageReceiptSha256": "2870ee389d1890de775b05231e99a309e6027787168ac639697441bfc92219c1",
+  "appearance": "default-dark",
+  "controls": {
+    "timedMidnight": {
+      "calls": 1,
+      "iso": "2026-11-21T16:00:00.000Z",
+      "fullDay": false,
+      "input": "2026-11-22T00:00",
+      "localParts": [
+        2026,
+        11,
+        22,
+        0,
+        0,
+        0,
+        0
+      ],
+      "boundaries": [
+        1795328052582,
+        1795328052879
+      ]
+    },
+    "formPhrases": [
+      {
+        "choice": "next friday",
+        "calls": 2,
+        "iso": "2026-11-26T16:00:00.000Z",
+        "fullDay": true,
+        "boundaries": [
+          1795328052912,
+          1795328053148
+        ],
+        "expected": [
+          1795708800000,
+          1795708800000
+        ]
+      },
+      {
+        "choice": "25dec",
+        "calls": 3,
+        "iso": "2026-12-24T16:00:00.000Z",
+        "fullDay": true,
+        "boundaries": [
+          1795328053192,
+          1795328053207
+        ],
+        "expected": [
+          1798128000000,
+          1798128000000
+        ]
+      },
+      {
+        "choice": "in1h and10min",
+        "calls": 4,
+        "iso": "2026-11-22T07:24:13.253Z",
+        "fullDay": false,
+        "boundaries": [
+          1795328053250,
+          1795328053265
+        ],
+        "expected": [
+          1795332253250,
+          1795332253265
+        ]
+      },
+      {
+        "choice": "8am",
+        "calls": 5,
+        "iso": "2026-11-23T00:00:00.000Z",
+        "fullDay": false,
+        "boundaries": [
+          1795328053308,
+          1795328053346
+        ],
+        "expected": [
+          1795392000000,
+          1795392000000
+        ]
+      }
+    ],
+    "actionPresets": [
+      {
+        "choice": "Now",
+        "calls": 6,
+        "iso": "2026-11-22T06:14:13.422Z",
+        "fullDay": false,
+        "boundaries": [
+          1795328053392,
+          1795328053582
+        ],
+        "expected": [
+          1795328053392,
+          1795328053582
+        ]
+      },
+      {
+        "choice": "Today",
+        "calls": 7,
+        "iso": "2026-11-21T16:00:00.000Z",
+        "fullDay": true,
+        "boundaries": [
+          1795328053610,
+          1795328053667
+        ],
+        "expected": [
+          1795276800000,
+          1795276800000
+        ]
+      },
+      {
+        "choice": "Yesterday",
+        "calls": 8,
+        "iso": "2026-11-20T16:00:00.000Z",
+        "fullDay": true,
+        "boundaries": [
+          1795328053694,
+          1795328053778
+        ],
+        "expected": [
+          1795190400000,
+          1795190400000
+        ]
+      }
+    ],
+    "totalExtensionCallbacks": 8
+  },
+  "childRetiredOnBack": true,
+  "cleanup": {
+    "applicationExit": {
+      "code": 0,
+      "signal": null
+    },
+    "trackedProcesses": 65,
+    "remainingProcesses": [],
+    "changedProtectedFiles": [],
+    "sourceBundlePreserved": true,
+    "temporaryInstallationRemoved": true,
+    "securityAgentAppeared": false
+  },
+  "screenshots": {
+    "geometry": "Emulated 1512 by 949 CSS pixels at 2x in the inactive installed app.",
+    "captures": [
+      {
+        "file": "packaged-date-remaining-form-suggestions.png",
+        "sha256": "d67af87c694bb31d3283060897e2c17b2579b91064b8cda8abb3b4e1e9f0f80e",
+        "bytes": 482035,
+        "pixels": [
+          3024,
+          1898
+        ]
+      },
+      {
+        "file": "packaged-date-remaining-pick-date-presets.png",
+        "sha256": "f7944e16cae910113b9501becf047bb10eac9913b8e82989e212953c3f59f7ca",
+        "bytes": 461207,
+        "pixels": [
+          3024,
+          1898
+        ]
+      }
+    ]
+  },
+  "physicalKeyboardObserved": false,
+  "voiceOverObserved": false,
+  "macOSSystemDatePopoverTested": false
+}
