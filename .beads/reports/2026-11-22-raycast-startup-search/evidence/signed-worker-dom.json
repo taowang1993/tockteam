@@ -1,0 +1,75 @@
+{
+  "schema": "owned-http-open-signed-worker-dom-check/v1",
+  "sourceHead": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+  "signedProductHead": "62441eb68d842193074c1ffa00a6dfe88acecbef",
+  "signedPackageSha256": "fc0ac04120f68470a999a85c444a434cc4184a2d800d5d0d457e9a3662a9cb9e",
+  "signedNodePath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-aImAOR/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+  "signedRuntimeMembers": [
+    {
+      "path": "Contents/Resources/node-runtime/bin/node",
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": "Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+    },
+    {
+      "path": "Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+      "sha256": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718"
+    },
+    {
+      "path": "Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    }
+  ],
+  "hSourcePins": {
+    "src/user-raycast-manager.ts": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c",
+    "src/user-raycast-install.ts": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+    "src/user-raycast-renderer.ts": "3f679fb3f7532af40b8f09b7b8ebbd6c6cfed8a219900d47a64f785bb402a617",
+    "src/user-raycast-contract.ts": "5bc1823552a4c1093383297a403564d3740231d1c0fdba60bab99d5e7c2ba58b"
+  },
+  "fixture": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/http-open-runnable-v2.noindex-6UjQqS/owned-http-open-fixture.mjs",
+    "sha256": "20334ed13bd20fb95bd26df5e5c5719423956d0237aef597c77df9fd90ac1d83",
+    "digest": "246399413574ded74b7a43eb535f3df7c2be4f3dae03929920ba1165b6c5e6a9",
+    "extensionId": "owned-http-open-proof",
+    "command": "show"
+  },
+  "origin": {
+    "value": "http://127.0.0.1:43127",
+    "listenerStarted": false,
+    "externalRequestsSent": false,
+    "browserOpened": false
+  },
+  "view": {
+    "harness": "JSDOM + current createUserRaycastView",
+    "commandTitle": "Owned HTTP Open Proof",
+    "detailActions": [
+      "Open Current Route",
+      "Open Legacy Route"
+    ],
+    "metadataLinkName": "Open Owned Detail Receiver"
+  },
+  "observedCallbacks": [
+    {
+      "kind": "current",
+      "target": "http://127.0.0.1:43127/447c69dd11da7cc33e4135eefaa53f14a142d8fca3244b4b/current-open",
+      "metadataOrder": "current"
+    },
+    {
+      "kind": "legacy",
+      "target": "http://127.0.0.1:43127/447c69dd11da7cc33e4135eefaa53f14a142d8fca3244b4b/legacy-open",
+      "metadataOrder": "current,legacy"
+    }
+  ],
+  "observedDetailLinkEvent": {
+    "eventId": "action-0",
+    "kind": "action",
+    "target": "http://127.0.0.1:43127/447c69dd11da7cc33e4135eefaa53f14a142d8fca3244b4b/detail-link"
+  },
+  "runReviewedCommand": "not exercised: the ordinary launcher search/catalog Run Reviewed Command flow requires the desktop Main window, which this no-app check excludes",
+  "menuOrNativeOperations": false,
+  "managerChildCount": 1,
+  "errors": [],
+  "checksPassed": true
+}

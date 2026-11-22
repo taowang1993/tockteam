@@ -1,0 +1,34 @@
+{
+  "head": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+  "baseline": "62441eb68d842193074c1ffa00a6dfe88acecbef",
+  "trackedDistRows": 226,
+  "distFiles": 208,
+  "changed": [
+    {
+      "path": "dist/main.js",
+      "kind": "file",
+      "mode": 33188,
+      "bytes": 4539997,
+      "sha256": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274"
+    },
+    {
+      "path": "dist/main.js.map",
+      "kind": "file",
+      "mode": 33188,
+      "bytes": 9359713,
+      "sha256": "311c03adc550c91d11cbb948a4ba9f49266284b28f511026ccdf76961735845f"
+    }
+  ],
+  "stageUnchanged": true,
+  "originalHandle": 76850,
+  "terminalChunk": "abae41",
+  "outerExit": 0,
+  "innerExit": 0,
+  "supervisor": "3c9aa1be77ccae3ffd92055a4639265c170b7356269f34bd82f30fc4871070fa",
+  "firstBuild": "f1006831812162079d14686b2959c7b0c6613419571904ac136461b80e83ca35",
+  "previousComparison": {
+    "originalChunk": "e813e0",
+    "exit": 1,
+    "reason": "Compared required outputs with changes since the earlier product baseline, instead of the immediate previous build."
+  }
+}

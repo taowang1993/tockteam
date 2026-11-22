@@ -1,0 +1,36 @@
+{
+  "source": "dac7f693a1726abed6a10c8cfa9d7c2f13bc9a87a09622d65a92f61f2022a98b",
+  "renderer": "2580bd1d046fdfd7b272f9d3c137100a8943231b27c1b2d8d345f4a2d798c4ab",
+  "mode": "after",
+  "query": "Owned HTTP Open Proof",
+  "authenticatedOriginalFixture": "user-raycast:legacy:show",
+  "loads": 2,
+  "visibleBeforeRetype": true,
+  "first": {
+    "exists": true,
+    "titleAttribute": "",
+    "visibleLabel": "Owned HTTP Open Proof",
+    "selected": "true",
+    "source": "User Extensions",
+    "marker": "user-raycast:legacy:show"
+  },
+  "beforeRetype": {
+    "searches": 3,
+    "refreshes": 1,
+    "completedRevision": "3",
+    "inputRetained": true,
+    "status": "1 indexed destinations"
+  },
+  "afterRetype": {
+    "exists": true,
+    "titleAttribute": "",
+    "visibleLabel": "Owned HTTP Open Proof",
+    "selected": "true",
+    "source": "User Extensions",
+    "marker": "user-raycast:legacy:show"
+  },
+  "searchFailures": [
+    "TockLauncher operation failed"
+  ],
+  "nativeOperations": 0
+}

@@ -1,0 +1,433 @@
+{
+  "schema": "independent-current-release-build-artifact-review/v1",
+  "currentHead": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+  "originalTerminalsChecked": [
+    {
+      "phase": "before",
+      "handle": 94920,
+      "initialChunk": "4cda6f",
+      "terminalChunk": "e78212",
+      "receiptSha256": "23b5f43f2f112f6e134f9979dfcafb33221c4c0ae3ac2b3290bb6bd0ff1d35b7",
+      "workerReceiptSha256": "29e2cf58b5da3dfd2e413260f352c8fc37f65316097d590c1d799b263702774c",
+      "innerTerminal": {
+        "code": 0,
+        "signal": null
+      },
+      "outerExitCode": 0,
+      "actorCount": 2,
+      "originalGroupRetired": true,
+      "temporaryRetired": true
+    },
+    {
+      "phase": "build1",
+      "handle": 76850,
+      "initialChunk": "5efa78",
+      "terminalChunk": "abae41",
+      "receiptSha256": "3c9aa1be77ccae3ffd92055a4639265c170b7356269f34bd82f30fc4871070fa",
+      "workerReceiptSha256": "f1006831812162079d14686b2959c7b0c6613419571904ac136461b80e83ca35",
+      "innerTerminal": {
+        "code": 0,
+        "signal": null
+      },
+      "outerExitCode": 0,
+      "actorCount": 20,
+      "originalGroupRetired": true,
+      "temporaryRetired": true
+    },
+    {
+      "phase": "build2",
+      "handle": 13683,
+      "initialChunk": "67e038",
+      "terminalChunk": "6ee5a3",
+      "receiptSha256": "bb1f94b723e4cb874d8229f06c687751d0252b24c954c9b3813f1cc41e5e9d18",
+      "workerReceiptSha256": "0599c10111549f8c334052ef3f9dfb507a4456b8cf5cd7d9c8ac5fd704abcc84",
+      "innerTerminal": {
+        "code": 0,
+        "signal": null
+      },
+      "outerExitCode": 0,
+      "actorCount": 22,
+      "originalGroupRetired": true,
+      "temporaryRetired": true
+    },
+    {
+      "phase": "stage",
+      "handle": 77932,
+      "initialChunk": "f50943",
+      "terminalChunk": "4118d9",
+      "receiptSha256": "3a2b802edee6f3966779160d1d367d2325260f4bc1d357fbe63fa0b6c3b9353c",
+      "workerReceiptSha256": "87ed0caaf107d6fe8b56d48e5c32cb5ea20e831ca253fdf65e7faef265e788b1",
+      "innerTerminal": {
+        "code": 0,
+        "signal": null
+      },
+      "outerExitCode": 0,
+      "actorCount": 9,
+      "originalGroupRetired": true,
+      "temporaryRetired": true
+    },
+    {
+      "phase": "after",
+      "handle": 34748,
+      "initialChunk": "d4f122",
+      "terminalChunk": "aa6e00",
+      "receiptSha256": "5d6904ef58c4df6ab75924daa81f3b7002d85cc6ef540586919b343c8391fc20",
+      "workerReceiptSha256": "45f79b9b2d191b96b269990b9f386625919dab157b3c257dcf773556b25a2298",
+      "innerTerminal": {
+        "code": 0,
+        "signal": null
+      },
+      "outerExitCode": 0,
+      "actorCount": 6,
+      "originalGroupRetired": true,
+      "temporaryRetired": true
+    }
+  ],
+  "allThreeReferencesApplied": true,
+  "remainingMaterialFindings": [],
+  "scopeLimit": "Independent H build artifact review only. It covers the accepted H source gate, exact input manifest, five original build terminal and retirement receipts, repeated build reproducibility, guarded quick stage, G immediate baseline, full dist bytes, and staged runtime/Node preservation. It does not cover package signing, installation, app launch, native effects, or whole-goal acceptance.",
+  "reviewReferences": [
+    "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+    "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+    "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+  ],
+  "checkedReceipts": {
+    "binding": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-H-G-baseline-route.noindex-1a0d9710/binding.json",
+      "bytes": 28986,
+      "sha256": "a2b52338307fe7efc0f030e01659354dde31a9dc9dfd971c03595fb21cff2a35"
+    },
+    "sourceGate": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-source-suite.noindex-NwtmQi/root-terminal-acceptance.json",
+      "sha256": "b3a3b6c2186af45c8de1e0d20d3175f4a98515a2f35f5917b1a3afc004abd08b"
+    },
+    "owner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-H-G-baseline-route.noindex-1a0d9710/owner.json",
+      "bytes": 4341,
+      "sha256": "4c3b3564afcd3bb07dec8e81d4161e644c5326f43734fd471cc0739fef8b9a24"
+    },
+    "inputPreparationSummary": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-H-G-baseline-route.noindex-1a0d9710/input-preparation-summary.json",
+      "bytes": 1879081,
+      "sha256": "128742b97ed9f4a0c0f799786834359d3d42b004863a3555869b91681e122470"
+    },
+    "inputManifest": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-H-G-baseline-route.noindex-1a0d9710/input-manifest.json",
+      "bytes": 34298568,
+      "sha256": "44259ee607651bd8ff2abf35936df22fdd469c2f170246dbcc8491e2f842a7ba",
+      "entries": 139320
+    },
+    "launchPlan": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-H-G-baseline-route.noindex-1a0d9710/immutablelaunch-plan.json",
+      "bytes": 905,
+      "sha256": "846cb8c521eaae4ede99a7828f70e19b57c594f07c6768db8a7b036ef0bcbaa3"
+    },
+    "executionSidecar": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+      "bytes": 246333,
+      "sha256": "b04a903abf1c431b1f4cb120d9e3b1ffe6b0dc81695ad018b4bda7aadfd2df76"
+    },
+    "acceptedGBaseline": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-release-route.noindex-rzMMz7GJ/after.json",
+      "bytes": 108661565,
+      "sha256": "06f1926c8016dcad0ecc27f0f144aa3db68b407fbb5f838496e898b8da82aed0",
+      "distEntries": 226,
+      "stageEntries": 292383
+    },
+    "phases": [
+      {
+        "phase": "before",
+        "handle": 94920,
+        "initialChunk": "4cda6f",
+        "terminalChunk": "e78212",
+        "receiptSha256": "23b5f43f2f112f6e134f9979dfcafb33221c4c0ae3ac2b3290bb6bd0ff1d35b7",
+        "workerReceiptSha256": "29e2cf58b5da3dfd2e413260f352c8fc37f65316097d590c1d799b263702774c",
+        "innerTerminal": {
+          "code": 0,
+          "signal": null
+        },
+        "outerExitCode": 0,
+        "actorCount": 2,
+        "originalGroupRetired": true,
+        "temporaryRetired": true
+      },
+      {
+        "phase": "build1",
+        "handle": 76850,
+        "initialChunk": "5efa78",
+        "terminalChunk": "abae41",
+        "receiptSha256": "3c9aa1be77ccae3ffd92055a4639265c170b7356269f34bd82f30fc4871070fa",
+        "workerReceiptSha256": "f1006831812162079d14686b2959c7b0c6613419571904ac136461b80e83ca35",
+        "innerTerminal": {
+          "code": 0,
+          "signal": null
+        },
+        "outerExitCode": 0,
+        "actorCount": 20,
+        "originalGroupRetired": true,
+        "temporaryRetired": true
+      },
+      {
+        "phase": "build2",
+        "handle": 13683,
+        "initialChunk": "67e038",
+        "terminalChunk": "6ee5a3",
+        "receiptSha256": "bb1f94b723e4cb874d8229f06c687751d0252b24c954c9b3813f1cc41e5e9d18",
+        "workerReceiptSha256": "0599c10111549f8c334052ef3f9dfb507a4456b8cf5cd7d9c8ac5fd704abcc84",
+        "innerTerminal": {
+          "code": 0,
+          "signal": null
+        },
+        "outerExitCode": 0,
+        "actorCount": 22,
+        "originalGroupRetired": true,
+        "temporaryRetired": true
+      },
+      {
+        "phase": "stage",
+        "handle": 77932,
+        "initialChunk": "f50943",
+        "terminalChunk": "4118d9",
+        "receiptSha256": "3a2b802edee6f3966779160d1d367d2325260f4bc1d357fbe63fa0b6c3b9353c",
+        "workerReceiptSha256": "87ed0caaf107d6fe8b56d48e5c32cb5ea20e831ca253fdf65e7faef265e788b1",
+        "innerTerminal": {
+          "code": 0,
+          "signal": null
+        },
+        "outerExitCode": 0,
+        "actorCount": 9,
+        "originalGroupRetired": true,
+        "temporaryRetired": true
+      },
+      {
+        "phase": "after",
+        "handle": 34748,
+        "initialChunk": "d4f122",
+        "terminalChunk": "aa6e00",
+        "receiptSha256": "5d6904ef58c4df6ab75924daa81f3b7002d85cc6ef540586919b343c8391fc20",
+        "workerReceiptSha256": "45f79b9b2d191b96b269990b9f386625919dab157b3c257dcf773556b25a2298",
+        "innerTerminal": {
+          "code": 0,
+          "signal": null
+        },
+        "outerExitCode": 0,
+        "actorCount": 6,
+        "originalGroupRetired": true,
+        "temporaryRetired": true
+      }
+    ]
+  },
+  "artifactChecks": {
+    "sourceGate": {
+      "task": "tockteam-qwzg.7",
+      "head": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+      "sha256": "b3a3b6c2186af45c8de1e0d20d3175f4a98515a2f35f5917b1a3afc004abd08b",
+      "pass": 7570,
+      "skipped": 49,
+      "failures": 0,
+      "cancelled": 0,
+      "originalOuterExitCode": 1,
+      "originalGroupRetired": true,
+      "temporaryRetired": true
+    },
+    "immediateGBaseline": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-release-route.noindex-rzMMz7GJ/after.json",
+      "bytes": 108661565,
+      "sha256": "06f1926c8016dcad0ecc27f0f144aa3db68b407fbb5f838496e898b8da82aed0",
+      "distEntries": 226,
+      "stageEntries": 292383
+    },
+    "inputManifest": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-H-G-baseline-route.noindex-1a0d9710/input-manifest.json",
+      "bytes": 34298568,
+      "sha256": "44259ee607651bd8ff2abf35936df22fdd469c2f170246dbcc8491e2f842a7ba",
+      "entries": 139320
+    },
+    "sourceDeltaFrom444": [
+      "src/launcher-proof-mode.ts",
+      "src/main.ts",
+      "src/user-raycast-desktop-alert.ts"
+    ],
+    "postGPaths": [
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/distributed-main-readback.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/independent-build-review.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/independent-package-review.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/original-comparison-failure.log",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/package-acceptance.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/package-original-run.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/package-result.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/package-retirement.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/registered-schemes-condition.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/registration-before.tap",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/registration-regression.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/registration-related.log",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/reproducible-build.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/source-retirement.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/source-suite.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/proof.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/report.md",
+      "scripts/user-raycast-root-search-proof.mjs",
+      "src/main.ts",
+      "tests/user-raycast-root-refresh-now-main.test.ts"
+    ],
+    "childAndMetadataUnchangedFromAcceptedG": true,
+    "distReproducedExactly": false,
+    "distChanges": [
+      {
+        "path": "dist/main.js",
+        "before": {
+          "path": "dist/main.js",
+          "kind": "file",
+          "mode": 33188,
+          "bytes": 4539936,
+          "sha256": "d6af4b165f49bed53da4395e5e2afdf59c6a730afe64fb7733e815005411b9d1"
+        },
+        "after": {
+          "path": "dist/main.js",
+          "kind": "file",
+          "mode": 33188,
+          "bytes": 4539997,
+          "sha256": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274"
+        }
+      },
+      {
+        "path": "dist/main.js.map",
+        "before": {
+          "path": "dist/main.js.map",
+          "kind": "file",
+          "mode": 33188,
+          "bytes": 9359619,
+          "sha256": "a8fdb25445b97ec7544a4dcf1ba775804d44410bd9f5f45ca486d885c545402d"
+        },
+        "after": {
+          "path": "dist/main.js.map",
+          "kind": "file",
+          "mode": 33188,
+          "bytes": 9359713,
+          "sha256": "311c03adc550c91d11cbb948a4ba9f49266284b28f511026ccdf76961735845f"
+        }
+      }
+    ],
+    "distChangeReasons": [
+      {
+        "path": "dist/main.js",
+        "reason": "The accepted source anchor maps the Main source to its compiled bundle."
+      },
+      {
+        "path": "dist/main.js.map",
+        "reason": "The source-map sibling records the compiled bundle for src/main.ts."
+      }
+    ],
+    "currentDistMatchesAfter": false,
+    "trustedExtensionBuilds": [
+      {
+        "extensionId": "google-translate",
+        "command": "translate",
+        "metadata": {
+          "path": "dist/trusted-raycast/build.json",
+          "bytes": 516,
+          "sha256": "e6395c095bc8c40fac6573021ac68f2b842df7f811f1d7b68b6b83e46c83ef72"
+        },
+        "child": {
+          "path": "dist/trusted-raycast/child.mjs",
+          "bytes": 427973,
+          "sha256": "92f66cbfeb26911ffb2a817c71d6cde1611be0194e86714b98cca56f24010cdb"
+        },
+        "childDigestMatchesMetadata": true,
+        "baselineMetadataSha256": "cfede6236026529eda29e88bc03e5006779801e2687b7571c64c7b800f5b06d7",
+        "currentMetadataAttestationRecomputed": true,
+        "childAndMetadataUnchangedFromAcceptedG": true,
+        "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "cfede6236026529eda29e88bc03e5006779801e2687b7571c64c7b800f5b06d7"
+      },
+      {
+        "extensionId": "can-i-use",
+        "command": "index",
+        "metadata": {
+          "path": "dist/trusted-raycast-can-i-use/build.json",
+          "bytes": 505,
+          "sha256": "ff35dbad8ba3dacde41dd0181a839b61ac0089f347bf0d8bd2135a955637efba"
+        },
+        "child": {
+          "path": "dist/trusted-raycast-can-i-use/child.mjs",
+          "bytes": 269526,
+          "sha256": "28e9f1bcccd2fe545a247df0a110b53c6085dcdf61658f302d49559cbcde4d34"
+        },
+        "childDigestMatchesMetadata": true,
+        "baselineMetadataSha256": "874ce7a7577389c65c2754bbb804c78df476b5d286fd9d098d8c4675f06785ac",
+        "currentMetadataAttestationRecomputed": true,
+        "childAndMetadataUnchangedFromAcceptedG": true,
+        "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "874ce7a7577389c65c2754bbb804c78df476b5d286fd9d098d8c4675f06785ac"
+      },
+      {
+        "extensionId": "kaomoji-search",
+        "command": "index",
+        "metadata": {
+          "path": "dist/trusted-raycast-kaomoji/build.json",
+          "bytes": 510,
+          "sha256": "aa1cdf14d47c7c2c6cd0061bf43b26395a42d0f47bb20ad061570530af7dd301"
+        },
+        "child": {
+          "path": "dist/trusted-raycast-kaomoji/child.mjs",
+          "bytes": 342170,
+          "sha256": "bae228467851256cf2d2f460b636f21bb7dbd85faedf34e25d90beb9758bf0c8"
+        },
+        "childDigestMatchesMetadata": true,
+        "baselineMetadataSha256": "b62daaf420702f7c3bbaab52e9fa4b711d18ef471f183eee6b026c1535295284",
+        "currentMetadataAttestationRecomputed": true,
+        "childAndMetadataUnchangedFromAcceptedG": true,
+        "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "b62daaf420702f7c3bbaab52e9fa4b711d18ef471f183eee6b026c1535295284"
+      }
+    ],
+    "guardedQuickStage": {
+      "dshVersion": "0.1.2-rc.1",
+      "sourceMarker": "npm:0.1.2-rc.1:sha512-RPq48TzxvwpdT9/7W1tbhZDBMmeK+bxDrX9cqQC27Wx/LqtgJF8PSa3b3xriU8oxtvhwYmk21w2cej3uMQrnVA==",
+      "guarded": {
+        "assembly": "/Users/taowang/projects/tockteam/.cache/dsh-source/npm-0.1.2-rc.1/assembly-31935-1793331190157",
+        "cacheEntries": 16,
+        "cacheSha256": "1f1fa704b95e300648bed0662354851713be37c1a95c7ae660032fde4a675c7a",
+        "stageSource": {
+          "path": "/Users/taowang/projects/tockteam/scripts/stage-dsh.mjs",
+          "sha256": "48cf4a4ce867b467c01017a1c62b6ccee4301bf062406fd9fcb1c3705cbdefda"
+        }
+      },
+      "ordinaryStageCommandExecuted": false,
+      "cacheResolverExecuted": false,
+      "inMemoryStageTransform": {
+        "path": "/Users/taowang/projects/tockteam/scripts/stage-dsh.mjs",
+        "originalSha256": "48cf4a4ce867b467c01017a1c62b6ccee4301bf062406fd9fcb1c3705cbdefda",
+        "transformedSha256": "4eac942c9ebb6f23100d240133e9838e7e10fc4cb437f6693b109f4f17b02359",
+        "edits": [
+          "fixed-existing-npm-assembly-binding",
+          "refuse-full-stage-fallback"
+        ]
+      },
+      "hookDeregistered": true
+    },
+    "finalSnapshot": {
+      "distEntries": 226,
+      "distFiles": 208,
+      "stageEntries": 292383,
+      "node": {
+        "path": ".stage/node-runtime/bin/node",
+        "mode": 33261,
+        "bytes": 121911744,
+        "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+      }
+    },
+    "allOriginalHandlesTerminalAndConsumed": true
+  },
+  "reviewPerspectives": {
+    "simplification": "The measured source-to-dist delta is limited to the two Main bundle files; unrelated renderer and trusted-extension outputs remain baseline-matched.",
+    "security": "The checker binds exact source, build, stage and cleanup receipts, and the original five groups retired. No app or native action is part of this review.",
+    "performance": "The build is reproduced by two byte-identical executions and the guarded quick-stage does not invoke the full stage path. This is artifact verification, not a runtime latency claim."
+  }
+}

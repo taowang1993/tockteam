@@ -1,0 +1,26 @@
+{
+  "reviewedFiles": [
+    "src/main.ts",
+    "scripts/user-raycast-root-search-proof.mjs",
+    "tests/user-raycast-root-refresh-now-main.test.ts"
+  ],
+  "reviewedSource": "dac7f693a1726abed6a10c8cfa9d7c2f13bc9a87a09622d65a92f61f2022a98b",
+  "reviewer": "main_package_recipe_inventory",
+  "basis": "Independent static review of code and original/updated renderer reproductions, including simplification, security and performance references.",
+  "findings": [],
+  "scope": "Startup marks the pending refresh before provider invalidation. Publication rechecks generation, visible window role, session, URL and attached main frame. No native operations occurred in the reproduction.",
+  "checks": {
+    "focused": 52,
+    "failures": 0,
+    "typescriptExit": 0
+  },
+  "hashes": {
+    "before.tap": "28dc6de2a0f4b03b09a8c106c4109296edab2510e531d41c3c49f0726b7231a2",
+    "related.tap": "d7295d8d499265cb41ed796592d4b83a95f6af9db1da7fc0b36b75f385b001b9",
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ordinary.json": "d28fdbf37f27c9c1399a6394588fd0747fc3d6f2610dd95ebf186271dd19e20f",
+    "before.json": "ad0ce1935fdb98d8717ff4c46d75f615ed401de07bd9ce631a5edf137816dccb",
+    "after.json": "b569c4bac563474591e324e1e1ccd6c923bab75a9ec7b289d2fe90ba991c1550",
+    "check.mjs": "8162baac23d6d7776f28b641235e33de4e73b21cf6ff4fccb418f18feaac6b1f"
+  }
+}

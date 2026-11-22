@@ -1,0 +1,69 @@
+{
+  "task": "tockteam-qwzg.7",
+  "component": "tockteam-qwzg.8.13",
+  "head": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+  "originalHandle": 24347,
+  "initialChunk": "daae07",
+  "terminalChunk": "7049f5",
+  "originalOuterExitCode": 1,
+  "innerTerminal": {
+    "code": 0,
+    "signal": null
+  },
+  "counts": {
+    "tests": 7619,
+    "pass": 7570,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0
+  },
+  "sourceGateAccepted": true,
+  "originalOuterFailurePreserved": "The test child passed. Separate receipt-bound cleanup removed the exact owned temporary files retained by the original supervisor.",
+  "originalActorCount": 2564,
+  "originalGroupRetired": true,
+  "temporaryRetired": true,
+  "retirementChunk": "e92c54",
+  "retiredEntries": 1490,
+  "retiredPidsRequeried": false,
+  "protected": {
+    "tracked": 17470,
+    "outputs": 208,
+    "staged": 5,
+    "changes": {
+      "tracked": [],
+      "outputs": [],
+      "staged": []
+    },
+    "newCacheRoots": [],
+    "missingCacheRoots": []
+  },
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "scope": "1084 eligible source files of 1087 default files.",
+  "receiptSha256": "14f903d6f5b5d63956018bc12de86e3c1bbeaf84be30ff398efca1258aad58f3",
+  "retirementSha256": "1628bf055c3dc5b98feed39c02e140d4e5b0368392b0f047a878f0deaabe341b",
+  "observation": {
+    "samplesTaken": 890,
+    "maximumScanMs": 616.7584579999966,
+    "monitorFailure": null,
+    "observerFailure": null
+  },
+  "previousAcceptedSourceGate": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/deep-link-source-suite-binding.noindex-X6qL4E/prepared-source-suite.noindex-kgE6XB/root-terminal-acceptance.json",
+    "sha256": "0ddac3056727b1098920ba271e69d0d58eee50b8e7977d7f69698da5b37d9d99",
+    "head": "62441eb68d842193074c1ffa00a6dfe88acecbef",
+    "component": "tockteam-qwzg.8.3",
+    "tests": 7619,
+    "pass": 7570,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0,
+    "originalGroupRetired": true,
+    "temporaryRetired": true
+  }
+}

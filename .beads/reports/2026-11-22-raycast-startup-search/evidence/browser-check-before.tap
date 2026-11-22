@@ -1,0 +1,52 @@
+✔ uses renderer fill and Enter after a complete exact result revision (1.353917ms)
+✔ matches the visible strong command name when the tooltip title is empty (2.799542ms)
+✔ one bounded clear and refill recovers a superseded cold query (102.511833ms)
+▶ refuses a same-title row whose ID or source is not the admitted command
+  ✔ wrong id (0.416ms)
+  ✔ wrong source (0.109209ms)
+  ✔ unselected (0.066875ms)
+✔ refuses a same-title row whose ID or source is not the admitted command (0.895709ms)
+✔ search timeout retains only bounded renderer match diagnostics (1018.135666ms)
+✔ exact-row predicate requires selected visible User Extensions result with matching marker (0.187375ms)
+✖ uses the same result identity the renderer receives from the seeded catalog (136.85575ms)
+✖ waits for the new result revision when the same command is still visible from the previous query (0.545ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1309.834167
+
+✖ failing tests:
+
+test at ../../Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/owned-http-open-search.test.mjs:152:1
+✖ uses the same result identity the renderer receives from the seeded catalog (136.85575ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^user-raycast:[a-f0-9]{64}:show$/u. Input:
+  
+  'user-raycast:legacy:show'
+  
+      at findAndActivateOwnedHttpCommand (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/owned-http-open-search.mjs:86:10)
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/owned-http-open-search.test.mjs:179:26)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'user-raycast:legacy:show',
+    expected: /^user-raycast:[a-f0-9]{64}:show$/u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/owned-http-open-search.test.mjs:188:1
+✖ waits for the new result revision when the same command is still visible from the previous query (0.545ms)
+  Error: The visible command result did not match the admitted extension, title, and source
+      at searchError (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/owned-http-open-search.mjs:69:17)
+      at runAttempt (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/owned-http-open-search.mjs:112:15)
+      at async findAndActivateOwnedHttpCommand (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/owned-http-open-search.mjs:122:14)
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/owned-http-open-search.test.mjs:191:18)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    searchDiagnostics: { attempts: [ [Object] ], last: { termMatchesExpected: true, termEmpty: false, focused: true, ready: true, revision: 1, rows: [Array] } }
+  }

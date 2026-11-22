@@ -1,0 +1,114 @@
+{
+  "sourceHead": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+  "previousSignedSourceHead": "62441eb68d842193074c1ffa00a6dfe88acecbef",
+  "scope": "Launcher search during startup and private Apple Silicon package verification",
+  "sourceSuite": {
+    "tests": 7619,
+    "pass": 7570,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0
+  },
+  "focusedCases": {
+    "focused": 52,
+    "failures": 0,
+    "typescriptExit": 0
+  },
+  "distributionFiles": 208,
+  "changedBuildOutputs": [
+    "dist/main.js",
+    "dist/main.js.map"
+  ],
+  "stageEntries": 292383,
+  "signedApp": {
+    "version": "0.1.14",
+    "archive": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-icqfve/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bundleSha256": "0469123a77b43a482fe71af11a982cf4f8e027a86b94620eadd2ab38357cab8a",
+    "adHocSigned": true,
+    "notarized": false,
+    "assetsVerified": 66,
+    "noticesVerified": true,
+    "sourceMapShipped": false
+  },
+  "nativeBrowserDeliveryVerifiedByThisReport": false,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "evidence/startup-before.json": {
+      "sha256": "ad0ce1935fdb98d8717ff4c46d75f615ed401de07bd9ce631a5edf137816dccb",
+      "bytes": 964
+    },
+    "evidence/startup-after.json": {
+      "sha256": "b569c4bac563474591e324e1e1ccd6c923bab75a9ec7b289d2fe90ba991c1550",
+      "bytes": 995
+    },
+    "evidence/focused-review.json": {
+      "sha256": "69f778180c3588c9c1c8e8aa0aa37fe41465c8a7e823053f69511a8ca50cbc91",
+      "bytes": 1387
+    },
+    "evidence/ordinary-search.json": {
+      "sha256": "d28fdbf37f27c9c1399a6394588fd0747fc3d6f2610dd95ebf186271dd19e20f",
+      "bytes": 959
+    },
+    "evidence/browser-check-before.tap": {
+      "sha256": "f2fc55a88400f66c1d87ea477ce56ca92dd599cbb39e8c2b9fb4a80ddbf76067",
+      "bytes": 4652
+    },
+    "evidence/browser-check-after.tap": {
+      "sha256": "2d0ee8eebc9adf01ffd0af258eb6a3ccb87253ff40e9064ff4d4aaf7b1222d32",
+      "bytes": 2235
+    },
+    "evidence/signed-worker-dom.json": {
+      "sha256": "9915bd13168f2a5906adf7e9535ad391f850b7d0e1a37b2abb1121fa433b61d7",
+      "bytes": 3411
+    },
+    "evidence/reproducible-build.json": {
+      "sha256": "d2e25d090a755ba60b5ac6629d269f59849533233cbf1c303952950c8c9fec4b",
+      "bytes": 38776
+    },
+    "evidence/source-suite.json": {
+      "sha256": "b3a3b6c2186af45c8de1e0d20d3175f4a98515a2f35f5917b1a3afc004abd08b",
+      "bytes": 2294
+    },
+    "evidence/signed-package.json": {
+      "sha256": "6a6d53be7d2cf73339d78385b5f04b319ec5697eb3fe0ab22af92c8b71b3fb84",
+      "bytes": 8923
+    },
+    "evidence/independent-package-review.json": {
+      "sha256": "2f1df428ae24ae2aec546022acb3f832a5e923d1268c068f148d0ab60e5687a9",
+      "bytes": 8829
+    },
+    "evidence/original-package-run.json": {
+      "sha256": "36e31e692b895e6e70e0f47a1074c288e6090ac12c44d2809a497c7852b61fc8",
+      "bytes": 472
+    },
+    "evidence/package-cleanup.json": {
+      "sha256": "11c66808af2c3890ff25ffea9f4e3bd5139d817e46846ce65be599324cf7cb01",
+      "bytes": 891
+    },
+    "evidence/independent-build-review.json": {
+      "sha256": "059d10e2fb041cb15f8bd8ed078fe37dcf663cc502954bba773fe0d3030766ad",
+      "bytes": 20043
+    },
+    "evidence/archive.json": {
+      "sha256": "c485dae10d1153da5adcea8c2dbe19f70a9d327405eafbc71e9feffccd6bf433",
+      "bytes": 1427
+    },
+    "evidence/runtime-startup.json": {
+      "sha256": "fb63dffff8221d3fe1f616dc051da44f38692c1bb7c05ee238a8108f291862ce",
+      "bytes": 2931
+    },
+    "evidence/search-publication.json": {
+      "sha256": "6e3ee63bb49f04d55b804942085b28aa157930cbeea961e69cad7ec1333581f8",
+      "bytes": 2931
+    },
+    "evidence/first-build-comparison.json": {
+      "sha256": "e1f57c67a2fdb75c5bc943a49cc7b6aba171de1360a842027658095da46c1251",
+      "bytes": 1065
+    }
+  },
+  "comparisonNotes": {
+    "firstBuild": "The first comparison used an older release. Rechecking the original outputs against the adjacent signed version identified two changes.",
+    "archiveInventory": "The first archive utility applied its 4 MiB small-JSON bound to the 108661570-byte build inventory. The corrected read used a 128 MiB bound, the same pinned inventory digest, and checked the signature-verified package."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "source": "05f9477928f765c89888a88ffc855975d4e5a4e2ba08862f75dd4e9b006bb959",
+  "renderer": "2580bd1d046fdfd7b272f9d3c137100a8943231b27c1b2d8d345f4a2d798c4ab",
+  "mode": "before",
+  "query": "Owned HTTP Open Proof",
+  "authenticatedOriginalFixture": "user-raycast:legacy:show",
+  "loads": 2,
+  "visibleBeforeRetype": false,
+  "first": {
+    "exists": false,
+    "titleAttribute": null,
+    "visibleLabel": null,
+    "selected": null,
+    "source": null,
+    "marker": null
+  },
+  "beforeRetype": {
+    "searches": 2,
+    "refreshes": 0,
+    "completedRevision": "1",
+    "inputRetained": true,
+    "status": "TockLauncher destinations are unavailable."
+  },
+  "afterRetype": {
+    "exists": true,
+    "titleAttribute": "",
+    "visibleLabel": "Owned HTTP Open Proof",
+    "selected": "true",
+    "source": "User Extensions",
+    "marker": "user-raycast:legacy:show"
+  },
+  "searchFailures": [
+    "TockLauncher operation failed"
+  ],
+  "nativeOperations": 0
+}
