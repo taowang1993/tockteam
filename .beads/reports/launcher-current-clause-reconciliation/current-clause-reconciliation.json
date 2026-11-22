@@ -15872,8 +15872,8 @@
       "in_progress": 10,
       "open": 1,
       "unfinishedFamilyCount": 11,
-      "unfinishedLeafCount": 20,
-      "unfinishedIssueRecords": 29
+      "unfinishedLeafCount": 19,
+      "unfinishedIssueRecords": 28
     },
     "unfinishedFamilies": [
       {
@@ -15899,11 +15899,10 @@
         "id": "tockteam-qwzg.8.2",
         "title": "Complete the Shared SDK Data, Feedback and Environment Contract",
         "status": "open",
-        "leafCount": 4,
+        "leafCount": 3,
         "leafIds": [
           "tockteam-qwzg.8.2.15",
           "tockteam-qwzg.8.2.18",
-          "tockteam-qwzg.8.2.19",
           "tockteam-qwzg.8.2.20"
         ]
       },
@@ -15991,7 +15990,6 @@
       "tockteam-qwzg.8.14.2.1.4",
       "tockteam-qwzg.8.2.15",
       "tockteam-qwzg.8.2.18",
-      "tockteam-qwzg.8.2.19",
       "tockteam-qwzg.8.2.20",
       "tockteam-qwzg.8.3.5",
       "tockteam-qwzg.8.3.6.5",
@@ -16094,6 +16092,50 @@
       "unfinishedIssueRecordsAfter": 29,
       "unfinishedLeafCountAfter": 20,
       "unfinishedFamilyCount": 11
+    },
+    "preferencePickerAction": {
+      "closeReasonEvidence": {
+        "nativePreferences": {
+          "path": "../2026-11-21-raycast-native-preference-pickers/proof.json",
+          "sha256": "071543f329958488bcf0909f2b6a3dc64bc89ef86125904a3c47954c5336f69e",
+          "qualifiedChoicesAndSdkReadback": true,
+          "fullProcessRetirement": true,
+          "originalOuterExitCode": 1,
+          "originalWholeRunPassed": false,
+          "preservedFailure": "The final sample-root comparison found an extra .DS_Store. The original report separately verified the selected items and the unchanged sample contents."
+        },
+        "coldApplicationPreferences": {
+          "path": "../2026-11-22-raycast-application-preferences/proof.json",
+          "sha256": "25e4c6c43a2a6354c35bd99774ccd0cd983bfa7e1398403ca55f73eb56cb2646",
+          "signedColdCases": 7,
+          "commandChildrenRetired": 5,
+          "nativeHelpersRetired": 7
+        },
+        "installedPreferencesEditor": {
+          "report": "../launcher-signed-launcher-refresh/report.md",
+          "reportSha256": "11fbbc4635591bb8fff32b6654db03365dbc89418abc3f6f443298b85123c5d6",
+          "result": "../launcher-signed-launcher-refresh/preferences-result.json.gz",
+          "resultSha256": "46a6817364be51858a44b60161afe561b56141f993a23b253cd73c3d53176453",
+          "cleanDisposableSessions": 2,
+          "normalExitCode": 0,
+          "domFocusAssertions": [
+            "invalidPathRetainedFocus",
+            "tabReachedReset"
+          ],
+          "physicalKeyboardOrVoiceOverClaimed": false
+        },
+        "focusedOwnerAndRaceTests": [
+          "tests/user-raycast-preference-picker.test.ts: external owner loss or saved revision changes reject late Host choices",
+          "tests/user-raycast-preferences-editor-owner.test.ts: dismissal during a save or pick revokes the post-await write and result",
+          "tests/user-raycast-preferences-editor-ipc.test.ts: a revoked editor cannot return a late pick result"
+        ]
+      },
+      "unfinishedIssueRecordsAfter": 28,
+      "unfinishedLeafCountAfter": 19,
+      "unfinishedFamilyCountAfter": 11,
+      "broaderPreferenceKeyboardVoiceOver": "Physical keyboard, spoken chooser labels and focus on returning from a choice or Cancel remain with the preference editor in tockteam-qwzg.8.2.18 and coordinated release in tockteam-qwzg.7.",
+      "closedIssue": "tockteam-qwzg.8.2.19",
+      "closedAt": "2026-11-22T05:56:14Z"
     }
   }
 }
