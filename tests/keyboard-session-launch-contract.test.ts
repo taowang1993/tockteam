@@ -261,3 +261,35 @@ test('keyboard session launch reaches only the owned spawn boundary with its ded
     syncBuiltinESMExports()
   }
 })
+
+test('keyboard session reports each selection only after its visible result arrives', async () => {
+  const dropdown = Promise.withResolvers<void>()
+  const tagWaitStarted = Promise.withResolvers<void>()
+  const tag = Promise.withResolvers<void>()
+  const events: string[] = []
+  const childWitnesses = ['owned-keyboard-child']
+  const waiting = keyboardScene.waitForKeyboardSessionSelections({
+    page: {
+      async waitForFunction(_predicate: unknown, text: string) {
+        if (text === 'Green Search Yes · Green Selected Yes') return dropdown.promise
+        assert.equal(text, 'Red Removed · Blue Present')
+        tagWaitStarted.resolve()
+        return tag.promise
+      },
+    },
+    phase: (name: string) => events.push(name),
+    activeChildren: () => childWitnesses,
+    childWitnesses,
+    signal: new AbortController().signal,
+  })
+  const atStart = [...events]
+  dropdown.resolve()
+  await tagWaitStarted.promise
+  const afterDropdown = [...events]
+  const timedOut = assert.rejects(waiting, /tag selection timed out/)
+  tag.reject(new Error('tag selection timed out'))
+  await timedOut
+  assert.deepEqual(atStart, [])
+  assert.deepEqual(afterDropdown, ['keyboard-session-dropdown-selection-observed'])
+  assert.deepEqual(events, afterDropdown, 'A timed-out tag choice has no observation')
+})

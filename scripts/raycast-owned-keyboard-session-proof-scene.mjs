@@ -153,10 +153,10 @@ export async function waitForKeyboardSessionSelections({ page, phase, activeChil
   assert.ok(Number.isSafeInteger(waitMs) && waitMs > 0 && waitMs <= 20 * 60_000)
   const waitForStatus = async (pattern, stage) => {
     signal.throwIfAborted()
-    phase(stage)
     await page.waitForFunction(value => [...document.querySelectorAll('form *')]
       .some(element => element.childElementCount === 0 && (element.textContent ?? '').includes(value)), pattern, { timeout: waitMs })
     signal.throwIfAborted()
+    phase(stage)
   }
   assert.deepEqual(activeChildren(), childWitnesses, 'Keyboard command child changed before operator input')
   await waitForStatus('Green Search Yes · Green Selected Yes', 'keyboard-session-dropdown-selection-observed')
