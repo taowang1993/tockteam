@@ -1,0 +1,20 @@
+{
+  "source": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/49dd-package-stage.2KGiPz/package-tools/package-run.noindex-49ddfb4d/supervisor-package.json",
+    "sha256": "94f8b135ab8aca6805d7aa07153acd8fc2307ef74369b2c70854f530916176c1"
+  },
+  "originalOuterExitCode": 1,
+  "originalInner": {
+    "code": 0,
+    "signal": null
+  },
+  "originalGroupRetired": true,
+  "originalTemporaryRetired": false,
+  "originalFailure": "Error: Private TMP has residue; it was preserved for identity-bound review",
+  "removedDirectories": [
+    "/private/var/tmp/tt-build-current.noindex-bPnfAb/jiti",
+    "/private/var/tmp/tt-build-current.noindex-bPnfAb"
+  ],
+  "retiredPidsRequeried": false,
+  "temporaryRetired": true
+}

@@ -1,0 +1,11 @@
+'use strict'
+const React=require('react'),{List,ActionPanel,Action,environment}=require('@raycast/api')
+global.fetch=()=>{throw Error('External fetch is disabled in this fixture')}
+const started=environment.appearance
+if(!['light','dark'].includes(started))throw Error('Missing captured appearance')
+const image={source:{light:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAwSURBVHja7c4hAQAACAMwIhCB/uloADFuJuZX23NJJSAgICAgICAgICAgICAgkA48WGV8eX2tQK4AAAAASUVORK5CYII=",dark:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAwSURBVHja7c4hAQAACAMwYhCD/oloATFuJuZXPXtJJSAgICAgICAgICAgICAgkA48Fke8eUmpKDQAAAAASUVORK5CYII="}}
+exports.default=function AppearanceContinuity(){
+  const [calls,setCalls]=React.useState(0)
+  return React.createElement(List,null,React.createElement(List.Item,{id:'appearance',title:'Started '+(started==='light'?'Light':'Dark')+' · Actions '+calls,
+    actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Record Action',icon:image,onAction:()=>{if(environment.appearance!==started)throw Error('Worker appearance changed after launch');setCalls(value=>value+1)}}))}))
+}

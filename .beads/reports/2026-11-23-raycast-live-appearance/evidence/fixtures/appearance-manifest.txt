@@ -1,0 +1,1 @@
+{"name":"appearance-continuity-fixture","title":"Appearance Continuity Fixture","author":"First-Party Test","commands":[{"name":"show","title":"Show Appearance","mode":"view"}]}

@@ -1,0 +1,29 @@
+{
+  "schema": "same-command-appearance-headless-watch/v1",
+  "runner": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/run.mjs",
+  "runnerSHA256": "730a957a14f12f37794bf01cd92bba853ff2b25c90406b93e727e8223591456d",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "spawnError": null,
+  "stopReason": null,
+  "stopFailure": null,
+  "actorCount": 8,
+  "observedMockKeychainHeadlessBrowser": true,
+  "observedBrowser": {
+    "pid": 24825,
+    "ppid": 24793,
+    "pgid": 24825
+  },
+  "remaining": [],
+  "securityAgentAtEnd": false,
+  "logs": {
+    "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/watch-mMw4Qa/stdout.log",
+    "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/watch-mMw4Qa/stderr.log"
+  },
+  "cleanup": {
+    "originalChildClosed": true,
+    "ownedGroupRetirementCallCompleted": true
+  }
+}

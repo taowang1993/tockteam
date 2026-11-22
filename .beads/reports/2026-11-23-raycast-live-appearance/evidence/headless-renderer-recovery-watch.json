@@ -1,0 +1,29 @@
+{
+  "schema": "owned-http-open-headless-watch/v1",
+  "runner": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/action-detail-image-recovery.noindex-Vp8mQ2/run-offline-playwright-route-rehearsal.mjs",
+  "runnerSHA256": "bd9b3bbd2e21a5d9fd7f1960139bcc7f711f50ae84966b7fe7174ef383c6da86",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "spawnError": null,
+  "stopReason": null,
+  "stopFailure": null,
+  "actorCount": 8,
+  "observedMockKeychainHeadlessBrowser": true,
+  "observedBrowser": {
+    "pid": 26885,
+    "ppid": 26862,
+    "pgid": 26885
+  },
+  "remaining": [],
+  "securityAgentAtEnd": false,
+  "logs": {
+    "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/action-detail-image-recovery.noindex-Vp8mQ2/watch-5JCshE/stdout.log",
+    "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/action-detail-image-recovery.noindex-Vp8mQ2/watch-5JCshE/stderr.log"
+  },
+  "cleanup": {
+    "originalChildClosed": true,
+    "ownedGroupRetirementCallCompleted": true
+  }
+}

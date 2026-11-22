@@ -1,0 +1,138 @@
+{
+  "scope": "Private signed macOS package",
+  "head": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+  "artifactAccepted": true,
+  "wholeGoalComplete": false,
+  "source": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/prepared-source-suite.noindex-pAW9GU/root-terminal-acceptance.json",
+    "sha256": "d6ad950cfa5f118b5e461bb3f058d8b3ae34a98c42c657ef43d932e982c241c7"
+  },
+  "build": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/root-build-acceptance.json",
+    "sha256": "b5e63e5082c33f772ce89ec2aadc5982d7ade886acb7a7407c7e9379ed321994"
+  },
+  "runCapture": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/49dd-package-stage.2KGiPz/package-tools/package-run.noindex-49ddfb4d/original-run.json",
+    "sha256": "2d2f04f9eb5c02555280daba3439008e0005138e013129ed5485ee6a4e7023d5"
+  },
+  "rebind": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/49dd-package-stage.2KGiPz/package-tools/package-run.noindex-49ddfb4d/rebind-receipt.json",
+    "sha256": "5972f05c8857e1500bd6b80044185ab5f7ad28a02a4534ef82cd9b2a33fe6eee"
+  },
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/49dd-package-stage.2KGiPz/package-tools/package-run.noindex-49ddfb4d/owner.json",
+    "sha256": "bfff7c278d18c9818129a89f2d17e819399e8248818ad37019067098f99a51b2"
+  },
+  "launchPlan": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/49dd-package-stage.2KGiPz/package-tools/package-run.noindex-49ddfb4d/package-launch-plan.json",
+    "sha256": "74a9e917dc60178b3db43263493befd91b99b8af045b6ac75d150b8ec0481f35"
+  },
+  "packageInputs": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/49dd-package-stage.2KGiPz/package-tools/package-run.noindex-49ddfb4d/package-input-manifest.json",
+    "sha256": "b2927b64eaa0e042ab5460b6bfd497c4dfc44991d556f263b3500b4b2b9ff4e6",
+    "entries": 147375
+  },
+  "buildInputs": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/input-manifest.json",
+    "sha256": "8812a8fbad42c584a3f105be84238ee4345e45dc81b5bdcb31a44ebcc1f5e386",
+    "entries": 139384
+  },
+  "buildAfter": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/after.json",
+    "sha256": "5957b39a6b7aba4dc8e842ad21ff8f8cebafc1fa1f83a2bb5636e6a558bd2c91"
+  },
+  "worker": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/49dd-package-stage.2KGiPz/package-tools/package-run.noindex-49ddfb4d/package-terminal.json",
+    "sha256": "933dabc8af54a576bed7fe6631f6ee4a472705e054e2fbca7f847033745faca1"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/49dd-package-stage.2KGiPz/package-tools/package-run.noindex-49ddfb4d/supervisor-package.json",
+    "sha256": "94f8b135ab8aca6805d7aa07153acd8fc2307ef74369b2c70854f530916176c1"
+  },
+  "packageResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-q17wcl/result.json",
+    "sha256": "e3486865a1e9d6afc04960e8029a06c9a08a5553cc68319807547655a5ecbc21"
+  },
+  "independentVerification": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/live-appearance-review.noindex-36YdqD/independent-package-review.json",
+    "sha256": "7b9c050ab03cc2e7da30eb206db290d65132110634218e25f23153b2dc87fe73"
+  },
+  "cleanup": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/49dd-package-stage.2KGiPz/package-tools/package-run.noindex-49ddfb4d/root-package-temporary-retirement.json",
+    "sha256": "ce1d68cfc7717dafc808050b3b3d7babc315a7f4c01066f1cf2574e00a1a605d"
+  },
+  "originalToolHandle": 16370,
+  "initialChunk": "19ed2b",
+  "terminalChunk": "957189",
+  "originalOuterExit": 1,
+  "originalChildExit": 0,
+  "originalSupervisorFailure": "Error: Private TMP has residue; it was preserved for identity-bound review",
+  "originalGroupRetired": true,
+  "remainingProcessCount": 0,
+  "temporaryRemovedSeparately": true,
+  "protectedOutputs": {
+    "distMatchesBuildAfter": true,
+    "fullStageMatchesBuildAfter": true,
+    "stagedNodeMatchesBuildAfter": true,
+    "packageInputClosureRechecked": true
+  },
+  "environment": {
+    "homePreserved": true,
+    "registryMetadataNetworkAllowed": true,
+    "offline": false,
+    "installHooksDisabled": true,
+    "adHocSigning": true
+  },
+  "supervisorLogs": {
+    "stdout": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/49dd-package-stage.2KGiPz/package-tools/package-run.noindex-49ddfb4d/supervisor-package.stdout.log",
+      "bytes": 3946,
+      "sha256": "92f03b8e725eed5184240f36ce5d8b7a878942bb978dd9ad5c1962b1ca1fed4f"
+    },
+    "stderr": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/49dd-package-stage.2KGiPz/package-tools/package-run.noindex-49ddfb4d/supervisor-package.stderr.log",
+      "bytes": 151,
+      "sha256": "001da2ec94ba3a49f04f673fad16500af99b7850aab73fde1d88c891b0f0616c"
+    }
+  },
+  "packageInputCount": 147375,
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-q17wcl/output/mac-arm64/TockTeam Desktop.app",
+  "productVersion": "0.1.14",
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "a31bc13e935d229340238c88584822f62fb2612ce037a98fdd50c313fd408bba",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102482713
+  },
+  "adHocSigned": true,
+  "independentlyVerifiedDeepStrictSignature": true,
+  "freshSignatureReadback": {
+    "executable": "/usr/bin/codesign",
+    "arguments": [
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-q17wcl/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "exitCode": 0,
+    "stdoutBytes": 0,
+    "stderrBytes": 0,
+    "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verifiedAssetCount": 66,
+  "assetsVerified": true,
+  "noticesVerified": true,
+  "installed": false,
+  "launched": false,
+  "notarized": false,
+  "nativeAcceptance": false,
+  "nativeRuntimeAcceptance": false,
+  "limitations": [
+    "Static package verification only; the app was not launched or installed.",
+    "No native effects, OS registration, foreground behavior, physical display, or human interaction were verified.",
+    "Whole-goal completion remains false."
+  ]
+}

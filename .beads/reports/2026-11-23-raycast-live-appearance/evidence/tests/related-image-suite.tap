@@ -1,0 +1,121 @@
+✔ approved public List action icons arrive as normalized inert image projections (412.268459ms)
+ℹ Owned action-image fixture process group: 24011
+ℹ Retired SDK fixture child: 24011
+ℹ Removed SDK fixture root: tockteam-action-images-child-KigP4L
+✔ collection, Detail, and Form action icons render as decorative contained artwork without changing action semantics (125.823916ms)
+✔ action icon template and tint follow all eight theme palettes while the focused action stays in place (64.38575ms)
+✔ an action icon shows its healthy appearance after an image error in the same command (16.993833ms)
+✔ action icon fallback survives palette changes and stale decode errors after appearance, patch, and disposal (23.518167ms)
+✔ malformed action image packets fail locally, recover on a valid patch, and preserve separately owned feedback (27.555ms)
+✔ the permitted template rendering mode accepts valid raster image resources (13.8345ms)
+✔ valid icon recovery does not clear identical feedback owned by an unrelated action outcome (12.055917ms)
+✔ action icons work with toolbar and selected Detail buttons, click and shortcut outcomes, and pending recovery (25.755666ms)
+✔ public Detail.Metadata.Label projects text colors and real image icons (392.469666ms)
+ℹ Owned label detail image fixture process group: 24037
+ℹ Retired SDK fixture child: 24037
+ℹ Removed SDK fixture root: tockteam-raycast-detail-images-public-red-2hsOWg
+✔ public Detail.Metadata.TagList.Item projects icon/color and preserves actionable refresh (391.244416ms)
+ℹ Owned tag detail image fixture process group: 24046
+ℹ Retired SDK fixture child: 24046
+ℹ Removed SDK fixture root: tockteam-raycast-detail-images-public-red-4Ep9PB
+✔ Detail metadata Label and Tag icon packets retain their text and actions while rendering bounded artwork (135.741458ms)
+✔ Detail metadata icons repaint through all eight palettes while preserving focused controls and icon containers (63.543ms)
+✔ a metadata tag shows its healthy appearance after an image error in the same command (20.049958ms)
+✔ Detail metadata fallback survives palette-only repaint and stale image errors cannot change replaced, reopened, or disposed views (24.037625ms)
+✔ malformed Detail Label and Tag icon packets never load and valid patches recover only their own feedback (43.066542ms)
+✔ icon-only Detail Tag actions keep their accessible name, focus, and action behavior through pending and outcome states (19.292417ms)
+✔ selected-item Detail Tag icons follow the selected row and retire old controls (16.41425ms)
+✔ Detail labels snapshot title, wrapped text color, and the shared ImageLike packet (1.0845ms)
+✔ Detail labels preserve existing plain string grammar and default missing text to empty (0.371458ms)
+✔ Detail label wrappers accept only exact plain data records and enum text colors (0.290166ms)
+✔ the metadata browser helper excludes icon metadata and Host image/resource code (19.840542ms)
+✔ Detail tags snapshot optional text, icon, ColorLike, and no callback data (0.379959ms)
+✔ Detail tag records enforce exact data fields, optional text/icon requirement, and safe colors (0.56525ms)
+✔ Detail metadata validator accepts closed label/tag packets including a current action handle (0.670666ms)
+✔ List and Grid filter choices render optional icons beside unchanged labels (113.51075ms)
+✔ dropdown template and tint icons follow all eight palettes without disturbing focused filter controls (85.324959ms)
+✔ fallback dropdown icons promote on failure and stale decodes cannot change patches, queries, paging, reopen, or disposal (63.623333ms)
+✔ invalid dropdown icon pairs never load, and a corrected patch clears only its own error revision (31.35875ms)
+✔ dropdown icon updates preserve pending field acknowledgement, search ownership, and accessible choice names (29.469792ms)
+✔ List and Grid EmptyView show centered artwork and their child action (109.420125ms)
+✔ EmptyView artwork is decorative, contained, masked, tinted and stable across all eight palettes (65.263875ms)
+✔ EmptyView fallback artwork survives palette changes and stale decodes cannot affect patches, reopen, or disposal (24.423416ms)
+✔ EmptyView keeps title fallbacks, emoji artwork, and explicit null artwork semantics (13.979667ms)
+✔ query and loading transitions retire stale EmptyView image callbacks (15.710625ms)
+✔ EmptyView malformed icon packets never load and corrected patches clear only owned artwork feedback (22.189708ms)
+✔ malformed EmptyView metadata cannot expose its child actions in the browser (17.62475ms)
+✔ List and Grid show EmptyView only for zero filtered rows while not loading (26.227208ms)
+✔ EmptyView child actions retain click, keyboard shortcut, pending, outcome and retry behavior (15.032292ms)
+✔ a pending EmptyView action cannot be reused after rows replace the empty projection (11.247958ms)
+✔ EmptyView actions restore focus to the current handle after an owning patch (14.848625ms)
+✔ Enter activates the first EmptyView action from collection search and leaves secondary buttons native (12.484667ms)
+✔ public Grid color content paints tile-sized swatches, keeps captions outside the inset, and uses literal tooltips (119.626041ms)
+✔ theme-aware Grid colors follow the actual appearance without replacing focus and stop observing after disposal (17.068375ms)
+✔ Grid color tokens include RGB, HSL, OKLCH, named colors and both compatibility and SDK built-in names (20.509208ms)
+✔ secondary text Grid colors use the shared application color in both built-in names (16.64475ms)
+✔ color artwork uses section geometry without changing text-only legacy Grid layout (16.500459ms)
+✔ color content rejects resource expressions, oversized UTF-8 tooltips and invalid contrast data (0.523583ms)
+✔ the shared Host admission rejects mixed image/color packets, missing variants and non-text or oversized data (0.098084ms)
+✔ the browser reports semantically invalid or forged colors explicitly instead of creating a resource or hiding an error (16.521875ms)
+✔ a corrected color patch clears its own display error without clearing unrelated action feedback (12.725042ms)
+✔ public Grid color swatches apply default dynamic contrast and retain an explicit opt-out (12.423792ms)
+✔ Grid swatches keep every admitted color family, live palette, focus and opt-out across all eight appearances (44.305791ms)
+✔ swatch contrast packets are bounded and owned while one-sided public colors stand in for either theme (11.672958ms)
+✔ a malformed live swatch palette has bounded feedback and a fresh valid render recovers (14.771ms)
+✔ Grid image tint colors paint the source and fallback with the live theme color policy (15.065167ms)
+✔ Grid tints keep source identity, fallback and focus during palette-only changes across all appearances (84.970541ms)
+✔ Grid tint data is complete, bounded and inert, with literal null and explicit false semantics (16.47875ms)
+✔ invalid live Grid tint palettes report bounded feedback and a valid current render recovers (12.083917ms)
+✔ Grid raster artwork fills its content region, respects fit, and keeps captions outside the inset (9.041334ms)
+✔ image artwork follows live application appearance, section fit and disposal without replacing focus (12.823917ms)
+✔ image decode failure uses a bounded fallback once, then reports a recoverable display error (9.550291ms)
+✔ public image forms and masks normalize without changing bundled projection or exposing executable resources (0.84925ms)
+✔ forged image packets cannot grant the browser file, remote, mixed color or markup authority (61.918666ms)
+✔ template image modes remain independent during fallback and live theme changes (13.247833ms)
+✔ SVG palette changes repaint the current Grid fallback across all eight appearances without losing focus (28.120542ms)
+✔ a malformed live palette reports a bounded image failure without an uncaught view error (14.354959ms)
+✔ the browser refuses forged SVG resources and malformed markup before assigning an image source (45.443375ms)
+✔ a public Circle mask remains circular inside a non-square Grid content region (8.641959ms)
+✔ safe inline SVG artwork is decoded as an image without inserting SVG nodes into the UI (11.499458ms)
+✔ existing bundled Grid images and non-color content keep their original projection (0.218917ms)
+✔ approved raster assets resolve without browser paths and reject traversal, links, oversized files and wrong formats (4.520208ms)
+✔ a selected approved command sends inert artwork from snapshot assets through the real child and Host admission (541.203417ms)
+ℹ Retired SDK fixture child: 24065
+ℹ Removed SDK fixture root: tockteam-grid-command-SibFG6
+✔ approved List item icons cross the child and Host as inert image packets and reach the shared renderer (498.627666ms)
+ℹ Owned List fixture process group: 24084
+ℹ Stopped List fixture process group: 24084
+✔ direct List host icon packets are rejected by the child serializer or Host projection guard (945.831042ms)
+ℹ Stopped direct-valid fixture process group: 24091
+ℹ forged-rendering start rejection: Error: Error: Invalid caller-supplied item icon image rendering mode
+ℹ Stopped forged-rendering fixture process group: 24111
+ℹ orphan-tint start rejection: Error: Invalid extension projection
+ℹ Stopped orphan-tint fixture process group: 24119
+✔ public List item icons use bounded leading artwork and literal tooltips without replacing row text (87.628625ms)
+✔ List icons retain the same focused row while tint and inline SVG palettes follow every appearance (65.902417ms)
+✔ a bad live List tint palette reports owned feedback and recovers on a fresh valid render (18.187625ms)
+✔ List fallback icons survive palette-only changes and ignore stale decode failures after theme replacement or disposal (18.704125ms)
+✔ malformed private List icon packets fail locally and a corrected patch clears only its own feedback (19.537083ms)
+✔ optional List icon wrappers admit null values and bound their own tooltip descriptors (46.832291ms)
+✔ a public standalone Detail renders an admitted Markdown image from its private image packet (86.577834ms)
+✔ inline, first-definition reference, linked, and table images retain source order and literal labels (21.524417ms)
+✔ loading and unavailable image packets keep accessible, inert Markdown labels (11.582459ms)
+✔ a current image decode failure replaces only its own Markdown artwork with an unavailable notice (10.537833ms)
+✔ private image packets must match image count, source order, closed fields, and empty descendants (17.314667ms)
+✔ selected-row Detail images retire stale decode callbacks when the selected item changes (15.317ms)
+✔ same-screen patches, reopened sessions, and disposal fence stale image decode failures (14.3685ms)
+✔ SVG image resources repaint from the current palette without changing Markdown labels (51.883542ms)
+✔ Host accepts a ready light image with a dark image still loading (0.769834ms)
+✔ image packets require one ready source or a recognized state per appearance (0.403083ms)
+✔ pending and unavailable images are accessible inert placeholders and repaint by appearance (49.959ms)
+✔ fallback data is used for unavailable primaries, while loading primaries stay inert (5.51325ms)
+✔ item-icon packets preserve per-appearance pending states (0.469209ms)
+✔ stale and detached image failures cannot report or replace artwork (5.763791ms)
+ℹ tests 95
+ℹ suites 0
+ℹ pass 95
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5095.464

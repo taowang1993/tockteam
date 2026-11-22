@@ -1,0 +1,34 @@
+{
+  "schema": "image-recovery-source-pins/v1",
+  "baseCommit": "2a7e648fc580b697b4e8ef8317ab36aef677bdb6",
+  "currentCommit": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+  "paths": [
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "baselineSha256": "f60db6e749d8251f4eac5a51f5b7891787cf4c76f7f03f34990ca139208cc0c8",
+      "currentSha256": "731bca201cc278b511320106d1e7051f8ee6ff06e0ab0003adde33fb919775a8"
+    },
+    {
+      "path": "src/user-raycast-grid-image-renderer.ts",
+      "baselineSha256": "2a0cca260dd3880ec4794919a382148ddb0db76b9c4b24e9cdb0170242760687",
+      "currentSha256": "013c85a3275f14a2285ec77932995663ee99559e77aaca91242dc328400872d5"
+    },
+    {
+      "path": "src/user-raycast-detail-metadata-renderer.ts",
+      "baselineSha256": "f521e66e0f8356fdccb6afa5af39fdef511b137045ab85441060f6b3db13a645",
+      "currentSha256": "d1e56bc4e99bc5bfe89ea056908c7ad76c870d0a4f5ba6325e6f99c56f1cf08d"
+    },
+    {
+      "path": "tests/user-raycast-action-images.test.ts",
+      "baselineSha256": null,
+      "currentSha256": "32450a21bfae800968d8e02eb9258f1023a20639d93a9b7df0c7939215d5c13b"
+    },
+    {
+      "path": "tests/user-raycast-detail-images-renderer.test.ts",
+      "baselineSha256": null,
+      "currentSha256": "1005521d52f591a129cc0cd1ae5358b2c570694e34fe6fad463ed170e53ae5fa"
+    }
+  ],
+  "sourceVerificationReceiptSha256": "1827ad11b7631bd480b2a32276b2fd0258ed9e80dbf5cb7c2d35ba2880077b6d",
+  "sourceTestProgram": "Node test runner with the two focused healthy-appearance-after-error tests, followed by 95 related image tests and tsc --noEmit."
+}

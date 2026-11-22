@@ -1,0 +1,84 @@
+{
+  "head": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+  "parent": "2a7e648fc580b697b4e8ef8317ab36aef677bdb6",
+  "paths": {
+    "src/user-raycast-detail-metadata-renderer.ts": "d1e56bc4e99bc5bfe89ea056908c7ad76c870d0a4f5ba6325e6f99c56f1cf08d",
+    "src/user-raycast-grid-image-renderer.ts": "013c85a3275f14a2285ec77932995663ee99559e77aaca91242dc328400872d5",
+    "src/user-raycast-renderer.ts": "731bca201cc278b511320106d1e7051f8ee6ff06e0ab0003adde33fb919775a8",
+    "tests/user-raycast-action-images.test.ts": "32450a21bfae800968d8e02eb9258f1023a20639d93a9b7df0c7939215d5c13b",
+    "tests/user-raycast-detail-images-renderer.test.ts": "1005521d52f591a129cc0cd1ae5358b2c570694e34fe6fad463ed170e53ae5fa"
+  },
+  "red": {
+    "args": [
+      "--test",
+      "--test-concurrency=1",
+      "--test-name-pattern=healthy appearance after an image error",
+      "tests/user-raycast-action-images.test.ts",
+      "tests/user-raycast-detail-images-renderer.test.ts"
+    ],
+    "started": "2026-11-22T18:33:06.492Z",
+    "ended": "2026-11-22T18:33:07.650Z",
+    "status": 1,
+    "signal": null,
+    "stdoutSha256": "8050174f3d98308227538383ffa1b2d8a560415abd376d62b604c1d1922e4bdb",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "error": null
+  },
+  "green": {
+    "args": [
+      "--test",
+      "--test-concurrency=1",
+      "--test-name-pattern=healthy appearance after an image error",
+      "tests/user-raycast-action-images.test.ts",
+      "tests/user-raycast-detail-images-renderer.test.ts"
+    ],
+    "started": "2026-11-22T18:35:49.405Z",
+    "ended": "2026-11-22T18:35:50.403Z",
+    "status": 0,
+    "signal": null,
+    "stdoutSha256": "a65ef5549d41c54d691ac05674fbf1828cc797c4cdbf355dc88bcf216534ebd4",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "error": null
+  },
+  "focused": {
+    "args": [
+      "--test",
+      "--test-concurrency=2",
+      "tests/user-raycast-action-images-child.test.ts",
+      "tests/user-raycast-action-images.test.ts",
+      "tests/user-raycast-detail-images-child.test.ts",
+      "tests/user-raycast-detail-images-renderer.test.ts",
+      "tests/user-raycast-detail-images.test.ts",
+      "tests/user-raycast-dropdown-images-renderer.test.ts",
+      "tests/user-raycast-empty-images-renderer.test.ts",
+      "tests/user-raycast-grid-content.test.ts",
+      "tests/user-raycast-grid-images.test.ts",
+      "tests/user-raycast-list-image-child.test.ts",
+      "tests/user-raycast-list-images.test.ts",
+      "tests/user-raycast-markdown-images-renderer.test.ts",
+      "tests/user-raycast-remote-image-packets.test.ts"
+    ],
+    "started": "2026-11-22T18:41:04.851Z",
+    "ended": "2026-11-22T18:41:09.973Z",
+    "status": 0,
+    "signal": null,
+    "stdoutSha256": "72bc208c52580f9b67f89fb9bef39fa2960f77ca62db4825e00a595f2be03e3b",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "error": null
+  },
+  "types": {
+    "args": [
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "--pretty",
+      "false"
+    ],
+    "started": "2026-11-22T18:41:04.851Z",
+    "ended": "2026-11-22T18:41:14.706Z",
+    "status": 0,
+    "signal": null,
+    "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "error": null
+  }
+}

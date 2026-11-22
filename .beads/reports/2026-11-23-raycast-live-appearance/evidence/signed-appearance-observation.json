@@ -1,0 +1,137 @@
+{
+  "schema": "signed-appearance-observation/v1",
+  "productCommit": "3aa09d773cd5e991e143c52a83128390c125afa8",
+  "packageResult": {
+    "path": "evidence/signed-package-result.json",
+    "sha256": "4a9caccefb40ea3a50223b8e591bfde154e72d70e0f8c335e0f821b17bd3c162",
+    "rootAcceptance": {
+      "path": "evidence/signed-package-acceptance.json",
+      "sha256": "29d1aaa1e54e9a35192112d86789cb869e7cd5a2dda5132ff09b949e71a4e7c8"
+    },
+    "launcherJsSha256": "8426f5874abd7b4db5001b453708f3854765a281caa5a842a489d6a870d8f1c4"
+  },
+  "rendererAndWorker": "The accepted signed launcher renderer and first-party UserRaycastManager child ran in headless Chromium.",
+  "command": {
+    "fixture": "Appearance Continuity Fixture",
+    "command": "show",
+    "startingAppearance": "light",
+    "workerAppearanceStayedAtLaunchValue": true,
+    "sessionStayedSameAcrossThreeThemeProjections": true
+  },
+  "projections": [
+    {
+      "label": "light-start",
+      "mode": "light",
+      "delivery": "direct injected callback; no Main IPC or OS appearance change"
+    },
+    {
+      "label": "dark-flip",
+      "mode": "dark",
+      "delivery": "direct injected callback; no Main IPC or OS appearance change"
+    },
+    {
+      "label": "light-return",
+      "mode": "light",
+      "delivery": "direct injected callback; no Main IPC or OS appearance change"
+    },
+    {
+      "label": "dark-callback-probe",
+      "mode": "dark",
+      "delivery": "direct injected callback; no Main IPC or OS appearance change; no screenshot"
+    }
+  ],
+  "captures": [
+    {
+      "label": "light-start",
+      "mode": "light",
+      "sourceSha256": "373ddb41955fd47291e3ca4ef5684031153a8ad2f7346d95ec7675c3ee17ac6a",
+      "sourceDimensions": [
+        32,
+        32
+      ],
+      "screenshot": "evidence/screenshots/signed-light-start.png",
+      "pixel": {
+        "name": "appearance-pair-light",
+        "x": 2404,
+        "y": 1644,
+        "rgba": [
+          240,
+          16,
+          32,
+          255
+        ]
+      }
+    },
+    {
+      "label": "dark-flip",
+      "mode": "dark",
+      "sourceSha256": "55143b242ec71bac6f5eda4aa2c7292a7d00eefb3ac3d13efafda76a4fc075f1",
+      "sourceDimensions": [
+        32,
+        32
+      ],
+      "screenshot": "evidence/screenshots/signed-dark-flip.png",
+      "pixel": {
+        "name": "appearance-pair-dark",
+        "x": 2404,
+        "y": 1644,
+        "rgba": [
+          24,
+          48,
+          232,
+          255
+        ]
+      }
+    }
+  ],
+  "sameCommandBehavior": {
+    "stayedOpenThroughThemeChanges": true,
+    "actionOptionAndSearchStayedMounted": true,
+    "searchRetainedFocus": true,
+    "actionCountBeforeAndAfterThemeProjections": [
+      1,
+      1
+    ],
+    "separateDarkCallbackProbeCounts": [
+      1,
+      2
+    ]
+  },
+  "watcher": {
+    "path": "evidence/signed-appearance-watch.json",
+    "sha256": "c0876b0fb3ade2c7f292360fbf7f560372a60360037ba5a2281267736927035e",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "actorCount": 8,
+    "remainingCount": 0,
+    "securityAgentAtEnd": false,
+    "ownedGroupRetired": true
+  },
+  "independentPixelReadback": {
+    "path": "evidence/signed-appearance-independent-pixels.json",
+    "sha256": "18dc9ca159207efa469817d718bdbb2fda5550dd17911630e1cd40728a364d7d",
+    "samples": [
+      {
+        "label": "light-start",
+        "rgba": [
+          240,
+          16,
+          32,
+          255
+        ]
+      },
+      {
+        "label": "dark-flip",
+        "rgba": [
+          24,
+          48,
+          232,
+          255
+        ]
+      }
+    ]
+  },
+  "scope": "Headless Chromium; signed renderer bytes; injected projections delivered only to the signed onTheme callback; first-party manager child; no Main/OS appearance transition."
+}

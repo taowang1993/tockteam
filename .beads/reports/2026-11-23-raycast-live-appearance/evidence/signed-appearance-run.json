@@ -1,0 +1,229 @@
+{
+  "schema": "same-command-appearance-headless/v1",
+  "scope": "Headless Chromium; signed renderer bytes; injected projections delivered only to the signed onTheme callback; first-party manager child; no Main/OS appearance transition.",
+  "package": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-9ytkJM/result.json",
+    "sha256": "4a9caccefb40ea3a50223b8e591bfde154e72d70e0f8c335e0f821b17bd3c162",
+    "rootAcceptance": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/renderer-focus-rebind.noindex-RaTGWv/run-3aa09d773cd5-Lcv56g/package-tools/root-package-acceptance.json",
+      "sha256": "29d1aaa1e54e9a35192112d86789cb869e7cd5a2dda5132ff09b949e71a4e7c8"
+    },
+    "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-9ytkJM/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "launcherJsSha256": "8426f5874abd7b4db5001b453708f3854765a281caa5a842a489d6a870d8f1c4"
+  },
+  "browser": {
+    "headless": true,
+    "executable": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "executableSha256": "b1d31c829102c02c86f7d2613e9a6e561aae24fb378589a8d34361100a624a36",
+    "viewport": {
+      "width": 1512,
+      "height": 949,
+      "deviceScaleFactor": 2
+    },
+    "externalRequestsBlocked": true,
+    "knownWarnings": [
+      "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
+    ]
+  },
+  "themeDelivery": {
+    "mechanism": "invoke captured window.tockteamLauncher.onTheme listener with projections",
+    "projections": [
+      {
+        "label": "light-start",
+        "projection": {
+          "mode": "light",
+          "skinId": null,
+          "revision": 0
+        },
+        "listenerCount": 1,
+        "path": "direct injected callback; no Main IPC or OS appearance change"
+      },
+      {
+        "label": "dark-flip",
+        "projection": {
+          "mode": "dark",
+          "skinId": null,
+          "revision": 1
+        },
+        "listenerCount": 1,
+        "path": "direct injected callback; no Main IPC or OS appearance change"
+      },
+      {
+        "label": "light-return",
+        "projection": {
+          "mode": "light",
+          "skinId": null,
+          "revision": 2
+        },
+        "listenerCount": 1,
+        "path": "direct injected callback; no Main IPC or OS appearance change"
+      },
+      {
+        "label": "dark-callback-probe",
+        "projection": {
+          "mode": "dark",
+          "skinId": null,
+          "revision": 3
+        },
+        "listenerCount": 1,
+        "path": "direct injected callback; no Main IPC or OS appearance change; no screenshot"
+      }
+    ]
+  },
+  "command": {
+    "fixture": "Appearance Continuity Fixture",
+    "command": "show",
+    "environmentAppearanceAtStart": "light",
+    "startupValueStable": true,
+    "launchDelivery": "Synthetic ordinary launching projection sent from the real manager onSession callback; ready/patch/outcome messages come from the real manager child.",
+    "actionCountBeforeThemes": 1,
+    "darkCallbackProbe": {
+      "hostAppearanceProjection": "dark",
+      "documentColorScheme": "dark",
+      "workerAppearanceAtLaunch": "light",
+      "panelStayedOpen": true,
+      "actionOptionAndSearchStayedMounted": true,
+      "searchRetainedFocus": true,
+      "actionCountBefore": 1,
+      "actionCountAfter": 2
+    },
+    "callbackAfterThemes": true
+  },
+  "stages": [
+    {
+      "label": "light-start",
+      "mode": "light",
+      "hostAppearanceProjection": "light",
+      "workerAppearanceAtLaunch": "light",
+      "projection": {
+        "mode": "light",
+        "skinId": null,
+        "revision": 0
+      },
+      "listenerCount": 1,
+      "sourceSha256": "373ddb41955fd47291e3ca4ef5684031153a8ad2f7346d95ec7675c3ee17ac6a",
+      "sourceDimensions": [
+        32,
+        32
+      ],
+      "pixel": {
+        "name": "appearance-pair-light",
+        "x": 2404,
+        "y": 1644,
+        "rgba": [
+          240,
+          16,
+          32,
+          255
+        ]
+      },
+      "screenshot": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/run-FBxmqB/capture-light-start.png",
+        "bytes": 641936,
+        "sha256": "c6b99635c0294eca99d914d58c344706888f096838c409ff5cd8f839846a4bc9",
+        "dimensions": [
+          3024,
+          1898
+        ]
+      },
+      "sessionId": "b6232d9e-56a1-4077-a425-747701f6b043",
+      "childPid": 24857,
+      "actionCountBefore": 1,
+      "actionCountAfter": 1,
+      "commandWorkerUnchanged": true
+    },
+    {
+      "label": "dark-flip",
+      "mode": "dark",
+      "hostAppearanceProjection": "dark",
+      "workerAppearanceAtLaunch": "light",
+      "projection": {
+        "mode": "dark",
+        "skinId": null,
+        "revision": 1
+      },
+      "listenerCount": 1,
+      "sourceSha256": "55143b242ec71bac6f5eda4aa2c7292a7d00eefb3ac3d13efafda76a4fc075f1",
+      "sourceDimensions": [
+        32,
+        32
+      ],
+      "pixel": {
+        "name": "appearance-pair-dark",
+        "x": 2404,
+        "y": 1644,
+        "rgba": [
+          24,
+          48,
+          232,
+          255
+        ]
+      },
+      "screenshot": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/run-FBxmqB/capture-dark-flip.png",
+        "bytes": 524275,
+        "sha256": "64d70f028e9cd77e44d895e3d9cb36627e82c5259cf700f722eb8b54a47524b7",
+        "dimensions": [
+          3024,
+          1898
+        ]
+      },
+      "sessionId": "b6232d9e-56a1-4077-a425-747701f6b043",
+      "childPid": 24857,
+      "actionCountBefore": 1,
+      "actionCountAfter": 1,
+      "commandWorkerUnchanged": true
+    },
+    {
+      "label": "light-return",
+      "mode": "light",
+      "hostAppearanceProjection": "light",
+      "workerAppearanceAtLaunch": "light",
+      "projection": {
+        "mode": "light",
+        "skinId": null,
+        "revision": 2
+      },
+      "listenerCount": 1,
+      "sourceSha256": "373ddb41955fd47291e3ca4ef5684031153a8ad2f7346d95ec7675c3ee17ac6a",
+      "sourceDimensions": [
+        32,
+        32
+      ],
+      "pixel": {
+        "name": "appearance-pair-light",
+        "x": 2404,
+        "y": 1644,
+        "rgba": [
+          240,
+          16,
+          32,
+          255
+        ]
+      },
+      "screenshot": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/run-FBxmqB/capture-light-return.png",
+        "bytes": 641936,
+        "sha256": "c6b99635c0294eca99d914d58c344706888f096838c409ff5cd8f839846a4bc9",
+        "dimensions": [
+          3024,
+          1898
+        ]
+      },
+      "sessionId": "b6232d9e-56a1-4077-a425-747701f6b043",
+      "childPid": 24857,
+      "actionCountBefore": 1,
+      "actionCountAfter": 1,
+      "commandWorkerUnchanged": true
+    }
+  ],
+  "errors": [],
+  "cleanup": {
+    "managerClosed": true,
+    "browserClosed": true,
+    "serverClosed": true,
+    "deadlineExpired": false,
+    "externalRequestsBlocked": true
+  },
+  "checksPassed": true
+}

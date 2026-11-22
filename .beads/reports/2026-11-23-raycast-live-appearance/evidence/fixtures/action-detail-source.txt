@@ -1,0 +1,4 @@
+Source: tests/user-raycast-action-images.test.ts
+Source SHA-256: 32450a21bfae800968d8e02eb9258f1023a20639d93a9b7df0c7939215d5c13b
+Exact fixture data URI:
+data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==

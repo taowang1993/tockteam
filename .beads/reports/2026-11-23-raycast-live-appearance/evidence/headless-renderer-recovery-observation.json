@@ -1,0 +1,257 @@
+{
+  "schema": "action-detail-image-recovery-observation/v1",
+  "sourceComparison": {
+    "baseline": {
+      "commit": "2a7e648fc580b697b4e8ef8317ab36aef677bdb6",
+      "sourceSha256": {
+        "src/user-raycast-renderer.ts": "f60db6e749d8251f4eac5a51f5b7891787cf4c76f7f03f34990ca139208cc0c8",
+        "src/user-raycast-grid-image-renderer.ts": "2a0cca260dd3880ec4794919a382148ddb0db76b9c4b24e9cdb0170242760687",
+        "src/user-raycast-detail-metadata-renderer.ts": "f521e66e0f8356fdccb6afa5af39fdef511b137045ab85441060f6b3db13a645"
+      }
+    },
+    "current": {
+      "head": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+      "sourceSha256": {
+        "src/user-raycast-renderer.ts": "731bca201cc278b511320106d1e7051f8ee6ff06e0ab0003adde33fb919775a8",
+        "src/user-raycast-grid-image-renderer.ts": "013c85a3275f14a2285ec77932995663ee99559e77aaca91242dc328400872d5",
+        "src/user-raycast-detail-metadata-renderer.ts": "d1e56bc4e99bc5bfe89ea056908c7ad76c870d0a4f5ba6325e6f99c56f1cf08d"
+      }
+    }
+  },
+  "fixture": {
+    "sourcePath": "tests/user-raycast-action-images.test.ts",
+    "sourceTestSha256": "32450a21bfae800968d8e02eb9258f1023a20639d93a9b7df0c7939215d5c13b",
+    "dataUriSha256": "3ccb3f8d95a14cd9ba294ee9c8a6ab0ad25d6868b57cf329237765107079f7c5",
+    "pngBytes": 70,
+    "pngSha256": "2640059609118b695c139804676372eca75c30d30e5906775902d13e44f5356c",
+    "dimensions": [
+      1,
+      1
+    ],
+    "stagedFixturePath": "evidence/fixtures/action-detail-source.png"
+  },
+  "stimulus": {
+    "naturalDataUriLoaded": true,
+    "naturalDimensions": [
+      1,
+      1
+    ],
+    "controlledFailure": "The exact fixture PNG bytes were assigned to a fresh Blob URL and that URL was revoked before image load. Chromium emitted real error events with naturalWidth 0. This is controlled load failure, not a natural decoding failure of the original data URI.",
+    "eventWasDispatchedSynthetically": false
+  },
+  "states": [
+    {
+      "version": "parent-2a7e648f",
+      "failureMode": "controlled-revoked-object-url-load-error",
+      "naturallyFailedOwners": [],
+      "controlledOwners": [
+        "action",
+        "detail-metadata"
+      ],
+      "failed": {
+        "detailOpen": true,
+        "actionConnected": true,
+        "actionFocus": "Keep Command Open",
+        "actionError": true,
+        "metadataError": true,
+        "unavailableMarkers": 0,
+        "visibleFallbacks": {
+          "action": {
+            "text": "?",
+            "state": null
+          },
+          "detailMetadata": {
+            "text": "?",
+            "state": null
+          }
+        },
+        "alerts": [
+          "Some Detail metadata could not be displayed."
+        ],
+        "imageEvents": [
+          {
+            "owner": "action",
+            "naturalWidth": 0,
+            "complete": true,
+            "sourceKind": "other",
+            "controlledFailure": {
+              "mechanism": "fixture PNG bytes loaded from an object URL revoked before image load",
+              "sourceKind": "exact-fixture-png-bytes"
+            }
+          },
+          {
+            "owner": "detail-metadata",
+            "naturalWidth": 0,
+            "complete": true,
+            "sourceKind": "other",
+            "controlledFailure": {
+              "mechanism": "fixture PNG bytes loaded from an object URL revoked before image load",
+              "sourceKind": "exact-fixture-png-bytes"
+            }
+          }
+        ],
+        "actionCount": 0
+      },
+      "recovered": {
+        "detailOpen": true,
+        "actionConnected": true,
+        "actionFocus": "Keep Command Open",
+        "actionError": true,
+        "metadataError": true,
+        "alert": "Some Detail metadata could not be displayed.",
+        "alertRole": "alert",
+        "actionImage": null,
+        "metadataImage": null,
+        "expectedPixel": [
+          36,
+          122,
+          152,
+          255
+        ],
+        "eventCount": 0,
+        "detailVisible": true,
+        "focusRetained": true
+      },
+      "screenshots": [
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/action-detail-image-recovery.noindex-Vp8mQ2/run-IiUTxX/parent-2a7e648f-failed.png",
+          "bytes": 58754,
+          "sha256": "bbfa798af74e329a547366560b4942e016054536f7ca1803c46bd4ef2cc371c6"
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/action-detail-image-recovery.noindex-Vp8mQ2/run-IiUTxX/parent-2a7e648f-recovered.png",
+          "bytes": 58754,
+          "sha256": "bbfa798af74e329a547366560b4942e016054536f7ca1803c46bd4ef2cc371c6"
+        }
+      ]
+    },
+    {
+      "version": "current-working-source",
+      "failureMode": "controlled-revoked-object-url-load-error",
+      "naturallyFailedOwners": [],
+      "controlledOwners": [
+        "action",
+        "detail-metadata"
+      ],
+      "failed": {
+        "detailOpen": true,
+        "actionConnected": true,
+        "actionFocus": "Keep Command Open",
+        "actionError": true,
+        "metadataError": true,
+        "unavailableMarkers": 2,
+        "visibleFallbacks": {
+          "action": {
+            "text": "?",
+            "state": "unavailable"
+          },
+          "detailMetadata": {
+            "text": "?",
+            "state": "unavailable"
+          }
+        },
+        "alerts": [
+          "Some Detail metadata could not be displayed."
+        ],
+        "imageEvents": [
+          {
+            "owner": "action",
+            "naturalWidth": 0,
+            "complete": true,
+            "sourceKind": "other",
+            "controlledFailure": {
+              "mechanism": "fixture PNG bytes loaded from an object URL revoked before image load",
+              "sourceKind": "exact-fixture-png-bytes"
+            }
+          },
+          {
+            "owner": "detail-metadata",
+            "naturalWidth": 0,
+            "complete": true,
+            "sourceKind": "other",
+            "controlledFailure": {
+              "mechanism": "fixture PNG bytes loaded from an object URL revoked before image load",
+              "sourceKind": "exact-fixture-png-bytes"
+            }
+          }
+        ],
+        "actionCount": 0
+      },
+      "recovered": {
+        "detailOpen": true,
+        "actionConnected": true,
+        "actionFocus": "Keep Command Open",
+        "actionError": false,
+        "metadataError": false,
+        "alert": "",
+        "alertRole": null,
+        "actionImage": {
+          "width": 20,
+          "height": 20,
+          "srcKind": "healthy-svg",
+          "centerPixel": [
+            36,
+            122,
+            152,
+            255
+          ]
+        },
+        "metadataImage": {
+          "width": 20,
+          "height": 20,
+          "srcKind": "healthy-svg",
+          "centerPixel": [
+            36,
+            122,
+            152,
+            255
+          ]
+        },
+        "expectedPixel": [
+          36,
+          122,
+          152,
+          255
+        ],
+        "eventCount": 0,
+        "detailVisible": true,
+        "focusRetained": true
+      },
+      "screenshots": [
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/action-detail-image-recovery.noindex-Vp8mQ2/run-IiUTxX/current-working-source-failed.png",
+          "bytes": 58780,
+          "sha256": "9d5c6d86c166acbb1e90e1192e617b7b73e80ef19527e45808b3038e0a66fc29"
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/action-detail-image-recovery.noindex-Vp8mQ2/run-IiUTxX/current-working-source-recovered.png",
+          "bytes": 48964,
+          "sha256": "22fab12f7f705296c7afa4887875e8d506846ea274d05865f5854c6fd76ad846"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "path": "evidence/headless-renderer-recovery-result.json.gz",
+    "sha256": "23df5accfd98f2712e456b9de70ce2f014cbf811df133b18349554f9ffbdd1f4",
+    "originalResultSha256": "bce9dc9dbfe42a794387a5128205f0e3dcc1fcb4dbd6057fcb57ad4c5ca7032b"
+  },
+  "watcher": {
+    "path": "evidence/headless-renderer-recovery-watch.json",
+    "sha256": "f7a9da269efe7d6943983d6133b3abaa90c2d1463489f5b387a44f34efee9085",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "actorCount": 8,
+    "remainingCount": 0,
+    "securityAgentAtEnd": false,
+    "ownedGroupRetired": true
+  },
+  "cleanup": {
+    "contextClosed": true,
+    "ownedProfileAndTmpRemoved": true,
+    "retainedEvidenceDirectory": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/action-detail-image-recovery.noindex-Vp8mQ2/run-IiUTxX"
+  },
+  "scope": "Pinned headless Chromium rendering the first-party UserRaycast renderer with a project-tree-shaped bridge. No Electron app, SDK child, native UI, external network, clipboard, or action activation."
+}

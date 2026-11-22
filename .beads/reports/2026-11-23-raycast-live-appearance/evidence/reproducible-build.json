@@ -1,0 +1,772 @@
+{
+  "schema": "owned-current-release-build-root-acceptance/v1",
+  "task": "tockteam-qwzg.7",
+  "head": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+  "createdAt": "2026-11-22T19:17:26.768Z",
+  "sourceGateProof": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/prepared-source-suite.noindex-pAW9GU/root-terminal-acceptance.json",
+    "sha256": "d6ad950cfa5f118b5e461bb3f058d8b3ae34a98c42c657ef43d932e982c241c7"
+  },
+  "sourceGateDetails": {
+    "bytes": 2262,
+    "pass": 7573,
+    "skipped": 49,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "currentProductSourceHead": "927eccc5b3cb0fde9b5a4781c34f80e547054693",
+  "sourceDeltaFromAccepted444": [
+    "src/launcher-proof-mode.ts",
+    "src/main.ts",
+    "src/user-raycast-desktop-alert.ts"
+  ],
+  "productLineage": {
+    "previousBuildHead": "444cb4943a8f23f11c08c4671f9571f57f6efa75",
+    "productHead": "927eccc5b3cb0fde9b5a4781c34f80e547054693",
+    "laterHead": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+    "laterPaths": [
+      ".beads/reports/2026-11-22-raycast-application-read-transport/proof.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/archive-readback.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/corrected-date-return-observation.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/corrected-date-return-result.json.gz",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/corrected-date-return-watcher.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/full-source.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/manifest.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/original-filtered-cancel-observation.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/original-filtered-cancel-result.json.gz",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/original-filtered-cancel-watcher.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/package-result.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/page-routes-observation.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/page-routes-result.json.gz",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/page-routes-watcher.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/reproducible-build.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/signed-package.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/browser-focus-green-run.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/browser-focus-green.tap",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/browser-focus-red-run.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/browser-focus-red.tap",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/focused-suite-run.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/focused-suite.tap",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/typescript-run.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/typescript.stdout",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/proof.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/report.md",
+      ".beads/reports/2026-11-22-raycast-installed-date-controls/packaged-date-calendar.png",
+      ".beads/reports/2026-11-22-raycast-installed-date-controls/packaged-date-expression.png",
+      ".beads/reports/2026-11-22-raycast-installed-date-controls/packaged-date-trailing-clock.png",
+      ".beads/reports/2026-11-22-raycast-installed-date-controls/packaged-pick-date-suggestions.png",
+      ".beads/reports/2026-11-22-raycast-installed-date-controls/proof.json",
+      ".beads/reports/2026-11-22-raycast-installed-date-phrases/packaged-date-remaining-form-suggestions.png",
+      ".beads/reports/2026-11-22-raycast-installed-date-phrases/packaged-date-remaining-pick-date-presets.png",
+      ".beads/reports/2026-11-22-raycast-installed-date-phrases/proof.json",
+      ".beads/reports/2026-11-22-raycast-installed-submenu-form/packaged-submenu-form-dropdown.png",
+      ".beads/reports/2026-11-22-raycast-installed-submenu-form/packaged-submenu-form-nested.png",
+      ".beads/reports/2026-11-22-raycast-installed-submenu-form/packaged-submenu-form-submitted.png",
+      ".beads/reports/2026-11-22-raycast-installed-submenu-form/packaged-submenu-form-tags.png",
+      ".beads/reports/2026-11-22-raycast-installed-submenu-form/proof.json",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/packaged-images-dark-detail.png",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/packaged-images-dark-grid.png",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/packaged-images-dark-list-actions.png",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/packaged-images-dark-picker.png",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/packaged-images-light-detail.png",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/packaged-images-light-grid.png",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/packaged-images-light-list-actions.png",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/packaged-images-light-picker.png",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/proof.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/distributed-main-readback.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/independent-build-review.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/independent-package-review.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/original-comparison-failure.log",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/package-acceptance.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/package-original-run.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/package-result.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/package-retirement.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/registered-schemes-condition.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/registration-before.tap",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/registration-regression.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/registration-related.log",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/reproducible-build.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/source-retirement.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/source-suite.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/proof.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/report.md",
+      ".beads/reports/2026-11-22-raycast-keyboard-macos-package/proof.json",
+      ".beads/reports/2026-11-22-raycast-keyboard-operator-session/proof.json",
+      ".beads/reports/2026-11-22-raycast-offscreen-artwork/corrected.tap.gz",
+      ".beads/reports/2026-11-22-raycast-offscreen-artwork/original.tap.gz",
+      ".beads/reports/2026-11-22-raycast-offscreen-artwork/proof.json",
+      ".beads/reports/2026-11-22-raycast-offscreen-artwork/report.md",
+      ".beads/reports/2026-11-22-raycast-process-status-decision/proof.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/evidence/copy-manifest.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/evidence/independent-package-review.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/evidence/package-acceptance.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/evidence/reproducible-build.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/evidence/signed-archive-readback.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/evidence/signed-child-check.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/evidence/source-gate.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/proof.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/report.md",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/archive.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/browser-check-after.tap",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/browser-check-before.tap",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/first-build-comparison.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/focused-review.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/independent-build-review.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/independent-package-review.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/installed-browser-search.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/ordinary-search.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/original-package-run.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/package-cleanup.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/reproducible-build.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/runtime-startup.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/search-publication.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/signed-package.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/signed-worker-dom.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/source-suite.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/source-supplements-cohort.tap.gz",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/source-supplements-local.tap.gz",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/source-supplements.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/startup-after.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/startup-before.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/keyboard-first-control/headless-color-ready.png",
+      ".beads/reports/2026-11-22-raycast-startup-search/keyboard-first-control/installed-date-menu.png",
+      ".beads/reports/2026-11-22-raycast-startup-search/keyboard-first-control/proof.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/keyboard-first-control/report.md",
+      ".beads/reports/2026-11-22-raycast-startup-search/proof.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/report.md",
+      ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+      ".beads/reports/launcher-current-clause-reconciliation/report.md",
+      "scripts/launcher-packaged-smoke.d.mts",
+      "scripts/launcher-packaged-smoke.mjs",
+      "scripts/raycast-date-controls-proof-scene.mjs",
+      "scripts/raycast-image-proof-scene.mjs",
+      "scripts/raycast-keyboard-session-consent.mjs",
+      "scripts/raycast-owned-finder-artwork-proof-scene.mjs",
+      "scripts/raycast-owned-keyboard-session-proof-scene.mjs",
+      "scripts/raycast-packaged-desktop-proof.mjs",
+      "scripts/raycast-submenu-form-proof-scene.mjs",
+      "scripts/user-raycast-form-keys-proof.mjs",
+      "scripts/user-raycast-main-display-proof.mjs",
+      "scripts/user-raycast-native-interaction-proof.mjs",
+      "scripts/user-raycast-root-search-proof.mjs",
+      "src/launcher-user-raycast-fields.ts",
+      "src/main.ts",
+      "src/trusted-raycast-compat-api.ts",
+      "src/user-raycast-child.ts",
+      "src/user-raycast-detail-metadata-renderer.ts",
+      "src/user-raycast-grid-image-renderer.ts",
+      "src/user-raycast-renderer.ts",
+      "tests/keyboard-session-launch-contract.test.ts",
+      "tests/keyboard-session-stage-wait.test.ts",
+      "tests/raycast-action-panel-image-child.test.ts",
+      "tests/raycast-action-panel-image-visibility.test.ts",
+      "tests/raycast-image-proof-scene.test.ts",
+      "tests/raycast-packaged-desktop-proof.test.ts",
+      "tests/raycast-packaged-interruption.test.ts",
+      "tests/raycast-submenu-form-proof.test.ts",
+      "tests/user-raycast-action-images.test.ts",
+      "tests/user-raycast-action-panel-renderer.test.ts",
+      "tests/user-raycast-deep-link-ingress.test.ts",
+      "tests/user-raycast-detail-images-renderer.test.ts",
+      "tests/user-raycast-form-activation.test.ts",
+      "tests/user-raycast-form-choice-picker-renderer.test.ts",
+      "tests/user-raycast-form-entry-focus.test.ts",
+      "tests/user-raycast-form-navigation.test.ts",
+      "tests/user-raycast-form-persistence.test.ts",
+      "tests/user-raycast-form-renderer.test.ts",
+      "tests/user-raycast-main-display-proof.test.ts",
+      "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+      "tests/user-raycast-native-interaction-proof.test.ts",
+      "tests/user-raycast-root-refresh-now-main.test.ts"
+    ],
+    "acceptedBuildBaselineHead": "3aa09d773cd5e991e143c52a83128390c125afa8",
+    "postGPaths": [
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/archive-readback.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/corrected-date-return-observation.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/corrected-date-return-result.json.gz",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/corrected-date-return-watcher.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/full-source.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/manifest.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/original-filtered-cancel-observation.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/original-filtered-cancel-result.json.gz",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/original-filtered-cancel-watcher.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/package-result.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/page-routes-observation.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/page-routes-result.json.gz",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/page-routes-watcher.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/reproducible-build.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/signed-package.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/browser-focus-green-run.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/browser-focus-green.tap",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/browser-focus-red-run.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/browser-focus-red.tap",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/focused-suite-run.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/focused-suite.tap",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/typescript-run.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/typescript.stdout",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/proof.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/report.md",
+      "src/user-raycast-detail-metadata-renderer.ts",
+      "src/user-raycast-grid-image-renderer.ts",
+      "src/user-raycast-renderer.ts",
+      "tests/user-raycast-action-images.test.ts",
+      "tests/user-raycast-detail-images-renderer.test.ts"
+    ],
+    "postE2dbHead": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+    "postE2dbPaths": [
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/archive-readback.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/corrected-date-return-observation.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/corrected-date-return-result.json.gz",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/corrected-date-return-watcher.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/full-source.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/manifest.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/original-filtered-cancel-observation.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/original-filtered-cancel-result.json.gz",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/original-filtered-cancel-watcher.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/package-result.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/page-routes-observation.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/page-routes-result.json.gz",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/page-routes-watcher.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/reproducible-build.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/signed-package.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/browser-focus-green-run.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/browser-focus-green.tap",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/browser-focus-red-run.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/browser-focus-red.tap",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/focused-suite-run.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/focused-suite.tap",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/typescript-run.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/evidence/tests/typescript.stdout",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/proof.json",
+      ".beads/reports/2026-11-22-raycast-filtered-action-date-cancel-focus/report.md",
+      ".beads/reports/2026-11-22-raycast-installed-date-phrases/packaged-date-remaining-form-suggestions.png",
+      ".beads/reports/2026-11-22-raycast-installed-date-phrases/packaged-date-remaining-pick-date-presets.png",
+      ".beads/reports/2026-11-22-raycast-installed-date-phrases/proof.json",
+      ".beads/reports/2026-11-22-raycast-installed-submenu-form/packaged-submenu-form-dropdown.png",
+      ".beads/reports/2026-11-22-raycast-installed-submenu-form/packaged-submenu-form-nested.png",
+      ".beads/reports/2026-11-22-raycast-installed-submenu-form/packaged-submenu-form-submitted.png",
+      ".beads/reports/2026-11-22-raycast-installed-submenu-form/packaged-submenu-form-tags.png",
+      ".beads/reports/2026-11-22-raycast-installed-submenu-form/proof.json",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/packaged-images-dark-detail.png",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/packaged-images-dark-grid.png",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/packaged-images-dark-list-actions.png",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/packaged-images-dark-picker.png",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/packaged-images-light-detail.png",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/packaged-images-light-grid.png",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/packaged-images-light-list-actions.png",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/packaged-images-light-picker.png",
+      ".beads/reports/2026-11-22-raycast-installed-wider-action-images/proof.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/distributed-main-readback.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/independent-build-review.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/independent-package-review.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/original-comparison-failure.log",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/package-acceptance.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/package-original-run.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/package-result.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/package-retirement.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/registered-schemes-condition.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/registration-before.tap",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/registration-regression.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/registration-related.log",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/reproducible-build.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/source-retirement.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/evidence/source-suite.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/proof.json",
+      ".beads/reports/2026-11-22-raycast-isolated-protocol-registration/report.md",
+      ".beads/reports/2026-11-22-raycast-offscreen-artwork/corrected.tap.gz",
+      ".beads/reports/2026-11-22-raycast-offscreen-artwork/original.tap.gz",
+      ".beads/reports/2026-11-22-raycast-offscreen-artwork/proof.json",
+      ".beads/reports/2026-11-22-raycast-offscreen-artwork/report.md",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/evidence/copy-manifest.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/evidence/independent-package-review.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/evidence/package-acceptance.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/evidence/reproducible-build.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/evidence/signed-archive-readback.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/evidence/signed-child-check.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/evidence/source-gate.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/proof.json",
+      ".beads/reports/2026-11-22-raycast-signed-form-persistence/report.md",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/archive.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/browser-check-after.tap",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/browser-check-before.tap",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/first-build-comparison.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/focused-review.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/independent-build-review.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/independent-package-review.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/installed-browser-search.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/ordinary-search.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/original-package-run.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/package-cleanup.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/reproducible-build.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/runtime-startup.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/search-publication.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/signed-package.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/signed-worker-dom.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/source-suite.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/source-supplements-cohort.tap.gz",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/source-supplements-local.tap.gz",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/source-supplements.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/startup-after.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/evidence/startup-before.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/keyboard-first-control/headless-color-ready.png",
+      ".beads/reports/2026-11-22-raycast-startup-search/keyboard-first-control/installed-date-menu.png",
+      ".beads/reports/2026-11-22-raycast-startup-search/keyboard-first-control/proof.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/keyboard-first-control/report.md",
+      ".beads/reports/2026-11-22-raycast-startup-search/proof.json",
+      ".beads/reports/2026-11-22-raycast-startup-search/report.md",
+      ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+      ".beads/reports/launcher-current-clause-reconciliation/report.md",
+      "scripts/raycast-date-controls-proof-scene.mjs",
+      "scripts/raycast-image-proof-scene.mjs",
+      "scripts/raycast-packaged-desktop-proof.mjs",
+      "scripts/user-raycast-root-search-proof.mjs",
+      "src/main.ts",
+      "src/user-raycast-detail-metadata-renderer.ts",
+      "src/user-raycast-grid-image-renderer.ts",
+      "src/user-raycast-renderer.ts",
+      "tests/raycast-packaged-desktop-proof.test.ts",
+      "tests/user-raycast-action-images.test.ts",
+      "tests/user-raycast-action-panel-renderer.test.ts",
+      "tests/user-raycast-deep-link-ingress.test.ts",
+      "tests/user-raycast-detail-images-renderer.test.ts",
+      "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+      "tests/user-raycast-root-refresh-now-main.test.ts"
+    ],
+    "pathDelta": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/path-delta-927-to-49dd-strings.json",
+      "sha256": "d4c6f2b005881cb49ed8d733dc25481d940696fb91e133daa9bfa0f36df30ba0"
+    },
+    "postGPathDelta": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/path-delta-3aa-to-49dd-strings.json",
+      "sha256": "d0e1a29f898ac66e7923a1ee5a5b8d22bf72e8db962e2166aa788c347ee7f13e"
+    }
+  },
+  "inputs": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/input-manifest.json",
+    "sha256": "8812a8fbad42c584a3f105be84238ee4345e45dc81b5bdcb31a44ebcc1f5e386",
+    "entries": 139384
+  },
+  "inputManifestDetails": {
+    "bytes": 34313453
+  },
+  "buildAndStagePassed": true,
+  "buildReproducedExactly": true,
+  "allSourceDependenciesSdkAndDshCachePreserved": true,
+  "nodePreserved": true,
+  "allOriginalHandlesTerminalAndConsumed": true,
+  "distEntries": 226,
+  "distFiles": 208,
+  "distChanged": [
+    "dist/launcher.js",
+    "dist/launcher.js.map"
+  ],
+  "distChangeDetails": [
+    {
+      "path": "dist/launcher.js",
+      "before": {
+        "path": "dist/launcher.js",
+        "kind": "file",
+        "mode": 33188,
+        "bytes": 1179352,
+        "sha256": "8426f5874abd7b4db5001b453708f3854765a281caa5a842a489d6a870d8f1c4"
+      },
+      "after": {
+        "path": "dist/launcher.js",
+        "kind": "file",
+        "mode": 33188,
+        "bytes": 1180091,
+        "sha256": "922cd52e7f74dddf18debcc32e5e93d701647dc3454b469aa38b28b8685c0499"
+      }
+    },
+    {
+      "path": "dist/launcher.js.map",
+      "before": {
+        "path": "dist/launcher.js.map",
+        "kind": "file",
+        "mode": 33188,
+        "bytes": 2253664,
+        "sha256": "b969bafee7eb8d06bb2566d87eadb8da92c1bf1bdf83e877f15e061672840017"
+      },
+      "after": {
+        "path": "dist/launcher.js.map",
+        "kind": "file",
+        "mode": 33188,
+        "bytes": 2254903,
+        "sha256": "48b395195496a2faf5969c71e731228a49eae06bbd6a80e4341e1aa02f3167b2"
+      }
+    }
+  ],
+  "distChangeReasons": [
+    {
+      "path": "dist/launcher.js",
+      "reason": "The accepted source anchor maps src/user-raycast-detail-metadata-renderer.ts to dist/launcher.js."
+    },
+    {
+      "path": "dist/launcher.js.map",
+      "reason": "The source-map sibling records the compiled bundle for src/user-raycast-detail-metadata-renderer.ts."
+    }
+  ],
+  "trustedExtensionBuilds": [
+    {
+      "extensionId": "google-translate",
+      "command": "translate",
+      "metadata": {
+        "path": "dist/trusted-raycast/build.json",
+        "bytes": 516,
+        "sha256": "e6395c095bc8c40fac6573021ac68f2b842df7f811f1d7b68b6b83e46c83ef72"
+      },
+      "child": {
+        "path": "dist/trusted-raycast/child.mjs",
+        "bytes": 427973,
+        "sha256": "92f66cbfeb26911ffb2a817c71d6cde1611be0194e86714b98cca56f24010cdb"
+      },
+      "childDigestMatchesMetadata": true,
+      "baselineMetadataSha256": "cfede6236026529eda29e88bc03e5006779801e2687b7571c64c7b800f5b06d7",
+      "currentMetadataAttestationRecomputed": true,
+      "childAndMetadataUnchangedFromAcceptedG": true,
+      "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "metadataSha256": "cfede6236026529eda29e88bc03e5006779801e2687b7571c64c7b800f5b06d7"
+    },
+    {
+      "extensionId": "can-i-use",
+      "command": "index",
+      "metadata": {
+        "path": "dist/trusted-raycast-can-i-use/build.json",
+        "bytes": 505,
+        "sha256": "ff35dbad8ba3dacde41dd0181a839b61ac0089f347bf0d8bd2135a955637efba"
+      },
+      "child": {
+        "path": "dist/trusted-raycast-can-i-use/child.mjs",
+        "bytes": 269526,
+        "sha256": "28e9f1bcccd2fe545a247df0a110b53c6085dcdf61658f302d49559cbcde4d34"
+      },
+      "childDigestMatchesMetadata": true,
+      "baselineMetadataSha256": "874ce7a7577389c65c2754bbb804c78df476b5d286fd9d098d8c4675f06785ac",
+      "currentMetadataAttestationRecomputed": true,
+      "childAndMetadataUnchangedFromAcceptedG": true,
+      "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "metadataSha256": "874ce7a7577389c65c2754bbb804c78df476b5d286fd9d098d8c4675f06785ac"
+    },
+    {
+      "extensionId": "kaomoji-search",
+      "command": "index",
+      "metadata": {
+        "path": "dist/trusted-raycast-kaomoji/build.json",
+        "bytes": 510,
+        "sha256": "aa1cdf14d47c7c2c6cd0061bf43b26395a42d0f47bb20ad061570530af7dd301"
+      },
+      "child": {
+        "path": "dist/trusted-raycast-kaomoji/child.mjs",
+        "bytes": 342170,
+        "sha256": "bae228467851256cf2d2f460b636f21bb7dbd85faedf34e25d90beb9758bf0c8"
+      },
+      "childDigestMatchesMetadata": true,
+      "baselineMetadataSha256": "b62daaf420702f7c3bbaab52e9fa4b711d18ef471f183eee6b026c1535295284",
+      "currentMetadataAttestationRecomputed": true,
+      "childAndMetadataUnchangedFromAcceptedG": true,
+      "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "metadataSha256": "b62daaf420702f7c3bbaab52e9fa4b711d18ef471f183eee6b026c1535295284"
+    }
+  ],
+  "stageEntries": 292383,
+  "removedStage": 0,
+  "changedStage": [],
+  "guardedQuickStage": {
+    "passed": true,
+    "dshVersion": "0.1.2-rc.1",
+    "sourceMarker": "npm:0.1.2-rc.1:sha512-RPq48TzxvwpdT9/7W1tbhZDBMmeK+bxDrX9cqQC27Wx/LqtgJF8PSa3b3xriU8oxtvhwYmk21w2cej3uMQrnVA==",
+    "guarded": {
+      "assembly": "/Users/taowang/projects/tockteam/.cache/dsh-source/npm-0.1.2-rc.1/assembly-31935-1793331190157",
+      "cacheEntries": 16,
+      "cacheSha256": "1f1fa704b95e300648bed0662354851713be37c1a95c7ae660032fde4a675c7a",
+      "stageSource": {
+        "path": "/Users/taowang/projects/tockteam/scripts/stage-dsh.mjs",
+        "sha256": "48cf4a4ce867b467c01017a1c62b6ccee4301bf062406fd9fcb1c3705cbdefda"
+      }
+    },
+    "ordinaryStageCommandExecuted": false,
+    "cacheResolverExecuted": false,
+    "inMemoryStageTransform": {
+      "path": "/Users/taowang/projects/tockteam/scripts/stage-dsh.mjs",
+      "originalSha256": "48cf4a4ce867b467c01017a1c62b6ccee4301bf062406fd9fcb1c3705cbdefda",
+      "transformedSha256": "4eac942c9ebb6f23100d240133e9838e7e10fc4cb437f6693b109f4f17b02359",
+      "edits": [
+        "fixed-existing-npm-assembly-binding",
+        "refuse-full-stage-fallback"
+      ]
+    },
+    "hookDeregistered": true
+  },
+  "phases": [
+    {
+      "phase": "before",
+      "originalToolHandle": 47530,
+      "initialChunk": "e1d498",
+      "terminalChunk": "f3232b",
+      "outerExitCode": 0,
+      "inner": {
+        "code": 0,
+        "signal": null
+      },
+      "actors": 7,
+      "originalGroupRetired": true,
+      "temporaryRetired": true,
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/supervisor-before.stdout.log",
+        "bytes": 465,
+        "sha256": "1473eb3d5884380950a8a6b9cf3ea9f3a7cf2459123b77f8771ce285ce6c293a",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/supervisor-before.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/before.json",
+        "sha256": "81f977b724663d66d3729f69c76d4ad44adc2cce260f78646ba9b7002fc0980f"
+      },
+      "supervisor": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/supervisor-before.json",
+        "bytes": 7028,
+        "sha256": "10ed07b1dfa53f71d92697d88e039f521f531b79be53e84b7fde2cd2fc3ecd38"
+      },
+      "worker": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/before.json",
+        "bytes": 108661646,
+        "sha256": "81f977b724663d66d3729f69c76d4ad44adc2cce260f78646ba9b7002fc0980f"
+      }
+    },
+    {
+      "phase": "build1",
+      "originalToolHandle": 65766,
+      "initialChunk": "f441e7",
+      "terminalChunk": "67571c",
+      "outerExitCode": 0,
+      "inner": {
+        "code": 0,
+        "signal": null
+      },
+      "actors": 18,
+      "originalGroupRetired": true,
+      "temporaryRetired": true,
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/supervisor-build1.stdout.log",
+        "bytes": 460,
+        "sha256": "b85924c4b107442e3d75fb2198cb7d7e961364cc607a5ccb3979d07870b22702",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/supervisor-build1.stderr.log",
+        "bytes": 3267,
+        "sha256": "6cb2c87e57d5df36c7154724f3e20fb35d1624bcb793469fae077e8f19416489",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/build1.json",
+        "sha256": "5d6f26c2ae0f5798474451b920168540c4809c7e2bf0af90437a192d91015d07"
+      },
+      "supervisor": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/supervisor-build1.json",
+        "bytes": 39694,
+        "sha256": "b71cde52cb3cf77287150e63cef0dd8624237c7600e6f1f4c40b0c57ea570ebf"
+      },
+      "worker": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/build1.json",
+        "bytes": 57165,
+        "sha256": "5d6f26c2ae0f5798474451b920168540c4809c7e2bf0af90437a192d91015d07"
+      }
+    },
+    {
+      "phase": "build2",
+      "originalToolHandle": 27785,
+      "initialChunk": "262680",
+      "terminalChunk": "7945c8",
+      "outerExitCode": 0,
+      "inner": {
+        "code": 0,
+        "signal": null
+      },
+      "actors": 16,
+      "originalGroupRetired": true,
+      "temporaryRetired": true,
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/supervisor-build2.stdout.log",
+        "bytes": 459,
+        "sha256": "0b861b678547bba847f9e48a8854491ecac73318943deec62ec5d1e72f370df9",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/supervisor-build2.stderr.log",
+        "bytes": 3268,
+        "sha256": "62801440ca17aa55a206abf626ded357274ab54b82111deee0277c03b248e46b",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/build2.json",
+        "sha256": "e2f57efb798a80f27b97b407b543d459af9512cb6f49f95889cd24512e6fd65f"
+      },
+      "supervisor": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/supervisor-build2.json",
+        "bytes": 37993,
+        "sha256": "5141c10ee7fe1fc4fef4b0dc79e75e3d7d40f7178933bf4f1f8ea0a00cdffa6d"
+      },
+      "worker": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/build2.json",
+        "bytes": 57164,
+        "sha256": "e2f57efb798a80f27b97b407b543d459af9512cb6f49f95889cd24512e6fd65f"
+      }
+    },
+    {
+      "phase": "stage",
+      "originalToolHandle": 4606,
+      "initialChunk": "edb6e4",
+      "terminalChunk": "02c4c6",
+      "outerExitCode": 0,
+      "inner": {
+        "code": 0,
+        "signal": null
+      },
+      "actors": 4,
+      "originalGroupRetired": true,
+      "temporaryRetired": true,
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/supervisor-stage.stdout.log",
+        "bytes": 577,
+        "sha256": "4137cbdbba2a72f0df31b2cf4dde6adfa6a77d9e8bbe091db8cdbcb3f2d91bf3",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/supervisor-stage.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "quick": {
+        "dshVersion": "0.1.2-rc.1",
+        "sourceMarker": "npm:0.1.2-rc.1:sha512-RPq48TzxvwpdT9/7W1tbhZDBMmeK+bxDrX9cqQC27Wx/LqtgJF8PSa3b3xriU8oxtvhwYmk21w2cej3uMQrnVA==",
+        "guarded": {
+          "assembly": "/Users/taowang/projects/tockteam/.cache/dsh-source/npm-0.1.2-rc.1/assembly-31935-1793331190157",
+          "cacheEntries": 16,
+          "cacheSha256": "1f1fa704b95e300648bed0662354851713be37c1a95c7ae660032fde4a675c7a",
+          "stageSource": {
+            "path": "/Users/taowang/projects/tockteam/scripts/stage-dsh.mjs",
+            "sha256": "48cf4a4ce867b467c01017a1c62b6ccee4301bf062406fd9fcb1c3705cbdefda"
+          }
+        },
+        "ordinaryStageCommandExecuted": false,
+        "cacheResolverExecuted": false,
+        "inMemoryStageTransform": {
+          "path": "/Users/taowang/projects/tockteam/scripts/stage-dsh.mjs",
+          "originalSha256": "48cf4a4ce867b467c01017a1c62b6ccee4301bf062406fd9fcb1c3705cbdefda",
+          "transformedSha256": "4eac942c9ebb6f23100d240133e9838e7e10fc4cb437f6693b109f4f17b02359",
+          "edits": [
+            "fixed-existing-npm-assembly-binding",
+            "refuse-full-stage-fallback"
+          ]
+        },
+        "hookDeregistered": true
+      },
+      "quickBranchPassed": true,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/stage.json",
+        "sha256": "e7ef5c72b2025f8d3ac7089ce223749b09ec89d73ffb6e757d7674cb849ae054"
+      },
+      "supervisor": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/supervisor-stage.json",
+        "bytes": 6438,
+        "sha256": "4736bbabf00fa91f3d2abbddcf23c23588d975f785b9e9f45e3f7d85be94809c"
+      },
+      "worker": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/stage.json",
+        "bytes": 2089,
+        "sha256": "e7ef5c72b2025f8d3ac7089ce223749b09ec89d73ffb6e757d7674cb849ae054"
+      }
+    },
+    {
+      "phase": "after",
+      "originalToolHandle": 41195,
+      "initialChunk": "fcfdd2",
+      "terminalChunk": "234ee6",
+      "outerExitCode": 0,
+      "inner": {
+        "code": 0,
+        "signal": null
+      },
+      "actors": 6,
+      "originalGroupRetired": true,
+      "temporaryRetired": true,
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/supervisor-after.stdout.log",
+        "bytes": 495,
+        "sha256": "3d6f81a399a1b6d97b067e1c261699a3d76f5aa9a5a62ad763b25b36926ab26d",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/supervisor-after.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hashComplete": true,
+        "exceeded": false
+      },
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/after.json",
+        "sha256": "5957b39a6b7aba4dc8e842ad21ff8f8cebafc1fa1f83a2bb5636e6a558bd2c91"
+      },
+      "supervisor": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/supervisor-after.json",
+        "bytes": 6942,
+        "sha256": "af3db034cfe8f90243ba19158e0adea144fbee661551acb4a187b4b4f39d20dd"
+      },
+      "worker": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/after.json",
+        "bytes": 108661641,
+        "sha256": "5957b39a6b7aba4dc8e842ad21ff8f8cebafc1fa1f83a2bb5636e6a558bd2c91"
+      }
+    }
+  ],
+  "baseline": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/renderer-focus-build.noindex-KzTi6k/after.json",
+    "bytes": 108661560,
+    "sha256": "4e387796198f24666925d8cfeaf51e11a194b2ea29e45f8203a483a1a40fb1c2",
+    "distEntries": 226,
+    "stageEntries": 292383
+  },
+  "rootReview": {
+    "allThreeReferencesApplied": true,
+    "remainingMaterialFindings": 0
+  },
+  "independentArtifactReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/image-recovery-source-release-prep.noindex-20261123/build-run.noindex-49ddfb4d/independent-build-review.json",
+    "sha256": "c2ce02feb35fae626232bc62553fdfa4c4da0c0277f4f39586084067b8d60330",
+    "remainingMaterialFindings": 0,
+    "allThreeReferencesApplied": true,
+    "scopeLimit": "Independently checked the five recorded build phases, exact original terminal sidecar entries, full dist snapshot equality/change set, Node/stage preservation, source/output anchors, and the three-path source diff. This is not a runtime, signed-package, image-rendering, or macOS acceptance review; it relies on the pinned accepted source-suite receipt for test execution rather than rerunning tests."
+  },
+  "packageExecuted": false,
+  "installedAppChanged": false,
+  "wholeGoalComplete": false,
+  "limits": [
+    "This receipt covers the full source build and guarded quick-stage phases only.",
+    "It does not claim package, installed-application, native-effect, or whole-goal completion."
+  ]
+}

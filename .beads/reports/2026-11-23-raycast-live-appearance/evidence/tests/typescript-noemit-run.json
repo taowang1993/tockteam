@@ -1,0 +1,15 @@
+{
+  "args": [
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--pretty",
+    "false"
+  ],
+  "started": "2026-11-22T18:41:04.851Z",
+  "ended": "2026-11-22T18:41:14.706Z",
+  "status": 0,
+  "signal": null,
+  "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "error": null
+}

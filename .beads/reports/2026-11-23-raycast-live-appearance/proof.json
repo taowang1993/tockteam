@@ -1,0 +1,167 @@
+{
+  "schema": "tockteam-raycast-live-appearance-proof/v1",
+  "sourceCommit": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+  "sourceBaseCommit": "2a7e648fc580b697b4e8ef8317ab36aef677bdb6",
+  "changedPaths": [
+    "src/user-raycast-detail-metadata-renderer.ts",
+    "src/user-raycast-grid-image-renderer.ts",
+    "src/user-raycast-renderer.ts",
+    "tests/user-raycast-action-images.test.ts",
+    "tests/user-raycast-detail-images-renderer.test.ts"
+  ],
+  "report": {
+    "path": "report.md",
+    "bytes": 3305,
+    "sha256": "f11582ab9c361ca5e904d606c88ac3c72a15586a9bd49cae66d7b8f47940b518"
+  },
+  "evidenceManifest": {
+    "path": "evidence/manifest.json",
+    "bytes": 16157,
+    "sha256": "fdeb1aa98c92862c66ee63603dea8a32d3a51ab2501c443c7fbabfd9619d8d01"
+  },
+  "signedAppearance": {
+    "observation": {
+      "path": "evidence/signed-appearance-observation.json",
+      "bytes": 3771,
+      "sha256": "599da99b2c14126733dca9a1813d3eac5d41ca166635ac751f33c4217a0b67d8"
+    },
+    "packageAccepted": true,
+    "rendererSha256": "8426f5874abd7b4db5001b453708f3854765a281caa5a842a489d6a870d8f1c4",
+    "screenshots": [
+      {
+        "path": "evidence/screenshots/signed-light-start.png",
+        "sha256": "c6b99635c0294eca99d914d58c344706888f096838c409ff5cd8f839846a4bc9"
+      },
+      {
+        "path": "evidence/screenshots/signed-dark-flip.png",
+        "sha256": "64d70f028e9cd77e44d895e3d9cb36627e82c5259cf700f722eb8b54a47524b7"
+      }
+    ],
+    "sameCommandDarkCallback": {
+      "hostAppearanceProjection": "dark",
+      "documentColorScheme": "dark",
+      "workerAppearanceAtLaunch": "light",
+      "panelStayedOpen": true,
+      "actionOptionAndSearchStayedMounted": true,
+      "searchRetainedFocus": true,
+      "actionCountBefore": 1,
+      "actionCountAfter": 2
+    }
+  },
+  "controlledRendererRecovery": {
+    "observation": {
+      "path": "evidence/headless-renderer-recovery-observation.json",
+      "bytes": 9708,
+      "sha256": "feaac7d4b50c3297863578e3d74eb268c2e6a4dfb8db1d584dafdce0f7a5ee74"
+    },
+    "baseline": "2a7e648fc580b697b4e8ef8317ab36aef677bdb6",
+    "current": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+    "naturalFixtureLoad": "1x1",
+    "failureStimulus": "revoked object URL with exact fixture PNG bytes; real Chromium load error; not natural source decode failure",
+    "screenshots": [
+      {
+        "path": "evidence/screenshots/parent-after-switch.png",
+        "sha256": "bbfa798af74e329a547366560b4942e016054536f7ca1803c46bd4ef2cc371c6"
+      },
+      {
+        "path": "evidence/screenshots/fixed-after-switch.png",
+        "sha256": "22fab12f7f705296c7afa4887875e8d506846ea274d05865f5854c6fd76ad846"
+      }
+    ]
+  },
+  "sourceVerification": {
+    "schema": "image-recovery-source-regressions/v1",
+    "sourceCommit": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+    "baseCommit": "2a7e648fc580b697b4e8ef8317ab36aef677bdb6",
+    "sourcePins": {
+      "path": "evidence/source-pins.json",
+      "bytes": 1589,
+      "sha256": "894c67bfe63e73d01a9709a13191e8310b068e5ab6404a4cdc45e167c633fc22"
+    },
+    "regression": {
+      "tests": [
+        "an action icon shows its healthy appearance after an image error in the same command",
+        "a metadata tag shows its healthy appearance after an image error in the same command"
+      ],
+      "red": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "exitCode": 1,
+        "run": "evidence/tests/image-recovery-red-run.json",
+        "tap": "evidence/tests/image-recovery-red.tap"
+      },
+      "green": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "exitCode": 0,
+        "run": "evidence/tests/image-recovery-green-run.json",
+        "tap": "evidence/tests/image-recovery-green.tap"
+      }
+    },
+    "relatedImageSuite": {
+      "tests": 95,
+      "pass": 95,
+      "fail": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "run": "evidence/tests/related-image-suite-run.json",
+      "tap": "evidence/tests/related-image-suite.tap"
+    },
+    "typescriptNoEmit": {
+      "exitCode": 0,
+      "stdoutBytes": 0,
+      "run": "evidence/tests/typescript-noemit-run.json"
+    }
+  },
+  "scopeLimits": [
+    "The theme-change check used the packaged renderer, a real first-party command child and injected renderer theme callbacks in headless Chromium.",
+    "The before-and-after icon comparison used the production renderer with an in-page bridge. The browser received a controlled image-load error from a revoked object URL.",
+    "Native macOS appearance changes, physical keyboard operation and spoken VoiceOver require separate observations."
+  ],
+  "publication": {
+    "destination": ".beads/reports/2026-11-23-raycast-live-appearance",
+    "helper": "scripts/trusted-raycast-proof-publication.ts#publishTrustedRaycastProofExclusive"
+  },
+  "release": {
+    "sourceHead": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+    "records": {
+      "source": {
+        "path": "evidence/full-source.json",
+        "bytes": 2262,
+        "sha256": "d6ad950cfa5f118b5e461bb3f058d8b3ae34a98c42c657ef43d932e982c241c7"
+      },
+      "build": {
+        "path": "evidence/reproducible-build.json",
+        "bytes": 54154,
+        "sha256": "b5e63e5082c33f772ce89ec2aadc5982d7ade886acb7a7407c7e9379ed321994"
+      },
+      "package": {
+        "path": "evidence/signed-mac-package.json",
+        "bytes": 9873,
+        "sha256": "4f5c748e090244aa62f03ec145d6170313b6905fd1cb9f8a4610d2cf00700d42"
+      },
+      "packageResult": {
+        "path": "evidence/package-result.json",
+        "bytes": 2173,
+        "sha256": "e3486865a1e9d6afc04960e8029a06c9a08a5553cc68319807547655a5ecbc21"
+      },
+      "archive": {
+        "path": "evidence/archive-readback.json",
+        "bytes": 1584,
+        "sha256": "7ed55403c3a8e9a838bb0324fb83c28e7e03d01cdc7606b2e709a9f38e866d88"
+      },
+      "review": {
+        "path": "evidence/package-review.json",
+        "bytes": 11845,
+        "sha256": "7b9c050ab03cc2e7da30eb206db290d65132110634218e25f23153b2dc87fe73"
+      },
+      "cleanup": {
+        "path": "evidence/package-cleanup.json",
+        "bytes": 953,
+        "sha256": "ce1d68cfc7717dafc808050b3b3d7babc315a7f4c01066f1cf2574e00a1a605d"
+      }
+    }
+  }
+}

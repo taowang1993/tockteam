@@ -1,0 +1,16 @@
+{
+  "args": [
+    "--test",
+    "--test-concurrency=1",
+    "--test-name-pattern=healthy appearance after an image error",
+    "tests/user-raycast-action-images.test.ts",
+    "tests/user-raycast-detail-images-renderer.test.ts"
+  ],
+  "started": "2026-11-22T18:35:49.405Z",
+  "ended": "2026-11-22T18:35:50.403Z",
+  "status": 0,
+  "signal": null,
+  "stdoutSha256": "a65ef5549d41c54d691ac05674fbf1828cc797c4cdbf355dc88bcf216534ebd4",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "error": null
+}

@@ -4394,6 +4394,23 @@
       },
       "observation": "Turning off All Day submitted local midnight as a timed Date. The extension received the expected values for next friday, 25dec, in1h and10min, 8am, Now, Today and Yesterday. The app quit normally and all 65 tracked processes stopped.",
       "limit": "Input was app-scoped. The physical keyboard, VoiceOver speech and focus, and the macOS system date popover remain open."
+    },
+    "same-command-appearance-2026-11-23": {
+      "tier": "browser-renderer-and-first-party-child",
+      "signedProduct": "3aa09d773cd5e991e143c52a83128390c125afa8",
+      "recoverySource": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-live-appearance/proof.json",
+        "bytes": 6198,
+        "sha256": "c1ac0c2066df9674760332b8af23f02c4b5228348020af7297c53adce7ee8263"
+      },
+      "clauses": [
+        75,
+        110,
+        111
+      ],
+      "observation": "The signed renderer changed a mounted Action icon from red to blue and back while Search Actions retained focus. The same extension child read its original light appearance during a dark projection. In the separate source comparison, mounted Action and Detail metadata icons recovered after a controlled image-load error.",
+      "limit": "The browser checks supplied the renderer theme changes. Native macOS appearance delivery and the other listed image consumers have separate acceptance requirements."
     }
   },
   "clauses": [
@@ -9506,7 +9523,9 @@
           "current-installed-sdk-environment"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "same-command-appearance-2026-11-23"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -12400,7 +12419,8 @@
       "otherReceipts": [
         "finder-component-pixels",
         "current-wider-browser-rasters",
-        "retained-native-menu-svg-image-samples"
+        "retained-native-menu-svg-image-samples",
+        "same-command-appearance-2026-11-23"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -12494,7 +12514,8 @@
         "finder-component-pixels",
         "signed-native-glyphs",
         "current-wider-browser-rasters",
-        "retained-native-menu-svg-image-samples"
+        "retained-native-menu-svg-image-samples",
+        "same-command-appearance-2026-11-23"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

@@ -1,0 +1,67 @@
+{
+  "signedSource": "3aa09d773cd5e991e143c52a83128390c125afa8",
+  "report": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/run-FBxmqB/result.json",
+    "sha256": "8116a710ffbc7d72f37f85b0e1fd573f6d6142b29ce4ee88eb1e97eec3b43fe8"
+  },
+  "watch": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/watch-mMw4Qa/watch.json",
+    "sha256": "c0876b0fb3ade2c7f292360fbf7f560372a60360037ba5a2281267736927035e"
+  },
+  "watchedActors": 8,
+  "fixture": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/run-FBxmqB/extension/package.json",
+      "sha256": "ebc146f262c88e70b35338e4d26fd5b9163f52103d6e1dbb69abf49a249081b1"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/same-command-appearance.5xacso/run-FBxmqB/extension/show.js",
+      "sha256": "9bbfbbe7a5eab4b58366502b3ac9f6bb49147efbe1045182dfe2d27f517e437c"
+    }
+  ],
+  "samples": [
+    {
+      "label": "light-start",
+      "file": "capture-light-start.png",
+      "sha256": "c6b99635c0294eca99d914d58c344706888f096838c409ff5cd8f839846a4bc9",
+      "sourceSha256": "373ddb41955fd47291e3ca4ef5684031153a8ad2f7346d95ec7675c3ee17ac6a",
+      "x": 2404,
+      "y": 1644,
+      "rgba": [
+        240,
+        16,
+        32,
+        255
+      ]
+    },
+    {
+      "label": "dark-flip",
+      "file": "capture-dark-flip.png",
+      "sha256": "64d70f028e9cd77e44d895e3d9cb36627e82c5259cf700f722eb8b54a47524b7",
+      "sourceSha256": "55143b242ec71bac6f5eda4aa2c7292a7d00eefb3ac3d13efafda76a4fc075f1",
+      "x": 2404,
+      "y": 1644,
+      "rgba": [
+        24,
+        48,
+        232,
+        255
+      ]
+    },
+    {
+      "label": "light-return",
+      "file": "capture-light-return.png",
+      "sha256": "c6b99635c0294eca99d914d58c344706888f096838c409ff5cd8f839846a4bc9",
+      "sourceSha256": "373ddb41955fd47291e3ca4ef5684031153a8ad2f7346d95ec7675c3ee17ac6a",
+      "x": 2404,
+      "y": 1644,
+      "rgba": [
+        240,
+        16,
+        32,
+        255
+      ]
+    }
+  ],
+  "scope": "The renderer received four theme callbacks. A real command read its launch appearance in the final dark callback. The verification ran in isolated headless Chromium."
+}

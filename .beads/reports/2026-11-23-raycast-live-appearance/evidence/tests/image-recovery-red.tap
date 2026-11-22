@@ -1,0 +1,40 @@
+✖ an action icon shows its healthy appearance after an image error in the same command (81.453541ms)
+✖ a metadata tag shows its healthy appearance after an image error in the same command (130.570833ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1127.238625
+
+✖ failing tests:
+
+test at tests/user-raycast-action-images.test.ts:125:1
+✖ an action icon shows its healthy appearance after an image error in the same command (81.453541ms)
+  AssertionError [ERR_ASSERTION]: the other appearance must load without a patch or reopening the command
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-action-images.test.ts:139:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-detail-images-renderer.test.ts:134:1
+✖ a metadata tag shows its healthy appearance after an image error in the same command (130.570833ms)
+  AssertionError [ERR_ASSERTION]: the healthy tag artwork must load on the mounted button
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-detail-images-renderer.test.ts:146:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,46 @@
+{
+  "schema": "image-recovery-source-regressions/v1",
+  "sourceCommit": "49ddfb4d90ea213e411e5ba43d9dea622ef9ba13",
+  "baseCommit": "2a7e648fc580b697b4e8ef8317ab36aef677bdb6",
+  "sourcePins": {
+    "path": "evidence/source-pins.json",
+    "bytes": 1589,
+    "sha256": "894c67bfe63e73d01a9709a13191e8310b068e5ab6404a4cdc45e167c633fc22"
+  },
+  "regression": {
+    "tests": [
+      "an action icon shows its healthy appearance after an image error in the same command",
+      "a metadata tag shows its healthy appearance after an image error in the same command"
+    ],
+    "red": {
+      "tests": 2,
+      "pass": 0,
+      "fail": 2,
+      "exitCode": 1,
+      "run": "evidence/tests/image-recovery-red-run.json",
+      "tap": "evidence/tests/image-recovery-red.tap"
+    },
+    "green": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "exitCode": 0,
+      "run": "evidence/tests/image-recovery-green-run.json",
+      "tap": "evidence/tests/image-recovery-green.tap"
+    }
+  },
+  "relatedImageSuite": {
+    "tests": 95,
+    "pass": 95,
+    "fail": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "run": "evidence/tests/related-image-suite-run.json",
+    "tap": "evidence/tests/related-image-suite.tap"
+  },
+  "typescriptNoEmit": {
+    "exitCode": 0,
+    "stdoutBytes": 0,
+    "run": "evidence/tests/typescript-noemit-run.json"
+  }
+}

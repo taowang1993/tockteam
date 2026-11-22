@@ -1,0 +1,26 @@
+{
+  "args": [
+    "--test",
+    "--test-concurrency=2",
+    "tests/user-raycast-action-images-child.test.ts",
+    "tests/user-raycast-action-images.test.ts",
+    "tests/user-raycast-detail-images-child.test.ts",
+    "tests/user-raycast-detail-images-renderer.test.ts",
+    "tests/user-raycast-detail-images.test.ts",
+    "tests/user-raycast-dropdown-images-renderer.test.ts",
+    "tests/user-raycast-empty-images-renderer.test.ts",
+    "tests/user-raycast-grid-content.test.ts",
+    "tests/user-raycast-grid-images.test.ts",
+    "tests/user-raycast-list-image-child.test.ts",
+    "tests/user-raycast-list-images.test.ts",
+    "tests/user-raycast-markdown-images-renderer.test.ts",
+    "tests/user-raycast-remote-image-packets.test.ts"
+  ],
+  "started": "2026-11-22T18:41:04.851Z",
+  "ended": "2026-11-22T18:41:09.973Z",
+  "status": 0,
+  "signal": null,
+  "stdoutSha256": "72bc208c52580f9b67f89fb9bef39fa2960f77ca62db4825e00a595f2be03e3b",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "error": null
+}

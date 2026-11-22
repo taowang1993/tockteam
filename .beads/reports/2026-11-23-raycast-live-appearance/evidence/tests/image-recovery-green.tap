@@ -1,0 +1,10 @@
+✔ an action icon shows its healthy appearance after an image error in the same command (80.117708ms)
+✔ a metadata tag shows its healthy appearance after an image error in the same command (129.438708ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 970.415875

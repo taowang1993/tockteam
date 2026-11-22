@@ -1,5 +1,9 @@
 # Current Clause Reconciliation
 
+## November 23, 2026
+
+A live appearance check now links clauses 75, 110 and 111. The same extension command kept its launch appearance while its visible Action icon changed with the theme. A second Chromium comparison showed Action and Detail metadata icons recovering after a controlled image-load error on source `49ddfb4d`. The ledger now links 122 receipts. The tracker has 19 unfinished items across 11 families. [Report and screenshots](../2026-11-23-raycast-live-appearance/report.md)
+
 ## November 22, 2026
 
 **19 individual work items remain across 11 of 39 compatibility families.** The tracker lists 28 families as closed, 10 in progress and one open. Four items remain in Actions and three in the shared SDK and preferences. Forms has three and command launching has two. Menus, Detail, project coordination, coverage reconciliation, Paste, Finder selection and selected text each have one. The JSON ledger lists the issue IDs for each family.
