@@ -1,0 +1,190 @@
+{
+  "schema": "independent-current-release-build-artifact-review/v1",
+  "currentHead": "62441eb68d842193074c1ffa00a6dfe88acecbef",
+  "originalTerminalsChecked": [
+    {
+      "phase": "before",
+      "handle": 43767,
+      "initialChunk": "b5306f",
+      "terminalChunk": "457bc1",
+      "receiptSha256": "5471f22fd47556edfdfdf105bf011cfb8ca8f8daacb5a8c113d3ee27fe297c49",
+      "workerReceiptSha256": "65f01cfb0f1d251d22039697a5ba01c94db7569893b412c3ea12ca4b07291aee",
+      "innerTerminal": { "code": 0, "signal": null },
+      "outerExitCode": 0,
+      "actorCount": 5,
+      "originalGroupRetired": true,
+      "temporaryRetired": true
+    },
+    {
+      "phase": "build1",
+      "handle": 33873,
+      "initialChunk": "0f0f98",
+      "terminalChunk": "37fd1a",
+      "receiptSha256": "4f2bd5edfe3bd302ce57060097d82481c53a6ef8e489757c9abc6653fb4c2992",
+      "workerReceiptSha256": "f580c00d1abc44a9a7f69b3c23856475cef6791f10402f8177bbc8c520ccad01",
+      "innerTerminal": { "code": 0, "signal": null },
+      "outerExitCode": 0,
+      "actorCount": 22,
+      "originalGroupRetired": true,
+      "temporaryRetired": true
+    },
+    {
+      "phase": "build2",
+      "handle": 20906,
+      "initialChunk": "2ecdc6",
+      "terminalChunk": "96540e",
+      "receiptSha256": "445048b669cdc9b19f62f8e2549d966366af4bbd8803f05ba8d517f9f8e6fbcd",
+      "workerReceiptSha256": "d80eb7f9b01b5fb37cffe7a6bd38bc0dc69a0e4163abe76e8114b0180c6a8a60",
+      "innerTerminal": { "code": 0, "signal": null },
+      "outerExitCode": 0,
+      "actorCount": 20,
+      "originalGroupRetired": true,
+      "temporaryRetired": true
+    },
+    {
+      "phase": "stage",
+      "handle": 85660,
+      "initialChunk": "e7d6e4",
+      "terminalChunk": "15b488",
+      "receiptSha256": "27fd740ec14d1b48d5d7c7e3476a31109ab35f7b49d9a189c62e9f5f999e21da",
+      "workerReceiptSha256": "c3a86f9137741a003841dcc9070af05aa6067fd7898500de92e0b4a1037093ff",
+      "innerTerminal": { "code": 0, "signal": null },
+      "outerExitCode": 0,
+      "actorCount": 6,
+      "originalGroupRetired": true,
+      "temporaryRetired": true
+    },
+    {
+      "phase": "after",
+      "handle": 53804,
+      "initialChunk": "b6f00b",
+      "terminalChunk": "809f91",
+      "receiptSha256": "2059464eae54e4390d7c8ddd36b497fbb66e3d942aea2a3f4b2d7166507e20cf",
+      "workerReceiptSha256": "06f1926c8016dcad0ecc27f0f144aa3db68b407fbb5f838496e898b8da82aed0",
+      "innerTerminal": { "code": 0, "signal": null },
+      "outerExitCode": 0,
+      "actorCount": 8,
+      "originalGroupRetired": true,
+      "temporaryRetired": true
+    }
+  ],
+  "allThreeReferencesApplied": true,
+  "remainingMaterialFindings": [],
+  "scopeLimit": "Independent artifact review of the eligible source gate, exact protected-input manifest, five original terminal and cleanup receipts, reproducible build, guarded quick-stage behavior, full dist output bytes, staged runtime and Node preservation, and trusted child attestations. The original generic checker used 927-to-target source paths despite an e2db baseline; the corrected read-only checker (check-main-baseline-phase.mjs, SHA-256 dac3550f78c5c469acdf37edf09439af9a3a64ad290b0bc3b648fdfe2774f941) binds the exact e2db-to-target path set and passed. This review does not cover package/signature acceptance, installation, native app behavior, or whole-goal acceptance.",
+  "artifactChecks": {
+    "sourceGate": {
+      "task": "tockteam-qwzg.7",
+      "head": "62441eb68d842193074c1ffa00a6dfe88acecbef",
+      "accepted": true,
+      "pass": 7570,
+      "skipped": 49,
+      "cancelled": 0,
+      "innerExit": 0,
+      "originalOuterExit": 1,
+      "cleanupRetired": true,
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/deep-link-source-suite-binding.noindex-X6qL4E/prepared-source-suite.noindex-kgE6XB/root-terminal-acceptance.json",
+      "sha256": "0ddac3056727b1098920ba271e69d0d58eee50b8e7977d7f69698da5b37d9d99"
+    },
+    "baseline": {
+      "sha256": "97b229171dc256c0852a8c1453a91a5d3a458ba73ae7a969f7dc375b1c476111",
+      "distEntries": 226,
+      "stageEntries": 292383
+    },
+    "sourceDelta": ["src/main.ts"],
+    "inputManifest": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-release-route.noindex-rzMMz7GJ/input-manifest.json",
+      "sha256": "62a663a5148d9988b4dc71db299afa1e15cc6373a35febc0bbdc8a2b712832df",
+      "entries": 139301,
+      "srcMainSha256MatchesManifest": true,
+      "workerProtectedInputAttestationPresent": true
+    },
+    "distReproducedExactly": true,
+    "distChanges": [
+      {
+        "path": "dist/main.js",
+        "beforeBytes": 4539850,
+        "beforeSha256": "cef79ddf6225b051cbcec0cebb1f4e87eceee1ce9786acca77177e51e98da1f4",
+        "afterBytes": 4539936,
+        "afterSha256": "d6af4b165f49bed53da4395e5e2afdf59c6a730afe64fb7733e815005411b9d1"
+      },
+      {
+        "path": "dist/main.js.map",
+        "beforeBytes": 9359393,
+        "beforeSha256": "f5d0671e6d694d6a3850e3d164dedecf84b614e458d0a050833eb70244206efb",
+        "afterBytes": 9359619,
+        "afterSha256": "a8fdb25445b97ec7544a4dcf1ba775804d44410bd9f5f45ca486d885c545402d"
+      }
+    ],
+    "currentDistMatchesAfter": true,
+    "distChangeReasons": [
+      { "path": "dist/main.js", "reason": "The accepted source anchor maps the Main source to its compiled bundle." },
+      { "path": "dist/main.js.map", "reason": "The source-map sibling records the compiled bundle for src/main.ts." }
+    ],
+    "trustedExtensionBuilds": [
+      {
+        "extensionId": "google-translate",
+        "command": "translate",
+        "metadata": { "path": "dist/trusted-raycast/build.json", "bytes": 516, "sha256": "e6395c095bc8c40fac6573021ac68f2b842df7f811f1d7b68b6b83e46c83ef72" },
+        "child": { "path": "dist/trusted-raycast/child.mjs", "bytes": 427973, "sha256": "92f66cbfeb26911ffb2a817c71d6cde1611be0194e86714b98cca56f24010cdb" },
+        "childDigestMatchesMetadata": true,
+        "baselineMetadataSha256": "cfede6236026529eda29e88bc03e5006779801e2687b7571c64c7b800f5b06d7",
+        "currentMetadataAttestationRecomputed": true,
+        "childAndMetadataUnchanged": true,
+        "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "cfede6236026529eda29e88bc03e5006779801e2687b7571c64c7b800f5b06d7"
+      },
+      {
+        "extensionId": "can-i-use",
+        "command": "index",
+        "metadata": { "path": "dist/trusted-raycast-can-i-use/build.json", "bytes": 505, "sha256": "ff35dbad8ba3dacde41dd0181a839b61ac0089f347bf0d8bd2135a955637efba" },
+        "child": { "path": "dist/trusted-raycast-can-i-use/child.mjs", "bytes": 269526, "sha256": "28e9f1bcccd2fe545a247df0a110b53c6085dcdf61658f302d49559cbcde4d34" },
+        "childDigestMatchesMetadata": true,
+        "baselineMetadataSha256": "874ce7a7577389c65c2754bbb804c78df476b5d286fd9d098d8c4675f06785ac",
+        "currentMetadataAttestationRecomputed": true,
+        "childAndMetadataUnchanged": true,
+        "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "874ce7a7577389c65c2754bbb804c78df476b5d286fd9d098d8c4675f06785ac"
+      },
+      {
+        "extensionId": "kaomoji-search",
+        "command": "index",
+        "metadata": { "path": "dist/trusted-raycast-kaomoji/build.json", "bytes": 510, "sha256": "aa1cdf14d47c7c2c6cd0061bf43b26395a42d0f47bf0d8bd2135a955637efba" },
+        "child": { "path": "dist/trusted-raycast-kaomoji/child.mjs", "bytes": 342170, "sha256": "bae228467851256cf2d2f460b636f21bb7dbd85faedf34e25d90beb9758bf0c8" },
+        "childDigestMatchesMetadata": true,
+        "baselineMetadataSha256": "b62daaf420702f7c3bbaab52e9fa4b711d18ef471f183eee6b026c1535295284",
+        "currentMetadataAttestationRecomputed": true,
+        "childAndMetadataUnchanged": true,
+        "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "b62daaf420702f7c3bbaab52e9fa4b711d18ef471f183eee6b026c1535295284"
+      }
+    ],
+    "guardedStage": {
+      "passed": true,
+      "ordinaryStageCommandExecuted": false,
+      "cacheResolverExecuted": false,
+      "hookDeregistered": true,
+      "changes": [],
+      "removals": [],
+      "nodeUnchanged": true,
+      "distUnchanged": true,
+      "inMemoryStageTransform": [
+        "fixed-existing-npm-assembly-binding",
+        "refuse-full-stage-fallback"
+      ]
+    },
+    "finalSnapshot": {
+      "distEntries": 226,
+      "distFiles": 208,
+      "stageEntries": 292383,
+      "nodeBytes": 121911744,
+      "nodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    "fullBuildPassed": true
+  }
+}

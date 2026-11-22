@@ -1,0 +1,134 @@
+{
+  "scope": "Isolated launcher protocol registration in the private signed macOS package",
+  "sourceHead": "62441eb68d842193074c1ffa00a6dfe88acecbef",
+  "previousSignedSourceHead": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+  "sourceSuite": {
+    "tests": 7619,
+    "pass": 7570,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0
+  },
+  "relatedTests": 86,
+  "typecheckPassed": true,
+  "distributionFilesMatchedBetweenBuilds": 208,
+  "changedBuildOutputs": [
+    "dist/main.js",
+    "dist/main.js.map"
+  ],
+  "signedApplication": {
+    "product": "TockTeam Desktop",
+    "version": "0.1.14",
+    "architecture": "arm64",
+    "adHoc": true,
+    "bundleSha256": "c9b192114f97f182846447aa86eac30ee74e55368240d12e96c9fcf97dbc3dd5",
+    "assetCount": 66,
+    "verifiedSignature": true,
+    "changedShippedMembers": [
+      {
+        "path": "dist/main.js",
+        "bytes": 4539936,
+        "sha256": "d6af4b165f49bed53da4395e5e2afdf59c6a730afe64fb7733e815005411b9d1",
+        "location": "app.asar",
+        "conditionFragmentSha256": "e5639f8bbbe6f942de05e9e4d828f22580b8c95703cdf962d3df08dad504065d",
+        "conditionFragmentFoundExactlyOnce": true
+      }
+    ],
+    "notarized": false
+  },
+  "buildOnlySourceMap": {
+    "path": "dist/main.js.map",
+    "bytes": 9359619,
+    "sha256": "a8fdb25445b97ec7544a4dcf1ba775804d44410bd9f5f45ca486d885c545402d",
+    "location": "build output",
+    "embeddedMainMatchesCheckout": true,
+    "fragmentFound": true,
+    "includedInConfiguredFiles": false,
+    "presentInAppAsar": false
+  },
+  "scopeNotes": [
+    "The original source suite and package workers exited successfully. Their original supervisors reported retained temporary entries. Separate cleanup consumed those entries after process retirement.",
+    "The independent package review describes the set of changed build outputs. The direct archive readback establishes that the release includes Main JavaScript and omits its source map.",
+    "The private package was verified before installation. Live operating-system behavior and the remaining compatibility work are tracked separately."
+  ],
+  "nativeRuntimeAcceptance": false,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "distributed-main-readback.json": {
+      "path": "evidence/distributed-main-readback.json",
+      "bytes": 2916,
+      "sha256": "59a16d546eeabfbbbe891a0685606228c23528dee3894f2b6232c39d0c9e87fe"
+    },
+    "independent-build-review.json": {
+      "path": "evidence/independent-build-review.json",
+      "bytes": 9566,
+      "sha256": "300837fb9b97d61b9afd55f0ad91014c1aff8b19da0db8c4cd3c04672c04b7b0"
+    },
+    "independent-package-review.json": {
+      "path": "evidence/independent-package-review.json",
+      "bytes": 8630,
+      "sha256": "fa8ba2d155262da555571ecf61d5db1d2fd29e663a71031c8d0453900505117e"
+    },
+    "original-comparison-failure.log": {
+      "path": "evidence/original-comparison-failure.log",
+      "bytes": 1951,
+      "sha256": "0e3a140286d291b956dd46239bdcc0ece0dd7af83ef0e25c0d9b56013ae4774f"
+    },
+    "package-acceptance.json": {
+      "path": "evidence/package-acceptance.json",
+      "bytes": 8697,
+      "sha256": "1e90638fe0b7469e85c88e65625c8197459394e5fa076dd2e6ce97dfc97252fc"
+    },
+    "package-original-run.json": {
+      "path": "evidence/package-original-run.json",
+      "bytes": 447,
+      "sha256": "5ba54ae06d9e68e5a187ee9de15f2999f28eba8b2042165d50fe9d97751f0fce"
+    },
+    "package-result.json": {
+      "path": "evidence/package-result.json",
+      "bytes": 2173,
+      "sha256": "fc0ac04120f68470a999a85c444a434cc4184a2d800d5d0d457e9a3662a9cb9e"
+    },
+    "package-retirement.json": {
+      "path": "evidence/package-retirement.json",
+      "bytes": 865,
+      "sha256": "d647189415e0ef0df944fef238362ce20e900f37d9598112cb3d1b07655b10d7"
+    },
+    "registered-schemes-condition.json": {
+      "path": "evidence/registered-schemes-condition.json",
+      "bytes": 1039,
+      "sha256": "85ec7e0b29ab8b17053189b26c53fa208f4d8e8884b5ed82ff4436418d5ac7e9"
+    },
+    "registration-before.tap": {
+      "path": "evidence/registration-before.tap",
+      "bytes": 1092,
+      "sha256": "dfaf86b37330c76379c913301e1cf94dcad93f89030c601261ae323e49aa85b3"
+    },
+    "registration-regression.json": {
+      "path": "evidence/registration-regression.json",
+      "bytes": 794,
+      "sha256": "c0e8b7d097022d042c98efca6da7bef4b155f765f402a17f50b1087d53516958"
+    },
+    "registration-related.log": {
+      "path": "evidence/registration-related.log",
+      "bytes": 21412,
+      "sha256": "7ae3ebaf35613ef53cd8b0af13fad3c9cbf109a113bd0cbd872c18e81c39a38b"
+    },
+    "reproducible-build.json": {
+      "path": "evidence/reproducible-build.json",
+      "bytes": 32620,
+      "sha256": "f535509d5fe587a81802b873beb6efe9a4499f4bf38559a77f18e5b9ed73b39a"
+    },
+    "source-retirement.json": {
+      "path": "evidence/source-retirement.json",
+      "bytes": 481,
+      "sha256": "3171342839600064692143bdb324be960d824f752bca6e67fe03422f14083453"
+    },
+    "source-suite.json": {
+      "path": "evidence/source-suite.json",
+      "bytes": 2218,
+      "sha256": "0ddac3056727b1098920ba271e69d0d58eee50b8e7977d7f69698da5b37d9d99"
+    }
+  }
+}

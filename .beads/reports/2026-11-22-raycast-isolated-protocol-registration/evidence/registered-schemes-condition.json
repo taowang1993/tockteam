@@ -1,0 +1,10 @@
+{
+  "schema": "signed-main-condition/v1",
+  "targetHead": "62441eb68d842193074c1ffa00a6dfe88acecbef",
+  "sourcePath": "src/main.ts",
+  "sourceSha256": "05f9477928f765c89888a88ffc855975d4e5a4e2ba08862f75dd4e9b006bb959",
+  "sourceFragment": "if (app.isPackaged && !launcherProofMode.installedFirstUse\n    && !(launcherPackagedSmokeEnabled && app.commandLine.getSwitchValue('user-data-dir'))) {\n    app.setAsDefaultProtocolClient('tocktutor')\n    if (process.platform === 'darwin') app.setAsDefaultProtocolClient('tockteam')\n  }",
+  "sourceFragmentSha256": "4594fdf47accbe2a811ff102203e2b651f843b960f99d4035ed764d9251bc375",
+  "bundleFragment": "if (app.isPackaged && !launcherProofMode.installedFirstUse && !(launcherPackagedSmokeEnabled && app.commandLine.getSwitchValue(\"user-data-dir\"))) {\n    app.setAsDefaultProtocolClient(\"tocktutor\");\n    if (process.platform === \"darwin\") app.setAsDefaultProtocolClient(\"tockteam\");\n  }",
+  "bundleFragmentSha256": "e5639f8bbbe6f942de05e9e4d828f22580b8c95703cdf962d3df08dad504065d"
+}

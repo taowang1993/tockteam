@@ -1,0 +1,13 @@
+# Isolated Launcher Protocol Registration
+
+TockTeam Desktop 0.1.14 for Apple Silicon contains the fix from `62441eb6`. On an isolated packaged smoke launch with an explicit user-data directory, Main skips the `tocktutor` and `tockteam` registration requests. The focused tests confirmed that ordinary packaged launches continue to request registration. The original regression recorded both unwanted calls before the fix. [Regression results](evidence/registration-regression.json) · [Original failure](evidence/registration-before.tap)
+
+All 86 related tests and TypeScript passed. The full eligible suite ran 1,084 test files, with 7,570 passing tests, 49 skipped and zero failures. Three files were held outside this suite. The test child exited successfully. Its supervisor reported leftover temporary files. All 2,504 observed processes stopped and the separate cleanup removed the 1,490 recorded entries. [Source suite](evidence/source-suite.json) · [Cleanup](evidence/source-retirement.json)
+
+Two builds produced identical copies of all 208 distribution files. Compared with the previous signed source, `e2dbb2dc`, only `dist/main.js` and `dist/main.js.map` changed. The staged runtime stayed the same across 292,383 entries. The initial comparison used an older baseline. A second comparison checked the two adjacent signed revisions against the original build outputs. [Build comparison](evidence/reproducible-build.json) · [Original comparison failure](evidence/original-comparison-failure.log)
+
+The ad hoc signature passed deep and strict verification. The package checks verified all 66 assets and the notices. The packaging worker exited successfully and its 13 observed processes stopped. The supervisor reported an empty temporary directory, which the recorded cleanup removed. [Package verification](evidence/package-acceptance.json) · [Package cleanup](evidence/package-retirement.json)
+
+Direct extraction from the signed app found the expected condition exactly once in `dist/main.js`, and the extracted bytes match the accepted build. The release configuration omits the Main source map. The map in the build output contains an exact copy of the checked-out Main source. The independent review’s “mainBundleMapIncluded” field describes the changed *build outputs*. The archive check establishes what shipped. [Archive and source map](evidence/distributed-main-readback.json)
+
+The tests recorded application registration calls. The browser, Finder and Trash workflows and macOS’s choice of URL handler remain separate live checks. This record covers the private signed artifact before installation. [Evidence index](proof.json)

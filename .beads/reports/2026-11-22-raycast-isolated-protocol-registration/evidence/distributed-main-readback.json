@@ -1,0 +1,53 @@
+{
+  "schema": "signed-main-and-build-map-readback/v1",
+  "head": "62441eb68d842193074c1ffa00a6dfe88acecbef",
+  "packageAcceptance": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-release-route.noindex-rzMMz7GJ/package-tools/root-package-acceptance.json",
+    "sha256": "1e90638fe0b7469e85c88e65625c8197459394e5fa076dd2e6ce97dfc97252fc"
+  },
+  "buildAcceptance": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-release-route.noindex-rzMMz7GJ/root-build-acceptance.json",
+    "sha256": "f535509d5fe587a81802b873beb6efe9a4499f4bf38559a77f18e5b9ed73b39a"
+  },
+  "afterBuild": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-release-route.noindex-rzMMz7GJ/after.json",
+    "sha256": "06f1926c8016dcad0ecc27f0f144aa3db68b407fbb5f838496e898b8da82aed0"
+  },
+  "packageResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-aImAOR/result.json",
+    "sha256": "fc0ac04120f68470a999a85c444a434cc4184a2d800d5d0d457e9a3662a9cb9e"
+  },
+  "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-aImAOR/output/mac-arm64/TockTeam Desktop.app",
+  "appAsar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-aImAOR/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+  "source": {
+    "path": "/Users/taowang/projects/tockteam/src/main.ts",
+    "sha256": "05f9477928f765c89888a88ffc855975d4e5a4e2ba08862f75dd4e9b006bb959",
+    "fragmentSha256": "4594fdf47accbe2a811ff102203e2b651f843b960f99d4035ed764d9251bc375",
+    "fragmentFound": true
+  },
+  "signedMain": {
+    "path": "dist/main.js",
+    "bytes": 4539936,
+    "sha256": "d6af4b165f49bed53da4395e5e2afdf59c6a730afe64fb7733e815005411b9d1",
+    "location": "app.asar",
+    "conditionFragmentSha256": "e5639f8bbbe6f942de05e9e4d828f22580b8c95703cdf962d3df08dad504065d",
+    "conditionFragmentFoundExactlyOnce": true
+  },
+  "buildSourceMap": {
+    "path": "dist/main.js.map",
+    "bytes": 9359619,
+    "sha256": "a8fdb25445b97ec7544a4dcf1ba775804d44410bd9f5f45ca486d885c545402d",
+    "location": "build output",
+    "embeddedMainMatchesCheckout": true,
+    "fragmentFound": true,
+    "includedInConfiguredFiles": false,
+    "presentInAppAsar": false
+  },
+  "signature": {
+    "independentlyVerifiedDeepStrict": true,
+    "adHoc": true,
+    "notarized": false
+  },
+  "launched": false,
+  "installed": false
+}

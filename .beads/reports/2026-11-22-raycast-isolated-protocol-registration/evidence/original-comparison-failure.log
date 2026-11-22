@@ -1,0 +1,45 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: First build did not change each currently source-anchored output
++ actual - expected
+
+  [
+-   'dist/launcher.js',
+    'dist/main.js',
+-   'dist/trusted-raycast-can-i-use/build.json',
+-   'dist/trusted-raycast-can-i-use/child.mjs',
+-   'dist/trusted-raycast-kaomoji/build.json',
+-   'dist/trusted-raycast-kaomoji/child.mjs',
+-   'dist/trusted-raycast/build.json',
+-   'dist/trusted-raycast/child.mjs',
+-   'dist/user-raycast/api.mjs',
+-   'dist/user-raycast/child.mjs'
+  ]
+
+    at validateBuildThrough (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-release-route.noindex-rzMMz7GJ/check-current-build-phase.mjs:583:12)
+    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/main-only-release-route.noindex-rzMMz7GJ/check-current-build-phase.mjs:652:30
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [ 'dist/main.js' ],
+  expected: [
+    'dist/launcher.js',
+    'dist/main.js',
+    'dist/trusted-raycast-can-i-use/build.json',
+    'dist/trusted-raycast-can-i-use/child.mjs',
+    'dist/trusted-raycast-kaomoji/build.json',
+    'dist/trusted-raycast-kaomoji/child.mjs',
+    'dist/trusted-raycast/build.json',
+    'dist/trusted-raycast/child.mjs',
+    'dist/user-raycast/api.mjs',
+    'dist/user-raycast/child.mjs'
+  ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.20.0

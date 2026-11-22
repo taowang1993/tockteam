@@ -1,0 +1,537 @@
+TAP version 13
+# Subtest: the foundation contract describes packaged TockLauncher assets without claiming public release
+ok 1 - the foundation contract describes packaged TockLauncher assets without claiming public release
+  ---
+  duration_ms: 77.331
+  type: 'test'
+  ...
+# Subtest: the contract preserves the current TockTeam identity and configured package formats
+ok 2 - the contract preserves the current TockTeam identity and configured package formats
+  ---
+  duration_ms: 5.599209
+  type: 'test'
+  ...
+# Subtest: the Mac URL scheme contract preserves TockTutor and declares TockTeam command links
+ok 3 - the Mac URL scheme contract preserves TockTutor and declares TockTeam command links
+  ---
+  duration_ms: 3.1985
+  type: 'test'
+  ...
+# Subtest: the feasibility audit accepts Builder protocol objects and arrays across global and Mac declarations
+ok 4 - the feasibility audit accepts Builder protocol objects and arrays across global and Mac declarations
+  ---
+  duration_ms: 33.935208
+  type: 'test'
+  ...
+# Subtest: the feasibility audit keeps the TockTeam command scheme out of global platform declarations
+ok 5 - the feasibility audit keeps the TockTeam command scheme out of global platform declarations
+  ---
+  duration_ms: 34.629458
+  type: 'test'
+  ...
+# Subtest: the feasibility audit rejects Mac protocol omissions, duplicates, malformed declarations, and contract drift
+ok 6 - the feasibility audit rejects Mac protocol omissions, duplicates, malformed declarations, and contract drift
+  ---
+  duration_ms: 94.284583
+  type: 'test'
+  ...
+# Subtest: the feasibility audit requires Mac-only protocol registration in Electron main
+ok 7 - the feasibility audit requires Mac-only protocol registration in Electron main
+  ---
+  duration_ms: 14.09425
+  type: 'test'
+  ...
+# Subtest: the feasibility audit rejects identity and resource drift
+ok 8 - the feasibility audit rejects identity and resource drift
+  ---
+  duration_ms: 7.877375
+  type: 'test'
+  ...
+# Subtest: the feasibility audit rejects admitted Ueli-derived dependencies and launcher claims
+ok 9 - the feasibility audit rejects admitted Ueli-derived dependencies and launcher claims
+  ---
+  duration_ms: 8.3535
+  type: 'test'
+  ...
+# Subtest: the existing Markdown parser dependency is admitted at its exact version and remains part of the whole-package contract
+ok 10 - the existing Markdown parser dependency is admitted at its exact version and remains part of the whole-package contract
+  ---
+  duration_ms: 44.85025
+  type: 'test'
+  ...
+# Subtest: the notice ledger keeps exact attribution for shipped launcher assets
+ok 11 - the notice ledger keeps exact attribution for shipped launcher assets
+  ---
+  duration_ms: 8.236458
+  type: 'test'
+  ...
+# Subtest: the feasibility audit rejects mutated notice attribution
+ok 12 - the feasibility audit rejects mutated notice attribution
+  ---
+  duration_ms: 16.110417
+  type: 'test'
+  ...
+# Subtest: the feasibility audit rejects application identity leakage but permits provenance text
+ok 13 - the feasibility audit rejects application identity leakage but permits provenance text
+  ---
+  duration_ms: 17.47975
+  type: 'test'
+  ...
+# Subtest: the feasibility audit rejects vendor references
+ok 14 - the feasibility audit rejects vendor references
+  ---
+  duration_ms: 11.826917
+  type: 'test'
+  ...
+# Subtest: the feasibility audit rejects launcher lockfile specifier, resolution, and snapshot drift
+ok 15 - the feasibility audit rejects launcher lockfile specifier, resolution, and snapshot drift
+  ---
+  duration_ms: 20.881792
+  type: 'test'
+  ...
+# Subtest: the release evidence distinguishes configured host targets from launcher publication
+ok 16 - the release evidence distinguishes configured host targets from launcher publication
+  ---
+  duration_ms: 6.780458
+  type: 'test'
+  ...
+# Subtest: a view link resolves the exact author, keeps the approved primary, normalizes view mode, and starts the real child with private values
+ok 17 - a view link resolves the exact author, keeps the approved primary, normalizes view mode, and starts the real child with private values
+  ---
+  duration_ms: 1404.824875
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-G6NeDl dev=16777234 ino=645434695
+# Stopped command-owner groups: 33203
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-G6NeDl dev=16777234 ino=645434695
+# Subtest: a background no-view link starts its real child without showing or forwarding a view
+ok 18 - a background no-view link starts its real child without showing or forwarding a view
+  ---
+  duration_ms: 761.299917
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-JEcjAh dev=16777234 ino=645435977
+# Stopped command-owner groups: 33209
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-JEcjAh dev=16777234 ino=645435977
+# Subtest: a menu link does not import or save before Yes, then starts and saves only the reviewed exact inputs
+ok 19 - a menu link does not import or save before Yes, then starts and saves only the reviewed exact inputs
+  ---
+  duration_ms: 621.245333
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-L6nRQn dev=16777234 ino=645436983
+# Stopped command-owner groups: 33215
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-L6nRQn dev=16777234 ino=645436983
+# Subtest: open-url consumes owned command links before readiness without forwarding them to TockTutor
+ok 20 - open-url consumes owned command links before readiness without forwarding them to TockTutor
+  ---
+  duration_ms: 129.725125
+  type: 'test'
+  ...
+# Subtest: second-instance handoff deduplicates own URLs and preserves workspace and TockTutor requests
+ok 21 - second-instance handoff deduplicates own URLs and preserves workspace and TockTutor requests
+  ---
+  duration_ms: 123.239125
+  type: 'test'
+  ...
+# Subtest: development argv and explicit toggle retain their separate opening behavior
+ok 22 - development argv and explicit toggle retain their separate opening behavior
+  ---
+  duration_ms: 138.80775
+  type: 'test'
+  ...
+# Subtest: startup captures command URLs with exact argv offsets and installs secure quit before admitting them
+ok 23 - startup captures command URLs with exact argv offsets and installs secure quit before admitting them
+  ---
+  duration_ms: 134.87025
+  type: 'test'
+  ...
+# Subtest: the private command-link proof admits the fixture only from the initial argv
+ok 24 - the private command-link proof admits the fixture only from the initial argv
+  ---
+  duration_ms: 116.927208
+  type: 'test'
+  ...
+# Subtest: the private warm proof admits only its offline fixture from a second instance
+ok 25 - the private warm proof admits only its offline fixture from a second instance
+  ---
+  duration_ms: 94.600834
+  type: 'test'
+  ...
+# Subtest: the private open-url proof admits only the exact fixture through its own app listener
+ok 26 - the private open-url proof admits only the exact fixture through its own app listener
+  ---
+  duration_ms: 118.286458
+  type: 'test'
+  ...
+# Subtest: single-instance data and macOS registration preserve both owned schemes without claiming Raycast
+ok 27 - single-instance data and macOS registration preserve both owned schemes without claiming Raycast
+  ---
+  duration_ms: 154.353167
+  type: 'test'
+  ...
+# Subtest: isolated packaged smoke launches preserve the existing protocol handlers
+ok 28 - isolated packaged smoke launches preserve the existing protocol handlers
+  ---
+  duration_ms: 17.347375
+  type: 'test'
+  ...
+# Subtest: shutdown consumes new owned URLs without queueing, activating, or dispatching them
+ok 29 - shutdown consumes new owned URLs without queueing, activating, or dispatching them
+  ---
+  duration_ms: 52.452167
+  type: 'test'
+  ...
+# Subtest: clearing the captured launcher cancels pending links before draining its existing command owner
+ok 30 - clearing the captured launcher cancels pending links before draining its existing command owner
+  ---
+  duration_ms: 21.994125
+  type: 'test'
+  ...
+# Subtest: secure quit aborts the link buffer before waiting for existing workflow and child cleanup
+ok 31 - secure quit aborts the link buffer before waiting for existing workflow and child cleanup
+  ---
+  duration_ms: 18.465417
+  type: 'test'
+  ...
+# Subtest: a command-only second instance avoids opening the workbench and never turns unknown own routes into workspace paths
+ok 32 - a command-only second instance avoids opening the workbench and never turns unknown own routes into workspace paths
+  ---
+  duration_ms: 35.074
+  type: 'test'
+  ...
+# Subtest: command-link failures show one bounded generic owned message and obey shutdown or abort
+ok 33 - command-link failures show one bounded generic owned message and obey shutdown or abort
+  ---
+  duration_ms: 16.426417
+  type: 'test'
+  ...
+# Subtest: background link failures use only a generic silent notification and never raise a window
+ok 34 - background link failures use only a generic silent notification and never raise a window
+  ---
+  duration_ms: 14.957542
+  type: 'test'
+  ...
+# Subtest: private coldCommandLink dispatch admits only the pinned fixture intent and installed view
+ok 35 - private coldCommandLink dispatch admits only the pinned fixture intent and installed view
+  ---
+  duration_ms: 299.800208
+  type: 'test'
+  ...
+# Subtest: private openUrlCommandLink dispatch admits only the pinned fixture intent and installed view
+ok 36 - private openUrlCommandLink dispatch admits only the pinned fixture intent and installed view
+  ---
+  duration_ms: 184.693042
+  type: 'test'
+  ...
+# Subtest: a foreground command link prepares and shows its real launcher owner before entering the existing command owner
+ok 37 - a foreground command link prepares and shows its real launcher owner before entering the existing command owner
+  ---
+  duration_ms: 22.590666
+  type: 'test'
+  ...
+# Subtest: a menu link asks before saving any inputs and starts only after a current affirmative answer
+ok 38 - a menu link asks before saving any inputs and starts only after a current affirmative answer
+  ---
+  duration_ms: 28.627708
+  type: 'test'
+  ...
+# Subtest: headless background links prepare invisibly while foreground requests still show
+ok 39 - headless background links prepare invisibly while foreground requests still show
+  ---
+  duration_ms: 70.23375
+  type: 'test'
+  ...
+# Subtest: a canceled menu question and a rejected native question release the dialog hold without starting
+ok 40 - a canceled menu question and a rejected native question release the dialog hold without starting
+  ---
+  duration_ms: 48.903166
+  type: 'test'
+  ...
+# Subtest: a pre-aborted request and an unregistered window cannot reach target resolution or command start
+ok 41 - a pre-aborted request and an unregistered window cannot reach target resolution or command start
+  ---
+  duration_ms: 46.101875
+  type: 'test'
+  ...
+# Subtest: review failures reject before showing and a changed reviewed digest rejects after confirmation
+ok 42 - review failures reject before showing and a changed reviewed digest rejects after confirmation
+  ---
+  duration_ms: 40.639417
+  type: 'test'
+  ...
+# Subtest: owner generation may advance during the initial hidden prepare before the owner is bound
+ok 43 - owner generation may advance during the initial hidden prepare before the owner is bound
+  ---
+  duration_ms: 21.154334
+  type: 'test'
+  ...
+# Subtest: navigation of an existing registered launcher during prepare cancels instead of adopting its new generation
+ok 44 - navigation of an existing registered launcher during prepare cancels instead of adopting its new generation
+  ---
+  duration_ms: 22.487583
+  type: 'test'
+  ...
+# Subtest: a new hidden owner cannot adopt a second document transition during its initial preparation
+ok 45 - a new hidden owner cannot adopt a second document transition during its initial preparation
+  ---
+  duration_ms: 19.941042
+  type: 'test'
+  ...
+# Subtest: a prepared replacement cannot take an intent that already captured another registered window
+ok 46 - a prepared replacement cannot take an intent that already captured another registered window
+  ---
+  duration_ms: 22.319583
+  type: 'test'
+  ...
+# Subtest: the active launcher window binding is released after completed, canceled, and throwing opens
+    # Subtest: completed
+    ok 1 - completed
+      ---
+      duration_ms: 18.13775
+      type: 'test'
+      ...
+    # Subtest: canceled
+    ok 2 - canceled
+      ---
+      duration_ms: 21.344041
+      type: 'test'
+      ...
+    # Subtest: throwing
+    ok 3 - throwing
+      ---
+      duration_ms: 21.621208
+      type: 'test'
+      ...
+    1..3
+ok 47 - the active launcher window binding is released after completed, canceled, and throwing opens
+  ---
+  duration_ms: 61.492959
+  type: 'test'
+  ...
+# Subtest: request cancellation or owner loss during resolution, prepare, show, and confirmation prevents start
+    # Subtest: resolution
+    ok 1 - resolution
+      ---
+      duration_ms: 19.86675
+      type: 'test'
+      ...
+    # Subtest: prepare
+    ok 2 - prepare
+      ---
+      duration_ms: 18.578542
+      type: 'test'
+      ...
+    # Subtest: prepare-window-destroyed
+    ok 3 - prepare-window-destroyed
+      ---
+      duration_ms: 20.97
+      type: 'test'
+      ...
+    # Subtest: show
+    ok 4 - show
+      ---
+      duration_ms: 19.802416
+      type: 'test'
+      ...
+    # Subtest: show-source-change
+    ok 5 - show-source-change
+      ---
+      duration_ms: 22.478542
+      type: 'test'
+      ...
+    # Subtest: confirmation
+    ok 6 - confirmation
+      ---
+      duration_ms: 25.370375
+      type: 'test'
+      ...
+    1..6
+ok 48 - request cancellation or owner loss during resolution, prepare, show, and confirmation prevents start
+  ---
+  duration_ms: 127.662417
+  type: 'test'
+  ...
+# Subtest: own links wait for Desktop readiness and open in arrival order without retaining foreign URLs
+ok 49 - own links wait for Desktop readiness and open in arrival order without retaining foreign URLs
+  ---
+  duration_ms: 2.586167
+  type: 'test'
+  ...
+# Subtest: a not-ready flood is capped at sixteen opens and coalesces overflow into one generic failure
+ok 50 - a not-ready flood is capped at sixteen opens and coalesces overflow into one generic failure
+  ---
+  duration_ms: 0.900584
+  type: 'test'
+  ...
+# Subtest: invalid owned links coalesce into one failure while foreign schemes remain unconsumed
+ok 51 - invalid owned links coalesce into one failure while foreign schemes remain unconsumed
+  ---
+  duration_ms: 0.619708
+  type: 'test'
+  ...
+# Subtest: a flood during an active open counts that open toward the same sixteen-item bound
+ok 52 - a flood during an active open counts that open toward the same sixteen-item bound
+  ---
+  duration_ms: 0.422458
+  type: 'test'
+  ...
+# Subtest: readiness stopping during a pump preserves the rest until an explicit later flush
+ok 53 - readiness stopping during a pump preserves the rest until an explicit later flush
+  ---
+  duration_ms: 0.153125
+  type: 'test'
+  ...
+# Subtest: open and failure display errors do not strand later requests or expose the original error
+ok 54 - open and failure display errors do not strand later requests or expose the original error
+  ---
+  duration_ms: 0.185333
+  type: 'test'
+  ...
+# Subtest: cancel aborts active work and drops old queued links while allowing a later offer
+ok 55 - cancel aborts active work and drops old queued links while allowing a later offer
+  ---
+  duration_ms: 0.242667
+  type: 'test'
+  ...
+# Subtest: queued arguments and fallback text are copied and frozen before open, with failures receiving no raw error
+ok 56 - queued arguments and fallback text are copied and frozen before open, with failures receiving no raw error
+  ---
+  duration_ms: 0.241042
+  type: 'test'
+  ...
+# Subtest: background request failures carry only a non-focusing disposition and no private error
+ok 57 - background request failures carry only a non-focusing disposition and no private error
+  ---
+  duration_ms: 0.216
+  type: 'test'
+  ...
+# Subtest: an exact owner identity wins among duplicate slugs and returns prepared immutable input without changing selection
+ok 58 - an exact owner identity wins among duplicate slugs and returns prepared immutable input without changing selection
+  ---
+  duration_ms: 195.456042
+  type: 'test'
+  ...
+# Subtest: an unapproved current identity remains reserved and cannot redirect to another owner
+ok 59 - an unapproved current identity remains reserved and cannot redirect to another owner
+  ---
+  duration_ms: 126.452333
+  type: 'test'
+  ...
+# Subtest: an unreadable current identity cannot be skipped in favor of a different installation
+ok 60 - an unreadable current identity cannot be skipped in favor of a different installation
+  ---
+  duration_ms: 106.3685
+  type: 'test'
+  ...
+# Subtest: an unprovable catalog slot prevents a bare-slug redirect to another owner
+ok 61 - an unprovable catalog slot prevents a bare-slug redirect to another owner
+  ---
+  duration_ms: 126.170583
+  type: 'test'
+  ...
+# Subtest: a unique slug can resolve without an owner hint, while duplicate slug fallback is refused
+ok 62 - a unique slug can resolve without an owner hint, while duplicate slug fallback is refused
+  ---
+  duration_ms: 331.645542
+  type: 'test'
+  ...
+# Subtest: disabled, unapproved and missing-command exact namespaces never redirect to another owner
+ok 63 - disabled, unapproved and missing-command exact namespaces never redirect to another owner
+  ---
+  duration_ms: 291.288791
+  type: 'test'
+  ...
+# Subtest: preserves background for headless commands and rejects background menu-bar input
+ok 64 - preserves background for headless commands and rejects background menu-bar input
+  ---
+  duration_ms: 202.91375
+  type: 'test'
+  ...
+# Subtest: argument declaration failures, cancellation, and stale current identity reject before any command import
+ok 65 - argument declaration failures, cancellation, and stale current identity reject before any command import
+  ---
+  duration_ms: 130.891625
+  type: 'test'
+  ...
+# Subtest: catalog identity iteration admits authenticated disabled installs without changing decisions
+ok 66 - catalog identity iteration admits authenticated disabled installs without changing decisions
+  ---
+  duration_ms: 77.439084
+  type: 'test'
+  ...
+# Subtest: duplicate exact namespaces and changed current namespaces cannot pick an alternate installation
+ok 67 - duplicate exact namespaces and changed current namespaces cannot pick an alternate installation
+  ---
+  duration_ms: 219.927958
+  type: 'test'
+  ...
+# Subtest: a target changed after identity lookup is rejected with its old captured digest
+ok 68 - a target changed after identity lookup is rejected with its old captured digest
+  ---
+  duration_ms: 141.551458
+  type: 'test'
+  ...
+# Subtest: resolution snapshots caller input before yielding and rejects non-link context or accessor fields
+ok 69 - resolution snapshots caller input before yielding and rejects non-link context or accessor fields
+  ---
+  duration_ms: 125.171208
+  type: 'test'
+  ...
+# Subtest: single-instance command URLs stay separate, bounded and deduplicated without evaluating extra-data accessors
+ok 70 - single-instance command URLs stay separate, bounded and deduplicated without evaluating extra-data accessors
+  ---
+  duration_ms: 1.650584
+  type: 'test'
+  ...
+# Subtest: classifies the owned protocol before parsing, including malformed owned links
+ok 71 - classifies the owned protocol before parsing, including malformed owned links
+  ---
+  duration_ms: 0.123042
+  type: 'test'
+  ...
+# Subtest: query decoding preserves plus, empty text and exact manual launch intent without coercing callers
+ok 72 - query decoding preserves plus, empty text and exact manual launch intent without coercing callers
+  ---
+  duration_ms: 2.129291
+  type: 'test'
+  ...
+# Subtest: decoded UTF-8 and combined launch budgets bound owner, argument keys, values and fallback text
+ok 73 - decoded UTF-8 and combined launch budgets bound owner, argument keys, values and fallback text
+  ---
+  duration_ms: 2.414
+  type: 'test'
+  ...
+# Subtest: parses one command link into an immutable launch snapshot with exact decoded values
+ok 74 - parses one command link into an immutable launch snapshot with exact decoded values
+  ---
+  duration_ms: 0.353417
+  type: 'test'
+  ...
+# Subtest: decodes owner data exactly once while keeping extension and command names canonical
+ok 75 - decodes owner data exactly once while keeping extension and command names canonical
+  ---
+  duration_ms: 0.079917
+  type: 'test'
+  ...
+# Subtest: rejects non-command URLs and unsafe URL structure
+ok 76 - rejects non-command URLs and unsafe URL structure
+  ---
+  duration_ms: 0.170625
+  type: 'test'
+  ...
+# Subtest: accepts only unique known query fields and valid scalar arguments
+ok 77 - accepts only unique known query fields and valid scalar arguments
+  ---
+  duration_ms: 0.681959
+  type: 'test'
+  ...
+1..77
+# tests 86
+# suites 0
+# pass 86
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3452.689041
