@@ -1,0 +1,136 @@
+{
+  "success": true,
+  "package": {
+    "acceptancePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/final-build-package-rebind-927.noindex-nW6Tqs/package/root-package-acceptance.json",
+    "acceptanceSha": "026441bedbc259a955e2b21680752da6fbe7174eecd1da4a5ce7b9c64d018edc",
+    "expectedHead": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+    "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-0EqeaJ/output/mac-arm64/TockTeam Desktop.app",
+    "bundleSha256": "4feba9abfd917f02ecf06f885aae02a89b505b8ca3308606ea87d9e50fc2c84b",
+    "files": [
+      {
+        "path": "Contents/Resources/node-runtime/bin/node",
+        "bytes": 121911744,
+        "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "mode": 493
+      },
+      {
+        "path": "Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+        "bytes": 204187,
+        "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8",
+        "mode": 420
+      },
+      {
+        "path": "Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+        "bytes": 784879,
+        "sha256": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718",
+        "mode": 420
+      },
+      {
+        "path": "Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+        "bytes": 9031680,
+        "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "mode": 420
+      }
+    ],
+    "filesAfter": [
+      {
+        "path": "Contents/Resources/node-runtime/bin/node",
+        "bytes": 121911744,
+        "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "mode": 493
+      },
+      {
+        "path": "Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+        "bytes": 204187,
+        "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8",
+        "mode": 420
+      },
+      {
+        "path": "Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+        "bytes": 784879,
+        "sha256": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718",
+        "mode": 420
+      },
+      {
+        "path": "Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+        "bytes": 9031680,
+        "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "mode": 420
+      }
+    ]
+  },
+  "hostDriverSources": [
+    {
+      "path": "src/user-raycast-manager.ts",
+      "bytes": 107222,
+      "sha256": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c"
+    },
+    {
+      "path": "src/user-raycast-install.ts",
+      "bytes": 62172,
+      "sha256": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654"
+    },
+    {
+      "path": "src/user-raycast-process.ts",
+      "bytes": 1068,
+      "sha256": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4"
+    },
+    {
+      "path": "src/user-raycast-cache.ts",
+      "bytes": 49087,
+      "sha256": "1bab478d62b786493d518a4bef09c1f3433dbbb9f9ef477e6f58c959e0af5f1f"
+    },
+    {
+      "path": "src/user-raycast-storage.ts",
+      "bytes": 9014,
+      "sha256": "2702be8819a6357bdd367dfb3193285498124f28879bfaaf759cc0b3e1a46dd2"
+    }
+  ],
+  "fixture": {
+    "extensionId": "keyed-form-order-fixture",
+    "command": "edit",
+    "sameExtensionIdAcrossRevisions": true,
+    "codeDigestChanged": true,
+    "versionOneOrder": [
+      "First",
+      "Second"
+    ],
+    "versionTwoOrder": [
+      "Second",
+      "First"
+    ],
+    "persistedValuesByKey": {
+      "First": "fr",
+      "Second": "en"
+    },
+    "restoredValuesByKey": {
+      "Second": "en",
+      "First": "fr"
+    },
+    "formIdsByKeyBeforeReorder": {
+      "First": "form-key:32281fbff267a85ee936ff656bf7b1e2b461bbf08dcc7624ff8df8a2936a1cd7",
+      "Second": "form-key:57a93aa8e14478990d225db937e30404d5a633342dd3569074d1f8b79f8a4ea3"
+    },
+    "formIdsByKeyAfterReorder": {
+      "Second": "form-key:57a93aa8e14478990d225db937e30404d5a633342dd3569074d1f8b79f8a4ea3",
+      "First": "form-key:32281fbff267a85ee936ff656bf7b1e2b461bbf08dcc7624ff8df8a2936a1cd7"
+    }
+  },
+  "childLaunches": [
+    {
+      "ordinal": 1,
+      "extensionDigest": "d758c8e932cb62841e486b820cf4ee272111be84174940c318bfbe356f5a18df",
+      "retired": true
+    },
+    {
+      "ordinal": 2,
+      "extensionDigest": "10f3b1fa1c966e77e44491f9ba092ca994b4da5137599b9beb500b62414ea135",
+      "retired": true
+    }
+  ],
+  "scope": "Headless UserRaycastManager/Install driver using this signed app’s Node, unpacked api.mjs and child.mjs, and signed artifact.tar. No Electron Main, BrowserWindow, installed UI, native controls, or system effects are exercised.",
+  "schema": "signed-package-keyed-form-order/v2",
+  "childLaunchCount": 2,
+  "originalChildGroupsRetired": true,
+  "cleanupPassed": true
+}

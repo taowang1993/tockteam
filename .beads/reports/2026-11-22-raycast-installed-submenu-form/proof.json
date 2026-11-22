@@ -1,0 +1,222 @@
+{
+  "title": "Installed Submenu and Form Choice Controls",
+  "platform": "macOS arm64",
+  "head": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+  "productHead": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+  "driverHead": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+  "driverSourceDelta": {
+    "baseHead": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+    "head": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+    "changedPaths": [],
+    "proofOnly": false
+  },
+  "sourceSuite": {
+    "sha256": "0060a021e047cced55da515660c863199c19978aba9b68d74ba7fd6cd0cb2483",
+    "pass": 7568,
+    "skipped": 49,
+    "failures": 0,
+    "originalOuterExitCode": 1,
+    "originalOuterFailurePreserved": "The test child passed. Separate receipt-bound cleanup removed the exact owned temporary files retained by the original supervisor.",
+    "originalGroupRetired": true,
+    "temporaryRetired": true
+  },
+  "fullBuild": {
+    "sha256": "61caa67edc3b535e94f6a89fa3b333aa917a2e74bf8156cbebab4594b6204a5f",
+    "reproducedExactly": true,
+    "changedDist": 10,
+    "protectedOutputs": {
+      "distMatchesBuildAfter": true,
+      "fullStageMatchesBuildAfter": true,
+      "stagedNodeMatchesBuildAfter": true,
+      "packageInputClosureRechecked": true
+    }
+  },
+  "signedPackage": {
+    "acceptancePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/final-build-package-rebind-927.noindex-nW6Tqs/package/root-package-acceptance.json",
+    "acceptanceSha256": "026441bedbc259a955e2b21680752da6fbe7174eecd1da4a5ce7b9c64d018edc",
+    "resultPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-0EqeaJ/result.json",
+    "resultSha256": "2870ee389d1890de775b05231e99a309e6027787168ac639697441bfc92219c1",
+    "bundleSha256": "4feba9abfd917f02ecf06f885aae02a89b505b8ca3308606ea87d9e50fc2c84b",
+    "signatureVerified": true,
+    "independentReviewPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/independent-package-review-current-lineage.noindex-7QpL3t/independent-package-review.json",
+    "independentReviewSha256": "84317d7268ab589889bb5990f19640dee7592a3c78b525bc7a43465e6dca2ecf",
+    "independentReviewStatus": "no material findings",
+    "packageTemporaryRetirementPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/forms-sdk-package-retry.noindex-e2db2r2/root-package-temporary-retirement.json",
+    "packageTemporaryRetirementSha256": "80e10348b59a008817a7e644c6cddeddd88ea3e3bb6d29295b92b17e532998b8",
+    "originalOuterExitCode": 1,
+    "originalSupervisorFailure": "Error: Private TMP has residue; it was preserved for identity-bound review",
+    "temporaryRemovedSeparately": true
+  },
+  "rawRun": {
+    "sha256": "f0a817035bb1042ed8412a373d0c4e68c6756eb6f1dab5f5666a28535f5c23a8",
+    "startedAt": "2026-11-22T05:18:28.000Z",
+    "endedAt": "2026-11-22T05:26:30.600Z",
+    "checksPassed": true,
+    "cleanupPassed": true
+  },
+  "captures": [
+    {
+      "file": "packaged-submenu-form-dropdown.png",
+      "sha256": "d8c4de7d1953d1957b939ea3a5723669df708c571bc14d6823200f202c71cd50",
+      "bytes": 563222,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark"
+    },
+    {
+      "file": "packaged-submenu-form-tags.png",
+      "sha256": "acfa7f686eeae0b69346e8cad04a6a59d93c721bcbed7d3e058291493bbc6e28",
+      "bytes": 562327,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark"
+    },
+    {
+      "file": "packaged-submenu-form-nested.png",
+      "sha256": "f6e3e5f27d33110c7fbbf65ab9b3a56ac1da2229f4e6abfb00826165cef959ce",
+      "bytes": 606964,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark"
+    },
+    {
+      "file": "packaged-submenu-form-submitted.png",
+      "sha256": "04158208799ae26a1ea6e80fc27b75d55bb627bde71bf84338d9b842cd3ca372",
+      "bytes": 613854,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark"
+    }
+  ],
+  "form": {
+    "selectedValues": {
+      "draft": "Preserved Draft 雪",
+      "language": "ja",
+      "colors": [
+        "red",
+        "blue"
+      ],
+      "region": "europe"
+    },
+    "submitted": {
+      "language": "ja",
+      "region": "europe",
+      "draft": "Preserved Draft 雪",
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "accessibility": [
+      {
+        "name": "Draft Text",
+        "role": "textbox",
+        "value": "Preserved Draft 雪"
+      },
+      {
+        "name": "Language",
+        "role": "combobox",
+        "value": "日本語"
+      },
+      {
+        "name": "Remove Red",
+        "role": "button",
+        "value": null
+      },
+      {
+        "name": "Remove Blue",
+        "role": "button",
+        "value": null
+      },
+      {
+        "name": "Colors",
+        "role": "combobox",
+        "value": null
+      },
+      {
+        "name": "Region",
+        "role": "combobox",
+        "value": "Europe"
+      }
+    ],
+    "selectedTagOrder": [
+      "Remove Red",
+      "Remove Blue"
+    ],
+    "callbackOrder": [
+      {
+        "kind": "search",
+        "value": "No Matching Region 雪"
+      },
+      {
+        "kind": "change",
+        "value": "europe"
+      },
+      {
+        "kind": "search",
+        "value": ""
+      },
+      {
+        "kind": "submit"
+      }
+    ],
+    "nested": {
+      "callbackFree": true,
+      "unicodeSearch": "雪 café 🧭"
+    },
+    "submittedActionCount": 4
+  },
+  "cleanup": {
+    "applicationExits": [
+      {
+        "code": 0,
+        "signal": null
+      }
+    ],
+    "allAppWindowsUnfocused": true,
+    "remainingOwned": [],
+    "changedProtectedFiles": [],
+    "sourceAsarUnchanged": true,
+    "sourceNativeUnchanged": true,
+    "sourceBundleMatches": true,
+    "temporaryInstallationRemoved": true,
+    "securityAgentAppeared": false,
+    "rendererErrors": [],
+    "failedRequests": []
+  },
+  "limitations": {
+    "physicalKeyboardObserved": false,
+    "voiceOverObserved": false,
+    "systemPopoverTested": false,
+    "actualClipboardEffectsTested": false,
+    "packageAndInstalledProofOnly": true
+  }
+}

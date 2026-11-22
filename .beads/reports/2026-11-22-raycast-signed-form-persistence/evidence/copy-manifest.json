@@ -1,0 +1,43 @@
+{
+  "schema": "portable-evidence-copy-manifest/v1",
+  "reviewDate": "2026-11-22",
+  "files": [
+    {
+      "path": "source-gate.json",
+      "originalFormsWorkspacePath": "accessible-name-source-suite.noindex-Ex3tqB/root-terminal-acceptance.json",
+      "sha256": "0060a021e047cced55da515660c863199c19978aba9b68d74ba7fd6cd0cb2483",
+      "byteIdentical": true
+    },
+    {
+      "path": "reproducible-build.json",
+      "originalFormsWorkspacePath": "forms-repro-build.noindex-QsXHJl/root-build-acceptance.json",
+      "sha256": "61caa67edc3b535e94f6a89fa3b333aa917a2e74bf8156cbebab4594b6204a5f",
+      "byteIdentical": true
+    },
+    {
+      "path": "package-acceptance.json",
+      "originalFormsWorkspacePath": "final-build-package-rebind-927.noindex-nW6Tqs/package/root-package-acceptance.json",
+      "sha256": "026441bedbc259a955e2b21680752da6fbe7174eecd1da4a5ce7b9c64d018edc",
+      "byteIdentical": true
+    },
+    {
+      "path": "signed-archive-readback.json",
+      "originalFormsWorkspacePath": "picker-accessibility-integration.noindex-ap8dQv/signed-archive-readback.json",
+      "sha256": "3b025f563c5803d9733c1d2906042c47735e0f31d4231a5de83c3b02397b0416",
+      "byteIdentical": true
+    },
+    {
+      "path": "signed-child-check.json",
+      "originalFormsWorkspacePath": "keyed-child-signed-verifier.noindex-7gN2vL/result.json",
+      "sha256": "527f299a7069b6be230a0f18e0e45a0b0cf145da2e335ea5f51f5531814655d5",
+      "byteIdentical": true
+    },
+    {
+      "path": "independent-package-review.json",
+      "originalFormsWorkspacePath": "independent-package-review-current-lineage.noindex-7QpL3t/independent-package-review.json",
+      "sha256": "84317d7268ab589889bb5990f19640dee7592a3c78b525bc7a43465e6dca2ecf",
+      "byteIdentical": true
+    }
+  ],
+  "historicalAttemptSources": "Preserved in their original private Forms-workspace locations outside this portable stage. Their relative locations and original hashes are recorded in proof.json."
+}

@@ -1,0 +1,445 @@
+{
+  "title": "Installed Wider Action Images",
+  "platform": "macOS arm64",
+  "head": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+  "productHead": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+  "driverHead": "1fc0d176197b93b1ca1a5745b9d6f37058e5bf82",
+  "driverSourceDelta": {
+    "baseHead": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+    "head": "1fc0d176197b93b1ca1a5745b9d6f37058e5bf82",
+    "changedPaths": [
+      "scripts/raycast-image-proof-scene.mjs"
+    ],
+    "proofOnly": true
+  },
+  "sourceSuite": {
+    "sha256": "0060a021e047cced55da515660c863199c19978aba9b68d74ba7fd6cd0cb2483",
+    "pass": 7568,
+    "skipped": 49,
+    "failures": 0,
+    "originalOuterExitCode": 1,
+    "originalOuterFailurePreserved": "The test child passed. Separate receipt-bound cleanup removed the exact owned temporary files retained by the original supervisor.",
+    "originalGroupRetired": true,
+    "temporaryRetired": true
+  },
+  "fullBuild": {
+    "sha256": "61caa67edc3b535e94f6a89fa3b333aa917a2e74bf8156cbebab4594b6204a5f",
+    "reproducedExactly": true,
+    "changedDist": 10,
+    "protectedOutputs": {
+      "distMatchesBuildAfter": true,
+      "fullStageMatchesBuildAfter": true,
+      "stagedNodeMatchesBuildAfter": true,
+      "packageInputClosureRechecked": true
+    }
+  },
+  "signedPackage": {
+    "acceptancePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/final-build-package-rebind-927.noindex-nW6Tqs/package/root-package-acceptance.json",
+    "acceptanceSha256": "026441bedbc259a955e2b21680752da6fbe7174eecd1da4a5ce7b9c64d018edc",
+    "resultPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-0EqeaJ/result.json",
+    "resultSha256": "2870ee389d1890de775b05231e99a309e6027787168ac639697441bfc92219c1",
+    "bundleSha256": "4feba9abfd917f02ecf06f885aae02a89b505b8ca3308606ea87d9e50fc2c84b",
+    "signatureVerified": true,
+    "independentReviewPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/independent-package-review-current-lineage.noindex-7QpL3t/independent-package-review.json",
+    "independentReviewSha256": "84317d7268ab589889bb5990f19640dee7592a3c78b525bc7a43465e6dca2ecf",
+    "independentReviewStatus": "no material findings",
+    "packageTemporaryRetirementPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/forms-sdk-package-retry.noindex-e2db2r2/root-package-temporary-retirement.json",
+    "packageTemporaryRetirementSha256": "80e10348b59a008817a7e644c6cddeddd88ea3e3bb6d29295b92b17e532998b8",
+    "originalOuterExitCode": 1,
+    "originalSupervisorFailure": "Error: Private TMP has residue; it was preserved for identity-bound review",
+    "temporaryRemovedSeparately": true
+  },
+  "rawRun": {
+    "sha256": "69c7a8a7d932c8462d3efac289a68c2b382c96bea70234a52bd3f490032d4f02",
+    "startedAt": "2026-11-22T05:44:17.404Z",
+    "endedAt": "2026-11-22T05:52:22.042Z",
+    "checksPassed": true,
+    "cleanupPassed": true
+  },
+  "captures": [
+    {
+      "file": "packaged-images-dark-grid.png",
+      "sha256": "4a0aeb585ac42d0c5e1bc8bf07cb07316ceb2d04323c5e50e300a262c28ff6d9",
+      "bytes": 438423,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark"
+    },
+    {
+      "file": "packaged-images-dark-list-actions.png",
+      "sha256": "fc8f064e9737572556dfc7c44bc3b5ae18b1f72112af8b24028aee6dbd5eeedc",
+      "bytes": 469940,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark"
+    },
+    {
+      "file": "packaged-images-dark-detail.png",
+      "sha256": "3220f5b035ba9f83fe12b5b097c27522745b810482b409c1058c04a4418daca9",
+      "bytes": 469016,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark"
+    },
+    {
+      "file": "packaged-images-dark-picker.png",
+      "sha256": "4d81beb7b938c23af4f53fffb7040777145c72c77615f4bd5c4284e8ba0546c6",
+      "bytes": 450750,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark"
+    },
+    {
+      "file": "packaged-images-light-grid.png",
+      "sha256": "7026bdd8fbb0627ba76047e034c0be741131343cd29790d13772bbe63fdc023c",
+      "bytes": 501352,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "light"
+    },
+    {
+      "file": "packaged-images-light-list-actions.png",
+      "sha256": "2823a95796083bb6e440dd7e95ab486682e4cef3e04d5937e5510c130d86233e",
+      "bytes": 534361,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "light"
+    },
+    {
+      "file": "packaged-images-light-detail.png",
+      "sha256": "04f774af64d8d07cf7d81f8bf4b71278475b82039fff88b660ecd4d69bacc7ca",
+      "bytes": 519105,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "light"
+    },
+    {
+      "file": "packaged-images-light-picker.png",
+      "sha256": "215cbdd8a89cf9a61c13253d16cfff0da8d64a0818b8647a97fc8b1a5f55064d",
+      "bytes": 491780,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "light"
+    }
+  ],
+  "images": {
+    "iconReceipts": [
+      {
+        "theme": "dark",
+        "actionIcons": [
+          {
+            "name": "JPEG",
+            "mime": "image/jpeg",
+            "natural": [
+              2,
+              2
+            ],
+            "sourceSha256": "e492cc76c0b1a4f69521658b8ccc211915b6689478201726f81baf08add82dbd"
+          },
+          {
+            "name": "GIF",
+            "mime": "image/gif",
+            "natural": [
+              2,
+              2
+            ],
+            "sourceSha256": "8320219e70623fde2b73893483b2696e74ca651e438128ef287bc6eb69865be2"
+          },
+          {
+            "name": "WebP",
+            "mime": "image/webp",
+            "natural": [
+              2,
+              2
+            ],
+            "sourceSha256": "a8fa3104089af72e0cd9b209cffb160119ea7d4210df9128f7074b7d8d8c6037"
+          },
+          {
+            "name": "svg-action",
+            "mime": "image/svg+xml",
+            "natural": [
+              32,
+              32
+            ],
+            "sourceSha256": "b411501ac13c68aca6aedac67fdc43bed4bf65f782bb7d1fe9b422b2fb3bb665"
+          },
+          {
+            "name": "copy-image",
+            "mime": "image/jpeg",
+            "natural": [
+              2,
+              2
+            ],
+            "sourceSha256": "e492cc76c0b1a4f69521658b8ccc211915b6689478201726f81baf08add82dbd"
+          },
+          {
+            "name": "paste-image",
+            "mime": "image/gif",
+            "natural": [
+              2,
+              2
+            ],
+            "sourceSha256": "8320219e70623fde2b73893483b2696e74ca651e438128ef287bc6eb69865be2"
+          }
+        ],
+        "sampledPixels": [
+          {
+            "name": "JPEG",
+            "rgba": [
+              192,
+              255,
+              238,
+              255
+            ]
+          },
+          {
+            "name": "GIF",
+            "rgba": [
+              192,
+              255,
+              238,
+              255
+            ]
+          },
+          {
+            "name": "WebP",
+            "rgba": [
+              192,
+              255,
+              238,
+              255
+            ]
+          },
+          {
+            "name": "svg-action",
+            "rgba": [
+              161,
+              26,
+              255,
+              255
+            ]
+          },
+          {
+            "name": "copy-image",
+            "rgba": [
+              192,
+              255,
+              238,
+              255
+            ]
+          },
+          {
+            "name": "paste-image",
+            "rgba": [
+              192,
+              255,
+              238,
+              255
+            ]
+          }
+        ]
+      },
+      {
+        "theme": "light",
+        "actionIcons": [
+          {
+            "name": "JPEG",
+            "mime": "image/jpeg",
+            "natural": [
+              2,
+              2
+            ],
+            "sourceSha256": "e492cc76c0b1a4f69521658b8ccc211915b6689478201726f81baf08add82dbd"
+          },
+          {
+            "name": "GIF",
+            "mime": "image/gif",
+            "natural": [
+              2,
+              2
+            ],
+            "sourceSha256": "8320219e70623fde2b73893483b2696e74ca651e438128ef287bc6eb69865be2"
+          },
+          {
+            "name": "WebP",
+            "mime": "image/webp",
+            "natural": [
+              2,
+              2
+            ],
+            "sourceSha256": "a8fa3104089af72e0cd9b209cffb160119ea7d4210df9128f7074b7d8d8c6037"
+          },
+          {
+            "name": "svg-action",
+            "mime": "image/svg+xml",
+            "natural": [
+              32,
+              32
+            ],
+            "sourceSha256": "b411501ac13c68aca6aedac67fdc43bed4bf65f782bb7d1fe9b422b2fb3bb665"
+          },
+          {
+            "name": "copy-image",
+            "mime": "image/jpeg",
+            "natural": [
+              2,
+              2
+            ],
+            "sourceSha256": "e492cc76c0b1a4f69521658b8ccc211915b6689478201726f81baf08add82dbd"
+          },
+          {
+            "name": "paste-image",
+            "mime": "image/gif",
+            "natural": [
+              2,
+              2
+            ],
+            "sourceSha256": "8320219e70623fde2b73893483b2696e74ca651e438128ef287bc6eb69865be2"
+          }
+        ],
+        "sampledPixels": [
+          {
+            "name": "JPEG",
+            "rgba": [
+              36,
+              104,
+              172,
+              255
+            ]
+          },
+          {
+            "name": "GIF",
+            "rgba": [
+              36,
+              104,
+              172,
+              255
+            ]
+          },
+          {
+            "name": "WebP",
+            "rgba": [
+              36,
+              104,
+              172,
+              255
+            ]
+          },
+          {
+            "name": "svg-action",
+            "rgba": [
+              161,
+              26,
+              255,
+              255
+            ]
+          },
+          {
+            "name": "copy-image",
+            "rgba": [
+              36,
+              104,
+              172,
+              255
+            ]
+          },
+          {
+            "name": "paste-image",
+            "rgba": [
+              36,
+              104,
+              172,
+              255
+            ]
+          }
+        ]
+      }
+    ],
+    "loopbackRequestCount": 2
+  },
+  "cleanup": {
+    "applicationExits": [
+      {
+        "code": 0,
+        "signal": null
+      },
+      {
+        "code": 0,
+        "signal": null
+      }
+    ],
+    "allAppWindowsUnfocused": true,
+    "remainingOwned": [],
+    "changedProtectedFiles": [],
+    "sourceAsarUnchanged": true,
+    "sourceNativeUnchanged": true,
+    "sourceBundleMatches": true,
+    "temporaryInstallationRemoved": true,
+    "securityAgentAppeared": false,
+    "rendererErrors": [],
+    "failedRequests": []
+  },
+  "limitations": {
+    "physicalKeyboardObserved": false,
+    "voiceOverObserved": false,
+    "systemPopoverTested": false,
+    "actualClipboardEffectsTested": false,
+    "packageAndInstalledProofOnly": true
+  }
+}

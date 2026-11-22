@@ -1,0 +1,75 @@
+{
+  "head": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+  "acceptedPhases": [
+    "before",
+    "build1",
+    "build2",
+    "stage",
+    "after"
+  ],
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-0EqeaJ/output/mac-arm64/TockTeam Desktop.app",
+  "archive": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-0EqeaJ/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+  "packageResult": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-0EqeaJ/result.json",
+  "changedDistMembers": [
+    {
+      "path": "dist/launcher.js",
+      "location": "app.asar",
+      "bytes": 1179196,
+      "sha256": "2580bd1d046fdfd7b272f9d3c137100a8943231b27c1b2d8d345f4a2d798c4ab"
+    },
+    {
+      "path": "dist/launcher.js.map",
+      "location": "app.asar",
+      "bytes": 2253341,
+      "sha256": "86ab25fedbfce01474ce8a8e226ffa855a8207e2ac88f81eaaae775663f75bf3"
+    },
+    {
+      "path": "dist/trusted-raycast-can-i-use/build.json",
+      "location": "app.asar.unpacked",
+      "bytes": 505,
+      "sha256": "ff35dbad8ba3dacde41dd0181a839b61ac0089f347bf0d8bd2135a955637efba"
+    },
+    {
+      "path": "dist/trusted-raycast-can-i-use/child.mjs",
+      "location": "app.asar.unpacked",
+      "bytes": 269526,
+      "sha256": "28e9f1bcccd2fe545a247df0a110b53c6085dcdf61658f302d49559cbcde4d34"
+    },
+    {
+      "path": "dist/trusted-raycast-kaomoji/build.json",
+      "location": "app.asar.unpacked",
+      "bytes": 510,
+      "sha256": "aa1cdf14d47c7c2c6cd0061bf43b26395a42d0f47bb20ad061570530af7dd301"
+    },
+    {
+      "path": "dist/trusted-raycast-kaomoji/child.mjs",
+      "location": "app.asar.unpacked",
+      "bytes": 342170,
+      "sha256": "bae228467851256cf2d2f460b636f21bb7dbd85faedf34e25d90beb9758bf0c8"
+    },
+    {
+      "path": "dist/trusted-raycast/build.json",
+      "location": "app.asar.unpacked",
+      "bytes": 516,
+      "sha256": "e6395c095bc8c40fac6573021ac68f2b842df7f811f1d7b68b6b83e46c83ef72"
+    },
+    {
+      "path": "dist/trusted-raycast/child.mjs",
+      "location": "app.asar.unpacked",
+      "bytes": 427973,
+      "sha256": "92f66cbfeb26911ffb2a817c71d6cde1611be0194e86714b98cca56f24010cdb"
+    },
+    {
+      "path": "dist/user-raycast/api.mjs",
+      "location": "app.asar.unpacked",
+      "bytes": 204187,
+      "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+    },
+    {
+      "path": "dist/user-raycast/child.mjs",
+      "location": "app.asar.unpacked",
+      "bytes": 784879,
+      "sha256": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "task": "tockteam-qwzg.7",
+  "component": "tockteam-qwzg.8.3",
+  "head": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+  "originalHandle": 26642,
+  "initialChunk": "55105e",
+  "terminalChunk": "33b6e9",
+  "originalOuterExitCode": 1,
+  "innerTerminal": {
+    "code": 0,
+    "signal": null
+  },
+  "counts": {
+    "tests": 7617,
+    "pass": 7568,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0
+  },
+  "sourceGateAccepted": true,
+  "originalOuterFailurePreserved": "The test child passed. Separate receipt-bound cleanup removed the exact owned temporary files retained by the original supervisor.",
+  "originalActorCount": 2602,
+  "originalGroupRetired": true,
+  "temporaryRetired": true,
+  "retirementChunk": "57ad10",
+  "retiredEntries": 1490,
+  "retiredPidsRequeried": false,
+  "protected": {
+    "tracked": 17427,
+    "outputs": 208,
+    "staged": 5,
+    "changes": {
+      "tracked": [],
+      "outputs": [],
+      "staged": []
+    },
+    "newCacheRoots": [],
+    "missingCacheRoots": []
+  },
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "scope": "1084 eligible source files of 1087 default files.",
+  "receiptSha256": "26df5579cb955c36c19587acc139cbb5c939f5e57527cf708a9e5fbe951381be",
+  "retirementSha256": "58a71d877e9dc656d8e611a9d48f14fd7cf8f1a3072b01011e05f6b87330c063",
+  "observation": {
+    "samplesTaken": 924,
+    "maximumScanMs": 762.8344170000055,
+    "monitorFailure": null,
+    "observerFailure": null
+  },
+  "previousAcceptedSourceGate": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/source-suite-retry-rebind.noindex-Syi0Xj/retry.noindex-kUlFnt/root-terminal-acceptance.json",
+    "sha256": "454bd4c32d76cf5134a3ead1e82db968dd83f41e715ae7ad15812046bf7fef13",
+    "head": "621ddc33636889a26ab383edfa7c55e3feea5445",
+    "tests": 7616,
+    "pass": 7567,
+    "fail": 0,
+    "skipped": 49,
+    "originalGroupRetired": true,
+    "temporaryRetired": true
+  }
+}
