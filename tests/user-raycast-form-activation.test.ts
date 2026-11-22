@@ -243,7 +243,7 @@ test('repeat Enter does not commit or reopen closed Form Dropdown and TagPicker 
   const f = await setup(choices)
   try {
     for (const [name, selected] of [['Language', 'en'], ['Colors', 'red']] as const) {
-      const search = f.document.querySelector<HTMLInputElement>(`input[role="combobox"][aria-label="Search ${name}"]`)
+      const search = f.document.querySelector<HTMLInputElement>(`[data-slot="form-picker"] input[role="combobox"][aria-label="${name}"]`)
       const select = f.document.querySelector<HTMLSelectElement>(`select[aria-label="${name}"]`)
       assert.ok(search && select)
       search.focus()

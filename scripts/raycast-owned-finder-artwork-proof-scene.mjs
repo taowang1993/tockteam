@@ -271,8 +271,9 @@ export async function runOwnedFinderArtworkProof(page, { fixtures, phase, shot, 
         { name: 'Detail Metadata 2', selector: selectors.detailTag, index: 1 },
       ] }))
       await back()
-      await route('Open Finder Form', page.getByRole('combobox', { name: 'Search Finder Choice', exact: true }))
-      const combo = page.getByRole('combobox', { name: 'Search Finder Choice', exact: true })
+      const combo = page.getByRole('form', { name: 'Extension Form', exact: true })
+        .getByRole('combobox', { name: 'Finder Choice', exact: true })
+      await route('Open Finder Form', combo)
       await combo.click()
       await page.getByRole('option', { name: 'Owned Document', exact: true }).waitFor()
       phase('owned-finder-artwork-form-' + appearance)
