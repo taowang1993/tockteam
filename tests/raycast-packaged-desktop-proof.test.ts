@@ -1729,6 +1729,37 @@ test('packaged date appearance options are scoped, allowlisted, and admit a dire
   assert.doesNotMatch(missingSingle.stderr, /ENOENT|result\.json/u)
 })
 
+test('packaged remaining date callbacks use the shared exclusive date scene admission', t => {
+  assert.equal(packagedProofScene({ dateControlsOnly: true }), 'date-controls')
+  if (process.platform !== 'darwin') return
+  const root = realpathSync(mkdtempSync(join(repo, '.cache', 'raycast-private-mac-package.noindex-')))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const proof = join(root, 'result.json')
+  const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', ...args, '--package-proof=' + proof], { encoding: 'utf8', timeout: 5000 })
+  const assertReadsMissingProof = (result: ReturnType<typeof run>) => {
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /ENOENT/u)
+    assert.ok(result.stderr.includes(proof), result.stderr)
+  }
+
+  assertReadsMissingProof(run('--date-controls-remaining-only', '--date-appearance=default-light'))
+  const unknownAppearance = run('--date-controls-remaining-only', '--date-appearance=unknown')
+  assert.equal(unknownAppearance.status, 1)
+  assert.match(unknownAppearance.stderr, /Unknown date proof appearance/u)
+  assert.doesNotMatch(unknownAppearance.stderr, /ENOENT|result\.json/u)
+
+  const ambiguous = run('--date-controls-only', '--date-controls-remaining-only')
+  assert.equal(ambiguous.status, 1)
+  assert.match(ambiguous.stderr, /Choose either --date-controls-only or --date-controls-remaining-only/u)
+  assert.doesNotMatch(ambiguous.stderr, /ENOENT|result\.json/u)
+
+  const missingSingle = run('--date-controls-remaining-only', '--date-appearance=default-light', '--disposable-installed')
+  assert.equal(missingSingle.status, 1)
+  assert.match(missingSingle.stderr, /Date controls disposable installation requires --single-install/u)
+  assert.doesNotMatch(missingSingle.stderr, /ENOENT|result\.json/u)
+})
+
 test('packaged image proof selects an exclusive scene before launching', () => {
   assert.equal(typeof packagedProofScene, 'function')
   assert.equal(packagedProofScene({}), 'commands')

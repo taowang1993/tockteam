@@ -99,7 +99,35 @@ async function readActiveDateChoice(cdp, control, choice, role) {
   return active
 }
 
-export async function runDateControlsProof(page, { fixtures, phase, shot, activeChildren, cdp, verifyCurrentExpressions = false }) {
+// This function runs in the renderer so its local calendar matches the picker.
+function expectedDateInstants({ choice, boundaries }) {
+  return boundaries.map(timestamp => {
+    const now = new Date(timestamp)
+    const year = now.getFullYear(), month = now.getMonth(), day = now.getDate()
+    switch (choice) {
+      case 'Now': return timestamp
+      case 'in1h and10min': return timestamp + 70 * 60_000
+      case 'Today': return new Date(year, month, day).getTime()
+      case 'Yesterday': return new Date(year, month, day - 1).getTime()
+      case 'next friday': {
+        const offset = (5 - now.getDay() + 7) % 7 || 7
+        return new Date(year, month, day + offset).getTime()
+      }
+      case '25dec': {
+        const nextYear = month === 11 && day > 25
+        return new Date(year + Number(nextYear), 11, 25).getTime()
+      }
+      case '8am': {
+        const target = new Date(year, month, day, 8)
+        if (target.getTime() <= timestamp) target.setDate(target.getDate() + 1)
+        return target.getTime()
+      }
+      default: throw new Error('Unknown date check ' + choice)
+    }
+  })
+}
+
+export async function runDateControlsProof(page, { fixtures, phase, shot, activeChildren, cdp, verifyCurrentExpressions = false, remainingOnly = false }) {
   const { fixture, install, identity } = fixtures
   const assertSingleChild = child => assert.deepEqual(activeChildren(), [child], 'The date view must remain owned by the one observed command child')
   const popupSurfaces = {}
@@ -189,6 +217,99 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
   assert.equal(install.launchInfo()?.title, identity.title)
   assert.deepEqual(await page.evaluate(() => [typeof window.require, typeof window.process]), ['undefined', 'undefined'])
 
+  const expression = page.getByRole('combobox', { name: 'When Date Expression', exact: true })
+  const expressionSuggestion = page.getByRole('option').and(page.locator('[data-date-suggestion="expression"]'))
+  const timedDate = page.locator('input[aria-label="When"]')
+  const submit = page.getByRole('button', { name: 'Submit Dates', exact: true })
+  const allDay = page.getByRole('checkbox', { name: 'All Day for When', exact: true })
+  const pick = page.getByRole('button', { name: 'Pick a Date', exact: true })
+  const openPicker = async () => {
+    await pick.click()
+    const group = page.getByRole('group', { name: 'Pick a Date', exact: true })
+    await group.waitFor({ state: 'visible' })
+    return group
+  }
+  const pickerExpression = group => group.getByRole('combobox', { name: 'Date and Time Date Expression', exact: true })
+  const finishToSearch = async () => {
+    phase('date-controls-back-to-search')
+    await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
+    await search.waitFor({ state: 'visible' })
+    await waitFor(activeChildren, children => children.length === 0, 10000)
+    assert.deepEqual(activeChildren(), [], 'Back to Search must retire the only date command child')
+    assert.deepEqual(fingerprintMacBundle(fixture), identity.sourceSeal, 'Date-controls fixture source changed during the flow')
+  }
+
+  if (remainingOnly) {
+    phase('date-controls-remaining-midnight')
+    assert.equal(await allDay.isChecked(), false)
+    await allDay.check()
+    await waitFor(() => timedDate.getAttribute('type'), type => type === 'date', 10000)
+    const selectedDay = await timedDate.inputValue()
+    assert.match(selectedDay, /^\d{4,6}-\d{2}-\d{2}$/u)
+    const beforeToggle = Date.now()
+    await allDay.uncheck()
+    await waitFor(() => timedDate.getAttribute('type'), type => type === 'datetime-local', 10000)
+    const midnightInput = await timedDate.inputValue()
+    assert.equal(midnightInput, selectedDay + 'T00:00', 'Unchecking All Day must retain the selected day at midnight')
+    assert.equal(await timedDate.isVisible(), false, 'The user left the native editor closed')
+    await submit.click()
+    const midnight = await waitForResult(record => record?.calls === 1, 'timed midnight')
+    const afterSubmit = Date.now()
+    const midnightParts = [...selectedDay.split('-').map(Number), 0, 0, 0, 0]
+    await assertLocalParts(midnight, { calls: 1, fullDay: false, parts: midnightParts }, 'timed midnight', true)
+    assertSingleChild(child)
+
+    const phraseCallbacks = [], presetCallbacks = []
+    const verifyChoice = async (choice, fullDay, boundaries) => {
+      const calls = 2 + phraseCallbacks.length + presetCallbacks.length
+      const record = await waitForResult(result => result?.calls === calls, choice)
+      assert.equal(record.fullDay, fullDay, choice + ' full-day marker')
+      const actual = Date.parse(record.iso)
+      const expected = await page.evaluate(expectedDateInstants, { choice, boundaries })
+      if (choice === 'Now' || choice === 'in1h and10min') {
+        assert.ok(actual >= expected[0] && actual <= expected[1], choice + ' must fall within its measured time window')
+      } else {
+        assert.ok(expected.includes(actual), choice + ' must match its local calendar date and time')
+      }
+      assertSingleChild(child)
+      return { choice, ...record, boundaries, expected }
+    }
+
+    phase('date-controls-remaining-phrases')
+    for (const [phrase, fullDay] of [['next friday', true], ['25dec', true], ['in1h and10min', false], ['8am', false]]) {
+      const started = Date.now()
+      await expression.fill(phrase)
+      await expressionSuggestion.waitFor({ state: 'visible' })
+      if (phrase === 'next friday') await shot('packaged-date-remaining-form-suggestions.png')
+      await expression.press('Enter')
+      const chosen = Date.now()
+      await submit.click()
+      phraseCallbacks.push(await verifyChoice(phrase, fullDay, [started, chosen]))
+    }
+
+    phase('date-controls-remaining-presets')
+    for (const preset of ['Now', 'Today', 'Yesterday']) {
+      const started = Date.now()
+      const group = await openPicker()
+      await pickerExpression(group).click()
+      const option = group.getByRole('option').and(group.locator('[data-date-suggestion="' + preset.toLowerCase() + '"]'))
+      await option.waitFor({ state: 'visible' })
+      if (preset === 'Now') await shot('packaged-date-remaining-pick-date-presets.png')
+      await option.click()
+      const chosen = Date.now()
+      await group.waitFor({ state: 'detached' })
+      presetCallbacks.push(await verifyChoice(preset, preset !== 'Now', [started, chosen]))
+    }
+    await finishToSearch()
+    return {
+      children: [child], identity, remainingOnly: true,
+      timedMidnight: { ...midnight, input: midnightInput, localParts: midnightParts, boundaries: [beforeToggle, afterSubmit] },
+      phraseCallbacks, presetCallbacks, realSubmitFormCallbacks: 5, eightCallbacksVerified: true,
+      oneCommandChildObserved: true, backToSearchRetiredChild: true, sourceSealUnchanged: true,
+      screenshotsCaptured: ['packaged-date-remaining-form-suggestions.png', 'packaged-date-remaining-pick-date-presets.png'],
+    }
+  }
+
   const expected = await page.evaluate(() => {
     const now = new Date()
     const localDate = (offset, hour = 0) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, hour, 0, 0, 0)
@@ -198,18 +319,14 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
   })
 
   phase('date-controls-form-expression')
-  const expression = page.getByRole('combobox', { name: 'When Date Expression', exact: true })
   await expression.fill('tomorrow at 10am')
-  const expressionSuggestion = page.getByRole('option').and(page.locator('[data-date-suggestion="expression"]'))
   await expressionSuggestion.waitFor({ state: 'visible' })
   const activeExpression = await readActiveDateChoice(cdp, expression, expressionSuggestion, 'option')
   assert.equal(activeExpression.selected, false, 'The suggested date is unselected before Enter')
   await capturePopup(expressionSuggestion, 'suggestions', 'packaged-date-expression.png')
   assertSingleChild(child)
   await expression.press('Enter')
-  const timedDate = page.locator('input[aria-label="When"]')
   await waitFor(() => timedDate.inputValue(), value => /^\d{4,6}-\d{2}-\d{2}T10:00(?::00(?:\.000)?)?$/u.test(value), 10000)
-  const submit = page.getByRole('button', { name: 'Submit Dates', exact: true })
   await submit.waitFor({ state: 'visible' })
   await submit.click()
   const timedRecord = await waitForResult(value => value?.calls === 1 && typeof value.iso === 'string', 'timed Form.DatePicker callback')
@@ -217,11 +334,9 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
   assertSingleChild(child)
 
   phase('date-controls-form-calendar')
-  const allDay = page.getByRole('checkbox', { name: 'All Day for When', exact: true })
   await allDay.click()
-  const dateField = page.locator('input[aria-label="When"]')
-  await waitFor(() => dateField.getAttribute('type'), type => type === 'date', 10000)
-  await waitFor(() => dateField.inputValue(), value => value === expectedDay(expected.tomorrow), 10000)
+  await waitFor(() => timedDate.getAttribute('type'), type => type === 'date', 10000)
+  await waitFor(() => timedDate.inputValue(), value => value === expectedDay(expected.tomorrow), 10000)
   const calendarTrigger = page.getByRole('button', { name: 'Show Calendar for When', exact: true })
   await calendarTrigger.click()
   const grid = page.getByRole('grid', { name: 'When Calendar', exact: true })
@@ -233,7 +348,7 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
   await expression.press('ArrowRight')
   const activeDay = await readActiveDateChoice(cdp, expression, nextCell, 'gridcell')
   assert.equal(activeDay.selected, false, 'The keyboard cursor must leave the next day unselected')
-  assert.equal(await dateField.inputValue(), expectedDay(expected.tomorrow), 'Moving the cursor must not change the selected date')
+  assert.equal(await timedDate.inputValue(), expectedDay(expected.tomorrow), 'Moving the cursor must not change the selected date')
   const selectedDay = grid.locator('td[aria-selected="true"]')
   assert.equal(await selectedDay.count(), 1)
   const selectedDayState = await readDateAccessibilityNode(cdp, selectedDay, 'gridcell')
@@ -242,22 +357,13 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
   assert.notEqual(selectedDayState.backendDOMNodeId, activeDay.backendDOMNodeId)
   await capturePopup(selectedDay.getByRole('button'), 'calendar', 'packaged-date-calendar.png', activeDay.id)
   await expression.press('Enter')
-  await waitFor(() => dateField.inputValue(), value => value === expectedDay(expected.nextDay), 10000)
+  await waitFor(() => timedDate.inputValue(), value => value === expectedDay(expected.nextDay), 10000)
   await submit.click()
   const allDayRecord = await waitForResult(value => value?.calls === 2 && typeof value.iso === 'string', 'all-day Form.DatePicker callback')
   const allDayParts = await assertLocalParts(allDayRecord, { calls: 2, fullDay: true, parts: expected.nextDay }, 'all-day calendar selection', false)
   assertSingleChild(child)
 
   phase('date-controls-pick-date')
-  const pick = page.getByRole('button', { name: 'Pick a Date', exact: true })
-  const openPicker = async () => {
-    await pick.click()
-    const group = page.getByRole('group', { name: 'Pick a Date', exact: true })
-    await group.waitFor({ state: 'visible' })
-    return group
-  }
-  const pickerExpression = group => group.getByRole('combobox', { name: 'Date and Time Date Expression', exact: true })
-
   const cancelledGroup = await openPicker()
   const beforeCancel = await readResult()
   assert.deepEqual(beforeCancel, allDayRecord, 'Opening PickDate must not change the last Form callback result')
@@ -370,13 +476,7 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
     currentExpressions = { bareDuration: { phrase: bareDuration, ...durationRecord }, trailingClock: { phrase: trailingClock, ...trailingRecord }, pickExpressions, weekdays, rejected: ambiguous }
   }
 
-  phase('date-controls-back-to-search')
-  await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
-  await search.waitFor({ state: 'visible' })
-  await waitFor(activeChildren, children => children.length === 0, 10000)
-  assert.deepEqual(activeChildren(), [], 'Back to Search must retire the only date command child')
-  assert.deepEqual(fingerprintMacBundle(fixture), identity.sourceSeal, 'Date-controls fixture source changed during the flow')
-
+  await finishToSearch()
   return {
     children: [child],
     identity,
