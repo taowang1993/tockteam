@@ -1,6 +1,7 @@
 // Disposable installed-app verification for the previously reviewed test-data matrix.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import { createRequire } from 'node:module'
 import { lstatSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -101,7 +102,38 @@ export function reviewedInstalledPackage(proofSha256, notionDefaultOnly = false)
 export function assertReviewedInstalledPackage(pkg, asarSha256, expected) {
   assert.equal(asarSha256, expected.asarSha256, 'Require the reviewed application archive')
   assert.equal(pkg.bundle.sha256, expected.bundleSha256, 'Require the reviewed bundle seal')
-  assert.equal(pkg.inspection.main.sha256, expected.mainSha256, 'Require the reviewed Main')
+  const inspection = pkg?.inspection
+  assert.ok(inspection && typeof inspection === 'object' && !Array.isArray(inspection), 'Require reviewed package inspection metadata')
+  let mainSha256
+  if (Object.hasOwn(inspection, 'main')) {
+    assert.ok(inspection.main && typeof inspection.main === 'object' && !Array.isArray(inspection.main)
+      && typeof inspection.main.sha256 === 'string' && /^[a-f0-9]{64}$/u.test(inspection.main.sha256),
+    'Malformed legacy reviewed Main metadata')
+    mainSha256 = inspection.main.sha256
+  } else {
+    assert.equal(pkg.signatureVerified, true, 'ASAR Main fallback requires a verified signed package')
+    const appAsarPath = inspection.appPath
+    assert.equal(typeof appAsarPath, 'string', 'ASAR Main fallback requires the packaged archive path')
+    assert.equal(resolve(appAsarPath), appAsarPath, 'Packaged archive path must be canonical')
+    const privateApp = pkg.privateApp
+    assert.equal(typeof privateApp, 'string', 'ASAR Main fallback requires the private application path')
+    assert.equal(resolve(privateApp), privateApp, 'Private application path must be canonical')
+    assert.equal(appAsarPath, join(privateApp, 'Contents/Resources/app.asar'), 'ASAR Main fallback requires the application archive')
+    for (const path of [privateApp, appAsarPath]) {
+      const entry = lstatSync(path)
+      assert.equal(entry.isSymbolicLink(), false, 'Signed package paths cannot be symbolic links')
+      assert.equal(realpathSync(path), path, 'Signed package paths must resolve to their exact locations')
+    }
+    assert.equal(lstatSync(privateApp).isDirectory(), true, 'Private application must be a directory')
+    assert.equal(lstatSync(appAsarPath).isFile(), true, 'Application archive must be a regular file')
+    const rootRequire = createRequire(import.meta.url)
+    const builderRequire = createRequire(rootRequire.resolve('electron-builder'))
+    const asar = builderRequire('@electron/asar')
+    const main = asar.extractFile(appAsarPath, 'dist/main.js')
+    assert.ok(Buffer.isBuffer(main) && main.length > 0, 'Signed archive must contain dist/main.js')
+    mainSha256 = hash(main)
+  }
+  assert.equal(mainSha256, expected.mainSha256, 'Require the reviewed Main')
 }
 
 export async function prepareReviewedInstalledProof(fixture, userData, app,

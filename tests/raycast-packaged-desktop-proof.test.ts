@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import { createRequire } from 'node:module'
 import { chmodSync, existsSync, linkSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { cp } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
+import { finished } from 'node:stream/promises'
 import { runInNewContext } from 'node:vm'
 import test from 'node:test'
 import ts from 'typescript'
@@ -21,6 +23,9 @@ const { assertReviewedInstalledPackage, reviewedInstalledPackage, reviewedInstal
 const { readBundledInstalledInputs } = await import('../scripts/raycast-bundled-installed-proof-scene.mjs')
 
 const repo=resolve(import.meta.dirname,'..')
+const packageRequire=createRequire(import.meta.url)
+const packageBuilderRequire=createRequire(packageRequire.resolve('electron-builder'))
+const packageAsar=packageBuilderRequire('@electron/asar') as { createPackage(source:string,destination:string):Promise<NodeJS.WritableStream> }
 async function exerciseManualFilePickerWindow(options: { owned?: boolean; rejectUpdate?: boolean; ignoreUpdate?: boolean } = {}) {
   const source=readFileSync(join(repo,'scripts/raycast-packaged-desktop-proof.mjs'),'utf8')
   const begin=source.indexOf('    if(savedMenuRestoreOnly||systemUrlPermissionOnly)')
@@ -1522,6 +1527,32 @@ test('reviewed installed verification keeps historical and current package scope
   assert.throws(() => reviewedInstalledPackage(original, true), /exact signed Notion default package/u)
   assert.throws(() => reviewedInstalledPackage(notion), /exact signed reviewed command package/u)
   assert.throws(() => reviewedInstalledPackage('f'.repeat(64)), /exact signed reviewed command package/u)
+})
+
+test('reviewed package derives missing Main only from dist/main.js in its canonical signed ASAR', async t => {
+  mkdirSync(join(repo, '.cache'), { recursive: true, mode: 0o700 })
+  const work = mkdtempSync(join(repo, '.cache/raycast-private-mac-package.noindex-'))
+  t.after(() => rmSync(work, { recursive: true, force: true }))
+  const app = join(work, 'output/mac-arm64/TockTeam Desktop.app')
+  const archive = join(app, 'Contents/Resources/app.asar')
+  const source = join(work, 'fixture-source')
+  const main = 'inert Main archive fixture\n'
+  mkdirSync(join(source, 'dist'), { recursive: true })
+  mkdirSync(resolve(archive, '..'), { recursive: true })
+  writeFileSync(join(source, 'dist/main.js'), main)
+  await finished(await packageAsar.createPackage(source, archive))
+  const mainSha256 = createHash('sha256').update(main).digest('hex')
+  const asarSha256 = createHash('sha256').update(readFileSync(archive)).digest('hex')
+  const bundleSha256 = 'b'.repeat(64)
+  const expected = { asarSha256, mainSha256, bundleSha256 }
+  const rawPackage = { work, privateApp: app, executable: join(app, 'Contents/MacOS/TockTeam Desktop'),
+    signatureVerified: true, installed: false, launched: false, bundle: { sha256: bundleSha256 }, inspection: { appPath: archive } }
+  assert.doesNotThrow(() => assertReviewedInstalledPackage(rawPackage, asarSha256, expected))
+  assert.throws(() => assertReviewedInstalledPackage(rawPackage, 'f'.repeat(64), expected), /reviewed application archive/u)
+  assert.throws(() => assertReviewedInstalledPackage({ ...rawPackage, bundle: { sha256: 'f'.repeat(64) } }, asarSha256, expected), /reviewed bundle seal/u)
+  assert.throws(() => assertReviewedInstalledPackage(rawPackage, asarSha256, { ...expected, mainSha256: 'f'.repeat(64) }), /reviewed Main/u)
+  assert.throws(() => assertReviewedInstalledPackage({ ...rawPackage, inspection: { appPath: archive, main: {} } }, asarSha256, expected), /Malformed legacy reviewed Main metadata/u)
+  assert.throws(() => assertReviewedInstalledPackage({ ...rawPackage, inspection: { appPath: join(source, 'dist/main.js') } }, asarSha256, expected), /application archive/u)
 })
 
 test('reviewed installed spawn requires the exact owned view snapshot and preload', t => {
