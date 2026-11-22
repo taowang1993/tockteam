@@ -1,7 +1,7 @@
 import { registerHooks } from 'node:module'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { pathToFileURL } from 'node:url'
 import React from 'react'
@@ -40,7 +40,7 @@ import { snapshotUserRaycastClipboardWrite, snapshotUserRaycastClipboardPaste, t
 import { appendTrustedRaycastChild, insertTrustedRaycastChild } from './trusted-raycast-projection.ts'
 import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, userRaycastSubmenuRequestSequence, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldValue } from './user-raycast-contract.ts'
 
-type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string>; selectionId?: string; actionId?: string; submenuId?: string }
+type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string>; selectionId?: string; actionId?: string; submenuId?: string; formIdentity?: FormHostIdentity }
 const markdownLinkNodes = new WeakSet<Node>()
 const markdownLinkOwners = new WeakMap<Node, { markdown: string; links: Array<{ url: string; node: Node }>; images: Node[] }>()
 const markdownImageNodes = new WeakMap<Node, UserRaycastMarkdownImageTarget>()
@@ -392,6 +392,43 @@ const visibleCollection = (node: Node): Node | undefined => {
   for (const child of node.children) if (typeof child !== 'string') { const found = visibleCollection(child); if (found) return found }
   return undefined
 }
+type FormFiber = { type?: unknown; key?: unknown; return?: FormFiber | null; child?: FormFiber | null; sibling?: FormFiber | null }
+type FormHostIdentity = { kind: 'unkeyed' | 'ambiguous' } | { kind: 'keyed'; keyPath: string }
+const digestFormKey = (value: string): string => createHash('sha256').update(value, 'utf8').digest('hex')
+const digestRawFormKey = (value: string): string => createHash('sha256').update(JSON.stringify(value), 'utf8').digest('hex')
+const siblingShape = (fiber: FormFiber): { count: number; keyCount: number } | undefined => {
+  const parent = fiber.return
+  if (!parent) return undefined
+  let count = 0, found = 0, keyCount = 0
+  for (let sibling = parent.child ?? null; sibling; sibling = sibling.sibling ?? null) {
+    if (count >= USER_RAYCAST_PROJECTION_NODE_LIMIT) return undefined
+    count++
+    if (sibling === fiber) found++
+    if (fiber.key !== null && fiber.key !== undefined && sibling.key === fiber.key) keyCount++
+  }
+  return found === 1 ? { count, keyCount } : undefined
+}
+const formIdentityFromProbe = (internalHandle: unknown): FormHostIdentity | undefined => {
+  const probe = internalHandle as FormFiber | null
+  const form = probe?.return
+  if (!form || form.type !== api.Form) return undefined
+  if (form.key === null || form.key === undefined) return { kind: 'unkeyed' }
+  if (typeof form.key !== 'string' || Buffer.byteLength(form.key) > 4096) return { kind: 'ambiguous' }
+  const segments: Array<readonly ['key', string]> = []
+  let reachedScreen = false
+  for (let current: FormFiber | null | undefined = form, depth = 0; current && depth < 64; current = current.return ?? null, depth++) {
+    if (current.type === 'raycast-navigation-screen') { reachedScreen = true; break }
+    const siblings = siblingShape(current)
+    if (!siblings) return { kind: 'ambiguous' }
+    if (current.key !== null && current.key !== undefined) {
+      if (typeof current.key !== 'string' || Buffer.byteLength(current.key) > 4096) return { kind: 'ambiguous' }
+      if (siblings.keyCount !== 1) return { kind: 'ambiguous' }
+      segments.push(['key', digestRawFormKey(current.key)])
+    } else if (siblings.count > 1) return { kind: 'ambiguous' }
+  }
+  if (!reachedScreen || !segments.length || segments.length > 64) return { kind: 'ambiguous' }
+  return { kind: 'keyed', keyPath: digestFormKey(JSON.stringify(['tockteam.user-raycast.form-key-path.v1', segments])) }
+}
 const emit = (): void => {
   if (startupFailed) return
   handles = new Map()
@@ -600,11 +637,17 @@ const hostConfig: any = {
   supportsMutation: true, supportsPersistence: false, supportsHydration: false, isPrimaryRenderer: false, now: Date.now,
   getRootHostContainer: () => root, getRootHostContext: () => root, getChildHostContext: (parent: unknown) => parent,
   prepareForCommit: () => null, resetAfterCommit: emitAfterLayout,
-  createInstance: (type: string, props: Record<string, unknown>) => ({ type, props, children: [],
-    ...(type === 'raycast-list-item' || type === 'raycast-grid-item' ? { selectionId: randomUUID() } : {}),
-    ...(type === 'raycast-action' || type === 'raycast-menu-item' || type === 'raycast-detail-tag' || type === 'raycast-detail-link' ? { actionId: `action-${actionSequence++}` } : {}),
-    ...(type === 'raycast-action-submenu' ? { submenuId: `submenu-${submenuSequence++}` } : {}),
-  }),
+  createInstance: (type: string, props: Record<string, unknown>, _root: unknown, _context: unknown, internalHandle: unknown) => {
+    const formIdentity = type === 'tockteam-form-identity-probe' ? formIdentityFromProbe(internalHandle) : undefined
+    if (type === 'tockteam-form-identity-probe' && !formIdentity) throw Error('Invalid Form identity probe')
+    const instance: Node = { type, props, children: [],
+      ...(type === 'raycast-list-item' || type === 'raycast-grid-item' ? { selectionId: randomUUID() } : {}),
+      ...(type === 'raycast-action' || type === 'raycast-menu-item' || type === 'raycast-detail-tag' || type === 'raycast-detail-link' ? { actionId: `action-${actionSequence++}` } : {}),
+      ...(type === 'raycast-action-submenu' ? { submenuId: `submenu-${submenuSequence++}` } : {}),
+      ...(formIdentity ? { formIdentity } : {}),
+    }
+    return instance
+  },
   createTextInstance: (text: string) => text,
   appendInitialChild: (parent: Node, child: Node | string) => parent.children.push(child),
   appendChild: appendTrustedRaycastChild,

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { existsSync, lstatSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -368,6 +369,319 @@ test('keyed sibling Forms retain stored choices through reorder, pop and cold re
   await f.open()
   await enter()
   assert.deepEqual(rows(), [first, editedSecond])
+
+  // Simulate a later extension revision: keep extension ID, command, outer route key,
+  // and support cache, but reverse the authored keyed sibling order before cold launch.
+  const reversedSource = source.replace(
+    "const forms = [form('first', 'First', 'en'), form('second', 'Second', 'fr')]",
+    "const forms = [form('second', 'Second', 'fr'), form('first', 'First', 'en')]",
+  )
+  assert.notEqual(reversedSource, source, 'the candidate revision reverses only the two sibling Forms')
+  f.select('stable-keyed-forms', reversedSource)
+  await f.open()
+  await enter()
+  const actual = rows().map(({ title, value }) => ({ title, value }))
+  const expectedByAuthoredKey = [{ title: 'Second', value: 'en' }, { title: 'First', value: 'fr' }]
+  t.diagnostic(`Cross-launch keyed sibling result: ${JSON.stringify({ expectedByAuthoredKey, actual })}`)
+  assert.deepEqual(actual, expectedByAuthoredKey, 'each keyed Form should recover its own stored value after a cold-start order change')
+})
+
+test('distinct React keys with lone surrogates and replacement characters keep separate Form identities', { timeout: 20000 }, async t => {
+  const f = await fixture(t)
+  const unpairedSurrogate = String.fromCharCode(0xd800)
+  const replacementCharacter = '\uFFFD'
+  assert.notEqual(unpairedSurrogate, replacementCharacter)
+  const source = `
+    const React = require('react')
+    const { Form, Action, ActionPanel, List, useNavigation } = require('@raycast/api')
+    const keys = ${JSON.stringify([unpairedSurrogate, replacementCharacter])}
+    function Screen() {
+      const { pop } = useNavigation()
+      const makeForm = (key, title, initial) => React.createElement(Form, {
+        key,
+        actions: React.createElement(ActionPanel, null,
+          React.createElement(Action.SubmitForm, { title: 'Save ' + title, onSubmit: () => {} }))
+      }, React.createElement(Form.Dropdown, { id: 'locale', title, defaultValue: initial, storeValue: true },
+        ...['en', 'fr', 'de'].map(value => React.createElement(Form.Dropdown.Item, { key: value, value, title: value }))))
+      const actions = React.createElement(ActionPanel, null,
+        React.createElement(Action, { title: 'Back From Unicode Forms', onAction: pop }))
+      return React.createElement(React.Fragment, null,
+        makeForm(keys[0], 'Unpaired Surrogate', 'en'),
+        makeForm(keys[1], 'Replacement Character', 'en'),
+        React.createElement(List, null, React.createElement(List.Item, { title: 'Unicode Forms', actions })))
+    }
+    exports.default = function Root() {
+      const { push } = useNavigation()
+      return React.createElement(List, null, React.createElement(List.Item, { title: 'Open Unicode Forms',
+        actions: React.createElement(ActionPanel, null, React.createElement(Action, {
+          title: 'Open Unicode Forms', onAction: () => push(React.createElement(Screen, { key: 'settings' }))
+        })) }))
+    }`
+  const enter = async () => {
+    assert.equal((await f.act('Open Unicode Forms')).succeeded, true)
+    const deadline = Date.now() + 3000
+    while (f.nodes('raycast-form').length !== 2 && !f.errors.length && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))
+    assert.deepEqual(f.errors, [])
+    assert.equal(f.nodes('raycast-form').length, 2)
+  }
+  const rows = () => f.nodes('raycast-form').map((form, index) => ({
+    formId: form.props.formId,
+    title: f.field('locale', index).props.title,
+    value: f.field('locale', index).props.value,
+  }))
+
+  f.select('unicode-keyed-forms', source)
+  await f.open()
+  await enter()
+  const initialRows = rows()
+  assert.notEqual(initialRows[0]?.formId, initialRows[1]?.formId,
+    'different valid React string keys must not collapse to the same stored Form ID')
+
+  await f.edit('locale', 'fr', 0)
+  assert.equal((await f.act('Save Unpaired Surrogate')).succeeded, true)
+  await f.edit('locale', 'de', 1)
+  assert.equal((await f.act('Save Replacement Character')).succeeded, true)
+  await f.open()
+  await enter()
+  assert.deepEqual(rows().map(({ title, value }) => ({ title, value })), [
+    { title: 'Unpaired Surrogate', value: 'fr' },
+    { title: 'Replacement Character', value: 'de' },
+  ], 'each distinct key restores only its own accepted stored choice after a cold child restart')
+})
+
+test('keyed Forms keep positional slots allocated so mixed unkeyed data and old bytes do not shift', { timeout: 20000 }, async t => {
+  const f = await fixture(t)
+  const name = 'mixed-keyed-positional'
+  const source = `
+    const React = require('react')
+    const { Form, Action, ActionPanel, List, useNavigation } = require('@raycast/api')
+    function Editor() {
+      const { pop } = useNavigation()
+      const [reversed, setReversed] = React.useState(false)
+      const make = (key, title, initial) => React.createElement(Form, {
+        ...(key === null ? {} : { key }),
+        actions: React.createElement(ActionPanel, null,
+          React.createElement(Action.SubmitForm, { title: 'Save ' + title, onSubmit: () => {} }))
+      }, React.createElement(Form.Dropdown, { id: 'locale', title, defaultValue: initial, storeValue: true },
+        ...['en', 'fr', 'de'].map(value => React.createElement(Form.Dropdown.Item, { key: value, value, title: value }))))
+      const forms = [make('first', 'First', 'en'), make(null, 'Middle', 'en'), make('second', 'Second', 'fr')]
+      const actions = React.createElement(ActionPanel, null,
+        React.createElement(Action, { title: 'Reverse Forms', onAction: () => setReversed(value => !value) }),
+        React.createElement(Action, { title: 'Back From Forms', onAction: pop }))
+      return React.createElement(React.Fragment, null, ...(reversed ? [forms[2], forms[1], forms[0]] : forms),
+        React.createElement(List, null, React.createElement(List.Item, { title: 'Mixed Forms', actions })))
+    }
+    exports.default = function Root() {
+      const { push } = useNavigation()
+      return React.createElement(List, null, React.createElement(List.Item, { title: 'Open Mixed Forms',
+        actions: React.createElement(ActionPanel, null, React.createElement(Action, {
+          title: 'Open Mixed Forms', onAction: () => push(React.createElement(Editor, { key: 'settings' }))
+        })) }))
+    }`
+  f.select(name, source)
+  await f.open()
+  assert.equal((await f.act('Open Mixed Forms')).succeeded, true)
+  const route = createHash('sha256').update(JSON.stringify(['tockteam.form-route.v1', 'root', 'settings'])).digest('hex')
+  const cache = f.cache(name)
+  const legacyIds = [0, 1, 2].map(slot => `route:${route}:form:${slot}`)
+  const original = [
+    '[ ["locale","dropdown","fr"] ]',
+    '[ ["locale","dropdown","de"] ]',
+    '[ ["locale","dropdown","en"] ]',
+  ].map(value => JSON.stringify(JSON.parse(value)))
+  legacyIds.forEach((id, index) => cache.set(id, original[index]!))
+
+  await f.open()
+  assert.equal((await f.act('Open Mixed Forms')).succeeded, true)
+  const waitForForms = async (titles: string[]) => {
+    const deadline = Date.now() + 3000
+    while (f.nodes('raycast-form').length !== 3 && !f.errors.length && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))
+    assert.deepEqual(f.errors, [])
+    const fields = f.nodes('raycast-text-field')
+    assert.deepEqual(fields.map(field => field.props.title), titles)
+  }
+  const values = () => f.nodes('raycast-text-field').map(field => field.props.value)
+  await waitForForms(['First', 'Middle', 'Second'])
+  assert.deepEqual(values(), ['en', 'de', 'fr'], 'keyed Forms ignore old positional payloads while the unkeyed Form reads its original slot 1')
+  assert.equal(f.nodes('raycast-form')[1]?.props.formId, legacyIds[1], 'the unkeyed Form keeps its original allocated slot')
+  assert.equal(cache.get(legacyIds[1]!), original[1]!, 'the unread unkeyed positional payload remains byte-for-byte unchanged')
+
+  assert.equal((await f.act('Save First')).succeeded, true)
+  assert.equal((await f.act('Save Second')).succeeded, true)
+  assert.equal(cache.get(legacyIds[0]!), original[0]!, 'the first old positional payload remains byte-for-byte unchanged')
+  assert.equal(cache.get(legacyIds[1]!), original[1]!, 'the unkeyed positional payload remains byte-for-byte unchanged')
+  assert.equal(cache.get(legacyIds[2]!), original[2]!, 'the third old positional payload remains byte-for-byte unchanged')
+  assert.notEqual(cache.get(f.nodes('raycast-form')[0]!.props.formId), original[0], 'the keyed Form stores under its stable identity')
+
+  assert.equal((await f.act('Reverse Forms')).succeeded, true)
+  const deadline = Date.now() + 3000
+  while (f.nodes('raycast-text-field')[0]?.props.title !== 'Second' && !f.errors.length && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))
+  assert.deepEqual(f.errors, [])
+  await waitForForms(['Second', 'Middle', 'First'])
+  assert.deepEqual(values(), ['fr', 'de', 'en'], 'reordering keyed siblings never shifts the unkeyed positional value')
+  assert.equal(f.nodes('raycast-form')[1]?.props.formId, legacyIds[1])
+  assert.equal(cache.get(legacyIds[0]!), original[0]!)
+  assert.equal(cache.get(legacyIds[1]!), original[1]!)
+  assert.equal(cache.get(legacyIds[2]!), original[2]!)
+})
+
+test('keyed Form contents mount once after host identity resolves', { timeout: 20000 }, async t => {
+  const f = await fixture(t)
+  const source = `
+    const React = require('react')
+    const { Form, Action, ActionPanel, List, useNavigation } = require('@raycast/api')
+    function InstrumentedField({ onMount }) {
+      React.useEffect(() => { onMount() }, [])
+      return React.createElement(Form.Dropdown, { id: 'locale', title: 'Language', defaultValue: 'en' },
+        React.createElement(Form.Dropdown.Item, { value: 'en', title: 'English' }))
+    }
+    function Screen() {
+      const [mounts, setMounts] = React.useState(0)
+      return React.createElement(React.Fragment, null,
+        React.createElement(Form, { key: 'identified', actions: React.createElement(ActionPanel, null,
+          React.createElement(Action.SubmitForm, { title: 'Save', onSubmit: () => {} })) },
+          React.createElement(InstrumentedField, { onMount: () => setMounts(value => value + 1) })),
+        React.createElement(List, null, React.createElement(List.Item, { title: 'Mounts ' + mounts })))
+    }
+    exports.default = function Root() {
+      const { push } = useNavigation()
+      return React.createElement(List, null, React.createElement(List.Item, { title: 'Open Instrumented Form',
+        actions: React.createElement(ActionPanel, null, React.createElement(Action, {
+          title: 'Open Instrumented Form', onAction: () => push(React.createElement(Screen, { key: 'settings' }))
+        })) }))
+    }`
+  f.select('form-identity-mount-once', source)
+  await f.open()
+  const beforePush = f.messages.length
+  assert.equal((await f.act('Open Instrumented Form')).succeeded, true)
+  const deadline = Date.now() + 3000
+  while (!f.nodes('raycast-list-item').some(node => /^Mounts /.test(String(node.props.title))) && !f.errors.length && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))
+  assert.deepEqual(f.errors, [])
+  await new Promise(resolve => setTimeout(resolve, 100))
+  const title = f.nodes('raycast-list-item').find(node => /^Mounts /.test(String(node.props.title)))?.props.title
+  assert.equal(title, 'Mounts 1', 'the actual Form field subtree mounts only after its host identity is known')
+  const committedRoots = f.messages.slice(beforePush).filter(message => message.root)
+  assert.ok(committedRoots.length > 0, 'the pushed screen publishes a committed root projection')
+  const projectedTypes: string[] = []
+  const collectTypes = (node: unknown): void => {
+    if (!node || typeof node !== 'object' || !('type' in node) || typeof node.type !== 'string') return
+    projectedTypes.push(node.type)
+    if ('children' in node && Array.isArray(node.children)) for (const child of node.children) collectTypes(child)
+  }
+  for (const message of committedRoots) collectTypes(message.root)
+  assert.equal(projectedTypes.includes('tockteam-form-identity-probe'), false, 'the identity-only placeholder never reaches a published projection')
+})
+
+test('equal local Form keys under keyed parents remain distinct inside one pushed screen', { timeout: 20000 }, async t => {
+  const f = await fixture(t)
+  const source = `
+    const React = require('react')
+    const { Form, Action, ActionPanel, List, useNavigation } = require('@raycast/api')
+    function Group({ name, initial }) {
+      return React.createElement(Form, { key: 'shared', actions: React.createElement(ActionPanel, null,
+        React.createElement(Action.SubmitForm, { title: 'Save ' + name, onSubmit: () => {} })) },
+        React.createElement(Form.Dropdown, { id: 'locale', title: name, defaultValue: initial, storeValue: true },
+          ...['en', 'fr', 'de'].map(value => React.createElement(Form.Dropdown.Item, { key: value, value, title: value }))))
+    }
+    function Screen() {
+      return React.createElement(React.Fragment, null,
+        React.createElement(Group, { key: 'alpha', name: 'Alpha', initial: 'en' }),
+        React.createElement(Group, { key: 'beta', name: 'Beta', initial: 'en' }),
+        React.createElement(List, null, React.createElement(List.Item, { title: 'Two keyed groups' })))
+    }
+    exports.default = function Root() {
+      const { push } = useNavigation()
+      return React.createElement(List, null, React.createElement(List.Item, { title: 'Open Two Groups',
+        actions: React.createElement(ActionPanel, null, React.createElement(Action, {
+          title: 'Open Two Groups', onAction: () => push(React.createElement(Screen, { key: 'settings' }))
+        })) }))
+    }`
+  f.select('same-local-form-key-under-keyed-groups', source)
+  await f.open()
+  assert.equal((await f.act('Open Two Groups')).succeeded, true)
+  const waitFor = async (values: string[]) => {
+    const deadline = Date.now() + 3000
+    while (f.nodes('raycast-text-field').length !== 2 && !f.errors.length && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))
+    assert.deepEqual(f.errors, [])
+    assert.deepEqual(f.nodes('raycast-text-field').map(node => node.props.value), values)
+  }
+  await waitFor(['en', 'en'])
+  const ids = f.nodes('raycast-form').map(node => node.props.formId)
+  assert.notEqual(ids[0], ids[1], 'the keyed parent scopes disambiguate the same local child Form key')
+  await f.edit('locale', 'fr', 0)
+  assert.equal((await f.act('Save Alpha')).succeeded, true)
+  await f.edit('locale', 'de', 1)
+  assert.equal((await f.act('Save Beta')).succeeded, true)
+
+  await f.open()
+  assert.equal((await f.act('Open Two Groups')).succeeded, true)
+  await waitFor(['fr', 'de'])
+  assert.notEqual(f.nodes('raycast-form')[0]?.props.formId, f.nodes('raycast-form')[1]?.props.formId)
+})
+
+test('keyed Forms below reordered unkeyed parent branches stay live-only', { timeout: 20000 }, async t => {
+  const f = await fixture(t)
+  const name = 'ambiguous-unkeyed-form-parents'
+  const source = `
+    const React = require('react')
+    const { Form, Action, ActionPanel, List, useNavigation } = require('@raycast/api')
+    function Group({ name, initial }) {
+      return React.createElement(Form, { key: 'shared', actions: React.createElement(ActionPanel, null,
+        React.createElement(Action.SubmitForm, { title: 'Save ' + name, onSubmit: () => {} })) },
+        React.createElement(Form.Dropdown, { id: 'locale', title: name, defaultValue: initial, storeValue: true },
+          ...['en', 'fr', 'de'].map(value => React.createElement(Form.Dropdown.Item, { key: value, value, title: value }))))
+    }
+    function Screen() {
+      const [reversed, setReversed] = React.useState(false)
+      const alpha = React.createElement(Group, { name: 'Alpha', initial: 'en' })
+      const beta = React.createElement(Group, { name: 'Beta', initial: 'en' })
+      return React.createElement(React.Fragment, null, ...(reversed ? [beta, alpha] : [alpha, beta]),
+        React.createElement(List, null, React.createElement(List.Item, { title: 'Unkeyed branches', actions: React.createElement(ActionPanel, null,
+          React.createElement(Action, { title: 'Reverse Groups', onAction: () => setReversed(value => !value) })) })))
+    }
+    exports.default = function Root() {
+      const { push } = useNavigation()
+      return React.createElement(List, null, React.createElement(List.Item, { title: 'Open Unkeyed Groups',
+        actions: React.createElement(ActionPanel, null, React.createElement(Action, {
+          title: 'Open Unkeyed Groups', onAction: () => push(React.createElement(Screen, { key: 'settings' }))
+        })) }))
+    }`
+  f.select(name, source)
+  await f.open()
+  assert.equal((await f.act('Open Unkeyed Groups')).succeeded, true)
+  const route = createHash('sha256').update(JSON.stringify(['tockteam.form-route.v1', 'root', 'settings'])).digest('hex')
+  const cache = f.cache(name)
+  const oldIds = [0, 1].map(slot => `route:${route}:form:${slot}`)
+  const oldValues = ['fr', 'de'].map(value => JSON.stringify([['locale', 'dropdown', value]]))
+  oldIds.forEach((id, index) => cache.set(id, oldValues[index]!))
+
+  await f.open()
+  assert.equal((await f.act('Open Unkeyed Groups')).succeeded, true)
+  const waitFor = async (titles: string[]) => {
+    const deadline = Date.now() + 3000
+    while (f.nodes('raycast-text-field').length !== 2 && !f.errors.length && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))
+    assert.deepEqual(f.errors, [])
+    assert.deepEqual(f.nodes('raycast-text-field').map(node => node.props.title), titles)
+  }
+  await waitFor(['Alpha', 'Beta'])
+  assert.deepEqual(f.nodes('raycast-text-field').map(node => node.props.value), ['en', 'en'], 'ambiguous keyed descendants ignore legacy slots and start from declared defaults')
+  await f.edit('locale', 'fr', 0)
+  assert.equal((await f.act('Save Alpha')).succeeded, true)
+  await f.edit('locale', 'de', 1)
+  assert.equal((await f.act('Save Beta')).succeeded, true)
+  assert.deepEqual(oldIds.map(id => cache.get(id)), oldValues, 'ambiguous keyed descendants leave both old positional payloads untouched')
+
+  const reversedSource = source.replace(
+    "...(reversed ? [beta, alpha] : [alpha, beta])",
+    "...(reversed ? [alpha, beta] : [beta, alpha])",
+  )
+  assert.notEqual(reversedSource, source)
+  f.select(name, reversedSource)
+  await f.open()
+  assert.equal((await f.act('Open Unkeyed Groups')).succeeded, true)
+  await waitFor(['Beta', 'Alpha'])
+  assert.deepEqual(f.nodes('raycast-text-field').map(node => node.props.value), ['en', 'en'], 'reordering ambiguous unkeyed parent branches cannot transfer either sibling Form payload')
+  assert.deepEqual(oldIds.map(id => cache.get(id)), oldValues)
 })
 
 test('root Forms keep legacy persistence while unnamed pushed Forms ignore and preserve old entries', { timeout: 20000 }, async t => {

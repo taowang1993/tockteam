@@ -443,20 +443,11 @@ const readStoredForm = (raw: string | undefined): Map<string, StoredFormValue> =
   } catch { throw new Error('Stored form values are invalid') }
 }
 let handleSequence = 0
-const FormRoot = (props: Record<string, unknown>) => {
-  // Keep live legacy IDs; only identified screens may use them for persistence.
-  const mountedId = React.useId(), scope = React.useContext(NavigationFormContext)
-  const [formId] = React.useState(() => {
-    if (scope === null || scope.route === undefined) return mountedId
-    let slot = scope.slots.get(mountedId)
-    if (slot === undefined) {
-      if (scope.slots.size >= USER_RAYCAST_PROJECTION_NODE_LIMIT) throw new Error('Form identity limit exceeded')
-      slot = scope.slots.size; scope.slots.set(mountedId, slot)
-    }
-    return `route:${scope.route}:form:${slot}`
-  })
+type FormIdentityState = { status: 'pending' | 'root' | 'unidentified' | 'legacy' | 'ambiguous' } | { status: 'keyed'; keyPath: string }
+const FormContents = ({ actions, children, formId, persistent }: { actions: React.ReactNode; children: React.ReactNode; formId: string; persistent: boolean }) => {
+  const scope = React.useContext(NavigationFormContext)
   const [state] = React.useState(() => {
-    const cache = process.env.TOCKTEAM_USER_RAYCAST_ID === undefined || scope !== null && scope.route === undefined
+    const cache = process.env.TOCKTEAM_USER_RAYCAST_ID === undefined || !persistent || scope !== null && scope.route === undefined
       ? undefined : compatibility.cache?.(`form:${process.env.TOCKTEAM_USER_RAYCAST_COMMAND}`)
     let previous: Map<string, StoredFormValue> | undefined
     return {
@@ -468,7 +459,40 @@ const FormRoot = (props: Record<string, unknown>) => {
       ...(cache ? { save: (value: string) => { cache.set(formId, value); previous = readStoredForm(value) } } : {}),
     }
   })
-  return React.createElement(FormContext.Provider, { value: state }, element('raycast-form', process.env.TOCKTEAM_USER_RAYCAST_ID === undefined ? {} : { formId }, [props.actions as React.ReactNode, ...React.Children.toArray(props.children as React.ReactNode)]))
+  const hostProps = process.env.TOCKTEAM_USER_RAYCAST_ID === undefined ? {} : { formId }
+  return React.createElement(FormContext.Provider, { value: state }, element('raycast-form', hostProps, [actions, ...React.Children.toArray(children)]))
+}
+const FormRoot = (props: Record<string, unknown>) => {
+  // Keep live legacy IDs; only identified screens may use them for persistence.
+  const mountedId = React.useId(), scope = React.useContext(NavigationFormContext)
+  const [legacyFormId] = React.useState(() => {
+    if (scope === null || scope.route === undefined) return mountedId
+    let slot = scope.slots.get(mountedId)
+    if (slot === undefined) {
+      if (scope.slots.size >= USER_RAYCAST_PROJECTION_NODE_LIMIT) throw new Error('Form identity limit exceeded')
+      slot = scope.slots.size; scope.slots.set(mountedId, slot)
+    }
+    return `route:${scope.route}:form:${slot}`
+  })
+  const keyedRoute = scope?.route !== undefined
+  const [identity, setIdentity] = React.useState<FormIdentityState>(() => ({ status: keyedRoute ? 'pending' : scope === null ? 'root' : 'unidentified' }))
+  const attachFormIdentity = React.useCallback((instance: unknown) => {
+    if (instance === null || typeof instance !== 'object') return
+    const candidate = (instance as { formIdentity?: unknown }).formIdentity
+    const resolved: FormIdentityState = candidate !== null && typeof candidate === 'object' && 'kind' in candidate
+      && candidate.kind === 'keyed' && 'keyPath' in candidate && typeof candidate.keyPath === 'string' && /^[a-f0-9]{64}$/u.test(candidate.keyPath)
+      ? { status: 'keyed', keyPath: candidate.keyPath }
+      : candidate !== null && typeof candidate === 'object' && 'kind' in candidate && candidate.kind === 'unkeyed'
+        ? { status: 'legacy' }
+        : { status: 'ambiguous' }
+    setIdentity(current => current.status === 'pending' ? resolved : current)
+  }, [])
+  if (identity.status === 'pending') return React.createElement('tockteam-form-identity-probe', { ref: attachFormIdentity })
+  const formId = identity.status === 'keyed'
+    ? `form-key:${createHash('sha256').update(JSON.stringify(['tockteam.form-key-id.v1', scope!.route, identity.keyPath])).digest('hex')}`
+    : legacyFormId
+  const persistent = identity.status === 'root' || identity.status === 'legacy' || identity.status === 'keyed'
+  return React.createElement(FormContents, { actions: props.actions as React.ReactNode, children: props.children as React.ReactNode, formId, persistent })
 }
 const basicFormField = (fieldKind: UserRaycastFieldKind, fallback: UserRaycastFieldValue | ((props: Record<string, unknown>) => UserRaycastFieldValue)) => (props: Record<string, unknown>) => {
   const collected = React.useContext(FormContext)
