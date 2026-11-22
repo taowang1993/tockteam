@@ -4453,6 +4453,47 @@
       },
       "observation": "With the signed 49dd renderer, the same focused List row, selected Form value and open Form.Dropdown option switched between distinct PNG sources as the view changed dark, light and dark. The original command worker handled the List action and the alternate Dropdown selection. An independent decoder verified nine pixels in six screenshot files.",
       "limit": "The exercise supplied renderer theme notifications in headless Chromium. Native macOS appearance delivery, physical keyboard use, VoiceOver, other image source forms and other consumers retain their own scope."
+    },
+    "signed-form-picker-placement-39cc": {
+      "tier": "browser-renderer-and-first-party-child",
+      "signedProduct": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+      "clauses": [
+        27
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-picker-placement/proof.json",
+        "bytes": 9082,
+        "sha256": "bbd23e3ba3f6aa45dd30bb57869f5919d46d414ed60601031dff2c911c2a4bbd"
+      },
+      "report": {
+        "path": ".beads/reports/2026-11-23-raycast-picker-placement/report.md",
+        "bytes": 3890,
+        "sha256": "c37fdbd77a6b764cde1bb2ba3654105b8ce5d5acf4626a4cd2bc8f45269f484b"
+      },
+      "observation": "The Form dropdown switched from four pixels above the control to four pixels below when filtering to one result. The arrow followed the list. Each signed renderer delivered both keyboard selections to the same extension worker. The focused source tests also covered dismissal on resize.",
+      "limit": "The signed comparison exercised a Form.Dropdown in headless Chromium. Physical keyboard use, spoken feedback, and other picker consumers have their own observations."
+    },
+    "current-39cc-source-build-stage-and-notices": {
+      "tier": "release-audit",
+      "status": "partial",
+      "sourceRevision": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+      "verificationCheckout": "9c7c8addb4ade2cbb56cb82908149325757ec593",
+      "clauses": [
+        128,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-picker-release-checks/proof.json",
+        "bytes": 3248,
+        "sha256": "feb270252fb85aed325958ae6da62f4b3f100fbe5878c0ba7141ea51008ac1c2"
+      },
+      "report": {
+        "path": ".beads/reports/2026-11-23-raycast-picker-release-checks/report.md",
+        "bytes": 1911,
+        "sha256": "a3837c93caf2919955f1ef3b440f30471ac4abdd9bf458cc65bf7fdab3055863"
+      },
+      "observation": "The default suite and three opt-in runs passed 7,613 of 7,626 distinct cases. Two builds reproduced 208 distribution files. Staging preserved 292,383 entries. The signed Mac package passed its signature, 66 asset and notice checks. All three changed archive files matched their build hashes.",
+      "limit": "Thirteen cases remain skipped and three files were held. Installed release checks, system delivery and human accessibility acceptance remain open."
     }
   },
   "clauses": [
@@ -6260,7 +6301,9 @@
           "current-installed-accessible-form-choices-2026-11-22"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "signed-form-picker-placement-39cc"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -13681,7 +13724,8 @@
         "current-allowed-root-source",
         "current-allowed-root-source-14a8",
         "current-6f6d-source-package-and-private-install",
-        "current-49dd-source-build-stage-and-notices"
+        "current-49dd-source-build-stage-and-notices",
+        "current-39cc-source-build-stage-and-notices"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13692,7 +13736,7 @@
         "External final acceptance prerequisite; source/tests alone cannot satisfy this clause. Current supplied Oct29 root/command receipts are recorded by parent and are not re-run in this census."
       ],
       "releaseGate": {
-        "remaining": "The 49dd allowed source, build and quick-stage checks passed. Thirteen conditional or platform cases and three held files retain their recorded scopes. The shared installed release and human checks remain open."
+        "remaining": "The 39cc source, build and stage checks passed. Thirteen cases remain skipped and three files were held. The shared installed release and human checks remain open."
       }
     },
     {
@@ -13798,7 +13842,8 @@
         "current-signed-notice-readback",
         "current-f25-notice-retention",
         "current-6f6d-source-package-and-private-install",
-        "current-49dd-source-build-stage-and-notices"
+        "current-49dd-source-build-stage-and-notices",
+        "current-39cc-source-build-stage-and-notices"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13809,7 +13854,7 @@
         "External final acceptance prerequisite; source/tests alone cannot satisfy this clause. Current supplied Oct29 root/command receipts are recorded by parent and are not re-run in this census."
       ],
       "releaseGate": {
-        "remaining": "The signed 49dd archive passed its asset and notice checks. Final reference reconciliation, own-scheme macOS delivery, the installed matrix and human accessibility acceptance remain open."
+        "remaining": "The signed 39cc archive passed its asset and notice checks. Final reference reconciliation, own-scheme macOS delivery, the installed matrix and human accessibility acceptance remain open."
       }
     }
   ],

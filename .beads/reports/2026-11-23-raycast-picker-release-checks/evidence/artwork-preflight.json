@@ -1,0 +1,16 @@
+{
+  "kind": "file-only-preflight",
+  "exit": 1,
+  "toolChunk": "c45f6b",
+  "assertion": "paths.every(path=>admitted.includes(path))",
+  "line": 29,
+  "inputPlan": {
+    "name": "offscreen",
+    "runner": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/supplemental-artwork.noindex-39ccba43/run.mjs",
+    "runnerSHA256": "7e716b4901cca6d5f052b1dc8a835447f0d0c3542dd48ddd0fe8a899274a9c54",
+    "inventory": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/supplemental-artwork.noindex-39ccba43/inventory-offscreen.json",
+    "inventorySHA256": "ac6d3d5d5abf9d05b59960e410fbd3cb1d4c26c0fe5fb47b9d27b1f338c8ef7b",
+    "receipt": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/supplemental-artwork.noindex-39ccba43/offscreen.json"
+  },
+  "observation": "The selectors are repository-relative. The first prepared inventory stored absolute file paths. The check returned before creating a test root or spawning a test."
+}
