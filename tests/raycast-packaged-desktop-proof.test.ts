@@ -9,7 +9,7 @@ import { runInNewContext } from 'node:vm'
 import test from 'node:test'
 import ts from 'typescript'
 // @ts-expect-error Reusable first-party private app proof helper.
-const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, verifyPackagedSymbolJobs, createPrivateMacInstallation, createPackagedProofProgress, supervisePackagedProof, packagedProofFiles, packagedProofScene, observePackagedExtensionChildren, assertOwnedFilePickerMode, assertOwnedPreferencePickersMode, assertOwnedKeyboardSessionMode, assertOwnedApplicationOpenMode, assertOwnedClipboardMode, assertFinderConfirmationCancelMode, assertFinderConfirmationPrimaryMode } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
+const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, verifyPackagedSymbolJobs, createPrivateMacInstallation, createPackagedProofProgress, supervisePackagedProof, packagedProofFiles, packagedProofScene, observePackagedExtensionChildren, assertOwnedFilePickerMode, assertOwnedPreferencePickersMode, assertOwnedKeyboardSessionMode, assertKeyboardSessionExtendedDisplayMode, assertOwnedApplicationOpenMode, assertOwnedClipboardMode, assertFinderConfirmationCancelMode, assertFinderConfirmationPrimaryMode } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
 const { superviseMainDisplayCapture } = await import('../scripts/tocktutor-main-display-proof.mjs')
 // First-party installer with an inert signature-free fixture check.
 const { validateMacBundle } = await import('../scripts/install-mac.mjs')
@@ -818,7 +818,7 @@ test('owned FilePicker CLI validates inputs before allocating any proof root', a
       'owned-file-picker-input-root': inputRoot, 'disposable-installed': true, 'single-install': true }
     const context = {
       assert, join, resolve, repo, process: { platform: 'darwin' }, parseArgs: () => ({ values }),
-      packagedProofScene, assertOwnedFilePickerMode, assertOwnedPreferencePickersMode, assertOwnedKeyboardSessionMode, assertOwnedApplicationOpenMode, assertOwnedClipboardMode, assertFinderConfirmationCancelMode, assertFinderConfirmationPrimaryMode, assertSystemUrlPermissionMode: () => false, assertSystemUrlDeliveryMode: () => false,
+      packagedProofScene, assertOwnedFilePickerMode, assertOwnedPreferencePickersMode, assertOwnedKeyboardSessionMode, assertKeyboardSessionExtendedDisplayMode, assertOwnedApplicationOpenMode, assertOwnedClipboardMode, assertFinderConfirmationCancelMode, assertFinderConfirmationPrimaryMode, assertSystemUrlPermissionMode: () => false, assertSystemUrlDeliveryMode: () => false,
       dateProofAppearances: { 'default-dark': { activeId: null, fallbackTheme: 'dark' } },
       require: (name: string) => { assert.equal(name, './raycast-owned-file-picker-proof-scene.mjs'); return { snapshotOwnedFilePickerInputs } },
       readPrivateMacProof: () => ({ inspection: { appPath: '/fixture-only/app.asar' }, privateApp: '/fixture-only/App', bundle: {} }),

@@ -71,9 +71,23 @@ function actualRunnerSlices() {
   const registration = protectedTry?.tryBlock.statements
     .find(statement => statement.getText(ast).includes('runtimeSignalHandlers') && statement.getText(ast).includes('process.on'))
     ?.getText(ast) ?? ''
-  const prelaunchStart = source.indexOf("  console.log(JSON.stringify({phase:'starting-composed-private-app'")
+  const launchBlock = protectedTry?.parent
+  assert.ok(launchBlock && ts.isBlock(launchBlock), 'the launch notice and protected finalizer must share a block')
+  const launchNotices = launchBlock.statements.filter((statement): statement is ts.ExpressionStatement => {
+    if (!ts.isExpressionStatement(statement)) return false
+    let phaseMatches = 0
+    const findLaunchPhase = (node: ts.Node): void => {
+      if (ts.isPropertyAssignment(node) && ts.isIdentifier(node.name) && node.name.text === 'phase'
+        && ts.isStringLiteral(node.initializer) && node.initializer.text === 'starting-composed-private-app') phaseMatches++
+      ts.forEachChild(node, findLaunchPhase)
+    }
+    findLaunchPhase(statement)
+    return phaseMatches === 1
+  })
+  assert.equal(launchNotices.length, 1, 'main() must retain one composed-app launch announcement in the protected block')
+  const prelaunchStart = launchNotices[0]!.getStart(ast)
   const prelaunchEnd = protectedTry?.getStart(ast) ?? -1
-  assert.ok(prelaunchStart >= 0 && prelaunchEnd > prelaunchStart, 'composed-app prelaunch ownership boundary must remain identifiable')
+  assert.ok(prelaunchEnd > prelaunchStart, 'composed-app prelaunch ownership boundary must remain identifiable')
   return { runtime, registration, prelaunch: source.slice(prelaunchStart, prelaunchEnd), finalizer: finalizer.getText(ast) }
 }
 
@@ -136,7 +150,7 @@ const sandbox = {
   asar, nativePath, sourceAsar, sourceNative, asarSha256, nativeSha256, pkg,
   protectedFiles, stop, report, createPackagedProofProgress, join, console, Date,
   setupOwnership, runtimeApp, ownedFilePickerOnly, preferencePickersOnly: false, keyboardSessionOnly: false,
-  ownedApplicationOpenOnly: false, ownedViewer: undefined, scene: 'owned-file-picker',
+  ownedApplicationOpenOnly: false, ownedViewer: undefined, keyboardSessionStageAndWait: false, scene: 'owned-file-picker',
   pendingOwnedFilePickerSetup, pendingOwnedFilePickerProfileRoot,
   AbortController, AbortSignal,
 }
