@@ -20,6 +20,8 @@ The first physical keyboard and VoiceOver session reached the installed Form. Th
 
 A cold restart exposed a saved-choice defect under Forms item `.8.3.5`. When an extension revision first rendered two keyed sibling Forms in reverse order, TockLauncher restored each Form’s dropdown value into the other Form. Reordering them within a running session had passed.
 
+The signed Mac app at `80bb0c87` ran a search fallback without opening a command view. The extension received the exact query and a separate argument. The run verified that neither input appeared in Launcher history and that the fallback created no refresh record. Clause 90 now links that run alongside the view fallback. Physical input and native acceptance for the command-launch item remain open. [No-View Fallback](../launcher-current-no-view-recurrence/report.md)
+
 The ledger tracks 131 clauses across 37 groups. It contains 117 evidence entries, with desktop-app evidence for 90 clauses and installed-app evidence for 83. The scope includes three explicit exclusions and six adjacent launcher controls.
 
 The November 13 snapshot counted 13 unfinished families. Two have since closed. Extension commands can close their own launcher window, and the clipboard family covering clear and structured copies has met its criteria.

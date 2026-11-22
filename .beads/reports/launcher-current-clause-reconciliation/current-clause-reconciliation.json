@@ -1871,6 +1871,7 @@
       "signedProduct": "80bb0c87db526446b5c0913500ca93e463fd8620",
       "proofHead": "5ac434224fd4e4ef981e4218a7c8c15d8e419c00",
       "clauses": [
+        90,
         101,
         102,
         103,
@@ -10526,14 +10527,16 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "current-installed-command-arguments",
-          "current-installed-search-fallbacks"
+          "current-installed-search-fallbacks",
+          "current-installed-no-view-recurrence"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
           "current-installed-command-arguments",
-          "current-installed-search-fallbacks"
+          "current-installed-search-fallbacks",
+          "current-installed-no-view-recurrence"
         ]
       },
       "otherReceipts": [],
