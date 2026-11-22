@@ -1,0 +1,115 @@
+{
+  "revision": "927eccc5b3cb0fde9b5a4781c34f80e547054693",
+  "hostSource": "9f6ae48f168d2303e3a59bd55c376c3834b771c0",
+  "extensionAndDriver": "e110e5e0d03ae4f75079d1f67a6cc8ec15307638",
+  "platform": "macOS arm64",
+  "version": "0.1.14",
+  "fixture": "Keyboard and VoiceOver Check",
+  "coverage": [
+    "Dropdown search and selection",
+    "Tag selection and removal",
+    "Action search",
+    "Both Toast actions",
+    "Remembered confirmation",
+    "Form Date and Pick Action Date"
+  ],
+  "source": {
+    "defaultFiles": 1084,
+    "eligibleFiles": 1081,
+    "heldFiles": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ],
+    "counts": {
+      "tests": 7592,
+      "pass": 7543,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "originalWorkerExit": 0,
+    "originalSupervisorExit": 1,
+    "originalActorsRetired": true,
+    "processCount": 2677,
+    "cleanupEntries": 1490,
+    "evidence": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/keyboard-session-source-retry.noindex-oTc1d0/root-terminal-acceptance.json",
+      "sha256": "bc5f2c9214fc700e8449ad703c2648b53f54763a8dc226b06a841adae405ef48"
+    },
+    "priorAttempt": {
+      "revision": "e110e5e0d03ae4f75079d1f67a6cc8ec15307638",
+      "counts": {
+        "tests": 7592,
+        "pass": 7526,
+        "fail": 17,
+        "cancelled": 0,
+        "skipped": 49,
+        "todo": 0
+      },
+      "testFilesCorrected": 4,
+      "receiptSha256": "d67ec0e3ec7332de4748659f40c86ebf019898f812ce000a46c574e1b0802959"
+    }
+  },
+  "build": {
+    "outputFiles": 208,
+    "reproduced": true,
+    "inputEntries": 139252,
+    "stageEntries": 292383,
+    "stageChanged": 0,
+    "stageRemoved": 0,
+    "evidence": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/keyboard-build-rebind-927eccc.noindex-F6f7ly/root-build-acceptance.json",
+      "sha256": "b202f4af2b2c7a4086924aeaf3cf15cb070ca8c8a3fa76ae964ce99281ec4f82"
+    },
+    "reviewSha256": "64b677e5a0d2700220fc97f3e314d9fd3ef91df26036066ca818595aeaa8d822"
+  },
+  "package": {
+    "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-8PYbKN/output/mac-arm64/TockTeam Desktop.app",
+    "adHocSigned": true,
+    "notarized": false,
+    "signatureVerified": true,
+    "inputCount": 147243,
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "7ad3f953512a0e1a50b3b443ece24ae62778f806f311fc92bd62b2493c1d2134",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102471716
+    },
+    "verifiedAssetCount": 66,
+    "noticesVerified": true,
+    "workerExit": 0,
+    "supervisorExit": 1,
+    "supervisorDiagnostic": "Error: Private TMP has residue; it was preserved for identity-bound review",
+    "allOriginalProcessesRetired": true,
+    "temporaryRemovedSeparately": true,
+    "installedByPackaging": false,
+    "launchedByPackaging": false,
+    "receiptSha256": "b2697a84118cedd4aaedf552d8617722dcf964988ec66d31cbebcd4024988e35"
+  },
+  "changedAppMembers": [
+    {
+      "path": "dist/main.js",
+      "location": "app.asar",
+      "bytes": 4539850,
+      "sha256": "cef79ddf6225b051cbcec0cebb1f4e87eceee1ce9786acca77177e51e98da1f4"
+    }
+  ],
+  "buildOnly": [
+    {
+      "path": "dist/main.js.map",
+      "bytes": 9359393,
+      "sha256": "f5d0671e6d694d6a3850e3d164dedecf84b614e458d0a050833eb70244206efb",
+      "presentInArchive": false,
+      "presentInUnpackedResources": false
+    }
+  ],
+  "releaseFileListSha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+  "memberReadbackSha256": "3c7ffa9c4b5f4a3a0a3494dda3355309f298f2307b69fa22e775cfd839b57e35",
+  "physicalKeyboardObserved": false,
+  "voiceOverAnnouncementsObserved": false,
+  "wholeGoalComplete": false
+}
