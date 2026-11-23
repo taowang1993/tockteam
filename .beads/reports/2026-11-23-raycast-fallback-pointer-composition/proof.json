@@ -1,0 +1,210 @@
+{
+  "schema": "tockteam-fallback-pointer-composition/v1",
+  "source": "8740c9b9aacc1485e763e9101c745e781c90987b",
+  "parent": "d0091cfb3786733bba7c270b447acfcfa6b5c7a5",
+  "signedBaseline": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "files": [
+    {
+      "path": "src/launcher.ts",
+      "before": "85209948961021157e134a3d543619101c92517b2df955c1dd8df011849e5acf",
+      "after": "7702fbdd3e0936c57a0c97c5078ad98bc066538d07d3656650f0d9ff450e63cd"
+    },
+    {
+      "path": "tests/launcher-installed-command-renderer.test.ts",
+      "before": "7d4fc16badeb8b13af3a913a9f06bb6bf523728d523955a862276fc2867e7260",
+      "after": "c243299b0747f6093f91056f3c5deca8dde749aad7cbcfb76a7b509dd83257a1"
+    }
+  ],
+  "scope": {
+    "control": "Browser pointer on Use Search Text without marked text",
+    "composing": "Same pointer with ni marked by Chromium",
+    "provider": "Controlled default result and fallback provider with a separate action and result-set token per search",
+    "driver": "Headless Chromium with the signed launcher HTML/CSS and the indicated renderer bundle",
+    "extension": "Fixed first-party fixture through UserRaycastInstall, UserRaycastCommandOwner and the previously signed bundled SDK and Node runtime",
+    "operatingSystemInput": false,
+    "installedMacLaunch": false,
+    "physicalInputMethod": false,
+    "voiceOver": false
+  },
+  "observations": [
+    {
+      "evidence": "evidence/signed-baseline.json",
+      "sha256": "81febf6e3ae680e00134216a26c35534c3125e6087054b1b8c8d6ecb14986937",
+      "renderer": "b30629ad1b5a359596e51bdc36fabd27661c56490173710f558fa0eddacfed0a",
+      "workerCalls": 1,
+      "cases": [
+        {
+          "kind": "ordinary-pointer",
+          "visibleQuery": "  Search 李  ",
+          "providerSearches": [
+            "",
+            "  Search 李  ",
+            "  Search 李  "
+          ],
+          "invocations": 1,
+          "pressedAction": "launcher-action:2",
+          "history": []
+        },
+        {
+          "kind": "composed-pointer",
+          "visibleQuery": "  Search 李  ni",
+          "providerSearches": [
+            "",
+            "  Search 李  ",
+            "  Search 李  ni"
+          ],
+          "invocations": 0,
+          "pressedAction": "launcher-action:2",
+          "history": []
+        }
+      ]
+    },
+    {
+      "evidence": "evidence/focus-only.json",
+      "sha256": "24b3235a9c97b35076cd8dc5da6f2065744110b14fb52104ce534b5d0ee366d6",
+      "renderer": "1865af7c70ad9240c3d1e734628321a6e87ca3f3ddec6aec0c670531e2862930",
+      "workerCalls": 2,
+      "cases": [
+        {
+          "kind": "ordinary-pointer",
+          "visibleQuery": "  Search 李  ",
+          "providerSearches": [
+            "",
+            "  Search 李  ",
+            "  Search 李  "
+          ],
+          "invocations": 1,
+          "pressedAction": "launcher-action:2",
+          "history": []
+        },
+        {
+          "kind": "composed-pointer",
+          "visibleQuery": "  Search 李  ni",
+          "providerSearches": [
+            "",
+            "  Search 李  ",
+            "  Search 李  ni"
+          ],
+          "invocations": 1,
+          "pressedAction": "launcher-action:2",
+          "history": []
+        }
+      ]
+    },
+    {
+      "evidence": "evidence/corrected.json",
+      "sha256": "859193546725a0a3109389a827c7724213d6b433e58b0d2ba9ba10f85b7e62d4",
+      "renderer": "b4e61e7a7653b31820548047371ca2f60cc65fea7e7bbc1e9ed44aa1fd33fcec",
+      "workerCalls": 2,
+      "cases": [
+        {
+          "kind": "ordinary-pointer",
+          "visibleQuery": "  Search 李  ",
+          "providerSearches": [
+            "",
+            "  Search 李  ",
+            "  Search 李  "
+          ],
+          "invocations": 1,
+          "pressedAction": "launcher-action:2",
+          "history": []
+        },
+        {
+          "kind": "composed-pointer",
+          "visibleQuery": "  Search 李  ni",
+          "providerSearches": [
+            "",
+            "  Search 李  ",
+            "  Search 李  "
+          ],
+          "invocations": 1,
+          "pressedAction": "launcher-action:2",
+          "history": []
+        }
+      ]
+    }
+  ],
+  "typecheck": {
+    "typescript": "6.0.3",
+    "projectFiles": 1636,
+    "diagnostics": 0,
+    "candidates": [
+      "src/launcher.ts",
+      "tests/launcher-installed-command-renderer.test.ts"
+    ],
+    "base": "d0091cfb3786733bba7c270b447acfcfa6b5c7a5"
+  },
+  "tests": {
+    "initialRed": {
+      "tests": 3,
+      "pass": 0,
+      "fail": 3,
+      "skip": 0,
+      "path": "evidence/red.tap.gz",
+      "uncompressedSHA256": "75ac104440b7c1dc16eaadd8fecbd6f85d4ae5a3a4d366663385d7a55de5cef2",
+      "sha256": "514331f75e9740a15ac46923fcaa5080b1edcf62feb8642a5740efa8fb669a42"
+    },
+    "intermediateGreen": {
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "skip": 0,
+      "path": "evidence/green.tap.gz",
+      "uncompressedSHA256": "8c9da0206350677df34f5fac8f979ab071eb6848f2429a63c94f723d78fdfdd5",
+      "sha256": "c61ae1b389800b1e6ae43bb9cda6a6f87c35723999437b58e651338c7d0baa02"
+    },
+    "intermediateRelated": {
+      "tests": 81,
+      "pass": 80,
+      "fail": 1,
+      "skip": 0,
+      "path": "evidence/related.tap.gz",
+      "uncompressedSHA256": "fd29ccb33d2e3f362c0c479285452da59fa490bcbc41af165b3f215af159b8f0",
+      "sha256": "76339723a7e7a61ced25727e78ce55e3b9230a04476170247aa2bc7025ef15be"
+    },
+    "terminalRed": {
+      "tests": 3,
+      "pass": 0,
+      "fail": 3,
+      "skip": 0,
+      "path": "evidence/terminal-red.tap.gz",
+      "uncompressedSHA256": "2bb20f1de5e186307880c17a26a8178f75ec0de03d101f79f9eb8e8effb0fea3",
+      "sha256": "dd96a4a22569d041cdd60761110c5283defe5b0a2ad2c4847462c7700da95691"
+    },
+    "focused": {
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "skip": 0,
+      "path": "evidence/terminal-green.tap.gz",
+      "uncompressedSHA256": "21e27e771f53a2e4c139a31dbd5fa6414d6ddee880e29264581a257a7dc0f8a4",
+      "sha256": "f45b4c4fe991fb95478b2f1ef3ad012b5508391a4513d4d463e6e1a1b86bffe0"
+    },
+    "related": {
+      "tests": 83,
+      "pass": 83,
+      "fail": 0,
+      "skip": 0,
+      "path": "evidence/terminal-related.tap.gz",
+      "uncompressedSHA256": "e6d68e216bfb9c013ec2c664ed0a1c31b2259de70844b210580ecb4203811230",
+      "sha256": "85be96c0b8d1862048fe83b6e3912fd05456ff2e5f59d259bbf6fe8828a25172"
+    }
+  },
+  "compile": {
+    "buildScript": "7523216fd957741ee2afe151cfa1a02d63ae2b8a8ae873a92ce39a6f22df3a13",
+    "source": {
+      "baseline": "85209948961021157e134a3d543619101c92517b2df955c1dd8df011849e5acf",
+      "candidate": "7702fbdd3e0936c57a0c97c5078ad98bc066538d07d3656650f0d9ff450e63cd"
+    },
+    "renderer": {
+      "baseline": "b30629ad1b5a359596e51bdc36fabd27661c56490173710f558fa0eddacfed0a",
+      "candidate": "b4e61e7a7653b31820548047371ca2f60cc65fea7e7bbc1e9ed44aa1fd33fcec"
+    }
+  },
+  "counts": {
+    "desktop": 100,
+    "installed": 93,
+    "unfinishedItems": 18,
+    "unfinishedFamilies": 11
+  }
+}

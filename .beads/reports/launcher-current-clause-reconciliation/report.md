@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+The primary footer action now launches the displayed fallback during text composition and keeps marked text out of the next search. Both pointer cases ran offscreen with the signed SDK. [Composition and fallback check](../2026-11-23-raycast-fallback-pointer-composition/report.md)
+
 The original signed file selection, cancellation and sheet teardown checks are now attached to clauses 31–34. The two successful Open With callbacks are attached to clause 87. Desktop observations cover 100 clauses and installed observations cover 93. [File selection and action callbacks](../2026-11-23-raycast-file-selection-and-open-callbacks/report.md)
 
 The signed renderer repainted the metadata tag in light and dark in both standalone Detail and selected-row Detail. Independent pixel measurements confirmed all four captures. The earlier signed Desktop observation is now attached to clause 21. [Detail metadata colors](../2026-11-23-raycast-detail-metadata-appearance/report.md)

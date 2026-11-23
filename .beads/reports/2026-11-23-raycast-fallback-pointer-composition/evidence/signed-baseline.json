@@ -1,0 +1,1120 @@
+{
+  "target": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "releaseArchive": "0c41c10607617e37cb94ae5aec4b0d5531993e5d55f85990f0165aee2f43cd28",
+  "renderPins": {
+    "dist/launcher.html": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+    "dist/launcher.css": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+    "dist/launcher.js": "b30629ad1b5a359596e51bdc36fabd27661c56490173710f558fa0eddacfed0a"
+  },
+  "sourcePins": {
+    "src/user-raycast-install.ts": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+    "src/user-raycast-command-owner.ts": "b8c141dfd3a5e0b6c6fc3223c115712cc2848cd79cd5d6bd0aaa2c43902b95bb",
+    "src/user-raycast-manager.ts": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c",
+    "src/launcher-contract.ts": "787d55e6e5b4bc7c86fa3f4d2aea9deaf03045f3516424b544a15598309e6b16",
+    "scripts/trusted-raycast-process.mjs": "97338f7afb0c6371954a08bd9783e617ed1dd26ad0545d059f9147c9e0663bc6"
+  },
+  "artifactPins": {
+    "dist/user-raycast/api.mjs": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8",
+    "dist/user-raycast/child.mjs": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718",
+    "dist/trusted-raycast/artifact.tar": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+  },
+  "sceneDigest": "3d5eea4516ba8225864e62cfa3e83f77b948dad30199cbe634c43156914ff384",
+  "modernWorkerDigest": "391c692757ddab41423bb596ec46b657d0dd801cd40bdd73b581bdad926ffdbd",
+  "candidateJS": "",
+  "candidateHash": "",
+  "requests": [
+    "/dist/launcher.html",
+    "/dist/launcher.css",
+    "/dist/launcher.js",
+    "/dist/launcher.html",
+    "/dist/launcher.css",
+    "/dist/launcher.js"
+  ],
+  "refused": [],
+  "errors": [],
+  "consoleErrors": [],
+  "workerEvidence": [
+    {
+      "input": {
+        "arguments": {
+          "query": "Separate Argument"
+        },
+        "fallbackText": "  Search 李  "
+      },
+      "observed": {
+        "ok": true,
+        "extensionId": "pointer-fallback-input",
+        "command": "run",
+        "digest": "144fc29ec3cb4087c4a5479d1a2e27fcd42ea94559f878b60da7396663b9448d",
+        "sessionId": "245d26b4-7602-4ac1-b47e-00c12c510d13",
+        "input": {
+          "fallbackText": "  Search 李  ",
+          "arguments": {
+            "query": "Separate Argument"
+          }
+        },
+        "row": {
+          "id": "captured-fallback-input",
+          "title": "Separate Argument",
+          "subtitle": "  Search 李  "
+        },
+        "fixture": {
+          "packageSha256": "cc1cd8aab95717da06f070d823d55bd01b44aacd5fd3f11b093351e06b4d9e9f",
+          "sourceSha256": "dea890ad67a237855a8dd7e03d8924a8cdc4d1847ccdd90947f762a667cdb126",
+          "sourceBytes": 466
+        },
+        "install": {
+          "approvedDigest": "144fc29ec3cb4087c4a5479d1a2e27fcd42ea94559f878b60da7396663b9448d",
+          "enabled": true,
+          "launchTitle": "Observe Fallback Input"
+        },
+        "child": {
+          "pid": 12486,
+          "closeObserved": true,
+          "exit": {
+            "code": null,
+            "signal": "SIGTERM"
+          },
+          "processGroupRetired": true
+        },
+        "cleanup": {
+          "ownerClosed": true,
+          "installRemoved": true,
+          "fixtureRemoved": true,
+          "privateDirectoryRemoved": true,
+          "spawnObserverRestored": true
+        }
+      }
+    }
+  ],
+  "rootAppStarted": false,
+  "operatingSystemInput": false,
+  "done": true,
+  "scene": {
+    "scenario": "installed-fallback-pointer-composition",
+    "expectedInput": {
+      "fallbackText": "  Search 李  ",
+      "arguments": {
+        "query": "Separate Argument"
+      }
+    },
+    "cases": [
+      {
+        "kind": "ordinary-pointer",
+        "setupError": null,
+        "preComposition": {
+          "query": "  Search 李  ",
+          "selectionStart": 12,
+          "selectionEnd": 12,
+          "activeElement": {
+            "id": "launcher-search",
+            "name": null,
+            "tag": "INPUT",
+            "ariaLabel": "Search TockTeam",
+            "className": "launcher-command-search pr-10 [-webkit-app-region:no-drag] h-12"
+          },
+          "fallbackRowPresent": true,
+          "selectedResultId": "user-raycast-fallback:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:run",
+          "resultRevision": "2",
+          "resultSetId": "launcher-results:2",
+          "latestSearchActionId": "launcher-action:2",
+          "argumentValue": "Separate Argument",
+          "searches": [
+            "",
+            "  Search 李  "
+          ],
+          "history": [],
+          "invocations": [],
+          "events": [
+            {
+              "type": "focus",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "focusin",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "input",
+              "target": "launcher-search",
+              "trusted": true,
+              "composing": false,
+              "value": "  Search 李  ",
+              "data": "  Search 李  "
+            },
+            {
+              "type": "change",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "blur",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focusout",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focus",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "focusin",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "input",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "composing": false,
+              "value": "Separate Argument",
+              "data": "Separate Argument"
+            },
+            {
+              "type": "change",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "blur",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "focusout",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "focus",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focusin",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            }
+          ]
+        },
+        "beforePointer": {
+          "query": "  Search 李  ",
+          "selectionStart": 12,
+          "selectionEnd": 12,
+          "activeElement": {
+            "id": "launcher-search",
+            "name": null,
+            "tag": "INPUT",
+            "ariaLabel": "Search TockTeam",
+            "className": "launcher-command-search pr-10 [-webkit-app-region:no-drag] h-12"
+          },
+          "fallbackRowPresent": true,
+          "selectedResultId": "user-raycast-fallback:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:run",
+          "resultRevision": "2",
+          "resultSetId": "launcher-results:2",
+          "latestSearchActionId": "launcher-action:2",
+          "argumentValue": "Separate Argument",
+          "searches": [
+            "",
+            "  Search 李  "
+          ],
+          "history": [],
+          "invocations": [],
+          "events": [
+            {
+              "type": "focus",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "focusin",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "input",
+              "target": "launcher-search",
+              "trusted": true,
+              "composing": false,
+              "value": "  Search 李  ",
+              "data": "  Search 李  "
+            },
+            {
+              "type": "change",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "blur",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focusout",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focus",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "focusin",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "input",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "composing": false,
+              "value": "Separate Argument",
+              "data": "Separate Argument"
+            },
+            {
+              "type": "change",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "blur",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "focusout",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "focus",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focusin",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            }
+          ]
+        },
+        "exactActionButtonCount": 1,
+        "pointerTarget": {
+          "index": 0,
+          "text": "Use Search Text\n↵",
+          "ariaLabel": "Use Search Text",
+          "visible": true,
+          "wasFocusedBeforeClick": false
+        },
+        "invocationObserved": true,
+        "workerSettled": true,
+        "afterPointer": {
+          "query": "  Search 李  ",
+          "selectionStart": 0,
+          "selectionEnd": 12,
+          "activeElement": {
+            "id": "launcher-search",
+            "name": null,
+            "tag": "INPUT",
+            "ariaLabel": "Search TockTeam",
+            "className": "launcher-command-search pr-10 [-webkit-app-region:no-drag] h-12"
+          },
+          "fallbackRowPresent": true,
+          "selectedResultId": "user-raycast-fallback:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:run",
+          "resultRevision": "4",
+          "resultSetId": "launcher-results:3",
+          "latestSearchActionId": "launcher-action:3",
+          "argumentValue": "Separate Argument",
+          "searches": [
+            "",
+            "  Search 李  ",
+            "  Search 李  "
+          ],
+          "history": [],
+          "invocations": [
+            {
+              "actionId": "launcher-action:2",
+              "input": {
+                "arguments": {
+                  "query": "Separate Argument"
+                },
+                "fallbackText": "  Search 李  "
+              },
+              "workerStatus": "complete",
+              "workerReadback": {
+                "ok": true,
+                "extensionId": "pointer-fallback-input",
+                "command": "run",
+                "digest": "144fc29ec3cb4087c4a5479d1a2e27fcd42ea94559f878b60da7396663b9448d",
+                "sessionId": "245d26b4-7602-4ac1-b47e-00c12c510d13",
+                "input": {
+                  "fallbackText": "  Search 李  ",
+                  "arguments": {
+                    "query": "Separate Argument"
+                  }
+                },
+                "row": {
+                  "id": "captured-fallback-input",
+                  "title": "Separate Argument",
+                  "subtitle": "  Search 李  "
+                },
+                "fixture": {
+                  "packageSha256": "cc1cd8aab95717da06f070d823d55bd01b44aacd5fd3f11b093351e06b4d9e9f",
+                  "sourceSha256": "dea890ad67a237855a8dd7e03d8924a8cdc4d1847ccdd90947f762a667cdb126",
+                  "sourceBytes": 466
+                },
+                "install": {
+                  "approvedDigest": "144fc29ec3cb4087c4a5479d1a2e27fcd42ea94559f878b60da7396663b9448d",
+                  "enabled": true,
+                  "launchTitle": "Observe Fallback Input"
+                },
+                "child": {
+                  "pid": 12486,
+                  "closeObserved": true,
+                  "exit": {
+                    "code": null,
+                    "signal": "SIGTERM"
+                  },
+                  "processGroupRetired": true
+                },
+                "cleanup": {
+                  "ownerClosed": true,
+                  "installRemoved": true,
+                  "fixtureRemoved": true,
+                  "privateDirectoryRemoved": true,
+                  "spawnObserverRestored": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "focus",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "focusin",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "input",
+              "target": "launcher-search",
+              "trusted": true,
+              "composing": false,
+              "value": "  Search 李  ",
+              "data": "  Search 李  "
+            },
+            {
+              "type": "change",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "blur",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focusout",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focus",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "focusin",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "input",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "composing": false,
+              "value": "Separate Argument",
+              "data": "Separate Argument"
+            },
+            {
+              "type": "change",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "blur",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "focusout",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "focus",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focusin",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "pointerdown",
+              "target": "SPAN",
+              "trusted": true
+            },
+            {
+              "type": "mousedown",
+              "target": "SPAN",
+              "trusted": true
+            },
+            {
+              "type": "blur",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focusout",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focus",
+              "target": "BUTTON",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "focusin",
+              "target": "BUTTON",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "click",
+              "target": "SPAN",
+              "trusted": true
+            },
+            {
+              "type": "blur",
+              "target": "BUTTON",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "focusout",
+              "target": "BUTTON",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "focus",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focusin",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            }
+          ]
+        },
+        "expected": {
+          "committedFallbackText": "  Search 李  ",
+          "requiredArgument": "Separate Argument",
+          "expectedInput": {
+            "fallbackText": "  Search 李  ",
+            "arguments": {
+              "query": "Separate Argument"
+            }
+          },
+          "ordinaryControl": true
+        },
+        "comparison": {
+          "fallbackRowStayedBeforeClick": true,
+          "committedFallbackText": "  Search 李  ",
+          "visibleQueryAtClick": "  Search 李  ",
+          "resultRevisionUnchangedDuringComposition": true,
+          "selectedFallbackUnchangedDuringComposition": true,
+          "caretAtEndBeforeComposition": true,
+          "requiredArgumentPreserved": true,
+          "focusMovedToNamedAction": false,
+          "invocationCount": 1,
+          "actualInvocation": {
+            "actionId": "launcher-action:2",
+            "input": {
+              "arguments": {
+                "query": "Separate Argument"
+              },
+              "fallbackText": "  Search 李  "
+            },
+            "workerStatus": "complete",
+            "workerReadback": {
+              "ok": true,
+              "extensionId": "pointer-fallback-input",
+              "command": "run",
+              "digest": "144fc29ec3cb4087c4a5479d1a2e27fcd42ea94559f878b60da7396663b9448d",
+              "sessionId": "245d26b4-7602-4ac1-b47e-00c12c510d13",
+              "input": {
+                "fallbackText": "  Search 李  ",
+                "arguments": {
+                  "query": "Separate Argument"
+                }
+              },
+              "row": {
+                "id": "captured-fallback-input",
+                "title": "Separate Argument",
+                "subtitle": "  Search 李  "
+              },
+              "fixture": {
+                "packageSha256": "cc1cd8aab95717da06f070d823d55bd01b44aacd5fd3f11b093351e06b4d9e9f",
+                "sourceSha256": "dea890ad67a237855a8dd7e03d8924a8cdc4d1847ccdd90947f762a667cdb126",
+                "sourceBytes": 466
+              },
+              "install": {
+                "approvedDigest": "144fc29ec3cb4087c4a5479d1a2e27fcd42ea94559f878b60da7396663b9448d",
+                "enabled": true,
+                "launchTitle": "Observe Fallback Input"
+              },
+              "child": {
+                "pid": 12486,
+                "closeObserved": true,
+                "exit": {
+                  "code": null,
+                  "signal": "SIGTERM"
+                },
+                "processGroupRetired": true
+              },
+              "cleanup": {
+                "ownerClosed": true,
+                "installRemoved": true,
+                "fixtureRemoved": true,
+                "privateDirectoryRemoved": true,
+                "spawnObserverRestored": true
+              }
+            }
+          },
+          "invocationMatchesVisibleSearchAction": true,
+          "historyAfterClick": []
+        }
+      },
+      {
+        "kind": "composed-pointer",
+        "setupError": null,
+        "preComposition": {
+          "query": "  Search 李  ",
+          "selectionStart": 12,
+          "selectionEnd": 12,
+          "activeElement": {
+            "id": "launcher-search",
+            "name": null,
+            "tag": "INPUT",
+            "ariaLabel": "Search TockTeam",
+            "className": "launcher-command-search pr-10 [-webkit-app-region:no-drag] h-12"
+          },
+          "fallbackRowPresent": true,
+          "selectedResultId": "user-raycast-fallback:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:run",
+          "resultRevision": "2",
+          "resultSetId": "launcher-results:2",
+          "latestSearchActionId": "launcher-action:2",
+          "argumentValue": "Separate Argument",
+          "searches": [
+            "",
+            "  Search 李  "
+          ],
+          "history": [],
+          "invocations": [],
+          "events": [
+            {
+              "type": "focus",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "focusin",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "input",
+              "target": "launcher-search",
+              "trusted": true,
+              "composing": false,
+              "value": "  Search 李  ",
+              "data": "  Search 李  "
+            },
+            {
+              "type": "change",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "blur",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focusout",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focus",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "focusin",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "input",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "composing": false,
+              "value": "Separate Argument",
+              "data": "Separate Argument"
+            },
+            {
+              "type": "change",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "blur",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "focusout",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "focus",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focusin",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            }
+          ]
+        },
+        "beforePointer": {
+          "query": "  Search 李  ni",
+          "selectionStart": 14,
+          "selectionEnd": 14,
+          "activeElement": {
+            "id": "launcher-search",
+            "name": null,
+            "tag": "INPUT",
+            "ariaLabel": "Search TockTeam",
+            "className": "launcher-command-search pr-10 [-webkit-app-region:no-drag] h-12"
+          },
+          "fallbackRowPresent": true,
+          "selectedResultId": "user-raycast-fallback:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:run",
+          "resultRevision": "2",
+          "resultSetId": "launcher-results:2",
+          "latestSearchActionId": "launcher-action:2",
+          "argumentValue": "Separate Argument",
+          "searches": [
+            "",
+            "  Search 李  "
+          ],
+          "history": [],
+          "invocations": [],
+          "events": [
+            {
+              "type": "focus",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "focusin",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "input",
+              "target": "launcher-search",
+              "trusted": true,
+              "composing": false,
+              "value": "  Search 李  ",
+              "data": "  Search 李  "
+            },
+            {
+              "type": "change",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "blur",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focusout",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focus",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "focusin",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "input",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "composing": false,
+              "value": "Separate Argument",
+              "data": "Separate Argument"
+            },
+            {
+              "type": "change",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "blur",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "focusout",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "focus",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focusin",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "compositionstart",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  ",
+              "data": ""
+            },
+            {
+              "type": "compositionupdate",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  ",
+              "data": "ni"
+            },
+            {
+              "type": "input",
+              "target": "launcher-search",
+              "trusted": true,
+              "composing": true,
+              "value": "  Search 李  ni",
+              "data": "ni"
+            }
+          ]
+        },
+        "exactActionButtonCount": 1,
+        "pointerTarget": {
+          "index": 0,
+          "text": "Use Search Text\n↵",
+          "ariaLabel": "Use Search Text",
+          "visible": true,
+          "wasFocusedBeforeClick": false
+        },
+        "invocationObserved": false,
+        "workerSettled": true,
+        "afterPointer": {
+          "query": "  Search 李  ni",
+          "selectionStart": 14,
+          "selectionEnd": 14,
+          "activeElement": {
+            "id": null,
+            "name": null,
+            "tag": "BODY",
+            "ariaLabel": null,
+            "className": "m-0 h-full min-h-0 overflow-hidden bg-transparent font-sans text-[var(--dsw-alias-label-primary,CanvasText)] motion-reduce:transition-none motion-reduce:animate-none"
+          },
+          "fallbackRowPresent": true,
+          "selectedResultId": "user-raycast-fallback:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:run",
+          "resultRevision": "3",
+          "resultSetId": "launcher-results:3",
+          "latestSearchActionId": "launcher-action:3",
+          "argumentValue": "Separate Argument",
+          "searches": [
+            "",
+            "  Search 李  ",
+            "  Search 李  ni"
+          ],
+          "history": [],
+          "invocations": [],
+          "events": [
+            {
+              "type": "focus",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "focusin",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "input",
+              "target": "launcher-search",
+              "trusted": true,
+              "composing": false,
+              "value": "  Search 李  ",
+              "data": "  Search 李  "
+            },
+            {
+              "type": "change",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "blur",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focusout",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focus",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "focusin",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": ""
+            },
+            {
+              "type": "input",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "composing": false,
+              "value": "Separate Argument",
+              "data": "Separate Argument"
+            },
+            {
+              "type": "change",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "blur",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "focusout",
+              "target": "tockteam-raycast-argument-1",
+              "trusted": true,
+              "value": "Separate Argument"
+            },
+            {
+              "type": "focus",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "focusin",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  "
+            },
+            {
+              "type": "compositionstart",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  ",
+              "data": ""
+            },
+            {
+              "type": "compositionupdate",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  ",
+              "data": "ni"
+            },
+            {
+              "type": "input",
+              "target": "launcher-search",
+              "trusted": true,
+              "composing": true,
+              "value": "  Search 李  ni",
+              "data": "ni"
+            },
+            {
+              "type": "pointerdown",
+              "target": "SPAN",
+              "trusted": true
+            },
+            {
+              "type": "mousedown",
+              "target": "SPAN",
+              "trusted": true
+            },
+            {
+              "type": "compositionend",
+              "target": "launcher-search",
+              "trusted": false,
+              "value": "  Search 李  ni",
+              "data": "ni"
+            },
+            {
+              "type": "change",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  ni"
+            },
+            {
+              "type": "blur",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  ni"
+            },
+            {
+              "type": "focusout",
+              "target": "launcher-search",
+              "trusted": true,
+              "value": "  Search 李  ni"
+            }
+          ]
+        },
+        "expected": {
+          "committedFallbackText": "  Search 李  ",
+          "requiredArgument": "Separate Argument",
+          "expectedInput": {
+            "fallbackText": "  Search 李  ",
+            "arguments": {
+              "query": "Separate Argument"
+            }
+          },
+          "ordinaryControl": false
+        },
+        "comparison": {
+          "fallbackRowStayedBeforeClick": true,
+          "committedFallbackText": "  Search 李  ",
+          "visibleQueryAtClick": "  Search 李  ni",
+          "resultRevisionUnchangedDuringComposition": true,
+          "selectedFallbackUnchangedDuringComposition": true,
+          "caretAtEndBeforeComposition": true,
+          "requiredArgumentPreserved": true,
+          "focusMovedToNamedAction": false,
+          "invocationCount": 0,
+          "actualInvocation": null,
+          "invocationMatchesVisibleSearchAction": false,
+          "historyAfterClick": []
+        }
+      }
+    ]
+  },
+  "browserClosed": true,
+  "packageInputsPreserved": true
+}

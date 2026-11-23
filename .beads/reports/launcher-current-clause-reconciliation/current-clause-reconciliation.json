@@ -4796,6 +4796,21 @@
       },
       "observation": "Standalone Detail and selected List row showed red tag text in light and blue in dark, with its translucent chip, a red label and two blue-tinted masked stars. Four screenshot pixel measurements verified the text and background colors.",
       "limit": "Headless Chromium used the signed renderer and one real SDK worker. The test bridge supplied appearance. Physical keyboard, spoken accessibility and system appearance changes remain open."
+    },
+    "fallback-pointer-during-search-composition": {
+      "tier": "source-and-offscreen-renderer",
+      "status": "verified-for-primary-pointer-cases",
+      "sourceRevision": "8740c9b9aacc1485e763e9101c745e781c90987b",
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-fallback-pointer-composition/proof.json",
+        "sha256": "ca6bdbb056831fbe67ccd8b4d5b2b93ce0ad8bd70afd36ef23add7b954f6243b"
+      },
+      "clauses": [
+        89,
+        90
+      ],
+      "observation": "A real Chromium pointer invoked the displayed saved fallback once with the exact committed text and independent required argument. Marked text never reached the provider on the corrected renderer.",
+      "limit": "Controlled provider and signed SDK child, with an updated renderer. No desktop focus or installed Mac launch."
     }
   },
   "clauses": [
@@ -11009,7 +11024,9 @@
           "current-installed-search-fallbacks"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "fallback-pointer-during-search-composition"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -11105,7 +11122,8 @@
       },
       "otherReceipts": [
         "root-search-committed-composition",
-        "installed-search-composition-and-detail-bf68"
+        "installed-search-composition-and-detail-bf68",
+        "fallback-pointer-during-search-composition"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16835,16 +16853,12 @@
     "physicalKeyboardAndSpokenVoiceOverComplete": false,
     "fullGoalAccepted": false,
     "latestProductSource": {
-      "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+      "source": "8740c9b9aacc1485e763e9101c745e781c90987b",
       "receipts": [
-        "commonmark-list-and-code-span-semantics",
-        "signed-commonmark-detail-renderer",
-        "markdown-release-source-suite",
-        "bundled-google-preview-and-kaomoji-offline",
-        "installed-search-composition-and-detail-bf68"
+        "fallback-pointer-during-search-composition"
       ],
       "signedMacPackageAt": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
-      "installedAtThisSource": true
+      "installedAtThisSource": false
     },
     "previousSignedVerification": {
       "source": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
@@ -16948,6 +16962,17 @@
       ],
       "newNativeRuns": 0,
       "scope": "Original signed installed scenes at b44a69e9 and dd16a820. Full acceptance remains open."
+    },
+    "fallbackPointerComposition": {
+      "source": "8740c9b9aacc1485e763e9101c745e781c90987b",
+      "priorSignedProduct": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+      "proof": {
+        "path": ".beads/reports/2026-11-23-raycast-fallback-pointer-composition/proof.json",
+        "sha256": "ca6bdbb056831fbe67ccd8b4d5b2b93ce0ad8bd70afd36ef23add7b954f6243b"
+      },
+      "focused": 24,
+      "related": 83,
+      "installedOnMac": false
     }
   }
 }

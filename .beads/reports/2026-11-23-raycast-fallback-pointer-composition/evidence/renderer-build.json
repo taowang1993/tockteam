@@ -1,0 +1,11 @@
+{
+  "buildScript": "7523216fd957741ee2afe151cfa1a02d63ae2b8a8ae873a92ce39a6f22df3a13",
+  "source": {
+    "baseline": "85209948961021157e134a3d543619101c92517b2df955c1dd8df011849e5acf",
+    "candidate": "7702fbdd3e0936c57a0c97c5078ad98bc066538d07d3656650f0d9ff450e63cd"
+  },
+  "renderer": {
+    "baseline": "b30629ad1b5a359596e51bdc36fabd27661c56490173710f558fa0eddacfed0a",
+    "candidate": "b4e61e7a7653b31820548047371ca2f60cc65fea7e7bbc1e9ed44aa1fd33fcec"
+  }
+}

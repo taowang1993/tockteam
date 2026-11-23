@@ -1,0 +1,486 @@
+[
+  {
+    "phase": "fallback-pointer-sdk-baseline",
+    "sha256": "beeaf026034ddafb3003c6cca09e6eabfe5664d6be15a3cb29f1d8f71a830ee5",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "actors": [
+      {
+        "pid": 12441,
+        "ppid": 12432,
+        "pgid": 12441,
+        "start": "Mon Nov 23 22:05:13 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 12451,
+        "ppid": 12441,
+        "pgid": 12451,
+        "start": "Mon Nov 23 22:05:14 2026",
+        "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+      },
+      {
+        "pid": 12453,
+        "ppid": 12451,
+        "pgid": 12451,
+        "start": "Mon Nov 23 22:05:14 2026",
+        "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+      },
+      {
+        "pid": 12454,
+        "ppid": 12451,
+        "pgid": 12451,
+        "start": "Mon Nov 23 22:05:14 2026",
+        "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+      },
+      {
+        "pid": 12457,
+        "ppid": 12451,
+        "pgid": 12451,
+        "start": "Mon Nov 23 22:05:14 2026",
+        "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+      },
+      {
+        "pid": 12486,
+        "ppid": 12441,
+        "pgid": 12486,
+        "start": "Mon Nov 23 22:05:14 2026",
+        "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/package/runs/run-tSdbA9/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+      }
+    ],
+    "remaining": [],
+    "privateTmpRemoved": true,
+    "ownedGroupRetired": true,
+    "stopReason": null,
+    "cleanupError": null
+  },
+  {
+    "phase": "fallback-pointer-sdk-candidate",
+    "sha256": "1dc81079c47d7641107cff427dd1309dc1ff2e0806249c042d837d1393ce7fc9",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "actors": [
+      {
+        "pid": 13059,
+        "ppid": 13050,
+        "pgid": 13059,
+        "start": "Mon Nov 23 22:08:42 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 13069,
+        "ppid": 13059,
+        "pgid": 13069,
+        "start": "Mon Nov 23 22:08:42 2026",
+        "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+      },
+      {
+        "pid": 13070,
+        "ppid": 13069,
+        "pgid": 13069,
+        "start": "Mon Nov 23 22:08:42 2026",
+        "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+      },
+      {
+        "pid": 13071,
+        "ppid": 13069,
+        "pgid": 13069,
+        "start": "Mon Nov 23 22:08:42 2026",
+        "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+      },
+      {
+        "pid": 13079,
+        "ppid": 13069,
+        "pgid": 13069,
+        "start": "Mon Nov 23 22:08:42 2026",
+        "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+      },
+      {
+        "pid": 13106,
+        "ppid": 13059,
+        "pgid": 13106,
+        "start": "Mon Nov 23 22:08:42 2026",
+        "program": "(node)"
+      },
+      {
+        "pid": 13109,
+        "ppid": 13059,
+        "pgid": 13059,
+        "start": "Mon Nov 23 22:08:42 2026",
+        "program": "(ps)"
+      },
+      {
+        "pid": 13118,
+        "ppid": 13059,
+        "pgid": 13059,
+        "start": "Mon Nov 23 22:08:43 2026",
+        "program": "/usr/bin/tar"
+      }
+    ],
+    "remaining": [],
+    "privateTmpRemoved": true,
+    "ownedGroupRetired": true,
+    "stopReason": null,
+    "cleanupError": null
+  },
+  {
+    "phase": "fallback-pointer-terminal-red",
+    "sha256": "a762979ee234373486dc5063563f4bd33a630f96bc0b5265dc4d51ec30d99f3b",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "actors": [
+      {
+        "pid": 13849,
+        "ppid": 13840,
+        "pgid": 13849,
+        "start": "Mon Nov 23 22:11:56 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 13852,
+        "ppid": 13849,
+        "pgid": 13849,
+        "start": "Mon Nov 23 22:11:56 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 13853,
+        "ppid": 13852,
+        "pgid": 13849,
+        "start": "Mon Nov 23 22:11:56 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 13856,
+        "ppid": 13853,
+        "pgid": 13849,
+        "start": "Mon Nov 23 22:11:56 2026",
+        "program": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+      }
+    ],
+    "remaining": [],
+    "privateTmpRemoved": true,
+    "ownedGroupRetired": true,
+    "stopReason": null,
+    "cleanupError": null
+  },
+  {
+    "phase": "fallback-pointer-final-compile",
+    "sha256": "39cf710ff6f19a7641ed3bcb831708346feb2f3a66794d802a3863aaee2d5412",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "actors": [
+      {
+        "pid": 14510,
+        "ppid": 14501,
+        "pgid": 14510,
+        "start": "Mon Nov 23 22:16:13 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 14516,
+        "ppid": 14510,
+        "pgid": 14510,
+        "start": "Mon Nov 23 22:16:13 2026",
+        "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/build/source-export-cow/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+      }
+    ],
+    "remaining": [],
+    "privateTmpRemoved": true,
+    "ownedGroupRetired": true,
+    "stopReason": null,
+    "cleanupError": null
+  },
+  {
+    "phase": "fallback-pointer-final-focused",
+    "sha256": "f03143f16c31d7382b48896190c639605dcebed1afc8f5a26ad1019569dc25dc",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "actors": [
+      {
+        "pid": 14129,
+        "ppid": 14120,
+        "pgid": 14129,
+        "start": "Mon Nov 23 22:14:58 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 14132,
+        "ppid": 14129,
+        "pgid": 14129,
+        "start": "Mon Nov 23 22:14:58 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 14133,
+        "ppid": 14132,
+        "pgid": 14129,
+        "start": "Mon Nov 23 22:14:58 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 14136,
+        "ppid": 14133,
+        "pgid": 14129,
+        "start": "Mon Nov 23 22:14:58 2026",
+        "program": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+      }
+    ],
+    "remaining": [],
+    "privateTmpRemoved": true,
+    "ownedGroupRetired": true,
+    "stopReason": null,
+    "cleanupError": null
+  },
+  {
+    "phase": "fallback-pointer-final-related",
+    "sha256": "f61911025417d11e2b371bfe253aed6ec52aaa37857937ae6d93d21ed6e1b616",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "actors": [
+      {
+        "pid": 14279,
+        "ppid": 14270,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:16 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 14282,
+        "ppid": 14279,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:16 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 14283,
+        "ppid": 14282,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:16 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 14285,
+        "ppid": 14282,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:16 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 14288,
+        "ppid": 14282,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:16 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 14290,
+        "ppid": 14282,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:16 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 14291,
+        "ppid": 14282,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:16 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 14292,
+        "ppid": 14282,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:16 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 14293,
+        "ppid": 14282,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:16 2026",
+        "program": "(node)"
+      },
+      {
+        "pid": 14294,
+        "ppid": 14282,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:16 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 14302,
+        "ppid": 14290,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:16 2026",
+        "program": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+      },
+      {
+        "pid": 14306,
+        "ppid": 14293,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:17 2026",
+        "program": "(esbuild)"
+      },
+      {
+        "pid": 14316,
+        "ppid": 14293,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:17 2026",
+        "program": "/usr/bin/tar"
+      },
+      {
+        "pid": 14332,
+        "ppid": 14293,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:17 2026",
+        "program": "(ps)"
+      },
+      {
+        "pid": 14340,
+        "ppid": 14293,
+        "pgid": 14340,
+        "start": "Mon Nov 23 22:15:17 2026",
+        "program": "(node)"
+      },
+      {
+        "pid": 14341,
+        "ppid": 14293,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:18 2026",
+        "program": "(ps)"
+      },
+      {
+        "pid": 14354,
+        "ppid": 14293,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:18 2026",
+        "program": "(ps)"
+      },
+      {
+        "pid": 14360,
+        "ppid": 14293,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:18 2026",
+        "program": "/usr/bin/tar"
+      },
+      {
+        "pid": 14369,
+        "ppid": 14293,
+        "pgid": 14279,
+        "start": "Mon Nov 23 22:15:19 2026",
+        "program": "/usr/bin/tar"
+      }
+    ],
+    "remaining": [],
+    "privateTmpRemoved": true,
+    "ownedGroupRetired": true,
+    "stopReason": null,
+    "cleanupError": null
+  },
+  {
+    "phase": "fallback-pointer-final-sdk",
+    "sha256": "5db57b987b449602d5bbca7bd618d8575c24e509ed7c47314df1dd8f3dffd710",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "actors": [
+      {
+        "pid": 14583,
+        "ppid": 14574,
+        "pgid": 14583,
+        "start": "Mon Nov 23 22:16:23 2026",
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      },
+      {
+        "pid": 14593,
+        "ppid": 14583,
+        "pgid": 14593,
+        "start": "Mon Nov 23 22:16:23 2026",
+        "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+      },
+      {
+        "pid": 14595,
+        "ppid": 14593,
+        "pgid": 14593,
+        "start": "Mon Nov 23 22:16:23 2026",
+        "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+      },
+      {
+        "pid": 14596,
+        "ppid": 14593,
+        "pgid": 14593,
+        "start": "Mon Nov 23 22:16:23 2026",
+        "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+      },
+      {
+        "pid": 14597,
+        "ppid": 14593,
+        "pgid": 14593,
+        "start": "Mon Nov 23 22:16:23 2026",
+        "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+      },
+      {
+        "pid": 14617,
+        "ppid": 14583,
+        "pgid": 14617,
+        "start": "Mon Nov 23 22:16:24 2026",
+        "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/package/runs/run-tSdbA9/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+      },
+      {
+        "pid": 14639,
+        "ppid": 14583,
+        "pgid": 14583,
+        "start": "Mon Nov 23 22:16:24 2026",
+        "program": "(ps)"
+      }
+    ],
+    "remaining": [],
+    "privateTmpRemoved": true,
+    "ownedGroupRetired": true,
+    "stopReason": null,
+    "cleanupError": null
+  },
+  {
+    "phase": "fallback-pointer-final-types",
+    "sha256": "68d3d9e382e4eb677b7c113b14aee495a3513abceb617d46ed70c143d048ebda",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "actors": [
+      {
+        "pid": 14733,
+        "ppid": 14724,
+        "pgid": 14733,
+        "start": "Mon Nov 23 22:16:50 2026",
+        "program": "(node)"
+      },
+      {
+        "pid": 14744,
+        "ppid": 14733,
+        "pgid": 14733,
+        "start": "Mon Nov 23 22:16:50 2026",
+        "program": "(git)"
+      }
+    ],
+    "remaining": [],
+    "privateTmpRemoved": true,
+    "ownedGroupRetired": true,
+    "stopReason": null,
+    "cleanupError": null
+  }
+]
