@@ -1,0 +1,13 @@
+✔ reviewed installed verification admits the current signed package and its exact Main hook positions (5.342417ms)
+✔ reviewed installed verification keeps historical and current package scopes separate (0.235833ms)
+✔ reviewed package derives missing Main only from dist/main.js in its canonical signed ASAR (10.389666ms)
+✔ reviewed installed spawn requires the exact owned view snapshot and preload (5.289583ms)
+✔ reviewed installed proof recognizes only the recorded Search Tabs fetch denial (0.298916ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 414.998459

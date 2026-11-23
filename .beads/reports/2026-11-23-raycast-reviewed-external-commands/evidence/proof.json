@@ -1,0 +1,198 @@
+{
+  "schema": "tocklauncher-installed-bundled-commands/v1",
+  "product": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "harness": "d9a50491d0429d79ac225d60afa221a4ce62f0d5",
+  "priorProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+  "packageProofSha256": "52b9390c3f3df228c7e3b6cc4e21028f7e275e5e1953c9fe9ab665e05622515a",
+  "archiveSha256": "14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909",
+  "startedAt": "2026-11-22T22:25:56.323Z",
+  "endedAt": "2026-11-22T22:32:38.083Z",
+  "original": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-FugJHH/transition.noindex/result.json",
+    "bytes": 79816,
+    "sha256": "043fc8a473117c9df5eb7fdaeb6b7fe4ee1d2c407fec829f13b4f29ca24fa5c6"
+  },
+  "sessions": [
+    {
+      "index": 1,
+      "rootPid": 15902,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "focusedWindowsAtStart": 0,
+      "focusedWindowsAtEnd": 0,
+      "preplacement": true,
+      "showMethod": "showInactive"
+    },
+    {
+      "index": 2,
+      "rootPid": 17923,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "focusedWindowsAtStart": 0,
+      "focusedWindowsAtEnd": 0,
+      "preplacement": true,
+      "showMethod": "showInactive"
+    }
+  ],
+  "children": [
+    {
+      "id": "google-translate",
+      "stage": "cold",
+      "session": 1,
+      "pid": 17324,
+      "parent": 15902,
+      "group": 17324,
+      "birth": "Mon Nov 23 06:30:34 2026",
+      "fullCommandMatched": true
+    },
+    {
+      "id": "google-translate",
+      "stage": "warm",
+      "session": 1,
+      "pid": 17343,
+      "parent": 15902,
+      "group": 17343,
+      "birth": "Mon Nov 23 06:30:36 2026",
+      "fullCommandMatched": true
+    },
+    {
+      "id": "kaomoji-search",
+      "stage": "cold",
+      "session": 1,
+      "pid": 17354,
+      "parent": 15902,
+      "group": 17354,
+      "birth": "Mon Nov 23 06:30:36 2026",
+      "fullCommandMatched": false
+    },
+    {
+      "id": "kaomoji-search",
+      "stage": "warm",
+      "session": 1,
+      "pid": 17369,
+      "parent": 15902,
+      "group": 17369,
+      "birth": "Mon Nov 23 06:30:37 2026",
+      "fullCommandMatched": true
+    },
+    {
+      "id": "can-i-use",
+      "stage": "details",
+      "session": 1,
+      "pid": 17776,
+      "parent": 15902,
+      "group": 17776,
+      "birth": "Mon Nov 23 06:30:39 2026",
+      "fullCommandMatched": true
+    },
+    {
+      "id": "can-i-use",
+      "stage": "warm",
+      "session": 1,
+      "pid": 17798,
+      "parent": 15902,
+      "group": 17798,
+      "birth": "Mon Nov 23 06:30:40 2026",
+      "fullCommandMatched": true
+    },
+    {
+      "id": "google-translate",
+      "stage": "restart",
+      "session": 2,
+      "pid": 19022,
+      "parent": 17923,
+      "group": 19022,
+      "birth": "Mon Nov 23 06:31:01 2026",
+      "fullCommandMatched": true
+    },
+    {
+      "id": "can-i-use",
+      "stage": "restart",
+      "session": 2,
+      "pid": 19035,
+      "parent": 17923,
+      "group": 19035,
+      "birth": "Mon Nov 23 06:31:01 2026",
+      "fullCommandMatched": true
+    }
+  ],
+  "observedProcesses": 139,
+  "protectedFiles": 17840,
+  "changedProtectedFiles": 0,
+  "remainingOwned": 0,
+  "rendererErrors": 0,
+  "failedRequests": 0,
+  "securityAgentAppeared": false,
+  "operatorExit": {
+    "code": 0,
+    "signal": null
+  },
+  "operatorRetired": true,
+  "removal": {
+    "temporaryInstallRemoved": true,
+    "backupsRemoved": true,
+    "sourcePreserved": true,
+    "profilePreserved": {
+      "entries": 1376,
+      "sha256": "36bf1ab7dc409e56e749563f3b6030f95b8586d923de0973666ef0c7f8a24eb2"
+    }
+  },
+  "caseResults": {
+    "translateLanguageSavedAndRestored": true,
+    "translateQueryEmpty": true,
+    "kaomojiSearchAndCopyDenial": true,
+    "kaomojiDisabledAfterRestart": true,
+    "canIUseDetailRows": 14,
+    "canIUsePreservedQuery": true,
+    "canIUseBrowserDenial": true,
+    "canIUsePreferencesPersisted": true
+  },
+  "captures": [
+    {
+      "path": "captures/packaged-bundled-google-translate.png",
+      "bytes": 458856,
+      "sha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67"
+    },
+    {
+      "path": "captures/packaged-bundled-kaomoji.png",
+      "bytes": 460298,
+      "sha256": "7616404b0b46a0b134ee5ce90a252dc79b38bce5c7b1612f2144588b7e71b88a"
+    },
+    {
+      "path": "captures/packaged-bundled-can-i-use.png",
+      "bytes": 706692,
+      "sha256": "4beb26dcc3fa8e20dea2f7d34b9b80e88527f84924cb1366f8937f2dfbc247fe"
+    }
+  ],
+  "staticComparison": {
+    "path": "evidence/package-comparison.json",
+    "bytes": 2995,
+    "sha256": "0db031af700dde72eee0c3084a46ea4b84241b4e01811f2f0248214851fd6c31"
+  },
+  "report": {
+    "path": "report.md",
+    "bytes": 2750,
+    "sha256": "70787ad3ea531b13c2da11f4a7a5a1dd5a93c1b6276cdcd26b92f18cc50462c1"
+  },
+  "remaining": {
+    "reviewedExternalCommandsOnPriorMatrix": 12,
+    "humanKeyboardAndVoiceOver": true,
+    "defaultBrowserDelivery": true
+  },
+  "mainDiagnostics": [
+    {
+      "session": 1,
+      "message": "Error occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable",
+      "count": 1
+    },
+    {
+      "session": 2,
+      "message": "Error occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable",
+      "count": 1
+    }
+  ]
+}

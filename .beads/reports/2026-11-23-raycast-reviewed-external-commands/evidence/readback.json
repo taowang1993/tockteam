@@ -1,0 +1,55 @@
+{
+  "schema": "reviewed-installed-package-pair-readback/v1",
+  "pairs": [
+    {
+      "label": "f25-prior",
+      "resultSha256": "37ff9a66ec63d480b80ece366e9292498a5d0c19cf7ff1d1d964396310856535",
+      "asarSha256": "bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189",
+      "mainSha256": "6f03987a51d2ad00e8a1cd627e3ebb56609c83c0759257a3f4a60acbbbff84f5",
+      "bundleSha256": "de16dc53778829883c69f2508960e48252563984dfc0a5d562c586a656ca7189",
+      "signatureVerified": true
+    },
+    {
+      "label": "39cc-current",
+      "resultSha256": "52b9390c3f3df228c7e3b6cc4e21028f7e275e5e1953c9fe9ab665e05622515a",
+      "asarSha256": "14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909",
+      "mainSha256": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274",
+      "bundleSha256": "6bb00a8ee07d7508f559f1cf5389a587df9b3a77dce512a55996c9d08138b4c9",
+      "signatureVerified": true
+    }
+  ],
+  "positiveAdmissions": [
+    "f25-prior",
+    "39cc-current"
+  ],
+  "negativeCombinations": [
+    "current proof with prior archive/bundle/Main",
+    "current proof with current archive and prior bundle/Main",
+    "current proof with current archive/bundle and prior Main",
+    "unknown package proof"
+  ],
+  "unchangedGuards": [
+    {
+      "label": "f25-prior",
+      "color": {
+        "beforeLine": 108940,
+        "nativeLine": 108943
+      },
+      "notion": {
+        "beforeLine": 25408,
+        "startLine": 33807
+      }
+    },
+    {
+      "label": "39cc-current",
+      "color": {
+        "beforeLine": 109381,
+        "nativeLine": 109384
+      },
+      "notion": {
+        "beforeLine": 25432,
+        "startLine": 33849
+      }
+    }
+  ]
+}

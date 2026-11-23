@@ -1,0 +1,12 @@
+{
+  "ref": "refs/heads/codex/raycast-39cc-external-proof",
+  "commit": "495fb4c262961e575208a505a8a14b59e710aa0b",
+  "parent": "83168d96b79c7d883c549d3a01f3f1242eb96e30",
+  "tree": "fa75b598c968d4e575946f00fe94ebc2bfe042cf",
+  "materializedCheckout": "e1d769e2272787424498f895c0530846eecdad81",
+  "files": [
+    "scripts/raycast-reviewed-installed-proof-scene.mjs",
+    "tests/raycast-packaged-desktop-proof.test.ts"
+  ],
+  "sceneSHA": "b2382bdca4cc638513d01111e36261d1c448b6a4aa7ddfd031b27ae8d60367b1"
+}

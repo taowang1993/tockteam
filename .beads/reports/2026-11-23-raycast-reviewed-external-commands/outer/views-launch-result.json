@@ -1,0 +1,45 @@
+{
+  "schema": "private-reviewed-scene-launch-result/v1",
+  "scene": "views",
+  "started": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/reviewed-scenes-rebind.noindex-20261123/runs/views/launch-start.json",
+    "bytes": 3501,
+    "sha256": "20af1bc82e4a34792c21f5cf02a2867d154f62b77fd4ae6edaac1aaa772cb1b0"
+  },
+  "finishedAt": "2026-11-22T23:41:03.469Z",
+  "child": {
+    "pid": 29574,
+    "exitCode": 0,
+    "signalCode": null,
+    "closeResult": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "stdout": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/reviewed-scenes-rebind.noindex-20261123/runs/views/runner.stdout.log",
+    "bytes": 606,
+    "sha256": "ebdd7c8368de6157138a73fb8120d1ad8ca5a33e861c63552bc172ac8c2097df"
+  },
+  "stderr": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/reviewed-scenes-rebind.noindex-20261123/runs/views/runner.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tmpDir": {
+    "path": "/private/tmp/rv39-r2-v.noindex-1oSJxT",
+    "identity": {
+      "dev": 16777234,
+      "ino": 661948567,
+      "uid": 501,
+      "mode": 16832,
+      "directory": true
+    },
+    "removedIfEmpty": true,
+    "remainingEntries": []
+  },
+  "processGroupRetired": true,
+  "jitiRemoved": true,
+  "logLimitExceeded": false,
+  "failure": null
+}

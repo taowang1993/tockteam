@@ -1,0 +1,63 @@
+{
+  "schema": "private-reviewed-scene-launch-start/v1",
+  "scene": "color",
+  "sourceCheckout": "e1d769e2272787424498f895c0530846eecdad81",
+  "productHead": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "proofScene": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/reviewed-scenes-rebind.noindex-20261123/runner/scripts/raycast-reviewed-installed-proof-scene.mjs",
+    "sha256": "e457ed0ae50638f984e60f1b845b8a9cb5b178d6c68cf706100de5453a4b7a2c",
+    "sourceCommit": "495fb4c262961e575208a505a8a14b59e710aa0b",
+    "sourceSha256": "b2382bdca4cc638513d01111e36261d1c448b6a4aa7ddfd031b27ae8d60367b1",
+    "repoAnchor": "/Users/taowang/projects/tockteam"
+  },
+  "package": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-KUIzEL/result.json",
+    "sha256": "52b9390c3f3df228c7e3b6cc4e21028f7e275e5e1953c9fe9ab665e05622515a",
+    "bundleSha256": "6bb00a8ee07d7508f559f1cf5389a587df9b3a77dce512a55996c9d08138b4c9",
+    "asarSha256": "14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909"
+  },
+  "approvedScope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reviewed-f25-color-archive.noindex-_qf38q4w/accepted-reviewed-f25-color/scope.json",
+    "sha256": "17a079b004cadef39a01d978a3e7a0c9f725fad50dd3c92d66b7638c7ea658cf",
+    "role": "current-reviewed-f25-color",
+    "signedProduct": "f25c66a94cc73bd803dc31f2edf862e6cdeb0241",
+    "sourceRevision": "add30a15fa6973fcf3d9ccc140a3e88aed784ca4"
+  },
+  "approval": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-29-raycast-controlled-runtime.json",
+    "sha256": "cd850d34362ed2e4638b66bc85b131fbf9e5d09f5989141caf74096f7cc028c3",
+    "date": "2026-10-29"
+  },
+  "tmpDir": {
+    "path": "/private/tmp/rv39-r2-c.noindex-S9TcUS",
+    "identity": {
+      "dev": 16777234,
+      "ino": 662551443,
+      "uid": 501,
+      "mode": 16832,
+      "directory": true
+    }
+  },
+  "environment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52",
+    "TMPDIR": "/private/tmp/rv39-r2-c.noindex-S9TcUS"
+  },
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/reviewed-scenes-rebind.noindex-20261123/runner/scripts/raycast-packaged-desktop-proof.mjs",
+    "--main-display-authorized",
+    "--package-proof=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-KUIzEL/result.json",
+    "--package-proof-sha256=52b9390c3f3df228c7e3b6cc4e21028f7e275e5e1953c9fe9ab665e05622515a",
+    "--playwright-module=/Users/taowang/Library/pnpm/store/v11/links/@playwright/cli/0.1.23/a4b36c5189e958916fbcb33a8a1a079310085d463dfa5f423e04dc63ff907422/node_modules/@playwright/cli/package.json",
+    "--disposable-installed",
+    "--single-install",
+    "--reviewed-installed-color-menu-only",
+    "--reviewed-runtime-approved"
+  ],
+  "startedAt": "2026-11-22T23:49:42.333Z"
+}

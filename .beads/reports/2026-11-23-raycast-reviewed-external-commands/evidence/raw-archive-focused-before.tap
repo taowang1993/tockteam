@@ -1,0 +1,39 @@
+✔ reviewed installed verification admits the current signed package and its exact Main hook positions (5.25275ms)
+✔ reviewed installed verification keeps historical and current package scopes separate (0.249917ms)
+✖ reviewed package derives missing Main only from dist/main.js in its canonical signed ASAR (8.922292ms)
+✔ reviewed installed spawn requires the exact owned view snapshot and preload (6.283958ms)
+✔ reviewed installed proof recognizes only the recorded Search Tabs fetch denial (0.270833ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 415.097875
+
+✖ failing tests:
+
+test at tests/raycast-packaged-desktop-proof.test.ts:1532:1
+✖ reviewed package derives missing Main only from dist/main.js in its canonical signed ASAR (8.922292ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted exception.
+  Actual message: "Cannot read properties of undefined (reading 'sha256')"
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/bundled-installed-matrix.noindex-ZWoKhU/raw-admission-tests-DCWF6N/before/tests/raycast-packaged-desktop-proof.test.ts:1550:10)
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at Test.run (node:internal/test_runner/test:1404:7)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: Cannot read properties of undefined (reading 'sha256')
+        at assertReviewedInstalledPackage (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/bundled-installed-matrix.noindex-ZWoKhU/39cc-admission-review.noindex-TGJKVa/candidate/scripts/raycast-reviewed-installed-proof-scene.mjs:104:36)
+        at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/bundled-installed-matrix.noindex-ZWoKhU/raw-admission-tests-DCWF6N/before/tests/raycast-packaged-desktop-proof.test.ts:1550:29
+        at getActual (node:assert:611:5)
+        at strict.doesNotThrow (node:assert:779:32)
+        at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/bundled-installed-matrix.noindex-ZWoKhU/raw-admission-tests-DCWF6N/before/tests/raycast-packaged-desktop-proof.test.ts:1550:10)
+        at processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at Test.run (node:internal/test_runner/test:1404:7)
+        at Test.processPendingSubtests (node:internal/test_runner/test:969:7),
+    expected: undefined,
+    operator: 'doesNotThrow',
+    diff: 'simple'
+  }

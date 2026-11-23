@@ -4515,6 +4515,28 @@
       },
       "observation": "The disposable signed app ran all three bundled commands across two sessions and eight workers. Both app sessions exited normally. All four focus checks recorded zero focused windows. The copy and backups were removed.",
       "limit": "Twelve external commands last ran together on f25c66a9. Native browser delivery, physical keyboard, VoiceOver and final human acceptance remain open. Two Main IPC sender diagnostics are retained."
+    },
+    "current-39cc-reviewed-external-commands": {
+      "tier": "installed",
+      "status": "partial",
+      "sourceRevision": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+      "verificationCheckout": "e1d769e2272787424498f895c0530846eecdad81",
+      "verificationHarness": "495fb4c262961e575208a505a8a14b59e710aa0b",
+      "clauses": [
+        129
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-reviewed-external-commands/proof.json",
+        "bytes": 69253,
+        "sha256": "51e1a5d5bd7aabb5f3c034cacf57096f97aeacfa4e919538c14e34adc95222b4"
+      },
+      "report": {
+        "path": ".beads/reports/2026-11-23-raycast-reviewed-external-commands/report.md",
+        "bytes": 3699,
+        "sha256": "42f41c7f9aafb6f61907717a8aaa0f8b837908509cd235f6326f9a74b0d3b4af"
+      },
+      "observation": "All 12 selected commands from nine reviewed external builds produced the expected test-data results in three disposable installations. The four rendered views, six expected refusals, a simulated Brew action and a saved-color copy refusal are recorded separately. All three app sessions and their supervisors exited normally.",
+      "limit": "Real provider sessions, native browser delivery, physical keyboard, VoiceOver and final human acceptance remain open. Four short-lived workers in the seven-command batch have host start and close records without individual OS samples."
     }
   },
   "clauses": [
@@ -13810,7 +13832,8 @@
       "otherReceipts": [
         "current-release-gates",
         "current-6f6d-source-package-and-private-install",
-        "current-39cc-installed-bundled-commands"
+        "current-39cc-installed-bundled-commands",
+        "current-39cc-reviewed-external-commands"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13821,7 +13844,7 @@
         "External final acceptance prerequisite; source/tests alone cannot satisfy this clause. Current supplied Oct29 root/command receipts are recorded by parent and are not re-run in this census."
       ],
       "releaseGate": {
-        "remaining": "The three bundled commands passed on signed 39ccba43. Coverage of the twelve selected external commands on this release and the coordinated final Desktop and human checks remain open."
+        "remaining": "All three bundled and twelve selected external commands ran on signed 39ccba43. Native effects, the live provider sample, physical keyboard, VoiceOver and final human acceptance remain open."
       }
     },
     {

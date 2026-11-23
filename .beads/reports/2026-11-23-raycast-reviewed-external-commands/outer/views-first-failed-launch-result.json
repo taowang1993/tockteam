@@ -1,0 +1,45 @@
+{
+  "schema": "private-reviewed-scene-launch-result/v1",
+  "scene": "views",
+  "started": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/reviewed-scenes-current-39cc.noindex-T6v4sP/runs/views/launch-start.json",
+    "bytes": 3503,
+    "sha256": "928143eb80b9d2960656bedc9c0c9d4e855505a5357753eb2358a4aa3379c323"
+  },
+  "finishedAt": "2026-11-22T23:16:52.088Z",
+  "child": {
+    "pid": 26344,
+    "exitCode": 1,
+    "signalCode": null,
+    "closeResult": {
+      "code": 1,
+      "signal": null
+    }
+  },
+  "stdout": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/reviewed-scenes-current-39cc.noindex-T6v4sP/runs/views/runner.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/reviewed-scenes-current-39cc.noindex-T6v4sP/runs/views/runner.stderr.log",
+    "bytes": 905,
+    "sha256": "3b002ff5220c5a95142b4516298a9f5f9d59c51696b598ece07b834c4995658e"
+  },
+  "tmpDir": {
+    "path": "/private/tmp/rv39-v.noindex-wfh8Ic",
+    "identity": {
+      "dev": 16777234,
+      "ino": 661946135,
+      "uid": 501,
+      "mode": 16832,
+      "directory": true
+    },
+    "removedIfEmpty": true,
+    "remainingEntries": []
+  },
+  "processGroupRetired": true,
+  "jitiRemoved": true,
+  "logLimitExceeded": false,
+  "failure": null
+}

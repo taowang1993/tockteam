@@ -1,0 +1,17 @@
+{
+  "scene": "guards",
+  "handle": 48403,
+  "initialChunk": "b4353b",
+  "startedAt": "2026-11-22T23:41:35.264Z",
+  "privateRunDirectory": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/reviewed-scenes-rebind.noindex-20261123/runs/guards",
+  "validation": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/bundled-installed-matrix.noindex-ZWoKhU/preflight-final-guards.json",
+  "outerExit": 0,
+  "terminalChunk": "969c5f",
+  "endedAt": "2026-11-22T23:49:02.788Z",
+  "operatorResult": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/reviewed-scenes-rebind.noindex-20261123/runs/guards/launch-result.json",
+  "ownerRetired": true,
+  "childExit": 0,
+  "failure": null,
+  "remainingTmp": [],
+  "childSignal": null
+}
