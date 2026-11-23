@@ -1,0 +1,34 @@
+{
+  "schema": "tockteam-0ec-private-archive-preparation/v1",
+  "root": "/private/var/tmp/tockteam-0ec-source-suite-w40zEi",
+  "sourceRoot": "/private/var/tmp/tockteam-0ec-source-suite-w40zEi/source",
+  "evidence": "/private/var/tmp/tockteam-0ec-source-suite-w40zEi/evidence",
+  "inventory": "/private/var/tmp/tockteam-0ec-source-suite-w40zEi/suite-input.json",
+  "inventorySha256": "2cb2d60860d1d2759e44aeb2c86bbaf7c5d44d3138b033a5a34b48d1a8e10792",
+  "target": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "status": "prepared-not-executed",
+  "testFiles": 1087,
+  "selectedFiles": 1084,
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "omittedNonTypeScriptTestFiles": 18,
+  "originalPreparation": {
+    "path": "/private/var/tmp/tockteam-0ec-source-suite-w40zEi/preparation.json",
+    "sha256": "97e50a8d3a580838d934cdb627b7086661179251c82eb258e9d925deb4b5cc5b"
+  },
+  "defaultSuiteResult": {
+    "path": "/private/var/tmp/tockteam-0ec-source-suite-w40zEi/evidence/suite-2026-11-23T02-51-24-731Z.json",
+    "sha256": "55718554406a6f339b28df6bd7551d45eb01b217f405a536b4171e53760c17ff"
+  },
+  "defaultSuiteTap": {
+    "path": "/private/var/tmp/tockteam-0ec-source-suite-w40zEi/evidence/suite-2026-11-23T02-51-24-731Z.tap",
+    "sha256": "6f525d0c3182faad6c4cfbb34eec80e207521ee88e5063e27f1ec84c818cf89a"
+  },
+  "supplementCoverage": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release-supplement.noindex-vrXrye/verified-coverage.json",
+    "sha256": "4c909032f903ad4663f8a7528ac6cc6371c25bcfb74138f433e70f55f3255770"
+  }
+}

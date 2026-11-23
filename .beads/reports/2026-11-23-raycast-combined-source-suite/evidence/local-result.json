@@ -1,0 +1,57 @@
+{
+  "phase": "current-release-supplement",
+  "source": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "group": "local",
+  "passed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "stopReason": null,
+  "cleanupError": null,
+  "retired": true,
+  "counts": {
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "cases": [
+    {
+      "path": "tests/raycast-compatibility-matrix.test.ts",
+      "name": "optional local research samples match pinned source and command blobs without executing them"
+    },
+    {
+      "path": "tests/tocktutor-graph-capture-handoff.test.ts",
+      "name": "the actual pinned Playwright CDP failure path creates and cleans only admitted artifacts"
+    },
+    {
+      "path": "tests/trusted-raycast-activation.test.ts",
+      "name": "Host activation remains live beyond fetch body timeout and disposal revokes it"
+    },
+    {
+      "path": "tests/trusted-raycast-package-contract.test.ts",
+      "name": "configured archive preserves all 35 source files and notice/dependency inventory"
+    }
+  ],
+  "missingPasses": [],
+  "receipt": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/suite-current.noindex-c4RYcZ/source-and-default-run.json",
+  "receiptSHA256": "1c896a71e16db431c4816e02683fdafb10f298c1d210c918b1255d3e5dcf143f",
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/suite-current.noindex-c4RYcZ/case-local-0XWbnc/suite.tap",
+  "stdoutSHA256": "2cc551ef536ee831139330b5e1180f7531ff09677fda4cf440bae0ee353e539a",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/suite-current.noindex-c4RYcZ/case-local-0XWbnc/stderr.log",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tmp": "/private/var/tmp/tt-root.noindex-7MUj5t",
+  "tmpIdentity": {
+    "dev": 16777234,
+    "ino": 665761248,
+    "uid": 501,
+    "mode": 16832
+  },
+  "temporaryEntries": 0,
+  "temporaryDisposition": "Held for removal after outer process observation",
+  "expected": 4,
+  "defaultTapSHA256": "6f525d0c3182faad6c4cfbb34eec80e207521ee88e5063e27f1ec84c818cf89a"
+}

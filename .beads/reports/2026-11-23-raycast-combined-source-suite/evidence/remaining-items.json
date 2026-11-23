@@ -1,0 +1,110 @@
+{
+  "at": "2026-11-23T00:58:14.543Z",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "allFamilies": 39,
+  "byFamilyStatus": {
+    "closed": 28,
+    "in_progress": 10,
+    "open": 1
+  },
+  "remainingFamilies": 11,
+  "remainingIndividualItems": 19,
+  "remainingRecords": 27,
+  "leaves": [
+    {
+      "id": "tockteam-qwzg.8.2.15",
+      "title": "Implement Owned Confirmation Dialogs and Remembered Choices",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.2.18",
+      "title": "Edit Preferences for Installed Extensions",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.2.20",
+      "title": "Open an Extension’s Preferences From Its Command",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.5",
+      "title": "Complete Picker Search, Persistence and Rich Keyboard Behavior",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.6.5",
+      "title": "Choose Full-Day or Timed Dates",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.6.6",
+      "title": "Parse Date Phrases and Offer Date Suggestions",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.4",
+      "title": "Reconcile Remaining Tinycast Coverage and Source Ownership",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.5",
+      "title": "Conduct Raycast Compatibility to Verified Completion",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.8",
+      "title": "Render Bounded Detail Markdown and Metadata",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.9.1",
+      "title": "Support HTTP(S) Open Actions and Their Legacy Name",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.9.19",
+      "title": "Move Owned File Targets to Trash Through Acknowledged Actions",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.9.20",
+      "title": "Verify Trash Actions With Simulated Batch Responses",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.9.31",
+      "title": "Search and Choose Current Extension Actions",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.13.9.1",
+      "title": "Choose Installed Commands as Search Fallbacks",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.13.10",
+      "title": "Open Installed Commands From TockTeam Links",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.14.2.1",
+      "title": "Verify Native Mac Menu Presentation and Keyboard Behavior",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.33",
+      "title": "Complete Owned Selected-Text Reads",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.34",
+      "title": "Complete Owned Finder Selection Reads",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.35",
+      "title": "Complete Owned Clipboard Paste",
+      "status": "in_progress"
+    }
+  ]
+}

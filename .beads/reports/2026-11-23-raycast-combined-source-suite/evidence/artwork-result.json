@@ -1,0 +1,61 @@
+{
+  "phase": "current-release-supplement",
+  "source": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "group": "artwork",
+  "passed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "stopReason": null,
+  "cleanupError": null,
+  "retired": true,
+  "counts": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "cases": [
+    {
+      "path": "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+      "name": "native menu artwork decodes and paints bounded pixels by appearance"
+    },
+    {
+      "path": "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+      "name": "fixed first-party SVG arcs Sink pixel coverage"
+    },
+    {
+      "path": "tests/user-raycast-svg-curved-outline-native.test.ts",
+      "name": "opt-in fixed CoreGraphics path geometry is captured without rendering"
+    },
+    {
+      "path": "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+      "name": "opt-in fixed first-party CoreGraphics fill coverage characterization"
+    },
+    {
+      "path": "tests/user-raycast-svg-text-render-native.test.ts",
+      "name": "first-party SVG text produces native pixels through the Host walker"
+    }
+  ],
+  "missingPasses": [],
+  "receipt": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/suite-current.noindex-c4RYcZ/source-and-default-run.json",
+  "receiptSHA256": "1c896a71e16db431c4816e02683fdafb10f298c1d210c918b1255d3e5dcf143f",
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/suite-current.noindex-c4RYcZ/case-artwork-QZ0c6b/suite.tap",
+  "stdoutSHA256": "6f77ad4879272e512c93c46ffae4aae57e319bf9ac5eb1aabca1bf65c1cfe22b",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/suite-current.noindex-c4RYcZ/case-artwork-QZ0c6b/stderr.log",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tmp": "/private/var/tmp/tt-root.noindex-axZucB",
+  "tmpIdentity": {
+    "dev": 16777234,
+    "ino": 665761250,
+    "uid": 501,
+    "mode": 16832
+  },
+  "temporaryEntries": 0,
+  "temporaryDisposition": "Held for removal after outer process observation",
+  "expected": 5,
+  "defaultTapSHA256": "6f525d0c3182faad6c4cfbb34eec80e207521ee88e5063e27f1ec84c818cf89a"
+}

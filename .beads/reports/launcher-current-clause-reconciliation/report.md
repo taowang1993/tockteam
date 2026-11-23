@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+The 0ec1988e source suite and identified rechecks recorded 7,625 passes, 13 remaining skips and three held files. [Source suite](../2026-11-23-raycast-combined-source-suite/report.md)
+
 The packaged extension worker updated standalone and selected-row Details in the signed renderer. The busy indicator left when the command finished or the user selected an idle row. [Packaged Detail runtime](../2026-11-23-raycast-packaged-detail-worker/report.md)
 
 The combined search and Detail renderer is now in the signed 0ec1988e Mac build. Both full builds reproduced 208 files. The archived renderer and stylesheet match the Chromium verification, and macOS checked the signature. [Signed Mac build](../2026-11-23-raycast-combined-mac-build/report.md)

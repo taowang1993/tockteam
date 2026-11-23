@@ -1,0 +1,71 @@
+{
+  "phase": "suite-archived-modes",
+  "configDigest": "63ffb66207b62c756357b9383149832e5c7aebc1061479e2f777361bf062f8d6",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/suite-current.noindex-c4RYcZ/prepare-git-modes.mjs",
+  "workerSha256": "3cec9d815527c9b850f0972b7ec9bb3deaa5195add0b0b0fb9d1022e5f73463c",
+  "arguments": [],
+  "started": "2026-11-23T02:49:55.448Z",
+  "ended": "2026-11-23T02:51:09.438Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-suite-archived-modes-Upz8su",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-suite-archived-modes-Upz8su/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 71490,
+      "ppid": 71481,
+      "pgid": 71490,
+      "start": "Mon Nov 23 10:49:55 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 71498,
+      "ppid": 71490,
+      "pgid": 71490,
+      "start": "Mon Nov 23 10:49:55 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 71499,
+      "ppid": 71490,
+      "pgid": 71490,
+      "start": "Mon Nov 23 10:49:55 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 71691,
+      "ppid": 71490,
+      "pgid": 71490,
+      "start": "Mon Nov 23 10:50:15 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 71692,
+      "ppid": 71490,
+      "pgid": 71490,
+      "start": "Mon Nov 23 10:50:15 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 72258,
+      "ppid": 71490,
+      "pgid": 71490,
+      "start": "Mon Nov 23 10:51:09 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-suite-archived-modes-Upz8su/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-suite-archived-modes-Upz8su/stderr.log"
+}

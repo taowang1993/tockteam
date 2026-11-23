@@ -1,0 +1,15 @@
+{
+  "file": "tests/user-raycast-helper-modes.test.ts",
+  "name": "source setuid, setgid and sticky modes cannot replace a reviewed candidate",
+  "source": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "testPassed": true,
+  "code": 0,
+  "signal": null,
+  "output": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/suite-current.noindex-c4RYcZ/mode-control-d2Fpbe",
+  "tmp": "/private/var/tmp/tt-modes.noindex-XGbRVI",
+  "tmpOriginalGroup": 0,
+  "tmpEffectiveGroup": 20,
+  "initialOwner": 501,
+  "residue": [],
+  "tmpRemoved": true
+}

@@ -4608,6 +4608,20 @@
         "sha256": "354f647f8e5832a7f506e4fec008180668b7ec33d6f4822ad27246d5360f530f"
       },
       "observation": "A first-party command in the signed Node/SDK worker sent genuine standalone and selected-row updates to the shipped renderer. The normal desktop and human checks remain open."
+    },
+    "combined-renderer-and-worker-source-suite": {
+      "tier": "source-suite",
+      "status": "partial",
+      "sourceRevision": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+      "clauses": [
+        128
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-combined-source-suite/proof.json",
+        "bytes": 17703,
+        "sha256": "897092760f288c59966f746883eecf3a7d015d00b4f605709b6bf846c3eee514"
+      },
+      "observation": "The source archive and identified rechecks account for 7,625 distinct passes and 13 remaining skips. Three files were held. The original default run and its three environment-dependent failures are retained."
     }
   },
   "clauses": [
@@ -13847,7 +13861,8 @@
         "current-6f6d-source-package-and-private-install",
         "current-49dd-source-build-stage-and-notices",
         "current-39cc-source-build-stage-and-notices",
-        "signed-search-and-detail-renderer"
+        "signed-search-and-detail-renderer",
+        "combined-renderer-and-worker-source-suite"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13858,7 +13873,7 @@
         "External final acceptance prerequisite; source/tests alone cannot satisfy this clause. Current supplied Oct29 root/command receipts are recorded by parent and are not re-run in this census."
       ],
       "releaseGate": {
-        "remaining": "The 39cc source, build and stage checks passed. Thirteen cases remain skipped and three files were held. The shared installed release and human checks remain open."
+        "remaining": "On 0ec1988e the eligible suite and matched rechecks passed 7,625 distinct cases. Thirteen remain skipped and three files were held. The signed build and stage have separate verification. The normal installed launch and human checks remain open."
       }
     },
     {

@@ -1,0 +1,115 @@
+{
+  "workerSHA256": "b4af878b140b2429ff89fcc4fa4ebdc1d6f2831ef51991b44203e9009b943b80",
+  "reviewPlanSHA256": "509a7713e75a7e24c847bf2ebc601a8e8ea5d6ac8fe6b03dc5e545ebe1572678",
+  "schema": "tockteam-private-suite-cleanup-complete/v1",
+  "mode": "apply",
+  "outcomes": [
+    {
+      "name": "private-tree-inode-prewalk",
+      "status": "verified",
+      "repeatedInodeGroups": 11,
+      "repeatedPaths": 22,
+      "unlinkAccounting": "nlink must equal original minus this helper’s observed unlinks; ctime must equal the last observed post-unlink identity"
+    },
+    {
+      "name": "full-source-suite-phase-tmp",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-full-source-suite-QO9V68/tmp",
+      "status": "removed"
+    },
+    {
+      "name": "current-suite-prepare-phase-tmp",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-current-suite-prepare-Afm1JG/tmp",
+      "status": "removed"
+    },
+    {
+      "name": "canonical-checkout-controls-phase-tmp",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-canonical-checkout-controls-C9rLkZ/tmp",
+      "status": "removed"
+    },
+    {
+      "name": "full-default-suite-scratch",
+      "path": "/private/var/tmp/tt-root.noindex-ONLrXR",
+      "status": "removed",
+      "entries": 1491,
+      "root": {
+        "dev": 16777234,
+        "ino": 664389370,
+        "uid": 501,
+        "mode": 448,
+        "birthtimeMs": 1795402284733,
+        "mtimeMs": 1795402691166,
+        "entries": 219,
+        "nlink": 221
+      }
+    },
+    {
+      "name": "failed-cow-preparation-archive",
+      "path": "/private/var/tmp/tockteam-0ec-source-suite-fdQ5lV",
+      "status": "removed",
+      "entries": 19233,
+      "root": {
+        "dev": 16777234,
+        "ino": 663932985,
+        "uid": 501,
+        "mode": 448
+      }
+    },
+    {
+      "name": "cohort-first-party-fixture-scratch",
+      "path": "/private/var/tmp/tt-root.noindex-mJLyNr",
+      "status": "removed",
+      "entries": 1594,
+      "root": {
+        "dev": 16777234,
+        "ino": 665761256,
+        "uid": 501,
+        "mode": 448,
+        "entries": 24
+      }
+    },
+    {
+      "name": "local-empty-test-temp",
+      "path": "/private/var/tmp/tt-root.noindex-7MUj5t",
+      "status": "removed",
+      "entries": 1,
+      "root": {
+        "dev": 16777234,
+        "ino": 665761248,
+        "uid": 501,
+        "mode": 448,
+        "entries": 0
+      }
+    },
+    {
+      "name": "artwork-empty-test-temp",
+      "path": "/private/var/tmp/tt-root.noindex-axZucB",
+      "status": "removed",
+      "entries": 1,
+      "root": {
+        "dev": 16777234,
+        "ino": 665761250,
+        "uid": 501,
+        "mode": 448,
+        "entries": 0
+      }
+    }
+  ],
+  "preserve": [
+    {
+      "path": "/private/var/tmp/tockteam-0ec-source-suite-w40zEi",
+      "reason": "accepted preparation, source tree, failed full-suite TAP and result are evidence"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/suite-current.noindex-c4RYcZ/case-cohort-0UgQK6",
+      "reason": "preserve case result/TAP/stderr records"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/suite-current.noindex-c4RYcZ/case-local-0XWbnc",
+      "reason": "preserve case result/TAP/stderr records"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/suite-current.noindex-c4RYcZ/case-artwork-QZ0c6b",
+      "reason": "preserve case result/TAP/stderr records"
+    }
+  ]
+}

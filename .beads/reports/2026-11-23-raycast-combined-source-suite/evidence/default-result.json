@@ -1,0 +1,75 @@
+{
+  "schema": "tockteam-0ec-private-archive-source-suite-result/v1",
+  "target": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "preparation": {
+    "path": "/private/var/tmp/tockteam-0ec-source-suite-w40zEi/preparation.json",
+    "sha256": "97e50a8d3a580838d934cdb627b7086661179251c82eb258e9d925deb4b5cc5b",
+    "inventory": "/private/var/tmp/tockteam-0ec-source-suite-w40zEi/suite-input.json",
+    "inventorySha256": "2cb2d60860d1d2759e44aeb2c86bbaf7c5d44d3138b033a5a34b48d1a8e10792"
+  },
+  "sourceRoot": "/private/var/tmp/tockteam-0ec-source-suite-w40zEi/source",
+  "stagedNode": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "realpath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "privateCOWCopy": "/private/var/tmp/tockteam-0ec-source-suite-w40zEi/source/.stage/node-runtime/bin/node"
+  },
+  "startedAt": "2026-11-23T02:51:24.736Z",
+  "endedAt": "2026-11-23T02:58:11.558Z",
+  "elapsedMs": 406822,
+  "selectedFiles": 1084,
+  "testFiles": 1087,
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-concurrency=4",
+      "--test-timeout=90000",
+      "--test-reporter=tap",
+      "<1084 inventory paths>"
+    ],
+    "cwd": "/private/var/tmp/tockteam-0ec-source-suite-w40zEi/source",
+    "homePreserved": true,
+    "privateTmp": "/private/var/tmp/tt-root.noindex-ONLrXR"
+  },
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "childGroupRetired": true,
+  "tap": {
+    "summaryPresent": true,
+    "counts": {
+      "tests": 7638,
+      "pass": 7586,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "countTotal": 7638,
+    "exitCode": 1,
+    "stderrBytes": 0,
+    "stdout": "/private/var/tmp/tockteam-0ec-source-suite-w40zEi/evidence/suite-2026-11-23T02-51-24-731Z.tap",
+    "stderr": "/private/var/tmp/tockteam-0ec-source-suite-w40zEi/evidence/suite-2026-11-23T02-51-24-731Z.stderr"
+  },
+  "integrity": {
+    "all1087TestInputsUnchanged": true,
+    "all208DistEntriesUnchanged": true
+  },
+  "temporary": {
+    "directory": "/private/var/tmp/tt-root.noindex-ONLrXR",
+    "initiallyOwned": true,
+    "entriesRemaining": 219,
+    "emptyDirectoryRemoved": false,
+    "cleanupError": null
+  }
+}

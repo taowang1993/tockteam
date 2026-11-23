@@ -1,0 +1,183 @@
+{
+  "phase": "checkout-directory-controls",
+  "configDigest": "9047bc1cef52558b488ef9fc66d06c3b82f6b7b1b3d61661d03ccc414a3bbc5a",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/suite-current.noindex-c4RYcZ/checkout-controls-directories.mjs",
+  "workerSha256": "c7bc4f40dbd1f46aa69901087890b99736af92d4c0a87a4be1efa01aa6bcac55",
+  "arguments": [],
+  "started": "2026-11-23T03:02:56.021Z",
+  "ended": "2026-11-23T03:03:05.001Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-checkout-directory-controls-1ymOXx",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-checkout-directory-controls-1ymOXx/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 22,
+  "actors": [
+    {
+      "pid": 97299,
+      "ppid": 97289,
+      "pgid": 97299,
+      "start": "Mon Nov 23 11:02:56 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 97314,
+      "ppid": 97299,
+      "pgid": 97299,
+      "start": "Mon Nov 23 11:02:56 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 97346,
+      "ppid": 97299,
+      "pgid": 97299,
+      "start": "Mon Nov 23 11:02:56 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 97369,
+      "ppid": 97299,
+      "pgid": 97299,
+      "start": "Mon Nov 23 11:02:56 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 97394,
+      "ppid": 97299,
+      "pgid": 97299,
+      "start": "Mon Nov 23 11:02:56 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 97417,
+      "ppid": 97299,
+      "pgid": 97299,
+      "start": "Mon Nov 23 11:02:57 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 97443,
+      "ppid": 97299,
+      "pgid": 97299,
+      "start": "Mon Nov 23 11:02:57 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 97467,
+      "ppid": 97299,
+      "pgid": 97299,
+      "start": "Mon Nov 23 11:02:57 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 97481,
+      "ppid": 97299,
+      "pgid": 97481,
+      "start": "Mon Nov 23 11:02:57 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 97483,
+      "ppid": 97481,
+      "pgid": 97481,
+      "start": "Mon Nov 23 11:02:57 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 97484,
+      "ppid": 97481,
+      "pgid": 97481,
+      "start": "Mon Nov 23 11:02:57 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 97493,
+      "ppid": 97483,
+      "pgid": 97493,
+      "start": "Mon Nov 23 11:02:58 2026",
+      "program": "/private/var/tmp/tt-checkout-controls-tmp-0E9Hlf/tockteam-historical-eIRkoj/node"
+    },
+    {
+      "pid": 97518,
+      "ppid": 97299,
+      "pgid": 97299,
+      "start": "Mon Nov 23 11:02:58 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 97597,
+      "ppid": 97493,
+      "pgid": 97493,
+      "start": "Mon Nov 23 11:03:01 2026",
+      "program": "/private/var/tmp/tt-checkout-controls-tmp-0E9Hlf/tockteam-historical-eIRkoj/node"
+    },
+    {
+      "pid": 97598,
+      "ppid": 97597,
+      "pgid": 97493,
+      "start": "Mon Nov 23 11:03:01 2026",
+      "program": "/private/var/tmp/tt-checkout-controls-tmp-0E9Hlf/tockteam-historical-eIRkoj/node"
+    },
+    {
+      "pid": 97649,
+      "ppid": 97299,
+      "pgid": 97299,
+      "start": "Mon Nov 23 11:03:03 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 97675,
+      "ppid": 97299,
+      "pgid": 97299,
+      "start": "Mon Nov 23 11:03:03 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 97700,
+      "ppid": 97299,
+      "pgid": 97299,
+      "start": "Mon Nov 23 11:03:03 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 97725,
+      "ppid": 97299,
+      "pgid": 97299,
+      "start": "Mon Nov 23 11:03:03 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 97777,
+      "ppid": 97299,
+      "pgid": 97299,
+      "start": "Mon Nov 23 11:03:04 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 97799,
+      "ppid": 97299,
+      "pgid": 97299,
+      "start": "Mon Nov 23 11:03:04 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 97801,
+      "ppid": 97799,
+      "pgid": 97299,
+      "start": "Mon Nov 23 11:03:04 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-checkout-directory-controls-1ymOXx/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-checkout-directory-controls-1ymOXx/stderr.log"
+}
