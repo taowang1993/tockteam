@@ -1,0 +1,57 @@
+{
+  "phase": "verify-signature",
+  "configDigest": "1e2a8ed44ad2e06ed5e1f2f04593b2e5921a90e7ee48de22e6d56ff64daf83f3",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/verify-new-signed-app.mjs",
+  "workerSha256": "32485aad36786e1156f73a1901357dc778e4d65fdf7745856b739a91acbe174c",
+  "arguments": [],
+  "started": "2026-11-23T02:13:52.788Z",
+  "ended": "2026-11-23T02:14:09.362Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-verify-signature-5RbmNL",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-verify-signature-5RbmNL/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 4,
+  "actors": [
+    {
+      "pid": 66547,
+      "ppid": 66538,
+      "pgid": 66547,
+      "start": "Mon Nov 23 10:13:52 2026",
+      "program": "<defunct>"
+    },
+    {
+      "pid": 66550,
+      "ppid": 66547,
+      "pgid": 66547,
+      "start": "Mon Nov 23 10:13:52 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 66690,
+      "ppid": 66547,
+      "pgid": 66547,
+      "start": "Mon Nov 23 10:14:07 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 66700,
+      "ppid": 66547,
+      "pgid": 66547,
+      "start": "Mon Nov 23 10:14:08 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-verify-signature-5RbmNL/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-verify-signature-5RbmNL/stderr.log"
+}

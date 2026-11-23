@@ -1,0 +1,281 @@
+{
+  "date": "2026-11-23",
+  "source": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "localApp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/package/runs/run-0AYnW4/output/mac-arm64/TockTeam Desktop.app",
+  "version": "0.1.14",
+  "architecture": "arm64",
+  "archiveSHA256": "6e37b4cc33971ea4a1b1044a8ac705b8b53f97e9d6089fccff988ae04292f170",
+  "bundleSHA256": "d8f6b5f02915c55657aa764dcd876dff29e2ad2e92d7254d44351aba48180145",
+  "adHoc": true,
+  "notarized": false,
+  "launchedDuringPackage": false,
+  "installedDuringPackage": false,
+  "priorSigned": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "checkedSourceInputs": 2165,
+  "betterSidebarInputs": 152,
+  "reproducibleFullDistributionFiles": 208,
+  "oldAndNewPackageDistFiles": 150,
+  "byteIdenticalPackageDistFiles": 146,
+  "registeredAssets": 66,
+  "allAssetsVerified": true,
+  "licenseBodiesChecked": 47,
+  "noticeSourcePrefixesChanged": 46,
+  "sourceMapPaths": 194,
+  "changedEmbeddedSources": [
+    "../src/launcher.ts",
+    "../src/user-raycast-renderer.ts"
+  ],
+  "currentRendererMatchesBrowser": true,
+  "currentStylesMatchBrowser": true,
+  "searchTests": 145,
+  "detailTests": 177,
+  "tsProjectSize": 1636,
+  "typescriptDiagnostics": 0,
+  "prelaunchFailure": "The first supervisor invocation parsed a truncated hash display as its expected configuration digest and stopped before starting a worker. The direct digest read was corrected.",
+  "originalRuns": [
+    {
+      "phase": "initial-export",
+      "status": 0,
+      "actorsObserved": 4,
+      "retired": true,
+      "privateTempRetiredByOriginal": true,
+      "evidence": {
+        "path": "evidence/initial-export-processes.json",
+        "bytes": 3051,
+        "sha256": "8963d79de71536fae18a45b5ac77aa735cf91e55557274cb668e01196a34a74b"
+      }
+    },
+    {
+      "phase": "initial-build-one",
+      "status": 0,
+      "actorsObserved": 19,
+      "retired": true,
+      "privateTempRetiredByOriginal": true,
+      "evidence": {
+        "path": "evidence/initial-build-one-processes.json",
+        "bytes": 5890,
+        "sha256": "a559013492fa26b23536516fb1fda5db5538c4f51518a1fa02fb8bbf307eae69"
+      }
+    },
+    {
+      "phase": "initial-build-two",
+      "status": 0,
+      "actorsObserved": 19,
+      "retired": true,
+      "privateTempRetiredByOriginal": true,
+      "evidence": {
+        "path": "evidence/initial-build-two-processes.json",
+        "bytes": 5848,
+        "sha256": "49efbdaa7ce4d7a94aa11128ee4970fc7e70812251b1d63a641ba18bb3866ced"
+      }
+    },
+    {
+      "phase": "initial-comparison",
+      "status": 0,
+      "actorsObserved": 1,
+      "retired": true,
+      "privateTempRetiredByOriginal": true,
+      "evidence": {
+        "path": "evidence/initial-comparison-processes.json",
+        "bytes": 2660,
+        "sha256": "5a44ae8e8937f5103653655c216ac40d7e0fa00578a593c9fb5cba1a865ccaab"
+      }
+    },
+    {
+      "phase": "private-dependencies",
+      "status": 0,
+      "actorsObserved": 7,
+      "retired": true,
+      "privateTempRetiredByOriginal": true,
+      "evidence": {
+        "path": "evidence/private-dependencies-processes.json",
+        "bytes": 3511,
+        "sha256": "a0b70d724f0590052fe267ea1c10b75ee3fb2accebd62ebb13fd55b693315db2"
+      }
+    },
+    {
+      "phase": "build-one",
+      "status": 0,
+      "actorsObserved": 20,
+      "retired": true,
+      "privateTempRetiredByOriginal": true,
+      "evidence": {
+        "path": "evidence/build-one-processes.json",
+        "bytes": 5913,
+        "sha256": "0f5dd170eea6142fe98982b2c5a0d75e1fff008ed7fa234351cce8b9e84213a2"
+      }
+    },
+    {
+      "phase": "build-two",
+      "status": 0,
+      "actorsObserved": 19,
+      "retired": true,
+      "privateTempRetiredByOriginal": true,
+      "evidence": {
+        "path": "evidence/build-two-processes.json",
+        "bytes": 6331,
+        "sha256": "c4b967316f10394137bee758654ce7f795d3e643a205b14cf8edbbbc3f1b628f"
+      }
+    },
+    {
+      "phase": "final-comparison",
+      "status": 0,
+      "actorsObserved": 1,
+      "retired": true,
+      "privateTempRetiredByOriginal": true,
+      "evidence": {
+        "path": "evidence/final-comparison-processes.json",
+        "bytes": 2646,
+        "sha256": "8240af497779f58cdb1252d8cfaf2dca7a6efd31585af9a91c792df7fad75b5e"
+      }
+    },
+    {
+      "phase": "builder-platform-error",
+      "status": 1,
+      "actorsObserved": 2,
+      "retired": true,
+      "privateTempRetiredByOriginal": false,
+      "evidence": {
+        "path": "evidence/builder-platform-error-processes.json",
+        "bytes": 3270,
+        "sha256": "94c89532fe6d7520e823ff2fd3d4bd6eebb00da3ec8714fcb434f411520b63e2"
+      },
+      "error": {
+        "path": "evidence/builder-platform-error-failure.json",
+        "sha256": "c5559dda6b11de9ed1eb2482a2e7979d7d2f5d2047e234e28103ee4f6efcd6ce"
+      }
+    },
+    {
+      "phase": "existing-directory-error",
+      "status": 1,
+      "actorsObserved": 1,
+      "retired": true,
+      "privateTempRetiredByOriginal": false,
+      "evidence": {
+        "path": "evidence/existing-directory-error-processes.json",
+        "bytes": 3139,
+        "sha256": "595d4c3793a04ab7ecc43918620b9687aaee0b5da1423715e48c4fbad7a8391f"
+      },
+      "error": {
+        "path": "evidence/existing-directory-error-failure.json",
+        "sha256": "09512b102248326eeef1c35376e762a7b0a1faf84748062d73a3b455f255dea5"
+      }
+    },
+    {
+      "phase": "package",
+      "status": 0,
+      "actorsObserved": 3,
+      "retired": true,
+      "privateTempRetiredByOriginal": true,
+      "evidence": {
+        "path": "evidence/package-processes.json",
+        "bytes": 3365,
+        "sha256": "1a586ffabd9ad2ec3545dedd27ce9b9b70105b7df491d39f8e40dcdafb8a28be"
+      }
+    },
+    {
+      "phase": "independent-signature",
+      "status": 0,
+      "actorsObserved": 4,
+      "retired": true,
+      "privateTempRetiredByOriginal": true,
+      "evidence": {
+        "path": "evidence/independent-signature-processes.json",
+        "bytes": 3135,
+        "sha256": "c53fe85424b09227d0970643ac4e1471c6ae0dcfac806502d6de83420c5b6a44"
+      }
+    }
+  ],
+  "evidence": {
+    "build": {
+      "path": "evidence/build.json",
+      "bytes": 113492,
+      "sha256": "d8c624289e6470d28b16945b8c7440e7bbb45555dd2d261b90338afc944e40ab"
+    },
+    "source-archive": {
+      "path": "evidence/source-archive.json",
+      "bytes": 462475,
+      "sha256": "a1e93bbef97ba60d593a8332b8a5218bbb03eb038f24ddd995b0c18ce1c92b34"
+    },
+    "signed-package": {
+      "path": "evidence/signed-package.json",
+      "bytes": 47058,
+      "sha256": "4e569a3e8a64e264a385c34c029293e56f1f0eecc685bcfb334cf9fa23ec8d85"
+    },
+    "signature-and-archive": {
+      "path": "evidence/signature-and-archive.json",
+      "bytes": 3715,
+      "sha256": "9bc15ba6c12dc21fd7fff3677d84923defe3e3a9266f23a318e4897d2d144437"
+    },
+    "deployed-files-and-notices": {
+      "path": "evidence/deployed-files-and-notices.json",
+      "bytes": 1362,
+      "sha256": "ff8d187fd5139d6647cead5b7297e6672eb2608697a2ad33f1f3c29d4d18d3bf"
+    },
+    "temporary-directory-cleanup": {
+      "path": "evidence/temporary-directory-cleanup.json",
+      "bytes": 2291,
+      "sha256": "aef77ca3f1a2ad80bd1b2d0d152f332746ebdf89881e2c9648be6b51576f7bdf"
+    },
+    "initial-export-processes": {
+      "path": "evidence/initial-export-processes.json",
+      "bytes": 3051,
+      "sha256": "8963d79de71536fae18a45b5ac77aa735cf91e55557274cb668e01196a34a74b"
+    },
+    "initial-build-one-processes": {
+      "path": "evidence/initial-build-one-processes.json",
+      "bytes": 5890,
+      "sha256": "a559013492fa26b23536516fb1fda5db5538c4f51518a1fa02fb8bbf307eae69"
+    },
+    "initial-build-two-processes": {
+      "path": "evidence/initial-build-two-processes.json",
+      "bytes": 5848,
+      "sha256": "49efbdaa7ce4d7a94aa11128ee4970fc7e70812251b1d63a641ba18bb3866ced"
+    },
+    "initial-comparison-processes": {
+      "path": "evidence/initial-comparison-processes.json",
+      "bytes": 2660,
+      "sha256": "5a44ae8e8937f5103653655c216ac40d7e0fa00578a593c9fb5cba1a865ccaab"
+    },
+    "private-dependencies-processes": {
+      "path": "evidence/private-dependencies-processes.json",
+      "bytes": 3511,
+      "sha256": "a0b70d724f0590052fe267ea1c10b75ee3fb2accebd62ebb13fd55b693315db2"
+    },
+    "build-one-processes": {
+      "path": "evidence/build-one-processes.json",
+      "bytes": 5913,
+      "sha256": "0f5dd170eea6142fe98982b2c5a0d75e1fff008ed7fa234351cce8b9e84213a2"
+    },
+    "build-two-processes": {
+      "path": "evidence/build-two-processes.json",
+      "bytes": 6331,
+      "sha256": "c4b967316f10394137bee758654ce7f795d3e643a205b14cf8edbbbc3f1b628f"
+    },
+    "final-comparison-processes": {
+      "path": "evidence/final-comparison-processes.json",
+      "bytes": 2646,
+      "sha256": "8240af497779f58cdb1252d8cfaf2dca7a6efd31585af9a91c792df7fad75b5e"
+    },
+    "builder-platform-error-processes": {
+      "path": "evidence/builder-platform-error-processes.json",
+      "bytes": 3270,
+      "sha256": "94c89532fe6d7520e823ff2fd3d4bd6eebb00da3ec8714fcb434f411520b63e2"
+    },
+    "existing-directory-error-processes": {
+      "path": "evidence/existing-directory-error-processes.json",
+      "bytes": 3139,
+      "sha256": "595d4c3793a04ab7ecc43918620b9687aaee0b5da1423715e48c4fbad7a8391f"
+    },
+    "package-processes": {
+      "path": "evidence/package-processes.json",
+      "bytes": 3365,
+      "sha256": "1a586ffabd9ad2ec3545dedd27ce9b9b70105b7df491d39f8e40dcdafb8a28be"
+    },
+    "independent-signature-processes": {
+      "path": "evidence/independent-signature-processes.json",
+      "bytes": 3135,
+      "sha256": "c53fe85424b09227d0970643ac4e1471c6ae0dcfac806502d6de83420c5b6a44"
+    }
+  }
+}

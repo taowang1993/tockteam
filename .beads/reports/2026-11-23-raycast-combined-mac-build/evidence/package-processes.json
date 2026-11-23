@@ -1,0 +1,55 @@
+{
+  "phase": "package-run",
+  "configDigest": "039d1971389d3b360f7f98ef5bdcd2252d26630a71499302e2e82224398a4237",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/package-owned-run.mjs",
+  "workerSha256": "9d4c11c6638ae39f84f17b8cfc833979d9ebae1dcf8a3056c5f8f0f459f5a1aa",
+  "arguments": [
+    "--build-input",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/build/receipts-cow/accepted-build-input.json",
+    "--build-input-sha256",
+    "d8c624289e6470d28b16945b8c7440e7bbb45555dd2d261b90338afc944e40ab"
+  ],
+  "started": "2026-11-23T02:07:59.525Z",
+  "ended": "2026-11-23T02:11:35.274Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-package-run-sZMjk0",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-package-run-sZMjk0/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 64320,
+      "ppid": 64311,
+      "pgid": 64320,
+      "start": "Mon Nov 23 10:07:59 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 65589,
+      "ppid": 64320,
+      "pgid": 64320,
+      "start": "Mon Nov 23 10:10:10 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 66055,
+      "ppid": 64320,
+      "pgid": 64320,
+      "start": "Mon Nov 23 10:10:56 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-package-run-sZMjk0/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-package-run-sZMjk0/stderr.log"
+}

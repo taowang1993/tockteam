@@ -1,0 +1,29 @@
+{
+  "productCommit": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/build/receipts-cow/accepted-build-input.json",
+  "sha256": "d8c624289e6470d28b16945b8c7440e7bbb45555dd2d261b90338afc944e40ab",
+  "reproducibleFiles": 208,
+  "previouslyDeployedFiles": 157,
+  "unchangedDeployedFiles": 153,
+  "changedDeployedFiles": [
+    "launcher.css",
+    "launcher.js",
+    "launcher.js.map",
+    "user-raycast/third-party-notices/inventory.json"
+  ],
+  "rendererMatchesBrowserEvidence": true,
+  "styleMatchesBrowserEvidence": true,
+  "sourceMapPathsUnchanged": true,
+  "sourceMapSources": 194,
+  "changedEmbeddedSources": [
+    "../src/launcher.ts",
+    "../src/user-raycast-renderer.ts"
+  ],
+  "notices": {
+    "total": 47,
+    "recordedSourcePaths": 46,
+    "supplemental": 1,
+    "verifiedFiles": 47
+  },
+  "noticeChange": "The absolute build source prefix changed from the ordinary checkout to the local source export. All package fields, relative source paths, license bodies and supplemental notice files match the earlier signed app input."
+}

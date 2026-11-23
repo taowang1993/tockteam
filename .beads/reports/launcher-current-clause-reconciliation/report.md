@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+The combined search and Detail renderer is now in the signed 0ec1988e Mac build. Both full builds reproduced 208 files. The archived renderer and stylesheet match the Chromium verification, and macOS checked the signature. [Signed Mac build](../2026-11-23-raycast-combined-mac-build/report.md)
+
 Standalone and selected Details now keep existing Markdown visible under a named progress bar. The source and Chromium checks cover dark and light mode. [Detail loading progress](../2026-11-23-raycast-detail-loading/report.md)
 
 Root search now waits for input-method composition to finish before sending text to providers or installed fallbacks. The production-renderer comparison and 145 related tests cover the committed query and ordinary refresh. [Root search composition](../2026-11-23-raycast-root-search-composition/report.md)

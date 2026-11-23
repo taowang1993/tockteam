@@ -1,0 +1,164 @@
+{
+  "phase": "cow-second",
+  "configDigest": "60deebf4f3c46a00591cc34faa4bf288667c6eb21dba6b7ac467ad4a8f905503",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/build/reproducible-build-cow.mjs",
+  "workerSha256": "77fbed0ab99a2d792847db8be582e0e2c8887eb67c0f6588677d454a3cb842d0",
+  "arguments": [
+    "build2"
+  ],
+  "started": "2026-11-23T01:56:12.380Z",
+  "ended": "2026-11-23T01:56:25.065Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-cow-second-fTPFA0",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-cow-second-fTPFA0/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 19,
+  "actors": [
+    {
+      "pid": 62310,
+      "ppid": 62301,
+      "pgid": 62310,
+      "start": "Mon Nov 23 09:56:12 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 62313,
+      "ppid": 62310,
+      "pgid": 62310,
+      "start": "Mon Nov 23 09:56:12 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 62322,
+      "ppid": 62313,
+      "pgid": 62310,
+      "start": "Mon Nov 23 09:56:12 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/build/source-export-cow/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 62328,
+      "ppid": 62313,
+      "pgid": 62328,
+      "start": "Mon Nov 23 09:56:13 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 62329,
+      "ppid": 62328,
+      "pgid": 62328,
+      "start": "Mon Nov 23 09:56:13 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 62349,
+      "ppid": 62328,
+      "pgid": 62328,
+      "start": "Mon Nov 23 09:56:13 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 62357,
+      "ppid": 62313,
+      "pgid": 62310,
+      "start": "Mon Nov 23 09:56:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 62361,
+      "ppid": 62313,
+      "pgid": 62310,
+      "start": "Mon Nov 23 09:56:14 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 62362,
+      "ppid": 62361,
+      "pgid": 62310,
+      "start": "Mon Nov 23 09:56:14 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 62408,
+      "ppid": 62361,
+      "pgid": 62310,
+      "start": "Mon Nov 23 09:56:17 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 62439,
+      "ppid": 62313,
+      "pgid": 62439,
+      "start": "Mon Nov 23 09:56:20 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 62440,
+      "ppid": 62439,
+      "pgid": 62439,
+      "start": "Mon Nov 23 09:56:20 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 62446,
+      "ppid": 62439,
+      "pgid": 62439,
+      "start": "Mon Nov 23 09:56:21 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 62450,
+      "ppid": 62439,
+      "pgid": 62439,
+      "start": "Mon Nov 23 09:56:21 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 62461,
+      "ppid": 62313,
+      "pgid": 62461,
+      "start": "Mon Nov 23 09:56:22 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 62463,
+      "ppid": 62461,
+      "pgid": 62461,
+      "start": "Mon Nov 23 09:56:22 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 62472,
+      "ppid": 62461,
+      "pgid": 62461,
+      "start": "Mon Nov 23 09:56:22 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 62483,
+      "ppid": 62313,
+      "pgid": 62310,
+      "start": "Mon Nov 23 09:56:23 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 62513,
+      "ppid": 62313,
+      "pgid": 62310,
+      "start": "Mon Nov 23 09:56:24 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-cow-second-fTPFA0/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-cow-second-fTPFA0/stderr.log"
+}

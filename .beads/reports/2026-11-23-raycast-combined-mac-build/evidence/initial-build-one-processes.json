@@ -1,0 +1,164 @@
+{
+  "phase": "build-one",
+  "configDigest": "37de9cf790dea7a730a7b24b66268dc73feda84af1e1a6c6cf865d9ba6dde442",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/build/reproducible-build-v2.mjs",
+  "workerSha256": "14764a511e1509405ac02d20baa22d1bae374455e781523a42f4a997b0a3778a",
+  "arguments": [
+    "build1"
+  ],
+  "started": "2026-11-23T01:49:37.462Z",
+  "ended": "2026-11-23T01:49:51.092Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-build-one-aVGkkQ",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-build-one-aVGkkQ/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 19,
+  "actors": [
+    {
+      "pid": 60482,
+      "ppid": 60473,
+      "pgid": 60482,
+      "start": "Mon Nov 23 09:49:37 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 60485,
+      "ppid": 60482,
+      "pgid": 60482,
+      "start": "Mon Nov 23 09:49:37 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 60490,
+      "ppid": 60485,
+      "pgid": 60482,
+      "start": "Mon Nov 23 09:49:37 2026",
+      "program": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 60496,
+      "ppid": 60485,
+      "pgid": 60496,
+      "start": "Mon Nov 23 09:49:38 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 60497,
+      "ppid": 60496,
+      "pgid": 60496,
+      "start": "Mon Nov 23 09:49:38 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 60504,
+      "ppid": 60496,
+      "pgid": 60496,
+      "start": "Mon Nov 23 09:49:39 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 60506,
+      "ppid": 60496,
+      "pgid": 60496,
+      "start": "Mon Nov 23 09:49:39 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 60523,
+      "ppid": 60485,
+      "pgid": 60482,
+      "start": "Mon Nov 23 09:49:39 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 60524,
+      "ppid": 60523,
+      "pgid": 60482,
+      "start": "Mon Nov 23 09:49:39 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 60557,
+      "ppid": 60523,
+      "pgid": 60482,
+      "start": "Mon Nov 23 09:49:43 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 60593,
+      "ppid": 60485,
+      "pgid": 60593,
+      "start": "Mon Nov 23 09:49:46 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 60594,
+      "ppid": 60593,
+      "pgid": 60593,
+      "start": "Mon Nov 23 09:49:46 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 60601,
+      "ppid": 60593,
+      "pgid": 60593,
+      "start": "Mon Nov 23 09:49:47 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 60613,
+      "ppid": 60485,
+      "pgid": 60613,
+      "start": "Mon Nov 23 09:49:48 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 60614,
+      "ppid": 60485,
+      "pgid": 60482,
+      "start": "Mon Nov 23 09:49:48 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60615,
+      "ppid": 60613,
+      "pgid": 60613,
+      "start": "Mon Nov 23 09:49:48 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 60624,
+      "ppid": 60613,
+      "pgid": 60613,
+      "start": "Mon Nov 23 09:49:48 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 60631,
+      "ppid": 60613,
+      "pgid": 60613,
+      "start": "Mon Nov 23 09:49:49 2026",
+      "program": "(ld)"
+    },
+    {
+      "pid": 60645,
+      "ppid": 60485,
+      "pgid": 60482,
+      "start": "Mon Nov 23 09:49:50 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-build-one-aVGkkQ/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-build-one-aVGkkQ/stderr.log"
+}

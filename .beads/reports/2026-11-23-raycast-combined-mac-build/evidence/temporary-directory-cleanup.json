@@ -1,0 +1,48 @@
+{
+  "retired": [
+    {
+      "run": "run-package-sign-lPm3E2",
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "observedActors": 2,
+      "removedEmptyDirectories": [
+        {
+          "p": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-package-sign-lPm3E2/tmp/jiti",
+          "dev": 16777234,
+          "ino": 663034135
+        },
+        {
+          "p": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-package-sign-lPm3E2/tmp",
+          "dev": 16777234,
+          "ino": 663034132
+        }
+      ],
+      "filesRemoved": 0,
+      "processesQueried": false
+    },
+    {
+      "run": "run-package-matched-AyL3yj",
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "observedActors": 1,
+      "removedEmptyDirectories": [
+        {
+          "p": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-package-matched-AyL3yj/tmp/jiti",
+          "dev": 16777234,
+          "ino": 663333132
+        },
+        {
+          "p": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-package-matched-AyL3yj/tmp",
+          "dev": 16777234,
+          "ino": 663333129
+        }
+      ],
+      "filesRemoved": 0,
+      "processesQueried": false
+    }
+  ]
+}

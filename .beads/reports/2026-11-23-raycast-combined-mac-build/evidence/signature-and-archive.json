@@ -1,0 +1,83 @@
+{
+  "target": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/package/runs/run-0AYnW4/output/mac-arm64/TockTeam Desktop.app",
+  "archive": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/package/runs/run-0AYnW4/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+  "archiveSHA256": "6e37b4cc33971ea4a1b1044a8ac705b8b53f97e9d6089fccff988ae04292f170",
+  "oldArchiveSHA256": "14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909",
+  "bundleSHA256": "d8f6b5f02915c55657aa764dcd876dff29e2ad2e92d7254d44351aba48180145",
+  "packageReceiptPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/package/runs/run-0AYnW4/package-result.json",
+  "packageReceiptSHA256": "4e569a3e8a64e264a385c34c029293e56f1f0eecc685bcfb334cf9fa23ec8d85",
+  "macVersion": "0.1.14",
+  "architecture": "arm64",
+  "bundleIdentifier": "ai.deepseek.tockteam-desktop",
+  "adHoc": true,
+  "notarized": false,
+  "deepStrictSignature": {
+    "status": 0,
+    "signal": null
+  },
+  "assetsVerified": true,
+  "assets": 66,
+  "noticesVerified": true,
+  "oldAndNewDistFiles": 150,
+  "byteIdenticalDistFiles": 146,
+  "changedFiles": [
+    {
+      "member": "dist/launcher.css",
+      "prior": {
+        "sha256": "ea910541390a19d3ed130a7e4db70f8798d9149978cd1963ac63bf5b4581a509",
+        "size": 1569280,
+        "unpacked": false
+      },
+      "current": {
+        "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+        "size": 1569346,
+        "unpacked": false
+      }
+    },
+    {
+      "member": "dist/launcher.js",
+      "prior": {
+        "sha256": "e975c4863934b3d987c681989b42bc41fbc75cd84513df1511a730f57d69c7b2",
+        "size": 1180553,
+        "unpacked": false
+      },
+      "current": {
+        "sha256": "09c6bcc28ff5d28c9a7a029602dad605f47227b31c40a15b244ff1a5711aaa9e",
+        "size": 1181934,
+        "unpacked": false
+      }
+    },
+    {
+      "member": "dist/launcher.js.map",
+      "prior": {
+        "sha256": "ecd5880acb1340459b4469a93eb02f8de523e83e34d829ce7d80ea7a55b7d83b",
+        "size": 2255650,
+        "unpacked": false
+      },
+      "current": {
+        "sha256": "a3c9c037b437a7f5d21cd715744e06291b8b7d3376c214c6a9d62ff575b094c7",
+        "size": 2257893,
+        "unpacked": false
+      }
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/inventory.json",
+      "prior": {
+        "sha256": "3b9783d2c0101caa7817c7ef7fc7115e4b4ba686f8ef96936ac3e0e808b07c74",
+        "size": 13306,
+        "unpacked": true
+      },
+      "current": {
+        "sha256": "ab1f41b3bd0454369da501161672c890975027be66e6add050363d25a2e636b4",
+        "size": 27428,
+        "unpacked": true
+      }
+    }
+  ],
+  "unpackingChoicesUnchanged": true,
+  "signedRendererMatchesChromium": true,
+  "signedStylesheetMatchesChromium": true,
+  "preservedCommonMarkup": true,
+  "packagedCandidateLaunched": false
+}
