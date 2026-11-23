@@ -1,0 +1,439 @@
+{
+  "schema": "signed-detail-loading-browser-proof/v1",
+  "phase": "candidate",
+  "scope": "Headless Chromium serves the accepted signed launcher HTML and phase-matched, SHA-bound production launcher.js and launcher.css. A local inert bridge returns one controlled installed-command result, then publishes controlled ready/patch messages through the renderer public observer. No real app, extension, command host, OS input, clipboard, or external network is used.",
+  "product": {
+    "head": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+    "packageResultPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-KUIzEL/result.json",
+    "packageResultSha256": "52b9390c3f3df228c7e3b6cc4e21028f7e275e5e1953c9fe9ab665e05622515a",
+    "acceptancePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/package/root-package-acceptance.json",
+    "acceptanceSha256": "00b439841198d1cac2ec11088c79d9d2712e8a7d47b326e93d2b1c107b60bcd2",
+    "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-KUIzEL/output/mac-arm64/TockTeam Desktop.app",
+    "bundleSha256": "6bb00a8ee07d7508f559f1cf5389a587df9b3a77dce512a55996c9d08138b4c9",
+    "asarPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-KUIzEL/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909",
+    "installed": null,
+    "launched": null
+  },
+  "renderer": {
+    "htmlSha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+    "signedCssSha256": "ea910541390a19d3ed130a7e4db70f8798d9149978cd1963ac63bf5b4581a509",
+    "productionProofPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/production/proof.json",
+    "productionProofSha256": "426c54b9ebc832e3c75c36bd49a9498baf5f4287ee8975941fe4205a41fc0acd",
+    "productionBaselinePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/production/baseline/launcher.js",
+    "productionBaselineSha256": "1017311a66689b04153831f34cf8eb85352235407d8dcddb0cdcd58a2751714e",
+    "productionBaselineCssPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/production/baseline/launcher.css",
+    "productionBaselineCssSha256": "ea910541390a19d3ed130a7e4db70f8798d9149978cd1963ac63bf5b4581a509",
+    "productionCandidatePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/production/candidate/launcher.js",
+    "productionCandidateSha256": "09c6bcc28ff5d28c9a7a029602dad605f47227b31c40a15b244ff1a5711aaa9e",
+    "productionCandidateCssPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/production/candidate/launcher.css",
+    "productionCandidateCssSha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+    "servedPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/production/candidate/launcher.js",
+    "servedSha256": "09c6bcc28ff5d28c9a7a029602dad605f47227b31c40a15b244ff1a5711aaa9e",
+    "servedCssPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/production/candidate/launcher.css",
+    "servedCssSha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+    "onlyLauncherJavaScriptAndCssVaried": true
+  },
+  "sourceEvidence": {
+    "inputPinsPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/project-inputs.json",
+    "inputPinsSha256": "a04ca96c558219b26e920604781fbba4dfc20d868c9dee1398c9f8c18ee7f5e5",
+    "baselineCheckoutCommit": "e1d769e2272787424498f895c0530846eecdad81",
+    "baselineRendererSourcePath": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+    "baselineRendererSourceSha256": "731bca201cc278b511320106d1e7051f8ee6ff06e0ab0003adde33fb919775a8",
+    "candidateRendererSourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/project/src/user-raycast-renderer.ts",
+    "candidateRendererSourceSha256": "a3344931bbc33086ea87fbce6c489a27751af73d479a80cc72d779169c83eabf",
+    "candidateDetailSourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/detail-renderer.ts",
+    "candidateDetailSourceSha256": "a3344931bbc33086ea87fbce6c489a27751af73d479a80cc72d779169c83eabf",
+    "productionSourceBundleSha256": "a3344931bbc33086ea87fbce6c489a27751af73d479a80cc72d779169c83eabf",
+    "buildProofBase": "7a7ebaec327658457ea468f81dca03c068a10507",
+    "buildProofSha256": "426c54b9ebc832e3c75c36bd49a9498baf5f4287ee8975941fe4205a41fc0acd"
+  },
+  "browser": {
+    "executable": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "sha256": "b1d31c829102c02c86f7d2613e9a6e561aae24fb378589a8d34361100a624a36",
+    "profilePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/recovery-input/run-candidate-V87SyM/chromium-profile",
+    "privateTmpPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/recovery-input/run-candidate-V87SyM/tmp",
+    "homePreserved": true,
+    "viewportCssPixels": {
+      "width": 1512,
+      "height": 949,
+      "deviceScaleFactor": 2
+    },
+    "externalRequests": [],
+    "unexpectedLocalRequests": [],
+    "knownWarnings": [
+      "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
+    ]
+  },
+  "fixture": {
+    "extensionId": "detailfixture",
+    "command": "show-detail",
+    "sessionId": "controlled-detail-session",
+    "commandInfoCalls": 1,
+    "commandInfoResolved": 1,
+    "invocationCount": 1,
+    "invocations": [
+      {
+        "actionId": "launcher-action:controlled-detail",
+        "commandInput": {
+          "arguments": {}
+        }
+      }
+    ],
+    "publicBridgeMessages": [
+      {
+        "type": "launching",
+        "revision": 0,
+        "sessionId": "controlled-detail-session"
+      },
+      {
+        "type": "ready",
+        "revision": 0,
+        "sessionId": "controlled-detail-session"
+      },
+      {
+        "type": "patch",
+        "revision": 1,
+        "sessionId": "controlled-detail-session"
+      },
+      {
+        "type": "patch",
+        "revision": 2,
+        "sessionId": "controlled-detail-session"
+      },
+      {
+        "type": "patch",
+        "revision": 3,
+        "sessionId": "controlled-detail-session"
+      },
+      {
+        "type": "patch",
+        "revision": 4,
+        "sessionId": "controlled-detail-session"
+      },
+      {
+        "type": "patch",
+        "revision": 5,
+        "sessionId": "controlled-detail-session"
+      },
+      {
+        "type": "patch",
+        "revision": 6,
+        "sessionId": "controlled-detail-session"
+      }
+    ],
+    "actualHostCommands": 0,
+    "extensionEvents": []
+  },
+  "checks": {
+    "pageReady": true,
+    "controlledInstalledCommandOpened": true,
+    "selectedListItemDetailRendered": true,
+    "nonemptyMarkdownRemainsWhileLoading": true,
+    "dark": {
+      "theme": "dark",
+      "regionBusy": "true",
+      "regionClientWidth": 729,
+      "markdownText": "This detail remains visible while it loads.",
+      "markdownBounds": {
+        "x": 777,
+        "y": 152,
+        "width": 705,
+        "height": 36,
+        "top": 152,
+        "bottom": 188
+      },
+      "regionBounds": {
+        "x": 764,
+        "y": 115,
+        "width": 731,
+        "height": 86,
+        "top": 115,
+        "bottom": 201
+      },
+      "progress": {
+        "ariaLabel": "Loading Detail",
+        "hasValue": false,
+        "bounds": {
+          "x": 765,
+          "y": 116,
+          "width": 729,
+          "height": 4,
+          "top": 116,
+          "bottom": 120
+        },
+        "display": "block",
+        "visibility": "visible",
+        "position": "absolute",
+        "cssTop": "0px",
+        "cssWidth": "729px",
+        "cssHeight": "4px",
+        "color": "rgb(224, 224, 224)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "colorScheme": "dark",
+        "inLayout": true,
+        "beforeMarkdownInDom": true,
+        "aboveMarkdown": true,
+        "matchesGeneratedProgressUtilities": true
+      },
+      "fallback": [],
+      "accessibility": {
+        "role": "progressbar",
+        "name": "Loading Detail"
+      },
+      "progressHasAccessibleName": true,
+      "progressAboveMarkdown": true,
+      "progressVisible": true
+    },
+    "light": {
+      "theme": "light",
+      "regionBusy": "true",
+      "regionClientWidth": 729,
+      "markdownText": "This detail remains visible while it loads.",
+      "markdownBounds": {
+        "x": 777,
+        "y": 152,
+        "width": 705,
+        "height": 36,
+        "top": 152,
+        "bottom": 188
+      },
+      "regionBounds": {
+        "x": 764,
+        "y": 115,
+        "width": 731,
+        "height": 86,
+        "top": 115,
+        "bottom": 201
+      },
+      "progress": {
+        "ariaLabel": "Loading Detail",
+        "hasValue": false,
+        "bounds": {
+          "x": 765,
+          "y": 116,
+          "width": 729,
+          "height": 4,
+          "top": 116,
+          "bottom": 120
+        },
+        "display": "block",
+        "visibility": "visible",
+        "position": "absolute",
+        "cssTop": "0px",
+        "cssWidth": "729px",
+        "cssHeight": "4px",
+        "color": "rgb(39, 39, 42)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "colorScheme": "light",
+        "inLayout": true,
+        "beforeMarkdownInDom": true,
+        "aboveMarkdown": true,
+        "matchesGeneratedProgressUtilities": true
+      },
+      "fallback": [],
+      "accessibility": {
+        "role": "progressbar",
+        "name": "Loading Detail"
+      },
+      "progressHasAccessibleName": true,
+      "progressAboveMarkdown": true,
+      "progressVisible": true
+    },
+    "emptyLoadingFallback": true,
+    "loadingFalseRemovesProgress": true,
+    "selectionChangeRetiresPriorProgress": true,
+    "replacementSelectionRendered": true,
+    "noExternalNetwork": true,
+    "standalone": {
+      "nonemptyMarkdownRemainsWhileLoading": true,
+      "dark": {
+        "theme": "dark",
+        "regionBusy": "true",
+        "regionClientWidth": 1476,
+        "markdownText": "Standalone Detail remains visible while loading.",
+        "markdownBounds": {
+          "x": 30,
+          "y": 152,
+          "width": 1452,
+          "height": 36,
+          "top": 152,
+          "bottom": 188
+        },
+        "regionBounds": {
+          "x": 17,
+          "y": 115,
+          "width": 1478,
+          "height": 86,
+          "top": 115,
+          "bottom": 201
+        },
+        "progress": {
+          "ariaLabel": "Loading Detail",
+          "hasValue": false,
+          "bounds": {
+            "x": 18,
+            "y": 116,
+            "width": 1476,
+            "height": 4,
+            "top": 116,
+            "bottom": 120
+          },
+          "display": "block",
+          "visibility": "visible",
+          "position": "absolute",
+          "cssTop": "0px",
+          "cssWidth": "1476px",
+          "cssHeight": "4px",
+          "color": "rgb(224, 224, 224)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "colorScheme": "dark",
+          "inLayout": true,
+          "beforeMarkdownInDom": true,
+          "aboveMarkdown": true,
+          "matchesGeneratedProgressUtilities": true
+        },
+        "fallback": [],
+        "accessibility": {
+          "role": "progressbar",
+          "name": "Loading Detail"
+        },
+        "progressHasAccessibleName": true,
+        "progressAboveMarkdown": true,
+        "progressVisible": true
+      },
+      "light": {
+        "theme": "light",
+        "regionBusy": "true",
+        "regionClientWidth": 1476,
+        "markdownText": "Standalone Detail remains visible while loading.",
+        "markdownBounds": {
+          "x": 30,
+          "y": 152,
+          "width": 1452,
+          "height": 36,
+          "top": 152,
+          "bottom": 188
+        },
+        "regionBounds": {
+          "x": 17,
+          "y": 115,
+          "width": 1478,
+          "height": 86,
+          "top": 115,
+          "bottom": 201
+        },
+        "progress": {
+          "ariaLabel": "Loading Detail",
+          "hasValue": false,
+          "bounds": {
+            "x": 18,
+            "y": 116,
+            "width": 1476,
+            "height": 4,
+            "top": 116,
+            "bottom": 120
+          },
+          "display": "block",
+          "visibility": "visible",
+          "position": "absolute",
+          "cssTop": "0px",
+          "cssWidth": "1476px",
+          "cssHeight": "4px",
+          "color": "rgb(39, 39, 42)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "colorScheme": "light",
+          "inLayout": true,
+          "beforeMarkdownInDom": true,
+          "aboveMarkdown": true,
+          "matchesGeneratedProgressUtilities": true
+        },
+        "fallback": [],
+        "accessibility": {
+          "role": "progressbar",
+          "name": "Loading Detail"
+        },
+        "progressHasAccessibleName": true,
+        "progressAboveMarkdown": true,
+        "progressVisible": true
+      }
+    }
+  },
+  "screenshots": {
+    "scope": "Viewport screenshots of the local controlled launcher page only; no OS desktop or physical display is captured.",
+    "dark": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/recovery-input/run-candidate-V87SyM/selected-detail-dark.png",
+      "sha256": "e92e428905391e29ca990f2a2199f3a99f22207d0ad4faf863a44a347302c75b",
+      "bytes": 546748,
+      "pngWidth": 3024,
+      "pngHeight": 1898,
+      "viewportCssPixels": {
+        "width": 1512,
+        "height": 949,
+        "deviceScaleFactor": 2
+      },
+      "theme": "dark",
+      "skin": null,
+      "labels": {
+        "selectedPane": "Selected Item Detail",
+        "detail": "Extension Detail",
+        "progress": "Loading Detail"
+      },
+      "fullPage": false,
+      "physicalDisplayClaim": false
+    },
+    "light": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/recovery-input/run-candidate-V87SyM/selected-detail-light.png",
+      "sha256": "2b69729e142a82c9bd35022ffad4eb0a1b08f0bc012984565958930e7f08f7c9",
+      "bytes": 666892,
+      "pngWidth": 3024,
+      "pngHeight": 1898,
+      "viewportCssPixels": {
+        "width": 1512,
+        "height": 949,
+        "deviceScaleFactor": 2
+      },
+      "theme": "light",
+      "skin": null,
+      "labels": {
+        "selectedPane": "Selected Item Detail",
+        "detail": "Extension Detail",
+        "progress": "Loading Detail"
+      },
+      "fullPage": false,
+      "physicalDisplayClaim": false
+    }
+  },
+  "observations": {
+    "emptyLoading": {
+      "busy": "true",
+      "progress": true,
+      "fallback": true
+    },
+    "loadingFalse": {
+      "busy": "false",
+      "progress": false,
+      "loadingFallback": false,
+      "priorProgressConnected": false
+    },
+    "selectionChange": {
+      "text": "Second selected detail is visible.",
+      "busy": "true",
+      "selectedId": null,
+      "progressCount": 1,
+      "priorProgressConnected": false
+    }
+  },
+  "errors": [],
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true,
+    "profileRemoved": true,
+    "privateTmpRemoved": true,
+    "packageUnchanged": true,
+    "productionInputsUnchanged": true,
+    "sourceInputsUnchanged": true,
+    "screenshotsUnchanged": true
+  },
+  "resultPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/recovery-input/run-candidate-V87SyM/result.json"
+}

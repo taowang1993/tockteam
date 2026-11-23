@@ -1,0 +1,48 @@
+{
+  "schema": "signed-detail-loading-browser-watch/v1",
+  "phase": "baseline",
+  "runner": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/recovery-syntax/run.mjs",
+  "runnerSHA256": "2c60ee8ca7e75daa88e910f136742304cf99fd2c91895bac5ed953e8d172c832",
+  "watcherSHA256": "8e3e65ef7c8070ce2aa36371eaae53a1eae0fe3974be336953e726411f3fd031",
+  "productionProof": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/production/proof.json",
+  "productionProofSHA256": "426c54b9ebc832e3c75c36bd49a9498baf5f4287ee8975941fe4205a41fc0acd",
+  "baseline": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/production/baseline/launcher.js",
+  "baselineSHA256": "1017311a66689b04153831f34cf8eb85352235407d8dcddb0cdcd58a2751714e",
+  "baselineCss": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/production/baseline/launcher.css",
+  "baselineCssSHA256": "ea910541390a19d3ed130a7e4db70f8798d9149978cd1963ac63bf5b4581a509",
+  "candidate": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/production/candidate/launcher.js",
+  "candidateSHA256": "09c6bcc28ff5d28c9a7a029602dad605f47227b31c40a15b244ff1a5711aaa9e",
+  "candidateCss": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/production/candidate/launcher.css",
+  "candidateCssSHA256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+  "inheritedHomePreserved": true,
+  "privateTmpPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/recovery-syntax/watch-baseline-7Mb6zo/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "spawnError": null,
+  "stopReason": null,
+  "stopFailure": null,
+  "actorCount": 5,
+  "observedMockKeychainHeadlessBrowser": true,
+  "observedBrowser": {
+    "pid": 57225,
+    "ppid": 57216,
+    "pgid": 57225,
+    "executable": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "firstBrowserArgument": "--use-mock-keychain",
+    "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/recovery-syntax/run-baseline-vMPeOW/chromium-profile",
+    "command": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell --use-mock-keychain --headless --hide-scrollbars --mute-audio --disable-background-networking --disable-sync --no-first-run --no-default-browser-check --user-data-dir=/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/recovery-syntax/run-baseline-vMPeOW/chromium-profile --remote-debugging-pipe about:blank"
+  },
+  "remaining": [],
+  "securityAgentAtEnd": false,
+  "logs": {
+    "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/recovery-syntax/watch-baseline-7Mb6zo/stdout.log",
+    "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/recovery-syntax/watch-baseline-7Mb6zo/stderr.log"
+  },
+  "cleanup": {
+    "originalChildClosed": true,
+    "ownedGroupRetirementCallCompleted": true
+  }
+}

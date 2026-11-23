@@ -1,0 +1,327 @@
+{
+  "date": "2026-11-23",
+  "issue": "tockteam-qwzg.8.8",
+  "source": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "gitParent": "7a7ebaec327658457ea468f81dca03c068a10507",
+  "sdk": {
+    "name": "@raycast/api",
+    "version": "2.0.3",
+    "declarations": "package/types/index.d.ts",
+    "standalone": [
+      2286,
+      2294,
+      7352,
+      7369
+    ],
+    "selected": [
+      2297,
+      2303
+    ]
+  },
+  "tinycast": {
+    "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "file": "Tinycast/Features/Extensions/UI/ExtensionDetailView.swift",
+    "lines": [
+      26,
+      34
+    ]
+  },
+  "testFiles": 11,
+  "testsPassed": 177,
+  "detailTestsPassed": 28,
+  "failingRegressionCasesBeforeFix": 3,
+  "typeScriptProjectFiles": 1636,
+  "typescriptDiagnostics": 0,
+  "sourceEvidence": {
+    "standalone-and-list-failure": {
+      "path": "evidence/standalone-and-list-failure.tap.gz",
+      "sha256": "8d744b6ef6a6069705caeaa4efc950895484bd9064cfac472d4161bc5cfbca96",
+      "originalSHA256": "bea16a97e79b4cbdf2bacdcc684ad55ccf0385323127b4b87cccc1074652dd21",
+      "bytes": 874,
+      "originalBytes": 3802,
+      "counts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    },
+    "empty-content-failure": {
+      "path": "evidence/empty-content-failure.tap.gz",
+      "sha256": "37fad5f9890abd62d6e4fc1e7a3b58bb7bbfb93282f8a259f3df2e9795edddfe",
+      "originalSHA256": "5f7b12c44c3db8c05379e1be0fe2150c2c05bf9c12e34927069bb0d4a576ace7",
+      "bytes": 741,
+      "originalBytes": 1971,
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    },
+    "detail-renderer": {
+      "path": "evidence/detail-renderer.tap.gz",
+      "sha256": "25a1260c4828a4b3bf9a0be5ec582230cf86649f05ab852e4ee306be4230759f",
+      "originalSHA256": "b3104db284451475a626dde1bcf1e92c9ae7b4df642b0413b62ec2495dedffd3",
+      "bytes": 1411,
+      "originalBytes": 6463,
+      "counts": {
+        "tests": 28,
+        "pass": 28,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    },
+    "first-related-run": {
+      "path": "evidence/first-related-run.tap.gz",
+      "sha256": "e48b5788e238446f147cbcedf20e0377ba3837a6df4f26ebcc28e117c7e4ef1e",
+      "originalSHA256": "5b760e0824614900a00a572ed36af937c640f3d8a1696705b071cb45e52d3e40",
+      "bytes": 8916,
+      "originalBytes": 45078,
+      "counts": {
+        "tests": 177,
+        "pass": 176,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    },
+    "related-tests": {
+      "path": "evidence/related-tests.tap.gz",
+      "sha256": "ec0704899679bfdd16ac66bc753b9e505e1988eeec4bf4ffc746c2c069b648fa",
+      "originalSHA256": "2453efe87e19a9409ca5427ef707daccd84d8ad9dbec05ef60f8abf3416672c0",
+      "bytes": 8278,
+      "originalBytes": 42650,
+      "counts": {
+        "tests": 177,
+        "pass": 177,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    },
+    "source": {
+      "path": "evidence/source.json",
+      "sha256": "804524da7303f75249ced9f8199ffb784bc7b3c9a6f942a9affa9650f5118287",
+      "bytes": 536
+    },
+    "production": {
+      "path": "evidence/production.json",
+      "sha256": "426c54b9ebc832e3c75c36bd49a9498baf5f4287ee8975941fe4205a41fc0acd",
+      "bytes": 5005
+    },
+    "typescript": {
+      "path": "evidence/typescript.json",
+      "sha256": "f8aaa73b9b363c28fa5364e4fe69e3abc8552a01e6c968d37f6725d2792bbb51",
+      "bytes": 175
+    }
+  },
+  "chromium": {
+    "baseline": {
+      "phase": "baseline",
+      "geometry": {
+        "selected": {
+          "dark": {
+            "markdown": "This detail remains visible while it loads.",
+            "progressHeight": null,
+            "progressWidth": null,
+            "progressBottom": null,
+            "markdownTop": 152,
+            "accessibility": null,
+            "visibleStatus": [
+              "Loading…"
+            ]
+          },
+          "light": {
+            "markdown": "This detail remains visible while it loads.",
+            "progressHeight": null,
+            "progressWidth": null,
+            "progressBottom": null,
+            "markdownTop": 152,
+            "accessibility": null,
+            "visibleStatus": [
+              "Loading…"
+            ]
+          }
+        },
+        "standalone": {
+          "dark": {
+            "markdown": "Standalone Detail remains visible while loading.",
+            "progressHeight": null,
+            "progressWidth": null,
+            "progressBottom": null,
+            "markdownTop": 152,
+            "accessibility": null,
+            "visibleStatus": [
+              "Loading…"
+            ]
+          },
+          "light": {
+            "markdown": "Standalone Detail remains visible while loading.",
+            "progressHeight": null,
+            "progressWidth": null,
+            "progressBottom": null,
+            "markdownTop": 152,
+            "accessibility": null,
+            "visibleStatus": [
+              "Loading…"
+            ]
+          }
+        }
+      },
+      "screens": {},
+      "controlledCommandInvocations": 1,
+      "platformHostInvocations": 0,
+      "actors": 5,
+      "observedNetworkOutsideFixture": false,
+      "processes": {
+        "path": "evidence/baseline-processes.json",
+        "sha256": "4319e2dfceb68698c469e69340398d8f9d1f32f357358e607a462deedb54874a",
+        "bytes": 5739
+      },
+      "page": {
+        "path": "evidence/baseline-browser.json",
+        "sha256": "e3e20b104b3bbb2ae9aa41a9614ea543d77b1260d26de9859e077eb0e2a04982",
+        "bytes": 16657
+      },
+      "terminal": {
+        "chunk": "bfe97d",
+        "session": 32458,
+        "exitCode": 0
+      }
+    },
+    "candidate": {
+      "phase": "candidate",
+      "geometry": {
+        "selected": {
+          "dark": {
+            "markdown": "This detail remains visible while it loads.",
+            "progressHeight": 4,
+            "progressWidth": 729,
+            "progressBottom": 120,
+            "markdownTop": 152,
+            "accessibility": {
+              "role": "progressbar",
+              "name": "Loading Detail"
+            },
+            "visibleStatus": []
+          },
+          "light": {
+            "markdown": "This detail remains visible while it loads.",
+            "progressHeight": 4,
+            "progressWidth": 729,
+            "progressBottom": 120,
+            "markdownTop": 152,
+            "accessibility": {
+              "role": "progressbar",
+              "name": "Loading Detail"
+            },
+            "visibleStatus": []
+          }
+        },
+        "standalone": {
+          "dark": {
+            "markdown": "Standalone Detail remains visible while loading.",
+            "progressHeight": 4,
+            "progressWidth": 1476,
+            "progressBottom": 120,
+            "markdownTop": 152,
+            "accessibility": {
+              "role": "progressbar",
+              "name": "Loading Detail"
+            },
+            "visibleStatus": []
+          },
+          "light": {
+            "markdown": "Standalone Detail remains visible while loading.",
+            "progressHeight": 4,
+            "progressWidth": 1476,
+            "progressBottom": 120,
+            "markdownTop": 152,
+            "accessibility": {
+              "role": "progressbar",
+              "name": "Loading Detail"
+            },
+            "visibleStatus": []
+          }
+        }
+      },
+      "screens": {
+        "dark": {
+          "path": "screenshots/detail-dark.png",
+          "sha256": "e92e428905391e29ca990f2a2199f3a99f22207d0ad4faf863a44a347302c75b",
+          "bytes": 546748
+        },
+        "light": {
+          "path": "screenshots/detail-light.png",
+          "sha256": "2b69729e142a82c9bd35022ffad4eb0a1b08f0bc012984565958930e7f08f7c9",
+          "bytes": 666892
+        }
+      },
+      "controlledCommandInvocations": 1,
+      "platformHostInvocations": 0,
+      "actors": 5,
+      "observedNetworkOutsideFixture": false,
+      "processes": {
+        "path": "evidence/candidate-processes.json",
+        "sha256": "515053f809483700f3ad23c3979c6cb85ffd602bf2201760e78d563ebfd0a7b6",
+        "bytes": 5745
+      },
+      "page": {
+        "path": "evidence/candidate-browser.json",
+        "sha256": "8240866e7f4f2faa456af099cb393deebcefe6789b85b8200bf90aef71d30a14",
+        "bytes": 19375
+      },
+      "terminal": {
+        "chunk": "1b2874",
+        "session": 51067,
+        "exitCode": 0
+      }
+    }
+  },
+  "signedMarkupSource": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "builtBase": "7a7ebaec327658457ea468f81dca03c068a10507",
+  "earlierHarnessAttempts": [
+    {
+      "reason": "A missing branch in the test runner caused a syntax error before Chromium started.",
+      "terminal": {
+        "chunk": "b1d5b8",
+        "session": null,
+        "exitCode": 1
+      },
+      "custody": {
+        "path": "evidence/syntax-preflight-processes.json",
+        "sha256": "1fef1cb1efebbc178a3d7338461f4034c42dd44cd6a27a0f8e00dfd5b3461227",
+        "bytes": 4346
+      }
+    },
+    {
+      "reason": "The runner expected an empty argument array. The launcher returned the documented empty argument record. Browser observations finished and the harness reported this assertion failure.",
+      "terminal": {
+        "chunk": "c4e7ae",
+        "session": 43418,
+        "exitCode": 1
+      },
+      "custody": {
+        "path": "evidence/empty-input-assertion-processes.json",
+        "sha256": "57537a9e0a63f93bc023e75d27979c1a13349aa533b940edfdd21c83264d60d4",
+        "bytes": 5745
+      },
+      "errors": [
+        "Handoff must use the resolved command metadata with empty controlled inputs\n+ actual - expected\n\n  {\n+   arguments: {}\n-   arguments: []\n  }\n"
+      ],
+      "result": {
+        "path": "evidence/empty-input-assertion-browser.json",
+        "sha256": "c8668c1f40339a0bdad80fbd3007564be2626c99dc33597b9148df249ac804f3",
+        "bytes": 16821
+      }
+    }
+  ],
+  "physicalKeyboard": false,
+  "voiceOverSpeech": false,
+  "controlledBridge": true,
+  "installedCandidateVerifiedByThisCheck": false
+}

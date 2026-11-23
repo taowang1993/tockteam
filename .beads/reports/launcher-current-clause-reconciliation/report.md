@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+Standalone and selected Details now keep existing Markdown visible under a named progress bar. The source and Chromium checks cover dark and light mode. [Detail loading progress](../2026-11-23-raycast-detail-loading/report.md)
+
 Root search now waits for input-method composition to finish before sending text to providers or installed fallbacks. The production-renderer comparison and 145 related tests cover the committed query and ordinary refresh. [Root search composition](../2026-11-23-raycast-root-search-composition/report.md)
 
 The user accepted all six October 29 Mac menu and chooser interactions. The original run retained its earlier rejected file choice and missing final screenshot. Wider menu accessibility remains open. [Menu interaction decision](../2026-11-23-raycast-menu-interaction-decision/report.md)

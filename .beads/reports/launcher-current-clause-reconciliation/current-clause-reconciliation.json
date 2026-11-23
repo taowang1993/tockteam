@@ -4565,6 +4565,20 @@
         "sha256": "927ace709cfca433b811ad8a274d32ff62564f5d10024e638b34ec37c9558ef4"
       },
       "observation": "Root search keeps input-method drafts out of providers and fallback command arguments. The production renderer in a private Chromium session searched the final character once and retained ordinary refresh. Existing signed no-view fallback and human keyboard evidence have separate scopes."
+    },
+    "detail-markdown-progress-while-updating": {
+      "tier": "source-and-browser",
+      "status": "partial",
+      "sourceRevision": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+      "clauses": [
+        16
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-detail-loading/proof.json",
+        "bytes": 10134,
+        "sha256": "cf2a59ad4b586727ab5d3c6331440f2b9b8b28d2d92958205ded34b79fd75c90"
+      },
+      "observation": "The existing block or inline Markdown remains visible while a standalone or selected Detail is loading. This receipt covers loading presentation in the renderer and preserves the broader native and installed gate."
     }
   },
   "clauses": [
@@ -5655,7 +5669,9 @@
           "earlier-detail-links"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "detail-markdown-progress-while-updating"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],

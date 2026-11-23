@@ -1,0 +1,16 @@
+{
+  "commit": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "parent": "7a7ebaec327658457ea468f81dca03c068a10507",
+  "ref": "refs/heads/codex/raycast-ime-search",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "files": [
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "sha256": "a3344931bbc33086ea87fbce6c489a27751af73d479a80cc72d779169c83eabf"
+    },
+    {
+      "path": "tests/user-raycast-detail-renderer.test.ts",
+      "sha256": "12eee65fa71c0a8150f682f71db8d250637b342c9e8d29bbd6858827d4bb8e52"
+    }
+  ]
+}
