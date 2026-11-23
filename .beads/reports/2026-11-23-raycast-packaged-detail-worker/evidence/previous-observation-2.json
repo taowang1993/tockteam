@@ -1,0 +1,166 @@
+{
+  "target": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "packagedApp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/package/runs/run-0AYnW4/output/mac-arm64/TockTeam Desktop.app",
+  "asarSHA256": "6e37b4cc33971ea4a1b1044a8ac705b8b53f97e9d6089fccff988ae04292f170",
+  "workerDigest": "5fbe196cf4f934bf98c656f34779cad0d738758874f00793b9c8c6325d6807e5",
+  "sceneDigest": "538397ca5866bf364719168592c7a08b7f55d3819dc2e66a2dc7b20956ec2214",
+  "renderPins": {
+    "dist/launcher.html": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+    "dist/launcher.css": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+    "dist/launcher.js": "09c6bcc28ff5d28c9a7a029602dad605f47227b31c40a15b244ff1a5711aaa9e"
+  },
+  "artifactPins": {
+    "dist/user-raycast/api.mjs": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8",
+    "dist/user-raycast/child.mjs": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718",
+    "dist/trusted-raycast/artifact.tar": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+  },
+  "sourcePins": {
+    "src/user-raycast-install.ts": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+    "src/user-raycast-command-owner.ts": "b8c141dfd3a5e0b6c6fc3223c115712cc2848cd79cd5d6bd0aaa2c43902b95bb",
+    "src/user-raycast-manager.ts": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c",
+    "src/launcher-contract.ts": "787d55e6e5b4bc7c86fa3f4d2aea9deaf03045f3516424b544a15598309e6b16"
+  },
+  "rootAppStarted": false,
+  "headless": true,
+  "operatingSystemInput": false,
+  "requests": [
+    "/dist/launcher.html",
+    "/dist/launcher.css",
+    "/dist/launcher.js"
+  ],
+  "refused": [],
+  "consoleErrors": [],
+  "frameErrors": [],
+  "sent": [
+    {
+      "type": "launching",
+      "revision": 0,
+      "sessionId": "f300c09c-1843-4ab7-83a6-e876151e3b51"
+    }
+  ],
+  "errors": [
+    "page.waitForFunction: Timeout 10000ms exceeded.\n    at checkRenderer (/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/packaged-detail-runtime.noindex-9oXuLA/browser-scene-v2.mjs:154:14)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/packaged-detail-runtime.noindex-9oXuLA/run-v2.mjs:114:18"
+  ],
+  "privateFixtureText": "TockLauncher\nBack to Search\nPackaged Detail Runtime Proof\n\nStarting Command",
+  "worker": {
+    "extensionId": "detailfixture",
+    "command": "show",
+    "digest": "c726e30e600c6223e125c459df620d7c9181e5c908e25dbbe04ff0695760ece5",
+    "launchInfo": {
+      "digest": "c726e30e600c6223e125c459df620d7c9181e5c908e25dbbe04ff0695760ece5",
+      "command": "show",
+      "title": "Packaged Detail Runtime Proof",
+      "arguments": []
+    },
+    "fixture": {
+      "title": "Packaged Detail Runtime Proof",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-detail-through-search-wRmtQb/tmp/sdk-0HqHUP/fixture",
+      "files": [
+        {
+          "name": "package.json",
+          "sha256": "2fdc1f95f413592fe140ba982234906c854e7aae49ec7756e3ad903819d7d949",
+          "bytes": 147
+        },
+        {
+          "name": "show.js",
+          "sha256": "9e899b1d92e4e2049d6974cff99b3f5d97796cfaeb32dc4417b34586e8f0ca93",
+          "bytes": 1249
+        }
+      ]
+    },
+    "installStatusAtOpen": {
+      "digest": "c726e30e600c6223e125c459df620d7c9181e5c908e25dbbe04ff0695760ece5",
+      "enabled": true,
+      "hasPrevious": false,
+      "installed": true
+    },
+    "installStatusBeforeRemoval": {
+      "digest": "c726e30e600c6223e125c459df620d7c9181e5c908e25dbbe04ff0695760ece5",
+      "enabled": true,
+      "hasPrevious": false,
+      "installed": true
+    },
+    "sessionId": "f300c09c-1843-4ab7-83a6-e876151e3b51",
+    "observedMessages": [
+      {
+        "provenance": "command-owner-host",
+        "message": {
+          "type": "launching",
+          "extensionId": "detailfixture",
+          "sessionId": "f300c09c-1843-4ab7-83a6-e876151e3b51",
+          "revision": 0,
+          "launch": {
+            "digest": "c726e30e600c6223e125c459df620d7c9181e5c908e25dbbe04ff0695760ece5",
+            "command": "show",
+            "title": "Packaged Detail Runtime Proof",
+            "arguments": []
+          },
+          "mode": "view"
+        }
+      }
+    ],
+    "sentEvents": [],
+    "errors": [],
+    "frameErrors": [],
+    "child": {
+      "pid": 69923,
+      "spawnFile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/package/runs/run-0AYnW4/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "spawnArgs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-detail-through-search-wRmtQb/tmp/tockteam-user-raycast-WSuAFg/child.mjs"
+      ],
+      "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-detail-through-search-wRmtQb/tmp/tockteam-user-raycast-WSuAFg",
+      "detached": true,
+      "stdio": [
+        "pipe",
+        "pipe",
+        "pipe"
+      ],
+      "childHome": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-detail-through-search-wRmtQb/tmp/tockteam-user-raycast-WSuAFg",
+      "childTmpdir": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-detail-through-search-wRmtQb/tmp/tockteam-user-raycast-WSuAFg/tmp",
+      "extensionId": "detailfixture",
+      "sessionId": "f300c09c-1843-4ab7-83a6-e876151e3b51",
+      "command": "show",
+      "mode": "view",
+      "trustedExtensionId": "detailfixture",
+      "closeObserved": true,
+      "closeCode": null,
+      "closeSignal": "SIGTERM",
+      "spawnError": null,
+      "exactProcessGroupRetired": true,
+      "workspaceRemoved": true
+    },
+    "childPid": 69923,
+    "childExit": {
+      "code": null,
+      "signal": "SIGTERM"
+    },
+    "cleanup": {
+      "ownerClosed": true,
+      "managerIdle": true,
+      "exactChildCloseObserved": true,
+      "exactChildProcessGroupRetired": true,
+      "workerWorkspaceRemoved": true,
+      "privateInstallRemoved": true,
+      "fixtureRemoved": true,
+      "privateDirectoryRemoved": true,
+      "spawnObserverRestored": true,
+      "hostEnvironmentPreserved": true
+    },
+    "host": {
+      "homeBefore": "/Users/taowang",
+      "homeAfter": "/Users/taowang",
+      "temporaryBefore": {
+        "TMPDIR": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-detail-through-search-wRmtQb/tmp",
+        "TMP": null,
+        "TEMP": null
+      },
+      "temporaryAfter": {
+        "TMPDIR": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-detail-through-search-wRmtQb/tmp",
+        "TMP": null,
+        "TEMP": null
+      }
+    }
+  },
+  "browserClosed": true,
+  "packageInputsPreserved": true
+}

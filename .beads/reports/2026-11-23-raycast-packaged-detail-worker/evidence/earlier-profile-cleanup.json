@@ -1,0 +1,68 @@
+[
+  {
+    "record": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-packaged-detail-N3mrwK/session.json",
+    "digest": "a8aba4b9083d0cdce1e83de18c114a4fdedd668c14440cb09620129b3637d978",
+    "observationPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/packaged-detail-runtime.noindex-9oXuLA/observation-2DfAas/result.json",
+    "observationSHA256": "c47185ecda5d0bd8fae2b5523efaf785209d06d992217ff703e5e3028bce7a50",
+    "error": "locator.fill: Timeout 10000ms exceeded.",
+    "tmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-packaged-detail-N3mrwK/tmp",
+    "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-packaged-detail-N3mrwK/tmp/browser-profile-09Ow0Y",
+    "ids": {
+      "tmp": {
+        "dev": 16777234,
+        "ino": 663928955,
+        "uid": 501
+      },
+      "profile": {
+        "dev": 16777234,
+        "ino": 663928959,
+        "uid": 501
+      }
+    },
+    "profileAndTmpRemoved": true
+  },
+  {
+    "record": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-detail-through-search-wRmtQb/session.json",
+    "digest": "9ac4a173217065333de6cdb47216449b37ebec16c9361c7f158fb2b1fee3adba",
+    "observationPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/packaged-detail-runtime.noindex-9oXuLA/observation-UrMeti/result.json",
+    "observationSHA256": "b270804ca22dfc46ba4568a7b9554ba7a29a8d2c76f14eae53ad22643cfec451",
+    "error": "page.waitForFunction: Timeout 10000ms exceeded.",
+    "tmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-detail-through-search-wRmtQb/tmp",
+    "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-detail-through-search-wRmtQb/tmp/browser-profile-GRbEoC",
+    "ids": {
+      "tmp": {
+        "dev": 16777234,
+        "ino": 663929101,
+        "uid": 501
+      },
+      "profile": {
+        "dev": 16777234,
+        "ino": 663929105,
+        "uid": 501
+      }
+    },
+    "profileAndTmpRemoved": true
+  },
+  {
+    "record": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-detail-sdk-readiness-er2xOo/session.json",
+    "digest": "ec19328cf640427dedf592935a082e79cd893b7c8ff17509b1371be8ad967490",
+    "observationPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/packaged-detail-runtime.noindex-9oXuLA/observation-HzsXR0/result.json",
+    "observationSHA256": "90000a5a37ea1835bd1587999ccfc507980b9ff08fb5155e2cc48924cc1a769d",
+    "error": "locator.evaluate: Error: strict mode violation: locator('[aria-label=\"Extension Results\"]') resolved to 2 elements:",
+    "tmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-detail-sdk-readiness-er2xOo/tmp",
+    "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-detail-sdk-readiness-er2xOo/tmp/browser-profile-5RBGWg",
+    "ids": {
+      "tmp": {
+        "dev": 16777234,
+        "ino": 663930224,
+        "uid": 501
+      },
+      "profile": {
+        "dev": 16777234,
+        "ino": 663930228,
+        "uid": 501
+      }
+    },
+    "profileAndTmpRemoved": true
+  }
+]

@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+The packaged extension worker updated standalone and selected-row Details in the signed renderer. The busy indicator left when the command finished or the user selected an idle row. [Packaged Detail runtime](../2026-11-23-raycast-packaged-detail-worker/report.md)
+
 The combined search and Detail renderer is now in the signed 0ec1988e Mac build. Both full builds reproduced 208 files. The archived renderer and stylesheet match the Chromium verification, and macOS checked the signature. [Signed Mac build](../2026-11-23-raycast-combined-mac-build/report.md)
 
 Standalone and selected Details now keep existing Markdown visible under a named progress bar. The source and Chromium checks cover dark and light mode. [Detail loading progress](../2026-11-23-raycast-detail-loading/report.md)

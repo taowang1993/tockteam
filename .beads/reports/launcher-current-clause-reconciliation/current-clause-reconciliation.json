@@ -4594,6 +4594,20 @@
         "sha256": "3215d90d912133f0c90850a695f090c4c1aff1d1e0730b419d40f2299a484819"
       },
       "observation": "The committed search and Detail fixes reproduced 208 distribution files and passed static verification in the signed Mac arm64 app. All 150 packed dist members matched the build, including the Chromium-tested JS and CSS. All registered assets and license bodies passed. The full source, installed and human checks keep their own evidence."
+    },
+    "packaged-detail-loading-and-worker-callbacks": {
+      "tier": "signed-worker-and-browser",
+      "status": "partial",
+      "sourceRevision": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+      "clauses": [
+        16
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-packaged-detail-worker/proof.json",
+        "bytes": 3672,
+        "sha256": "354f647f8e5832a7f506e4fec008180668b7ec33d6f4822ad27246d5360f530f"
+      },
+      "observation": "A first-party command in the signed Node/SDK worker sent genuine standalone and selected-row updates to the shipped renderer. The normal desktop and human checks remain open."
     }
   },
   "clauses": [
@@ -5685,7 +5699,8 @@
         ]
       },
       "otherReceipts": [
-        "detail-markdown-progress-while-updating"
+        "detail-markdown-progress-while-updating",
+        "packaged-detail-loading-and-worker-callbacks"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

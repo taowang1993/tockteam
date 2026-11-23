@@ -1,0 +1,108 @@
+{
+  "signedSource": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "signedApp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/package/runs/run-0AYnW4/output/mac-arm64/TockTeam Desktop.app",
+  "archiveSHA256": "6e37b4cc33971ea4a1b1044a8ac705b8b53f97e9d6089fccff988ae04292f170",
+  "scope": "Signed renderer, packaged SDK runtime and real first-party command with an in-process harness for Electron IPC and a fixed launcher catalog.",
+  "signedFiles": {
+    "dist/launcher.html": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+    "dist/launcher.css": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+    "dist/launcher.js": "09c6bcc28ff5d28c9a7a029602dad605f47227b31c40a15b244ff1a5711aaa9e",
+    "dist/user-raycast/api.mjs": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8",
+    "dist/user-raycast/child.mjs": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718",
+    "dist/trusted-raycast/artifact.tar": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+  },
+  "original": {
+    "path": "evidence/signed-renderer-and-worker.json",
+    "sha256": "655410db69cc60c1b5b2910810a17af96006a35b365907d9474f6e19c32d8d52",
+    "bytes": 24801
+  },
+  "processes": {
+    "path": "evidence/processes.json",
+    "sha256": "3d42025808151e5282cc6d5fa13f6e06cb7794fc4a8782bf8e80edcb7cdd0c0c",
+    "bytes": 4402
+  },
+  "earlierAttempts": [
+    {
+      "path": "evidence/previous-attempt-1.json",
+      "sha256": "a8aba4b9083d0cdce1e83de18c114a4fdedd668c14440cb09620129b3637d978",
+      "bytes": 3867
+    },
+    {
+      "path": "evidence/previous-attempt-2.json",
+      "sha256": "9ac4a173217065333de6cdb47216449b37ebec16c9361c7f158fb2b1fee3adba",
+      "bytes": 4748
+    },
+    {
+      "path": "evidence/previous-attempt-3.json",
+      "sha256": "ec19328cf640427dedf592935a082e79cd893b7c8ff17509b1371be8ad967490",
+      "bytes": 4613
+    }
+  ],
+  "rootAppLaunched": false,
+  "role": "progressbar",
+  "states": {
+    "standalone": {
+      "label": "Loading Detail",
+      "role": null,
+      "width": 1476,
+      "height": 4,
+      "top": 116,
+      "bottom": 120,
+      "markdownTop": 152,
+      "aboveMarkdown": true,
+      "visible": true,
+      "busy": "true",
+      "markdownText": "Standalone Body"
+    },
+    "finished": {
+      "busy": "false",
+      "indicatorPresent": false,
+      "markdownText": "Standalone Body"
+    },
+    "firstRow": {
+      "label": "Loading Detail",
+      "role": null,
+      "width": 729,
+      "height": 4,
+      "top": 182,
+      "bottom": 186,
+      "markdownTop": 218,
+      "aboveMarkdown": true,
+      "visible": true,
+      "busy": "true",
+      "markdownText": "First Body"
+    },
+    "secondRow": {
+      "label": null,
+      "width": 0,
+      "height": 0,
+      "top": null,
+      "bottom": null,
+      "markdownTop": null,
+      "aboveMarkdown": false,
+      "visible": false,
+      "busy": "false",
+      "markdownText": "Second Body"
+    }
+  },
+  "command": "show",
+  "fixtureDigest": "c726e30e600c6223e125c459df620d7c9181e5c908e25dbbe04ff0695760ece5",
+  "actions": [
+    "Finish Loading",
+    "Show Rows",
+    "Select Second Row"
+  ],
+  "totalAcceptedWorkerFrames": 7,
+  "workerFrameTypes": [
+    "launching",
+    "ready",
+    "patch",
+    "outcome",
+    "patch",
+    "outcome",
+    "patch"
+  ],
+  "secondRowSelectionEvents": 1,
+  "observedActors": 6,
+  "temporaryDataRemoved": true
+}
