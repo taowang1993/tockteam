@@ -1,0 +1,59 @@
+{
+  "signedProduct": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "archiveSHA256": "6e37b4cc33971ea4a1b1044a8ac705b8b53f97e9d6089fccff988ae04292f170",
+  "fixture": "469c632b17a8fb117e42975e6e1344a7566a75528c0baa8a7aef9c6ec8afb4b5",
+  "action": "Read Selected Text",
+  "commandError": "Error: The captured selection target is unavailable",
+  "macOSResult": "target",
+  "helperQueries": 1,
+  "permissionDenialObserved": false,
+  "dialogShown": false,
+  "physicalSelectionRead": false,
+  "clipboardAccess": false,
+  "cleanup": {
+    "sdkWorkerCloseObserved": true,
+    "sdkWorkspaceRemoved": true,
+    "signedHelperCloseObserved": true,
+    "signedHelperExitCode": 0,
+    "ownedSentinelExitedNormally": true,
+    "privateFixtureRemoved": true,
+    "packageInputsPreserved": true,
+    "homeAndTemporaryEnvironmentPreserved": true
+  },
+  "supervisorObservedActors": 4,
+  "initialAttempt": {
+    "exit": {
+      "code": 1,
+      "signal": null
+    },
+    "observedResult": null,
+    "emptyTempRemoved": true
+  },
+  "evidence": {
+    "observed-run.json": {
+      "path": "evidence/observed-run.json",
+      "bytes": 3576,
+      "sha256": "07993f6446c586172084f15c7d7c89a86a3970ea4dbb5af0fef979a2412e2ada"
+    },
+    "command-result.json": {
+      "path": "evidence/command-result.json",
+      "bytes": 5864,
+      "sha256": "9eda5af2ad8aad493f2a9a5c616be1dae82f864052e1ac9694174f7d7ee25f60"
+    },
+    "native-result.json": {
+      "path": "evidence/native-result.json",
+      "bytes": 69,
+      "sha256": "6ac10fb0ba1944de645b4049981b451e28fa319bb733e36087518dd6ac11c53c"
+    },
+    "initial-run.json": {
+      "path": "evidence/initial-run.json",
+      "bytes": 3827,
+      "sha256": "0d4d3672bb064588c7806b20dc1cc419da99836a03a162be3ff55f6ee0f9ebf6"
+    },
+    "initial-error.log": {
+      "path": "evidence/initial-error.log",
+      "bytes": 995,
+      "sha256": "9ad2131e3d3fa460756e750e83320062cc87558b7e859df5524932f90628c220"
+    }
+  }
+}

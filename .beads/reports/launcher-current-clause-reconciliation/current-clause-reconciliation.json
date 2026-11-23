@@ -4636,6 +4636,20 @@
         "sha256": "7926286f73c6869e4ddfd8fcdcf0d9ed90e55bbe9807bb21b615e4bfff90f108"
       },
       "observation": "The signed alert preload and the matching extension host verified three accessible dialogs and saved dismissal on session restart. Physical keyboard and VoiceOver remain open."
+    },
+    "signed-selection-target-0ec": {
+      "tier": "signed-helper-and-sdk",
+      "status": "partial",
+      "sourceRevision": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+      "clauses": [
+        81
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-signed-selection-target/proof.json",
+        "bytes": 1940,
+        "sha256": "16e5bc8e078ea1858f6481c49185c21c3dee08be69f4dbb3a8bc85c9cb3dcaf2"
+      },
+      "observation": "The packaged SDK and native helper exposed a stale-target refusal from a test-owned process. The permission-denied response remains open."
     }
   },
   "clauses": [
@@ -10207,7 +10221,8 @@
         "current-installed-owned-clipboard-copy-clear",
         "owned-desktop-workbench-selection-paste-35-2",
         "owned-external-selection-paste-native-permission-refusal",
-        "owned-external-selection-and-paste-native-results"
+        "owned-external-selection-and-paste-native-results",
+        "signed-selection-target-0ec"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
