@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "failure": "ReferenceError: postClickSearchCallCount is not defined\n    at Object.runOrdinaryProof [as runScene] (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-pointer-proof/ordinary-installed-click/ordinary-installed-click.mjs:505:59)\n    at Module.run (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-ordinary-collection-scenes-v1.mjs:79:18)\n    at capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-detail/scripts/raycast-installed-ordinary-collection-v1.mjs:1609:32)\n    at superviseMainDisplayCapture (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-detail/scripts/raycast-installed-ordinary-collection-v1.mjs:1231:5)",
+  "visibleText": "TockLauncher\nSearch TockTeam\n\nCommand Arguments — Ordinary Click Café 資料\nOrdinary Required Note\nRequired\nResults\nOrdinary Click Café 資料\nOrdinary Composition Click Fixture\n⌘\n1\nOrdinary Click Café 資料\nLocal Extensions\n\n214 indexed destinations\n\nOpen Command\n↵\nActions\n⌘\nK",
+  "witnessed": [
+    "36562:Tue Nov 24 06:20:14 2026"
+  ],
+  "returnedToIdleSearch": true
+}

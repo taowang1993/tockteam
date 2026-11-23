@@ -68,7 +68,7 @@
       "acceptance-only": 5
     },
     "clausesWithBoundDesktopScene": 109,
-    "clausesWithBoundInstalledScene": 102
+    "clausesWithBoundInstalledScene": 103
   },
   "sourceGate": {
     "merged": {
@@ -5094,6 +5094,24 @@
         "The app used its own input session for this check; physical keyboard and VoiceOver remain separately unverified.",
         "Each Form was reopened in a new extension process within one installed app session."
       ]
+    },
+    "installed-collection-empty-views-a8a7": {
+      "tier": "installed",
+      "status": "verified-in-listed-scenes",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        3
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-collection-empty-views/proof.json",
+        "bytes": 7708,
+        "sha256": "36f48152eb94751dcea7454e1b1f152119c99627c3c6cd324f1b9d24a0636351"
+      },
+      "observation": "Installed Grid and List empty states, three callbacks, both loading transitions and worker retirement.",
+      "limits": [
+        "Covers the empty and loading states of the installed Grid and List. Generic collection error states and physical input were outside this check.",
+        "The later ordinary-command recorder threw while constructing its result. The combined supervisor returned 1. The collection case and normal app exit were recorded separately."
+      ]
     }
   },
   "clauses": [
@@ -5331,12 +5349,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-signed-collection-empty-view"
+          "current-signed-collection-empty-view",
+          "installed-collection-empty-views-a8a7"
         ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-collection-empty-views-a8a7"
+        ]
       },
       "otherReceipts": [
         "signed-open-with-controlled-catalog"
@@ -17149,7 +17170,8 @@
         "signed-date-popup-placement",
         "current-installed-detail-loading-markdown-and-artwork",
         "installed-fallback-composition-a8a7",
-        "installed-form-isolation-and-common-shortcuts"
+        "installed-form-isolation-and-common-shortcuts",
+        "installed-collection-empty-views-a8a7"
       ],
       "normalInstalledLaunchVerified": true,
       "sourceTests": {
@@ -17224,7 +17246,8 @@
         "signed-date-popup-placement-on-mac",
         "current-installed-detail-loading-markdown-and-artwork",
         "installed-fallback-composition-a8a7",
-        "installed-form-isolation-and-common-shortcuts"
+        "installed-form-isolation-and-common-shortcuts",
+        "installed-collection-empty-views-a8a7"
       ],
       "signedMacPackageAt": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
       "installedAtThisSource": true,
@@ -17232,7 +17255,8 @@
         "Detail Compatibility Proof",
         "Search Fallback During Composition",
         "Common Shortcuts",
-        "Form Value Isolation"
+        "Form Value Isolation",
+        "Grid and List Empty Views"
       ]
     },
     "previousSignedVerification": {
@@ -17525,6 +17549,17 @@
       "commonShortcuts": 17,
       "windowsPlatformExecution": false,
       "childProcesses": 9
+    },
+    "installedCollectionEmptyViews": {
+      "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-collection-empty-views/proof.json",
+        "bytes": 7708,
+        "sha256": "36f48152eb94751dcea7454e1b1f152119c99627c3c6cd324f1b9d24a0636351"
+      },
+      "clause": 3,
+      "callbacks": 3,
+      "genericErrorsVerified": false
     }
   }
 }

@@ -13,6 +13,8 @@ TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively por
 
 ## Product Boundary
 
+Installed Grid and List empty views passed on a8a7f128. Desktop observations cover 109 of 131 clauses and installed observations cover 103. [Installed collection results](../../.beads/reports/2026-11-24-raycast-installed-collection-empty-views/report.md)
+
 Installed Form value isolation and all 17 common shortcut definitions passed on a8a7f128. Desktop observations cover 109 of 131 clauses and installed observations cover 102. [Installed extension checks](../../.beads/reports/2026-11-24-raycast-installed-extension-contracts/report.md)
 
 The privately installed a8a7f128 fallback received the committed input exactly once during simulated composition. [Installed fallback](../../.beads/reports/2026-11-24-raycast-installed-fallback-composition/report.md)

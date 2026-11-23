@@ -1,0 +1,277 @@
+{
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "clause": 3,
+  "qualifier": [
+    "Covers the empty and loading states of the installed Grid and List. Generic collection error states and physical input were outside this check.",
+    "The later ordinary-command recorder threw while constructing its result. The combined supervisor returned 1. The collection case and normal app exit were recorded separately."
+  ],
+  "fixture": {
+    "installationId": "legacy",
+    "extensionId": "collection-empty-view-current-source-proof",
+    "command": "show",
+    "digest": "3d4240785645a3f9979d4222a295b0030028c21d8234e1fa81afa0bb2ebf19b5",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "f66310b670fcc3856cb59f535a561f6b957e486f5780553fc2ae3578747293c5",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 2945
+    }
+  },
+  "flow": {
+    "children": [
+      "36498:Tue Nov 24 06:20:12 2026"
+    ],
+    "loadedRenderer": {
+      "url": "file:///Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ATe97s/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.js",
+      "bytes": 1182634,
+      "sha256": "9d52d16723f776e5ab4a96839f14c49892588dfe7fb946383c47776077ed1e08"
+    },
+    "grid": {
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "appearance": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "search": "empty-view-no-match-proof",
+        "visibleItemCount": 0,
+        "empty": {
+          "title": "Grid Empty Results",
+          "description": "Grid empty action callbacks: 1 · Grid Empty View Action Acknowledged",
+          "bounds": {
+            "x": 17,
+            "y": 181,
+            "width": 1478,
+            "height": 246,
+            "right": 1495,
+            "bottom": 427
+          },
+          "group": {
+            "label": "Empty View Actions",
+            "bounds": {
+              "x": 561.2890625,
+              "y": 389,
+              "width": 389.4140625,
+              "height": 38,
+              "right": 950.703125,
+              "bottom": 427
+            }
+          },
+          "buttons": [
+            {
+              "title": "Acknowledge Grid Empty View",
+              "accessibleName": "Acknowledge Grid Empty View",
+              "disabled": false,
+              "hidden": false,
+              "bounds": {
+                "x": 561.2890625,
+                "y": 389,
+                "width": 217.1640625,
+                "height": 38,
+                "right": 778.453125,
+                "bottom": 427
+              }
+            },
+            {
+              "title": "Show List Empty View",
+              "accessibleName": "Show List Empty View",
+              "disabled": false,
+              "hidden": false,
+              "bounds": {
+                "x": 786.453125,
+                "y": 389,
+                "width": 164.25,
+                "height": 38,
+                "right": 950.703125,
+                "bottom": 427
+              }
+            }
+          ]
+        },
+        "loading": {
+          "visible": false,
+          "text": "Loading…"
+        },
+        "alerts": []
+      },
+      "capture": "packaged-collection-empty-grid.png"
+    },
+    "list": {
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "appearance": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "search": "empty-view-no-match-proof",
+        "visibleItemCount": 0,
+        "empty": {
+          "title": "List Empty Results",
+          "description": "List empty action callbacks: 3 · List Empty View Action Acknowledged",
+          "bounds": {
+            "x": 17,
+            "y": 181,
+            "width": 1478,
+            "height": 246,
+            "right": 1495,
+            "bottom": 427
+          },
+          "group": {
+            "label": "Empty View Actions",
+            "bounds": {
+              "x": 561.296875,
+              "y": 389,
+              "width": 389.40625,
+              "height": 38,
+              "right": 950.703125,
+              "bottom": 427
+            }
+          },
+          "buttons": [
+            {
+              "title": "Acknowledge List Empty View",
+              "accessibleName": "Acknowledge List Empty View",
+              "disabled": false,
+              "hidden": false,
+              "bounds": {
+                "x": 561.296875,
+                "y": 389,
+                "width": 212.5,
+                "height": 38,
+                "right": 773.796875,
+                "bottom": 427
+              }
+            },
+            {
+              "title": "Show Grid Empty View",
+              "accessibleName": "Show Grid Empty View",
+              "disabled": false,
+              "hidden": false,
+              "bounds": {
+                "x": 781.796875,
+                "y": 389,
+                "width": 168.90625,
+                "height": 38,
+                "right": 950.703125,
+                "bottom": 427
+              }
+            }
+          ]
+        },
+        "loading": {
+          "visible": false,
+          "text": "Loading…"
+        },
+        "alerts": []
+      },
+      "capture": "packaged-collection-empty-list.png"
+    },
+    "gridLoading": {
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "appearance": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "search": "empty-view-loading-proof",
+        "visibleItemCount": 0,
+        "empty": null,
+        "loading": {
+          "visible": true,
+          "text": "Loading…"
+        },
+        "alerts": []
+      },
+      "emptyHidden": true,
+      "actionsHidden": true
+    },
+    "listLoading": {
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "appearance": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "search": "empty-view-loading-proof",
+        "visibleItemCount": 0,
+        "empty": null,
+        "loading": {
+          "visible": true,
+          "text": "Loading…"
+        },
+        "alerts": []
+      },
+      "emptyHidden": true,
+      "actionsHidden": true
+    },
+    "externalRequests": 0,
+    "runtimeErrors": 0,
+    "failedRequests": 0,
+    "fixtureSealUnchanged": true,
+    "childRetiredAfterBack": true,
+    "sourcePins": [
+      {
+        "role": "collection-empty-view-scene",
+        "path": "/Users/taowang/projects/tockteam/scripts/raycast-collection-empty-view-proof-scene.mjs",
+        "sha256": "f4bf5c206f3768cd23df76c5c2973daaaabc670bc2469ee802d131c4047bc475"
+      },
+      {
+        "role": "loaded-renderer-observer",
+        "path": "/Users/taowang/projects/tockteam/scripts/raycast-detail-proof-scene.mjs",
+        "sha256": "2b722d0b4c0bf7cef908474ab33f56d4191cf465ebaff8581d9fcad87b33b73f"
+      }
+    ]
+  },
+  "captures": [
+    {
+      "file": "images/packaged-collection-empty-grid.png",
+      "sha256": "68c62e2bd65e1277d4ff77e3b5a14a317b1d359de76107056f7edc26ea5c1f85",
+      "bytes": 492983,
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "file": "images/packaged-collection-empty-list.png",
+      "sha256": "6c83ea19a20e89047cb14fc306e6acfd512b527efe333b142f969506c2156079",
+      "bytes": 497954,
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "counts": {
+    "desktop": 109,
+    "installed": 103,
+    "total": 131
+  },
+  "cleanup": {
+    "observed": 180,
+    "remaining": 0,
+    "appExit": {
+      "code": 0,
+      "signal": null
+    },
+    "supervisorExit": {
+      "code": 1,
+      "signal": null
+    },
+    "profileEntriesRemoved": 1389
+  }
+}

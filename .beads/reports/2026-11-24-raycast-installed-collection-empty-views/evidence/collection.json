@@ -1,0 +1,220 @@
+{
+  "passed": true,
+  "flow": {
+    "children": [
+      "36498:Tue Nov 24 06:20:12 2026"
+    ],
+    "loadedRenderer": {
+      "url": "file:///Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ATe97s/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.js",
+      "bytes": 1182634,
+      "sha256": "9d52d16723f776e5ab4a96839f14c49892588dfe7fb946383c47776077ed1e08"
+    },
+    "grid": {
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "appearance": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "search": "empty-view-no-match-proof",
+        "visibleItemCount": 0,
+        "empty": {
+          "title": "Grid Empty Results",
+          "description": "Grid empty action callbacks: 1 · Grid Empty View Action Acknowledged",
+          "bounds": {
+            "x": 17,
+            "y": 181,
+            "width": 1478,
+            "height": 246,
+            "right": 1495,
+            "bottom": 427
+          },
+          "group": {
+            "label": "Empty View Actions",
+            "bounds": {
+              "x": 561.2890625,
+              "y": 389,
+              "width": 389.4140625,
+              "height": 38,
+              "right": 950.703125,
+              "bottom": 427
+            }
+          },
+          "buttons": [
+            {
+              "title": "Acknowledge Grid Empty View",
+              "accessibleName": "Acknowledge Grid Empty View",
+              "disabled": false,
+              "hidden": false,
+              "bounds": {
+                "x": 561.2890625,
+                "y": 389,
+                "width": 217.1640625,
+                "height": 38,
+                "right": 778.453125,
+                "bottom": 427
+              }
+            },
+            {
+              "title": "Show List Empty View",
+              "accessibleName": "Show List Empty View",
+              "disabled": false,
+              "hidden": false,
+              "bounds": {
+                "x": 786.453125,
+                "y": 389,
+                "width": 164.25,
+                "height": 38,
+                "right": 950.703125,
+                "bottom": 427
+              }
+            }
+          ]
+        },
+        "loading": {
+          "visible": false,
+          "text": "Loading…"
+        },
+        "alerts": []
+      },
+      "capture": "packaged-collection-empty-grid.png"
+    },
+    "list": {
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "appearance": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "search": "empty-view-no-match-proof",
+        "visibleItemCount": 0,
+        "empty": {
+          "title": "List Empty Results",
+          "description": "List empty action callbacks: 3 · List Empty View Action Acknowledged",
+          "bounds": {
+            "x": 17,
+            "y": 181,
+            "width": 1478,
+            "height": 246,
+            "right": 1495,
+            "bottom": 427
+          },
+          "group": {
+            "label": "Empty View Actions",
+            "bounds": {
+              "x": 561.296875,
+              "y": 389,
+              "width": 389.40625,
+              "height": 38,
+              "right": 950.703125,
+              "bottom": 427
+            }
+          },
+          "buttons": [
+            {
+              "title": "Acknowledge List Empty View",
+              "accessibleName": "Acknowledge List Empty View",
+              "disabled": false,
+              "hidden": false,
+              "bounds": {
+                "x": 561.296875,
+                "y": 389,
+                "width": 212.5,
+                "height": 38,
+                "right": 773.796875,
+                "bottom": 427
+              }
+            },
+            {
+              "title": "Show Grid Empty View",
+              "accessibleName": "Show Grid Empty View",
+              "disabled": false,
+              "hidden": false,
+              "bounds": {
+                "x": 781.796875,
+                "y": 389,
+                "width": 168.90625,
+                "height": 38,
+                "right": 950.703125,
+                "bottom": 427
+              }
+            }
+          ]
+        },
+        "loading": {
+          "visible": false,
+          "text": "Loading…"
+        },
+        "alerts": []
+      },
+      "capture": "packaged-collection-empty-list.png"
+    },
+    "gridLoading": {
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "appearance": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "search": "empty-view-loading-proof",
+        "visibleItemCount": 0,
+        "empty": null,
+        "loading": {
+          "visible": true,
+          "text": "Loading…"
+        },
+        "alerts": []
+      },
+      "emptyHidden": true,
+      "actionsHidden": true
+    },
+    "listLoading": {
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "appearance": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "search": "empty-view-loading-proof",
+        "visibleItemCount": 0,
+        "empty": null,
+        "loading": {
+          "visible": true,
+          "text": "Loading…"
+        },
+        "alerts": []
+      },
+      "emptyHidden": true,
+      "actionsHidden": true
+    },
+    "externalRequests": 0,
+    "runtimeErrors": 0,
+    "failedRequests": 0,
+    "fixtureSealUnchanged": true,
+    "childRetiredAfterBack": true,
+    "sourcePins": [
+      {
+        "role": "collection-empty-view-scene",
+        "path": "/Users/taowang/projects/tockteam/scripts/raycast-collection-empty-view-proof-scene.mjs",
+        "sha256": "f4bf5c206f3768cd23df76c5c2973daaaabc670bc2469ee802d131c4047bc475"
+      },
+      {
+        "role": "loaded-renderer-observer",
+        "path": "/Users/taowang/projects/tockteam/scripts/raycast-detail-proof-scene.mjs",
+        "sha256": "2b722d0b4c0bf7cef908474ab33f56d4191cf465ebaff8581d9fcad87b33b73f"
+      }
+    ]
+  }
+}
