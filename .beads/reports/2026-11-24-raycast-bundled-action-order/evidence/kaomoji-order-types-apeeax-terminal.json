@@ -1,0 +1,36 @@
+{
+  "phase": "kaomoji-order-types",
+  "configDigest": "659b2f9769e899cb74629fccb3974b09abadcc6d6f6f14adb2b22057f0f22864",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-order-types.mjs",
+  "workerSha256": "2a2b856648d404a8ae86840236e13e244fcddf4f954a2400c31a394b4a9acd98",
+  "arguments": [],
+  "started": "2026-11-23T23:09:36.886Z",
+  "ended": "2026-11-23T23:09:46.681Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-order-types-apEEaX",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-order-types-apEEaX/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 55453,
+      "ppid": 55444,
+      "pgid": 55453,
+      "start": "Tue Nov 24 07:09:36 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-order-types-apEEaX/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-order-types-apEEaX/stderr.log"
+}

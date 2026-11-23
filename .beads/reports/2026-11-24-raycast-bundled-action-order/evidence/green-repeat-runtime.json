@@ -1,0 +1,103 @@
+{
+  "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+  "authentication": {
+    "duplicateInFlightDenied": true,
+    "replayDenied": true,
+    "staleRevisionDenied": true,
+    "wrongActionDenied": true,
+    "wrongExtensionDenied": true,
+    "wrongGenerationDenied": true,
+    "wrongOwnerDenied": true,
+    "wrongSessionDenied": true
+  },
+  "buildIdentity": {
+    "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+    "childSha256": "0066418c3cd0b326f14951493a2c4ac7d76bc080ef5eeb90baae240a99fd15b1",
+    "command": "index",
+    "extensionId": "kaomoji-search",
+    "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+    "react": "19.0.0",
+    "reconciler": "0.31.0",
+    "resolutionSha256": "fe1b424e8eea4e31a6b8adca8d67f0f26828555b38dd063591d2a0e330cd7b9f",
+    "metadataSha256": "b0825fc575f62b35bbd44b8b960cfd125142408c47c7a5c6a9c94d32cf8c73f5"
+  },
+  "datasetEntries": 1822,
+  "defaultProjection": {
+    "actionableHandles": 256,
+    "itemLimit": 64,
+    "items": 64,
+    "primaryAction": "Paste in Active App",
+    "truncatedFromDataset": true
+  },
+  "diagnostics": [],
+  "effects": {
+    "acknowledgedCopyCalls": 20,
+    "acknowledgedPasteCalls": 1,
+    "callbackAfterAcknowledgement": true,
+    "deniedCopyUnmutated": true,
+    "deniedPasteUnmutated": true,
+    "exactText": true,
+    "timeoutMs": 10007,
+    "timeoutUnmutated": true
+  },
+  "extensionId": "kaomoji-search",
+  "grid": {
+    "items": 16,
+    "primaryAction": "Copy to Clipboard",
+    "svgChecks": {
+      "contentDark": 289,
+      "contentLight": 289
+    }
+  },
+  "installedOnlyInDisposableRoot": true,
+  "liveDataUnchanged": true,
+  "maxProjectionBytes": 69096,
+  "mockedEffectsOnly": true,
+  "preferences": {
+    "displayMode": "grid",
+    "primaryAction": "copy-to-clipboard"
+  },
+  "projectionViolations": [],
+  "search": {
+    "emptyResult": true,
+    "emptyTimeMs": 11,
+    "outsideInitialProjection": {
+      "name": "Upside Down Lenny",
+      "entry": "( ͜。 ͡ʖ ͜。)",
+      "keywords": [
+        "upside",
+        "down",
+        "lenny"
+      ],
+      "category": "UNASSIGNED"
+    },
+    "outsideResultFound": true,
+    "timeMs": 10
+  },
+  "state": {
+    "atomicMode": "0600",
+    "favoriteCount": 1,
+    "orderedWritesDrained": true,
+    "recentCount": 16,
+    "recentUnique": 16,
+    "symlinkDefenseCoveredByFocusedTest": true,
+    "twoConsumerConvergence": true
+  },
+  "timings": {
+    "gridMs": 169,
+    "listScenarioMs": 10937
+  },
+  "translateStateUnchanged": true,
+  "trust": {
+    "candidateAvailable": true,
+    "candidateDigest": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+    "digest": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+    "digestApproved": true,
+    "enabled": true,
+    "hasPrevious": false,
+    "installed": true,
+    "previewed": false,
+    "recovery": "",
+    "staged": false
+  }
+}

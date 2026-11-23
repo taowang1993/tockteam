@@ -1,0 +1,104 @@
+{
+  "base": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "candidate": "97b207419d10cd4e2a85e2118e42c69c9a6d673661d9014b44dd2d268b4db303",
+  "summaries": [
+    {
+      "name": "translate",
+      "terminal": {
+        "code": 0,
+        "signal": null,
+        "error": null
+      },
+      "summary": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "tap": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-neighbors-result-JqwUYe/translate.tap",
+      "sha256": "449f421cfc2830b2c393cb32aa6a80cd735d2e6b4d7ea29be2f76fa3f41d56b2",
+      "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-neighbors-result-JqwUYe/translate.stderr"
+    },
+    {
+      "name": "other",
+      "terminal": {
+        "code": 0,
+        "signal": null,
+        "error": null
+      },
+      "summary": {
+        "tests": 43,
+        "pass": 43,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "tap": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-neighbors-result-JqwUYe/other.tap",
+      "sha256": "75e74017d3d02b978984bd456b4d29504ef1217b3a1eace628ec761015460a7c",
+      "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-neighbors-result-JqwUYe/other.stderr"
+    }
+  ],
+  "workers": [
+    {
+      "id": "google-translate",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 55757
+    },
+    {
+      "id": "google-translate",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 55773
+    },
+    {
+      "id": "can-i-use",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 55814
+    },
+    {
+      "id": "can-i-use",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 55825
+    },
+    {
+      "id": "can-i-use",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 55849
+    },
+    {
+      "id": "can-i-use",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 55858
+    },
+    {
+      "id": "can-i-use",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 55868
+    },
+    {
+      "id": "can-i-use",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 55878
+    },
+    {
+      "id": "can-i-use",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 55886
+    }
+  ],
+  "dataRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-neighbors-result-JqwUYe",
+  "gui": false,
+  "callerClipboard": false,
+  "outboundNetworkDenied": true
+}

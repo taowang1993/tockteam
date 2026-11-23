@@ -1,0 +1,11 @@
+{
+  "base": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "paths": [
+    "src/trusted-raycast-child.ts",
+    "tests/trusted-raycast-kaomoji-runtime.test.ts"
+  ],
+  "typescript": "6.0.3",
+  "projectFiles": 1637,
+  "trackedCompilerInputsVerified": 2272,
+  "diagnostics": 0
+}

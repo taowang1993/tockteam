@@ -1,0 +1,50 @@
+{
+  "commit": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "baseProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "parent": "151925c283577cd31de955920bbc81ac9fd9ccf1",
+  "files": {
+    "src/trusted-raycast-child.ts": {
+      "before": "c69683b808512bf0011a113f2720217e92868b48bd95235da50cedfea60be82b",
+      "after": "97b207419d10cd4e2a85e2118e42c69c9a6d673661d9014b44dd2d268b4db303"
+    },
+    "tests/trusted-raycast-kaomoji-runtime.test.ts": {
+      "before": "098c9b8d6cbdb59d36c74f61af1096007c86bd7114d8365afdbc0b8fadbff320",
+      "after": "7efff2fd61e0f47f2e53fcc7c2903c568fb9de00448b6bce13e0d05be5983faf"
+    }
+  },
+  "records": {
+    "run-kaomoji-paired-diagnostic-e8FkEW": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-paired-diagnostic-e8FkEW/session.json",
+      "sha256": "f160651587bf1d1ee8db4a7764ab80183aaf49925c950415ecc20ca1696cb63b",
+      "actors": 9
+    },
+    "run-kaomoji-order-red-vDS4pT": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-order-red-vDS4pT/session.json",
+      "sha256": "7e0b1855133d686b09c45a233e44818c4ba800a85aa5d962f8bf46a22ed029cd",
+      "actors": 11
+    },
+    "run-kaomoji-order-green-5i01Un": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-order-green-5i01Un/session.json",
+      "sha256": "ca6051bd259c682411de354f2d26a8731d57c65437a4226cc9a8162df2b351cf",
+      "actors": 9
+    },
+    "run-kaomoji-order-green-repeat-SmuCHg": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-order-green-repeat-SmuCHg/session.json",
+      "sha256": "3b53a2f78b755c1de5213d7f73ce92f09c3c2499c4e46793923ceba21e5d8c08",
+      "actors": 12
+    },
+    "run-kaomoji-order-types-apEEaX": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-order-types-apEEaX/session.json",
+      "sha256": "8eb2128040c302e7f6dfedf9286e1a811769c9f93fe365d2243b53180160aec8",
+      "actors": 1
+    },
+    "run-kaomoji-order-neighbors-GKVdUD": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-order-neighbors-GKVdUD/session.json",
+      "sha256": "4ac7f0a5604e8171a9e168e305ef83bf328f082a40640e7e052f1bc34daecae6",
+      "actors": 22
+    }
+  },
+  "distinctFocusedTests": 47,
+  "pairedPasses": 2,
+  "typescriptDiagnostics": 0
+}

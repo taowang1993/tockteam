@@ -1,0 +1,98 @@
+{
+  "phase": "kaomoji-order-green",
+  "configDigest": "a9682f9cbcbe9af969549ef3ffba1cbfc499727efef566a0ff2232490f0e58dd",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-order-green.mjs",
+  "workerSha256": "5e4d151d8cea6f03ad0f86220253979c48a8076c1ede30f908a0bcd29c00b4ac",
+  "arguments": [
+    "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/preparation.json",
+    "0e3fbdfcaf851fec6d2ee7258ee26ba73984f900aaa2769fe7962a82d80d8ef1",
+    "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.json",
+    "3dd9e3cafe43c5baddb1e7919ece0bb710226cec74799ffd460c0553343ccd24",
+    "ea8fac6da9b79073b2d71bd559c5ce6c9806951093b47102484aa040a5f90c49"
+  ],
+  "started": "2026-11-23T23:07:35.909Z",
+  "ended": "2026-11-23T23:07:48.398Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-order-green-5i01Un",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-order-green-5i01Un/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 9,
+  "actors": [
+    {
+      "pid": 54562,
+      "ppid": 54553,
+      "pgid": 54562,
+      "start": "Tue Nov 24 07:07:35 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 54569,
+      "ppid": 54562,
+      "pgid": 54562,
+      "start": "Tue Nov 24 07:07:36 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 54571,
+      "ppid": 54569,
+      "pgid": 54562,
+      "start": "Tue Nov 24 07:07:36 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 54573,
+      "ppid": 54571,
+      "pgid": 54562,
+      "start": "Tue Nov 24 07:07:36 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 54593,
+      "ppid": 54571,
+      "pgid": 54593,
+      "start": "Tue Nov 24 07:07:36 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 54605,
+      "ppid": 54571,
+      "pgid": 54605,
+      "start": "Tue Nov 24 07:07:36 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 54731,
+      "ppid": 54569,
+      "pgid": 54562,
+      "start": "Tue Nov 24 07:07:47 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 54735,
+      "ppid": 54731,
+      "pgid": 54562,
+      "start": "Tue Nov 24 07:07:47 2026",
+      "program": "(esbuild)"
+    },
+    {
+      "pid": 54736,
+      "ppid": 54731,
+      "pgid": 54562,
+      "start": "Tue Nov 24 07:07:47 2026",
+      "program": "(bsdtar)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-order-green-5i01Un/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-order-green-5i01Un/stderr.log"
+}

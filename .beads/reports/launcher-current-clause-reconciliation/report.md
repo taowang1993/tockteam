@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+Bundled commands publish a state-changing callback’s view before its outcome. The old Kaomoji child failed the ordering regression and the corrected child passed twice. [Action ordering](../2026-11-24-raycast-bundled-action-order/report.md)
+
 Signed a8a7f128 operator copies are prepared for the iPad keyboard and VoiceOver session and the real Finder Put Back check. Both require live operator participation. [Mac checks](../2026-11-24-raycast-current-operator-checks/report.md)
 
 Ordinary installed command activation during text composition passed on a8a7f128. It preserved the declared argument and sent no fallback text. [Ordinary command result](../2026-11-24-raycast-installed-ordinary-composing-click/report.md)

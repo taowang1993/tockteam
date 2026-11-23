@@ -1,0 +1,169 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "priorSignedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "reason": "A successful state-changing callback could make the host ready for another action before React published the new view and action handles.",
+  "original": [
+    {
+      "case": "original pair 1",
+      "code": 1,
+      "tapSHA256": "7b1057b7bbedd46a6dde5d314b1a5f99d665e9605c5c93e4be3a282f5a92b846"
+    },
+    {
+      "case": "original pair 2",
+      "code": 1,
+      "tapSHA256": "911257b9be7f6f1a5bd84b574d04f9d9001231c0e64225f8b864564d6b17dd73"
+    }
+  ],
+  "cases": {
+    "fastFailure": {
+      "index": 12,
+      "title": "=^._.^= ∫",
+      "revisionSent": 26,
+      "revisionAtRefusal": 27,
+      "message": "Translate action is stale or busy"
+    },
+    "red": {
+      "outcome": {
+        "code": 1,
+        "signal": null,
+        "error": null
+      },
+      "summary": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "productFileSha256": "c69683b808512bf0011a113f2720217e92868b48bd95235da50cedfea60be82b",
+      "workerIds": [
+        "kaomoji-search",
+        "kaomoji-search",
+        "google-translate"
+      ]
+    },
+    "green": {
+      "outcome": {
+        "code": 0,
+        "signal": null,
+        "error": null
+      },
+      "summary": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "productFileSha256": "97b207419d10cd4e2a85e2118e42c69c9a6d673661d9014b44dd2d268b4db303",
+      "workerIds": [
+        "kaomoji-search",
+        "kaomoji-search",
+        "kaomoji-search",
+        "google-translate"
+      ]
+    },
+    "green-repeat": {
+      "outcome": {
+        "code": 0,
+        "signal": null,
+        "error": null
+      },
+      "summary": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "productFileSha256": "97b207419d10cd4e2a85e2118e42c69c9a6d673661d9014b44dd2d268b4db303",
+      "workerIds": [
+        "kaomoji-search",
+        "kaomoji-search",
+        "kaomoji-search",
+        "google-translate"
+      ]
+    },
+    "types": {
+      "base": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "paths": [
+        "src/trusted-raycast-child.ts",
+        "tests/trusted-raycast-kaomoji-runtime.test.ts"
+      ],
+      "typescript": "6.0.3",
+      "projectFiles": 1637,
+      "trackedCompilerInputsVerified": 2272,
+      "diagnostics": 0
+    },
+    "neighbors": [
+      [
+        "translate",
+        2
+      ],
+      [
+        "other",
+        43
+      ]
+    ]
+  },
+  "sessions": [
+    {
+      "phase": "kaomoji-paired-diagnostic",
+      "actors": 9
+    },
+    {
+      "phase": "kaomoji-order-red",
+      "actors": 11
+    },
+    {
+      "phase": "kaomoji-order-green",
+      "actors": 9
+    },
+    {
+      "phase": "kaomoji-order-green-repeat",
+      "actors": 12
+    },
+    {
+      "phase": "kaomoji-order-types",
+      "actors": 1
+    },
+    {
+      "phase": "kaomoji-order-neighbors",
+      "actors": 22
+    }
+  ],
+  "sourceTests": 47,
+  "pairedRegressionPasses": 2,
+  "nativeClipboard": false,
+  "signedRunAtFixedSource": false,
+  "evidence": {
+    "evidence/source-diff.json": "be7bdeb56ca7c22eef1d4931c8868c5f21a25cb8e2ffa3fa2c59aa000a2d7b9b",
+    "evidence/original-pair-1.json": "1e0e0062105a500dcc60c3ddbe5c4c359c0c701a98c03ccc048463561879ec1d",
+    "evidence/original-pair-1.tap.gz": "0e38a556407f4cf68d7716eb8b82dc97378bf20ae681ad02abee2d0efc298024",
+    "evidence/original-pair-2.json": "928af206f7dc3a24587d347897354d981d55a21dd8d5e9526b9c855d3e36936f",
+    "evidence/original-pair-2.tap.gz": "57ba9548bb4f490e8beb50f67109cc5763c06a42b5869906e9f78ebea1bd98da",
+    "evidence/kaomoji-paired-diagnostic-e8fkew-terminal.json": "f160651587bf1d1ee8db4a7764ab80183aaf49925c950415ecc20ca1696cb63b",
+    "evidence/diagnostic-result.json": "5dc9708cd5a3b1956efa6c0f9c0bb409191a7de8240ac6ecf90427127ac76927",
+    "evidence/diagnostic.tap.gz": "08c04c5d53aae42dbbbd2263360ba4975b64eff11a9f4f09366e256dd2a4fdeb",
+    "evidence/kaomoji-order-red-vds4pt-terminal.json": "7e0b1855133d686b09c45a233e44818c4ba800a85aa5d962f8bf46a22ed029cd",
+    "evidence/red-result.json": "62b0ae7f44ba9fe02eb46dada9625afe92752ff0e3f4a0625a54053874a14cba",
+    "evidence/red.tap.gz": "28b48f22b346b10cc9a0e599e244a34693f54877e39eb5031952d02dac253ff9",
+    "evidence/kaomoji-order-green-5i01un-terminal.json": "ca6051bd259c682411de354f2d26a8731d57c65437a4226cc9a8162df2b351cf",
+    "evidence/green-result.json": "c39e5bd3b92fb5246e902505470035ae60a1017acf654c7ca97f751634c3acc0",
+    "evidence/green.tap.gz": "a4cf4e43d30b06a005bec28fcc6a75dca84354c8298d520c81805a7dc715754b",
+    "evidence/green-runtime.json": "e9d34d5945fbc6ecbc13026a54270eb2e7e7e96777d4f922770b1dd03c4d7d00",
+    "evidence/kaomoji-order-green-repeat-smuchg-terminal.json": "3b53a2f78b755c1de5213d7f73ce92f09c3c2499c4e46793923ceba21e5d8c08",
+    "evidence/green-repeat-result.json": "31ff1965e10dba03607f0f2500480cfcdf8e29f9ce0a1b9fea0895a246559afe",
+    "evidence/green-repeat.tap.gz": "4f503cbdbfce1f356c04b489a8151e5902de69e6fce426ec6763924befcd69d5",
+    "evidence/green-repeat-runtime.json": "772dcb11bbd10b9657b399d89cacae1494c9fdec25d027b894f9f0e754040eae",
+    "evidence/kaomoji-order-types-apeeax-terminal.json": "8eb2128040c302e7f6dfedf9286e1a811769c9f93fe365d2243b53180160aec8",
+    "evidence/types.json": "2bc5f12b1fee5d561b0ba7b80224ae93d351e75aa8f24170308ad65899f79408",
+    "evidence/kaomoji-order-neighbors-gkvdud-terminal.json": "4ac7f0a5604e8171a9e168e305ef83bf328f082a40640e7e052f1bc34daecae6",
+    "evidence/related.json": "c2d152cf81f54086fd9df91531ab6c6378b1079ab2df1047e3b245372156ab6d",
+    "evidence/related-translate.tap.gz": "cee22639b52eaf5785b96d24d8b5404bd521156e9df14a3b83997c8e8ad6dec0",
+    "evidence/related-other.tap.gz": "8b4ae656fbd51deb1d30fc0514015b237f8347f723a7c019c3a1872675e7c301"
+  }
+}

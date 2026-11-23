@@ -5132,6 +5132,20 @@
         "Physical keyboard, system IME and spoken VoiceOver remain separate operator checks.",
         "The worker asserts an absent fallbackText and launchContext, then serializes their absence as null in its local receipt."
       ]
+    },
+    "bundled-action-update-order": {
+      "tier": "source-fixture",
+      "status": "verified-in-listed-bundled-actions",
+      "sourceRevision": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-bundled-action-order/proof.json",
+        "sha256": "b7237ea76ead7c48482f105985c5caee5ec687f31d21b1abc04b8f6de3640b04"
+      },
+      "clauses": [
+        41
+      ],
+      "observation": "Bundled Kaomoji copy, recents and action revision ordering with a mock clipboard",
+      "installedDesktopAcceptance": false
     }
   },
   "clauses": [
@@ -7951,7 +7965,8 @@
         "native-open-with-two-chooser-deliveries",
         "native-browser-current-and-legacy-deliveries",
         "signed-worker-detail-then-gated-legacy-open",
-        "native-browser-detail-and-legacy-callback"
+        "native-browser-detail-and-legacy-callback",
+        "bundled-action-update-order"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17264,27 +17279,12 @@
     "physicalKeyboardAndSpokenVoiceOverComplete": false,
     "fullGoalAccepted": false,
     "latestProductSource": {
-      "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "source": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
       "receipts": [
-        "date-field-popup-placement",
-        "signed-date-popup-placement",
-        "signed-date-popup-placement-on-mac",
-        "current-installed-detail-loading-markdown-and-artwork",
-        "installed-fallback-composition-a8a7",
-        "installed-form-isolation-and-common-shortcuts",
-        "installed-collection-empty-views-a8a7",
-        "installed-ordinary-composition-a8a7"
+        "bundled-action-update-order"
       ],
       "signedMacPackageAt": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
-      "installedAtThisSource": true,
-      "installedScenes": [
-        "Detail Compatibility Proof",
-        "Search Fallback During Composition",
-        "Common Shortcuts",
-        "Form Value Isolation",
-        "Grid and List Empty Views",
-        "Ordinary Command Click During Composition"
-      ]
+      "installedAtThisSource": false
     },
     "previousSignedVerification": {
       "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
@@ -17610,6 +17610,42 @@
       "foregroundOpened": false,
       "actualTrashMoves": 0,
       "physicalInputVerified": false
+    },
+    "bundledActionOrdering": {
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-bundled-action-order/proof.json",
+        "sha256": "b7237ea76ead7c48482f105985c5caee5ec687f31d21b1abc04b8f6de3640b04"
+      },
+      "source": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "priorSignedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "previousSignedProductVerification": {
+        "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+        "receipts": [
+          "date-field-popup-placement",
+          "signed-date-popup-placement",
+          "signed-date-popup-placement-on-mac",
+          "current-installed-detail-loading-markdown-and-artwork",
+          "installed-fallback-composition-a8a7",
+          "installed-form-isolation-and-common-shortcuts",
+          "installed-collection-empty-views-a8a7",
+          "installed-ordinary-composition-a8a7"
+        ],
+        "signedMacPackageAt": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+        "installedAtThisSource": true,
+        "installedScenes": [
+          "Detail Compatibility Proof",
+          "Search Fallback During Composition",
+          "Common Shortcuts",
+          "Form Value Isolation",
+          "Grid and List Empty Views",
+          "Ordinary Command Click During Composition"
+        ]
+      },
+      "tests": 47,
+      "typescriptDiagnostics": 0,
+      "oldPairedFailuresPreserved": 2,
+      "redBeforeFix": true,
+      "pairedGreenRuns": 2
     }
   }
 }
