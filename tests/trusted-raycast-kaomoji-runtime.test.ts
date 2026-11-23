@@ -208,8 +208,23 @@ await test('reviewed Kaomoji default and search projections stay finite in dispo
 
     const recentTitles = [...new Set(activeItems.map(item => String(item.props.title)))].slice(0, 17)
     assert.equal(recentTitles.length, 17)
-    for (const title of recentTitles) assert.equal((await invoke('Copy to Clipboard', title)).succeeded, true)
+    for (const title of recentTitles) {
+      const revision = latestRoot().revision
+      const beforeCopy = effects.length
+      const outcome = await invoke('Copy to Clipboard', title)
+      assert.equal(outcome.succeeded, true, outcome.message)
+      assert.deepEqual(effects.slice(beforeCopy), [
+        { acknowledged: false, kind: 'copy', text: title },
+        { acknowledged: true, kind: 'copy', text: title },
+      ])
+      const publishedBeforeOutcome = messages.slice(0, messages.indexOf(outcome)).some(
+        message => message.root !== undefined && message.revision === outcome.revision && message.revision > revision,
+      )
+      assert.ok(publishedBeforeOutcome, 'The recent-list update must reach the host before the Copy outcome')
+    }
     await waitFor(() => state().recentKaomoji.length === 16, 'recents did not cap at 16')
+    await waitFor(() => state().recentKaomoji[0]?.name === recentTitles.at(-1), 'the last burst copy did not persist')
+    assert.deepEqual(state().recentKaomoji.map(item => item.name), recentTitles.slice(-16).reverse())
     await invoke('Copy to Clipboard', recentTitles[0]!)
     await waitFor(() => state().recentKaomoji[0]?.name === recentTitles[0], 'recent duplicate did not move to front')
     assert.equal(new Set(state().recentKaomoji.map(item => item.name)).size, 16)
