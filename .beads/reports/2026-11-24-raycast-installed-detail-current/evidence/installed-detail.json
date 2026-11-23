@@ -1,0 +1,1575 @@
+{
+  "startedAt": "2026-11-23T21:06:31.094Z",
+  "sourceRevision": "e1d769e2272787424498f895c0530846eecdad81",
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "packageProof": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+    "sha256": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+    "sourceAsar": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102494546
+    }
+  },
+  "privateInstallation": {
+    "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app",
+    "destination": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app",
+    "systemInstallation": false,
+    "singleInstall": true,
+    "sameArtifactReinstall": false,
+    "skippedTransitionRequest": "same-artifact-reinstall-and-forced-final-validation-rollback",
+    "transactions": [
+      {
+        "phase": "initial",
+        "destination": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app",
+        "asarSha256": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6"
+      }
+    ],
+    "removal": {
+      "temporaryInstallRemoved": true,
+      "backupsRemoved": true,
+      "sourcePreserved": true,
+      "profilePreserved": {
+        "entries": 1368,
+        "sha256": "759ddfdb59d533baae0d8d73d858c8c5ac03e9589d4d485783d28a88405a9d66"
+      }
+    }
+  },
+  "systemUrlPermissionOnly": false,
+  "storageOnly": false,
+  "imageOnly": false,
+  "nativeOnly": false,
+  "iconEditorOnly": false,
+  "artworkOnly": false,
+  "nativeSVGArtworkOnly": false,
+  "nativeOwnerOnly": false,
+  "nativeQuitOnly": false,
+  "ownedFilePickerOnly": false,
+  "keyboardSessionOnly": false,
+  "confirmationCancelOnly": false,
+  "confirmationPrimaryOnly": false,
+  "sessions": [
+    {
+      "index": 1,
+      "rootPid": 4423,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--inspect-brk=127.0.0.1:0",
+        "--lang=en-US",
+        "--no-proxy-server",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=63484",
+        "--user-data-dir=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/user-data",
+        "--tockteam-launcher-packaged-smoke"
+      ],
+      "launchTiming": {
+        "spawnedAt": "2026-11-23T21:10:44.217Z",
+        "focusReadyAfterMs": 19586,
+        "requestedReadyTimeoutMs": 60000
+      },
+      "placementPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/placement-1.json",
+      "focus": {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "nativeLoad": {
+        "performed": false,
+        "reason": "Detail scene"
+      },
+      "rendererListenerOwned": true,
+      "afterDetail": {
+        "checkpoint": "after-detail",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "cleanQuit": true,
+      "output": "\nDebugger listening on ws://127.0.0.1:63514/71bb1098-8ceb-441d-b919-b46599a04a2f\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:63514/71bb1098-8ceb-441d-b919-b46599a04a2f\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:63484/devtools/browser/980feeb4-88d1-4c4e-829c-b27df26d13dd\nError occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:112361:13)\n    at file:///Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:112465:5\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\n",
+      "placement": {
+        "armedBeforeWindows": true,
+        "windows": [
+          {
+            "id": 1,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            },
+            "readyToShow": true,
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "closed": true
+          },
+          {
+            "id": 2,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 381,
+              "y": 222,
+              "width": 750,
+              "height": 475
+            },
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 381,
+                "y": 146,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 381,
+                "y": 146,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "readyToShow": true,
+            "closed": true
+          }
+        ]
+      },
+      "normalExit": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "packaged-detail-commonmark.png",
+      "sha256": "6f77dc9e7c6485676eb181b068a0937f70eb5e82799656721980c33bc0df64b3",
+      "bytes": 640911,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nDetail Compatibility Proof\n\nAction Complete\n\nMarkdown\nReadable Detail\n\nThe action finished and the Detail remains mounted.\n\nBold and Italic with Literal Inline Code.\n\nA quoted note.\n\nFirst item\nNested item\nSecond item\nconst value = \"<script>Not Executable</script>\";\nconst longLine = \"detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-\";\n\nName\tState\nFixture\tReady\n\nFirst paragraph.\n\nSecond paragraph.\n\nInline code: left right.\n\nUnsafe LinkLink Unavailable and Unsafe ImageImage Unavailable\n\n<img src=\"data:,detail-proof\" onerror=\"void 0\">\nSource\nSigned First-Party Command\nTag Status\nRetry Tag Ready\nProof Tags\nStatic <b>Tag</b>\nRetry Tag\nArtwork Label\nColored Label\nArtwork Tags\nArtwork Tag\nFinish Loading\nShow Selected Detail\nSubmit Deep Markdown\nActions⌘ K"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": true
+    },
+    {
+      "file": "packaged-detail-standalone-metadata-artwork-dark.png",
+      "sha256": "6f77dc9e7c6485676eb181b068a0937f70eb5e82799656721980c33bc0df64b3",
+      "bytes": 640911,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nDetail Compatibility Proof\n\nAction Complete\n\nMarkdown\nReadable Detail\n\nThe action finished and the Detail remains mounted.\n\nBold and Italic with Literal Inline Code.\n\nA quoted note.\n\nFirst item\nNested item\nSecond item\nconst value = \"<script>Not Executable</script>\";\nconst longLine = \"detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-\";\n\nName\tState\nFixture\tReady\n\nFirst paragraph.\n\nSecond paragraph.\n\nInline code: left right.\n\nUnsafe LinkLink Unavailable and Unsafe ImageImage Unavailable\n\n<img src=\"data:,detail-proof\" onerror=\"void 0\">\nSource\nSigned First-Party Command\nTag Status\nRetry Tag Ready\nProof Tags\nStatic <b>Tag</b>\nRetry Tag\nArtwork Label\nColored Label\nArtwork Tags\nArtwork Tag\nFinish Loading\nShow Selected Detail\nSubmit Deep Markdown\nActions⌘ K"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": true
+    },
+    {
+      "file": "packaged-detail-selected-metadata-artwork-dark.png",
+      "sha256": "74de7a1488b64538b499ba3ac88bed919eff880e764f690da5e93e687006bc96",
+      "bytes": 604033,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack\nDetail Compatibility Proof\n\nAction Complete\n\nFirst Row\nSecond Row\nMarkdown\nSecond Row Detail\n\nThe selected Detail finished loading and remains mounted.\n\nFirst paragraph.\n\nSecond paragraph.\n\nInline code: left right.\n\nRetired Tag Calls\nRetired Tag Calls 0\nCurrent Tag Calls\nCurrent Tag Calls 1\nProof Tags\nCurrent Tag\nArtwork Label\nColored Label\nArtwork Tags\nArtwork Tag\nFinish Loading Selected Detail\nActions⌘ K"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": true
+    },
+    {
+      "file": "packaged-detail-selected-tag.png",
+      "sha256": "74de7a1488b64538b499ba3ac88bed919eff880e764f690da5e93e687006bc96",
+      "bytes": 604033,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack\nDetail Compatibility Proof\n\nAction Complete\n\nFirst Row\nSecond Row\nMarkdown\nSecond Row Detail\n\nThe selected Detail finished loading and remains mounted.\n\nFirst paragraph.\n\nSecond paragraph.\n\nInline code: left right.\n\nRetired Tag Calls\nRetired Tag Calls 0\nCurrent Tag Calls\nCurrent Tag Calls 1\nProof Tags\nCurrent Tag\nArtwork Label\nColored Label\nArtwork Tags\nArtwork Tag\nFinish Loading Selected Detail\nActions⌘ K"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": true
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "publication": false,
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-11-23T21:06:31.137Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0001.json"
+    },
+    {
+      "phase": "initial-installation",
+      "sequence": 2,
+      "recordedAt": "2026-11-23T21:06:31.169Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0002.json"
+    },
+    {
+      "phase": "launch-1-bundle-validation",
+      "sequence": 3,
+      "recordedAt": "2026-11-23T21:10:28.719Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0003.json"
+    },
+    {
+      "phase": "launch-1-starting",
+      "sequence": 4,
+      "recordedAt": "2026-11-23T21:10:44.178Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0004.json"
+    },
+    {
+      "phase": "launch-1-ready",
+      "sequence": 5,
+      "recordedAt": "2026-11-23T21:11:09.222Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0005.json"
+    },
+    {
+      "phase": "detail-open",
+      "sequence": 6,
+      "recordedAt": "2026-11-23T21:11:09.225Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0006.json"
+    },
+    {
+      "phase": "detail-loading-and-markdown",
+      "sequence": 7,
+      "recordedAt": "2026-11-23T21:11:09.616Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0007.json"
+    },
+    {
+      "phase": "detail-markdown",
+      "sequence": 8,
+      "recordedAt": "2026-11-23T21:11:09.920Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0008.json"
+    },
+    {
+      "phase": "detail-standalone-metadata-artwork",
+      "sequence": 9,
+      "recordedAt": "2026-11-23T21:11:10.089Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0009.json"
+    },
+    {
+      "phase": "detail-tag-retry",
+      "sequence": 10,
+      "recordedAt": "2026-11-23T21:11:11.133Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0010.json"
+    },
+    {
+      "phase": "detail-selected-tag-ownership",
+      "sequence": 11,
+      "recordedAt": "2026-11-23T21:11:12.742Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0011.json"
+    },
+    {
+      "phase": "detail-selected-metadata-artwork",
+      "sequence": 12,
+      "recordedAt": "2026-11-23T21:11:14.592Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0012.json"
+    },
+    {
+      "phase": "detail-deep-markdown-rejection",
+      "sequence": 13,
+      "recordedAt": "2026-11-23T21:11:14.983Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0013.json"
+    },
+    {
+      "phase": "launch-1-quitting",
+      "sequence": 14,
+      "recordedAt": "2026-11-23T21:11:15.143Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0014.json"
+    },
+    {
+      "phase": "launch-1-stopped",
+      "sequence": 15,
+      "recordedAt": "2026-11-23T21:11:15.440Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0015.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 16,
+      "recordedAt": "2026-11-23T21:11:15.500Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0016.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 17,
+      "recordedAt": "2026-11-23T21:11:15.501Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0017.json"
+    },
+    {
+      "phase": "cleanup-remove-owned-copies",
+      "sequence": 18,
+      "recordedAt": "2026-11-23T21:11:15.546Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0018.json"
+    },
+    {
+      "phase": "cleanup-source-payload-validation",
+      "sequence": 19,
+      "recordedAt": "2026-11-23T21:12:35.055Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0019.json"
+    },
+    {
+      "phase": "cleanup-source-bundle-validation",
+      "sequence": 20,
+      "recordedAt": "2026-11-23T21:12:35.071Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0020.json"
+    },
+    {
+      "phase": "cleanup-protected-files",
+      "sequence": 21,
+      "recordedAt": "2026-11-23T21:12:45.650Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/proof-phase-0021.json"
+    }
+  ],
+  "detail": {
+    "fixtures": {
+      "installationId": "legacy",
+      "extensionId": "detail-compatibility-proof",
+      "command": "show",
+      "digest": "db209ed093c1b75e41551941a271c5c404defaba1a43a1a9346702a96b099da2",
+      "sourceSeal": {
+        "schemaVersion": 1,
+        "sha256": "03072036c8afc7b07d32f8cb6c444b88e24c59b3e98585ac97b8306b080a2582",
+        "files": 2,
+        "directories": 1,
+        "symlinks": 0,
+        "bytes": 5030
+      }
+    },
+    "flow": {
+      "children": [
+        "5966:Tue Nov 24 05:11:09 2026"
+      ],
+      "loadedRenderer": {
+        "url": "file:///Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.js",
+        "bytes": 1182634,
+        "sha256": "9d52d16723f776e5ab4a96839f14c49892588dfe7fb946383c47776077ed1e08"
+      },
+      "initialLoading": {
+        "width": 1512,
+        "height": 949,
+        "dpr": 2,
+        "left": 17,
+        "right": 1495,
+        "top": 115,
+        "bottom": 760,
+        "bodyRight": 741.5,
+        "heading": "Readable Detail",
+        "headingSize": 20,
+        "bodySize": 14,
+        "bold": "Bold",
+        "italic": "Italic",
+        "inline": "Literal Inline Code",
+        "inlineSpaces": "left   right",
+        "looseParagraphs": [
+          "First paragraph.",
+          "Second paragraph."
+        ],
+        "loadingBusy": "true",
+        "loadingStatus": null,
+        "progress": {
+          "label": "Loading Detail",
+          "hasValue": false,
+          "height": 4,
+          "beforeMarkdown": true
+        },
+        "actions": [
+          "Finish Loading",
+          "Show Selected Detail",
+          "Submit Deep Markdown"
+        ],
+        "quote": "A quoted note.",
+        "orderedStart": 3,
+        "orderedStyle": "decimal",
+        "nested": "Nested item",
+        "code": "const value = \"<script>Not Executable</script>\";\nconst longLine = \"detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-\";\n",
+        "codeOverflow": "auto",
+        "codeClientWidth": 712,
+        "codeScrollWidth": 1836,
+        "codeRight": 741.5,
+        "horizontalRules": 1,
+        "table": [
+          "Name",
+          "State",
+          "Fixture",
+          "Ready"
+        ],
+        "unavailable": [
+          "Link Unavailable",
+          "Image Unavailable"
+        ],
+        "activeHtml": 0,
+        "bodyText": "Readable DetailThe installed command is rendering its current content.Bold and Italic with Literal Inline Code.A quoted note.First itemNested itemSecond itemconst value = \"<script>Not Executable</script>\";\nconst longLine = \"detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-\";\nNameStateFixtureReadyFirst paragraph.Second paragraph.Inline code: left   right.Unsafe LinkLink Unavailable and Unsafe ImageImage Unavailable<img src=\"data:,detail-proof\" onerror=\"void 0\">"
+      },
+      "finishedLoading": {
+        "width": 1512,
+        "height": 949,
+        "dpr": 2,
+        "left": 17,
+        "right": 1495,
+        "top": 135,
+        "bottom": 780,
+        "bodyRight": 741.5,
+        "heading": "Readable Detail",
+        "headingSize": 20,
+        "bodySize": 14,
+        "bold": "Bold",
+        "italic": "Italic",
+        "inline": "Literal Inline Code",
+        "inlineSpaces": "left   right",
+        "looseParagraphs": [
+          "First paragraph.",
+          "Second paragraph."
+        ],
+        "loadingBusy": "false",
+        "loadingStatus": null,
+        "progress": null,
+        "actions": [
+          "Finish Loading",
+          "Show Selected Detail",
+          "Submit Deep Markdown"
+        ],
+        "quote": "A quoted note.",
+        "orderedStart": 3,
+        "orderedStyle": "decimal",
+        "nested": "Nested item",
+        "code": "const value = \"<script>Not Executable</script>\";\nconst longLine = \"detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-\";\n",
+        "codeOverflow": "auto",
+        "codeClientWidth": 712,
+        "codeScrollWidth": 1836,
+        "codeRight": 741.5,
+        "horizontalRules": 1,
+        "table": [
+          "Name",
+          "State",
+          "Fixture",
+          "Ready"
+        ],
+        "unavailable": [
+          "Link Unavailable",
+          "Image Unavailable"
+        ],
+        "activeHtml": 0,
+        "bodyText": "Readable DetailThe action finished and the Detail remains mounted.Bold and Italic with Literal Inline Code.A quoted note.First itemNested itemSecond itemconst value = \"<script>Not Executable</script>\";\nconst longLine = \"detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-\";\nNameStateFixtureReadyFirst paragraph.Second paragraph.Inline code: left   right.Unsafe LinkLink Unavailable and Unsafe ImageImage Unavailable<img src=\"data:,detail-proof\" onerror=\"void 0\">"
+      },
+      "semantic": {
+        "width": 1512,
+        "height": 949,
+        "dpr": 2,
+        "left": 17,
+        "right": 1495,
+        "top": 135,
+        "bottom": 780,
+        "bodyRight": 741.5,
+        "heading": "Readable Detail",
+        "headingSize": 20,
+        "bodySize": 14,
+        "bold": "Bold",
+        "italic": "Italic",
+        "inline": "Literal Inline Code",
+        "inlineSpaces": "left   right",
+        "looseParagraphs": [
+          "First paragraph.",
+          "Second paragraph."
+        ],
+        "loadingBusy": "false",
+        "loadingStatus": null,
+        "progress": null,
+        "actions": [
+          "Finish Loading",
+          "Show Selected Detail",
+          "Submit Deep Markdown"
+        ],
+        "quote": "A quoted note.",
+        "orderedStart": 3,
+        "orderedStyle": "decimal",
+        "nested": "Nested item",
+        "code": "const value = \"<script>Not Executable</script>\";\nconst longLine = \"detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-\";\n",
+        "codeOverflow": "auto",
+        "codeClientWidth": 712,
+        "codeScrollWidth": 1836,
+        "codeRight": 741.5,
+        "horizontalRules": 1,
+        "table": [
+          "Name",
+          "State",
+          "Fixture",
+          "Ready"
+        ],
+        "unavailable": [
+          "Link Unavailable",
+          "Image Unavailable"
+        ],
+        "activeHtml": 0,
+        "bodyText": "Readable DetailThe action finished and the Detail remains mounted.Bold and Italic with Literal Inline Code.A quoted note.First itemNested itemSecond itemconst value = \"<script>Not Executable</script>\";\nconst longLine = \"detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-\";\nNameStateFixtureReadyFirst paragraph.Second paragraph.Inline code: left   right.Unsafe LinkLink Unavailable and Unsafe ImageImage Unavailable<img src=\"data:,detail-proof\" onerror=\"void 0\">"
+      },
+      "narrow": {
+        "width": 480,
+        "height": 949,
+        "dpr": 2,
+        "left": 17,
+        "right": 448,
+        "top": 135,
+        "bottom": 1128,
+        "bodyRight": 435,
+        "heading": "Readable Detail",
+        "headingSize": 20,
+        "bodySize": 14,
+        "bold": "Bold",
+        "italic": "Italic",
+        "inline": "Literal Inline Code",
+        "inlineSpaces": "left   right",
+        "looseParagraphs": [
+          "First paragraph.",
+          "Second paragraph."
+        ],
+        "loadingBusy": "false",
+        "loadingStatus": null,
+        "progress": null,
+        "actions": [
+          "Finish Loading",
+          "Show Selected Detail",
+          "Submit Deep Markdown"
+        ],
+        "quote": "A quoted note.",
+        "orderedStart": 3,
+        "orderedStyle": "decimal",
+        "nested": "Nested item",
+        "code": "const value = \"<script>Not Executable</script>\";\nconst longLine = \"detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-\";\n",
+        "codeOverflow": "auto",
+        "codeClientWidth": 405,
+        "codeScrollWidth": 1836,
+        "codeRight": 435,
+        "horizontalRules": 1,
+        "table": [
+          "Name",
+          "State",
+          "Fixture",
+          "Ready"
+        ],
+        "unavailable": [
+          "Link Unavailable",
+          "Image Unavailable"
+        ],
+        "activeHtml": 0,
+        "bodyText": "Readable DetailThe action finished and the Detail remains mounted.Bold and Italic with Literal Inline Code.A quoted note.First itemNested itemSecond itemconst value = \"<script>Not Executable</script>\";\nconst longLine = \"detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-\";\nNameStateFixtureReadyFirst paragraph.Second paragraph.Inline code: left   right.Unsafe LinkLink Unavailable and Unsafe ImageImage Unavailable<img src=\"data:,detail-proof\" onerror=\"void 0\">"
+      },
+      "loading": {
+        "standalone": {
+          "initial": {
+            "width": 1512,
+            "height": 949,
+            "dpr": 2,
+            "left": 17,
+            "right": 1495,
+            "top": 115,
+            "bottom": 760,
+            "bodyRight": 741.5,
+            "heading": "Readable Detail",
+            "headingSize": 20,
+            "bodySize": 14,
+            "bold": "Bold",
+            "italic": "Italic",
+            "inline": "Literal Inline Code",
+            "inlineSpaces": "left   right",
+            "looseParagraphs": [
+              "First paragraph.",
+              "Second paragraph."
+            ],
+            "loadingBusy": "true",
+            "loadingStatus": null,
+            "progress": {
+              "label": "Loading Detail",
+              "hasValue": false,
+              "height": 4,
+              "beforeMarkdown": true
+            },
+            "actions": [
+              "Finish Loading",
+              "Show Selected Detail",
+              "Submit Deep Markdown"
+            ],
+            "quote": "A quoted note.",
+            "orderedStart": 3,
+            "orderedStyle": "decimal",
+            "nested": "Nested item",
+            "code": "const value = \"<script>Not Executable</script>\";\nconst longLine = \"detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-\";\n",
+            "codeOverflow": "auto",
+            "codeClientWidth": 712,
+            "codeScrollWidth": 1836,
+            "codeRight": 741.5,
+            "horizontalRules": 1,
+            "table": [
+              "Name",
+              "State",
+              "Fixture",
+              "Ready"
+            ],
+            "unavailable": [
+              "Link Unavailable",
+              "Image Unavailable"
+            ],
+            "activeHtml": 0,
+            "bodyText": "Readable DetailThe installed command is rendering its current content.Bold and Italic with Literal Inline Code.A quoted note.First itemNested itemSecond itemconst value = \"<script>Not Executable</script>\";\nconst longLine = \"detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-\";\nNameStateFixtureReadyFirst paragraph.Second paragraph.Inline code: left   right.Unsafe LinkLink Unavailable and Unsafe ImageImage Unavailable<img src=\"data:,detail-proof\" onerror=\"void 0\">"
+          },
+          "finished": {
+            "width": 1512,
+            "height": 949,
+            "dpr": 2,
+            "left": 17,
+            "right": 1495,
+            "top": 135,
+            "bottom": 780,
+            "bodyRight": 741.5,
+            "heading": "Readable Detail",
+            "headingSize": 20,
+            "bodySize": 14,
+            "bold": "Bold",
+            "italic": "Italic",
+            "inline": "Literal Inline Code",
+            "inlineSpaces": "left   right",
+            "looseParagraphs": [
+              "First paragraph.",
+              "Second paragraph."
+            ],
+            "loadingBusy": "false",
+            "loadingStatus": null,
+            "progress": null,
+            "actions": [
+              "Finish Loading",
+              "Show Selected Detail",
+              "Submit Deep Markdown"
+            ],
+            "quote": "A quoted note.",
+            "orderedStart": 3,
+            "orderedStyle": "decimal",
+            "nested": "Nested item",
+            "code": "const value = \"<script>Not Executable</script>\";\nconst longLine = \"detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-\";\n",
+            "codeOverflow": "auto",
+            "codeClientWidth": 712,
+            "codeScrollWidth": 1836,
+            "codeRight": 741.5,
+            "horizontalRules": 1,
+            "table": [
+              "Name",
+              "State",
+              "Fixture",
+              "Ready"
+            ],
+            "unavailable": [
+              "Link Unavailable",
+              "Image Unavailable"
+            ],
+            "activeHtml": 0,
+            "bodyText": "Readable DetailThe action finished and the Detail remains mounted.Bold and Italic with Literal Inline Code.A quoted note.First itemNested itemSecond itemconst value = \"<script>Not Executable</script>\";\nconst longLine = \"detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-\";\nNameStateFixtureReadyFirst paragraph.Second paragraph.Inline code: left   right.Unsafe LinkLink Unavailable and Unsafe ImageImage Unavailable<img src=\"data:,detail-proof\" onerror=\"void 0\">"
+          }
+        },
+        "selected": {
+          "initial": {
+            "selected": "second",
+            "placeholder": "Waiting for First Row",
+            "heading": "Second Row Detail",
+            "busy": "true",
+            "loadingStatus": null,
+            "progress": {
+              "label": "Loading Detail",
+              "hasValue": false,
+              "height": 4,
+              "beforeMarkdown": true
+            },
+            "body": "Second Row DetailThe selected Detail is rendering its current content.First paragraph.Second paragraph.Inline code: left   right.",
+            "looseParagraphs": [
+              "First paragraph.",
+              "Second paragraph."
+            ],
+            "inlineSpaces": "left   right",
+            "actions": [
+              "Finish Loading Selected Detail"
+            ],
+            "tag": "Current Tag",
+            "eventId": "action-7",
+            "focused": false,
+            "counts": [
+              "Retired Tag Calls 0",
+              "Current Tag Calls 0"
+            ]
+          },
+          "finished": {
+            "selected": "second",
+            "placeholder": "Second Row Acknowledged",
+            "heading": "Second Row Detail",
+            "busy": "false",
+            "loadingStatus": null,
+            "progress": null,
+            "body": "Second Row DetailThe selected Detail finished loading and remains mounted.First paragraph.Second paragraph.Inline code: left   right.",
+            "looseParagraphs": [
+              "First paragraph.",
+              "Second paragraph."
+            ],
+            "inlineSpaces": "left   right",
+            "actions": [
+              "Finish Loading Selected Detail"
+            ],
+            "tag": "Current Tag",
+            "eventId": "action-7",
+            "focused": false,
+            "counts": [
+              "Retired Tag Calls 0",
+              "Current Tag Calls 1"
+            ]
+          }
+        }
+      },
+      "metadataArtwork": {
+        "standalone": {
+          "selected": false,
+          "width": 1512,
+          "height": 949,
+          "dpr": 2,
+          "appearance": "dark",
+          "skinId": null,
+          "rootCount": 1,
+          "metadataCount": 1,
+          "errors": 0,
+          "label": {
+            "text": "Colored Label",
+            "color": "rgb(255, 0, 0)",
+            "colorRgba": [
+              255,
+              0,
+              0,
+              255
+            ],
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundRgba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "icon": {
+              "width": 16,
+              "height": 16,
+              "insideViewport": true,
+              "decoded": true,
+              "naturalWidth": 24,
+              "naturalHeight": 24,
+              "tintRgba": [
+                73,
+                73,
+                255,
+                255
+              ],
+              "maskPresent": true
+            }
+          },
+          "tag": {
+            "text": "Artwork Tag",
+            "color": "rgb(0, 0, 255)",
+            "colorRgba": [
+              0,
+              0,
+              255,
+              255
+            ],
+            "background": "color(srgb 0 0 1 / 0.16)",
+            "backgroundRgba": [
+              0,
+              0,
+              255,
+              41
+            ],
+            "icon": {
+              "width": 16,
+              "height": 16,
+              "insideViewport": true,
+              "decoded": true,
+              "naturalWidth": 24,
+              "naturalHeight": 24,
+              "tintRgba": [
+                73,
+                73,
+                255,
+                255
+              ],
+              "maskPresent": true
+            }
+          },
+          "ready": true
+        },
+        "selected": {
+          "selected": true,
+          "width": 1512,
+          "height": 949,
+          "dpr": 2,
+          "appearance": "dark",
+          "skinId": null,
+          "rootCount": 1,
+          "metadataCount": 1,
+          "errors": 0,
+          "label": {
+            "text": "Colored Label",
+            "color": "rgb(255, 0, 0)",
+            "colorRgba": [
+              255,
+              0,
+              0,
+              255
+            ],
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundRgba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "icon": {
+              "width": 16,
+              "height": 16,
+              "insideViewport": true,
+              "decoded": true,
+              "naturalWidth": 24,
+              "naturalHeight": 24,
+              "tintRgba": [
+                73,
+                73,
+                255,
+                255
+              ],
+              "maskPresent": true
+            }
+          },
+          "tag": {
+            "text": "Artwork Tag",
+            "color": "rgb(0, 0, 255)",
+            "colorRgba": [
+              0,
+              0,
+              255,
+              255
+            ],
+            "background": "color(srgb 0 0 1 / 0.16)",
+            "backgroundRgba": [
+              0,
+              0,
+              255,
+              41
+            ],
+            "icon": {
+              "width": 16,
+              "height": 16,
+              "insideViewport": true,
+              "decoded": true,
+              "naturalWidth": 24,
+              "naturalHeight": 24,
+              "tintRgba": [
+                73,
+                73,
+                255,
+                255
+              ],
+              "maskPresent": true
+            }
+          },
+          "ready": true
+        }
+      },
+      "retry": {
+        "initialTag": {
+          "status": "Retry Tag Ready",
+          "disabled": false,
+          "eventId": "action-1",
+          "focused": true
+        },
+        "firstPending": {
+          "status": "Attempt 1 Running",
+          "disabled": true,
+          "eventId": "action-1",
+          "focused": false
+        },
+        "failed": "Error: Detail Tag Failed Once",
+        "secondPending": {
+          "status": "Attempt 2 Running",
+          "disabled": true,
+          "eventId": "action-1",
+          "focused": false
+        },
+        "recovered": {
+          "status": "Retry Tag Succeeded",
+          "disabled": false,
+          "eventId": "action-1",
+          "focused": false
+        }
+      },
+      "stale": {
+        "before": {
+          "selected": "first",
+          "placeholder": "Waiting for First Row",
+          "heading": "First Row Detail",
+          "busy": "false",
+          "loadingStatus": null,
+          "progress": null,
+          "body": "First Row Detail",
+          "looseParagraphs": [],
+          "inlineSpaces": null,
+          "actions": [],
+          "tag": "Retired Tag",
+          "eventId": "action-6",
+          "focused": false,
+          "counts": [
+            "Retired Tag"
+          ]
+        },
+        "changed": {
+          "selected": "second",
+          "placeholder": "Waiting for First Row",
+          "heading": "Second Row Detail",
+          "busy": "true",
+          "loadingStatus": null,
+          "progress": {
+            "label": "Loading Detail",
+            "hasValue": false,
+            "height": 4,
+            "beforeMarkdown": true
+          },
+          "body": "Second Row DetailThe selected Detail is rendering its current content.First paragraph.Second paragraph.Inline code: left   right.",
+          "looseParagraphs": [
+            "First paragraph.",
+            "Second paragraph."
+          ],
+          "inlineSpaces": "left   right",
+          "actions": [
+            "Finish Loading Selected Detail"
+          ],
+          "tag": "Current Tag",
+          "eventId": "action-7",
+          "focused": false,
+          "counts": [
+            "Retired Tag Calls 0",
+            "Current Tag Calls 0"
+          ]
+        },
+        "elapsedMs": 8.715208999987226,
+        "acknowledged": {
+          "selected": "second",
+          "placeholder": "Second Row Acknowledged",
+          "heading": "Second Row Detail",
+          "busy": "true",
+          "loadingStatus": null,
+          "progress": {
+            "label": "Loading Detail",
+            "hasValue": false,
+            "height": 4,
+            "beforeMarkdown": true
+          },
+          "body": "Second Row DetailThe selected Detail is rendering its current content.First paragraph.Second paragraph.Inline code: left   right.",
+          "looseParagraphs": [
+            "First paragraph.",
+            "Second paragraph."
+          ],
+          "inlineSpaces": "left   right",
+          "actions": [
+            "Finish Loading Selected Detail"
+          ],
+          "tag": "Current Tag",
+          "eventId": "action-7",
+          "focused": true,
+          "counts": [
+            "Retired Tag Calls 0",
+            "Current Tag Calls 0"
+          ]
+        },
+        "retiredError": "Detail action is no longer visible",
+        "completed": {
+          "selected": "second",
+          "placeholder": "Second Row Acknowledged",
+          "heading": "Second Row Detail",
+          "busy": "true",
+          "loadingStatus": null,
+          "progress": {
+            "label": "Loading Detail",
+            "hasValue": false,
+            "height": 4,
+            "beforeMarkdown": true
+          },
+          "body": "Second Row DetailThe selected Detail is rendering its current content.First paragraph.Second paragraph.Inline code: left   right.",
+          "looseParagraphs": [
+            "First paragraph.",
+            "Second paragraph."
+          ],
+          "inlineSpaces": "left   right",
+          "actions": [
+            "Finish Loading Selected Detail"
+          ],
+          "tag": "Current Tag",
+          "eventId": "action-7",
+          "focused": false,
+          "counts": [
+            "Retired Tag Calls 0",
+            "Current Tag Calls 1"
+          ]
+        }
+      },
+      "back": {
+        "status": "Retry Tag Succeeded",
+        "disabled": false,
+        "eventId": "action-1",
+        "focused": false
+      },
+      "deepRejection": "Error: Markdown exceeds the structure limit.",
+      "externalRequests": []
+    },
+    "childWitnesses": [
+      {
+        "pid": 5966,
+        "parent": 4423,
+        "group": 5966,
+        "birth": "Tue Nov 24 05:11:09 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/user-data/tmp/tockteam-user-raycast-EILRWT/child.mjs"
+      }
+    ]
+  },
+  "remainingOwned": [],
+  "processTree": [
+    {
+      "pid": 4423,
+      "parent": 926,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:10:44 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop --use-mock-keychain --tockteam-launcher-installed-first-use-smoke --inspect-brk=127.0.0.1:0 --lang=en-US --no-proxy-server --remote-debugging-address=127.0.0.1 --remote-debugging-port=63484 --user-data-dir=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/user-data --tockteam-launcher-packaged-smoke"
+    },
+    {
+      "pid": 4702,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:03 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=gpu-process --user-data-dir=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,3524093317971493453,15833352437381672370,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,1707234257901538894,6670138826326751677,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=37"
+    },
+    {
+      "pid": 4703,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:03 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/user-data --shared-files --field-trial-handle=1718379636,r,3524093317971493453,15833352437381672370,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,1707234257901538894,6670138826326751677,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=39"
+    },
+    {
+      "pid": 4709,
+      "parent": 4423,
+      "group": 4709,
+      "birth": "Tue Nov 24 05:11:04 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --import /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/user-data/tmp/tockteam-trusted-raycast-XTrrZC/resolution.mjs /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/user-data/tmp/tockteam-trusted-raycast-XTrrZC/child.mjs"
+    },
+    {
+      "pid": 4711,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:04 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=63484 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789780673292346 --launch-time-ticks=5687590846329 --shared-files --field-trial-handle=1718379636,r,3524093317971493453,15833352437381672370,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,1707234257901538894,6670138826326751677,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=78"
+    },
+    {
+      "pid": 4721,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:04 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/dsh-runtime/lib/bin.js --profile desktop"
+    },
+    {
+      "pid": 4745,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:05 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 4781,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:06 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=63484 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1789780673292346 --launch-time-ticks=5687593494187 --shared-files --field-trial-handle=1718379636,r,3524093317971493453,15833352437381672370,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,1707234257901538894,6670138826326751677,4 --trace-process-track-uuid=3190708990997080739 --seatbelt-client=79"
+    },
+    {
+      "pid": 4837,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:06 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 4838,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:06 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 4839,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:06 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 4840,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:06 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 4841,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:06 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 4842,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:06 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 4843,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:06 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 4844,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:06 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 4995,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 4997,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 4998,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5054,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --enable-blink-features --disable-blink-features --remote-debugging-port=63484 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=8 --time-ticks-at-unix-epoch=-1789780673292346 --launch-time-ticks=5687593995036 --shared-files --field-trial-handle=1718379636,r,3524093317971493453,15833352437381672370,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,1707234257901538894,6670138826326751677,4 --trace-process-track-uuid=3190708993808206286 --tockteam-web-clip-guest --seatbelt-client=94"
+    },
+    {
+      "pid": 5072,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 5073,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 5276,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5277,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5278,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5279,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5280,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5281,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5282,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5358,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5359,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5360,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5361,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5362,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5363,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5364,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5365,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5431,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 5433,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 5434,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 5435,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 5436,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 5437,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:07 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 5501,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:08 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5502,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:08 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5503,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:08 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5504,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:08 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5505,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:08 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5506,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:08 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5507,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:08 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5526,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:08 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=63484 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=9 --time-ticks-at-unix-epoch=-1789780673292346 --launch-time-ticks=5687595145431 --shared-files --field-trial-handle=1718379636,r,3524093317971493453,15833352437381672370,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,1707234257901538894,6670138826326751677,4 --trace-process-track-uuid=3190708994745248135 --seatbelt-client=95"
+    },
+    {
+      "pid": 5792,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:08 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 5793,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:08 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 5794,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:08 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 5795,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:08 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 5796,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:08 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 5884,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:09 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 5885,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:09 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 5963,
+      "parent": 4423,
+      "group": 4423,
+      "birth": "Tue Nov 24 05:11:09 2026",
+      "command": "/usr/bin/tar xf - -C /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/user-data/tmp/tockteam-user-raycast-EILRWT"
+    },
+    {
+      "pid": 5966,
+      "parent": 4423,
+      "group": 5966,
+      "birth": "Tue Nov 24 05:11:09 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/user-data/tmp/tockteam-user-raycast-EILRWT/child.mjs"
+    }
+  ],
+  "unownedGroupMatches": [],
+  "unownedMarkerMatches": [],
+  "asarUnchanged": true,
+  "nativeUnchanged": true,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "sourceBundleMatches": true,
+  "securityAgentAppeared": false,
+  "changedProtectedFiles": [],
+  "endedAt": "2026-11-23T21:12:49.388Z"
+}

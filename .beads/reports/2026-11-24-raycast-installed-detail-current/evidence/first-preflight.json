@@ -1,0 +1,12 @@
+{
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "remaining": 0,
+  "appStarted": false,
+  "privateInstallAttemptStoppedBeforeCopy": true,
+  "emptyRootRemoved": true,
+  "tempRemoved": true
+}

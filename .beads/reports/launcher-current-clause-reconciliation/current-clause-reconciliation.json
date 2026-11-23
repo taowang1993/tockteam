@@ -68,7 +68,7 @@
       "acceptance-only": 5
     },
     "clausesWithBoundDesktopScene": 106,
-    "clausesWithBoundInstalledScene": 98
+    "clausesWithBoundInstalledScene": 99
   },
   "sourceGate": {
     "merged": {
@@ -5031,6 +5031,30 @@
       },
       "observation": "Three date popups below their controls, two Form callbacks, two PickDate callbacks and normal quit.",
       "limit": "Direct signed app with a temporary extension installation. Physical input, VoiceOver and the native picker remain open."
+    },
+    "current-installed-detail-loading-markdown-and-artwork": {
+      "tier": "installed",
+      "status": "verified-in-listed-scenes",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        16,
+        17,
+        19,
+        20,
+        21
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-detail-current/proof.json",
+        "bytes": 7178,
+        "sha256": "8b06d37ddc49f4bd50ca68b009c5ca9448a5bb396315e26ed4e8559cfcd36b9a"
+      },
+      "acceptedFamily": "tockteam-qwzg.8.8",
+      "observation": "Standalone and selected Detail loading, CommonMark text and tables, metadata artwork, owned tag callbacks and mounted Back.",
+      "limits": [
+        "One command in the current private installation. The broader 15-command installed matrix was run on c0dd8e5f.",
+        "Artwork measured in the dark appearance. The current run used an inactive app window and app-scoped keyboard events. Physical keyboard and spoken VoiceOver remain separate.",
+        "The earlier install-root selection, short recorder timeout, and loading-indicator expectation were corrected in the recorder. The signed product fixture did not change after the loading diagnostic."
+      ]
     }
   },
   "clauses": [
@@ -6115,14 +6139,16 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "earlier-detail-links",
-          "installed-search-composition-and-detail-bf68"
+          "installed-search-composition-and-detail-bf68",
+          "current-installed-detail-loading-markdown-and-artwork"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
           "earlier-detail-links",
-          "installed-search-composition-and-detail-bf68"
+          "installed-search-composition-and-detail-bf68",
+          "current-installed-detail-loading-markdown-and-artwork"
         ]
       },
       "otherReceipts": [
@@ -6186,14 +6212,16 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "earlier-detail-links",
-          "earlier-installed-detail-media"
+          "earlier-installed-detail-media",
+          "current-installed-detail-loading-markdown-and-artwork"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
           "earlier-detail-links",
-          "earlier-installed-detail-media"
+          "earlier-installed-detail-media",
+          "current-installed-detail-loading-markdown-and-artwork"
         ]
       },
       "otherReceipts": [],
@@ -6312,14 +6340,16 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "earlier-detail-links",
-          "native-browser-detail-and-legacy-callback"
+          "native-browser-detail-and-legacy-callback",
+          "current-installed-detail-loading-markdown-and-artwork"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
           "earlier-detail-links",
-          "native-browser-detail-and-legacy-callback"
+          "native-browser-detail-and-legacy-callback",
+          "current-installed-detail-loading-markdown-and-artwork"
         ]
       },
       "otherReceipts": [
@@ -6380,13 +6410,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "earlier-detail-links"
+          "earlier-detail-links",
+          "current-installed-detail-loading-markdown-and-artwork"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "earlier-detail-links"
+          "earlier-detail-links",
+          "current-installed-detail-loading-markdown-and-artwork"
         ]
       },
       "otherReceipts": [],
@@ -6444,12 +6476,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-signed-detail-metadata-artwork"
+          "current-signed-detail-metadata-artwork",
+          "current-installed-detail-loading-markdown-and-artwork"
         ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-detail-loading-markdown-and-artwork"
+        ]
       },
       "otherReceipts": [
         "finder-component-pixels",
@@ -14624,8 +14659,8 @@
   "tracker": {
     "compatibility": {
       "total": 39,
-      "in_progress": 10,
-      "closed": 28,
+      "in_progress": 9,
+      "closed": 29,
       "open": 1,
       "remaining": [
         {
@@ -14671,11 +14706,6 @@
         {
           "id": "tockteam-qwzg.8.5",
           "title": "Conduct Raycast Compatibility to Verified Completion",
-          "status": "in_progress"
-        },
-        {
-          "id": "tockteam-qwzg.8.8",
-          "title": "Render Bounded Detail Markdown and Metadata",
           "status": "in_progress"
         },
         {
@@ -14873,7 +14903,7 @@
         {
           "id": "tockteam-qwzg.8.8",
           "title": "Render Bounded Detail Markdown and Metadata",
-          "status": "in_progress"
+          "status": "closed"
         },
         {
           "id": "tockteam-qwzg.8.9",
@@ -17063,9 +17093,10 @@
       "version": "0.1.14",
       "platform": "macOS arm64",
       "receipts": [
-        "signed-date-popup-placement"
+        "signed-date-popup-placement",
+        "current-installed-detail-loading-markdown-and-artwork"
       ],
-      "normalInstalledLaunchVerified": false,
+      "normalInstalledLaunchVerified": true,
       "sourceTests": {
         "tests": 7656,
         "pass": 7620,
@@ -17091,13 +17122,13 @@
     },
     "tracker": {
       "census": {
-        "path": ".beads/reports/2026-11-23-raycast-native-browser-open/evidence/remaining-items.json",
-        "sha256": "cab11af3216dbc25c05351f48d75d0ec22ffa598fc7fa47198a6dfaf7cdc9d4b"
+        "path": ".beads/reports/2026-11-24-raycast-installed-detail-current/evidence/remaining-items.json",
+        "sha256": "0ceb03e9e683bffe868cf04658c05c71f734bd6f6f41283addc35598d577a403"
       },
       "families": 39,
-      "closedFamilies": 28,
-      "unfinishedFamilies": 11,
-      "unfinishedRecords": 26,
+      "closedFamilies": 29,
+      "unfinishedFamilies": 10,
+      "unfinishedRecords": 25,
       "unfinishedLeafIds": [
         "tockteam-qwzg.8.2.15",
         "tockteam-qwzg.8.2.18",
@@ -17107,7 +17138,6 @@
         "tockteam-qwzg.8.3.6.6",
         "tockteam-qwzg.8.4",
         "tockteam-qwzg.8.5",
-        "tockteam-qwzg.8.8",
         "tockteam-qwzg.8.9.19",
         "tockteam-qwzg.8.9.20",
         "tockteam-qwzg.8.9.31",
@@ -17118,7 +17148,7 @@
         "tockteam-qwzg.8.34",
         "tockteam-qwzg.8.35"
       ],
-      "remainingFromPriorList": 17,
+      "remainingFromPriorList": 16,
       "acceptedMenuInteractions": "accepted-six-mac-menu-interactions"
     },
     "totalClauses": 131,
@@ -17130,10 +17160,14 @@
       "receipts": [
         "date-field-popup-placement",
         "signed-date-popup-placement",
-        "signed-date-popup-placement-on-mac"
+        "signed-date-popup-placement-on-mac",
+        "current-installed-detail-loading-markdown-and-artwork"
       ],
       "signedMacPackageAt": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
-      "installedAtThisSource": false
+      "installedAtThisSource": true,
+      "installedScenes": [
+        "Detail Compatibility Proof"
+      ]
     },
     "previousSignedVerification": {
       "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
@@ -17396,6 +17430,16 @@
         "sha256": "dd9ae8d53495edbe071f9c160134df1aa6dd5203c0f48673c33bef564668f2f5"
       },
       "normalExit": true
+    },
+    "currentInstalledDetail": {
+      "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-detail-current/proof.json",
+        "bytes": 7178,
+        "sha256": "8b06d37ddc49f4bd50ca68b009c5ca9448a5bb396315e26ed4e8559cfcd36b9a"
+      },
+      "closure": "tockteam-qwzg.8.8",
+      "scene": "one private installation / one command"
     }
   }
 }

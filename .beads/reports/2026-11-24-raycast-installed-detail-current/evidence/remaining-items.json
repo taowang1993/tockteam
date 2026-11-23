@@ -1,0 +1,408 @@
+{
+  "recordedAt": "2026-11-23T21:14:11.206Z",
+  "id": "tockteam-qwzg.8.8",
+  "previous": "in_progress",
+  "now": "closed",
+  "title": "Render Bounded Detail Markdown and Metadata",
+  "note": "November 24, 2026. Closed the Detail integration item after a current-source guarded Mac run from a privately installed a8a7f128 app. Both standalone and selected-row Detail kept existing Markdown and actions while an indeterminate loading bar was visible and removed it on completion. Markdown, metadata artwork, current and retired tags, retry and Back passed. The loaded installed renderer matched the signed archive, the app quit normally and its private app and profile were removed. All 13 Detail subitems were already closed. Media and web delivery retain their earlier separate results. Machine record a0822e7dca89221218fbfbf8e08ae49d825dd259fa412d211d74a147edd0d4da. See .beads/reports/2026-11-24-raycast-installed-detail-current/report.md.",
+  "closedAt": "2026-11-23T21:14:09Z",
+  "children": [
+    {
+      "id": "tockteam-qwzg.8.8.1",
+      "status": "closed"
+    },
+    {
+      "id": "tockteam-qwzg.8.8.10",
+      "status": "closed"
+    },
+    {
+      "id": "tockteam-qwzg.8.8.11",
+      "status": "closed"
+    },
+    {
+      "id": "tockteam-qwzg.8.8.12",
+      "status": "closed"
+    },
+    {
+      "id": "tockteam-qwzg.8.8.13",
+      "status": "closed"
+    },
+    {
+      "id": "tockteam-qwzg.8.8.2",
+      "status": "closed"
+    },
+    {
+      "id": "tockteam-qwzg.8.8.3",
+      "status": "closed"
+    },
+    {
+      "id": "tockteam-qwzg.8.8.4",
+      "status": "closed"
+    },
+    {
+      "id": "tockteam-qwzg.8.8.5",
+      "status": "closed"
+    },
+    {
+      "id": "tockteam-qwzg.8.8.6",
+      "status": "closed"
+    },
+    {
+      "id": "tockteam-qwzg.8.8.7",
+      "status": "closed"
+    },
+    {
+      "id": "tockteam-qwzg.8.8.8",
+      "status": "closed"
+    },
+    {
+      "id": "tockteam-qwzg.8.8.9",
+      "status": "closed"
+    }
+  ],
+  "census": {
+    "families": 39,
+    "closedFamilies": 29,
+    "inProgressFamilies": 9,
+    "openFamilies": 1,
+    "unfinishedFamilies": 10,
+    "unfinishedRecords": 25,
+    "unfinishedItems": 17,
+    "remaining": [
+      {
+        "id": "tockteam-qwzg.8.13.10",
+        "status": "in_progress",
+        "title": "Open Installed Commands From TockTeam Links"
+      },
+      {
+        "id": "tockteam-qwzg.8.13.9.1",
+        "status": "in_progress",
+        "title": "Choose Installed Commands as Search Fallbacks"
+      },
+      {
+        "id": "tockteam-qwzg.8.14.2.1",
+        "status": "in_progress",
+        "title": "Verify Native Mac Menu Presentation and Keyboard Behavior"
+      },
+      {
+        "id": "tockteam-qwzg.8.2.15",
+        "status": "in_progress",
+        "title": "Implement Owned Confirmation Dialogs and Remembered Choices"
+      },
+      {
+        "id": "tockteam-qwzg.8.2.18",
+        "status": "in_progress",
+        "title": "Edit Preferences for Installed Extensions"
+      },
+      {
+        "id": "tockteam-qwzg.8.2.20",
+        "status": "in_progress",
+        "title": "Open an Extension’s Preferences From Its Command"
+      },
+      {
+        "id": "tockteam-qwzg.8.3.5",
+        "status": "in_progress",
+        "title": "Complete Picker Search, Persistence and Rich Keyboard Behavior"
+      },
+      {
+        "id": "tockteam-qwzg.8.3.6.5",
+        "status": "in_progress",
+        "title": "Choose Full-Day or Timed Dates"
+      },
+      {
+        "id": "tockteam-qwzg.8.3.6.6",
+        "status": "in_progress",
+        "title": "Parse Date Phrases and Offer Date Suggestions"
+      },
+      {
+        "id": "tockteam-qwzg.8.33",
+        "status": "in_progress",
+        "title": "Complete Owned Selected-Text Reads"
+      },
+      {
+        "id": "tockteam-qwzg.8.34",
+        "status": "in_progress",
+        "title": "Complete Owned Finder Selection Reads"
+      },
+      {
+        "id": "tockteam-qwzg.8.35",
+        "status": "in_progress",
+        "title": "Complete Owned Clipboard Paste"
+      },
+      {
+        "id": "tockteam-qwzg.8.4",
+        "status": "in_progress",
+        "title": "Reconcile Remaining Tinycast Coverage and Source Ownership"
+      },
+      {
+        "id": "tockteam-qwzg.8.5",
+        "status": "in_progress",
+        "title": "Conduct Raycast Compatibility to Verified Completion"
+      },
+      {
+        "id": "tockteam-qwzg.8.9.19",
+        "status": "in_progress",
+        "title": "Move Owned File Targets to Trash Through Acknowledged Actions"
+      },
+      {
+        "id": "tockteam-qwzg.8.9.20",
+        "status": "in_progress",
+        "title": "Verify Trash Actions With Simulated Batch Responses"
+      },
+      {
+        "id": "tockteam-qwzg.8.9.31",
+        "status": "in_progress",
+        "title": "Search and Choose Current Extension Actions"
+      }
+    ],
+    "activeFamilies": [
+      {
+        "id": "tockteam-qwzg.8.13",
+        "status": "in_progress",
+        "title": "Launch Installed Commands Through the Public SDK"
+      },
+      {
+        "id": "tockteam-qwzg.8.14",
+        "status": "in_progress",
+        "title": "Generalize Explicit Extension Menus and Bounded Refresh"
+      },
+      {
+        "id": "tockteam-qwzg.8.2",
+        "status": "open",
+        "title": "Complete the Shared SDK Data, Feedback and Environment Contract"
+      },
+      {
+        "id": "tockteam-qwzg.8.3",
+        "status": "in_progress",
+        "title": "Support Controlled Form Editing and Typed Submission"
+      },
+      {
+        "id": "tockteam-qwzg.8.33",
+        "status": "in_progress",
+        "title": "Complete Owned Selected-Text Reads"
+      },
+      {
+        "id": "tockteam-qwzg.8.34",
+        "status": "in_progress",
+        "title": "Complete Owned Finder Selection Reads"
+      },
+      {
+        "id": "tockteam-qwzg.8.35",
+        "status": "in_progress",
+        "title": "Complete Owned Clipboard Paste"
+      },
+      {
+        "id": "tockteam-qwzg.8.4",
+        "status": "in_progress",
+        "title": "Reconcile Remaining Tinycast Coverage and Source Ownership"
+      },
+      {
+        "id": "tockteam-qwzg.8.5",
+        "status": "in_progress",
+        "title": "Conduct Raycast Compatibility to Verified Completion"
+      },
+      {
+        "id": "tockteam-qwzg.8.9",
+        "status": "in_progress",
+        "title": "Complete Action Convenience Behaviors and Acknowledged Native Effects"
+      }
+    ],
+    "allFamilies": [
+      {
+        "id": "tockteam-qwzg.8.1",
+        "status": "closed",
+        "title": "Give View Commands Their Own Storage and Declared Preferences"
+      },
+      {
+        "id": "tockteam-qwzg.8.10",
+        "status": "closed",
+        "title": "Carry Declared Command Arguments and Launch Context to the Owned Child"
+      },
+      {
+        "id": "tockteam-qwzg.8.11",
+        "status": "closed",
+        "title": "Enter Declared Command Arguments Before Desktop Launch"
+      },
+      {
+        "id": "tockteam-qwzg.8.12",
+        "status": "closed",
+        "title": "Publish Scoped Command Subtitle Metadata"
+      },
+      {
+        "id": "tockteam-qwzg.8.13",
+        "status": "in_progress",
+        "title": "Launch Installed Commands Through the Public SDK"
+      },
+      {
+        "id": "tockteam-qwzg.8.14",
+        "status": "in_progress",
+        "title": "Generalize Explicit Extension Menus and Bounded Refresh"
+      },
+      {
+        "id": "tockteam-qwzg.8.15",
+        "status": "closed",
+        "title": "Resolve Built-In and Emoji Extension Image Sources"
+      },
+      {
+        "id": "tockteam-qwzg.8.16",
+        "status": "closed",
+        "title": "Resolve Inline SVG Colors from the Current Image Palette"
+      },
+      {
+        "id": "tockteam-qwzg.8.17",
+        "status": "closed",
+        "title": "Apply Live Grid Image Tints"
+      },
+      {
+        "id": "tockteam-qwzg.8.18",
+        "status": "closed",
+        "title": "Complete Grid Swatch Color and Contrast"
+      },
+      {
+        "id": "tockteam-qwzg.8.19",
+        "status": "closed",
+        "title": "Render List Item Images Through the Shared Image Pipeline"
+      },
+      {
+        "id": "tockteam-qwzg.8.2",
+        "status": "open",
+        "title": "Complete the Shared SDK Data, Feedback and Environment Contract"
+      },
+      {
+        "id": "tockteam-qwzg.8.20",
+        "status": "closed",
+        "title": "Complete Initial Image Resource Fallbacks"
+      },
+      {
+        "id": "tockteam-qwzg.8.21",
+        "status": "closed",
+        "title": "Render List Item Accessories"
+      },
+      {
+        "id": "tockteam-qwzg.8.22",
+        "status": "closed",
+        "title": "Verify the Documented Raw Color Formats"
+      },
+      {
+        "id": "tockteam-qwzg.8.23",
+        "status": "closed",
+        "title": "Display Action Icons"
+      },
+      {
+        "id": "tockteam-qwzg.8.24",
+        "status": "closed",
+        "title": "Display Grid Item Accessories"
+      },
+      {
+        "id": "tockteam-qwzg.8.25",
+        "status": "closed",
+        "title": "Display Detail Metadata Icons and Colors"
+      },
+      {
+        "id": "tockteam-qwzg.8.26",
+        "status": "closed",
+        "title": "Display Collection Filter Icons"
+      },
+      {
+        "id": "tockteam-qwzg.8.27",
+        "status": "closed",
+        "title": "Let Extension Commands Close Their Own Launcher Window"
+      },
+      {
+        "id": "tockteam-qwzg.8.28",
+        "status": "closed",
+        "title": "Keep the Release Audit Aligned With Reviewed Markdown Packages"
+      },
+      {
+        "id": "tockteam-qwzg.8.29",
+        "status": "closed",
+        "title": "Verify Real Node I/O and Resource Cleanup in an Owned Command"
+      },
+      {
+        "id": "tockteam-qwzg.8.3",
+        "status": "in_progress",
+        "title": "Support Controlled Form Editing and Typed Submission"
+      },
+      {
+        "id": "tockteam-qwzg.8.30",
+        "status": "closed",
+        "title": "Preserve Reviewed Helper Execute Permission"
+      },
+      {
+        "id": "tockteam-qwzg.8.31",
+        "status": "closed",
+        "title": "Complete Reviewed Public-Source Build Outputs"
+      },
+      {
+        "id": "tockteam-qwzg.8.32",
+        "status": "closed",
+        "title": "Complete Owned Clipboard Clear and Structured Copies"
+      },
+      {
+        "id": "tockteam-qwzg.8.33",
+        "status": "in_progress",
+        "title": "Complete Owned Selected-Text Reads"
+      },
+      {
+        "id": "tockteam-qwzg.8.34",
+        "status": "in_progress",
+        "title": "Complete Owned Finder Selection Reads"
+      },
+      {
+        "id": "tockteam-qwzg.8.35",
+        "status": "in_progress",
+        "title": "Complete Owned Clipboard Paste"
+      },
+      {
+        "id": "tockteam-qwzg.8.36",
+        "status": "closed",
+        "title": "Verify Owned Node TLS, WebSocket and Datagram Lifetimes"
+      },
+      {
+        "id": "tockteam-qwzg.8.37",
+        "status": "closed",
+        "title": "Complete Independent PKCE and Token Ownership"
+      },
+      {
+        "id": "tockteam-qwzg.8.38",
+        "status": "closed",
+        "title": "Expose the Deprecated Dynamic Brown Color"
+      },
+      {
+        "id": "tockteam-qwzg.8.39",
+        "status": "closed",
+        "title": "Verify Secure WebSocket Trust and Retirement"
+      },
+      {
+        "id": "tockteam-qwzg.8.4",
+        "status": "in_progress",
+        "title": "Reconcile Remaining Tinycast Coverage and Source Ownership"
+      },
+      {
+        "id": "tockteam-qwzg.8.5",
+        "status": "in_progress",
+        "title": "Conduct Raycast Compatibility to Verified Completion"
+      },
+      {
+        "id": "tockteam-qwzg.8.6",
+        "status": "closed",
+        "title": "Preserve Mounted View State and Owned Navigation"
+      },
+      {
+        "id": "tockteam-qwzg.8.7",
+        "status": "closed",
+        "title": "Complete List and Grid Filtering, Selection and Layout"
+      },
+      {
+        "id": "tockteam-qwzg.8.8",
+        "status": "closed",
+        "title": "Render Bounded Detail Markdown and Metadata"
+      },
+      {
+        "id": "tockteam-qwzg.8.9",
+        "status": "in_progress",
+        "title": "Complete Action Convenience Behaviors and Acknowledged Native Effects"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-detail-completed/transition.noindex/result.json",
+  "resultSHA256": "a0822e7dca89221218fbfbf8e08ae49d825dd259fa412d211d74a147edd0d4da",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-installed-detail-ggoXdc/session.json",
+  "outerSHA256": "502b0ce08da4e8763cb909110613ef17940a111d3e0222f5ec3bb4ca1bccf109",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 189,
+  "observedInside": 60,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1368,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-detail-completed/transition.noindex",
+  "images": [
+    "packaged-detail-commonmark.png",
+    "packaged-detail-standalone-metadata-artwork-dark.png",
+    "packaged-detail-selected-metadata-artwork-dark.png",
+    "packaged-detail-selected-tag.png"
+  ]
+}

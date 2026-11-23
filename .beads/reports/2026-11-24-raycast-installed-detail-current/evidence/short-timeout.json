@@ -1,0 +1,15 @@
+{
+  "status": "interrupted-before-Detail",
+  "normalExit": false,
+  "reason": "Phase deadline",
+  "observedActors": 119,
+  "remaining": 0,
+  "rawInstallerResult": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/interrupted-installed-detail-session/transition.noindex/checks-before-cleanup.json",
+  "originalTerminal": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-installed-detail-3DHUap/session.json",
+  "applicationMatchedBundle": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+  "installedCopyRemoved": true,
+  "profileRemoved": true,
+  "profileEntries": 20,
+  "temporaryRemoved": true,
+  "retained": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/interrupted-installed-detail-session"
+}

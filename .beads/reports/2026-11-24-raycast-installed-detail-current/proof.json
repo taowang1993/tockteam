@@ -1,0 +1,268 @@
+{
+  "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "signedPackageReceipt": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+  "archive": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6",
+  "bundle": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+  "normalPrivateInstallation": true,
+  "systemInstallation": false,
+  "fixture": {
+    "installationId": "legacy",
+    "extensionId": "detail-compatibility-proof",
+    "command": "show",
+    "digest": "db209ed093c1b75e41551941a271c5c404defaba1a43a1a9346702a96b099da2",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "03072036c8afc7b07d32f8cb6c444b88e24c59b3e98585ac97b8306b080a2582",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 5030
+    }
+  },
+  "loadedRenderer": {
+    "url": "file:///Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NakBry/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.js",
+    "bytes": 1182634,
+    "sha256": "9d52d16723f776e5ab4a96839f14c49892588dfe7fb946383c47776077ed1e08"
+  },
+  "observations": {
+    "standalone": {
+      "loadingHeight": 4,
+      "hasValue": false,
+      "progressRetired": true,
+      "looseParagraphs": [
+        "First paragraph.",
+        "Second paragraph."
+      ],
+      "inlineCodeText": "left   right",
+      "actionsWhileLoading": [
+        "Finish Loading",
+        "Show Selected Detail",
+        "Submit Deep Markdown"
+      ],
+      "artwork": {
+        "selected": false,
+        "width": 1512,
+        "height": 949,
+        "dpr": 2,
+        "appearance": "dark",
+        "skinId": null,
+        "rootCount": 1,
+        "metadataCount": 1,
+        "errors": 0,
+        "label": {
+          "text": "Colored Label",
+          "color": "rgb(255, 0, 0)",
+          "colorRgba": [
+            255,
+            0,
+            0,
+            255
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "backgroundRgba": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "icon": {
+            "width": 16,
+            "height": 16,
+            "insideViewport": true,
+            "decoded": true,
+            "naturalWidth": 24,
+            "naturalHeight": 24,
+            "tintRgba": [
+              73,
+              73,
+              255,
+              255
+            ],
+            "maskPresent": true
+          }
+        },
+        "tag": {
+          "text": "Artwork Tag",
+          "color": "rgb(0, 0, 255)",
+          "colorRgba": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "background": "color(srgb 0 0 1 / 0.16)",
+          "backgroundRgba": [
+            0,
+            0,
+            255,
+            41
+          ],
+          "icon": {
+            "width": 16,
+            "height": 16,
+            "insideViewport": true,
+            "decoded": true,
+            "naturalWidth": 24,
+            "naturalHeight": 24,
+            "tintRgba": [
+              73,
+              73,
+              255,
+              255
+            ],
+            "maskPresent": true
+          }
+        },
+        "ready": true
+      }
+    },
+    "selected": {
+      "loadingHeight": 4,
+      "hasValue": false,
+      "progressRetired": true,
+      "looseParagraphs": [
+        "First paragraph.",
+        "Second paragraph."
+      ],
+      "inlineCodeText": "left   right",
+      "actionsWhileLoading": [
+        "Finish Loading Selected Detail"
+      ],
+      "artwork": {
+        "selected": true,
+        "width": 1512,
+        "height": 949,
+        "dpr": 2,
+        "appearance": "dark",
+        "skinId": null,
+        "rootCount": 1,
+        "metadataCount": 1,
+        "errors": 0,
+        "label": {
+          "text": "Colored Label",
+          "color": "rgb(255, 0, 0)",
+          "colorRgba": [
+            255,
+            0,
+            0,
+            255
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "backgroundRgba": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "icon": {
+            "width": 16,
+            "height": 16,
+            "insideViewport": true,
+            "decoded": true,
+            "naturalWidth": 24,
+            "naturalHeight": 24,
+            "tintRgba": [
+              73,
+              73,
+              255,
+              255
+            ],
+            "maskPresent": true
+          }
+        },
+        "tag": {
+          "text": "Artwork Tag",
+          "color": "rgb(0, 0, 255)",
+          "colorRgba": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "background": "color(srgb 0 0 1 / 0.16)",
+          "backgroundRgba": [
+            0,
+            0,
+            255,
+            41
+          ],
+          "icon": {
+            "width": 16,
+            "height": 16,
+            "insideViewport": true,
+            "decoded": true,
+            "naturalWidth": 24,
+            "naturalHeight": 24,
+            "tintRgba": [
+              73,
+              73,
+              255,
+              255
+            ],
+            "maskPresent": true
+          }
+        },
+        "ready": true
+      }
+    }
+  },
+  "tags": [
+    "Retired Tag Calls 0",
+    "Current Tag Calls 1"
+  ],
+  "returnedTo": "Retry Tag Succeeded",
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "noFocusedWindows": [
+    0,
+    0
+  ],
+  "narrowWidth": 480,
+  "geometry": {
+    "renderer": [
+      1512,
+      949,
+      2
+    ],
+    "actualWindows": [
+      {
+        "x": 0,
+        "y": 33,
+        "width": 1280,
+        "height": 840
+      },
+      {
+        "x": 381,
+        "y": 222,
+        "width": 750,
+        "height": 475
+      }
+    ]
+  },
+  "images": {
+    "images/packaged-detail-commonmark.png": "6f77dc9e7c6485676eb181b068a0937f70eb5e82799656721980c33bc0df64b3",
+    "images/packaged-detail-standalone-metadata-artwork-dark.png": "6f77dc9e7c6485676eb181b068a0937f70eb5e82799656721980c33bc0df64b3",
+    "images/packaged-detail-selected-metadata-artwork-dark.png": "74de7a1488b64538b499ba3ac88bed919eff880e764f690da5e93e687006bc96",
+    "images/packaged-detail-selected-tag.png": "74de7a1488b64538b499ba3ac88bed919eff880e764f690da5e93e687006bc96"
+  },
+  "terminal": "evidence/terminal.json",
+  "appResult": "evidence/installed-detail.json",
+  "cleanup": "evidence/cleanup.json",
+  "tracker": {
+    "family": "tockteam-qwzg.8.8",
+    "children": 13,
+    "status": "closed",
+    "census": "evidence/remaining-items.json",
+    "unfinishedItems": 17,
+    "unfinishedFamilies": 10
+  },
+  "terminalProcesses": 189,
+  "allObservedRetired": true,
+  "limits": [
+    "One command in the current private installation. The broader 15-command installed matrix was run on c0dd8e5f.",
+    "Artwork measured in the dark appearance. The current run used an inactive app window and app-scoped keyboard events. Physical keyboard and spoken VoiceOver remain separate.",
+    "The earlier install-root selection, short recorder timeout, and loading-indicator expectation were corrected in the recorder. The signed product fixture did not change after the loading diagnostic."
+  ]
+}

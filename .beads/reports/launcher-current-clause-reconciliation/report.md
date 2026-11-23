@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+The privately installed a8a7f128 app passed both Detail layouts. Installed observations cover 99 of 131 clauses. Seventeen items remain across ten families. [Installed Detail](../2026-11-24-raycast-installed-detail-current/report.md)
+
 On a8a7f128 all 629 Tinycast cross-references resolve and all 250 named tests passed. [Source and tests](../2026-11-24-raycast-date-source-index/report.md)
 
 The signed Mac date picker delivered four callbacks and kept all three captured popups below their controls. [Mac results](../2026-11-24-raycast-signed-date-controls/report.md)

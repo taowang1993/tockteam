@@ -1,0 +1,15 @@
+{
+  "config": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-detail-progress-config.json",
+  "sha256": "70dab6715e2e7a82faecdd6cdf62ddc12dc70999035f496305289d16cf1329e1",
+  "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "base": "c92c145fa3a43874dada09d95ed58979e954a05b9a0a0f54fa7dd05327be57be",
+  "scene": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-detail/scripts/raycast-installed-detail-progress-scene.mjs",
+  "sceneSHA256": "3e06d0afd06ae535730ab1e95b6ee7d5aa472c0bd3bd69f2b01aa5d53dd9de2f",
+  "runner": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-detail/scripts/raycast-installed-detail-progress-runner.mjs",
+  "runnerSHA256": "fc92af491292da2aad9cc6b460728b6b603fe46f6c1e8b1184aeba293d6f3980",
+  "fixtureDigest": "db209ed093c1b75e41551941a271c5c404defaba1a43a1a9346702a96b099da2",
+  "change": "Measure the nonempty Detail progress bar, its removal, and the preserved Markdown in both layouts.",
+  "timeoutMs": 1980000,
+  "outerSupervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/supervise-installed-detail-complete.mjs",
+  "measurementsDirectoryPrefix": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-detail/measurements-raycast-installed-proof.noindex-"
+}
