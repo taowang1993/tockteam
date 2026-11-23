@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+On signed 39ccba43, the default browser requested the current and legacy Open pages. The receiver served both with HTTP 200. The current callback was visible. The test timed out looking for the legacy callback before it clicked the Detail link. The new observations bring desktop scene coverage to 91 clauses and installed scene coverage to 84. [Browser delivery results](../2026-11-23-raycast-browser-open-deliveries/report.md)
+
 A first-party command in the normal signed installation preserved the selected result during search composition and cancellation, updated after commit, and showed two visible list paragraphs and the corrected inline code before and after Finish Loading. All 59 observed processes exited and the temporary app and profile were removed. [Installed Mac check](../2026-11-23-raycast-installed-search-and-detail/report.md)
 
 Two previously skipped bundled runtime cases passed on bf68cb1b. The Google Translate preview reached readiness and Kaomoji Search restored its Grid preferences. The suite and rechecks now total 7,632 passes and 11 skips. [Offline bundled checks](../2026-11-23-raycast-offline-bundled-checks/report.md)

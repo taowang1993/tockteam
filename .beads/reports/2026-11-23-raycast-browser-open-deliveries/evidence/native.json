@@ -1,0 +1,232 @@
+{
+  "schema": "owned-http-open-live-run/v1",
+  "startedAt": "2026-11-23T07:44:31.288Z",
+  "sourceRevision": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "mainSourceSha256": "dac7f693a1726abed6a10c8cfa9d7c2f13bc9a87a09622d65a92f61f2022a98b",
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-KUIzEL/result.json",
+    "sha256": "52b9390c3f3df228c7e3b6cc4e21028f7e275e5e1953c9fe9ab665e05622515a",
+    "signatureVerified": true,
+    "sourceRevision": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+    "bundleSha256": "6bb00a8ee07d7508f559f1cf5389a587df9b3a77dce512a55996c9d08138b4c9"
+  },
+  "packageAcceptance": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/package/root-package-acceptance.json",
+    "sha256": "00b439841198d1cac2ec11088c79d9d2712e8a7d47b326e93d2b1c107b60bcd2",
+    "source": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/source-suite.noindex-39ccba43/root-terminal-acceptance.json",
+      "sha256": "834605694848a89c9154649c95e407f983f0d7cb6b5acbc702c5dbb32b0aa486"
+    },
+    "build": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/root-build-acceptance.json",
+      "sha256": "1996fbbb5f59a12c66136dcd5488692c09fd93d4cf40aa2d35e0b4625f478616"
+    }
+  },
+  "playwrightBinding": {
+    "requested": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "physicalInput": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "manifestPath": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "packageName": "playwright",
+    "bindings": [
+      {
+        "name": "playwright",
+        "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+        "version": "1.65.0-alpha-2026-10-30",
+        "sha256": "fe3c6792e66cbf7277d6da6d744afe78db8cfa12138129b6eaa3a83cc1d2da37"
+      },
+      {
+        "name": "playwright-core",
+        "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright-core/1.65.0-alpha-2026-10-30/b247dbe3d0ec2f7b8bca774ffbbf3ebe0d504be8e4f4bd9639d3fc51c3b24263/node_modules/playwright-core/package.json",
+        "version": "1.65.0-alpha-2026-10-30",
+        "sha256": "29b0cb546167aafa439b2a62e4af8caad9f61fce428d34a43b144ce07d69070f"
+      }
+    ],
+    "packageVersion": "1.65.0-alpha-2026-10-30",
+    "manifestSha256": "fe3c6792e66cbf7277d6da6d744afe78db8cfa12138129b6eaa3a83cc1d2da37",
+    "modulePath": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/index.js",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "connectOnlyApiVerified": true
+  },
+  "fixture": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/http-open-action-diagnosis.noindex-XsTWD9/finalized-runner.noindex-upSR66/owned-http-open-fixture.mjs",
+    "sha256": "041e5b0a903068642da49d44577bc075fb62b767b8c3deb8d1c06a2b3038ba7f",
+    "extensionId": "owned-http-open-proof",
+    "command": "show",
+    "digest": "2a17070170b53953cfc93b52a233b9a62a68ee28a26b5e99ab1b72d45e8b7819",
+    "installationId": "legacy",
+    "resultId": "user-raycast:legacy:show"
+  },
+  "privateProfileSettings": {
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-kua39Z/profile/user-data/launcher/settings.json",
+    "sha256": "6e1cca9cc049a16a737e43bd0c2bbb6cfa71463ecee30c9664661496e977d4ba",
+    "bytes": 90,
+    "value": false,
+    "hideWindowOn": [
+      "escapePressed"
+    ],
+    "unchangedAfterStartup": true,
+    "unchangedAfterSearch": true,
+    "startupDefaultShortcutAttemptPossible": true,
+    "osShortcutStateObserved": false,
+    "defaultBlurBehaviorOutsideCheck": true
+  },
+  "homePreserved": true,
+  "appStarted": true,
+  "displaySelection": "ordinary",
+  "launcherOpenedViaToggle": true,
+  "launcherSearchSucceeded": true,
+  "searchReadback": {
+    "method": "playwright-renderer-fill-selected-row-enter",
+    "fullTermVerified": true,
+    "focusedSearchVerified": true,
+    "exactResultId": "user-raycast:legacy:show",
+    "exactTitle": "Owned HTTP Open Proof",
+    "exactSource": "User Extensions",
+    "completedResultRevision": 2,
+    "attempts": [
+      {
+        "kind": "initial-fill",
+        "baselineRevision": 1,
+        "completedRevision": 2,
+        "last": {
+          "termMatchesExpected": true,
+          "termEmpty": false,
+          "focused": true,
+          "ready": true,
+          "revision": 2,
+          "rows": [
+            {
+              "idMatches": true,
+              "titleMatches": true,
+              "visible": true,
+              "selected": true,
+              "source": "user-extension",
+              "markerMatches": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "operatorAppLaunchApproved": true,
+  "approvedRoutes": [
+    "current-open",
+    "legacy-open",
+    "detail-link"
+  ],
+  "appNormalExit": false,
+  "quitMethod": null,
+  "quitCommandResponseObserved": false,
+  "playwrightConnectionClosed": true,
+  "currentCallback": {
+    "target": "http://127.0.0.1:56882/8bc7248bf6a51c09988b244504b00a62defed17c40659e2e/current-open",
+    "visibleAfterOpenResult": true,
+    "sequence": 1
+  },
+  "legacyCallback": null,
+  "routeInteractions": [
+    {
+      "route": "current-open",
+      "uniqueControl": true,
+      "clickCompleted": true,
+      "expectedCallbackTextAppeared": true
+    },
+    {
+      "route": "legacy-open",
+      "uniqueControl": true,
+      "clickCompleted": true,
+      "expectedCallbackTextAppeared": false
+    }
+  ],
+  "appActorAtSpawn": {
+    "pid": 73889,
+    "parentPid": 72994,
+    "pgid": 73889,
+    "birth": "Mon Nov 23 15:46:15 2026",
+    "commandSha256": "53315e26c2dacd9eb3347d6e1a06e3e9ccd35f6e07d8daa2314ef155b003aadc",
+    "executableMatches": true,
+    "receiptPath": "/private/tmp/tockteam-owned-http-open.noindex-kua39Z/app-actor-at-spawn.json",
+    "receiptSha256": "385d5a8946f209cf371f4583c1da70231f0121337169b2db024eb54bd6cd40c7"
+  },
+  "processObservationWarning": null,
+  "detailRow": {
+    "visibleBefore": true,
+    "visibleAfter": false,
+    "mainRawAcknowledgementObserved": false,
+    "target": "http://127.0.0.1:56882/8bc7248bf6a51c09988b244504b00a62defed17c40659e2e/detail-link"
+  },
+  "commandReview": {
+    "shown": false,
+    "approvedWithVisibleButton": false,
+    "label": null
+  },
+  "commandActivation": {
+    "method": "playwright-renderer-fill-selected-row-enter",
+    "selectedResultId": "user-raycast:legacy:show",
+    "reviewPromptShown": false
+  },
+  "securityMonitor": {
+    "method": "createPackagedProofProgress+superviseMainDisplayCapture",
+    "intervalMs": 200,
+    "preflightSecurityAgentCount": 0,
+    "preflightClear": true,
+    "interruptionObserved": false,
+    "originalAppGroupRetiredBeforeCleanup": true,
+    "defaultBlurBehaviorOutsideCheck": true
+  },
+  "receiver": {
+    "origin": "http://127.0.0.1:56882",
+    "targets": {
+      "current": "http://127.0.0.1:56882/8bc7248bf6a51c09988b244504b00a62defed17c40659e2e/current-open",
+      "legacy": "http://127.0.0.1:56882/8bc7248bf6a51c09988b244504b00a62defed17c40659e2e/legacy-open",
+      "detail": "http://127.0.0.1:56882/8bc7248bf6a51c09988b244504b00a62defed17c40659e2e/detail-link"
+    },
+    "accepted": [
+      {
+        "sequence": 1,
+        "route": "current-open",
+        "path": "/8bc7248bf6a51c09988b244504b00a62defed17c40659e2e/current-open",
+        "status": 200,
+        "at": "2026-11-23T07:46:40.397Z"
+      },
+      {
+        "sequence": 2,
+        "route": "legacy-open",
+        "path": "/8bc7248bf6a51c09988b244504b00a62defed17c40659e2e/legacy-open",
+        "status": 200,
+        "at": "2026-11-23T07:46:40.618Z"
+      }
+    ],
+    "rejectedCount": 0,
+    "rejected": [],
+    "overflow": false,
+    "timedOut": false,
+    "closed": true,
+    "closeReason": "workflow-failed"
+  },
+  "appGroupRetired": true,
+  "privateAppRemoved": true,
+  "profileRemoved": true,
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "failure": "owned-http-open-run-failed",
+  "failurePhase": "wait-legacy-callback-acknowledgement",
+  "failureDetails": {
+    "kind": "callback-acknowledgement-timeout",
+    "name": "Error"
+  },
+  "output": {
+    "stdout": {
+      "prefixBytes": 0,
+      "prefixSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exceeded": false
+    },
+    "stderr": {
+      "prefixBytes": 370,
+      "prefixSha256": "0eb0e1f687cb4600adebbad168dcafa350391f2934b5636953acc95945e73559",
+      "exceeded": false
+    }
+  },
+  "finishedAt": "2026-11-23T07:47:43.002Z",
+  "runRoot": "/private/tmp/tockteam-owned-http-open.noindex-kua39Z"
+}

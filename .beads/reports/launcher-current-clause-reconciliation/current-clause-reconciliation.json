@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 90,
-    "clausesWithBoundInstalledScene": 83
+    "clausesWithBoundDesktopScene": 91,
+    "clausesWithBoundInstalledScene": 84
   },
   "sourceGate": {
     "merged": {
@@ -4725,6 +4725,23 @@
       },
       "observation": "A first-party command in the normal signed installation preserved the selected result during search composition and cancellation, updated after commit, and showed two visible list paragraphs and the corrected inline code before and after Finish Loading.",
       "limit": "One standalone first-party command. Clause 90 is supplemented for root-search composition only. The 15-command matrix, physical input, VoiceOver and wider visual acceptance have their own scope."
+    },
+    "native-browser-current-and-legacy-deliveries": {
+      "tier": "installed-and-native",
+      "status": "partial",
+      "sourceRevision": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+      "verificationCheckout": "e1d769e2272787424498f895c0530846eecdad81",
+      "clauses": [
+        41,
+        85
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-browser-open-deliveries/proof.json",
+        "bytes": 1694,
+        "sha256": "046aedd0b88f7fceaba53fcfa679154e7fb121c1152bec3f87846806bfa60f03"
+      },
+      "observation": "Current Open and legacy OpenAction each delivered the expected local path to the default browser. Both returned HTTP 200. Only the current action showed its exact callback target.",
+      "limit": "The legacy callback observation timed out and the Detail link was not attempted. The original host exited 1 and both owned process groups retired."
     }
   },
   "clauses": [
@@ -7454,13 +7471,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-bundled"
+          "current-bundled",
+          "native-browser-current-and-legacy-deliveries"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-bundled"
+          "current-bundled",
+          "native-browser-current-and-legacy-deliveries"
         ]
       },
       "otherReceipts": [
@@ -7472,7 +7491,8 @@
         "current-installed-owned-clipboard-copy-clear",
         "owned-desktop-workbench-selection-paste-35-2",
         "owned-external-selection-and-paste-native-results",
-        "native-open-with-two-chooser-deliveries"
+        "native-open-with-two-chooser-deliveries",
+        "native-browser-current-and-legacy-deliveries"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10555,17 +10575,22 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "native-browser-current-and-legacy-deliveries"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "native-browser-current-and-legacy-deliveries"
+        ]
       },
       "otherReceipts": [
         "signed-web-chooser",
         "current-installed-owned-application-open",
-        "native-open-with-two-chooser-deliveries"
+        "native-open-with-two-chooser-deliveries",
+        "native-browser-current-and-legacy-deliveries"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16724,6 +16749,15 @@
       "clauses": 131,
       "citations": 510,
       "namedPassingCases": 250
+    },
+    "nativeBrowserOpen": {
+      "source": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+      "receipt": "native-browser-current-and-legacy-deliveries",
+      "acceptedRoutes": 2,
+      "observedCallbacks": 1,
+      "detailLinkAttempted": false,
+      "runPassed": false,
+      "cleanupPassed": true
     }
   }
 }

@@ -1,0 +1,25 @@
+{
+  "noTty": {
+    "chunk_id": "706b01",
+    "wall_time_seconds": 0.44618125,
+    "exit_code": 1,
+    "original_token_count": 31,
+    "output": "Staged HTTP Open adapter stopped: The host consent prompt requires terminal input\n+ actual - expected\n\n+ undefined\n- true\n\n"
+  },
+  "start": {
+    "chunk_id": "f8a224",
+    "wall_time_seconds": 1.001498208,
+    "session_id": 12371,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal": {
+    "chunk_id": "279f5f",
+    "wall_time_seconds": 0.000010459,
+    "exit_code": 1,
+    "original_token_count": 150,
+    "output": "Private receipt: /private/tmp/tockteam-owned-http-open.noindex-kua39Z/result.json\r\nSHA-256: 57b6377ee3bbf96bbd1f6b82e5df75d724d0f25b5f825fc667f70f2d27ccba47\r\nAdapter receipt: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/bundled-check-rebind.noindex-20261123/runs/http-open-cDHj9O/result.json\r\nSHA-256: 86e140aa03d9030430bdde297c924623cd3c6b0ee10396ac9993a7a9461c147c\r\n"
+  },
+  "question": "call_9bc30153d62f4c9b83da99f481723791",
+  "relayedAt": "2026-11-23T07:44:56.804Z"
+}

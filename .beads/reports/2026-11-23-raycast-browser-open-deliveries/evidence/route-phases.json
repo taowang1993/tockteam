@@ -1,0 +1,26 @@
+[
+  {
+    "phase": "request-current-open",
+    "sequence": 11,
+    "recordedAt": "2026-11-23T07:46:40.316Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-kua39Z/proof-phase-0011.json"
+  },
+  {
+    "phase": "received-current-open",
+    "sequence": 12,
+    "recordedAt": "2026-11-23T07:46:40.581Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-kua39Z/proof-phase-0012.json"
+  },
+  {
+    "phase": "request-legacy-open",
+    "sequence": 13,
+    "recordedAt": "2026-11-23T07:46:40.582Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-kua39Z/proof-phase-0013.json"
+  },
+  {
+    "phase": "received-legacy-open",
+    "sequence": 14,
+    "recordedAt": "2026-11-23T07:46:40.864Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-kua39Z/proof-phase-0014.json"
+  }
+]
