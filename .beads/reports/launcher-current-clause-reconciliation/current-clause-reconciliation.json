@@ -16491,5 +16491,71 @@
       "tests/user-raycast-menu-build.test.ts"
     ],
     "fullAcceptance": false
+  },
+  "currentVerification": {
+    "recordedOn": "2026-11-23",
+    "referenceBaseline": {
+      "tinycast": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+      "clauseSourceIndexRevision": "fc9a6af67e9510656537b2b37396ed3c0ebfb2d1",
+      "originalSignedProduct": "5ef65a4c28e5888a85da7a2b77ebe5c4d8b63390"
+    },
+    "sourceAndSignedPackage": {
+      "source": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+      "version": "0.1.14",
+      "platform": "macOS arm64",
+      "receipts": [
+        "combined-renderer-and-worker-source-suite",
+        "signed-search-and-detail-renderer",
+        "packaged-detail-loading-and-worker-callbacks"
+      ],
+      "normalInstalledLaunchVerified": false
+    },
+    "installedCommandMatrix": {
+      "source": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+      "bundledCommands": 3,
+      "reviewedCommands": 12,
+      "reviewedBuilds": 9,
+      "receipts": [
+        "current-39cc-installed-bundled-commands",
+        "current-39cc-reviewed-external-commands"
+      ]
+    },
+    "tracker": {
+      "census": {
+        "path": ".beads/reports/2026-11-23-raycast-combined-source-suite/evidence/remaining-items.json",
+        "sha256": "888fcd5c02eb47b7084261d1737dfbaaa3f71561dc05a9364c8f641027d61427"
+      },
+      "families": 39,
+      "closedFamilies": 28,
+      "unfinishedFamilies": 11,
+      "unfinishedRecords": 27,
+      "unfinishedLeafIds": [
+        "tockteam-qwzg.8.2.15",
+        "tockteam-qwzg.8.2.18",
+        "tockteam-qwzg.8.2.20",
+        "tockteam-qwzg.8.3.5",
+        "tockteam-qwzg.8.3.6.5",
+        "tockteam-qwzg.8.3.6.6",
+        "tockteam-qwzg.8.4",
+        "tockteam-qwzg.8.5",
+        "tockteam-qwzg.8.8",
+        "tockteam-qwzg.8.9.1",
+        "tockteam-qwzg.8.9.19",
+        "tockteam-qwzg.8.9.20",
+        "tockteam-qwzg.8.9.31",
+        "tockteam-qwzg.8.13.9.1",
+        "tockteam-qwzg.8.13.10",
+        "tockteam-qwzg.8.14.2.1",
+        "tockteam-qwzg.8.33",
+        "tockteam-qwzg.8.34",
+        "tockteam-qwzg.8.35"
+      ],
+      "remainingFromPriorList": 18,
+      "acceptedMenuInteractions": "accepted-six-mac-menu-interactions"
+    },
+    "totalClauses": 131,
+    "clauseGroups": 37,
+    "physicalKeyboardAndSpokenVoiceOverComplete": false,
+    "fullGoalAccepted": false
   }
 }
