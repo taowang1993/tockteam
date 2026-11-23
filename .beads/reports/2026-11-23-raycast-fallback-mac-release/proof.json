@@ -1,0 +1,111 @@
+{
+  "target": "8740c9b9aacc1485e763e9101c745e781c90987b",
+  "previous": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "version": "0.1.14",
+  "architecture": "arm64",
+  "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/package/runs/run-Y8sZbv/output/mac-arm64/TockTeam Desktop.app",
+  "signature": "ad hoc",
+  "buildFiles": 208,
+  "identicalBuilds": true,
+  "packedFiles": 150,
+  "identicalWithBf68": 147,
+  "changedSinceBf68": [
+    "launcher.js",
+    "launcher.js.map",
+    "user-raycast/third-party-notices/inventory.json"
+  ],
+  "assets": 66,
+  "unchangedLicenseBodies": 47,
+  "noticeBuildPaths": 46,
+  "packedSourceChangesSinceBf68": [
+    "../src/launcher.ts"
+  ],
+  "signedRendererSHA256": "b4e61e7a7653b31820548047371ca2f60cc65fea7e7bbc1e9ed44aa1fd33fcec",
+  "pointerEvidence": ".beads/reports/2026-11-23-raycast-fallback-pointer-composition/proof.json",
+  "archiveSHA256": "6919b158321d7231d26e599abd48a1d330317e63ac6403e75ceb7260aa3a0e14",
+  "bundleSHA256": "430ee1d0116c9d3233cf737c4f303bac0f44f5929f9fdc25767bc3a0f94edbbd",
+  "launched": false,
+  "installed": false,
+  "published": false,
+  "notarized": false,
+  "processes": [
+    {
+      "phase": "pointer-release-source",
+      "sha256": "84028bf09ded6ebe13ffd47a363ee63eac56a5c01937e8d2f4a29acb1ce83e26",
+      "actors": 6,
+      "started": "2026-11-23T14:27:14.770Z",
+      "ended": "2026-11-23T14:27:38.912Z"
+    },
+    {
+      "phase": "pointer-release-first",
+      "sha256": "c564f5ad331f5bf81b17b48252de1e39d79d3eba19cc128516ce6a91434b888c",
+      "actors": 21,
+      "started": "2026-11-23T14:28:09.890Z",
+      "ended": "2026-11-23T14:28:28.110Z"
+    },
+    {
+      "phase": "pointer-release-second",
+      "sha256": "c84b6ed63c96ac7c057ff03f3bb84c04b337f57f63f957e18a0b9d3425609afc",
+      "actors": 20,
+      "started": "2026-11-23T14:28:35.168Z",
+      "ended": "2026-11-23T14:28:48.294Z"
+    },
+    {
+      "phase": "pointer-release-verification",
+      "sha256": "7e19c4b602f8c497e4f84bfe49bfcf9be6725de69233e723256a3f879af5dbf3",
+      "actors": 2,
+      "started": "2026-11-23T14:30:24.767Z",
+      "ended": "2026-11-23T14:30:25.338Z"
+    },
+    {
+      "phase": "pointer-pack-compare",
+      "sha256": "dd8f0080d6b65d716216ade1d13ae61d7af21d7648763f09ef6a4914c6d356c4",
+      "actors": 1,
+      "started": "2026-11-23T14:38:08.687Z",
+      "ended": "2026-11-23T14:38:09.058Z"
+    },
+    {
+      "phase": "pointer-pack-prepare",
+      "sha256": "ba7be2a79ebe2017b513b065c20e32aecbf6d57221f2cf11d98408fb42c78c43",
+      "actors": 1,
+      "started": "2026-11-23T14:39:41.171Z",
+      "ended": "2026-11-23T14:39:41.529Z"
+    },
+    {
+      "phase": "pointer-mac-package",
+      "sha256": "22d94e8582e167fe4b196b1ec2e0c3234e6bc172391e823854b520968eebac23",
+      "actors": 4,
+      "started": "2026-11-23T14:39:41.857Z",
+      "ended": "2026-11-23T14:45:16.436Z"
+    },
+    {
+      "phase": "pointer-package-readback",
+      "sha256": "16826257bf8f8f7056277ba88f5f832d4ecde5cc96b73124ae59cfc226eb5ee3",
+      "actors": 3,
+      "started": "2026-11-23T14:46:20.717Z",
+      "ended": "2026-11-23T14:47:01.959Z"
+    }
+  ],
+  "evidence": {
+    "normal-build": {
+      "path": "evidence/normal-build.json",
+      "sha256": "8fea9299a61c9e926a9a06bc1dedabb3e4ac4396cdefcb50a9eb895640324c18",
+      "bytes": 121492
+    },
+    "signed-package": {
+      "path": "evidence/signed-package.json",
+      "sha256": "2553c857b32a7389cb4aa80f95e87f9936599cafcd9e9e76dee3995d1ac988d5",
+      "bytes": 51134
+    },
+    "independent-readback": {
+      "path": "evidence/independent-readback.json",
+      "sha256": "36cf4b57873d5fc8a35aa65023f0449e00fe03611c01bd6703136a31d547fe6e",
+      "bytes": 4685
+    },
+    "notice-comparison": {
+      "path": "evidence/notice-comparison.json",
+      "sha256": "e4af0b3c00ec1f2c8062e129425ff15fe164ac4ae4ad33131d1bbb567a51cc07",
+      "bytes": 18117
+    }
+  }
+}

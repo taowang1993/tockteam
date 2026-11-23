@@ -1,0 +1,89 @@
+{
+  "success": true,
+  "target": "8740c9b9aacc1485e763e9101c745e781c90987b",
+  "packageResult": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/package/runs/run-Y8sZbv/package-result.json",
+    "sha256": "2553c857b32a7389cb4aa80f95e87f9936599cafcd9e9e76dee3995d1ac988d5"
+  },
+  "buildInput": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/build/receipts-cow/accepted-build-input.json",
+    "sha256": "8fea9299a61c9e926a9a06bc1dedabb3e4ac4396cdefcb50a9eb895640324c18",
+    "productCommit": "8740c9b9aacc1485e763e9101c745e781c90987b",
+    "reproducible": true,
+    "outputEntries": 208
+  },
+  "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/package/runs/run-Y8sZbv/output/mac-arm64/TockTeam Desktop.app",
+  "archive": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/package/runs/run-Y8sZbv/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+  "archiveSHA256": "6919b158321d7231d26e599abd48a1d330317e63ac6403e75ceb7260aa3a0e14",
+  "bundleSHA256": "430ee1d0116c9d3233cf737c4f303bac0f44f5929f9fdc25767bc3a0f94edbbd",
+  "byteIdenticalDistFiles": 147,
+  "changedFiles": [
+    {
+      "member": "dist/launcher.js",
+      "previousSha256": "09c6bcc28ff5d28c9a7a029602dad605f47227b31c40a15b244ff1a5711aaa9e",
+      "candidateSha256": "b4e61e7a7653b31820548047371ca2f60cc65fea7e7bbc1e9ed44aa1fd33fcec"
+    },
+    {
+      "member": "dist/launcher.js.map",
+      "previousSha256": "a3c9c037b437a7f5d21cd715744e06291b8b7d3376c214c6a9d62ff575b094c7",
+      "candidateSha256": "be263ef35744426c174f8946a303e08d89d0db9e9e936c1696cebf61f19d2f59"
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/inventory.json",
+      "previousSha256": "ab1f41b3bd0454369da501161672c890975027be66e6add050363d25a2e636b4",
+      "candidateSha256": "6d66f5e3c31f842c1b3ec998a375e81c055314b37b278363083c69d99acb82e4"
+    }
+  ],
+  "deepStrictSignature": {
+    "verified": true,
+    "status": 0,
+    "signal": null,
+    "adHoc": true,
+    "architecture": "arm64",
+    "bundleIdentifier": "ai.deepseek.tockteam-desktop",
+    "version": "0.1.14"
+  },
+  "assetCount": 66,
+  "verifiedNoticeCount": 47,
+  "noticeInventory": {
+    "entries": 47,
+    "sourceRows": 46,
+    "supplementalRows": 1,
+    "sourceRootMetadataOnly": true
+  },
+  "changedEmbeddedSources": [
+    {
+      "source": "../src/launcher.ts",
+      "normalizedPath": "src/launcher.ts",
+      "sha256": "7702fbdd3e0936c57a0c97c5078ad98bc066538d07d3656650f0d9ff450e63cd"
+    },
+    {
+      "source": "../src/user-raycast-detail-markdown.ts",
+      "normalizedPath": "src/user-raycast-detail-markdown.ts",
+      "sha256": "001405738afcac4ddf0fa97852271a42e81f148a8c3e8df150960c785ad5050e"
+    }
+  ],
+  "heldState": {
+    "launched": false,
+    "installed": false,
+    "published": false,
+    "notarized": false,
+    "keychainAccessRequested": false
+  },
+  "checks": {
+    "asarMembers": 150,
+    "packedSizesAndHashesMatchBuild": true,
+    "onlyExpectedDistMembersChangedFrom0ec": true,
+    "allAssetsByteIdenticalTo0ec": true,
+    "all47NoticeBodiesMatch": true,
+    "sourceMapChangesFrom0ec": [
+      "src/launcher.ts",
+      "src/user-raycast-detail-markdown.ts"
+    ],
+    "sourceMapChangesFromBf68": [
+      "../src/launcher.ts"
+    ],
+    "normalRendererMatchesPointerObservation": true,
+    "freshBundleFingerprintMatchesReceipt": true
+  }
+}

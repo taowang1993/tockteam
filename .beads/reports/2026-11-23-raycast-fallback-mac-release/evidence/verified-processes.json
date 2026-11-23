@@ -1,0 +1,58 @@
+[
+  {
+    "phase": "pointer-release-source",
+    "sha256": "84028bf09ded6ebe13ffd47a363ee63eac56a5c01937e8d2f4a29acb1ce83e26",
+    "actors": 6,
+    "started": "2026-11-23T14:27:14.770Z",
+    "ended": "2026-11-23T14:27:38.912Z"
+  },
+  {
+    "phase": "pointer-release-first",
+    "sha256": "c564f5ad331f5bf81b17b48252de1e39d79d3eba19cc128516ce6a91434b888c",
+    "actors": 21,
+    "started": "2026-11-23T14:28:09.890Z",
+    "ended": "2026-11-23T14:28:28.110Z"
+  },
+  {
+    "phase": "pointer-release-second",
+    "sha256": "c84b6ed63c96ac7c057ff03f3bb84c04b337f57f63f957e18a0b9d3425609afc",
+    "actors": 20,
+    "started": "2026-11-23T14:28:35.168Z",
+    "ended": "2026-11-23T14:28:48.294Z"
+  },
+  {
+    "phase": "pointer-release-verification",
+    "sha256": "7e19c4b602f8c497e4f84bfe49bfcf9be6725de69233e723256a3f879af5dbf3",
+    "actors": 2,
+    "started": "2026-11-23T14:30:24.767Z",
+    "ended": "2026-11-23T14:30:25.338Z"
+  },
+  {
+    "phase": "pointer-pack-compare",
+    "sha256": "dd8f0080d6b65d716216ade1d13ae61d7af21d7648763f09ef6a4914c6d356c4",
+    "actors": 1,
+    "started": "2026-11-23T14:38:08.687Z",
+    "ended": "2026-11-23T14:38:09.058Z"
+  },
+  {
+    "phase": "pointer-pack-prepare",
+    "sha256": "ba7be2a79ebe2017b513b065c20e32aecbf6d57221f2cf11d98408fb42c78c43",
+    "actors": 1,
+    "started": "2026-11-23T14:39:41.171Z",
+    "ended": "2026-11-23T14:39:41.529Z"
+  },
+  {
+    "phase": "pointer-mac-package",
+    "sha256": "22d94e8582e167fe4b196b1ec2e0c3234e6bc172391e823854b520968eebac23",
+    "actors": 4,
+    "started": "2026-11-23T14:39:41.857Z",
+    "ended": "2026-11-23T14:45:16.436Z"
+  },
+  {
+    "phase": "pointer-package-readback",
+    "sha256": "16826257bf8f8f7056277ba88f5f832d4ecde5cc96b73124ae59cfc226eb5ee3",
+    "actors": 3,
+    "started": "2026-11-23T14:46:20.717Z",
+    "ended": "2026-11-23T14:47:01.959Z"
+  }
+]

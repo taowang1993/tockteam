@@ -1,0 +1,1113 @@
+{
+  "schema": "private-archived-source-mac-package/v1",
+  "target": "8740c9b9aacc1485e763e9101c745e781c90987b",
+  "built": true,
+  "launched": false,
+  "installed": false,
+  "published": false,
+  "notarized": false,
+  "homePreserved": true,
+  "keychainAccessRequested": false,
+  "source": {
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/build/source-export-cow",
+    "sourceArchiveGitBlobReceiptSha256": "6f0a9b519f496145d28cee7ac2e9c3e1deb6d306162f8112c9c3e3aa20b92a19",
+    "directories": 139,
+    "entries": 2477,
+    "gitMetadataAbsent": true,
+    "gitBlobEntriesVerified": 2165,
+    "betterSidebarGitBlobEntriesVerified": 152,
+    "privateDependencyCopyCount": 20,
+    "packagePins": {
+      "src/launcher.ts": "7702fbdd3e0936c57a0c97c5078ad98bc066538d07d3656650f0d9ff450e63cd",
+      "src/user-raycast-renderer.ts": "a3344931bbc33086ea87fbce6c489a27751af73d479a80cc72d779169c83eabf",
+      "src/user-raycast-detail-markdown.ts": "001405738afcac4ddf0fa97852271a42e81f148a8c3e8df150960c785ad5050e",
+      "package.json": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "pnpm-lock.yaml": "57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457",
+      "scripts/build.mjs": "7523216fd957741ee2afe151cfa1a02d63ae2b8a8ae873a92ce39a6f22df3a13",
+      "scripts/after-pack.cjs": "f5150a50030cc607dc0e37133f9afb99a00826ac4580265834e01580d1fb5585",
+      "scripts/launcher-packaged-smoke.mjs": "0fcd26c054fad28635de23e82c48aef73e90ae9b0df43f3290d8567ad3128837",
+      "scripts/raycast-private-bundle.mjs": "b8a5f4e6e8f897061863cb53c0e0fb06eb891160b5029c551b487c117f2c5f3b",
+      "scripts/raycast-private-mac-package.mjs": "9d57e4e7e47e58aa46b18891bfb8ba6fd7bc60f8373d91e36a77438bcabd8bfe",
+      "scripts/ueli/desktop-release-contract.json": "14dd90b64c0b6ff2aecb5f5760755e23aa95197ffdd78c2faaaa7902f0c2cf98",
+      "dsh-source.json": "67bdce1144bf2085f4368f121cf7a4b6402a1d6a5dc0e30481f64f33a6e59b0b",
+      "LICENSE": "912b1f17bad78e9de8ff2e7811148646e1cd5f384e6d9006bb19b57ac7b3e14f",
+      "THIRD_PARTY_NOTICES.md": "571671d58aa082ec70b6fd09a06b103b43840c250cbab91af34341a5026bd297",
+      "assets/icons/512x512.png": "6d71ab68d14fa45a73cf454bb23fc42dd7779101a56edf9ce7e18d7b44d0bd69"
+    },
+    "submodulePins": {
+      "upstream/DSH-better-sidebar": "9e1a03452794532cda1f6ac677b72579dff48dfc"
+    }
+  },
+  "build": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/build/receipts-cow/accepted-build-input.json",
+    "sha256": "8fea9299a61c9e926a9a06bc1dedabb3e4ac4396cdefcb50a9eb895640324c18",
+    "productCommit": "8740c9b9aacc1485e763e9101c745e781c90987b",
+    "distRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/build/final-dist-cow",
+    "outputEntries": 208,
+    "reproducible": true,
+    "phaseReceipts": {
+      "build1": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/build/receipts-cow/build1.json",
+        "bytes": 123702,
+        "sha256": "6a6c1574931080c2cb7ce2c2f373864f9e4b3e309cd3bb2b073a5b4cbac98e48"
+      },
+      "build2": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/build/receipts-cow/build2.json",
+        "bytes": 123702,
+        "sha256": "0b429f9a93b10469e109221d102a51867265649410d6c9b3fb008af808f535f6"
+      }
+    },
+    "sourceArchiveGitBlobReceipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/build/receipts-cow/prepared.json",
+      "sha256": "6f0a9b519f496145d28cee7ac2e9c3e1deb6d306162f8112c9c3e3aa20b92a19"
+    },
+    "submodules": {
+      "upstream/DSH-better-sidebar": {
+        "revision": "9e1a03452794532cda1f6ac677b72579dff48dfc",
+        "rootGitlinkOid": "9e1a03452794532cda1f6ac677b72579dff48dfc",
+        "entryCount": 152,
+        "gitlinkPaths": [],
+        "entries": [
+          {
+            "path": "package.json",
+            "mode": "100644",
+            "gitBlob": "4d9de7707445715f3ece02e3f1c25cd2eec021d4"
+          },
+          {
+            "path": "src/agent-opens.ts",
+            "mode": "100644",
+            "gitBlob": "f0af56d01cd41e355c9251b7358dc2dd44351603"
+          },
+          {
+            "path": "src/agent-pty.ts",
+            "mode": "100644",
+            "gitBlob": "561bfc2f7f173688e922311b2ae7b71c04ff416f"
+          },
+          {
+            "path": "src/browser-probe.ts",
+            "mode": "100644",
+            "gitBlob": "ab356a6a2aa54dbbc066b67ad047a7e3674d43bf"
+          },
+          {
+            "path": "src/bundle-route.ts",
+            "mode": "100644",
+            "gitBlob": "4f098ecb28f51a9f42bb952640088e1c8f665d52"
+          },
+          {
+            "path": "src/client/BrowserView.tsx",
+            "mode": "100644",
+            "gitBlob": "c44d41a3106619e14e1ccb584f7b4f2897f9ee47"
+          },
+          {
+            "path": "src/client/DiffTab.tsx",
+            "mode": "100644",
+            "gitBlob": "2720abcd238235bed48d6c61037555392727e776"
+          },
+          {
+            "path": "src/client/EditorHost.tsx",
+            "mode": "100644",
+            "gitBlob": "e1459a951256cf4cf9ccda63cd229195a9e188d0"
+          },
+          {
+            "path": "src/client/FenceErrorNotice.tsx",
+            "mode": "100644",
+            "gitBlob": "4049288fea8de26f73804494bf33c25a09fbd109"
+          },
+          {
+            "path": "src/client/FileTree.tsx",
+            "mode": "100644",
+            "gitBlob": "9f0a7dc8923975515590d4a89f75fe4c034506ec"
+          },
+          {
+            "path": "src/client/FreeWindow.tsx",
+            "mode": "100644",
+            "gitBlob": "6b37a6deb4f94fc0dac2dc6238ffd363c733f744"
+          },
+          {
+            "path": "src/client/MarkdownHtml.tsx",
+            "mode": "100644",
+            "gitBlob": "70011ab5737147d201c9069c2d48b77f399d2755"
+          },
+          {
+            "path": "src/client/OrphanedTab.tsx",
+            "mode": "100644",
+            "gitBlob": "2884a4df2940b1494dd0639f204f47211b1aef78"
+          },
+          {
+            "path": "src/client/PdfView.tsx",
+            "mode": "100644",
+            "gitBlob": "c59ccb988a4c2e55d0b29afbdc8419e8e578c435"
+          },
+          {
+            "path": "src/client/RenderBoundary.tsx",
+            "mode": "100644",
+            "gitBlob": "f856adfcb286a44880c41cc456254537558bdad2"
+          },
+          {
+            "path": "src/client/SandboxStatusBar.tsx",
+            "mode": "100644",
+            "gitBlob": "e46f2f0561befb8320b5fa1b19172b08550523a4"
+          },
+          {
+            "path": "src/client/SideCardSection.module.css",
+            "mode": "100644",
+            "gitBlob": "ff19d7cf0e14c3e44bcdeba3bff491875518a96f"
+          },
+          {
+            "path": "src/client/SideCardSection.tsx",
+            "mode": "100644",
+            "gitBlob": "5a6e0a2689cc6eb9f071d2e5f1ae9d306047303c"
+          },
+          {
+            "path": "src/client/SideChatView.module.css",
+            "mode": "100644",
+            "gitBlob": "fbae146aae83d0fb98bd6aaa922b0b39cc8dd2aa"
+          },
+          {
+            "path": "src/client/SideChatView.tsx",
+            "mode": "100644",
+            "gitBlob": "f6ed82559bee64b76867639b3703d6ff56c62ef3"
+          },
+          {
+            "path": "src/client/Sidebar.tsx",
+            "mode": "100644",
+            "gitBlob": "264591ec7fb743ce559fb3c5119f079d8ef0b6e2"
+          },
+          {
+            "path": "src/client/SubagentView.module.css",
+            "mode": "100644",
+            "gitBlob": "14ddd9b3ccb1e2024db8c24aa49e2713f6275daa"
+          },
+          {
+            "path": "src/client/SubagentView.tsx",
+            "mode": "100644",
+            "gitBlob": "3f28979862b3d17713530da322a555876328b97a"
+          },
+          {
+            "path": "src/client/TabBar.tsx",
+            "mode": "100644",
+            "gitBlob": "586031b8cf19500b7d0ad975701bcc596ec6875c"
+          },
+          {
+            "path": "src/client/TerminalView.tsx",
+            "mode": "100644",
+            "gitBlob": "ffaee8a681b70866fa63539ed7bea0c7fb4af8c0"
+          },
+          {
+            "path": "src/client/TextEditor.tsx",
+            "mode": "100644",
+            "gitBlob": "4ce8318489d1727a49b93bfd48bb39ba5f066782"
+          },
+          {
+            "path": "src/client/TreePanel.tsx",
+            "mode": "100644",
+            "gitBlob": "942291f3da726d278439d2816d4e470a61dd7e6c"
+          },
+          {
+            "path": "src/client/UploadOverlay.tsx",
+            "mode": "100644",
+            "gitBlob": "d6c0122b56b1f2ffb423c2657dab01c90cf37240"
+          },
+          {
+            "path": "src/client/add-plugin-modal.tsx",
+            "mode": "100644",
+            "gitBlob": "fa6351a76523428d31790c629d1d6afbe0ab59bb"
+          },
+          {
+            "path": "src/client/api.ts",
+            "mode": "100644",
+            "gitBlob": "e780f28266dfbb346ccb9dbb6e793df3e6b5d731"
+          },
+          {
+            "path": "src/client/binary-download.tsx",
+            "mode": "100644",
+            "gitBlob": "71ea3ef4d5b5611078295cc5069760c0a00001f5"
+          },
+          {
+            "path": "src/client/breakpoints.ts",
+            "mode": "100644",
+            "gitBlob": "25358615c5e45a62513fc16deebefbd1634ec4a8"
+          },
+          {
+            "path": "src/client/browser.ts",
+            "mode": "100644",
+            "gitBlob": "3aab45e19cb35d32be378b14ecbc5b3b1b367318"
+          },
+          {
+            "path": "src/client/builtins/index.ts",
+            "mode": "100644",
+            "gitBlob": "b7ec72b4dbc10064858e8c9b53f279a7599ce910"
+          },
+          {
+            "path": "src/client/builtins/tabs.tsx",
+            "mode": "100644",
+            "gitBlob": "a4a131c48b4ef5d6232863e3e6c06ea1ce60dffa"
+          },
+          {
+            "path": "src/client/builtins/viewers.tsx",
+            "mode": "100644",
+            "gitBlob": "8e5f53405e0e12b8d53adedebc136ee3da9fac6f"
+          },
+          {
+            "path": "src/client/center-column.ts",
+            "mode": "100644",
+            "gitBlob": "5bf7e73771e4d386373543bcbcbbe9eb93f3302f"
+          },
+          {
+            "path": "src/client/changes/ChangesTab.tsx",
+            "mode": "100644",
+            "gitBlob": "772606553dea89efe9c237582a6711128bb6ada8"
+          },
+          {
+            "path": "src/client/changes/DiffPane.tsx",
+            "mode": "100644",
+            "gitBlob": "436cb536ce4eceba67ac5abc1b3c426e77070efa"
+          },
+          {
+            "path": "src/client/changes/GitLens.tsx",
+            "mode": "100644",
+            "gitBlob": "106d06e2bdfa34ddbdf7e01961289b337e0d79d5"
+          },
+          {
+            "path": "src/client/changes/SessionLens.tsx",
+            "mode": "100644",
+            "gitBlob": "8e33319ea0755f96540b16a064c7da9a562be9cb"
+          },
+          {
+            "path": "src/client/changes/changes.module.css",
+            "mode": "100644",
+            "gitBlob": "132839310fc1b1e97afdea4a9c198dd87d3322d8"
+          },
+          {
+            "path": "src/client/changes/ops.ts",
+            "mode": "100644",
+            "gitBlob": "8eb9ca843c3c589f6f0eb150d988fa7d93486385"
+          },
+          {
+            "path": "src/client/chunk-loader.ts",
+            "mode": "100644",
+            "gitBlob": "169da7c0310ba4b1afb2014d1fdb83341cc7d556"
+          },
+          {
+            "path": "src/client/chunks/editor.tsx",
+            "mode": "100644",
+            "gitBlob": "6c4324f6c124480b7e19a5208733bba86f701808"
+          },
+          {
+            "path": "src/client/chunks/locale.tsx",
+            "mode": "100644",
+            "gitBlob": "b2a439e107122bf2bcf74fef202a71990876bb2f"
+          },
+          {
+            "path": "src/client/chunks/mermaid.tsx",
+            "mode": "100644",
+            "gitBlob": "d533fbae44ea2ae87803fb598d44563d7729ea94"
+          },
+          {
+            "path": "src/client/chunks/terminal.tsx",
+            "mode": "100644",
+            "gitBlob": "9e8f002f11130dbe58697df17e4166267e4412fd"
+          },
+          {
+            "path": "src/client/cm-themes.ts",
+            "mode": "100644",
+            "gitBlob": "673c4645bde2dee5765356f03d9b382037ae0421"
+          },
+          {
+            "path": "src/client/conversation-draft.ts",
+            "mode": "100644",
+            "gitBlob": "3432523460ec24cfe960841e7f782f832aadf9fa"
+          },
+          {
+            "path": "src/client/css-modules.d.ts",
+            "mode": "100644",
+            "gitBlob": "72cf9441024f61ce51911542769365e9c2c4ea5a"
+          },
+          {
+            "path": "src/client/desktop-env.ts",
+            "mode": "100644",
+            "gitBlob": "49ffdcb8dfc34c758ec2809f2beb727e38704f71"
+          },
+          {
+            "path": "src/client/diff/DiffFiles.tsx",
+            "mode": "100644",
+            "gitBlob": "ce03cbf84a3b13dadc967b3a7f358af1562caad9"
+          },
+          {
+            "path": "src/client/diff/DiffRows.tsx",
+            "mode": "100644",
+            "gitBlob": "e40b8775702091b0e67d1b2ec8ac88a3bcad245b"
+          },
+          {
+            "path": "src/client/diff/diff.module.css",
+            "mode": "100644",
+            "gitBlob": "ac706c3c84e70b2087a6ad16b6591340d5306bab"
+          },
+          {
+            "path": "src/client/diff/highlight.ts",
+            "mode": "100644",
+            "gitBlob": "7981a991d7237c3adac1a671d410e66437ac35f0"
+          },
+          {
+            "path": "src/client/diff/rows.ts",
+            "mode": "100644",
+            "gitBlob": "bfd7e68c2f84d30c1b63fe1cc7acc8a0f8986d18"
+          },
+          {
+            "path": "src/client/editor-load.ts",
+            "mode": "100644",
+            "gitBlob": "96249ca3c07ca06546ec1b36c6b20fee5dd67c5e"
+          },
+          {
+            "path": "src/client/frame-batcher.ts",
+            "mode": "100644",
+            "gitBlob": "2eac7c9de72b9fa899209d427971daff37473a73"
+          },
+          {
+            "path": "src/client/icons.tsx",
+            "mode": "100644",
+            "gitBlob": "bd728f6c896955dc1ef5f4a5354ffacd9ecd931b"
+          },
+          {
+            "path": "src/client/image-types.ts",
+            "mode": "100644",
+            "gitBlob": "c9c72a2e0a1f1d45ccff077cf6bc4abb21734dae"
+          },
+          {
+            "path": "src/client/ime-guard.ts",
+            "mode": "100644",
+            "gitBlob": "1ee5b40b595d80fa9447476d39fe3cec5ee953ac"
+          },
+          {
+            "path": "src/client/index.tsx",
+            "mode": "100644",
+            "gitBlob": "2915d427249f61ad9ff2181dabf5e4edfa8fb6cc"
+          },
+          {
+            "path": "src/client/intercept.tsx",
+            "mode": "100644",
+            "gitBlob": "8630a8b8f522a0230b87bc4982e3aced58c812ef"
+          },
+          {
+            "path": "src/client/lang.ts",
+            "mode": "100644",
+            "gitBlob": "424ddc069d144ddf1ad1f5a3ddd3a2fd7119a67b"
+          },
+          {
+            "path": "src/client/layout-push.ts",
+            "mode": "100644",
+            "gitBlob": "8b53cb277e67da4a242afe2c34327b9cfa0752e9"
+          },
+          {
+            "path": "src/client/layout.css",
+            "mode": "100644",
+            "gitBlob": "19347ebdf66149fe32132abf2e4be588e91dddfd"
+          },
+          {
+            "path": "src/client/lazy-chunk.tsx",
+            "mode": "100644",
+            "gitBlob": "b8ce62a9ffd25476f29bd70e183680268c360258"
+          },
+          {
+            "path": "src/client/link-intercept.ts",
+            "mode": "100644",
+            "gitBlob": "3d50c4ae2e26a284d179acfcdddf66283a60d281"
+          },
+          {
+            "path": "src/client/locales-ar.ts",
+            "mode": "100644",
+            "gitBlob": "5ab861eb9a3183109914e3ba0426704569254df4"
+          },
+          {
+            "path": "src/client/locales-de.ts",
+            "mode": "100644",
+            "gitBlob": "b48c396266670bf351ac574d3131f17aa421b43a"
+          },
+          {
+            "path": "src/client/locales-fr.ts",
+            "mode": "100644",
+            "gitBlob": "5df03a204766b45b07c0ef7b00c0bf42d8c4cd7a"
+          },
+          {
+            "path": "src/client/locales-hi.ts",
+            "mode": "100644",
+            "gitBlob": "54f856370ea3540446bf00d3391c1408dd89926d"
+          },
+          {
+            "path": "src/client/locales-id.ts",
+            "mode": "100644",
+            "gitBlob": "d8fcf19bd44d516f42640d93f4ad5529231c7cde"
+          },
+          {
+            "path": "src/client/locales-it.ts",
+            "mode": "100644",
+            "gitBlob": "b147739807240eccff42563f7ea3c36951ccc51d"
+          },
+          {
+            "path": "src/client/locales-ja.ts",
+            "mode": "100644",
+            "gitBlob": "79dfb0f189c2156efd7f7fab4cf3da591c6a6cb5"
+          },
+          {
+            "path": "src/client/locales-ko.ts",
+            "mode": "100644",
+            "gitBlob": "d4d8e5a2628a3b3c87c00df714336cff3e352d34"
+          },
+          {
+            "path": "src/client/locales-nl.ts",
+            "mode": "100644",
+            "gitBlob": "82b463ba34e13cd68d011f0941dc7ce8820dde81"
+          },
+          {
+            "path": "src/client/locales-pl.ts",
+            "mode": "100644",
+            "gitBlob": "a0a304d797b44d79ad8e24003e6dc314184bff72"
+          },
+          {
+            "path": "src/client/locales-pt.ts",
+            "mode": "100644",
+            "gitBlob": "8b62b13dae09e2bf66e7b1489fdfbd4562eed40d"
+          },
+          {
+            "path": "src/client/locales-ru.ts",
+            "mode": "100644",
+            "gitBlob": "d3d28b188734ffcce09c69d3b7bed09c4f2855c5"
+          },
+          {
+            "path": "src/client/locales-sv.ts",
+            "mode": "100644",
+            "gitBlob": "a304a1eb8e15ccc3495e964eb2b24accd89474f1"
+          },
+          {
+            "path": "src/client/locales-th.ts",
+            "mode": "100644",
+            "gitBlob": "23f5e2a327d98a9b1e0f5f120fd0afdf9f37f0b3"
+          },
+          {
+            "path": "src/client/locales-tr.ts",
+            "mode": "100644",
+            "gitBlob": "848d11c339fed4f9742edee3c7067053108ac7a2"
+          },
+          {
+            "path": "src/client/locales-vi.ts",
+            "mode": "100644",
+            "gitBlob": "898b64237ccf9be9768bda8ee02c4a5d5d6f5f66"
+          },
+          {
+            "path": "src/client/locales-zh-HK.ts",
+            "mode": "100644",
+            "gitBlob": "6a26b55e59cd19f7f84dbb944eb4b3cb1a3dca70"
+          },
+          {
+            "path": "src/client/locales-zh-MO.ts",
+            "mode": "100644",
+            "gitBlob": "8de6d9b3f5ae71e3caf079f7431de766203243ac"
+          },
+          {
+            "path": "src/client/locales-zh-TW.ts",
+            "mode": "100644",
+            "gitBlob": "f2d4cbf67fe75ced6c3e6237d3650d82da277fc5"
+          },
+          {
+            "path": "src/client/locales.ts",
+            "mode": "100644",
+            "gitBlob": "a00530dfa7efea5da59840083e4b3d4e4584c082"
+          },
+          {
+            "path": "src/client/markdown-frontmatter.ts",
+            "mode": "100644",
+            "gitBlob": "2c31dffcc7db0c04b25a5555266558564f3e6d13"
+          },
+          {
+            "path": "src/client/markdown-html.ts",
+            "mode": "100644",
+            "gitBlob": "6dd403b4dfbba95f940c846f3f402074dfd0be19"
+          },
+          {
+            "path": "src/client/markdown-images.ts",
+            "mode": "100644",
+            "gitBlob": "cb223c9fb87a74dcac732131811f67cf226b011d"
+          },
+          {
+            "path": "src/client/markdown-labels.tsx",
+            "mode": "100644",
+            "gitBlob": "1058d56c7f19f44a580b2559477d2c020d999380"
+          },
+          {
+            "path": "src/client/md-toc.tsx",
+            "mode": "100644",
+            "gitBlob": "11c6b4738920595478a37ecdc867bf51be7d68e7"
+          },
+          {
+            "path": "src/client/mermaid-blocks.ts",
+            "mode": "100644",
+            "gitBlob": "e89b6462da0dda75eefb0bcb53f4327f7772f35f"
+          },
+          {
+            "path": "src/client/mermaid-sanitize.ts",
+            "mode": "100644",
+            "gitBlob": "e226548659a95fd4802438b2cbc71f53969f49d7"
+          },
+          {
+            "path": "src/client/mermaid.tsx",
+            "mode": "100644",
+            "gitBlob": "7a7806c5922aa33e7f61fde8d9e501a4cc0f7745"
+          },
+          {
+            "path": "src/client/open-when-sized.ts",
+            "mode": "100644",
+            "gitBlob": "481b554359a5e7968fc0249059318a018b9ade9d"
+          },
+          {
+            "path": "src/client/open-with-settings.tsx",
+            "mode": "100644",
+            "gitBlob": "a56d9fbc45e2d53116478b868a1501d260e2b493"
+          },
+          {
+            "path": "src/client/open-with.ts",
+            "mode": "100644",
+            "gitBlob": "b2556304e4bd781860386da6993aa9b051cb4364"
+          },
+          {
+            "path": "src/client/openpath-intercept.ts",
+            "mode": "100644",
+            "gitBlob": "f87e05dd0e13cf98a72f386e34cd128a2cfcaa20"
+          },
+          {
+            "path": "src/client/paths.ts",
+            "mode": "100644",
+            "gitBlob": "e43ea104b01733a68f3978613720bafc12cf7856"
+          },
+          {
+            "path": "src/client/pdf-types.ts",
+            "mode": "100644",
+            "gitBlob": "10725fd9324b489e6dc0b107eb8782c675e4def9"
+          },
+          {
+            "path": "src/client/pinned.ts",
+            "mode": "100644",
+            "gitBlob": "6ebdcb6e48f5386d17ac7c75cda7b318f8ba35cc"
+          },
+          {
+            "path": "src/client/plugin-settings.ts",
+            "mode": "100644",
+            "gitBlob": "db6658f2d2f1e70fee268233756047b12a1e1735"
+          },
+          {
+            "path": "src/client/plugins-shared.ts",
+            "mode": "100644",
+            "gitBlob": "44df762b7c7bd6061be601a39de66d43b82e6c6b"
+          },
+          {
+            "path": "src/client/plugins-tabs.ts",
+            "mode": "100644",
+            "gitBlob": "1ac1ec8e9c41c7c607d49aef33c16b405c7128a0"
+          },
+          {
+            "path": "src/client/plugins-viewers.ts",
+            "mode": "100644",
+            "gitBlob": "4ef36ca30ea89903dd129aeab2392847616b63c1"
+          },
+          {
+            "path": "src/client/prefs.ts",
+            "mode": "100644",
+            "gitBlob": "082523a12577a63a577272a07497aabfab48b9e5"
+          },
+          {
+            "path": "src/client/produced-files.ts",
+            "mode": "100644",
+            "gitBlob": "23a2f1ea8494ab806e424d4971500c6881a9f76e"
+          },
+          {
+            "path": "src/client/selection-payload.ts",
+            "mode": "100644",
+            "gitBlob": "0f6e7e0fabfc1b0fedf0c821195f2a10525d084b"
+          },
+          {
+            "path": "src/client/selection-popup.ts",
+            "mode": "100644",
+            "gitBlob": "5386d9cb5d8164c983d9e0d30cd940e074997a98"
+          },
+          {
+            "path": "src/client/service.ts",
+            "mode": "100644",
+            "gitBlob": "9663ac9ccdc7100394b31fa399c3f39c96818a7b"
+          },
+          {
+            "path": "src/client/settings-nav-icon.ts",
+            "mode": "100644",
+            "gitBlob": "e2b574e41e606070a708cc1c9b17c8acc51054c1"
+          },
+          {
+            "path": "src/client/shell-presets.ts",
+            "mode": "100644",
+            "gitBlob": "4f15949e3df188a900ded2742d662fc35ed66e8e"
+          },
+          {
+            "path": "src/client/sidebar.module.css",
+            "mode": "100644",
+            "gitBlob": "7078cc062901426aac2da6d0d13b2525f080e3dd"
+          },
+          {
+            "path": "src/client/sidechat-transcript.ts",
+            "mode": "100644",
+            "gitBlob": "0c9e4008063151c2b688de8c7671ea881cb64880"
+          },
+          {
+            "path": "src/client/split-pane.tsx",
+            "mode": "100644",
+            "gitBlob": "2ed592a3aae9e841499cae113233f71e686dfc46"
+          },
+          {
+            "path": "src/client/state.ts",
+            "mode": "100644",
+            "gitBlob": "172415c57d08cefd605d5972b45d26f5523bded8"
+          },
+          {
+            "path": "src/client/subagent-detect.ts",
+            "mode": "100644",
+            "gitBlob": "a8668ef5d286c476c6dd33d0312b41827e64deb4"
+          },
+          {
+            "path": "src/client/subagent-jobs.ts",
+            "mode": "100644",
+            "gitBlob": "76af4a654164d2c0c8411c44f5e5f79c0398b8c8"
+          },
+          {
+            "path": "src/client/subagent-lineage.ts",
+            "mode": "100644",
+            "gitBlob": "d4cce663d1fd17e43f0fd12d49718f4c0e4f05b7"
+          },
+          {
+            "path": "src/client/tab-content-memo.ts",
+            "mode": "100644",
+            "gitBlob": "e8084eb8e209465fb1ba78800f62956267b0adfa"
+          },
+          {
+            "path": "src/client/terminal-font.ts",
+            "mode": "100644",
+            "gitBlob": "e726c3e65d47337bb10f6e358359a84fa818f74e"
+          },
+          {
+            "path": "src/client/terminal-links.ts",
+            "mode": "100644",
+            "gitBlob": "37834b94597fd25d0ac7114476611e0b525fa021"
+          },
+          {
+            "path": "src/client/theme.ts",
+            "mode": "100644",
+            "gitBlob": "789986c8b0d5636d561424ece76a490b7c24b33b"
+          },
+          {
+            "path": "src/client/titlebar-strip.ts",
+            "mode": "100644",
+            "gitBlob": "c5aada29585b4c18717acac98c85f37492adf048"
+          },
+          {
+            "path": "src/client/upload.ts",
+            "mode": "100644",
+            "gitBlob": "f8cf553c041e69761a1e6c7a6c2d14c93d647d8c"
+          },
+          {
+            "path": "src/client/wco.ts",
+            "mode": "100644",
+            "gitBlob": "00edf348fbaa276421ba4cc5e7dc49522afc16dc"
+          },
+          {
+            "path": "src/config.ts",
+            "mode": "100644",
+            "gitBlob": "4f1b2273cf9ceca437fff6ab4057b786aa289569"
+          },
+          {
+            "path": "src/context-types.ts",
+            "mode": "100644",
+            "gitBlob": "d17faa1fedbaaeb34ba3c650c785e540baa92303"
+          },
+          {
+            "path": "src/fs-operations.ts",
+            "mode": "100644",
+            "gitBlob": "919fe8a6ee38dfd42ac65c2ffdb2d84506a1ca98"
+          },
+          {
+            "path": "src/fs-search.ts",
+            "mode": "100644",
+            "gitBlob": "c78d98f07947ca829703004ae5be7f1a238a991f"
+          },
+          {
+            "path": "src/fs-tree.ts",
+            "mode": "100644",
+            "gitBlob": "89cdc5f9731cc69ceafca8019149eb43eb3348af"
+          },
+          {
+            "path": "src/git.ts",
+            "mode": "100644",
+            "gitBlob": "29e5aad480d2b29d8d898baad309475e9a07ce05"
+          },
+          {
+            "path": "src/html-route.ts",
+            "mode": "100644",
+            "gitBlob": "cc742615e8dff11614a50c183609b852a93837aa"
+          },
+          {
+            "path": "src/index.ts",
+            "mode": "100644",
+            "gitBlob": "85c53d6c04278ba0dfab3d0c819b3a99c2c828a8"
+          },
+          {
+            "path": "src/invariant.ts",
+            "mode": "100644",
+            "gitBlob": "8b6a5aea8754e13f82212283ab73112177b24d74"
+          },
+          {
+            "path": "src/jobs-routes.ts",
+            "mode": "100644",
+            "gitBlob": "beb802bef6f6a65de1395095f01f9f4af6612d19"
+          },
+          {
+            "path": "src/open-external.ts",
+            "mode": "100644",
+            "gitBlob": "6a1ef67ff9d2fee006e82d5812514d1e25fb65cd"
+          },
+          {
+            "path": "src/path-security.ts",
+            "mode": "100644",
+            "gitBlob": "fb31027d039b48f565db1f5b98ee768ed7b199d6"
+          },
+          {
+            "path": "src/prefs-shared.ts",
+            "mode": "100644",
+            "gitBlob": "9bc87fe504259b61e31e2b57f29e2757c54c732c"
+          },
+          {
+            "path": "src/pty-deps.ts",
+            "mode": "100644",
+            "gitBlob": "cfd695c672916c8247743656dcaf58b1b3f3f957"
+          },
+          {
+            "path": "src/pty-manager.ts",
+            "mode": "100644",
+            "gitBlob": "5d5712d09e2fc6923a7558b87ebb6e88f3ec560c"
+          },
+          {
+            "path": "src/session-path.ts",
+            "mode": "100644",
+            "gitBlob": "040058e007e0677e0c07254deb4fee047f7df0a8"
+          },
+          {
+            "path": "src/sidechat-core.ts",
+            "mode": "100644",
+            "gitBlob": "51b2a4bc61eaf1a162920a0626c56127e00f4e40"
+          },
+          {
+            "path": "src/sidechat-routes.ts",
+            "mode": "100644",
+            "gitBlob": "acdeadba0155348e31776b8bc9bf500cbed4490d"
+          },
+          {
+            "path": "src/subagent-activity.ts",
+            "mode": "100644",
+            "gitBlob": "6a5d582390175281adf67e031bda8e92f3d9e4c8"
+          },
+          {
+            "path": "src/subagent-live-route.ts",
+            "mode": "100644",
+            "gitBlob": "f4e3d244a3cfdfd22cdca6fd106335afa9ae837c"
+          },
+          {
+            "path": "src/tools.ts",
+            "mode": "100644",
+            "gitBlob": "d16bb386f583f851b143465e7ffab17e8a6a14ea"
+          },
+          {
+            "path": "src/trust-fence.ts",
+            "mode": "100644",
+            "gitBlob": "431d6f5e6c115d5e926ad660c4499276cdb79602"
+          },
+          {
+            "path": "src/wire.ts",
+            "mode": "100644",
+            "gitBlob": "ccea91c51f6e04d012661e260552619bf63b2187"
+          }
+        ]
+      }
+    }
+  },
+  "base": {
+    "result": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-KUIzEL/result.json",
+    "resultSha256": "52b9390c3f3df228c7e3b6cc4e21028f7e275e5e1953c9fe9ab665e05622515a",
+    "acceptedBuildAfter": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release/build-run.noindex-39ccba43/after.json",
+    "acceptedBuildAfterSha256": "c7dc30b9a6c58b10b489b4ed90cf3466d9f25e3090c29b370deba0525e435b99",
+    "bundleSha256": "6bb00a8ee07d7508f559f1cf5389a587df9b3a77dce512a55996c9d08138b4c9",
+    "inputManifestSha256": "71ace73c6bc87faf250c5ffb4902fe48d35b46ed496e174f4b70c15e45227910",
+    "runtimeLinksSha256": "6c7943dc4fa2ea8e88c6f0653ddc9321c9c38247e3b74fbec2f694f0e82c9aee"
+  },
+  "previousSignedProduct": {
+    "target": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+    "independentCheck": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/independent-signed-check.json",
+      "sha256": "9bc15ba6c12dc21fd7fff3677d84923defe3e3a9266f23a318e4897d2d144437"
+    },
+    "packageResult": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/package/runs/run-0AYnW4/package-result.json",
+      "sha256": "4e569a3e8a64e264a385c34c029293e56f1f0eecc685bcfb334cf9fa23ec8d85"
+    },
+    "archive": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/package/runs/run-0AYnW4/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "sha256": "6e37b4cc33971ea4a1b1044a8ac705b8b53f97e9d6089fccff988ae04292f170"
+    },
+    "acceptedDelta": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/accepted-package-delta.json",
+      "sha256": "ff8d187fd5139d6647cead5b7297e6672eb2608697a2ad33f1f3c29d4d18d3bf"
+    }
+  },
+  "acceptedDelta": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/package/accepted-package-delta.json",
+    "sha256": "2481c5029bb420c058c9160108443a2d96ab48a5991002db05559b3f42d8bae3"
+  },
+  "config": {
+    "appId": "ai.deepseek.tockteam-desktop",
+    "productName": "TockTeam Desktop",
+    "version": "0.1.14",
+    "output": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/package/runs/run-Y8sZbv/output",
+    "appInput": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/package/runs/run-Y8sZbv/app-input",
+    "stage": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/package/runs/run-Y8sZbv/stage",
+    "platform": "mac",
+    "architecture": "arm64",
+    "target": "dir",
+    "asar": true,
+    "identity": null,
+    "notarize": false,
+    "publish": "never"
+  },
+  "package": {
+    "work": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/package/runs/run-Y8sZbv",
+    "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/package/runs/run-Y8sZbv/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "privateApp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/package/runs/run-Y8sZbv/output/mac-arm64/TockTeam Desktop.app",
+    "asarPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/package/runs/run-Y8sZbv/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "inspection": {
+      "appId": "ai.deepseek.tockteam-desktop",
+      "appPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/package/runs/run-Y8sZbv/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "version": "0.1.14",
+      "appPathUsesAsar": true,
+      "assetCount": 66,
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/package/runs/run-Y8sZbv/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+      "electron": {
+        "architecture": "arm64",
+        "version": "42.3.0"
+      },
+      "node": {
+        "executed": false
+      },
+      "productName": "TockTeam Desktop",
+      "assetsVerified": true,
+      "noticesVerified": true,
+      "vendorScan": {
+        "scope": "bounded-no-follow",
+        "maxDepth": 2,
+        "maxEntries": 4096,
+        "checkedEntries": 253,
+        "forbiddenSourceFound": false,
+        "launcherSourceAbsent": true
+      },
+      "extraResources": {
+        "checkedEntries": 253,
+        "roots": [
+          "dsh-runtime",
+          "node-runtime",
+          "tockteam-desktop.png",
+          "lib/tockteam/cli.js",
+          "lib/tockteam/package.json",
+          "bin/tockteam",
+          "bin/tockteam.cmd"
+        ],
+        "vendorScan": {
+          "scope": "bounded-no-follow",
+          "maxDepth": 2,
+          "maxEntries": 4096,
+          "checkedEntries": 253,
+          "forbiddenSourceFound": false
+        }
+      }
+    },
+    "packedReadback": {
+      "packedDistFiles": 150,
+      "packedDistPaths": [
+        "dist/launcher-assets/appearance-switcher-dark.png",
+        "dist/launcher-assets/appearance-switcher-light.png",
+        "dist/launcher-assets/application-linux-generic.png",
+        "dist/launcher-assets/application-linux.png",
+        "dist/launcher-assets/application-macos-generic.png",
+        "dist/launcher-assets/application-macos.png",
+        "dist/launcher-assets/application-windows-dark.png",
+        "dist/launcher-assets/application-windows-generic.png",
+        "dist/launcher-assets/application-windows-light.png",
+        "dist/launcher-assets/base64-conversion.png",
+        "dist/launcher-assets/browser-arc.png",
+        "dist/launcher-assets/browser-bookmarks.png",
+        "dist/launcher-assets/browser-brave-browser.png",
+        "dist/launcher-assets/browser-firefox.png",
+        "dist/launcher-assets/browser-google-chrome.png",
+        "dist/launcher-assets/browser-microsoft-edge.png",
+        "dist/launcher-assets/browser-yandex.svg",
+        "dist/launcher-assets/browser-zen.png",
+        "dist/launcher-assets/calculator.png",
+        "dist/launcher-assets/color-converter.png",
+        "dist/launcher-assets/control-panel.png",
+        "dist/launcher-assets/currency-conversion.png",
+        "dist/launcher-assets/custom-web-search.svg",
+        "dist/launcher-assets/deepl-translator.svg",
+        "dist/launcher-assets/file-search-folder.png",
+        "dist/launcher-assets/jetbrains-toolbox.png",
+        "dist/launcher-assets/password-generator.png",
+        "dist/launcher-assets/quick-formatter.png",
+        "dist/launcher-assets/rowland-texteditor.png",
+        "dist/launcher-assets/simple-file-search-linux.png",
+        "dist/launcher-assets/simple-file-search-macos.png",
+        "dist/launcher-assets/simple-file-search-windows.ico",
+        "dist/launcher-assets/simple-file-search.png",
+        "dist/launcher-assets/system-command-linux.png",
+        "dist/launcher-assets/system-command-macos-lock-dark.png",
+        "dist/launcher-assets/system-command-macos-lock-light.png",
+        "dist/launcher-assets/system-command-macos-logout-dark.png",
+        "dist/launcher-assets/system-command-macos-logout-light.png",
+        "dist/launcher-assets/system-command-macos-restart-dark.png",
+        "dist/launcher-assets/system-command-macos-restart-light.png",
+        "dist/launcher-assets/system-command-macos-shutdown-dark.png",
+        "dist/launcher-assets/system-command-macos-shutdown-light.png",
+        "dist/launcher-assets/system-command-macos-sleep-dark.png",
+        "dist/launcher-assets/system-command-macos-sleep-light.png",
+        "dist/launcher-assets/system-command-macos.png",
+        "dist/launcher-assets/system-command-trash.png",
+        "dist/launcher-assets/system-command-windows.png",
+        "dist/launcher-assets/system-settings-macos.png",
+        "dist/launcher-assets/system-settings-windows.png",
+        "dist/launcher-assets/terminal-command-prompt.png",
+        "dist/launcher-assets/terminal-iterm.png",
+        "dist/launcher-assets/terminal-macos.png",
+        "dist/launcher-assets/terminal-powershell-core.svg",
+        "dist/launcher-assets/terminal-powershell.png",
+        "dist/launcher-assets/terminal-windows.png",
+        "dist/launcher-assets/terminal-wsl.png",
+        "dist/launcher-assets/tockteam-logo.svg",
+        "dist/launcher-assets/ueli-command-dark.png",
+        "dist/launcher-assets/ueli-command-light.png",
+        "dist/launcher-assets/uuid-generator.png",
+        "dist/launcher-assets/vscode-file.png",
+        "dist/launcher-assets/vscode.png",
+        "dist/launcher-assets/web-search-duckduckgo.svg",
+        "dist/launcher-assets/web-search-google.png",
+        "dist/launcher-assets/web-search.png",
+        "dist/launcher-assets/workflow.png",
+        "dist/launcher-preload.cjs",
+        "dist/launcher-preload.cjs.map",
+        "dist/launcher.css",
+        "dist/launcher.html",
+        "dist/launcher.js",
+        "dist/launcher.js.map",
+        "dist/main.js",
+        "dist/preload.cjs",
+        "dist/splash.html",
+        "dist/trusted-raycast-can-i-use/artifact.tar",
+        "dist/trusted-raycast-can-i-use/build.json",
+        "dist/trusted-raycast-can-i-use/can-i-use.png",
+        "dist/trusted-raycast-can-i-use/child.mjs",
+        "dist/trusted-raycast-can-i-use/resolution.mjs",
+        "dist/trusted-raycast-kaomoji/artifact.tar",
+        "dist/trusted-raycast-kaomoji/build.json",
+        "dist/trusted-raycast-kaomoji/child.mjs",
+        "dist/trusted-raycast-kaomoji/kaomoji-search.png",
+        "dist/trusted-raycast-kaomoji/resolution.mjs",
+        "dist/trusted-raycast/artifact.tar",
+        "dist/trusted-raycast/build.json",
+        "dist/trusted-raycast/child.mjs",
+        "dist/trusted-raycast/google-translate.png",
+        "dist/trusted-raycast/resolution.mjs",
+        "dist/user-raycast-alert-preload.cjs",
+        "dist/user-raycast-alert-preload.cjs.map",
+        "dist/user-raycast/api.mjs",
+        "dist/user-raycast/applications-helper",
+        "dist/user-raycast/build-recovery-worker.mjs",
+        "dist/user-raycast/build-storage-worker.mjs",
+        "dist/user-raycast/child.mjs",
+        "dist/user-raycast/clipboard-native.node",
+        "dist/user-raycast/clipboard-preparer.mjs",
+        "dist/user-raycast/file-dialog-native.node",
+        "dist/user-raycast/menu-native.node",
+        "dist/user-raycast/third-party-notices/_nodable_entities.LICENSE",
+        "dist/user-raycast/third-party-notices/character-entities@2.0.2.LICENSE",
+        "dist/user-raycast/third-party-notices/color-convert@2.0.1.LICENSE",
+        "dist/user-raycast/third-party-notices/color-name@1.1.4.LICENSE",
+        "dist/user-raycast/third-party-notices/color-string@1.9.1.LICENSE",
+        "dist/user-raycast/third-party-notices/color@4.2.3.LICENSE",
+        "dist/user-raycast/third-party-notices/decode-named-character-reference@1.3.0.LICENSE",
+        "dist/user-raycast/third-party-notices/devlop@1.1.0.LICENSE",
+        "dist/user-raycast/third-party-notices/fast-xml-builder.LICENSE",
+        "dist/user-raycast/third-party-notices/fast-xml-parser.LICENSE",
+        "dist/user-raycast/third-party-notices/inventory.json",
+        "dist/user-raycast/third-party-notices/is-arrayish@0.3.4.LICENSE",
+        "dist/user-raycast/third-party-notices/longest-streak@3.1.0.LICENSE",
+        "dist/user-raycast/third-party-notices/lucide.LICENSE",
+        "dist/user-raycast/third-party-notices/markdown-table@3.0.4.LICENSE",
+        "dist/user-raycast/third-party-notices/mdast-util-from-markdown@2.0.3.LICENSE",
+        "dist/user-raycast/third-party-notices/mdast-util-gfm-table@2.0.0.LICENSE",
+        "dist/user-raycast/third-party-notices/mdast-util-phrasing@4.1.0.LICENSE",
+        "dist/user-raycast/third-party-notices/mdast-util-to-markdown@2.1.2.LICENSE",
+        "dist/user-raycast/third-party-notices/mdast-util-to-string@4.0.0.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-core-commonmark@2.0.3.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-extension-gfm-table@2.1.1.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-factory-destination@2.0.1.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-factory-label@2.0.1.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-factory-space@2.0.1.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-factory-title@2.0.1.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-factory-whitespace@2.0.1.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-util-character@2.1.1.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-util-chunked@2.0.1.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-util-classify-character@2.0.1.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-util-combine-extensions@2.0.1.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-util-decode-numeric-character-reference@2.0.2.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-util-decode-string@2.0.1.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-util-encode@2.0.1.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-util-html-tag-name@2.0.1.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-util-normalize-identifier@2.0.1.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-util-resolve-all@2.0.1.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-util-sanitize-uri@2.0.1.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark-util-subtokenize@2.1.0.LICENSE",
+        "dist/user-raycast/third-party-notices/micromark@4.0.2.LICENSE",
+        "dist/user-raycast/third-party-notices/path-expression-matcher.LICENSE",
+        "dist/user-raycast/third-party-notices/raycast-builtin-image-provenance.json",
+        "dist/user-raycast/third-party-notices/simple-swizzle@0.2.4.LICENSE",
+        "dist/user-raycast/third-party-notices/strnum.LICENSE",
+        "dist/user-raycast/third-party-notices/unist-util-is@6.0.1.LICENSE",
+        "dist/user-raycast/third-party-notices/unist-util-stringify-position@4.0.0.LICENSE",
+        "dist/user-raycast/third-party-notices/unist-util-visit-parents@6.0.2.LICENSE",
+        "dist/user-raycast/third-party-notices/unist-util-visit@5.1.0.LICENSE",
+        "dist/user-raycast/third-party-notices/zwitch@2.0.4.LICENSE"
+      ],
+      "launcherMapEmbeddedSources": 194,
+      "previous0ecDelta": {
+        "changedDistMembers": [
+          "dist/launcher.js",
+          "dist/launcher.js.map",
+          "dist/user-raycast/third-party-notices/inventory.json"
+        ],
+        "noticeInventoryEntries": 47,
+        "identicalNoticeBodies": 47,
+        "sourcePrefixOnlyNoticeMetadataChange": true
+      }
+    },
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "430ee1d0116c9d3233cf737c4f303bac0f44f5929f9fdc25767bc3a0f94edbbd",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102506557
+    },
+    "signatureVerified": true,
+    "codesignOutput": "(no output)",
+    "adHoc": true
+  },
+  "caveats": [
+    "Static signed package only; no app launch, installation, publication, or macOS interaction was performed."
+  ]
+}

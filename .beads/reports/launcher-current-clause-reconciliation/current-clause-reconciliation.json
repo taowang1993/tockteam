@@ -4811,6 +4811,21 @@
       ],
       "observation": "A real Chromium pointer invoked the displayed saved fallback once with the exact committed text and independent required argument. Marked text never reached the provider on the corrected renderer.",
       "limit": "Controlled provider and signed SDK child, with an updated renderer. No desktop focus or installed Mac launch."
+    },
+    "signed-mac-fallback-composition": {
+      "tier": "signed-package",
+      "status": "partial",
+      "sourceRevision": "8740c9b9aacc1485e763e9101c745e781c90987b",
+      "clauses": [
+        128,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-fallback-mac-release/proof.json",
+        "bytes": 4202,
+        "sha256": "6e6bf1572923327bd4ea9a938947a796e5aa8a76fe52bd44c0cf985f8a1a8dd9"
+      },
+      "observation": "Two normal builds from the pointer fix matched across 208 files. The independently verified signed arm64 app contains the offscreen-tested renderer, 150 distribution files, 66 assets and 47 unchanged notice bodies."
     }
   },
   "clauses": [
@@ -14137,7 +14152,8 @@
         "combined-renderer-and-worker-source-suite",
         "signed-commonmark-detail-renderer",
         "markdown-release-source-suite",
-        "bundled-google-preview-and-kaomoji-offline"
+        "bundled-google-preview-and-kaomoji-offline",
+        "signed-mac-fallback-composition"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14262,7 +14278,8 @@
         "current-49dd-source-build-stage-and-notices",
         "current-39cc-source-build-stage-and-notices",
         "signed-search-and-detail-renderer",
-        "signed-commonmark-detail-renderer"
+        "signed-commonmark-detail-renderer",
+        "signed-mac-fallback-composition"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16779,32 +16796,13 @@
       "originalSignedProduct": "5ef65a4c28e5888a85da7a2b77ebe5c4d8b63390"
     },
     "sourceAndSignedPackage": {
-      "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+      "source": "8740c9b9aacc1485e763e9101c745e781c90987b",
       "version": "0.1.14",
       "platform": "macOS arm64",
       "receipts": [
-        "signed-commonmark-detail-renderer",
-        "markdown-release-source-suite",
-        "bundled-google-preview-and-kaomoji-offline",
-        "installed-search-composition-and-detail-bf68"
+        "signed-mac-fallback-composition"
       ],
-      "normalInstalledLaunchVerified": true,
-      "privateInstallation": {
-        "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
-        "evidence": ".beads/reports/2026-11-23-raycast-markdown-source-suite/evidence/staged-copy.json",
-        "sha256": "fcd9abfbdba2f0aeae93ca4bf101fc8c091cd6ac750d0cb51c5a439dff520095",
-        "launched": true,
-        "removed": true,
-        "normalInstalledCheck": "installed-search-composition-and-detail-bf68"
-      },
-      "sourceTests": {
-        "tests": 7643,
-        "pass": 7632,
-        "fail": 0,
-        "skipped": 11,
-        "heldFiles": 3,
-        "receipt": "bundled-google-preview-and-kaomoji-offline"
-      }
+      "normalInstalledLaunchVerified": false
     },
     "installedCommandMatrix": {
       "source": "39ccba43d28f6b45ba80b442337dc81c6555726f",
@@ -16855,21 +16853,39 @@
     "latestProductSource": {
       "source": "8740c9b9aacc1485e763e9101c745e781c90987b",
       "receipts": [
-        "fallback-pointer-during-search-composition"
+        "fallback-pointer-during-search-composition",
+        "signed-mac-fallback-composition"
       ],
-      "signedMacPackageAt": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+      "signedMacPackageAt": "8740c9b9aacc1485e763e9101c745e781c90987b",
       "installedAtThisSource": false
     },
     "previousSignedVerification": {
-      "source": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+      "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
       "version": "0.1.14",
       "platform": "macOS arm64",
       "receipts": [
-        "combined-renderer-and-worker-source-suite",
-        "signed-search-and-detail-renderer",
-        "packaged-detail-loading-and-worker-callbacks"
+        "signed-commonmark-detail-renderer",
+        "markdown-release-source-suite",
+        "bundled-google-preview-and-kaomoji-offline",
+        "installed-search-composition-and-detail-bf68"
       ],
-      "normalInstalledLaunchVerified": false
+      "normalInstalledLaunchVerified": true,
+      "privateInstallation": {
+        "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+        "evidence": ".beads/reports/2026-11-23-raycast-markdown-source-suite/evidence/staged-copy.json",
+        "sha256": "fcd9abfbdba2f0aeae93ca4bf101fc8c091cd6ac750d0cb51c5a439dff520095",
+        "launched": true,
+        "removed": true,
+        "normalInstalledCheck": "installed-search-composition-and-detail-bf68"
+      },
+      "sourceTests": {
+        "tests": 7643,
+        "pass": 7632,
+        "fail": 0,
+        "skipped": 11,
+        "heldFiles": 3,
+        "receipt": "bundled-google-preview-and-kaomoji-offline"
+      }
     },
     "currentSourceIndex": {
       "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
@@ -16972,7 +16988,12 @@
       },
       "focused": 24,
       "related": 83,
-      "installedOnMac": false
+      "installedOnMac": false,
+      "signedPackage": {
+        "path": ".beads/reports/2026-11-23-raycast-fallback-mac-release/proof.json",
+        "bytes": 4202,
+        "sha256": "6e6bf1572923327bd4ea9a938947a796e5aa8a76fe52bd44c0cf985f8a1a8dd9"
+      }
     }
   }
 }

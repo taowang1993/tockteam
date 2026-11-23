@@ -1,0 +1,393 @@
+{
+  "productCommit": "8740c9b9aacc1485e763e9101c745e781c90987b",
+  "sha256": "8fea9299a61c9e926a9a06bc1dedabb3e4ac4396cdefcb50a9eb895640324c18",
+  "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/build/receipts-cow/accepted-build-input.json",
+  "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/build/source-export-cow",
+  "dist": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/build/final-dist-cow",
+  "files": 208,
+  "changedFiles": [
+    "launcher.js",
+    "launcher.js.map",
+    "user-raycast/third-party-notices/inventory.json"
+  ],
+  "licenseBodies": 47,
+  "sourcePathPrefixes": 46,
+  "rendererSHA256": "b4e61e7a7653b31820548047371ca2f60cc65fea7e7bbc1e9ed44aa1fd33fcec",
+  "noticeFiles": [
+    {
+      "name": "fast-xml-parser",
+      "version": "5.7.0",
+      "file": "fast-xml-parser.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/LICENSE",
+      "sha256": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745"
+    },
+    {
+      "name": "@nodable/entities",
+      "version": "2.1.1",
+      "file": "_nodable_entities.LICENSE",
+      "supplemental": true,
+      "sha256": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911"
+    },
+    {
+      "name": "fast-xml-builder",
+      "version": "1.2.0",
+      "file": "fast-xml-builder.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/LICENSE",
+      "sha256": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07"
+    },
+    {
+      "name": "path-expression-matcher",
+      "version": "1.5.0",
+      "file": "path-expression-matcher.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/LICENSE",
+      "sha256": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44"
+    },
+    {
+      "name": "strnum",
+      "version": "2.2.3",
+      "file": "strnum.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/strnum@2.2.3/node_modules/strnum/LICENSE",
+      "sha256": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2"
+    },
+    {
+      "name": "lucide",
+      "version": "0.473.0",
+      "file": "lucide.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/lucide@0.473.0/node_modules/lucide/LICENSE",
+      "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc"
+    },
+    {
+      "name": "color",
+      "version": "4.2.3",
+      "file": "color@4.2.3.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/color@4.2.3/node_modules/color/LICENSE",
+      "sha256": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848"
+    },
+    {
+      "name": "color-convert",
+      "version": "2.0.1",
+      "file": "color-convert@2.0.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/LICENSE",
+      "sha256": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4"
+    },
+    {
+      "name": "color-string",
+      "version": "1.9.1",
+      "file": "color-string@1.9.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/color-string@1.9.1/node_modules/color-string/LICENSE",
+      "sha256": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10"
+    },
+    {
+      "name": "color-name",
+      "version": "1.1.4",
+      "file": "color-name@1.1.4.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/color-name@1.1.4/node_modules/color-name/LICENSE",
+      "sha256": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2"
+    },
+    {
+      "name": "simple-swizzle",
+      "version": "0.2.4",
+      "file": "simple-swizzle@0.2.4.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/simple-swizzle@0.2.4/node_modules/simple-swizzle/LICENSE",
+      "sha256": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973"
+    },
+    {
+      "name": "is-arrayish",
+      "version": "0.3.4",
+      "file": "is-arrayish@0.3.4.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/is-arrayish@0.3.4/node_modules/is-arrayish/LICENSE",
+      "sha256": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1"
+    },
+    {
+      "name": "mdast-util-to-string",
+      "version": "4.0.0",
+      "file": "mdast-util-to-string@4.0.0.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/mdast-util-to-string@4.0.0/node_modules/mdast-util-to-string/LICENSE",
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+    },
+    {
+      "name": "character-entities",
+      "version": "2.0.2",
+      "file": "character-entities@2.0.2.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/character-entities@2.0.2/node_modules/character-entities/LICENSE",
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+    },
+    {
+      "name": "decode-named-character-reference",
+      "version": "1.3.0",
+      "file": "decode-named-character-reference@1.3.0.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/decode-named-character-reference@1.3.0/node_modules/decode-named-character-reference/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-util-chunked",
+      "version": "2.0.1",
+      "file": "micromark-util-chunked@2.0.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-util-chunked@2.0.1/node_modules/micromark-util-chunked/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-util-combine-extensions",
+      "version": "2.0.1",
+      "file": "micromark-util-combine-extensions@2.0.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-util-combine-extensions@2.0.1/node_modules/micromark-util-combine-extensions/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-util-decode-numeric-character-reference",
+      "version": "2.0.2",
+      "file": "micromark-util-decode-numeric-character-reference@2.0.2.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-util-decode-numeric-character-reference@2.0.2/node_modules/micromark-util-decode-numeric-character-reference/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-util-encode",
+      "version": "2.0.1",
+      "file": "micromark-util-encode@2.0.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-util-encode@2.0.1/node_modules/micromark-util-encode/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-util-normalize-identifier",
+      "version": "2.0.1",
+      "file": "micromark-util-normalize-identifier@2.0.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-util-normalize-identifier@2.0.1/node_modules/micromark-util-normalize-identifier/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-util-character",
+      "version": "2.1.1",
+      "file": "micromark-util-character@2.1.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-util-character@2.1.1/node_modules/micromark-util-character/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-util-sanitize-uri",
+      "version": "2.0.1",
+      "file": "micromark-util-sanitize-uri@2.0.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-util-sanitize-uri@2.0.1/node_modules/micromark-util-sanitize-uri/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark",
+      "version": "4.0.2",
+      "file": "micromark@4.0.2.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark@4.0.2_supports-color@7.2.0/node_modules/micromark/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-factory-space",
+      "version": "2.0.1",
+      "file": "micromark-factory-space@2.0.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-factory-space@2.0.1/node_modules/micromark-factory-space/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-util-classify-character",
+      "version": "2.0.1",
+      "file": "micromark-util-classify-character@2.0.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-util-classify-character@2.0.1/node_modules/micromark-util-classify-character/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-util-resolve-all",
+      "version": "2.0.1",
+      "file": "micromark-util-resolve-all@2.0.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-util-resolve-all@2.0.1/node_modules/micromark-util-resolve-all/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-core-commonmark",
+      "version": "2.0.3",
+      "file": "micromark-core-commonmark@2.0.3.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-util-subtokenize",
+      "version": "2.1.0",
+      "file": "micromark-util-subtokenize@2.1.0.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-util-subtokenize@2.1.0/node_modules/micromark-util-subtokenize/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-factory-destination",
+      "version": "2.0.1",
+      "file": "micromark-factory-destination@2.0.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-factory-destination@2.0.1/node_modules/micromark-factory-destination/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-factory-label",
+      "version": "2.0.1",
+      "file": "micromark-factory-label@2.0.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-factory-label@2.0.1/node_modules/micromark-factory-label/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-factory-title",
+      "version": "2.0.1",
+      "file": "micromark-factory-title@2.0.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-factory-title@2.0.1/node_modules/micromark-factory-title/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-factory-whitespace",
+      "version": "2.0.1",
+      "file": "micromark-factory-whitespace@2.0.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-factory-whitespace@2.0.1/node_modules/micromark-factory-whitespace/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-util-html-tag-name",
+      "version": "2.0.1",
+      "file": "micromark-util-html-tag-name@2.0.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-util-html-tag-name@2.0.1/node_modules/micromark-util-html-tag-name/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "micromark-util-decode-string",
+      "version": "2.0.1",
+      "file": "micromark-util-decode-string@2.0.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-util-decode-string@2.0.1/node_modules/micromark-util-decode-string/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "unist-util-stringify-position",
+      "version": "4.0.0",
+      "file": "unist-util-stringify-position@4.0.0.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/unist-util-stringify-position@4.0.0/node_modules/unist-util-stringify-position/LICENSE",
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+    },
+    {
+      "name": "mdast-util-from-markdown",
+      "version": "2.0.3",
+      "file": "mdast-util-from-markdown@2.0.3.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "devlop",
+      "version": "1.1.0",
+      "file": "devlop@1.1.0.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/devlop@1.1.0/node_modules/devlop/LICENSE",
+      "sha256": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62"
+    },
+    {
+      "name": "markdown-table",
+      "version": "3.0.4",
+      "file": "markdown-table@3.0.4.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/markdown-table@3.0.4/node_modules/markdown-table/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "zwitch",
+      "version": "2.0.4",
+      "file": "zwitch@2.0.4.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/zwitch@2.0.4/node_modules/zwitch/LICENSE",
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+    },
+    {
+      "name": "mdast-util-to-markdown",
+      "version": "2.1.2",
+      "file": "mdast-util-to-markdown@2.1.2.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/mdast-util-to-markdown@2.1.2/node_modules/mdast-util-to-markdown/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "name": "longest-streak",
+      "version": "3.1.0",
+      "file": "longest-streak@3.1.0.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/longest-streak@3.1.0/node_modules/longest-streak/LICENSE",
+      "sha256": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10"
+    },
+    {
+      "name": "unist-util-is",
+      "version": "6.0.1",
+      "file": "unist-util-is@6.0.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/unist-util-is@6.0.1/node_modules/unist-util-is/LICENSE",
+      "sha256": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05"
+    },
+    {
+      "name": "unist-util-visit-parents",
+      "version": "6.0.2",
+      "file": "unist-util-visit-parents@6.0.2.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/unist-util-visit-parents@6.0.2/node_modules/unist-util-visit-parents/LICENSE",
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+    },
+    {
+      "name": "unist-util-visit",
+      "version": "5.1.0",
+      "file": "unist-util-visit@5.1.0.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/unist-util-visit@5.1.0/node_modules/unist-util-visit/LICENSE",
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+    },
+    {
+      "name": "mdast-util-phrasing",
+      "version": "4.1.0",
+      "file": "mdast-util-phrasing@4.1.0.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/mdast-util-phrasing@4.1.0/node_modules/mdast-util-phrasing/LICENSE",
+      "sha256": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7"
+    },
+    {
+      "name": "mdast-util-gfm-table",
+      "version": "2.0.0",
+      "file": "mdast-util-gfm-table@2.0.0.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/mdast-util-gfm-table@2.0.0_supports-color@7.2.0/node_modules/mdast-util-gfm-table/LICENSE",
+      "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61"
+    },
+    {
+      "name": "micromark-extension-gfm-table",
+      "version": "2.1.1",
+      "file": "micromark-extension-gfm-table@2.1.1.LICENSE",
+      "supplemental": false,
+      "source": "node_modules/.pnpm/micromark-extension-gfm-table@2.1.1/node_modules/micromark-extension-gfm-table/LICENSE",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+The signed Mac app contains the pointer fix. Its renderer matched the tested JavaScript and both 208-file builds matched. [Signed fallback build](../2026-11-23-raycast-fallback-mac-release/report.md)
+
 The primary footer action now launches the displayed fallback during text composition and keeps marked text out of the next search. Both pointer cases ran offscreen with the signed SDK. [Composition and fallback check](../2026-11-23-raycast-fallback-pointer-composition/report.md)
 
 The original signed file selection, cancellation and sheet teardown checks are now attached to clauses 31–34. The two successful Open With callbacks are attached to clause 87. Desktop observations cover 100 clauses and installed observations cover 93. [File selection and action callbacks](../2026-11-23-raycast-file-selection-and-open-callbacks/report.md)
