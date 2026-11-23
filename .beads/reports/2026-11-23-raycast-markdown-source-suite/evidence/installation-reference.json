@@ -1,0 +1,34 @@
+{
+  "schema": "owned-signed-app-stage-reference/v1",
+  "productHead": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "checkoutHead": "e1d769e2272787424498f895c0530846eecdad81",
+  "sourceApp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/package/runs/run-tSdbA9/output/mac-arm64/TockTeam Desktop.app",
+  "sourceAsarSha256": "0c41c10607617e37cb94ae5aec4b0d5531993e5d55f85990f0165aee2f43cd28",
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "9591818439f2bdad817a49189ae0c75e8a38cbedc5317b26f5ce28af7e287577",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102504122
+  },
+  "installationRoot": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6RkUh4",
+  "destination": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6RkUh4/transition.noindex/Applications/TockTeam Desktop.app",
+  "preparedReference": {
+    "schema": "private-mac-installation-prepared-reference/v1",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6RkUh4/transition.noindex/prepared-installation.json",
+    "sha256": "838bac590abad51e5f647b15e577ab525f903a33e90bc6d20d5a98801dc0cece",
+    "identity": {
+      "dev": 16777234,
+      "ino": 668995201,
+      "uid": 501,
+      "mode": 33152,
+      "size": 1835,
+      "mtimeMs": 1795410943170.5757,
+      "ctimeMs": 1795410943170.5757
+    }
+  },
+  "appSpawned": false,
+  "launchAuthorized": false,
+  "claimRequiredBeforeAdoption": true
+}

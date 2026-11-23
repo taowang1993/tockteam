@@ -1,0 +1,90 @@
+{
+  "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "removed": [
+    {
+      "label": "first-export supervisor temp",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-markdown-suite-export-mSTrb3/tmp",
+      "device": 16777234,
+      "inode": 666835537,
+      "empty": true,
+      "outer": true,
+      "entries": 0
+    },
+    {
+      "label": "first-export",
+      "path": "/private/var/tmp/tockteam-bf68-source-suite-1ucLCl",
+      "device": 16777234,
+      "inode": 666835540,
+      "empty": false,
+      "outer": false,
+      "entries": 2
+    },
+    {
+      "label": "default supervisor temp",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-markdown-suite-default-AW3Lcq/tmp",
+      "device": 16777234,
+      "inode": 667292437,
+      "empty": true,
+      "outer": true,
+      "entries": 0
+    },
+    {
+      "label": "default",
+      "path": "/private/var/tmp/tt-root.noindex-jpcPBA",
+      "device": 16777234,
+      "inode": 667292442,
+      "empty": false,
+      "outer": false,
+      "entries": 219
+    },
+    {
+      "label": "local",
+      "path": "/private/var/tmp/tt-root.noindex-DOMjMN",
+      "device": 16777234,
+      "inode": 668664153,
+      "empty": false,
+      "outer": false,
+      "entries": 0
+    },
+    {
+      "label": "cohort",
+      "path": "/private/var/tmp/tt-root.noindex-ii1bqV",
+      "device": 16777234,
+      "inode": 668665022,
+      "empty": false,
+      "outer": false,
+      "entries": 24
+    },
+    {
+      "label": "artwork",
+      "path": "/private/var/tmp/tt-root.noindex-RtC1zl",
+      "device": 16777234,
+      "inode": 668664157,
+      "empty": false,
+      "outer": false,
+      "entries": 0
+    },
+    {
+      "label": "stage-preflight supervisor temp",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-markdown-stage-mac-FpK7v0/tmp",
+      "device": 16777234,
+      "inode": 668701369,
+      "empty": true,
+      "outer": true,
+      "entries": 0
+    }
+  ],
+  "runCount": 9,
+  "preserved": [
+    "/private/var/tmp/tockteam-bf68-source-suite-TYUila",
+    "/private/var/tmp/tockteam-bf68-source-suite-TYUila/preparation.json",
+    "/private/var/tmp/tockteam-bf68-source-suite-TYUila/suite-input.json",
+    "/private/var/tmp/tockteam-bf68-source-suite-TYUila/evidence/suite-2026-11-23T05-00-14-712Z.json",
+    "/private/var/tmp/tockteam-bf68-source-suite-TYUila/evidence/suite-2026-11-23T05-00-14-712Z.tap",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/package/runs/run-tSdbA9",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/package/runs/run-tSdbA9/package-result.json",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/checks/markdown-package-verification.json",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-markdown-mac-build",
+    "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Vw9bmq"
+  ]
+}

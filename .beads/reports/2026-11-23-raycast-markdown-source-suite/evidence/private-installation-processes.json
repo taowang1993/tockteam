@@ -1,0 +1,92 @@
+{
+  "phase": "markdown-stage-signed-app",
+  "configDigest": "97bdc4a6195dcd94bdad1513b13612b423aa34dc697ef80478eeb5e3634ab54b",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/stage-current-source.mjs",
+  "workerSha256": "8583c4e47820508be80ce670d285b023d4563044420b82e40a56ab685bea6fe9",
+  "arguments": [],
+  "started": "2026-11-23T05:09:59.070Z",
+  "ended": "2026-11-23T05:16:12.159Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-markdown-stage-signed-app-FjilbT",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-markdown-stage-signed-app-FjilbT/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 9,
+  "actors": [
+    {
+      "pid": 50756,
+      "ppid": 50746,
+      "pgid": 50756,
+      "start": "Mon Nov 23 13:09:59 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 50768,
+      "ppid": 50756,
+      "pgid": 50756,
+      "start": "Mon Nov 23 13:09:59 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 51775,
+      "ppid": 50756,
+      "pgid": 50756,
+      "start": "Mon Nov 23 13:10:43 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 52085,
+      "ppid": 50756,
+      "pgid": 50756,
+      "start": "Mon Nov 23 13:10:56 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 54524,
+      "ppid": 50756,
+      "pgid": 50756,
+      "start": "Mon Nov 23 13:12:45 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 55440,
+      "ppid": 50756,
+      "pgid": 50756,
+      "start": "Mon Nov 23 13:13:38 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 56223,
+      "ppid": 50756,
+      "pgid": 50756,
+      "start": "Mon Nov 23 13:15:00 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 56958,
+      "ppid": 50756,
+      "pgid": 50756,
+      "start": "Mon Nov 23 13:16:11 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 56961,
+      "ppid": 56958,
+      "pgid": 50756,
+      "start": "Mon Nov 23 13:16:11 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-markdown-stage-signed-app-FjilbT/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-markdown-stage-signed-app-FjilbT/stderr.log"
+}

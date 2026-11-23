@@ -4679,6 +4679,20 @@
         "sha256": "dd5ea3b071d765994f7750a9e99f7b4274cd18b538a11204d7e96b6710390948"
       },
       "observation": "Two committed-source builds matched across 208 files. The ad hoc signed arm64 app passed independent signature and archive verification including 150 packaged distribution files, 66 assets and 47 license bodies."
+    },
+    "markdown-release-source-suite": {
+      "tier": "source-suite",
+      "status": "partial",
+      "sourceRevision": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+      "clauses": [
+        128
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-markdown-source-suite/proof.json",
+        "bytes": 15825,
+        "sha256": "2a009ab78dfe610d37932fb7bbd4e0a02e4d7cfdf875e0abe93bd39e48cd761b"
+      },
+      "observation": "Across the default run and scoped rechecks, 7,630 distinct tests passed, 13 remained skipped and 0 failures remained. The default run selected 1,084 of 1,087 TypeScript test files and passed all five new Markdown regressions."
     }
   },
   "clauses": [
@@ -13923,7 +13937,8 @@
         "current-39cc-source-build-stage-and-notices",
         "signed-search-and-detail-renderer",
         "combined-renderer-and-worker-source-suite",
-        "signed-commonmark-detail-renderer"
+        "signed-commonmark-detail-renderer",
+        "markdown-release-source-suite"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16566,9 +16581,16 @@
       "version": "0.1.14",
       "platform": "macOS arm64",
       "receipts": [
-        "signed-commonmark-detail-renderer"
+        "signed-commonmark-detail-renderer",
+        "markdown-release-source-suite"
       ],
-      "normalInstalledLaunchVerified": false
+      "normalInstalledLaunchVerified": false,
+      "privateInstallation": {
+        "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+        "evidence": ".beads/reports/2026-11-23-raycast-markdown-source-suite/evidence/staged-copy.json",
+        "sha256": "fcd9abfbdba2f0aeae93ca4bf101fc8c091cd6ac750d0cb51c5a439dff520095",
+        "launched": false
+      }
     },
     "installedCommandMatrix": {
       "source": "39ccba43d28f6b45ba80b442337dc81c6555726f",
@@ -16621,7 +16643,8 @@
       "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
       "receipts": [
         "commonmark-list-and-code-span-semantics",
-        "signed-commonmark-detail-renderer"
+        "signed-commonmark-detail-renderer",
+        "markdown-release-source-suite"
       ],
       "signedMacPackageAt": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
       "installedAtThisSource": false

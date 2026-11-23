@@ -1,0 +1,3 @@
+ReferenceError: writeFileSync is not defined
+    at main (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/checks/bf68-suite-ready.noindex-V7Saqf/prepare.mjs:173:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

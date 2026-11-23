@@ -1,0 +1,108 @@
+{
+  "schema": "tockteam-bf68-private-archive-source-suite-result/v1",
+  "buildCommit": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "supportRuntimeCommit": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "resultScope": "source-tests-on-bf68-with-bf68-dist-and-0ec-dsh-runtime-only-support",
+  "target": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "preparation": {
+    "path": "/private/var/tmp/tockteam-bf68-source-suite-TYUila/preparation.json",
+    "sha256": "9f4f14a1256a49dc4f426132a4fe966dd8765105311ada835c1b4bdc20db22ef",
+    "inventory": "/private/var/tmp/tockteam-bf68-source-suite-TYUila/suite-input.json",
+    "inventorySha256": "625d1d0edd68c9c9514c20691289e18c95bc16b006a7b2326ec80a5dbcedcb09"
+  },
+  "sourceRoot": "/private/var/tmp/tockteam-bf68-source-suite-TYUila/source",
+  "stagedNode": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "realpath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "privateCOWCopy": "/private/var/tmp/tockteam-bf68-source-suite-TYUila/source/.stage/node-runtime/bin/node"
+  },
+  "startedAt": "2026-11-23T05:00:14.715Z",
+  "endedAt": "2026-11-23T05:07:08.746Z",
+  "elapsedMs": 414031,
+  "selectedFiles": 1084,
+  "testFiles": 1087,
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-concurrency=4",
+      "--test-timeout=90000",
+      "--test-reporter=tap",
+      "<1084 inventory paths>"
+    ],
+    "cwd": "/private/var/tmp/tockteam-bf68-source-suite-TYUila/source",
+    "homePreserved": true,
+    "privateTmp": "/private/var/tmp/tt-root.noindex-jpcPBA",
+    "privateTmpInitialGroup": 0,
+    "privateTmpGroup": 20
+  },
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "childGroupRetired": true,
+  "tap": {
+    "summaryPresent": true,
+    "counts": {
+      "tests": 7643,
+      "pass": 7593,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "countTotal": 7643,
+    "exitCode": 1,
+    "stderrBytes": 0,
+    "stdout": "/private/var/tmp/tockteam-bf68-source-suite-TYUila/evidence/suite-2026-11-23T05-00-14-712Z.tap",
+    "stderr": "/private/var/tmp/tockteam-bf68-source-suite-TYUila/evidence/suite-2026-11-23T05-00-14-712Z.stderr"
+  },
+  "regressionCases": [
+    {
+      "title": "Detail converts LF to a single space inside inline code",
+      "passed": true
+    },
+    {
+      "title": "Detail converts CRLF to a single space inside inline code",
+      "passed": true
+    },
+    {
+      "title": "Detail converts CR to a single space inside inline code",
+      "passed": true
+    },
+    {
+      "title": "Detail keeps separate paragraphs in every item of a loose list",
+      "passed": true
+    },
+    {
+      "title": "Detail keeps the outer list tight when only a nested list has separate paragraphs",
+      "passed": true
+    }
+  ],
+  "integrity": {
+    "all1087TestInputsUnchanged": true,
+    "all208DistEntriesUnchanged": true,
+    "allFiveMarkdownRegressionsPassed": true
+  },
+  "temporary": {
+    "directory": "/private/var/tmp/tt-root.noindex-jpcPBA",
+    "initiallyOwned": true,
+    "device": 16777234,
+    "inode": 667292442,
+    "uid": 501,
+    "gid": 20,
+    "created": 1795410014713.0637,
+    "entriesRemaining": 219,
+    "emptyDirectoryRemoved": false,
+    "cleanupError": null
+  }
+}

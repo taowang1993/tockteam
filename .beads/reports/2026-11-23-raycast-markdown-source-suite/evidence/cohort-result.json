@@ -1,0 +1,226 @@
+{
+  "schema": "tockteam-bf68-supplement-run-result/v1",
+  "target": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "group": "cohort",
+  "passed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "childGroupRetired": true,
+  "counts": {
+    "tests": 27,
+    "pass": 27,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "cases": [
+    {
+      "path": "tests/user-raycast-appearance-runtime.test.ts",
+      "name": "view captures app appearance before import and a later launch gets the new snapshot"
+    },
+    {
+      "path": "tests/user-raycast-appearance-runtime.test.ts",
+      "name": "no-view captures app appearance before import and a later launch gets the new snapshot"
+    },
+    {
+      "path": "tests/user-raycast-appearance-runtime.test.ts",
+      "name": "menu-bar captures app appearance before import and a later launch gets the new snapshot"
+    },
+    {
+      "path": "tests/user-raycast-appearance-runtime.test.ts",
+      "name": "an unavailable appearance remains explicit and malformed provider data never spawns a command"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "selected view manual commands receive matching truthful SDK and top-level launch information"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "selected no-view manual commands receive matching truthful SDK and top-level launch information"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "view launch inputs survive the approved snapshot and reach import-time context and immutable command props"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "rejected launch inputs never import a command or create support data and do not prevent a valid next launch"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "Open With looks up web applications privately and opens only after an application is chosen"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "lookup refusal, opening refusal and callback errors stay retryable without effect replay"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "empty and malformed app lists remain honest empty/error states without any native request"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "large app lists page within the action limit and search the entire admitted collection"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "Back discards a late lookup instead of reopening the chooser over the original screen"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "owner close aborts pending chooser reads and refuses late application data"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "List and Grid share a directly called, section-aware default and a single owned initialization callback"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "child-only delayed choices initialize once and explicit defaults are used only when present"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "controlled values override defaults and async edits/searches retain ownership without native authority"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "opt-in remembered values survive cold starts and remain isolated by extension and command"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "leaving the screen retires old dropdown handles and Back keeps the mounted selection"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "owner close rejects a pending dropdown search and never transfers it to a replacement command"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "the approved collection choices scene flows through its child, Manager, and actual renderer"
+    }
+  ],
+  "missingPasses": [],
+  "binding": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/default-run-bf68.json",
+    "sha256": "0d32aeece2e054a89b6f534b8b99f61e3e6331635c35f0b3226d5d27bef6ee18"
+  },
+  "planner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/checks/bf68-supplement-rebind-v2.noindex-Sd8PcM/supplement.mjs",
+    "sha256": "89c626ccb798e2a3819550fcd7066826eb24738ec5aaf0d073563ff71ad1d100"
+  },
+  "defaultRun": {
+    "result": {
+      "path": "/private/var/tmp/tockteam-bf68-source-suite-TYUila/evidence/suite-2026-11-23T05-00-14-712Z.json",
+      "sha256": "cca61d4b424f4dc28a40ad1f84599100585183af0d4a3e3df72a8be4f02b21a8"
+    },
+    "tap": {
+      "path": "/private/var/tmp/tockteam-bf68-source-suite-TYUila/evidence/suite-2026-11-23T05-00-14-712Z.tap",
+      "sha256": "f647f5f1a15e169e33e64b9a48d90821a99fd3e2ec1904980ceb9401a281c751"
+    },
+    "counts": {
+      "tests": 7643,
+      "pass": 7593,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "terminal": {
+      "code": 1,
+      "signal": null
+    },
+    "childGroupRetired": true,
+    "timedOut": false,
+    "inputsUnchanged": true,
+    "cleanup": {
+      "directory": "/private/var/tmp/tt-root.noindex-jpcPBA",
+      "initiallyOwned": true,
+      "device": 16777234,
+      "inode": 667292442,
+      "uid": 501,
+      "gid": 20,
+      "created": 1795410014713.0637,
+      "entriesRemaining": 219,
+      "emptyDirectoryRemoved": false,
+      "cleanupError": null
+    }
+  },
+  "defaultOutcome": {
+    "terminal": {
+      "code": 1,
+      "signal": null
+    },
+    "counts": {
+      "tests": 7643,
+      "pass": 7593,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "cleanup": {
+      "directory": "/private/var/tmp/tt-root.noindex-jpcPBA",
+      "initiallyOwned": true,
+      "device": 16777234,
+      "inode": 667292442,
+      "uid": 501,
+      "gid": 20,
+      "created": 1795410014713.0637,
+      "entriesRemaining": 219,
+      "emptyDirectoryRemoved": false,
+      "cleanupError": null
+    }
+  },
+  "tap": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/checks/bf68-supplement-rebind-v2.noindex-Sd8PcM/run-cohort-sa3Bhv/suite.tap",
+    "sha256": "923a9a26c7de8a6f20785d848ae13402bc75d1f2477b096ca7fed20e57378871"
+  },
+  "stderr": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/checks/bf68-supplement-rebind-v2.noindex-Sd8PcM/run-cohort-sa3Bhv/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tmp": {
+    "path": "/private/var/tmp/tt-root.noindex-ii1bqV",
+    "identity": {
+      "dev": 16777234,
+      "ino": 668665022,
+      "uid": 501,
+      "gid": 20,
+      "mode": 16832
+    },
+    "entries": 24,
+    "disposition": "Held for removal after outer process observation"
+  }
+}

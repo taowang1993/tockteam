@@ -1,0 +1,18 @@
+{
+  "schema": "tockteam-bf68-private-archive-preparation/v1",
+  "root": "/private/var/tmp/tockteam-bf68-source-suite-TYUila",
+  "sourceRoot": "/private/var/tmp/tockteam-bf68-source-suite-TYUila/source",
+  "evidence": "/private/var/tmp/tockteam-bf68-source-suite-TYUila/evidence",
+  "inventory": "/private/var/tmp/tockteam-bf68-source-suite-TYUila/suite-input.json",
+  "inventorySha256": "625d1d0edd68c9c9514c20691289e18c95bc16b006a7b2326ec80a5dbcedcb09",
+  "target": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "status": "prepared-not-executed",
+  "testFiles": 1087,
+  "selectedFiles": 1084,
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "omittedNonTypeScriptTestFiles": 18
+}

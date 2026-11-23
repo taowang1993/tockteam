@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+Across the default run and scoped rechecks, 7,630 distinct tests passed, 13 remained skipped and 0 failures remained. The default run selected 1,084 of 1,087 TypeScript test files and passed all five new Markdown regressions. [Source suite for Detail Markdown](../2026-11-23-raycast-markdown-source-suite/report.md)
+
 The signed `bf68cb1b` Mac package includes the Markdown list and inline-code fixes. All 208 build files reproduced, and all 150 archived distribution files matched the build. [Signed Mac build for Detail Markdown](../2026-11-23-raycast-markdown-mac-build/report.md)
 
 At bf68cb1b, the built launcher separates paragraphs in loose lists and preserves the expected inline-code text. All 449 static CommonMark examples matched. The signed Mac build remains at 0ec1988e. [Detail Markdown results](../2026-11-23-raycast-detail-commonmark/report.md)
