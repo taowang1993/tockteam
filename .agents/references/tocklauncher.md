@@ -206,7 +206,9 @@ Form dropdowns, tag pickers and List and Grid filters place their choices below 
 
 `Action.OpenWith` and its legacy name `OpenWithAction` present an application chooser. In the native macOS check, both sent the selected test document to the chosen viewer, once per action. [Native Open With Verification](../../.beads/reports/2026-11-21-raycast-native-open-with/report.md)
 
-Reviewed extensions run with the launching account's local authority. The recorded controls apply to the exact reviewed outputs and calls in these checks. Live provider access, delivery to the default browser, and physical keyboard and VoiceOver use still require separate checks. Linear exceeded the installed bundle limits at admission. [Build Admission](../../.beads/reports/2026-10-29-raycast-reviewed-builds.json)
+Reviewed extensions run with the launching account's local authority. The recorded controls apply to the exact reviewed outputs and calls in these checks. Live provider access, delivery to the default browser, and physical keyboard and VoiceOver use still require separate checks. Slack, Notion and Spotify need independent provider registrations that match the extension and its callback before a live sign-in can be tested. [Provider Registration](#network-boundary)
+
+The reviewed Linear build compiled. Its 301 files exceeded the 128-file installation limit. Its executable JavaScript alone occupied 43,049,428 bytes after removing inline debug maps, above the 16 MiB installed payload limit. A smaller build would need its own review. The separate first-party Linear sign-in check needs the existing TockTeam Linear Test public client ID. [Linear Build Capacity](../../.beads/reports/2026-10-29-raycast-linear-capacity.md) · [Linear Sign-In Check](../../.beads/reports/launcher-linear-oauth-prepared-v2/report.md)
 
 One Desktop-only `@tockteam/trusted-raycast` Cordis plugin holds a bearer-authenticated loopback activation stream. Its disconnect removes discovery authority and closes the active child. This is a lifecycle lease, not generic RPC or another composition system; generated endpoint/token values stay Host/main-owned.
 
