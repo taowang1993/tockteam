@@ -1,0 +1,106 @@
+{
+  "schema": "detail-metadata-pixels-input/v1",
+  "deviceScaleFactor": 2,
+  "frame": {
+    "width": 3024,
+    "height": 1898
+  },
+  "captures": [
+    {
+      "view": "standalone",
+      "mode": "dark",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/detail-metadata-review.noindex-AddpPl/observation-6o2Wi9/standalone-dark.png",
+      "sha256": "8cee784f7a369b6c6233749909b480951007f836915d095c71b0395db7a68cf7",
+      "labelTextRect": {
+        "x": 790.5,
+        "y": 324,
+        "width": 89.640625,
+        "height": 17
+      },
+      "tagTextRect": {
+        "x": 799.5,
+        "y": 380,
+        "width": 68.0625,
+        "height": 15
+      },
+      "tagChipRect": {
+        "x": 770.5,
+        "y": 375,
+        "width": 106.0625,
+        "height": 26
+      }
+    },
+    {
+      "view": "standalone",
+      "mode": "light",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/detail-metadata-review.noindex-AddpPl/observation-6o2Wi9/standalone-light.png",
+      "sha256": "e845853c6f89b557e6a80317249f63fae406bfc5f6128cb4a97f9c17aaf43bf2",
+      "labelTextRect": {
+        "x": 790.5,
+        "y": 324,
+        "width": 89.640625,
+        "height": 17
+      },
+      "tagTextRect": {
+        "x": 799.5,
+        "y": 380,
+        "width": 68.0625,
+        "height": 15
+      },
+      "tagChipRect": {
+        "x": 770.5,
+        "y": 375,
+        "width": 106.0625,
+        "height": 26
+      }
+    },
+    {
+      "view": "selected",
+      "mode": "dark",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/detail-metadata-review.noindex-AddpPl/observation-6o2Wi9/selected-dark.png",
+      "sha256": "aa2bee3416128455bfe8edb88e9bbc68bd52cf4d0bbf7cb0303b423ffb5a8d4d",
+      "labelTextRect": {
+        "x": 797,
+        "y": 474,
+        "width": 89.640625,
+        "height": 17
+      },
+      "tagTextRect": {
+        "x": 806,
+        "y": 530,
+        "width": 68.0625,
+        "height": 15
+      },
+      "tagChipRect": {
+        "x": 777,
+        "y": 525,
+        "width": 106.0625,
+        "height": 26
+      }
+    },
+    {
+      "view": "selected",
+      "mode": "light",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/detail-metadata-review.noindex-AddpPl/observation-6o2Wi9/selected-light.png",
+      "sha256": "c2a32dde7ca4a3295d1cfc297ad46b40ace173b38b764789abffa071dff40799",
+      "labelTextRect": {
+        "x": 797,
+        "y": 474,
+        "width": 89.640625,
+        "height": 17
+      },
+      "tagTextRect": {
+        "x": 806,
+        "y": 530,
+        "width": 68.0625,
+        "height": 15
+      },
+      "tagChipRect": {
+        "x": 777,
+        "y": 525,
+        "width": 106.0625,
+        "height": 26
+      }
+    }
+  ]
+}

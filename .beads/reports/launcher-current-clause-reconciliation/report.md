@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+The signed renderer repainted the metadata tag in light and dark in both standalone Detail and selected-row Detail. Independent pixel measurements confirmed all four captures. The earlier signed Desktop observation is now attached to clause 21. [Detail metadata colors](../2026-11-23-raycast-detail-metadata-appearance/report.md)
+
 Three original installed Mac checks now appear in their corresponding clause rows. They cover both Open With choosers, accepted application selections, and confirmation replies in the same command. The ledger records desktop observations for 94 clauses and installed observations for 88. [Chooser and confirmation coverage](../2026-11-23-raycast-chooser-confirmation-coverage/report.md)
 
 The installed app opened its Detail link and legacy action in the default browser. Both pages returned HTTP 200, and the legacy callback recorded its exact URL. The current and legacy HTTP Open item is closed. Across all recorded checks, 92 clauses have desktop observations and 85 have installed observations. The follow-up lost its final screen and quit record during test server shutdown. Its private app and profile were removed. [Native browser results](../2026-11-23-raycast-native-browser-open/report.md)

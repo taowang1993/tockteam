@@ -67,7 +67,7 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 94,
+    "clausesWithBoundDesktopScene": 95,
     "clausesWithBoundInstalledScene": 88
   },
   "sourceGate": {
@@ -4779,6 +4779,23 @@
       },
       "observation": "The default browser received the Detail link and the legacy Open action in order. The installed extension recorded the exact URL inside its legacy callback. The earlier native check displayed the current Open target.",
       "limit": "The follow-up test server failed during shutdown. The final legacy screen and normal app quit were unrecorded. The separate signed-worker check displays the legacy target. The original app and profile were removed in recovery."
+    },
+    "signed-detail-metadata-light-and-dark": {
+      "tier": "signed-worker-and-renderer",
+      "status": "verified-in-listed-scenes",
+      "sourceRevision": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+      "clauses": [
+        21,
+        110,
+        111
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-detail-metadata-appearance/proof.json",
+        "bytes": 5390,
+        "sha256": "7663be47ccfac8ceb622329fcf5eb942c8f115a5e1e3c75fd2874d1a122bd4d5"
+      },
+      "observation": "Standalone Detail and selected List row showed red tag text in light and blue in dark, with its translucent chip, a red label and two blue-tinted masked stars. Four screenshot pixel measurements verified the text and background colors.",
+      "limit": "Headless Chromium used the signed renderer and one real SDK worker. The test bridge supplied appearance. Physical keyboard, spoken accessibility and system appearance changes remain open."
     }
   },
   "clauses": [
@@ -6188,8 +6205,10 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-signed-detail-metadata-artwork"
+        ]
       },
       "installed": {
         "status": "unverified-in-current-reconciliation",
@@ -6197,7 +6216,8 @@
       },
       "otherReceipts": [
         "finder-component-pixels",
-        "current-signed-detail-metadata-artwork"
+        "current-signed-detail-metadata-artwork",
+        "signed-detail-metadata-light-and-dark"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -12845,7 +12865,8 @@
         "current-wider-browser-rasters",
         "retained-native-menu-svg-image-samples",
         "same-command-appearance-2026-11-23",
-        "signed-list-form-appearance-49dd"
+        "signed-list-form-appearance-49dd",
+        "signed-detail-metadata-light-and-dark"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -12941,7 +12962,8 @@
         "current-wider-browser-rasters",
         "retained-native-menu-svg-image-samples",
         "same-command-appearance-2026-11-23",
-        "signed-list-form-appearance-49dd"
+        "signed-list-form-appearance-49dd",
+        "signed-detail-metadata-light-and-dark"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16869,6 +16891,20 @@
       ],
       "reconciledHistoricalScenes": true,
       "newMacRuns": 0
+    },
+    "detailMetadataAppearance": {
+      "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+      "evidence": "signed-detail-metadata-light-and-dark",
+      "historicalDesktopReceipt": "current-signed-detail-metadata-artwork",
+      "views": [
+        "standalone",
+        "selected row"
+      ],
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nativeAppearanceDelivery": false
     }
   }
 }

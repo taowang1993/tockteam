@@ -1,0 +1,1445 @@
+{
+  "privateRoots": {
+    "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-detail-metadata-retry-7MlWtM/tmp/browser-profile-O4YQ1Q",
+    "workerDir": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-detail-metadata-retry-7MlWtM/tmp/sdk-wneNlV",
+    "tmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-detail-metadata-retry-7MlWtM/tmp",
+    "profileInode": 669687975,
+    "tmpInode": 669687971,
+    "profileDev": 16777234,
+    "tmpDev": 16777234
+  },
+  "target": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "packagedApp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/package/runs/run-tSdbA9/output/mac-arm64/TockTeam Desktop.app",
+  "asarSHA256": "0c41c10607617e37cb94ae5aec4b0d5531993e5d55f85990f0165aee2f43cd28",
+  "workerDigest": "2288b891276fda7a299c065d1c04741ca92884b12c5463d35c86a69a3c3c603b",
+  "sceneDigest": "093033206dce4f70ff893f95a4a02d4e965367bf9371623e49ccfd8b268e53bd",
+  "renderPins": {
+    "dist/launcher.html": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+    "dist/launcher.css": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+    "dist/launcher.js": "b30629ad1b5a359596e51bdc36fabd27661c56490173710f558fa0eddacfed0a"
+  },
+  "artifactPins": {
+    "dist/user-raycast/api.mjs": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8",
+    "dist/user-raycast/child.mjs": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718",
+    "dist/trusted-raycast/artifact.tar": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+  },
+  "sourcePins": {
+    "src/user-raycast-install.ts": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+    "src/user-raycast-command-owner.ts": "b8c141dfd3a5e0b6c6fc3223c115712cc2848cd79cd5d6bd0aaa2c43902b95bb",
+    "src/user-raycast-manager.ts": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c",
+    "src/launcher-contract.ts": "787d55e6e5b4bc7c86fa3f4d2aea9deaf03045f3516424b544a15598309e6b16",
+    "scripts/raycast-detail-proof-scene.mjs": "2b722d0b4c0bf7cef908474ab33f56d4191cf465ebaff8581d9fcad87b33b73f",
+    "scripts/trusted-raycast-process.mjs": "97338f7afb0c6371954a08bd9783e617ed1dd26ad0545d059f9147c9e0663bc6"
+  },
+  "rootAppStarted": false,
+  "headless": true,
+  "operatingSystemInput": false,
+  "requests": [
+    "/dist/launcher.html",
+    "/dist/launcher.css",
+    "/dist/launcher.js"
+  ],
+  "refused": [],
+  "consoleErrors": [],
+  "frameErrors": [],
+  "sent": [
+    {
+      "type": "launching",
+      "revision": 0,
+      "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd"
+    },
+    {
+      "type": "ready",
+      "revision": 0,
+      "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd"
+    },
+    {
+      "type": "patch",
+      "revision": 1,
+      "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd"
+    },
+    {
+      "type": "outcome",
+      "revision": 0,
+      "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd"
+    },
+    {
+      "type": "patch",
+      "revision": 2,
+      "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd"
+    },
+    {
+      "type": "patch",
+      "revision": 3,
+      "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd"
+    }
+  ],
+  "errors": [],
+  "scene": {
+    "schema": "signed-detail-metadata-color-scene/v1",
+    "session": {
+      "extensionId": "detail-compatibility-proof",
+      "command": "show",
+      "digest": "2859898259e2e584a3ed053a85603aa651c6795eb680f01bcbf3b67ed0a7cba3",
+      "installationId": "2859898259e2e584a3ed053a85603aa651c6795eb680f01bcbf3b67ed0a7cba3",
+      "installationIdSource": "session.info.digest",
+      "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+      "ready": true,
+      "errors": [],
+      "frameErrors": []
+    },
+    "navigation": {
+      "url": "http://127.0.0.1:48291/dist/launcher.html",
+      "searchText": "Detail Compatibility Proof",
+      "key": "Enter",
+      "defaultActionId": "launcher-action:detail-metadata-artwork"
+    },
+    "invocation": {
+      "actionId": "launcher-action:detail-metadata-artwork",
+      "commandInput": {
+        "arguments": {}
+      }
+    },
+    "events": [
+      {
+        "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+        "revision": 0,
+        "eventId": "action-3",
+        "kind": "action"
+      },
+      {
+        "kind": "selectionChanged",
+        "value": "first",
+        "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+        "revision": 1,
+        "eventId": "selection-1",
+        "requestId": "collection-request-1"
+      },
+      {
+        "kind": "selectionChanged",
+        "value": "second",
+        "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+        "revision": 2,
+        "eventId": "selection-2",
+        "requestId": "collection-request-2"
+      }
+    ],
+    "lifecycleFrames": [
+      {
+        "type": "launching",
+        "revision": 0,
+        "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+        "lists": []
+      },
+      {
+        "type": "ready",
+        "revision": 0,
+        "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+        "lists": []
+      },
+      {
+        "type": "patch",
+        "revision": 1,
+        "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+        "lists": [
+          {
+            "selectedItemId": "first",
+            "searchBarPlaceholder": "Waiting for First Row",
+            "itemIds": [
+              "first",
+              "second"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "outcome",
+        "revision": 0,
+        "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+        "lists": []
+      },
+      {
+        "type": "patch",
+        "revision": 2,
+        "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+        "lists": [
+          {
+            "selectedItemId": "first",
+            "searchBarPlaceholder": "First Row Acknowledged",
+            "itemIds": [
+              "first",
+              "second"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "patch",
+        "revision": 3,
+        "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+        "lists": [
+          {
+            "selectedItemId": "first",
+            "searchBarPlaceholder": "Second Row Acknowledged",
+            "itemIds": [
+              "first",
+              "second"
+            ]
+          }
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "view": "standalone",
+        "projection": {
+          "mode": "dark",
+          "skinId": null,
+          "revision": 0
+        },
+        "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd"
+      },
+      {
+        "view": "standalone",
+        "projection": {
+          "mode": "light",
+          "skinId": null,
+          "revision": 1
+        },
+        "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd"
+      },
+      {
+        "view": "selected",
+        "projection": {
+          "mode": "dark",
+          "skinId": null,
+          "revision": 2
+        },
+        "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd"
+      },
+      {
+        "view": "selected",
+        "projection": {
+          "mode": "light",
+          "skinId": null,
+          "revision": 3
+        },
+        "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd"
+      }
+    ],
+    "captures": [
+      {
+        "view": "standalone",
+        "mode": "dark",
+        "name": "standalone-dark",
+        "labelTextRect": {
+          "x": 790.5,
+          "y": 324,
+          "width": 89.640625,
+          "height": 17
+        },
+        "tagTextRect": {
+          "x": 799.5,
+          "y": 380,
+          "width": 68.0625,
+          "height": 15
+        },
+        "tagChipRect": {
+          "x": 770.5,
+          "y": 375,
+          "width": 106.0625,
+          "height": 26
+        },
+        "labelColorRgba": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "tagColorRgba": [
+          0,
+          0,
+          255,
+          255
+        ],
+        "tagBackgroundRgba": [
+          0,
+          0,
+          255,
+          41
+        ],
+        "labelIcon": {
+          "width": 16,
+          "height": 16,
+          "insideViewport": true,
+          "decoded": true,
+          "naturalWidth": 24,
+          "naturalHeight": 24,
+          "tint": "rgb(73, 73, 255)",
+          "tintRgba": [
+            73,
+            73,
+            255,
+            255
+          ],
+          "maskPresent": true
+        },
+        "tagIcon": {
+          "width": 16,
+          "height": 16,
+          "insideViewport": true,
+          "decoded": true,
+          "naturalWidth": 24,
+          "naturalHeight": 24,
+          "tint": "rgb(73, 73, 255)",
+          "tintRgba": [
+            73,
+            73,
+            255,
+            255
+          ],
+          "maskPresent": true
+        },
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/detail-metadata-review.noindex-AddpPl/observation-6o2Wi9/standalone-dark.png",
+        "sha256": "8cee784f7a369b6c6233749909b480951007f836915d095c71b0395db7a68cf7",
+        "bytes": 675595
+      },
+      {
+        "view": "standalone",
+        "mode": "light",
+        "name": "standalone-light",
+        "labelTextRect": {
+          "x": 790.5,
+          "y": 324,
+          "width": 89.640625,
+          "height": 17
+        },
+        "tagTextRect": {
+          "x": 799.5,
+          "y": 380,
+          "width": 68.0625,
+          "height": 15
+        },
+        "tagChipRect": {
+          "x": 770.5,
+          "y": 375,
+          "width": 106.0625,
+          "height": 26
+        },
+        "labelColorRgba": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "tagColorRgba": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "tagBackgroundRgba": [
+          255,
+          0,
+          0,
+          41
+        ],
+        "labelIcon": {
+          "width": 16,
+          "height": 16,
+          "insideViewport": true,
+          "decoded": true,
+          "naturalWidth": 24,
+          "naturalHeight": 24,
+          "tint": "rgb(0, 0, 255)",
+          "tintRgba": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "maskPresent": true
+        },
+        "tagIcon": {
+          "width": 16,
+          "height": 16,
+          "insideViewport": true,
+          "decoded": true,
+          "naturalWidth": 24,
+          "naturalHeight": 24,
+          "tint": "rgb(0, 0, 255)",
+          "tintRgba": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "maskPresent": true
+        },
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/detail-metadata-review.noindex-AddpPl/observation-6o2Wi9/standalone-light.png",
+        "sha256": "e845853c6f89b557e6a80317249f63fae406bfc5f6128cb4a97f9c17aaf43bf2",
+        "bytes": 864068
+      },
+      {
+        "view": "selected",
+        "mode": "dark",
+        "name": "selected-dark",
+        "labelTextRect": {
+          "x": 797,
+          "y": 474,
+          "width": 89.640625,
+          "height": 17
+        },
+        "tagTextRect": {
+          "x": 806,
+          "y": 530,
+          "width": 68.0625,
+          "height": 15
+        },
+        "tagChipRect": {
+          "x": 777,
+          "y": 525,
+          "width": 106.0625,
+          "height": 26
+        },
+        "labelColorRgba": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "tagColorRgba": [
+          0,
+          0,
+          255,
+          255
+        ],
+        "tagBackgroundRgba": [
+          0,
+          0,
+          255,
+          41
+        ],
+        "labelIcon": {
+          "width": 16,
+          "height": 16,
+          "insideViewport": true,
+          "decoded": true,
+          "naturalWidth": 24,
+          "naturalHeight": 24,
+          "tint": "rgb(73, 73, 255)",
+          "tintRgba": [
+            73,
+            73,
+            255,
+            255
+          ],
+          "maskPresent": true
+        },
+        "tagIcon": {
+          "width": 16,
+          "height": 16,
+          "insideViewport": true,
+          "decoded": true,
+          "naturalWidth": 24,
+          "naturalHeight": 24,
+          "tint": "rgb(73, 73, 255)",
+          "tintRgba": [
+            73,
+            73,
+            255,
+            255
+          ],
+          "maskPresent": true
+        },
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/detail-metadata-review.noindex-AddpPl/observation-6o2Wi9/selected-dark.png",
+        "sha256": "aa2bee3416128455bfe8edb88e9bbc68bd52cf4d0bbf7cb0303b423ffb5a8d4d",
+        "bytes": 616631
+      },
+      {
+        "view": "selected",
+        "mode": "light",
+        "name": "selected-light",
+        "labelTextRect": {
+          "x": 797,
+          "y": 474,
+          "width": 89.640625,
+          "height": 17
+        },
+        "tagTextRect": {
+          "x": 806,
+          "y": 530,
+          "width": 68.0625,
+          "height": 15
+        },
+        "tagChipRect": {
+          "x": 777,
+          "y": 525,
+          "width": 106.0625,
+          "height": 26
+        },
+        "labelColorRgba": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "tagColorRgba": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "tagBackgroundRgba": [
+          255,
+          0,
+          0,
+          41
+        ],
+        "labelIcon": {
+          "width": 16,
+          "height": 16,
+          "insideViewport": true,
+          "decoded": true,
+          "naturalWidth": 24,
+          "naturalHeight": 24,
+          "tint": "rgb(0, 0, 255)",
+          "tintRgba": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "maskPresent": true
+        },
+        "tagIcon": {
+          "width": 16,
+          "height": 16,
+          "insideViewport": true,
+          "decoded": true,
+          "naturalWidth": 24,
+          "naturalHeight": 24,
+          "tint": "rgb(0, 0, 255)",
+          "tintRgba": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "maskPresent": true
+        },
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/detail-metadata-review.noindex-AddpPl/observation-6o2Wi9/selected-light.png",
+        "sha256": "c2a32dde7ca4a3295d1cfc297ad46b40ace173b38b764789abffa071dff40799",
+        "bytes": 737693
+      }
+    ],
+    "themeListenerCount": 1,
+    "themeDispatches": [
+      {
+        "mode": "light",
+        "skinId": null,
+        "revision": 1
+      },
+      {
+        "mode": "dark",
+        "skinId": null,
+        "revision": 2
+      },
+      {
+        "mode": "light",
+        "skinId": null,
+        "revision": 3
+      }
+    ],
+    "actionPath": {
+      "initialView": "Readable Detail",
+      "action": "Show Selected Detail",
+      "selectedItem": "second",
+      "selectedDetail": "Second Row Detail",
+      "frameRevision": 3,
+      "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd"
+    },
+    "pageErrors": [],
+    "externalRequests": []
+  },
+  "worker": {
+    "extensionId": "detail-compatibility-proof",
+    "command": "show",
+    "digest": "2859898259e2e584a3ed053a85603aa651c6795eb680f01bcbf3b67ed0a7cba3",
+    "launchInfo": {
+      "digest": "2859898259e2e584a3ed053a85603aa651c6795eb680f01bcbf3b67ed0a7cba3",
+      "command": "show",
+      "title": "Detail Compatibility Proof",
+      "arguments": []
+    },
+    "fixture": {
+      "title": "Detail Compatibility Proof",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-detail-metadata-retry-7MlWtM/tmp/sdk-wneNlV/fixture",
+      "files": [
+        {
+          "name": "package.json",
+          "sha256": "2894625b0eb263073f597d857753cf14e51996857921472b7945273b51663248",
+          "bytes": 180
+        },
+        {
+          "name": "show.js",
+          "sha256": "933c12d995b2f5253d4154301d0b14ec32d84074603908419b504b1e2cf28126",
+          "bytes": 3859
+        }
+      ]
+    },
+    "installStatusAtOpen": {
+      "digest": "2859898259e2e584a3ed053a85603aa651c6795eb680f01bcbf3b67ed0a7cba3",
+      "enabled": true,
+      "hasPrevious": false,
+      "installed": true
+    },
+    "installStatusBeforeRemoval": {
+      "digest": "2859898259e2e584a3ed053a85603aa651c6795eb680f01bcbf3b67ed0a7cba3",
+      "enabled": true,
+      "hasPrevious": false,
+      "installed": true
+    },
+    "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+    "observedMessages": [
+      {
+        "provenance": "command-owner-host",
+        "message": {
+          "type": "launching",
+          "extensionId": "detail-compatibility-proof",
+          "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+          "revision": 0,
+          "launch": {
+            "digest": "2859898259e2e584a3ed053a85603aa651c6795eb680f01bcbf3b67ed0a7cba3",
+            "command": "show",
+            "title": "Detail Compatibility Proof",
+            "arguments": []
+          },
+          "mode": "view"
+        }
+      },
+      {
+        "provenance": "user-raycast-manager",
+        "message": {
+          "type": "ready",
+          "extensionId": "detail-compatibility-proof",
+          "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+          "revision": 0,
+          "root": {
+            "type": "root",
+            "props": {
+              "searchable": false,
+              "searchText": "",
+              "navigationDepth": 0,
+              "navigationKey": 0,
+              "collectionItemLimit": 256,
+              "collectionLimited": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail",
+                "props": {
+                  "markdown": "# Readable Detail\n\n**Bold** and *Italic* with `Literal Inline Code`.\n\n> A quoted note.\n\n3. First item\n   - Nested item\n4. Second item\n\n```ts\nconst value = \"<script>Not Executable</script>\";\nconst longLine = \"detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-detail-proof-\";\n```\n\n---\n\n| Name | State |\n| --- | --- |\n| Fixture | Ready |\n\n[Unsafe Link](javascript:0) and ![Unsafe Image](javascript:0)\n\n<img src=\"data:,detail-proof\" onerror=\"void 0\">",
+                  "isLoading": false
+                },
+                "children": [
+                  {
+                    "type": "raycast-detail-metadata",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-detail-label",
+                        "props": {
+                          "title": "Source",
+                          "text": "Signed First-Party Command"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-detail-separator",
+                        "props": {},
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-detail-label",
+                        "props": {
+                          "title": "Tag Status",
+                          "text": "Retry Tag Ready"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-detail-tag-list",
+                        "props": {
+                          "title": "Proof Tags"
+                        },
+                        "children": [
+                          {
+                            "type": "raycast-detail-tag",
+                            "props": {
+                              "text": "Static <b>Tag</b>"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-detail-tag",
+                            "props": {
+                              "text": "Retry Tag",
+                              "actionEventId": "action-1"
+                            },
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "type": "raycast-detail-label",
+                        "props": {
+                          "title": "Artwork Label",
+                          "text": "Colored Label",
+                          "iconTintLight": "raycast-blue",
+                          "iconTintDark": "raycast-blue",
+                          "iconTintAdjustContrast": true,
+                          "colorLight": "raycast-red",
+                          "colorDark": "raycast-red",
+                          "colorAdjustContrast": true,
+                          "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMS41MjUgMi4yOTVhLjUzLjUzIDAgMCAxIC45NSAwbDIuMzEgNC42NzlhMi4xMjMgMi4xMjMgMCAwIDAgMS41OTUgMS4xNmw1LjE2Ni43NTZhLjUzLjUzIDAgMCAxIC4yOTQuOTA0bC0zLjczNiAzLjYzOGEyLjEyMyAyLjEyMyAwIDAgMC0uNjExIDEuODc4bC44ODIgNS4xNGEuNTMuNTMgMCAwIDEtLjc3MS41NmwtNC42MTgtMi40MjhhMi4xMjIgMi4xMjIgMCAwIDAtMS45NzMgMEw2LjM5NiAyMS4wMWEuNTMuNTMgMCAwIDEtLjc3LS41NmwuODgxLTUuMTM5YTIuMTIyIDIuMTIyIDAgMCAwLS42MTEtMS44NzlMMi4xNiA5Ljc5NWEuNTMuNTMgMCAwIDEgLjI5NC0uOTA2bDUuMTY1LS43NTVhMi4xMjIgMi4xMjIgMCAwIDAgMS41OTctMS4xNnoiPjwvcGF0aD48L3N2Zz4=",
+                          "iconRenderingLight": "template",
+                          "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMS41MjUgMi4yOTVhLjUzLjUzIDAgMCAxIC45NSAwbDIuMzEgNC42NzlhMi4xMjMgMi4xMjMgMCAwIDAgMS41OTUgMS4xNmw1LjE2Ni43NTZhLjUzLjUzIDAgMCAxIC4yOTQuOTA0bC0zLjczNiAzLjYzOGEyLjEyMyAyLjEyMyAwIDAgMC0uNjExIDEuODc4bC44ODIgNS4xNGEuNTMuNTMgMCAwIDEtLjc3MS41NmwtNC42MTgtMi40MjhhMi4xMjIgMi4xMjIgMCAwIDAtMS45NzMgMEw2LjM5NiAyMS4wMWEuNTMuNTMgMCAwIDEtLjc3LS41NmwuODgxLTUuMTM5YTIuMTIyIDIuMTIyIDAgMCAwLS42MTEtMS44NzlMMi4xNiA5Ljc5NWEuNTMuNTMgMCAwIDEgLjI5NC0uOTA2bDUuMTY1LS43NTVhMi4xMjIgMi4xMjIgMCAwIDAgMS41OTctMS4xNnoiPjwvcGF0aD48L3N2Zz4=",
+                          "iconRenderingDark": "template"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-detail-tag-list",
+                        "props": {
+                          "title": "Artwork Tags"
+                        },
+                        "children": [
+                          {
+                            "type": "raycast-detail-tag",
+                            "props": {
+                              "text": "Artwork Tag",
+                              "iconTintLight": "raycast-blue",
+                              "iconTintDark": "raycast-blue",
+                              "iconTintAdjustContrast": true,
+                              "colorLight": "raycast-red",
+                              "colorDark": "raycast-blue",
+                              "colorAdjustContrast": false,
+                              "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMS41MjUgMi4yOTVhLjUzLjUzIDAgMCAxIC45NSAwbDIuMzEgNC42NzlhMi4xMjMgMi4xMjMgMCAwIDAgMS41OTUgMS4xNmw1LjE2Ni43NTZhLjUzLjUzIDAgMCAxIC4yOTQuOTA0bC0zLjczNiAzLjYzOGEyLjEyMyAyLjEyMyAwIDAgMC0uNjExIDEuODc4bC44ODIgNS4xNGEuNTMuNTMgMCAwIDEtLjc3MS41NmwtNC42MTgtMi40MjhhMi4xMjIgMi4xMjIgMCAwIDAtMS45NzMgMEw2LjM5NiAyMS4wMWEuNTMuNTMgMCAwIDEtLjc3LS41NmwuODgxLTUuMTM5YTIuMTIyIDIuMTIyIDAgMCAwLS42MTEtMS44NzlMMi4xNiA5Ljc5NWEuNTMuNTMgMCAwIDEgLjI5NC0uOTA2bDUuMTY1LS43NTVhMi4xMjIgMi4xMjIgMCAwIDAgMS41OTctMS4xNnoiPjwvcGF0aD48L3N2Zz4=",
+                              "iconRenderingLight": "template",
+                              "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMS41MjUgMi4yOTVhLjUzLjUzIDAgMCAxIC45NSAwbDIuMzEgNC42NzlhMi4xMjMgMi4xMjMgMCAwIDAgMS41OTUgMS4xNmw1LjE2Ni43NTZhLjUzLjUzIDAgMCAxIC4yOTQuOTA0bC0zLjczNiAzLjYzOGEyLjEyMyAyLjEyMyAwIDAgMC0uNjExIDEuODc4bC44ODIgNS4xNGEuNTMuNTMgMCAwIDEtLjc3MS41NmwtNC42MTgtMi40MjhhMi4xMjIgMi4xMjIgMCAwIDAtMS45NzMgMEw2LjM5NiAyMS4wMWEuNTMuNTMgMCAwIDEtLjc3LS41NmwuODgxLTUuMTM5YTIuMTIyIDIuMTIyIDAgMCAwLS42MTEtMS44NzlMMi4xNiA5Ljc5NWEuNTMuNTMgMCAwIDEgLjI5NC0uOTA2bDUuMTY1LS43NTVhMi4xMjIgMi4xMjIgMCAwIDAgMS41OTctMS4xNnoiPjwvcGF0aD48L3N2Zz4=",
+                              "iconRenderingDark": "template"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-action-panel",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Show Selected Detail",
+                          "shortcut": "null",
+                          "actionEventId": "action-3"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Submit Deep Markdown",
+                          "shortcut": "null",
+                          "actionEventId": "action-4"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "provenance": "user-raycast-manager",
+        "message": {
+          "type": "patch",
+          "extensionId": "detail-compatibility-proof",
+          "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+          "revision": 1,
+          "root": {
+            "type": "root",
+            "props": {
+              "searchable": true,
+              "searchText": "",
+              "navigationDepth": 1,
+              "navigationKey": 1,
+              "selectionEventId": "selection-1",
+              "navigationEventId": "navigation-1",
+              "collectionItemLimit": 256,
+              "collectionLimited": false
+            },
+            "children": [
+              {
+                "type": "raycast-list",
+                "props": {
+                  "selectedItemId": "first",
+                  "isShowingDetail": true,
+                  "searchBarPlaceholder": "Waiting for First Row",
+                  "filtering": true,
+                  "keepSectionOrder": false
+                },
+                "children": [
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "First Row",
+                      "subtitle": "",
+                      "selected": false,
+                      "id": "first",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "# First Row Detail",
+                          "isLoading": false
+                        },
+                        "children": [
+                          {
+                            "type": "raycast-detail-metadata",
+                            "props": {},
+                            "children": [
+                              {
+                                "type": "raycast-detail-tag-list",
+                                "props": {
+                                  "title": "Proof Tags"
+                                },
+                                "children": [
+                                  {
+                                    "type": "raycast-detail-tag",
+                                    "props": {
+                                      "text": "Retired Tag",
+                                      "actionEventId": "action-5"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Second Row",
+                      "subtitle": "",
+                      "selected": false,
+                      "id": "second",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "# Second Row Detail",
+                          "isLoading": false
+                        },
+                        "children": [
+                          {
+                            "type": "raycast-detail-metadata",
+                            "props": {},
+                            "children": [
+                              {
+                                "type": "raycast-detail-label",
+                                "props": {
+                                  "title": "Retired Tag Calls",
+                                  "text": "Retired Tag Calls 0"
+                                },
+                                "children": []
+                              },
+                              {
+                                "type": "raycast-detail-label",
+                                "props": {
+                                  "title": "Current Tag Calls",
+                                  "text": "Current Tag Calls 0"
+                                },
+                                "children": []
+                              },
+                              {
+                                "type": "raycast-detail-tag-list",
+                                "props": {
+                                  "title": "Proof Tags"
+                                },
+                                "children": [
+                                  {
+                                    "type": "raycast-detail-tag",
+                                    "props": {
+                                      "text": "Current Tag",
+                                      "actionEventId": "action-6"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "raycast-detail-label",
+                                "props": {
+                                  "title": "Artwork Label",
+                                  "text": "Colored Label",
+                                  "iconTintLight": "raycast-blue",
+                                  "iconTintDark": "raycast-blue",
+                                  "iconTintAdjustContrast": true,
+                                  "colorLight": "raycast-red",
+                                  "colorDark": "raycast-red",
+                                  "colorAdjustContrast": true,
+                                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMS41MjUgMi4yOTVhLjUzLjUzIDAgMCAxIC45NSAwbDIuMzEgNC42NzlhMi4xMjMgMi4xMjMgMCAwIDAgMS41OTUgMS4xNmw1LjE2Ni43NTZhLjUzLjUzIDAgMCAxIC4yOTQuOTA0bC0zLjczNiAzLjYzOGEyLjEyMyAyLjEyMyAwIDAgMC0uNjExIDEuODc4bC44ODIgNS4xNGEuNTMuNTMgMCAwIDEtLjc3MS41NmwtNC42MTgtMi40MjhhMi4xMjIgMi4xMjIgMCAwIDAtMS45NzMgMEw2LjM5NiAyMS4wMWEuNTMuNTMgMCAwIDEtLjc3LS41NmwuODgxLTUuMTM5YTIuMTIyIDIuMTIyIDAgMCAwLS42MTEtMS44NzlMMi4xNiA5Ljc5NWEuNTMuNTMgMCAwIDEgLjI5NC0uOTA2bDUuMTY1LS43NTVhMi4xMjIgMi4xMjIgMCAwIDAgMS41OTctMS4xNnoiPjwvcGF0aD48L3N2Zz4=",
+                                  "iconRenderingLight": "template",
+                                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMS41MjUgMi4yOTVhLjUzLjUzIDAgMCAxIC45NSAwbDIuMzEgNC42NzlhMi4xMjMgMi4xMjMgMCAwIDAgMS41OTUgMS4xNmw1LjE2Ni43NTZhLjUzLjUzIDAgMCAxIC4yOTQuOTA0bC0zLjczNiAzLjYzOGEyLjEyMyAyLjEyMyAwIDAgMC0uNjExIDEuODc4bC44ODIgNS4xNGEuNTMuNTMgMCAwIDEtLjc3MS41NmwtNC42MTgtMi40MjhhMi4xMjIgMi4xMjIgMCAwIDAtMS45NzMgMEw2LjM5NiAyMS4wMWEuNTMuNTMgMCAwIDEtLjc3LS41NmwuODgxLTUuMTM5YTIuMTIyIDIuMTIyIDAgMCAwLS42MTEtMS44NzlMMi4xNiA5Ljc5NWEuNTMuNTMgMCAwIDEgLjI5NC0uOTA2bDUuMTY1LS43NTVhMi4xMjIgMi4xMjIgMCAwIDAgMS41OTctMS4xNnoiPjwvcGF0aD48L3N2Zz4=",
+                                  "iconRenderingDark": "template"
+                                },
+                                "children": []
+                              },
+                              {
+                                "type": "raycast-detail-tag-list",
+                                "props": {
+                                  "title": "Artwork Tags"
+                                },
+                                "children": [
+                                  {
+                                    "type": "raycast-detail-tag",
+                                    "props": {
+                                      "text": "Artwork Tag",
+                                      "iconTintLight": "raycast-blue",
+                                      "iconTintDark": "raycast-blue",
+                                      "iconTintAdjustContrast": true,
+                                      "colorLight": "raycast-red",
+                                      "colorDark": "raycast-blue",
+                                      "colorAdjustContrast": false,
+                                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMS41MjUgMi4yOTVhLjUzLjUzIDAgMCAxIC45NSAwbDIuMzEgNC42NzlhMi4xMjMgMi4xMjMgMCAwIDAgMS41OTUgMS4xNmw1LjE2Ni43NTZhLjUzLjUzIDAgMCAxIC4yOTQuOTA0bC0zLjczNiAzLjYzOGEyLjEyMyAyLjEyMyAwIDAgMC0uNjExIDEuODc4bC44ODIgNS4xNGEuNTMuNTMgMCAwIDEtLjc3MS41NmwtNC42MTgtMi40MjhhMi4xMjIgMi4xMjIgMCAwIDAtMS45NzMgMEw2LjM5NiAyMS4wMWEuNTMuNTMgMCAwIDEtLjc3LS41NmwuODgxLTUuMTM5YTIuMTIyIDIuMTIyIDAgMCAwLS42MTEtMS44NzlMMi4xNiA5Ljc5NWEuNTMuNTMgMCAwIDEgLjI5NC0uOTA2bDUuMTY1LS43NTVhMi4xMjIgMi4xMjIgMCAwIDAgMS41OTctMS4xNnoiPjwvcGF0aD48L3N2Zz4=",
+                                      "iconRenderingLight": "template",
+                                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMS41MjUgMi4yOTVhLjUzLjUzIDAgMCAxIC45NSAwbDIuMzEgNC42NzlhMi4xMjMgMi4xMjMgMCAwIDAgMS41OTUgMS4xNmw1LjE2Ni43NTZhLjUzLjUzIDAgMCAxIC4yOTQuOTA0bC0zLjczNiAzLjYzOGEyLjEyMyAyLjEyMyAwIDAgMC0uNjExIDEuODc4bC44ODIgNS4xNGEuNTMuNTMgMCAwIDEtLjc3MS41NmwtNC42MTgtMi40MjhhMi4xMjIgMi4xMjIgMCAwIDAtMS45NzMgMEw2LjM5NiAyMS4wMWEuNTMuNTMgMCAwIDEtLjc3LS41NmwuODgxLTUuMTM5YTIuMTIyIDIuMTIyIDAgMCAwLS42MTEtMS44NzlMMi4xNiA5Ljc5NWEuNTMuNTMgMCAwIDEgLjI5NC0uOTA2bDUuMTY1LS43NTVhMi4xMjIgMi4xMjIgMCAwIDAgMS41OTctMS4xNnoiPjwvcGF0aD48L3N2Zz4=",
+                                      "iconRenderingDark": "template"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "provenance": "user-raycast-manager",
+        "message": {
+          "type": "outcome",
+          "extensionId": "detail-compatibility-proof",
+          "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+          "revision": 0,
+          "eventId": "action-3",
+          "succeeded": true,
+          "message": ""
+        }
+      },
+      {
+        "provenance": "user-raycast-manager",
+        "message": {
+          "type": "patch",
+          "extensionId": "detail-compatibility-proof",
+          "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+          "revision": 2,
+          "root": {
+            "type": "root",
+            "props": {
+              "searchable": true,
+              "searchText": "",
+              "navigationDepth": 1,
+              "navigationKey": 1,
+              "selectionEventId": "selection-2",
+              "navigationEventId": "navigation-2",
+              "collectionItemLimit": 256,
+              "collectionLimited": false
+            },
+            "children": [
+              {
+                "type": "raycast-list",
+                "props": {
+                  "selectedItemId": "first",
+                  "isShowingDetail": true,
+                  "searchBarPlaceholder": "First Row Acknowledged",
+                  "filtering": true,
+                  "keepSectionOrder": false
+                },
+                "children": [
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "First Row",
+                      "subtitle": "",
+                      "selected": false,
+                      "id": "first",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "# First Row Detail",
+                          "isLoading": false
+                        },
+                        "children": [
+                          {
+                            "type": "raycast-detail-metadata",
+                            "props": {},
+                            "children": [
+                              {
+                                "type": "raycast-detail-tag-list",
+                                "props": {
+                                  "title": "Proof Tags"
+                                },
+                                "children": [
+                                  {
+                                    "type": "raycast-detail-tag",
+                                    "props": {
+                                      "text": "Retired Tag",
+                                      "actionEventId": "action-5"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Second Row",
+                      "subtitle": "",
+                      "selected": false,
+                      "id": "second",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "# Second Row Detail",
+                          "isLoading": false
+                        },
+                        "children": [
+                          {
+                            "type": "raycast-detail-metadata",
+                            "props": {},
+                            "children": [
+                              {
+                                "type": "raycast-detail-label",
+                                "props": {
+                                  "title": "Retired Tag Calls",
+                                  "text": "Retired Tag Calls 0"
+                                },
+                                "children": []
+                              },
+                              {
+                                "type": "raycast-detail-label",
+                                "props": {
+                                  "title": "Current Tag Calls",
+                                  "text": "Current Tag Calls 0"
+                                },
+                                "children": []
+                              },
+                              {
+                                "type": "raycast-detail-tag-list",
+                                "props": {
+                                  "title": "Proof Tags"
+                                },
+                                "children": [
+                                  {
+                                    "type": "raycast-detail-tag",
+                                    "props": {
+                                      "text": "Current Tag",
+                                      "actionEventId": "action-6"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "raycast-detail-label",
+                                "props": {
+                                  "title": "Artwork Label",
+                                  "text": "Colored Label",
+                                  "iconTintLight": "raycast-blue",
+                                  "iconTintDark": "raycast-blue",
+                                  "iconTintAdjustContrast": true,
+                                  "colorLight": "raycast-red",
+                                  "colorDark": "raycast-red",
+                                  "colorAdjustContrast": true,
+                                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMS41MjUgMi4yOTVhLjUzLjUzIDAgMCAxIC45NSAwbDIuMzEgNC42NzlhMi4xMjMgMi4xMjMgMCAwIDAgMS41OTUgMS4xNmw1LjE2Ni43NTZhLjUzLjUzIDAgMCAxIC4yOTQuOTA0bC0zLjczNiAzLjYzOGEyLjEyMyAyLjEyMyAwIDAgMC0uNjExIDEuODc4bC44ODIgNS4xNGEuNTMuNTMgMCAwIDEtLjc3MS41NmwtNC42MTgtMi40MjhhMi4xMjIgMi4xMjIgMCAwIDAtMS45NzMgMEw2LjM5NiAyMS4wMWEuNTMuNTMgMCAwIDEtLjc3LS41NmwuODgxLTUuMTM5YTIuMTIyIDIuMTIyIDAgMCAwLS42MTEtMS44NzlMMi4xNiA5Ljc5NWEuNTMuNTMgMCAwIDEgLjI5NC0uOTA2bDUuMTY1LS43NTVhMi4xMjIgMi4xMjIgMCAwIDAgMS41OTctMS4xNnoiPjwvcGF0aD48L3N2Zz4=",
+                                  "iconRenderingLight": "template",
+                                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMS41MjUgMi4yOTVhLjUzLjUzIDAgMCAxIC45NSAwbDIuMzEgNC42NzlhMi4xMjMgMi4xMjMgMCAwIDAgMS41OTUgMS4xNmw1LjE2Ni43NTZhLjUzLjUzIDAgMCAxIC4yOTQuOTA0bC0zLjczNiAzLjYzOGEyLjEyMyAyLjEyMyAwIDAgMC0uNjExIDEuODc4bC44ODIgNS4xNGEuNTMuNTMgMCAwIDEtLjc3MS41NmwtNC42MTgtMi40MjhhMi4xMjIgMi4xMjIgMCAwIDAtMS45NzMgMEw2LjM5NiAyMS4wMWEuNTMuNTMgMCAwIDEtLjc3LS41NmwuODgxLTUuMTM5YTIuMTIyIDIuMTIyIDAgMCAwLS42MTEtMS44NzlMMi4xNiA5Ljc5NWEuNTMuNTMgMCAwIDEgLjI5NC0uOTA2bDUuMTY1LS43NTVhMi4xMjIgMi4xMjIgMCAwIDAgMS41OTctMS4xNnoiPjwvcGF0aD48L3N2Zz4=",
+                                  "iconRenderingDark": "template"
+                                },
+                                "children": []
+                              },
+                              {
+                                "type": "raycast-detail-tag-list",
+                                "props": {
+                                  "title": "Artwork Tags"
+                                },
+                                "children": [
+                                  {
+                                    "type": "raycast-detail-tag",
+                                    "props": {
+                                      "text": "Artwork Tag",
+                                      "iconTintLight": "raycast-blue",
+                                      "iconTintDark": "raycast-blue",
+                                      "iconTintAdjustContrast": true,
+                                      "colorLight": "raycast-red",
+                                      "colorDark": "raycast-blue",
+                                      "colorAdjustContrast": false,
+                                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMS41MjUgMi4yOTVhLjUzLjUzIDAgMCAxIC45NSAwbDIuMzEgNC42NzlhMi4xMjMgMi4xMjMgMCAwIDAgMS41OTUgMS4xNmw1LjE2Ni43NTZhLjUzLjUzIDAgMCAxIC4yOTQuOTA0bC0zLjczNiAzLjYzOGEyLjEyMyAyLjEyMyAwIDAgMC0uNjExIDEuODc4bC44ODIgNS4xNGEuNTMuNTMgMCAwIDEtLjc3MS41NmwtNC42MTgtMi40MjhhMi4xMjIgMi4xMjIgMCAwIDAtMS45NzMgMEw2LjM5NiAyMS4wMWEuNTMuNTMgMCAwIDEtLjc3LS41NmwuODgxLTUuMTM5YTIuMTIyIDIuMTIyIDAgMCAwLS42MTEtMS44NzlMMi4xNiA5Ljc5NWEuNTMuNTMgMCAwIDEgLjI5NC0uOTA2bDUuMTY1LS43NTVhMi4xMjIgMi4xMjIgMCAwIDAgMS41OTctMS4xNnoiPjwvcGF0aD48L3N2Zz4=",
+                                      "iconRenderingLight": "template",
+                                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMS41MjUgMi4yOTVhLjUzLjUzIDAgMCAxIC45NSAwbDIuMzEgNC42NzlhMi4xMjMgMi4xMjMgMCAwIDAgMS41OTUgMS4xNmw1LjE2Ni43NTZhLjUzLjUzIDAgMCAxIC4yOTQuOTA0bC0zLjczNiAzLjYzOGEyLjEyMyAyLjEyMyAwIDAgMC0uNjExIDEuODc4bC44ODIgNS4xNGEuNTMuNTMgMCAwIDEtLjc3MS41NmwtNC42MTgtMi40MjhhMi4xMjIgMi4xMjIgMCAwIDAtMS45NzMgMEw2LjM5NiAyMS4wMWEuNTMuNTMgMCAwIDEtLjc3LS41NmwuODgxLTUuMTM5YTIuMTIyIDIuMTIyIDAgMCAwLS42MTEtMS44NzlMMi4xNiA5Ljc5NWEuNTMuNTMgMCAwIDEgLjI5NC0uOTA2bDUuMTY1LS43NTVhMi4xMjIgMi4xMjIgMCAwIDAgMS41OTctMS4xNnoiPjwvcGF0aD48L3N2Zz4=",
+                                      "iconRenderingDark": "template"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "provenance": "user-raycast-manager",
+        "message": {
+          "type": "patch",
+          "extensionId": "detail-compatibility-proof",
+          "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+          "revision": 3,
+          "root": {
+            "type": "root",
+            "props": {
+              "searchable": true,
+              "searchText": "",
+              "navigationDepth": 1,
+              "navigationKey": 1,
+              "selectionEventId": "selection-3",
+              "navigationEventId": "navigation-3",
+              "collectionItemLimit": 256,
+              "collectionLimited": false
+            },
+            "children": [
+              {
+                "type": "raycast-list",
+                "props": {
+                  "selectedItemId": "first",
+                  "isShowingDetail": true,
+                  "searchBarPlaceholder": "Second Row Acknowledged",
+                  "filtering": true,
+                  "keepSectionOrder": false
+                },
+                "children": [
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "First Row",
+                      "subtitle": "",
+                      "selected": false,
+                      "id": "first",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "# First Row Detail",
+                          "isLoading": false
+                        },
+                        "children": [
+                          {
+                            "type": "raycast-detail-metadata",
+                            "props": {},
+                            "children": [
+                              {
+                                "type": "raycast-detail-tag-list",
+                                "props": {
+                                  "title": "Proof Tags"
+                                },
+                                "children": [
+                                  {
+                                    "type": "raycast-detail-tag",
+                                    "props": {
+                                      "text": "Retired Tag",
+                                      "actionEventId": "action-5"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Second Row",
+                      "subtitle": "",
+                      "selected": false,
+                      "id": "second",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "# Second Row Detail",
+                          "isLoading": false
+                        },
+                        "children": [
+                          {
+                            "type": "raycast-detail-metadata",
+                            "props": {},
+                            "children": [
+                              {
+                                "type": "raycast-detail-label",
+                                "props": {
+                                  "title": "Retired Tag Calls",
+                                  "text": "Retired Tag Calls 0"
+                                },
+                                "children": []
+                              },
+                              {
+                                "type": "raycast-detail-label",
+                                "props": {
+                                  "title": "Current Tag Calls",
+                                  "text": "Current Tag Calls 0"
+                                },
+                                "children": []
+                              },
+                              {
+                                "type": "raycast-detail-tag-list",
+                                "props": {
+                                  "title": "Proof Tags"
+                                },
+                                "children": [
+                                  {
+                                    "type": "raycast-detail-tag",
+                                    "props": {
+                                      "text": "Current Tag",
+                                      "actionEventId": "action-6"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "raycast-detail-label",
+                                "props": {
+                                  "title": "Artwork Label",
+                                  "text": "Colored Label",
+                                  "iconTintLight": "raycast-blue",
+                                  "iconTintDark": "raycast-blue",
+                                  "iconTintAdjustContrast": true,
+                                  "colorLight": "raycast-red",
+                                  "colorDark": "raycast-red",
+                                  "colorAdjustContrast": true,
+                                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMS41MjUgMi4yOTVhLjUzLjUzIDAgMCAxIC45NSAwbDIuMzEgNC42NzlhMi4xMjMgMi4xMjMgMCAwIDAgMS41OTUgMS4xNmw1LjE2Ni43NTZhLjUzLjUzIDAgMCAxIC4yOTQuOTA0bC0zLjczNiAzLjYzOGEyLjEyMyAyLjEyMyAwIDAgMC0uNjExIDEuODc4bC44ODIgNS4xNGEuNTMuNTMgMCAwIDEtLjc3MS41NmwtNC42MTgtMi40MjhhMi4xMjIgMi4xMjIgMCAwIDAtMS45NzMgMEw2LjM5NiAyMS4wMWEuNTMuNTMgMCAwIDEtLjc3LS41NmwuODgxLTUuMTM5YTIuMTIyIDIuMTIyIDAgMCAwLS42MTEtMS44NzlMMi4xNiA5Ljc5NWEuNTMuNTMgMCAwIDEgLjI5NC0uOTA2bDUuMTY1LS43NTVhMi4xMjIgMi4xMjIgMCAwIDAgMS41OTctMS4xNnoiPjwvcGF0aD48L3N2Zz4=",
+                                  "iconRenderingLight": "template",
+                                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMS41MjUgMi4yOTVhLjUzLjUzIDAgMCAxIC45NSAwbDIuMzEgNC42NzlhMi4xMjMgMi4xMjMgMCAwIDAgMS41OTUgMS4xNmw1LjE2Ni43NTZhLjUzLjUzIDAgMCAxIC4yOTQuOTA0bC0zLjczNiAzLjYzOGEyLjEyMyAyLjEyMyAwIDAgMC0uNjExIDEuODc4bC44ODIgNS4xNGEuNTMuNTMgMCAwIDEtLjc3MS41NmwtNC42MTgtMi40MjhhMi4xMjIgMi4xMjIgMCAwIDAtMS45NzMgMEw2LjM5NiAyMS4wMWEuNTMuNTMgMCAwIDEtLjc3LS41NmwuODgxLTUuMTM5YTIuMTIyIDIuMTIyIDAgMCAwLS42MTEtMS44NzlMMi4xNiA5Ljc5NWEuNTMuNTMgMCAwIDEgLjI5NC0uOTA2bDUuMTY1LS43NTVhMi4xMjIgMi4xMjIgMCAwIDAgMS41OTctMS4xNnoiPjwvcGF0aD48L3N2Zz4=",
+                                  "iconRenderingDark": "template"
+                                },
+                                "children": []
+                              },
+                              {
+                                "type": "raycast-detail-tag-list",
+                                "props": {
+                                  "title": "Artwork Tags"
+                                },
+                                "children": [
+                                  {
+                                    "type": "raycast-detail-tag",
+                                    "props": {
+                                      "text": "Artwork Tag",
+                                      "iconTintLight": "raycast-blue",
+                                      "iconTintDark": "raycast-blue",
+                                      "iconTintAdjustContrast": true,
+                                      "colorLight": "raycast-red",
+                                      "colorDark": "raycast-blue",
+                                      "colorAdjustContrast": false,
+                                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMS41MjUgMi4yOTVhLjUzLjUzIDAgMCAxIC45NSAwbDIuMzEgNC42NzlhMi4xMjMgMi4xMjMgMCAwIDAgMS41OTUgMS4xNmw1LjE2Ni43NTZhLjUzLjUzIDAgMCAxIC4yOTQuOTA0bC0zLjczNiAzLjYzOGEyLjEyMyAyLjEyMyAwIDAgMC0uNjExIDEuODc4bC44ODIgNS4xNGEuNTMuNTMgMCAwIDEtLjc3MS41NmwtNC42MTgtMi40MjhhMi4xMjIgMi4xMjIgMCAwIDAtMS45NzMgMEw2LjM5NiAyMS4wMWEuNTMuNTMgMCAwIDEtLjc3LS41NmwuODgxLTUuMTM5YTIuMTIyIDIuMTIyIDAgMCAwLS42MTEtMS44NzlMMi4xNiA5Ljc5NWEuNTMuNTMgMCAwIDEgLjI5NC0uOTA2bDUuMTY1LS43NTVhMi4xMjIgMi4xMjIgMCAwIDAgMS41OTctMS4xNnoiPjwvcGF0aD48L3N2Zz4=",
+                                      "iconRenderingLight": "template",
+                                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMS41MjUgMi4yOTVhLjUzLjUzIDAgMCAxIC45NSAwbDIuMzEgNC42NzlhMi4xMjMgMi4xMjMgMCAwIDAgMS41OTUgMS4xNmw1LjE2Ni43NTZhLjUzLjUzIDAgMCAxIC4yOTQuOTA0bC0zLjczNiAzLjYzOGEyLjEyMyAyLjEyMyAwIDAgMC0uNjExIDEuODc4bC44ODIgNS4xNGEuNTMuNTMgMCAwIDEtLjc3MS41NmwtNC42MTgtMi40MjhhMi4xMjIgMi4xMjIgMCAwIDAtMS45NzMgMEw2LjM5NiAyMS4wMWEuNTMuNTMgMCAwIDEtLjc3LS41NmwuODgxLTUuMTM5YTIuMTIyIDIuMTIyIDAgMCAwLS42MTEtMS44NzlMMi4xNiA5Ljc5NWEuNTMuNTMgMCAwIDEgLjI5NC0uOTA2bDUuMTY1LS43NTVhMi4xMjIgMi4xMjIgMCAwIDAgMS41OTctMS4xNnoiPjwvcGF0aD48L3N2Zz4=",
+                                      "iconRenderingDark": "template"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sentEvents": [
+      {
+        "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+        "revision": 0,
+        "eventId": "action-3",
+        "kind": "action"
+      },
+      {
+        "kind": "selectionChanged",
+        "value": "first",
+        "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+        "revision": 1,
+        "eventId": "selection-1",
+        "requestId": "collection-request-1"
+      },
+      {
+        "kind": "selectionChanged",
+        "value": "second",
+        "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+        "revision": 2,
+        "eventId": "selection-2",
+        "requestId": "collection-request-2"
+      }
+    ],
+    "errors": [],
+    "frameErrors": [],
+    "child": {
+      "pid": 6848,
+      "framesSeen": [
+        {
+          "atMs": 72,
+          "bytes": 5815,
+          "messagePrefix": "{\"type\":\"ready\",\"extensionId\":\"detail-compatibility-proof\",\"sessionId\":\"ef1dbdd4-2bf6-4fd4"
+        },
+        {
+          "atMs": 688,
+          "bytes": 5648,
+          "messagePrefix": "{\"type\":\"patch\",\"extensionId\":\"detail-compatibility-proof\",\"sessionId\":\"ef1dbdd4-2bf6-4fd4"
+        },
+        {
+          "atMs": 690,
+          "bytes": 177,
+          "messagePrefix": "{\"type\":\"outcome\",\"extensionId\":\"detail-compatibility-proof\",\"sessionId\":\"ef1dbdd4-2bf6-4f"
+        },
+        {
+          "atMs": 1597,
+          "bytes": 5649,
+          "messagePrefix": "{\"type\":\"patch\",\"extensionId\":\"detail-compatibility-proof\",\"sessionId\":\"ef1dbdd4-2bf6-4fd4"
+        },
+        {
+          "atMs": 1601,
+          "bytes": 221,
+          "messagePrefix": "{\"type\":\"field-outcome\",\"extensionId\":\"detail-compatibility-proof\",\"sessionId\":\"ef1dbdd4-2"
+        },
+        {
+          "atMs": 2007,
+          "bytes": 5871,
+          "messagePrefix": "{\"type\":\"patch\",\"extensionId\":\"detail-compatibility-proof\",\"sessionId\":\"ef1dbdd4-2bf6-4fd4"
+        }
+      ],
+      "diagnostics": [],
+      "spawnFile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/package/runs/run-tSdbA9/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "spawnArgs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-detail-metadata-retry-7MlWtM/tmp/tockteam-user-raycast-JEKRNY/child.mjs"
+      ],
+      "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-detail-metadata-retry-7MlWtM/tmp/tockteam-user-raycast-JEKRNY",
+      "detached": true,
+      "stdio": [
+        "pipe",
+        "pipe",
+        "pipe"
+      ],
+      "childHome": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-detail-metadata-retry-7MlWtM/tmp/tockteam-user-raycast-JEKRNY",
+      "childTmpdir": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-detail-metadata-retry-7MlWtM/tmp/tockteam-user-raycast-JEKRNY/tmp",
+      "extensionId": "detail-compatibility-proof",
+      "sessionId": "ef1dbdd4-2bf6-4fd4-850a-d7ffd3089cbd",
+      "command": "show",
+      "mode": "view",
+      "trustedExtensionId": "detail-compatibility-proof",
+      "closeObserved": true,
+      "closeCode": null,
+      "closeSignal": "SIGTERM",
+      "spawnError": null,
+      "exactProcessGroupRetired": true,
+      "workspaceRemoved": true
+    },
+    "childPid": 6848,
+    "childExit": {
+      "code": null,
+      "signal": "SIGTERM"
+    },
+    "cleanup": {
+      "ownerClosed": true,
+      "managerIdle": true,
+      "exactChildCloseObserved": true,
+      "exactChildProcessGroupRetired": true,
+      "workerWorkspaceRemoved": true,
+      "privateInstallRemoved": true,
+      "fixtureRemoved": true,
+      "privateDirectoryRemoved": true,
+      "spawnObserverRestored": true,
+      "hostEnvironmentPreserved": true
+    },
+    "host": {
+      "homeBefore": "/Users/taowang",
+      "homeAfter": "/Users/taowang",
+      "temporaryBefore": {
+        "TMPDIR": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-detail-metadata-retry-7MlWtM/tmp",
+        "TMP": null,
+        "TEMP": null
+      },
+      "temporaryAfter": {
+        "TMPDIR": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-detail-metadata-retry-7MlWtM/tmp",
+        "TMP": null,
+        "TEMP": null
+      }
+    }
+  },
+  "browserClosed": true,
+  "packageInputsPreserved": true
+}

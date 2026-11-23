@@ -1,0 +1,213 @@
+{
+  "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "work": "raycast Detail and selected List row metadata",
+  "tier": "signed-worker-and-renderer",
+  "fixtureDigest": "2859898259e2e584a3ed053a85603aa651c6795eb680f01bcbf3b67ed0a7cba3",
+  "platform": "offscreen Chromium with a signed Mac renderer and SDK worker",
+  "themeDelivery": "controlled launcher bridge",
+  "observations": [
+    {
+      "view": "standalone",
+      "mode": "dark",
+      "name": "standalone-dark",
+      "sha256": "8cee784f7a369b6c6233749909b480951007f836915d095c71b0395db7a68cf7",
+      "label": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "tag": [
+        0,
+        0,
+        255,
+        255
+      ],
+      "tagBackground": [
+        0,
+        0,
+        255,
+        41
+      ],
+      "icon": [
+        73,
+        73,
+        255,
+        255
+      ]
+    },
+    {
+      "view": "standalone",
+      "mode": "light",
+      "name": "standalone-light",
+      "sha256": "e845853c6f89b557e6a80317249f63fae406bfc5f6128cb4a97f9c17aaf43bf2",
+      "label": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "tag": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "tagBackground": [
+        255,
+        0,
+        0,
+        41
+      ],
+      "icon": [
+        0,
+        0,
+        255,
+        255
+      ]
+    },
+    {
+      "view": "selected",
+      "mode": "dark",
+      "name": "selected-dark",
+      "sha256": "aa2bee3416128455bfe8edb88e9bbc68bd52cf4d0bbf7cb0303b423ffb5a8d4d",
+      "label": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "tag": [
+        0,
+        0,
+        255,
+        255
+      ],
+      "tagBackground": [
+        0,
+        0,
+        255,
+        41
+      ],
+      "icon": [
+        73,
+        73,
+        255,
+        255
+      ]
+    },
+    {
+      "view": "selected",
+      "mode": "light",
+      "name": "selected-light",
+      "sha256": "c2a32dde7ca4a3295d1cfc297ad46b40ace173b38b764789abffa071dff40799",
+      "label": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "tag": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "tagBackground": [
+        255,
+        0,
+        0,
+        41
+      ],
+      "icon": [
+        0,
+        0,
+        255,
+        255
+      ]
+    }
+  ],
+  "retiredProcesses": 6,
+  "workerInstances": 1,
+  "normalMacAppLaunched": false,
+  "systemAppearanceChanged": false,
+  "physicalKeyboard": false,
+  "spokenVoiceOver": false,
+  "earlyAttempts": 1,
+  "historicalDesktopReceipt": {
+    "id": "current-signed-detail-metadata-artwork",
+    "path": ".beads/reports/2026-11-17-raycast-detail-metadata-artwork/proof.json",
+    "sha256": "dcaaf1af7cdf8a5be3ece090b67e475e9bcc06dd19e3c9b30fe92ff39b3fc2e7",
+    "source": "b44a69e95adbfb2b5af17f22443b705f0b0f903e"
+  },
+  "evidence": {
+    "evidence/signed-renderer.json": {
+      "bytes": 67672,
+      "sha256": "a4f1d170bfbd828db8b7f64266755277e15d89953058211bf25dda1ec6ce7fc1"
+    },
+    "evidence/processes.json": {
+      "bytes": 4516,
+      "sha256": "64ab7760b9b586fbc2cd0a3730b01e0437a1a83e39a7b21b50614721ccf9a1ff"
+    },
+    "evidence/painted-colors.json": {
+      "bytes": 3896,
+      "sha256": "80803b798931bbb1a7fc27f0d111fbcee647630bb3cc39a3ffeeb54e298e7f4e"
+    },
+    "evidence/pixel-check-processes.json": {
+      "bytes": 3483,
+      "sha256": "5c099e790943e5766d52802f133d71384ad58192faff9f4149b4d209be234a1d"
+    },
+    "evidence/capture-coordinates.json": {
+      "bytes": 3784,
+      "sha256": "4e33a3ed2a65f08b4bc42c42b3c314c195ed8e2ad317264ae1a15ead3902da88"
+    },
+    "evidence/signed-package.json": {
+      "bytes": 4189,
+      "sha256": "4f51a64c97fae7a7df7bd08219198ec4cb2072d4cd0fef4f8b095453f7eed36f"
+    },
+    "evidence/command-readiness.json": {
+      "bytes": 650,
+      "sha256": "6290ff48f0c60d5365c714597aab8f0b44533e187bd9d2752bb1b5c49606da87"
+    },
+    "evidence/command-readiness-processes.json": {
+      "bytes": 2880,
+      "sha256": "6b6c380d0d9b65420ba417efdf034f4b018f9009b22053946ebf7c0615eae88a"
+    },
+    "evidence/node-startup.json": {
+      "bytes": 97,
+      "sha256": "b165313413d6c93387ddca1c8881682c3cb6299e3f284e99e622720ae0662da6"
+    },
+    "evidence/attempt-1.json": {
+      "bytes": 12719,
+      "sha256": "5449d1164905bb0468ccb7e73bed6520f09400aeaa3ab6bcf2627c2fc9daeb10"
+    },
+    "evidence/attempt-1-processes.json": {
+      "bytes": 4276,
+      "sha256": "ccc8e0fa71d53c35133957c5c3fd27f5ca8c10a5d8547583747b421369212e17"
+    },
+    "evidence/attempt-1-cleanup.json": {
+      "bytes": 1729,
+      "sha256": "63092e312111ea6b38f33107bc697fdc3c778f1946db5d55b03981de51a09f9d"
+    },
+    "captures/standalone-dark.png": {
+      "bytes": 675595,
+      "sha256": "8cee784f7a369b6c6233749909b480951007f836915d095c71b0395db7a68cf7"
+    },
+    "captures/standalone-light.png": {
+      "bytes": 864068,
+      "sha256": "e845853c6f89b557e6a80317249f63fae406bfc5f6128cb4a97f9c17aaf43bf2"
+    },
+    "captures/selected-dark.png": {
+      "bytes": 616631,
+      "sha256": "aa2bee3416128455bfe8edb88e9bbc68bd52cf4d0bbf7cb0303b423ffb5a8d4d"
+    },
+    "captures/selected-light.png": {
+      "bytes": 737693,
+      "sha256": "c2a32dde7ca4a3295d1cfc297ad46b40ace173b38b764789abffa071dff40799"
+    },
+    "evidence/earlier-desktop.json": {
+      "bytes": 14587,
+      "sha256": "dcaaf1af7cdf8a5be3ece090b67e475e9bcc06dd19e3c9b30fe92ff39b3fc2e7"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "phase": "signed-detail-metadata-appearance",
+  "configDigest": "cdb43920714635c5227263bb8c134587e50d1c4439e7612b4e4a0776ddeddbfd",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/detail-metadata-review.noindex-AddpPl/run-signed-metadata.mjs",
+  "workerSha256": "7c62f60954449d1c8fdef1d4dca9b370b3df65fc9a12d5ac4fd4b9976ef1468c",
+  "arguments": [
+    "2288b891276fda7a299c065d1c04741ca92884b12c5463d35c86a69a3c3c603b",
+    "093033206dce4f70ff893f95a4a02d4e965367bf9371623e49ccfd8b268e53bd"
+  ],
+  "started": "2026-11-23T13:30:01.111Z",
+  "ended": "2026-11-23T13:30:18.197Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-detail-metadata-appearance-2bdzqJ",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-detail-metadata-appearance-2bdzqJ/tmp",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 8,
+  "actors": [
+    {
+      "pid": 5981,
+      "ppid": 5972,
+      "pgid": 5981,
+      "start": "Mon Nov 23 21:30:01 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 5993,
+      "ppid": 5981,
+      "pgid": 5993,
+      "start": "Mon Nov 23 21:30:01 2026",
+      "program": "(chrome-headless-)"
+    },
+    {
+      "pid": 5995,
+      "ppid": 5993,
+      "pgid": 5993,
+      "start": "Mon Nov 23 21:30:01 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 5996,
+      "ppid": 5993,
+      "pgid": 5993,
+      "start": "Mon Nov 23 21:30:01 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 5999,
+      "ppid": 5993,
+      "pgid": 5993,
+      "start": "Mon Nov 23 21:30:01 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 6020,
+      "ppid": 5981,
+      "pgid": 5981,
+      "start": "Mon Nov 23 21:30:02 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 6030,
+      "ppid": 5981,
+      "pgid": 6030,
+      "start": "Mon Nov 23 21:30:02 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 6182,
+      "ppid": 5981,
+      "pgid": 5981,
+      "start": "Mon Nov 23 21:30:17 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-detail-metadata-appearance-2bdzqJ/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-detail-metadata-appearance-2bdzqJ/stderr.log"
+}
