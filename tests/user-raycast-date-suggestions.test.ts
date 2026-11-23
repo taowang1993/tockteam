@@ -230,3 +230,74 @@ test('a valid phrase outside the allowed dates has a range error rather than a s
   assert.equal(f.date.commit(), false); assert.deepEqual(f.chosen, [])
   assert.equal(f.date.error(), 'The date is outside the allowed range.')
 })
+
+function dateLayout(f: ReturnType<typeof fixture>, panel: HTMLElement, fieldTop: number, naturalHeight: () => number, windowHeight = 475) {
+  const { window } = f.dom
+  Object.defineProperties(window, { innerHeight: { value: windowHeight }, innerWidth: { value: 750 } })
+  const field = f.date.control.parentElement!
+  field.getBoundingClientRect = () => new window.DOMRect(40, fieldTop, 360, 32)
+  // JSDOM has no layout engine. Model the popup's border box and its scrollable content separately.
+  Object.defineProperty(panel, 'scrollHeight', { get: () => naturalHeight() - 2 })
+  panel.getBoundingClientRect = () => new window.DOMRect(parseFloat(panel.style.left), parseFloat(panel.style.top),
+    parseFloat(panel.style.width), Math.min(naturalHeight(), parseFloat(panel.style.maxHeight || 'Infinity')))
+  return field
+}
+
+test('the full date suggestions leave the field visible when the larger space is below', t => {
+  const f = fixture(t), panel = f.document.querySelector<HTMLElement>('[data-slot="date-suggestions"]')!
+  const field = dateLayout(f, panel, 150, () => 16 + f.rows().length * 32)
+  f.date.control.focus()
+  f.key('ArrowDown')
+  const bounds = panel.getBoundingClientRect()
+  assert.equal(bounds.top, field.getBoundingClientRect().bottom + 4)
+  assert.equal(bounds.bottom, f.dom.window.innerHeight - 8)
+  assert.equal(f.document.activeElement, f.date.control)
+  f.key('ArrowUp'); f.key('Enter')
+  assert.equal(f.chosen.length, 1)
+})
+
+test('an open date suggestion list returns below the field after its allowed dates narrow', t => {
+  const f = fixture(t), panel = f.document.querySelector<HTMLElement>('[data-slot="date-suggestions"]')!
+  const field = dateLayout(f, panel, 330, () => 16 + f.rows().length * 32)
+  f.date.control.focus()
+  f.date.open()
+  assert.ok(panel.getBoundingClientRect().top < field.getBoundingClientRect().top)
+  f.state.min = '2026-10-20'; f.state.max = '2026-10-20'
+  f.date.update()
+  assert.equal(panel.getBoundingClientRect().top, field.getBoundingClientRect().bottom + 4)
+  assert.deepEqual(f.rows().map(row => row.dataset.dateSuggestion), ['none', 'tomorrow'])
+  assert.equal(f.document.activeElement, f.date.control)
+  f.key('ArrowDown'); f.key('Enter')
+  assert.deepEqual(f.chosen, ['2026-10-20'])
+})
+
+test('the calendar uses the larger space above the field in a short launcher', t => {
+  const f = fixture(t), editor = f.document.querySelector<HTMLElement>('[id$="-calendar"]')!
+  const field = dateLayout(f, editor, 270, () => 384)
+  f.document.querySelector<HTMLButtonElement>('[aria-label="Show Calendar for When"]')!.click()
+  const bounds = editor.getBoundingClientRect()
+  assert.equal(bounds.top, 8)
+  assert.equal(bounds.bottom, field.getBoundingClientRect().top - 4)
+  assert.equal(f.date.control.getAttribute('aria-haspopup'), 'grid')
+  assert.equal(f.document.activeElement, f.date.control)
+  f.key('Escape')
+  assert.equal(editor.hidden, true)
+})
+
+test('range feedback repositions the keyboard calendar as it grows and shrinks', t => {
+  const f = fixture(t), editor = f.document.querySelector<HTMLElement>('[id$="-calendar"]')!
+  const feedback = editor.querySelector<HTMLElement>('[role="status"]')!
+  const field = dateLayout(f, editor, 510, () => feedback.hidden ? 380 : 416, 949)
+  f.state.min = '2026-10-20'
+  f.document.querySelector<HTMLButtonElement>('[aria-label="Show Calendar for When"]')!.click()
+  assert.equal(editor.getBoundingClientRect().top, field.getBoundingClientRect().bottom + 4)
+  f.key('Enter')
+  assert.equal(feedback.hidden, false)
+  assert.deepEqual(f.chosen, [])
+  assert.equal(editor.getBoundingClientRect().bottom, field.getBoundingClientRect().top - 4)
+  f.key('ArrowRight')
+  assert.equal(feedback.hidden, true)
+  assert.equal(editor.getBoundingClientRect().top, field.getBoundingClientRect().bottom + 4)
+  f.key('Enter')
+  assert.deepEqual(f.chosen, ['2026-10-20'])
+})

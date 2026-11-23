@@ -1,6 +1,7 @@
 import { parseUserRaycastDateExpression, userRaycastDateSuggestions, type UserRaycastDateExpressionContext, type UserRaycastDateSuggestion } from './user-raycast-date-expression.ts'
 import { isUserRaycastCalendarDay, userRaycastDate } from './user-raycast-date.ts'
 import { createUserRaycastCalendar } from './user-raycast-calendar-renderer.ts'
+import { placeUserRaycastFieldPopup } from './user-raycast-field-popup.ts'
 
 export type UserRaycastDateControlOptions = {
   label(): string
@@ -76,9 +77,10 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu
     if (!disposed) { reset(); update(); if (restore && enabled()) control.focus() }
     return true
   }
+  const placeCalendar = () => placeUserRaycastFieldPopup(line, editor, 400, 420, 'left')
   const dateCalendar = createUserRaycastCalendar(document, {
     label: options.label, context, value: read, fullDay: () => input.type === 'date', current: enabled, disabled: options.disabled,
-    choose: value => select({ id: 'calendar', title: display(value), value }), close,
+    choose: value => select({ id: 'calendar', title: display(value), value }), close, reposition: placeCalendar,
     highlight: id => { if (id) control.setAttribute('aria-activedescendant', id); else control.removeAttribute('aria-activedescendant') },
   })
   editor.prepend(dateCalendar.element); calendar.setAttribute('aria-controls', dateCalendar.id); calendar.setAttribute('aria-haspopup', 'grid')
@@ -119,18 +121,12 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu
       list.append(button); buttons.push(button)
     }
     status.textContent = choices.length ? '' : 'No Matching Dates'; status.hidden = Boolean(choices.length); highlight()
-  }
-  const place = (popup: HTMLElement, preferredHeight: number): void => {
-    const bounds = line.getBoundingClientRect(), viewport = document.defaultView!, width = Math.min(400, Math.max(0, viewport.innerWidth - 16)), height = Math.min(preferredHeight, Math.max(0, viewport.innerHeight - 16))
-    popup.style.width = width + 'px'; popup.style.maxHeight = height + 'px'
-    const measured = Math.min(popup.scrollHeight || height, height)
-    popup.style.left = Math.max(8, Math.min(bounds.left, viewport.innerWidth - width - 8)) + 'px'
-    popup.style.top = (bounds.bottom + measured + 8 <= viewport.innerHeight ? bounds.bottom + 4 : Math.max(8, bounds.top - measured - 4)) + 'px'
+    placeUserRaycastFieldPopup(line, panel, 400, 320, 'left')
   }
   const open = (): void => {
     if (!enabled()) return
     if (!opened) { snapshotNow ??= options.context().now; highlighted = 0 }
-    opened = true; calendarOpened = false; dateCalendar.close(); visibility(); paint(); place(panel, 320)
+    opened = true; calendarOpened = false; dateCalendar.close(); visibility(); paint()
   }
   const update = (): void => {
     if (disposed) return
@@ -141,7 +137,7 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu
     control.placeholder = opened ? 'Enter date expression such as: tomorrow at 10' : display(read())
     if (!enabled()) close(false)
     else if (opened) paint()
-    else if (calendarOpened) dateCalendar.update()
+    else if (calendarOpened) { dateCalendar.update(); placeCalendar() }
   }
   control.addEventListener('click', open)
   const edited = (): void => { if (!enabled()) return; snapshotNow = options.context().now; highlighted = 0; options.changed(); open() }
@@ -165,7 +161,7 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu
   calendar.addEventListener('click', () => {
     if (!enabled()) return
     if (calendarOpened) { close(true); return }
-    reset(); snapshotNow = options.context().now; calendarOpened = true; visibility(); dateCalendar.open(); place(editor, 420); control.focus()
+    reset(); snapshotNow = options.context().now; calendarOpened = true; visibility(); dateCalendar.open(); placeCalendar(); control.focus()
   })
   input.addEventListener('input', () => { if (enabled()) { control.value = ''; snapshotNow = undefined; update(); options.changed() } })
   const within = (element: HTMLElement, target: EventTarget | null): boolean => target instanceof document.defaultView!.Node && element.contains(target)

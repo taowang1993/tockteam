@@ -1,6 +1,7 @@
 import { Check, ChevronDown, X, type IconNode } from 'lucide'
 import { isUserRaycastFieldValue, type UserRaycastFieldEvent } from './user-raycast-contract.ts'
 import { createUserRaycastDropdownIcon } from './user-raycast-dropdown-icon-renderer.ts'
+import { placeUserRaycastFieldPopup } from './user-raycast-field-popup.ts'
 import type { UserRaycastDateControl } from './user-raycast-date-renderer.ts'
 
 export type UserRaycastFieldNode = { type: string; props: Record<string, string | number | boolean | null | readonly string[]>; children: Array<UserRaycastFieldNode | string> }
@@ -157,18 +158,7 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     else search.removeAttribute('aria-activedescendant')
   }
   const placePanel = (): void => {
-    const viewport = document.defaultView!
-    const bounds = (form ? control : trigger).getBoundingClientRect()
-    const inset = 8, gap = 4
-    const below = Math.max(0, viewport.innerHeight - inset - bounds.bottom - gap)
-    const above = Math.max(0, bounds.top - gap - inset)
-    const width = Math.min(360, Math.max(0, viewport.innerWidth - 2 * inset))
-    panel.style.width = `${width}px`
-    panel.style.left = `${Math.max(inset, Math.min(bounds.right - width, viewport.innerWidth - width - inset))}px`
-    panel.style.maxHeight = `${Math.min(320, Math.max(above, below))}px`
-    const height = panel.getBoundingClientRect().height
-    const opensUp = height > below && above > below
-    panel.style.top = `${opensUp ? bounds.top - gap - height : bounds.bottom + gap}px`
+    const opensUp = placeUserRaycastFieldPopup(form ? control : trigger, panel, 360, 320, 'right')
     chevron.style.transform = opensUp ? 'rotate(180deg)' : ''
   }
   const paint = (): void => {

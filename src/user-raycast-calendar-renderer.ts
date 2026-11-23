@@ -4,6 +4,7 @@ import type { UserRaycastDateExpressionContext } from './user-raycast-date-expre
 type Options = {
   label(): string; context(): UserRaycastDateExpressionContext; value(): string | null | undefined; fullDay(): boolean
   current(): boolean; disabled(): boolean; choose(value: string): boolean; close(restore: boolean): void; highlight(id: string | undefined): void
+  reposition(): void
 }
 let sequence = 0
 export function createUserRaycastCalendar(document: Document, options: Options) {
@@ -35,7 +36,14 @@ export function createUserRaycastCalendar(document: Document, options: Options) 
   const choose = (day: string): boolean => {
     if (!current()) return false
     const value = userRaycastCalendarValue(day, options.value(), options.context(), options.fullDay())
-    if (value === undefined) { status.textContent = 'This date is outside the allowed range or unavailable at the selected time.'; status.hidden = false; return false }
+    if (value === undefined) {
+      if (status.hidden) {
+        status.textContent = 'This date is outside the allowed range or unavailable at the selected time.'
+        status.hidden = false
+        options.reposition()
+      }
+      return false
+    }
     return options.choose(value)
   }
   const paint = (): void => {
@@ -77,7 +85,11 @@ export function createUserRaycastCalendar(document: Document, options: Options) 
   const move = (count: number, unit: 'day' | 'month'): void => {
     if (!current() || !cursor) return
     const next = userRaycastCalendarShift(cursor, count, unit)
-    if (next) { cursor = next; status.hidden = true; paint() }
+    if (next) {
+      const hadFeedback = !status.hidden
+      cursor = next; status.hidden = true; paint()
+      if (hadFeedback) options.reposition()
+    }
   }
   previous.addEventListener('click', () => move(-1, 'month')); next.addEventListener('click', () => move(1, 'month'))
   return {
