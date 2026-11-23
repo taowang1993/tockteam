@@ -1,0 +1,24 @@
+{
+  "phase": "signed-chooser-search-queued-escape-before",
+  "originalSession": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-chooser-search-queued-escape-before-zkrk7w/session.json",
+    "sha256": "20008241a0295f7bcf472e88637f7e9c5895f2c43dc01882a0ec64c1d2e3e867"
+  },
+  "originalResult": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/observation-efNRTr/result.json",
+    "sha256": "b06d3d0fd47583437558c25664fab48b8795c16bbe907c6346dd2ecd061e3a17"
+  },
+  "originalReturn": {
+    "code": 1,
+    "signal": null
+  },
+  "actorsRetired": 6,
+  "workerStarted": true,
+  "workerRetired": true,
+  "oldProfile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-chooser-search-queued-escape-before-zkrk7w/tmp/browser-profile-PcDgAF",
+  "oldProfileInode": 673078810,
+  "tmpRemoved": true,
+  "profileRemoved": true,
+  "cacheRemovedIfPresent": true,
+  "observedAt": "2026-11-23T16:30:53.956Z"
+}

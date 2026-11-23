@@ -1,0 +1,297 @@
+{
+  "productCommit": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "previousSignedProduct": "8740c9b9aacc1485e763e9101c745e781c90987b",
+  "scope": "An offscreen comparison used the same packaged SDK worker, HTML, CSS, command fixture and controlled lookup replies. It changed only the renderer JavaScript.",
+  "recordedAt": "2026-11-23T16:36:58.171Z",
+  "cases": {
+    "before": {
+      "proof": {
+        "path": "evidence/before-renderer-and-worker.json",
+        "bytes": 320247,
+        "sha256": "b06d3d0fd47583437558c25664fab48b8795c16bbe907c6346dd2ecd061e3a17"
+      },
+      "session": {
+        "path": "evidence/before-processes.json",
+        "bytes": 4799,
+        "sha256": "20008241a0295f7bcf472e88637f7e9c5895f2c43dc01882a0ec64c1d2e3e867"
+      },
+      "renderedJS": "b4e61e7a7653b31820548047371ca2f60cc65fea7e7bbc1e9ed44aa1fd33fcec",
+      "source": "8740c9b9aacc1485e763e9101c745e781c90987b",
+      "projectedFrames": 14,
+      "readyMessages": 1,
+      "navigation": {
+        "priorFrameRevision": 7,
+        "oldNavigationEventId": "navigation-7",
+        "clearSearchEventId": "search",
+        "clearSearchWorkerSendCompleted": true,
+        "clearSearchAcknowledgementAndFrameHeldBeforeEscape": true,
+        "escapeKeydownTrusted": true,
+        "noBackEventBeforeRelease": true,
+        "backEventBeforeRelease": [],
+        "heldFrame": {
+          "type": "patch",
+          "revision": 8,
+          "navigationEventId": "navigation-8",
+          "navigationDepth": 1
+        },
+        "expectedBackEventId": "navigation-8",
+        "actualBackEventId": "navigation-7",
+        "actualBackEventRevision": 8,
+        "backSentAfterRelease": true,
+        "releasedFrames": [
+          {
+            "type": "patch",
+            "revision": 8,
+            "navigationEventId": "navigation-8"
+          }
+        ],
+        "passed": false,
+        "realWorkerEvents": [
+          {
+            "kind": "action",
+            "eventId": "action-0",
+            "revision": 0
+          },
+          {
+            "kind": "action",
+            "eventId": "action-1",
+            "revision": 2
+          },
+          {
+            "kind": "action",
+            "eventId": "action-1",
+            "revision": 3
+          },
+          {
+            "kind": "action",
+            "eventId": "action-66",
+            "revision": 4
+          },
+          {
+            "kind": "searchChanged",
+            "eventId": "search",
+            "revision": 5,
+            "value": "Fixture Application 130"
+          },
+          {
+            "kind": "searchChanged",
+            "eventId": "search",
+            "revision": 6,
+            "value": "No Such Fixture Application"
+          },
+          {
+            "kind": "searchChanged",
+            "eventId": "search",
+            "revision": 7,
+            "value": ""
+          },
+          {
+            "kind": "action",
+            "eventId": "navigation-7",
+            "revision": 8
+          }
+        ]
+      },
+      "actorCount": 6,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "privateTmpRemovedInSupervisor": false,
+      "cleanup": {
+        "path": "evidence/before-cleanup.json",
+        "bytes": 1845,
+        "sha256": "9cd6d1db2e06dc575fa7d0142559885404f6e242c7915f097c7794c16a12dc5a"
+      }
+    },
+    "after": {
+      "proof": {
+        "path": "evidence/after-renderer-and-worker.json",
+        "bytes": 393602,
+        "sha256": "cae4b418aca5745eb73cc4be95340fc2fa6036e28c0186e3db7799f220f1f45e"
+      },
+      "session": {
+        "path": "evidence/after-processes.json",
+        "bytes": 4362,
+        "sha256": "786da1707ee21baf0575cb3ed6d026c132b9d7a6255969f539dc1acf1a8664bc"
+      },
+      "renderedJS": "8873eebc822e2073018fcf8c0ff3ed786771f0a8b6cb281ef170afffe02c2a02",
+      "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "projectedFrames": 24,
+      "readyMessages": 1,
+      "navigation": {
+        "priorFrameRevision": 7,
+        "oldNavigationEventId": "navigation-7",
+        "clearSearchEventId": "search",
+        "clearSearchWorkerSendCompleted": true,
+        "clearSearchAcknowledgementAndFrameHeldBeforeEscape": true,
+        "escapeKeydownTrusted": true,
+        "noBackEventBeforeRelease": true,
+        "backEventBeforeRelease": [],
+        "heldFrame": {
+          "type": "patch",
+          "revision": 8,
+          "navigationEventId": "navigation-8",
+          "navigationDepth": 1
+        },
+        "expectedBackEventId": "navigation-8",
+        "actualBackEventId": "navigation-8",
+        "actualBackEventRevision": 8,
+        "backSentAfterRelease": true,
+        "releasedFrames": [
+          {
+            "type": "patch",
+            "revision": 8,
+            "navigationEventId": "navigation-8"
+          }
+        ],
+        "passed": true,
+        "realWorkerEvents": [
+          {
+            "kind": "action",
+            "eventId": "action-0",
+            "revision": 0
+          },
+          {
+            "kind": "action",
+            "eventId": "action-1",
+            "revision": 2
+          },
+          {
+            "kind": "action",
+            "eventId": "action-1",
+            "revision": 3
+          },
+          {
+            "kind": "action",
+            "eventId": "action-66",
+            "revision": 4
+          },
+          {
+            "kind": "searchChanged",
+            "eventId": "search",
+            "revision": 5,
+            "value": "Fixture Application 130"
+          },
+          {
+            "kind": "searchChanged",
+            "eventId": "search",
+            "revision": 6,
+            "value": "No Such Fixture Application"
+          },
+          {
+            "kind": "searchChanged",
+            "eventId": "search",
+            "revision": 7,
+            "value": ""
+          },
+          {
+            "kind": "action",
+            "eventId": "navigation-8",
+            "revision": 8
+          }
+        ]
+      },
+      "actorCount": 6,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "privateTmpRemovedInSupervisor": true
+    }
+  },
+  "regressionChecks": {
+    "red": {
+      "which": "red",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/red.tap",
+      "code": 1,
+      "tests": 4,
+      "pass": 0,
+      "fail": 4,
+      "skip": 0,
+      "sha256": "163946b82dbd3647d93b4c52bd259b476d85dbbdbdb28d8f7503c2c67fa3f189",
+      "evidence": {
+        "path": "evidence/red.tap.gz",
+        "bytes": 968,
+        "sha256": "fdc2dc241f03ec562b5529ac1a46cca2ddb168ac65f168a7eabea82af8e477be"
+      }
+    },
+    "green": {
+      "which": "green",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/green.tap",
+      "code": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "sha256": "db85e27fd92b55f0fc3348b86ea9644c02b1094a85af905bd08452fe5fed88eb",
+      "evidence": {
+        "path": "evidence/green.tap",
+        "bytes": 2246,
+        "sha256": "db85e27fd92b55f0fc3348b86ea9644c02b1094a85af905bd08452fe5fed88eb"
+      }
+    },
+    "related": {
+      "which": "related",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/final-related.tap",
+      "code": 0,
+      "tests": 157,
+      "pass": 150,
+      "fail": 0,
+      "skip": 7,
+      "sha256": "ddb4be9e871f2432f463f97a7788de23615f50951d2bb1713684e8548fcb3550",
+      "evidence": {
+        "path": "evidence/related.tap",
+        "bytes": 54938,
+        "sha256": "ddb4be9e871f2432f463f97a7788de23615f50951d2bb1713684e8548fcb3550"
+      }
+    },
+    "owned": {
+      "source": "0e45faec89b50e4439492880c14c3e8d1a58b6d8",
+      "test": "tests/user-raycast-open-with-runtime.test.ts",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/separate-open-with.tap",
+      "sha256": "388771819f91a17c7d6d44da5db54ea062f2cfd9fe865a91b4fbc68440095473",
+      "code": 0,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "cases": 7,
+      "fixtureDirectories": 7,
+      "systemAppsOpened": 0,
+      "evidence": {
+        "path": "evidence/open-with-callbacks.tap",
+        "bytes": 5284,
+        "sha256": "388771819f91a17c7d6d44da5db54ea062f2cfd9fe865a91b4fbc68440095473"
+      }
+    }
+  },
+  "typecheck": {
+    "typescript": "6.0.3",
+    "projectFiles": 1636,
+    "diagnostics": 0,
+    "candidates": [
+      "src/user-raycast-renderer.ts",
+      "tests/user-raycast-navigation-renderer.test.ts"
+    ],
+    "base": "0e45faec89b50e4439492880c14c3e8d1a58b6d8",
+    "session": {
+      "session": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-typecheck-YboDTJ/session.json",
+      "sha256": "3e86655c314ff67ee4d5d8d08e5785a4475cc873a06a84bf246549f08c7949b0"
+    }
+  },
+  "recordingAttempt": {
+    "path": "evidence/recorder-attempt.json",
+    "bytes": 3752,
+    "sha256": "f79e6c8140121ee3c4495fa1c3110cb03686f9846694dc70191bcce7b1a41ca9"
+  },
+  "previousChooserFrameCountCorrection": {
+    "previousProof": ".beads/reports/2026-11-23-raycast-open-with-paging/proof.json",
+    "originalField": "readyFrames",
+    "deliveredFrames": 23,
+    "readyMessages": 1
+  },
+  "relatedDistinctPassing": 157,
+  "packageSignedAtThisSource": false,
+  "installedAtThisSource": false,
+  "physicalKeyboardTested": false
+}

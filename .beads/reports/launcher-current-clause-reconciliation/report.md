@@ -1,5 +1,9 @@
 # Current Clause Reconciliation
 
+## November 24, 2026
+
+Back and Escape now wait for the pending search update and use the current Back action on the same command screen. All 157 related tests passed. [Queued navigation](../2026-11-24-raycast-queued-navigation/report.md)
+
 ## November 23, 2026
 
 With 131 test applications, the signed Open With chooser displayed pages of 64, 64 and 3, found the final entry by name, and recovered from a failed lookup through Try Again. [Open With results](../2026-11-23-raycast-open-with-paging/report.md)

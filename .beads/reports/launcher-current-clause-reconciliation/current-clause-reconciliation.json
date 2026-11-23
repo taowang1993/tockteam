@@ -4882,6 +4882,24 @@
       },
       "observation": "With 131 test applications, the signed Open With chooser displayed pages of 64, 64 and 3, found the final entry by name, and recovered from a failed lookup through Try Again.",
       "limit": "The signed SDK child and signed renderer used a private catalog provider and a page-scoped launcher bridge. Operating-system discovery, physical input and VoiceOver are separate."
+    },
+    "back-after-pending-search": {
+      "tier": "source-renderer-with-signed-worker",
+      "status": "verified-in-listed-scenes",
+      "sourceRevision": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "signedWorkerAt": "8740c9b9aacc1485e763e9101c745e781c90987b",
+      "clauses": [
+        45,
+        55,
+        56
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-queued-navigation/proof.json",
+        "bytes": 10956,
+        "sha256": "55bb788958afeeca0a8e9fb174673e6354bf789ef606efb4dae37b104d5e09ab"
+      },
+      "observation": "Back and Escape now wait for the pending search update and use the current Back action on the same command screen.",
+      "limit": "Offscreen input and a controlled provider. The rebuilt renderer ran with the previously signed SDK."
     }
   },
   "clauses": [
@@ -7947,7 +7965,8 @@
         ]
       },
       "otherReceipts": [
-        "signed-open-with-controlled-catalog"
+        "signed-open-with-controlled-catalog",
+        "back-after-pending-search"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8597,7 +8616,9 @@
           "current-installed-accessible-form-choices-2026-11-22"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "back-after-pending-search"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -8665,7 +8686,9 @@
           "earlier-installed-detail-media"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "back-after-pending-search"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -16947,11 +16970,9 @@
     "physicalKeyboardAndSpokenVoiceOverComplete": false,
     "fullGoalAccepted": false,
     "latestProductSource": {
-      "source": "8740c9b9aacc1485e763e9101c745e781c90987b",
+      "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
       "receipts": [
-        "fallback-pointer-during-search-composition",
-        "signed-mac-fallback-composition",
-        "fallback-pointer-8740-source-suite"
+        "back-after-pending-search"
       ],
       "signedMacPackageAt": "8740c9b9aacc1485e763e9101c745e781c90987b",
       "installedAtThisSource": false
@@ -17139,7 +17160,37 @@
         "empty"
       ],
       "nativeOpens": 0,
-      "systemApplicationCatalogUsed": false
+      "systemApplicationCatalogUsed": false,
+      "deliveredFrames": 23,
+      "readyMessages": 1
+    },
+    "queuedNavigation": {
+      "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "proof": {
+        "path": ".beads/reports/2026-11-24-raycast-queued-navigation/proof.json",
+        "bytes": 10956,
+        "sha256": "55bb788958afeeca0a8e9fb174673e6354bf789ef606efb4dae37b104d5e09ab"
+      },
+      "renderer": {
+        "baseline": "b4e61e7a7653b31820548047371ca2f60cc65fea7e7bbc1e9ed44aa1fd33fcec",
+        "candidate": "8873eebc822e2073018fcf8c0ff3ed786771f0a8b6cb281ef170afffe02c2a02"
+      },
+      "relatedDistinctPassing": 157,
+      "typescriptDiagnostics": 0,
+      "originalFrames": {
+        "revision": 8,
+        "eventId": "navigation-7"
+      },
+      "correctedFrames": {
+        "revision": 8,
+        "eventId": "navigation-8"
+      },
+      "previousChooserFrameCountCorrection": {
+        "previousProof": ".beads/reports/2026-11-23-raycast-open-with-paging/proof.json",
+        "originalField": "readyFrames",
+        "deliveredFrames": 23,
+        "readyMessages": 1
+      }
     }
   }
 }

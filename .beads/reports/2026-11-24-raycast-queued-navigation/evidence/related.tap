@@ -1,0 +1,1035 @@
+TAP version 13
+# Subtest: No Results Escape first clears the search and then closes only the action panel
+ok 1 - No Results Escape first clears the search and then closes only the action panel
+  ---
+  duration_ms: 95.396208
+  type: 'test'
+  ...
+# Subtest: action panel keyboard handling leaves native editing, IME composition, and repeated shortcuts alone
+ok 2 - action panel keyboard handling leaves native editing, IME composition, and repeated shortcuts alone
+  ---
+  duration_ms: 17.66125
+  type: 'test'
+  ...
+# Subtest: detached action results cannot run after a view revision, selected row change, or screen change
+ok 3 - detached action results cannot run after a view revision, selected row change, or screen change
+  ---
+  duration_ms: 23.352584
+  type: 'test'
+  ...
+# Subtest: a held action cannot be duplicated or reopen the panel, and panel focus stays owned
+ok 4 - a held action cannot be duplicated or reopen the panel, and panel focus stays owned
+  ---
+  duration_ms: 16.025166
+  type: 'test'
+  ...
+# Subtest: search preserves section boundaries while flattening nested groups and retaining loose actions
+ok 5 - search preserves section boundaries while flattening nested groups and retaining loose actions
+  ---
+  duration_ms: 15.980167
+  type: 'test'
+  ...
+# Subtest: fieldFocused stale refusal belongs to its rendered revision (newer-frame-first, direct)
+ok 6 - fieldFocused stale refusal belongs to its rendered revision (newer-frame-first, direct)
+  ---
+  duration_ms: 92.498542
+  type: 'test'
+  ...
+# Subtest: fieldFocused stale refusal belongs to its rendered revision (newer-frame-first, IPC)
+ok 7 - fieldFocused stale refusal belongs to its rendered revision (newer-frame-first, IPC)
+  ---
+  duration_ms: 17.246208
+  type: 'test'
+  ...
+# Subtest: fieldFocused stale refusal belongs to its rendered revision (rejection-first, direct)
+ok 8 - fieldFocused stale refusal belongs to its rendered revision (rejection-first, direct)
+  ---
+  duration_ms: 14.864959
+  type: 'test'
+  ...
+# Subtest: fieldFocused stale refusal belongs to its rendered revision (rejection-first, IPC)
+ok 9 - fieldFocused stale refusal belongs to its rendered revision (rejection-first, IPC)
+  ---
+  duration_ms: 12.979333
+  type: 'test'
+  ...
+# Subtest: fieldFocused stale refusal belongs to its rendered revision (same-frame, direct)
+ok 10 - fieldFocused stale refusal belongs to its rendered revision (same-frame, direct)
+  ---
+  duration_ms: 13.858209
+  type: 'test'
+  ...
+# Subtest: fieldFocused stale refusal belongs to its rendered revision (same-frame, IPC)
+ok 11 - fieldFocused stale refusal belongs to its rendered revision (same-frame, IPC)
+  ---
+  duration_ms: 13.88175
+  type: 'test'
+  ...
+# Subtest: fieldBlurred stale refusal belongs to its rendered revision (newer-frame-first, direct)
+ok 12 - fieldBlurred stale refusal belongs to its rendered revision (newer-frame-first, direct)
+  ---
+  duration_ms: 17.03025
+  type: 'test'
+  ...
+# Subtest: fieldBlurred stale refusal belongs to its rendered revision (newer-frame-first, IPC)
+ok 13 - fieldBlurred stale refusal belongs to its rendered revision (newer-frame-first, IPC)
+  ---
+  duration_ms: 13.091
+  type: 'test'
+  ...
+# Subtest: fieldBlurred stale refusal belongs to its rendered revision (rejection-first, direct)
+ok 14 - fieldBlurred stale refusal belongs to its rendered revision (rejection-first, direct)
+  ---
+  duration_ms: 14.849
+  type: 'test'
+  ...
+# Subtest: fieldBlurred stale refusal belongs to its rendered revision (rejection-first, IPC)
+ok 15 - fieldBlurred stale refusal belongs to its rendered revision (rejection-first, IPC)
+  ---
+  duration_ms: 18.462458
+  type: 'test'
+  ...
+# Subtest: fieldBlurred stale refusal belongs to its rendered revision (same-frame, direct)
+ok 16 - fieldBlurred stale refusal belongs to its rendered revision (same-frame, direct)
+  ---
+  duration_ms: 16.992875
+  type: 'test'
+  ...
+# Subtest: fieldBlurred stale refusal belongs to its rendered revision (same-frame, IPC)
+ok 17 - fieldBlurred stale refusal belongs to its rendered revision (same-frame, IPC)
+  ---
+  duration_ms: 17.811709
+  type: 'test'
+  ...
+# Subtest: an admitted fieldFocused callback failure survives its own newer projection (newer-frame-first)
+ok 18 - an admitted fieldFocused callback failure survives its own newer projection (newer-frame-first)
+  ---
+  duration_ms: 12.939708
+  type: 'test'
+  ...
+# Subtest: an admitted fieldFocused callback failure survives its own newer projection (rejection-first)
+ok 19 - an admitted fieldFocused callback failure survives its own newer projection (rejection-first)
+  ---
+  duration_ms: 10.905542
+  type: 'test'
+  ...
+# Subtest: an admitted fieldBlurred callback failure survives its own newer projection (newer-frame-first)
+ok 20 - an admitted fieldBlurred callback failure survives its own newer projection (newer-frame-first)
+  ---
+  duration_ms: 9.253333
+  type: 'test'
+  ...
+# Subtest: an admitted fieldBlurred callback failure survives its own newer projection (rejection-first)
+ok 21 - an admitted fieldBlurred callback failure survives its own newer projection (rejection-first)
+  ---
+  duration_ms: 11.81
+  type: 'test'
+  ...
+# Subtest: a rejected edit remains visible with its draft when a newer projection arrives
+ok 22 - a rejected edit remains visible with its draft when a newer projection arrives
+  ---
+  duration_ms: 17.282875
+  type: 'test'
+  ...
+# Subtest: native form patches preserve a pending draft, caret and focus and submit only after the edit finishes
+ok 23 - native form patches preserve a pending draft, caret and focus and submit only after the edit finishes
+  ---
+  duration_ms: 12.32225
+  type: 'test'
+  ...
+# Subtest: native sectioned dropdown preserves a pending selection and focus across option updates before submitting
+ok 24 - native sectioned dropdown preserves a pending selection and focus across option updates before submitting
+  ---
+  duration_ms: 30.646
+  type: 'test'
+  ...
+# Subtest: tag selections preserve selection order and pending arrays across patches and keyboard submission
+ok 25 - tag selections preserve selection order and pending arrays across patches and keyboard submission
+  ---
+  duration_ms: 40.068084
+  type: 'test'
+  ...
+# Subtest: removing choices during a pending edit does not erase accepted selections or their labels
+ok 26 - removing choices during a pending edit does not erase accepted selections or their labels
+  ---
+  duration_ms: 21.440209
+  type: 'test'
+  ...
+# Subtest: local picker search matches titles, keywords and default sections without erasing selected values
+ok 27 - local picker search matches titles, keywords and default sections without erasing selected values
+  ---
+  duration_ms: 22.736292
+  type: 'test'
+  ...
+# Subtest: remote dropdown queries keep their draft and selection through loading patches and pending submission
+ok 28 - remote dropdown queries keep their draft and selection through loading patches and pending submission
+  ---
+  duration_ms: 27.009833
+  type: 'test'
+  ...
+# Subtest: throttled picker search coalesces typing, flushes before submit and cancels on teardown
+ok 29 - throttled picker search coalesces typing, flushes before submit and cancels on teardown
+  ---
+  duration_ms: 374.330959
+  type: 'test'
+  ...
+# Subtest: a successful search cannot acknowledge a failed selection edit
+ok 30 - a successful search cannot acknowledge a failed selection edit
+  ---
+  duration_ms: 23.493583
+  type: 'test'
+  ...
+# Subtest: accepted controlled selections remain represented after pending callbacks remove their choices
+ok 31 - accepted controlled selections remain represented after pending callbacks remove their choices
+  ---
+  duration_ms: 15.811916
+  type: 'test'
+  ...
+# Subtest: throttled search survives a full callback queue and submission waits for its accepted query
+ok 32 - throttled search survives a full callback queue and submission waits for its accepted query
+  ---
+  duration_ms: 391.863334
+  type: 'test'
+  ...
+# Subtest: throttled queries run once when idle and unmounted queries never reach the next view
+ok 33 - throttled queries run once when idle and unmounted queries never reach the next view
+  ---
+  duration_ms: 719.785667
+  type: 'test'
+  ...
+# Subtest: IME composition neither submits nor searches until the completed text is committed once
+ok 34 - IME composition neither submits nor searches until the completed text is committed once
+  ---
+  duration_ms: 16.841625
+  type: 'test'
+  ...
+# Subtest: empty remote search results announce absence without erasing the selected language
+ok 35 - empty remote search results announce absence without erasing the selected language
+  ---
+  duration_ms: 19.179458
+  type: 'test'
+  ...
+# Subtest: undocumented filtering flags cannot disable local tag title search or enable keyword matching
+ok 36 - undocumented filtering flags cannot disable local tag title search or enable keyword matching
+  ---
+  duration_ms: 13.795875
+  type: 'test'
+  ...
+# Subtest: duplicate section titles remain separate and refresh their labels without replacing controls
+ok 37 - duplicate section titles remain separate and refresh their labels without replacing controls
+  ---
+  duration_ms: 15.395708
+  type: 'test'
+  ...
+# Subtest: empty choice fields remain typed and detached selectors cannot send after a replacement
+ok 38 - empty choice fields remain typed and detached selectors cannot send after a replacement
+  ---
+  duration_ms: 12.195958
+  type: 'test'
+  ...
+# Subtest: password, textarea and checkbox use native typed controls and keyboard submission
+ok 39 - password, textarea and checkbox use native typed controls and keyboard submission
+  ---
+  duration_ms: 17.864209
+  type: 'test'
+  ...
+# Subtest: submitting a form with a field error focuses the field and allows a corrected retry
+ok 40 - submitting a form with a field error focuses the field and allows a corrected retry
+  ---
+  duration_ms: 12.31125
+  type: 'test'
+  ...
+# Subtest: focus requests wait for action completion and failed submission can be tried again
+ok 41 - focus requests wait for action completion and failed submission can be tried again
+  ---
+  duration_ms: 13.07
+  type: 'test'
+  ...
+# Subtest: slow field callbacks apply bounded native backpressure without losing accepted edits
+ok 42 - slow field callbacks apply bounded native backpressure without losing accepted edits
+  ---
+  duration_ms: 27.858167
+  type: 'test'
+  ...
+# Subtest: detached controls from an older command cannot send edits or actions to its replacement
+ok 43 - detached controls from an older command cannot send edits or actions to its replacement
+  ---
+  duration_ms: 11.619709
+  type: 'test'
+  ...
+# Subtest: current, legacy and hook pushes own a zero-argument return callback and await it before Back completes
+ok 44 - current, legacy and hook pushes own a zero-argument return callback and await it before Back completes
+  ---
+  duration_ms: 1413.8965
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-RJiqks dev=16777234 ino=673029799
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-kZymoc dev=16777234 ino=673030704
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-2ireWu dev=16777234 ino=673032509
+# Retired owned runtime children: 71374
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-RJiqks dev=16777234 ino=673029799
+# Retired owned runtime children: 71403
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-kZymoc dev=16777234 ino=673030704
+# Retired owned runtime children: 71421
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-2ireWu dev=16777234 ino=673032509
+# Subtest: a return callback can push a fresh replacement without inheriting the retired view search
+ok 45 - a return callback can push a fresh replacement without inheriting the retired view search
+  ---
+  duration_ms: 464.875958
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-OxOVJg dev=16777234 ino=673034360
+# Retired owned runtime children: 71453
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-OxOVJg dev=16777234 ino=673034360
+# Subtest: recursive pop retires its own callback once without removing the next mounted screen
+ok 46 - recursive pop retires its own callback once without removing the next mounted screen
+  ---
+  duration_ms: 437.227041
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-1wXiL1 dev=16777234 ino=673036162
+# Retired owned runtime children: 71469
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-1wXiL1 dev=16777234 ino=673036162
+# Subtest: popToRoot starts callbacks top-down, awaits failure, retains the completed root and does not replay them
+ok 47 - popToRoot starts callbacks top-down, awaits failure, retains the completed root and does not replay them
+  ---
+  duration_ms: 443.531875
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-ZkzpnX dev=16777234 ino=673037965
+# Retired owned runtime children: 71486
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-ZkzpnX dev=16777234 ino=673037965
+# Subtest: field-triggered returns await their callback before acknowledging or reporting its failure
+ok 48 - field-triggered returns await their callback before acknowledging or reporting its failure
+  ---
+  duration_ms: 1760.606583
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-m7YdEy dev=16777234 ino=673039768
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-XSQyS6 dev=16777234 ino=673041573
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-7sC4xn dev=16777234 ino=673043424
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-xsLDiM dev=16777234 ino=673045277
+# Retired owned runtime children: 71514
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-m7YdEy dev=16777234 ino=673039768
+# Retired owned runtime children: 71533
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-XSQyS6 dev=16777234 ino=673041573
+# Retired owned runtime children: 71548
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-7sC4xn dev=16777234 ino=673043424
+# Retired owned runtime children: 71563
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-xsLDiM dev=16777234 ino=673045277
+# Subtest: closing during a return callback stops pending work and rejects its retired navigation handle
+ok 49 - closing during a return callback stops pending work and rejects its retired navigation handle
+  ---
+  duration_ms: 418.304417
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-eZhV0m dev=16777234 ino=673047127
+# Retired owned runtime children: 71579
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-eZhV0m dev=16777234 ino=673047127
+# Subtest: malformed callbacks and the per-event 256-callback boundary fail explicitly without leaking screens
+ok 50 - malformed callbacks and the per-event 256-callback boundary fail explicitly without leaking screens
+  ---
+  duration_ms: 468.904666
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-wdz92j dev=16777234 ino=673048931
+# Retired owned runtime children: 71607
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-wdz92j dev=16777234 ino=673048931
+# Subtest: an awaited return callback keeps the original action native identity and never replays an acknowledged copy after failure
+ok 51 - an awaited return callback keeps the original action native identity and never replays an acknowledged copy after failure
+  ---
+  duration_ms: 449.113
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-SRx5YW dev=16777234 ino=673050733
+# Retired owned runtime children: 71623
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-SRx5YW dev=16777234 ino=673050733
+# Subtest: asynchronous return callbacks queued during settlement are also drained before the action outcome
+ok 52 - asynchronous return callbacks queued during settlement are also drained before the action outcome
+  ---
+  duration_ms: 421.499917
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-TKni7s dev=16777234 ino=673052547
+# Retired owned runtime children: 71639
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-TKni7s dev=16777234 ino=673052547
+# Subtest: a return callback invoked after its action ends reports its failure instead of becoming an unhandled rejection
+ok 53 - a return callback invoked after its action ends reports its failure instead of becoming an unhandled rejection
+  ---
+  duration_ms: 396.594875
+  type: 'test'
+  ...
+# Owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-nrreiA dev=16777234 ino=673054354
+# Retired owned runtime children: 71658
+# Removed owned runtime fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-chooser-navigation-related-callbacks-LeZyFq/tmp/tockteam-navigation-callbacks-nrreiA dev=16777234 ino=673054354
+# Subtest: Escape clears search, then pops the current screen; only a root Escape closes the command
+ok 54 - Escape clears search, then pops the current screen; only a root Escape closes the command
+  ---
+  duration_ms: 92.706958
+  type: 'test'
+  ...
+# Subtest: Backspace never navigates while editing, while bare Backspace and the Back button share current ownership
+ok 55 - Backspace never navigates while editing, while bare Backspace and the Back button share current ownership
+  ---
+  duration_ms: 18.831125
+  type: 'test'
+  ...
+# Subtest: an ordinary echo preserves the draft; explicit clearing and same-depth replacement reset it
+ok 56 - an ordinary echo preserves the draft; explicit clearing and same-depth replacement reset it
+  ---
+  duration_ms: 15.59775
+  type: 'test'
+  ...
+# Subtest: root Escape remains a Host-owned cancel when an extension action does not complete
+ok 57 - root Escape remains a Host-owned cancel when an extension action does not complete
+  ---
+  duration_ms: 14.332334
+  type: 'test'
+  ...
+# Subtest: a Back control projected during an action becomes usable when its owned outcome arrives
+ok 58 - a Back control projected during an action becomes usable when its owned outcome arrives
+  ---
+  duration_ms: 15.425708
+  type: 'test'
+  ...
+# Subtest: when clearing a search is pending, Escape returns from the original screen
+ok 59 - when clearing a search is pending, Escape returns from the original screen
+  ---
+  duration_ms: 15.26825
+  type: 'test'
+  ...
+# Subtest: when clearing a search is pending, Back returns from the original screen
+ok 60 - when clearing a search is pending, Back returns from the original screen
+  ---
+  duration_ms: 16.249959
+  type: 'test'
+  ...
+# Subtest: when clearing a search is pending, Escape leaves a replacement screen alone
+ok 61 - when clearing a search is pending, Escape leaves a replacement screen alone
+  ---
+  duration_ms: 11.949709
+  type: 'test'
+  ...
+# Subtest: when clearing a search is pending, Back leaves the restored root open
+ok 62 - when clearing a search is pending, Back leaves the restored root open
+  ---
+  duration_ms: 13.895791
+  type: 'test'
+  ...
+# Subtest: when clearing a search is pending, Escape leaves a new command at the same screen key open
+ok 63 - when clearing a search is pending, Escape leaves a new command at the same screen key open
+  ---
+  duration_ms: 17.897167
+  type: 'test'
+  ...
+# Subtest: push and pop preserve mounted root state while only the visible screen owns actions and search
+ok 64 - push and pop preserve mounted root state while only the visible screen owns actions and search
+  ---
+  duration_ms: 450.269208
+  type: 'test'
+  ...
+# Stopped owned process groups: 71412
+# Subtest: clearSearchBar awaits the active search callback and publishes an owned empty query
+ok 65 - clearSearchBar awaits the active search callback and publishes an owned empty query
+  ---
+  duration_ms: 455.247042
+  type: 'test'
+  ...
+# Stopped owned process groups: 71443
+# Subtest: popToRoot retains mounted values and restores or explicitly clears the root search
+ok 66 - popToRoot retains mounted values and restores or explicitly clears the root search
+  ---
+  duration_ms: 464.119166
+  type: 'test'
+  ...
+# Stopped owned process groups: 71459
+# Subtest: the current Back handle pops only its owning screen and rejects reused handles
+ok 67 - the current Back handle pops only its owning screen and rejects reused handles
+  ---
+  duration_ms: 404.683875
+  type: 'test'
+  ...
+# Stopped owned process groups: 71475
+# Subtest: pop followed by push in one action creates a fresh screen rather than reusing its old hooks
+ok 68 - pop followed by push in one action creates a fresh screen rather than reusing its old hooks
+  ---
+  duration_ms: 473.517333
+  type: 'test'
+  ...
+# Stopped owned process groups: 71492
+# Subtest: optional defaults, malformed navigation options and the 32-screen boundary are truthful
+ok 69 - optional defaults, malformed navigation options and the 32-screen boundary are truthful
+  ---
+  duration_ms: 459.686833
+  type: 'test'
+  ...
+# Stopped owned process groups: 71522
+# Subtest: active search callbacks refresh with the mounted screen state rather than its original closure
+ok 70 - active search callbacks refresh with the mounted screen state rather than its original closure
+  ---
+  duration_ms: 439.048625
+  type: 'test'
+  ...
+# Stopped owned process groups: 71538
+# Subtest: clearSearchBar publishes clearing but rejects a failed asynchronous callback instead of reporting success
+ok 71 - clearSearchBar publishes clearing but rejects a failed asynchronous callback instead of reporting success
+  ---
+  duration_ms: 415.292208
+  type: 'test'
+  ...
+# Stopped owned process groups: 71552
+# Subtest: List and Grid publish bounded native filtering rules and searchable keywords without a custom callback
+ok 72 - List and Grid publish bounded native filtering rules and searchable keywords without a custom callback
+  ---
+  duration_ms: 758.641584
+  type: 'test'
+  ...
+# Stopped owned process groups: 71567
+# Stopped owned process groups: 71592
+# Subtest: native collection filtering is implicit off for a custom callback but explicit and legacy rules win
+ok 73 - native collection filtering is implicit off for a custom callback but explicit and legacy rules win
+  ---
+  duration_ms: 2416.778541
+  type: 'test'
+  ...
+# Stopped owned process groups: 71609
+# Stopped owned process groups: 71624
+# Stopped owned process groups: 71638
+# Stopped owned process groups: 71657
+# Stopped owned process groups: 71670
+# Stopped owned process groups: 71680
+# Subtest: a stateful item can update past the projection limit without losing its mounted row or actions
+ok 74 - a stateful item can update past the projection limit without losing its mounted row or actions
+  ---
+  duration_ms: 2030.448416
+  type: 'test'
+  ...
+# Stopped owned process groups: 71689
+# Subtest: visible commit limits preserve bounded rows and actions and report overflow without charging hidden screens
+ok 75 - visible commit limits preserve bounded rows and actions and report overflow without charging hidden screens
+  ---
+  duration_ms: 759.787375
+  type: 'test'
+  ...
+# Stopped owned process groups: 71716
+# Stopped owned process groups: 71732
+# Subtest: selected extensions sharing a bundled name retain their own validated keyword projection
+ok 76 - selected extensions sharing a bundled name retain their own validated keyword projection
+  ---
+  duration_ms: 345.947625
+  type: 'test'
+  ...
+# Stopped owned process groups: 71741
+# Subtest: malformed or oversized collection keywords fail before publishing an inert view
+ok 77 - malformed or oversized collection keywords fail before publishing an inert view
+  ---
+  duration_ms: 1439.349167
+  type: 'test'
+  ...
+# Stopped owned process groups: 71754
+# Stopped owned process groups: 71763
+# Stopped owned process groups: 71772
+# Stopped owned process groups: 71781
+# Subtest: visible List and Grid selection callbacks own bounded IDs, current closures and async failure without native authority
+ok 78 - visible List and Grid selection callbacks own bounded IDs, current closures and async failure without native authority
+  ---
+  duration_ms: 916.43325
+  type: 'test'
+  ...
+# Stopped owned process groups: 71804
+# Stopped owned process groups: 71813
+# Subtest: a waiting item action keeps its mounted identity when a selection callback inserts an earlier action
+ok 79 - a waiting item action keeps its mounted identity when a selection callback inserts an earlier action
+  ---
+  duration_ms: 378.2895
+  type: 'test'
+  ...
+# Stopped owned process groups: 71823
+# Subtest: acknowledged search settles its async visible callback before a selection uses the updated row closure
+ok 80 - acknowledged search settles its async visible callback before a selection uses the updated row closure
+  ---
+  duration_ms: 389.210084
+  type: 'test'
+  ...
+# Stopped owned process groups: 71833
+# Subtest: selection callbacks follow only the visible mounted screen and omitted item IDs retain their instance identity
+ok 81 - selection callbacks follow only the visible mounted screen and omitted item IDs retain their instance identity
+  ---
+  duration_ms: 381.768125
+  type: 'test'
+  ...
+# Stopped owned process groups: 71842
+# Subtest: invalid item identities and malformed selection requests never reach an approved callback
+ok 82 - invalid item identities and malformed selection requests never reach an approved callback
+  ---
+  duration_ms: 2160.064167
+  type: 'test'
+  ...
+# Stopped owned process groups: 71851
+# Stopped owned process groups: 71860
+# Stopped owned process groups: 71869
+# Stopped owned process groups: 71878
+# Stopped owned process groups: 71888
+# Stopped owned process groups: 71897
+# Subtest: a forged native request during selection is rejected before the native callback
+ok 83 - a forged native request during selection is rejected before the native callback
+  ---
+  duration_ms: 361.270833
+  type: 'test'
+  ...
+# Stopped owned process groups: 71906
+# Subtest: a forged native request on a Back event is rejected before the native callback
+ok 84 - a forged native request on a Back event is rejected before the native callback
+  ---
+  duration_ms: 367.437625
+  type: 'test'
+  ...
+# Stopped owned process groups: 71915
+# Subtest: modern and legacy Open With expose the documented defaults without projecting private paths
+ok 85 - modern and legacy Open With expose the documented defaults without projecting private paths
+  ---
+  duration_ms: 0.980292
+  type: 'test'
+  ...
+# Subtest: invalid Open With paths fail before looking up apps or invoking success callbacks
+ok 86 - invalid Open With paths fail before looking up apps or invoking success callbacks
+  ---
+  duration_ms: 1.085791
+  type: 'test'
+  ...
+# Subtest: the shared action proof provides a labeled modern/legacy Open With command
+ok 87 - the shared action proof provides a labeled modern/legacy Open With command
+  ---
+  duration_ms: 0.482375
+  type: 'test'
+  ...
+# Subtest: the shared proof binds finite fake application reads without adding any native capability
+ok 88 - the shared proof binds finite fake application reads without adding any native capability
+  ---
+  duration_ms: 2.383625
+  type: 'test'
+  ...
+# Subtest: modern and legacy choosers wait for selection and native acceptance before invoking onOpen
+ok 89 - modern and legacy choosers wait for selection and native acceptance before invoking onOpen # SKIP Requires a separately authorized owned verification run
+  ---
+  duration_ms: 0.306125
+  type: 'test'
+  ...
+# Subtest: Open With looks up web applications privately and opens only after an application is chosen
+ok 90 - Open With looks up web applications privately and opens only after an application is chosen # SKIP Requires a separately authorized owned verification run
+  ---
+  duration_ms: 0.046542
+  type: 'test'
+  ...
+# Subtest: lookup refusal, opening refusal and callback errors stay retryable without effect replay
+ok 91 - lookup refusal, opening refusal and callback errors stay retryable without effect replay # SKIP Requires a separately authorized owned verification run
+  ---
+  duration_ms: 0.035458
+  type: 'test'
+  ...
+# Subtest: empty and malformed app lists remain honest empty/error states without any native request
+ok 92 - empty and malformed app lists remain honest empty/error states without any native request # SKIP Requires a separately authorized owned verification run
+  ---
+  duration_ms: 0.029459
+  type: 'test'
+  ...
+# Subtest: large app lists page within the action limit and search the entire admitted collection
+ok 93 - large app lists page within the action limit and search the entire admitted collection # SKIP Requires a separately authorized owned verification run
+  ---
+  duration_ms: 0.032917
+  type: 'test'
+  ...
+# Subtest: Back discards a late lookup instead of reopening the chooser over the original screen
+ok 94 - Back discards a late lookup instead of reopening the chooser over the original screen # SKIP Requires a separately authorized owned verification run
+  ---
+  duration_ms: 0.031875
+  type: 'test'
+  ...
+# Subtest: owner close aborts pending chooser reads and refuses late application data
+ok 95 - owner close aborts pending chooser reads and refuses late application data # SKIP Requires a separately authorized owned verification run
+  ---
+  duration_ms: 0.0295
+  type: 'test'
+  ...
+# Subtest: date action activation offers an explicit picker without calling the command until Apply or Clear
+ok 96 - date action activation offers an explicit picker without calling the command until Apply or Clear
+  ---
+  duration_ms: 96.968583
+  type: 'test'
+  ...
+# Subtest: date action Cancel and Escape are inert, while Clear sends a typed null and waits for the callback outcome
+ok 97 - date action Cancel and Escape are inert, while Clear sends a typed null and waits for the callback outcome
+  ---
+  duration_ms: 26.185917
+  type: 'test'
+  ...
+# Subtest: date action day mode has inclusive day bounds and Enter applies only a valid local draft
+ok 98 - date action day mode has inclusive day bounds and Enter applies only a valid local draft
+  ---
+  duration_ms: 28.761208
+  type: 'test'
+  ...
+# Subtest: date action shortcut opens a picker once without invoking its callback or swallowing ordinary typing
+ok 99 - date action shortcut opens a picker once without invoking its callback or swallowing ordinary typing
+  ---
+  duration_ms: 18.156166
+  type: 'test'
+  ...
+# Subtest: date action revision patches and disposal retire the picker and cannot reuse detached controls
+ok 100 - date action revision patches and disposal retire the picker and cannot reuse detached controls
+  ---
+  duration_ms: 16.985125
+  type: 'test'
+  ...
+# Subtest: date action rejected transport re-enables the trigger without replaying a selection
+ok 101 - date action rejected transport re-enables the trigger without replaying a selection
+  ---
+  duration_ms: 14.007125
+  type: 'test'
+  ...
+# Subtest: Form date actions open a local picker and Clear uses action rather than field or submit authority
+ok 102 - Form date actions open a local picker and Clear uses action rather than field or submit authority
+  ---
+  duration_ms: 14.203
+  type: 'test'
+  ...
+# Subtest: List date actions open a local picker and Clear uses action rather than field or submit authority
+ok 103 - List date actions open a local picker and Clear uses action rather than field or submit authority
+  ---
+  duration_ms: 15.826
+  type: 'test'
+  ...
+# Subtest: Grid date actions open a local picker and Clear uses action rather than field or submit authority
+ok 104 - Grid date actions open a local picker and Clear uses action rather than field or submit authority
+  ---
+  duration_ms: 12.908917
+  type: 'test'
+  ...
+# Subtest: date action refuses a nonexistent local daylight-saving time before dispatch
+ok 105 - date action refuses a nonexistent local daylight-saving time before dispatch
+  ---
+  duration_ms: 19.592
+  type: 'test'
+  ...
+# Subtest: a preference chooser returns a draft that is saved only by Save Preferences
+ok 106 - a preference chooser returns a draft that is saved only by Save Preferences
+  ---
+  duration_ms: 86.325583
+  type: 'test'
+  ...
+# Subtest: a pending preference dialog blocks editing and management, and cancel preserves every draft
+ok 107 - a pending preference dialog blocks editing and management, and cancel preserves every draft
+  ---
+  duration_ms: 18.278834
+  type: 'test'
+  ...
+# Subtest: a failed or retargeted preference choice keeps the current fields, drafts and focus
+ok 108 - a failed or retargeted preference choice keeps the current fields, drafts and focus
+  ---
+  duration_ms: 42.251459
+  type: 'test'
+  ...
+# Subtest: disposing preferences clears passwords and discards a late chooser result
+ok 109 - disposing preferences clears passwords and discards a late chooser result
+  ---
+  duration_ms: 13.231625
+  type: 'test'
+  ...
+# Subtest: an installed disabled extension exposes Edit Preferences without enabling, running or switching it
+ok 110 - an installed disabled extension exposes Edit Preferences without enabling, running or switching it
+  ---
+  duration_ms: 13.275792
+  type: 'test'
+  ...
+# Subtest: the editor renders all preference kinds as text and never reveals saved password contents
+ok 111 - the editor renders all preference kinds as text and never reveals saved password contents
+  ---
+  duration_ms: 15.047916
+  type: 'test'
+  ...
+# Subtest: saving sends only changed values with their exact types and keeps an untouched saved password
+ok 112 - saving sends only changed values with their exact types and keeps an untouched saved password
+  ---
+  duration_ms: 15.443833
+  type: 'test'
+  ...
+# Subtest: Reset to Default submits a null patch for that preference
+ok 113 - Reset to Default submits a null patch for that preference
+  ---
+  duration_ms: 10.525333
+  type: 'test'
+  ...
+# Subtest: a pending save blocks editor and management controls, then clears drafts after success
+ok 114 - a pending save blocks editor and management controls, then clears drafts after success
+  ---
+  duration_ms: 10.736042
+  type: 'test'
+  ...
+# Subtest: saving preferences retires the active view and clears its live password input
+ok 115 - saving preferences retires the active view and clears its live password input
+  ---
+  duration_ms: 14.992292
+  type: 'test'
+  ...
+# Subtest: a failed save keeps the exact editor fields, values and focus for retry
+ok 116 - a failed save keeps the exact editor fields, values and focus for retry
+  ---
+  duration_ms: 9.753166
+  type: 'test'
+  ...
+# Subtest: closing preferences clears a password draft
+ok 117 - closing preferences clears a password draft
+  ---
+  duration_ms: 11.565542
+  type: 'test'
+  ...
+# Subtest: disposal ignores a late preferences load
+ok 118 - disposal ignores a late preferences load
+  ---
+  duration_ms: 6.457166
+  type: 'test'
+  ...
+# Subtest: disposal clears a password draft and ignores a late save response
+ok 119 - disposal clears a password draft and ignores a late save response
+  ---
+  duration_ms: 7.886791
+  type: 'test'
+  ...
+# Subtest: switching installations while preferences load ignores the old result
+ok 120 - switching installations while preferences load ignores the old result
+  ---
+  duration_ms: 7.911625
+  type: 'test'
+  ...
+# Subtest: application preferences use a chooser instead of typed paths and can be reset
+ok 121 - application preferences use a chooser instead of typed paths and can be reset
+  ---
+  duration_ms: 9.260208
+  type: 'test'
+  ...
+# Subtest: an empty dropdown value keeps the declared option title
+ok 122 - an empty dropdown value keeps the declared option title
+  ---
+  duration_ms: 10.256167
+  type: 'test'
+  ...
+# Subtest: Escape closes preferences before clearing the hidden command search
+ok 123 - Escape closes preferences before clearing the hidden command search
+  ---
+  duration_ms: 10.042417
+  type: 'test'
+  ...
+# Subtest: an initially empty collection initializes its delayed filter before its first item exists
+ok 124 - an initially empty collection initializes its delayed filter before its first item exists
+  ---
+  duration_ms: 88.638125
+  type: 'test'
+  ...
+# Subtest: List and Grid display their filter, seed its owned choice once, and keep search independent
+ok 125 - List and Grid display their filter, seed its owned choice once, and keep search independent
+  ---
+  duration_ms: 58.539917
+  type: 'test'
+  ...
+# Subtest: the filter uses a decorative Lucide chevron and mutually exclusive Tailwind visibility states
+ok 126 - the filter uses a decorative Lucide chevron and mutually exclusive Tailwind visibility states
+  ---
+  duration_ms: 18.966083
+  type: 'test'
+  ...
+# Subtest: a replacement command never reuses a disposed filter with the same local handle or misses its initial callback
+ok 127 - a replacement command never reuses a disposed filter with the same local handle or misses its initial callback
+  ---
+  duration_ms: 18.90875
+  type: 'test'
+  ...
+# Subtest: an outside pointer dismisses the filter without stealing focus from its target
+ok 128 - an outside pointer dismisses the filter without stealing focus from its target
+  ---
+  duration_ms: 13.68225
+  type: 'test'
+  ...
+# Subtest: closed filter panels remain hidden even when production flex styling overrides the hidden attribute
+ok 129 - closed filter panels remain hidden even when production flex styling overrides the hidden attribute
+  ---
+  duration_ms: 53.537209
+  type: 'test'
+  ...
+# Subtest: controlled filters do not seed a callback and pending choices survive older patches until acknowledged
+ok 130 - controlled filters do not seed a callback and pending choices survive older patches until acknowledged
+  ---
+  duration_ms: 22.390292
+  type: 'test'
+  ...
+# Subtest: filter queries, focus and section identities survive loading patches without becoming main search edits
+ok 131 - filter queries, focus and section identities survive loading patches without becoming main search edits
+  ---
+  duration_ms: 31.028416
+  type: 'test'
+  ...
+# Subtest: keyboard opening, selection, Escape and composition stay owned by the filter rather than collection navigation
+ok 132 - keyboard opening, selection, Escape and composition stay owned by the filter rather than collection navigation
+  ---
+  duration_ms: 27.310917
+  type: 'test'
+  ...
+# Subtest: empty and literal option labels are honest, and detached filters cannot edit a replacement screen
+ok 133 - empty and literal option labels are honest, and detached filters cannot edit a replacement screen
+  ---
+  duration_ms: 19.435833
+  type: 'test'
+  ...
+# Subtest: collection actions wait for filter edits without losing their live handle during an owned redraw
+ok 134 - collection actions wait for filter edits without losing their live handle during an owned redraw
+  ---
+  duration_ms: 17.090625
+  type: 'test'
+  ...
+# Subtest: a queued collection action is refused if its handle, screen or owner retires during a filter edit
+ok 135 - a queued collection action is refused if its handle, screen or owner retires during a filter edit
+  ---
+  duration_ms: 46.741
+  type: 'test'
+  ...
+# Subtest: a filter mounted during an action seeds its initial callback after that action is acknowledged
+ok 136 - a filter mounted during an action seeds its initial callback after that action is acknowledged
+  ---
+  duration_ms: 14.760875
+  type: 'test'
+  ...
+# Subtest: a rejected filter edit can recover without leaving its old failure message visible
+ok 137 - a rejected filter edit can recover without leaving its old failure message visible
+  ---
+  duration_ms: 15.778958
+  type: 'test'
+  ...
+# Subtest: large filters have finite visible option pages and search the whole admitted choice list
+ok 138 - large filters have finite visible option pages and search the whole admitted choice list
+  ---
+  duration_ms: 46.308666
+  type: 'test'
+  ...
+# Subtest: pointer selection and paging retain the query as first responder during control updates
+ok 139 - pointer selection and paging retain the query as first responder during control updates
+  ---
+  duration_ms: 20.509583
+  type: 'test'
+  ...
+# Subtest: owned collection patches never detach the live filter or interrupt its focused query
+ok 140 - owned collection patches never detach the live filter or interrupt its focused query
+  ---
+  duration_ms: 11.895791
+  type: 'test'
+  ...
+# Subtest: hover highlights a choice without detaching the pointer target or losing query focus
+ok 141 - hover highlights a choice without detaching the pointer target or losing query focus
+  ---
+  duration_ms: 13.663916
+  type: 'test'
+  ...
+# Subtest: mounted Back restores the filter query without replaying its initial change callback
+ok 142 - mounted Back restores the filter query without replaying its initial change callback
+  ---
+  duration_ms: 15.812667
+  type: 'test'
+  ...
+# Subtest: closing a view rejects late dropdown interactions without sending more events
+ok 143 - closing a view rejects late dropdown interactions without sending more events
+  ---
+  duration_ms: 10.147625
+  type: 'test'
+  ...
+# Subtest: nested submenu actions stay out of Detail, Form, List, and Grid primary actions
+    # Subtest: Detail
+    ok 1 - Detail
+      ---
+      duration_ms: 107.758042
+      type: 'test'
+      ...
+    # Subtest: Form
+    ok 2 - Form
+      ---
+      duration_ms: 18.077583
+      type: 'test'
+      ...
+    # Subtest: list
+    ok 3 - list
+      ---
+      duration_ms: 14.691291
+      type: 'test'
+      ...
+    # Subtest: grid
+    ok 4 - grid
+      ---
+      duration_ms: 14.924625
+      type: 'test'
+      ...
+    1..4
+ok 144 - nested submenu actions stay out of Detail, Form, List, and Grid primary actions
+  ---
+  duration_ms: 156.423625
+  type: 'test'
+  ...
+# Subtest: accepts exact submenu event shapes across structured-clone and JSON transport
+ok 145 - accepts exact submenu event shapes across structured-clone and JSON transport
+  ---
+  duration_ms: 0.755542
+  type: 'test'
+  ...
+# Subtest: requires exact kind-specific keys and rejects cross-kind values
+ok 146 - requires exact kind-specific keys and rejects cross-kind values
+  ---
+  duration_ms: 0.207083
+  type: 'test'
+  ...
+# Subtest: enforces submenu identifiers, revision bounds, and canonical request sequences
+ok 147 - enforces submenu identifiers, revision bounds, and canonical request sequences
+  ---
+  duration_ms: 0.381834
+  type: 'test'
+  ...
+# Subtest: search values must be own bounded strings measured in UTF-16 code units
+ok 148 - search values must be own bounded strings measured in UTF-16 code units
+  ---
+  duration_ms: 0.09375
+  type: 'test'
+  ...
+# Subtest: keeps ordinary action, search, and field event wire shapes valid
+ok 149 - keeps ordinary action, search, and field event wire shapes valid
+  ---
+  duration_ms: 0.096208
+  type: 'test'
+  ...
+# Subtest: a Detail submenu exposes only its container in the root panel and opens lazy children without action dispatch
+ok 150 - a Detail submenu exposes only its container in the root panel and opens lazy children without action dispatch
+  ---
+  duration_ms: 85.110125
+  type: 'test'
+  ...
+# Subtest: an opened submenu search sends its callback query and retains the result path without collection search
+ok 151 - an opened submenu search sends its callback query and retains the result path without collection search
+  ---
+  duration_ms: 19.368958
+  type: 'test'
+  ...
+# Subtest: a late open callback cannot reopen a dismissed panel or flush its queued search
+ok 152 - a late open callback cannot reopen a dismissed panel or flush its queued search
+  ---
+  duration_ms: 15.064208
+  type: 'test'
+  ...
+# Subtest: the shared callback queue stays bounded and Escape retires queued work before the next action
+ok 153 - the shared callback queue stays bounded and Escape retires queued work before the next action
+  ---
+  duration_ms: 23.458083
+  type: 'test'
+  ...
+1..153
+# tests 157
+# suites 0
+# pass 150
+# fail 0
+# cancelled 0
+# skipped 7
+# todo 0
+# duration_ms 17146.653167
