@@ -1,0 +1,91 @@
+{
+  "phase": "extra-bundled-offline",
+  "configDigest": "c3d01ccf6a6f58f2261b96c08e94bc2db1f21690334f2db16d6ec3f05dab06c2",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-current-offline-checks.mjs",
+  "workerSha256": "fd9e40f5b08f5b2ce49299ad0d0c38110d42d790e19bb8420473e0d8005be44d",
+  "arguments": [
+    "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/preparation.json",
+    "0e3fbdfcaf851fec6d2ee7258ee26ba73984f900aaa2769fe7962a82d80d8ef1",
+    "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.json",
+    "3dd9e3cafe43c5baddb1e7919ece0bb710226cec74799ffd460c0553343ccd24",
+    "ea8fac6da9b79073b2d71bd559c5ce6c9806951093b47102484aa040a5f90c49"
+  ],
+  "started": "2026-11-23T21:32:01.049Z",
+  "ended": "2026-11-23T21:32:03.013Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-extra-bundled-offline-4oLdzx",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-extra-bundled-offline-4oLdzx/tmp",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 8,
+  "actors": [
+    {
+      "pid": 14125,
+      "ppid": 14116,
+      "pgid": 14125,
+      "start": "Tue Nov 24 05:32:01 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 14130,
+      "ppid": 14125,
+      "pgid": 14125,
+      "start": "Tue Nov 24 05:32:01 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 14132,
+      "ppid": 14130,
+      "pgid": 14125,
+      "start": "Tue Nov 24 05:32:01 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 14136,
+      "ppid": 14132,
+      "pgid": 14125,
+      "start": "Tue Nov 24 05:32:01 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 14165,
+      "ppid": 14132,
+      "pgid": 14165,
+      "start": "Tue Nov 24 05:32:01 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 14174,
+      "ppid": 14132,
+      "pgid": 14174,
+      "start": "Tue Nov 24 05:32:01 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 14185,
+      "ppid": 14130,
+      "pgid": 14125,
+      "start": "Tue Nov 24 05:32:02 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 14188,
+      "ppid": 14185,
+      "pgid": 14125,
+      "start": "Tue Nov 24 05:32:02 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-extra-bundled-offline-4oLdzx/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-extra-bundled-offline-4oLdzx/stderr.log"
+}

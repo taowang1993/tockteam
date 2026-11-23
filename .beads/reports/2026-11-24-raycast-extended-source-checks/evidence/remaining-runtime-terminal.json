@@ -1,0 +1,351 @@
+{
+  "phase": "remaining-runtime-cases",
+  "configDigest": "ef03ca76d7ef61e2913aa2d20ce778923911822a2c979393df41929cdc0281f5",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-remaining-runtime-cases.mjs",
+  "workerSha256": "5e0ea522267f546ef20a03a5429b085512fdbf8b33e4a1e268fc5ccf0f98ea1f",
+  "arguments": [],
+  "started": "2026-11-23T21:21:48.794Z",
+  "ended": "2026-11-23T21:22:02.631Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-remaining-runtime-cases-fBiRx5",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-remaining-runtime-cases-fBiRx5/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 46,
+  "actors": [
+    {
+      "pid": 7905,
+      "ppid": 7896,
+      "pgid": 7905,
+      "start": "Tue Nov 24 05:21:48 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7908,
+      "ppid": 7905,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:48 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7910,
+      "ppid": 7908,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:48 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7911,
+      "ppid": 7908,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:48 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7912,
+      "ppid": 7908,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:48 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7913,
+      "ppid": 7908,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:48 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 7917,
+      "ppid": 7910,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:49 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 7918,
+      "ppid": 7912,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:49 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 7919,
+      "ppid": 7911,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:49 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 7932,
+      "ppid": 7911,
+      "pgid": 7932,
+      "start": "Tue Nov 24 05:21:49 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7933,
+      "ppid": 7912,
+      "pgid": 7933,
+      "start": "Tue Nov 24 05:21:49 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7934,
+      "ppid": 7910,
+      "pgid": 7934,
+      "start": "Tue Nov 24 05:21:49 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7941,
+      "ppid": 7913,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:49 2026",
+      "program": "<defunct>"
+    },
+    {
+      "pid": 7956,
+      "ppid": 7913,
+      "pgid": 7956,
+      "start": "Tue Nov 24 05:21:50 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7979,
+      "ppid": 7910,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:51 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 7980,
+      "ppid": 7911,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:51 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 7981,
+      "ppid": 7912,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:51 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 7987,
+      "ppid": 7912,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:51 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 7989,
+      "ppid": 7910,
+      "pgid": 7989,
+      "start": "Tue Nov 24 05:21:51 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7990,
+      "ppid": 7911,
+      "pgid": 7990,
+      "start": "Tue Nov 24 05:21:51 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7992,
+      "ppid": 7912,
+      "pgid": 7992,
+      "start": "Tue Nov 24 05:21:51 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 8006,
+      "ppid": 7913,
+      "pgid": 8006,
+      "start": "Tue Nov 24 05:21:51 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 8025,
+      "ppid": 7912,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:52 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8026,
+      "ppid": 7911,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:52 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8027,
+      "ppid": 7910,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:52 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8033,
+      "ppid": 7911,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:53 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 8034,
+      "ppid": 7912,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:53 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 8037,
+      "ppid": 7911,
+      "pgid": 8037,
+      "start": "Tue Nov 24 05:21:53 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 8038,
+      "ppid": 7912,
+      "pgid": 8038,
+      "start": "Tue Nov 24 05:21:53 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 8047,
+      "ppid": 7905,
+      "pgid": 7905,
+      "start": "Tue Nov 24 05:21:53 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8050,
+      "ppid": 7913,
+      "pgid": 8050,
+      "start": "Tue Nov 24 05:21:53 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 8077,
+      "ppid": 7911,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:54 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8090,
+      "ppid": 7912,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:55 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 8091,
+      "ppid": 7911,
+      "pgid": 8091,
+      "start": "Tue Nov 24 05:21:55 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 8093,
+      "ppid": 7912,
+      "pgid": 8093,
+      "start": "Tue Nov 24 05:21:55 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 8111,
+      "ppid": 7913,
+      "pgid": 8111,
+      "start": "Tue Nov 24 05:21:55 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 8128,
+      "ppid": 7913,
+      "pgid": 8128,
+      "start": "Tue Nov 24 05:21:56 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 8146,
+      "ppid": 7912,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:56 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 8147,
+      "ppid": 7911,
+      "pgid": 8147,
+      "start": "Tue Nov 24 05:21:56 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 8150,
+      "ppid": 7912,
+      "pgid": 8150,
+      "start": "Tue Nov 24 05:21:56 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 8174,
+      "ppid": 7912,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:21:58 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8179,
+      "ppid": 7911,
+      "pgid": 8179,
+      "start": "Tue Nov 24 05:21:58 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 8197,
+      "ppid": 7905,
+      "pgid": 7905,
+      "start": "Tue Nov 24 05:21:59 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8212,
+      "ppid": 7911,
+      "pgid": 7908,
+      "start": "Tue Nov 24 05:22:00 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 8216,
+      "ppid": 7911,
+      "pgid": 8216,
+      "start": "Tue Nov 24 05:22:00 2026",
+      "program": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 8274,
+      "ppid": 7905,
+      "pgid": 7905,
+      "start": "Tue Nov 24 05:22:02 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-remaining-runtime-cases-fBiRx5/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-remaining-runtime-cases-fBiRx5/stderr.log"
+}

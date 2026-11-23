@@ -1,0 +1,80 @@
+{
+  "schema": "tockteam-current-optional-artwork/v1",
+  "target": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "group": "artwork",
+  "passed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "childGroupRetired": true,
+  "counts": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "cases": [
+    {
+      "path": "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+      "name": "native menu artwork decodes and paints bounded pixels by appearance"
+    },
+    {
+      "path": "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+      "name": "fixed first-party SVG arcs Sink pixel coverage"
+    },
+    {
+      "path": "tests/user-raycast-svg-curved-outline-native.test.ts",
+      "name": "opt-in fixed CoreGraphics path geometry is captured without rendering"
+    },
+    {
+      "path": "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+      "name": "opt-in fixed first-party CoreGraphics fill coverage characterization"
+    },
+    {
+      "path": "tests/user-raycast-svg-text-render-native.test.ts",
+      "name": "first-party SVG text produces native pixels through the Host walker"
+    }
+  ],
+  "missingPasses": [],
+  "binding": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/current-optional-artwork.json",
+    "sha256": "4eff4b3064c0b1f9416760306e2a6de54beeb670fe9d0ef4ed4451e54885f836"
+  },
+  "planner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/current-optional-artwork.json",
+    "sha256": "4eff4b3064c0b1f9416760306e2a6de54beeb670fe9d0ef4ed4451e54885f836"
+  },
+  "defaultRun": {
+    "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.json",
+    "sha256": "3dd9e3cafe43c5baddb1e7919ece0bb710226cec74799ffd460c0553343ccd24"
+  },
+  "defaultOutcome": "5 skipped artwork checks",
+  "tap": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-artwork-7e22Xv/suite.tap",
+    "sha256": "1a87e9847f0b45d9ca066f0affc4260427ebd00e45e25d072513f0cf6d087b9a"
+  },
+  "stderr": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-artwork-7e22Xv/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tmp": {
+    "path": "/private/var/tmp/tt-root.noindex-OUk6yx",
+    "identity": {
+      "dev": 16777234,
+      "ino": 680669471,
+      "uid": 501,
+      "gid": 20,
+      "mode": 16832
+    },
+    "entries": 0,
+    "disposition": "Held for removal after outer process observation"
+  }
+}

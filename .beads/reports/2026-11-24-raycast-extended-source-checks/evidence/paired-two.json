@@ -1,0 +1,77 @@
+{
+  "target": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "preparation": {
+    "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/preparation.json",
+    "sha256": "0e3fbdfcaf851fec6d2ee7258ee26ba73984f900aaa2769fe7962a82d80d8ef1"
+  },
+  "defaultSuite": {
+    "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.json",
+    "sha256": "3dd9e3cafe43c5baddb1e7919ece0bb710226cec74799ffd460c0553343ccd24",
+    "tapPath": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.tap",
+    "tapSha256": "ea8fac6da9b79073b2d71bd559c5ce6c9806951093b47102484aa040a5f90c49",
+    "matchedSkippedCases": [
+      "reviewed Kaomoji default and search projections stay finite in disposable trust",
+      "configured isolated preview boots the staged runtime to first readiness and tears down cleanly"
+    ],
+    "verifiedNavigationCases": [
+      "when clearing a search is pending, Escape returns from the original screen",
+      "when clearing a search is pending, Back returns from the original screen",
+      "when clearing a search is pending, Escape leaves a replacement screen alone",
+      "when clearing a search is pending, Back leaves the restored root open",
+      "when clearing a search is pending, Escape leaves a new command at the same screen key open"
+    ]
+  },
+  "sourceRoot": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source",
+  "selectedChecks": [
+    "reviewed Kaomoji default and search projections stay finite in disposable trust",
+    "configured isolated preview boots the staged runtime to first readiness and tears down cleanly"
+  ],
+  "passed": [
+    "configured isolated preview boots the staged runtime to first readiness and tears down cleanly"
+  ],
+  "summary": {
+    "tests": 2,
+    "pass": 1,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "sourceFilesCheckedBeforeAndAfter": 833,
+  "kaomojiArchiveSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+  "translateArchiveSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+  "workers": [
+    {
+      "id": "kaomoji-search",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 14165
+    },
+    {
+      "id": "kaomoji-search",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 14174
+    },
+    {
+      "id": "google-translate",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 14194
+    }
+  ],
+  "networkProfile": "(version 1) (allow default) (deny network-outbound)",
+  "isolatedTestHome": true,
+  "desktopLaunched": false,
+  "realClipboardUsed": false,
+  "terminal": {
+    "code": 1,
+    "signal": null,
+    "error": null
+  },
+  "area": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/offline-extra-Wn8Hin",
+  "tapSha256": "7b1057b7bbedd46a6dde5d314b1a5f99d665e9605c5c93e4be3a282f5a92b846",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "kaomojiResultSha256": null,
+  "durationMs": 1470
+}

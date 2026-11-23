@@ -1,0 +1,72 @@
+{
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "runs": [
+    {
+      "phase": "remaining-runtime-cases",
+      "sha256": "a5fffbfd857a8fa5896b79bf7089fb8ebb25c61dd40976063bd142213edf804e",
+      "actors": 46,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "extra-artwork-source",
+      "sha256": "d264c061cccad1f3b224aa3b5d37b28cd0ceca031c64d4c860069019a9ed6d45",
+      "actors": 35,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "extra-local-source",
+      "sha256": "1d6bc9454c23b2cf4bdde03b94e0c530fdcfd889579978e3577b57439ce9d4fe",
+      "actors": 96,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    }
+  ],
+  "removed": [
+    {
+      "label": "remaining-runtime-cases",
+      "path": "/private/var/tmp/tt-root.noindex-t0A2HS",
+      "dev": 16777234,
+      "ino": 680651599,
+      "topLevelEntries": 15,
+      "empty": false
+    },
+    {
+      "label": "extra-artwork-source",
+      "path": "/private/var/tmp/tt-root.noindex-OUk6yx",
+      "dev": 16777234,
+      "ino": 680669471,
+      "topLevelEntries": 0,
+      "empty": false
+    },
+    {
+      "label": "extra-local-source",
+      "path": "/private/var/tmp/tt-root.noindex-9enWus",
+      "dev": 16777234,
+      "ino": 680668614,
+      "topLevelEntries": 0,
+      "empty": false
+    }
+  ],
+  "preserved": [
+    "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/verified-signed-date-session"
+  ]
+}

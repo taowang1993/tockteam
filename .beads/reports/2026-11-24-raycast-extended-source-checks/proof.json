@@ -1,0 +1,129 @@
+{
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "prior": {
+    "path": ".beads/reports/2026-11-24-raycast-date-source-index/proof.json",
+    "tests": {
+      "total": 7656,
+      "passed": 7620,
+      "failed": 0,
+      "skipped": 36,
+      "heldFiles": 3
+    }
+  },
+  "current": {
+    "total": 7656,
+    "passed": 7645,
+    "failedInFinalCaseReadback": 0,
+    "skipped": 11,
+    "heldFiles": 3
+  },
+  "addedCases": [
+    "an unavailable appearance remains explicit and malformed provider data never spawns a command",
+    "view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+    "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+    "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+    "rejected launch inputs never import a command or create support data and do not prevent a valid next launch",
+    "Open With looks up web applications privately and opens only after an application is chosen",
+    "empty and malformed app lists remain honest empty/error states without any native request",
+    "large app lists page within the action limit and search the entire admitted collection",
+    "Back discards a late lookup instead of reopening the chooser over the original screen",
+    "owner close aborts pending chooser reads and refuses late application data",
+    "controlled values override defaults and async edits/searches retain ownership without native authority",
+    "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority",
+    "leaving the screen retires old dropdown handles and Back keeps the mounted selection",
+    "the approved collection choices scene flows through its child, Manager, and actual renderer",
+    "native menu artwork decodes and paints bounded pixels by appearance",
+    "fixed first-party SVG arcs Sink pixel coverage",
+    "opt-in fixed CoreGraphics path geometry is captured without rendering",
+    "opt-in fixed first-party CoreGraphics fill coverage characterization",
+    "first-party SVG text produces native pixels through the Host walker",
+    "optional local research samples match pinned source and command blobs without executing them",
+    "the actual pinned Playwright CDP failure path creates and cleans only admitted artifacts",
+    "Host activation remains live beyond fetch body timeout and disposal revokes it",
+    "configured archive preserves all 35 source files and notice/dependency inventory",
+    "reviewed Kaomoji default and search projections stay finite in disposable trust",
+    "configured isolated preview boots the staged runtime to first readiness and tears down cleanly"
+  ],
+  "scopes": [
+    {
+      "scope": "remaining-runtime",
+      "count": 14,
+      "actors": 46,
+      "remaining": 0
+    },
+    {
+      "scope": "artwork",
+      "count": 5,
+      "actors": 35,
+      "remaining": 0
+    },
+    {
+      "scope": "local",
+      "count": 4,
+      "actors": 96,
+      "remaining": 0
+    }
+  ],
+  "offline": [
+    {
+      "label": "paired-one",
+      "exit": 1,
+      "actors": 9,
+      "tests": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sourceModifiedForDiagnostics": false
+    },
+    {
+      "label": "paired-two",
+      "exit": 1,
+      "actors": 8,
+      "tests": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sourceModifiedForDiagnostics": false
+    },
+    {
+      "label": "diagnostic",
+      "exit": 0,
+      "actors": 7,
+      "tests": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sourceModifiedForDiagnostics": true
+    },
+    {
+      "label": "original-alone",
+      "exit": 0,
+      "actors": 6,
+      "tests": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sourceModifiedForDiagnostics": false
+    }
+  ],
+  "limits": [
+    "The paired offline invocation failed twice in the same Kaomoji mock-copy loop. The unmodified Kaomoji test passed when run by itself. The cause of the difference is unresolved.",
+    "The instrumented diagnostic pass counts as zero additional tests. All test effects used private fixtures."
+  ]
+}

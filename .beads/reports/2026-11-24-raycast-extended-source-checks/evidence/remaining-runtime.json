@@ -1,0 +1,116 @@
+{
+  "schema": "tockteam-additional-current-runtime-cases/v1",
+  "target": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "group": "cohort",
+  "passed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "childGroupRetired": true,
+  "counts": {
+    "tests": 14,
+    "pass": 14,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "cases": [
+    {
+      "path": "tests/user-raycast-appearance-runtime.test.ts",
+      "name": "an unavailable appearance remains explicit and malformed provider data never spawns a command"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "view launch inputs survive the approved snapshot and reach import-time context and immutable command props"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "rejected launch inputs never import a command or create support data and do not prevent a valid next launch"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "Open With looks up web applications privately and opens only after an application is chosen"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "empty and malformed app lists remain honest empty/error states without any native request"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "large app lists page within the action limit and search the entire admitted collection"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "Back discards a late lookup instead of reopening the chooser over the original screen"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "owner close aborts pending chooser reads and refuses late application data"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "controlled values override defaults and async edits/searches retain ownership without native authority"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "leaving the screen retires old dropdown handles and Back keeps the mounted selection"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "the approved collection choices scene flows through its child, Manager, and actual renderer"
+    }
+  ],
+  "missingPasses": [],
+  "binding": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/remaining-runtime-cases.json",
+    "sha256": "4e8a6dec427619d5cd31e41bb5aeb885a88a7dd508873d38fb2974104498b65b"
+  },
+  "planner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/remaining-runtime-cases.json",
+    "sha256": "4e8a6dec427619d5cd31e41bb5aeb885a88a7dd508873d38fb2974104498b65b"
+  },
+  "defaultRun": {
+    "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.json",
+    "sha256": "3dd9e3cafe43c5baddb1e7919ece0bb710226cec74799ffd460c0553343ccd24"
+  },
+  "defaultOutcome": "14 remaining skipped first-party runtime cases",
+  "tap": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-cohort-XYanfA/suite.tap",
+    "sha256": "9338684ddeafb113116011e90499b129d88faf116335f617db40322f2b0d0610"
+  },
+  "stderr": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-cohort-XYanfA/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tmp": {
+    "path": "/private/var/tmp/tt-root.noindex-t0A2HS",
+    "identity": {
+      "dev": 16777234,
+      "ino": 680651599,
+      "uid": 501,
+      "gid": 20,
+      "mode": 16832
+    },
+    "entries": 15,
+    "disposition": "Held for removal after outer process observation"
+  }
+}

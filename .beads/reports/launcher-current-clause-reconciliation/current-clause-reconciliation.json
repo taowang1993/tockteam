@@ -17099,16 +17099,22 @@
       "normalInstalledLaunchVerified": true,
       "sourceTests": {
         "tests": 7656,
-        "pass": 7620,
+        "pass": 7645,
         "fail": 0,
-        "skipped": 36,
+        "skipped": 11,
         "heldFiles": 3,
         "receipt": "signed-date-popup-placement",
         "defaultArchiveExit": 1,
         "additionalCitedChecks": {
           "path": ".beads/reports/2026-11-24-raycast-date-source-index/proof.json",
           "sha256": "6c4aac3d99b5d513e35e681b1f0fdfe7d1b37d9d76e3e5e0e294036d4c61c289"
-        }
+        },
+        "additionalSourceChecks": {
+          "path": ".beads/reports/2026-11-24-raycast-extended-source-checks/proof.json",
+          "sha256": "02757c3228ddd7f883d96a1e368538950a2c7e14d17d090f2eae46fbda2beaf5"
+        },
+        "pairedKaomojiFailures": 2,
+        "isolatedOriginalKaomojiPassed": true
       }
     },
     "installedCommandMatrix": {

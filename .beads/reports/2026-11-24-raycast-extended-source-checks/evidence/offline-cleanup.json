@@ -1,0 +1,42 @@
+[
+  {
+    "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-extra-bundled-offline-Di7mJD/session.json",
+    "sha256": "3118cf7cbb1ce51b8670169bcf167e756b542c068be0a2bdc92f8b81957a1072",
+    "retired": true,
+    "remaining": 0,
+    "removed": [
+      [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-extra-bundled-offline-Di7mJD/tmp/home",
+        680669608
+      ],
+      [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-extra-bundled-offline-Di7mJD/tmp/work",
+        680669609
+      ],
+      [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-extra-bundled-offline-Di7mJD/tmp",
+        680669604
+      ]
+    ]
+  },
+  {
+    "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-extra-bundled-offline-4oLdzx/session.json",
+    "sha256": "1bc8fa16f55a864270bf004dbd41d1531d0e10255026c3c085f30c048105bb51",
+    "retired": true,
+    "remaining": 0,
+    "removed": [
+      [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-extra-bundled-offline-4oLdzx/tmp/home",
+        680671912
+      ],
+      [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-extra-bundled-offline-4oLdzx/tmp/work",
+        680671913
+      ],
+      [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-extra-bundled-offline-4oLdzx/tmp",
+        680671908
+      ]
+    ]
+  }
+]
