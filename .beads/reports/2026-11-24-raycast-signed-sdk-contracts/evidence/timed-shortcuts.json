@@ -1,0 +1,936 @@
+{
+  "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "archiveSHA256": "04052767354940929efd54d352dda33b2ef7175b50e04b61134a44abdbc41862",
+  "fixtureSHA256": "3b4fca7c768ad28065f2a5e786b70803daeee2c8973c5dc15a5d5ac7e6c180cc",
+  "opened": {
+    "ok": true,
+    "extensionId": "common-shortcuts-proof",
+    "command": "show",
+    "digest": "f270086e8e802fc08efc1f2b8cc14e2520e960cf44058efd04be159f0f8891ee",
+    "sessionId": "105a38f0-467d-44c4-8ef8-9f7b741675bc",
+    "ready": true
+  },
+  "frames": [
+    {
+      "type": "launching",
+      "revision": 0,
+      "atMs": 331
+    },
+    {
+      "type": "ready",
+      "revision": 0,
+      "atMs": 500
+    }
+  ],
+  "errors": [],
+  "info": {
+    "extensionId": "common-shortcuts-proof",
+    "command": "show",
+    "digest": "f270086e8e802fc08efc1f2b8cc14e2520e960cf44058efd04be159f0f8891ee",
+    "launchInfo": {
+      "digest": "f270086e8e802fc08efc1f2b8cc14e2520e960cf44058efd04be159f0f8891ee",
+      "command": "show",
+      "title": "Common Shortcuts Check",
+      "arguments": []
+    },
+    "fixture": {
+      "title": "Common Shortcuts Check",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-inspect-sdk-shortcut-readiness-LHl5hI/tmp/sdk-s95DOY/fixture",
+      "files": [
+        {
+          "name": "package.json",
+          "sha256": "289480760da0dd2dca30389f7ab157392811413c6b96269145e0d9bbe4a34c03",
+          "bytes": 142
+        },
+        {
+          "name": "show.js",
+          "sha256": "3b4fca7c768ad28065f2a5e786b70803daeee2c8973c5dc15a5d5ac7e6c180cc",
+          "bytes": 4823
+        }
+      ]
+    },
+    "installStatusAtOpen": {
+      "digest": "f270086e8e802fc08efc1f2b8cc14e2520e960cf44058efd04be159f0f8891ee",
+      "enabled": true,
+      "hasPrevious": false,
+      "installed": true
+    },
+    "installStatusBeforeRemoval": {
+      "digest": "f270086e8e802fc08efc1f2b8cc14e2520e960cf44058efd04be159f0f8891ee",
+      "enabled": true,
+      "hasPrevious": false,
+      "installed": true
+    },
+    "sessionId": "105a38f0-467d-44c4-8ef8-9f7b741675bc",
+    "observedMessages": [
+      {
+        "provenance": "command-owner-host",
+        "message": {
+          "type": "launching",
+          "extensionId": "common-shortcuts-proof",
+          "sessionId": "105a38f0-467d-44c4-8ef8-9f7b741675bc",
+          "revision": 0,
+          "launch": {
+            "digest": "f270086e8e802fc08efc1f2b8cc14e2520e960cf44058efd04be159f0f8891ee",
+            "command": "show",
+            "title": "Common Shortcuts Check",
+            "arguments": []
+          },
+          "mode": "view"
+        }
+      },
+      {
+        "provenance": "user-raycast-manager",
+        "message": {
+          "type": "ready",
+          "extensionId": "common-shortcuts-proof",
+          "sessionId": "105a38f0-467d-44c4-8ef8-9f7b741675bc",
+          "revision": 0,
+          "root": {
+            "type": "root",
+            "props": {
+              "selectionEventId": "selection-0",
+              "searchable": true,
+              "searchText": "",
+              "navigationDepth": 0,
+              "navigationKey": 0,
+              "collectionItemLimit": 256,
+              "collectionLimited": false
+            },
+            "children": [
+              {
+                "type": "raycast-list",
+                "props": {
+                  "isShowingDetail": true,
+                  "selectedItemId": "Copy",
+                  "searchBarPlaceholder": "17 shortcut records validated; no platform shortcut is synthesized",
+                  "filtering": true,
+                  "keepSectionOrder": false
+                },
+                "children": [
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Copy",
+                      "subtitle": "macOS cmd+shift+c  |  Windows ctrl+shift+c",
+                      "selected": false,
+                      "id": "Copy",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Copy\n\n**macOS record:** `cmd+shift+c`\n\n**Windows reference record:** `ctrl+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Copy",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"shift\"],\"key\":\"c\"}",
+                              "actionEventId": "action-0"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-1"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "CopyDeeplink",
+                      "subtitle": "macOS cmd+shift+c  |  Windows ctrl+shift+c",
+                      "selected": false,
+                      "id": "CopyDeeplink",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## CopyDeeplink\n\n**macOS record:** `cmd+shift+c`\n\n**Windows reference record:** `ctrl+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record CopyDeeplink",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"shift\"],\"key\":\"c\"}",
+                              "actionEventId": "action-2"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-3"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "CopyName",
+                      "subtitle": "macOS cmd+opt+c  |  Windows ctrl+alt+c",
+                      "selected": false,
+                      "id": "CopyName",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## CopyName\n\n**macOS record:** `cmd+opt+c`\n\n**Windows reference record:** `ctrl+alt+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record CopyName",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"opt\"],\"key\":\"c\"}",
+                              "actionEventId": "action-4"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-5"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "CopyPath",
+                      "subtitle": "macOS cmd+ctrl+c  |  Windows alt+shift+c",
+                      "selected": false,
+                      "id": "CopyPath",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## CopyPath\n\n**macOS record:** `cmd+ctrl+c`\n\n**Windows reference record:** `alt+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record CopyPath",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"ctrl\"],\"key\":\"c\"}",
+                              "actionEventId": "action-6"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-7"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Save",
+                      "subtitle": "macOS cmd+s  |  Windows ctrl+s",
+                      "selected": false,
+                      "id": "Save",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Save\n\n**macOS record:** `cmd+s`\n\n**Windows reference record:** `ctrl+s`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Save",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"s\"}",
+                              "actionEventId": "action-8"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-9"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Duplicate",
+                      "subtitle": "macOS cmd+d  |  Windows ctrl+shift+s",
+                      "selected": false,
+                      "id": "Duplicate",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Duplicate\n\n**macOS record:** `cmd+d`\n\n**Windows reference record:** `ctrl+shift+s`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Duplicate",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"d\"}",
+                              "actionEventId": "action-10"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-11"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Edit",
+                      "subtitle": "macOS cmd+e  |  Windows ctrl+e",
+                      "selected": false,
+                      "id": "Edit",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Edit\n\n**macOS record:** `cmd+e`\n\n**Windows reference record:** `ctrl+e`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Edit",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                              "actionEventId": "action-12"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-13"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "MoveDown",
+                      "subtitle": "macOS cmd+opt+arrowDown  |  Windows ctrl+alt+arrowDown",
+                      "selected": false,
+                      "id": "MoveDown",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## MoveDown\n\n**macOS record:** `cmd+opt+arrowDown`\n\n**Windows reference record:** `ctrl+alt+arrowDown`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record MoveDown",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"opt\"],\"key\":\"arrowDown\"}",
+                              "actionEventId": "action-14"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-15"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "MoveUp",
+                      "subtitle": "macOS cmd+opt+arrowUp  |  Windows ctrl+alt+arrowUp",
+                      "selected": false,
+                      "id": "MoveUp",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## MoveUp\n\n**macOS record:** `cmd+opt+arrowUp`\n\n**Windows reference record:** `ctrl+alt+arrowUp`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record MoveUp",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"opt\"],\"key\":\"arrowUp\"}",
+                              "actionEventId": "action-16"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-17"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "New",
+                      "subtitle": "macOS cmd+n  |  Windows ctrl+n",
+                      "selected": false,
+                      "id": "New",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## New\n\n**macOS record:** `cmd+n`\n\n**Windows reference record:** `ctrl+n`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record New",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"n\"}",
+                              "actionEventId": "action-18"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-19"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Open",
+                      "subtitle": "macOS cmd+o  |  Windows ctrl+o",
+                      "selected": false,
+                      "id": "Open",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Open\n\n**macOS record:** `cmd+o`\n\n**Windows reference record:** `ctrl+o`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Open",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"o\"}",
+                              "actionEventId": "action-20"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-21"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "OpenWith",
+                      "subtitle": "macOS cmd+shift+o  |  Windows ctrl+shift+o",
+                      "selected": false,
+                      "id": "OpenWith",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## OpenWith\n\n**macOS record:** `cmd+shift+o`\n\n**Windows reference record:** `ctrl+shift+o`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record OpenWith",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"shift\"],\"key\":\"o\"}",
+                              "actionEventId": "action-22"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-23"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Pin",
+                      "subtitle": "macOS cmd+.  |  Windows ctrl+.",
+                      "selected": false,
+                      "id": "Pin",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Pin\n\n**macOS record:** `cmd+.`\n\n**Windows reference record:** `ctrl+.`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Pin",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\".\"}",
+                              "actionEventId": "action-24"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-25"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Refresh",
+                      "subtitle": "macOS cmd+r  |  Windows ctrl+r",
+                      "selected": false,
+                      "id": "Refresh",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Refresh\n\n**macOS record:** `cmd+r`\n\n**Windows reference record:** `ctrl+r`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Refresh",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"r\"}",
+                              "actionEventId": "action-26"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-27"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Remove",
+                      "subtitle": "macOS ctrl+x  |  Windows ctrl+d",
+                      "selected": false,
+                      "id": "Remove",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Remove\n\n**macOS record:** `ctrl+x`\n\n**Windows reference record:** `ctrl+d`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Remove",
+                              "shortcut": "{\"modifiers\":[\"ctrl\"],\"key\":\"x\"}",
+                              "actionEventId": "action-28"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-29"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "RemoveAll",
+                      "subtitle": "macOS ctrl+shift+x  |  Windows ctrl+alt+d",
+                      "selected": false,
+                      "id": "RemoveAll",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## RemoveAll\n\n**macOS record:** `ctrl+shift+x`\n\n**Windows reference record:** `ctrl+alt+d`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record RemoveAll",
+                              "shortcut": "{\"modifiers\":[\"ctrl\",\"shift\"],\"key\":\"x\"}",
+                              "actionEventId": "action-30"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-31"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "ToggleQuickLook",
+                      "subtitle": "macOS cmd+y  |  Windows ctrl+y",
+                      "selected": false,
+                      "id": "ToggleQuickLook",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## ToggleQuickLook\n\n**macOS record:** `cmd+y`\n\n**Windows reference record:** `ctrl+y`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record ToggleQuickLook",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"y\"}",
+                              "actionEventId": "action-32"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-33"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sentEvents": [],
+    "errors": [],
+    "frameErrors": [],
+    "child": {
+      "pid": 18338,
+      "framesSeen": [
+        {
+          "atMs": 160,
+          "bytes": 15750,
+          "prefix": "{\"type\":\"ready\",\"extensionId\":\"common-shortcuts-proof\",\"sessionId\":\"105a38f0-467d-44c4-8ef8-9f7b741675bc\",\"revision\":0,\"root\":"
+        }
+      ],
+      "diagnostics": [],
+      "spawnFile": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-P5rKPn/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "spawnArgs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-inspect-sdk-shortcut-readiness-LHl5hI/tmp/tockteam-user-raycast-wRRVbC/child.mjs"
+      ],
+      "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-inspect-sdk-shortcut-readiness-LHl5hI/tmp/tockteam-user-raycast-wRRVbC",
+      "detached": true,
+      "stdio": [
+        "pipe",
+        "pipe",
+        "pipe"
+      ],
+      "childHome": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-inspect-sdk-shortcut-readiness-LHl5hI/tmp/tockteam-user-raycast-wRRVbC",
+      "childTmpdir": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-inspect-sdk-shortcut-readiness-LHl5hI/tmp/tockteam-user-raycast-wRRVbC/tmp",
+      "extensionId": "common-shortcuts-proof",
+      "sessionId": "105a38f0-467d-44c4-8ef8-9f7b741675bc",
+      "command": "show",
+      "mode": "view",
+      "trustedExtensionId": "common-shortcuts-proof",
+      "closeObserved": true,
+      "closeCode": null,
+      "closeSignal": "SIGTERM",
+      "spawnError": null,
+      "exactProcessGroupRetired": true,
+      "workspaceRemoved": true
+    },
+    "childPid": 18338,
+    "childExit": {
+      "code": null,
+      "signal": "SIGTERM"
+    },
+    "cleanup": {
+      "ownerClosed": true,
+      "managerIdle": true,
+      "exactChildCloseObserved": true,
+      "exactChildProcessGroupRetired": true,
+      "workerWorkspaceRemoved": true,
+      "privateInstallRemoved": true,
+      "fixtureRemoved": true,
+      "privateDirectoryRemoved": true,
+      "spawnObserverRestored": true,
+      "hostEnvironmentPreserved": true
+    },
+    "host": {
+      "homeBefore": "/Users/taowang",
+      "homeAfter": "/Users/taowang",
+      "temporaryBefore": {
+        "TMPDIR": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-inspect-sdk-shortcut-readiness-LHl5hI/tmp",
+        "TMP": null,
+        "TEMP": null
+      },
+      "temporaryAfter": {
+        "TMPDIR": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-inspect-sdk-shortcut-readiness-LHl5hI/tmp",
+        "TMP": null,
+        "TEMP": null
+      }
+    }
+  }
+}

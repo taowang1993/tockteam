@@ -4916,6 +4916,53 @@
       },
       "observation": "7,640 distinct cases passed, 11 skipped and 3 test files held. Both 208-file builds matched. All packed distribution files matched the accepted build.",
       "limit": "The normal installed launch and human accessibility checks are pending."
+    },
+    "selected-common-shortcut-rows": {
+      "tier": "signed-worker-and-renderer",
+      "status": "verified-in-listed-scenes",
+      "sourceRevision": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "clauses": [
+        51,
+        52
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-signed-sdk-contracts/proof.json",
+        "sha256": "68223e894638a52ab9795ef3bac68b65572fd6617cd88cd69140700371ccf246",
+        "bytes": 6409
+      },
+      "observation": "Seventeen frozen and serializable macOS/Windows shortcut records, seventeen macOS action labels and one acknowledged callback.",
+      "limit": "Normal installed app behavior and physical accessibility are tracked separately."
+    },
+    "bundled-common-shortcut-values": {
+      "tier": "signed-module-and-bundled-artifact-comparison",
+      "status": "verified-in-listed-scenes",
+      "sourceRevision": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "clauses": [
+        53
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-signed-sdk-contracts/proof.json",
+        "sha256": "68223e894638a52ab9795ef3bac68b65572fd6617cd88cd69140700371ccf246",
+        "bytes": 6409
+      },
+      "observation": "Six mutable records on the shipped compatibility module. The three bundled worker entry points contain the same initializer bytes.",
+      "limit": "Normal installed app behavior and physical accessibility are tracked separately."
+    },
+    "selected-unavailable-services": {
+      "tier": "signed-worker-and-renderer",
+      "status": "verified-in-listed-scenes",
+      "sourceRevision": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "clauses": [
+        123,
+        124
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-signed-sdk-contracts/proof.json",
+        "sha256": "68223e894638a52ab9795ef3bac68b65572fd6617cd88cd69140700371ccf246",
+        "bytes": 6409
+      },
+      "observation": "Three namespace imports, seven exact unavailable-service reasons and two constant rows.",
+      "limit": "Normal installed app behavior and physical accessibility are tracked separately."
     }
   },
   "clauses": [
@@ -8384,7 +8431,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "selected-common-shortcut-rows"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -8444,7 +8493,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "selected-common-shortcut-rows"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -8504,7 +8555,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "bundled-common-shortcut-values"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -13987,7 +14040,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "selected-unavailable-services"
+      ],
       "exclusion": true,
       "requirementAcceptance": "excluded-per-agreed-scope",
       "historicalNonSourceGates": [],
@@ -14032,7 +14087,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "selected-unavailable-services"
+      ],
       "exclusion": true,
       "requirementAcceptance": "excluded-per-agreed-scope",
       "historicalNonSourceGates": [],
@@ -17220,6 +17277,19 @@
         "bytes": 14970
       },
       "installedAtThisSource": false
+    },
+    "signedExtensionContracts": {
+      "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "receipts": [
+        "selected-common-shortcut-rows",
+        "bundled-common-shortcut-values",
+        "selected-unavailable-services"
+      ],
+      "selectedCommonNames": 17,
+      "bundledCommonNames": 6,
+      "serviceNamespaces": 3,
+      "unavailableMethods": 7,
+      "uniqueCaptures": 3
     }
   }
 }

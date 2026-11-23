@@ -1,0 +1,669 @@
+{
+  "mode": "services",
+  "fixtureSHA256": "7abc999871883b6348341a2b13934164bc0bb8802e1f2db66550a602e3eac85c",
+  "workerDigest": "f254e85b17eb0bee5a3033c85247cd41b1e72b4526bc56af8e4bc9c0a6f33640",
+  "sceneDigest": "11df58b0e697da8da32659a2ef664d6498d112787f577a78e0396c3cd0601d98",
+  "renderedJS": "8873eebc822e2073018fcf8c0ff3ed786771f0a8b6cb281ef170afffe02c2a02",
+  "privateRoots": {
+    "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-services-rendered-Mdmrw5/tmp/browser-profile-MDCWD1",
+    "workerDir": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-services-rendered-Mdmrw5/tmp/sdk-dh64mf",
+    "tmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-services-rendered-Mdmrw5/tmp",
+    "profileInode": 675977587,
+    "tmpInode": 675977583,
+    "profileDev": 16777234,
+    "tmpDev": 16777234
+  },
+  "target": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "packagedApp": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-P5rKPn/transition.noindex/Applications/TockTeam Desktop.app",
+  "asarSHA256": "04052767354940929efd54d352dda33b2ef7175b50e04b61134a44abdbc41862",
+  "renderPins": {
+    "dist/launcher.html": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+    "dist/launcher.css": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+    "dist/launcher.js": "8873eebc822e2073018fcf8c0ff3ed786771f0a8b6cb281ef170afffe02c2a02"
+  },
+  "artifactPins": {
+    "dist/user-raycast/api.mjs": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8",
+    "dist/user-raycast/child.mjs": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718",
+    "dist/trusted-raycast/artifact.tar": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+  },
+  "sourcePins": {
+    "src/user-raycast-install.ts": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+    "src/user-raycast-command-owner.ts": "b8c141dfd3a5e0b6c6fc3223c115712cc2848cd79cd5d6bd0aaa2c43902b95bb",
+    "src/user-raycast-manager.ts": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c",
+    "src/launcher-contract.ts": "787d55e6e5b4bc7c86fa3f4d2aea9deaf03045f3516424b544a15598309e6b16",
+    "src/trusted-raycast-compat-api.ts": "1c2a961d183f720f951f9fb53ed3b5be3cabfecf02854b9048a967b4facc2cc9",
+    "scripts/trusted-raycast-process.mjs": "97338f7afb0c6371954a08bd9783e617ed1dd26ad0545d059f9147c9e0663bc6"
+  },
+  "rootAppStarted": false,
+  "headless": true,
+  "operatingSystemInput": false,
+  "requests": [
+    "/dist/launcher.html",
+    "/dist/launcher.css",
+    "/dist/launcher.js"
+  ],
+  "refused": [],
+  "consoleErrors": [],
+  "frameErrors": [],
+  "sent": [
+    {
+      "type": "launching",
+      "revision": 0,
+      "sessionId": "d5dfcf19-de95-4bae-a004-3150f0e0ce69"
+    },
+    {
+      "type": "ready",
+      "revision": 0,
+      "sessionId": "d5dfcf19-de95-4bae-a004-3150f0e0ce69"
+    }
+  ],
+  "errors": [],
+  "scene": {
+    "schema": "signed-shortcut-service-renderer-scene/v1",
+    "mode": "unsupported-services",
+    "session": {
+      "extensionId": "service-contract-proof",
+      "command": "show",
+      "digest": "13fc60e057b79c2b8cd8174d4aaa708c9c68f6cbf68d3ae049000f0431e0d082",
+      "installationId": "13fc60e057b79c2b8cd8174d4aaa708c9c68f6cbf68d3ae049000f0431e0d082",
+      "sessionId": "d5dfcf19-de95-4bae-a004-3150f0e0ce69"
+    },
+    "normalSearch": {
+      "query": "Unavailable Services Check",
+      "resultId": "user-raycast:13fc60e057b79c2b8cd8174d4aaa708c9c68f6cbf68d3ae049000f0431e0d082:show"
+    },
+    "invocation": {
+      "actionId": "launcher-action:signed-unsupported-services",
+      "commandInput": {
+        "arguments": {}
+      }
+    },
+    "frames": [
+      {
+        "type": "launching",
+        "revision": 0,
+        "sessionId": "d5dfcf19-de95-4bae-a004-3150f0e0ce69",
+        "lists": [],
+        "items": [],
+        "actionCount": 0
+      },
+      {
+        "type": "ready",
+        "revision": 0,
+        "sessionId": "d5dfcf19-de95-4bae-a004-3150f0e0ce69",
+        "lists": [
+          {
+            "props": {
+              "selectedItemId": null,
+              "searchBarPlaceholder": "Review Unsupported Services",
+              "isShowingDetail": false
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "namespace:AI",
+            "title": "AI",
+            "subtitle": "Frozen; expected functions available; members: Model, ask",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "namespace:BrowserExtension",
+            "title": "BrowserExtension",
+            "subtitle": "Frozen; expected functions available; members: getContent, getTabs",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "namespace:WindowManagement",
+            "title": "WindowManagement",
+            "subtitle": "Frozen; expected functions available; members: DesktopType, getDesktops, getActiveWindow, getWindowsOnActiveDesktop, setWindowBounds",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "AI.ask",
+            "title": "AI.ask",
+            "subtitle": "Raycast AI.ask is unavailable in TockTeam; this Raycast-only service is not supported.",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "BrowserExtension.getContent",
+            "title": "BrowserExtension.getContent",
+            "subtitle": "Raycast BrowserExtension.getContent is unavailable in TockTeam; this Raycast-only service is not supported.",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "BrowserExtension.getTabs",
+            "title": "BrowserExtension.getTabs",
+            "subtitle": "Raycast BrowserExtension.getTabs is unavailable in TockTeam; this Raycast-only service is not supported.",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "WindowManagement.getDesktops",
+            "title": "WindowManagement.getDesktops",
+            "subtitle": "Raycast WindowManagement.getDesktops is unavailable in TockTeam; this Raycast-only service is not supported.",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "WindowManagement.getActiveWindow",
+            "title": "WindowManagement.getActiveWindow",
+            "subtitle": "Raycast WindowManagement.getActiveWindow is unavailable in TockTeam; this Raycast-only service is not supported.",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "WindowManagement.getWindowsOnActiveDesktop",
+            "title": "WindowManagement.getWindowsOnActiveDesktop",
+            "subtitle": "Raycast WindowManagement.getWindowsOnActiveDesktop is unavailable in TockTeam; this Raycast-only service is not supported.",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "WindowManagement.setWindowBounds",
+            "title": "WindowManagement.setWindowBounds",
+            "subtitle": "Raycast WindowManagement.setWindowBounds is unavailable in TockTeam; this Raycast-only service is not supported.",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "constant:AI.Model.OpenAI_GPT-4o",
+            "title": "AI.Model.OpenAI_GPT-4o",
+            "subtitle": "openai-gpt-4o",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "constant:WindowManagement.DesktopType",
+            "title": "WindowManagement.DesktopType",
+            "subtitle": "{\"User\":\"User\",\"FullScreen\":\"FullScreen\"}",
+            "actions": [],
+            "details": []
+          }
+        ],
+        "actionCount": 0
+      }
+    ],
+    "events": [],
+    "observations": [
+      {
+        "phase": "ready-projection",
+        "type": "ready",
+        "revision": 0,
+        "sessionId": "d5dfcf19-de95-4bae-a004-3150f0e0ce69",
+        "lists": [
+          {
+            "props": {
+              "selectedItemId": null,
+              "searchBarPlaceholder": "Review Unsupported Services",
+              "isShowingDetail": false
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "namespace:AI",
+            "title": "AI",
+            "subtitle": "Frozen; expected functions available; members: Model, ask",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "namespace:BrowserExtension",
+            "title": "BrowserExtension",
+            "subtitle": "Frozen; expected functions available; members: getContent, getTabs",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "namespace:WindowManagement",
+            "title": "WindowManagement",
+            "subtitle": "Frozen; expected functions available; members: DesktopType, getDesktops, getActiveWindow, getWindowsOnActiveDesktop, setWindowBounds",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "AI.ask",
+            "title": "AI.ask",
+            "subtitle": "Raycast AI.ask is unavailable in TockTeam; this Raycast-only service is not supported.",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "BrowserExtension.getContent",
+            "title": "BrowserExtension.getContent",
+            "subtitle": "Raycast BrowserExtension.getContent is unavailable in TockTeam; this Raycast-only service is not supported.",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "BrowserExtension.getTabs",
+            "title": "BrowserExtension.getTabs",
+            "subtitle": "Raycast BrowserExtension.getTabs is unavailable in TockTeam; this Raycast-only service is not supported.",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "WindowManagement.getDesktops",
+            "title": "WindowManagement.getDesktops",
+            "subtitle": "Raycast WindowManagement.getDesktops is unavailable in TockTeam; this Raycast-only service is not supported.",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "WindowManagement.getActiveWindow",
+            "title": "WindowManagement.getActiveWindow",
+            "subtitle": "Raycast WindowManagement.getActiveWindow is unavailable in TockTeam; this Raycast-only service is not supported.",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "WindowManagement.getWindowsOnActiveDesktop",
+            "title": "WindowManagement.getWindowsOnActiveDesktop",
+            "subtitle": "Raycast WindowManagement.getWindowsOnActiveDesktop is unavailable in TockTeam; this Raycast-only service is not supported.",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "WindowManagement.setWindowBounds",
+            "title": "WindowManagement.setWindowBounds",
+            "subtitle": "Raycast WindowManagement.setWindowBounds is unavailable in TockTeam; this Raycast-only service is not supported.",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "constant:AI.Model.OpenAI_GPT-4o",
+            "title": "AI.Model.OpenAI_GPT-4o",
+            "subtitle": "openai-gpt-4o",
+            "actions": [],
+            "details": []
+          },
+          {
+            "id": "constant:WindowManagement.DesktopType",
+            "title": "WindowManagement.DesktopType",
+            "subtitle": "{\"User\":\"User\",\"FullScreen\":\"FullScreen\"}",
+            "actions": [],
+            "details": []
+          }
+        ],
+        "actionCount": 0
+      },
+      {
+        "phase": "visible-renderer-rows",
+        "count": 12,
+        "titles": [
+          "AI",
+          "BrowserExtension",
+          "WindowManagement",
+          "AI.ask",
+          "BrowserExtension.getContent",
+          "BrowserExtension.getTabs",
+          "WindowManagement.getDesktops",
+          "WindowManagement.getActiveWindow",
+          "WindowManagement.getWindowsOnActiveDesktop",
+          "WindowManagement.setWindowBounds",
+          "AI.Model.OpenAI_GPT-4o",
+          "WindowManagement.DesktopType"
+        ]
+      },
+      {
+        "phase": "unsupported-services",
+        "namespaceRows": 3,
+        "unavailableCallRows": 7,
+        "constantRows": 2,
+        "unavailableCalls": [
+          "AI.ask",
+          "BrowserExtension.getContent",
+          "BrowserExtension.getTabs",
+          "WindowManagement.getDesktops",
+          "WindowManagement.getActiveWindow",
+          "WindowManagement.getWindowsOnActiveDesktop",
+          "WindowManagement.setWindowBounds"
+        ],
+        "constants": {
+          "model": "openai-gpt-4o",
+          "desktopTypes": [
+            "User",
+            "FullScreen"
+          ]
+        }
+      }
+    ],
+    "captures": [
+      {
+        "name": "services-unsupported-visible-top",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/current-compatibility.noindex-q0umgd/observation-ubWbDQ/services-unsupported-visible-top.png",
+        "sha256": "cc5a649e96febc0c1e37aa48fb386af3eeb7cfe7b3fe4c5eb6c0f6fdd6197594",
+        "bytes": 841983
+      },
+      {
+        "name": "services-unsupported-visible-bottom",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/current-compatibility.noindex-q0umgd/observation-ubWbDQ/services-unsupported-visible-bottom.png",
+        "sha256": "cc5a649e96febc0c1e37aa48fb386af3eeb7cfe7b3fe4c5eb6c0f6fdd6197594",
+        "bytes": 841983
+      }
+    ],
+    "platformScope": {
+      "host": "macOS",
+      "windows": "reference-data-only",
+      "shortcutInputSynthesized": false
+    },
+    "externalRequests": [],
+    "pageErrors": [],
+    "success": true
+  },
+  "worker": {
+    "extensionId": "service-contract-proof",
+    "command": "show",
+    "digest": "13fc60e057b79c2b8cd8174d4aaa708c9c68f6cbf68d3ae049000f0431e0d082",
+    "launchInfo": {
+      "digest": "13fc60e057b79c2b8cd8174d4aaa708c9c68f6cbf68d3ae049000f0431e0d082",
+      "command": "show",
+      "title": "Unavailable Services Check",
+      "arguments": []
+    },
+    "fixture": {
+      "title": "Unavailable Services Check",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-services-rendered-Mdmrw5/tmp/sdk-dh64mf/fixture",
+      "files": [
+        {
+          "name": "package.json",
+          "sha256": "29943a196b010bec909ea4b1463346126a7dd4ce66115f8ff8b9c792a2818d15",
+          "bytes": 150
+        },
+        {
+          "name": "show.js",
+          "sha256": "7abc999871883b6348341a2b13934164bc0bb8802e1f2db66550a602e3eac85c",
+          "bytes": 3328
+        }
+      ]
+    },
+    "installStatusAtOpen": {
+      "digest": "13fc60e057b79c2b8cd8174d4aaa708c9c68f6cbf68d3ae049000f0431e0d082",
+      "enabled": true,
+      "hasPrevious": false,
+      "installed": true
+    },
+    "installStatusBeforeRemoval": {
+      "digest": "13fc60e057b79c2b8cd8174d4aaa708c9c68f6cbf68d3ae049000f0431e0d082",
+      "enabled": true,
+      "hasPrevious": false,
+      "installed": true
+    },
+    "sessionId": "d5dfcf19-de95-4bae-a004-3150f0e0ce69",
+    "observedMessages": [
+      {
+        "provenance": "command-owner-host",
+        "message": {
+          "type": "launching",
+          "extensionId": "service-contract-proof",
+          "sessionId": "d5dfcf19-de95-4bae-a004-3150f0e0ce69",
+          "revision": 0,
+          "launch": {
+            "digest": "13fc60e057b79c2b8cd8174d4aaa708c9c68f6cbf68d3ae049000f0431e0d082",
+            "command": "show",
+            "title": "Unavailable Services Check",
+            "arguments": []
+          },
+          "mode": "view"
+        }
+      },
+      {
+        "provenance": "user-raycast-manager",
+        "message": {
+          "type": "ready",
+          "extensionId": "service-contract-proof",
+          "sessionId": "d5dfcf19-de95-4bae-a004-3150f0e0ce69",
+          "revision": 0,
+          "root": {
+            "type": "root",
+            "props": {
+              "searchable": true,
+              "searchText": "",
+              "navigationDepth": 0,
+              "navigationKey": 0,
+              "collectionItemLimit": 256,
+              "collectionLimited": false
+            },
+            "children": [
+              {
+                "type": "raycast-list",
+                "props": {
+                  "searchBarPlaceholder": "Review Unsupported Services",
+                  "filtering": true,
+                  "keepSectionOrder": false
+                },
+                "children": [
+                  {
+                    "type": "raycast-section",
+                    "props": {
+                      "title": "Namespace Imports"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-list-item",
+                        "props": {
+                          "title": "AI",
+                          "subtitle": "Frozen; expected functions available; members: Model, ask",
+                          "selected": false,
+                          "id": "namespace:AI",
+                          "keywords": "[]"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-list-item",
+                        "props": {
+                          "title": "BrowserExtension",
+                          "subtitle": "Frozen; expected functions available; members: getContent, getTabs",
+                          "selected": false,
+                          "id": "namespace:BrowserExtension",
+                          "keywords": "[]"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-list-item",
+                        "props": {
+                          "title": "WindowManagement",
+                          "subtitle": "Frozen; expected functions available; members: DesktopType, getDesktops, getActiveWindow, getWindowsOnActiveDesktop, setWindowBounds",
+                          "selected": false,
+                          "id": "namespace:WindowManagement",
+                          "keywords": "[]"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-section",
+                    "props": {
+                      "title": "Unavailable Calls"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-list-item",
+                        "props": {
+                          "title": "AI.ask",
+                          "subtitle": "Raycast AI.ask is unavailable in TockTeam; this Raycast-only service is not supported.",
+                          "selected": false,
+                          "id": "AI.ask",
+                          "keywords": "[]"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-list-item",
+                        "props": {
+                          "title": "BrowserExtension.getContent",
+                          "subtitle": "Raycast BrowserExtension.getContent is unavailable in TockTeam; this Raycast-only service is not supported.",
+                          "selected": false,
+                          "id": "BrowserExtension.getContent",
+                          "keywords": "[]"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-list-item",
+                        "props": {
+                          "title": "BrowserExtension.getTabs",
+                          "subtitle": "Raycast BrowserExtension.getTabs is unavailable in TockTeam; this Raycast-only service is not supported.",
+                          "selected": false,
+                          "id": "BrowserExtension.getTabs",
+                          "keywords": "[]"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-list-item",
+                        "props": {
+                          "title": "WindowManagement.getDesktops",
+                          "subtitle": "Raycast WindowManagement.getDesktops is unavailable in TockTeam; this Raycast-only service is not supported.",
+                          "selected": false,
+                          "id": "WindowManagement.getDesktops",
+                          "keywords": "[]"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-list-item",
+                        "props": {
+                          "title": "WindowManagement.getActiveWindow",
+                          "subtitle": "Raycast WindowManagement.getActiveWindow is unavailable in TockTeam; this Raycast-only service is not supported.",
+                          "selected": false,
+                          "id": "WindowManagement.getActiveWindow",
+                          "keywords": "[]"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-list-item",
+                        "props": {
+                          "title": "WindowManagement.getWindowsOnActiveDesktop",
+                          "subtitle": "Raycast WindowManagement.getWindowsOnActiveDesktop is unavailable in TockTeam; this Raycast-only service is not supported.",
+                          "selected": false,
+                          "id": "WindowManagement.getWindowsOnActiveDesktop",
+                          "keywords": "[]"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-list-item",
+                        "props": {
+                          "title": "WindowManagement.setWindowBounds",
+                          "subtitle": "Raycast WindowManagement.setWindowBounds is unavailable in TockTeam; this Raycast-only service is not supported.",
+                          "selected": false,
+                          "id": "WindowManagement.setWindowBounds",
+                          "keywords": "[]"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-section",
+                    "props": {
+                      "title": "Inert Constants"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-list-item",
+                        "props": {
+                          "title": "AI.Model.OpenAI_GPT-4o",
+                          "subtitle": "openai-gpt-4o",
+                          "selected": false,
+                          "id": "constant:AI.Model.OpenAI_GPT-4o",
+                          "keywords": "[]"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-list-item",
+                        "props": {
+                          "title": "WindowManagement.DesktopType",
+                          "subtitle": "{\"User\":\"User\",\"FullScreen\":\"FullScreen\"}",
+                          "selected": false,
+                          "id": "constant:WindowManagement.DesktopType",
+                          "keywords": "[]"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sentEvents": [],
+    "errors": [],
+    "frameErrors": [],
+    "child": {
+      "pid": 18171,
+      "spawnFile": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-P5rKPn/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "spawnArgs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-services-rendered-Mdmrw5/tmp/tockteam-user-raycast-pw49nz/child.mjs"
+      ],
+      "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-services-rendered-Mdmrw5/tmp/tockteam-user-raycast-pw49nz",
+      "detached": true,
+      "stdio": [
+        "pipe",
+        "pipe",
+        "pipe"
+      ],
+      "childHome": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-services-rendered-Mdmrw5/tmp/tockteam-user-raycast-pw49nz",
+      "childTmpdir": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-services-rendered-Mdmrw5/tmp/tockteam-user-raycast-pw49nz/tmp",
+      "extensionId": "service-contract-proof",
+      "sessionId": "d5dfcf19-de95-4bae-a004-3150f0e0ce69",
+      "command": "show",
+      "mode": "view",
+      "trustedExtensionId": "service-contract-proof",
+      "closeObserved": true,
+      "closeCode": null,
+      "closeSignal": "SIGTERM",
+      "spawnError": null,
+      "exactProcessGroupRetired": true,
+      "workspaceRemoved": true
+    },
+    "childPid": 18171,
+    "childExit": {
+      "code": null,
+      "signal": "SIGTERM"
+    },
+    "cleanup": {
+      "ownerClosed": true,
+      "managerIdle": true,
+      "exactChildCloseObserved": true,
+      "exactChildProcessGroupRetired": true,
+      "workerWorkspaceRemoved": true,
+      "privateInstallRemoved": true,
+      "fixtureRemoved": true,
+      "privateDirectoryRemoved": true,
+      "spawnObserverRestored": true,
+      "hostEnvironmentPreserved": true
+    },
+    "host": {
+      "homeBefore": "/Users/taowang",
+      "homeAfter": "/Users/taowang",
+      "temporaryBefore": {
+        "TMPDIR": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-services-rendered-Mdmrw5/tmp",
+        "TMP": null,
+        "TEMP": null
+      },
+      "temporaryAfter": {
+        "TMPDIR": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-services-rendered-Mdmrw5/tmp",
+        "TMP": null,
+        "TEMP": null
+      }
+    }
+  },
+  "browserClosed": true,
+  "packageInputsPreserved": true
+}

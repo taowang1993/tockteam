@@ -1,0 +1,220 @@
+{
+  "schema": "signed-extension-contracts/v1",
+  "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "package": {
+    "path": ".beads/reports/2026-11-24-raycast-navigation-release/proof.json",
+    "archiveSHA256": "04052767354940929efd54d352dda33b2ef7175b50e04b61134a44abdbc41862",
+    "bundleSHA256": "ed2ef308c3d454625436a5cc888182d09862af2f3d6b65d08e55e0e92d74aaad",
+    "version": "0.1.14",
+    "renderer": {
+      "dist/launcher.html": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+      "dist/launcher.css": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+      "dist/launcher.js": "8873eebc822e2073018fcf8c0ff3ed786771f0a8b6cb281ef170afffe02c2a02"
+    },
+    "worker": {
+      "dist/user-raycast/api.mjs": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8",
+      "dist/user-raycast/child.mjs": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718",
+      "dist/trusted-raycast/artifact.tar": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    }
+  },
+  "commonShortcuts": {
+    "names": [
+      "Copy",
+      "CopyDeeplink",
+      "CopyName",
+      "CopyPath",
+      "Save",
+      "Duplicate",
+      "Edit",
+      "MoveDown",
+      "MoveUp",
+      "New",
+      "Open",
+      "OpenWith",
+      "Pin",
+      "Refresh",
+      "Remove",
+      "RemoveAll",
+      "ToggleQuickLook"
+    ],
+    "selectedDeepFreezeAndSerialization": true,
+    "platformsExposed": [
+      "macOS",
+      "Windows"
+    ],
+    "macAccessibilityShortcuts": 17,
+    "callback": {
+      "title": "Record Copy",
+      "result": "Last callback: Copy",
+      "revisionBefore": 0,
+      "revisionAfter": 1
+    },
+    "bundledMutable": {
+      "Copy": {
+        "modifiers": [
+          "cmd"
+        ],
+        "key": "c"
+      },
+      "MoveUp": {
+        "modifiers": [
+          "cmd",
+          "shift"
+        ],
+        "key": "arrowup"
+      },
+      "MoveDown": {
+        "modifiers": [
+          "cmd",
+          "shift"
+        ],
+        "key": "arrowdown"
+      },
+      "New": {
+        "modifiers": [
+          "cmd"
+        ],
+        "key": "n"
+      },
+      "Pin": {
+        "modifiers": [
+          "cmd",
+          "shift"
+        ],
+        "key": "p"
+      },
+      "RemoveAll": {
+        "modifiers": [
+          "cmd",
+          "shift"
+        ],
+        "key": "backspace"
+      }
+    },
+    "identicalKeyboardInitializers": 4
+  },
+  "unavailableServices": {
+    "namespaces": [
+      "AI",
+      "BrowserExtension",
+      "WindowManagement"
+    ],
+    "methods": [
+      "AI.ask",
+      "BrowserExtension.getContent",
+      "BrowserExtension.getTabs",
+      "WindowManagement.getDesktops",
+      "WindowManagement.getActiveWindow",
+      "WindowManagement.getWindowsOnActiveDesktop",
+      "WindowManagement.setWindowBounds"
+    ],
+    "constantRows": [
+      {
+        "title": "AI.Model.OpenAI_GPT-4o",
+        "value": "openai-gpt-4o"
+      },
+      {
+        "title": "WindowManagement.DesktopType",
+        "value": "{\"User\":\"User\",\"FullScreen\":\"FullScreen\"}"
+      }
+    ]
+  },
+  "execution": {
+    "description": "Both real extension commands ran on macOS through the SDK worker from the signed application. Private launcher inputs connected the worker to the packaged renderer in headless Chromium. Windows values were read as reference data.",
+    "fullDesktopStarted": false,
+    "physicalKeyboard": false,
+    "windowsHost": false,
+    "darkNoSkin": true,
+    "viewport": {
+      "width": 1512,
+      "height": 949,
+      "scale": 2
+    },
+    "externalPageRequests": 0,
+    "uniqueCaptures": 3
+  },
+  "originalOutcomes": {
+    "successfulLanes": [
+      "services",
+      "timed-shortcuts",
+      "shortcuts",
+      "bundled"
+    ],
+    "earlierAttempts": {
+      "first-shortcuts": "Error: Extension readiness timed out",
+      "first-services": "AssertionError [ERR_ASSERTION]: AI.ask must report the actual unsupported-service error",
+      "bundled-import": "ReferenceError: realpathSync is not defined",
+      "bundled-readback": "unexpected React payload in a secondary artifact",
+      "bundled-cleanup": "ENOENT: no such file or directory, lstat"
+    },
+    "standaloneShortcutReadinessMs": 500,
+    "allObservedGroupsRetired": true
+  },
+  "scope": {
+    "clauses": [
+      51,
+      52,
+      53,
+      123,
+      124
+    ],
+    "remainingItems": 18,
+    "remainingFamilies": 11,
+    "clausesWithDesktop": 106,
+    "clausesWithInstalled": 98
+  },
+  "images": {
+    "common-shortcuts-projected": {
+      "path": "images/common-shortcuts-projected.png",
+      "sha256": "4d1956cd4869cc4233c2dfd324a50152282a4c8a10a005b57f8f40ded7cc05d5",
+      "bytes": 724108
+    },
+    "common-shortcuts-callback": {
+      "path": "images/common-shortcuts-callback.png",
+      "sha256": "5be36932a030057749ec1dd7c8d9c771e44773bc573323c2ef6ecd8d8b29890b",
+      "bytes": 727394
+    },
+    "services-unsupported-visible-top": {
+      "path": "images/services-unsupported-visible-top.png",
+      "sha256": "cc5a649e96febc0c1e37aa48fb386af3eeb7cfe7b3fe4c5eb6c0f6fdd6197594",
+      "bytes": 841983
+    },
+    "services-unsupported-visible-bottom": {
+      "path": "images/services-unsupported-visible-top.png",
+      "sha256": "cc5a649e96febc0c1e37aa48fb386af3eeb7cfe7b3fe4c5eb6c0f6fdd6197594",
+      "bytes": 841983
+    }
+  },
+  "evidence": {
+    "commands": {
+      "path": "evidence/commands.json",
+      "bytes": 8791,
+      "sha256": "69e6bbd55ff49318939107d624917345eeff69d6e4f786e1087a3c84b48eec14"
+    },
+    "services": {
+      "path": "evidence/services.json",
+      "bytes": 29873,
+      "sha256": "50c6a1fb38355d3361da395eaf8375bd6a087abe3f66a0724320a2ab49c4753b"
+    },
+    "timed-shortcuts": {
+      "path": "evidence/timed-shortcuts.json",
+      "bytes": 43111,
+      "sha256": "6293a88f84301f9e77aa42ef0d9a83a4628280814644d80ed7ccc12dad1cc1ed"
+    },
+    "shortcuts": {
+      "path": "evidence/shortcuts.json",
+      "bytes": 139459,
+      "sha256": "4f6971153ade41c8361e971b93640c68e1bfb2a460e71f091dc037449e268301"
+    },
+    "bundled": {
+      "path": "evidence/bundled.json",
+      "bytes": 5958,
+      "sha256": "1f28d94bd6ebce151cbe9777d047adcf346db482d922e66a8080322a15450dd6"
+    },
+    "verification-sessions": {
+      "path": "evidence/verification-sessions.json",
+      "bytes": 24933,
+      "sha256": "e2341dd08c123fd0eb8c7ff6c4d31c3bc12dc18f4960ee08f30f6f3d93d8a8ed"
+    }
+  }
+}

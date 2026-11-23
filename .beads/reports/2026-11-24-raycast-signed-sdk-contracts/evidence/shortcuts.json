@@ -1,0 +1,3269 @@
+{
+  "mode": "shortcuts",
+  "fixtureSHA256": "3b4fca7c768ad28065f2a5e786b70803daeee2c8973c5dc15a5d5ac7e6c180cc",
+  "workerDigest": "ce0c7f3ea7298742a10da81e4ffface04066f334cc0eab03b450ca13196dafe1",
+  "sceneDigest": "8b1cd1956269cf93ba5e08f32c6b95a408984f7b74682dad4d7f818a9ccc0d2f",
+  "renderedJS": "8873eebc822e2073018fcf8c0ff3ed786771f0a8b6cb281ef170afffe02c2a02",
+  "privateRoots": {
+    "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-shortcuts-observed-Pl0tBS/tmp/browser-profile-Mtjdwx",
+    "workerDir": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-shortcuts-observed-Pl0tBS/tmp/sdk-wjSbmm",
+    "tmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-shortcuts-observed-Pl0tBS/tmp",
+    "profileInode": 675979458,
+    "tmpInode": 675979454,
+    "profileDev": 16777234,
+    "tmpDev": 16777234
+  },
+  "target": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "packagedApp": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-P5rKPn/transition.noindex/Applications/TockTeam Desktop.app",
+  "asarSHA256": "04052767354940929efd54d352dda33b2ef7175b50e04b61134a44abdbc41862",
+  "renderPins": {
+    "dist/launcher.html": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+    "dist/launcher.css": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+    "dist/launcher.js": "8873eebc822e2073018fcf8c0ff3ed786771f0a8b6cb281ef170afffe02c2a02"
+  },
+  "artifactPins": {
+    "dist/user-raycast/api.mjs": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8",
+    "dist/user-raycast/child.mjs": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718",
+    "dist/trusted-raycast/artifact.tar": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+  },
+  "sourcePins": {
+    "src/user-raycast-install.ts": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+    "src/user-raycast-command-owner.ts": "b8c141dfd3a5e0b6c6fc3223c115712cc2848cd79cd5d6bd0aaa2c43902b95bb",
+    "src/user-raycast-manager.ts": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c",
+    "src/launcher-contract.ts": "787d55e6e5b4bc7c86fa3f4d2aea9deaf03045f3516424b544a15598309e6b16",
+    "src/trusted-raycast-compat-api.ts": "1c2a961d183f720f951f9fb53ed3b5be3cabfecf02854b9048a967b4facc2cc9",
+    "scripts/trusted-raycast-process.mjs": "97338f7afb0c6371954a08bd9783e617ed1dd26ad0545d059f9147c9e0663bc6"
+  },
+  "rootAppStarted": false,
+  "headless": true,
+  "operatingSystemInput": false,
+  "requests": [
+    "/dist/launcher.html",
+    "/dist/launcher.css",
+    "/dist/launcher.js"
+  ],
+  "refused": [],
+  "consoleErrors": [],
+  "frameErrors": [],
+  "sent": [
+    {
+      "type": "launching",
+      "revision": 0,
+      "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2"
+    },
+    {
+      "type": "ready",
+      "revision": 0,
+      "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2"
+    },
+    {
+      "type": "patch",
+      "revision": 1,
+      "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2"
+    },
+    {
+      "type": "outcome",
+      "revision": 0,
+      "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2"
+    }
+  ],
+  "errors": [],
+  "scene": {
+    "schema": "signed-shortcut-service-renderer-scene/v1",
+    "mode": "common-shortcuts",
+    "session": {
+      "extensionId": "common-shortcuts-proof",
+      "command": "show",
+      "digest": "f270086e8e802fc08efc1f2b8cc14e2520e960cf44058efd04be159f0f8891ee",
+      "installationId": "f270086e8e802fc08efc1f2b8cc14e2520e960cf44058efd04be159f0f8891ee",
+      "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2"
+    },
+    "normalSearch": {
+      "query": "Common Shortcuts Check",
+      "resultId": "user-raycast:f270086e8e802fc08efc1f2b8cc14e2520e960cf44058efd04be159f0f8891ee:show"
+    },
+    "invocation": {
+      "actionId": "launcher-action:signed-common-shortcuts",
+      "commandInput": {
+        "arguments": {}
+      }
+    },
+    "frames": [
+      {
+        "type": "launching",
+        "revision": 0,
+        "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2",
+        "lists": [],
+        "items": [],
+        "actionCount": 0
+      },
+      {
+        "type": "ready",
+        "revision": 0,
+        "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2",
+        "lists": [
+          {
+            "props": {
+              "selectedItemId": "Copy",
+              "searchBarPlaceholder": "17 shortcut records validated; no platform shortcut is synthesized",
+              "isShowingDetail": true
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "Copy",
+            "title": "Copy",
+            "subtitle": "macOS cmd+shift+c  |  Windows ctrl+shift+c",
+            "actions": [
+              {
+                "title": "Record Copy",
+                "eventId": "action-0",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "shift"
+                  ],
+                  "key": "c"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-1",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Copy\n\n**macOS record:** `cmd+shift+c`\n\n**Windows reference record:** `ctrl+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "CopyDeeplink",
+            "title": "CopyDeeplink",
+            "subtitle": "macOS cmd+shift+c  |  Windows ctrl+shift+c",
+            "actions": [
+              {
+                "title": "Record CopyDeeplink",
+                "eventId": "action-2",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "shift"
+                  ],
+                  "key": "c"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-3",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## CopyDeeplink\n\n**macOS record:** `cmd+shift+c`\n\n**Windows reference record:** `ctrl+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "CopyName",
+            "title": "CopyName",
+            "subtitle": "macOS cmd+opt+c  |  Windows ctrl+alt+c",
+            "actions": [
+              {
+                "title": "Record CopyName",
+                "eventId": "action-4",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "opt"
+                  ],
+                  "key": "c"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-5",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## CopyName\n\n**macOS record:** `cmd+opt+c`\n\n**Windows reference record:** `ctrl+alt+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "CopyPath",
+            "title": "CopyPath",
+            "subtitle": "macOS cmd+ctrl+c  |  Windows alt+shift+c",
+            "actions": [
+              {
+                "title": "Record CopyPath",
+                "eventId": "action-6",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "ctrl"
+                  ],
+                  "key": "c"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-7",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## CopyPath\n\n**macOS record:** `cmd+ctrl+c`\n\n**Windows reference record:** `alt+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "Save",
+            "title": "Save",
+            "subtitle": "macOS cmd+s  |  Windows ctrl+s",
+            "actions": [
+              {
+                "title": "Record Save",
+                "eventId": "action-8",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "s"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-9",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Save\n\n**macOS record:** `cmd+s`\n\n**Windows reference record:** `ctrl+s`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "Duplicate",
+            "title": "Duplicate",
+            "subtitle": "macOS cmd+d  |  Windows ctrl+shift+s",
+            "actions": [
+              {
+                "title": "Record Duplicate",
+                "eventId": "action-10",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "d"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-11",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Duplicate\n\n**macOS record:** `cmd+d`\n\n**Windows reference record:** `ctrl+shift+s`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "Edit",
+            "title": "Edit",
+            "subtitle": "macOS cmd+e  |  Windows ctrl+e",
+            "actions": [
+              {
+                "title": "Record Edit",
+                "eventId": "action-12",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "e"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-13",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Edit\n\n**macOS record:** `cmd+e`\n\n**Windows reference record:** `ctrl+e`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "MoveDown",
+            "title": "MoveDown",
+            "subtitle": "macOS cmd+opt+arrowDown  |  Windows ctrl+alt+arrowDown",
+            "actions": [
+              {
+                "title": "Record MoveDown",
+                "eventId": "action-14",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "opt"
+                  ],
+                  "key": "arrowDown"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-15",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## MoveDown\n\n**macOS record:** `cmd+opt+arrowDown`\n\n**Windows reference record:** `ctrl+alt+arrowDown`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "MoveUp",
+            "title": "MoveUp",
+            "subtitle": "macOS cmd+opt+arrowUp  |  Windows ctrl+alt+arrowUp",
+            "actions": [
+              {
+                "title": "Record MoveUp",
+                "eventId": "action-16",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "opt"
+                  ],
+                  "key": "arrowUp"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-17",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## MoveUp\n\n**macOS record:** `cmd+opt+arrowUp`\n\n**Windows reference record:** `ctrl+alt+arrowUp`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "New",
+            "title": "New",
+            "subtitle": "macOS cmd+n  |  Windows ctrl+n",
+            "actions": [
+              {
+                "title": "Record New",
+                "eventId": "action-18",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "n"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-19",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## New\n\n**macOS record:** `cmd+n`\n\n**Windows reference record:** `ctrl+n`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "Open",
+            "title": "Open",
+            "subtitle": "macOS cmd+o  |  Windows ctrl+o",
+            "actions": [
+              {
+                "title": "Record Open",
+                "eventId": "action-20",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "o"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-21",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Open\n\n**macOS record:** `cmd+o`\n\n**Windows reference record:** `ctrl+o`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "OpenWith",
+            "title": "OpenWith",
+            "subtitle": "macOS cmd+shift+o  |  Windows ctrl+shift+o",
+            "actions": [
+              {
+                "title": "Record OpenWith",
+                "eventId": "action-22",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "shift"
+                  ],
+                  "key": "o"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-23",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## OpenWith\n\n**macOS record:** `cmd+shift+o`\n\n**Windows reference record:** `ctrl+shift+o`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "Pin",
+            "title": "Pin",
+            "subtitle": "macOS cmd+.  |  Windows ctrl+.",
+            "actions": [
+              {
+                "title": "Record Pin",
+                "eventId": "action-24",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "."
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-25",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Pin\n\n**macOS record:** `cmd+.`\n\n**Windows reference record:** `ctrl+.`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "Refresh",
+            "title": "Refresh",
+            "subtitle": "macOS cmd+r  |  Windows ctrl+r",
+            "actions": [
+              {
+                "title": "Record Refresh",
+                "eventId": "action-26",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "r"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-27",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Refresh\n\n**macOS record:** `cmd+r`\n\n**Windows reference record:** `ctrl+r`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "Remove",
+            "title": "Remove",
+            "subtitle": "macOS ctrl+x  |  Windows ctrl+d",
+            "actions": [
+              {
+                "title": "Record Remove",
+                "eventId": "action-28",
+                "shortcut": {
+                  "modifiers": [
+                    "ctrl"
+                  ],
+                  "key": "x"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-29",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Remove\n\n**macOS record:** `ctrl+x`\n\n**Windows reference record:** `ctrl+d`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "RemoveAll",
+            "title": "RemoveAll",
+            "subtitle": "macOS ctrl+shift+x  |  Windows ctrl+alt+d",
+            "actions": [
+              {
+                "title": "Record RemoveAll",
+                "eventId": "action-30",
+                "shortcut": {
+                  "modifiers": [
+                    "ctrl",
+                    "shift"
+                  ],
+                  "key": "x"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-31",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## RemoveAll\n\n**macOS record:** `ctrl+shift+x`\n\n**Windows reference record:** `ctrl+alt+d`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "ToggleQuickLook",
+            "title": "ToggleQuickLook",
+            "subtitle": "macOS cmd+y  |  Windows ctrl+y",
+            "actions": [
+              {
+                "title": "Record ToggleQuickLook",
+                "eventId": "action-32",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "y"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-33",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## ToggleQuickLook\n\n**macOS record:** `cmd+y`\n\n**Windows reference record:** `ctrl+y`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          }
+        ],
+        "actionCount": 34
+      },
+      {
+        "type": "patch",
+        "revision": 1,
+        "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2",
+        "lists": [
+          {
+            "props": {
+              "selectedItemId": "Copy",
+              "searchBarPlaceholder": "17 shortcut records validated; no platform shortcut is synthesized",
+              "isShowingDetail": true
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "Copy",
+            "title": "Copy",
+            "subtitle": "macOS cmd+shift+c  |  Windows ctrl+shift+c",
+            "actions": [
+              {
+                "title": "Record Copy",
+                "eventId": "action-0",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "shift"
+                  ],
+                  "key": "c"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-1",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Copy\n\n**macOS record:** `cmd+shift+c`\n\n**Windows reference record:** `ctrl+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          },
+          {
+            "id": "CopyDeeplink",
+            "title": "CopyDeeplink",
+            "subtitle": "macOS cmd+shift+c  |  Windows ctrl+shift+c",
+            "actions": [
+              {
+                "title": "Record CopyDeeplink",
+                "eventId": "action-2",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "shift"
+                  ],
+                  "key": "c"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-3",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## CopyDeeplink\n\n**macOS record:** `cmd+shift+c`\n\n**Windows reference record:** `ctrl+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          },
+          {
+            "id": "CopyName",
+            "title": "CopyName",
+            "subtitle": "macOS cmd+opt+c  |  Windows ctrl+alt+c",
+            "actions": [
+              {
+                "title": "Record CopyName",
+                "eventId": "action-4",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "opt"
+                  ],
+                  "key": "c"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-5",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## CopyName\n\n**macOS record:** `cmd+opt+c`\n\n**Windows reference record:** `ctrl+alt+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          },
+          {
+            "id": "CopyPath",
+            "title": "CopyPath",
+            "subtitle": "macOS cmd+ctrl+c  |  Windows alt+shift+c",
+            "actions": [
+              {
+                "title": "Record CopyPath",
+                "eventId": "action-6",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "ctrl"
+                  ],
+                  "key": "c"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-7",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## CopyPath\n\n**macOS record:** `cmd+ctrl+c`\n\n**Windows reference record:** `alt+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          },
+          {
+            "id": "Save",
+            "title": "Save",
+            "subtitle": "macOS cmd+s  |  Windows ctrl+s",
+            "actions": [
+              {
+                "title": "Record Save",
+                "eventId": "action-8",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "s"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-9",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Save\n\n**macOS record:** `cmd+s`\n\n**Windows reference record:** `ctrl+s`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          },
+          {
+            "id": "Duplicate",
+            "title": "Duplicate",
+            "subtitle": "macOS cmd+d  |  Windows ctrl+shift+s",
+            "actions": [
+              {
+                "title": "Record Duplicate",
+                "eventId": "action-10",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "d"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-11",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Duplicate\n\n**macOS record:** `cmd+d`\n\n**Windows reference record:** `ctrl+shift+s`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          },
+          {
+            "id": "Edit",
+            "title": "Edit",
+            "subtitle": "macOS cmd+e  |  Windows ctrl+e",
+            "actions": [
+              {
+                "title": "Record Edit",
+                "eventId": "action-12",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "e"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-13",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Edit\n\n**macOS record:** `cmd+e`\n\n**Windows reference record:** `ctrl+e`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          },
+          {
+            "id": "MoveDown",
+            "title": "MoveDown",
+            "subtitle": "macOS cmd+opt+arrowDown  |  Windows ctrl+alt+arrowDown",
+            "actions": [
+              {
+                "title": "Record MoveDown",
+                "eventId": "action-14",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "opt"
+                  ],
+                  "key": "arrowDown"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-15",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## MoveDown\n\n**macOS record:** `cmd+opt+arrowDown`\n\n**Windows reference record:** `ctrl+alt+arrowDown`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          },
+          {
+            "id": "MoveUp",
+            "title": "MoveUp",
+            "subtitle": "macOS cmd+opt+arrowUp  |  Windows ctrl+alt+arrowUp",
+            "actions": [
+              {
+                "title": "Record MoveUp",
+                "eventId": "action-16",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "opt"
+                  ],
+                  "key": "arrowUp"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-17",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## MoveUp\n\n**macOS record:** `cmd+opt+arrowUp`\n\n**Windows reference record:** `ctrl+alt+arrowUp`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          },
+          {
+            "id": "New",
+            "title": "New",
+            "subtitle": "macOS cmd+n  |  Windows ctrl+n",
+            "actions": [
+              {
+                "title": "Record New",
+                "eventId": "action-18",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "n"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-19",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## New\n\n**macOS record:** `cmd+n`\n\n**Windows reference record:** `ctrl+n`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          },
+          {
+            "id": "Open",
+            "title": "Open",
+            "subtitle": "macOS cmd+o  |  Windows ctrl+o",
+            "actions": [
+              {
+                "title": "Record Open",
+                "eventId": "action-20",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "o"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-21",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Open\n\n**macOS record:** `cmd+o`\n\n**Windows reference record:** `ctrl+o`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          },
+          {
+            "id": "OpenWith",
+            "title": "OpenWith",
+            "subtitle": "macOS cmd+shift+o  |  Windows ctrl+shift+o",
+            "actions": [
+              {
+                "title": "Record OpenWith",
+                "eventId": "action-22",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "shift"
+                  ],
+                  "key": "o"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-23",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## OpenWith\n\n**macOS record:** `cmd+shift+o`\n\n**Windows reference record:** `ctrl+shift+o`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          },
+          {
+            "id": "Pin",
+            "title": "Pin",
+            "subtitle": "macOS cmd+.  |  Windows ctrl+.",
+            "actions": [
+              {
+                "title": "Record Pin",
+                "eventId": "action-24",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "."
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-25",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Pin\n\n**macOS record:** `cmd+.`\n\n**Windows reference record:** `ctrl+.`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          },
+          {
+            "id": "Refresh",
+            "title": "Refresh",
+            "subtitle": "macOS cmd+r  |  Windows ctrl+r",
+            "actions": [
+              {
+                "title": "Record Refresh",
+                "eventId": "action-26",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "r"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-27",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Refresh\n\n**macOS record:** `cmd+r`\n\n**Windows reference record:** `ctrl+r`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          },
+          {
+            "id": "Remove",
+            "title": "Remove",
+            "subtitle": "macOS ctrl+x  |  Windows ctrl+d",
+            "actions": [
+              {
+                "title": "Record Remove",
+                "eventId": "action-28",
+                "shortcut": {
+                  "modifiers": [
+                    "ctrl"
+                  ],
+                  "key": "x"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-29",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Remove\n\n**macOS record:** `ctrl+x`\n\n**Windows reference record:** `ctrl+d`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          },
+          {
+            "id": "RemoveAll",
+            "title": "RemoveAll",
+            "subtitle": "macOS ctrl+shift+x  |  Windows ctrl+alt+d",
+            "actions": [
+              {
+                "title": "Record RemoveAll",
+                "eventId": "action-30",
+                "shortcut": {
+                  "modifiers": [
+                    "ctrl",
+                    "shift"
+                  ],
+                  "key": "x"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-31",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## RemoveAll\n\n**macOS record:** `ctrl+shift+x`\n\n**Windows reference record:** `ctrl+alt+d`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          },
+          {
+            "id": "ToggleQuickLook",
+            "title": "ToggleQuickLook",
+            "subtitle": "macOS cmd+y  |  Windows ctrl+y",
+            "actions": [
+              {
+                "title": "Record ToggleQuickLook",
+                "eventId": "action-32",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "y"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-33",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## ToggleQuickLook\n\n**macOS record:** `cmd+y`\n\n**Windows reference record:** `ctrl+y`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy"
+            ]
+          }
+        ],
+        "actionCount": 34
+      },
+      {
+        "type": "outcome",
+        "revision": 0,
+        "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2",
+        "lists": [],
+        "items": [],
+        "actionCount": 0
+      }
+    ],
+    "events": [
+      {
+        "kind": "selectionChanged",
+        "eventId": "selection-0",
+        "actionTitle": null,
+        "value": "Copy",
+        "revision": 0
+      },
+      {
+        "kind": "action",
+        "eventId": "action-0",
+        "actionTitle": "Record Copy",
+        "revision": 0
+      }
+    ],
+    "observations": [
+      {
+        "phase": "ready-projection",
+        "type": "ready",
+        "revision": 0,
+        "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2",
+        "lists": [
+          {
+            "props": {
+              "selectedItemId": "Copy",
+              "searchBarPlaceholder": "17 shortcut records validated; no platform shortcut is synthesized",
+              "isShowingDetail": true
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "Copy",
+            "title": "Copy",
+            "subtitle": "macOS cmd+shift+c  |  Windows ctrl+shift+c",
+            "actions": [
+              {
+                "title": "Record Copy",
+                "eventId": "action-0",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "shift"
+                  ],
+                  "key": "c"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-1",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Copy\n\n**macOS record:** `cmd+shift+c`\n\n**Windows reference record:** `ctrl+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "CopyDeeplink",
+            "title": "CopyDeeplink",
+            "subtitle": "macOS cmd+shift+c  |  Windows ctrl+shift+c",
+            "actions": [
+              {
+                "title": "Record CopyDeeplink",
+                "eventId": "action-2",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "shift"
+                  ],
+                  "key": "c"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-3",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## CopyDeeplink\n\n**macOS record:** `cmd+shift+c`\n\n**Windows reference record:** `ctrl+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "CopyName",
+            "title": "CopyName",
+            "subtitle": "macOS cmd+opt+c  |  Windows ctrl+alt+c",
+            "actions": [
+              {
+                "title": "Record CopyName",
+                "eventId": "action-4",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "opt"
+                  ],
+                  "key": "c"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-5",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## CopyName\n\n**macOS record:** `cmd+opt+c`\n\n**Windows reference record:** `ctrl+alt+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "CopyPath",
+            "title": "CopyPath",
+            "subtitle": "macOS cmd+ctrl+c  |  Windows alt+shift+c",
+            "actions": [
+              {
+                "title": "Record CopyPath",
+                "eventId": "action-6",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "ctrl"
+                  ],
+                  "key": "c"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-7",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## CopyPath\n\n**macOS record:** `cmd+ctrl+c`\n\n**Windows reference record:** `alt+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "Save",
+            "title": "Save",
+            "subtitle": "macOS cmd+s  |  Windows ctrl+s",
+            "actions": [
+              {
+                "title": "Record Save",
+                "eventId": "action-8",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "s"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-9",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Save\n\n**macOS record:** `cmd+s`\n\n**Windows reference record:** `ctrl+s`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "Duplicate",
+            "title": "Duplicate",
+            "subtitle": "macOS cmd+d  |  Windows ctrl+shift+s",
+            "actions": [
+              {
+                "title": "Record Duplicate",
+                "eventId": "action-10",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "d"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-11",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Duplicate\n\n**macOS record:** `cmd+d`\n\n**Windows reference record:** `ctrl+shift+s`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "Edit",
+            "title": "Edit",
+            "subtitle": "macOS cmd+e  |  Windows ctrl+e",
+            "actions": [
+              {
+                "title": "Record Edit",
+                "eventId": "action-12",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "e"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-13",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Edit\n\n**macOS record:** `cmd+e`\n\n**Windows reference record:** `ctrl+e`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "MoveDown",
+            "title": "MoveDown",
+            "subtitle": "macOS cmd+opt+arrowDown  |  Windows ctrl+alt+arrowDown",
+            "actions": [
+              {
+                "title": "Record MoveDown",
+                "eventId": "action-14",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "opt"
+                  ],
+                  "key": "arrowDown"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-15",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## MoveDown\n\n**macOS record:** `cmd+opt+arrowDown`\n\n**Windows reference record:** `ctrl+alt+arrowDown`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "MoveUp",
+            "title": "MoveUp",
+            "subtitle": "macOS cmd+opt+arrowUp  |  Windows ctrl+alt+arrowUp",
+            "actions": [
+              {
+                "title": "Record MoveUp",
+                "eventId": "action-16",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "opt"
+                  ],
+                  "key": "arrowUp"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-17",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## MoveUp\n\n**macOS record:** `cmd+opt+arrowUp`\n\n**Windows reference record:** `ctrl+alt+arrowUp`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "New",
+            "title": "New",
+            "subtitle": "macOS cmd+n  |  Windows ctrl+n",
+            "actions": [
+              {
+                "title": "Record New",
+                "eventId": "action-18",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "n"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-19",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## New\n\n**macOS record:** `cmd+n`\n\n**Windows reference record:** `ctrl+n`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "Open",
+            "title": "Open",
+            "subtitle": "macOS cmd+o  |  Windows ctrl+o",
+            "actions": [
+              {
+                "title": "Record Open",
+                "eventId": "action-20",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "o"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-21",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Open\n\n**macOS record:** `cmd+o`\n\n**Windows reference record:** `ctrl+o`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "OpenWith",
+            "title": "OpenWith",
+            "subtitle": "macOS cmd+shift+o  |  Windows ctrl+shift+o",
+            "actions": [
+              {
+                "title": "Record OpenWith",
+                "eventId": "action-22",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd",
+                    "shift"
+                  ],
+                  "key": "o"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-23",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## OpenWith\n\n**macOS record:** `cmd+shift+o`\n\n**Windows reference record:** `ctrl+shift+o`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "Pin",
+            "title": "Pin",
+            "subtitle": "macOS cmd+.  |  Windows ctrl+.",
+            "actions": [
+              {
+                "title": "Record Pin",
+                "eventId": "action-24",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "."
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-25",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Pin\n\n**macOS record:** `cmd+.`\n\n**Windows reference record:** `ctrl+.`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "Refresh",
+            "title": "Refresh",
+            "subtitle": "macOS cmd+r  |  Windows ctrl+r",
+            "actions": [
+              {
+                "title": "Record Refresh",
+                "eventId": "action-26",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "r"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-27",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Refresh\n\n**macOS record:** `cmd+r`\n\n**Windows reference record:** `ctrl+r`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "Remove",
+            "title": "Remove",
+            "subtitle": "macOS ctrl+x  |  Windows ctrl+d",
+            "actions": [
+              {
+                "title": "Record Remove",
+                "eventId": "action-28",
+                "shortcut": {
+                  "modifiers": [
+                    "ctrl"
+                  ],
+                  "key": "x"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-29",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## Remove\n\n**macOS record:** `ctrl+x`\n\n**Windows reference record:** `ctrl+d`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "RemoveAll",
+            "title": "RemoveAll",
+            "subtitle": "macOS ctrl+shift+x  |  Windows ctrl+alt+d",
+            "actions": [
+              {
+                "title": "Record RemoveAll",
+                "eventId": "action-30",
+                "shortcut": {
+                  "modifiers": [
+                    "ctrl",
+                    "shift"
+                  ],
+                  "key": "x"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-31",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## RemoveAll\n\n**macOS record:** `ctrl+shift+x`\n\n**Windows reference record:** `ctrl+alt+d`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          },
+          {
+            "id": "ToggleQuickLook",
+            "title": "ToggleQuickLook",
+            "subtitle": "macOS cmd+y  |  Windows ctrl+y",
+            "actions": [
+              {
+                "title": "Record ToggleQuickLook",
+                "eventId": "action-32",
+                "shortcut": {
+                  "modifiers": [
+                    "cmd"
+                  ],
+                  "key": "y"
+                }
+              },
+              {
+                "title": "Next Shortcut",
+                "eventId": "action-33",
+                "shortcut": null
+              }
+            ],
+            "details": [
+              "## ToggleQuickLook\n\n**macOS record:** `cmd+y`\n\n**Windows reference record:** `ctrl+y`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None"
+            ]
+          }
+        ],
+        "actionCount": 34
+      },
+      {
+        "phase": "visible-renderer-rows",
+        "count": 17,
+        "titles": [
+          "Copy",
+          "CopyDeeplink",
+          "CopyName",
+          "CopyPath",
+          "Save",
+          "Duplicate",
+          "Edit",
+          "MoveDown",
+          "MoveUp",
+          "New",
+          "Open",
+          "OpenWith",
+          "Pin",
+          "Refresh",
+          "Remove",
+          "RemoveAll",
+          "ToggleQuickLook"
+        ]
+      },
+      {
+        "phase": "visible-action-callback",
+        "title": "Record Copy",
+        "eventId": "action-0",
+        "eventKind": "action",
+        "revisionBefore": 0,
+        "revisionAfter": 1,
+        "resultVisible": "Last callback: Copy"
+      }
+    ],
+    "captures": [
+      {
+        "name": "common-shortcuts-projected",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/current-compatibility.noindex-q0umgd/observation-UKZSbZ/common-shortcuts-projected.png",
+        "sha256": "4d1956cd4869cc4233c2dfd324a50152282a4c8a10a005b57f8f40ded7cc05d5",
+        "bytes": 724108
+      },
+      {
+        "name": "common-shortcuts-callback",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/current-compatibility.noindex-q0umgd/observation-UKZSbZ/common-shortcuts-callback.png",
+        "sha256": "5be36932a030057749ec1dd7c8d9c771e44773bc573323c2ef6ecd8d8b29890b",
+        "bytes": 727394
+      }
+    ],
+    "platformScope": {
+      "host": "macOS",
+      "windows": "reference-data-only",
+      "shortcutInputSynthesized": false
+    },
+    "externalRequests": [],
+    "pageErrors": [],
+    "success": true
+  },
+  "worker": {
+    "extensionId": "common-shortcuts-proof",
+    "command": "show",
+    "digest": "f270086e8e802fc08efc1f2b8cc14e2520e960cf44058efd04be159f0f8891ee",
+    "launchInfo": {
+      "digest": "f270086e8e802fc08efc1f2b8cc14e2520e960cf44058efd04be159f0f8891ee",
+      "command": "show",
+      "title": "Common Shortcuts Check",
+      "arguments": []
+    },
+    "fixture": {
+      "title": "Common Shortcuts Check",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-shortcuts-observed-Pl0tBS/tmp/sdk-wjSbmm/fixture",
+      "files": [
+        {
+          "name": "package.json",
+          "sha256": "289480760da0dd2dca30389f7ab157392811413c6b96269145e0d9bbe4a34c03",
+          "bytes": 142
+        },
+        {
+          "name": "show.js",
+          "sha256": "3b4fca7c768ad28065f2a5e786b70803daeee2c8973c5dc15a5d5ac7e6c180cc",
+          "bytes": 4823
+        }
+      ]
+    },
+    "installStatusAtOpen": {
+      "digest": "f270086e8e802fc08efc1f2b8cc14e2520e960cf44058efd04be159f0f8891ee",
+      "enabled": true,
+      "hasPrevious": false,
+      "installed": true
+    },
+    "installStatusBeforeRemoval": {
+      "digest": "f270086e8e802fc08efc1f2b8cc14e2520e960cf44058efd04be159f0f8891ee",
+      "enabled": true,
+      "hasPrevious": false,
+      "installed": true
+    },
+    "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2",
+    "observedMessages": [
+      {
+        "provenance": "command-owner-host",
+        "message": {
+          "type": "launching",
+          "extensionId": "common-shortcuts-proof",
+          "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2",
+          "revision": 0,
+          "launch": {
+            "digest": "f270086e8e802fc08efc1f2b8cc14e2520e960cf44058efd04be159f0f8891ee",
+            "command": "show",
+            "title": "Common Shortcuts Check",
+            "arguments": []
+          },
+          "mode": "view"
+        }
+      },
+      {
+        "provenance": "user-raycast-manager",
+        "message": {
+          "type": "ready",
+          "extensionId": "common-shortcuts-proof",
+          "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2",
+          "revision": 0,
+          "root": {
+            "type": "root",
+            "props": {
+              "selectionEventId": "selection-0",
+              "searchable": true,
+              "searchText": "",
+              "navigationDepth": 0,
+              "navigationKey": 0,
+              "collectionItemLimit": 256,
+              "collectionLimited": false
+            },
+            "children": [
+              {
+                "type": "raycast-list",
+                "props": {
+                  "isShowingDetail": true,
+                  "selectedItemId": "Copy",
+                  "searchBarPlaceholder": "17 shortcut records validated; no platform shortcut is synthesized",
+                  "filtering": true,
+                  "keepSectionOrder": false
+                },
+                "children": [
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Copy",
+                      "subtitle": "macOS cmd+shift+c  |  Windows ctrl+shift+c",
+                      "selected": false,
+                      "id": "Copy",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Copy\n\n**macOS record:** `cmd+shift+c`\n\n**Windows reference record:** `ctrl+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Copy",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"shift\"],\"key\":\"c\"}",
+                              "actionEventId": "action-0"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-1"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "CopyDeeplink",
+                      "subtitle": "macOS cmd+shift+c  |  Windows ctrl+shift+c",
+                      "selected": false,
+                      "id": "CopyDeeplink",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## CopyDeeplink\n\n**macOS record:** `cmd+shift+c`\n\n**Windows reference record:** `ctrl+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record CopyDeeplink",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"shift\"],\"key\":\"c\"}",
+                              "actionEventId": "action-2"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-3"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "CopyName",
+                      "subtitle": "macOS cmd+opt+c  |  Windows ctrl+alt+c",
+                      "selected": false,
+                      "id": "CopyName",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## CopyName\n\n**macOS record:** `cmd+opt+c`\n\n**Windows reference record:** `ctrl+alt+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record CopyName",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"opt\"],\"key\":\"c\"}",
+                              "actionEventId": "action-4"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-5"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "CopyPath",
+                      "subtitle": "macOS cmd+ctrl+c  |  Windows alt+shift+c",
+                      "selected": false,
+                      "id": "CopyPath",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## CopyPath\n\n**macOS record:** `cmd+ctrl+c`\n\n**Windows reference record:** `alt+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record CopyPath",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"ctrl\"],\"key\":\"c\"}",
+                              "actionEventId": "action-6"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-7"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Save",
+                      "subtitle": "macOS cmd+s  |  Windows ctrl+s",
+                      "selected": false,
+                      "id": "Save",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Save\n\n**macOS record:** `cmd+s`\n\n**Windows reference record:** `ctrl+s`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Save",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"s\"}",
+                              "actionEventId": "action-8"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-9"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Duplicate",
+                      "subtitle": "macOS cmd+d  |  Windows ctrl+shift+s",
+                      "selected": false,
+                      "id": "Duplicate",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Duplicate\n\n**macOS record:** `cmd+d`\n\n**Windows reference record:** `ctrl+shift+s`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Duplicate",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"d\"}",
+                              "actionEventId": "action-10"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-11"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Edit",
+                      "subtitle": "macOS cmd+e  |  Windows ctrl+e",
+                      "selected": false,
+                      "id": "Edit",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Edit\n\n**macOS record:** `cmd+e`\n\n**Windows reference record:** `ctrl+e`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Edit",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                              "actionEventId": "action-12"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-13"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "MoveDown",
+                      "subtitle": "macOS cmd+opt+arrowDown  |  Windows ctrl+alt+arrowDown",
+                      "selected": false,
+                      "id": "MoveDown",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## MoveDown\n\n**macOS record:** `cmd+opt+arrowDown`\n\n**Windows reference record:** `ctrl+alt+arrowDown`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record MoveDown",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"opt\"],\"key\":\"arrowDown\"}",
+                              "actionEventId": "action-14"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-15"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "MoveUp",
+                      "subtitle": "macOS cmd+opt+arrowUp  |  Windows ctrl+alt+arrowUp",
+                      "selected": false,
+                      "id": "MoveUp",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## MoveUp\n\n**macOS record:** `cmd+opt+arrowUp`\n\n**Windows reference record:** `ctrl+alt+arrowUp`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record MoveUp",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"opt\"],\"key\":\"arrowUp\"}",
+                              "actionEventId": "action-16"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-17"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "New",
+                      "subtitle": "macOS cmd+n  |  Windows ctrl+n",
+                      "selected": false,
+                      "id": "New",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## New\n\n**macOS record:** `cmd+n`\n\n**Windows reference record:** `ctrl+n`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record New",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"n\"}",
+                              "actionEventId": "action-18"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-19"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Open",
+                      "subtitle": "macOS cmd+o  |  Windows ctrl+o",
+                      "selected": false,
+                      "id": "Open",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Open\n\n**macOS record:** `cmd+o`\n\n**Windows reference record:** `ctrl+o`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Open",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"o\"}",
+                              "actionEventId": "action-20"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-21"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "OpenWith",
+                      "subtitle": "macOS cmd+shift+o  |  Windows ctrl+shift+o",
+                      "selected": false,
+                      "id": "OpenWith",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## OpenWith\n\n**macOS record:** `cmd+shift+o`\n\n**Windows reference record:** `ctrl+shift+o`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record OpenWith",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"shift\"],\"key\":\"o\"}",
+                              "actionEventId": "action-22"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-23"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Pin",
+                      "subtitle": "macOS cmd+.  |  Windows ctrl+.",
+                      "selected": false,
+                      "id": "Pin",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Pin\n\n**macOS record:** `cmd+.`\n\n**Windows reference record:** `ctrl+.`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Pin",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\".\"}",
+                              "actionEventId": "action-24"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-25"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Refresh",
+                      "subtitle": "macOS cmd+r  |  Windows ctrl+r",
+                      "selected": false,
+                      "id": "Refresh",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Refresh\n\n**macOS record:** `cmd+r`\n\n**Windows reference record:** `ctrl+r`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Refresh",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"r\"}",
+                              "actionEventId": "action-26"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-27"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Remove",
+                      "subtitle": "macOS ctrl+x  |  Windows ctrl+d",
+                      "selected": false,
+                      "id": "Remove",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Remove\n\n**macOS record:** `ctrl+x`\n\n**Windows reference record:** `ctrl+d`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Remove",
+                              "shortcut": "{\"modifiers\":[\"ctrl\"],\"key\":\"x\"}",
+                              "actionEventId": "action-28"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-29"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "RemoveAll",
+                      "subtitle": "macOS ctrl+shift+x  |  Windows ctrl+alt+d",
+                      "selected": false,
+                      "id": "RemoveAll",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## RemoveAll\n\n**macOS record:** `ctrl+shift+x`\n\n**Windows reference record:** `ctrl+alt+d`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record RemoveAll",
+                              "shortcut": "{\"modifiers\":[\"ctrl\",\"shift\"],\"key\":\"x\"}",
+                              "actionEventId": "action-30"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-31"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "ToggleQuickLook",
+                      "subtitle": "macOS cmd+y  |  Windows ctrl+y",
+                      "selected": false,
+                      "id": "ToggleQuickLook",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## ToggleQuickLook\n\n**macOS record:** `cmd+y`\n\n**Windows reference record:** `ctrl+y`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** None",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record ToggleQuickLook",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"y\"}",
+                              "actionEventId": "action-32"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-33"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "provenance": "user-raycast-manager",
+        "message": {
+          "type": "patch",
+          "extensionId": "common-shortcuts-proof",
+          "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2",
+          "revision": 1,
+          "root": {
+            "type": "root",
+            "props": {
+              "selectionEventId": "selection-1",
+              "searchable": true,
+              "searchText": "",
+              "navigationDepth": 0,
+              "navigationKey": 0,
+              "collectionItemLimit": 256,
+              "collectionLimited": false
+            },
+            "children": [
+              {
+                "type": "raycast-list",
+                "props": {
+                  "isShowingDetail": true,
+                  "selectedItemId": "Copy",
+                  "searchBarPlaceholder": "17 shortcut records validated; no platform shortcut is synthesized",
+                  "filtering": true,
+                  "keepSectionOrder": false
+                },
+                "children": [
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Copy",
+                      "subtitle": "macOS cmd+shift+c  |  Windows ctrl+shift+c",
+                      "selected": false,
+                      "id": "Copy",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Copy\n\n**macOS record:** `cmd+shift+c`\n\n**Windows reference record:** `ctrl+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Copy",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"shift\"],\"key\":\"c\"}",
+                              "actionEventId": "action-0"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-1"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "CopyDeeplink",
+                      "subtitle": "macOS cmd+shift+c  |  Windows ctrl+shift+c",
+                      "selected": false,
+                      "id": "CopyDeeplink",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## CopyDeeplink\n\n**macOS record:** `cmd+shift+c`\n\n**Windows reference record:** `ctrl+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record CopyDeeplink",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"shift\"],\"key\":\"c\"}",
+                              "actionEventId": "action-2"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-3"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "CopyName",
+                      "subtitle": "macOS cmd+opt+c  |  Windows ctrl+alt+c",
+                      "selected": false,
+                      "id": "CopyName",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## CopyName\n\n**macOS record:** `cmd+opt+c`\n\n**Windows reference record:** `ctrl+alt+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record CopyName",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"opt\"],\"key\":\"c\"}",
+                              "actionEventId": "action-4"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-5"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "CopyPath",
+                      "subtitle": "macOS cmd+ctrl+c  |  Windows alt+shift+c",
+                      "selected": false,
+                      "id": "CopyPath",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## CopyPath\n\n**macOS record:** `cmd+ctrl+c`\n\n**Windows reference record:** `alt+shift+c`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record CopyPath",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"ctrl\"],\"key\":\"c\"}",
+                              "actionEventId": "action-6"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-7"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Save",
+                      "subtitle": "macOS cmd+s  |  Windows ctrl+s",
+                      "selected": false,
+                      "id": "Save",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Save\n\n**macOS record:** `cmd+s`\n\n**Windows reference record:** `ctrl+s`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Save",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"s\"}",
+                              "actionEventId": "action-8"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-9"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Duplicate",
+                      "subtitle": "macOS cmd+d  |  Windows ctrl+shift+s",
+                      "selected": false,
+                      "id": "Duplicate",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Duplicate\n\n**macOS record:** `cmd+d`\n\n**Windows reference record:** `ctrl+shift+s`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Duplicate",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"d\"}",
+                              "actionEventId": "action-10"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-11"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Edit",
+                      "subtitle": "macOS cmd+e  |  Windows ctrl+e",
+                      "selected": false,
+                      "id": "Edit",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Edit\n\n**macOS record:** `cmd+e`\n\n**Windows reference record:** `ctrl+e`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Edit",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                              "actionEventId": "action-12"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-13"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "MoveDown",
+                      "subtitle": "macOS cmd+opt+arrowDown  |  Windows ctrl+alt+arrowDown",
+                      "selected": false,
+                      "id": "MoveDown",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## MoveDown\n\n**macOS record:** `cmd+opt+arrowDown`\n\n**Windows reference record:** `ctrl+alt+arrowDown`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record MoveDown",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"opt\"],\"key\":\"arrowDown\"}",
+                              "actionEventId": "action-14"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-15"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "MoveUp",
+                      "subtitle": "macOS cmd+opt+arrowUp  |  Windows ctrl+alt+arrowUp",
+                      "selected": false,
+                      "id": "MoveUp",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## MoveUp\n\n**macOS record:** `cmd+opt+arrowUp`\n\n**Windows reference record:** `ctrl+alt+arrowUp`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record MoveUp",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"opt\"],\"key\":\"arrowUp\"}",
+                              "actionEventId": "action-16"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-17"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "New",
+                      "subtitle": "macOS cmd+n  |  Windows ctrl+n",
+                      "selected": false,
+                      "id": "New",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## New\n\n**macOS record:** `cmd+n`\n\n**Windows reference record:** `ctrl+n`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record New",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"n\"}",
+                              "actionEventId": "action-18"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-19"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Open",
+                      "subtitle": "macOS cmd+o  |  Windows ctrl+o",
+                      "selected": false,
+                      "id": "Open",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Open\n\n**macOS record:** `cmd+o`\n\n**Windows reference record:** `ctrl+o`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Open",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"o\"}",
+                              "actionEventId": "action-20"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-21"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "OpenWith",
+                      "subtitle": "macOS cmd+shift+o  |  Windows ctrl+shift+o",
+                      "selected": false,
+                      "id": "OpenWith",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## OpenWith\n\n**macOS record:** `cmd+shift+o`\n\n**Windows reference record:** `ctrl+shift+o`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record OpenWith",
+                              "shortcut": "{\"modifiers\":[\"cmd\",\"shift\"],\"key\":\"o\"}",
+                              "actionEventId": "action-22"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-23"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Pin",
+                      "subtitle": "macOS cmd+.  |  Windows ctrl+.",
+                      "selected": false,
+                      "id": "Pin",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Pin\n\n**macOS record:** `cmd+.`\n\n**Windows reference record:** `ctrl+.`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Pin",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\".\"}",
+                              "actionEventId": "action-24"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-25"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Refresh",
+                      "subtitle": "macOS cmd+r  |  Windows ctrl+r",
+                      "selected": false,
+                      "id": "Refresh",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Refresh\n\n**macOS record:** `cmd+r`\n\n**Windows reference record:** `ctrl+r`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Refresh",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"r\"}",
+                              "actionEventId": "action-26"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-27"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "Remove",
+                      "subtitle": "macOS ctrl+x  |  Windows ctrl+d",
+                      "selected": false,
+                      "id": "Remove",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## Remove\n\n**macOS record:** `ctrl+x`\n\n**Windows reference record:** `ctrl+d`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record Remove",
+                              "shortcut": "{\"modifiers\":[\"ctrl\"],\"key\":\"x\"}",
+                              "actionEventId": "action-28"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-29"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "RemoveAll",
+                      "subtitle": "macOS ctrl+shift+x  |  Windows ctrl+alt+d",
+                      "selected": false,
+                      "id": "RemoveAll",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## RemoveAll\n\n**macOS record:** `ctrl+shift+x`\n\n**Windows reference record:** `ctrl+alt+d`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record RemoveAll",
+                              "shortcut": "{\"modifiers\":[\"ctrl\",\"shift\"],\"key\":\"x\"}",
+                              "actionEventId": "action-30"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-31"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "raycast-list-item",
+                    "props": {
+                      "title": "ToggleQuickLook",
+                      "subtitle": "macOS cmd+y  |  Windows ctrl+y",
+                      "selected": false,
+                      "id": "ToggleQuickLook",
+                      "keywords": "[]"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-detail",
+                        "props": {
+                          "markdown": "## ToggleQuickLook\n\n**macOS record:** `cmd+y`\n\n**Windows reference record:** `ctrl+y`\n\nThe command checked all 17 records, deep freezing, and JSON serialization at render time.\nThe Windows row is reference data observed on this macOS host; no Windows behavior was exercised.\n\n**Last callback:** Copy",
+                          "isLoading": false
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "raycast-action-panel",
+                        "props": {},
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Record ToggleQuickLook",
+                              "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"y\"}",
+                              "actionEventId": "action-32"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Next Shortcut",
+                              "shortcut": "null",
+                              "actionEventId": "action-33"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "provenance": "user-raycast-manager",
+        "message": {
+          "type": "outcome",
+          "extensionId": "common-shortcuts-proof",
+          "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2",
+          "revision": 0,
+          "eventId": "action-0",
+          "succeeded": true,
+          "message": ""
+        }
+      }
+    ],
+    "sentEvents": [
+      {
+        "kind": "selectionChanged",
+        "value": "Copy",
+        "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2",
+        "revision": 0,
+        "eventId": "selection-0",
+        "requestId": "collection-request-1"
+      },
+      {
+        "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2",
+        "revision": 0,
+        "eventId": "action-0",
+        "kind": "action"
+      }
+    ],
+    "errors": [],
+    "frameErrors": [],
+    "child": {
+      "pid": 18522,
+      "framesSeen": [
+        {
+          "atMs": 98,
+          "bytes": 15750,
+          "prefix": "{\"type\":\"ready\",\"extensionId\":\"common-shortcuts-proof\",\"sessionId\":\"a9f4ed50-8505-4f81-9eec-bd40ec10d8c2\",\"revision\":0,\"root\":"
+        },
+        {
+          "atMs": 129,
+          "bytes": 217,
+          "prefix": "{\"type\":\"field-outcome\",\"extensionId\":\"common-shortcuts-proof\",\"sessionId\":\"a9f4ed50-8505-4f81-9eec-bd40ec10d8c2\",\"revision\":0"
+        },
+        {
+          "atMs": 425,
+          "bytes": 15750,
+          "prefix": "{\"type\":\"patch\",\"extensionId\":\"common-shortcuts-proof\",\"sessionId\":\"a9f4ed50-8505-4f81-9eec-bd40ec10d8c2\",\"revision\":1,\"root\":"
+        },
+        {
+          "atMs": 429,
+          "bytes": 173,
+          "prefix": "{\"type\":\"outcome\",\"extensionId\":\"common-shortcuts-proof\",\"sessionId\":\"a9f4ed50-8505-4f81-9eec-bd40ec10d8c2\",\"eventId\":\"action-"
+        }
+      ],
+      "diagnostics": [],
+      "spawnFile": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-P5rKPn/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "spawnArgs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-shortcuts-observed-Pl0tBS/tmp/tockteam-user-raycast-Kt0fYq/child.mjs"
+      ],
+      "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-shortcuts-observed-Pl0tBS/tmp/tockteam-user-raycast-Kt0fYq",
+      "detached": true,
+      "stdio": [
+        "pipe",
+        "pipe",
+        "pipe"
+      ],
+      "childHome": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-shortcuts-observed-Pl0tBS/tmp/tockteam-user-raycast-Kt0fYq",
+      "childTmpdir": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-shortcuts-observed-Pl0tBS/tmp/tockteam-user-raycast-Kt0fYq/tmp",
+      "extensionId": "common-shortcuts-proof",
+      "sessionId": "a9f4ed50-8505-4f81-9eec-bd40ec10d8c2",
+      "command": "show",
+      "mode": "view",
+      "trustedExtensionId": "common-shortcuts-proof",
+      "closeObserved": true,
+      "closeCode": null,
+      "closeSignal": "SIGTERM",
+      "spawnError": null,
+      "exactProcessGroupRetired": true,
+      "workspaceRemoved": true
+    },
+    "childPid": 18522,
+    "childExit": {
+      "code": null,
+      "signal": "SIGTERM"
+    },
+    "cleanup": {
+      "ownerClosed": true,
+      "managerIdle": true,
+      "exactChildCloseObserved": true,
+      "exactChildProcessGroupRetired": true,
+      "workerWorkspaceRemoved": true,
+      "privateInstallRemoved": true,
+      "fixtureRemoved": true,
+      "privateDirectoryRemoved": true,
+      "spawnObserverRestored": true,
+      "hostEnvironmentPreserved": true
+    },
+    "host": {
+      "homeBefore": "/Users/taowang",
+      "homeAfter": "/Users/taowang",
+      "temporaryBefore": {
+        "TMPDIR": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-shortcuts-observed-Pl0tBS/tmp",
+        "TMP": null,
+        "TEMP": null
+      },
+      "temporaryAfter": {
+        "TMPDIR": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-sdk-shortcuts-observed-Pl0tBS/tmp",
+        "TMP": null,
+        "TEMP": null
+      }
+    }
+  },
+  "browserClosed": true,
+  "packageInputsPreserved": true
+}
