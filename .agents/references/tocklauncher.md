@@ -13,6 +13,8 @@ TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively por
 
 ## Product Boundary
 
+The privately installed a8a7f128 fallback received the committed input exactly once during simulated composition. [Installed fallback](../../.beads/reports/2026-11-24-raycast-installed-fallback-composition/report.md)
+
 On a8a7f128, 7,645 distinct tests passed across the default and targeted runs. Two paired Kaomoji checks failed before the original test passed in isolation. [Source checks](../../.beads/reports/2026-11-24-raycast-extended-source-checks/report.md)
 
 The privately installed a8a7f128 app passed both Detail layouts. Installed observations cover 99 of 131 clauses. Seventeen items remain across ten families. [Installed Detail](../../.beads/reports/2026-11-24-raycast-installed-detail-current/report.md)

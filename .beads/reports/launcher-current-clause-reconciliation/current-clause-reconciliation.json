@@ -5055,6 +5055,24 @@
         "Artwork measured in the dark appearance. The current run used an inactive app window and app-scoped keyboard events. Physical keyboard and spoken VoiceOver remain separate.",
         "The earlier install-root selection, short recorder timeout, and loading-indicator expectation were corrected in the recorder. The signed product fixture did not change after the loading diagnostic."
       ]
+    },
+    "installed-fallback-composition-a8a7": {
+      "tier": "installed",
+      "status": "verified-in-listed-scenes",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        90
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-fallback-composition/proof.json",
+        "sha256": "2b82ae0385fd8c5ecbfda68bbcf854eef2203a3ed4b4e07374de5cff6474e86c"
+      },
+      "observation": "Required arguments, fallback text and a single callback during app-scoped composition.",
+      "limits": [
+        "No fallback screenshot was taken.",
+        "Physical input, spoken VoiceOver and operating-system input methods remain unobserved in this session.",
+        "The previously prepared 8740c9b9 stage was unused."
+      ]
     }
   },
   "clauses": [
@@ -11401,7 +11419,8 @@
         "receipts": [
           "current-installed-command-arguments",
           "current-installed-search-fallbacks",
-          "current-installed-no-view-recurrence"
+          "current-installed-no-view-recurrence",
+          "installed-fallback-composition-a8a7"
         ]
       },
       "installed": {
@@ -11409,7 +11428,8 @@
         "receipts": [
           "current-installed-command-arguments",
           "current-installed-search-fallbacks",
-          "current-installed-no-view-recurrence"
+          "current-installed-no-view-recurrence",
+          "installed-fallback-composition-a8a7"
         ]
       },
       "otherReceipts": [
@@ -17094,7 +17114,8 @@
       "platform": "macOS arm64",
       "receipts": [
         "signed-date-popup-placement",
-        "current-installed-detail-loading-markdown-and-artwork"
+        "current-installed-detail-loading-markdown-and-artwork",
+        "installed-fallback-composition-a8a7"
       ],
       "normalInstalledLaunchVerified": true,
       "sourceTests": {
@@ -17167,12 +17188,14 @@
         "date-field-popup-placement",
         "signed-date-popup-placement",
         "signed-date-popup-placement-on-mac",
-        "current-installed-detail-loading-markdown-and-artwork"
+        "current-installed-detail-loading-markdown-and-artwork",
+        "installed-fallback-composition-a8a7"
       ],
       "signedMacPackageAt": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
       "installedAtThisSource": true,
       "installedScenes": [
-        "Detail Compatibility Proof"
+        "Detail Compatibility Proof",
+        "Search Fallback During Composition"
       ]
     },
     "previousSignedVerification": {
@@ -17307,12 +17330,19 @@
       },
       "focused": 24,
       "related": 83,
-      "installedOnMac": false,
+      "installedOnMac": true,
       "signedPackage": {
         "path": ".beads/reports/2026-11-23-raycast-fallback-mac-release/proof.json",
         "bytes": 4202,
         "sha256": "6e6bf1572923327bd4ea9a938947a796e5aa8a76fe52bd44c0cf985f8a1a8dd9"
-      }
+      },
+      "installedSource": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "installedReceipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-fallback-composition/proof.json",
+        "sha256": "2b82ae0385fd8c5ecbfda68bbcf854eef2203a3ed4b4e07374de5cff6474e86c"
+      },
+      "physicalInput": false,
+      "needsOlderAutomaticRun": false
     },
     "retainedInstalledSceneCoverage": {
       "proof": {

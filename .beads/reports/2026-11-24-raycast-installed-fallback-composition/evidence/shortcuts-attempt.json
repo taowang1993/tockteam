@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "failure": "page.waitForFunction: Timeout 15000ms exceeded.\n    at Object.runShortcutsProof (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-shortcuts-proof/raycast-shortcuts-proof-scene.mjs:129:14)\n    at Module.run (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-contracts-scene-v1.mjs:80:18)\n    at capture (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-detail/scripts/raycast-verified-installed-contracts-v1.mjs:1609:32)\n    at superviseMainDisplayCapture (/Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-detail/scripts/raycast-verified-installed-contracts-v1.mjs:1231:5)",
+  "visibleText": "TockLauncher\nSearch TockTeam\nHistory\n\nCommand Arguments — Packaged Fallback View\nProof Note\nRequired\nResults\nCommon Shortcuts Check\nCommon Shortcuts Check\n⌘\n1\nUse Search Text With\nPackaged Fallback View\nPackaged Fallback View Extension\n⌘\n2\nPackaged Fallback View\nLocal Extensions\n\n219 indexed destinations\n\nUse Search Text\n↵\nActions\n⌘\nK",
+  "witnessed": [],
+  "returnedToIdleSearch": true
+}

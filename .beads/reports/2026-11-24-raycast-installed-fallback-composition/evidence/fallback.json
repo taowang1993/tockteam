@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "flow": {
+    "schema": "installed-pointer-proof-adapter/v1",
+    "scene": {
+      "schema": "installed-pointer-scene/v1",
+      "success": true,
+      "fixture": {
+        "installationId": "dd7a0dcfa81558c52e529a52a9549c8f62802963d0046e3f662bb73a816209a9",
+        "command": "view",
+        "digest": "71bf841c36a4541acf0ae10ec3f58e2842496f12f0c35de18396488e8bc71264"
+      },
+      "initialQuery": "  Fallback Café 資料  ",
+      "markedText": "ni",
+      "requiredArgument": "Separate Fixture Note",
+      "requiredFieldRefusal": {
+        "shown": true,
+        "invalid": "true",
+        "childCount": 0
+      },
+      "beforeComposition": {
+        "searchValue": "  Fallback Café 資料  ",
+        "argumentValue": "Separate Fixture Note",
+        "selectedId": "user-raycast-fallback:dd7a0dcfa81558c52e529a52a9549c8f62802963d0046e3f662bb73a816209a9:view",
+        "resultRevision": "4"
+      },
+      "composition": {
+        "searchValue": "  Fallback Café 資料  ni",
+        "selectedId": "user-raycast-fallback:dd7a0dcfa81558c52e529a52a9549c8f62802963d0046e3f662bb73a816209a9:view",
+        "resultRevision": "4",
+        "bridgeSearchCalls": 0
+      },
+      "pointerDown": {
+        "trustedEvents": 4,
+        "searchValue": "  Fallback Café 資料  ni",
+        "selectedId": "user-raycast-fallback:dd7a0dcfa81558c52e529a52a9549c8f62802963d0046e3f662bb73a816209a9:view",
+        "resultRevision": "4",
+        "actionPreserved": true,
+        "bridgeSearchCalls": 0
+      },
+      "acceptedCommand": {
+        "workerReadyMarker": "Fallback Seed Received Once",
+        "listQuery": "  Fallback Café 資料  ",
+        "liveChildIdentities": [
+          "20036:Tue Nov 24 05:42:15 2026"
+        ],
+        "bridgeSearchCalls": 0
+      },
+      "positiveControlSearch": {
+        "query": "  Fallback Café 資料   observer",
+        "resultRevision": "3",
+        "observedBridgeCalls": 1,
+        "observerVerified": true
+      },
+      "bridgeSearchObserver": {
+        "method": "Debugger.setBreakpointOnFunctionCall(window.tockteamLauncher.search)",
+        "available": true,
+        "verifiedByPositiveControl": true,
+        "positiveControlCalls": 1,
+        "calls": [
+          {
+            "stage": "positive-control-search",
+            "hit": true,
+            "reason": "other",
+            "functionName": "renderSearch"
+          },
+          {
+            "stage": "restore-control-query",
+            "hit": true,
+            "reason": "other",
+            "functionName": "renderSearch"
+          }
+        ],
+        "errors": [],
+        "preClickCalls": 0,
+        "providerCallsVerified": true
+      },
+      "trustedFooterEvents": [
+        {
+          "type": "pointerdown",
+          "trusted": true,
+          "composing": null,
+          "data": null,
+          "target": "SPAN",
+          "footerAction": "Use Search Text",
+          "value": null,
+          "active": "launcher-search",
+          "defaultPrevented": false
+        },
+        {
+          "type": "click",
+          "trusted": true,
+          "composing": null,
+          "data": null,
+          "target": "SPAN",
+          "footerAction": "Use Search Text",
+          "value": null,
+          "active": "launcher-search",
+          "defaultPrevented": false
+        }
+      ],
+      "historyBefore": [
+        "Ordinary History Control"
+      ],
+      "historyAfter": [
+        "Ordinary History Control"
+      ],
+      "rendererHistoryBefore": [
+        "Ordinary History Control"
+      ],
+      "rendererHistoryAfter": [
+        "Ordinary History Control"
+      ],
+      "userInputsPersisted": false,
+      "noGlobalInputSent": true,
+      "pageBringToFrontCalled": false
+    },
+    "children": [
+      "20036:Tue Nov 24 05:42:15 2026"
+    ],
+    "returnedToSearch": true,
+    "childRetiredAfterBack": true,
+    "finalChildren": [],
+    "screenshotTaken": false
+  }
+}
