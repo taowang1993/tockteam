@@ -1,0 +1,132 @@
+{
+  "parent": "875a92693b7754f6b1b5f99cbe904785de1e4b17",
+  "sources": [
+    {
+      "name": "file-selection",
+      "gitPath": ".beads/reports/2026-11-15-raycast-manual-file-picker-values.json",
+      "sha256": "89e9de345c3ffcdbc927c9225c45199e76121eb6b618c26e202395f53826ce50",
+      "contentSHA256": "89e9de345c3ffcdbc927c9225c45199e76121eb6b618c26e202395f53826ce50"
+    },
+    {
+      "name": "file-selection-review",
+      "gitPath": ".beads/reports/2026-11-20-raycast-file-picker-reconciliation/proof.json",
+      "sha256": "5be35e486a3da19f47c8bb08de6d3625a347c02fe272a5bcd91e3480b22daa3a",
+      "contentSHA256": "5be35e486a3da19f47c8bb08de6d3625a347c02fe272a5bcd91e3480b22daa3a"
+    },
+    {
+      "name": "file-selection-app",
+      "gitPath": ".beads/reports/2026-11-20-raycast-file-picker-reconciliation/receipts/manual-app.json.gz",
+      "sha256": "3ac070a07967dbcbb1b6812ed04166d477ef5f5a2d2df7ced0607628e53d7ff5",
+      "contentSHA256": "f537c4ca6cf40a30d35735e8e58b71abc5b6a233d43623d7e593521eb56bcb73"
+    },
+    {
+      "name": "user-cancel",
+      "gitPath": ".beads/reports/2026-11-20-raycast-file-picker-reconciliation/receipts/manual-cancel-confirmation.json.gz",
+      "sha256": "b4d16aee935cda74bc2cc8379d9ae1d59c6c39c6f4f7a0dcb4acc44588332050",
+      "contentSHA256": "d9392b4d5d57f29e796aae7f7b0c059277699b6c93c16f90c21c28cc7a2b7c22"
+    },
+    {
+      "name": "file-dialog-timeout",
+      "gitPath": ".beads/reports/2026-11-16-raycast-native-file-dialog-timeout.json",
+      "sha256": "44b8cc737cfc71b5679502e4cd6b458720aa7f76f6dec8b89dc764c894116843",
+      "contentSHA256": "44b8cc737cfc71b5679502e4cd6b458720aa7f76f6dec8b89dc764c894116843"
+    },
+    {
+      "name": "file-dialog-close-and-replace",
+      "gitPath": ".beads/reports/2026-11-17-raycast-native-file-dialog-interruptions.json",
+      "sha256": "89746c929fc35c4a85592c5f1c975330f65ff739b8cfc001e6e8fdfd068a5a65",
+      "contentSHA256": "89746c929fc35c4a85592c5f1c975330f65ff739b8cfc001e6e8fdfd068a5a65"
+    },
+    {
+      "name": "current-and-legacy-open-with",
+      "gitPath": ".beads/reports/2026-11-21-raycast-native-open-with/proof.json",
+      "sha256": "6bbcfd2c26db2f38ac5c6472ca0e8118716249085c68bc792cf0a1adb2ee9d6b",
+      "contentSHA256": "6bbcfd2c26db2f38ac5c6472ca0e8118716249085c68bc792cf0a1adb2ee9d6b"
+    }
+  ],
+  "observations": [
+    {
+      "index": 31,
+      "clause": "FilePicker string-array values/defaults/controlled updates",
+      "receipts": [
+        "current-manual-native-file-picker-values"
+      ],
+      "observed": "Exact file, folder and multiple-selection values."
+    },
+    {
+      "index": 32,
+      "clause": "files/directories/hidden/multiple flags",
+      "receipts": [
+        "current-manual-native-file-picker-values",
+        "current-native-file-picker-timeout",
+        "current-native-file-picker-interruptions"
+      ],
+      "observed": "Three configured filters returned the expected selections. Files Only was independently observed on a native sheet."
+    },
+    {
+      "index": 33,
+      "clause": "refs/change/focus/blur/typed submit and private paths",
+      "receipts": [
+        "current-manual-native-file-picker-values"
+      ],
+      "observed": "Selected private paths and one change callback per field. Cancel preserved all values."
+    },
+    {
+      "index": 34,
+      "clause": "owned user selection/cancel/close",
+      "receipts": [
+        "current-manual-native-file-picker-values",
+        "current-native-file-picker-timeout",
+        "current-native-file-picker-interruptions"
+      ],
+      "observed": "User selection and cancellation, timeout, owner close and replacement of the running command."
+    },
+    {
+      "index": 87,
+      "clause": "current-owner/action cancellation and real callbacks",
+      "receipts": [
+        "native-open-with-two-chooser-deliveries"
+      ],
+      "observed": "Two successful callbacks matched the originating current and legacy Open With actions and sessions."
+    }
+  ],
+  "originalVersions": {
+    "filePicker": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+    "openWith": "dd16a8202bfbcac5b33066bcd9ed46669111633a"
+  },
+  "sourceGateReplayed": false,
+  "newMacRuns": 0,
+  "desktopClauses": {
+    "before": 95,
+    "after": 100
+  },
+  "installedClauses": {
+    "before": 88,
+    "after": 93
+  },
+  "requirementAcceptancesChanged": 0,
+  "tracker": {
+    "unfinished": 18,
+    "unfinishedFamilies": 11
+  },
+  "limitations": {
+    "manual": {
+      "partialCoverage": true,
+      "nativeCancelEventObserved": false,
+      "nativeDialogOpenAndCancelIndependentlyObserved": false,
+      "manualNativeOpenAndCancelConfirmed": true,
+      "focusAndModalityVerified": false,
+      "timeoutDismissalVerified": false,
+      "closeReplacementVerified": false,
+      "nativeLoadAcceptance": false,
+      "wholeAppBuiltFromCurrentSource": false,
+      "nativeAcceptance": false,
+      "wholeGoalComplete": false
+    },
+    "manualFixture": "Form submission was not accepted",
+    "nativeInterruptedRunAggregatePassed": false,
+    "standaloneReplacement": 41792,
+    "openWithOriginalWrapperPassed": false,
+    "openWithCancellationObserved": false
+  }
+}

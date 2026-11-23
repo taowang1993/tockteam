@@ -1,0 +1,322 @@
+{
+  "schema": "tocklauncher-native-open-with-qualified-proof/v1",
+  "issue": "tockteam-qwzg.8.9.36",
+  "source": {
+    "product": "dd16a8202bfbcac5b33066bcd9ed46669111633a",
+    "controller": "0634db3c3ca7655b9e7e7d63d8e8f3dd3f222fff"
+  },
+  "approval": {
+    "callId": "call_6a8d89d5477449c7976777d06b30b418",
+    "confirmedAt": "2026-11-21T13:41:07.663Z",
+    "armedPlanSha": "7280d3df7c06da9b65cf2d76dc02a14be05c2a108de1b9e870ab47686473fd7e"
+  },
+  "steps": [
+    {
+      "title": "Choose an Application",
+      "status": "Current Action.OpenWith Succeeded",
+      "request": {
+        "sessionId": "06943066-be36-471e-a416-723d11cd1d78",
+        "revision": 2,
+        "eventId": "action-2",
+        "requestId": "native-1",
+        "target": "/private/tmp/raycast-packaged-desktop.noindex-UhMFWE/user-data/tmp/tockteam-user-raycast-aQqMJB/source/assets/owned-document.tockteam-open-proof",
+        "application": {
+          "kind": "path",
+          "value": "/Users/taowang/Applications/TockLauncher File Check.app"
+        }
+      },
+      "reply": {
+        "revision": 2,
+        "eventId": "action-2",
+        "requestId": "native-1",
+        "succeeded": true
+      },
+      "outcome": {
+        "sessionId": "06943066-be36-471e-a416-723d11cd1d78",
+        "revision": 2,
+        "eventId": "action-2",
+        "succeeded": true,
+        "message": ""
+      },
+      "delivery": {
+        "type": "owned-application-viewer",
+        "status": "received",
+        "pid": 98190,
+        "executable": "/Users/taowang/Applications/TockLauncher File Check.app/Contents/MacOS/Electron",
+        "sequence": 1,
+        "target": "/private/tmp/raycast-packaged-desktop.noindex-UhMFWE/user-data/tmp/tockteam-user-raycast-aQqMJB/source/assets/owned-document.tockteam-open-proof",
+        "bytes": 73,
+        "sha256": "d33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754",
+        "visible": true,
+        "focused": true
+      },
+      "lookup": {
+        "sessionId": "06943066-be36-471e-a416-723d11cd1d78",
+        "revision": 1,
+        "requestId": "application-1",
+        "request": {
+          "kind": "suitable",
+          "path": "/private/tmp/raycast-packaged-desktop.noindex-UhMFWE/user-data/tmp/tockteam-user-raycast-aQqMJB/source/assets/owned-document.tockteam-open-proof"
+        }
+      },
+      "lookupReply": {
+        "sessionId": "06943066-be36-471e-a416-723d11cd1d78",
+        "revision": 1,
+        "requestId": "application-1",
+        "succeeded": true,
+        "result": [
+          {
+            "path": "/Users/taowang/Applications/TockLauncher File Check.app",
+            "name": "TockLauncher File Check",
+            "bundleId": "dev.tockteam.owned-open-with-viewer",
+            "localizedName": "TockLauncher File Check"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Choose an Application (Legacy)",
+      "status": "Legacy OpenWithAction Succeeded",
+      "request": {
+        "sessionId": "06943066-be36-471e-a416-723d11cd1d78",
+        "revision": 6,
+        "eventId": "action-3",
+        "requestId": "native-2",
+        "target": "/private/tmp/raycast-packaged-desktop.noindex-UhMFWE/user-data/tmp/tockteam-user-raycast-aQqMJB/source/assets/owned-document.tockteam-open-proof",
+        "application": {
+          "kind": "path",
+          "value": "/Users/taowang/Applications/TockLauncher File Check.app"
+        }
+      },
+      "reply": {
+        "revision": 6,
+        "eventId": "action-3",
+        "requestId": "native-2",
+        "succeeded": true
+      },
+      "outcome": {
+        "sessionId": "06943066-be36-471e-a416-723d11cd1d78",
+        "revision": 6,
+        "eventId": "action-3",
+        "succeeded": true,
+        "message": ""
+      },
+      "delivery": {
+        "type": "owned-application-viewer",
+        "status": "received",
+        "pid": 98190,
+        "executable": "/Users/taowang/Applications/TockLauncher File Check.app/Contents/MacOS/Electron",
+        "sequence": 2,
+        "target": "/private/tmp/raycast-packaged-desktop.noindex-UhMFWE/user-data/tmp/tockteam-user-raycast-aQqMJB/source/assets/owned-document.tockteam-open-proof",
+        "bytes": 73,
+        "sha256": "d33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754",
+        "visible": true,
+        "focused": true
+      },
+      "lookup": {
+        "sessionId": "06943066-be36-471e-a416-723d11cd1d78",
+        "revision": 5,
+        "requestId": "application-2",
+        "request": {
+          "kind": "suitable",
+          "path": "/private/tmp/raycast-packaged-desktop.noindex-UhMFWE/user-data/tmp/tockteam-user-raycast-aQqMJB/source/assets/owned-document.tockteam-open-proof"
+        }
+      },
+      "lookupReply": {
+        "sessionId": "06943066-be36-471e-a416-723d11cd1d78",
+        "revision": 5,
+        "requestId": "application-2",
+        "succeeded": true,
+        "result": [
+          {
+            "path": "/Users/taowang/Applications/TockLauncher File Check.app",
+            "name": "TockLauncher File Check",
+            "bundleId": "dev.tockteam.owned-open-with-viewer",
+            "localizedName": "TockLauncher File Check"
+          }
+        ]
+      }
+    }
+  ],
+  "desktopNormalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "viewerNormalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "viewerStartupStages": [
+    {
+      "stage": "main-entered",
+      "elapsedMs": 5442
+    },
+    {
+      "stage": "electron-ready",
+      "elapsedMs": 5546
+    },
+    {
+      "stage": "window-created",
+      "elapsedMs": 5641
+    }
+  ],
+  "originalWrapper": {
+    "checksPassed": false,
+    "cleanupPassed": false,
+    "controllerExit": {
+      "code": null,
+      "signal": "SIGKILL"
+    },
+    "monitorError": "spawnSync /bin/ps ETIMEDOUT",
+    "innerTerminalReceiptPresent": false,
+    "originalControllerGroupRetired": true
+  },
+  "recoveredCleanup": {
+    "viewerAbsent": true,
+    "matchingAssociationAbsent": true,
+    "disposableDesktopRemoved": true,
+    "emptyWrapperTempRemoved": true,
+    "sourceBundleVerified": true,
+    "protectedFilesVerified": 17593
+  },
+  "unregisterEvidence": {
+    "observedPhase": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-OWWX8N/transition.noindex/proof-phase-0020.json",
+      "sha256": "699995acc05b6ed228cfe7e6b971e4de5619a1def585d4a685e409d521b14924"
+    },
+    "phaseIsGuardedBySuccessfulUnregister": true,
+    "terminalHelperReceiptPresent": false
+  },
+  "finiteDeliveriesVerified": 2,
+  "defaultApplicationTested": false,
+  "wholeCurrentReleaseGate": false,
+  "wholeGoalComplete": false,
+  "archives": [
+    {
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/open-with-viewer-first.noindex-C5Xr0V/native-open-with-ready.noindex-j6pFuP/outer-result.json",
+        "bytes": 14660,
+        "sha256": "31d7df46508ca77ca0522401e401a8b743ad2a572d634a108e0daceda89905ee"
+      },
+      "archive": {
+        "relative": "archive/outer-result.json.gz",
+        "bytes": 2125,
+        "sha256": "d0d2562fa52c157cc2582792ab1912514dc8c85f58c98230148cd55498a9eaed"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-OWWX8N/transition.noindex/checks-before-cleanup.json",
+        "bytes": 31900,
+        "sha256": "df97a48793f15174ccf85ba05d3624232ff135de817b1990cf70b31c4f98b631"
+      },
+      "archive": {
+        "relative": "archive/checks-before-cleanup.json.gz",
+        "bytes": 4783,
+        "sha256": "0451ce7f4f39d8bcaba85ad9fd6fee184c323214034cb2b0a9567258734f7f14"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/open-with-viewer-first.noindex-C5Xr0V/native-open-with-ready.noindex-j6pFuP/separate-owned-copy-cleanup.json",
+        "bytes": 1936,
+        "sha256": "e4fe73be3d1fcd4d29f6216c1f399a29301183299c77292bfcf453f9fc25c5f4"
+      },
+      "archive": {
+        "relative": "archive/separate-owned-copy-cleanup.json.gz",
+        "bytes": 899,
+        "sha256": "a19350128d79117466c85fb396bea33d5059242c80cc99081db36e17b61442eb"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/open-with-viewer-first.noindex-C5Xr0V/native-open-with-ready.noindex-j6pFuP/post-run-owned-association.json",
+        "bytes": 1306,
+        "sha256": "d3713e4195bf02d0e076777174d3c34581577f9fe35ba99098b461e945ca8424"
+      },
+      "archive": {
+        "relative": "archive/post-run-owned-association.json.gz",
+        "bytes": 506,
+        "sha256": "583092fb65b5732e999af32cdd55922692952abd0d28aac0d9b4abd5487de4ed"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/open-with-viewer-first.noindex-C5Xr0V/native-open-with-ready.noindex-j6pFuP/post-run-protected-inputs.json",
+        "bytes": 690,
+        "sha256": "31af9e0d04bf425d89e6c5e7d9689d9ca3c3113751e0bce9c4434ddb64980903"
+      },
+      "archive": {
+        "relative": "archive/post-run-protected-inputs.json.gz",
+        "bytes": 447,
+        "sha256": "9acbb93892844b2a548cf3b98496fa4f0d4d2619afc7d1203cc7f1762d7a5820"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/open-with-viewer-first.noindex-C5Xr0V/native-open-with-ready.noindex-j6pFuP/native-approved-user-reply.json",
+        "sha256": "851da754a39f1c43b04ec8d5d9c90a80a37cc9eeeb1e555fc6e4f4f94f5f67bd"
+      },
+      "archive": {
+        "relative": "archive/native-approved-user-reply.json.gz",
+        "bytes": 271,
+        "sha256": "844c1bdc529793dcd9aeb0150c7f4035a2f7f01a738c8c236323766fc5dcf270"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-OWWX8N/transition.noindex/proof-phase-0020.json",
+        "sha256": "699995acc05b6ed228cfe7e6b971e4de5619a1def585d4a685e409d521b14924"
+      },
+      "archive": {
+        "relative": "archive/proof-phase-0020.json.gz",
+        "bytes": 206,
+        "sha256": "7f43c6b231a5bab9a044de22b43800a2837b8c3266cc5d4fb869c04885569792"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-OWWX8N/transition.noindex/proof-phase-0021.json",
+        "sha256": "c7476c52e7e3534697813b289c8453ff7652f819c031de95d7ca416ccd877d35"
+      },
+      "archive": {
+        "relative": "archive/proof-phase-0021.json.gz",
+        "bytes": 205,
+        "sha256": "d7464058094d112788e4171da4086608698e7ee99757a4142f20b1fe5ada3fe9"
+      }
+    }
+  ],
+  "captures": [
+    {
+      "relative": "owned-open-with-chooser-dark.png",
+      "bytes": 438413,
+      "sha256": "a03ceaf360df956b35ce15dbc5780b84c597f873f95f78fffd2c18e06f6b3a0c",
+      "geometryEmulated": true,
+      "cssPixels": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "colorScheme": "dark",
+      "skin": null
+    },
+    {
+      "relative": "owned-open-with-completed-dark.png",
+      "bytes": 446516,
+      "sha256": "fbb3cf365f47282b8e48e19c69e2cd15cf863a6a238b0b1486ce8845135df996",
+      "geometryEmulated": true,
+      "cssPixels": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "colorScheme": "dark",
+      "skin": null
+    }
+  ],
+  "report": {
+    "relative": "report.md",
+    "bytes": 1451,
+    "sha256": "686ada261e6280fec947cd6210b7802d9d1c95dcec7d9be7216521e141fdb38c"
+  }
+}

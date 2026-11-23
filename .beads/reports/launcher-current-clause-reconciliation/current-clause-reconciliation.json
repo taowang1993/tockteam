@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 95,
-    "clausesWithBoundInstalledScene": 88
+    "clausesWithBoundDesktopScene": 100,
+    "clausesWithBoundInstalledScene": 93
   },
   "sourceGate": {
     "merged": {
@@ -6886,12 +6886,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-manual-native-file-picker-values"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-manual-native-file-picker-values"
+        ]
       },
       "otherReceipts": [
         "current-manual-native-file-picker-values",
@@ -6949,12 +6953,20 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-manual-native-file-picker-values",
+          "current-native-file-picker-timeout",
+          "current-native-file-picker-interruptions"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-manual-native-file-picker-values",
+          "current-native-file-picker-timeout",
+          "current-native-file-picker-interruptions"
+        ]
       },
       "otherReceipts": [
         "current-manual-native-file-picker-values",
@@ -7014,12 +7026,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-manual-native-file-picker-values"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-manual-native-file-picker-values"
+        ]
       },
       "otherReceipts": [
         "current-manual-native-file-picker-values",
@@ -7077,12 +7093,20 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-manual-native-file-picker-values",
+          "current-native-file-picker-timeout",
+          "current-native-file-picker-interruptions"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-manual-native-file-picker-values",
+          "current-native-file-picker-timeout",
+          "current-native-file-picker-interruptions"
+        ]
       },
       "otherReceipts": [
         "current-browser-form-file-keys",
@@ -10833,12 +10857,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "native-open-with-two-chooser-deliveries"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "native-open-with-two-chooser-deliveries"
+        ]
       },
       "otherReceipts": [
         "signed-web-chooser",
@@ -16905,6 +16933,21 @@
         "dark"
       ],
       "nativeAppearanceDelivery": false
+    },
+    "retainedFileSelectionsAndActionCallbacks": {
+      "proof": {
+        "path": ".beads/reports/2026-11-23-raycast-file-selection-and-open-callbacks/proof.json",
+        "sha256": "34cac793937f3bac24fffb3329bc99256f00722fc9cd38fc45e1897466b40683"
+      },
+      "clauses": [
+        31,
+        32,
+        33,
+        34,
+        87
+      ],
+      "newNativeRuns": 0,
+      "scope": "Original signed installed scenes at b44a69e9 and dd16a820. Full acceptance remains open."
     }
   }
 }

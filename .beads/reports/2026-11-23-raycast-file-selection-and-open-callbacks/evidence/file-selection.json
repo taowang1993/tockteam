@@ -1,0 +1,121 @@
+{
+  "schema": "manual-file-picker-values-evidence/v1",
+  "issue": "tockteam-qwzg.8.3.11.6",
+  "execution": {
+    "originalSession": 94537,
+    "exitCode": 0,
+    "terminalChunk": "6d057a",
+    "sourceHead": "11d574e6069225cf012fe1979f8b13b5f006a958"
+  },
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-b2ScJu/result.json",
+    "bytes": 16936,
+    "sha256": "1c56fb9116e2d1a25c6709b08af2b5b47ce0b697deb6627e7cc08ea8d30508a2"
+  },
+  "signedPackageSourceRevision": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+  "receipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/file-picker-metadata-ready.noindex-9RBlhI/owned-file-picker-outer-result.json",
+    "bytes": 74058,
+    "sha256": "9edfd8757cc046eac59c0be02737462818fbd9c73331aa431773e7397858d97e"
+  },
+  "appReceipt": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-8m9A3Q/transition.noindex/result.json",
+    "bytes": 41772,
+    "sha256": "f537c4ca6cf40a30d35735e8e58b71abc5b6a233d43623d7e593521eb56bcb73"
+  },
+  "terminalObservation": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/file-picker-metadata-ready.noindex-9RBlhI/terminal-observation.json",
+    "bytes": 6077,
+    "sha256": "c36eb2df6b8d554bac75c35d086188bbcc3b31a33d64c00af8643d52499b0724"
+  },
+  "approval": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/file-picker-metadata-ready.noindex-9RBlhI/fresh-approval-receipt.json",
+    "bytes": 542,
+    "sha256": "98d7693df4ac0719fe656a38660d0a12f2889fe3562cec401f20aaa2ef952a76"
+  },
+  "readyCapture": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/file-picker-metadata-ready.noindex-9RBlhI/physical-ready.png",
+    "bytes": 468661,
+    "sha256": "934f22eb50d23463cdc03ae48aff4b59b730b119f6eaac2c35860849ac49508b"
+  },
+  "userErrorCapture": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/file-picker-metadata-ready.noindex-9RBlhI/user-error-banner.png",
+    "bytes": 334161,
+    "sha256": "77f95251731b85738ec097e31070a5df79753c57d83bf8a3e10af64e02d89898"
+  },
+  "physicalVisibility": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/file-picker-metadata-ready.noindex-9RBlhI/authentic-visibility-reply.json",
+    "bytes": 394,
+    "sha256": "7c6e31d64aebf549ad831e9429713601a40cdc8ef08a3197fd1dbea76fadb80c"
+  },
+  "humanNativeCancelConfirmation": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/file-picker-metadata-ready.noindex-9RBlhI/authentic-cancel-confirmation.json",
+    "bytes": 624,
+    "sha256": "d9392b4d5d57f29e796aae7f7b0c059277699b6c93c16f90c21c28cc7a2b7c22"
+  },
+  "report": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-15-raycast-manual-file-picker-values.md",
+    "bytes": 3775,
+    "sha256": "20daff8338b041a88690875784ce64bd14358b3be6e9496a75c7e9c1c373c5b2"
+  },
+  "checks": {
+    "inner": true,
+    "outer": true,
+    "normalExit": {
+      "code": 0,
+      "signal": null
+    },
+    "ownedGroupRetired": true,
+    "actorsStopped": 34,
+    "remainingOwned": [],
+    "securityAgentAppeared": false,
+    "protectedFilesUnchanged": true,
+    "sourceInputsUnchanged": true,
+    "sourceInputsPreserved": true,
+    "sampleCtimeChanges": [],
+    "runnerSentPickerInput": false,
+    "statuses": [
+      "File Picker Ready",
+      "Fixture Selections Verified",
+      "Cancel Kept Selections"
+    ]
+  },
+  "fixtureDefect": {
+    "count": 1,
+    "severity": "P2",
+    "message": "Form submission was not accepted",
+    "cause": "Success callbacks set status and then return false; existing compatibility contract rejects false.",
+    "immutableOriginal": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-file-picker-inputs.noindex-Gotncz/extension/check-files.js",
+      "bytes": 2832,
+      "sha256": "9e238137bd301b8d8712021886c4c29e8194d41bf789dd4e8a6466886a05fc34"
+    },
+    "futureCandidate": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/file-picker-callback-source.noindex-p7F4nA/check-files.js",
+      "bytes": 2766,
+      "sha256": "6df70298f57e855ac27ec19503502f2627a33440d31aa28b914e57c8095edc58"
+    },
+    "futureCandidateNativeExecutionApproved": false,
+    "requiresFreshPlanDigestAllowlistAndPins": true
+  },
+  "limits": {
+    "partialCoverage": true,
+    "nativeCancelEventObserved": false,
+    "nativeDialogOpenAndCancelIndependentlyObserved": false,
+    "manualNativeOpenAndCancelConfirmed": true,
+    "focusAndModalityVerified": false,
+    "timeoutDismissalVerified": false,
+    "closeReplacementVerified": false,
+    "nativeLoadAcceptance": false,
+    "wholeAppBuiltFromCurrentSource": false,
+    "nativeAcceptance": false,
+    "wholeGoalComplete": false
+  },
+  "review": {
+    "allThreeReferencesApplied": true,
+    "independentReviewer": "/root/sample_metadata_review",
+    "confirmedFixtureDefects": 1,
+    "narrowAssertionBlockers": 0
+  },
+  "sourceAuditReexecuted": false
+}

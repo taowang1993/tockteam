@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+The original signed file selection, cancellation and sheet teardown checks are now attached to clauses 31–34. The two successful Open With callbacks are attached to clause 87. Desktop observations cover 100 clauses and installed observations cover 93. [File selection and action callbacks](../2026-11-23-raycast-file-selection-and-open-callbacks/report.md)
+
 The signed renderer repainted the metadata tag in light and dark in both standalone Detail and selected-row Detail. Independent pixel measurements confirmed all four captures. The earlier signed Desktop observation is now attached to clause 21. [Detail metadata colors](../2026-11-23-raycast-detail-metadata-appearance/report.md)
 
 Three original installed Mac checks now appear in their corresponding clause rows. They cover both Open With choosers, accepted application selections, and confirmation replies in the same command. The ledger records desktop observations for 94 clauses and installed observations for 88. [Chooser and confirmation coverage](../2026-11-23-raycast-chooser-confirmation-coverage/report.md)

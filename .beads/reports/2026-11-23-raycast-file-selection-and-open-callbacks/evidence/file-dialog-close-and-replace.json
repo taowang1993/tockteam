@@ -1,0 +1,210 @@
+{
+  "report": "Finite native FilePicker owner-close and command-replacement observations",
+  "recordedAt": "2026-11-17",
+  "status": "partial finite proof; no clause or broad-family acceptance promotion",
+  "repository": "/Users/taowang/projects/tockteam",
+  "fixture": {
+    "command": "check-files",
+    "fixtureDigest": "9fff0a3d830a2a143bdfd76ff9286164aedea300efdc894c08f189ae333ebab4",
+    "flags": {
+      "canChooseFiles": true,
+      "canChooseDirectories": false,
+      "showsHiddenFiles": false,
+      "allowsMultipleSelection": false
+    },
+    "runnerSelectedFiles": false,
+    "nativeCancelEventObserved": false
+  },
+  "clauses": {
+    "partialEvidenceOnly": [
+      32,
+      34
+    ],
+    "notTested": [
+      31,
+      33
+    ],
+    "notPromoted": true
+  },
+  "artifacts": {
+    "ownerCloseAggregate": {
+      "terminalSummary": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/interruption-terminal-summary.json",
+        "bytes": 11008,
+        "sha256": "e0201aa2a6ff4b1d6104e264830217650578d14e70f856b176dbb2e1032c4e31"
+      },
+      "rawResult": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-S4Kqgb/transition.noindex/result.json",
+        "bytes": 89212,
+        "sha256": "4d3388a3bb401c35fa2a13c3165d9e047a00bddb00caf960a3f39622ff40cccd"
+      },
+      "terminal": {
+        "session": 35497,
+        "exitCode": 1,
+        "chunk": "93a1ba"
+      },
+      "sourceProofHead": "dbfc92002ea6463ff1156ef2f8b9655f3c96f504",
+      "checksPassed": false,
+      "cleanupPassed": true,
+      "aggregateFailure": "Replacement request omitted required installationId and was rejected by the selection guard; no installed-state mutation is asserted.",
+      "ownerCloseSubcase": {
+        "checksPassed": true,
+        "ownerPid": 42470,
+        "windowId": 2,
+        "webContentsId": 3,
+        "originalChildWitness": "43844:Mon Nov 16 22:01:18 2026",
+        "pendingAt": "2026-11-16T14:01:19.812Z",
+        "detachedAt": "2026-11-16T14:01:20.576Z",
+        "observerReleasedAt": "2026-11-16T14:01:20.819Z",
+        "ownerDestroyed": true,
+        "panelHiddenDetachedUnparented": true,
+        "parentListedInAppWindows": true,
+        "normalExit": {
+          "code": 0,
+          "signal": null
+        },
+        "rawRetirement": {
+          "remainingOwned": [],
+          "unownedGroupMatches": [],
+          "unownedMarkerMatches": []
+        },
+        "observationId": 1
+      },
+      "aggregateCleanup": {
+        "processTreeCount": 107,
+        "remainingOwned": [],
+        "unownedGroupMatches": [],
+        "unownedMarkerMatches": [],
+        "changedProtectedFiles": [],
+        "securityAgentAppeared": false,
+        "temporaryInstallRemoved": true,
+        "backupsRemoved": true,
+        "sourcePreserved": true,
+        "profilePreservedEntries": 1391,
+        "appExists": false,
+        "sampleCtimeChanges": []
+      },
+      "inputPreservation": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/interruption-terminal-input-preservation.json",
+        "bytes": 6145,
+        "sha256": "9ef42ab586718699238e096770ac7dcafc30c4f93f07bd771db28780efead51f"
+      }
+    },
+    "commandReplacement": {
+      "terminalSummary": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/replacement-terminal-acceptance-summary.json",
+        "bytes": 10549,
+        "sha256": "87101e1ce3fdeaca84879ada5e060bcdfa762257db17f180d7066d8322a33a85"
+      },
+      "inputPreservation": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/replacement-terminal-input-preservation.json",
+        "bytes": 6068,
+        "sha256": "a8ec30e03465a1662ca55aa5862d0d42f3664078afabe8d7d7f328d492c073ec",
+        "originalInputsPreserved": true,
+        "sampleCtimeChanges": []
+      },
+      "rawResult": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-RoqFZt/transition.noindex/result.json",
+        "bytes": 66493,
+        "sha256": "3c40ec394c1be3d33669ed3aa6b246e82790afc6215b06b76fddb755d765cf81"
+      },
+      "terminal": {
+        "session": 41792,
+        "exitCode": 0,
+        "chunk": "e13d83"
+      },
+      "sourceProofHead": "fbc6ec0ff1ede2ead07b30010493acd7814f65a1",
+      "checksPassed": true,
+      "cleanupPassed": true,
+      "ownerPid": 72389,
+      "windowId": 2,
+      "webContentsId": 3,
+      "originalChildWitness": "73684:Tue Nov 17 16:33:36 2026",
+      "replacementChildWitness": "73726:Tue Nov 17 16:33:38 2026",
+      "pendingAt": "2026-11-17T08:33:38.026Z",
+      "detachedAt": "2026-11-17T08:33:39.003Z",
+      "observerReleasedAt": "2026-11-17T08:33:39.238Z",
+      "sameOwnerAlive": true,
+      "ownerDestroyed": false,
+      "parentVisibleAndKey": true,
+      "originalChildRetired": true,
+      "replacementChildObserved": true,
+      "normalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "rawRetirement": {
+        "remainingOwned": [],
+        "unownedGroupMatches": [],
+        "unownedMarkerMatches": []
+      },
+      "cleanup": {
+        "processTreeCount": 62,
+        "remainingOwned": [],
+        "unownedGroupMatches": [],
+        "unownedMarkerMatches": [],
+        "changedProtectedFiles": [],
+        "securityAgentAppeared": false,
+        "temporaryInstallRemoved": true,
+        "backupsRemoved": true,
+        "sourcePreserved": true,
+        "profilePreservedEntries": 1374,
+        "appExists": false,
+        "sourceBundleMatches": true,
+        "asarUnchanged": true,
+        "nativeUnchanged": true
+      },
+      "applicationOutputLimits": [
+        "Contains the expected closed-extension callback error.",
+        "Contains generic desktop:tocktutor-dispatch-next sender-unavailable warning; cause is unattributed.",
+        "Do not claim all application output is clean."
+      ],
+      "observationId": 1
+    },
+    "existingSignedPackage": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-b2ScJu/result.json",
+      "sha256": "1c56fb9116e2d1a25c6709b08af2b5b47ce0b697deb6627e7cc08ea8d30508a2",
+      "wholeAppBuiltFromCurrentSource": false
+    },
+    "reusedObserver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/observer-build.noindex-4IdFl0/native-menu-observer.node",
+      "bytes": 96680,
+      "sha256": "d517d378577e94f5bb0438eaab9b5d8a4ca9dfe49d946ca141b9d9b04d7c32fe",
+      "newlyCompiledForTheseRuns": false
+    },
+    "priorAcceptedTimeout": {
+      "markdown": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-16-raycast-native-file-dialog-timeout.md",
+        "bytes": 4595,
+        "sha256": "c737e5264e76f8636d9662bbc0310afb26743a2ddbc85da06f441dfc73d9eefa"
+      },
+      "json": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-16-raycast-native-file-dialog-timeout.json",
+        "bytes": 5526,
+        "sha256": "44b8cc737cfc71b5679502e4cd6b458720aa7f76f6dec8b89dc764c894116843"
+      },
+      "disposition": "already accepted finite timeout proof; retained separately, not replayed or relabeled"
+    }
+  },
+  "limits": [
+    "No file selections or form submits.",
+    "No native cancel event.",
+    "No default/control focus, native focus delivery, physical input, Accessibility permission, VoiceOver, or human acceptance.",
+    "No additional FilePicker flag combinations, values, references, blur, or typed-submit path.",
+    "Owner close does not prove native parent-window removal or compositor completion; parent was still listed in app windows.",
+    "Replacement output contains an unattributed generic sender-unavailable warning; no universal clean-log claim.",
+    "Existing signed package was not wholly built from current source.",
+    "No full FilePicker acceptance or full-goal acceptance.",
+    "Entire ledger goal remains incomplete: 37 groups, 131 clauses, 3 exclusions, 6 controls, 13 broad families."
+  ],
+  "sourceChecks": {
+    "focusedPassed": 37,
+    "typecheckExit": 0,
+    "nativeEvidenceRecordedSeparately": true,
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/replacement-identity-commit.json",
+      "bytes": 1597,
+      "sha256": "e7eef15aeb0dd65a8c76efd0a37a59f82f33145630dfaa58fef54c27f25a092d"
+    }
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "schema": "retained-native-file-picker-finite-reconciliation/v1",
+  "evidenceHead": "1545e783cd41b470cdca1d64d4b0a4f5d15a5a12",
+  "recordedAt": "2026-11-20",
+  "task": "tockteam-qwzg.8.3.11",
+  "literalAcceptance": "With fresh appropriate authority and a supported owned app path, prove exact files/directories/hidden/multiple behavior, cancel without a value change, focus/modality, and complete dialog/app/descendant cleanup on timeout/close/replacement. Preserve path privacy and no Raycast URL takeover. If current guard cannot support the test, keep it explicitly unverified and the final release gate open.",
+  "recommendation": "Close finite .8.3.11 from the accepted retained evidence; retain broader current-release and human gates.",
+  "status": "finite-task-criteria-covered-by-retained-evidence",
+  "criteria": [
+    {
+      "criterion": "Files, directories, hidden and multiple selections",
+      "disposition": "accepted-retained-manual-evidence",
+      "references": [
+        "current-manual-native-file-picker-values"
+      ],
+      "source": "manual94537: exact fixture selection assertions completed before success status"
+    },
+    {
+      "criterion": "Cancel without a value change",
+      "disposition": "accepted-retained-manual-evidence",
+      "references": [
+        "current-manual-native-file-picker-values"
+      ],
+      "source": "manual94537: Cancel Kept Selections plus authentic user confirmation; values and one change callback per field preserved",
+      "independentNativeCancelEventObserved": false
+    },
+    {
+      "criterion": "Focus and modality",
+      "disposition": "accepted-retained-window-and-sheet-observation",
+      "references": [
+        "current-native-file-picker-timeout",
+        "current-native-file-picker-interruptions"
+      ],
+      "source": "Exact native panels were key, visible, parented, attached and listed as the sole parent sheet; parent was not key while pending",
+      "controlFocusOrPhysicalInputInferred": false
+    },
+    {
+      "criterion": "Timeout dialog, app and descendant cleanup",
+      "disposition": "accepted-retained-evidence",
+      "references": [
+        "current-native-file-picker-timeout"
+      ],
+      "originalSession": 5685,
+      "actors": 51
+    },
+    {
+      "criterion": "Owner-close dialog, app and descendant cleanup",
+      "disposition": "accepted-retained-finite-subcase-only",
+      "references": [
+        "current-native-file-picker-interruptions"
+      ],
+      "originalSession": 35497,
+      "aggregateChecksPassed": false,
+      "acceptedSubcase": "owner-close",
+      "actorsInAggregateCleanup": 107
+    },
+    {
+      "criterion": "Replacement dialog, app and descendant cleanup",
+      "disposition": "accepted-retained-standalone-evidence",
+      "references": [
+        "current-native-file-picker-interruptions"
+      ],
+      "originalSession": 41792,
+      "actors": 62
+    },
+    {
+      "criterion": "Private fixture paths and no Raycast URL takeover",
+      "disposition": "preserved-existing-owned-test-boundary",
+      "source": "Existing check-files fixture and private app/profile; no new action, registration or external path access in this reconciliation"
+    }
+  ],
+  "focus": [
+    {
+      "kind": "timeout",
+      "pending": {
+        "panelListedByParent": true,
+        "panelVisible": true,
+        "parentListedInAppWindows": true,
+        "parentKey": false,
+        "parentSheetCount": 1,
+        "panelAttached": true,
+        "differentSheetPresent": false,
+        "observationId": 1,
+        "panelHasParent": true,
+        "parentVisible": true,
+        "panelIsAttachedSheet": true,
+        "panelObserved": true,
+        "panelKey": true,
+        "flags": {
+          "canChooseFiles": true,
+          "allowsMultipleSelection": false,
+          "showsHiddenFiles": false,
+          "canChooseDirectories": false
+        }
+      },
+      "finished": {
+        "panelListedByParent": false,
+        "panelVisible": false,
+        "parentListedInAppWindows": true,
+        "parentKey": true,
+        "parentSheetCount": 0,
+        "panelAttached": false,
+        "differentSheetPresent": false,
+        "observationId": 1,
+        "panelHasParent": false,
+        "parentVisible": true,
+        "panelIsAttachedSheet": false,
+        "panelObserved": true,
+        "panelKey": false,
+        "flags": {
+          "canChooseFiles": true,
+          "allowsMultipleSelection": false,
+          "showsHiddenFiles": false,
+          "canChooseDirectories": false
+        }
+      },
+      "released": {
+        "panelListedByParent": false,
+        "released": true,
+        "panelVisible": false,
+        "parentListedInAppWindows": true,
+        "parentKey": true,
+        "parentSheetCount": 0,
+        "panelAttached": false,
+        "differentSheetPresent": false,
+        "observationId": 1,
+        "panelHasParent": false,
+        "parentVisible": true,
+        "panelIsAttachedSheet": false,
+        "panelObserved": true,
+        "panelKey": false,
+        "flags": {
+          "canChooseFiles": true,
+          "allowsMultipleSelection": false,
+          "showsHiddenFiles": false,
+          "canChooseDirectories": false
+        }
+      },
+      "originalChildRetired": true
+    },
+    {
+      "kind": "owner-close-subcase",
+      "pending": {
+        "panelListedByParent": true,
+        "panelVisible": true,
+        "parentListedInAppWindows": true,
+        "parentKey": false,
+        "parentSheetCount": 1,
+        "panelAttached": true,
+        "differentSheetPresent": false,
+        "observationId": 1,
+        "panelHasParent": true,
+        "parentVisible": true,
+        "panelIsAttachedSheet": true,
+        "panelObserved": true,
+        "panelKey": true,
+        "flags": {
+          "canChooseFiles": true,
+          "allowsMultipleSelection": false,
+          "showsHiddenFiles": false,
+          "canChooseDirectories": false
+        }
+      },
+      "finished": {
+        "panelListedByParent": false,
+        "panelVisible": false,
+        "parentListedInAppWindows": true,
+        "parentKey": false,
+        "parentSheetCount": 0,
+        "panelAttached": false,
+        "differentSheetPresent": false,
+        "observationId": 1,
+        "panelHasParent": false,
+        "parentVisible": false,
+        "panelIsAttachedSheet": false,
+        "panelObserved": true,
+        "panelKey": false,
+        "flags": {
+          "canChooseFiles": true,
+          "allowsMultipleSelection": false,
+          "showsHiddenFiles": false,
+          "canChooseDirectories": false
+        }
+      },
+      "released": {
+        "panelListedByParent": false,
+        "released": true,
+        "panelVisible": false,
+        "parentListedInAppWindows": true,
+        "parentKey": false,
+        "parentSheetCount": 0,
+        "panelAttached": false,
+        "differentSheetPresent": false,
+        "observationId": 1,
+        "panelHasParent": false,
+        "parentVisible": false,
+        "panelIsAttachedSheet": false,
+        "panelObserved": true,
+        "panelKey": false,
+        "flags": {
+          "canChooseFiles": true,
+          "allowsMultipleSelection": false,
+          "showsHiddenFiles": false,
+          "canChooseDirectories": false
+        }
+      },
+      "originalChildRetired": true
+    },
+    {
+      "kind": "standalone-replacement",
+      "pending": {
+        "panelListedByParent": true,
+        "panelVisible": true,
+        "parentListedInAppWindows": true,
+        "parentKey": false,
+        "parentSheetCount": 1,
+        "panelAttached": true,
+        "differentSheetPresent": false,
+        "observationId": 1,
+        "panelHasParent": true,
+        "parentVisible": true,
+        "panelIsAttachedSheet": true,
+        "panelObserved": true,
+        "panelKey": true,
+        "flags": {
+          "canChooseFiles": true,
+          "allowsMultipleSelection": false,
+          "showsHiddenFiles": false,
+          "canChooseDirectories": false
+        }
+      },
+      "finished": {
+        "panelListedByParent": false,
+        "panelVisible": false,
+        "parentListedInAppWindows": true,
+        "parentKey": true,
+        "parentSheetCount": 0,
+        "panelAttached": false,
+        "differentSheetPresent": false,
+        "observationId": 1,
+        "panelHasParent": false,
+        "parentVisible": true,
+        "panelIsAttachedSheet": false,
+        "panelObserved": true,
+        "panelKey": false,
+        "flags": {
+          "canChooseFiles": true,
+          "allowsMultipleSelection": false,
+          "showsHiddenFiles": false,
+          "canChooseDirectories": false
+        }
+      },
+      "released": {
+        "panelListedByParent": false,
+        "released": true,
+        "panelVisible": false,
+        "parentListedInAppWindows": true,
+        "parentKey": true,
+        "parentSheetCount": 0,
+        "panelAttached": false,
+        "differentSheetPresent": false,
+        "observationId": 1,
+        "panelHasParent": false,
+        "parentVisible": true,
+        "panelIsAttachedSheet": false,
+        "panelObserved": true,
+        "panelKey": false,
+        "flags": {
+          "canChooseFiles": true,
+          "allowsMultipleSelection": false,
+          "showsHiddenFiles": false,
+          "canChooseDirectories": false
+        }
+      },
+      "originalChildRetired": true
+    }
+  ],
+  "acceptedExistingReceipts": [
+    "current-manual-native-file-picker-values",
+    "current-native-file-picker-timeout",
+    "current-native-file-picker-interruptions"
+  ],
+  "preservedFailures": {
+    "session35497AggregatePassed": false,
+    "acceptedSubcaseOnly": "owner-close",
+    "replacementSuppliedByStandaloneSession": 41792,
+    "manualIndependentCancelEventObserved": false
+  },
+  "inputs": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-15-raycast-manual-file-picker-values.json",
+      "bytes": 4997,
+      "sha256": "89e9de345c3ffcdbc927c9225c45199e76121eb6b618c26e202395f53826ce50"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-16-raycast-native-file-dialog-timeout.json",
+      "bytes": 5526,
+      "sha256": "44b8cc737cfc71b5679502e4cd6b458720aa7f76f6dec8b89dc764c894116843"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-native-file-dialog-interruptions.json",
+      "bytes": 8505,
+      "sha256": "89746c929fc35c4a85592c5f1c975330f65ff739b8cfc001e6e8fdfd068a5a65"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/file-picker-metadata-ready.noindex-9RBlhI/owned-file-picker-outer-result.json",
+      "bytes": 74058,
+      "sha256": "9edfd8757cc046eac59c0be02737462818fbd9c73331aa431773e7397858d97e"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-8m9A3Q/transition.noindex/result.json",
+      "bytes": 41772,
+      "sha256": "f537c4ca6cf40a30d35735e8e58b71abc5b6a233d43623d7e593521eb56bcb73"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/file-picker-metadata-ready.noindex-9RBlhI/authentic-cancel-confirmation.json",
+      "bytes": 624,
+      "sha256": "d9392b4d5d57f29e796aae7f7b0c059277699b6c93c16f90c21c28cc7a2b7c22"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/native-timeout-acceptance-summary.json",
+      "bytes": 10302,
+      "sha256": "e74537f60bf76d622b6fdf25a4d8857c7b8a30519e8395b7ad45504f7934b9d5"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HFl2pt/transition.noindex/result.json",
+      "bytes": 59595,
+      "sha256": "a68f0a4aeece42009d1ce4657367dfa26c76d890e2f51814da785bfd9bdd2a5b"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/interruption-terminal-summary.json",
+      "bytes": 11008,
+      "sha256": "e0201aa2a6ff4b1d6104e264830217650578d14e70f856b176dbb2e1032c4e31"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-S4Kqgb/transition.noindex/result.json",
+      "bytes": 89212,
+      "sha256": "4d3388a3bb401c35fa2a13c3165d9e047a00bddb00caf960a3f39622ff40cccd"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/replacement-terminal-acceptance-summary.json",
+      "bytes": 10549,
+      "sha256": "87101e1ce3fdeaca84879ada5e060bcdfa762257db17f180d7066d8322a33a85"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-RoqFZt/transition.noindex/result.json",
+      "bytes": 66493,
+      "sha256": "3c40ec394c1be3d33669ed3aa6b246e82790afc6215b06b76fddb755d765cf81"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-20-raycast-file-picker-reconciliation/receipts/manual-outer.json.gz",
+      "bytes": 10563,
+      "sha256": "3338f1b40d8c406f2b85ec405c406a59991a68ca45a584dfef0ce204156d36ad"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-20-raycast-file-picker-reconciliation/receipts/manual-app.json.gz",
+      "bytes": 6072,
+      "sha256": "3ac070a07967dbcbb1b6812ed04166d477ef5f5a2d2df7ced0607628e53d7ff5"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-20-raycast-file-picker-reconciliation/receipts/manual-cancel-confirmation.json.gz",
+      "bytes": 438,
+      "sha256": "b4d16aee935cda74bc2cc8379d9ae1d59c6c39c6f4f7a0dcb4acc44588332050"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-20-raycast-file-picker-reconciliation/receipts/timeout-summary.json.gz",
+      "bytes": 1645,
+      "sha256": "6566fa7f075aebe4c767cfedb1062f8de2f927f71ae8ec3b071ef2ad450bd61f"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-20-raycast-file-picker-reconciliation/receipts/timeout-app.json.gz",
+      "bytes": 7136,
+      "sha256": "5defb9668548d89156b48a15e8dce30ef140cd2be24607f08e1568964610aa1a"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-20-raycast-file-picker-reconciliation/receipts/owner-close-failed-aggregate-summary.json.gz",
+      "bytes": 1996,
+      "sha256": "b57705fd51a6d41272c697a6cf27b8ae6fb528af493276ea8b8d7735a3b36017"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-20-raycast-file-picker-reconciliation/receipts/owner-close-failed-aggregate-app.json.gz",
+      "bytes": 9912,
+      "sha256": "39781621bea8430a35be69ae4234a802ca79a0b68e8e50b3d33c4695d5ff3bdf"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-20-raycast-file-picker-reconciliation/receipts/replacement-summary.json.gz",
+      "bytes": 2063,
+      "sha256": "bc1c3cba40f6d5f214c54bddf625024ee291f321d9ab068dc494dd1c9f96d59b"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-20-raycast-file-picker-reconciliation/receipts/replacement-app.json.gz",
+      "bytes": 8263,
+      "sha256": "6300b2f4a9a16a3bcb69a9fe07b83d41ec1a287a48374f776fd1ed3cba5a372d"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-20-raycast-file-picker-reconciliation/receipts/archive-manifest.json",
+      "bytes": 4538,
+      "sha256": "6ecf44635a5f0d4cfc62f1ecc16b29588770a78da0d41b925e52bd4ca2b507c7"
+    }
+  ],
+  "report": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-20-raycast-file-picker-reconciliation.md",
+    "bytes": 3677,
+    "sha256": "e8317bbdc78b2ad09033e42ddea6bc1013cefcc31bc264bea71c4dd562f7517f"
+  },
+  "noNewExecution": {
+    "app": true,
+    "test": true,
+    "build": true,
+    "compiler": true,
+    "nativeEffect": true,
+    "userInput": true,
+    "retiredPidProbe": true,
+    "registration": true
+  },
+  "wholeAppBuiltFromCurrentSource": false,
+  "physicalInputOrVoiceOverAccepted": false,
+  "fullFilePickerFeatureAcceptance": false,
+  "clauseAcceptanceStatusesChanged": false,
+  "totalsChanged": false,
+  "wholeGoalComplete": false
+}

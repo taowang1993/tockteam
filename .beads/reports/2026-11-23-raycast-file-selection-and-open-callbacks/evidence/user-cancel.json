@@ -1,0 +1,12 @@
+{
+  "receivedAt": "2026-11-15T10:47:32.259Z",
+  "payload": [
+    {
+      "questionItemId": "[\"request_user_input_async\",\"call_637f4e8669e942b0817aeaa2a8e4e94d\",0]",
+      "question": "Before choosing Verify Cancel Kept Selections, did you reopen Files Only and press Cancel in the Mac file dialog? No repeat is needed—I’m confirming which steps you completed.",
+      "answer": "Yes, I Opened and Canceled It"
+    }
+  ],
+  "source": "Genuine user callback",
+  "scope": "Human confirms actual native dialog open/cancel. Original instrumented nativeCancelEventObserved flags remain false; no raw report is changed."
+}
