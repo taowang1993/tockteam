@@ -1,0 +1,253 @@
+{
+  "product": "8740c9b9aacc1485e763e9101c745e781c90987b",
+  "runs": [
+    {
+      "phase": "pointer-suite-current",
+      "sha256": "29584ea81f0ce6be8eb54c0bc23c4f0fd8d0a0261280a10b3dfa02545f543ca4",
+      "actors": 4296,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-suite-gallery",
+      "sha256": "82bc3eb3cdcdbf4283d7d193cc425d4cae2c6cb2c1eca836cec2478ee5423310",
+      "actors": 26,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-cohort-confirmed",
+      "sha256": "b3666df14283b232caa97a5750787b5a20aff165b78d5068620a6d570dd5776e",
+      "actors": 80,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-local-confirmed",
+      "sha256": "a868ac0b73c8375fed2fccb23dea9ebda9beef0fe426eb63c9de6b413cea00b0",
+      "actors": 102,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-artwork-confirmed",
+      "sha256": "325f10e503c6df9e717cc3098eac4d9e1bac5e8f2cbcc92e2cd4378e101024e8",
+      "actors": 35,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-bundled-offline-check",
+      "sha256": "b1e81ff4c3ba276a75b5c05f84e34743f1e089987fc20639c8b6b862ef48fe46",
+      "actors": 13,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-supplement-local",
+      "sha256": "377599b9d7fca9802e00923bf985776a18e75ff3dae44341b73032abc237a305",
+      "actors": 76,
+      "terminal": {
+        "code": null,
+        "signal": "SIGTERM"
+      },
+      "stopReason": "Phase deadline",
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-release-suite",
+      "sha256": "f6fb3e3216e1c8c57d8621e4f4c7aa7c6930d372c393a59e86c58ac8d3c3de6c",
+      "actors": 1,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-suite-source",
+      "sha256": "6576e921677b393634f4aa1b91ed9c8753d57c83414ef2b96ae0dd8dea007b24",
+      "actors": 3,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-release-export",
+      "sha256": "06fb1693704485f72a4470eaaeee06a2ee70b47057efc09b1c983f2e697bfbbf",
+      "actors": 7,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-release-export-retry",
+      "sha256": "6926b96774c10bbece21e607b72ca48422d735f24329b28222c0ce65502f6661",
+      "actors": 1,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-release-comparison",
+      "sha256": "521bafffb72b1617b8333f81621674f51238fd66dad9d9dfeec025db737a1b23",
+      "actors": 1,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-package-inspect",
+      "sha256": "9f6233ef347ecbf93adfca9748436c381d8c5382413e25de8784888dd16b751a",
+      "actors": 1,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    }
+  ],
+  "removed": [
+    {
+      "label": "pointer-suite-current private supervisor temp",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-pointer-suite-current-mH45ca/tmp",
+      "dev": 16777234,
+      "ino": 670426488,
+      "topLevelEntries": 0,
+      "empty": true
+    },
+    {
+      "label": "pointer-suite-current",
+      "path": "/private/var/tmp/tt-root.noindex-bDHoQa",
+      "dev": 16777234,
+      "ino": 670426493,
+      "topLevelEntries": 219,
+      "empty": false
+    },
+    {
+      "label": "pointer-cohort-confirmed",
+      "path": "/private/var/tmp/tt-root.noindex-dENrYP",
+      "dev": 16777234,
+      "ino": 672392633,
+      "topLevelEntries": 24,
+      "empty": false
+    },
+    {
+      "label": "pointer-local-confirmed",
+      "path": "/private/var/tmp/tt-root.noindex-DcdWeI",
+      "dev": 16777234,
+      "ino": 672391777,
+      "topLevelEntries": 0,
+      "empty": false
+    },
+    {
+      "label": "pointer-artwork-confirmed",
+      "path": "/private/var/tmp/tt-root.noindex-9ZPcgp",
+      "dev": 16777234,
+      "ino": 672431044,
+      "topLevelEntries": 0,
+      "empty": false
+    },
+    {
+      "label": "pointer-supplement-local private supervisor temp",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-pointer-supplement-local-0rBFBI/tmp",
+      "dev": 16777234,
+      "ino": 672390667,
+      "topLevelEntries": 0,
+      "empty": true
+    },
+    {
+      "label": "pointer-supplement-local",
+      "path": "/private/var/tmp/tt-root.noindex-bcik9A",
+      "dev": 16777234,
+      "ino": 672390671,
+      "topLevelEntries": 0,
+      "empty": false
+    },
+    {
+      "label": "pointer-release-suite private supervisor temp",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-pointer-release-suite-uv85K6/tmp",
+      "dev": 16777234,
+      "ino": 670426371,
+      "topLevelEntries": 0,
+      "empty": true
+    },
+    {
+      "label": "pointer-suite-source",
+      "path": "/private/var/tmp/tockteam-8740-pointer-suite-Pje1aO",
+      "dev": 16777234,
+      "ino": 669969187,
+      "topLevelEntries": 2,
+      "empty": false
+    },
+    {
+      "label": "pointer-package-inspect private supervisor temp",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-pointer-package-inspect-w2GyKu/tmp",
+      "dev": 16777234,
+      "ino": 672390542,
+      "topLevelEntries": 0,
+      "empty": true
+    }
+  ],
+  "preserved": [
+    "/Users/taowang/projects/tockteam",
+    "/private/var/tmp/tockteam-8740-source-suite-apn2Wv",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-adapters.noindex-1fC7tO/package/runs/run-Y8sZbv/output/mac-arm64/TockTeam Desktop.app",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/suite-pointer.noindex-8740c9b9/supplement-current.noindex-8740/run-cohort-H9MYco/result.json",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/suite-pointer.noindex-8740c9b9/supplement-current.noindex-8740/run-local-JouZSt/result.json",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/suite-pointer.noindex-8740c9b9/supplement-current.noindex-8740/run-artwork-g6dxFR/result.json",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/run-pvNTvF",
+    "/private/var/tmp/tt-checkout-controls-evidence-2OOCZ2/checkout-controls-2026-11-23T14-45-47-749Z.json"
+  ]
+}

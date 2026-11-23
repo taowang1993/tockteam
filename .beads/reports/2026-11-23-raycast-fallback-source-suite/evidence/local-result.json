@@ -1,0 +1,134 @@
+{
+  "schema": "tockteam-8740-supplement-run-result/v1",
+  "target": "8740c9b9aacc1485e763e9101c745e781c90987b",
+  "group": "local",
+  "passed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "childGroupRetired": true,
+  "counts": {
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "cases": [
+    {
+      "path": "tests/raycast-compatibility-matrix.test.ts",
+      "name": "optional local research samples match pinned source and command blobs without executing them"
+    },
+    {
+      "path": "tests/tocktutor-graph-capture-handoff.test.ts",
+      "name": "the actual pinned Playwright CDP failure path creates and cleans only admitted artifacts"
+    },
+    {
+      "path": "tests/trusted-raycast-activation.test.ts",
+      "name": "Host activation remains live beyond fetch body timeout and disposal revokes it"
+    },
+    {
+      "path": "tests/trusted-raycast-package-contract.test.ts",
+      "name": "configured archive preserves all 35 source files and notice/dependency inventory"
+    }
+  ],
+  "missingPasses": [],
+  "binding": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/suite-pointer.noindex-8740c9b9/supplement-current.noindex-8740/default-run-8740.json",
+    "sha256": "aa240f32a56de76af1d5d14d1ead72f7638f1c5f7dfc1d03ba54d2fef8a0a940"
+  },
+  "planner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/suite-pointer.noindex-8740c9b9/supplement-current.noindex-8740/supplement.mjs",
+    "sha256": "8c6e5133a8b074c963fdaf4285b4c06f2e81a8c5e904c0b6248dd306f6cd7c8d"
+  },
+  "defaultRun": {
+    "result": {
+      "path": "/private/var/tmp/tockteam-8740-source-suite-apn2Wv/evidence/suite-2026-11-23T14-36-04-067Z.json",
+      "sha256": "6e7daf3bccfba36f130d032b0f1f37e82f24c5fa345e53885a6fe25cae0cdd55"
+    },
+    "tap": {
+      "path": "/private/var/tmp/tockteam-8740-source-suite-apn2Wv/evidence/suite-2026-11-23T14-36-04-067Z.tap",
+      "sha256": "1571e8ecfca72a121e019a8362d34448afebc14f5863bf8a9e4ae35167dc1e42"
+    },
+    "counts": {
+      "tests": 7646,
+      "pass": 7596,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "terminal": {
+      "code": 1,
+      "signal": null
+    },
+    "childGroupRetired": true,
+    "timedOut": false,
+    "cleanup": {
+      "directory": "/private/var/tmp/tt-root.noindex-bDHoQa",
+      "initiallyOwned": true,
+      "device": 16777234,
+      "inode": 670426493,
+      "uid": 501,
+      "gid": 20,
+      "created": 1795444564068.9495,
+      "entriesRemaining": 219,
+      "emptyDirectoryRemoved": false,
+      "cleanupError": null
+    },
+    "resultExitCode": 1
+  },
+  "defaultOutcome": {
+    "terminal": {
+      "code": 1,
+      "signal": null
+    },
+    "counts": {
+      "tests": 7646,
+      "pass": 7596,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "cleanup": {
+      "directory": "/private/var/tmp/tt-root.noindex-bDHoQa",
+      "initiallyOwned": true,
+      "device": 16777234,
+      "inode": 670426493,
+      "uid": 501,
+      "gid": 20,
+      "created": 1795444564068.9495,
+      "entriesRemaining": 219,
+      "emptyDirectoryRemoved": false,
+      "cleanupError": null
+    }
+  },
+  "tap": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/suite-pointer.noindex-8740c9b9/supplement-current.noindex-8740/run-local-JouZSt/suite.tap",
+    "sha256": "784a8dfc279ca39dd3d050d59c21db9d3869bafed700d8c2ce7100315496eafb"
+  },
+  "stderr": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/suite-pointer.noindex-8740c9b9/supplement-current.noindex-8740/run-local-JouZSt/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tmp": {
+    "path": "/private/var/tmp/tt-root.noindex-DcdWeI",
+    "identity": {
+      "dev": 16777234,
+      "ino": 672391777,
+      "uid": 501,
+      "gid": 20,
+      "mode": 16832
+    },
+    "entries": 0,
+    "disposition": "Held for removal after outer process observation"
+  }
+}

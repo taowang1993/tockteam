@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+The source suite for the signed fallback fix has 7,635 distinct passing cases, 11 skips and three held test files. Its one failing archive case passed at its canonical checkout path. [Fallback source suite](../2026-11-23-raycast-fallback-source-suite/report.md)
+
 The signed Mac app contains the pointer fix. Its renderer matched the tested JavaScript and both 208-file builds matched. [Signed fallback build](../2026-11-23-raycast-fallback-mac-release/report.md)
 
 The primary footer action now launches the displayed fallback during text composition and keeps marked text out of the next search. Both pointer cases ran offscreen with the signed SDK. [Composition and fallback check](../2026-11-23-raycast-fallback-pointer-composition/report.md)

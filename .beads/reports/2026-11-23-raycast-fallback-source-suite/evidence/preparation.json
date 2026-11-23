@@ -1,0 +1,18 @@
+{
+  "schema": "tockteam-8740-private-archive-preparation/v1",
+  "root": "/private/var/tmp/tockteam-8740-source-suite-apn2Wv",
+  "sourceRoot": "/private/var/tmp/tockteam-8740-source-suite-apn2Wv/source",
+  "evidence": "/private/var/tmp/tockteam-8740-source-suite-apn2Wv/evidence",
+  "inventory": "/private/var/tmp/tockteam-8740-source-suite-apn2Wv/suite-input.json",
+  "inventorySha256": "61308671b5155c7e59a80d276720d14ba77190a9b6bd2566898bbbdf1f704599",
+  "target": "8740c9b9aacc1485e763e9101c745e781c90987b",
+  "status": "prepared-not-executed",
+  "testFiles": 1087,
+  "selectedFiles": 1084,
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "omittedNonTypeScriptTestFiles": 18
+}

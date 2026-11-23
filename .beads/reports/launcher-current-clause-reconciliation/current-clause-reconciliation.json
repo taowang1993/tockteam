@@ -4826,6 +4826,20 @@
         "sha256": "6e6bf1572923327bd4ea9a938947a796e5aa8a76fe52bd44c0cf985f8a1a8dd9"
       },
       "observation": "Two normal builds from the pointer fix matched across 208 files. The independently verified signed arm64 app contains the offscreen-tested renderer, 150 distribution files, 66 assets and 47 unchanged notice bodies."
+    },
+    "fallback-pointer-8740-source-suite": {
+      "tier": "source-suite",
+      "status": "verified-with-recorded-skips-and-checkout-recheck",
+      "sourceRevision": "8740c9b9aacc1485e763e9101c745e781c90987b",
+      "clauses": [
+        128,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-fallback-source-suite/proof.json",
+        "sha256": "027fc62e79f43a81656defe74f303f1acf6859274e23e0a4891adc3f4a13bc19"
+      },
+      "observation": "7,635 distinct tests passed, 11 skipped, and three files were held. The default archive gallery failure and independent canonical-path recovery are recorded separately."
     }
   },
   "clauses": [
@@ -14153,7 +14167,8 @@
         "signed-commonmark-detail-renderer",
         "markdown-release-source-suite",
         "bundled-google-preview-and-kaomoji-offline",
-        "signed-mac-fallback-composition"
+        "signed-mac-fallback-composition",
+        "fallback-pointer-8740-source-suite"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14279,7 +14294,8 @@
         "current-39cc-source-build-stage-and-notices",
         "signed-search-and-detail-renderer",
         "signed-commonmark-detail-renderer",
-        "signed-mac-fallback-composition"
+        "signed-mac-fallback-composition",
+        "fallback-pointer-8740-source-suite"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16800,9 +16816,19 @@
       "version": "0.1.14",
       "platform": "macOS arm64",
       "receipts": [
-        "signed-mac-fallback-composition"
+        "signed-mac-fallback-composition",
+        "fallback-pointer-8740-source-suite"
       ],
-      "normalInstalledLaunchVerified": false
+      "normalInstalledLaunchVerified": false,
+      "sourceTests": {
+        "tests": 7646,
+        "pass": 7635,
+        "fail": 0,
+        "skipped": 11,
+        "heldFiles": 3,
+        "receipt": "fallback-pointer-8740-source-suite",
+        "defaultArchiveExit": 1
+      }
     },
     "installedCommandMatrix": {
       "source": "39ccba43d28f6b45ba80b442337dc81c6555726f",
@@ -16854,7 +16880,8 @@
       "source": "8740c9b9aacc1485e763e9101c745e781c90987b",
       "receipts": [
         "fallback-pointer-during-search-composition",
-        "signed-mac-fallback-composition"
+        "signed-mac-fallback-composition",
+        "fallback-pointer-8740-source-suite"
       ],
       "signedMacPackageAt": "8740c9b9aacc1485e763e9101c745e781c90987b",
       "installedAtThisSource": false

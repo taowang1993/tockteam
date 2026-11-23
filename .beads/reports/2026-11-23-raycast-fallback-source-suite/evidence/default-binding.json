@@ -1,0 +1,87 @@
+{
+  "schema": "tockteam-8740-supplement-default-run-binding/v1",
+  "target": "8740c9b9aacc1485e763e9101c745e781c90987b",
+  "preparation": {
+    "path": "/private/var/tmp/tockteam-8740-source-suite-apn2Wv/preparation.json",
+    "sha256": "1b3b57c3fc7b109cc03c59c240f01e544625e4d18d5198558c6e27df854a259d",
+    "root": "/private/var/tmp/tockteam-8740-source-suite-apn2Wv",
+    "sourceRoot": "/private/var/tmp/tockteam-8740-source-suite-apn2Wv/source",
+    "inventory": "/private/var/tmp/tockteam-8740-source-suite-apn2Wv/suite-input.json",
+    "inventorySha256": "61308671b5155c7e59a80d276720d14ba77190a9b6bd2566898bbbdf1f704599"
+  },
+  "defaultSuite": {
+    "result": {
+      "path": "/private/var/tmp/tockteam-8740-source-suite-apn2Wv/evidence/suite-2026-11-23T14-36-04-067Z.json",
+      "sha256": "6e7daf3bccfba36f130d032b0f1f37e82f24c5fa345e53885a6fe25cae0cdd55"
+    },
+    "tap": {
+      "path": "/private/var/tmp/tockteam-8740-source-suite-apn2Wv/evidence/suite-2026-11-23T14-36-04-067Z.tap",
+      "sha256": "1571e8ecfca72a121e019a8362d34448afebc14f5863bf8a9e4ae35167dc1e42"
+    },
+    "counts": {
+      "tests": 7646,
+      "pass": 7596,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "terminal": {
+      "code": 1,
+      "signal": null
+    },
+    "childGroupRetired": true,
+    "timedOut": false,
+    "cleanup": {
+      "directory": "/private/var/tmp/tt-root.noindex-bDHoQa",
+      "initiallyOwned": true,
+      "device": 16777234,
+      "inode": 670426493,
+      "uid": 501,
+      "gid": 20,
+      "created": 1795444564068.9495,
+      "entriesRemaining": 219,
+      "emptyDirectoryRemoved": false,
+      "cleanupError": null
+    },
+    "resultExitCode": 1
+  },
+  "historicalSkipScope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release-supplement.noindex-vrXrye/verified-coverage.json",
+    "sha256": "4c909032f903ad4663f8a7528ac6cc6371c25bcfb74138f433e70f55f3255770",
+    "sourceCommit": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+    "caseCounts": {
+      "cohort": 27,
+      "local": 4,
+      "artwork": 5
+    }
+  },
+  "heldFiles": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "pointerRegression": {
+    "parentName": "the primary pointer keeps a composing search from replacing its visible action",
+    "parentStatus": "passed",
+    "contexts": {
+      "ordinary command": true,
+      "saved fallback": true
+    }
+  },
+  "checkoutSpecificDefaultStatuses": {
+    "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree": "passed",
+    "accounts for every gallery and supplemental capture without stale links": "failed"
+  },
+  "supplementStatuses": {
+    "cohort": [],
+    "local": [],
+    "artwork": []
+  },
+  "repositoryScope": {
+    "testFiles": 1087,
+    "selectedFiles": 1084,
+    "testTimeoutMs": 90000,
+    "suiteDeadlineMs": 840000
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "product": "8740c9b9aacc1485e763e9101c745e781c90987b",
+  "packageProof": ".beads/reports/2026-11-23-raycast-fallback-mac-release/proof.json",
+  "declaredTestFiles": 1087,
+  "executedTestFiles": 1084,
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "defaultRun": {
+    "tests": 7646,
+    "pass": 7596,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0
+  },
+  "defaultExitCode": 1,
+  "pointerRegressionPassed": true,
+  "defaultFailure": "accounts for every gallery and supplemental capture without stale links",
+  "checkoutControl": {
+    "commit": {
+      "path": "/Users/taowang/projects/tockteam",
+      "head": "e1d769e2272787424498f895c0530846eecdad81",
+      "cleanBeforeAndAfter": true
+    },
+    "comparisonCommit": "8740c9b9aacc1485e763e9101c745e781c90987b",
+    "counts": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "recovered": [
+      "accounts for every gallery and supplemental capture without stale links"
+    ],
+    "distinctRecovered": 1
+  },
+  "recheckedSkips": [
+    "view captures app appearance before import and a later launch gets the new snapshot",
+    "no-view captures app appearance before import and a later launch gets the new snapshot",
+    "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+    "an unavailable appearance remains explicit and malformed provider data never spawns a command",
+    "selected view manual commands receive matching truthful SDK and top-level launch information",
+    "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+    "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+    "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+    "view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+    "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+    "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+    "rejected launch inputs never import a command or create support data and do not prevent a valid next launch",
+    "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+    "Open With looks up web applications privately and opens only after an application is chosen",
+    "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+    "empty and malformed app lists remain honest empty/error states without any native request",
+    "large app lists page within the action limit and search the entire admitted collection",
+    "Back discards a late lookup instead of reopening the chooser over the original screen",
+    "owner close aborts pending chooser reads and refuses late application data",
+    "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+    "child-only delayed choices initialize once and explicit defaults are used only when present",
+    "controlled values override defaults and async edits/searches retain ownership without native authority",
+    "opt-in remembered values survive cold starts and remain isolated by extension and command",
+    "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority",
+    "leaving the screen retires old dropdown handles and Back keeps the mounted selection",
+    "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+    "the approved collection choices scene flows through its child, Manager, and actual renderer",
+    "optional local research samples match pinned source and command blobs without executing them",
+    "the actual pinned Playwright CDP failure path creates and cleans only admitted artifacts",
+    "Host activation remains live beyond fetch body timeout and disposal revokes it",
+    "configured archive preserves all 35 source files and notice/dependency inventory",
+    "native menu artwork decodes and paints bounded pixels by appearance",
+    "fixed first-party SVG arcs Sink pixel coverage",
+    "opt-in fixed CoreGraphics path geometry is captured without rendering",
+    "opt-in fixed first-party CoreGraphics fill coverage characterization",
+    "first-party SVG text produces native pixels through the Host walker",
+    "reviewed Kaomoji default and search projections stay finite in disposable trust",
+    "configured isolated preview boots the staged runtime to first readiness and tears down cleanly"
+  ],
+  "remainingSkips": [
+    "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+    "Linux trash deletion is bounded, home-derived, and no-follow",
+    "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+    "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+    "Linux trash deletion observes cancellation and does not leak descriptors",
+    "Linux trash deletion rejects a symlinked fixed directory",
+    "Linux Trash capability stays fail-closed when an open root is moved outside",
+    "foreground FilePicker mode rejects unsupported hosts before child spawn",
+    "a signal during successful consumer finalization cannot publish acceptance",
+    "configured unchanged component translates interactive input and revokes owner",
+    "the packaged macOS read helper and its bounded Host executor handle controlled data"
+  ],
+  "combined": {
+    "tests": 7646,
+    "pass": 7635,
+    "fail": 0,
+    "skipped": 11,
+    "heldFiles": 3
+  },
+  "supervisor": [
+    {
+      "phase": "pointer-suite-current",
+      "sha256": "29584ea81f0ce6be8eb54c0bc23c4f0fd8d0a0261280a10b3dfa02545f543ca4",
+      "actors": 4296,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-suite-gallery",
+      "sha256": "82bc3eb3cdcdbf4283d7d193cc425d4cae2c6cb2c1eca836cec2478ee5423310",
+      "actors": 26,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-cohort-confirmed",
+      "sha256": "b3666df14283b232caa97a5750787b5a20aff165b78d5068620a6d570dd5776e",
+      "actors": 80,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-local-confirmed",
+      "sha256": "a868ac0b73c8375fed2fccb23dea9ebda9beef0fe426eb63c9de6b413cea00b0",
+      "actors": 102,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-artwork-confirmed",
+      "sha256": "325f10e503c6df9e717cc3098eac4d9e1bac5e8f2cbcc92e2cd4378e101024e8",
+      "actors": 35,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-bundled-offline-check",
+      "sha256": "b1e81ff4c3ba276a75b5c05f84e34743f1e089987fc20639c8b6b862ef48fe46",
+      "actors": 13,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-supplement-local",
+      "sha256": "377599b9d7fca9802e00923bf985776a18e75ff3dae44341b73032abc237a305",
+      "actors": 76,
+      "terminal": {
+        "code": null,
+        "signal": "SIGTERM"
+      },
+      "stopReason": "Phase deadline",
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-release-suite",
+      "sha256": "f6fb3e3216e1c8c57d8621e4f4c7aa7c6930d372c393a59e86c58ac8d3c3de6c",
+      "actors": 1,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-suite-source",
+      "sha256": "6576e921677b393634f4aa1b91ed9c8753d57c83414ef2b96ae0dd8dea007b24",
+      "actors": 3,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-release-export",
+      "sha256": "06fb1693704485f72a4470eaaeee06a2ee70b47057efc09b1c983f2e697bfbbf",
+      "actors": 7,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-release-export-retry",
+      "sha256": "6926b96774c10bbece21e607b72ca48422d735f24329b28222c0ce65502f6661",
+      "actors": 1,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-release-comparison",
+      "sha256": "521bafffb72b1617b8333f81621674f51238fd66dad9d9dfeec025db737a1b23",
+      "actors": 1,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "pointer-package-inspect",
+      "sha256": "9f6233ef347ecbf93adfca9748436c381d8c5382413e25de8784888dd16b751a",
+      "actors": 1,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    }
+  ],
+  "evidence": {
+    "default-result": {
+      "path": "evidence/default-result.json",
+      "sha256": "6e7daf3bccfba36f130d032b0f1f37e82f24c5fa345e53885a6fe25cae0cdd55",
+      "rawSHA256": "6e7daf3bccfba36f130d032b0f1f37e82f24c5fa345e53885a6fe25cae0cdd55",
+      "bytes": 3696
+    },
+    "default-tap": {
+      "path": "evidence/default-tap.tap.gz",
+      "sha256": "6eb5a32c5c71c0c7bc0899690a4aedb5fa19c8a3fe320a038e7b93fe9de9abf6",
+      "rawSHA256": "1571e8ecfca72a121e019a8362d34448afebc14f5863bf8a9e4ae35167dc1e42",
+      "bytes": 365374
+    },
+    "preparation": {
+      "path": "evidence/preparation.json",
+      "sha256": "1b3b57c3fc7b109cc03c59c240f01e544625e4d18d5198558c6e27df854a259d",
+      "rawSHA256": "1b3b57c3fc7b109cc03c59c240f01e544625e4d18d5198558c6e27df854a259d",
+      "bytes": 804
+    },
+    "default-binding": {
+      "path": "evidence/default-binding.json",
+      "sha256": "aa240f32a56de76af1d5d14d1ead72f7638f1c5f7dfc1d03ba54d2fef8a0a940",
+      "rawSHA256": "aa240f32a56de76af1d5d14d1ead72f7638f1c5f7dfc1d03ba54d2fef8a0a940",
+      "bytes": 3219
+    },
+    "cohort-result": {
+      "path": "evidence/cohort-result.json",
+      "sha256": "bce8738b5e61a6845e903d809b3aeed5a85f81c35a41fb5ab4fea874e52bdafe",
+      "rawSHA256": "bce8738b5e61a6845e903d809b3aeed5a85f81c35a41fb5ab4fea874e52bdafe",
+      "bytes": 9631
+    },
+    "cohort-tap": {
+      "path": "evidence/cohort-tap.tap.gz",
+      "sha256": "4822eb2ebedbacd6255f98da25e2f85fee7db57c42b6f741a4c90ef65501e164",
+      "rawSHA256": "631b5596148dd6bd51b13e077cb78d8a499c1fb138b2660dfade88832930b1e2",
+      "bytes": 2221
+    },
+    "local-result": {
+      "path": "evidence/local-result.json",
+      "sha256": "ef64a124c4c42e8736728ddb2ea9d8a6f3bee976fd12167369bd25292d23cd42",
+      "rawSHA256": "ef64a124c4c42e8736728ddb2ea9d8a6f3bee976fd12167369bd25292d23cd42",
+      "bytes": 5349
+    },
+    "local-tap": {
+      "path": "evidence/local-tap.tap.gz",
+      "sha256": "fab473c2fbea84b1e2cfb6b51e450cf9037540543e2b1dcb0507932feb30ecc7",
+      "rawSHA256": "784a8dfc279ca39dd3d050d59c21db9d3869bafed700d8c2ce7100315496eafb",
+      "bytes": 426
+    },
+    "artwork-result": {
+      "path": "evidence/artwork-result.json",
+      "sha256": "e352dd074c89141a1bf1655dd71939e62e38d16293ed6d73cc9b64ceb0909607",
+      "rawSHA256": "e352dd074c89141a1bf1655dd71939e62e38d16293ed6d73cc9b64ceb0909607",
+      "bytes": 5467
+    },
+    "artwork-tap": {
+      "path": "evidence/artwork-tap.tap.gz",
+      "sha256": "affbbecb193504b413ddce2681ab0b814933a180b81581306fe9d7e62f653512",
+      "rawSHA256": "63f30bca2f5460f91f8218a6e101de01c3963b4b211c7ce18c1d182cec7016a4",
+      "bytes": 77645
+    },
+    "offline-result": {
+      "path": "evidence/offline-result.json",
+      "sha256": "0f2c9349cb5de28e2e37a96ea10e48dd91ac0759fe4149a005c3f17be840aa9e",
+      "rawSHA256": "0f2c9349cb5de28e2e37a96ea10e48dd91ac0759fe4149a005c3f17be840aa9e",
+      "bytes": 3895
+    },
+    "offline-tap": {
+      "path": "evidence/offline-tap.tap.gz",
+      "sha256": "23b43064d4e14b6c14ad0b92937435488ebebfc56cae7f7c3b4d082fa1ee18fa",
+      "rawSHA256": "29f746fa74f2c899ab5fa7daf34bf840b4c61ee2268765259008eb3512917ac0",
+      "bytes": 615
+    },
+    "checkout-control": {
+      "path": "evidence/checkout-control.json",
+      "sha256": "302f3f88afd6e04e6beb0df40474f39dbd4538931abaa0670178ebcf9b9facfd",
+      "rawSHA256": "302f3f88afd6e04e6beb0df40474f39dbd4538931abaa0670178ebcf9b9facfd",
+      "bytes": 32960
+    },
+    "scratch-records": {
+      "path": "evidence/scratch-records.json",
+      "sha256": "ef35fbef77fdfa7bea4b818e2392859a3523098384c5fe455522ae8650a512cf",
+      "rawSHA256": "ef35fbef77fdfa7bea4b818e2392859a3523098384c5fe455522ae8650a512cf",
+      "bytes": 9948
+    }
+  }
+}
