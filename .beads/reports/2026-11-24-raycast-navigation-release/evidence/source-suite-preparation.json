@@ -1,0 +1,18 @@
+{
+  "schema": "tockteam-c0dd8e5f-pointer-private-archive-preparation/v1",
+  "root": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA",
+  "sourceRoot": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/source",
+  "evidence": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/evidence",
+  "inventory": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/suite-input.json",
+  "inventorySha256": "077b9c5ad3beca70205fd67892c521bc8fbf1507604ebacd48122ae5ec9085fe",
+  "target": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "status": "prepared-not-executed",
+  "testFiles": 1087,
+  "selectedFiles": 1084,
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "omittedNonTypeScriptTestFiles": 18
+}

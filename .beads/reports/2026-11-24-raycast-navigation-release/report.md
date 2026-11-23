@@ -1,0 +1,9 @@
+# TockLauncher Navigation Release
+
+The macOS arm64 build at `c0dd8e5f` includes the fix for pressing Back or Escape while a chooser search is still updating. Both production builds produced the same 208 files. The signed package passed deep, strict macOS signature verification. Its 150 packed distribution files matched the build, including the launcher JavaScript exercised in the regression check. [Signed package comparison](evidence/packed-member-comparison.json)
+
+Across the source suite, **7,640 distinct cases passed, 11 skipped and 3 test files held**. All five navigation cases passed. The default run covered 1,084 of 1,087 test files and finished with 7,599 passes, 3 failures and 49 skips. The gallery test uses capture metadata at the original checkout path. The worker-cleanup control also failed in the exported tree. Both passed at the original checkout against inputs verified to match this source revision. A third test needed a temporary directory owned by the current user’s group. The same file-mode test passed there. 38 cases that the default run skipped passed in separate checks. [Default results](evidence/default-result.json) · [Checkout comparison](evidence/checkout-control.json) · [Combined counts and skips](proof.json)
+
+Compared with the previous signed build, three packed files changed. The launcher JavaScript and its source map contain the renderer fix. The notice inventory records new build directories for 46 entries. All 47 bundled license bodies matched the previous build. [File comparison](evidence/packed-member-comparison.json)
+
+The signed app has been copied into a private Applications directory. The copy matched the signed bundle. Its first installed run on this revision is pending. The scope tracker records 106 of 131 requirements with a desktop observation and 98 with an installed observation. Eighteen items remain open across 11 families.

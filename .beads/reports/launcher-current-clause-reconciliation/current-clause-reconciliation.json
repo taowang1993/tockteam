@@ -4900,6 +4900,22 @@
       },
       "observation": "Back and Escape now wait for the pending search update and use the current Back action on the same command screen.",
       "limit": "Offscreen input and a controlled provider. The rebuilt renderer ran with the previously signed SDK."
+    },
+    "signed-navigation-release-and-source-tests": {
+      "tier": "signed-package-and-source-suite",
+      "status": "verified-with-recorded-skips-and-checkout-recheck",
+      "sourceRevision": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "clauses": [
+        128,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-navigation-release/proof.json",
+        "sha256": "72e556fb1834e7ec9742e6e2529c12d35d2f451b75a121d12a38d020c8a1a969",
+        "bytes": 14970
+      },
+      "observation": "7,640 distinct cases passed, 11 skipped and 3 test files held. Both 208-file builds matched. All packed distribution files matched the accepted build.",
+      "limit": "The normal installed launch and human accessibility checks are pending."
     }
   },
   "clauses": [
@@ -14261,7 +14277,8 @@
         "markdown-release-source-suite",
         "bundled-google-preview-and-kaomoji-offline",
         "signed-mac-fallback-composition",
-        "fallback-pointer-8740-source-suite"
+        "fallback-pointer-8740-source-suite",
+        "signed-navigation-release-and-source-tests"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14388,7 +14405,8 @@
         "signed-search-and-detail-renderer",
         "signed-commonmark-detail-renderer",
         "signed-mac-fallback-composition",
-        "fallback-pointer-8740-source-suite"
+        "fallback-pointer-8740-source-suite",
+        "signed-navigation-release-and-source-tests"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16898,28 +16916,33 @@
     "fullAcceptance": false
   },
   "currentVerification": {
-    "recordedOn": "2026-11-23",
+    "recordedOn": "2026-11-24",
     "referenceBaseline": {
       "tinycast": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
       "clauseSourceIndexRevision": "fc9a6af67e9510656537b2b37396ed3c0ebfb2d1",
       "originalSignedProduct": "5ef65a4c28e5888a85da7a2b77ebe5c4d8b63390"
     },
     "sourceAndSignedPackage": {
-      "source": "8740c9b9aacc1485e763e9101c745e781c90987b",
+      "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
       "version": "0.1.14",
       "platform": "macOS arm64",
       "receipts": [
-        "signed-mac-fallback-composition",
-        "fallback-pointer-8740-source-suite"
+        "signed-navigation-release-and-source-tests"
       ],
       "normalInstalledLaunchVerified": false,
+      "privateCopyStaged": true,
+      "stageEvidence": {
+        "path": ".beads/reports/2026-11-24-raycast-navigation-release/proof.json",
+        "sha256": "72e556fb1834e7ec9742e6e2529c12d35d2f451b75a121d12a38d020c8a1a969",
+        "bytes": 14970
+      },
       "sourceTests": {
-        "tests": 7646,
-        "pass": 7635,
+        "tests": 7651,
+        "pass": 7640,
         "fail": 0,
         "skipped": 11,
         "heldFiles": 3,
-        "receipt": "fallback-pointer-8740-source-suite",
+        "receipt": "signed-navigation-release-and-source-tests",
         "defaultArchiveExit": 1
       }
     },
@@ -16972,37 +16995,29 @@
     "latestProductSource": {
       "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
       "receipts": [
-        "back-after-pending-search"
+        "back-after-pending-search",
+        "signed-navigation-release-and-source-tests"
       ],
-      "signedMacPackageAt": "8740c9b9aacc1485e763e9101c745e781c90987b",
+      "signedMacPackageAt": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
       "installedAtThisSource": false
     },
     "previousSignedVerification": {
-      "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+      "source": "8740c9b9aacc1485e763e9101c745e781c90987b",
       "version": "0.1.14",
       "platform": "macOS arm64",
       "receipts": [
-        "signed-commonmark-detail-renderer",
-        "markdown-release-source-suite",
-        "bundled-google-preview-and-kaomoji-offline",
-        "installed-search-composition-and-detail-bf68"
+        "signed-mac-fallback-composition",
+        "fallback-pointer-8740-source-suite"
       ],
-      "normalInstalledLaunchVerified": true,
-      "privateInstallation": {
-        "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
-        "evidence": ".beads/reports/2026-11-23-raycast-markdown-source-suite/evidence/staged-copy.json",
-        "sha256": "fcd9abfbdba2f0aeae93ca4bf101fc8c091cd6ac750d0cb51c5a439dff520095",
-        "launched": true,
-        "removed": true,
-        "normalInstalledCheck": "installed-search-composition-and-detail-bf68"
-      },
+      "normalInstalledLaunchVerified": false,
       "sourceTests": {
-        "tests": 7643,
-        "pass": 7632,
+        "tests": 7646,
+        "pass": 7635,
         "fail": 0,
         "skipped": 11,
         "heldFiles": 3,
-        "receipt": "bundled-google-preview-and-kaomoji-offline"
+        "receipt": "fallback-pointer-8740-source-suite",
+        "defaultArchiveExit": 1
       }
     },
     "currentSourceIndex": {
@@ -17190,7 +17205,14 @@
         "originalField": "readyFrames",
         "deliveredFrames": 23,
         "readyMessages": 1
-      }
+      },
+      "signedMacPackageAt": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "signedPackageAndSuite": {
+        "path": ".beads/reports/2026-11-24-raycast-navigation-release/proof.json",
+        "sha256": "72e556fb1834e7ec9742e6e2529c12d35d2f451b75a121d12a38d020c8a1a969",
+        "bytes": 14970
+      },
+      "installedAtThisSource": false
     }
   }
 }

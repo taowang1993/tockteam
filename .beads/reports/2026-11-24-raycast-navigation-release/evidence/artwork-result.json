@@ -1,0 +1,134 @@
+{
+  "schema": "tockteam-c0dd8e5f-supplement-run-result/v1",
+  "target": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "group": "artwork",
+  "passed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "childGroupRetired": true,
+  "counts": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "cases": [
+    {
+      "path": "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+      "name": "native menu artwork decodes and paints bounded pixels by appearance"
+    },
+    {
+      "path": "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+      "name": "fixed first-party SVG arcs Sink pixel coverage"
+    },
+    {
+      "path": "tests/user-raycast-svg-curved-outline-native.test.ts",
+      "name": "opt-in fixed CoreGraphics path geometry is captured without rendering"
+    },
+    {
+      "path": "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+      "name": "opt-in fixed first-party CoreGraphics fill coverage characterization"
+    },
+    {
+      "path": "tests/user-raycast-svg-text-render-native.test.ts",
+      "name": "first-party SVG text produces native pixels through the Host walker"
+    }
+  ],
+  "missingPasses": [],
+  "binding": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/suite/default-run-c0dd8e5f.json",
+    "sha256": "b23128945f1fa4de4e2e6b9781ef9aaa57735a3a7484227f4ed70af2751b3ab1"
+  },
+  "planner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/suite/supplement.mjs",
+    "sha256": "43338b199c1a79b020fc768bbea749e980b49c1a5a1fbf6bf5655de9aa64f29f"
+  },
+  "defaultRun": {
+    "result": {
+      "path": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/evidence/suite-2026-11-23T17-06-31-850Z.json",
+      "sha256": "0058eed185c514f356c6a54c530b692a6ab7fdc1a39ccfbcb2b7ef67800d4800"
+    },
+    "tap": {
+      "path": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/evidence/suite-2026-11-23T17-06-31-850Z.tap",
+      "sha256": "86a9a486be242fdda89356ba5679e146de643929d40776f23fdb2cbce8a55416"
+    },
+    "counts": {
+      "tests": 7651,
+      "pass": 7599,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "terminal": {
+      "code": 1,
+      "signal": null
+    },
+    "childGroupRetired": true,
+    "timedOut": false,
+    "cleanup": {
+      "directory": "/private/var/tmp/tt-root.noindex-VlcGvY",
+      "device": 16777234,
+      "inode": 674268632,
+      "mode": 448,
+      "initiallyOwned": true,
+      "entriesRemaining": 219,
+      "emptyDirectoryRemoved": false,
+      "cleanupError": null
+    },
+    "resultExitCode": 1
+  },
+  "defaultOutcome": {
+    "terminal": {
+      "code": 1,
+      "signal": null
+    },
+    "counts": {
+      "tests": 7651,
+      "pass": 7599,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "cleanup": {
+      "directory": "/private/var/tmp/tt-root.noindex-VlcGvY",
+      "device": 16777234,
+      "inode": 674268632,
+      "mode": 448,
+      "initiallyOwned": true,
+      "entriesRemaining": 219,
+      "emptyDirectoryRemoved": false,
+      "cleanupError": null
+    }
+  },
+  "tap": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/suite/run-artwork-DS8khx/suite.tap",
+    "sha256": "6259fa3d3c683770090e71dc37479023fda3867940077fef8774120c72c07d70"
+  },
+  "stderr": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/suite/run-artwork-DS8khx/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tmp": {
+    "path": "/private/var/tmp/tt-root.noindex-6E0vWK",
+    "identity": {
+      "dev": 16777234,
+      "ino": 675678008,
+      "uid": 501,
+      "gid": 20,
+      "mode": 16832
+    },
+    "entries": 0,
+    "disposition": "Held for removal after outer process observation"
+  }
+}

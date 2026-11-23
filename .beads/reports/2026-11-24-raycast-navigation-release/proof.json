@@ -1,0 +1,304 @@
+{
+  "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "previousSignedSource": "8740c9b9aacc1485e763e9101c745e781c90987b",
+  "libraryVersion": "0.1.14",
+  "platform": "macOS arm64",
+  "signature": "ad hoc",
+  "signatureVerified": true,
+  "installedBehaviorVerifiedAtThisSource": false,
+  "stagedForInstalledCheck": true,
+  "privateStageEvidence": {
+    "path": "evidence/staged-app.json",
+    "bytes": 3736,
+    "sha256": "de49908f3a312b1816a9543274430da2e07080591542bb4c6d54c55187e0ac12",
+    "originalSHA256": "de49908f3a312b1816a9543274430da2e07080591542bb4c6d54c55187e0ac12"
+  },
+  "build": {
+    "files": 208,
+    "reproducible": true,
+    "packedFiles": 150,
+    "changes": [
+      "dist/launcher.js",
+      "dist/launcher.js.map",
+      "dist/user-raycast/third-party-notices/inventory.json"
+    ],
+    "embeddedSourceChanges": [
+      "src/user-raycast-renderer.ts"
+    ],
+    "licenseBodiesUnchanged": 47,
+    "noticeSourcePathsRelocated": 46
+  },
+  "archiveSHA256": "04052767354940929efd54d352dda33b2ef7175b50e04b61134a44abdbc41862",
+  "bundleSHA256": "ed2ef308c3d454625436a5cc888182d09862af2f3d6b65d08e55e0e92d74aaad",
+  "focusedTestsPassed": 157,
+  "typeScriptDiagnostics": 0,
+  "declaredFiles": 1087,
+  "executedFiles": 1084,
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "defaultTests": {
+    "tests": 7651,
+    "pass": 7599,
+    "fail": 3,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0
+  },
+  "defaultExit": 1,
+  "queuedRegressions": [
+    "when clearing a search is pending, Escape returns from the original screen",
+    "when clearing a search is pending, Back returns from the original screen",
+    "when clearing a search is pending, Escape leaves a replacement screen alone",
+    "when clearing a search is pending, Back leaves the restored root open",
+    "when clearing a search is pending, Escape leaves a new command at the same screen key open"
+  ],
+  "originalArchiveFailures": [
+    "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+    "accounts for every gallery and supplemental capture without stale links",
+    "source setuid, setgid and sticky modes cannot replace a reviewed candidate"
+  ],
+  "checkout": {
+    "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+    "comparedTo": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+    "passed": [
+      "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+      "accounts for every gallery and supplemental capture without stale links"
+    ],
+    "recovered": [
+      "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+      "accounts for every gallery and supplemental capture without stale links"
+    ]
+  },
+  "ownedTemporaryDirectoryControl": {
+    "name": "source setuid, setgid and sticky modes cannot replace a reviewed candidate",
+    "result": {
+      "path": "evidence/owned-temp-test.json",
+      "bytes": 6680,
+      "sha256": "ed2661411286dbe115612f3c29861afa9855f0a37d3afea076e3327d58493562",
+      "originalSHA256": "ed2661411286dbe115612f3c29861afa9855f0a37d3afea076e3327d58493562"
+    },
+    "inputUnchanged": true
+  },
+  "optionalTests": {
+    "cohort": 27,
+    "local": 4,
+    "artwork": 5,
+    "offline": 2
+  },
+  "recheckedSkips": [
+    "view captures app appearance before import and a later launch gets the new snapshot",
+    "no-view captures app appearance before import and a later launch gets the new snapshot",
+    "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+    "an unavailable appearance remains explicit and malformed provider data never spawns a command",
+    "selected view manual commands receive matching truthful SDK and top-level launch information",
+    "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+    "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+    "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+    "view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+    "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+    "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+    "rejected launch inputs never import a command or create support data and do not prevent a valid next launch",
+    "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+    "Open With looks up web applications privately and opens only after an application is chosen",
+    "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+    "empty and malformed app lists remain honest empty/error states without any native request",
+    "large app lists page within the action limit and search the entire admitted collection",
+    "Back discards a late lookup instead of reopening the chooser over the original screen",
+    "owner close aborts pending chooser reads and refuses late application data",
+    "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+    "child-only delayed choices initialize once and explicit defaults are used only when present",
+    "controlled values override defaults and async edits/searches retain ownership without native authority",
+    "opt-in remembered values survive cold starts and remain isolated by extension and command",
+    "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority",
+    "leaving the screen retires old dropdown handles and Back keeps the mounted selection",
+    "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+    "the approved collection choices scene flows through its child, Manager, and actual renderer",
+    "optional local research samples match pinned source and command blobs without executing them",
+    "the actual pinned Playwright CDP failure path creates and cleans only admitted artifacts",
+    "Host activation remains live beyond fetch body timeout and disposal revokes it",
+    "configured archive preserves all 35 source files and notice/dependency inventory",
+    "native menu artwork decodes and paints bounded pixels by appearance",
+    "fixed first-party SVG arcs Sink pixel coverage",
+    "opt-in fixed CoreGraphics path geometry is captured without rendering",
+    "opt-in fixed first-party CoreGraphics fill coverage characterization",
+    "first-party SVG text produces native pixels through the Host walker",
+    "reviewed Kaomoji default and search projections stay finite in disposable trust",
+    "configured isolated preview boots the staged runtime to first readiness and tears down cleanly"
+  ],
+  "remainingSkips": [
+    "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+    "Linux trash deletion is bounded, home-derived, and no-follow",
+    "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+    "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+    "Linux trash deletion observes cancellation and does not leak descriptors",
+    "Linux trash deletion rejects a symlinked fixed directory",
+    "Linux Trash capability stays fail-closed when an open root is moved outside",
+    "foreground FilePicker mode rejects unsupported hosts before child spawn",
+    "a signal during successful consumer finalization cannot publish acceptance",
+    "configured unchanged component translates interactive input and revokes owner",
+    "the packaged macOS read helper and its bounded Host executor handle controlled data"
+  ],
+  "combined": {
+    "tests": 7651,
+    "pass": 7640,
+    "fail": 0,
+    "skipped": 11,
+    "heldFiles": 3
+  },
+  "scope": {
+    "clauseGroups": 37,
+    "clauses": 131,
+    "desktopObservations": 106,
+    "installedObservations": 98,
+    "unfinishedItems": 18
+  },
+  "evidence": {
+    "signed-package": {
+      "path": "evidence/signed-package.json",
+      "bytes": 51806,
+      "sha256": "cff561ddd931bb407bc96cdfe94467f9478c0f0eaddfe6cc52deccd68e5a0119",
+      "originalSHA256": "cff561ddd931bb407bc96cdfe94467f9478c0f0eaddfe6cc52deccd68e5a0119"
+    },
+    "packed-member-comparison": {
+      "path": "evidence/packed-member-comparison.json",
+      "bytes": 2619,
+      "sha256": "e9017bb270ff86f05c6834471c676d2418eddc962a490ec88d9f8cbc9230855b",
+      "originalSHA256": "e9017bb270ff86f05c6834471c676d2418eddc962a490ec88d9f8cbc9230855b"
+    },
+    "build-input": {
+      "path": "evidence/build-input.json",
+      "bytes": 121746,
+      "sha256": "8a42d462b88a0ede788380410c2af9f6ad17e34170b2eb7b0c8b0bf4ed063468",
+      "originalSHA256": "8a42d462b88a0ede788380410c2af9f6ad17e34170b2eb7b0c8b0bf4ed063468"
+    },
+    "build-file-comparison": {
+      "path": "evidence/build-file-comparison.json",
+      "bytes": 2725,
+      "sha256": "edc96244c78e0e8d99cf74ab37e9062d3fe00efeeec2d9257a8c7cb4aedbfc4c",
+      "originalSHA256": "edc96244c78e0e8d99cf74ab37e9062d3fe00efeeec2d9257a8c7cb4aedbfc4c"
+    },
+    "source-suite-preparation": {
+      "path": "evidence/source-suite-preparation.json",
+      "bytes": 836,
+      "sha256": "497474b02dd66205e38e317594037e85a499ca1aca97e59d6f039f8945a6033d",
+      "originalSHA256": "497474b02dd66205e38e317594037e85a499ca1aca97e59d6f039f8945a6033d"
+    },
+    "default-result": {
+      "path": "evidence/default-result.json",
+      "bytes": 3783,
+      "sha256": "0058eed185c514f356c6a54c530b692a6ab7fdc1a39ccfbcb2b7ef67800d4800",
+      "originalSHA256": "0058eed185c514f356c6a54c530b692a6ab7fdc1a39ccfbcb2b7ef67800d4800"
+    },
+    "default-tap": {
+      "path": "evidence/default-tap.tap.gz",
+      "bytes": 366253,
+      "sha256": "4721cfeab440101c98697ed60cd06ff86b4fa2067a1106aabe23fa74c2824c79",
+      "originalSHA256": "86a9a486be242fdda89356ba5679e146de643929d40776f23fdb2cbce8a55416"
+    },
+    "default-binding": {
+      "path": "evidence/default-binding.json",
+      "bytes": 14999,
+      "sha256": "b23128945f1fa4de4e2e6b9781ef9aaa57735a3a7484227f4ed70af2751b3ab1",
+      "originalSHA256": "b23128945f1fa4de4e2e6b9781ef9aaa57735a3a7484227f4ed70af2751b3ab1"
+    },
+    "scratch-cleanup": {
+      "path": "evidence/scratch-cleanup.json",
+      "bytes": 9027,
+      "sha256": "8d31ceda42edc4bc3af2a120cc140718dc238244037cbaf7d6893bf3260b468e",
+      "originalSHA256": "8d31ceda42edc4bc3af2a120cc140718dc238244037cbaf7d6893bf3260b468e"
+    },
+    "preflight-cleanup": {
+      "path": "evidence/preflight-cleanup.json",
+      "bytes": 3051,
+      "sha256": "cac717c9c7bd53d7a0a35a03b8408d45683142620df93911565694b8aaf8162b",
+      "originalSHA256": "cac717c9c7bd53d7a0a35a03b8408d45683142620df93911565694b8aaf8162b"
+    },
+    "verification-sessions": {
+      "path": "evidence/verification-sessions.json",
+      "bytes": 24851,
+      "sha256": "6317cdff1e7585008eefbc862913e58a4acf86e8c2341667610239305eb8548b",
+      "originalSHA256": "6317cdff1e7585008eefbc862913e58a4acf86e8c2341667610239305eb8548b"
+    },
+    "staged-app": {
+      "path": "evidence/staged-app.json",
+      "bytes": 3736,
+      "sha256": "de49908f3a312b1816a9543274430da2e07080591542bb4c6d54c55187e0ac12",
+      "originalSHA256": "de49908f3a312b1816a9543274430da2e07080591542bb4c6d54c55187e0ac12"
+    },
+    "cohort-result": {
+      "path": "evidence/cohort-result.json",
+      "bytes": 9579,
+      "sha256": "f9ce0209ae38dc153d39937b5bb87c3e525aca9e51e56516fd65bda93cf7c90f",
+      "originalSHA256": "f9ce0209ae38dc153d39937b5bb87c3e525aca9e51e56516fd65bda93cf7c90f"
+    },
+    "cohort-tap": {
+      "path": "evidence/cohort-tap.tap.gz",
+      "bytes": 2233,
+      "sha256": "836b8435c56bb4009404d9be5350863093727ca2c61b9fed971f0d886b99047f",
+      "originalSHA256": "758728edab84d538c56013c50a50591cea7ecc5d4aeb1cb2c21a27f5c34b2fc0"
+    },
+    "local-result": {
+      "path": "evidence/local-result.json",
+      "bytes": 5297,
+      "sha256": "259ee94b7ce86d0b17bb00ee0f596363f68942c671ebff8afca72f452cbc93dd",
+      "originalSHA256": "259ee94b7ce86d0b17bb00ee0f596363f68942c671ebff8afca72f452cbc93dd"
+    },
+    "local-tap": {
+      "path": "evidence/local-tap.tap.gz",
+      "bytes": 427,
+      "sha256": "ea1efc1448f1bdd8b8361547442dbba1f05cd7f214a11a50f8a88eccb0828e23",
+      "originalSHA256": "6cdd2b345cb4a5137c215bc9a28b8f6d6621ba950c006c62d597e7de17b1fccf"
+    },
+    "artwork-result": {
+      "path": "evidence/artwork-result.json",
+      "bytes": 5415,
+      "sha256": "2779ad814ff69bc1a9933646496f5576f1ad15081fdb7f27bc423e19b7e4f071",
+      "originalSHA256": "2779ad814ff69bc1a9933646496f5576f1ad15081fdb7f27bc423e19b7e4f071"
+    },
+    "artwork-tap": {
+      "path": "evidence/artwork-tap.tap.gz",
+      "bytes": 77641,
+      "sha256": "f6eecd5d65e43b30e35846768bf4c36fc6689c25a814af6f14e31bbde6596d62",
+      "originalSHA256": "6259fa3d3c683770090e71dc37479023fda3867940077fef8774120c72c07d70"
+    },
+    "offline-commands": {
+      "path": "evidence/offline-commands.json",
+      "bytes": 5232,
+      "sha256": "b93bcba9bbe189133bcd95e02deead82d029fbca822b75e0cdc8362b7310d52c",
+      "originalSHA256": "b93bcba9bbe189133bcd95e02deead82d029fbca822b75e0cdc8362b7310d52c"
+    },
+    "offline-commands-tap": {
+      "path": "evidence/offline-commands-tap.tap.gz",
+      "bytes": 616,
+      "sha256": "ee0337f91c245727758a9a2f0c2d455a30f09d1b45deb35ae6ea6bc3b9371168",
+      "originalSHA256": "0ca717c523b6fb8284d4d172691d60548fa801ed6cf5d90abad8a9b96a3e132b"
+    },
+    "checkout-control": {
+      "path": "evidence/checkout-control.json",
+      "bytes": 32979,
+      "sha256": "62384d9c1bf6b68ac7362feeb07d14b8fbca1780591669a0a4978725bef88485",
+      "originalSHA256": "62384d9c1bf6b68ac7362feeb07d14b8fbca1780591669a0a4978725bef88485"
+    },
+    "checkout-tap": {
+      "path": "evidence/checkout-tap.tap.gz",
+      "bytes": 290,
+      "sha256": "f520a0e47870c39f53813057f2fa9df32a2c99b5f921b596d91259c3a8655a9b",
+      "originalSHA256": "b5dd4a89ba0e5c8a614c53e13d24cdf1cc22bd2246455b99311050b3824e470a"
+    },
+    "owned-temp-test": {
+      "path": "evidence/owned-temp-test.json",
+      "bytes": 6680,
+      "sha256": "ed2661411286dbe115612f3c29861afa9855f0a37d3afea076e3327d58493562",
+      "originalSHA256": "ed2661411286dbe115612f3c29861afa9855f0a37d3afea076e3327d58493562"
+    },
+    "owned-temp-tap": {
+      "path": "evidence/owned-temp-tap.tap.gz",
+      "bytes": 211,
+      "sha256": "14863c321d7dd09d52862c06f94ad855373f4a0b1c8daf01a15a542b7be842bd",
+      "originalSHA256": "33817c57d645af30545b23762f48e4a4380a0c6e3f094fef6f1968c52d2dad59"
+    }
+  }
+}

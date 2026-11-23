@@ -1,0 +1,310 @@
+{
+  "schema": "tockteam-c0dd8e5f-supplement-default-run-binding/v1",
+  "target": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "preparation": {
+    "path": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/preparation.json",
+    "sha256": "497474b02dd66205e38e317594037e85a499ca1aca97e59d6f039f8945a6033d",
+    "root": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA",
+    "sourceRoot": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/source",
+    "inventory": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/suite-input.json",
+    "inventorySha256": "077b9c5ad3beca70205fd67892c521bc8fbf1507604ebacd48122ae5ec9085fe"
+  },
+  "defaultSuite": {
+    "result": {
+      "path": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/evidence/suite-2026-11-23T17-06-31-850Z.json",
+      "sha256": "0058eed185c514f356c6a54c530b692a6ab7fdc1a39ccfbcb2b7ef67800d4800"
+    },
+    "tap": {
+      "path": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/evidence/suite-2026-11-23T17-06-31-850Z.tap",
+      "sha256": "86a9a486be242fdda89356ba5679e146de643929d40776f23fdb2cbce8a55416"
+    },
+    "counts": {
+      "tests": 7651,
+      "pass": 7599,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "terminal": {
+      "code": 1,
+      "signal": null
+    },
+    "childGroupRetired": true,
+    "timedOut": false,
+    "cleanup": {
+      "directory": "/private/var/tmp/tt-root.noindex-VlcGvY",
+      "device": 16777234,
+      "inode": 674268632,
+      "mode": 448,
+      "initiallyOwned": true,
+      "entriesRemaining": 219,
+      "emptyDirectoryRemoved": false,
+      "cleanupError": null
+    },
+    "resultExitCode": 1
+  },
+  "historicalSkipScope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/release-supplement.noindex-vrXrye/verified-coverage.json",
+    "sha256": "4c909032f903ad4663f8a7528ac6cc6371c25bcfb74138f433e70f55f3255770",
+    "sourceCommit": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+    "caseCounts": {
+      "cohort": 27,
+      "local": 4,
+      "artwork": 5
+    }
+  },
+  "heldFiles": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "pointerRegression": {
+    "parentName": "the primary pointer keeps a composing search from replacing its visible action",
+    "parentStatus": "passed",
+    "contexts": {
+      "ordinary command": true,
+      "saved fallback": true
+    }
+  },
+  "navigationRegression": {
+    "when clearing a search is pending, Escape returns from the original screen": "passed",
+    "when clearing a search is pending, Back returns from the original screen": "passed",
+    "when clearing a search is pending, Escape leaves a replacement screen alone": "passed",
+    "when clearing a search is pending, Back leaves the restored root open": "passed"
+  },
+  "checkoutSpecificDefaultStatuses": {
+    "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree": "failed",
+    "accounts for every gallery and supplemental capture without stale links": "failed"
+  },
+  "supplementStatuses": {
+    "cohort": [
+      {
+        "path": "tests/user-raycast-appearance-runtime.test.ts",
+        "name": "view captures app appearance before import and a later launch gets the new snapshot",
+        "sourceSha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-appearance-runtime.test.ts",
+        "name": "no-view captures app appearance before import and a later launch gets the new snapshot",
+        "sourceSha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-appearance-runtime.test.ts",
+        "name": "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+        "sourceSha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-appearance-runtime.test.ts",
+        "name": "an unavailable appearance remains explicit and malformed provider data never spawns a command",
+        "sourceSha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-launch.test.ts",
+        "name": "selected view manual commands receive matching truthful SDK and top-level launch information",
+        "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-launch.test.ts",
+        "name": "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+        "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-launch.test.ts",
+        "name": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+        "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-launch.test.ts",
+        "name": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+        "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-launch.test.ts",
+        "name": "view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+        "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-launch.test.ts",
+        "name": "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+        "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-launch.test.ts",
+        "name": "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+        "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-launch.test.ts",
+        "name": "rejected launch inputs never import a command or create support data and do not prevent a valid next launch",
+        "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-open-with-runtime.test.ts",
+        "name": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+        "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-open-with-runtime.test.ts",
+        "name": "Open With looks up web applications privately and opens only after an application is chosen",
+        "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-open-with-runtime.test.ts",
+        "name": "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+        "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-open-with-runtime.test.ts",
+        "name": "empty and malformed app lists remain honest empty/error states without any native request",
+        "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-open-with-runtime.test.ts",
+        "name": "large app lists page within the action limit and search the entire admitted collection",
+        "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-open-with-runtime.test.ts",
+        "name": "Back discards a late lookup instead of reopening the chooser over the original screen",
+        "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-open-with-runtime.test.ts",
+        "name": "owner close aborts pending chooser reads and refuses late application data",
+        "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+        "name": "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+        "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+        "name": "child-only delayed choices initialize once and explicit defaults are used only when present",
+        "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+        "name": "controlled values override defaults and async edits/searches retain ownership without native authority",
+        "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+        "name": "opt-in remembered values survive cold starts and remain isolated by extension and command",
+        "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+        "name": "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority",
+        "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+        "name": "leaving the screen retires old dropdown handles and Back keeps the mounted selection",
+        "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+        "name": "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+        "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+        "name": "the approved collection choices scene flows through its child, Manager, and actual renderer",
+        "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa",
+        "defaultStatus": "skipped"
+      }
+    ],
+    "local": [
+      {
+        "path": "tests/raycast-compatibility-matrix.test.ts",
+        "name": "optional local research samples match pinned source and command blobs without executing them",
+        "sourceSha256": "e5dd0a592901e35eae2a8a26c319b88b1add758a74364b453d614cb4ddbef6a7",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/tocktutor-graph-capture-handoff.test.ts",
+        "name": "the actual pinned Playwright CDP failure path creates and cleans only admitted artifacts",
+        "sourceSha256": "cab8e17b306384214d226056e1c5b27b85e8f58c295bb874a48f652e870c8172",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/trusted-raycast-activation.test.ts",
+        "name": "Host activation remains live beyond fetch body timeout and disposal revokes it",
+        "sourceSha256": "4353628f74a304ce64be5bc0ef2631b74ebc826fb431d767f8820568f3c1b099",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/trusted-raycast-package-contract.test.ts",
+        "name": "configured archive preserves all 35 source files and notice/dependency inventory",
+        "sourceSha256": "cc3bf4423e1c4052ca992a1dce96fad2981a900eafd99a43cbe34a2f5c8b07e6",
+        "defaultStatus": "skipped"
+      }
+    ],
+    "artwork": [
+      {
+        "path": "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+        "name": "native menu artwork decodes and paints bounded pixels by appearance",
+        "sourceSha256": "7f4e71e3ba798b5a66e2b3ced5b8d16ced664c3e6eb37c15f3b91dabca091483",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+        "name": "fixed first-party SVG arcs Sink pixel coverage",
+        "sourceSha256": "1ab0ba0675e9c141f5ec3241c83f4279ea03e406ad0f1a97948efd2d74fc9808",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-svg-curved-outline-native.test.ts",
+        "name": "opt-in fixed CoreGraphics path geometry is captured without rendering",
+        "sourceSha256": "541dc1adb57e92a3daf8404cdf816e099f793134021005954ccef3d643f29a42",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+        "name": "opt-in fixed first-party CoreGraphics fill coverage characterization",
+        "sourceSha256": "8f497f80c701c2123ba7f4cf039c40144d86f48d91b24d68dafa89fa2eb9ef84",
+        "defaultStatus": "skipped"
+      },
+      {
+        "path": "tests/user-raycast-svg-text-render-native.test.ts",
+        "name": "first-party SVG text produces native pixels through the Host walker",
+        "sourceSha256": "f06c566922b6aa2285b72dde0449d9395480f003da9f9ed88157a66d32206955",
+        "defaultStatus": "skipped"
+      }
+    ]
+  },
+  "repositoryScope": {
+    "testFiles": 1087,
+    "selectedFiles": 1084,
+    "testTimeoutMs": 90000,
+    "suiteDeadlineMs": 840000
+  }
+}

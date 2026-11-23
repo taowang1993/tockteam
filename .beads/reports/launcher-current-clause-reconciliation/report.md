@@ -2,6 +2,8 @@
 
 ## November 24, 2026
 
+The signed navigation fix at `c0dd8e5f` passed macOS signature verification. Its two builds matched across all 208 files. The source suite recorded 7,640 distinct cases passed, 11 skipped and 3 test files held. [Release verification](../2026-11-24-raycast-navigation-release/report.md)
+
 Back and Escape now wait for the pending search update and use the current Back action on the same command screen. All 157 related tests passed. [Queued navigation](../2026-11-24-raycast-queued-navigation/report.md)
 
 ## November 23, 2026

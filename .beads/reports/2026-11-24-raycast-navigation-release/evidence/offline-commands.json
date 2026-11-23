@@ -1,0 +1,84 @@
+{
+  "target": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "preparation": {
+    "path": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/preparation.json",
+    "sha256": "497474b02dd66205e38e317594037e85a499ca1aca97e59d6f039f8945a6033d"
+  },
+  "defaultSuite": {
+    "path": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/evidence/suite-2026-11-23T17-06-31-850Z.json",
+    "sha256": "0058eed185c514f356c6a54c530b692a6ab7fdc1a39ccfbcb2b7ef67800d4800",
+    "tapPath": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/evidence/suite-2026-11-23T17-06-31-850Z.tap",
+    "tapSha256": "86a9a486be242fdda89356ba5679e146de643929d40776f23fdb2cbce8a55416",
+    "matchedSkippedCases": [
+      "reviewed Kaomoji default and search projections stay finite in disposable trust",
+      "configured isolated preview boots the staged runtime to first readiness and tears down cleanly"
+    ],
+    "verifiedNavigationCases": [
+      "when clearing a search is pending, Escape returns from the original screen",
+      "when clearing a search is pending, Back returns from the original screen",
+      "when clearing a search is pending, Escape leaves a replacement screen alone",
+      "when clearing a search is pending, Back leaves the restored root open",
+      "when clearing a search is pending, Escape leaves a new command at the same screen key open"
+    ]
+  },
+  "sourceRoot": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/source",
+  "selectedChecks": [
+    "reviewed Kaomoji default and search projections stay finite in disposable trust",
+    "configured isolated preview boots the staged runtime to first readiness and tears down cleanly"
+  ],
+  "passed": [
+    "reviewed Kaomoji default and search projections stay finite in disposable trust",
+    "configured isolated preview boots the staged runtime to first readiness and tears down cleanly"
+  ],
+  "summary": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "sourceFilesCheckedBeforeAndAfter": 831,
+  "kaomojiArchiveSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+  "translateArchiveSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+  "workers": [
+    {
+      "id": "kaomoji-search",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 10025
+    },
+    {
+      "id": "kaomoji-search",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 10037
+    },
+    {
+      "id": "kaomoji-search",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 10157
+    },
+    {
+      "id": "google-translate",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/release-offline/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 10170
+    }
+  ],
+  "networkProfile": "(version 1) (allow default) (deny network-outbound)",
+  "isolatedTestHome": true,
+  "desktopLaunched": false,
+  "realClipboardUsed": false,
+  "terminal": {
+    "code": 0,
+    "signal": null,
+    "error": null
+  },
+  "area": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/run-qLV3oY",
+  "tapSha256": "0ca717c523b6fb8284d4d172691d60548fa801ed6cf5d90abad8a9b96a3e132b",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "kaomojiResultSha256": "67abba11ff663f1a5d95b371ad7a44fe98a54ee4782115f7135dccb7c58ca9de",
+  "durationMs": 12076
+}

@@ -1,0 +1,3061 @@
+{
+  "schema": "tockteam-reproducible-normal-build-acceptance-input/v1",
+  "productCommit": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "baselineCommit": "8740c9b9aacc1485e763e9101c745e781c90987b",
+  "sourceRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/build/source-export-cow",
+  "distRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/build/final-dist-cow",
+  "finalBuildPhase": "build2",
+  "phaseReceipts": {
+    "build1": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/build/receipts-cow/build1.json",
+      "sha256": "782b92945b25d7cb8cc28f40a4e6044cd25f793ce5a87fe79e73db0b21d01d86"
+    },
+    "build2": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/build/receipts-cow/build2.json",
+      "sha256": "6a5e430932b3a8150e4cca299e9696aebef71c7adfbd3f09c332d740dec9e022"
+    }
+  },
+  "reproducible": true,
+  "reproducibility": {
+    "identical": true,
+    "fileCountBuild1": 208,
+    "fileCountBuild2": 208,
+    "differences": []
+  },
+  "fullBaselineSubsetComparison": {
+    "baselineAppInputCount": 208,
+    "candidateFullDistCount": 208,
+    "originalFiles": [
+      {
+        "path": "client-api.js",
+        "status": "identical",
+        "baselineSha256": "8feeaa0cad4ce4f8146d5c1b7f44f5b444026e5d00f8118a6668c7fb2808244e",
+        "candidateSha256": "8feeaa0cad4ce4f8146d5c1b7f44f5b444026e5d00f8118a6668c7fb2808244e",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "client-api.js.map",
+        "status": "identical",
+        "baselineSha256": "51f696ac23d7f8c43d557768d70e02aa67983300ee6b0a226dea752f40d76af6",
+        "candidateSha256": "51f696ac23d7f8c43d557768d70e02aa67983300ee6b0a226dea752f40d76af6",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "client.js",
+        "status": "identical",
+        "baselineSha256": "192b0a10fb2bbe362a1e6afedd392bc7e28b3c253732d61a85d6e74468839fde",
+        "candidateSha256": "192b0a10fb2bbe362a1e6afedd392bc7e28b3c253732d61a85d6e74468839fde",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "client.js.map",
+        "status": "identical",
+        "baselineSha256": "7163074af1d247acfbd3104e5c1b148729b07f0a5724e25941ae8d539e598267",
+        "candidateSha256": "7163074af1d247acfbd3104e5c1b148729b07f0a5724e25941ae8d539e598267",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "cordis.patch.yml",
+        "status": "identical",
+        "baselineSha256": "9a5f4723b282aea6f24dcd616b6af884d2216142bdd76ff1ded3ae1e979847a4",
+        "candidateSha256": "9a5f4723b282aea6f24dcd616b6af884d2216142bdd76ff1ded3ae1e979847a4",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "host.js",
+        "status": "identical",
+        "baselineSha256": "7bef9be41a1194259cac38ff603b27129c7b6e2f6df7346c83e7e84d20f8aac9",
+        "candidateSha256": "7bef9be41a1194259cac38ff603b27129c7b6e2f6df7346c83e7e84d20f8aac9",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "host.js.map",
+        "status": "identical",
+        "baselineSha256": "fd14cd6e6fbee4d70e1cf657deb32aa0fbbf53b9031c3b8c52dd1adef21a73d9",
+        "candidateSha256": "fd14cd6e6fbee4d70e1cf657deb32aa0fbbf53b9031c3b8c52dd1adef21a73d9",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/appearance-switcher-dark.png",
+        "status": "identical",
+        "baselineSha256": "0918bc78b8742066d8afbe522e3c47159aadcee50902ce8b39e6b76e94b9bb25",
+        "candidateSha256": "0918bc78b8742066d8afbe522e3c47159aadcee50902ce8b39e6b76e94b9bb25",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/appearance-switcher-light.png",
+        "status": "identical",
+        "baselineSha256": "e7642a2d2364376291691734f3b12449c613134e43fbf2de50f525a015376ced",
+        "candidateSha256": "e7642a2d2364376291691734f3b12449c613134e43fbf2de50f525a015376ced",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/application-linux-generic.png",
+        "status": "identical",
+        "baselineSha256": "954a84019db2c87f0c3465aa564e4b6ed6167a7b1765ec866cbd4bacafb7e892",
+        "candidateSha256": "954a84019db2c87f0c3465aa564e4b6ed6167a7b1765ec866cbd4bacafb7e892",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/application-linux.png",
+        "status": "identical",
+        "baselineSha256": "9571f48a26daa759c4243e28d1a427cfd459564d2a26e576b551d987be50d37f",
+        "candidateSha256": "9571f48a26daa759c4243e28d1a427cfd459564d2a26e576b551d987be50d37f",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/application-macos-generic.png",
+        "status": "identical",
+        "baselineSha256": "8eaae03ecc49a1aa393cd5b256bae52a86a0a63ba16c3fa5ac32063bfd320b2b",
+        "candidateSha256": "8eaae03ecc49a1aa393cd5b256bae52a86a0a63ba16c3fa5ac32063bfd320b2b",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/application-macos.png",
+        "status": "identical",
+        "baselineSha256": "da0027a559a037e662b38a8ede779b6a2e31bd4ac1bce7fceca0c8ea62a512cb",
+        "candidateSha256": "da0027a559a037e662b38a8ede779b6a2e31bd4ac1bce7fceca0c8ea62a512cb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/application-windows-dark.png",
+        "status": "identical",
+        "baselineSha256": "454a47d635d60ebbab44344ba66450cf52346e823ca76ca31bcbda0997eda5fa",
+        "candidateSha256": "454a47d635d60ebbab44344ba66450cf52346e823ca76ca31bcbda0997eda5fa",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/application-windows-generic.png",
+        "status": "identical",
+        "baselineSha256": "000068955c67ab474df5b258a01a60f3bba2919d3c17326cade34a358a4912cc",
+        "candidateSha256": "000068955c67ab474df5b258a01a60f3bba2919d3c17326cade34a358a4912cc",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/application-windows-light.png",
+        "status": "identical",
+        "baselineSha256": "ac3070b1ded77ae1dadc4f5aed1714128fab73f9a380a92c41b40329d3b3d4d2",
+        "candidateSha256": "ac3070b1ded77ae1dadc4f5aed1714128fab73f9a380a92c41b40329d3b3d4d2",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/base64-conversion.png",
+        "status": "identical",
+        "baselineSha256": "4ec2ab60efec30d53dd04b48038dc5bfc97eee7c9e92c3c0fb6d1d8612a769a8",
+        "candidateSha256": "4ec2ab60efec30d53dd04b48038dc5bfc97eee7c9e92c3c0fb6d1d8612a769a8",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/browser-arc.png",
+        "status": "identical",
+        "baselineSha256": "c8e0daa8bab62d9f71c00cf0637ec2ab557862bbab7c8d9859dce04bc095e755",
+        "candidateSha256": "c8e0daa8bab62d9f71c00cf0637ec2ab557862bbab7c8d9859dce04bc095e755",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/browser-bookmarks.png",
+        "status": "identical",
+        "baselineSha256": "c2075df1fcf0e4e7e886e46ddd445e3c04b889dda20f5aca2566f7de0863a354",
+        "candidateSha256": "c2075df1fcf0e4e7e886e46ddd445e3c04b889dda20f5aca2566f7de0863a354",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/browser-brave-browser.png",
+        "status": "identical",
+        "baselineSha256": "ba9f99c1a35042f3b20e365e477d2cf5da72feed28ff3e735f54940ffd47643c",
+        "candidateSha256": "ba9f99c1a35042f3b20e365e477d2cf5da72feed28ff3e735f54940ffd47643c",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/browser-firefox.png",
+        "status": "identical",
+        "baselineSha256": "28651899a25e6665e1bd65ccf7a5302417a2822dc658263c12d57c9a247d51aa",
+        "candidateSha256": "28651899a25e6665e1bd65ccf7a5302417a2822dc658263c12d57c9a247d51aa",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/browser-google-chrome.png",
+        "status": "identical",
+        "baselineSha256": "68e998cddd32341a776e2fb5e0c2ad26748594cf44cd3635ccc2974f0d84ba27",
+        "candidateSha256": "68e998cddd32341a776e2fb5e0c2ad26748594cf44cd3635ccc2974f0d84ba27",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/browser-microsoft-edge.png",
+        "status": "identical",
+        "baselineSha256": "a94a9d74adf95e9bdab3b19c13de497d525aa5d85743f8a98e885d3934010e94",
+        "candidateSha256": "a94a9d74adf95e9bdab3b19c13de497d525aa5d85743f8a98e885d3934010e94",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/browser-yandex.svg",
+        "status": "identical",
+        "baselineSha256": "29afe7aba01ff139dde1c22db8dad0300a5a8b6fea1c26e90bc3b20a3ac888b4",
+        "candidateSha256": "29afe7aba01ff139dde1c22db8dad0300a5a8b6fea1c26e90bc3b20a3ac888b4",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/browser-zen.png",
+        "status": "identical",
+        "baselineSha256": "e6893025a3f607b3d12b0c5abf8c36b643e453731886d97d0933358fc11fd2c9",
+        "candidateSha256": "e6893025a3f607b3d12b0c5abf8c36b643e453731886d97d0933358fc11fd2c9",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/calculator.png",
+        "status": "identical",
+        "baselineSha256": "e0a078797184e5ebc584d305cefd201f83e7c3ea41383fbe1cdf5de668cd9391",
+        "candidateSha256": "e0a078797184e5ebc584d305cefd201f83e7c3ea41383fbe1cdf5de668cd9391",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/color-converter.png",
+        "status": "identical",
+        "baselineSha256": "ae6d518c491a2451ff714c3d7329725db258d2d8bec861a9c0adde669e81bfd0",
+        "candidateSha256": "ae6d518c491a2451ff714c3d7329725db258d2d8bec861a9c0adde669e81bfd0",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/control-panel.png",
+        "status": "identical",
+        "baselineSha256": "6581a2084b71e7b65efb9665cd70469fe1cc237dc3c41a9d1c960ee2ce14accb",
+        "candidateSha256": "6581a2084b71e7b65efb9665cd70469fe1cc237dc3c41a9d1c960ee2ce14accb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/currency-conversion.png",
+        "status": "identical",
+        "baselineSha256": "6a87b37bf251565739e90a82614cd01838a84038866834cfcc432e2d3c7a3316",
+        "candidateSha256": "6a87b37bf251565739e90a82614cd01838a84038866834cfcc432e2d3c7a3316",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/custom-web-search.svg",
+        "status": "identical",
+        "baselineSha256": "b7ce4cc6685aaf4f0b8e6ec3420d2f9d36a48af0acc721181010cdb0c06518e3",
+        "candidateSha256": "b7ce4cc6685aaf4f0b8e6ec3420d2f9d36a48af0acc721181010cdb0c06518e3",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/deepl-translator.svg",
+        "status": "identical",
+        "baselineSha256": "b36e136107ca67812c0dc9265afd95951bde1ef9cc4736ff980a8ac0bccf496f",
+        "candidateSha256": "b36e136107ca67812c0dc9265afd95951bde1ef9cc4736ff980a8ac0bccf496f",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/file-search-folder.png",
+        "status": "identical",
+        "baselineSha256": "61dbce43d87a5af31a9aba8e9f78079dd171103ac8e2c0110819445b0e090fe3",
+        "candidateSha256": "61dbce43d87a5af31a9aba8e9f78079dd171103ac8e2c0110819445b0e090fe3",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/jetbrains-toolbox.png",
+        "status": "identical",
+        "baselineSha256": "4793800c7cd1b793aac93b33e6a38c1a18e0008ebeecaf04c9a8b838f632c1b5",
+        "candidateSha256": "4793800c7cd1b793aac93b33e6a38c1a18e0008ebeecaf04c9a8b838f632c1b5",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/password-generator.png",
+        "status": "identical",
+        "baselineSha256": "8d317883865b625a35b50d1e1150afec2a2cf8392584e482aa5d09117f7aa9ca",
+        "candidateSha256": "8d317883865b625a35b50d1e1150afec2a2cf8392584e482aa5d09117f7aa9ca",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/quick-formatter.png",
+        "status": "identical",
+        "baselineSha256": "5e1e438c834c0b37afc0106a47b7315d6090f089d5c10d271315c243c2d0c186",
+        "candidateSha256": "5e1e438c834c0b37afc0106a47b7315d6090f089d5c10d271315c243c2d0c186",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/rowland-texteditor.png",
+        "status": "identical",
+        "baselineSha256": "cb6bdcd60962680bb35be8db49469162951e1e5091d013b6dc11b149bd10700f",
+        "candidateSha256": "cb6bdcd60962680bb35be8db49469162951e1e5091d013b6dc11b149bd10700f",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/simple-file-search-linux.png",
+        "status": "identical",
+        "baselineSha256": "ffd2b70c988295be38a2e507380c9c8328c9aad44870d2e12ff77b76e64200e7",
+        "candidateSha256": "ffd2b70c988295be38a2e507380c9c8328c9aad44870d2e12ff77b76e64200e7",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/simple-file-search-macos.png",
+        "status": "identical",
+        "baselineSha256": "59f8ff6242b8d79e6e8dba650ab1c7b0c55122472fb3e39ad4b56a21d4c0060a",
+        "candidateSha256": "59f8ff6242b8d79e6e8dba650ab1c7b0c55122472fb3e39ad4b56a21d4c0060a",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/simple-file-search-windows.ico",
+        "status": "identical",
+        "baselineSha256": "d9b23fb20914aa0eb49de9df379c1628934bf0d77d274f0ba5391cfd4e596f2b",
+        "candidateSha256": "d9b23fb20914aa0eb49de9df379c1628934bf0d77d274f0ba5391cfd4e596f2b",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/simple-file-search.png",
+        "status": "identical",
+        "baselineSha256": "dc608686196c635d1fe0b55adb4e09f54fa5b1b238c839aa180dcb5d89c26f2f",
+        "candidateSha256": "dc608686196c635d1fe0b55adb4e09f54fa5b1b238c839aa180dcb5d89c26f2f",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/system-command-linux.png",
+        "status": "identical",
+        "baselineSha256": "39242bd103fa6dc422affb7cb40a7f864a533f6b94ba2e8bb595f867141d2ac9",
+        "candidateSha256": "39242bd103fa6dc422affb7cb40a7f864a533f6b94ba2e8bb595f867141d2ac9",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/system-command-macos-lock-dark.png",
+        "status": "identical",
+        "baselineSha256": "efd9efa69b3b1f1e2ae4db45ae1586c983b4681b935b34c283fa5273a2ca4fab",
+        "candidateSha256": "efd9efa69b3b1f1e2ae4db45ae1586c983b4681b935b34c283fa5273a2ca4fab",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/system-command-macos-lock-light.png",
+        "status": "identical",
+        "baselineSha256": "863b8ecbf73cd9714760d5ad1dd4f66e9997adb329b2c3ce8a37ae583433ef2f",
+        "candidateSha256": "863b8ecbf73cd9714760d5ad1dd4f66e9997adb329b2c3ce8a37ae583433ef2f",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/system-command-macos-logout-dark.png",
+        "status": "identical",
+        "baselineSha256": "aa9649088899592199b11ce7af7c6b6f8cbacf9e49bd0f9a05acc8e7f66cd1d0",
+        "candidateSha256": "aa9649088899592199b11ce7af7c6b6f8cbacf9e49bd0f9a05acc8e7f66cd1d0",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/system-command-macos-logout-light.png",
+        "status": "identical",
+        "baselineSha256": "7d0c0edbcfd0f0bb6c57b8975fafa9869b69a9e4e9cf049d70573729593c3413",
+        "candidateSha256": "7d0c0edbcfd0f0bb6c57b8975fafa9869b69a9e4e9cf049d70573729593c3413",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/system-command-macos-restart-dark.png",
+        "status": "identical",
+        "baselineSha256": "af66662b5c3c691770e78f348071d858f0cc760e1d594ff8851f2fe950d63506",
+        "candidateSha256": "af66662b5c3c691770e78f348071d858f0cc760e1d594ff8851f2fe950d63506",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/system-command-macos-restart-light.png",
+        "status": "identical",
+        "baselineSha256": "e316a3aa47881d8efc51f13e9fb9a1143e86ac0d9edb2cd18ef6332cdd9cd488",
+        "candidateSha256": "e316a3aa47881d8efc51f13e9fb9a1143e86ac0d9edb2cd18ef6332cdd9cd488",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/system-command-macos-shutdown-dark.png",
+        "status": "identical",
+        "baselineSha256": "c035bcba9ac55fe61b7b6ec2a9f7a87b64461de596390279ad9e1180c7be07aa",
+        "candidateSha256": "c035bcba9ac55fe61b7b6ec2a9f7a87b64461de596390279ad9e1180c7be07aa",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/system-command-macos-shutdown-light.png",
+        "status": "identical",
+        "baselineSha256": "0325906ab4d6019f5cb56c8fa08cbcdef514b06c040cbf2e1ae5a11eba32ebe9",
+        "candidateSha256": "0325906ab4d6019f5cb56c8fa08cbcdef514b06c040cbf2e1ae5a11eba32ebe9",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/system-command-macos-sleep-dark.png",
+        "status": "identical",
+        "baselineSha256": "1fd624e2ab370a896bd9bc21a777a219f1a4c92295157eee65ecf735dbf9c96b",
+        "candidateSha256": "1fd624e2ab370a896bd9bc21a777a219f1a4c92295157eee65ecf735dbf9c96b",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/system-command-macos-sleep-light.png",
+        "status": "identical",
+        "baselineSha256": "38914903ea6fd4419492c1e840b0eab4a0b4ed83be8e0d5cac2f50d034e6bac9",
+        "candidateSha256": "38914903ea6fd4419492c1e840b0eab4a0b4ed83be8e0d5cac2f50d034e6bac9",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/system-command-macos.png",
+        "status": "identical",
+        "baselineSha256": "c37f0fc743564b621263fcaf937ed97f5fcc5e9329ad31c49c438e7c8c0219e9",
+        "candidateSha256": "c37f0fc743564b621263fcaf937ed97f5fcc5e9329ad31c49c438e7c8c0219e9",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/system-command-trash.png",
+        "status": "identical",
+        "baselineSha256": "e9970c694b14eb163c975f430899500ce863cc4d617294baf7e05ff78447df20",
+        "candidateSha256": "e9970c694b14eb163c975f430899500ce863cc4d617294baf7e05ff78447df20",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/system-command-windows.png",
+        "status": "identical",
+        "baselineSha256": "41a80a39d7ea42f606b5cc1de9f133e03147a357360c8bcf8952a1d55d0dbd10",
+        "candidateSha256": "41a80a39d7ea42f606b5cc1de9f133e03147a357360c8bcf8952a1d55d0dbd10",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/system-settings-macos.png",
+        "status": "identical",
+        "baselineSha256": "c37f0fc743564b621263fcaf937ed97f5fcc5e9329ad31c49c438e7c8c0219e9",
+        "candidateSha256": "c37f0fc743564b621263fcaf937ed97f5fcc5e9329ad31c49c438e7c8c0219e9",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/system-settings-windows.png",
+        "status": "identical",
+        "baselineSha256": "41a80a39d7ea42f606b5cc1de9f133e03147a357360c8bcf8952a1d55d0dbd10",
+        "candidateSha256": "41a80a39d7ea42f606b5cc1de9f133e03147a357360c8bcf8952a1d55d0dbd10",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/terminal-command-prompt.png",
+        "status": "identical",
+        "baselineSha256": "9daa6c7d9a1237dd77c267ef9cc54b1ac0513cf5f8b3b1fbd99da402eca7c1e4",
+        "candidateSha256": "9daa6c7d9a1237dd77c267ef9cc54b1ac0513cf5f8b3b1fbd99da402eca7c1e4",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/terminal-iterm.png",
+        "status": "identical",
+        "baselineSha256": "c7358e53c5756539d9d35379d8733f44e08ebbb598cee730083d2fb0613b0b9a",
+        "candidateSha256": "c7358e53c5756539d9d35379d8733f44e08ebbb598cee730083d2fb0613b0b9a",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/terminal-macos.png",
+        "status": "identical",
+        "baselineSha256": "95ee8153a87c68f3a4a432b94c0a24a8a77961905bd049e0b7242f83be67385e",
+        "candidateSha256": "95ee8153a87c68f3a4a432b94c0a24a8a77961905bd049e0b7242f83be67385e",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/terminal-powershell-core.svg",
+        "status": "identical",
+        "baselineSha256": "5998c6d08f3076521328a39a856ca381cdc5b5935892dd62c0557fa230e28fa8",
+        "candidateSha256": "5998c6d08f3076521328a39a856ca381cdc5b5935892dd62c0557fa230e28fa8",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/terminal-powershell.png",
+        "status": "identical",
+        "baselineSha256": "dac022e145d0c63c53908fd4cd07a6bb1ceba3149c0a9b6aa8761928e1297fe2",
+        "candidateSha256": "dac022e145d0c63c53908fd4cd07a6bb1ceba3149c0a9b6aa8761928e1297fe2",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/terminal-windows.png",
+        "status": "identical",
+        "baselineSha256": "d55cfcdce8e000ec4e4490ef487b147d63d2c1ed8d063f8d01e7ffecaaf450ac",
+        "candidateSha256": "d55cfcdce8e000ec4e4490ef487b147d63d2c1ed8d063f8d01e7ffecaaf450ac",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/terminal-wsl.png",
+        "status": "identical",
+        "baselineSha256": "8974f977ee2bb8b72917c0361a1eab77e20580e41d072efeff3f2d8a5757e0e0",
+        "candidateSha256": "8974f977ee2bb8b72917c0361a1eab77e20580e41d072efeff3f2d8a5757e0e0",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/tockteam-logo.svg",
+        "status": "identical",
+        "baselineSha256": "c593fe5f67b9dfa41bc95370f025e2a7947d19954f2686a2526092f8e6400dfb",
+        "candidateSha256": "c593fe5f67b9dfa41bc95370f025e2a7947d19954f2686a2526092f8e6400dfb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/ueli-command-dark.png",
+        "status": "identical",
+        "baselineSha256": "3c62491065bec9cee765ebc238b6ae1546ebfd6288e0cf3ba642a4964b82979b",
+        "candidateSha256": "3c62491065bec9cee765ebc238b6ae1546ebfd6288e0cf3ba642a4964b82979b",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/ueli-command-light.png",
+        "status": "identical",
+        "baselineSha256": "35c0b53a23b9ae22aebbc011b3f1e939be37d2a02c1db404320c41d5ff320aa9",
+        "candidateSha256": "35c0b53a23b9ae22aebbc011b3f1e939be37d2a02c1db404320c41d5ff320aa9",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/uuid-generator.png",
+        "status": "identical",
+        "baselineSha256": "2a4b0aef1d383d3927c431031290b7f6cc6c9993aa6ca600e6459b51f4e5de75",
+        "candidateSha256": "2a4b0aef1d383d3927c431031290b7f6cc6c9993aa6ca600e6459b51f4e5de75",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/vscode-file.png",
+        "status": "identical",
+        "baselineSha256": "954a84019db2c87f0c3465aa564e4b6ed6167a7b1765ec866cbd4bacafb7e892",
+        "candidateSha256": "954a84019db2c87f0c3465aa564e4b6ed6167a7b1765ec866cbd4bacafb7e892",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/vscode.png",
+        "status": "identical",
+        "baselineSha256": "7ac29e00cd66e549acc2ea6a99a813f92cb23a6d165293be6959845670f0c5a4",
+        "candidateSha256": "7ac29e00cd66e549acc2ea6a99a813f92cb23a6d165293be6959845670f0c5a4",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/web-search-duckduckgo.svg",
+        "status": "identical",
+        "baselineSha256": "a552810b288ab1511f5ad547957de90d44b4245c364b60a2a90a437532e16f21",
+        "candidateSha256": "a552810b288ab1511f5ad547957de90d44b4245c364b60a2a90a437532e16f21",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/web-search-google.png",
+        "status": "identical",
+        "baselineSha256": "e2087f585c3b213ba537a56c8bc8e6134c69d6fa1a5728d306df56d697b4e7ab",
+        "candidateSha256": "e2087f585c3b213ba537a56c8bc8e6134c69d6fa1a5728d306df56d697b4e7ab",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/web-search.png",
+        "status": "identical",
+        "baselineSha256": "37667bef690d961232b7d290de1cdac56f8f33e23d4a7a732b95de2a7de3218a",
+        "candidateSha256": "37667bef690d961232b7d290de1cdac56f8f33e23d4a7a732b95de2a7de3218a",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-assets/workflow.png",
+        "status": "identical",
+        "baselineSha256": "baaf4c6eb4f9bdf3f921986eedd5f5186582f5788a2685e765a1321bfc6a5507",
+        "candidateSha256": "baaf4c6eb4f9bdf3f921986eedd5f5186582f5788a2685e765a1321bfc6a5507",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-preload.cjs",
+        "status": "identical",
+        "baselineSha256": "9e2997a31845790e7a52fe478b610cdbdf7d31e8d45bad954390c4911cde6971",
+        "candidateSha256": "9e2997a31845790e7a52fe478b610cdbdf7d31e8d45bad954390c4911cde6971",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher-preload.cjs.map",
+        "status": "identical",
+        "baselineSha256": "9aa35a726fbd73c9e55306eda37ee74106d58667f1a6ce90ef6c58acb6c3727a",
+        "candidateSha256": "9aa35a726fbd73c9e55306eda37ee74106d58667f1a6ce90ef6c58acb6c3727a",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher.css",
+        "status": "identical",
+        "baselineSha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+        "candidateSha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher.html",
+        "status": "identical",
+        "baselineSha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+        "candidateSha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher.js",
+        "status": "changed",
+        "baselineSha256": "b4e61e7a7653b31820548047371ca2f60cc65fea7e7bbc1e9ed44aa1fd33fcec",
+        "candidateSha256": "8873eebc822e2073018fcf8c0ff3ed786771f0a8b6cb281ef170afffe02c2a02",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "launcher.js.map",
+        "status": "changed",
+        "baselineSha256": "be263ef35744426c174f8946a303e08d89d0db9e9e936c1696cebf61f19d2f59",
+        "candidateSha256": "8866f5c1666d7f73f29127d56401528cd445f1c24229f9302aa93ca5ef6dc110",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "main.js",
+        "status": "identical",
+        "baselineSha256": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274",
+        "candidateSha256": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "main.js.map",
+        "status": "identical",
+        "baselineSha256": "311c03adc550c91d11cbb948a4ba9f49266284b28f511026ccdf76961735845f",
+        "candidateSha256": "311c03adc550c91d11cbb948a4ba9f49266284b28f511026ccdf76961735845f",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugin.js",
+        "status": "identical",
+        "baselineSha256": "e5233e93035e0c9b24d05544d67bf0beb424a357e381ea3c9ef858c698d8ba7b",
+        "candidateSha256": "e5233e93035e0c9b24d05544d67bf0beb424a357e381ea3c9ef858c698d8ba7b",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugin.js.map",
+        "status": "identical",
+        "baselineSha256": "6c45e93975eb715cb7c445bd1d8bb17d8fc09803f3642232c4e44f53494bc5bb",
+        "candidateSha256": "6c45e93975eb715cb7c445bd1d8bb17d8fc09803f3642232c4e44f53494bc5bb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/better-sidebar-runtime/index.js",
+        "status": "identical",
+        "baselineSha256": "637073d460a47ac15e3c191365a15801e77698fcd2b8b825b21a62cfe48b6226",
+        "candidateSha256": "637073d460a47ac15e3c191365a15801e77698fcd2b8b825b21a62cfe48b6226",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/better-sidebar-runtime/index.js.map",
+        "status": "identical",
+        "baselineSha256": "653bb6f5caec566819465e1ea01e8893ffa7d18eb3ac7f2f79f8fa95bbf3b73e",
+        "candidateSha256": "653bb6f5caec566819465e1ea01e8893ffa7d18eb3ac7f2f79f8fa95bbf3b73e",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/panel-controls/client.js",
+        "status": "identical",
+        "baselineSha256": "8ce1a635c51ca8fdc6d82f6e8bf0b5b4de26c3195bad7963fdbb6533ab2c89ea",
+        "candidateSha256": "8ce1a635c51ca8fdc6d82f6e8bf0b5b4de26c3195bad7963fdbb6533ab2c89ea",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/panel-controls/client.js.map",
+        "status": "identical",
+        "baselineSha256": "5c2e813973ec9598603d7198b2e30b160ede41dd276f1e197e8734b122cfacc7",
+        "candidateSha256": "5c2e813973ec9598603d7198b2e30b160ede41dd276f1e197e8734b122cfacc7",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/panel-controls/index.js",
+        "status": "identical",
+        "baselineSha256": "f9ee2b779cbfda9c65c8aaf32b7f0c90e097f6b44cbe732d6045438e719d7b97",
+        "candidateSha256": "f9ee2b779cbfda9c65c8aaf32b7f0c90e097f6b44cbe732d6045438e719d7b97",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/panel-controls/index.js.map",
+        "status": "identical",
+        "baselineSha256": "4fe746df0dcfb9074dad74b401e3d454d5a1cf92da0987888fa7b9bb07adab83",
+        "candidateSha256": "4fe746df0dcfb9074dad74b401e3d454d5a1cf92da0987888fa7b9bb07adab83",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/pinned-summary/client.js",
+        "status": "identical",
+        "baselineSha256": "66036c1907cd4295655bf8f8bd47f9c019bfb10fb4302d031854c36a9e444ff7",
+        "candidateSha256": "66036c1907cd4295655bf8f8bd47f9c019bfb10fb4302d031854c36a9e444ff7",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/pinned-summary/client.js.map",
+        "status": "identical",
+        "baselineSha256": "1d663f9f727b6b08dbe25a0ea4af63f405febac2306b52ee2654d92502014590",
+        "candidateSha256": "1d663f9f727b6b08dbe25a0ea4af63f405febac2306b52ee2654d92502014590",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/pinned-summary/index.js",
+        "status": "identical",
+        "baselineSha256": "ac830d6c1c69a3b60fd437f2badfc6d1e47e34e2c2b532909d971d55637e5c32",
+        "candidateSha256": "ac830d6c1c69a3b60fd437f2badfc6d1e47e34e2c2b532909d971d55637e5c32",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/pinned-summary/index.js.map",
+        "status": "identical",
+        "baselineSha256": "06aac02627fd141c1887972ff796c86e12c513fbfda039c2b5925d43d9030f42",
+        "candidateSha256": "06aac02627fd141c1887972ff796c86e12c513fbfda039c2b5925d43d9030f42",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/plugin-marketplace/client.js",
+        "status": "identical",
+        "baselineSha256": "a17f905740875978bf26b2f7e84067b072fa59d1734b3350cf6c08444105c254",
+        "candidateSha256": "a17f905740875978bf26b2f7e84067b072fa59d1734b3350cf6c08444105c254",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/plugin-marketplace/client.js.map",
+        "status": "identical",
+        "baselineSha256": "ebeab02f721511c134b39f48cc75005519b64451040e0ee23b1a4ec580a98438",
+        "candidateSha256": "ebeab02f721511c134b39f48cc75005519b64451040e0ee23b1a4ec580a98438",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/plugin-marketplace/index.js",
+        "status": "identical",
+        "baselineSha256": "ae7468c671bcf96c24af09f1100e5520da6846b7f079b7438473c775857c6ab7",
+        "candidateSha256": "ae7468c671bcf96c24af09f1100e5520da6846b7f079b7438473c775857c6ab7",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/plugin-marketplace/index.js.map",
+        "status": "identical",
+        "baselineSha256": "8777c3ed34efd479d89c544bee30da899695354e427b345adc82a2e968ed17b2",
+        "candidateSha256": "8777c3ed34efd479d89c544bee30da899695354e427b345adc82a2e968ed17b2",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/save-as-image/client.js",
+        "status": "identical",
+        "baselineSha256": "d8b00d096491a86bc58f65fc12a215464d7e8d0a8b175fbeae03111df9d2a6aa",
+        "candidateSha256": "d8b00d096491a86bc58f65fc12a215464d7e8d0a8b175fbeae03111df9d2a6aa",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/save-as-image/client.js.map",
+        "status": "identical",
+        "baselineSha256": "7d9ab557ae64c9478300f507a94e1cec38bf77f95a8eab6046964a80c83244a4",
+        "candidateSha256": "7d9ab557ae64c9478300f507a94e1cec38bf77f95a8eab6046964a80c83244a4",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/save-as-image/index.js",
+        "status": "identical",
+        "baselineSha256": "9107cfa1bab3c7be49fcbcb57ba3481693eefcb170a2061ade7a7501840e9bb1",
+        "candidateSha256": "9107cfa1bab3c7be49fcbcb57ba3481693eefcb170a2061ade7a7501840e9bb1",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/save-as-image/index.js.map",
+        "status": "identical",
+        "baselineSha256": "c234166689224d2676c3c56273d1aa837ac107e2e6240b56741fe44dbe99059b",
+        "candidateSha256": "c234166689224d2676c3c56273d1aa837ac107e2e6240b56741fe44dbe99059b",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/sidebar/client.js",
+        "status": "identical",
+        "baselineSha256": "dda9662bed237781c56c589e2d55d3e7a6b0d9bde143de49c699ee5f970357b3",
+        "candidateSha256": "dda9662bed237781c56c589e2d55d3e7a6b0d9bde143de49c699ee5f970357b3",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/sidebar/client.js.map",
+        "status": "identical",
+        "baselineSha256": "a46432ad6580416def890dd21652ff0febe360134059a81170677ca69fba5ef6",
+        "candidateSha256": "a46432ad6580416def890dd21652ff0febe360134059a81170677ca69fba5ef6",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/sidebar/index.js",
+        "status": "identical",
+        "baselineSha256": "5b48d4fd73c39200b4f83ef50040950b15e4692a82a25cfa62dac821596458d1",
+        "candidateSha256": "5b48d4fd73c39200b4f83ef50040950b15e4692a82a25cfa62dac821596458d1",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/sidebar/index.js.map",
+        "status": "identical",
+        "baselineSha256": "1a710b8b0211d96b5d87755ff44a22dd4e5cabcbc061aba05e5699cf31f8c969",
+        "candidateSha256": "1a710b8b0211d96b5d87755ff44a22dd4e5cabcbc061aba05e5699cf31f8c969",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/skins/client.js",
+        "status": "identical",
+        "baselineSha256": "31c47b659ce8c9d990673443de94140926495553c01bf581fce70a95d0be36f0",
+        "candidateSha256": "31c47b659ce8c9d990673443de94140926495553c01bf581fce70a95d0be36f0",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/skins/client.js.map",
+        "status": "identical",
+        "baselineSha256": "8e56cb76f69bc5b8f639065f888cc9f83c0ae57b6edbfaa28de6c826cdd785d5",
+        "candidateSha256": "8e56cb76f69bc5b8f639065f888cc9f83c0ae57b6edbfaa28de6c826cdd785d5",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/skins/index.js",
+        "status": "identical",
+        "baselineSha256": "323b688e72fc173231888c91381b6a18533cbd96f73d71cb06e470ca9430ab8a",
+        "candidateSha256": "323b688e72fc173231888c91381b6a18533cbd96f73d71cb06e470ca9430ab8a",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/skins/index.js.map",
+        "status": "identical",
+        "baselineSha256": "8080c3b115f004478daf5db49fb7f37f43d1a9e33458e45c8d4719dfcd49d30f",
+        "candidateSha256": "8080c3b115f004478daf5db49fb7f37f43d1a9e33458e45c8d4719dfcd49d30f",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/trusted-raycast/contract.js",
+        "status": "identical",
+        "baselineSha256": "cd8ade20466d3208b98c208e418485ccc4df832711863bc7b6c3365a8a39cd42",
+        "candidateSha256": "cd8ade20466d3208b98c208e418485ccc4df832711863bc7b6c3365a8a39cd42",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/trusted-raycast/contract.js.map",
+        "status": "identical",
+        "baselineSha256": "759521dfa8cfb08f9211e48c9c922a122badc6ca7c0f46e89df4e8b5b9f86ac8",
+        "candidateSha256": "759521dfa8cfb08f9211e48c9c922a122badc6ca7c0f46e89df4e8b5b9f86ac8",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/trusted-raycast/index.js",
+        "status": "identical",
+        "baselineSha256": "695a6a04cf90b559c4926d36202794bfde469ecb542117a21717d806e9d78d7e",
+        "candidateSha256": "695a6a04cf90b559c4926d36202794bfde469ecb542117a21717d806e9d78d7e",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/trusted-raycast/index.js.map",
+        "status": "identical",
+        "baselineSha256": "244ac64bbbd90e4f15dc69aaa428106a536a517109333f43b0e481fbbf63e0d5",
+        "candidateSha256": "244ac64bbbd90e4f15dc69aaa428106a536a517109333f43b0e481fbbf63e0d5",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/trusted-raycast/renderer.js",
+        "status": "identical",
+        "baselineSha256": "251f250606df9905a81d4e64660fa87e673d96781b0db088f15fca413df37a9f",
+        "candidateSha256": "251f250606df9905a81d4e64660fa87e673d96781b0db088f15fca413df37a9f",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/trusted-raycast/renderer.js.map",
+        "status": "identical",
+        "baselineSha256": "7432abca6e9f066d9564d4082042cae45f7a84d7772d0c066d7436b74cb92a8d",
+        "candidateSha256": "7432abca6e9f066d9564d4082042cae45f7a84d7772d0c066d7436b74cb92a8d",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/trusted-raycast/runtime.js",
+        "status": "identical",
+        "baselineSha256": "30327c9b5c1d61c7f3b778f19e9df4b5e9f9db27f2f5963ec53b72dbb35e3db4",
+        "candidateSha256": "30327c9b5c1d61c7f3b778f19e9df4b5e9f9db27f2f5963ec53b72dbb35e3db4",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/trusted-raycast/runtime.js.map",
+        "status": "identical",
+        "baselineSha256": "41ea9b1925ef151e14e42c761a17e7bcbfa09560466164f4058fffd7af19fbf5",
+        "candidateSha256": "41ea9b1925ef151e14e42c761a17e7bcbfa09560466164f4058fffd7af19fbf5",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/tui/cordis.patch.yml",
+        "status": "identical",
+        "baselineSha256": "a03b8b2eaa36b90991e73dcfb14eff1bf88e20e9cb81abfaf62d1a6223291faf",
+        "candidateSha256": "a03b8b2eaa36b90991e73dcfb14eff1bf88e20e9cb81abfaf62d1a6223291faf",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/tui/index.js",
+        "status": "identical",
+        "baselineSha256": "7ea9522dc8453d6f0a4ca640c63e67b0a03bbf93e34d19249b3f03b070b2f2df",
+        "candidateSha256": "7ea9522dc8453d6f0a4ca640c63e67b0a03bbf93e34d19249b3f03b070b2f2df",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "plugins/tui/index.js.map",
+        "status": "identical",
+        "baselineSha256": "922dffc76265f82bbb102336aba243c0702fe308c7843499d573507ce32281b7",
+        "candidateSha256": "922dffc76265f82bbb102336aba243c0702fe308c7843499d573507ce32281b7",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "preload.cjs",
+        "status": "identical",
+        "baselineSha256": "89a08da694448b83c70e4bd7e883a69242adfb100d56122e6569a2cff687758a",
+        "candidateSha256": "89a08da694448b83c70e4bd7e883a69242adfb100d56122e6569a2cff687758a",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "preload.cjs.map",
+        "status": "identical",
+        "baselineSha256": "fed727710291b5dbccca0223a99deeebd1ae5ee350a73e8b4d431cb07a8e1c2e",
+        "candidateSha256": "fed727710291b5dbccca0223a99deeebd1ae5ee350a73e8b4d431cb07a8e1c2e",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "release-package.json",
+        "status": "identical",
+        "baselineSha256": "7e17fd012ccfcbbdcd1f5a6cf69f9db83679bdc52b18a7cd1a21a3d8512f4fac",
+        "candidateSha256": "7e17fd012ccfcbbdcd1f5a6cf69f9db83679bdc52b18a7cd1a21a3d8512f4fac",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "splash.html",
+        "status": "identical",
+        "baselineSha256": "add105dc29bbe2081d5d7f316dd289ed77c9a14c465412de702988b9e4e0341d",
+        "candidateSha256": "add105dc29bbe2081d5d7f316dd289ed77c9a14c465412de702988b9e4e0341d",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "tockteam.js",
+        "status": "identical",
+        "baselineSha256": "ffb8165d819892896ed2ee5c7e2115538d577f671bccb4731578cb435338f4b7",
+        "candidateSha256": "ffb8165d819892896ed2ee5c7e2115538d577f671bccb4731578cb435338f4b7",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "tockteam.js.map",
+        "status": "identical",
+        "baselineSha256": "4b9c0855b31e61e8f8bbe20406c518a743433379b815d9d01de65d9c5c18aa2d",
+        "candidateSha256": "4b9c0855b31e61e8f8bbe20406c518a743433379b815d9d01de65d9c5c18aa2d",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "trusted-raycast-can-i-use/artifact.tar",
+        "status": "identical",
+        "baselineSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+        "candidateSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "trusted-raycast-can-i-use/build.json",
+        "status": "identical",
+        "baselineSha256": "ff35dbad8ba3dacde41dd0181a839b61ac0089f347bf0d8bd2135a955637efba",
+        "candidateSha256": "ff35dbad8ba3dacde41dd0181a839b61ac0089f347bf0d8bd2135a955637efba",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "trusted-raycast-can-i-use/can-i-use.png",
+        "status": "identical",
+        "baselineSha256": "36b1fba0f3484e51162dcbbf633f74b3f1c4f9db8cae011a0f35611ce937a28d",
+        "candidateSha256": "36b1fba0f3484e51162dcbbf633f74b3f1c4f9db8cae011a0f35611ce937a28d",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "trusted-raycast-can-i-use/child.mjs",
+        "status": "identical",
+        "baselineSha256": "28e9f1bcccd2fe545a247df0a110b53c6085dcdf61658f302d49559cbcde4d34",
+        "candidateSha256": "28e9f1bcccd2fe545a247df0a110b53c6085dcdf61658f302d49559cbcde4d34",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "trusted-raycast-can-i-use/resolution.mjs",
+        "status": "identical",
+        "baselineSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "candidateSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "trusted-raycast-kaomoji/artifact.tar",
+        "status": "identical",
+        "baselineSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+        "candidateSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "trusted-raycast-kaomoji/build.json",
+        "status": "identical",
+        "baselineSha256": "aa1cdf14d47c7c2c6cd0061bf43b26395a42d0f47bb20ad061570530af7dd301",
+        "candidateSha256": "aa1cdf14d47c7c2c6cd0061bf43b26395a42d0f47bb20ad061570530af7dd301",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "trusted-raycast-kaomoji/child.mjs",
+        "status": "identical",
+        "baselineSha256": "bae228467851256cf2d2f460b636f21bb7dbd85faedf34e25d90beb9758bf0c8",
+        "candidateSha256": "bae228467851256cf2d2f460b636f21bb7dbd85faedf34e25d90beb9758bf0c8",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "trusted-raycast-kaomoji/kaomoji-search.png",
+        "status": "identical",
+        "baselineSha256": "41f2f0414bcc83229765a249cee361391fb5f19c7ed2d941871a440b59694b88",
+        "candidateSha256": "41f2f0414bcc83229765a249cee361391fb5f19c7ed2d941871a440b59694b88",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "trusted-raycast-kaomoji/resolution.mjs",
+        "status": "identical",
+        "baselineSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "candidateSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "trusted-raycast/artifact.tar",
+        "status": "identical",
+        "baselineSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "candidateSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "trusted-raycast/build.json",
+        "status": "identical",
+        "baselineSha256": "e6395c095bc8c40fac6573021ac68f2b842df7f811f1d7b68b6b83e46c83ef72",
+        "candidateSha256": "e6395c095bc8c40fac6573021ac68f2b842df7f811f1d7b68b6b83e46c83ef72",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "trusted-raycast/child.mjs",
+        "status": "identical",
+        "baselineSha256": "92f66cbfeb26911ffb2a817c71d6cde1611be0194e86714b98cca56f24010cdb",
+        "candidateSha256": "92f66cbfeb26911ffb2a817c71d6cde1611be0194e86714b98cca56f24010cdb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "trusted-raycast/google-translate.png",
+        "status": "identical",
+        "baselineSha256": "47a1286dede63a0e1f5593982ce6f1916ee9f0a350adfbfb9cbc74d2bc41a346",
+        "candidateSha256": "47a1286dede63a0e1f5593982ce6f1916ee9f0a350adfbfb9cbc74d2bc41a346",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "trusted-raycast/resolution.mjs",
+        "status": "identical",
+        "baselineSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "candidateSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast-alert-preload.cjs",
+        "status": "identical",
+        "baselineSha256": "a490c6e963892431740bdb8a237e3b60cebab37684a8b30a27699dc285bde6fa",
+        "candidateSha256": "a490c6e963892431740bdb8a237e3b60cebab37684a8b30a27699dc285bde6fa",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast-alert-preload.cjs.map",
+        "status": "identical",
+        "baselineSha256": "10f41b0f2fac359f5d985b7866aa6a6b569ecd6b4bc5923553d58a16518618f5",
+        "candidateSha256": "10f41b0f2fac359f5d985b7866aa6a6b569ecd6b4bc5923553d58a16518618f5",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/api.mjs",
+        "status": "identical",
+        "baselineSha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8",
+        "candidateSha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/applications-helper",
+        "status": "identical",
+        "baselineSha256": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2",
+        "candidateSha256": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2",
+        "baselineMode": 493,
+        "candidateMode": 493
+      },
+      {
+        "path": "user-raycast/build-recovery-worker.mjs",
+        "status": "identical",
+        "baselineSha256": "67dfc1b1986b5695ca4f924b9e6208146396d534801c2f6dd5fb3657d0d22f63",
+        "candidateSha256": "67dfc1b1986b5695ca4f924b9e6208146396d534801c2f6dd5fb3657d0d22f63",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/build-storage-worker.mjs",
+        "status": "identical",
+        "baselineSha256": "550d77198615786332be677164125c28b5426e1cc3548192a6943a4753282683",
+        "candidateSha256": "550d77198615786332be677164125c28b5426e1cc3548192a6943a4753282683",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/child.mjs",
+        "status": "identical",
+        "baselineSha256": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718",
+        "candidateSha256": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/clipboard-native.node",
+        "status": "identical",
+        "baselineSha256": "9af0eea4a71847e0c03a9883e999971ccc6ff45d841f760af7d5ac7e82b104c8",
+        "candidateSha256": "9af0eea4a71847e0c03a9883e999971ccc6ff45d841f760af7d5ac7e82b104c8",
+        "baselineMode": 493,
+        "candidateMode": 493
+      },
+      {
+        "path": "user-raycast/clipboard-preparer.mjs",
+        "status": "identical",
+        "baselineSha256": "98dc15e6dd4cbf58766a2d1920dca25fe700473e3512175ca14a1049773b3f74",
+        "candidateSha256": "98dc15e6dd4cbf58766a2d1920dca25fe700473e3512175ca14a1049773b3f74",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/file-dialog-native.node",
+        "status": "identical",
+        "baselineSha256": "61a8aa5531017ae40398877ca601d8ea89f739808dfda8ccd2c76939acf3bff9",
+        "candidateSha256": "61a8aa5531017ae40398877ca601d8ea89f739808dfda8ccd2c76939acf3bff9",
+        "baselineMode": 493,
+        "candidateMode": 493
+      },
+      {
+        "path": "user-raycast/menu-native.node",
+        "status": "identical",
+        "baselineSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+        "candidateSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+        "baselineMode": 493,
+        "candidateMode": 493
+      },
+      {
+        "path": "user-raycast/third-party-notices/_nodable_entities.LICENSE",
+        "status": "identical",
+        "baselineSha256": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911",
+        "candidateSha256": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/character-entities@2.0.2.LICENSE",
+        "status": "identical",
+        "baselineSha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+        "candidateSha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/color-convert@2.0.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+        "candidateSha256": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/color-name@1.1.4.LICENSE",
+        "status": "identical",
+        "baselineSha256": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2",
+        "candidateSha256": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/color-string@1.9.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10",
+        "candidateSha256": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/color@4.2.3.LICENSE",
+        "status": "identical",
+        "baselineSha256": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848",
+        "candidateSha256": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/decode-named-character-reference@1.3.0.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/devlop@1.1.0.LICENSE",
+        "status": "identical",
+        "baselineSha256": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62",
+        "candidateSha256": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/fast-xml-builder.LICENSE",
+        "status": "identical",
+        "baselineSha256": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07",
+        "candidateSha256": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/fast-xml-parser.LICENSE",
+        "status": "identical",
+        "baselineSha256": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745",
+        "candidateSha256": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/inventory.json",
+        "status": "changed",
+        "baselineSha256": "6d66f5e3c31f842c1b3ec998a375e81c055314b37b278363083c69d99acb82e4",
+        "candidateSha256": "99add8ce89e23ae68efe55e96d5895a9384c89e7cd714d76b53b04926bf80b54",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/is-arrayish@0.3.4.LICENSE",
+        "status": "identical",
+        "baselineSha256": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1",
+        "candidateSha256": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/longest-streak@3.1.0.LICENSE",
+        "status": "identical",
+        "baselineSha256": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10",
+        "candidateSha256": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/lucide.LICENSE",
+        "status": "identical",
+        "baselineSha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+        "candidateSha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/markdown-table@3.0.4.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/mdast-util-from-markdown@2.0.3.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/mdast-util-gfm-table@2.0.0.LICENSE",
+        "status": "identical",
+        "baselineSha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+        "candidateSha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/mdast-util-phrasing@4.1.0.LICENSE",
+        "status": "identical",
+        "baselineSha256": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7",
+        "candidateSha256": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/mdast-util-to-markdown@2.1.2.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/mdast-util-to-string@4.0.0.LICENSE",
+        "status": "identical",
+        "baselineSha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+        "candidateSha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-core-commonmark@2.0.3.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-extension-gfm-table@2.1.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-factory-destination@2.0.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-factory-label@2.0.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-factory-space@2.0.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-factory-title@2.0.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-factory-whitespace@2.0.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-util-character@2.1.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-util-chunked@2.0.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-util-classify-character@2.0.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-util-combine-extensions@2.0.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-util-decode-numeric-character-reference@2.0.2.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-util-decode-string@2.0.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-util-encode@2.0.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-util-html-tag-name@2.0.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-util-normalize-identifier@2.0.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-util-resolve-all@2.0.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-util-sanitize-uri@2.0.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark-util-subtokenize@2.1.0.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/micromark@4.0.2.LICENSE",
+        "status": "identical",
+        "baselineSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "candidateSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/path-expression-matcher.LICENSE",
+        "status": "identical",
+        "baselineSha256": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44",
+        "candidateSha256": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/raycast-builtin-image-provenance.json",
+        "status": "identical",
+        "baselineSha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+        "candidateSha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/simple-swizzle@0.2.4.LICENSE",
+        "status": "identical",
+        "baselineSha256": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973",
+        "candidateSha256": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/strnum.LICENSE",
+        "status": "identical",
+        "baselineSha256": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2",
+        "candidateSha256": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/unist-util-is@6.0.1.LICENSE",
+        "status": "identical",
+        "baselineSha256": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05",
+        "candidateSha256": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/unist-util-stringify-position@4.0.0.LICENSE",
+        "status": "identical",
+        "baselineSha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+        "candidateSha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/unist-util-visit-parents@6.0.2.LICENSE",
+        "status": "identical",
+        "baselineSha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+        "candidateSha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/unist-util-visit@5.1.0.LICENSE",
+        "status": "identical",
+        "baselineSha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+        "candidateSha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "user-raycast/third-party-notices/zwitch@2.0.4.LICENSE",
+        "status": "identical",
+        "baselineSha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+        "candidateSha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "web.js",
+        "status": "identical",
+        "baselineSha256": "acd36bd05be57d429c99caa8373545dea2166903e4547ac8d33da63052432b93",
+        "candidateSha256": "acd36bd05be57d429c99caa8373545dea2166903e4547ac8d33da63052432b93",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "web.js.map",
+        "status": "identical",
+        "baselineSha256": "5b7c997308b9a91895ac61e4f38547e3b079c7fa370eaca65677a0c2c47c639e",
+        "candidateSha256": "5b7c997308b9a91895ac61e4f38547e3b079c7fa370eaca65677a0c2c47c639e",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "web/client.js",
+        "status": "identical",
+        "baselineSha256": "3806a9e75c927b45fa84ce162de1b16247d03bbc91e0394095920fa8bdf95260",
+        "candidateSha256": "3806a9e75c927b45fa84ce162de1b16247d03bbc91e0394095920fa8bdf95260",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "web/client.js.map",
+        "status": "identical",
+        "baselineSha256": "568e609fbada54b0c3c1aeb1eb0f9b790650e2291217c473ac436714ea2c5d23",
+        "candidateSha256": "568e609fbada54b0c3c1aeb1eb0f9b790650e2291217c473ac436714ea2c5d23",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "web/cordis.patch.yml",
+        "status": "identical",
+        "baselineSha256": "5b1f88116255496703f84140350591528675cb313e4c94e9a0edd64ca07ef320",
+        "candidateSha256": "5b1f88116255496703f84140350591528675cb313e4c94e9a0edd64ca07ef320",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "web/index.js",
+        "status": "identical",
+        "baselineSha256": "2e4cfee32b30170a310336e67319bacb75b27978b37e199300c0c5a388291c9b",
+        "candidateSha256": "2e4cfee32b30170a310336e67319bacb75b27978b37e199300c0c5a388291c9b",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "web/index.js.map",
+        "status": "identical",
+        "baselineSha256": "9f9af82306c0339f48a0d3e6dbd51d2c30697d68e522fd2b6de92db67181f40e",
+        "candidateSha256": "9f9af82306c0339f48a0d3e6dbd51d2c30697d68e522fd2b6de92db67181f40e",
+        "baselineMode": 420,
+        "candidateMode": 420
+      }
+    ],
+    "addedFullDistFiles": [],
+    "allOriginalFilesFound": true,
+    "changedOriginalFilePaths": [
+      "launcher.js",
+      "launcher.js.map",
+      "user-raycast/third-party-notices/inventory.json"
+    ]
+  },
+  "packagedBaselineComparison": {
+    "patterns": [
+      "dist/plugin.js",
+      "dist/launcher.html",
+      "dist/launcher.js",
+      "dist/launcher.js.map",
+      "dist/launcher.css",
+      "dist/launcher-preload.cjs",
+      "dist/launcher-preload.cjs.map",
+      "dist/user-raycast-alert-preload.cjs",
+      "dist/user-raycast-alert-preload.cjs.map",
+      "dist/launcher-assets/**",
+      "dist/trusted-raycast/**",
+      "dist/trusted-raycast-kaomoji/**",
+      "dist/trusted-raycast-can-i-use/**",
+      "dist/user-raycast/**",
+      "dist/client.js",
+      "dist/client.js.map",
+      "dist/client-api.js",
+      "dist/host.js",
+      "dist/cordis.patch.yml",
+      "dist/tockteam.js"
+    ],
+    "baselineCount": 154,
+    "candidateCount": 154,
+    "changes": [
+      {
+        "path": "dist/launcher.js",
+        "status": "modified",
+        "baselineSha256": "b4e61e7a7653b31820548047371ca2f60cc65fea7e7bbc1e9ed44aa1fd33fcec",
+        "candidateSha256": "8873eebc822e2073018fcf8c0ff3ed786771f0a8b6cb281ef170afffe02c2a02",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "dist/launcher.js.map",
+        "status": "modified",
+        "baselineSha256": "be263ef35744426c174f8946a303e08d89d0db9e9e936c1696cebf61f19d2f59",
+        "candidateSha256": "8866f5c1666d7f73f29127d56401528cd445f1c24229f9302aa93ca5ef6dc110",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/inventory.json",
+        "status": "modified",
+        "baselineSha256": "6d66f5e3c31f842c1b3ec998a375e81c055314b37b278363083c69d99acb82e4",
+        "candidateSha256": "99add8ce89e23ae68efe55e96d5895a9384c89e7cd714d76b53b04926bf80b54",
+        "baselineMode": 420,
+        "candidateMode": 420
+      }
+    ],
+    "allowedChanges": [
+      {
+        "path": "dist/launcher.js",
+        "status": "modified",
+        "baselineSha256": "b4e61e7a7653b31820548047371ca2f60cc65fea7e7bbc1e9ed44aa1fd33fcec",
+        "candidateSha256": "8873eebc822e2073018fcf8c0ff3ed786771f0a8b6cb281ef170afffe02c2a02",
+        "baselineMode": 420,
+        "candidateMode": 420
+      },
+      {
+        "path": "dist/launcher.js.map",
+        "status": "modified",
+        "baselineSha256": "be263ef35744426c174f8946a303e08d89d0db9e9e936c1696cebf61f19d2f59",
+        "candidateSha256": "8866f5c1666d7f73f29127d56401528cd445f1c24229f9302aa93ca5ef6dc110",
+        "baselineMode": 420,
+        "candidateMode": 420
+      }
+    ],
+    "unclassifiedChanges": [
+      {
+        "path": "dist/user-raycast/third-party-notices/inventory.json",
+        "status": "modified",
+        "baselineSha256": "6d66f5e3c31f842c1b3ec998a375e81c055314b37b278363083c69d99acb82e4",
+        "candidateSha256": "99add8ce89e23ae68efe55e96d5895a9384c89e7cd714d76b53b04926bf80b54",
+        "baselineMode": 420,
+        "candidateMode": 420
+      }
+    ],
+    "missingExpectedMembers": [],
+    "completeComparisonPersisted": true
+  },
+  "sourceMapReview": {
+    "valid": true,
+    "sourcePathsMatch": true,
+    "changedEmbeddedSources": [
+      {
+        "normalizedPath": "src/user-raycast-renderer.ts",
+        "baseline": {
+          "path": "../src/user-raycast-renderer.ts",
+          "sha256": "a3344931bbc33086ea87fbce6c489a27751af73d479a80cc72d779169c83eabf"
+        },
+        "candidate": {
+          "path": "../src/user-raycast-renderer.ts",
+          "sha256": "e7ee230da2ab7d91de9ec638065c8c45eaabcb819b159e9843d2bd8cfa4ff965"
+        }
+      }
+    ],
+    "changedEmbeddedSourceCount": 1,
+    "contentResolvedSourcePathRelocations": [],
+    "mappingsChanged": true,
+    "sourceRootBaseline": "",
+    "sourceRootCandidate": ""
+  },
+  "packageDeltaClassified": false,
+  "sourceArchiveGitBlobReceipt": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/build/receipts-cow/prepared.json",
+  "sourceArchiveGitBlobReceiptSha256": "31336623e4078e1065832dbb9d3755e27cfd138059e5950c687c2b8cce9223ec",
+  "output": [
+    {
+      "path": "client-api.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "8feeaa0cad4ce4f8146d5c1b7f44f5b444026e5d00f8118a6668c7fb2808244e"
+    },
+    {
+      "path": "client-api.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "51f696ac23d7f8c43d557768d70e02aa67983300ee6b0a226dea752f40d76af6"
+    },
+    {
+      "path": "client.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "192b0a10fb2bbe362a1e6afedd392bc7e28b3c253732d61a85d6e74468839fde"
+    },
+    {
+      "path": "client.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "7163074af1d247acfbd3104e5c1b148729b07f0a5724e25941ae8d539e598267"
+    },
+    {
+      "path": "cordis.patch.yml",
+      "type": "file",
+      "mode": 420,
+      "sha256": "9a5f4723b282aea6f24dcd616b6af884d2216142bdd76ff1ded3ae1e979847a4"
+    },
+    {
+      "path": "host.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "7bef9be41a1194259cac38ff603b27129c7b6e2f6df7346c83e7e84d20f8aac9"
+    },
+    {
+      "path": "host.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "fd14cd6e6fbee4d70e1cf657deb32aa0fbbf53b9031c3b8c52dd1adef21a73d9"
+    },
+    {
+      "path": "launcher-assets/appearance-switcher-dark.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "0918bc78b8742066d8afbe522e3c47159aadcee50902ce8b39e6b76e94b9bb25"
+    },
+    {
+      "path": "launcher-assets/appearance-switcher-light.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "e7642a2d2364376291691734f3b12449c613134e43fbf2de50f525a015376ced"
+    },
+    {
+      "path": "launcher-assets/application-linux-generic.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "954a84019db2c87f0c3465aa564e4b6ed6167a7b1765ec866cbd4bacafb7e892"
+    },
+    {
+      "path": "launcher-assets/application-linux.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "9571f48a26daa759c4243e28d1a427cfd459564d2a26e576b551d987be50d37f"
+    },
+    {
+      "path": "launcher-assets/application-macos-generic.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "8eaae03ecc49a1aa393cd5b256bae52a86a0a63ba16c3fa5ac32063bfd320b2b"
+    },
+    {
+      "path": "launcher-assets/application-macos.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "da0027a559a037e662b38a8ede779b6a2e31bd4ac1bce7fceca0c8ea62a512cb"
+    },
+    {
+      "path": "launcher-assets/application-windows-dark.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "454a47d635d60ebbab44344ba66450cf52346e823ca76ca31bcbda0997eda5fa"
+    },
+    {
+      "path": "launcher-assets/application-windows-generic.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "000068955c67ab474df5b258a01a60f3bba2919d3c17326cade34a358a4912cc"
+    },
+    {
+      "path": "launcher-assets/application-windows-light.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "ac3070b1ded77ae1dadc4f5aed1714128fab73f9a380a92c41b40329d3b3d4d2"
+    },
+    {
+      "path": "launcher-assets/base64-conversion.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "4ec2ab60efec30d53dd04b48038dc5bfc97eee7c9e92c3c0fb6d1d8612a769a8"
+    },
+    {
+      "path": "launcher-assets/browser-arc.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "c8e0daa8bab62d9f71c00cf0637ec2ab557862bbab7c8d9859dce04bc095e755"
+    },
+    {
+      "path": "launcher-assets/browser-bookmarks.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "c2075df1fcf0e4e7e886e46ddd445e3c04b889dda20f5aca2566f7de0863a354"
+    },
+    {
+      "path": "launcher-assets/browser-brave-browser.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "ba9f99c1a35042f3b20e365e477d2cf5da72feed28ff3e735f54940ffd47643c"
+    },
+    {
+      "path": "launcher-assets/browser-firefox.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "28651899a25e6665e1bd65ccf7a5302417a2822dc658263c12d57c9a247d51aa"
+    },
+    {
+      "path": "launcher-assets/browser-google-chrome.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "68e998cddd32341a776e2fb5e0c2ad26748594cf44cd3635ccc2974f0d84ba27"
+    },
+    {
+      "path": "launcher-assets/browser-microsoft-edge.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "a94a9d74adf95e9bdab3b19c13de497d525aa5d85743f8a98e885d3934010e94"
+    },
+    {
+      "path": "launcher-assets/browser-yandex.svg",
+      "type": "file",
+      "mode": 420,
+      "sha256": "29afe7aba01ff139dde1c22db8dad0300a5a8b6fea1c26e90bc3b20a3ac888b4"
+    },
+    {
+      "path": "launcher-assets/browser-zen.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "e6893025a3f607b3d12b0c5abf8c36b643e453731886d97d0933358fc11fd2c9"
+    },
+    {
+      "path": "launcher-assets/calculator.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "e0a078797184e5ebc584d305cefd201f83e7c3ea41383fbe1cdf5de668cd9391"
+    },
+    {
+      "path": "launcher-assets/color-converter.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "ae6d518c491a2451ff714c3d7329725db258d2d8bec861a9c0adde669e81bfd0"
+    },
+    {
+      "path": "launcher-assets/control-panel.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "6581a2084b71e7b65efb9665cd70469fe1cc237dc3c41a9d1c960ee2ce14accb"
+    },
+    {
+      "path": "launcher-assets/currency-conversion.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "6a87b37bf251565739e90a82614cd01838a84038866834cfcc432e2d3c7a3316"
+    },
+    {
+      "path": "launcher-assets/custom-web-search.svg",
+      "type": "file",
+      "mode": 420,
+      "sha256": "b7ce4cc6685aaf4f0b8e6ec3420d2f9d36a48af0acc721181010cdb0c06518e3"
+    },
+    {
+      "path": "launcher-assets/deepl-translator.svg",
+      "type": "file",
+      "mode": 420,
+      "sha256": "b36e136107ca67812c0dc9265afd95951bde1ef9cc4736ff980a8ac0bccf496f"
+    },
+    {
+      "path": "launcher-assets/file-search-folder.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "61dbce43d87a5af31a9aba8e9f78079dd171103ac8e2c0110819445b0e090fe3"
+    },
+    {
+      "path": "launcher-assets/jetbrains-toolbox.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "4793800c7cd1b793aac93b33e6a38c1a18e0008ebeecaf04c9a8b838f632c1b5"
+    },
+    {
+      "path": "launcher-assets/password-generator.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "8d317883865b625a35b50d1e1150afec2a2cf8392584e482aa5d09117f7aa9ca"
+    },
+    {
+      "path": "launcher-assets/quick-formatter.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "5e1e438c834c0b37afc0106a47b7315d6090f089d5c10d271315c243c2d0c186"
+    },
+    {
+      "path": "launcher-assets/rowland-texteditor.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "cb6bdcd60962680bb35be8db49469162951e1e5091d013b6dc11b149bd10700f"
+    },
+    {
+      "path": "launcher-assets/simple-file-search-linux.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "ffd2b70c988295be38a2e507380c9c8328c9aad44870d2e12ff77b76e64200e7"
+    },
+    {
+      "path": "launcher-assets/simple-file-search-macos.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "59f8ff6242b8d79e6e8dba650ab1c7b0c55122472fb3e39ad4b56a21d4c0060a"
+    },
+    {
+      "path": "launcher-assets/simple-file-search-windows.ico",
+      "type": "file",
+      "mode": 420,
+      "sha256": "d9b23fb20914aa0eb49de9df379c1628934bf0d77d274f0ba5391cfd4e596f2b"
+    },
+    {
+      "path": "launcher-assets/simple-file-search.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dc608686196c635d1fe0b55adb4e09f54fa5b1b238c839aa180dcb5d89c26f2f"
+    },
+    {
+      "path": "launcher-assets/system-command-linux.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "39242bd103fa6dc422affb7cb40a7f864a533f6b94ba2e8bb595f867141d2ac9"
+    },
+    {
+      "path": "launcher-assets/system-command-macos-lock-dark.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "efd9efa69b3b1f1e2ae4db45ae1586c983b4681b935b34c283fa5273a2ca4fab"
+    },
+    {
+      "path": "launcher-assets/system-command-macos-lock-light.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "863b8ecbf73cd9714760d5ad1dd4f66e9997adb329b2c3ce8a37ae583433ef2f"
+    },
+    {
+      "path": "launcher-assets/system-command-macos-logout-dark.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "aa9649088899592199b11ce7af7c6b6f8cbacf9e49bd0f9a05acc8e7f66cd1d0"
+    },
+    {
+      "path": "launcher-assets/system-command-macos-logout-light.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "7d0c0edbcfd0f0bb6c57b8975fafa9869b69a9e4e9cf049d70573729593c3413"
+    },
+    {
+      "path": "launcher-assets/system-command-macos-restart-dark.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "af66662b5c3c691770e78f348071d858f0cc760e1d594ff8851f2fe950d63506"
+    },
+    {
+      "path": "launcher-assets/system-command-macos-restart-light.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "e316a3aa47881d8efc51f13e9fb9a1143e86ac0d9edb2cd18ef6332cdd9cd488"
+    },
+    {
+      "path": "launcher-assets/system-command-macos-shutdown-dark.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "c035bcba9ac55fe61b7b6ec2a9f7a87b64461de596390279ad9e1180c7be07aa"
+    },
+    {
+      "path": "launcher-assets/system-command-macos-shutdown-light.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "0325906ab4d6019f5cb56c8fa08cbcdef514b06c040cbf2e1ae5a11eba32ebe9"
+    },
+    {
+      "path": "launcher-assets/system-command-macos-sleep-dark.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "1fd624e2ab370a896bd9bc21a777a219f1a4c92295157eee65ecf735dbf9c96b"
+    },
+    {
+      "path": "launcher-assets/system-command-macos-sleep-light.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "38914903ea6fd4419492c1e840b0eab4a0b4ed83be8e0d5cac2f50d034e6bac9"
+    },
+    {
+      "path": "launcher-assets/system-command-macos.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "c37f0fc743564b621263fcaf937ed97f5fcc5e9329ad31c49c438e7c8c0219e9"
+    },
+    {
+      "path": "launcher-assets/system-command-trash.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "e9970c694b14eb163c975f430899500ce863cc4d617294baf7e05ff78447df20"
+    },
+    {
+      "path": "launcher-assets/system-command-windows.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "41a80a39d7ea42f606b5cc1de9f133e03147a357360c8bcf8952a1d55d0dbd10"
+    },
+    {
+      "path": "launcher-assets/system-settings-macos.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "c37f0fc743564b621263fcaf937ed97f5fcc5e9329ad31c49c438e7c8c0219e9"
+    },
+    {
+      "path": "launcher-assets/system-settings-windows.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "41a80a39d7ea42f606b5cc1de9f133e03147a357360c8bcf8952a1d55d0dbd10"
+    },
+    {
+      "path": "launcher-assets/terminal-command-prompt.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "9daa6c7d9a1237dd77c267ef9cc54b1ac0513cf5f8b3b1fbd99da402eca7c1e4"
+    },
+    {
+      "path": "launcher-assets/terminal-iterm.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "c7358e53c5756539d9d35379d8733f44e08ebbb598cee730083d2fb0613b0b9a"
+    },
+    {
+      "path": "launcher-assets/terminal-macos.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "95ee8153a87c68f3a4a432b94c0a24a8a77961905bd049e0b7242f83be67385e"
+    },
+    {
+      "path": "launcher-assets/terminal-powershell-core.svg",
+      "type": "file",
+      "mode": 420,
+      "sha256": "5998c6d08f3076521328a39a856ca381cdc5b5935892dd62c0557fa230e28fa8"
+    },
+    {
+      "path": "launcher-assets/terminal-powershell.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dac022e145d0c63c53908fd4cd07a6bb1ceba3149c0a9b6aa8761928e1297fe2"
+    },
+    {
+      "path": "launcher-assets/terminal-windows.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "d55cfcdce8e000ec4e4490ef487b147d63d2c1ed8d063f8d01e7ffecaaf450ac"
+    },
+    {
+      "path": "launcher-assets/terminal-wsl.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "8974f977ee2bb8b72917c0361a1eab77e20580e41d072efeff3f2d8a5757e0e0"
+    },
+    {
+      "path": "launcher-assets/tockteam-logo.svg",
+      "type": "file",
+      "mode": 420,
+      "sha256": "c593fe5f67b9dfa41bc95370f025e2a7947d19954f2686a2526092f8e6400dfb"
+    },
+    {
+      "path": "launcher-assets/ueli-command-dark.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "3c62491065bec9cee765ebc238b6ae1546ebfd6288e0cf3ba642a4964b82979b"
+    },
+    {
+      "path": "launcher-assets/ueli-command-light.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "35c0b53a23b9ae22aebbc011b3f1e939be37d2a02c1db404320c41d5ff320aa9"
+    },
+    {
+      "path": "launcher-assets/uuid-generator.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "2a4b0aef1d383d3927c431031290b7f6cc6c9993aa6ca600e6459b51f4e5de75"
+    },
+    {
+      "path": "launcher-assets/vscode-file.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "954a84019db2c87f0c3465aa564e4b6ed6167a7b1765ec866cbd4bacafb7e892"
+    },
+    {
+      "path": "launcher-assets/vscode.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "7ac29e00cd66e549acc2ea6a99a813f92cb23a6d165293be6959845670f0c5a4"
+    },
+    {
+      "path": "launcher-assets/web-search-duckduckgo.svg",
+      "type": "file",
+      "mode": 420,
+      "sha256": "a552810b288ab1511f5ad547957de90d44b4245c364b60a2a90a437532e16f21"
+    },
+    {
+      "path": "launcher-assets/web-search-google.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "e2087f585c3b213ba537a56c8bc8e6134c69d6fa1a5728d306df56d697b4e7ab"
+    },
+    {
+      "path": "launcher-assets/web-search.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "37667bef690d961232b7d290de1cdac56f8f33e23d4a7a732b95de2a7de3218a"
+    },
+    {
+      "path": "launcher-assets/workflow.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "baaf4c6eb4f9bdf3f921986eedd5f5186582f5788a2685e765a1321bfc6a5507"
+    },
+    {
+      "path": "launcher-preload.cjs",
+      "type": "file",
+      "mode": 420,
+      "sha256": "9e2997a31845790e7a52fe478b610cdbdf7d31e8d45bad954390c4911cde6971"
+    },
+    {
+      "path": "launcher-preload.cjs.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "9aa35a726fbd73c9e55306eda37ee74106d58667f1a6ce90ef6c58acb6c3727a"
+    },
+    {
+      "path": "launcher.css",
+      "type": "file",
+      "mode": 420,
+      "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611"
+    },
+    {
+      "path": "launcher.html",
+      "type": "file",
+      "mode": 420,
+      "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768"
+    },
+    {
+      "path": "launcher.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "8873eebc822e2073018fcf8c0ff3ed786771f0a8b6cb281ef170afffe02c2a02"
+    },
+    {
+      "path": "launcher.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "8866f5c1666d7f73f29127d56401528cd445f1c24229f9302aa93ca5ef6dc110"
+    },
+    {
+      "path": "main.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274"
+    },
+    {
+      "path": "main.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "311c03adc550c91d11cbb948a4ba9f49266284b28f511026ccdf76961735845f"
+    },
+    {
+      "path": "plugin.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "e5233e93035e0c9b24d05544d67bf0beb424a357e381ea3c9ef858c698d8ba7b"
+    },
+    {
+      "path": "plugin.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "6c45e93975eb715cb7c445bd1d8bb17d8fc09803f3642232c4e44f53494bc5bb"
+    },
+    {
+      "path": "plugins/better-sidebar-runtime/index.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "637073d460a47ac15e3c191365a15801e77698fcd2b8b825b21a62cfe48b6226"
+    },
+    {
+      "path": "plugins/better-sidebar-runtime/index.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "653bb6f5caec566819465e1ea01e8893ffa7d18eb3ac7f2f79f8fa95bbf3b73e"
+    },
+    {
+      "path": "plugins/panel-controls/client.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "8ce1a635c51ca8fdc6d82f6e8bf0b5b4de26c3195bad7963fdbb6533ab2c89ea"
+    },
+    {
+      "path": "plugins/panel-controls/client.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "5c2e813973ec9598603d7198b2e30b160ede41dd276f1e197e8734b122cfacc7"
+    },
+    {
+      "path": "plugins/panel-controls/index.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "f9ee2b779cbfda9c65c8aaf32b7f0c90e097f6b44cbe732d6045438e719d7b97"
+    },
+    {
+      "path": "plugins/panel-controls/index.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "4fe746df0dcfb9074dad74b401e3d454d5a1cf92da0987888fa7b9bb07adab83"
+    },
+    {
+      "path": "plugins/pinned-summary/client.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "66036c1907cd4295655bf8f8bd47f9c019bfb10fb4302d031854c36a9e444ff7"
+    },
+    {
+      "path": "plugins/pinned-summary/client.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "1d663f9f727b6b08dbe25a0ea4af63f405febac2306b52ee2654d92502014590"
+    },
+    {
+      "path": "plugins/pinned-summary/index.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "ac830d6c1c69a3b60fd437f2badfc6d1e47e34e2c2b532909d971d55637e5c32"
+    },
+    {
+      "path": "plugins/pinned-summary/index.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "06aac02627fd141c1887972ff796c86e12c513fbfda039c2b5925d43d9030f42"
+    },
+    {
+      "path": "plugins/plugin-marketplace/client.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "a17f905740875978bf26b2f7e84067b072fa59d1734b3350cf6c08444105c254"
+    },
+    {
+      "path": "plugins/plugin-marketplace/client.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "ebeab02f721511c134b39f48cc75005519b64451040e0ee23b1a4ec580a98438"
+    },
+    {
+      "path": "plugins/plugin-marketplace/index.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "ae7468c671bcf96c24af09f1100e5520da6846b7f079b7438473c775857c6ab7"
+    },
+    {
+      "path": "plugins/plugin-marketplace/index.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "8777c3ed34efd479d89c544bee30da899695354e427b345adc82a2e968ed17b2"
+    },
+    {
+      "path": "plugins/save-as-image/client.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "d8b00d096491a86bc58f65fc12a215464d7e8d0a8b175fbeae03111df9d2a6aa"
+    },
+    {
+      "path": "plugins/save-as-image/client.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "7d9ab557ae64c9478300f507a94e1cec38bf77f95a8eab6046964a80c83244a4"
+    },
+    {
+      "path": "plugins/save-as-image/index.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "9107cfa1bab3c7be49fcbcb57ba3481693eefcb170a2061ade7a7501840e9bb1"
+    },
+    {
+      "path": "plugins/save-as-image/index.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "c234166689224d2676c3c56273d1aa837ac107e2e6240b56741fe44dbe99059b"
+    },
+    {
+      "path": "plugins/sidebar/client.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dda9662bed237781c56c589e2d55d3e7a6b0d9bde143de49c699ee5f970357b3"
+    },
+    {
+      "path": "plugins/sidebar/client.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "a46432ad6580416def890dd21652ff0febe360134059a81170677ca69fba5ef6"
+    },
+    {
+      "path": "plugins/sidebar/index.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "5b48d4fd73c39200b4f83ef50040950b15e4692a82a25cfa62dac821596458d1"
+    },
+    {
+      "path": "plugins/sidebar/index.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "1a710b8b0211d96b5d87755ff44a22dd4e5cabcbc061aba05e5699cf31f8c969"
+    },
+    {
+      "path": "plugins/skins/client.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "31c47b659ce8c9d990673443de94140926495553c01bf581fce70a95d0be36f0"
+    },
+    {
+      "path": "plugins/skins/client.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "8e56cb76f69bc5b8f639065f888cc9f83c0ae57b6edbfaa28de6c826cdd785d5"
+    },
+    {
+      "path": "plugins/skins/index.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "323b688e72fc173231888c91381b6a18533cbd96f73d71cb06e470ca9430ab8a"
+    },
+    {
+      "path": "plugins/skins/index.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "8080c3b115f004478daf5db49fb7f37f43d1a9e33458e45c8d4719dfcd49d30f"
+    },
+    {
+      "path": "plugins/trusted-raycast/contract.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "cd8ade20466d3208b98c208e418485ccc4df832711863bc7b6c3365a8a39cd42"
+    },
+    {
+      "path": "plugins/trusted-raycast/contract.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "759521dfa8cfb08f9211e48c9c922a122badc6ca7c0f46e89df4e8b5b9f86ac8"
+    },
+    {
+      "path": "plugins/trusted-raycast/index.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "695a6a04cf90b559c4926d36202794bfde469ecb542117a21717d806e9d78d7e"
+    },
+    {
+      "path": "plugins/trusted-raycast/index.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "244ac64bbbd90e4f15dc69aaa428106a536a517109333f43b0e481fbbf63e0d5"
+    },
+    {
+      "path": "plugins/trusted-raycast/renderer.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "251f250606df9905a81d4e64660fa87e673d96781b0db088f15fca413df37a9f"
+    },
+    {
+      "path": "plugins/trusted-raycast/renderer.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "7432abca6e9f066d9564d4082042cae45f7a84d7772d0c066d7436b74cb92a8d"
+    },
+    {
+      "path": "plugins/trusted-raycast/runtime.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "30327c9b5c1d61c7f3b778f19e9df4b5e9f9db27f2f5963ec53b72dbb35e3db4"
+    },
+    {
+      "path": "plugins/trusted-raycast/runtime.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "41ea9b1925ef151e14e42c761a17e7bcbfa09560466164f4058fffd7af19fbf5"
+    },
+    {
+      "path": "plugins/tui/cordis.patch.yml",
+      "type": "file",
+      "mode": 420,
+      "sha256": "a03b8b2eaa36b90991e73dcfb14eff1bf88e20e9cb81abfaf62d1a6223291faf"
+    },
+    {
+      "path": "plugins/tui/index.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "7ea9522dc8453d6f0a4ca640c63e67b0a03bbf93e34d19249b3f03b070b2f2df"
+    },
+    {
+      "path": "plugins/tui/index.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "922dffc76265f82bbb102336aba243c0702fe308c7843499d573507ce32281b7"
+    },
+    {
+      "path": "preload.cjs",
+      "type": "file",
+      "mode": 420,
+      "sha256": "89a08da694448b83c70e4bd7e883a69242adfb100d56122e6569a2cff687758a"
+    },
+    {
+      "path": "preload.cjs.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "fed727710291b5dbccca0223a99deeebd1ae5ee350a73e8b4d431cb07a8e1c2e"
+    },
+    {
+      "path": "release-package.json",
+      "type": "file",
+      "mode": 420,
+      "sha256": "7e17fd012ccfcbbdcd1f5a6cf69f9db83679bdc52b18a7cd1a21a3d8512f4fac"
+    },
+    {
+      "path": "splash.html",
+      "type": "file",
+      "mode": 420,
+      "sha256": "add105dc29bbe2081d5d7f316dd289ed77c9a14c465412de702988b9e4e0341d"
+    },
+    {
+      "path": "tockteam.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "ffb8165d819892896ed2ee5c7e2115538d577f671bccb4731578cb435338f4b7"
+    },
+    {
+      "path": "tockteam.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "4b9c0855b31e61e8f8bbe20406c518a743433379b815d9d01de65d9c5c18aa2d"
+    },
+    {
+      "path": "trusted-raycast/artifact.tar",
+      "type": "file",
+      "mode": 420,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    },
+    {
+      "path": "trusted-raycast/build.json",
+      "type": "file",
+      "mode": 420,
+      "sha256": "e6395c095bc8c40fac6573021ac68f2b842df7f811f1d7b68b6b83e46c83ef72"
+    },
+    {
+      "path": "trusted-raycast/child.mjs",
+      "type": "file",
+      "mode": 420,
+      "sha256": "92f66cbfeb26911ffb2a817c71d6cde1611be0194e86714b98cca56f24010cdb"
+    },
+    {
+      "path": "trusted-raycast/google-translate.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "47a1286dede63a0e1f5593982ce6f1916ee9f0a350adfbfb9cbc74d2bc41a346"
+    },
+    {
+      "path": "trusted-raycast/resolution.mjs",
+      "type": "file",
+      "mode": 420,
+      "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+    },
+    {
+      "path": "trusted-raycast-can-i-use/artifact.tar",
+      "type": "file",
+      "mode": 420,
+      "sha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858"
+    },
+    {
+      "path": "trusted-raycast-can-i-use/build.json",
+      "type": "file",
+      "mode": 420,
+      "sha256": "ff35dbad8ba3dacde41dd0181a839b61ac0089f347bf0d8bd2135a955637efba"
+    },
+    {
+      "path": "trusted-raycast-can-i-use/can-i-use.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "36b1fba0f3484e51162dcbbf633f74b3f1c4f9db8cae011a0f35611ce937a28d"
+    },
+    {
+      "path": "trusted-raycast-can-i-use/child.mjs",
+      "type": "file",
+      "mode": 420,
+      "sha256": "28e9f1bcccd2fe545a247df0a110b53c6085dcdf61658f302d49559cbcde4d34"
+    },
+    {
+      "path": "trusted-raycast-can-i-use/resolution.mjs",
+      "type": "file",
+      "mode": 420,
+      "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+    },
+    {
+      "path": "trusted-raycast-kaomoji/artifact.tar",
+      "type": "file",
+      "mode": 420,
+      "sha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f"
+    },
+    {
+      "path": "trusted-raycast-kaomoji/build.json",
+      "type": "file",
+      "mode": 420,
+      "sha256": "aa1cdf14d47c7c2c6cd0061bf43b26395a42d0f47bb20ad061570530af7dd301"
+    },
+    {
+      "path": "trusted-raycast-kaomoji/child.mjs",
+      "type": "file",
+      "mode": 420,
+      "sha256": "bae228467851256cf2d2f460b636f21bb7dbd85faedf34e25d90beb9758bf0c8"
+    },
+    {
+      "path": "trusted-raycast-kaomoji/kaomoji-search.png",
+      "type": "file",
+      "mode": 420,
+      "sha256": "41f2f0414bcc83229765a249cee361391fb5f19c7ed2d941871a440b59694b88"
+    },
+    {
+      "path": "trusted-raycast-kaomoji/resolution.mjs",
+      "type": "file",
+      "mode": 420,
+      "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+    },
+    {
+      "path": "user-raycast/api.mjs",
+      "type": "file",
+      "mode": 420,
+      "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+    },
+    {
+      "path": "user-raycast/applications-helper",
+      "type": "file",
+      "mode": 493,
+      "sha256": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2"
+    },
+    {
+      "path": "user-raycast/build-recovery-worker.mjs",
+      "type": "file",
+      "mode": 420,
+      "sha256": "67dfc1b1986b5695ca4f924b9e6208146396d534801c2f6dd5fb3657d0d22f63"
+    },
+    {
+      "path": "user-raycast/build-storage-worker.mjs",
+      "type": "file",
+      "mode": 420,
+      "sha256": "550d77198615786332be677164125c28b5426e1cc3548192a6943a4753282683"
+    },
+    {
+      "path": "user-raycast/child.mjs",
+      "type": "file",
+      "mode": 420,
+      "sha256": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718"
+    },
+    {
+      "path": "user-raycast/clipboard-native.node",
+      "type": "file",
+      "mode": 493,
+      "sha256": "9af0eea4a71847e0c03a9883e999971ccc6ff45d841f760af7d5ac7e82b104c8"
+    },
+    {
+      "path": "user-raycast/clipboard-preparer.mjs",
+      "type": "file",
+      "mode": 420,
+      "sha256": "98dc15e6dd4cbf58766a2d1920dca25fe700473e3512175ca14a1049773b3f74"
+    },
+    {
+      "path": "user-raycast/file-dialog-native.node",
+      "type": "file",
+      "mode": 493,
+      "sha256": "61a8aa5531017ae40398877ca601d8ea89f739808dfda8ccd2c76939acf3bff9"
+    },
+    {
+      "path": "user-raycast/menu-native.node",
+      "type": "file",
+      "mode": 493,
+      "sha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742"
+    },
+    {
+      "path": "user-raycast/third-party-notices/_nodable_entities.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911"
+    },
+    {
+      "path": "user-raycast/third-party-notices/character-entities@2.0.2.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+    },
+    {
+      "path": "user-raycast/third-party-notices/color-convert@2.0.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4"
+    },
+    {
+      "path": "user-raycast/third-party-notices/color-name@1.1.4.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2"
+    },
+    {
+      "path": "user-raycast/third-party-notices/color-string@1.9.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10"
+    },
+    {
+      "path": "user-raycast/third-party-notices/color@4.2.3.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848"
+    },
+    {
+      "path": "user-raycast/third-party-notices/decode-named-character-reference@1.3.0.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/devlop@1.1.0.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62"
+    },
+    {
+      "path": "user-raycast/third-party-notices/fast-xml-builder.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07"
+    },
+    {
+      "path": "user-raycast/third-party-notices/fast-xml-parser.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745"
+    },
+    {
+      "path": "user-raycast/third-party-notices/inventory.json",
+      "type": "file",
+      "mode": 420,
+      "sha256": "99add8ce89e23ae68efe55e96d5895a9384c89e7cd714d76b53b04926bf80b54"
+    },
+    {
+      "path": "user-raycast/third-party-notices/is-arrayish@0.3.4.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1"
+    },
+    {
+      "path": "user-raycast/third-party-notices/longest-streak@3.1.0.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10"
+    },
+    {
+      "path": "user-raycast/third-party-notices/lucide.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc"
+    },
+    {
+      "path": "user-raycast/third-party-notices/markdown-table@3.0.4.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/mdast-util-from-markdown@2.0.3.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/mdast-util-gfm-table@2.0.0.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61"
+    },
+    {
+      "path": "user-raycast/third-party-notices/mdast-util-phrasing@4.1.0.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7"
+    },
+    {
+      "path": "user-raycast/third-party-notices/mdast-util-to-markdown@2.1.2.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/mdast-util-to-string@4.0.0.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-core-commonmark@2.0.3.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-extension-gfm-table@2.1.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-factory-destination@2.0.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-factory-label@2.0.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-factory-space@2.0.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-factory-title@2.0.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-factory-whitespace@2.0.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-util-character@2.1.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-util-chunked@2.0.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-util-classify-character@2.0.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-util-combine-extensions@2.0.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-util-decode-numeric-character-reference@2.0.2.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-util-decode-string@2.0.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-util-encode@2.0.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-util-html-tag-name@2.0.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-util-normalize-identifier@2.0.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-util-resolve-all@2.0.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-util-sanitize-uri@2.0.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark-util-subtokenize@2.1.0.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/micromark@4.0.2.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+    },
+    {
+      "path": "user-raycast/third-party-notices/path-expression-matcher.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44"
+    },
+    {
+      "path": "user-raycast/third-party-notices/raycast-builtin-image-provenance.json",
+      "type": "file",
+      "mode": 420,
+      "sha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c"
+    },
+    {
+      "path": "user-raycast/third-party-notices/simple-swizzle@0.2.4.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973"
+    },
+    {
+      "path": "user-raycast/third-party-notices/strnum.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2"
+    },
+    {
+      "path": "user-raycast/third-party-notices/unist-util-is@6.0.1.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05"
+    },
+    {
+      "path": "user-raycast/third-party-notices/unist-util-stringify-position@4.0.0.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+    },
+    {
+      "path": "user-raycast/third-party-notices/unist-util-visit-parents@6.0.2.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+    },
+    {
+      "path": "user-raycast/third-party-notices/unist-util-visit@5.1.0.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+    },
+    {
+      "path": "user-raycast/third-party-notices/zwitch@2.0.4.LICENSE",
+      "type": "file",
+      "mode": 420,
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+    },
+    {
+      "path": "user-raycast-alert-preload.cjs",
+      "type": "file",
+      "mode": 420,
+      "sha256": "a490c6e963892431740bdb8a237e3b60cebab37684a8b30a27699dc285bde6fa"
+    },
+    {
+      "path": "user-raycast-alert-preload.cjs.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "10f41b0f2fac359f5d985b7866aa6a6b569ecd6b4bc5923553d58a16518618f5"
+    },
+    {
+      "path": "web/client.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "3806a9e75c927b45fa84ce162de1b16247d03bbc91e0394095920fa8bdf95260"
+    },
+    {
+      "path": "web/client.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "568e609fbada54b0c3c1aeb1eb0f9b790650e2291217c473ac436714ea2c5d23"
+    },
+    {
+      "path": "web/cordis.patch.yml",
+      "type": "file",
+      "mode": 420,
+      "sha256": "5b1f88116255496703f84140350591528675cb313e4c94e9a0edd64ca07ef320"
+    },
+    {
+      "path": "web/index.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "2e4cfee32b30170a310336e67319bacb75b27978b37e199300c0c5a388291c9b"
+    },
+    {
+      "path": "web/index.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "9f9af82306c0339f48a0d3e6dbd51d2c30697d68e522fd2b6de92db67181f40e"
+    },
+    {
+      "path": "web.js",
+      "type": "file",
+      "mode": 420,
+      "sha256": "acd36bd05be57d429c99caa8373545dea2166903e4547ac8d33da63052432b93"
+    },
+    {
+      "path": "web.js.map",
+      "type": "file",
+      "mode": 420,
+      "sha256": "5b7c997308b9a91895ac61e4f38547e3b079c7fa370eaca65677a0c2c47c639e"
+    }
+  ],
+  "unchangedHostDeclaration": true,
+  "outputsRelativeToDist": true
+}

@@ -1,0 +1,59 @@
+{
+  "product": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "runs": [
+    {
+      "phase": "navigation-source-suite-export",
+      "sha256": "22cdc49934b139bca5a703d36891d202a437513ff7f59dacb61123d9508db69a",
+      "actors": 3,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    },
+    {
+      "phase": "navigation-release-verify-signed",
+      "sha256": "37f196c3341801db23466f9e9600807e5612edf54f7c105b8a320b1562d30912",
+      "actors": 1,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    }
+  ],
+  "removed": [
+    {
+      "label": "navigation-source-suite-export private supervisor temp",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-navigation-source-suite-export-59iIOc/tmp",
+      "dev": 16777234,
+      "ino": 673811084,
+      "topLevelEntries": 0,
+      "empty": true
+    },
+    {
+      "label": "navigation-source-suite-export",
+      "path": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-H68Y20",
+      "dev": 16777234,
+      "ino": 673811087,
+      "topLevelEntries": 2,
+      "empty": false
+    },
+    {
+      "label": "navigation-release-verify-signed private supervisor temp",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-navigation-release-verify-signed-RxdQwp/tmp",
+      "dev": 16777234,
+      "ino": 673830851,
+      "topLevelEntries": 0,
+      "empty": true
+    }
+  ],
+  "preserved": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/project",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/package/runs/run-O55fxV/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar"
+  ]
+}

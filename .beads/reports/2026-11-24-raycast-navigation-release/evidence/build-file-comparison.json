@@ -1,0 +1,30 @@
+{
+  "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "previous": "8740c9b9aacc1485e763e9101c745e781c90987b",
+  "sourceRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/build/source-export-cow",
+  "dist": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/build/final-dist-cow",
+  "files": 208,
+  "identical": true,
+  "renderer": "8873eebc822e2073018fcf8c0ff3ed786771f0a8b6cb281ef170afffe02c2a02",
+  "changed": [
+    "launcher.js",
+    "launcher.js.map",
+    "user-raycast/third-party-notices/inventory.json"
+  ],
+  "unchangedNotices": 47,
+  "relocatedSourcePaths": 46,
+  "normalizedIndexSha256": "487265651eef011a44e4c6affd0e7c19cc86ddd7ef7e0c9d0e3c7c69f5b53ec1",
+  "phases": [
+    {
+      "phase": "build1",
+      "sha256": "782b92945b25d7cb8cc28f40a4e6044cd25f793ce5a87fe79e73db0b21d01d86",
+      "dist": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/build/snapshots-cow/build1"
+    },
+    {
+      "phase": "build2",
+      "sha256": "6a5e430932b3a8150e4cca299e9696aebef71c7adfbd3f09c332d740dec9e022",
+      "dist": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/build/snapshots-cow/build2"
+    }
+  ],
+  "acceptedBuildSha256": "8a42d462b88a0ede788380410c2af9f6ad17e34170b2eb7b0c8b0bf4ed063468"
+}

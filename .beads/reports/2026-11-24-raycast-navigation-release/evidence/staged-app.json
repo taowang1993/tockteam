@@ -1,0 +1,47 @@
+{
+  "schema": "owned-signed-app-stage-result/v1",
+  "productHead": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "checkoutHead": "e1d769e2272787424498f895c0530846eecdad81",
+  "producer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/package/runs/run-O55fxV/package-result.json",
+    "sha256": "cff561ddd931bb407bc96cdfe94467f9478c0f0eaddfe6cc52deccd68e5a0119"
+  },
+  "independentCheck": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-navigation-release-read-signed-archive-jh7y6u/stdout.log",
+    "sha256": "e9017bb270ff86f05c6834471c676d2418eddc962a490ec88d9f8cbc9230855b"
+  },
+  "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/package/runs/run-O55fxV/output/mac-arm64/TockTeam Desktop.app",
+  "asar": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/package/runs/run-O55fxV/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+  "asarSha256": "04052767354940929efd54d352dda33b2ef7175b50e04b61134a44abdbc41862",
+  "bundleSha256": "ed2ef308c3d454625436a5cc888182d09862af2f3d6b65d08e55e0e92d74aaad",
+  "installedCopy": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-P5rKPn/transition.noindex/Applications/TockTeam Desktop.app",
+  "preparedReference": {
+    "schema": "private-mac-installation-prepared-reference/v1",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-P5rKPn/transition.noindex/prepared-installation.json",
+    "sha256": "cd0a03cc14cc0fc5836a1495441d7852676c9c7bf1aa70134b4201fa3020eccf",
+    "identity": {
+      "dev": 16777234,
+      "ino": 675973766,
+      "uid": 501,
+      "mode": 33152,
+      "size": 1913,
+      "mtimeMs": 1795454883271.2688,
+      "ctimeMs": 1795454883271.2688
+    }
+  },
+  "handoffReference": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-P5rKPn/installation-reference.json",
+    "sha256": "915c42a6b64256b9900b1a0e78d6b91d62d5a6d3e04f562a7ae003b558527307",
+    "bytes": 1858
+  },
+  "ownerReceipt": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-P5rKPn/stage-owner.json",
+    "sha256": "f0fbef5aaf520b15d9e8c3e354783f543fc9736c5f50618c56c9694043be3b5a",
+    "bytes": 2531
+  },
+  "appSpawned": false,
+  "launched": false,
+  "systemInstalled": false,
+  "published": false,
+  "claimed": false
+}
