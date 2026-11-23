@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+At bf68cb1b, the built launcher separates paragraphs in loose lists and preserves the expected inline-code text. All 449 static CommonMark examples matched. The signed Mac build remains at 0ec1988e. [Detail Markdown results](../2026-11-23-raycast-detail-commonmark/report.md)
+
 The signed 0ec1988e selected-text helper rejected the stale identity of a test process before reading text. [Native result](../2026-11-23-raycast-signed-selection-target/report.md)
 
 Three Chromium confirmation dialogs exposed their controls and keyboard focus. A saved dismissal survived restarting the extension session. [Confirmation dialog accessibility](../2026-11-23-raycast-confirmation-accessibility/report.md)

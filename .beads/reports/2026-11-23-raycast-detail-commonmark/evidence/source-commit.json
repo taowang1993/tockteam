@@ -1,0 +1,352 @@
+{
+  "commit": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "parent": "bc2420bb08df1c1f90fc7824e834a2c0e9af5856",
+  "ref": "refs/heads/codex/raycast-ime-search",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "files": [
+    {
+      "path": "src/user-raycast-detail-markdown.ts",
+      "before": "4c9fec8db3843036af36fafcab03f731e182637114c17a4f20ac04fdf917cbc9",
+      "after": "001405738afcac4ddf0fa97852271a42e81f148a8c3e8df150960c785ad5050e"
+    },
+    {
+      "path": "tests/user-raycast-detail-markdown.test.ts",
+      "before": "08b7111b88e02700cec7754862738b9061b57c46f494eafea841e3e86e2f0a17",
+      "after": "43178eca29ed8f9d220bf569b314d3edaf5626703808c276997538c84a6fdb34"
+    }
+  ],
+  "receipts": [
+    {
+      "phase": "markdown-static-survey",
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "actors": [
+        {
+          "pid": 15422,
+          "ppid": 15413,
+          "pgid": 15422,
+          "start": "Mon Nov 23 12:18:05 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        }
+      ],
+      "groupRetired": true,
+      "remaining": [],
+      "sessionSHA256": "15f86fb36b24ffc1837a12cea43c97513d1a7c3a2d2d7725028ec70081c62183",
+      "originalTmpRemoved": false,
+      "emptyFailureTmpRemovedSeparately": true
+    },
+    {
+      "phase": "markdown-code-red",
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "actors": [
+        {
+          "pid": 15608,
+          "ppid": 15599,
+          "pgid": 15608,
+          "start": "Mon Nov 23 12:19:21 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 15611,
+          "ppid": 15608,
+          "pgid": 15608,
+          "start": "Mon Nov 23 12:19:21 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 15612,
+          "ppid": 15611,
+          "pgid": 15608,
+          "start": "Mon Nov 23 12:19:21 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        }
+      ],
+      "groupRetired": true,
+      "remaining": [],
+      "sessionSHA256": "f9588c3de2147b5b81bc401c8affc766e143abffcac15285c73ec78424d82843",
+      "originalTmpRemoved": false,
+      "emptyFailureTmpRemovedSeparately": true
+    },
+    {
+      "phase": "markdown-code-green",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "actors": [
+        {
+          "pid": 15656,
+          "ppid": 15647,
+          "pgid": 15656,
+          "start": "Mon Nov 23 12:19:36 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 15659,
+          "ppid": 15656,
+          "pgid": 15656,
+          "start": "Mon Nov 23 12:19:36 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 15660,
+          "ppid": 15659,
+          "pgid": 15656,
+          "start": "Mon Nov 23 12:19:36 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        }
+      ],
+      "groupRetired": true,
+      "remaining": [],
+      "sessionSHA256": "bb754aaa62ecb10245b793e2a6af0d0b63805ebd950771d03833b543ba39598d",
+      "originalTmpRemoved": true,
+      "emptyFailureTmpRemovedSeparately": false
+    },
+    {
+      "phase": "markdown-code-related",
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "actors": [
+        {
+          "pid": 16013,
+          "ppid": 16004,
+          "pgid": 16013,
+          "start": "Mon Nov 23 12:20:56 2026",
+          "program": "(node)"
+        },
+        {
+          "pid": 16016,
+          "ppid": 16013,
+          "pgid": 16013,
+          "start": "Mon Nov 23 12:20:56 2026",
+          "program": "(node)"
+        },
+        {
+          "pid": 16018,
+          "ppid": 16016,
+          "pgid": 16013,
+          "start": "Mon Nov 23 12:20:56 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 16019,
+          "ppid": 16016,
+          "pgid": 16013,
+          "start": "Mon Nov 23 12:20:56 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 16020,
+          "ppid": 16016,
+          "pgid": 16013,
+          "start": "Mon Nov 23 12:20:56 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 16021,
+          "ppid": 16016,
+          "pgid": 16013,
+          "start": "Mon Nov 23 12:20:56 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 16022,
+          "ppid": 16016,
+          "pgid": 16013,
+          "start": "Mon Nov 23 12:20:56 2026",
+          "program": "(node)"
+        },
+        {
+          "pid": 16023,
+          "ppid": 16016,
+          "pgid": 16013,
+          "start": "Mon Nov 23 12:20:56 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 16024,
+          "ppid": 16016,
+          "pgid": 16013,
+          "start": "Mon Nov 23 12:20:56 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 16025,
+          "ppid": 16016,
+          "pgid": 16013,
+          "start": "Mon Nov 23 12:20:56 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        }
+      ],
+      "groupRetired": true,
+      "remaining": [],
+      "sessionSHA256": "125ce44eff4d8a8050da9c374f6d948d68729563470ca3fa9c220b07f18e7704",
+      "originalTmpRemoved": false,
+      "emptyFailureTmpRemovedSeparately": true
+    },
+    {
+      "phase": "markdown-code-related-with-skins",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "actors": [
+        {
+          "pid": 16146,
+          "ppid": 16137,
+          "pgid": 16146,
+          "start": "Mon Nov 23 12:21:39 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 16149,
+          "ppid": 16146,
+          "pgid": 16146,
+          "start": "Mon Nov 23 12:21:39 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 16150,
+          "ppid": 16149,
+          "pgid": 16146,
+          "start": "Mon Nov 23 12:21:39 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 16151,
+          "ppid": 16149,
+          "pgid": 16146,
+          "start": "Mon Nov 23 12:21:39 2026",
+          "program": "(node)"
+        },
+        {
+          "pid": 16152,
+          "ppid": 16149,
+          "pgid": 16146,
+          "start": "Mon Nov 23 12:21:39 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 16153,
+          "ppid": 16149,
+          "pgid": 16146,
+          "start": "Mon Nov 23 12:21:39 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 16154,
+          "ppid": 16149,
+          "pgid": 16146,
+          "start": "Mon Nov 23 12:21:39 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 16155,
+          "ppid": 16149,
+          "pgid": 16146,
+          "start": "Mon Nov 23 12:21:39 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 16156,
+          "ppid": 16149,
+          "pgid": 16146,
+          "start": "Mon Nov 23 12:21:39 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 16157,
+          "ppid": 16149,
+          "pgid": 16146,
+          "start": "Mon Nov 23 12:21:39 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 16158,
+          "ppid": 16149,
+          "pgid": 16146,
+          "start": "Mon Nov 23 12:21:39 2026",
+          "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+        },
+        {
+          "pid": 16159,
+          "ppid": 16154,
+          "pgid": 16146,
+          "start": "Mon Nov 23 12:21:39 2026",
+          "program": "(esbuild)"
+        }
+      ],
+      "groupRetired": true,
+      "remaining": [],
+      "sessionSHA256": "58659bf6a97b69eaebc55de83a17f79900ef5296e70f29ae7de07a7abf88dd52",
+      "originalTmpRemoved": true,
+      "emptyFailureTmpRemovedSeparately": false
+    },
+    {
+      "phase": "markdown-code-typecheck",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "actors": [
+        {
+          "pid": 15793,
+          "ppid": 15784,
+          "pgid": 15793,
+          "start": "Mon Nov 23 12:20:28 2026",
+          "program": "(node)"
+        },
+        {
+          "pid": 15804,
+          "ppid": 15793,
+          "pgid": 15793,
+          "start": "Mon Nov 23 12:20:28 2026",
+          "program": "(git)"
+        }
+      ],
+      "groupRetired": true,
+      "remaining": [],
+      "sessionSHA256": "c3ef726d1e459652b34cd2163cdb44ad1ac41eebc524b2eff3483b4a4336fad9",
+      "originalTmpRemoved": true,
+      "emptyFailureTmpRemovedSeparately": false
+    },
+    {
+      "phase": "markdown-static-contracts",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "actors": [
+        {
+          "pid": 15720,
+          "ppid": 15711,
+          "pgid": 15720,
+          "start": "Mon Nov 23 12:20:17 2026",
+          "program": "(node)"
+        }
+      ],
+      "groupRetired": true,
+      "remaining": [],
+      "sessionSHA256": "59df5944d9fe3e71fd7ccab71ad080500e3fea5be79a5f52f96673ed687f7d04",
+      "originalTmpRemoved": true,
+      "emptyFailureTmpRemovedSeparately": false
+    }
+  ],
+  "typecheck": {
+    "typescript": "6.0.3",
+    "projectFiles": 1636,
+    "diagnostics": 0,
+    "candidates": [
+      "src/user-raycast-detail-markdown.ts",
+      "tests/user-raycast-detail-markdown.test.ts"
+    ],
+    "base": "bc2420bb08df1c1f90fc7824e834a2c0e9af5856"
+  }
+}

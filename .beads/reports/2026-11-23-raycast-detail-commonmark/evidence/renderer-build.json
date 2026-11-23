@@ -1,0 +1,17 @@
+{
+  "product": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "baselineProduct": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "source": "001405738afcac4ddf0fa97852271a42e81f148a8c3e8df150960c785ad5050e",
+  "before": "15a0f0a140d758fd45f2601c6a834324b6ca910d8da9cab455726d75287fedfd",
+  "buildScript": "7523216fd957741ee2afe151cfa1a02d63ae2b8a8ae873a92ce39a6f22df3a13",
+  "baseline": {
+    "js": "09c6bcc28ff5d28c9a7a029602dad605f47227b31c40a15b244ff1a5711aaa9e",
+    "css": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+    "sourceMap": "d05a59d8ae743eb9127d556e2961d8023ef51b4ffc85e9805c055c2403d67139"
+  },
+  "candidate": {
+    "js": "b30629ad1b5a359596e51bdc36fabd27661c56490173710f558fa0eddacfed0a",
+    "css": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+    "sourceMap": "739a57a3a50dcee51741dfddc1f5742e49d6db15186ba1b9270afab4b6306b13"
+  }
+}

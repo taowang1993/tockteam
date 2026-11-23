@@ -1,0 +1,479 @@
+{
+  "schema": "tocklauncher-signed-loose-list-browser/v1",
+  "scope": "Headless Chromium serves the pinned signed launcher HTML and SHA-bound production launcher.js/launcher.css. The real launcher root search and installed-command handoff use an inert, controlled public bridge that emits ready/patch messages; no extension worker, app, OS input, clipboard, external network, or host command runs.",
+  "build": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/md-code.noindex-Z5Koxe/compiled/build.json",
+    "expectedSha256": "318ecab7b4d7365e86eb1dbecc83af80d049de336af4ab48f4e6b1c703160588",
+    "sha256": "318ecab7b4d7365e86eb1dbecc83af80d049de336af4ab48f4e6b1c703160588",
+    "product": "bf68cb1ba960326a2cdf17f56865be9829e116e9"
+  },
+  "inputs": {
+    "html": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/build/final-dist-cow/launcher.html",
+      "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768"
+    },
+    "baseline": {
+      "js": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/md-code.noindex-Z5Koxe/compiled/baseline/launcher.js",
+        "sha256": "09c6bcc28ff5d28c9a7a029602dad605f47227b31c40a15b244ff1a5711aaa9e"
+      },
+      "css": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/md-code.noindex-Z5Koxe/compiled/baseline/launcher.css",
+        "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611"
+      }
+    },
+    "candidate": {
+      "js": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/md-code.noindex-Z5Koxe/compiled/candidate/launcher.js",
+        "sha256": "b30629ad1b5a359596e51bdc36fabd27661c56490173710f558fa0eddacfed0a"
+      },
+      "css": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/md-code.noindex-Z5Koxe/compiled/candidate/launcher.css",
+        "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611"
+      }
+    },
+    "bridgeRecipe": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/detail-loading.noindex-HIFGEV/browser/run.mjs",
+      "sha256": "f04e77f083a7610cee50bc202edd8a441a2027b32e1f4f926e88dcdfb5135e66"
+    },
+    "browserRecipe": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/confirmation-accessibility.noindex-2i8vK6/rehearse-observed-search.mjs",
+      "sha256": "8a6ce1fb644b4ec7e99108b8cc1c3134ed62ff276274cf60cf0e518b0ae76ea7"
+    }
+  },
+  "browser": {
+    "executable": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "sha256": "b1d31c829102c02c86f7d2613e9a6e561aae24fb378589a8d34361100a624a36",
+    "playwrightManifest": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "playwrightVersion": "1.65.0-alpha-2026-10-30",
+    "headless": true,
+    "homePreserved": true,
+    "originalTmpRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-markdown-built-renderer-PAeGIJ/tmp",
+    "runRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-markdown-built-renderer-PAeGIJ/tmp/tockteam-md-list-browser-yNbQ9n",
+    "profilePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-markdown-built-renderer-PAeGIJ/tmp/tockteam-md-list-browser-yNbQ9n/chromium-profile",
+    "privateTmpPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-markdown-built-renderer-PAeGIJ/tmp/tockteam-md-list-browser-yNbQ9n/tmp",
+    "args": [
+      "--use-mock-keychain",
+      "--headless",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--disable-background-networking",
+      "--disable-sync",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--no-proxy-server",
+      "--user-data-dir=/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-markdown-built-renderer-PAeGIJ/tmp/tockteam-md-list-browser-yNbQ9n/chromium-profile",
+      "--remote-debugging-pipe",
+      "about:blank"
+    ],
+    "externalRequests": [],
+    "unexpectedLocalRequests": [],
+    "knownWarnings": [
+      "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element.",
+      "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
+    ],
+    "errors": []
+  },
+  "fixture": {
+    "extensionId": "loose-list-fixture",
+    "command": "show",
+    "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "resultId": "user-raycast:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:show",
+    "commandInfoCalls": 0,
+    "commandInfoResolved": 0,
+    "searchCalls": [],
+    "invocations": [],
+    "messages": [],
+    "extensionEvents": [],
+    "actualHostCommands": 0,
+    "baseline": {
+      "searchCalls": [
+        {
+          "term": "",
+          "options": {
+            "fuzziness": 0.5,
+            "maxSearchResultItems": 50,
+            "searchEngineId": "fuzzysort"
+          }
+        },
+        {
+          "term": "controlled markdown",
+          "options": {
+            "fuzziness": 0.5,
+            "maxSearchResultItems": 50,
+            "searchEngineId": "fuzzysort"
+          }
+        }
+      ],
+      "commandInfoCalls": 1,
+      "commandInfoResolved": 1,
+      "invocations": [
+        {
+          "actionId": "launcher-action:controlled-markdown",
+          "commandInput": {
+            "arguments": {}
+          }
+        }
+      ],
+      "messages": [
+        {
+          "type": "launching",
+          "extensionId": "loose-list-fixture",
+          "sessionId": "controlled-loose-list-session",
+          "revision": 0
+        },
+        {
+          "type": "ready",
+          "extensionId": "loose-list-fixture",
+          "sessionId": "controlled-loose-list-session",
+          "revision": 0
+        },
+        {
+          "type": "patch",
+          "extensionId": "loose-list-fixture",
+          "sessionId": "controlled-loose-list-session",
+          "revision": 1
+        }
+      ],
+      "extensionEvents": []
+    },
+    "candidate": {
+      "searchCalls": [
+        {
+          "term": "",
+          "options": {
+            "fuzziness": 0.5,
+            "maxSearchResultItems": 50,
+            "searchEngineId": "fuzzysort"
+          }
+        },
+        {
+          "term": "controlled markdown",
+          "options": {
+            "fuzziness": 0.5,
+            "maxSearchResultItems": 50,
+            "searchEngineId": "fuzzysort"
+          }
+        }
+      ],
+      "commandInfoCalls": 1,
+      "commandInfoResolved": 1,
+      "invocations": [
+        {
+          "actionId": "launcher-action:controlled-markdown",
+          "commandInput": {
+            "arguments": {}
+          }
+        }
+      ],
+      "messages": [
+        {
+          "type": "launching",
+          "extensionId": "loose-list-fixture",
+          "sessionId": "controlled-loose-list-session",
+          "revision": 0
+        },
+        {
+          "type": "ready",
+          "extensionId": "loose-list-fixture",
+          "sessionId": "controlled-loose-list-session",
+          "revision": 0
+        },
+        {
+          "type": "patch",
+          "extensionId": "loose-list-fixture",
+          "sessionId": "controlled-loose-list-session",
+          "revision": 1
+        }
+      ],
+      "extensionEvents": []
+    }
+  },
+  "scenes": {
+    "standaloneLooseList": {
+      "markdown": "- First item\n- First paragraph\n\n  Second paragraph\n- Last item\n\n`copy\nme`",
+      "baseline": {
+        "standalone": {
+          "inlineCodeText": "copy\nme",
+          "detailPresent": true,
+          "listTag": "UL",
+          "listItemTexts": [
+            "First item",
+            "First paragraphSecond paragraph",
+            "Last item"
+          ],
+          "multiParagraphItemText": "First paragraphSecond paragraph",
+          "paragraphs": [],
+          "verticalGap": null,
+          "markdownText": "First itemFirst paragraphSecond paragraphLast itemcopy\nme"
+        },
+        "nested": {
+          "selectedPanePresent": true,
+          "selectedRow": {
+            "id": "selected-row",
+            "selected": "true"
+          },
+          "detailPresent": true,
+          "outerListTag": "UL",
+          "nestedListTag": "OL",
+          "nestedItemText": "First paragraphSecond paragraph",
+          "paragraphs": [],
+          "verticalGap": null,
+          "markdownText": "Outer itemFirst paragraphSecond paragraphLast item"
+        },
+        "proof": {
+          "searchCalls": [
+            {
+              "term": "",
+              "options": {
+                "fuzziness": 0.5,
+                "maxSearchResultItems": 50,
+                "searchEngineId": "fuzzysort"
+              }
+            },
+            {
+              "term": "controlled markdown",
+              "options": {
+                "fuzziness": 0.5,
+                "maxSearchResultItems": 50,
+                "searchEngineId": "fuzzysort"
+              }
+            }
+          ],
+          "commandInfoCalls": 1,
+          "commandInfoResolved": 1,
+          "invocations": [
+            {
+              "actionId": "launcher-action:controlled-markdown",
+              "commandInput": {
+                "arguments": {}
+              }
+            }
+          ],
+          "messages": [
+            {
+              "type": "launching",
+              "extensionId": "loose-list-fixture",
+              "sessionId": "controlled-loose-list-session",
+              "revision": 0
+            },
+            {
+              "type": "ready",
+              "extensionId": "loose-list-fixture",
+              "sessionId": "controlled-loose-list-session",
+              "revision": 0
+            },
+            {
+              "type": "patch",
+              "extensionId": "loose-list-fixture",
+              "sessionId": "controlled-loose-list-session",
+              "revision": 1
+            }
+          ],
+          "extensionEvents": []
+        },
+        "servedJsSha256": "09c6bcc28ff5d28c9a7a029602dad605f47227b31c40a15b244ff1a5711aaa9e",
+        "servedCssSha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611"
+      },
+      "candidate": {
+        "standalone": {
+          "inlineCodeText": "copy me",
+          "detailPresent": true,
+          "listTag": "UL",
+          "listItemTexts": [
+            "First item",
+            "First paragraphSecond paragraph",
+            "Last item"
+          ],
+          "multiParagraphItemText": "First paragraphSecond paragraph",
+          "paragraphs": [
+            {
+              "text": "First paragraph",
+              "top": 188,
+              "bottom": 208,
+              "height": 20,
+              "display": "block",
+              "marginTop": "8px",
+              "marginBottom": "8px",
+              "clientRects": 1
+            },
+            {
+              "text": "Second paragraph",
+              "top": 216,
+              "bottom": 236,
+              "height": 20,
+              "display": "block",
+              "marginTop": "8px",
+              "marginBottom": "8px",
+              "clientRects": 1
+            }
+          ],
+          "verticalGap": 8,
+          "markdownText": "First itemFirst paragraphSecond paragraphLast itemcopy me"
+        },
+        "nested": {
+          "selectedPanePresent": true,
+          "selectedRow": {
+            "id": "selected-row",
+            "selected": "true"
+          },
+          "detailPresent": true,
+          "outerListTag": "UL",
+          "nestedListTag": "OL",
+          "nestedItemText": "First paragraphSecond paragraph",
+          "paragraphs": [
+            {
+              "text": "First paragraph",
+              "top": 188,
+              "bottom": 208,
+              "height": 20,
+              "display": "block",
+              "marginTop": "8px",
+              "marginBottom": "8px",
+              "clientRects": 1
+            },
+            {
+              "text": "Second paragraph",
+              "top": 216,
+              "bottom": 236,
+              "height": 20,
+              "display": "block",
+              "marginTop": "8px",
+              "marginBottom": "8px",
+              "clientRects": 1
+            }
+          ],
+          "verticalGap": 8,
+          "markdownText": "Outer itemFirst paragraphSecond paragraphLast item"
+        },
+        "proof": {
+          "searchCalls": [
+            {
+              "term": "",
+              "options": {
+                "fuzziness": 0.5,
+                "maxSearchResultItems": 50,
+                "searchEngineId": "fuzzysort"
+              }
+            },
+            {
+              "term": "controlled markdown",
+              "options": {
+                "fuzziness": 0.5,
+                "maxSearchResultItems": 50,
+                "searchEngineId": "fuzzysort"
+              }
+            }
+          ],
+          "commandInfoCalls": 1,
+          "commandInfoResolved": 1,
+          "invocations": [
+            {
+              "actionId": "launcher-action:controlled-markdown",
+              "commandInput": {
+                "arguments": {}
+              }
+            }
+          ],
+          "messages": [
+            {
+              "type": "launching",
+              "extensionId": "loose-list-fixture",
+              "sessionId": "controlled-loose-list-session",
+              "revision": 0
+            },
+            {
+              "type": "ready",
+              "extensionId": "loose-list-fixture",
+              "sessionId": "controlled-loose-list-session",
+              "revision": 0
+            },
+            {
+              "type": "patch",
+              "extensionId": "loose-list-fixture",
+              "sessionId": "controlled-loose-list-session",
+              "revision": 1
+            }
+          ],
+          "extensionEvents": []
+        },
+        "servedJsSha256": "b30629ad1b5a359596e51bdc36fabd27661c56490173710f558fa0eddacfed0a",
+        "servedCssSha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611"
+      }
+    },
+    "selectedRowNestedList": {
+      "markdown": "- Outer item\n  1. First paragraph\n\n     Second paragraph\n- Last item",
+      "baseline": {
+        "selectedPanePresent": true,
+        "selectedRow": {
+          "id": "selected-row",
+          "selected": "true"
+        },
+        "detailPresent": true,
+        "outerListTag": "UL",
+        "nestedListTag": "OL",
+        "nestedItemText": "First paragraphSecond paragraph",
+        "paragraphs": [],
+        "verticalGap": null,
+        "markdownText": "Outer itemFirst paragraphSecond paragraphLast item"
+      },
+      "candidate": {
+        "selectedPanePresent": true,
+        "selectedRow": {
+          "id": "selected-row",
+          "selected": "true"
+        },
+        "detailPresent": true,
+        "outerListTag": "UL",
+        "nestedListTag": "OL",
+        "nestedItemText": "First paragraphSecond paragraph",
+        "paragraphs": [
+          {
+            "text": "First paragraph",
+            "top": 188,
+            "bottom": 208,
+            "height": 20,
+            "display": "block",
+            "marginTop": "8px",
+            "marginBottom": "8px",
+            "clientRects": 1
+          },
+          {
+            "text": "Second paragraph",
+            "top": 216,
+            "bottom": 236,
+            "height": 20,
+            "display": "block",
+            "marginTop": "8px",
+            "marginBottom": "8px",
+            "clientRects": 1
+          }
+        ],
+        "verticalGap": 8,
+        "markdownText": "Outer itemFirst paragraphSecond paragraphLast item"
+      }
+    }
+  },
+  "checks": {
+    "baselineFailureWitnessedInBothScenes": true,
+    "candidateStandaloneDistinctParagraphs": true,
+    "candidateSelectedNestedDistinctParagraphs": true,
+    "rootSearchAndInstalledCommandObservedInBothPhases": false,
+    "noExternalRequests": true,
+    "inlineCodeLineEnding": true
+  },
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true,
+    "profileIdentityPreserved": true,
+    "profileRemoved": true,
+    "privateTmpRemoved": true,
+    "runRootRemoved": true,
+    "inputsUnchanged": true,
+    "recipesUnchanged": true
+  },
+  "errors": [
+    "Root search or the controlled installed-command handoff was not observed in both phases"
+  ],
+  "resultPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/md-code.noindex-Z5Koxe/browser-result.json"
+}

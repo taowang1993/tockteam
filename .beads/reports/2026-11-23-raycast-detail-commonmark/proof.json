@@ -1,0 +1,202 @@
+{
+  "listSource": "bc2420bb08df1c1f90fc7824e834a2c0e9af5856",
+  "normalMacAppLaunched": false,
+  "physicalKeyboardOrSpeechObserved": false,
+  "builtRenderer": {
+    "controlledSearchCommand": true,
+    "standaloneGapCssPixels": 8,
+    "selectedRowGapCssPixels": 8,
+    "singleSpaceInMultilineCodeSpan": true,
+    "observedProcesses": 5,
+    "fullObservedGroupStopped": true,
+    "unexpectedRequests": 0
+  },
+  "originalChecks": {
+    "preliminarySurvey": {
+      "resultSHA256": "d0a3b17187f5baeb4c81fd016542ca5b70ac6f35daeece5eadd3997e76b857b9",
+      "supervisor": "run-markdown-static-survey-gCcM5r",
+      "apparentDifferences": 34,
+      "report": "The first survey used a text heuristic for raw HTML and treated layout line feeds from the reference serializer as text. A syntax-tree classification and stricter text comparison isolated four code span differences."
+    },
+    "firstRelatedSuite": "Two artwork suites could not load the skins plugin from the abbreviated source copy. Both ran in the complete nine-file retry.",
+    "firstBrowserPreflight": "A mistyped Chromium digest stopped startup. The verified digest from the earlier pinned renderer run was used before launching.",
+    "firstBrowserFixture": "Both scenes rendered. The checker expected an array for empty command arguments. The launcher supplies a name-to-value object. The second run verified the observed shape."
+  },
+  "product": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "staticExamples": {
+    "counts": {
+      "all": 652,
+      "static": 449,
+      "excluded": 203,
+      "beforeMatched": 445,
+      "afterMatched": 449
+    },
+    "beforeFailed": [
+      335,
+      337,
+      640,
+      641
+    ],
+    "afterFailed": []
+  },
+  "packageWithInstalledCheck": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "listExamples": {
+    "count": 74,
+    "oldFailures": [
+      254,
+      256,
+      258,
+      259,
+      262,
+      263,
+      264,
+      270,
+      271,
+      273,
+      274,
+      277,
+      286,
+      287,
+      288,
+      290,
+      307,
+      316,
+      317,
+      319,
+      324,
+      325
+    ],
+    "countFixed": 22,
+    "newFailures": 0,
+    "measured": [
+      "list kind",
+      "starting number",
+      "nesting",
+      "direct paragraph count per item"
+    ]
+  },
+  "sourceTypecheck": {
+    "typescript": "6.0.3",
+    "projectFiles": 1636,
+    "diagnostics": 0,
+    "candidates": [
+      "src/user-raycast-detail-markdown.ts",
+      "tests/user-raycast-detail-markdown.test.ts"
+    ],
+    "base": "bc2420bb08df1c1f90fc7824e834a2c0e9af5856"
+  },
+  "tests": {
+    "listBefore": {
+      "passed": 11,
+      "failed": 2
+    },
+    "listAfter": {
+      "passed": 13,
+      "failed": 0
+    },
+    "codeBefore": {
+      "passed": 13,
+      "failed": 3
+    },
+    "codeAfter": {
+      "passed": 16,
+      "failed": 0
+    },
+    "relatedIncludingTargeted": {
+      "passed": 92,
+      "failed": 0
+    }
+  },
+  "review": {
+    "axes": [
+      "simplification",
+      "security and hardening",
+      "performance"
+    ],
+    "independentMaterialFindings": 0
+  },
+  "evidence": {
+    "source-commit.json": {
+      "bytes": 10460,
+      "sha256": "de6b98a7b2cc5eecce493d830173caa465825cf1ddcd12eb87f8f4cd58d5ff95",
+      "path": "evidence/source-commit.json"
+    },
+    "list-commit.json": {
+      "bytes": 5822,
+      "sha256": "7257ea36db03ce47918752f71e8ae71a6a988847768aaa5ec03629a20db4c1ea",
+      "path": "evidence/list-commit.json"
+    },
+    "list-examples.json": {
+      "bytes": 6737,
+      "sha256": "41f9cb30f76a55cb8ebb5687725701faf1df746e2e1c0f34614f4dd23af7cbcf",
+      "path": "evidence/list-examples.json"
+    },
+    "static-examples.json": {
+      "bytes": 77641,
+      "sha256": "f1a45f2d51f3f1230d9a469320f2f16aec44740e122c16a2cedd8839d48da11c",
+      "path": "evidence/static-examples.json"
+    },
+    "renderer-build.json": {
+      "bytes": 895,
+      "sha256": "318ecab7b4d7365e86eb1dbecc83af80d049de336af4ab48f4e6b1c703160588",
+      "path": "evidence/renderer-build.json"
+    },
+    "renderer-observations.json": {
+      "bytes": 19989,
+      "sha256": "15807c870596395c375a543cd1525d015ea3206f5cda5f4aa33728bbf05e58ea",
+      "path": "evidence/renderer-observations.json"
+    },
+    "renderer-run.json": {
+      "bytes": 3771,
+      "sha256": "65b43a7884455305abf7f231bb5fad272a8eace43f69ed48122ff19a85d9fe5f",
+      "path": "evidence/renderer-run.json"
+    },
+    "initial-invocation-record.json": {
+      "bytes": 20090,
+      "sha256": "284278a39b476a66ef4ddd136a1211f6fa4f9cb505cefbd6bc7249b91b79b05f",
+      "path": "evidence/initial-invocation-record.json"
+    },
+    "list-red.tap.gz": {
+      "path": "evidence/list-red.tap.gz",
+      "bytes": 1502,
+      "sha256": "1ea1673ac0b59673b35664861129cc95a4087c276e14b3cc70a604168ed051b8",
+      "originalSHA256": "567ae253e665e76f4f3dfb180f1334c5c93dc0974b9ddcf957eabc5190b3c7af",
+      "originalBytes": 6182
+    },
+    "list-green.tap.gz": {
+      "path": "evidence/list-green.tap.gz",
+      "bytes": 880,
+      "sha256": "a3ae39b4ce4533874888f4f34891915b083ad9af0d0db380f426211279cfa9b3",
+      "originalSHA256": "d41bad40319cb14c3bcf1488be741d55288715e055ea96809ef7d9e209fb86ce",
+      "originalBytes": 3245
+    },
+    "code-red.tap.gz": {
+      "path": "evidence/code-red.tap.gz",
+      "bytes": 1516,
+      "sha256": "db76b861915030946ce20d5cf4c19e86fadeae32233a8012f7bd64be4000cf8d",
+      "originalSHA256": "4e60a1ae4d96dff2ffb80a5abb51c2ac6fc7a36ef47c37a9e335ed901c7aac2e",
+      "originalBytes": 7726
+    },
+    "code-green.tap.gz": {
+      "path": "evidence/code-green.tap.gz",
+      "bytes": 959,
+      "sha256": "98e17a0c52fe2e4c12dbf68f7fce3bd1917da182ed4c829da2f235d4f16e11f7",
+      "originalSHA256": "a10afbf1ee214b7893245533c5109d2b6000f36c619bbb0ea29081f7e75d557b",
+      "originalBytes": 3801
+    },
+    "related.tap.gz": {
+      "path": "evidence/related.tap.gz",
+      "bytes": 4417,
+      "sha256": "16a3cb6f7e7b955a14322ecf57f6f3545b056cd3dbeea30796956ba964c1f18e",
+      "originalSHA256": "c5c2ca6f65f34665c8d4936eed697b2aa10a02a771eb04ad6bb15f684bb30083",
+      "originalBytes": 22167
+    },
+    "initial-related.tap.gz": {
+      "path": "evidence/initial-related.tap.gz",
+      "bytes": 4515,
+      "sha256": "d667aaf54944fb098389fd11d2e9e6b5ab107193e133dd7428986d2fb31f6240",
+      "originalSHA256": "ed7e9ac759357a29fde5e83fbd1714c1aac8adbf090681bdbe810ef5df8fb86c",
+      "originalBytes": 23790
+    }
+  }
+}

@@ -4650,6 +4650,20 @@
         "sha256": "16e5bc8e078ea1858f6481c49185c21c3dee08be69f4dbb3a8bc85c9cb3dcaf2"
       },
       "observation": "The packaged SDK and native helper exposed a stale-target refusal from a test-owned process. The permission-denied response remains open."
+    },
+    "commonmark-list-and-code-span-semantics": {
+      "tier": "source-and-built-renderer",
+      "status": "partial",
+      "sourceRevision": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+      "clauses": [
+        16
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-detail-commonmark/proof.json",
+        "bytes": 6408,
+        "sha256": "f9884bba79505eddbefc949f5553f2e1f50ad5a8a26f7850462fb07bdbba5fc2"
+      },
+      "observation": "The built launcher preserved loose-list paragraph boundaries in standalone and selected Details and normalized inline-code line endings. The renderer matched all 449 static CommonMark examples under the documented comparison scope."
     }
   },
   "clauses": [
@@ -5742,7 +5756,8 @@
       },
       "otherReceipts": [
         "detail-markdown-progress-while-updating",
-        "packaged-detail-loading-and-worker-callbacks"
+        "packaged-detail-loading-and-worker-callbacks",
+        "commonmark-list-and-code-span-semantics"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16586,6 +16601,14 @@
     "totalClauses": 131,
     "clauseGroups": 37,
     "physicalKeyboardAndSpokenVoiceOverComplete": false,
-    "fullGoalAccepted": false
+    "fullGoalAccepted": false,
+    "latestProductSource": {
+      "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+      "receipts": [
+        "commonmark-list-and-code-span-semantics"
+      ],
+      "signedMacPackageAt": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+      "installedAtThisSource": false
+    }
   }
 }

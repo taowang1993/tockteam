@@ -1,0 +1,409 @@
+{
+  "commonmark": "0.31.2",
+  "source": "https://spec.commonmark.org/0.31.2/spec.json",
+  "sha256": "d431b29d97b6f73e69d547109cf5081578fac931e72afe95639ebe766c1b2a20",
+  "comparisons": [
+    "list kind",
+    "starting number",
+    "nesting",
+    "direct paragraph count per item"
+  ],
+  "examples": 74,
+  "baselineFailures": [
+    254,
+    256,
+    258,
+    259,
+    262,
+    263,
+    264,
+    270,
+    271,
+    273,
+    274,
+    277,
+    286,
+    287,
+    288,
+    290,
+    307,
+    316,
+    317,
+    319,
+    324,
+    325
+  ],
+  "candidateFailures": [],
+  "rows": [
+    {
+      "example": 253,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 254,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 255,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 256,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 257,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 258,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 259,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 260,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 261,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 262,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 263,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 264,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 265,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 266,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 267,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 268,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 269,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 270,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 271,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 272,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 273,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 274,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 275,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 276,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 277,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 278,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 279,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 280,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 281,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 282,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 283,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 284,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 285,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 286,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 287,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 288,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 289,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 290,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 291,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 292,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 293,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 294,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 295,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 296,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 297,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 298,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 299,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 300,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 301,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 302,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 303,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 304,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 305,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 306,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 307,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 308,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 309,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 310,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 311,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 312,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 313,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 314,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 315,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 316,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 317,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 318,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 319,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 320,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 321,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 322,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 323,
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "example": 324,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 325,
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "example": 326,
+      "baseline": true,
+      "candidate": true
+    }
+  ]
+}
