@@ -5013,6 +5013,24 @@
       },
       "observation": "Two matching builds and 150 matching signed distribution files. 7,607 distinct tests passed, 0 failed and 49 were skipped.",
       "limit": "Physical keyboard, spoken VoiceOver and the native date popover remain open."
+    },
+    "signed-date-popup-placement-on-mac": {
+      "tier": "signed-Mac-desktop",
+      "status": "verified-in-listed-scenes",
+      "sourceRevision": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        28,
+        29,
+        30,
+        42
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-signed-date-controls/proof.json",
+        "bytes": 2712,
+        "sha256": "dd9ae8d53495edbe071f9c160134df1aa6dd5203c0f48673c33bef564668f2f5"
+      },
+      "observation": "Three date popups below their controls, two Form callbacks, two PickDate callbacks and normal quit.",
+      "limit": "Direct signed app with a temporary extension installation. Physical input, VoiceOver and the native picker remain open."
     }
   },
   "clauses": [
@@ -6895,7 +6913,8 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "earlier-desktop-date-appearances",
-          "current-installed-date-controls"
+          "current-installed-date-controls",
+          "signed-date-popup-placement-on-mac"
         ]
       },
       "installed": {
@@ -6968,7 +6987,8 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "earlier-desktop-date-appearances",
-          "current-installed-date-controls"
+          "current-installed-date-controls",
+          "signed-date-popup-placement-on-mac"
         ]
       },
       "installed": {
@@ -7039,7 +7059,8 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "earlier-desktop-date-appearances",
-          "current-installed-date-controls"
+          "current-installed-date-controls",
+          "signed-date-popup-placement-on-mac"
         ]
       },
       "installed": {
@@ -7867,7 +7888,8 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-installed-date-controls"
+          "current-installed-date-controls",
+          "signed-date-popup-placement-on-mac"
         ]
       },
       "installed": {
@@ -17103,7 +17125,8 @@
       "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
       "receipts": [
         "date-field-popup-placement",
-        "signed-date-popup-placement"
+        "signed-date-popup-placement",
+        "signed-date-popup-placement-on-mac"
       ],
       "signedMacPackageAt": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
       "installedAtThisSource": false
@@ -17362,7 +17385,13 @@
         "path": ".beads/reports/2026-11-24-raycast-date-popup-release/proof.json",
         "sha256": "3fe80ca9a2ea9dc94ac1daf0a56340f217ff60c58389f783b23177a813cfebc0",
         "bytes": 11492
-      }
+      },
+      "signedDesktop": {
+        "path": ".beads/reports/2026-11-24-raycast-signed-date-controls/proof.json",
+        "bytes": 2712,
+        "sha256": "dd9ae8d53495edbe071f9c160134df1aa6dd5203c0f48673c33bef564668f2f5"
+      },
+      "normalExit": true
     }
   }
 }

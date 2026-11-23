@@ -1,0 +1,81 @@
+{
+  "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "packageReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+    "bytes": 46972,
+    "sha256": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "677926925",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46972",
+      "mtimeNs": "1795464655964025816",
+      "ctimeNs": "1795464655964025816"
+    }
+  },
+  "asar": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6",
+  "bundle": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+  "app": "direct signed private macOS app",
+  "extension": "first-party extension installed in a temporary profile",
+  "disposableAppInstallation": false,
+  "geometry": [
+    {
+      "control": "When Date Expression",
+      "gapCssPixels": 13,
+      "focus": true,
+      "screenshot": "images/packaged-date-expression.png"
+    },
+    {
+      "control": "Show Calendar for When",
+      "gapCssPixels": 14,
+      "focus": false,
+      "screenshot": "images/packaged-date-calendar.png"
+    },
+    {
+      "control": "Date and Time Date Expression",
+      "gapCssPixels": 13,
+      "focus": true,
+      "screenshot": "images/packaged-pick-date-suggestions.png"
+    }
+  ],
+  "actualBounds": {
+    "x": 0,
+    "y": 33,
+    "width": 1280,
+    "height": 840
+  },
+  "emulatedViewport": {
+    "width": 1512,
+    "height": 949,
+    "deviceScaleFactor": 2
+  },
+  "callbacks": {
+    "afterCancel": 2,
+    "afterTomorrow": 3,
+    "afterNoDate": 4
+  },
+  "formCallbacks": 2,
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "focusedWindows": [
+    0,
+    0
+  ],
+  "originalProcessesRetired": 100,
+  "physicalInput": false,
+  "spokenVoiceOver": false,
+  "systemDatePopover": false,
+  "evidence": {
+    "evidence/date-controls.json": "75ac2068bd9c5778315d07480b0dcbc5290540344c2e6b3854f810008fa321da",
+    "evidence/terminal.json": "7eb9f1030f650609df6368ee49674c49b9e22206cafdbde04c2cd1071651f6da",
+    "evidence/cleanup.json": "92b0f339caa810ab4d38c7f58da6ce56fcd6e83f1a7c4cb6db9e2ddaec0c3898",
+    "evidence/signed-input.json": "3273a6a914d007c9597a0c9f2cc50470bfc8e22dac06b6e7bc0b1ac7dbda7b1f",
+    "images/packaged-date-expression.png": "7cdf0ae8e53524cd3c7f9e1e7293e172f0253658b516b228333dc94f1617ab7d",
+    "images/packaged-date-calendar.png": "ea937de0ea90c56a61cdf48c469d16557f8e7f8821eae7f5ca9f996a3b362663",
+    "images/packaged-pick-date-suggestions.png": "34c6014b2606ed162cf3c4eb581d591a01145009797afd65653c55233e4ca6e5"
+  }
+}

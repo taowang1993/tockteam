@@ -1,0 +1,19 @@
+{
+  "source": "/private/tmp/raycast-packaged-desktop.noindex-N4sMiS",
+  "retained": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/verified-signed-date-session",
+  "retiredProfileEntries": 1368,
+  "scopeTmpRemoved": true,
+  "processSupervisor": 52,
+  "processApp": 60,
+  "uniqueProcesses": 100,
+  "normal": {
+    "code": 0,
+    "signal": null
+  },
+  "sourceSealed": true,
+  "images": [
+    "packaged-date-calendar.png",
+    "packaged-date-expression.png",
+    "packaged-pick-date-suggestions.png"
+  ]
+}

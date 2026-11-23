@@ -1,0 +1,117 @@
+{
+  "schema": "tockteam-a8a7-inactive-date-controls-archived-binding/v1",
+  "productCommit": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "packageProof": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+    "bytes": 46972,
+    "sha256": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "677926925",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46972",
+      "mtimeNs": "1795464655964025816",
+      "ctimeNs": "1795464655964025816"
+    }
+  },
+  "buildReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/receipts-cow/accepted-build-input.json",
+    "bytes": 121256,
+    "sha256": "49168db8af9b32d37061da543b50999d4a9ab2d5f9d6f6cd5798686006d56757",
+    "identity": {
+      "dev": "16777234",
+      "ino": "677334250",
+      "uid": "501",
+      "mode": "33188",
+      "size": "121256",
+      "mtimeNs": "1795464085992590059",
+      "ctimeNs": "1795464085992590059"
+    }
+  },
+  "sourceArchiveGitBlobReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/receipts-cow/prepared.json",
+    "bytes": 459086,
+    "sha256": "fc6b0e2c760dd4b509c46289df17072b6a7503cd7ee736bc46584075ab9b1d30",
+    "identity": {
+      "dev": "16777234",
+      "ino": "677331016",
+      "uid": "501",
+      "mode": "33188",
+      "size": "459086",
+      "mtimeNs": "1795463831259499014",
+      "ctimeNs": "1795463831259499014"
+    }
+  },
+  "expectedAsarSha256": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6",
+  "expectedBundleSha256": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+  "expectedNativeSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+  "app": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app",
+    "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "asarPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6",
+    "nativePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+    "bundleSha256": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741"
+  },
+  "fixture": {
+    "installationId": "legacy",
+    "digest": "459d22e89ae9f0df66cd733f48340ca082305ee15c3a329c6140d8c585a97b6d",
+    "command": "date-controls",
+    "title": "Packaged Date Proof",
+    "extensionTitle": "Packaged Date Proof Fixture",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "688fa0d5d437d6a2f6921cbccd549dbc846b23f9af9765c4af1992bfae7c6695",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 1527
+    }
+  },
+  "safety": {
+    "showInactive": true,
+    "focusable": false,
+    "mockKeychainFirst": true,
+    "appScopedAutomationOnly": true,
+    "globalInput": false,
+    "nativeDatePopover": false,
+    "homePreserved": true,
+    "disposableAppInstallation": false,
+    "sourceApp": "signed archived package app"
+  },
+  "outputRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-date/archived-date-v1/run-a8a7-7bf1ae9e1a8f-v3/output",
+  "tempRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-date/archived-date-v1/run-a8a7-7bf1ae9e1a8f-v3/tmp",
+  "scopePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-date/archived-date-v1/run-a8a7-7bf1ae9e1a8f-v3/scope.json",
+  "scopeSha256": "1419faec4eed3c59a45018c6c91a4b82ec9f10a448e4f905ff03955fc4fc1460",
+  "invocation": [
+    "/usr/bin/env",
+    "-i",
+    "HOME=/Users/taowang",
+    "PATH=/usr/bin:/bin",
+    "LANG=C",
+    "LC_ALL=C",
+    "NODE_DISABLE_COMPILE_CACHE=1",
+    "__CF_USER_TEXT_ENCODING=0x1F5:0x0:0x52",
+    "TMPDIR=/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-date/archived-date-v1/run-a8a7-7bf1ae9e1a8f-v3/tmp",
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-date/archived-date-v1/run-a8a7-7bf1ae9e1a8f-v3/scope.json",
+    "1419faec4eed3c59a45018c6c91a4b82ec9f10a448e4f905ff03955fc4fc1460"
+  ],
+  "driver": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-date/archived-date-v1/run-a8a7-7bf1ae9e1a8f-v3/driver/scripts/raycast-packaged-desktop-proof.mjs",
+    "sha256": "2457ba0855ef8bb7be9e9aa598b73fcd538f1169d58ec3451227dc74f2a8f05b",
+    "helper": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-date/archived-date-v1/run-a8a7-7bf1ae9e1a8f-v3/driver/scripts/raycast-archived-date-package.mjs",
+      "sha256": "1254eddaca8fc52dc31fce1d4d09e335983bff58a989ae94369196df39c76556"
+    },
+    "dateScene": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-date/archived-date-v1/run-a8a7-7bf1ae9e1a8f-v3/driver/scripts/raycast-date-controls-proof-scene.mjs",
+      "sha256": "1f9f11d1057daee485a57b635b12184f01df570d901a2e268f457ed551a82523",
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/scripts/raycast-date-controls-proof-scene.mjs",
+      "sourceSha256": "6234376d92bdca042a86caba7095ce8bccd83174800d148e0990cf48362892fb"
+    }
+  }
+}
