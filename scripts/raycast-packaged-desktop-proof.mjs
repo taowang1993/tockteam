@@ -6,6 +6,7 @@ import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSyn
 import { dirname, isAbsolute, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import { readArchivedMatrixPackage } from './raycast-archived-matrix-package.mjs'
 import { SKIN_ID } from '../plugins/skins/src/skin-ids.ts'
 import { CdpPage, launchPackaged, freePort, waitFor, resolvePackagedLaunchEnvironment, smokeEnvironment } from './launcher-packaged-smoke.mjs'
 import { armInstalledBeforeEntry, installInstalledPrimaryPlacement, collectInstalledProcesses } from './tocktutor-installed-proof.mjs'
@@ -409,9 +410,15 @@ export async function verifyPackagedSymbolJobs(path, expectedSha256) {
 }
 export function readPrivateMacProof(path, expectedSha256, options = {}) {
   const root=dirname(path)
-  assert.ok(dirname(root)===join(repo,'.cache')&&/^raycast-private-mac-package\.noindex-[A-Za-z0-9]+$/u.test(root.split('/').at(-1))&&path===join(root,'result.json'),'Require a private package proof')
-  assert.equal(fileHash(path),expectedSha256,'Private package proof changed')
-  const proof=read(path)
+  const localPackage=dirname(root)===join(repo,'.cache')&&/^raycast-private-mac-package\.noindex-[A-Za-z0-9]+$/u.test(root.split('/').at(-1))&&path===join(root,'result.json')
+  let proof
+  if(localPackage){
+    assert.equal(fileHash(path),expectedSha256,'Private package proof changed')
+    proof=read(path)
+  }else{
+    assert.equal(options.archivedMatrix,true,'Require a private package proof')
+    proof=readArchivedMatrixPackage(path,expectedSha256)
+  }
   const signedCopy=proof.schema==='private-mac-signed-copy/v1'
   if(proof.schema===undefined)assert.equal(proof.built,true)
   else {
@@ -706,7 +713,11 @@ async function main(){
   const ownedFilePickerInputSnapshot=ownedFilePickerOnly?ownedFilePickerScene.snapshotOwnedFilePickerInputs(ownedFilePickerInputRoot):undefined
   const keyboardSessionInputSnapshot=keyboardSessionOnly?keyboardSessionScene.snapshotKeyboardSessionInput():undefined
   let setupOwnership
-  const pkg=readPrivateMacProof(values['package-proof'],values['package-proof-sha256'],{requireBundleSeal:disposableInstalled||signedCommandScene||systemUrlPermissionOnly||nativeSVGArtworkOnly,requireSigned:nativeSVGArtworkOnly||savedMenuRestoreOnly||signedCommandScene||bundledInstalledOnly||reviewedInstalled||installedIconEditor||systemUrlPermissionOnly}),sourceAsar=pkg.inspection.appPath,asarSha256=fileHash(sourceAsar),sourceNative=join(pkg.privateApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node'),nativeSha256=fileHash(sourceNative),binding=savedMenuRestoreOnly||systemUrlPermissionOnly?undefined:resolvePlaywrightBinding(values['playwright-module'])
+  const pkg=readPrivateMacProof(values['package-proof'],values['package-proof-sha256'],{
+    archivedMatrix:bundledInstalledOnly||reviewedInstalledOnly||reviewedInstalledGuardsOnly||reviewedInstalledColorMenuOnly,
+    requireBundleSeal:disposableInstalled||signedCommandScene||systemUrlPermissionOnly||nativeSVGArtworkOnly,
+    requireSigned:nativeSVGArtworkOnly||savedMenuRestoreOnly||signedCommandScene||bundledInstalledOnly||reviewedInstalled||installedIconEditor||systemUrlPermissionOnly,
+  }),sourceAsar=pkg.inspection.appPath,asarSha256=fileHash(sourceAsar),sourceNative=join(pkg.privateApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node'),nativeSha256=fileHash(sourceNative),binding=savedMenuRestoreOnly||systemUrlPermissionOnly?undefined:resolvePlaywrightBinding(values['playwright-module'])
   execFileSync('/usr/bin/codesign',['--verify','--deep','--strict',pkg.privateApp],{timeout:60000})
   const applicationHelperRelative='Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper'
   const sourceApplicationHelperSha256=scene==='owned-open-with'?fileHash(join(pkg.privateApp,applicationHelperRelative)):undefined

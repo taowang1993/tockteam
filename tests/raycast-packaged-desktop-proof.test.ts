@@ -1302,6 +1302,7 @@ test('packaged bundled inputs read identities only for reviewed archive digests'
     '1279e9013ab68aca2f524ca237dc8e179bf79602438081d7edb3b8b05a4026e2',
     'bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189',
     '14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909',
+    '04052767354940929efd54d352dda33b2ef7175b50e04b61134a44abdbc41862',
   ]) {
     assert.throws(() => readBundledInstalledInputs(app, sha256), { code: 'ENOENT' })
   }
@@ -1504,6 +1505,14 @@ test('reviewed installed verification admits the current signed package and its 
       color: { beforeLine: 109381, nativeLine: 109384 },
       notion: { beforeLine: 25432, startLine: 33849 },
     },
+    {
+      proof: 'cff561ddd931bb407bc96cdfe94467f9478c0f0eaddfe6cc52deccd68e5a0119',
+      asar: '04052767354940929efd54d352dda33b2ef7175b50e04b61134a44abdbc41862',
+      main: '4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274',
+      bundle: 'ed2ef308c3d454625436a5cc888182d09862af2f3d6b65d08e55e0e92d74aaad',
+      color: { beforeLine: 109381, nativeLine: 109384 },
+      notion: { beforeLine: 25432, startLine: 33849 },
+    },
   ]
   for (const { proof, asar, main, bundle, color, notion } of packages) {
     const pkg = { bundle: { sha256: bundle }, inspection: { main: { sha256: main } } }
@@ -1517,6 +1526,37 @@ test('reviewed installed verification admits the current signed package and its 
       assert.throws(() => assertReviewedInstalledPackage({ ...pkg, inspection: { main: { sha256: 'f'.repeat(64) } } }, asar, expected), /reviewed Main/u)
     }
   }
+})
+
+test('only the four installed command scenes accept the archived matrix receipt location', t => {
+  if (process.platform !== 'darwin') return t.skip('Mac package verifier')
+  const folder = mkdtempSync(join(repo, '.cache/archived-command-matrix.noindex-'))
+  t.after(() => rmSync(folder, { recursive: true, force: true }))
+  const path = join(folder, 'package-result.json')
+  const digest = 'cff561ddd931bb407bc96cdfe94467f9478c0f0eaddfe6cc52deccd68e5a0119'
+  const run = (...sceneFlags: string[]) => spawnSync(process.execPath, [
+    resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--disposable-installed', '--single-install', ...sceneFlags,
+    '--package-proof=' + path, '--package-proof-sha256=' + digest,
+  ], { encoding: 'utf8', timeout: 5000 })
+  assert.equal(existsSync(path), false)
+  for (const flags of [
+    ['--bundled-installed-only'],
+    ['--reviewed-installed-only', '--reviewed-runtime-approved'],
+    ['--reviewed-installed-guards-only', '--reviewed-runtime-approved'],
+    ['--reviewed-installed-color-menu-only', '--reviewed-runtime-approved'],
+  ]) {
+    const result = run(...flags)
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /ENOENT/u, flags.join(' '))
+  }
+  const separate = run('--reviewed-installed-notion-default-only', '--reviewed-runtime-approved')
+  assert.equal(separate.status, 1)
+  assert.match(separate.stderr, /Require a private package proof/u)
+  writeFileSync(path, '{"built":true}')
+  assert.throws(() => readPrivateMacProof(path, digest, { archivedMatrix: true }), /proof changed/u)
+  const replacement = createHash('sha256').update(readFileSync(path)).digest('hex')
+  assert.throws(() => readPrivateMacProof(path, replacement, { archivedMatrix: true }), /reviewed archived matrix receipt/u)
 })
 
 test('reviewed installed verification keeps historical and current package scopes separate', () => {
