@@ -1,0 +1,262 @@
+{
+  "source": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "version": "0.1.14",
+  "archiveSHA256": "6e37b4cc33971ea4a1b1044a8ac705b8b53f97e9d6089fccff988ae04292f170",
+  "renderer": "Shipped preload, local Electron send adapter",
+  "memberDigests": {
+    "user-raycast-alert-preload.cjs": "a490c6e963892431740bdb8a237e3b60cebab37684a8b30a27699dc285bde6fa",
+    "main.js": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274",
+    "user-raycast-alert-preload.cjs.map": "10f41b0f2fac359f5d985b7866aa6a6b569ecd6b4bc5923553d58a16518618f5"
+  },
+  "mainSourceMapFromReproducibleBuild": "311c03adc550c91d11cbb948a4ba9f49266284b28f511026ccdf76961735845f",
+  "mappedSources": {
+    "src/user-raycast-alert-document.ts": "5fe2f253e338c6a3b5487a6855db02a8e984dcd9e9fec19ffbc5a7c003245b19",
+    "src/user-raycast-desktop-alert.ts": "ac2fbba8a9782906c8c5fe09abb6b69fa8363b38037dc1dea5388b8c095ce543",
+    "src/user-raycast-alert-contract.ts": "fa189c478eee555bd0d4a8f3b95736e0e0a65d3abdc4b999cdce5e10813129f5",
+    "src/user-raycast-alert-session.ts": "9b6562b0706ff13c9671b7293398c60e8e0a886566191e4b272ee66ab04e7750",
+    "src/user-raycast-alert-choices.ts": "6090f8f01425542f265c31b72fadae3d685acad879cc0e8aadc0fcd3cc74cdd8",
+    "src/user-raycast-alert-choice.ts": "615cd395745e77d8f1cf7c95303f309d4389abf8c817aed4061ffcaeeb91e488",
+    "src/launcher-proof-mode.ts": "164d4d8783d9f2a222f81b9525d180eb5bb68c6dd05bfa2d6d28a64620e89802",
+    "src/launcher-theme.ts": "2354ac38b8a4238ddf26042444ef12cfb84e32302efabe812f0ea9921c77166a",
+    "src/user-raycast-alert-preload.ts": "b0991fbe842e06c6589648bdbdfa5e5c00e1f80f124335a8878291bef72eca6b",
+    "src/user-raycast-alert-renderer.ts": "89641c78980c3969c0d2b48610bf0eb45ca6837549c54c10ef0242202e24e75b",
+    "src/user-raycast-alert-art-renderer.ts": "260576ed2b8a1ee7ba009833027fd89a85e034127b3a65f0ae889758fa670dab"
+  },
+  "fixtureDigest": "e46041f3b0dec5a26c0899776d5ab1e1cadfb0499b05b2e8c4f977feae21d042",
+  "foregroundInput": false,
+  "voiceOverSpeech": false,
+  "observations": [
+    {
+      "id": "session-dark",
+      "mode": "dark",
+      "plan": "dismiss-remember",
+      "ax": {
+        "role": "dialog",
+        "name": "Session Confirmation",
+        "description": "Choose an option to record a private result.",
+        "modal": {
+          "type": "boolean",
+          "value": true
+        },
+        "controls": [
+          "Dismiss Choice",
+          "Confirm Choice",
+          "Do Not Show This Message Again"
+        ],
+        "checkboxStates": [
+          {
+            "type": "tristate",
+            "value": "false"
+          },
+          {
+            "type": "tristate",
+            "value": "false"
+          },
+          {
+            "type": "tristate",
+            "value": "true"
+          },
+          {
+            "type": "tristate",
+            "value": "false"
+          },
+          {
+            "type": "tristate",
+            "value": "true"
+          }
+        ]
+      },
+      "initialFocus": {
+        "id": "alert-primary",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(27, 27, 27)"
+      },
+      "focusTrace": [
+        {
+          "id": "alert-primary",
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(27, 27, 27)"
+        },
+        {
+          "id": "alert-remember",
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(255, 255, 255)"
+        },
+        {
+          "id": "alert-primary",
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(27, 27, 27)"
+        },
+        {
+          "id": "alert-dismiss",
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(224, 224, 224)"
+        },
+        {
+          "id": "alert-remember",
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(255, 255, 255)"
+        },
+        {
+          "id": "alert-dismiss",
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(224, 224, 224)"
+        }
+      ],
+      "answer": {
+        "channel": "tocklauncher:user-raycast-alert-choice",
+        "answer": {
+          "confirmed": false,
+          "remember": true
+        }
+      }
+    },
+    {
+      "id": "session-light",
+      "mode": "light",
+      "plan": "primary",
+      "ax": {
+        "role": "dialog",
+        "name": "Session Confirmation",
+        "description": "Choose an option to record a private result.",
+        "modal": {
+          "type": "boolean",
+          "value": true
+        },
+        "controls": [
+          "Dismiss Choice",
+          "Confirm Choice",
+          "Do Not Show This Message Again"
+        ],
+        "checkboxStates": [
+          {
+            "type": "tristate",
+            "value": "false"
+          }
+        ]
+      },
+      "initialFocus": {
+        "id": "alert-primary",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(255, 255, 255)"
+      },
+      "focusTrace": [
+        {
+          "id": "alert-primary",
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(255, 255, 255)"
+        }
+      ],
+      "answer": {
+        "channel": "tocklauncher:user-raycast-alert-choice",
+        "answer": {
+          "confirmed": true,
+          "remember": false
+        }
+      }
+    },
+    {
+      "id": "destructive",
+      "mode": "dark",
+      "plan": "escape",
+      "ax": {
+        "role": "dialog",
+        "name": "Remove Test Item?",
+        "description": "Choose whether to remove the test item.",
+        "modal": {
+          "type": "boolean",
+          "value": true
+        },
+        "controls": [
+          "Keep Item",
+          "Remove Item"
+        ],
+        "checkboxStates": []
+      },
+      "initialFocus": {
+        "id": "alert-dismiss",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(224, 224, 224)"
+      },
+      "focusTrace": [
+        {
+          "id": "alert-dismiss",
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(224, 224, 224)"
+        }
+      ],
+      "answer": {
+        "channel": "tocklauncher:user-raycast-alert-choice",
+        "answer": {
+          "confirmed": false,
+          "remember": false
+        }
+      }
+    }
+  ],
+  "rememberedChoice": {
+    "shown": 1,
+    "requests": 3,
+    "results": [
+      false,
+      false,
+      false
+    ],
+    "begins": 1,
+    "ends": 1,
+    "repeatedRequest": "alert-2",
+    "reopenedSession": "reopened-keyboard-confirmation",
+    "metadataSHA256": "495c60c21bf8993cd75ef87a67c3032cc19515701a26cc95f9940bd1d3095a69",
+    "metadataBytes": 286
+  },
+  "trackedProcesses": 6,
+  "cleanup": {
+    "browserClosed": true,
+    "tmpRemoved": true,
+    "actorsRemaining": 0
+  },
+  "evidence": {
+    "confirmation.json": {
+      "path": "evidence/confirmation.json",
+      "bytes": 11321,
+      "sha256": "976141aa2779a191b5b5de4042a0502e6e618dbc507df5eb7cae6d20b9fbd084"
+    },
+    "run.json": {
+      "path": "evidence/run.json",
+      "bytes": 4092,
+      "sha256": "646880bb63318b5c729472add5262ec9a16284ecba08e8e93b77f1e6999888ba"
+    },
+    "initial-preflight.json": {
+      "path": "evidence/initial-preflight.json",
+      "bytes": 2916,
+      "sha256": "f908741b5b9e869eea527ad488a6fb3ca41b7ad1356ad2133b8a8e0e1a217d2e"
+    },
+    "initial-preflight.log": {
+      "path": "evidence/initial-preflight.log",
+      "bytes": 2527,
+      "sha256": "e1be0b1be085a74365feeaa11a8de6a017f34f14989fdc14ff0841931aa30827"
+    }
+  }
+}

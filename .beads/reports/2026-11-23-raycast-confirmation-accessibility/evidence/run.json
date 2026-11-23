@@ -1,0 +1,75 @@
+{
+  "phase": "confirmation-shipped-ax",
+  "configDigest": "d2a8d9b914a05ba6500b2b91635f7e2c90d5535fa5ec1ca0739e2df43fa87b5c",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/confirmation-accessibility.noindex-2i8vK6/verify-shipped-confirmation.mjs",
+  "workerSha256": "46d98996ba8581a06fbe7b20fd97734d3e872f7e07f804965714627fdbfb6a93",
+  "arguments": [
+    "confirmation-scene-cdp.mjs",
+    "0296c260efe37166c0adb901c5c486b1a5a2dbad02e43768d93ba02c073083cc",
+    "e88a8bda5a77676cfd250b2db94f725be1faf8da14479624fe11cdedf0a6774f"
+  ],
+  "started": "2026-11-23T03:34:10.305Z",
+  "ended": "2026-11-23T03:34:11.313Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-confirmation-shipped-ax-YdQ1w8",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-confirmation-shipped-ax-YdQ1w8/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 4711,
+      "ppid": 4702,
+      "pgid": 4711,
+      "start": "Mon Nov 23 11:34:10 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 4728,
+      "ppid": 4711,
+      "pgid": 4711,
+      "start": "Mon Nov 23 11:34:10 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 4733,
+      "ppid": 4711,
+      "pgid": 4733,
+      "start": "Mon Nov 23 11:34:10 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 4734,
+      "ppid": 4733,
+      "pgid": 4733,
+      "start": "Mon Nov 23 11:34:10 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 4735,
+      "ppid": 4733,
+      "pgid": 4733,
+      "start": "Mon Nov 23 11:34:10 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 4739,
+      "ppid": 4733,
+      "pgid": 4733,
+      "start": "Mon Nov 23 11:34:10 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-confirmation-shipped-ax-YdQ1w8/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-confirmation-shipped-ax-YdQ1w8/stderr.log"
+}

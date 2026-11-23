@@ -4622,6 +4622,20 @@
         "sha256": "897092760f288c59966f746883eecf3a7d015d00b4f605709b6bf846c3eee514"
       },
       "observation": "The source archive and identified rechecks account for 7,625 distinct passes and 13 remaining skips. Three files were held. The original default run and its three environment-dependent failures are retained."
+    },
+    "confirmation-computed-accessibility-and-recall": {
+      "tier": "chromium-accessibility",
+      "status": "partial",
+      "sourceRevision": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+      "clauses": [
+        71
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-confirmation-accessibility/proof.json",
+        "bytes": 8054,
+        "sha256": "7926286f73c6869e4ddfd8fcdcf0d9ed90e55bbe9807bb21b615e4bfff90f108"
+      },
+      "observation": "The signed alert preload and the matching extension host verified three accessible dialogs and saved dismissal on session restart. Physical keyboard and VoiceOver remain open."
     }
   },
   "clauses": [
@@ -9404,7 +9418,8 @@
       },
       "otherReceipts": [
         "current-installed-confirmation-cancel-session",
-        "current-installed-confirmation-primary-session"
+        "current-installed-confirmation-primary-session",
+        "confirmation-computed-accessibility-and-recall"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+Three Chromium confirmation dialogs exposed their controls and keyboard focus. A saved dismissal survived restarting the extension session. [Confirmation dialog accessibility](../2026-11-23-raycast-confirmation-accessibility/report.md)
+
 The current signed build and source suite use 0ec1988e. The most recent installed 15-command matrix used 39ccba43. The JSON field `currentVerification` identifies both releases, the reference used to map the 131 original clauses and the tracker’s 19 unfinished items. [TockLauncher Reference](../../../.agents/references/tocklauncher.md)
 
 The 0ec1988e source suite and identified rechecks recorded 7,625 passes, 13 remaining skips and three held files. [Source suite](../2026-11-23-raycast-combined-source-suite/report.md)
