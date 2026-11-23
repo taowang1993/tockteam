@@ -1,0 +1,192 @@
+{
+  "date": "2026-11-23",
+  "issue": "tockteam-qwzg.8.13.9.1",
+  "source": "af061d440390bd2e4b58c3fb55fe8231bc2e3cb0",
+  "firstFix": "b9ae05cd94d74c72eb137af1a1bb17b9c69111b1",
+  "signedBaseline": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "signedBaselineRenderer": "e975c4863934b3d987c681989b42bc41fbc75cd84513df1511a730f57d69c7b2",
+  "candidateRenderer": "1017311a66689b04153831f34cf8eb85352235407d8dcddb0cdcd58a2751714e",
+  "originalProductSourceEqualAsideFromEntry": true,
+  "reference": {
+    "repository": "Tinycast",
+    "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "path": "docs/features/palette.md",
+    "lines": [
+      345,
+      355
+    ]
+  },
+  "testFiles": 14,
+  "testsPassed": 145,
+  "typeScriptProjectFiles": 1636,
+  "sourceProof": {
+    "first-failure.tap": {
+      "path": "evidence/first-failure.tap.gz",
+      "bytes": 533,
+      "sha256": "4fe39fa6ef4a84c99ca8cad502f998c26ef7764a2bebe3c0213b5d4aaa8926c1",
+      "originalSha256": "732720f1098d0ef9934c4a3d2cea3523b7ea7fb0b5786bfc081ffb1d655aff91",
+      "originalBytes": 1038,
+      "encoding": "gzip"
+    },
+    "fallback-failures.tap": {
+      "path": "evidence/fallback-failures.tap.gz",
+      "bytes": 1044,
+      "sha256": "4a305e929cfd1f6357be14174322bd9f2b259b47caaede0256a405ac10541e25",
+      "originalSha256": "5e4d618eb4bb584964dfc9f5bc12c3aa79d2c38468f22dbbfb6e2609d57aa9dd",
+      "originalBytes": 7468,
+      "encoding": "gzip"
+    },
+    "ordinary-refresh-failure.tap": {
+      "path": "evidence/ordinary-refresh-failure.tap.gz",
+      "bytes": 7153,
+      "sha256": "730518403fc848f4c4bf1d40326609f91a15e48d8de1691ea90363a5910e46c7",
+      "originalSha256": "eeb5b4d0af720180a8e661f35b0ba6f6d21fc57ca65cd67c4280d6f2845bf649",
+      "originalBytes": 34052,
+      "encoding": "gzip"
+    },
+    "ordinary-refresh-cases-red.tap": {
+      "path": "evidence/ordinary-refresh-cases-red.tap.gz",
+      "bytes": 883,
+      "sha256": "b8632dbf9f955e1fd91413d63dedc5c4b366adb303099b710579c78770d61556",
+      "originalSha256": "39e7c8a739132e72dfe16ca6b4f75dc916a5dd0256fa069d12596cff41a111cc",
+      "originalBytes": 3928,
+      "encoding": "gzip"
+    },
+    "focused.tap": {
+      "path": "evidence/focused.tap.gz",
+      "bytes": 6728,
+      "sha256": "458cb490442c3deb2f7284c83530dda0882624b73911e5f58eb4fd28a5c65599",
+      "originalSha256": "7bd2fae018002aa612b42c1f8e969a52cf0ad40117df0961699969a4c4e3d4ef",
+      "originalBytes": 33073,
+      "encoding": "gzip"
+    },
+    "typescript.json": {
+      "path": "evidence/typescript.json",
+      "bytes": 169,
+      "sha256": "0981c5141ea8241d61fc2ee10cdb4353f4db1ffa7d112cc5137ba706cc2e3be8"
+    },
+    "production-build.json": {
+      "path": "evidence/production-build.json",
+      "bytes": 2803,
+      "sha256": "380d05012225df036c42980d73fac426bde025b4a6e2c6a713e039ca625f0a5a"
+    },
+    "source-test-snapshot.json": {
+      "path": "evidence/source-test-snapshot.json",
+      "bytes": 3831,
+      "sha256": "a82f98452ac51c9be2c8e7f4de68a39f977479a5d6fb1e4dcaeda63a473581e5"
+    }
+  },
+  "earlierBrowserRuns": [
+    {
+      "stage": "incomplete-settings",
+      "exitCode": 1,
+      "originalErrors": [
+        "page.waitForFunction: Timeout 15000ms exceeded."
+      ],
+      "actors": 5,
+      "watch": {
+        "path": "evidence/incomplete-settings-processes.json",
+        "bytes": 4431,
+        "sha256": "d1acab49f6e132edffdc9ca07f78b4f2b88e060681f868c37c0c483fec8a1559"
+      },
+      "browser": {
+        "path": "evidence/incomplete-settings-browser.json",
+        "bytes": 6611,
+        "sha256": "470042cf7d782c9564012c900f914160dadd1020a15c911b0636529ff3c27f2e"
+      }
+    },
+    {
+      "stage": "event-trust-expectation",
+      "exitCode": 1,
+      "originalErrors": [
+        "CDP IME input must produce trusted composition start/update/end events\n\nfalse !== true\n"
+      ],
+      "actors": 5,
+      "watch": {
+        "path": "evidence/event-trust-expectation-processes.json",
+        "bytes": 4413,
+        "sha256": "ce2096caefd5b2f130c6017cdf1cca99af4e78ab1bbcdc3b069b8a83110be561"
+      },
+      "browser": {
+        "path": "evidence/event-trust-expectation-browser.json",
+        "bytes": 12628,
+        "sha256": "7d597241e3717fb4c95f99933fdd7f6c6d5af0f519a6d95edbf468d808fd4a6c"
+      }
+    }
+  ],
+  "chromium": [
+    {
+      "phase": "baseline",
+      "servedSHA256": "e975c4863934b3d987c681989b42bc41fbc75cd84513df1511a730f57d69c7b2",
+      "cancel": [
+        "ni",
+        ""
+      ],
+      "commit": [
+        "ni",
+        "你",
+        "你"
+      ],
+      "ordinaryEdit": [
+        "你x"
+      ],
+      "sameTextRefresh": [
+        "你x"
+      ],
+      "compositionEvents": 9,
+      "trustedStartAndUpdateEvents": 7,
+      "compositionEndIsTrusted": [
+        false,
+        false
+      ],
+      "physicalKeyboardInput": false,
+      "observedActors": 5,
+      "watch": {
+        "path": "evidence/baseline-processes.json",
+        "bytes": 4431,
+        "sha256": "184becb586a1409fc9ade07be97ce50f3b70a9820863c3dc526eeba5fe122a71"
+      },
+      "browser": {
+        "path": "evidence/baseline-browser.json",
+        "bytes": 23847,
+        "sha256": "9d1a4d47e6bcf6d01e568344c60f503117311a9926c4a6773e7b480953f99588"
+      }
+    },
+    {
+      "phase": "candidate",
+      "servedSHA256": "1017311a66689b04153831f34cf8eb85352235407d8dcddb0cdcd58a2751714e",
+      "cancel": [],
+      "commit": [
+        "你"
+      ],
+      "ordinaryEdit": [
+        "你x"
+      ],
+      "sameTextRefresh": [
+        "你x"
+      ],
+      "compositionEvents": 9,
+      "trustedStartAndUpdateEvents": 7,
+      "compositionEndIsTrusted": [
+        false,
+        false
+      ],
+      "physicalKeyboardInput": false,
+      "observedActors": 5,
+      "watch": {
+        "path": "evidence/candidate-processes.json",
+        "bytes": 4437,
+        "sha256": "d12d4034536b9d232dc0012234dcd2b45a5340b6aaab86633dc2d9aae3d87914"
+      },
+      "browser": {
+        "path": "evidence/candidate-browser.json",
+        "bytes": 19951,
+        "sha256": "7badf88bf90c8a05e759c9cfc4086cb1e5f6b35e09ce643cd0731749657d39e4"
+      }
+    }
+  ],
+  "actualMacIme": false,
+  "actualExtensionWorker": false,
+  "packagedCandidate": false,
+  "physicalKeyboard": false
+}

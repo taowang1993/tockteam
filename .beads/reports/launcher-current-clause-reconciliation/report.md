@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+Root search now waits for input-method composition to finish before sending text to providers or installed fallbacks. The production-renderer comparison and 145 related tests cover the committed query and ordinary refresh. [Root search composition](../2026-11-23-raycast-root-search-composition/report.md)
+
 The user accepted all six October 29 Mac menu and chooser interactions. The original run retained its earlier rejected file choice and missing final screenshot. Wider menu accessibility remains open. [Menu interaction decision](../2026-11-23-raycast-menu-interaction-decision/report.md)
 
 All twelve external commands from nine reviewed extension builds produced their expected controlled results on signed 39cc. Clause 129 records the three installed runs and four screen captures. [External command results](../2026-11-23-raycast-reviewed-external-commands/report.md)

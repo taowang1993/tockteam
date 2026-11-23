@@ -1,0 +1,30 @@
+{
+  "schema": 2,
+  "baselineCommit": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "signedAsar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-KUIzEL/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+  "signedAsarSha256": "14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909",
+  "packageReceipt": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-KUIzEL/result.json",
+  "packageReceiptSha256": "52b9390c3f3df228c7e3b6cc4e21028f7e275e5e1953c9fe9ab665e05622515a",
+  "baselineProductionLauncher": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/verification-recipe-v2/production-output-2/baseline/launcher.js",
+    "sha256": "e975c4863934b3d987c681989b42bc41fbc75cd84513df1511a730f57d69c7b2",
+    "bytes": 1180553,
+    "signedMember": "dist/launcher.js",
+    "matchesSignedAsarMember": true
+  },
+  "candidateSource": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/root-compatible.ts",
+    "sha256": "85209948961021157e134a3d543619101c92517b2df955c1dd8df011849e5acf"
+  },
+  "candidateProductionLauncher": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/verification-recipe-v2/production-output-2/candidate/launcher.js",
+    "sha256": "1017311a66689b04153831f34cf8eb85352235407d8dcddb0cdcd58a2751714e",
+    "bytes": 1181549
+  },
+  "candidateSourceMap": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/verification-recipe-v2/production-output-2/candidate/launcher.js.map",
+    "sha256": "745e0df981cc9ddb544ea6feb8828151573cdfc3f5ecf4910147ab81c61b4b99",
+    "bytes": 2268962
+  },
+  "limits": "Build and archive-byte comparison only. No tests, app launch, installation, staging, signing, or GUI."
+}

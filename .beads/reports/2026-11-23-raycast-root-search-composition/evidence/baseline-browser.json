@@ -1,0 +1,801 @@
+{
+  "schema": "signed-renderer-ime-browser-proof/v1",
+  "phase": "baseline",
+  "scope": "Headless Chromium mounts the accepted signed 39cc launcher HTML and CSS and its signed launcher JavaScript. Candidate mode substitutes only the production launcher.js bound by production-entry-readback.json. An inert in-page bridge returns one fixed result and records search calls; no app, extension, OS input, clipboard, or external network is used.",
+  "product": {
+    "head": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+    "packageResultPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-KUIzEL/result.json",
+    "packageResultSha256": "52b9390c3f3df228c7e3b6cc4e21028f7e275e5e1953c9fe9ab665e05622515a",
+    "acceptancePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/package/root-package-acceptance.json",
+    "acceptanceSha256": "00b439841198d1cac2ec11088c79d9d2712e8a7d47b326e93d2b1c107b60bcd2",
+    "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-KUIzEL/output/mac-arm64/TockTeam Desktop.app",
+    "bundleSha256": "6bb00a8ee07d7508f559f1cf5389a587df9b3a77dce512a55996c9d08138b4c9",
+    "asarPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-KUIzEL/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909",
+    "installed": false,
+    "launched": false
+  },
+  "renderer": {
+    "htmlSha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+    "cssSha256": "ea910541390a19d3ed130a7e4db70f8798d9149978cd1963ac63bf5b4581a509",
+    "signedLauncherSha256": "e975c4863934b3d987c681989b42bc41fbc75cd84513df1511a730f57d69c7b2",
+    "servedLauncherSha256": "e975c4863934b3d987c681989b42bc41fbc75cd84513df1511a730f57d69c7b2",
+    "sourcePath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-KUIzEL/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar#dist/launcher.js",
+    "sourceSha256": "e975c4863934b3d987c681989b42bc41fbc75cd84513df1511a730f57d69c7b2",
+    "onlyLauncherJavaScriptReplaced": false
+  },
+  "candidate": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/verification-recipe-v2/production-output-2/candidate/launcher.js",
+    "sha256": "1017311a66689b04153831f34cf8eb85352235407d8dcddb0cdcd58a2751714e",
+    "productionReceiptPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/verification-recipe-v2/production-entry-readback-2.json",
+    "productionReceiptSha256": "380d05012225df036c42980d73fac426bde025b4a6e2c6a713e039ca625f0a5a",
+    "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/root-compatible.ts",
+    "sourceSha256": "85209948961021157e134a3d543619101c92517b2df955c1dd8df011849e5acf",
+    "baselineProductionSha256": "e975c4863934b3d987c681989b42bc41fbc75cd84513df1511a730f57d69c7b2"
+  },
+  "browser": {
+    "executable": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "sha256": "b1d31c829102c02c86f7d2613e9a6e561aae24fb378589a8d34361100a624a36",
+    "profilePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/browser-observed/run-baseline-S5V7V3/chromium-profile",
+    "privateTmpPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/browser-observed/run-baseline-S5V7V3/tmp",
+    "homePreserved": true,
+    "viewport": {
+      "width": 1512,
+      "height": 949,
+      "deviceScaleFactor": 2
+    },
+    "externalRequests": [],
+    "unexpectedLocalRequests": [],
+    "knownWarnings": [
+      "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
+    ]
+  },
+  "events": {
+    "composition": [
+      {
+        "sequence": 3,
+        "kind": "composition",
+        "time": 201.80000019073486,
+        "type": "compositionstart",
+        "data": "",
+        "isTrusted": true,
+        "value": ""
+      },
+      {
+        "sequence": 4,
+        "kind": "composition",
+        "time": 201.80000019073486,
+        "type": "compositionupdate",
+        "data": "ni",
+        "isTrusted": true,
+        "value": ""
+      },
+      {
+        "sequence": 7,
+        "kind": "composition",
+        "time": 205.4000005722046,
+        "type": "compositionupdate",
+        "data": "",
+        "isTrusted": true,
+        "value": "ni"
+      },
+      {
+        "sequence": 10,
+        "kind": "composition",
+        "time": 206.10000038146973,
+        "type": "compositionend",
+        "data": "",
+        "isTrusted": false,
+        "value": ""
+      },
+      {
+        "sequence": 11,
+        "kind": "composition",
+        "time": 330.6000003814697,
+        "type": "compositionstart",
+        "data": "",
+        "isTrusted": true,
+        "value": ""
+      },
+      {
+        "sequence": 12,
+        "kind": "composition",
+        "time": 330.69999980926514,
+        "type": "compositionupdate",
+        "data": "ni",
+        "isTrusted": true,
+        "value": ""
+      },
+      {
+        "sequence": 15,
+        "kind": "composition",
+        "time": 332.6000003814697,
+        "type": "compositionupdate",
+        "data": "你",
+        "isTrusted": true,
+        "value": "ni"
+      },
+      {
+        "sequence": 18,
+        "kind": "composition",
+        "time": 341.19999980926514,
+        "type": "compositionupdate",
+        "data": "你",
+        "isTrusted": true,
+        "value": "你"
+      },
+      {
+        "sequence": 21,
+        "kind": "composition",
+        "time": 341.69999980926514,
+        "type": "compositionend",
+        "data": "你",
+        "isTrusted": false,
+        "value": "你"
+      }
+    ],
+    "input": [
+      {
+        "sequence": 5,
+        "kind": "input",
+        "time": 202.4000005722046,
+        "inputType": "insertCompositionText",
+        "data": "ni",
+        "isComposing": true,
+        "isTrusted": true,
+        "value": "ni"
+      },
+      {
+        "sequence": 8,
+        "kind": "input",
+        "time": 205.69999980926514,
+        "inputType": "insertCompositionText",
+        "data": null,
+        "isComposing": true,
+        "isTrusted": true,
+        "value": ""
+      },
+      {
+        "sequence": 13,
+        "kind": "input",
+        "time": 330.80000019073486,
+        "inputType": "insertCompositionText",
+        "data": "ni",
+        "isComposing": true,
+        "isTrusted": true,
+        "value": "ni"
+      },
+      {
+        "sequence": 16,
+        "kind": "input",
+        "time": 339.1000003814697,
+        "inputType": "insertCompositionText",
+        "data": "你",
+        "isComposing": true,
+        "isTrusted": true,
+        "value": "你"
+      },
+      {
+        "sequence": 19,
+        "kind": "input",
+        "time": 341.4000005722046,
+        "inputType": "insertCompositionText",
+        "data": "你",
+        "isComposing": true,
+        "isTrusted": true,
+        "value": "你"
+      },
+      {
+        "sequence": 22,
+        "kind": "input",
+        "time": 497.4000005722046,
+        "inputType": "insertText",
+        "data": "x",
+        "isComposing": false,
+        "isTrusted": true,
+        "value": "你x"
+      }
+    ],
+    "focus": [
+      {
+        "sequence": 2,
+        "kind": "focus",
+        "time": 70,
+        "targetId": "launcher-search"
+      }
+    ],
+    "timeline": [
+      {
+        "sequence": 1,
+        "kind": "search",
+        "time": 56.40000057220459,
+        "term": "",
+        "options": {
+          "fuzziness": 0.5,
+          "maxSearchResultItems": 50,
+          "searchEngineId": "fuzzysort"
+        },
+        "compositionActive": false,
+        "inputValue": ""
+      },
+      {
+        "sequence": 2,
+        "kind": "focus",
+        "time": 70,
+        "targetId": "launcher-search"
+      },
+      {
+        "sequence": 3,
+        "kind": "composition",
+        "time": 201.80000019073486,
+        "type": "compositionstart",
+        "data": "",
+        "isTrusted": true,
+        "value": ""
+      },
+      {
+        "sequence": 4,
+        "kind": "composition",
+        "time": 201.80000019073486,
+        "type": "compositionupdate",
+        "data": "ni",
+        "isTrusted": true,
+        "value": ""
+      },
+      {
+        "sequence": 5,
+        "kind": "input",
+        "time": 202.4000005722046,
+        "inputType": "insertCompositionText",
+        "data": "ni",
+        "isComposing": true,
+        "isTrusted": true,
+        "value": "ni"
+      },
+      {
+        "sequence": 6,
+        "kind": "search",
+        "time": 202.4000005722046,
+        "term": "ni",
+        "options": {
+          "fuzziness": 0.5,
+          "maxSearchResultItems": 50,
+          "searchEngineId": "fuzzysort"
+        },
+        "compositionActive": true,
+        "inputValue": "ni"
+      },
+      {
+        "sequence": 7,
+        "kind": "composition",
+        "time": 205.4000005722046,
+        "type": "compositionupdate",
+        "data": "",
+        "isTrusted": true,
+        "value": "ni"
+      },
+      {
+        "sequence": 8,
+        "kind": "input",
+        "time": 205.69999980926514,
+        "inputType": "insertCompositionText",
+        "data": null,
+        "isComposing": true,
+        "isTrusted": true,
+        "value": ""
+      },
+      {
+        "sequence": 9,
+        "kind": "search",
+        "time": 205.69999980926514,
+        "term": "",
+        "options": {
+          "fuzziness": 0.5,
+          "maxSearchResultItems": 50,
+          "searchEngineId": "fuzzysort"
+        },
+        "compositionActive": true,
+        "inputValue": ""
+      },
+      {
+        "sequence": 10,
+        "kind": "composition",
+        "time": 206.10000038146973,
+        "type": "compositionend",
+        "data": "",
+        "isTrusted": false,
+        "value": ""
+      },
+      {
+        "sequence": 11,
+        "kind": "composition",
+        "time": 330.6000003814697,
+        "type": "compositionstart",
+        "data": "",
+        "isTrusted": true,
+        "value": ""
+      },
+      {
+        "sequence": 12,
+        "kind": "composition",
+        "time": 330.69999980926514,
+        "type": "compositionupdate",
+        "data": "ni",
+        "isTrusted": true,
+        "value": ""
+      },
+      {
+        "sequence": 13,
+        "kind": "input",
+        "time": 330.80000019073486,
+        "inputType": "insertCompositionText",
+        "data": "ni",
+        "isComposing": true,
+        "isTrusted": true,
+        "value": "ni"
+      },
+      {
+        "sequence": 14,
+        "kind": "search",
+        "time": 330.9000005722046,
+        "term": "ni",
+        "options": {
+          "fuzziness": 0.5,
+          "maxSearchResultItems": 50,
+          "searchEngineId": "fuzzysort"
+        },
+        "compositionActive": true,
+        "inputValue": "ni"
+      },
+      {
+        "sequence": 15,
+        "kind": "composition",
+        "time": 332.6000003814697,
+        "type": "compositionupdate",
+        "data": "你",
+        "isTrusted": true,
+        "value": "ni"
+      },
+      {
+        "sequence": 16,
+        "kind": "input",
+        "time": 339.1000003814697,
+        "inputType": "insertCompositionText",
+        "data": "你",
+        "isComposing": true,
+        "isTrusted": true,
+        "value": "你"
+      },
+      {
+        "sequence": 17,
+        "kind": "search",
+        "time": 339.1000003814697,
+        "term": "你",
+        "options": {
+          "fuzziness": 0.5,
+          "maxSearchResultItems": 50,
+          "searchEngineId": "fuzzysort"
+        },
+        "compositionActive": true,
+        "inputValue": "你"
+      },
+      {
+        "sequence": 18,
+        "kind": "composition",
+        "time": 341.19999980926514,
+        "type": "compositionupdate",
+        "data": "你",
+        "isTrusted": true,
+        "value": "你"
+      },
+      {
+        "sequence": 19,
+        "kind": "input",
+        "time": 341.4000005722046,
+        "inputType": "insertCompositionText",
+        "data": "你",
+        "isComposing": true,
+        "isTrusted": true,
+        "value": "你"
+      },
+      {
+        "sequence": 20,
+        "kind": "search",
+        "time": 341.4000005722046,
+        "term": "你",
+        "options": {
+          "fuzziness": 0.5,
+          "maxSearchResultItems": 50,
+          "searchEngineId": "fuzzysort"
+        },
+        "compositionActive": true,
+        "inputValue": "你"
+      },
+      {
+        "sequence": 21,
+        "kind": "composition",
+        "time": 341.69999980926514,
+        "type": "compositionend",
+        "data": "你",
+        "isTrusted": false,
+        "value": "你"
+      },
+      {
+        "sequence": 22,
+        "kind": "input",
+        "time": 497.4000005722046,
+        "inputType": "insertText",
+        "data": "x",
+        "isComposing": false,
+        "isTrusted": true,
+        "value": "你x"
+      },
+      {
+        "sequence": 23,
+        "kind": "search",
+        "time": 497.4000005722046,
+        "term": "你x",
+        "options": {
+          "fuzziness": 0.5,
+          "maxSearchResultItems": 50,
+          "searchEngineId": "fuzzysort"
+        },
+        "compositionActive": false,
+        "inputValue": "你x"
+      },
+      {
+        "sequence": 24,
+        "kind": "search",
+        "time": 621.6999998092651,
+        "term": "你x",
+        "options": {
+          "fuzziness": 0.5,
+          "maxSearchResultItems": 50,
+          "searchEngineId": "fuzzysort"
+        },
+        "compositionActive": false,
+        "inputValue": "你x"
+      }
+    ]
+  },
+  "search": {
+    "calls": [
+      {
+        "sequence": 1,
+        "kind": "search",
+        "time": 56.40000057220459,
+        "term": "",
+        "options": {
+          "fuzziness": 0.5,
+          "maxSearchResultItems": 50,
+          "searchEngineId": "fuzzysort"
+        },
+        "compositionActive": false,
+        "inputValue": ""
+      },
+      {
+        "sequence": 6,
+        "kind": "search",
+        "time": 202.4000005722046,
+        "term": "ni",
+        "options": {
+          "fuzziness": 0.5,
+          "maxSearchResultItems": 50,
+          "searchEngineId": "fuzzysort"
+        },
+        "compositionActive": true,
+        "inputValue": "ni"
+      },
+      {
+        "sequence": 9,
+        "kind": "search",
+        "time": 205.69999980926514,
+        "term": "",
+        "options": {
+          "fuzziness": 0.5,
+          "maxSearchResultItems": 50,
+          "searchEngineId": "fuzzysort"
+        },
+        "compositionActive": true,
+        "inputValue": ""
+      },
+      {
+        "sequence": 14,
+        "kind": "search",
+        "time": 330.9000005722046,
+        "term": "ni",
+        "options": {
+          "fuzziness": 0.5,
+          "maxSearchResultItems": 50,
+          "searchEngineId": "fuzzysort"
+        },
+        "compositionActive": true,
+        "inputValue": "ni"
+      },
+      {
+        "sequence": 17,
+        "kind": "search",
+        "time": 339.1000003814697,
+        "term": "你",
+        "options": {
+          "fuzziness": 0.5,
+          "maxSearchResultItems": 50,
+          "searchEngineId": "fuzzysort"
+        },
+        "compositionActive": true,
+        "inputValue": "你"
+      },
+      {
+        "sequence": 20,
+        "kind": "search",
+        "time": 341.4000005722046,
+        "term": "你",
+        "options": {
+          "fuzziness": 0.5,
+          "maxSearchResultItems": 50,
+          "searchEngineId": "fuzzysort"
+        },
+        "compositionActive": true,
+        "inputValue": "你"
+      },
+      {
+        "sequence": 23,
+        "kind": "search",
+        "time": 497.4000005722046,
+        "term": "你x",
+        "options": {
+          "fuzziness": 0.5,
+          "maxSearchResultItems": 50,
+          "searchEngineId": "fuzzysort"
+        },
+        "compositionActive": false,
+        "inputValue": "你x"
+      },
+      {
+        "sequence": 24,
+        "kind": "search",
+        "time": 621.6999998092651,
+        "term": "你x",
+        "options": {
+          "fuzziness": 0.5,
+          "maxSearchResultItems": 50,
+          "searchEngineId": "fuzzysort"
+        },
+        "compositionActive": false,
+        "inputValue": "你x"
+      }
+    ],
+    "cancellation": {
+      "calls": [
+        {
+          "sequence": 6,
+          "kind": "search",
+          "time": 202.4000005722046,
+          "term": "ni",
+          "options": {
+            "fuzziness": 0.5,
+            "maxSearchResultItems": 50,
+            "searchEngineId": "fuzzysort"
+          },
+          "compositionActive": true,
+          "inputValue": "ni"
+        },
+        {
+          "sequence": 9,
+          "kind": "search",
+          "time": 205.69999980926514,
+          "term": "",
+          "options": {
+            "fuzziness": 0.5,
+            "maxSearchResultItems": 50,
+            "searchEngineId": "fuzzysort"
+          },
+          "compositionActive": true,
+          "inputValue": ""
+        }
+      ],
+      "events": [
+        {
+          "sequence": 3,
+          "kind": "composition",
+          "time": 201.80000019073486,
+          "type": "compositionstart",
+          "data": "",
+          "isTrusted": true,
+          "value": ""
+        },
+        {
+          "sequence": 4,
+          "kind": "composition",
+          "time": 201.80000019073486,
+          "type": "compositionupdate",
+          "data": "ni",
+          "isTrusted": true,
+          "value": ""
+        },
+        {
+          "sequence": 7,
+          "kind": "composition",
+          "time": 205.4000005722046,
+          "type": "compositionupdate",
+          "data": "",
+          "isTrusted": true,
+          "value": "ni"
+        },
+        {
+          "sequence": 10,
+          "kind": "composition",
+          "time": 206.10000038146973,
+          "type": "compositionend",
+          "data": "",
+          "isTrusted": false,
+          "value": ""
+        }
+      ],
+      "value": "",
+      "focusId": "launcher-search"
+    },
+    "commit": {
+      "calls": [
+        {
+          "sequence": 14,
+          "kind": "search",
+          "time": 330.9000005722046,
+          "term": "ni",
+          "options": {
+            "fuzziness": 0.5,
+            "maxSearchResultItems": 50,
+            "searchEngineId": "fuzzysort"
+          },
+          "compositionActive": true,
+          "inputValue": "ni"
+        },
+        {
+          "sequence": 17,
+          "kind": "search",
+          "time": 339.1000003814697,
+          "term": "你",
+          "options": {
+            "fuzziness": 0.5,
+            "maxSearchResultItems": 50,
+            "searchEngineId": "fuzzysort"
+          },
+          "compositionActive": true,
+          "inputValue": "你"
+        },
+        {
+          "sequence": 20,
+          "kind": "search",
+          "time": 341.4000005722046,
+          "term": "你",
+          "options": {
+            "fuzziness": 0.5,
+            "maxSearchResultItems": 50,
+            "searchEngineId": "fuzzysort"
+          },
+          "compositionActive": true,
+          "inputValue": "你"
+        }
+      ],
+      "events": [
+        {
+          "sequence": 11,
+          "kind": "composition",
+          "time": 330.6000003814697,
+          "type": "compositionstart",
+          "data": "",
+          "isTrusted": true,
+          "value": ""
+        },
+        {
+          "sequence": 12,
+          "kind": "composition",
+          "time": 330.69999980926514,
+          "type": "compositionupdate",
+          "data": "ni",
+          "isTrusted": true,
+          "value": ""
+        },
+        {
+          "sequence": 15,
+          "kind": "composition",
+          "time": 332.6000003814697,
+          "type": "compositionupdate",
+          "data": "你",
+          "isTrusted": true,
+          "value": "ni"
+        },
+        {
+          "sequence": 18,
+          "kind": "composition",
+          "time": 341.19999980926514,
+          "type": "compositionupdate",
+          "data": "你",
+          "isTrusted": true,
+          "value": "你"
+        },
+        {
+          "sequence": 21,
+          "kind": "composition",
+          "time": 341.69999980926514,
+          "type": "compositionend",
+          "data": "你",
+          "isTrusted": false,
+          "value": "你"
+        }
+      ],
+      "value": "你",
+      "focusId": "launcher-search"
+    },
+    "ordinaryEdit": {
+      "calls": [
+        {
+          "sequence": 23,
+          "kind": "search",
+          "time": 497.4000005722046,
+          "term": "你x",
+          "options": {
+            "fuzziness": 0.5,
+            "maxSearchResultItems": 50,
+            "searchEngineId": "fuzzysort"
+          },
+          "compositionActive": false,
+          "inputValue": "你x"
+        }
+      ],
+      "value": "你x",
+      "focusId": "launcher-search"
+    },
+    "sameTextRefresh": {
+      "calls": [
+        {
+          "sequence": 24,
+          "kind": "search",
+          "time": 621.6999998092651,
+          "term": "你x",
+          "options": {
+            "fuzziness": 0.5,
+            "maxSearchResultItems": 50,
+            "searchEngineId": "fuzzysort"
+          },
+          "compositionActive": false,
+          "inputValue": "你x"
+        }
+      ],
+      "value": "你x",
+      "focusId": "launcher-search"
+    },
+    "finalValue": "你x",
+    "finalFocus": "launcher-search"
+  },
+  "bridge": {
+    "invocations": [],
+    "dismissals": 0,
+    "settingsOpens": 0
+  },
+  "errors": [],
+  "checks": {
+    "pageReady": true,
+    "resultRendered": true,
+    "cdpCompositionSequence": true,
+    "canceledCompositionRestoredEmptyValue": true,
+    "committedChineseQueryOnce": false,
+    "ordinaryEditSearchedOnce": true,
+    "sameTextRefreshSearchedOnce": true,
+    "noExternalNetwork": true,
+    "allCompositionEventsTrusted": false,
+    "compositionEndTrusted": [
+      false,
+      false
+    ]
+  },
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true,
+    "profileRemoved": true,
+    "privateTmpRemoved": true,
+    "packageUnchanged": true,
+    "candidateInputsUnchanged": true
+  },
+  "resultPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/browser-observed/run-baseline-S5V7V3/result.json"
+}

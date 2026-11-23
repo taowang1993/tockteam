@@ -4551,6 +4551,20 @@
         "sha256": "8ecc6556fd850b8e211734bcc5eb62d00b8c4a2dfa04c360976d3411031519b2"
       },
       "observation": "The user accepted the six October 29 menu and file-chooser interactions, including the primary shortcut, alternate and nested action. The strict run retains the rejected instruction-file selection and missing screenshot. The wider menu accessibility check remains open."
+    },
+    "root-search-committed-composition": {
+      "tier": "source-and-browser",
+      "status": "partial",
+      "sourceRevision": "af061d440390bd2e4b58c3fb55fe8231bc2e3cb0",
+      "clauses": [
+        90
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-root-search-composition/proof.json",
+        "bytes": 6224,
+        "sha256": "927ace709cfca433b811ad8a274d32ff62564f5d10024e638b34ec37c9558ef4"
+      },
+      "observation": "Root search keeps input-method drafts out of providers and fallback command arguments. The production renderer in a private Chromium session searched the final character once and retained ordinary refresh. Existing signed no-view fallback and human keyboard evidence have separate scopes."
     }
   },
   "clauses": [
@@ -10778,7 +10792,9 @@
           "current-installed-no-view-recurrence"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "root-search-committed-composition"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],

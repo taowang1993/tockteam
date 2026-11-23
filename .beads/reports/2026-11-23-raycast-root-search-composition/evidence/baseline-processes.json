@@ -1,0 +1,41 @@
+{
+  "schema": "signed-renderer-ime-browser-watch/v1",
+  "phase": "baseline",
+  "runner": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/browser-observed/run.mjs",
+  "runnerSHA256": "5c2d1dc04cbd9be2308ec1341de9cdd3cf111442ea98fc57347cb090e68973ee",
+  "candidate": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/verification-recipe-v2/production-output-2/candidate/launcher.js",
+  "candidateSHA256": "1017311a66689b04153831f34cf8eb85352235407d8dcddb0cdcd58a2751714e",
+  "productionReceipt": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/verification-recipe-v2/production-entry-readback-2.json",
+  "productionReceiptSHA256": "380d05012225df036c42980d73fac426bde025b4a6e2c6a713e039ca625f0a5a",
+  "inheritedHomePreserved": true,
+  "privateTmpPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/browser-observed/watch-baseline-RWetgt/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "spawnError": null,
+  "stopReason": null,
+  "stopFailure": null,
+  "actorCount": 5,
+  "observedMockKeychainHeadlessBrowser": true,
+  "observedBrowser": {
+    "pid": 53168,
+    "ppid": 53160,
+    "pgid": 53168,
+    "executable": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "firstBrowserArgument": "--use-mock-keychain",
+    "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/browser-observed/run-baseline-S5V7V3/chromium-profile",
+    "command": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell --use-mock-keychain --headless --hide-scrollbars --mute-audio --disable-background-networking --disable-sync --no-first-run --no-default-browser-check --user-data-dir=/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/browser-observed/run-baseline-S5V7V3/chromium-profile --remote-debugging-pipe about:blank"
+  },
+  "remaining": [],
+  "securityAgentAtEnd": false,
+  "logs": {
+    "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/browser-observed/watch-baseline-RWetgt/stdout.log",
+    "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/browser-observed/watch-baseline-RWetgt/stderr.log"
+  },
+  "cleanup": {
+    "originalChildClosed": true,
+    "ownedGroupRetirementCallCompleted": true
+  }
+}

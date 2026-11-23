@@ -1,0 +1,40 @@
+{
+  "schema": 2,
+  "parentTopicCommit": "d3140774aa4fa17314c9439fc59262e43b7fe82d",
+  "candidateCommit": "af061d440390bd2e4b58c3fb55fe8231bc2e3cb0",
+  "stage": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/verification-recipe-v2/normal-entry-stage-2",
+  "archiveEntries": [
+    "src",
+    "tests",
+    "plugins",
+    "assets",
+    "scripts",
+    "package.json",
+    "pnpm-lock.yaml",
+    "tsconfig.json"
+  ],
+  "candidateSource": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/root-compatible.ts",
+    "sha256": "85209948961021157e134a3d543619101c92517b2df955c1dd8df011849e5acf",
+    "exactGitBlob": "af061d440390bd2e4b58c3fb55fe8231bc2e3cb0:src/launcher.ts"
+  },
+  "candidateTest": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/root-compatible-cases.ts",
+    "sha256": "7d4fc16badeb8b13af3a913a9f06bb6bf523728d523955a862276fc2867e7260",
+    "exactGitBlob": "af061d440390bd2e4b58c3fb55fe8231bc2e3cb0:tests/launcher-installed-command-renderer.test.ts"
+  },
+  "installedDependencies": [
+    {
+      "stagePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/verification-recipe-v2/normal-entry-stage-2/node_modules",
+      "repositoryPath": "/Users/taowang/projects/tockteam/node_modules"
+    },
+    {
+      "stagePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/verification-recipe-v2/normal-entry-stage-2/plugins/tocktutor/packages/tockteam-tocktutor-workbench/node_modules",
+      "repositoryPath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/node_modules",
+      "reason": "The test resolves JSDOM from this package; its nested installed dependency tree is not replaced by the root link."
+    }
+  ],
+  "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-concurrency=1 tests/launcher-installed-command-renderer.test.ts",
+  "workingDirectory": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/keyboard-composition.noindex-X3AmSR/verification-recipe-v2/normal-entry-stage-2",
+  "limits": "The stage is a narrow Git archive without .git/worktree. Both reviewed complete files are already in the archive at pinned Git blobs; no overlay or insertion occurs. The test entry compiles staged src/launcher.ts using its original esbuild entry expression."
+}
