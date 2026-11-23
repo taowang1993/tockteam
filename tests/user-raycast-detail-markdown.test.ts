@@ -96,6 +96,20 @@ test('Detail keeps tight and loose list paragraphs distinct and preserves a zero
   assert.equal(loose.querySelectorAll('li > p').length, 2)
   assert.equal(renderUserRaycastDetailMarkdown(document, '0. Start').querySelector('ol')?.getAttribute('start'), '0')
 })
+test('Detail keeps separate paragraphs in every item of a loose list', async t => {
+  const detail = await show(t, '- First item\n- First paragraph\n\n  Second paragraph\n- Last item')
+  const items = detail.querySelectorAll('ul > li')
+  assert.deepEqual(Array.from(items, item => Array.from(item.querySelectorAll(':scope > p'), p => p.textContent)), [
+    ['First item'], ['First paragraph', 'Second paragraph'], ['Last item'],
+  ])
+})
+test('Detail keeps the outer list tight when only a nested list has separate paragraphs', async t => {
+  const detail = await show(t, '- Outer item\n  1. First paragraph\n\n     Second paragraph\n- Last item')
+  assert.equal(detail.querySelectorAll('ul > li > p').length, 0)
+  assert.deepEqual(Array.from(detail.querySelectorAll('ul > li > ol > li > p'), p => p.textContent), [
+    'First paragraph', 'Second paragraph',
+  ])
+})
 test('Detail preserves all six heading levels, setext headings and an empty Markdown body', t => {
   const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document
   t.after(() => dom.window.close())
