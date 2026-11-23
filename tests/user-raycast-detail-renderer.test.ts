@@ -12,6 +12,16 @@ type Node = { type: string; props: Record<string, unknown>; children: Array<Node
 const node = (type: string, props = {}, children: Array<Node | string> = []): Node => ({ type, props, children })
 const detail = (markdown: string, props = {}, children: Node[] = []) => node('raycast-detail', { markdown, ...props }, children)
 const action = (title: string, id: string) => node('raycast-action-panel', {}, [node('raycast-action', { title, actionEventId: id })])
+function assertDetailLoadingProgress(region: HTMLElement, document: Document): HTMLProgressElement {
+  const progress = region.querySelector<HTMLProgressElement>('progress[aria-label="Loading Detail"]')
+  assert.ok(progress, 'A loading Detail exposes an accessible native progress indicator')
+  assert.equal(progress.hasAttribute('value'), false, 'The loading progress is indeterminate')
+  const markdown = region.querySelector<HTMLElement>('[data-slot="detail-text"]')
+  assert.ok(markdown, 'The Detail Markdown region remains present while loading')
+  assert.ok(progress.compareDocumentPosition(markdown) & document.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING,
+    'The progress indicator appears before the Markdown')
+  return progress
+}
 async function setup(t: TestContext, tree: Node, onEvent?: (event: Record<string, unknown>) => Promise<void>) {
   const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document
   let listener: ((message: UserRaycastMessage) => void) | undefined, revision = -1
@@ -35,6 +45,9 @@ test('standalone Detail displays labeled CommonMark text, loading and session-ow
   const region = f.document.querySelector<HTMLElement>('[aria-label="Extension Detail"]')!
   assert.ok(region, 'Standalone Detail must not become an empty collection')
   assert.equal(region.getAttribute('aria-busy'), 'true')
+  assertDetailLoadingProgress(region, f.document)
+  assert.equal([...region.querySelectorAll('[role="status"]')].some(status => status.textContent === 'Loading…'), false,
+    'Populated Markdown does not get an inline Loading status')
   assert.equal(region.querySelector('[data-slot="detail-format"]')?.textContent, 'Markdown')
   assert.equal(region.querySelector('h1')?.textContent, 'Heading')
   assert.equal(region.querySelector('strong')?.textContent, 'Bold syntax')
@@ -45,6 +58,54 @@ test('standalone Detail displays labeled CommonMark text, loading and session-ow
   assert.equal(button.textContent, 'Run Detail Action'); button.click(); await flush()
   assert.deepEqual(f.events[0], { sessionId: 'session', revision: 0, eventId: 'detail-action', kind: 'action' })
   f.outcome(); assert.equal(button.disabled, false)
+})
+
+test('standalone Detail keeps the empty loading fallback and removes progress when loading ends', async t => {
+  const tree = (isLoading: boolean) => node('root', {}, [detail('', { isLoading }, [action('Run Empty Detail Action', 'empty-detail-action')])])
+  const f = await setup(t, tree(true))
+  const region = () => f.document.querySelector<HTMLElement>('[aria-label="Extension Detail"]')!
+  const progress = assertDetailLoadingProgress(region(), f.document)
+  const fallback = [...region().querySelectorAll<HTMLElement>('[role="status"]')].find(status => status.textContent === 'Loading…')
+  assert.ok(fallback && !fallback.hidden, 'An empty loading Detail retains its readable Loading fallback')
+  assert.equal(region().getAttribute('aria-busy'), 'true')
+  const button = region().querySelector<HTMLButtonElement>('button')!
+  button.click(); await flush()
+  assert.deepEqual(f.events[0], { sessionId: 'session', revision: 0, eventId: 'empty-detail-action', kind: 'action' })
+  f.outcome()
+
+  f.emit(tree(false))
+  assert.equal(progress.isConnected, false, 'The old progress element retires when loading ends')
+  assert.equal(region().querySelector('progress'), null)
+  assert.equal(region().getAttribute('aria-busy'), 'false')
+  assert.equal([...region().querySelectorAll('[role="status"]')].some(status => status.textContent === 'Loading…'), false)
+  assert.ok(region().querySelector('button'), 'Turning off loading does not retire Detail actions')
+})
+
+test('selected List.Item.Detail progress belongs to the selected pane and retires on selection change', async t => {
+  const item = (id: string, isLoading: boolean) => node('raycast-list-item', { id, title: id }, [
+    detail(`Markdown ${id}`, { isLoading }, [action(`Run ${id}`, `action-${id}`)]),
+  ])
+  const tree = (selectedItemId: string, firstLoading: boolean, secondLoading: boolean) => node('root', {}, [
+    node('raycast-list', { isShowingDetail: true, selectedItemId }, [item('first', firstLoading), item('second', secondLoading)]),
+  ])
+  const f = await setup(t, tree('first', true, false))
+  const pane = () => f.document.querySelector<HTMLElement>('[aria-label="Selected Item Detail"]')!
+  const region = () => pane().querySelector<HTMLElement>('[aria-label="Extension Detail"]')!
+  const progress = assertDetailLoadingProgress(region(), f.document)
+  assert.equal(region().getAttribute('aria-busy'), 'true')
+  assert.equal(region().querySelector('[data-slot="detail-text"]')?.textContent, 'Markdown first')
+  const actionButton = region().querySelector<HTMLButtonElement>('button')!
+  assert.ok(actionButton && !actionButton.disabled, 'Loading leaves the selected Detail action usable')
+  actionButton.click(); await flush()
+  assert.equal(f.events.at(-1)?.eventId, 'action-first')
+  f.outcome()
+
+  f.emit(tree('second', true, false))
+  assert.equal(progress.isConnected, false, 'Selection replacement retires the old pane progress')
+  assert.equal(pane().querySelector('[data-slot="detail-text"]')?.textContent, 'Markdown second')
+  assert.equal(pane().querySelector('progress'), null, 'An idle selected Detail has no loading progress')
+  assert.equal(pane().querySelector('[aria-label="Extension Detail"]')?.getAttribute('aria-busy'), 'false')
+  assert.ok(pane().querySelector('button'), 'The replacement Detail keeps its own action')
 })
 
 test('Detail metadata shows ordered static labels, separators and literal tags without links or callbacks', async t => {
