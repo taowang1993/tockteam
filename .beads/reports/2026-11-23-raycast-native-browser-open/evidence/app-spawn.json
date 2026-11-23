@@ -1,0 +1,9 @@
+{
+  "schema": "owned-http-open-app-actor-at-spawn/v1",
+  "pid": 93687,
+  "parentPid": 92967,
+  "pgid": 93687,
+  "birth": "Mon Nov 23 17:50:41 2026",
+  "commandSha256": "2b793cfdbc70e642ee6ea9054da5310d5352b0b486269de904869f6ba057fc73",
+  "executableMatches": true
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "phase": "private-setup-started",
+    "sequence": 1,
+    "recordedAt": "2026-11-23T09:48:53.467Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-vlF8nb/proof-phase-0001.json",
+    "sha256": "1acb3e7bfd7f6834448e9b129a4c4928e1086d76c3e89164242dab970640d4a2"
+  },
+  {
+    "phase": "ready-for-operator-approval",
+    "sequence": 2,
+    "recordedAt": "2026-11-23T09:48:53.528Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-vlF8nb/proof-phase-0002.json",
+    "sha256": "a7b8ee8020119fa0729e1442bdf3cb6129d2cba727ac76405228f0727a50b2b6"
+  },
+  {
+    "phase": "operator-approved",
+    "sequence": 3,
+    "recordedAt": "2026-11-23T09:49:21.280Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-vlF8nb/proof-phase-0003.json",
+    "sha256": "7763c917d73efd91c806eac9f0d77de1dee69d25264c3856420987d4ca44e331"
+  },
+  {
+    "phase": "signed-installation-adopted",
+    "sequence": 4,
+    "recordedAt": "2026-11-23T09:50:41.159Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-vlF8nb/proof-phase-0004.json",
+    "sha256": "7ef6f5418164b9db0885e726c198408049f88a8e4a5bccac89844f31b78094ea"
+  },
+  {
+    "phase": "consented-loopback-receiver-bound",
+    "sequence": 5,
+    "recordedAt": "2026-11-23T09:50:41.161Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-vlF8nb/proof-phase-0005.json",
+    "sha256": "4908ddb3adff818232564e018378d8b94bc291a1115583c2ce1aac1d749cb0bb"
+  },
+  {
+    "phase": "owned-app-supervision-started",
+    "sequence": 6,
+    "recordedAt": "2026-11-23T09:50:41.189Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-vlF8nb/proof-phase-0006.json",
+    "sha256": "3f01b9a6e1dcde9d7bd9044fc1b0872831aab441db393121df014174af441c49"
+  },
+  {
+    "phase": "owned-app-launched",
+    "sequence": 7,
+    "recordedAt": "2026-11-23T09:50:41.252Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-vlF8nb/proof-phase-0007.json",
+    "sha256": "02a21f211341f5c60fc6f78c43b90b7817000f9ab0e4eae77047a5cffd04ba2a"
+  },
+  {
+    "phase": "launcher-ready",
+    "sequence": 8,
+    "recordedAt": "2026-11-23T09:51:07.309Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-vlF8nb/proof-phase-0008.json",
+    "sha256": "0bd732ffa487ebe7b56961b14751c42a19470879093b982d908751f4c7b0574f"
+  },
+  {
+    "phase": "fixture-command-selected",
+    "sequence": 9,
+    "recordedAt": "2026-11-23T09:51:07.480Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-vlF8nb/proof-phase-0009.json",
+    "sha256": "691f3dd6d19babfdd7cc48b035c2422f1fa1524474dc1fc063355f03eba0ac19"
+  },
+  {
+    "phase": "fixture-detail-opened",
+    "sequence": 10,
+    "recordedAt": "2026-11-23T09:51:07.763Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-vlF8nb/proof-phase-0010.json",
+    "sha256": "c5eec4002934a02da4d3f590cd09ad368af3db95c9143888b50b14425d03f9d5"
+  },
+  {
+    "phase": "request-detail-link",
+    "sequence": 11,
+    "recordedAt": "2026-11-23T09:51:07.764Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-vlF8nb/proof-phase-0011.json",
+    "sha256": "0faa810e4eb5beaa60e9668a45f2b8c6a7fdaa4a89076a3b73a09174f4d7d063"
+  },
+  {
+    "phase": "received-detail-link",
+    "sequence": 12,
+    "recordedAt": "2026-11-23T09:51:08.034Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-vlF8nb/proof-phase-0012.json",
+    "sha256": "4908cafce1328f745fc43b6cf36a64aaaa2c34b98334faabd9ef07c8a32eb288"
+  },
+  {
+    "phase": "request-legacy-open",
+    "sequence": 13,
+    "recordedAt": "2026-11-23T09:51:08.036Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-vlF8nb/proof-phase-0013.json",
+    "sha256": "d4a71df9054e1a4db780052411be5a88eab16a4f93415bc805e9094eeedc6f14"
+  },
+  {
+    "phase": "received-legacy-open",
+    "sequence": 14,
+    "recordedAt": "2026-11-23T09:51:08.299Z",
+    "path": "/private/tmp/tockteam-owned-http-open.noindex-vlF8nb/proof-phase-0014.json",
+    "sha256": "ccdf872d18bb13303b8dfc5f90d9a2e14c66e93f27f6e0e2e4327947c39819b5"
+  }
+]

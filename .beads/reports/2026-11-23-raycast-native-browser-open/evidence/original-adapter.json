@@ -1,0 +1,77 @@
+{
+  "schema": "owned-http-open-staged-adapter/v1",
+  "sourceHead": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "rootPackageAcceptance": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/package/root-package-acceptance.json",
+    "sha256": "00b439841198d1cac2ec11088c79d9d2712e8a7d47b326e93d2b1c107b60bcd2"
+  },
+  "packageAcceptance": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/package/root-package-acceptance.json",
+    "sha256": "00b439841198d1cac2ec11088c79d9d2712e8a7d47b326e93d2b1c107b60bcd2"
+  },
+  "packageResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-KUIzEL/result.json",
+    "sha256": "52b9390c3f3df228c7e3b6cc4e21028f7e275e5e1953c9fe9ab665e05622515a"
+  },
+  "hostPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/browser-recovery.noindex-ZrK7ky/host-draft/run-owned-http-open-followup.mjs",
+  "hostSha256": "22147f3eca4fb86d11247d10f4ac815130a6023e8d93f2ffe2a9f1c013c1da4e",
+  "homePreserved": true,
+  "copyStaged": true,
+  "hostSpawned": true,
+  "hostExitCode": 1,
+  "hostSignal": null,
+  "hostGroupRetired": true,
+  "hostSpawnAttempted": true,
+  "referenceClaimed": true,
+  "consentOutcome": "host-adopted-after-consent",
+  "appRemoved": false,
+  "installRootRemoved": false,
+  "cleanupHeld": true,
+  "cleanupFailure": {
+    "name": "Error",
+    "message": "Claimed app copy remains after host exit; stage held for owner review"
+  },
+  "failure": null,
+  "preparedCopyRetained": false,
+  "preparedCopyConsumed": true,
+  "preparedCopyRunClaimed": true,
+  "preparedCopyRunClaimSha256": "1208c088ae058aee66046c5d3823fd1b23f546c280192b06964179f498dffe7a",
+  "installationRoot": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-4cIfFA",
+  "preparedReference": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-4cIfFA/transition.noindex/owned-http-open-installation-reference.json",
+    "sha256": "c959c03afe54b05864c23f557b93c3941a6122e8f931ca45208262ea2a4eb394",
+    "preparedStateSha256": "5b5eec769e47de0482508f7151aaf6df98f139eb89ac2f04bf35fb50b2900c35"
+  },
+  "inputPreparedCopyReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/browser-recovery.noindex-ZrK7ky/host-draft/runs/http-open-W2bnQr/prepared-copy.json",
+    "sha256": "603ff5a6bfbb623f4cc23b476e08a97e18467a4f9bbca2cb245e5b92b310615b"
+  },
+  "hostIdentity": {
+    "pid": 92967,
+    "parent": 92828,
+    "group": 92967,
+    "uid": 501,
+    "birth": "Mon Nov 23 17:48:21 2026",
+    "observedAt": "2026-11-23T09:48:21.727Z"
+  },
+  "hostIdentityReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/browser-recovery.noindex-ZrK7ky/host-draft/runs/http-open-4EKk2T/host-process.json",
+    "sha256": "3180e045763e75c72c2514be95815378819ca87ddb4831108421e0161c873953",
+    "bytes": 153,
+    "identity": {
+      "dev": 16777234,
+      "ino": 669645825,
+      "uid": 501,
+      "mode": 33152,
+      "size": 153,
+      "mtimeNs": "1795427301727672010",
+      "ctimeNs": "1795427301727672010"
+    }
+  },
+  "hostObservationWarning": null,
+  "hostTimedOut": false,
+  "hostInterruptedBy": null,
+  "sourceHeadAfter": "e1d769e2272787424498f895c0530846eecdad81",
+  "repositoryCleanAfter": true,
+  "finishedAt": "2026-11-23T09:51:08.858Z"
+}

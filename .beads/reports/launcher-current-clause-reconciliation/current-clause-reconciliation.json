@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 91,
-    "clausesWithBoundInstalledScene": 84
+    "clausesWithBoundDesktopScene": 92,
+    "clausesWithBoundInstalledScene": 85
   },
   "sourceGate": {
     "merged": {
@@ -4760,6 +4760,25 @@
       },
       "observation": "The rendered Detail link and legacy action reached the test handler in order. A held legacy open produced no callback until release. The worker then recorded the original URL and displayed it in Detail metadata.",
       "limit": "No system browser or socket ran during the worker check. The separate default-browser follow-up is staged."
+    },
+    "native-browser-detail-and-legacy-callback": {
+      "tier": "installed-and-native",
+      "status": "verified-in-listed-scenes",
+      "sourceRevision": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+      "verificationCheckout": "e1d769e2272787424498f895c0530846eecdad81",
+      "clauses": [
+        19,
+        41,
+        43,
+        85
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-native-browser-open/proof.json",
+        "bytes": 8148,
+        "sha256": "91db8df190256ab88c3d9703c5c2ac538ad3051e95a14337f6189a5171b0a643"
+      },
+      "observation": "The default browser received the Detail link and the legacy Open action in order. The installed extension recorded the exact URL inside its legacy callback. The earlier native check displayed the current Open target.",
+      "limit": "The follow-up test server failed during shutdown. The final legacy screen and normal app quit were unrecorded. The separate signed-worker check displays the legacy target. The original app and profile were removed in recovery."
     }
   },
   "clauses": [
@@ -6038,17 +6057,20 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "earlier-detail-links"
+          "earlier-detail-links",
+          "native-browser-detail-and-legacy-callback"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "earlier-detail-links"
+          "earlier-detail-links",
+          "native-browser-detail-and-legacy-callback"
         ]
       },
       "otherReceipts": [
-        "signed-worker-detail-then-gated-legacy-open"
+        "signed-worker-detail-then-gated-legacy-open",
+        "native-browser-detail-and-legacy-callback"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -7492,14 +7514,16 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "current-bundled",
-          "native-browser-current-and-legacy-deliveries"
+          "native-browser-current-and-legacy-deliveries",
+          "native-browser-detail-and-legacy-callback"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
           "current-bundled",
-          "native-browser-current-and-legacy-deliveries"
+          "native-browser-current-and-legacy-deliveries",
+          "native-browser-detail-and-legacy-callback"
         ]
       },
       "otherReceipts": [
@@ -7513,7 +7537,8 @@
         "owned-external-selection-and-paste-native-results",
         "native-open-with-two-chooser-deliveries",
         "native-browser-current-and-legacy-deliveries",
-        "signed-worker-detail-then-gated-legacy-open"
+        "signed-worker-detail-then-gated-legacy-open",
+        "native-browser-detail-and-legacy-callback"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -7637,16 +7662,21 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "native-browser-detail-and-legacy-callback"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "native-browser-detail-and-legacy-callback"
+        ]
       },
       "otherReceipts": [
         "native-open-with-two-chooser-deliveries",
-        "signed-worker-detail-then-gated-legacy-open"
+        "signed-worker-detail-then-gated-legacy-open",
+        "native-browser-detail-and-legacy-callback"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10599,13 +10629,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "native-browser-current-and-legacy-deliveries"
+          "native-browser-current-and-legacy-deliveries",
+          "native-browser-detail-and-legacy-callback"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "native-browser-current-and-legacy-deliveries"
+          "native-browser-current-and-legacy-deliveries",
+          "native-browser-detail-and-legacy-callback"
         ]
       },
       "otherReceipts": [
@@ -10613,7 +10645,8 @@
         "current-installed-owned-application-open",
         "native-open-with-two-chooser-deliveries",
         "native-browser-current-and-legacy-deliveries",
-        "signed-worker-detail-then-gated-legacy-open"
+        "signed-worker-detail-then-gated-legacy-open",
+        "native-browser-detail-and-legacy-callback"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16704,13 +16737,13 @@
     },
     "tracker": {
       "census": {
-        "path": ".beads/reports/2026-11-23-raycast-combined-source-suite/evidence/remaining-items.json",
-        "sha256": "888fcd5c02eb47b7084261d1737dfbaaa3f71561dc05a9364c8f641027d61427"
+        "path": ".beads/reports/2026-11-23-raycast-native-browser-open/evidence/remaining-items.json",
+        "sha256": "cab11af3216dbc25c05351f48d75d0ec22ffa598fc7fa47198a6dfaf7cdc9d4b"
       },
       "families": 39,
       "closedFamilies": 28,
       "unfinishedFamilies": 11,
-      "unfinishedRecords": 27,
+      "unfinishedRecords": 26,
       "unfinishedLeafIds": [
         "tockteam-qwzg.8.2.15",
         "tockteam-qwzg.8.2.18",
@@ -16721,7 +16754,6 @@
         "tockteam-qwzg.8.4",
         "tockteam-qwzg.8.5",
         "tockteam-qwzg.8.8",
-        "tockteam-qwzg.8.9.1",
         "tockteam-qwzg.8.9.19",
         "tockteam-qwzg.8.9.20",
         "tockteam-qwzg.8.9.31",
@@ -16732,7 +16764,7 @@
         "tockteam-qwzg.8.34",
         "tockteam-qwzg.8.35"
       ],
-      "remainingFromPriorList": 18,
+      "remainingFromPriorList": 17,
       "acceptedMenuInteractions": "accepted-six-mac-menu-interactions"
     },
     "totalClauses": 131,
@@ -16775,16 +16807,36 @@
     },
     "nativeBrowserOpen": {
       "source": "39ccba43d28f6b45ba80b442337dc81c6555726f",
-      "receipt": "native-browser-current-and-legacy-deliveries",
-      "acceptedRoutes": 2,
-      "observedCallbacks": 1,
-      "detailLinkAttempted": false,
-      "runPassed": false,
-      "cleanupPassed": true,
+      "receipts": [
+        "native-browser-current-and-legacy-deliveries",
+        "native-browser-detail-and-legacy-callback"
+      ],
+      "distinctAcceptedRoutes": 3,
+      "routeDeliveriesAcrossSessions": 4,
+      "observedCallbacks": 2,
+      "detailLinkAttempted": true,
+      "finiteOpenActionIssueClosed": true,
+      "firstRun": {
+        "source": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+        "receipt": "native-browser-current-and-legacy-deliveries",
+        "acceptedRoutes": 2,
+        "observedCallbacks": 1,
+        "detailLinkAttempted": false,
+        "runPassed": false,
+        "cleanupPassed": true
+      },
       "twoRouteFollowup": {
         "signedWorkerEvidence": "signed-worker-detail-then-gated-legacy-open",
-        "actualFollowupVisits": 0,
-        "staged": true
+        "nativeReceipt": "native-browser-detail-and-legacy-callback",
+        "actualFollowupVisits": 2,
+        "staged": false,
+        "consumed": true,
+        "exactLegacyCallback": true,
+        "originalHostExitCode": 1,
+        "aggregateHostRecordProduced": false,
+        "finalLegacyScreen": null,
+        "normalAppQuit": null,
+        "cleanupRecovery": true
       }
     }
   }

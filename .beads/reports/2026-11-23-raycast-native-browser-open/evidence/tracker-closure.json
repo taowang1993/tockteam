@@ -1,0 +1,14 @@
+{
+  "id": "tockteam-qwzg.8.9.1",
+  "title": "Support HTTP(S) Open Actions and Their Legacy Name",
+  "before": "in_progress",
+  "after": "closed",
+  "reason": "Signed 39ccba43 delivered both modern and legacy HTTP Open actions in the default Mac browser. The modern callback displayed its original target (dcb83d13). The follow-up recorded the exact legacy URL inside its callback after the real open. The signed worker separately verified callback ordering, visible readback and host acknowledgement (a9b7c047). The new Mac host exited 1 in its web-server shutdown handler after delivery. Its final UI and normal Quit were unrecorded. The temporary app and profile were removed in recovery. Native route phases and callback evidence are preserved in the November 23 native-browser-open report. Wider application and release work remains open.",
+  "scope": "modern and legacy HTTP(S) Open actions",
+  "userApproval": "call_2bd9c5b0e72b49d294e51add072a6744",
+  "closedAt": "2026-11-23T10:00:00Z",
+  "at": "2026-11-23T10:00:02.041Z",
+  "parent": "tockteam-qwzg.8.9",
+  "parentStatus": "in_progress",
+  "nativeFactsSha256": "c3aff59925bbfd26de55be0a06c562a6b0092dfb0dce6bfecf1a7955d4538fea"
+}

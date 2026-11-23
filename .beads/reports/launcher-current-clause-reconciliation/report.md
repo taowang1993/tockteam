@@ -2,7 +2,9 @@
 
 ## November 23, 2026
 
-The signed worker completed the Detail link, then recorded and displayed the exact legacy Open target after the test handler finished. The two-page Mac check has a prepared copy. [Detail and legacy callback check](../2026-11-23-raycast-browser-followup/report.md)
+The installed app opened its Detail link and legacy action in the default browser. Both pages returned HTTP 200, and the legacy callback recorded its exact URL. The current and legacy HTTP Open item is closed. Across all recorded checks, 92 clauses have desktop observations and 85 have installed observations. The follow-up lost its final screen and quit record during test server shutdown. Its private app and profile were removed. [Native browser results](../2026-11-23-raycast-native-browser-open/report.md)
+
+The signed worker completed the Detail link, then recorded and displayed the exact legacy Open target after the test handler finished. At that point the two-page Mac check had a prepared copy. [Detail and legacy callback check](../2026-11-23-raycast-browser-followup/report.md)
 
 On signed 39ccba43, the default browser requested the current and legacy Open pages. The receiver served both with HTTP 200. The current callback was visible. The test timed out looking for the legacy callback before it clicked the Detail link. The new observations bring desktop scene coverage to 91 clauses and installed scene coverage to 84. [Browser delivery results](../2026-11-23-raycast-browser-open-deliveries/report.md)
 
@@ -22,7 +24,7 @@ The signed 0ec1988e selected-text helper rejected the stale identity of a test p
 
 Three Chromium confirmation dialogs exposed their controls and keyboard focus. A saved dismissal survived restarting the extension session. [Confirmation dialog accessibility](../2026-11-23-raycast-confirmation-accessibility/report.md)
 
-The signed build and source suite use bf68cb1b. Its normal installed search and standalone Detail check passed. The 15-command installed check last ran on 39ccba43. The JSON field `currentVerification` identifies both releases, the reference revisions and the 19 unfinished items in 11 families. [TockLauncher Reference](../../../.agents/references/tocklauncher.md)
+The signed build and source suite use bf68cb1b. Its normal installed search and standalone Detail check passed. The 15-command installed check last ran on 39ccba43. The JSON field `currentVerification` identifies both releases, the reference revisions and the 18 unfinished items in 11 families. [TockLauncher Reference](../../../.agents/references/tocklauncher.md)
 
 The 0ec1988e source suite and identified rechecks recorded 7,625 passes, 13 remaining skips and three held files. [Source suite](../2026-11-23-raycast-combined-source-suite/report.md)
 
@@ -46,7 +48,7 @@ The signed 49dd renderer changed the distinct light and dark images on a mounted
 
 On signed source `49ddfb4d`, 36 opt-in cases passed after the default run. The combined result is 7,609 distinct passes, 13 skips and zero failures. Clauses 128 and 130 now link the current source, reproducible build, quick-stage and signed notice checks. Three held files and the installed and human acceptance checks retain their own scope. [Release checks](../2026-11-23-raycast-release-checks/report.md)
 
-A live appearance check now links clauses 75, 110 and 111. The same extension command kept its launch appearance while its visible Action icon changed with the theme. A second Chromium comparison showed Action and Detail metadata icons recovering after a controlled image-load error on source `49ddfb4d`. At the time of that check, the ledger linked 122 receipts. The tracker has 19 unfinished items across 11 families. [Report and screenshots](../2026-11-23-raycast-live-appearance/report.md)
+A live appearance check now links clauses 75, 110 and 111. The same extension command kept its launch appearance while its visible Action icon changed with the theme. A second Chromium comparison showed Action and Detail metadata icons recovering after a controlled image-load error on source `49ddfb4d`. At the time of that check, the ledger linked 122 receipts. At that point the tracker had 19 unfinished items across 11 families. [Report and screenshots](../2026-11-23-raycast-live-appearance/report.md)
 
 ## November 22, 2026
 

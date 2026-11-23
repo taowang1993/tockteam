@@ -1,0 +1,43 @@
+{
+  "source": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "plannedURLs": [
+    "http://127.0.0.1:52819/e5b4c894286df0aaf570b5406bee593671e1e62dec4e65b9/detail-link",
+    "http://127.0.0.1:52819/e5b4c894286df0aaf570b5406bee593671e1e62dec4e65b9/legacy-open"
+  ],
+  "routes": [
+    {
+      "name": "Detail.Metadata.Link",
+      "target": "http://127.0.0.1:52819/e5b4c894286df0aaf570b5406bee593671e1e62dec4e65b9/detail-link",
+      "matchedHTTPStatus": 200,
+      "phase": "2026-11-23T09:51:08.034Z",
+      "detailRowRecoveredBeforeNextRoute": true
+    },
+    {
+      "name": "OpenAction",
+      "target": "http://127.0.0.1:52819/e5b4c894286df0aaf570b5406bee593671e1e62dec4e65b9/legacy-open",
+      "matchedHTTPStatus": 200,
+      "phase": "2026-11-23T09:51:08.299Z",
+      "exactCallbackTarget": "http://127.0.0.1:52819/e5b4c894286df0aaf570b5406bee593671e1e62dec4e65b9/legacy-open",
+      "workerReceiptSha256": "5501e4358b1b7b8c697488090fc348024e44de54268130b37f4f62e618665dde"
+    }
+  ],
+  "callbackReceiptValidated": true,
+  "profileIdentity": {
+    "dev": 16777234,
+    "ino": 669645862,
+    "rootDev": 16777234,
+    "rootIno": 669645860
+  },
+  "hostSha256": "22147f3eca4fb86d11247d10f4ac815130a6023e8d93f2ffe2a9f1c013c1da4e",
+  "fixtureSha256": "c563b0ee93b66657fb6ba32d5bba60a0d3969d07643e871bac81bbd3cf00aeb1",
+  "phaseChecks": "const received = accepted.accepted.find(record => record.route === entry.route)\n      assert.ok(received)\n      assert.equal(received.sequence, index + 1, 'Loopback route order changed')\n      assert.equal(received.path, new URL(target).pathname, 'Loopback path changed')\n      assert.equal(received.status, 200, 'Loopback receiver did not serve the route')\n      assert.equal(accepted.rejectedCount, 0, 'Unexpected loopback traffic was observed')\n      assert.equal(accepted.overflow, false)\n      proofProgress.phase(`received-${entry.route}`)\n\n      ",
+  "observedInSeparateReadback": {
+    "legacyRenderedTarget": null,
+    "appNormalExit": null
+  },
+  "aggregateHostResult": false,
+  "originalFailure": "ReferenceError: closedAt is not defined in the test HTTP server close callback",
+  "originalHostExitCode": 1,
+  "originalHostGroupRetired": true,
+  "originalCleanupHeld": true
+}

@@ -1,0 +1,35 @@
+{
+  "approval": "call_2bd9c5b0e72b49d294e51add072a6744",
+  "originalStart": {
+    "chunk_id": "870431",
+    "wall_time_seconds": 1.002840458,
+    "session_id": 12077,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "originalPrompt": {
+    "chunk_id": "d59411",
+    "wall_time_seconds": 15.001200833,
+    "session_id": 12077,
+    "original_token_count": 364,
+    "output": "This starts the prepared TockTeam app in a new private profile with general.hotkey.enabled set to false and window.hideWindowOn set to escapePressed so blur does not hide this test window. The default blur behavior is outside this check. Startup code can briefly attempt its default Option+Space global shortcut before it reads the disabled hotkey setting and unregisters the shortcut; this run does not inspect OS shortcut state. After the app starts, the runner selects the fixture and activates it through the normal app-scoped Return command. If the visible first-use Run Reviewed Command control appears, the runner clicks that exact control. The two visible actions in the app open only these two URLs, in order, in your existing default browser:\r\ndetail-link: http://127.0.0.1:52819/e5b4c894286df0aaf570b5406bee593671e1e62dec4e65b9/detail-link\r\nlegacy-open: http://127.0.0.1:52819/e5b4c894286df0aaf570b5406bee593671e1e62dec4e65b9/legacy-open\r\nThe browser may come to the front and may keep these local visits in its history. Its normal background traffic is outside this run’s control. Only TockTeam’s own UI is controlled; the browser is not inspected or controlled. The smoke profile skips the app’s two explicit URL-protocol registration calls, but the runner does not inspect persisted macOS handler state and macOS may still discover the app bundle. The run stops on the first failed route.\r\nType RUN OWNED HTTP OPEN CHECK to continue: "
+  },
+  "relay": {
+    "chunk_id": "7a3848",
+    "wall_time_seconds": 1.002483542,
+    "session_id": 12077,
+    "original_token_count": 7,
+    "output": "RUN OWNED HTTP OPEN CHECK\r\r\n"
+  },
+  "terminal": {
+    "chunk_id": "b7e3e7",
+    "wall_time_seconds": 26.423877958,
+    "exit_code": 1,
+    "original_token_count": 292,
+    "output": "ReferenceError: closedAt is not defined\r\n    at Server.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/browser-recovery.noindex-ZrK7ky/fixture-draft/owned-http-open-followup-fixture.mjs:352:80)\r\n    at Server.wrapper (node:events:639:12)\r\n    at Server.emit (node:events:514:28)\r\n    at emitCloseNT (node:net:2875:8)\r\n    at processTicksAndRejections (node:internal/process/task_queues:89:21)\r\nAdapter receipt: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/browser-recovery.noindex-ZrK7ky/host-draft/runs/http-open-4EKk2T/result.json\r\nSHA-256: 5382caf9cea68ff52eebbd636f677f34f32412838cdaad46794a5571fe712f6b\r\n"
+  },
+  "approvedRoutes": [
+    "http://127.0.0.1:52819/e5b4c894286df0aaf570b5406bee593671e1e62dec4e65b9/detail-link",
+    "http://127.0.0.1:52819/e5b4c894286df0aaf570b5406bee593671e1e62dec4e65b9/legacy-open"
+  ]
+}

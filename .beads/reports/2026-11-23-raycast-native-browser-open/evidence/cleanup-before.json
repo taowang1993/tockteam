@@ -1,0 +1,30 @@
+{
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-4cIfFA/transition.noindex/Applications/TockTeam Desktop.app",
+  "appIdentity": {
+    "dev": 16777234,
+    "ino": 669348209,
+    "uid": 501,
+    "mode": 16877
+  },
+  "profile": "/private/tmp/tockteam-owned-http-open.noindex-vlF8nb/profile",
+  "profileIdentity": {
+    "dev": 16777234,
+    "ino": 669645862,
+    "rootDev": 16777234,
+    "rootIno": 669645860
+  },
+  "appSeal": {
+    "schemaVersion": 1,
+    "sha256": "6bb00a8ee07d7508f559f1cf5389a587df9b3a77dce512a55996c9d08138b4c9",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102484391
+  },
+  "appEntries": 293015,
+  "profileEntries": 2173,
+  "hostGroupRetirementRecorded": true,
+  "contemporaneousAppExitRecord": false,
+  "normalAppQuit": null,
+  "currentUseMatches": 0
+}

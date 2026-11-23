@@ -1,0 +1,11 @@
+✔ ordered Detail then legacy requests complete and report actual server closure (45.129709ms)
+✔ early cancellation closes once and rejects later connections (43.045209ms)
+✔ deadline outcome closes the listener and remains idempotent (1038.752417ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1129.260458
