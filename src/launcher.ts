@@ -862,6 +862,8 @@ async function bootstrap(): Promise<void> {
     const fallbackResult = currentSections.some(section => section.id === 'fallbacks' && section.items.some(item => item.id === candidate?.id))
     const commandInput = commandInputs.collect(action.actionId, committedSearchTerm)
     if (commandInput === false) return
+    // A successful action uses the displayed result before focus leaves Search.
+    if (composingSearch) setSearchValue(committedSearchTerm)
     const isInstalledCommand = candidate?.commandInput !== undefined && candidate.defaultAction.actionId === action.actionId
     const setupCommand = trustedRaycastCommands.find(command => candidate?.defaultAction.actionId === action.actionId && candidate.id === trustedRaycastSetupId(command.extensionId))
     const runtimeCommand = trustedRaycastCommands.find(command => candidate?.defaultAction.actionId === action.actionId && candidate.id === command.id)
@@ -1178,6 +1180,10 @@ async function bootstrap(): Promise<void> {
     const fallbackResult = currentSections.some(section => section.id === 'fallbacks' && section.items.some(row => row.id === item.id))
     openText.textContent = item.commandInput || fallbackResult ? item.defaultAction.description : item.sourceExtension === 'Calculator' ? messages().copyAnswer : messages().openCommand
     open.append(openText, createLauncherShortcut('Enter'))
+    open.addEventListener('pointerdown', event => {
+      // Moving focus finalizes marked text and can replace the pressed button before click.
+      if (event.button === 0 && composingSearch && document.activeElement === search) event.preventDefault()
+    })
     open.addEventListener('click', () => {
       if (workflowInteractionBlocked()) return
       void invoke(item.defaultAction)

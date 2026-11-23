@@ -197,6 +197,49 @@ test('a visible fallback receives only the committed query when clicked during c
   } finally { f.dom.window.close() }
 })
 
+test('the primary pointer keeps a composing search from replacing its visible action', async t => {
+  for (const fallback of [false, true]) {
+    await t.test(fallback ? 'saved fallback' : 'ordinary command', async () => {
+      const f = await launcher(undefined, fallback)
+      try {
+        const committed = '  Search 李  '
+        f.editSearch(committed)
+        await drain()
+        const argument = f.document.querySelector<HTMLInputElement>('[data-launcher-command-panel] [name="query"]')!
+        argument.value = 'Separate Argument'
+        argument.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+        const button = f.document.querySelector<HTMLButtonElement>('#launcher-footer button[aria-label="Open Command"]')!
+        const pointerDefault = (which: number) => button.dispatchEvent(new f.dom.window.MouseEvent('pointerdown', {
+          bubbles: true, cancelable: true, button: which,
+        }))
+        f.search.focus()
+        assert.equal(pointerDefault(0), true, 'ordinary clicks retain their default focus behavior')
+        f.compose('compositionstart')
+        f.editSearch(committed + 'ni', true)
+        assert.equal(pointerDefault(2), true, 'a secondary click keeps its default behavior')
+        if (pointerDefault(0)) {
+          // Chromium finalizes marked text on pointer focus transfer. JSDOM requires explicit events.
+          f.compose('compositionend', 'ni')
+          button.focus()
+          await drain()
+        }
+        assert.equal(button.isConnected, true, 'the pressed action must survive until click')
+        assert.equal(f.document.activeElement, f.search)
+        assert.equal(f.actions.length, 0)
+        button.click()
+        // Launching can finalize the active input method as the search field loses focus.
+        f.compose('compositionend', 'ni')
+        await drain()
+        assert.equal(f.actions.length, 1)
+        assert.equal(f.actions[0]?.input?.arguments.query, 'Separate Argument')
+        assert.equal(f.actions[0]?.input?.fallbackText, fallback ? committed : undefined)
+        assert.equal(f.searchTerms.includes(committed + 'ni'), false)
+        if (fallback) assert.deepEqual(f.recorded, [])
+      } finally { f.dom.window.close() }
+    })
+  }
+})
+
 test('a fallback sends the original search text transiently without adding it to enabled history', async () => {
   const f = await launcher(undefined, true)
   try {
