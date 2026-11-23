@@ -1,0 +1,40 @@
+{
+  "product": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "source": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/source",
+  "repo": "/Users/taowang/projects/tockteam",
+  "files": {
+    "scripts/user-raycast-command-metadata-proof.mjs": "24677501da191cde777057d648877b49bff88d27d2030105eba3d0b1a202e55e",
+    "scripts/user-raycast-argument-proof.mjs": "ff8c1012cc13542925aab0f400a94cb306e291774c8448e3ee33035add49dca1",
+    "scripts/user-raycast-proof-waits.mjs": "35bc55f2aeb7f585a87c5389dc020e48d9783a323914552196c2123c0cde590c",
+    "scripts/capture-tocktutor.mjs": "c5f3af0017c9c79449026175bd47d8874cceef0545eb35b8fbf0dabc74a437a0",
+    "scripts/tocktutor-main-display-proof.mjs": "11452f74cbd90195f7c5879cc311f2724652347636cc1b0fc7db776c7b7f29de",
+    "plugins/trusted-raycast/vendor/google-translate.tar": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+    "src/user-raycast-renderer.ts": "e7ee230da2ab7d91de9ec638065c8c45eaabcb819b159e9843d2bd8cfa4ff965",
+    "src/user-raycast-manager.ts": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c",
+    "src/main.ts": "dac7f693a1726abed6a10c8cfa9d7c2f13bc9a87a09622d65a92f61f2022a98b"
+  },
+  "guardDir": "/Users/taowang/.agents/extensions/extended-display",
+  "guardFiles": {
+    "runner.cjs": "bc8306519f374e15840dcb9cef9a0cb30b51bb5a73fd9145c338b9890264642a",
+    "guard.cjs": "af8665d9b1c3884518e8842b811e615b43600567f3f8d97477be6811cbac7e43",
+    "bootstrap.cjs": "dc64bfd8f03eed0d738de6d4490845ef4b472e53eea74c0efa442f8532e7e726",
+    "subprocess.cjs": "3091f17e121ad7c9d3b83fbc608721e8c155c3f80802671e5db6b89355030a72",
+    "obsidian.cjs": "6c474da54c573cbc349807ab50de3cca596de77388c84cd5f9b196cc22157ef6"
+  },
+  "executable": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron",
+  "executableSHA256": "03e1f18f7d123bab134f38686759010e0f4c76d5d185704714696f0304cf059f",
+  "version": "42.3.0",
+  "genericElectron": {
+    "archive": "/Users/taowang/Library/Caches/electron/bc80a13ebe4734629db853b3fc870b18ba9e388b795710fdbbd075694e548d03/electron-v42.3.0-darwin-arm64.zip",
+    "archiveSHA256": "19f4b0a4fcc3574e79befb53495cca8de02a126210d04363cf76f67099d128ef",
+    "members": {
+      "files": 258,
+      "links": 14,
+      "dirs": 309
+    },
+    "qualification": "Upstream generic development runtime is linker-signed, without a sealed bundle resource envelope. Each installed bundle member was compared with the package archive."
+  },
+  "playwright": "/Users/taowang/Library/pnpm/store/v11/links/@playwright/cli/0.1.23/a4b36c5189e958916fbcb33a8a1a079310085d463dfa5f423e04dc63ff907422/node_modules/@playwright/cli/package.json",
+  "playwrightSHA256": "9a1c812beb461e49868a66e828064aafc8478d4c7c5223de662c846306999f8a",
+  "nodeSHA256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+}

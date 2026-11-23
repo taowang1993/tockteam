@@ -1,0 +1,20 @@
+{
+  "tmp": "/private/tmp/tock-meta-pS6Nrp",
+  "treeIdentities": {
+    "/private/tmp/tock-meta-pS6Nrp": 677192119,
+    "/private/tmp/tock-meta-pS6Nrp/pi-extended-display-1ain0F": 677192120,
+    "/private/tmp/tock-meta-pS6Nrp/tockteam-user-raycast-5lI0qi": 677192198
+  },
+  "summary": {
+    "directories": 153,
+    "files": 743,
+    "links": 1,
+    "bytes": 11179335
+  },
+  "treeSHA256": "488cd0f99705232179a86ff003771faaab42742598f92159881c25f05ecfbdf3",
+  "retained": [
+    "original-placement.json",
+    "original-electron.log"
+  ],
+  "removed": true
+}

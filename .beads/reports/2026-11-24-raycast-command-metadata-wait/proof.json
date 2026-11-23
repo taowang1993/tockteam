@@ -1,0 +1,80 @@
+{
+  "product": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "mode": "guarded first-party command metadata, no-view",
+  "fullCapturePassed": false,
+  "firstCurrentWaitObserved": true,
+  "completedLaunches": 1,
+  "plannedLaunches": 16,
+  "remainingLaunches": 15,
+  "themesCaptured": 0,
+  "processesStopped": 7,
+  "temporaryRootsRemoved": true,
+  "nativeEffects": 0,
+  "rendererErrors": [],
+  "unexpectedRequests": [],
+  "worker": {
+    "pid": 49274,
+    "parent": 49236,
+    "group": 49274,
+    "birth": "Tue Nov 24 03:27:28 2026",
+    "at": "2026-11-23T19:27:29.032Z"
+  },
+  "messages": [
+    {
+      "type": "metadata",
+      "sessionId": "0d37a934-a2a5-410a-9d85-07df47bc32c1",
+      "subtitle": "Startup 1"
+    },
+    {
+      "type": "ready",
+      "sessionId": "0d37a934-a2a5-410a-9d85-07df47bc32c1"
+    },
+    {
+      "type": "outcome",
+      "sessionId": "0d37a934-a2a5-410a-9d85-07df47bc32c1",
+      "eventId": "run",
+      "succeeded": true
+    }
+  ],
+  "failure": "sandbox-exec: execvp() of '/bin/ps' failed: Operation not permitted",
+  "instance": "24100ca3-0a23-4e68-8697-1b7b9cbee08c",
+  "proofHostRevision": "24677501da191cde777057d648877b49bff88d27d2030105eba3d0b1a202e55e",
+  "sourcePins": 37,
+  "sourcePreparation": "822122f2aa1f372363944a60be7577dafc01cac30b8c6712592ba77fa8b799dc",
+  "records": {
+    "manager.json": {
+      "sha256": "b7bb3377f001d1d35473715d7a775a47b83ba9544ac8a2676961d1d824809f9a",
+      "bytes": 1305
+    },
+    "capture.json": {
+      "sha256": "9f438cc0909e6dfd62323ea59d1ad93b927e3ac0258d51399087771fd6f56dfc",
+      "bytes": 4830
+    },
+    "supervisor.json": {
+      "sha256": "7c09c31772eb30dab55f2c2b6d596b8c7012b8c97bf881a935447f352d461f0d",
+      "bytes": 8829
+    },
+    "placement.json": {
+      "sha256": "d1a80447ebdf18122285c9e622e6c9bc074b7fde7a489d8cf0a5b87649503f24",
+      "bytes": 747
+    },
+    "read-refusal.json": {
+      "sha256": "f70c319b12a942dabc09cd6c6cb3b11e144c013fe4040311913e9e9dc3204a37",
+      "bytes": 356
+    },
+    "temporary-cleanup.json": {
+      "sha256": "dfa88ebca078808b4f5b5c8ba1d142fafb99155de2d230e0e05cec9c374a0238",
+      "bytes": 554
+    },
+    "host-inputs.json": {
+      "sha256": "a25c535e52ab80bdd8ccaac296791a980431a1721359a1a317dd15a6e27dd430",
+      "bytes": 2916
+    }
+  },
+  "originalFixture": "/Users/taowang/Documents/Codex/2026-10-31/read/work/proof-waits-metadata.noindex-kne3mIWG",
+  "guardLog": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/current-compatibility.noindex-q0umgd/proof-waits-observation.noindex-jETOvY/original-electron.log",
+    "sha256": "fb2dd300188479f39dc13391a748c7ac5d258f8baa4c8e3cb2f05b1f3d5f0d64"
+  },
+  "qualification": "The independent supervisor retired the tree. The extension manager could not certify its own cleanup in this fixture."
+}

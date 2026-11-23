@@ -1,0 +1,53 @@
+{
+  "rootPid": 49236,
+  "groups": [
+    49274
+  ],
+  "messages": [
+    {
+      "type": "metadata",
+      "extensionId": "command-metadata-proof",
+      "sessionId": "0d37a934-a2a5-410a-9d85-07df47bc32c1",
+      "revision": 0,
+      "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+      "command": "show",
+      "subtitle": "Startup 1"
+    },
+    {
+      "type": "ready",
+      "extensionId": "command-metadata-proof",
+      "sessionId": "0d37a934-a2a5-410a-9d85-07df47bc32c1",
+      "revision": 0,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": []
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "command-metadata-proof",
+      "sessionId": "0d37a934-a2a5-410a-9d85-07df47bc32c1",
+      "revision": 0,
+      "eventId": "run",
+      "succeeded": true,
+      "message": ""
+    }
+  ],
+  "errors": [
+    "AggregateError: Trusted command cleanup did not finish",
+    "AggregateError: Trusted command cleanup did not finish"
+  ],
+  "selections": [],
+  "launches": 1,
+  "nativeCalls": 0,
+  "cleanup": false,
+  "rescans": 0
+}

@@ -1,0 +1,267 @@
+{
+  "product": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "startedAt": "2026-11-23T19:27:26.749Z",
+  "fixture": "/Users/taowang/Documents/Codex/2026-10-31/read/work/proof-waits-metadata.noindex-kne3mIWG",
+  "originalDeadline": 1795462450969,
+  "scopeExpiry": 1795462570969,
+  "guardRevision": "bc8306519f374e15840dcb9cef9a0cb30b51bb5a73fd9145c338b9890264642a",
+  "shortTemp": "/private/tmp/tock-meta-pS6Nrp",
+  "outerIdentity": {
+    "pid": 49225,
+    "parent": 87004,
+    "group": 49225,
+    "birth": "Tue Nov 24 03:27:26 2026",
+    "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+  },
+  "nativeSamples": 22,
+  "unexpectedSecurityAgent": false,
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "owned": {
+    "id": "24100ca3-0a23-4e68-8697-1b7b9cbee08c",
+    "rootPid": 49236,
+    "displayId": 131,
+    "displayLabel": "OpenDisplay — iPad",
+    "guardRoot": "/private/tmp/tock-meta-pS6Nrp/pi-extended-display-1ain0F"
+  },
+  "guardBefore": {
+    "pid": 49236,
+    "events": [],
+    "ready": true,
+    "display": {
+      "accelerometerSupport": "unknown",
+      "bounds": {
+        "x": 1512,
+        "y": 0,
+        "width": 1366,
+        "height": 1024
+      },
+      "colorDepth": 24,
+      "colorSpace": "{primaries:BT709, transfer:SRGB, matrix:RGB, range:FULL}",
+      "depthPerComponent": 8,
+      "detected": true,
+      "displayFrequency": 60,
+      "id": 131,
+      "internal": false,
+      "label": "OpenDisplay — iPad",
+      "maximumCursorSize": {
+        "width": 0,
+        "height": 0
+      },
+      "monochrome": false,
+      "nativeOrigin": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": 0,
+      "scaleFactor": 2,
+      "size": {
+        "width": 1366,
+        "height": 1024
+      },
+      "workArea": {
+        "x": 1512,
+        "y": 30,
+        "width": 1366,
+        "height": 994
+      },
+      "workAreaSize": {
+        "width": 1366,
+        "height": 994
+      },
+      "touchSupport": "unknown"
+    },
+    "port": 51115,
+    "id": "24100ca3-0a23-4e68-8697-1b7b9cbee08c",
+    "processSnapshot": {
+      "version": 1,
+      "observedAt": "2026-11-23T19:27:27.907Z",
+      "runnerRevision": "bc8306519f374e15840dcb9cef9a0cb30b51bb5a73fd9145c338b9890264642a",
+      "rootPid": 49236,
+      "rootBirth": "Tue Nov 24 03:27:26 2026",
+      "processes": [
+        {
+          "pid": 49236,
+          "parent": 49225,
+          "group": 49236,
+          "birth": "Tue Nov 24 03:27:26 2026"
+        },
+        {
+          "pid": 49248,
+          "parent": 49236,
+          "group": 49236,
+          "birth": "Tue Nov 24 03:27:27 2026"
+        },
+        {
+          "pid": 49249,
+          "parent": 49236,
+          "group": 49236,
+          "birth": "Tue Nov 24 03:27:27 2026"
+        }
+      ]
+    }
+  },
+  "failure": "page.evaluate: Error: Error invoking remote method 'argument-proof': AggregateError: Trusted command cleanup did not finish\n    at captureMetadataPreview (/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/source/scripts/user-raycast-command-metadata-proof.mjs:88:492)\n    at async capture (/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/current-compatibility.noindex-q0umgd/proof-waits-observation.noindex-jETOvY/observe-metadata.mjs:78:5)\n    at async superviseMainDisplayCapture (/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/source/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/current-compatibility.noindex-q0umgd/proof-waits-observation.noindex-jETOvY/observe-metadata.mjs:66:3",
+  "stopped": {
+    "id": "24100ca3-0a23-4e68-8697-1b7b9cbee08c",
+    "stopped": true,
+    "rootPid": 49236,
+    "recordedPids": [
+      49236,
+      49248,
+      49249,
+      49255,
+      49271,
+      49274,
+      49306
+    ],
+    "recordedProcesses": [
+      {
+        "pid": 49236,
+        "birth": "Tue Nov 24 03:27:26 2026"
+      },
+      {
+        "pid": 49248,
+        "birth": "Tue Nov 24 03:27:27 2026"
+      },
+      {
+        "pid": 49249,
+        "birth": "Tue Nov 24 03:27:27 2026"
+      },
+      {
+        "pid": 49255,
+        "birth": "Tue Nov 24 03:27:27 2026"
+      },
+      {
+        "pid": 49271,
+        "birth": "Tue Nov 24 03:27:28 2026"
+      },
+      {
+        "pid": 49274,
+        "birth": "Tue Nov 24 03:27:28 2026"
+      },
+      {
+        "pid": 49306,
+        "birth": "Tue Nov 24 03:27:30 2026"
+      }
+    ],
+    "remaining": [],
+    "artifacts": "/private/tmp/tock-meta-pS6Nrp/pi-extended-display-1ain0F"
+  },
+  "liveOuterDescendants": [],
+  "remainingGroups": [],
+  "actorSamples": [
+    {
+      "pid": 49236,
+      "parent": 49225,
+      "group": 49236,
+      "birth": "Tue Nov 24 03:27:26 2026",
+      "at": "2026-11-23T19:27:27.955Z"
+    },
+    {
+      "pid": 49248,
+      "parent": 49236,
+      "group": 49236,
+      "birth": "Tue Nov 24 03:27:27 2026",
+      "at": "2026-11-23T19:27:27.955Z"
+    },
+    {
+      "pid": 49249,
+      "parent": 49236,
+      "group": 49236,
+      "birth": "Tue Nov 24 03:27:27 2026",
+      "at": "2026-11-23T19:27:27.955Z"
+    },
+    {
+      "pid": 49255,
+      "parent": 49236,
+      "group": 49236,
+      "birth": "Tue Nov 24 03:27:27 2026",
+      "at": "2026-11-23T19:27:28.101Z"
+    },
+    {
+      "pid": 49271,
+      "parent": 49236,
+      "group": 49236,
+      "birth": "Tue Nov 24 03:27:28 2026",
+      "at": "2026-11-23T19:27:28.906Z"
+    },
+    {
+      "pid": 49274,
+      "parent": 49236,
+      "group": 49274,
+      "birth": "Tue Nov 24 03:27:28 2026",
+      "at": "2026-11-23T19:27:29.032Z"
+    },
+    {
+      "pid": 49306,
+      "parent": 49236,
+      "group": 49236,
+      "birth": "Tue Nov 24 03:27:30 2026",
+      "at": "2026-11-23T19:27:30.551Z"
+    }
+  ],
+  "outerProcesses": [
+    {
+      "pid": 49236,
+      "parent": 49225,
+      "group": 49236,
+      "birth": "Tue Nov 24 03:27:26 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron"
+    },
+    {
+      "pid": 49248,
+      "parent": 49236,
+      "group": 49236,
+      "birth": "Tue Nov 24 03:27:27 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper"
+    },
+    {
+      "pid": 49249,
+      "parent": 49236,
+      "group": 49236,
+      "birth": "Tue Nov 24 03:27:27 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper"
+    },
+    {
+      "pid": 49255,
+      "parent": 49236,
+      "group": 49236,
+      "birth": "Tue Nov 24 03:27:27 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer)"
+    },
+    {
+      "pid": 49274,
+      "parent": 49236,
+      "group": 49274,
+      "birth": "Tue Nov 24 03:27:28 2026",
+      "command": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 49319,
+      "parent": 49236,
+      "group": 49236,
+      "birth": "Tue Nov 24 03:27:30 2026",
+      "command": "(Electron Helper)"
+    },
+    {
+      "pid": 49320,
+      "parent": 49236,
+      "group": 49236,
+      "birth": "Tue Nov 24 03:27:30 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper"
+    },
+    {
+      "pid": 49323,
+      "parent": 49236,
+      "group": 49236,
+      "birth": "Tue Nov 24 03:27:30 2026",
+      "command": "(sandbox-exec)"
+    }
+  ],
+  "tempContents": [
+    "pi-extended-display-1ain0F",
+    "tockteam-user-raycast-5lI0qi"
+  ],
+  "endedAt": "2026-11-23T19:27:31.402Z"
+}

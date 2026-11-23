@@ -1,0 +1,14 @@
+{
+  "command": "/bin/ps",
+  "args": [
+    "-A",
+    "-o",
+    "pid=,ppid=,pgid=,uid=,lstart=,sess="
+  ],
+  "guardProfileSHA256": "3f749c2a588fbd713767ba0be99184001243affc84fe92928e4de27051d59a3e",
+  "code": 71,
+  "signal": null,
+  "stderr": "sandbox-exec: execvp() of '/bin/ps' failed: Operation not permitted\n",
+  "readRows": 0,
+  "appLaunched": false
+}
