@@ -2,23 +2,25 @@
 
 ## November 23, 2026
 
+The Tinycast source index maps all 629 clause links to signed source bf68cb1b. Its 240 test citations resolve to 250 distinct passing cases. All 12 citations affected by edits have current lines and a description of what changed. [Current Source Index](../2026-11-23-raycast-current-source-index/report.md)
+
 Across the default run and scoped rechecks, 7,630 distinct tests passed, 13 remained skipped and 0 failures remained. The default run selected 1,084 of 1,087 TypeScript test files and passed all five new Markdown regressions. [Source suite for Detail Markdown](../2026-11-23-raycast-markdown-source-suite/report.md)
 
 The signed `bf68cb1b` Mac package includes the Markdown list and inline-code fixes. All 208 build files reproduced, and all 150 archived distribution files matched the build. [Signed Mac build for Detail Markdown](../2026-11-23-raycast-markdown-mac-build/report.md)
 
-At bf68cb1b, the built launcher separates paragraphs in loose lists and preserves the expected inline-code text. All 449 static CommonMark examples matched. The signed Mac build remains at 0ec1988e. [Detail Markdown results](../2026-11-23-raycast-detail-commonmark/report.md)
+At bf68cb1b, the built launcher separates paragraphs in loose lists and preserves the expected inline-code text. All 449 static CommonMark examples matched. The subsequent signed bf68cb1b package includes both fixes. [Detail Markdown results](../2026-11-23-raycast-detail-commonmark/report.md)
 
 The signed 0ec1988e selected-text helper rejected the stale identity of a test process before reading text. [Native result](../2026-11-23-raycast-signed-selection-target/report.md)
 
 Three Chromium confirmation dialogs exposed their controls and keyboard focus. A saved dismissal survived restarting the extension session. [Confirmation dialog accessibility](../2026-11-23-raycast-confirmation-accessibility/report.md)
 
-The current signed build and source suite use 0ec1988e. The most recent installed 15-command matrix used 39ccba43. The JSON field `currentVerification` identifies both releases, the reference used to map the 131 original clauses and the tracker’s 19 unfinished items. [TockLauncher Reference](../../../.agents/references/tocklauncher.md)
+The signed build and source suite use bf68cb1b. Its normal installed check is pending. The 15-command installed check last ran on 39ccba43. The JSON field `currentVerification` identifies both releases, the reference revisions and the 19 unfinished items in 11 families. [TockLauncher Reference](../../../.agents/references/tocklauncher.md)
 
 The 0ec1988e source suite and identified rechecks recorded 7,625 passes, 13 remaining skips and three held files. [Source suite](../2026-11-23-raycast-combined-source-suite/report.md)
 
 The packaged extension worker updated standalone and selected-row Details in the signed renderer. The busy indicator left when the command finished or the user selected an idle row. [Packaged Detail runtime](../2026-11-23-raycast-packaged-detail-worker/report.md)
 
-The combined search and Detail renderer is now in the signed 0ec1988e Mac build. Both full builds reproduced 208 files. The archived renderer and stylesheet match the Chromium verification, and macOS checked the signature. [Signed Mac build](../2026-11-23-raycast-combined-mac-build/report.md)
+The earlier signed 0ec1988e Mac build introduced the combined search and Detail renderer. Both full builds reproduced 208 files. The archived renderer and stylesheet match the Chromium verification, and macOS checked the signature. [Signed Mac build](../2026-11-23-raycast-combined-mac-build/report.md)
 
 Standalone and selected Details now keep existing Markdown visible under a named progress bar. The source and Chromium checks cover dark and light mode. [Detail loading progress](../2026-11-23-raycast-detail-loading/report.md)
 

@@ -16659,6 +16659,17 @@
         "packaged-detail-loading-and-worker-callbacks"
       ],
       "normalInstalledLaunchVerified": false
+    },
+    "currentSourceIndex": {
+      "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+      "baseline": "fc9a6af67e9510656537b2b37396ed3c0ebfb2d1",
+      "proof": {
+        "path": ".beads/reports/2026-11-23-raycast-current-source-index/proof.json",
+        "sha256": "8cea69fb267edbcb0c8cbb7ab61907b3a59320204d68fcfee67d3798cd54825b"
+      },
+      "clauses": 131,
+      "citations": 510,
+      "namedPassingCases": 250
     }
   }
 }

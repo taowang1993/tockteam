@@ -186,9 +186,11 @@ Production compatibility invocation is currently macOS-only; the runtime depends
 
 ### Current Raycast Compatibility Build
 
-The signed macOS arm64 build of TockLauncher 0.1.14 at `0ec1988e` waits for input-method composition to finish before searching. It also keeps existing Markdown visible while standalone and selected-row Details load. Its packaged extension worker verified both loading states and row selection in the signed renderer. A normal installed launch on this revision remains open. [Signed Build](../../.beads/reports/2026-11-23-raycast-combined-mac-build/report.md) · [Packaged Detail](../../.beads/reports/2026-11-23-raycast-packaged-detail-worker/report.md)
+Signed TockLauncher 0.1.14 for macOS arm64 (`bf68cb1b`) preserves paragraph breaks in loose Markdown lists and converts line endings inside inline code to spaces. Both standalone Detail and the selected row’s Detail passed the browser check. The signed app is staged for an installed check of search composition, Detail loading and both Markdown fixes. [Signed Mac Build](../../.beads/reports/2026-11-23-raycast-markdown-mac-build/report.md) · [Detail Markdown Results](../../.beads/reports/2026-11-23-raycast-detail-commonmark/report.md)
 
-Across the eligible suite and scoped rechecks, 7,625 distinct cases passed. Thirteen remain skipped and three test files were held. The most recent normal installed run of all 15 selected commands used signed revision `39ccba43`. The tracker has 19 open items in 11 families. It records all six October 29 menu interactions as complete. [Source Suite](../../.beads/reports/2026-11-23-raycast-combined-source-suite/report.md) · [Menu Decision](../../.beads/reports/2026-11-23-raycast-menu-interaction-decision/report.md)
+Across the eligible suite and scoped rechecks, 7,630 distinct tests passed. Thirteen were skipped and three test files were held. The Tinycast index maps all 131 clauses to this revision. The earlier `0ec1988e` packaged worker verified loading and row selection in the signed renderer. [Source Suite](../../.beads/reports/2026-11-23-raycast-markdown-source-suite/report.md) · [Current Source Index](../../.beads/reports/2026-11-23-raycast-current-source-index/report.md) · [Packaged Detail](../../.beads/reports/2026-11-23-raycast-packaged-detail-worker/report.md)
+
+The 15-command installed check last ran on `39ccba43`. The tracker lists 19 unfinished items in 11 families. All six October 29 menu interactions are accepted, with the missing final screenshot recorded. [Menu Decision](../../.beads/reports/2026-11-23-raycast-menu-interaction-decision/report.md)
 
 ### Measured Installed Raycast Commands
 
