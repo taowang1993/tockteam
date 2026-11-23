@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+The user accepted all six October 29 Mac menu and chooser interactions. The original run retained its earlier rejected file choice and missing final screenshot. Wider menu accessibility remains open. [Menu interaction decision](../2026-11-23-raycast-menu-interaction-decision/report.md)
+
 All twelve external commands from nine reviewed extension builds produced their expected controlled results on signed 39cc. Clause 129 records the three installed runs and four screen captures. [External command results](../2026-11-23-raycast-reviewed-external-commands/report.md)
 
 The signed 39cc release ran Google Translate, Kaomoji Search, and Can I Use in a disposable installation. Two sessions exited normally and all eight extension workers matched the process record. Clause 129 links these results. The three bundled commands and all twelve selected external commands have now run on this release. [Installed command results](../2026-11-23-raycast-installed-bundled-commands/report.md)

@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-23",
+  "issue": "tockteam-qwzg.8.14.2.1.4",
+  "parent": "tockteam-qwzg.8.14.2.1",
+  "decision": "Count the six completed steps",
+  "decisionReference": "call_481cd0e960274c6e94e956031431f7d3",
+  "original": {
+    "path": ".beads/reports/2026-10-29-raycast-native-interactions.json",
+    "sha256": "7f61978e2c0a2ba93ea543f7d5b5c8662c50536570c9f932ff3d66b668100759",
+    "commit": "d628a76bcbcb19bb46c1df85665ddf21a1f25d98",
+    "run": "EpTMHX",
+    "revision": "ae77a04053b45cc41b8e44d323daafa8ef876f13"
+  },
+  "observed": {
+    "primaryCallbacks": 2,
+    "alternateCallbacks": 1,
+    "nestedCallbacks": 1,
+    "privateFileSelected": true,
+    "fileDialogCanceled": true,
+    "tracking": {
+      "opens": 8,
+      "closes": 8
+    },
+    "processesRetired": 5,
+    "protectedFilesUnchanged": 4784
+  },
+  "acceptedRequestedInteractions": 6,
+  "strictRunPassed": false,
+  "finalScreenshotProduced": false,
+  "earlierFileGuardRefusal": "receipt.html",
+  "repeatFileChoiceAndCancelRequired": false,
+  "widerMenuAccessibility": "open",
+  "newNativeRun": false
+}

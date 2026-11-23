@@ -4537,6 +4537,20 @@
       },
       "observation": "All 12 selected commands from nine reviewed external builds produced the expected test-data results in three disposable installations. The four rendered views, six expected refusals, a simulated Brew action and a saved-color copy refusal are recorded separately. All three app sessions and their supervisors exited normally.",
       "limit": "Real provider sessions, native browser delivery, physical keyboard, VoiceOver and final human acceptance remain open. Four short-lived workers in the seven-command batch have host start and close records without individual OS samples."
+    },
+    "accepted-six-mac-menu-interactions": {
+      "tier": "native",
+      "status": "partial",
+      "clauses": [
+        95
+      ],
+      "sourceRevision": "ae77a04053b45cc41b8e44d323daafa8ef876f13",
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-menu-interaction-decision/proof.json",
+        "bytes": 1076,
+        "sha256": "8ecc6556fd850b8e211734bcc5eb62d00b8c4a2dfa04c360976d3411031519b2"
+      },
+      "observation": "The user accepted the six October 29 menu and file-chooser interactions, including the primary shortcut, alternate and nested action. The strict run retains the rejected instruction-file selection and missing screenshot. The wider menu accessibility check remains open."
     }
   },
   "clauses": [
@@ -11147,7 +11161,9 @@
           "current-color-menu"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "accepted-six-mac-menu-interactions"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
