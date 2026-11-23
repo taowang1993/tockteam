@@ -13,6 +13,8 @@ TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively por
 
 ## Product Boundary
 
+Signed a8a7f128 operator copies are prepared for the iPad keyboard and VoiceOver session and the real Finder Put Back check. Both require live operator participation. [Mac checks](../../.beads/reports/2026-11-24-raycast-current-operator-checks/report.md)
+
 Ordinary installed command activation during text composition passed on a8a7f128. It preserved the declared argument and sent no fallback text. [Ordinary command result](../../.beads/reports/2026-11-24-raycast-installed-ordinary-composing-click/report.md)
 
 Installed Grid and List empty views passed on a8a7f128. Desktop observations cover 109 of 131 clauses and installed observations cover 103. [Installed collection results](../../.beads/reports/2026-11-24-raycast-installed-collection-empty-views/report.md)

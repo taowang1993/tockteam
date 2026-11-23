@@ -1,0 +1,82 @@
+{
+  "phase": "keyboard-file-preparation-current",
+  "configDigest": "73d9e7c18eb435346b1d2ac6c59701f5270398f7dd89ffed0c5c461ae73506e5",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/a8a-keyboard-host/scripts/raycast-packaged-desktop-proof.mjs",
+  "workerSha256": "0424fa3f641170f18a66b582ab427b34c09b7a9379803a73ec9239dc980c31d1",
+  "arguments": [
+    "--package-proof",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+    "--package-proof-sha256",
+    "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+    "--playwright-module",
+    "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "--disposable-installed",
+    "--single-install",
+    "--keyboard-session-only",
+    "--prepare-keyboard-session"
+  ],
+  "started": "2026-11-23T22:32:56.504Z",
+  "ended": "2026-11-23T22:39:07.570Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-keyboard-file-preparation-current-aqBtCF",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tt-keyboard-stage-j3Ul60",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 39525,
+      "ppid": 39516,
+      "pgid": 39525,
+      "start": "Tue Nov 24 06:32:56 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 39852,
+      "ppid": 39525,
+      "pgid": 39525,
+      "start": "Tue Nov 24 06:33:29 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 40209,
+      "ppid": 39525,
+      "pgid": 39525,
+      "start": "Tue Nov 24 06:34:10 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 41121,
+      "ppid": 39525,
+      "pgid": 39525,
+      "start": "Tue Nov 24 06:35:54 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 41664,
+      "ppid": 39525,
+      "pgid": 39525,
+      "start": "Tue Nov 24 06:36:46 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 42360,
+      "ppid": 39525,
+      "pgid": 39525,
+      "start": "Tue Nov 24 06:38:05 2026",
+      "program": "(codesign)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-keyboard-file-preparation-current-aqBtCF/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-keyboard-file-preparation-current-aqBtCF/stderr.log"
+}

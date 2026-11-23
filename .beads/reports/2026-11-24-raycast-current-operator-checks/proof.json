@@ -1,0 +1,30 @@
+{
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "preparedOnly": true,
+  "keyboard": {
+    "name": "Keyboard and VoiceOver Check",
+    "display": "iPad extended display",
+    "manifest": "8e22702954034b83519c3b75b2d052ca0e5f33abf9765ebdb15ce791b0a16206",
+    "protectedFiles": 17846,
+    "copyUnclaimed": true,
+    "signatureVerified": true,
+    "appLaunched": false,
+    "humanInputVerified": false
+  },
+  "trash": {
+    "stage": "415d3ffcdd433e7bf1dc54dd9e80cfd1898e92888736d80fd61bb30bd45692ff",
+    "fixture": "bdb210a98c125fd94dbe4751b4c0050c17baf0936387b1cbac4155aa9a28c76c",
+    "copyUnclaimed": true,
+    "signatureVerified": true,
+    "plannedMoves": 5,
+    "plannedFinderPutBacks": 2,
+    "actualMoves": 0,
+    "actualFinderPutBacks": 0
+  },
+  "sourceAsar": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6",
+  "sourceBundle": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+  "desktopClauses": 109,
+  "installedClauses": 103,
+  "allClauses": 131,
+  "unfinishedLeaves": 17
+}

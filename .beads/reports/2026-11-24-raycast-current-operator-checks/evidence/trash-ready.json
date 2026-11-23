@@ -1,0 +1,129 @@
+{
+  "schema": "prepared-current-trash-operator-inputs/v1",
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "sourceBundle": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+  "sourceAsar": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6",
+  "stage": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-b63618e60707c384d3d862e0/transition.noindex/stage-manifest.json",
+    "bytes": 1274,
+    "sha256": "415d3ffcdd433e7bf1dc54dd9e80cfd1898e92888736d80fd61bb30bd45692ff"
+  },
+  "installationReference": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-b63618e60707c384d3d862e0/transition.noindex/prepared-installation-reference.json",
+    "bytes": 487,
+    "sha256": "56f081d9658ac412afa156e5ca41a680f8187ca719bb0305ed68f93b483f4426"
+  },
+  "preparedState": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-b63618e60707c384d3d862e0/transition.noindex/prepared-installation.json",
+    "bytes": 1691,
+    "sha256": "624065125d7e25cdd7305f4df252a5debf2df39dd15a192cb87126b3ec271307"
+  },
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-b63618e60707c384d3d862e0/transition.noindex/Applications/TockTeam Desktop.app",
+  "readyAt": "2026-11-23T22:57:37.126Z",
+  "copyUnclaimed": true,
+  "actualTrashSessionRun": false,
+  "nativeMovesPerformed": 0,
+  "finderPutBacksPerformed": 0,
+  "plannedMoves": 5,
+  "manualFinderCheckpoints": 2,
+  "operator": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/trash-current-prepare/run-current-trash-operator.mjs",
+    "bytes": 58283,
+    "sha256": "9a408eddec387da9caa8372f53d5e98166fab923ab0b8faf6d3626630c7bfdab"
+  },
+  "preflight": {
+    "args": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/trash-current-prepare/run-current-trash-operator.mjs",
+      "--preflight-only",
+      "--package-proof",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+      "--package-proof-sha256",
+      "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+      "--package-acceptance",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+      "--package-acceptance-sha256",
+      "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+      "--source-head",
+      "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "--main-source-sha256",
+      "dac7f693a1726abed6a10c8cfa9d7c2f13bc9a87a09622d65a92f61f2022a98b"
+    ],
+    "result": {
+      "schema": "owned-trash-put-back-preflight/v1",
+      "sourceHead": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "fixture": {
+        "specSha256": "bdb210a98c125fd94dbe4751b4c0050c17baf0936387b1cbac4155aa9a28c76c",
+        "commandTitle": "Owned Trash Put Back Check",
+        "candidateDigest": "68c28c3f8d5b509e395e19369cf57ab7b91eb0cb8936fb7838c80362b6158123"
+      },
+      "package": {
+        "acceptanceSha256": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+        "resultSha256": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+        "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app",
+        "bundleSha256": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+        "signed": true
+      },
+      "noAppStarted": true,
+      "noInstallCopyCreated": true,
+      "noTrashCalls": true,
+      "noPermissionQueries": true
+    }
+  },
+  "operatorArguments": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/trash-current-prepare/run-current-trash-operator.mjs",
+    "--run-owned-trash-put-back",
+    "--package-proof",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+    "--package-proof-sha256",
+    "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+    "--package-acceptance",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+    "--package-acceptance-sha256",
+    "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+    "--source-head",
+    "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+    "--main-source-sha256",
+    "dac7f693a1726abed6a10c8cfa9d7c2f13bc9a87a09622d65a92f61f2022a98b",
+    "--stage-manifest",
+    "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-b63618e60707c384d3d862e0/transition.noindex/stage-manifest.json",
+    "--stage-manifest-sha256",
+    "415d3ffcdd433e7bf1dc54dd9e80cfd1898e92888736d80fd61bb30bd45692ff",
+    "--installation-reference-file",
+    "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-b63618e60707c384d3d862e0/transition.noindex/prepared-installation-reference.json",
+    "--installation-reference-file-sha256",
+    "56f081d9658ac412afa156e5ca41a680f8187ca719bb0305ed68f93b483f4426"
+  ],
+  "freshPermissionRequired": true,
+  "actorCount": 5,
+  "remainingActors": 0,
+  "outer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-trash-file-preparation-ocNTqK/session.json",
+    "bytes": 2132,
+    "sha256": "1b4fad79bad219ea6985d7a7ffe26e6706f91af7a3fe6948cdc2d207b19fad6e"
+  },
+  "fixture": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/trash-current-prepare/prepared-current/prepared-trash-kit.json",
+    "bytes": 4534,
+    "sha256": "bdb210a98c125fd94dbe4751b4c0050c17baf0936387b1cbac4155aa9a28c76c"
+  },
+  "verifiedSignature": {
+    "command": [
+      "/usr/bin/codesign",
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-b63618e60707c384d3d862e0/transition.noindex/Applications/TockTeam Desktop.app"
+    ],
+    "exitCode": 0
+  },
+  "originalStageHandle": 99851,
+  "stageTerminalChunk": "b7d403",
+  "readOnlyVerifier": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/verify-current-trash-stage.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-trash-file-preparation-ocNTqK/session.json",
+    "1b4fad79bad219ea6985d7a7ffe26e6706f91af7a3fe6948cdc2d207b19fad6e"
+  ]
+}

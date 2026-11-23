@@ -17597,6 +17597,19 @@
       },
       "physicalOrVoiceOver": false,
       "commandChildren": 1
+    },
+    "currentMacOperatorChecks": {
+      "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-current-operator-checks/proof.json",
+        "sha256": "c83a9593f9bdd083ad0d443e19d34e828398627526355d0ded3bf412a85663d5",
+        "bytes": 1034
+      },
+      "keyboardReady": true,
+      "trashReady": true,
+      "foregroundOpened": false,
+      "actualTrashMoves": 0,
+      "physicalInputVerified": false
     }
   }
 }

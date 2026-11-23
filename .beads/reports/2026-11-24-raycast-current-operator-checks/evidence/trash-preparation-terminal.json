@@ -1,0 +1,66 @@
+{
+  "phase": "trash-file-preparation",
+  "configDigest": "3b8f6fdecfdcc1891a2453615955d7094888372321d3fd8609628cb00c54509a",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/stage-owned-trash-copy-only.mjs",
+  "workerSha256": "e5b5cac865d17407ff3772b6c7caea377e87d0e6281000295ac583714b64b046",
+  "arguments": [
+    "--stage-only"
+  ],
+  "started": "2026-11-23T22:50:36.081Z",
+  "ended": "2026-11-23T22:56:29.186Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-trash-file-preparation-ocNTqK",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tt-trash-file-stage-tolOgD",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 49224,
+      "ppid": 49215,
+      "pgid": 49224,
+      "start": "Tue Nov 24 06:50:36 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 49669,
+      "ppid": 49224,
+      "pgid": 49224,
+      "start": "Tue Nov 24 06:51:19 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 50659,
+      "ppid": 49224,
+      "pgid": 49224,
+      "start": "Tue Nov 24 06:53:03 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 51113,
+      "ppid": 49224,
+      "pgid": 49224,
+      "start": "Tue Nov 24 06:53:55 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 51809,
+      "ppid": 49224,
+      "pgid": 49224,
+      "start": "Tue Nov 24 06:55:16 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-trash-file-preparation-ocNTqK/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-trash-file-preparation-ocNTqK/stderr.log"
+}
