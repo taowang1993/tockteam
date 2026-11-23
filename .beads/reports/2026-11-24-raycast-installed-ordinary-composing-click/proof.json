@@ -1,0 +1,122 @@
+{
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "clauses": [
+    88,
+    90
+  ],
+  "observation": {
+    "schema": "ordinary-installed-composing-click/v1",
+    "success": true,
+    "fixture": {
+      "installationId": "6a1258a8724ebf87dc72517f13eb54d58cdad2f186bc140d1dfa7f20386a02d7",
+      "extensionId": "ordinary-composition-click-proof",
+      "command": "run",
+      "digest": "a652dbe499a93bda51f8217809f65820a71bc06dae8fece99975db9dedc1c2ca",
+      "sourceSeal": {
+        "rows": [
+          {
+            "path": "package.json",
+            "bytes": 293,
+            "sha256": "f8cae327e85a45be7e6e73a6a8002cb3a7038c39324da0b98a3fe50a8ba309c1"
+          },
+          {
+            "path": "run.js",
+            "bytes": 2457,
+            "sha256": "a9a978e826a18f90fbf59de0ec9e3169e42f9b9a2a8c581dfbbeacbba495e2a5"
+          }
+        ],
+        "sha256": "4e2c1606f93a2d15c9e5c0d36a640c284beade8c512bd47b902262dcbd6037f4"
+      }
+    },
+    "selectedRow": "user-raycast:6a1258a8724ebf87dc72517f13eb54d58cdad2f186bc140d1dfa7f20386a02d7:run",
+    "primaryAction": "Open Command",
+    "query": "Ordinary Click Café 資料",
+    "markedText": "仮",
+    "requiredArgument": "Argument Note 42",
+    "positiveSearchCallCount": 1,
+    "compositionSearchCallCount": 0,
+    "pointerDownSearchCallCount": 0,
+    "postClickSearchCallCount": 0,
+    "revisionBefore": "2",
+    "revisionDuringComposition": "2",
+    "revisionAtPointerDown": "2",
+    "clickedTrustedPrimary": true,
+    "workerReceipt": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-LOTik2/transition.noindex/user-data/launcher/user-raycast-catalog/6a1258a8724ebf87dc72517f13eb54d58cdad2f186bc140d1dfa7f20386a02d7/state/ordinary-composition-click-proof.support/ordinary-command-inputs.json",
+      "bytes": 521,
+      "sha256": "33fdaf4f257f47f4bb9c8ecf0286fd140e51f66ef34fe613d8b1c69ec7e77b30",
+      "value": {
+        "schema": "ordinary-click-worker/v1",
+        "marker": "Ordinary Command Inputs Received",
+        "extension": "ordinary-composition-click-proof",
+        "command": "run",
+        "launchType": "userInitiated",
+        "arguments": {
+          "note": "Argument Note 42"
+        },
+        "fallbackText": null,
+        "launchContext": null,
+        "supportPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-LOTik2/transition.noindex/user-data/launcher/user-raycast-catalog/6a1258a8724ebf87dc72517f13eb54d58cdad2f186bc140d1dfa7f20386a02d7/state/ordinary-composition-click-proof.support"
+      }
+    },
+    "child": "48197:Tue Nov 24 06:47:33 2026",
+    "children": [
+      "48197:Tue Nov 24 06:47:33 2026"
+    ],
+    "persistence": {
+      "historyBefore": [],
+      "historyAfter": [],
+      "markedTextPersisted": false,
+      "argumentPersisted": false
+    },
+    "screenshot": "ordinary-installed-composing-click.png",
+    "returnedToSearch": true,
+    "childRetiredAfterBack": true,
+    "finalChildren": [],
+    "bridgeSearchObserver": {
+      "method": "Debugger.setBreakpointOnFunctionCall(window.tockteamLauncher.search)",
+      "calls": [
+        {
+          "stage": "ordinary-title-query",
+          "hit": true,
+          "reason": "other",
+          "functionName": "renderSearch"
+        },
+        {
+          "stage": "ordinary-back-to-search",
+          "hit": true,
+          "reason": "other",
+          "functionName": "renderSearch"
+        }
+      ],
+      "errors": []
+    }
+  },
+  "limits": [
+    "The locked-session-compatible desktop was inactive. Text composition and pointer input used the installed app’s own Chromium input session.",
+    "Physical keyboard, system IME and spoken VoiceOver remain separate operator checks.",
+    "The worker asserts an absent fallbackText and launchContext, then serializes their absence as null in its local receipt."
+  ],
+  "capture": {
+    "file": "images/ordinary-installed-composing-click.png",
+    "sha256": "38770754eb9eb94602b764d76cac5dc89fad2c451727a7111896bae04878b2fa",
+    "bytes": 463664
+  },
+  "signedInputs": {
+    "asar": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6",
+    "bundle": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741"
+  },
+  "counts": {
+    "desktop": 109,
+    "installed": 103,
+    "all": 131
+  },
+  "cleanup": {
+    "appQuit": true,
+    "observed": 189,
+    "remaining": 0,
+    "children": 1,
+    "profileRemoved": true
+  },
+  "previousCombinedObservation": ".beads/reports/2026-11-24-raycast-installed-collection-empty-views/report.md"
+}

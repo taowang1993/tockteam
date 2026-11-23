@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+Ordinary installed command activation during text composition passed on a8a7f128. It preserved the declared argument and sent no fallback text. [Ordinary command result](../2026-11-24-raycast-installed-ordinary-composing-click/report.md)
+
 Installed Grid and List empty views passed on a8a7f128. Desktop observations cover 109 of 131 clauses and installed observations cover 103. [Installed collection results](../2026-11-24-raycast-installed-collection-empty-views/report.md)
 
 Installed Form value isolation and all 17 common shortcut definitions passed on a8a7f128. Desktop observations cover 109 of 131 clauses and installed observations cover 102. [Installed extension checks](../2026-11-24-raycast-installed-extension-contracts/report.md)

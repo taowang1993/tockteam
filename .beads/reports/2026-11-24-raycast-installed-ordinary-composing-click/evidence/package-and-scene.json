@@ -1,0 +1,34 @@
+{
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "scenes": [
+    {
+      "name": "collection",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/collection-installed-check/collection-installed-scene.mjs",
+      "sha256": "158aa2bea86b99365b7efbdaa9a18aa27e4c3170c27459b37a311e18b2ef13cf",
+      "prepare": "prepareCollectionProof",
+      "run": "runCollectionProof"
+    },
+    {
+      "name": "ordinary",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/ordinary-click-report-v2.mjs",
+      "sha256": "10ec51759498f8127b025ffd3030288fb79c63559d5436c2666980b0076484ea",
+      "prepare": "prepareOrdinaryProof",
+      "run": "runOrdinaryProof"
+    }
+  ],
+  "executes": [
+    "ordinary"
+  ],
+  "moduleBinding": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/ordinary-click-retry-inputs.json",
+  "moduleBindingSha256": "dd8acbbdad2f01708852a7f2995f64a855df68bd0314593ceb0ae5759a7a6a50",
+  "scene": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-ordinary-click-retry-scene.mjs",
+  "sceneSHA256": "ee909d3e2b87dc20f02ee864686c2e0aaf7a7778b5bc59a308563a26979d47c7",
+  "runner": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-detail/scripts/raycast-installed-ordinary-click-retry.mjs",
+  "runnerSHA256": "7ee9d3bd708ca904d94de1a491587d73120b024c630525d3b9396981ffd6737f",
+  "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/supervise-ordinary-click-retry.mjs",
+  "supervisorSHA256": "afc9ed25f9bd6f3897b069d1325540c02dc1acd33cea7824993ff2d41337f577",
+  "config": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/ordinary-click-retry-config.json",
+  "configSha256": "181a91778b4fa5549c2bb46ed619f4e07b797b0f472edaa2dddfed27fb257dd1",
+  "archiveScriptSHA256": "6ccd40df44f1a4f048485e23d5ba91367a02b470d39bc9c34a94645481f3ef19",
+  "originalModuleSource": "5eaad9f5830d37d2e3ddf04e985686e5a0c850e7576014acdf295497c44bf21f"
+}

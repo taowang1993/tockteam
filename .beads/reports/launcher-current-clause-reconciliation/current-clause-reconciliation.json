@@ -5112,6 +5112,26 @@
         "Covers the empty and loading states of the installed Grid and List. Generic collection error states and physical input were outside this check.",
         "The later ordinary-command recorder threw while constructing its result. The combined supervisor returned 1. The collection case and normal app exit were recorded separately."
       ]
+    },
+    "installed-ordinary-composition-a8a7": {
+      "tier": "installed",
+      "status": "verified-in-listed-scenes",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        88,
+        90
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-ordinary-composing-click/proof.json",
+        "bytes": 4549,
+        "sha256": "ddb344bca08582047677df51d7a7c4cff9d003773294c5fe8e90653c0182a67e"
+      },
+      "observation": "A non-fallback result kept its primary action during active composition and launched one ordinary worker with its declared argument and no fallback text.",
+      "limits": [
+        "The locked-session-compatible desktop was inactive. Text composition and pointer input used the installed app’s own Chromium input session.",
+        "Physical keyboard, system IME and spoken VoiceOver remain separate operator checks.",
+        "The worker asserts an absent fallbackText and launchContext, then serializes their absence as null in its local receipt."
+      ]
     }
   },
   "clauses": [
@@ -11305,13 +11325,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-installed-command-arguments"
+          "current-installed-command-arguments",
+          "installed-ordinary-composition-a8a7"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-installed-command-arguments"
+          "current-installed-command-arguments",
+          "installed-ordinary-composition-a8a7"
         ]
       },
       "otherReceipts": [
@@ -11474,7 +11496,8 @@
           "current-installed-command-arguments",
           "current-installed-search-fallbacks",
           "current-installed-no-view-recurrence",
-          "installed-fallback-composition-a8a7"
+          "installed-fallback-composition-a8a7",
+          "installed-ordinary-composition-a8a7"
         ]
       },
       "installed": {
@@ -11483,7 +11506,8 @@
           "current-installed-command-arguments",
           "current-installed-search-fallbacks",
           "current-installed-no-view-recurrence",
-          "installed-fallback-composition-a8a7"
+          "installed-fallback-composition-a8a7",
+          "installed-ordinary-composition-a8a7"
         ]
       },
       "otherReceipts": [
@@ -17171,7 +17195,8 @@
         "current-installed-detail-loading-markdown-and-artwork",
         "installed-fallback-composition-a8a7",
         "installed-form-isolation-and-common-shortcuts",
-        "installed-collection-empty-views-a8a7"
+        "installed-collection-empty-views-a8a7",
+        "installed-ordinary-composition-a8a7"
       ],
       "normalInstalledLaunchVerified": true,
       "sourceTests": {
@@ -17247,7 +17272,8 @@
         "current-installed-detail-loading-markdown-and-artwork",
         "installed-fallback-composition-a8a7",
         "installed-form-isolation-and-common-shortcuts",
-        "installed-collection-empty-views-a8a7"
+        "installed-collection-empty-views-a8a7",
+        "installed-ordinary-composition-a8a7"
       ],
       "signedMacPackageAt": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
       "installedAtThisSource": true,
@@ -17256,7 +17282,8 @@
         "Search Fallback During Composition",
         "Common Shortcuts",
         "Form Value Isolation",
-        "Grid and List Empty Views"
+        "Grid and List Empty Views",
+        "Ordinary Command Click During Composition"
       ]
     },
     "previousSignedVerification": {
@@ -17560,6 +17587,16 @@
       "clause": 3,
       "callbacks": 3,
       "genericErrorsVerified": false
+    },
+    "installedOrdinaryCommandClick": {
+      "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-ordinary-composing-click/proof.json",
+        "bytes": 4549,
+        "sha256": "ddb344bca08582047677df51d7a7c4cff9d003773294c5fe8e90653c0182a67e"
+      },
+      "physicalOrVoiceOver": false,
+      "commandChildren": 1
     }
   }
 }

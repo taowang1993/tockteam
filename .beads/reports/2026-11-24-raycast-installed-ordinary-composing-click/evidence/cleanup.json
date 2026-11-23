@@ -1,0 +1,24 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-ordinary-collection-completed/transition.noindex/result.json",
+  "resultSHA256": "472dd7633b85402e3c05088d02a6811cc775f3cb9ea8d9ec160f1624001536fe",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-installed-ordinary-click-retry-59E6SV/session.json",
+  "outerSHA256": "17025bf35d89d94c3773757087fb5a806791cc5a7727626e740a852248fd636c",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 189,
+  "observedInside": 58,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1386,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-ordinary-collection-completed/transition.noindex",
+  "images": [
+    "ordinary-installed-composing-click.png"
+  ]
+}
