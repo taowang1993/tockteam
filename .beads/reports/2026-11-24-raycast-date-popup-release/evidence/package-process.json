@@ -1,0 +1,57 @@
+{
+  "phase": "date-product-package",
+  "configDigest": "adb58f7647f89106099a3bac4dc732bd7936ebdac739ffd6cb6bdd01321af1fd",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/produce-topic-archive.mjs",
+  "workerSha256": "2e6bd83db835c2e3a0793c47dff2f260629bc906bd69ecd116b80a0ac1a43e22",
+  "arguments": [
+    "--build-input",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/receipts-cow/accepted-build-input.json",
+    "--build-input-sha256",
+    "49168db8af9b32d37061da543b50999d4a9ab2d5f9d6f6cd5798686006d56757",
+    "--delta-sha256",
+    "abf485467137ab823f7200314989f9c6dd7f8aa1f7bbaad8eda0f16c5a8c0e6b"
+  ],
+  "started": "2026-11-23T20:07:31.954Z",
+  "ended": "2026-11-23T20:10:56.149Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-product-package-gYtecq",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-product-package-gYtecq/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 57221,
+      "ppid": 57212,
+      "pgid": 57221,
+      "start": "Tue Nov 24 04:07:31 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 58483,
+      "ppid": 57221,
+      "pgid": 57221,
+      "start": "Tue Nov 24 04:09:35 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 59000,
+      "ppid": 57221,
+      "pgid": 57221,
+      "start": "Tue Nov 24 04:10:20 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-product-package-gYtecq/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-product-package-gYtecq/stderr.log"
+}

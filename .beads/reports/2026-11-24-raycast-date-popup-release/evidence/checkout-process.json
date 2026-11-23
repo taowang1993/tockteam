@@ -1,0 +1,205 @@
+{
+  "phase": "date-checkout-cases",
+  "configDigest": "125246b18bcb786f12352505bb2b98960e790c8a243e4531dbbe164c89252981",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/suite/checkout-controls-a8a7.mjs",
+  "workerSha256": "268d36e907a9e7ea9eef95d36737eea631113016c70dc1d6d44a52239a473df2",
+  "arguments": [
+    "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/preparation.json",
+    "0e3fbdfcaf851fec6d2ee7258ee26ba73984f900aaa2769fe7962a82d80d8ef1",
+    "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.json",
+    "3dd9e3cafe43c5baddb1e7919ece0bb710226cec74799ffd460c0553343ccd24",
+    "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.tap",
+    "ea8fac6da9b79073b2d71bd559c5ce6c9806951093b47102484aa040a5f90c49",
+    "--run"
+  ],
+  "started": "2026-11-23T20:20:57.873Z",
+  "ended": "2026-11-23T20:21:07.201Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-checkout-cases-6vhsDZ",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-checkout-cases-6vhsDZ/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 24,
+  "actors": [
+    {
+      "pid": 84602,
+      "ppid": 84591,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:20:57 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 84614,
+      "ppid": 84602,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:20:57 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 84620,
+      "ppid": 84614,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:20:58 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 84626,
+      "ppid": 84620,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:20:58 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 84645,
+      "ppid": 84602,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:20:58 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 84672,
+      "ppid": 84602,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:20:58 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 84734,
+      "ppid": 84602,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:20:59 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 84756,
+      "ppid": 84602,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:20:59 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 84777,
+      "ppid": 84602,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:20:59 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 84786,
+      "ppid": 84602,
+      "pgid": 84786,
+      "start": "Tue Nov 24 04:20:59 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 84788,
+      "ppid": 84786,
+      "pgid": 84786,
+      "start": "Tue Nov 24 04:20:59 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 84794,
+      "ppid": 84788,
+      "pgid": 84794,
+      "start": "Tue Nov 24 04:20:59 2026",
+      "program": "/private/var/tmp/tt-checkout-controls-tmp-XlBhgC/tockteam-historical-MvHxsr/node"
+    },
+    {
+      "pid": 84825,
+      "ppid": 84794,
+      "pgid": 84794,
+      "start": "Tue Nov 24 04:21:01 2026",
+      "program": "/private/var/tmp/tt-checkout-controls-tmp-XlBhgC/tockteam-historical-MvHxsr/node"
+    },
+    {
+      "pid": 84826,
+      "ppid": 84825,
+      "pgid": 84794,
+      "start": "Tue Nov 24 04:21:01 2026",
+      "program": "/private/var/tmp/tt-checkout-controls-tmp-XlBhgC/tockteam-historical-MvHxsr/node"
+    },
+    {
+      "pid": 84831,
+      "ppid": 84602,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:21:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84865,
+      "ppid": 84602,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:21:04 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84878,
+      "ppid": 84788,
+      "pgid": 84786,
+      "start": "Tue Nov 24 04:21:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84883,
+      "ppid": 84602,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:21:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84902,
+      "ppid": 84602,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:21:05 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 84927,
+      "ppid": 84602,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:21:05 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 84948,
+      "ppid": 84602,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:21:05 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 84969,
+      "ppid": 84602,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:21:06 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 84992,
+      "ppid": 84602,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:21:06 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 85042,
+      "ppid": 84602,
+      "pgid": 84602,
+      "start": "Tue Nov 24 04:21:06 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-checkout-cases-6vhsDZ/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-checkout-cases-6vhsDZ/stderr.log"
+}

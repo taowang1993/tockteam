@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+Two matching Mac builds and the signed app verify the date-picker fix at `a8a7f128`. [Build and test results](../2026-11-24-raycast-date-popup-release/report.md)
+
 Date suggestions and calendar range feedback stay beside the active field in short launcher windows. [Date picker comparison](../2026-11-24-raycast-date-popup-placement/report.md)
 
 ## November 24, 2026

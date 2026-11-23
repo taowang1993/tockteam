@@ -1,0 +1,40 @@
+{
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "runs": [
+    {
+      "phase": "date-source-suite",
+      "sha256": "1972869313e1bbd8fce96a9e25756115c0ba6e895070df1f2cd8b8a1ee55ee9c",
+      "actors": 4158,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    }
+  ],
+  "removed": [
+    {
+      "label": "date-source-suite private supervisor temp",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-source-suite-dssz7O/tmp",
+      "dev": 16777234,
+      "ino": 678364540,
+      "topLevelEntries": 0,
+      "empty": true
+    },
+    {
+      "label": "date-source-suite",
+      "path": "/private/var/tmp/tt-root.noindex-b4mEwv",
+      "dev": 16777234,
+      "ino": 678364545,
+      "topLevelEntries": 219,
+      "empty": false
+    }
+  ],
+  "preserved": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj",
+    "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/compiled"
+  ]
+}

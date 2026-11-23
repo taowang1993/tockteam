@@ -1,0 +1,149 @@
+{
+  "schema": "tockteam-a8a7-helper-mode-environment-recheck/v1",
+  "target": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "defaultResult": {
+    "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.json",
+    "sha256": "3dd9e3cafe43c5baddb1e7919ece0bb710226cec74799ffd460c0553343ccd24",
+    "tapPath": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.tap",
+    "tapSha256": "ea8fac6da9b79073b2d71bd559c5ce6c9806951093b47102484aa040a5f90c49",
+    "exactCaseFailed": "source setuid, setgid and sticky modes cannot replace a reviewed candidate"
+  },
+  "preparation": {
+    "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/preparation.json",
+    "sha256": "0e3fbdfcaf851fec6d2ee7258ee26ba73984f900aaa2769fe7962a82d80d8ef1",
+    "sourceRoot": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source",
+    "target": "a8a7f128be3afcb9b0b3f732f008912882d3ae08"
+  },
+  "case": {
+    "path": "tests/user-raycast-helper-modes.test.ts",
+    "gitBlob": "b82b91b67fe91309e9205d39a84ccf62410a2a87",
+    "title": "source setuid, setgid and sticky modes cannot replace a reviewed candidate",
+    "result": "ok 1 - source setuid, setgid and sticky modes cannot replace a reviewed candidate"
+  },
+  "inputsBefore": [
+    {
+      "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/tests/user-raycast-helper-modes.test.ts",
+      "bytes": 25692,
+      "mode": 420,
+      "sha256": "dfabbbdb6ed2cb15414df66a1de13d08793796b7bc63546f33ecc9227cc5ffc4",
+      "gitBlob": "b82b91b67fe91309e9205d39a84ccf62410a2a87",
+      "dev": 16777234,
+      "ino": 677946329,
+      "mtimeMs": 1795463578000
+    },
+    {
+      "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/src/user-raycast-install.ts",
+      "bytes": 62172,
+      "mode": 420,
+      "sha256": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+      "gitBlob": "216f7632ded0dc51562fe7a55570be53906b160a",
+      "dev": 16777234,
+      "ino": 677945417,
+      "mtimeMs": 1795463578000
+    },
+    {
+      "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/src/trusted-raycast-artifact-admission.ts",
+      "bytes": 10644,
+      "mode": 420,
+      "sha256": "e59b636693044bea1ad7c976a635a71ca95851585cec3cb39593fc43a0e33ad6",
+      "gitBlob": "d0cb7835779163faf9de961e31d669754b2d14f7",
+      "dev": 16777234,
+      "ino": 677945258,
+      "mtimeMs": 1795463578000
+    }
+  ],
+  "inputsAfter": [
+    {
+      "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/tests/user-raycast-helper-modes.test.ts",
+      "bytes": 25692,
+      "mode": 420,
+      "sha256": "dfabbbdb6ed2cb15414df66a1de13d08793796b7bc63546f33ecc9227cc5ffc4",
+      "gitBlob": "b82b91b67fe91309e9205d39a84ccf62410a2a87",
+      "dev": 16777234,
+      "ino": 677946329,
+      "mtimeMs": 1795463578000
+    },
+    {
+      "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/src/user-raycast-install.ts",
+      "bytes": 62172,
+      "mode": 420,
+      "sha256": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+      "gitBlob": "216f7632ded0dc51562fe7a55570be53906b160a",
+      "dev": 16777234,
+      "ino": 677945417,
+      "mtimeMs": 1795463578000
+    },
+    {
+      "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/src/trusted-raycast-artifact-admission.ts",
+      "bytes": 10644,
+      "mode": 420,
+      "sha256": "e59b636693044bea1ad7c976a635a71ca95851585cec3cb39593fc43a0e33ad6",
+      "gitBlob": "d0cb7835779163faf9de961e31d669754b2d14f7",
+      "dev": 16777234,
+      "ino": 677945258,
+      "mtimeMs": 1795463578000
+    }
+  ],
+  "inputReadError": null,
+  "inputIntegrity": true,
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-timeout=90000",
+    "--test-reporter=tap",
+    "--test-name-pattern=^source setuid, setgid and sticky modes cannot replace a reviewed candidate$",
+    "tests/user-raycast-helper-modes.test.ts"
+  ],
+  "cwd": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source",
+  "approvedTmp": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-mode-check-HfiqLA/tmp",
+    "dev": 16777234,
+    "ino": 679737054,
+    "uid": 501,
+    "gid": 20,
+    "mode": 448,
+    "namesBefore": [],
+    "identityAfter": {
+      "dev": 16777234,
+      "ino": 679737054,
+      "uid": 501,
+      "gid": 20,
+      "mode": 448
+    },
+    "namesAfter": [],
+    "tmpReadError": null,
+    "sameIdentityAfter": true,
+    "sameContentsAfter": true
+  },
+  "homePreserved": true,
+  "stagedNode": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "version": "v24.20.0"
+  },
+  "startedAt": "2026-11-23T20:20:58.100Z",
+  "endedAt": "2026-11-23T20:20:58.369Z",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "retirementError": null,
+  "childGroupRetired": true,
+  "tap": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/runs/mode-2026-11-23T20-20-58-098Z/suite.tap",
+    "sha256": "8151e23a422f03c5bde2d3225ff54f3cd25d3357156f65b7f2fb40dae4cfbe5c",
+    "summary": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "stderrPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/runs/mode-2026-11-23T20-20-58-098Z/stderr.log",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

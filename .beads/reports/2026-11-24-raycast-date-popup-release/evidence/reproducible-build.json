@@ -1,0 +1,30 @@
+{
+  "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "previous": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "sourceRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow",
+  "dist": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/final-dist-cow",
+  "files": 208,
+  "identical": true,
+  "renderer": "9d52d16723f776e5ab4a96839f14c49892588dfe7fb946383c47776077ed1e08",
+  "changed": [
+    "launcher.js",
+    "launcher.js.map",
+    "user-raycast/third-party-notices/inventory.json"
+  ],
+  "unchangedNotices": 47,
+  "relocatedSourcePaths": 46,
+  "normalizedIndexSha256": "487265651eef011a44e4c6affd0e7c19cc86ddd7ef7e0c9d0e3c7c69f5b53ec1",
+  "phases": [
+    {
+      "phase": "build1",
+      "sha256": "c9414dc937cdd49e6319df3daa95423bca5b8462d3db77cb9941761e162fc790",
+      "dist": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/snapshots-cow/build1"
+    },
+    {
+      "phase": "build2",
+      "sha256": "0dfafb7da63e9c857af9862bc2ad4c60de6c370033c5767c3857f93351ac95ae",
+      "dist": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/snapshots-cow/build2"
+    }
+  ],
+  "acceptedBuildSha256": "49168db8af9b32d37061da543b50999d4a9ab2d5f9d6f6cd5798686006d56757"
+}

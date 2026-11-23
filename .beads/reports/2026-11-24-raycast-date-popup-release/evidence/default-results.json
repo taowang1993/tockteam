@@ -1,0 +1,137 @@
+{
+  "schema": "tockteam-a8a7f128-date-picker-private-archive-source-suite-result/v1",
+  "target": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "preparation": {
+    "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/preparation.json",
+    "sha256": "0e3fbdfcaf851fec6d2ee7258ee26ba73984f900aaa2769fe7962a82d80d8ef1",
+    "inventory": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/suite-input.json",
+    "inventorySha256": "b20a42bce1e8da86c88ca70fcfa52dff4107d34697b7ae9fb1709316e25104dc"
+  },
+  "sourceRoot": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source",
+  "stagedNode": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "realpath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "privateCOWCopy": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source/.stage/node-runtime/bin/node"
+  },
+  "startedAt": "2026-11-23T20:13:24.843Z",
+  "endedAt": "2026-11-23T20:20:40.553Z",
+  "elapsedMs": 435710,
+  "selectedFiles": 1084,
+  "testFiles": 1087,
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-concurrency=4",
+      "--test-timeout=90000",
+      "--test-reporter=tap",
+      "<1084 inventory paths>"
+    ],
+    "cwd": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source",
+    "homePreserved": true,
+    "privateTmp": "/private/var/tmp/tt-root.noindex-b4mEwv"
+  },
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "childGroupRetired": true,
+  "tap": {
+    "summaryPresent": true,
+    "counts": {
+      "tests": 7656,
+      "pass": 7604,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "countTotal": 7656,
+    "exitCode": 1,
+    "stderrBytes": 0,
+    "stdout": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.tap",
+    "stdoutSha256": "ea8fac6da9b79073b2d71bd559c5ce6c9806951093b47102484aa040a5f90c49",
+    "stderr": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.stderr"
+  },
+  "pointerRegression": {
+    "parentName": "the primary pointer keeps a composing search from replacing its visible action",
+    "parentPassed": true,
+    "subtests": {
+      "ordinary command": true,
+      "saved fallback": true
+    }
+  },
+  "navigationRegression": {
+    "cases": [
+      {
+        "name": "when clearing a search is pending, Escape returns from the original screen",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "when clearing a search is pending, Back returns from the original screen",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "when clearing a search is pending, Escape leaves a replacement screen alone",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "when clearing a search is pending, Back leaves the restored root open",
+        "occurrences": 1,
+        "status": "passed"
+      }
+    ],
+    "passed": true
+  },
+  "datePlacementRegression": {
+    "cases": [
+      {
+        "name": "the full date suggestions leave the field visible when the larger space is below",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "an open date suggestion list returns below the field after its allowed dates narrow",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "the calendar uses the larger space above the field in a short launcher",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "range feedback repositions the keyboard calendar as it grows and shrinks",
+        "occurrences": 1,
+        "status": "passed"
+      }
+    ],
+    "passed": true
+  },
+  "integrity": {
+    "all1087TestInputsUnchanged": true,
+    "all208DistEntriesUnchanged": true
+  },
+  "temporary": {
+    "directory": "/private/var/tmp/tt-root.noindex-b4mEwv",
+    "device": 16777234,
+    "inode": 678364545,
+    "mode": 448,
+    "initiallyOwned": true,
+    "entriesRemaining": 219,
+    "emptyDirectoryRemoved": false,
+    "cleanupError": null
+  }
+}

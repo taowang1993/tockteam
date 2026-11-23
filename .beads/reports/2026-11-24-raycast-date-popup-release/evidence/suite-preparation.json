@@ -1,0 +1,18 @@
+{
+  "schema": "tockteam-a8a7f128-date-picker-private-archive-preparation/v1",
+  "root": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6",
+  "sourceRoot": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/source",
+  "evidence": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence",
+  "inventory": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/suite-input.json",
+  "inventorySha256": "b20a42bce1e8da86c88ca70fcfa52dff4107d34697b7ae9fb1709316e25104dc",
+  "target": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "status": "prepared-not-executed",
+  "testFiles": 1087,
+  "selectedFiles": 1084,
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "omittedNonTypeScriptTestFiles": 18
+}

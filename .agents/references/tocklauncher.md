@@ -13,6 +13,8 @@ TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively por
 
 ## Product Boundary
 
+Two matching Mac builds and the signed app verify the date-picker fix at `a8a7f128`. [Build and test results](../../.beads/reports/2026-11-24-raycast-date-popup-release/report.md)
+
 Date suggestions and calendar range feedback stay beside the active field in short launcher windows. [Date picker](../../.beads/reports/2026-11-24-raycast-date-popup-placement/report.md)
 
 - TockLauncher is a reusable Electron overlay inside TockTeam Desktop. It is not another application, DSH runtime, agent loop, plugin loader, or profile mechanism.

@@ -4995,6 +4995,24 @@
       },
       "observation": "Date suggestions and calendar range feedback stay beside the active field in short launcher windows.",
       "limit": "The fixture supplies its own clock and receives Form callbacks. Physical input and the native macOS popover are pending."
+    },
+    "signed-date-popup-placement": {
+      "tier": "signed-Mac-package-and-source-suite",
+      "status": "verified-with-recorded-source-suite-results",
+      "sourceRevision": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        28,
+        30,
+        128,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-date-popup-release/proof.json",
+        "sha256": "3fe80ca9a2ea9dc94ac1daf0a56340f217ff60c58389f783b23177a813cfebc0",
+        "bytes": 11492
+      },
+      "observation": "Two matching builds and 150 matching signed distribution files. 7,607 distinct tests passed, 0 failed and 49 were skipped.",
+      "limit": "Physical keyboard, spoken VoiceOver and the native date popover remain open."
     }
   },
   "clauses": [
@@ -6892,7 +6910,8 @@
         "current-date-parser-and-browser",
         "retained-date-appearances-light-jade",
         "public-date-phrases-without-a-preposition",
-        "date-field-popup-placement"
+        "date-field-popup-placement",
+        "signed-date-popup-placement"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -7035,7 +7054,8 @@
         "current-date-parser-and-browser",
         "retained-date-appearances-light-jade",
         "public-date-phrases-without-a-preposition",
-        "date-field-popup-placement"
+        "date-field-popup-placement",
+        "signed-date-popup-placement"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14369,7 +14389,8 @@
         "bundled-google-preview-and-kaomoji-offline",
         "signed-mac-fallback-composition",
         "fallback-pointer-8740-source-suite",
-        "signed-navigation-release-and-source-tests"
+        "signed-navigation-release-and-source-tests",
+        "signed-date-popup-placement"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14498,7 +14519,8 @@
         "signed-commonmark-detail-renderer",
         "signed-mac-fallback-composition",
         "fallback-pointer-8740-source-suite",
-        "signed-navigation-release-and-source-tests"
+        "signed-navigation-release-and-source-tests",
+        "signed-date-popup-placement"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17015,26 +17037,20 @@
       "originalSignedProduct": "5ef65a4c28e5888a85da7a2b77ebe5c4d8b63390"
     },
     "sourceAndSignedPackage": {
-      "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
       "version": "0.1.14",
       "platform": "macOS arm64",
       "receipts": [
-        "signed-navigation-release-and-source-tests"
+        "signed-date-popup-placement"
       ],
       "normalInstalledLaunchVerified": false,
-      "privateCopyStaged": true,
-      "stageEvidence": {
-        "path": ".beads/reports/2026-11-24-raycast-navigation-release/proof.json",
-        "sha256": "72e556fb1834e7ec9742e6e2529c12d35d2f451b75a121d12a38d020c8a1a969",
-        "bytes": 14970
-      },
       "sourceTests": {
-        "tests": 7651,
-        "pass": 7640,
+        "tests": 7656,
+        "pass": 7607,
         "fail": 0,
-        "skipped": 11,
+        "skipped": 49,
         "heldFiles": 3,
-        "receipt": "signed-navigation-release-and-source-tests",
+        "receipt": "signed-date-popup-placement",
         "defaultArchiveExit": 1
       }
     },
@@ -17086,27 +17102,33 @@
     "latestProductSource": {
       "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
       "receipts": [
-        "date-field-popup-placement"
+        "date-field-popup-placement",
+        "signed-date-popup-placement"
       ],
-      "signedMacPackageAt": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "signedMacPackageAt": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
       "installedAtThisSource": false
     },
     "previousSignedVerification": {
-      "source": "8740c9b9aacc1485e763e9101c745e781c90987b",
+      "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
       "version": "0.1.14",
       "platform": "macOS arm64",
       "receipts": [
-        "signed-mac-fallback-composition",
-        "fallback-pointer-8740-source-suite"
+        "signed-navigation-release-and-source-tests"
       ],
       "normalInstalledLaunchVerified": false,
+      "privateCopyStaged": true,
+      "stageEvidence": {
+        "path": ".beads/reports/2026-11-24-raycast-navigation-release/proof.json",
+        "sha256": "72e556fb1834e7ec9742e6e2529c12d35d2f451b75a121d12a38d020c8a1a969",
+        "bytes": 14970
+      },
       "sourceTests": {
-        "tests": 7646,
-        "pass": 7635,
+        "tests": 7651,
+        "pass": 7640,
         "fail": 0,
         "skipped": 11,
         "heldFiles": 3,
-        "receipt": "fallback-pointer-8740-source-suite",
+        "receipt": "signed-navigation-release-and-source-tests",
         "defaultArchiveExit": 1
       }
     },
@@ -17334,7 +17356,13 @@
       "sourceTests": 147,
       "typescriptDiagnostics": 0,
       "displayEvidence": "offscreen",
-      "physicalKeyboard": false
+      "physicalKeyboard": false,
+      "signedMacPackageAt": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "signedPackageAndSuite": {
+        "path": ".beads/reports/2026-11-24-raycast-date-popup-release/proof.json",
+        "sha256": "3fe80ca9a2ea9dc94ac1daf0a56340f217ff60c58389f783b23177a813cfebc0",
+        "bytes": 11492
+      }
     }
   }
 }

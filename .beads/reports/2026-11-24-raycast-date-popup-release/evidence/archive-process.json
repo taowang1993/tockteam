@@ -1,0 +1,48 @@
+{
+  "phase": "date-signed-archive",
+  "configDigest": "5be1fc9e4ab529544c3e7ac1341a8b35e59aa1285ff2a9d6e5eeb492b50b9201",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/read-current-archive.mjs",
+  "workerSha256": "3aca5822ebbb1580b55987ed40d4f24cd1affba8d2a315339e9bbfc22c3205e2",
+  "arguments": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+    "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/receipts-cow/accepted-build-input.json",
+    "49168db8af9b32d37061da543b50999d4a9ab2d5f9d6f6cd5798686006d56757"
+  ],
+  "started": "2026-11-23T20:11:21.803Z",
+  "ended": "2026-11-23T20:11:36.082Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-signed-archive-vB7w4d",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-signed-archive-vB7w4d/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 2,
+  "actors": [
+    {
+      "pid": 59612,
+      "ppid": 59603,
+      "pgid": 59612,
+      "start": "Tue Nov 24 04:11:21 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 59615,
+      "ppid": 59612,
+      "pgid": 59612,
+      "start": "Tue Nov 24 04:11:21 2026",
+      "program": "(codesign)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-signed-archive-vB7w4d/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-signed-archive-vB7w4d/stderr.log"
+}

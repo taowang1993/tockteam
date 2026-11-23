@@ -1,0 +1,234 @@
+{
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "sourceReport": "dbc30cbbf60cbfebca4dc7ab19d1b8dd9264c556",
+  "previousSigned": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "macOS": "arm64",
+  "version": "0.1.14",
+  "signing": "ad hoc",
+  "bundle": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+  "asar": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6",
+  "builds": {
+    "identicalFiles": 208,
+    "signedDistributionFiles": 150,
+    "changed": [
+      "dist/launcher.js",
+      "dist/launcher.js.map",
+      "dist/user-raycast/third-party-notices/inventory.json"
+    ],
+    "embeddedSources": [
+      "src/launcher-user-raycast-fields.ts",
+      "src/user-raycast-calendar-renderer.ts",
+      "src/user-raycast-date-renderer.ts",
+      "src/user-raycast-field-popup.ts"
+    ],
+    "identicalLicenses": 47
+  },
+  "dateRegression": {
+    "cases": [
+      {
+        "name": "the full date suggestions leave the field visible when the larger space is below",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "an open date suggestion list returns below the field after its allowed dates narrow",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "the calendar uses the larger space above the field in a short launcher",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "range feedback repositions the keyboard calendar as it grows and shrinks",
+        "occurrences": 1,
+        "status": "passed"
+      }
+    ],
+    "passed": true
+  },
+  "focusedTests": 147,
+  "typescriptDiagnostics": 0,
+  "sourceSuite": {
+    "default": {
+      "tests": 7656,
+      "pass": 7604,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "defaultResult": {
+      "code": 1,
+      "signal": null
+    },
+    "defaultFailures": [
+      "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+      "accounts for every gallery and supplemental capture without stale links",
+      "source setuid, setgid and sticky modes cannot replace a reviewed candidate"
+    ],
+    "separateChecks": [
+      {
+        "name": "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+        "reason": "Verified against identical inputs at the original repository path.",
+        "proof": {
+          "path": "evidence/control-1.json",
+          "sha256": "56977c69010ea1c780cb51a9b1c746e8167f8e4a3fd1fc4ef78308c0453e1faf",
+          "original": "/private/var/tmp/tt-checkout-controls-evidence-apgUSq/checkout-controls-2026-11-23T20-20-59-805Z.json",
+          "originalSha256": "56977c69010ea1c780cb51a9b1c746e8167f8e4a3fd1fc4ef78308c0453e1faf"
+        }
+      },
+      {
+        "name": "accounts for every gallery and supplemental capture without stale links",
+        "reason": "Verified against identical inputs at the original repository path.",
+        "proof": {
+          "path": "evidence/control-1.json",
+          "sha256": "56977c69010ea1c780cb51a9b1c746e8167f8e4a3fd1fc4ef78308c0453e1faf",
+          "original": "/private/var/tmp/tt-checkout-controls-evidence-apgUSq/checkout-controls-2026-11-23T20-20-59-805Z.json",
+          "originalSha256": "56977c69010ea1c780cb51a9b1c746e8167f8e4a3fd1fc4ef78308c0453e1faf"
+        }
+      },
+      {
+        "name": "source setuid, setgid and sticky modes cannot replace a reviewed candidate",
+        "reason": "Verified using a private directory owned by the invoking user and primary group.",
+        "proof": {
+          "path": "evidence/control-2.json",
+          "sha256": "46b75961e5448aea3a0b63e4c48ab9678c3c838f7aef94dcd596faab700f64de",
+          "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/runs/mode-2026-11-23T20-20-58-098Z/result.json",
+          "originalSha256": "46b75961e5448aea3a0b63e4c48ab9678c3c838f7aef94dcd596faab700f64de"
+        }
+      }
+    ],
+    "residual": [],
+    "distinct": {
+      "total": 7656,
+      "passed": 7607,
+      "failed": 0,
+      "skipped": 49,
+      "heldFiles": 3
+    },
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "installedAtTimeOfReport": false,
+  "priorInstalledMatrix": {
+    "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+    "commands": 15
+  },
+  "scope": {
+    "families": 39,
+    "unfinishedFamilies": 11,
+    "unfinishedItems": 18,
+    "clauses": 131,
+    "desktopClauses": 106,
+    "installedClauses": 98
+  },
+  "evidence": {
+    "build": {
+      "path": "evidence/build.json",
+      "sha256": "49168db8af9b32d37061da543b50999d4a9ab2d5f9d6f6cd5798686006d56757",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/receipts-cow/accepted-build-input.json",
+      "originalSha256": "49168db8af9b32d37061da543b50999d4a9ab2d5f9d6f6cd5798686006d56757"
+    },
+    "signed-archive": {
+      "path": "evidence/signed-archive.json",
+      "sha256": "4ae13f3dbc32ebe1df026c5119aab14ce8da06dddf6f384fff986912cf469b1b",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-signed-archive-vB7w4d/stdout.log",
+      "originalSha256": "4ae13f3dbc32ebe1df026c5119aab14ce8da06dddf6f384fff986912cf469b1b"
+    },
+    "signed-package": {
+      "path": "evidence/signed-package.json",
+      "sha256": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+      "originalSha256": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e"
+    },
+    "reproducible-build": {
+      "path": "evidence/reproducible-build.json",
+      "sha256": "032ac1765793f05df598d38ba081e039ca1c3107dbfa03d6fc706959ddc09998",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/qualified-date-build.json",
+      "originalSha256": "032ac1765793f05df598d38ba081e039ca1c3107dbfa03d6fc706959ddc09998"
+    },
+    "suite-preparation": {
+      "path": "evidence/suite-preparation.json",
+      "sha256": "0e3fbdfcaf851fec6d2ee7258ee26ba73984f900aaa2769fe7962a82d80d8ef1",
+      "original": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/preparation.json",
+      "originalSha256": "0e3fbdfcaf851fec6d2ee7258ee26ba73984f900aaa2769fe7962a82d80d8ef1"
+    },
+    "default-results": {
+      "path": "evidence/default-results.json",
+      "sha256": "3dd9e3cafe43c5baddb1e7919ece0bb710226cec74799ffd460c0553343ccd24",
+      "original": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.json",
+      "originalSha256": "3dd9e3cafe43c5baddb1e7919ece0bb710226cec74799ffd460c0553343ccd24"
+    },
+    "default": {
+      "path": "evidence/default.tap.gz",
+      "sha256": "4189a36a1dc9c3cbacb6f3742882a3721767393251361215e694f079d07ec5e3",
+      "original": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.tap",
+      "originalSha256": "ea8fac6da9b79073b2d71bd559c5ce6c9806951093b47102484aa040a5f90c49"
+    },
+    "control-1": {
+      "path": "evidence/control-1.json",
+      "sha256": "56977c69010ea1c780cb51a9b1c746e8167f8e4a3fd1fc4ef78308c0453e1faf",
+      "original": "/private/var/tmp/tt-checkout-controls-evidence-apgUSq/checkout-controls-2026-11-23T20-20-59-805Z.json",
+      "originalSha256": "56977c69010ea1c780cb51a9b1c746e8167f8e4a3fd1fc4ef78308c0453e1faf"
+    },
+    "control-1-output": {
+      "path": "evidence/control-1-output.tap.gz",
+      "sha256": "d3f8e1da0c9f973c7764214b41135e4247421ca74c521e70ef9db929b92715a8",
+      "original": "/private/var/tmp/tt-checkout-controls-evidence-apgUSq/checkout-controls-2026-11-23T20-20-59-805Z.tap",
+      "originalSha256": "0e1a17aee6af08e7e5b8dc6d9ff7a519952071a6c260b5eee84dff65700c687e"
+    },
+    "control-2": {
+      "path": "evidence/control-2.json",
+      "sha256": "46b75961e5448aea3a0b63e4c48ab9678c3c838f7aef94dcd596faab700f64de",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/runs/mode-2026-11-23T20-20-58-098Z/result.json",
+      "originalSha256": "46b75961e5448aea3a0b63e4c48ab9678c3c838f7aef94dcd596faab700f64de"
+    },
+    "control-2-output": {
+      "path": "evidence/control-2-output.tap.gz",
+      "sha256": "cfe3711fdcbf0fa9df07c9dce21c6b9d106096a80566a29c1075ee952b25cc0f",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/runs/mode-2026-11-23T20-20-58-098Z/suite.tap",
+      "originalSha256": "8151e23a422f03c5bde2d3225ff54f3cd25d3357156f65b7f2fb40dae4cfbe5c"
+    },
+    "temporary-cleanup": {
+      "path": "evidence/temporary-cleanup.json",
+      "sha256": "4121168d0159e75c51861a3af906eb91595f049b10b681c6cc4a57ef9a92fad4",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/verified-test-scratch-cleanup.json",
+      "originalSha256": "4121168d0159e75c51861a3af906eb91595f049b10b681c6cc4a57ef9a92fad4"
+    },
+    "package-process": {
+      "path": "evidence/package-process.json",
+      "sha256": "91bc996bad1e9e227f752ccd55978b1f87c7da011ec9b3ccd95a2dab696eb9bb",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-product-package-gYtecq/session.json",
+      "originalSha256": "91bc996bad1e9e227f752ccd55978b1f87c7da011ec9b3ccd95a2dab696eb9bb"
+    },
+    "archive-process": {
+      "path": "evidence/archive-process.json",
+      "sha256": "5f599dbf16514c18fb12776c9542c1a9d4cef157d0494eb3ef687003d212c7c6",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-signed-archive-vB7w4d/session.json",
+      "originalSha256": "5f599dbf16514c18fb12776c9542c1a9d4cef157d0494eb3ef687003d212c7c6"
+    },
+    "default-process": {
+      "path": "evidence/default-process.json",
+      "sha256": "1972869313e1bbd8fce96a9e25756115c0ba6e895070df1f2cd8b8a1ee55ee9c",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-source-suite-dssz7O/session.json",
+      "originalSha256": "1972869313e1bbd8fce96a9e25756115c0ba6e895070df1f2cd8b8a1ee55ee9c"
+    },
+    "checkout-process": {
+      "path": "evidence/checkout-process.json",
+      "sha256": "e43c2f54626a492a97498a5d23f8b3754e93433f45d26041970e1915d05be8ca",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-checkout-cases-6vhsDZ/session.json",
+      "originalSha256": "e43c2f54626a492a97498a5d23f8b3754e93433f45d26041970e1915d05be8ca"
+    },
+    "filesystem-process": {
+      "path": "evidence/filesystem-process.json",
+      "sha256": "355aab75696e8ad4cedd021f4f744d50af2e875156b9b272d9d4df8ea5fa8d96",
+      "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-mode-check-HfiqLA/session.json",
+      "originalSha256": "355aab75696e8ad4cedd021f4f744d50af2e875156b9b272d9d4df8ea5fa8d96"
+    }
+  }
+}
