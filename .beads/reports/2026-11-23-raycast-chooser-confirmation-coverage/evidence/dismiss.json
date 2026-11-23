@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "current-installed-confirmation-cancel-session",
+  "tier": "installed",
+  "status": "partial",
+  "clauses": [
+    71
+  ],
+  "proofHead": "351e72243cb34be0135efb2a77e1c62c646c3a0a",
+  "signedProduct": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+  "wholeAppBuiltFromCurrentSource": false,
+  "wholeGoalComplete": false,
+  "fixture": {
+    "installationId": "legacy",
+    "extensionId": "owned-finder-presentations-proof",
+    "command": "show",
+    "title": "Show Finder Confirmation",
+    "digest": "e547e9559fe2c9e75ec5159859638cf2ad7c7c7eb5bb8fefff7f73a1350c02d1",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "bd8aec3ba9fbd46476e16466f2520a028638f12c3f43f3287ab56d7a2154651b",
+      "files": 7,
+      "directories": 3,
+      "symlinks": 0,
+      "bytes": 3834
+    },
+    "fixturePreparationScope": "Existing fixed first-party fixture; confirmationCancelOnly:true; sourceExecuted:false; observerBuilt:false"
+  },
+  "runtime": {
+    "rawResult": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-jtUdvP/transition.noindex/result.json",
+      "bytes": 42335,
+      "sha256": "28555c7d98961006b0641481c9611988975f4dad190d14802836533b186af87e"
+    },
+    "terminalSummary": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-cancel-tests/terminal-acceptance-summary.json",
+      "bytes": 2693,
+      "sha256": "79b79c07e78a49f841082065b543fe051f0301d1dafe3290badb7c86cb7d1865"
+    },
+    "runtimeLaunchSpec": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-cancel-tests/runtime-launch-spec.json",
+      "bytes": 3755,
+      "sha256": "da7065ba435aba7de90ba31a26db6367b4fb01d7748dd5cf4c6bd850e900fcbe"
+    },
+    "sourceCheckpoint": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-cancel-tests/source-checkpoint.json",
+      "bytes": 4833,
+      "sha256": "0a93e055b5151558ca4284ed89930af2dc1a4bbc6d9d66745cb3c199cadbea63"
+    },
+    "fixturePins": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/confirmation-cancel-tests/fixture-pins.json",
+      "bytes": 750,
+      "sha256": "6a92a2bb7781a3ed31974e1cbd01c44edbac2b734d6220d75431a7890a8414fa"
+    },
+    "packageProof": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-b2ScJu/result.json",
+      "bytes": 16936,
+      "sha256": "1c56fb9116e2d1a25c6709b08af2b5b47ce0b697deb6627e7cc08ea8d30508a2",
+      "inheritedSourceRevision": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+      "inheritedMainSourceRevision": "8725b694cd7d222e8b214de6d06711b57e0f569a",
+      "nativeSourceRevision": "a604b6ab000bc4bc0d8ad303dac5d6a47b7c959a",
+      "refreshedFrontendSourceRevision": "81ae4068533e5a7349992082aec58ed5798c9bb2",
+      "signatureVerified": true,
+      "adHoc": true,
+      "wholeAppBuiltFromCurrentSource": false
+    },
+    "session": 64534,
+    "terminalExit": 0,
+    "terminalChunk": "9996e5",
+    "sourceRevision": "351e72243cb34be0135efb2a77e1c62c646c3a0a",
+    "systemInstallation": false,
+    "singleFreshPrivateApplicationsCopy": true,
+    "checksPassed": true,
+    "cleanupPassed": true
+  },
+  "observation": {
+    "mode": "Two Dismiss choices in the same original first-party command session",
+    "child": "84557:Tue Nov 17 18:19:38 2026",
+    "sessionId": "f8281d0d-17af-4775-93ea-eec832e53fb9",
+    "replies": [
+      {
+        "requestId": "alert-1",
+        "revision": 0,
+        "succeeded": true,
+        "result": false
+      },
+      {
+        "requestId": "alert-2",
+        "revision": 1,
+        "succeeded": true,
+        "result": false
+      }
+    ],
+    "windows": [
+      {
+        "id": 3,
+        "webContentsId": 4,
+        "visible": true,
+        "launcherParent": true,
+        "focusable": false,
+        "focused": false,
+        "modal": false,
+        "frameMatches": true,
+        "closedAfterChoice": true
+      },
+      {
+        "id": 4,
+        "webContentsId": 5,
+        "visible": true,
+        "launcherParent": true,
+        "focusable": false,
+        "focused": false,
+        "modal": false,
+        "frameMatches": true,
+        "closedAfterChoice": true
+      }
+    ],
+    "preserved": {
+      "selectedId": "legacy",
+      "digest": "e547e9559fe2c9e75ec5159859638cf2ad7c7c7eb5bb8fefff7f73a1350c02d1",
+      "enabled": true,
+      "screenshotStatus": "Dismissed Finder artwork."
+    },
+    "backRetiredChild": true,
+    "normalExit": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "captures": [
+    {
+      "file": "confirmation-cancel-first-dark.png",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-installed-confirmation-cancel/confirmation-cancel-first-dark.png",
+      "sourcePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-jtUdvP/transition.noindex/unpublished/confirmation-cancel-first-dark.png",
+      "sha256": "f8916e11bc7a9d44e21f249b89e40683338617f78100a49cf2eab92779fbf6ca",
+      "bytes": 64769,
+      "cssPixels": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "pngPixels": [
+        3024,
+        1898
+      ],
+      "colorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "geometryEmulated": true,
+      "state": "Visible Finder Artwork Confirmation with Dismiss and Confirm buttons"
+    },
+    {
+      "file": "confirmation-cancel-session-preserved-dark.png",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-installed-confirmation-cancel/confirmation-cancel-session-preserved-dark.png",
+      "sourcePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-jtUdvP/transition.noindex/unpublished/confirmation-cancel-session-preserved-dark.png",
+      "sha256": "ab4b467063703473c837dc5f4ae7247af73098dab03dacecade16019504d430f",
+      "bytes": 437019,
+      "cssPixels": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "pngPixels": [
+        3024,
+        1898
+      ],
+      "colorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "geometryEmulated": true,
+      "state": "Original command remains; subtitle is Dismissed Finder artwork."
+    }
+  ],
+  "repeatCapture": {
+    "sourcePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-jtUdvP/transition.noindex/unpublished/confirmation-cancel-repeat-dark.png",
+    "sha256": "f8916e11bc7a9d44e21f249b89e40683338617f78100a49cf2eab92779fbf6ca",
+    "bytes": 64769,
+    "byteIdenticalToFirst": true,
+    "published": false
+  },
+  "cleanup": {
+    "observedActorsRetired": 50,
+    "remainingOwned": [],
+    "unownedGroupMatches": [],
+    "unownedMarkerMatches": [],
+    "changedProtectedFiles": [],
+    "securityAgentAppeared": false,
+    "temporaryInstallRemoved": true,
+    "backupsRemoved": true,
+    "sourcePreserved": true,
+    "profilePreservedEntries": 1377,
+    "sourceBundleMatches": true,
+    "asarUnchanged": true,
+    "nativeUnchanged": true,
+    "emptyEnvironmentRootRemoved": {
+      "path": "/Users/taowang/projects/tockteam/.cache/confirmation-cancel-smoke.noindex-7bL1Pe",
+      "exactIdentityAndEmptyChecked": true
+    }
+  },
+  "sourceChecks": {
+    "sourceFiles": [
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/raycast-owned-finder-presentations-proof-scene.mjs",
+        "sha256": "e29145f74e5d13d394300143c524dec2f2b7026acf78349ce36a2fb727958dd5"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+        "sha256": "33b42b8555031c1e0a026346cfa2b6e97b1e60ce4a30c5504248a77bef0a5291"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/raycast-confirmation-cancel-proof.test.ts",
+        "sha256": "affef237b7ca9e64ee22039bd42684b71604435c0c4fa39300a560b5f4b8938d"
+      }
+    ],
+    "focusedTests": {
+      "passed": 4,
+      "exitCode": 0
+    },
+    "existingSceneTest": {
+      "passed": 1,
+      "exitCode": 0
+    },
+    "noEmit": {
+      "exitCode": 0
+    },
+    "whitespace": {
+      "exitCode": 0
+    },
+    "review": {
+      "rootReviewed": true,
+      "independentReferences": 3,
+      "confirmedFindings": 0
+    },
+    "note": "Initial green-test expectation was corrected to match the strict private proof guard; this was a test expectation correction, not a product finding."
+  },
+  "mainOutput": {
+    "rendererErrors": [],
+    "failedRequests": [],
+    "caveat": "Raw Main output contains an unattributed desktop:tocktutor-dispatch-next sender-unavailable refusal; empty rendererErrors and failedRequests do not prove universally clean application output."
+  },
+  "limitations": [
+    "Private single-copy installed tier only; not a system installation.",
+    "Confirmation is nonmodal HTML in an Electron BrowserWindow, not an AppKit/native dialog.",
+    "No native modal behavior, default/control focus, physical input, remembered choices, VoiceOver, or human acceptance.",
+    "Menu observer was not built or loaded; menu, primary-action, sibling-command, and light-appearance flows were not run.",
+    "Geometry was emulated.",
+    "No complete SDK, clause family, or whole-goal acceptance."
+  ],
+  "report": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-17-raycast-installed-confirmation-cancel.md",
+    "bytes": 3460,
+    "sha256": "96cdb1392458480b49e5fd06fb8a0b74e47f5d6b943c4c96f3b741206b1c4d61"
+  },
+  "publication": {
+    "method": "publishTrustedRaycastProofExclusive",
+    "allowlist": [
+      "confirmation-cancel-first-dark.png",
+      "confirmation-cancel-session-preserved-dark.png",
+      "proof.json"
+    ],
+    "proofLast": true,
+    "existingDestinationRefused": true
+  },
+  "visualReview": {
+    "rootInspectedFiles": [
+      "confirmation-cancel-first-dark.png",
+      "confirmation-cancel-session-preserved-dark.png"
+    ],
+    "count": 2,
+    "repeatByteIdenticalToFirst": true,
+    "repeatSeparatelyInspected": false,
+    "geometryEmulated": true
+  }
+}

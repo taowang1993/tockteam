@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 92,
-    "clausesWithBoundInstalledScene": 85
+    "clausesWithBoundDesktopScene": 94,
+    "clausesWithBoundInstalledScene": 88
   },
   "sourceGate": {
     "merged": {
@@ -7730,12 +7730,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "native-open-with-two-chooser-deliveries"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "native-open-with-two-chooser-deliveries"
+        ]
       },
       "otherReceipts": [
         "signed-web-chooser",
@@ -7853,12 +7857,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "native-open-with-two-chooser-deliveries"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "native-open-with-two-chooser-deliveries"
+        ]
       },
       "otherReceipts": [
         "signed-web-chooser",
@@ -9574,12 +9582,17 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "current-signed-finder-presentations"
+          "current-signed-finder-presentations",
+          "current-installed-confirmation-cancel-session",
+          "current-installed-confirmation-primary-session"
         ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-confirmation-cancel-session",
+          "current-installed-confirmation-primary-session"
+        ]
       },
       "otherReceipts": [
         "current-installed-confirmation-cancel-session",
@@ -16838,6 +16851,24 @@
         "normalAppQuit": null,
         "cleanupRecovery": true
       }
+    },
+    "installedChooserAndConfirmationCoverage": {
+      "review": {
+        "path": ".beads/reports/2026-11-23-raycast-chooser-confirmation-coverage/proof.json",
+        "sha256": "141243a0ae070a0604168505ef0377088e2c1abbd2613c49740e29fe464cf1bd"
+      },
+      "sourceReports": [
+        "native-open-with-two-chooser-deliveries",
+        "current-installed-confirmation-cancel-session",
+        "current-installed-confirmation-primary-session"
+      ],
+      "clauses": [
+        44,
+        46,
+        71
+      ],
+      "reconciledHistoricalScenes": true,
+      "newMacRuns": 0
     }
   }
 }

@@ -1,0 +1,73 @@
+{
+  "comparedAt": "943e8238e4e0ed08b39c721a1466c54bc914c628",
+  "sourceReports": [
+    {
+      "id": "native-open-with-two-chooser-deliveries",
+      "slug": "2026-11-21-raycast-native-open-with",
+      "local": "open-with",
+      "sha256": "6bbcfd2c26db2f38ac5c6472ca0e8118716249085c68bc792cf0a1adb2ee9d6b"
+    },
+    {
+      "id": "current-installed-confirmation-cancel-session",
+      "slug": "2026-11-17-raycast-installed-confirmation-cancel",
+      "local": "dismiss",
+      "sha256": "cbad0767b7af9b352be6cc1805bbdcf1cd6a41dccebc1a6190024a4474635316"
+    },
+    {
+      "id": "current-installed-confirmation-primary-session",
+      "slug": "2026-11-18-raycast-installed-confirmation-primary",
+      "local": "confirm",
+      "sha256": "b5bee336d8ec064deca17527c59b9774e0d6f5c7145134286dde9e29d2543d26"
+    }
+  ],
+  "originalSignedProducts": {
+    "openWith": "dd16a8202bfbcac5b33066bcd9ed46669111633a",
+    "dismiss": "b44a69e95adbfb2b5af17f22443b705f0b0f903e",
+    "confirm": "9cd4a8013388cc81600b4acf0247649bda323738",
+    "inheritedConfirm": "b44a69e95adbfb2b5af17f22443b705f0b0f903e"
+  },
+  "observations": [
+    {
+      "clause": 44,
+      "observed": "Both the current and legacy application chooser opened the owned viewer.",
+      "receipts": [
+        "native-open-with-two-chooser-deliveries"
+      ]
+    },
+    {
+      "clause": 46,
+      "observed": "The selected application path resolved, and two accepted requests completed in their original action and session.",
+      "receipts": [
+        "native-open-with-two-chooser-deliveries"
+      ]
+    },
+    {
+      "clause": 71,
+      "observed": "Two dismissals returned false and two confirmations returned true. The original extension command continued after dismissal or confirmation.",
+      "receipts": [
+        "current-installed-confirmation-cancel-session",
+        "current-installed-confirmation-primary-session"
+      ]
+    }
+  ],
+  "unobservedInTheseRuns": [
+    "chooser search, paging, retry and Back (clause 45)",
+    "refused opening and cancellation of the chooser",
+    "physical keyboard, VoiceOver and native modal focus"
+  ],
+  "coverage": {
+    "previous": {
+      "desktop": 92,
+      "installed": 85
+    },
+    "now": {
+      "desktop": 94,
+      "installed": 88
+    }
+  },
+  "tracker": {
+    "open": 18,
+    "families": 11
+  },
+  "newNativeActions": 0
+}
