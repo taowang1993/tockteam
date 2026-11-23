@@ -1,0 +1,68 @@
+{
+  "phase": "date-browser-final-after",
+  "configDigest": "3cbb8b85905d16c165a1483e5284ad5a19fae4b2872b51217b3649d968abb654",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/browser-r2.mjs",
+  "workerSha256": "422adb8e49efe69edb6a46cc4e01ccdeeeb57e3ad39a72adf53baeeaa87046b9",
+  "arguments": [
+    "after",
+    "e870e4fdc89883c4f3374fd76bed1bc5599fedd22a962b010d42eecf99b36c75",
+    "495c035ed86818da29aeddde8d9541882aaee19e67179913ca4913c1f7367567"
+  ],
+  "started": "2026-11-23T19:51:57.811Z",
+  "ended": "2026-11-23T19:52:00.234Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-browser-final-after-70q032",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-browser-final-after-70q032/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 53648,
+      "ppid": 53639,
+      "pgid": 53648,
+      "start": "Tue Nov 24 03:51:57 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 53651,
+      "ppid": 53648,
+      "pgid": 53651,
+      "start": "Tue Nov 24 03:51:58 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 53654,
+      "ppid": 53651,
+      "pgid": 53651,
+      "start": "Tue Nov 24 03:51:58 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 53655,
+      "ppid": 53651,
+      "pgid": 53651,
+      "start": "Tue Nov 24 03:51:58 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 53656,
+      "ppid": 53651,
+      "pgid": 53651,
+      "start": "Tue Nov 24 03:51:58 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-browser-final-after-70q032/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-browser-final-after-70q032/stderr.log"
+}

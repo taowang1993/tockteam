@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+Date suggestions and calendar range feedback stay beside the active field in short launcher windows. [Date picker comparison](../2026-11-24-raycast-date-popup-placement/report.md)
+
 ## November 24, 2026
 
 Signed c0dd8e5f ran all three bundled commands and twelve selected commands from nine local extension builds. Five app sessions exited normally. No test window had focus at the recorded start or end of any session. [Installed commands](../2026-11-24-raycast-installed-command-matrix/report.md)

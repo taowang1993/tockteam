@@ -1,0 +1,121 @@
+{
+  "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "baseline": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "fixedIssues": 3,
+  "failingRegressionCases": 4,
+  "testsPassing": 147,
+  "typeDiagnostics": 0,
+  "trackerClauses": [
+    28,
+    30
+  ],
+  "physicalKeyboard": false,
+  "spokenVoiceOver": false,
+  "systemCalendar": false,
+  "installedAtThisSource": false,
+  "files": {
+    "src/launcher-user-raycast-fields.ts": {
+      "before": "294b9918546eb3648cad8e25e080f4b0e5dcf2b55f07a1af6be97b79fc91de9f",
+      "after": "6d6f30ae5d9bb442853a8705f4ae816114daf999754c4220ac9a975b93b67e12"
+    },
+    "src/user-raycast-calendar-renderer.ts": {
+      "before": "e6cdf6dc31b489ca2585568db81642cad4f495724a51da95c773e38ebcd60c65",
+      "after": "93fe5ff325b7c92cb36e19a27b0b695c1680c8d4210b8475ff588c232973afb9"
+    },
+    "src/user-raycast-date-renderer.ts": {
+      "before": "ef3c3256b041d8113504a06e9db3bb168364782e1e4809b2d349c38ec11ededc",
+      "after": "e6a3e99dedf97840d32ccf16cf054021afb4785ec67dea8c96d5bbd66f3241f6"
+    },
+    "src/user-raycast-field-popup.ts": {
+      "before": null,
+      "after": "62e382e33dd9fa353bac10a107c5fc4810e1ce418e06a3e0e3789f8f70fbba9b"
+    },
+    "tests/user-raycast-date-suggestions.test.ts": {
+      "before": "3b1b17bd300eb3099e991150ecc9fdb21f66e3de8917b13a662754e8a9786222",
+      "after": "a03dfd648fd4fc7665011d877f0a073f1ad09f0f41da712a7fd3343a522d23e4"
+    }
+  },
+  "headlessRenderer": [
+    {
+      "phase": "before",
+      "actors": 5,
+      "tests": {
+        "expectedEntryViewport": true,
+        "fixtureHostPresent": true,
+        "fixtureRangeSetterPresent": true,
+        "liveRangeMovesBelow": false,
+        "keyboardFeedbackRepositions": false,
+        "longListHasRows": true,
+        "longListUsesAvailableSpace": true,
+        "longListBelow": false,
+        "longListAbove": false,
+        "narrowRangeWasAppliedWithoutCheckboxClick": true,
+        "shortRangedListBelowWhileEditing": true,
+        "calendarAbove": false,
+        "canonicalGeometry": true
+      },
+      "captures": 7
+    },
+    {
+      "phase": "after",
+      "actors": 5,
+      "tests": {
+        "expectedEntryViewport": true,
+        "fixtureHostPresent": true,
+        "fixtureRangeSetterPresent": true,
+        "liveRangeMovesBelow": true,
+        "keyboardFeedbackRepositions": true,
+        "longListHasRows": true,
+        "longListUsesAvailableSpace": true,
+        "longListBelow": true,
+        "longListAbove": true,
+        "narrowRangeWasAppliedWithoutCheckboxClick": true,
+        "shortRangedListBelowWhileEditing": true,
+        "calendarAbove": true,
+        "canonicalGeometry": true
+      },
+      "captures": 7
+    }
+  ],
+  "verificationCommands": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-reporter=tap tests/user-raycast-date-suggestions.test.ts",
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/related-normal.mjs",
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/typecheck.mjs"
+  ],
+  "review": {
+    "simplification": true,
+    "security": true,
+    "performance": true,
+    "independentReview": true
+  },
+  "firstIncompleteSourceCheck": {
+    "receipt": "run-date-related-n2LoI6/session.json",
+    "testFailures": 2,
+    "removedEmptyTemporaryDirectory": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-related-n2LoI6/tmp",
+      "ino": 677199430,
+      "removed": true,
+      "original": "date-related"
+    }
+  },
+  "evidence": {
+    "images/before-live-range.png": "2a41ac1b425c5d31574df58001d71da0d561fdce1a0e8a652af5a067c92183f7",
+    "images/before-feedback.png": "15b350b90681090f27864576d22823cff6fda4abb9408364a8552381641d2d43",
+    "evidence/before.json": "578dd1ea99a315e9ec0ddd6679edb069b088b399561336b67eb40ead8c9f8953",
+    "evidence/before-process.json": "b7080768d4733aa0ec72fbad8dcdd5fd293da9a1eb3c7acccf629577c24799e3",
+    "images/after-live-range.png": "fab6d84be37568fcba11b9fce7fe710072241831a8021743e759e2d17797f8b5",
+    "images/after-feedback.png": "9cb5b73dce8528a4c57b1c2b00cb5fa32aeeac92431149066f3663184232b033",
+    "evidence/after.json": "7a188b63e303c7e075905d205d9b6e233ec1173500e55678f8dea0e52f69f818",
+    "evidence/after-process.json": "dd237468b01278c6510342767316b1a4ba092db71f15b48ad242142b403b5972",
+    "evidence/initial-browser.json": "ec2a55f3c9474ff6540e9ac9edbaebe288e1c08ba8ddf7c4a99d269d8d732672",
+    "evidence/first-red.tap.gz": "909537d15550109804d116fad869ef06e37557dae1a9fac97bdfa9d09de7447d",
+    "evidence/initial-green.tap.gz": "07345e5659c493e257bdf0a78d8fb5b26c6d41d4786afc59b9c9c580bf9c34ec",
+    "evidence/feedback-red.tap.gz": "5542713cfe1b60489b2de41f02d826034d8e2945bed06af58b8462918eaf919a",
+    "evidence/final-green.tap.gz": "51191ebade1ba644383235271876d20eb6956dba25a3f71c4371926730d5e56f",
+    "evidence/related-initial.tap.gz": "81e34747f5b6b86ec3e16d0f2bb964c47e17709ef00088675841b5186b7ec5d5",
+    "evidence/related.tap.gz": "5c35862937e55fd46c59ac52ac77913643ef2d5a6c4706aa382bba2389614c90",
+    "evidence/types.json": "a570fec64e78ae0d636d0e89a3f70d534c89a7ecac4d724278dc9d1d01f6058e",
+    "evidence/compiled.json": "495c035ed86818da29aeddde8d9541882aaee19e67179913ca4913c1f7367567",
+    "report.md": "1651690530bd790afb69ffb8ea561123f07ea8aebf206b3a2dee32863a0fdbfd"
+  }
+}

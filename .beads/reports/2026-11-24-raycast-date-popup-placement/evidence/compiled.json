@@ -1,0 +1,34 @@
+{
+  "base": "ba7aae5f28002d5847f97e3b5e72f7ed76eb5258",
+  "previousProduct": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "changes": {
+    "src/launcher-user-raycast-fields.ts": {
+      "before": "294b9918546eb3648cad8e25e080f4b0e5dcf2b55f07a1af6be97b79fc91de9f",
+      "after": "6d6f30ae5d9bb442853a8705f4ae816114daf999754c4220ac9a975b93b67e12"
+    },
+    "src/user-raycast-calendar-renderer.ts": {
+      "before": "e6cdf6dc31b489ca2585568db81642cad4f495724a51da95c773e38ebcd60c65",
+      "after": "93fe5ff325b7c92cb36e19a27b0b695c1680c8d4210b8475ff588c232973afb9"
+    },
+    "src/user-raycast-date-renderer.ts": {
+      "before": "ef3c3256b041d8113504a06e9db3bb168364782e1e4809b2d349c38ec11ededc",
+      "after": "e6a3e99dedf97840d32ccf16cf054021afb4785ec67dea8c96d5bbd66f3241f6"
+    },
+    "src/user-raycast-field-popup.ts": {
+      "before": null,
+      "after": "62e382e33dd9fa353bac10a107c5fc4810e1ce418e06a3e0e3789f8f70fbba9b"
+    }
+  },
+  "build": {
+    "before": {
+      "fixture": "fad183c1f9b7022ca4dd13fb6271b42a4d09cca53c8195e777091219ebcaebe2",
+      "normal": "8873eebc822e2073018fcf8c0ff3ed786771f0a8b6cb281ef170afffe02c2a02"
+    },
+    "after": {
+      "fixture": "104efc85e0282cc39ff46633043b067f1e4814328e93abb2729db99b25293a10",
+      "normal": "5f2cdb4e13d9108c65e7bf09ab53d5fd22cff4f4607de64ea5ee6f4cce2a565c"
+    }
+  },
+  "css": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+  "entry": "6961e9921e68f4b7ed4e9c5646c6d67c10d28801d94a9b54169780a7bcd8e364"
+}

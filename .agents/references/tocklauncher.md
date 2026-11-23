@@ -13,6 +13,8 @@ TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively por
 
 ## Product Boundary
 
+Date suggestions and calendar range feedback stay beside the active field in short launcher windows. [Date picker](../../.beads/reports/2026-11-24-raycast-date-popup-placement/report.md)
+
 - TockLauncher is a reusable Electron overlay inside TockTeam Desktop. It is not another application, DSH runtime, agent loop, plugin loader, or profile mechanism.
 - Desktop owns the window, dedicated session, preload, IPC, native dialogs, persistence, provider adapters, action authorization, and all operating-system effects.
 - Web and TUI receive no launcher authority. The launcher does not provide a TockTeam surface as `ctx.web` and does not change DSH Profile + Loader composition.

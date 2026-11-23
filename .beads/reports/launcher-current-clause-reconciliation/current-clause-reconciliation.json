@@ -4979,6 +4979,22 @@
       },
       "observation": "Signed c0dd8e5f ran all three bundled commands and twelve selected commands from nine local extension builds. Five app sessions exited normally. No test window had focus at the recorded start or end of any session.",
       "limit": "The checks used controlled data and effects. Native actions, physical keyboard and spoken VoiceOver, and the live provider sample retain their separate acceptance criteria."
+    },
+    "date-field-popup-placement": {
+      "tier": "source-and-offscreen-renderer",
+      "status": "verified-in-listed-scenes",
+      "sourceRevision": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        28,
+        30
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-date-popup-placement/proof.json",
+        "bytes": 5561,
+        "sha256": "ade148897ac87bed65bf4229dc89ed67bfef2430988c696931325b6bab11470b"
+      },
+      "observation": "Date suggestions and calendar range feedback stay beside the active field in short launcher windows.",
+      "limit": "The fixture supplies its own clock and receives Form callbacks. Physical input and the native macOS popover are pending."
     }
   },
   "clauses": [
@@ -6875,7 +6891,8 @@
       "otherReceipts": [
         "current-date-parser-and-browser",
         "retained-date-appearances-light-jade",
-        "public-date-phrases-without-a-preposition"
+        "public-date-phrases-without-a-preposition",
+        "date-field-popup-placement"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -7017,7 +7034,8 @@
       "otherReceipts": [
         "current-date-parser-and-browser",
         "retained-date-appearances-light-jade",
-        "public-date-phrases-without-a-preposition"
+        "public-date-phrases-without-a-preposition",
+        "date-field-popup-placement"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17066,14 +17084,12 @@
     "physicalKeyboardAndSpokenVoiceOverComplete": false,
     "fullGoalAccepted": false,
     "latestProductSource": {
-      "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
       "receipts": [
-        "back-after-pending-search",
-        "signed-navigation-release-and-source-tests",
-        "installed-command-matrix-c0dd"
+        "date-field-popup-placement"
       ],
       "signedMacPackageAt": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
-      "installedAtThisSource": true
+      "installedAtThisSource": false
     },
     "previousSignedVerification": {
       "source": "8740c9b9aacc1485e763e9101c745e781c90987b",
@@ -17307,6 +17323,18 @@
       "serviceNamespaces": 3,
       "unavailableMethods": 7,
       "uniqueCaptures": 3
+    },
+    "datePopupPlacement": {
+      "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-date-popup-placement/proof.json",
+        "bytes": 5561,
+        "sha256": "ade148897ac87bed65bf4229dc89ed67bfef2430988c696931325b6bab11470b"
+      },
+      "sourceTests": 147,
+      "typescriptDiagnostics": 0,
+      "displayEvidence": "offscreen",
+      "physicalKeyboard": false
     }
   }
 }

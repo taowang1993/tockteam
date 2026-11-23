@@ -1,0 +1,352 @@
+{
+  "runs": [
+    {
+      "session": "run-date-browser-before-YZJpUu",
+      "code": 0,
+      "checks": {
+        "expectedEntryViewport": true,
+        "fixtureHostPresent": true,
+        "fixtureRangeSetterPresent": true,
+        "liveRangeMovesBelow": false,
+        "keyboardFeedbackRepositions": false,
+        "longListHasRows": true,
+        "longListUsesAvailableSpace": true,
+        "longListBelow": false,
+        "longListAbove": false,
+        "narrowRangeWasAppliedWithoutCheckboxClick": true,
+        "shortRangedListBelowWhileEditing": true,
+        "calendarAbove": false,
+        "canonicalGeometry": true
+      },
+      "keyboardRange": {
+        "unmarked": {
+          "viewport": {
+            "width": 1512,
+            "height": 949,
+            "devicePixelRatio": 2
+          },
+          "prefersDark": true,
+          "skin": null,
+          "fieldValue": "",
+          "fieldRect": {
+            "x": 17,
+            "y": 525,
+            "width": 1478,
+            "height": 38,
+            "top": 525,
+            "right": 1495,
+            "bottom": 563,
+            "left": 17
+          },
+          "focused": true,
+          "calendarButtonRect": {
+            "x": 1425.296875,
+            "y": 535,
+            "width": 56.703125,
+            "height": 18,
+            "top": 535,
+            "right": 1482,
+            "bottom": 553,
+            "left": 1425.296875
+          },
+          "popupRect": {
+            "x": 17,
+            "y": 567,
+            "width": 400,
+            "height": 370,
+            "top": 567,
+            "right": 417,
+            "bottom": 937,
+            "left": 17
+          },
+          "popupHidden": false,
+          "popupMaxHeight": "420px",
+          "popupScrollHeight": 368,
+          "availableAbove": 522,
+          "availableBelow": 383,
+          "optionCount": 0,
+          "optionNames": [],
+          "calendarGridVisible": true,
+          "eventCount": 1,
+          "playwrightExpressionRect": {
+            "x": 30,
+            "y": 534,
+            "width": 1387.296875,
+            "height": 20,
+            "top": 534,
+            "right": 1417.296875,
+            "bottom": 554,
+            "left": 30
+          },
+          "playwrightCalendarButtonRect": {
+            "x": 1425.296875,
+            "y": 535,
+            "width": 56.703125,
+            "height": 18,
+            "top": 535,
+            "right": 1482,
+            "bottom": 553,
+            "left": 1425.296875
+          },
+          "direction": "below"
+        },
+        "feedback": "below",
+        "recovered": {
+          "viewport": {
+            "width": 1512,
+            "height": 949,
+            "devicePixelRatio": 2
+          },
+          "prefersDark": true,
+          "skin": null,
+          "fieldValue": "",
+          "fieldRect": {
+            "x": 17,
+            "y": 525,
+            "width": 1478,
+            "height": 38,
+            "top": 525,
+            "right": 1495,
+            "bottom": 563,
+            "left": 17
+          },
+          "focused": true,
+          "calendarButtonRect": {
+            "x": 1425.296875,
+            "y": 535,
+            "width": 56.703125,
+            "height": 18,
+            "top": 535,
+            "right": 1482,
+            "bottom": 553,
+            "left": 1425.296875
+          },
+          "popupRect": {
+            "x": 17,
+            "y": 567,
+            "width": 400,
+            "height": 370,
+            "top": 567,
+            "right": 417,
+            "bottom": 937,
+            "left": 17
+          },
+          "popupHidden": false,
+          "popupMaxHeight": "420px",
+          "popupScrollHeight": 368,
+          "availableAbove": 522,
+          "availableBelow": 383,
+          "optionCount": 0,
+          "optionNames": [],
+          "calendarGridVisible": true,
+          "eventCount": 1,
+          "playwrightExpressionRect": {
+            "x": 30,
+            "y": 534,
+            "width": 1387.296875,
+            "height": 20,
+            "top": 534,
+            "right": 1417.296875,
+            "bottom": 554,
+            "left": 30
+          },
+          "playwrightCalendarButtonRect": {
+            "x": 1425.296875,
+            "y": 535,
+            "width": 56.703125,
+            "height": 18,
+            "top": 535,
+            "right": 1482,
+            "bottom": 553,
+            "left": 1425.296875
+          },
+          "direction": "below"
+        },
+        "changeValues": []
+      },
+      "browserClosed": true,
+      "observed": 5,
+      "retired": true,
+      "remaining": [],
+      "run": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/before-browser-xHEayb/result.json"
+    },
+    {
+      "session": "run-date-browser-after-uLygnI",
+      "code": 1,
+      "checks": {
+        "expectedEntryViewport": true,
+        "fixtureHostPresent": true,
+        "fixtureRangeSetterPresent": true,
+        "liveRangeMovesBelow": true,
+        "keyboardFeedbackRepositions": false,
+        "longListHasRows": true,
+        "longListUsesAvailableSpace": true,
+        "longListBelow": true,
+        "longListAbove": true,
+        "narrowRangeWasAppliedWithoutCheckboxClick": true,
+        "shortRangedListBelowWhileEditing": true,
+        "calendarAbove": true,
+        "canonicalGeometry": true
+      },
+      "keyboardRange": {
+        "unmarked": {
+          "viewport": {
+            "width": 1512,
+            "height": 949,
+            "devicePixelRatio": 2
+          },
+          "prefersDark": true,
+          "skin": null,
+          "fieldValue": "",
+          "fieldRect": {
+            "x": 17,
+            "y": 525,
+            "width": 1478,
+            "height": 38,
+            "top": 525,
+            "right": 1495,
+            "bottom": 563,
+            "left": 17
+          },
+          "focused": true,
+          "calendarButtonRect": {
+            "x": 1425.296875,
+            "y": 535,
+            "width": 56.703125,
+            "height": 18,
+            "top": 535,
+            "right": 1482,
+            "bottom": 553,
+            "left": 1425.296875
+          },
+          "popupRect": {
+            "x": 17,
+            "y": 567,
+            "width": 400,
+            "height": 370,
+            "top": 567,
+            "right": 417,
+            "bottom": 937,
+            "left": 17
+          },
+          "popupHidden": false,
+          "popupMaxHeight": "420px",
+          "popupScrollHeight": 368,
+          "availableAbove": 522,
+          "availableBelow": 383,
+          "optionCount": 0,
+          "optionNames": [],
+          "calendarGridVisible": true,
+          "eventCount": 1,
+          "playwrightExpressionRect": {
+            "x": 30,
+            "y": 534,
+            "width": 1387.296875,
+            "height": 20,
+            "top": 534,
+            "right": 1417.296875,
+            "bottom": 554,
+            "left": 30
+          },
+          "playwrightCalendarButtonRect": {
+            "x": 1425.296875,
+            "y": 535,
+            "width": 56.703125,
+            "height": 18,
+            "top": 535,
+            "right": 1482,
+            "bottom": 553,
+            "left": 1425.296875
+          },
+          "direction": "below"
+        },
+        "feedback": "above",
+        "recovered": {
+          "viewport": {
+            "width": 1512,
+            "height": 949,
+            "devicePixelRatio": 2
+          },
+          "prefersDark": true,
+          "skin": null,
+          "fieldValue": "",
+          "fieldRect": {
+            "x": 17,
+            "y": 525,
+            "width": 1478,
+            "height": 38,
+            "top": 525,
+            "right": 1495,
+            "bottom": 563,
+            "left": 17
+          },
+          "focused": true,
+          "calendarButtonRect": {
+            "x": 1425.296875,
+            "y": 535,
+            "width": 56.703125,
+            "height": 18,
+            "top": 535,
+            "right": 1482,
+            "bottom": 553,
+            "left": 1425.296875
+          },
+          "popupRect": {
+            "x": 17,
+            "y": 567,
+            "width": 400,
+            "height": 370,
+            "top": 567,
+            "right": 417,
+            "bottom": 937,
+            "left": 17
+          },
+          "popupHidden": false,
+          "popupMaxHeight": "420px",
+          "popupScrollHeight": 368,
+          "availableAbove": 522,
+          "availableBelow": 383,
+          "optionCount": 0,
+          "optionNames": [],
+          "calendarGridVisible": true,
+          "eventCount": 1,
+          "playwrightExpressionRect": {
+            "x": 30,
+            "y": 534,
+            "width": 1387.296875,
+            "height": 20,
+            "top": 534,
+            "right": 1417.296875,
+            "bottom": 554,
+            "left": 30
+          },
+          "playwrightCalendarButtonRect": {
+            "x": 1425.296875,
+            "y": 535,
+            "width": 56.703125,
+            "height": 18,
+            "top": 535,
+            "right": 1482,
+            "bottom": 553,
+            "left": 1425.296875
+          },
+          "direction": "below"
+        },
+        "changeValues": []
+      },
+      "browserClosed": true,
+      "observed": 5,
+      "retired": true,
+      "remaining": [],
+      "run": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/after-browser-3GIJ4k/result.json"
+    }
+  ],
+  "cleanup": {
+    "session": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-browser-after-uLygnI/session.json",
+    "sessionDigest": "6a82f910dce6dc4663eefd8057db65d05401f1f68c29a37ae15c54350e6629ae",
+    "profileInode": 677203366,
+    "actors": 5,
+    "tmpRemoved": true,
+    "profileRemoved": true
+  }
+}
