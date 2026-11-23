@@ -1,0 +1,65 @@
+[
+  {
+    "attempt": 1,
+    "outcome": "The test bridge omitted the renderer frame subscription.",
+    "session": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-chooser-search-page-retry-GqRh3Y/session.json",
+      "sha256": "bf6d702738140f704a6511326abaf869fe6b64736014070c1f54a358f5c142c4"
+    },
+    "result": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/observation-uKhLZ7/result.json",
+      "sha256": "7cc942802046681d0aefc3303e3e0f8d1496394bc9ed5fba08fcd676d38b97bb"
+    },
+    "separateCleanup": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/observation-uKhLZ7/verified-cleanup.json",
+      "sha256": "34a4217085d4c655f46093955852940468927dbe571e0c19bf73a8dce8630d9a",
+      "actors": 5
+    },
+    "actorsRetired": 5,
+    "workerFrames": 0,
+    "catalogRequests": 0,
+    "nativeOpens": 0
+  },
+  {
+    "attempt": 2,
+    "outcome": "The SDK worker reached its readiness deadline before emitting output.",
+    "session": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-chooser-search-bound-renderer-9gZ1Ky/session.json",
+      "sha256": "5d5ed16beb97ecf8fa4f40f9075a5b14f8b4bc7bbe6b1406ec673219eb728c62"
+    },
+    "result": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/observation-155zMb/result.json",
+      "sha256": "6f7f21998a84a27c42a3e8fcddb132752034c1df6098742c685f3f1416a79a24"
+    },
+    "separateCleanup": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/observation-155zMb/verified-cleanup.json",
+      "sha256": "0f8c137f44d4ebb0c15ac2c4cd9fd4165fbf747ebd3ebb2f28e788d979aeb9a5",
+      "actors": 6
+    },
+    "actorsRetired": 6,
+    "workerFrames": 2,
+    "catalogRequests": 0,
+    "nativeOpens": 0
+  },
+  {
+    "attempt": 3,
+    "outcome": "After clearing the nonmatching search, Escape left the chooser on its first page. The test then timed out waiting for the originating Detail.",
+    "session": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-signed-chooser-search-private-catalog-UNGmA6/session.json",
+      "sha256": "ab8bea639f8a3b3676173c1119425f9210fc9fe5347c85d0e8f3b47a093f9edc"
+    },
+    "result": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/observation-fHEwkr/result.json",
+      "sha256": "9023a23dfd6baba9ccad1cf35482e6613b30ba45a610e043da9bfe8ee939c73c"
+    },
+    "separateCleanup": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/observation-fHEwkr/verified-cleanup.json",
+      "sha256": "e599bc73baeb194505d46591ad4bc6b3fc94a8fb605ead0c6140aa3eb9226181",
+      "actors": 7
+    },
+    "actorsRetired": 7,
+    "workerFrames": 14,
+    "catalogRequests": 1,
+    "nativeOpens": 0
+  }
+]

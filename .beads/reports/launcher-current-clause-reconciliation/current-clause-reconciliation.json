@@ -4866,6 +4866,22 @@
       },
       "observation": "The packaged Desktop rejected an approval made stale by a same-URL reload. A fresh decision approved the exact pending local build digest. The previous extension was preserved and the new one was installed disabled.",
       "limit": "The production renderer, preload and Main used a test response for the native dialog. Upstream build approval and a normal installed-app run remain open."
+    },
+    "signed-open-with-controlled-catalog": {
+      "tier": "signed-worker-and-renderer",
+      "status": "verified-in-listed-scenes",
+      "sourceRevision": "8740c9b9aacc1485e763e9101c745e781c90987b",
+      "clauses": [
+        3,
+        45
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-open-with-paging/proof.json",
+        "bytes": 5845,
+        "sha256": "f2f13ead1ef0c12353857bfd8afe1b4f6d76ba767d1a1f641280ec01afe070b2"
+      },
+      "observation": "With 131 test applications, the signed Open With chooser displayed pages of 64, 64 and 3, found the final entry by name, and recovered from a failed lookup through Try Again.",
+      "limit": "The signed SDK child and signed renderer used a private catalog provider and a page-scoped launcher bridge. Operating-system discovery, physical input and VoiceOver are separate."
     }
   },
   "clauses": [
@@ -5110,7 +5126,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "signed-open-with-controlled-catalog"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -7928,7 +7946,9 @@
           "native-open-with-two-chooser-deliveries"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "signed-open-with-controlled-catalog"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -17103,6 +17123,23 @@
       },
       "correction": "Back was observed for both chooser actions.",
       "unfinishedItems": 18
+    },
+    "openWithCatalog": {
+      "source": "8740c9b9aacc1485e763e9101c745e781c90987b",
+      "receipt": "signed-open-with-controlled-catalog",
+      "applications": 131,
+      "pageSizes": [
+        64,
+        64,
+        3
+      ],
+      "lookupModes": [
+        "list",
+        "failure",
+        "empty"
+      ],
+      "nativeOpens": 0,
+      "systemApplicationCatalogUsed": false
     }
   }
 }

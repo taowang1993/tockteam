@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+With 131 test applications, the signed Open With chooser displayed pages of 64, 64 and 3, found the final entry by name, and recovered from a failed lookup through Try Again. [Open With results](../2026-11-23-raycast-open-with-paging/report.md)
+
 Six previously unlinked requirements have original Mac observations. Desktop coverage is 106 of 131 and installed coverage is 98 of 131. Both installed Open With actions returned to the original command after Back. [Retained Mac checks](../2026-11-23-raycast-retained-installed-scenes/report.md)
 
 The source suite for the signed fallback fix has 7,635 distinct passing cases, 11 skips and three held test files. Its one failing archive case passed at its canonical checkout path. [Fallback source suite](../2026-11-23-raycast-fallback-source-suite/report.md)

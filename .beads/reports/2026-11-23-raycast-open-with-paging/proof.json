@@ -1,0 +1,192 @@
+{
+  "source": "8740c9b9aacc1485e763e9101c745e781c90987b",
+  "tier": "signed-worker-and-renderer",
+  "recordedAt": "2026-11-23T16:12:32.697Z",
+  "clauses": [
+    3,
+    45
+  ],
+  "normal": {
+    "path": "evidence/renderer-and-worker.json",
+    "sha256": "33bc744271d497936d0dd99d416176bc7beba2e2fa6d9b597beba7080d963b9b",
+    "bytes": 307534
+  },
+  "terminal": {
+    "path": "evidence/processes.json",
+    "sha256": "0097959621e4a0b7a3c19b46e2cc2f7c3a3c6b67a6ab0f27f8a664b901b228ef",
+    "bytes": 4575
+  },
+  "earlierAttempts": {
+    "path": "evidence/earlier-attempts.json",
+    "sha256": "9cc2008a42a2eef7cbaf4b78fbe53d9a60f0d54f9a1de7f6bb515705e5257e4e",
+    "bytes": 5526
+  },
+  "privateCatalogApplications": 131,
+  "pages": [
+    64,
+    64,
+    3
+  ],
+  "lastPageItem": "Fixture Application 130",
+  "lookupModes": [
+    "list",
+    "failure",
+    "empty"
+  ],
+  "measured": [
+    {
+      "name": "first-page",
+      "rows": 64,
+      "first": "Fixture Application 000",
+      "last": "Fixture Application 063"
+    },
+    {
+      "name": "second-page",
+      "rows": 64,
+      "first": "Fixture Application 064",
+      "last": "Fixture Application 127"
+    },
+    {
+      "name": "third-page",
+      "rows": 3,
+      "first": "Fixture Application 128",
+      "last": "Fixture Application 130"
+    },
+    {
+      "name": "previous-page",
+      "rows": 64,
+      "first": "Fixture Application 064",
+      "last": "Fixture Application 127"
+    },
+    {
+      "name": "search-last-item-resets-page",
+      "rows": 1,
+      "title": "Fixture Application 130"
+    },
+    {
+      "name": "no-match-empty-view",
+      "title": "No Matching Applications",
+      "description": "Try another application name."
+    },
+    {
+      "name": "lookup-failure",
+      "title": "Applications Unavailable",
+      "description": "Could not load applications. Try again or go back."
+    },
+    {
+      "name": "retry-recovers-to-valid-empty",
+      "title": "No Applications Found"
+    }
+  ],
+  "transitions": [
+    {
+      "phase": "original-detail",
+      "marker": "Chooser Test Ready",
+      "sessionId": "36028557-2b49-4447-9995-f92e5b0b2623"
+    },
+    {
+      "phase": "action-invoked",
+      "title": "Choose Test Application",
+      "route": "inline-button"
+    },
+    {
+      "phase": "first-lookup-loading",
+      "action": "Choose Test Application"
+    },
+    {
+      "phase": "action-invoked",
+      "title": "Next Applications",
+      "route": "actions-panel"
+    },
+    {
+      "phase": "action-invoked",
+      "title": "Next Applications",
+      "route": "actions-panel"
+    },
+    {
+      "phase": "action-invoked",
+      "title": "Previous Applications",
+      "route": "actions-panel"
+    },
+    {
+      "phase": "back-to-original-detail-after-search"
+    },
+    {
+      "phase": "action-invoked",
+      "title": "Choose Test Application",
+      "route": "inline-button"
+    },
+    {
+      "phase": "second-lookup-loading",
+      "action": "Choose Test Application"
+    },
+    {
+      "phase": "action-invoked",
+      "title": "Try Again",
+      "route": "inline-button"
+    },
+    {
+      "phase": "retry-loading",
+      "action": "Try Again"
+    },
+    {
+      "phase": "back-to-original-detail-after-retry"
+    }
+  ],
+  "oneCommandSession": "36028557-2b49-4447-9995-f92e5b0b2623",
+  "nativeOpens": 0,
+  "systemApplicationCatalogUsed": false,
+  "ordinaryCommandEntry": true,
+  "readyFrames": 23,
+  "actorCount": 6,
+  "normalSupervisorExit": {
+    "code": 0,
+    "signal": null
+  },
+  "browserClosed": true,
+  "workerClose": {
+    "code": null,
+    "signal": "SIGTERM"
+  },
+  "privateProfileRemoved": true,
+  "sourceInputsPreserved": true,
+  "package": {
+    "asarSHA256": "6919b158321d7231d26e599abd48a1d330317e63ac6403e75ceb7260aa3a0e14",
+    "launcherFiles": {
+      "dist/launcher.html": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+      "dist/launcher.css": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+      "dist/launcher.js": "b4e61e7a7653b31820548047371ca2f60cc65fea7e7bbc1e9ed44aa1fd33fcec"
+    },
+    "sdkFiles": {
+      "dist/user-raycast/api.mjs": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8",
+      "dist/user-raycast/child.mjs": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718",
+      "dist/trusted-raycast/artifact.tar": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    },
+    "managerSource": {
+      "src/user-raycast-install.ts": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+      "src/user-raycast-command-owner.ts": "b8c141dfd3a5e0b6c6fc3223c115712cc2848cd79cd5d6bd0aaa2c43902b95bb",
+      "src/user-raycast-manager.ts": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c",
+      "src/launcher-contract.ts": "787d55e6e5b4bc7c86fa3f4d2aea9deaf03045f3516424b544a15598309e6b16",
+      "src/trusted-raycast-compat-api.ts": "1c2a961d183f720f951f9fb53ed3b5be3cabfecf02854b9048a967b4facc2cc9",
+      "scripts/trusted-raycast-process.mjs": "97338f7afb0c6371954a08bd9783e617ed1dd26ad0545d059f9147c9e0663bc6"
+    }
+  },
+  "fixture": [
+    {
+      "name": "package.json",
+      "sha256": "62cfb7559f7b113a9624530cde2d0dbc24ffaae3865cb45711b0e214645972a9",
+      "bytes": 171
+    },
+    {
+      "name": "show.js",
+      "sha256": "3b9f6e135f22fe727efd8ef4ccf3dab8e3ca8b9d5c695bc95fd0a8cf581ca317",
+      "bytes": 547
+    }
+  ],
+  "drivers": {
+    "runner": "ea8f39f2d812f282d8b4c92933f2e86bc33812063cce021864cbff3926632c33",
+    "scene": "3fa82a891bdd70673e9ccf60eb584ea273b435d28a471fe90bf32246a2801add",
+    "worker": "27d6b054a609666b82cdcefda7f1f691b81e08663770ca26a683bc9925601585"
+  },
+  "scope": "The signed SDK child and signed renderer used a private catalog provider and a page-scoped launcher bridge. Operating-system discovery, physical input and VoiceOver are separate."
+}
