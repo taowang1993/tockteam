@@ -1,0 +1,402 @@
+{
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "clauses": [
+    39,
+    51,
+    52
+  ],
+  "forms": {
+    "children": [
+      "27684:Tue Nov 24 05:55:56 2026",
+      "27709:Tue Nov 24 05:55:57 2026",
+      "27730:Tue Nov 24 05:55:58 2026",
+      "27751:Tue Nov 24 05:55:59 2026",
+      "27775:Tue Nov 24 05:56:00 2026",
+      "27792:Tue Nov 24 05:56:00 2026",
+      "27809:Tue Nov 24 05:56:01 2026",
+      "27826:Tue Nov 24 05:56:02 2026"
+    ],
+    "installationCount": 2,
+    "commandCount": 4,
+    "formCount": 8,
+    "sameFieldIdsAcrossForms": [
+      "choice",
+      "note"
+    ],
+    "distinctSavedChoiceMarkers": 8,
+    "deliberateSameKeyControl": {
+      "choice": "baseline",
+      "note": "Baseline Note"
+    },
+    "caseMarkers": [
+      "choice-a-alpha-first",
+      "choice-a-alpha-second",
+      "choice-a-beta-first",
+      "choice-a-beta-second",
+      "choice-b-alpha-first",
+      "choice-b-alpha-second",
+      "choice-b-beta-first",
+      "choice-b-beta-second"
+    ],
+    "identityBoundary": [
+      "extensionId",
+      "command",
+      "formId"
+    ],
+    "sourceSeals": [
+      {
+        "extensionId": "form-isolation-a",
+        "digest": "5cf8a88ea3342bb0724263442120279ee15322302ff4767d9f3e2ec1f75d2b6c",
+        "sourceSeal": {
+          "schemaVersion": 1,
+          "sha256": "e0b1d2587b2b082ad36f0f978f3e04c6a0cf5d14a27d1e153946e7646142c336",
+          "files": 3,
+          "directories": 1,
+          "symlinks": 0,
+          "bytes": 3916
+        },
+        "manifestSha256": "84e8d32d85e54e0a0afdd1b7ca16becb00f166688a1de3d8e1c6bd94cfb92f5f"
+      },
+      {
+        "extensionId": "form-isolation-b",
+        "digest": "76beb91cdd2c80e5030dc3faaa0e9d1d26cc011467e0b833786a0ab6af104d9b",
+        "sourceSeal": {
+          "schemaVersion": 1,
+          "sha256": "32a91c03927667a54c275cb2f4d4ea603f7d3426e4ace1c8b4d85126c4c2d018",
+          "files": 3,
+          "directories": 1,
+          "symlinks": 0,
+          "bytes": 3916
+        },
+        "manifestSha256": "dda41523da48783813cbd651463db8da9aa8a5c67d8cca1a516d6ce3e5f163be"
+      }
+    ],
+    "visits": [
+      {
+        "childIdentity": "27684:Tue Nov 24 05:55:56 2026",
+        "installationId": "8807eb79446aa0503e958e2532ea9c6f7b1b4b4c95f0ac52b5ce83a2320940f3",
+        "extensionId": "form-isolation-a",
+        "command": "alpha",
+        "initial": [
+          {
+            "choice": "baseline",
+            "note": "Baseline Note"
+          },
+          {
+            "choice": "baseline",
+            "note": "Baseline Note"
+          }
+        ],
+        "saved": [
+          {
+            "choice": "choice-a-alpha-first",
+            "note": "choice-a-alpha-first-note"
+          },
+          {
+            "choice": "choice-a-alpha-second",
+            "note": "choice-a-alpha-second-note"
+          }
+        ],
+        "reopened": [
+          {
+            "choice": "choice-a-alpha-first",
+            "note": "choice-a-alpha-first-note"
+          },
+          {
+            "choice": "choice-a-alpha-second",
+            "note": "choice-a-alpha-second-note"
+          }
+        ]
+      },
+      {
+        "childIdentity": "27709:Tue Nov 24 05:55:57 2026",
+        "installationId": "8807eb79446aa0503e958e2532ea9c6f7b1b4b4c95f0ac52b5ce83a2320940f3",
+        "extensionId": "form-isolation-a",
+        "command": "beta",
+        "initial": [
+          {
+            "choice": "baseline",
+            "note": "Baseline Note"
+          },
+          {
+            "choice": "baseline",
+            "note": "Baseline Note"
+          }
+        ],
+        "saved": [
+          {
+            "choice": "choice-a-beta-first",
+            "note": "choice-a-beta-first-note"
+          },
+          {
+            "choice": "choice-a-beta-second",
+            "note": "choice-a-beta-second-note"
+          }
+        ],
+        "reopened": [
+          {
+            "choice": "choice-a-beta-first",
+            "note": "choice-a-beta-first-note"
+          },
+          {
+            "choice": "choice-a-beta-second",
+            "note": "choice-a-beta-second-note"
+          }
+        ]
+      },
+      {
+        "childIdentity": "27730:Tue Nov 24 05:55:58 2026",
+        "installationId": "66d0e1816b51f19f96034cd3f79dfa27fa9b5d95e2b04ae3c025b3e35dd23d35",
+        "extensionId": "form-isolation-b",
+        "command": "alpha",
+        "initial": [
+          {
+            "choice": "baseline",
+            "note": "Baseline Note"
+          },
+          {
+            "choice": "baseline",
+            "note": "Baseline Note"
+          }
+        ],
+        "saved": [
+          {
+            "choice": "choice-b-alpha-first",
+            "note": "choice-b-alpha-first-note"
+          },
+          {
+            "choice": "choice-b-alpha-second",
+            "note": "choice-b-alpha-second-note"
+          }
+        ],
+        "reopened": [
+          {
+            "choice": "choice-b-alpha-first",
+            "note": "choice-b-alpha-first-note"
+          },
+          {
+            "choice": "choice-b-alpha-second",
+            "note": "choice-b-alpha-second-note"
+          }
+        ]
+      },
+      {
+        "childIdentity": "27751:Tue Nov 24 05:55:59 2026",
+        "installationId": "66d0e1816b51f19f96034cd3f79dfa27fa9b5d95e2b04ae3c025b3e35dd23d35",
+        "extensionId": "form-isolation-b",
+        "command": "beta",
+        "initial": [
+          {
+            "choice": "baseline",
+            "note": "Baseline Note"
+          },
+          {
+            "choice": "baseline",
+            "note": "Baseline Note"
+          }
+        ],
+        "saved": [
+          {
+            "choice": "choice-b-beta-first",
+            "note": "choice-b-beta-first-note"
+          },
+          {
+            "choice": "choice-b-beta-second",
+            "note": "choice-b-beta-second-note"
+          }
+        ],
+        "reopened": [
+          {
+            "choice": "choice-b-beta-first",
+            "note": "choice-b-beta-first-note"
+          },
+          {
+            "choice": "choice-b-beta-second",
+            "note": "choice-b-beta-second-note"
+          }
+        ]
+      }
+    ],
+    "noNativeEffectsRequested": true,
+    "appScopedPageControlsOnly": true
+  },
+  "shortcuts": {
+    "identity": {
+      "installationId": "2916572cf6855977fea50446aa6f1d4a73d9ac426f9da8d854daf6cd14b07284",
+      "extensionId": "common-shortcuts-proof",
+      "command": "show",
+      "digest": "f270086e8e802fc08efc1f2b8cc14e2520e960cf44058efd04be159f0f8891ee"
+    },
+    "selectedResultId": "user-raycast:2916572cf6855977fea50446aa6f1d4a73d9ac426f9da8d854daf6cd14b07284:show",
+    "rows": [
+      {
+        "name": "Copy",
+        "macOS": "cmd+shift+c",
+        "windows": "ctrl+shift+c",
+        "rendered": true
+      },
+      {
+        "name": "CopyDeeplink",
+        "macOS": "cmd+shift+c",
+        "windows": "ctrl+shift+c",
+        "rendered": true
+      },
+      {
+        "name": "CopyName",
+        "macOS": "cmd+opt+c",
+        "windows": "ctrl+alt+c",
+        "rendered": true
+      },
+      {
+        "name": "CopyPath",
+        "macOS": "cmd+ctrl+c",
+        "windows": "alt+shift+c",
+        "rendered": true
+      },
+      {
+        "name": "Save",
+        "macOS": "cmd+s",
+        "windows": "ctrl+s",
+        "rendered": true
+      },
+      {
+        "name": "Duplicate",
+        "macOS": "cmd+d",
+        "windows": "ctrl+shift+s",
+        "rendered": true
+      },
+      {
+        "name": "Edit",
+        "macOS": "cmd+e",
+        "windows": "ctrl+e",
+        "rendered": true
+      },
+      {
+        "name": "MoveDown",
+        "macOS": "cmd+opt+arrowDown",
+        "windows": "ctrl+alt+arrowDown",
+        "rendered": true
+      },
+      {
+        "name": "MoveUp",
+        "macOS": "cmd+opt+arrowUp",
+        "windows": "ctrl+alt+arrowUp",
+        "rendered": true
+      },
+      {
+        "name": "New",
+        "macOS": "cmd+n",
+        "windows": "ctrl+n",
+        "rendered": true
+      },
+      {
+        "name": "Open",
+        "macOS": "cmd+o",
+        "windows": "ctrl+o",
+        "rendered": true
+      },
+      {
+        "name": "OpenWith",
+        "macOS": "cmd+shift+o",
+        "windows": "ctrl+shift+o",
+        "rendered": true
+      },
+      {
+        "name": "Pin",
+        "macOS": "cmd+.",
+        "windows": "ctrl+.",
+        "rendered": true
+      },
+      {
+        "name": "Refresh",
+        "macOS": "cmd+r",
+        "windows": "ctrl+r",
+        "rendered": true
+      },
+      {
+        "name": "Remove",
+        "macOS": "ctrl+x",
+        "windows": "ctrl+d",
+        "rendered": true
+      },
+      {
+        "name": "RemoveAll",
+        "macOS": "ctrl+shift+x",
+        "windows": "ctrl+alt+d",
+        "rendered": true
+      },
+      {
+        "name": "ToggleQuickLook",
+        "macOS": "cmd+y",
+        "windows": "ctrl+y",
+        "rendered": true
+      }
+    ],
+    "callback": {
+      "action": "Record Copy",
+      "visibleResult": "Last callback: Copy"
+    },
+    "savedPrimaryPreserved": {
+      "before": "26c54693d33a392a112640cae9ae76920c99436fa91299d4a27468a01cd39545",
+      "after": "26c54693d33a392a112640cae9ae76920c99436fa91299d4a27468a01cd39545"
+    },
+    "returnedToSearch": true,
+    "originalCommandChildRetired": true,
+    "globalKeyboard": false,
+    "nativeEffects": false,
+    "children": [
+      "27653:Tue Nov 24 05:55:54 2026"
+    ]
+  },
+  "signedInputs": {
+    "bundle": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+    "archive": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6"
+  },
+  "captures": [
+    {
+      "file": "images/packaged-common-shortcuts-dark.png",
+      "sha256": "56bf8d417456c8f3bbcf61032114593a08ad0bf4979d0bcc7be3bd57742fdc92",
+      "bytes": 679888,
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "file": "images/form-isolation-first-scope-saved.png",
+      "sha256": "c9e403ff0140d5a6a0e12b9d0fea5029e2cec75cac19392d10e5ddd02c37785b",
+      "bytes": 541871,
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "file": "images/form-isolation-final-scope-restored.png",
+      "sha256": "70b23a21f062a44746276af63e8f06ba5e25bc5671d3b09ae4a4c58d1cc2ba1b",
+      "bytes": 532234,
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "counts": {
+    "desktop": 109,
+    "installed": 102,
+    "all": 131
+  },
+  "cleanup": {
+    "normalAppQuit": true,
+    "observed": 205,
+    "children": 9,
+    "remaining": 0,
+    "privateAppAndProfileRemoved": true
+  },
+  "earlierAttempt": ".beads/reports/2026-11-24-raycast-installed-fallback-composition/evidence/installed-run.json",
+  "limits": [
+    "Windows shortcut records were inspected from the macOS extension runtime.",
+    "The app used its own input session for this check; physical keyboard and VoiceOver remain separately unverified.",
+    "Each Form was reopened in a new extension process within one installed app session."
+  ]
+}

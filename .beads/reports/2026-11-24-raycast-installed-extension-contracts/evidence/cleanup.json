@@ -1,0 +1,26 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-contracts-completed/transition.noindex/result.json",
+  "resultSHA256": "52472df1f5edee1e0a3e2551a92c646faabea30d02be771f01f1c526e761aec4",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-installed-contracts-TPQIoH/session.json",
+  "outerSHA256": "e8be5fed1264a85c5b7a9cb3b71bc758f495b4c4452fb1f150cfd25cc012f37c",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 205,
+  "observedInside": 73,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1439,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-contracts-completed/transition.noindex",
+  "images": [
+    "packaged-common-shortcuts-dark.png",
+    "form-isolation-first-scope-saved.png",
+    "form-isolation-final-scope-restored.png"
+  ]
+}

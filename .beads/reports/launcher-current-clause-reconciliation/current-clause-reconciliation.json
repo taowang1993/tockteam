@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 106,
-    "clausesWithBoundInstalledScene": 99
+    "clausesWithBoundDesktopScene": 109,
+    "clausesWithBoundInstalledScene": 102
   },
   "sourceGate": {
     "merged": {
@@ -5073,6 +5073,27 @@
         "Physical input, spoken VoiceOver and operating-system input methods remain unobserved in this session.",
         "The previously prepared 8740c9b9 stage was unused."
       ]
+    },
+    "installed-form-isolation-and-common-shortcuts": {
+      "tier": "installed",
+      "status": "verified-in-listed-scenes",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        39,
+        51,
+        52
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-extension-contracts/proof.json",
+        "bytes": 10895,
+        "sha256": "f977bc3099fc42d1074e4548a861a1aea253a22d0088f0af2fee6a99a1ed0ba8"
+      },
+      "observation": "Restored saved field pairs across two extension identities, four commands and eight Forms. Inspected 17 deeply frozen, JSON-serializable pairs of shortcut records and observed the callback.",
+      "limits": [
+        "Windows shortcut records were inspected from the macOS extension runtime.",
+        "The app used its own input session for this check; physical keyboard and VoiceOver remain separately unverified.",
+        "Each Form was reopened in a new extension process within one installed app session."
+      ]
     }
   },
   "clauses": [
@@ -7731,12 +7752,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-form-isolation-and-common-shortcuts"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-form-isolation-and-common-shortcuts"
+        ]
       },
       "otherReceipts": [
         "current-signed-keyed-form-order-cold-run-2026-11-22"
@@ -8553,12 +8578,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-form-isolation-and-common-shortcuts"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-form-isolation-and-common-shortcuts"
+        ]
       },
       "otherReceipts": [
         "selected-common-shortcut-rows"
@@ -8615,12 +8644,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-form-isolation-and-common-shortcuts"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-form-isolation-and-common-shortcuts"
+        ]
       },
       "otherReceipts": [
         "selected-common-shortcut-rows"
@@ -17115,7 +17148,8 @@
       "receipts": [
         "signed-date-popup-placement",
         "current-installed-detail-loading-markdown-and-artwork",
-        "installed-fallback-composition-a8a7"
+        "installed-fallback-composition-a8a7",
+        "installed-form-isolation-and-common-shortcuts"
       ],
       "normalInstalledLaunchVerified": true,
       "sourceTests": {
@@ -17189,13 +17223,16 @@
         "signed-date-popup-placement",
         "signed-date-popup-placement-on-mac",
         "current-installed-detail-loading-markdown-and-artwork",
-        "installed-fallback-composition-a8a7"
+        "installed-fallback-composition-a8a7",
+        "installed-form-isolation-and-common-shortcuts"
       ],
       "signedMacPackageAt": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
       "installedAtThisSource": true,
       "installedScenes": [
         "Detail Compatibility Proof",
-        "Search Fallback During Composition"
+        "Search Fallback During Composition",
+        "Common Shortcuts",
+        "Form Value Isolation"
       ]
     },
     "previousSignedVerification": {
@@ -17476,6 +17513,18 @@
       },
       "closure": "tockteam-qwzg.8.8",
       "scene": "one private installation / one command"
+    },
+    "installedFormAndShortcutContracts": {
+      "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-extension-contracts/proof.json",
+        "bytes": 10895,
+        "sha256": "f977bc3099fc42d1074e4548a861a1aea253a22d0088f0af2fee6a99a1ed0ba8"
+      },
+      "formContexts": 8,
+      "commonShortcuts": 17,
+      "windowsPlatformExecution": false,
+      "childProcesses": 9
     }
   }
 }

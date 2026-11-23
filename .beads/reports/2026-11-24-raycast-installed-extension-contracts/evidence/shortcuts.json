@@ -1,0 +1,131 @@
+{
+  "passed": true,
+  "flow": {
+    "identity": {
+      "installationId": "2916572cf6855977fea50446aa6f1d4a73d9ac426f9da8d854daf6cd14b07284",
+      "extensionId": "common-shortcuts-proof",
+      "command": "show",
+      "digest": "f270086e8e802fc08efc1f2b8cc14e2520e960cf44058efd04be159f0f8891ee"
+    },
+    "selectedResultId": "user-raycast:2916572cf6855977fea50446aa6f1d4a73d9ac426f9da8d854daf6cd14b07284:show",
+    "rows": [
+      {
+        "name": "Copy",
+        "macOS": "cmd+shift+c",
+        "windows": "ctrl+shift+c",
+        "rendered": true
+      },
+      {
+        "name": "CopyDeeplink",
+        "macOS": "cmd+shift+c",
+        "windows": "ctrl+shift+c",
+        "rendered": true
+      },
+      {
+        "name": "CopyName",
+        "macOS": "cmd+opt+c",
+        "windows": "ctrl+alt+c",
+        "rendered": true
+      },
+      {
+        "name": "CopyPath",
+        "macOS": "cmd+ctrl+c",
+        "windows": "alt+shift+c",
+        "rendered": true
+      },
+      {
+        "name": "Save",
+        "macOS": "cmd+s",
+        "windows": "ctrl+s",
+        "rendered": true
+      },
+      {
+        "name": "Duplicate",
+        "macOS": "cmd+d",
+        "windows": "ctrl+shift+s",
+        "rendered": true
+      },
+      {
+        "name": "Edit",
+        "macOS": "cmd+e",
+        "windows": "ctrl+e",
+        "rendered": true
+      },
+      {
+        "name": "MoveDown",
+        "macOS": "cmd+opt+arrowDown",
+        "windows": "ctrl+alt+arrowDown",
+        "rendered": true
+      },
+      {
+        "name": "MoveUp",
+        "macOS": "cmd+opt+arrowUp",
+        "windows": "ctrl+alt+arrowUp",
+        "rendered": true
+      },
+      {
+        "name": "New",
+        "macOS": "cmd+n",
+        "windows": "ctrl+n",
+        "rendered": true
+      },
+      {
+        "name": "Open",
+        "macOS": "cmd+o",
+        "windows": "ctrl+o",
+        "rendered": true
+      },
+      {
+        "name": "OpenWith",
+        "macOS": "cmd+shift+o",
+        "windows": "ctrl+shift+o",
+        "rendered": true
+      },
+      {
+        "name": "Pin",
+        "macOS": "cmd+.",
+        "windows": "ctrl+.",
+        "rendered": true
+      },
+      {
+        "name": "Refresh",
+        "macOS": "cmd+r",
+        "windows": "ctrl+r",
+        "rendered": true
+      },
+      {
+        "name": "Remove",
+        "macOS": "ctrl+x",
+        "windows": "ctrl+d",
+        "rendered": true
+      },
+      {
+        "name": "RemoveAll",
+        "macOS": "ctrl+shift+x",
+        "windows": "ctrl+alt+d",
+        "rendered": true
+      },
+      {
+        "name": "ToggleQuickLook",
+        "macOS": "cmd+y",
+        "windows": "ctrl+y",
+        "rendered": true
+      }
+    ],
+    "callback": {
+      "action": "Record Copy",
+      "visibleResult": "Last callback: Copy"
+    },
+    "savedPrimaryPreserved": {
+      "before": "26c54693d33a392a112640cae9ae76920c99436fa91299d4a27468a01cd39545",
+      "after": "26c54693d33a392a112640cae9ae76920c99436fa91299d4a27468a01cd39545"
+    },
+    "returnedToSearch": true,
+    "originalCommandChildRetired": true,
+    "globalKeyboard": false,
+    "nativeEffects": false,
+    "children": [
+      "27653:Tue Nov 24 05:55:54 2026"
+    ]
+  }
+}

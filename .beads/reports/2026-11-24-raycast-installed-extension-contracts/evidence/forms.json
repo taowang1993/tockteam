@@ -1,0 +1,218 @@
+{
+  "passed": true,
+  "flow": {
+    "children": [
+      "27684:Tue Nov 24 05:55:56 2026",
+      "27709:Tue Nov 24 05:55:57 2026",
+      "27730:Tue Nov 24 05:55:58 2026",
+      "27751:Tue Nov 24 05:55:59 2026",
+      "27775:Tue Nov 24 05:56:00 2026",
+      "27792:Tue Nov 24 05:56:00 2026",
+      "27809:Tue Nov 24 05:56:01 2026",
+      "27826:Tue Nov 24 05:56:02 2026"
+    ],
+    "installationCount": 2,
+    "commandCount": 4,
+    "formCount": 8,
+    "sameFieldIdsAcrossForms": [
+      "choice",
+      "note"
+    ],
+    "distinctSavedChoiceMarkers": 8,
+    "deliberateSameKeyControl": {
+      "choice": "baseline",
+      "note": "Baseline Note"
+    },
+    "caseMarkers": [
+      "choice-a-alpha-first",
+      "choice-a-alpha-second",
+      "choice-a-beta-first",
+      "choice-a-beta-second",
+      "choice-b-alpha-first",
+      "choice-b-alpha-second",
+      "choice-b-beta-first",
+      "choice-b-beta-second"
+    ],
+    "identityBoundary": [
+      "extensionId",
+      "command",
+      "formId"
+    ],
+    "sourceSeals": [
+      {
+        "extensionId": "form-isolation-a",
+        "digest": "5cf8a88ea3342bb0724263442120279ee15322302ff4767d9f3e2ec1f75d2b6c",
+        "sourceSeal": {
+          "schemaVersion": 1,
+          "sha256": "e0b1d2587b2b082ad36f0f978f3e04c6a0cf5d14a27d1e153946e7646142c336",
+          "files": 3,
+          "directories": 1,
+          "symlinks": 0,
+          "bytes": 3916
+        },
+        "manifestSha256": "84e8d32d85e54e0a0afdd1b7ca16becb00f166688a1de3d8e1c6bd94cfb92f5f"
+      },
+      {
+        "extensionId": "form-isolation-b",
+        "digest": "76beb91cdd2c80e5030dc3faaa0e9d1d26cc011467e0b833786a0ab6af104d9b",
+        "sourceSeal": {
+          "schemaVersion": 1,
+          "sha256": "32a91c03927667a54c275cb2f4d4ea603f7d3426e4ace1c8b4d85126c4c2d018",
+          "files": 3,
+          "directories": 1,
+          "symlinks": 0,
+          "bytes": 3916
+        },
+        "manifestSha256": "dda41523da48783813cbd651463db8da9aa8a5c67d8cca1a516d6ce3e5f163be"
+      }
+    ],
+    "visits": [
+      {
+        "childIdentity": "27684:Tue Nov 24 05:55:56 2026",
+        "installationId": "8807eb79446aa0503e958e2532ea9c6f7b1b4b4c95f0ac52b5ce83a2320940f3",
+        "extensionId": "form-isolation-a",
+        "command": "alpha",
+        "initial": [
+          {
+            "choice": "baseline",
+            "note": "Baseline Note"
+          },
+          {
+            "choice": "baseline",
+            "note": "Baseline Note"
+          }
+        ],
+        "saved": [
+          {
+            "choice": "choice-a-alpha-first",
+            "note": "choice-a-alpha-first-note"
+          },
+          {
+            "choice": "choice-a-alpha-second",
+            "note": "choice-a-alpha-second-note"
+          }
+        ],
+        "reopened": [
+          {
+            "choice": "choice-a-alpha-first",
+            "note": "choice-a-alpha-first-note"
+          },
+          {
+            "choice": "choice-a-alpha-second",
+            "note": "choice-a-alpha-second-note"
+          }
+        ]
+      },
+      {
+        "childIdentity": "27709:Tue Nov 24 05:55:57 2026",
+        "installationId": "8807eb79446aa0503e958e2532ea9c6f7b1b4b4c95f0ac52b5ce83a2320940f3",
+        "extensionId": "form-isolation-a",
+        "command": "beta",
+        "initial": [
+          {
+            "choice": "baseline",
+            "note": "Baseline Note"
+          },
+          {
+            "choice": "baseline",
+            "note": "Baseline Note"
+          }
+        ],
+        "saved": [
+          {
+            "choice": "choice-a-beta-first",
+            "note": "choice-a-beta-first-note"
+          },
+          {
+            "choice": "choice-a-beta-second",
+            "note": "choice-a-beta-second-note"
+          }
+        ],
+        "reopened": [
+          {
+            "choice": "choice-a-beta-first",
+            "note": "choice-a-beta-first-note"
+          },
+          {
+            "choice": "choice-a-beta-second",
+            "note": "choice-a-beta-second-note"
+          }
+        ]
+      },
+      {
+        "childIdentity": "27730:Tue Nov 24 05:55:58 2026",
+        "installationId": "66d0e1816b51f19f96034cd3f79dfa27fa9b5d95e2b04ae3c025b3e35dd23d35",
+        "extensionId": "form-isolation-b",
+        "command": "alpha",
+        "initial": [
+          {
+            "choice": "baseline",
+            "note": "Baseline Note"
+          },
+          {
+            "choice": "baseline",
+            "note": "Baseline Note"
+          }
+        ],
+        "saved": [
+          {
+            "choice": "choice-b-alpha-first",
+            "note": "choice-b-alpha-first-note"
+          },
+          {
+            "choice": "choice-b-alpha-second",
+            "note": "choice-b-alpha-second-note"
+          }
+        ],
+        "reopened": [
+          {
+            "choice": "choice-b-alpha-first",
+            "note": "choice-b-alpha-first-note"
+          },
+          {
+            "choice": "choice-b-alpha-second",
+            "note": "choice-b-alpha-second-note"
+          }
+        ]
+      },
+      {
+        "childIdentity": "27751:Tue Nov 24 05:55:59 2026",
+        "installationId": "66d0e1816b51f19f96034cd3f79dfa27fa9b5d95e2b04ae3c025b3e35dd23d35",
+        "extensionId": "form-isolation-b",
+        "command": "beta",
+        "initial": [
+          {
+            "choice": "baseline",
+            "note": "Baseline Note"
+          },
+          {
+            "choice": "baseline",
+            "note": "Baseline Note"
+          }
+        ],
+        "saved": [
+          {
+            "choice": "choice-b-beta-first",
+            "note": "choice-b-beta-first-note"
+          },
+          {
+            "choice": "choice-b-beta-second",
+            "note": "choice-b-beta-second-note"
+          }
+        ],
+        "reopened": [
+          {
+            "choice": "choice-b-beta-first",
+            "note": "choice-b-beta-first-note"
+          },
+          {
+            "choice": "choice-b-beta-second",
+            "note": "choice-b-beta-second-note"
+          }
+        ]
+      }
+    ],
+    "noNativeEffectsRequested": true,
+    "appScopedPageControlsOnly": true
+  }
+}

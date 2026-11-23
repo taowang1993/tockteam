@@ -1,0 +1,56 @@
+{
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "scenes": [
+    {
+      "name": "pointer",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-pointer-proof/pointer-proof.mjs",
+      "sha256": "d97bd72c0d9da609c5c0ae63cbe3bfb9f0287ca1768b8c7faa6d4342f9eea4b3",
+      "prepare": "preparePointerProof",
+      "run": "runPointerProof"
+    },
+    {
+      "name": "shortcuts",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-shortcuts-proof/raycast-shortcuts-proof-scene-v2.mjs",
+      "sha256": "fdc3025e0eb0094948a8c9c00e10c700a45ebbefe8f201a20246dc8149eaf5b6",
+      "prepare": "prepareShortcutsProof",
+      "run": "runShortcutsProof"
+    },
+    {
+      "name": "forms",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/form-isolation-proof/form-isolation-proof-scene-v2.mjs",
+      "sha256": "bf8c90ec7cdd81f8b587e48a74ad7ddb3f8722878f76240e788e16dc88bd1f27",
+      "prepare": "prepareFormIsolationProof",
+      "run": "runFormIsolationProof"
+    }
+  ],
+  "moduleBinding": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-contract-module-inputs-v2.json",
+  "moduleBindingSha256": "0dd64d0967916047d6c7e3d1621da449fb0ad87e31b11df91d3908a68ac183b0",
+  "scene": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-contracts-scene-v2.mjs",
+  "sceneSHA256": "bc231db7ae541cb1bb4f684f0c9e254c4375dd0cbc27994e7c902a9bbc7c601b",
+  "sourceRunner": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-detail/scripts/raycast-installed-detail-progress-runner.mjs",
+  "sourceRunnerSha256": "fc92af491292da2aad9cc6b460728b6b603fe46f6c1e8b1184aeba293d6f3980",
+  "runner": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-detail/scripts/raycast-verified-installed-contracts-v2.mjs",
+  "runnerSHA256": "9f5fc5595a65216dbac053184b44708da63090d7963853c2b6f3f341d3e87066",
+  "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/supervise-installed-contracts-v2.mjs",
+  "supervisorSHA256": "cbf6f0245404562031ad96cd159ce423b2fb2427eb452b4043683708ff05d5bb",
+  "archiveScriptSHA256": "f7d294cb120613e93bbba4d7171a2e278576a5222b2da73765607b267abae71d",
+  "config": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-contracts-config-v2.json",
+  "configSha256": "24497f91837ab81327ba8a793482045f9924af0bacaff6f98c0b7e7501abb328",
+  "args": [
+    "--form-editing-only",
+    "--disposable-installed",
+    "--single-install",
+    "--main-display-authorized",
+    "--package-proof",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+    "--package-proof-sha256",
+    "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+    "--playwright-module",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-dynamic-submenu.noindex-i79hIc/browser-tools.noindex-RofeOr/node_modules/playwright-core/package.json"
+  ],
+  "executes": [
+    "shortcuts",
+    "forms"
+  ],
+  "preservedPointerResult": "3bb6ab2eed422a12a3506365ecf24ede940667919b17bce11e5ed6838c12c282"
+}
