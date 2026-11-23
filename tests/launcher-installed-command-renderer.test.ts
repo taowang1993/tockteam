@@ -124,9 +124,26 @@ test('installed fallbacks search once after the input method commits the query',
         f.editSearch('你好')
         await drain()
         assert.deepEqual(f.searchTerms.slice(start), ['你', '你好'])
+        f.editSearch('你好')
+        await drain()
+        assert.deepEqual(f.searchTerms.slice(start), ['你', '你好', '你好'], 'An ordinary same-value input requests a fresh result')
       } finally { f.dom.window.close() }
     })
   }
+})
+
+test('the next same-value edit still refreshes after an input method sends no trailing event', async () => {
+  const f = await launcher()
+  try {
+    const start = f.searchTerms.length
+    f.compose('compositionstart')
+    f.editSearch('你', true)
+    f.compose('compositionend', '你')
+    await new Promise<void>(resolve => f.dom.window.setTimeout(resolve, 0))
+    f.editSearch('你')
+    await drain()
+    assert.deepEqual(f.searchTerms.slice(start), ['你', '你'])
+  } finally { f.dom.window.close() }
 })
 
 test('root search coalesces a pending refresh with the end of composition', async t => {

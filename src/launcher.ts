@@ -278,10 +278,12 @@ async function bootstrap(): Promise<void> {
   // An input method may display marked text before it commits the next search.
   let committedSearchTerm = search.value
   let composingSearch = false
+  let compositionEcho: number | undefined
   const setSearchValue = (value: string): void => {
     search.value = value
     committedSearchTerm = value
     composingSearch = false
+    compositionEcho = undefined
   }
   let currentItems: RenderedLauncherItem[] = []
   let currentSections: RenderedLauncherSection[] = []
@@ -1538,21 +1540,27 @@ async function bootstrap(): Promise<void> {
     }, 300))
   }, { capture: true, passive: true })
   const commitSearchInput = (): void => {
-    if (committedSearchTerm === search.value) {
-      refreshSearchWhenReady()
-      return
-    }
     committedSearchTerm = search.value
     if (!workflowInteractionBlocked()) void renderSearch()
   }
-  search.addEventListener('compositionstart', () => { composingSearch = true })
+  search.addEventListener('compositionstart', () => {
+    composingSearch = true
+    compositionEcho = undefined
+  })
   search.addEventListener('compositionend', () => {
     if (!composingSearch) return
     composingSearch = false
-    commitSearchInput()
+    // Some input methods send a final input event after compositionend.
+    const echo = window.setTimeout(() => { if (compositionEcho === echo) compositionEcho = undefined }, 0)
+    compositionEcho = echo
+    if (committedSearchTerm !== search.value) commitSearchInput()
+    else refreshSearchWhenReady()
   })
   search.addEventListener('input', event => {
-    if (!composingSearch && !event.isComposing) commitSearchInput()
+    if (composingSearch || event.isComposing) return
+    const isEcho = compositionEcho !== undefined && event instanceof InputEvent && committedSearchTerm === search.value
+    compositionEcho = undefined
+    if (!isEcho) commitSearchInput()
   })
   // Preserve native composition before any root, menu, or nested tool shortcut.
   root.addEventListener('keydown', event => {
