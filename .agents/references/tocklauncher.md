@@ -13,6 +13,8 @@ TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively por
 
 ## Product Boundary
 
+Signed macOS arm64 build 0a3fbf12 contains the bundled action-ordering fix. All 150 packaged build files and 47 license bodies were checked. [Signed package](../../.beads/reports/2026-11-24-raycast-bundled-action-package/report.md)
+
 Bundled commands publish a state-changing callback’s view before its outcome. The old Kaomoji child failed the ordering regression and the corrected child passed twice. [Action ordering](../../.beads/reports/2026-11-24-raycast-bundled-action-order/report.md)
 
 Signed a8a7f128 operator copies are prepared for the iPad keyboard and VoiceOver session and the real Finder Put Back check. Both require live operator participation. [Mac checks](../../.beads/reports/2026-11-24-raycast-current-operator-checks/report.md)

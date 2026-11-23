@@ -1,0 +1,44 @@
+{
+  "schema": "tockteam-kaomoji-installed-proof-binding/v1",
+  "productCommit": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "baseCommit": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "build": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/receipts-cow/accepted-build-input.json",
+    "sha256": "e6a8001d3ec033fa41182edd40eedef3483e597a54cabe5b891d96a7ce89cab3",
+    "sourceRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/source-export-cow",
+    "distRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/final-dist-cow",
+    "outputCount": 208
+  },
+  "package": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/package-result.json",
+    "sha256": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+    "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app",
+    "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "asar": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "24da1724e81412da9fb1ad2109c77482c8369794266fd842a8ed0e74f43228f5",
+    "bundle": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063"
+  },
+  "bundledCommands": {
+    "trusted-raycast": {
+      "childSha256": "2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd",
+      "buildJsonSha256": "00376eaf97dd0fb4983818934757e7b9dc4e6421b3da2f8e11ab06f6c1907617",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+    },
+    "trusted-raycast-kaomoji": {
+      "childSha256": "b2d1b15666bb20ac3a38242dbdcc42e2269a95b93440fa8206a50dce98cf9dc3",
+      "buildJsonSha256": "f0c72fdc3dc9f974ed070914c3bc68e073132a2ff22862c76604a4cb45d8eed1",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+    },
+    "trusted-raycast-can-i-use": {
+      "childSha256": "8cbf55c5c9b345ce69fc94d41d7422d5846d24a7992d77a46673a9c9318f4110",
+      "buildJsonSha256": "f08424c319b9515500e0a80b20c54f8bbee7341c1f8c45187745e71336c34683",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+    }
+  },
+  "limits": {
+    "appLaunched": false,
+    "installed": false,
+    "userClipboardAccess": false,
+    "copiedTextObserved": false
+  }
+}

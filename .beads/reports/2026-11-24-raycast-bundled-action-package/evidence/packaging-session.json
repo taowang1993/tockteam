@@ -1,0 +1,60 @@
+{
+  "phase": "bundled-action-mac-package",
+  "configDigest": "56d332ad01713fc3115d627ae9c322e12c5f3b4f721345ca5dd5a0d9de4213c8",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/run-kaomoji-archived-package.mjs",
+  "workerSha256": "5d40515eefa188cd69fa76772da8de1d4ab3aaafb5eb15f9265ea49d68f288be",
+  "arguments": [
+    "e6a8001d3ec033fa41182edd40eedef3483e597a54cabe5b891d96a7ce89cab3",
+    "fd18381a7571e9232b62f4057d980a5bef6cd0e048efdc11edc8361a47329578"
+  ],
+  "started": "2026-11-23T23:38:33.654Z",
+  "ended": "2026-11-23T23:41:40.578Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-mac-package-eQuTEE",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-mac-package-eQuTEE/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 4,
+  "actors": [
+    {
+      "pid": 62147,
+      "ppid": 62138,
+      "pgid": 62147,
+      "start": "Tue Nov 24 07:38:33 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 63070,
+      "ppid": 62147,
+      "pgid": 62147,
+      "start": "Tue Nov 24 07:39:55 2026",
+      "program": "(pnpm)"
+    },
+    {
+      "pid": 63543,
+      "ppid": 62147,
+      "pgid": 62147,
+      "start": "Tue Nov 24 07:40:39 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 64191,
+      "ppid": 62147,
+      "pgid": 62147,
+      "start": "Tue Nov 24 07:41:25 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-mac-package-eQuTEE/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-mac-package-eQuTEE/stderr.log"
+}

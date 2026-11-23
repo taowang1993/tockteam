@@ -5146,6 +5146,18 @@
       ],
       "observation": "Bundled Kaomoji copy, recents and action revision ordering with a mock clipboard",
       "installedDesktopAcceptance": false
+    },
+    "signed-bundled-action-order": {
+      "tier": "signed-package",
+      "status": "verified-static-package",
+      "sourceRevision": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-bundled-action-package/proof.json",
+        "bytes": 2454,
+        "sha256": "15ccca541ac46ee44e947432d5559760f8f7128417680935ea32c83f1307aef4"
+      },
+      "clauses": [],
+      "observed": "macOS arm64 ad-hoc signature, the three bundled child/manifest pairs, 150 build files, 47 license bodies and 66 required assets."
     }
   },
   "clauses": [
@@ -17202,36 +17214,17 @@
       "originalSignedProduct": "5ef65a4c28e5888a85da7a2b77ebe5c4d8b63390"
     },
     "sourceAndSignedPackage": {
-      "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "source": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
       "version": "0.1.14",
       "platform": "macOS arm64",
       "receipts": [
-        "signed-date-popup-placement",
-        "current-installed-detail-loading-markdown-and-artwork",
-        "installed-fallback-composition-a8a7",
-        "installed-form-isolation-and-common-shortcuts",
-        "installed-collection-empty-views-a8a7",
-        "installed-ordinary-composition-a8a7"
+        "signed-bundled-action-order"
       ],
-      "normalInstalledLaunchVerified": true,
+      "normalInstalledLaunchVerified": false,
       "sourceTests": {
-        "tests": 7656,
-        "pass": 7645,
-        "fail": 0,
-        "skipped": 11,
-        "heldFiles": 3,
-        "receipt": "signed-date-popup-placement",
-        "defaultArchiveExit": 1,
-        "additionalCitedChecks": {
-          "path": ".beads/reports/2026-11-24-raycast-date-source-index/proof.json",
-          "sha256": "6c4aac3d99b5d513e35e681b1f0fdfe7d1b37d9d76e3e5e0e294036d4c61c289"
-        },
-        "additionalSourceChecks": {
-          "path": ".beads/reports/2026-11-24-raycast-extended-source-checks/proof.json",
-          "sha256": "02757c3228ddd7f883d96a1e368538950a2c7e14d17d090f2eae46fbda2beaf5"
-        },
-        "pairedKaomojiFailures": 2,
-        "isolatedOriginalKaomojiPassed": true
+        "focusedPassing": 47,
+        "typescriptDiagnostics": 0,
+        "fullSuiteReported": false
       }
     },
     "installedCommandMatrix": {
@@ -17281,9 +17274,10 @@
     "latestProductSource": {
       "source": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
       "receipts": [
-        "bundled-action-update-order"
+        "bundled-action-update-order",
+        "signed-bundled-action-order"
       ],
-      "signedMacPackageAt": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "signedMacPackageAt": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
       "installedAtThisSource": false
     },
     "previousSignedVerification": {
@@ -17645,7 +17639,45 @@
       "typescriptDiagnostics": 0,
       "oldPairedFailuresPreserved": 2,
       "redBeforeFix": true,
-      "pairedGreenRuns": 2
+      "pairedGreenRuns": 2,
+      "previousSignedPackage": {
+        "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+        "version": "0.1.14",
+        "platform": "macOS arm64",
+        "receipts": [
+          "signed-date-popup-placement",
+          "current-installed-detail-loading-markdown-and-artwork",
+          "installed-fallback-composition-a8a7",
+          "installed-form-isolation-and-common-shortcuts",
+          "installed-collection-empty-views-a8a7",
+          "installed-ordinary-composition-a8a7"
+        ],
+        "normalInstalledLaunchVerified": true,
+        "sourceTests": {
+          "tests": 7656,
+          "pass": 7645,
+          "fail": 0,
+          "skipped": 11,
+          "heldFiles": 3,
+          "receipt": "signed-date-popup-placement",
+          "defaultArchiveExit": 1,
+          "additionalCitedChecks": {
+            "path": ".beads/reports/2026-11-24-raycast-date-source-index/proof.json",
+            "sha256": "6c4aac3d99b5d513e35e681b1f0fdfe7d1b37d9d76e3e5e0e294036d4c61c289"
+          },
+          "additionalSourceChecks": {
+            "path": ".beads/reports/2026-11-24-raycast-extended-source-checks/proof.json",
+            "sha256": "02757c3228ddd7f883d96a1e368538950a2c7e14d17d090f2eae46fbda2beaf5"
+          },
+          "pairedKaomojiFailures": 2,
+          "isolatedOriginalKaomojiPassed": true
+        }
+      },
+      "currentSignedPackage": {
+        "path": ".beads/reports/2026-11-24-raycast-bundled-action-package/proof.json",
+        "bytes": 2454,
+        "sha256": "15ccca541ac46ee44e947432d5559760f8f7128417680935ea32c83f1307aef4"
+      }
     }
   }
 }

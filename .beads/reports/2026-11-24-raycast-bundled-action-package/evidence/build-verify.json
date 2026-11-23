@@ -1,0 +1,38 @@
+{
+  "phase": "bundled-action-build-verify",
+  "configDigest": "c9bba044fdd20217c1e80d984ed9352075b9e715ed59a929a001b503b5e905b5",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/canonical-release.mjs",
+  "workerSha256": "066472ff10fda11c15a142d3ee7a5523d1ea2d33a85635bf3c6e946bb01cbf38",
+  "arguments": [
+    "verify"
+  ],
+  "started": "2026-11-23T23:27:56.848Z",
+  "ended": "2026-11-23T23:27:57.411Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-build-verify-ZdFaFq",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-build-verify-ZdFaFq/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 60392,
+      "ppid": 60383,
+      "pgid": 60392,
+      "start": "Tue Nov 24 07:27:56 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-build-verify-ZdFaFq/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-build-verify-ZdFaFq/stderr.log"
+}

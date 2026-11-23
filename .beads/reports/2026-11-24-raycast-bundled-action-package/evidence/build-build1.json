@@ -1,0 +1,185 @@
+{
+  "phase": "bundled-action-build-one",
+  "configDigest": "6e78664d4cb4d3c9d5c9ee43808f2e350f96c3ed7e3ac4e193d705b9d772689f",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/canonical-release.mjs",
+  "workerSha256": "066472ff10fda11c15a142d3ee7a5523d1ea2d33a85635bf3c6e946bb01cbf38",
+  "arguments": [
+    "build1"
+  ],
+  "started": "2026-11-23T23:26:52.546Z",
+  "ended": "2026-11-23T23:27:08.026Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-build-one-8SqKFp",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-build-one-8SqKFp/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 22,
+  "actors": [
+    {
+      "pid": 59803,
+      "ppid": 59794,
+      "pgid": 59803,
+      "start": "Tue Nov 24 07:26:52 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 59806,
+      "ppid": 59803,
+      "pgid": 59803,
+      "start": "Tue Nov 24 07:26:52 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 59825,
+      "ppid": 59806,
+      "pgid": 59803,
+      "start": "Tue Nov 24 07:26:54 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/source-export-cow/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 59835,
+      "ppid": 59806,
+      "pgid": 59835,
+      "start": "Tue Nov 24 07:26:55 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 59836,
+      "ppid": 59835,
+      "pgid": 59835,
+      "start": "Tue Nov 24 07:26:55 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 59843,
+      "ppid": 59835,
+      "pgid": 59835,
+      "start": "Tue Nov 24 07:26:56 2026",
+      "program": "(ld)"
+    },
+    {
+      "pid": 59847,
+      "ppid": 59835,
+      "pgid": 59835,
+      "start": "Tue Nov 24 07:26:56 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 59860,
+      "ppid": 59835,
+      "pgid": 59835,
+      "start": "Tue Nov 24 07:26:56 2026",
+      "program": "(ld)"
+    },
+    {
+      "pid": 59867,
+      "ppid": 59806,
+      "pgid": 59803,
+      "start": "Tue Nov 24 07:26:56 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 59868,
+      "ppid": 59867,
+      "pgid": 59803,
+      "start": "Tue Nov 24 07:26:56 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 59900,
+      "ppid": 59867,
+      "pgid": 59803,
+      "start": "Tue Nov 24 07:27:00 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 59961,
+      "ppid": 59806,
+      "pgid": 59961,
+      "start": "Tue Nov 24 07:27:03 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 59962,
+      "ppid": 59961,
+      "pgid": 59961,
+      "start": "Tue Nov 24 07:27:03 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 59967,
+      "ppid": 59961,
+      "pgid": 59961,
+      "start": "Tue Nov 24 07:27:04 2026",
+      "program": "(ld)"
+    },
+    {
+      "pid": 59969,
+      "ppid": 59961,
+      "pgid": 59961,
+      "start": "Tue Nov 24 07:27:04 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 59981,
+      "ppid": 59806,
+      "pgid": 59981,
+      "start": "Tue Nov 24 07:27:05 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 59983,
+      "ppid": 59981,
+      "pgid": 59981,
+      "start": "Tue Nov 24 07:27:05 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 59986,
+      "ppid": 59806,
+      "pgid": 59803,
+      "start": "Tue Nov 24 07:27:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59989,
+      "ppid": 59981,
+      "pgid": 59981,
+      "start": "Tue Nov 24 07:27:05 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 59992,
+      "ppid": 59981,
+      "pgid": 59981,
+      "start": "Tue Nov 24 07:27:05 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 60014,
+      "ppid": 59806,
+      "pgid": 59803,
+      "start": "Tue Nov 24 07:27:07 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 60026,
+      "ppid": 59803,
+      "pgid": 59803,
+      "start": "Tue Nov 24 07:27:07 2026",
+      "program": "git"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-build-one-8SqKFp/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-build-one-8SqKFp/stderr.log"
+}

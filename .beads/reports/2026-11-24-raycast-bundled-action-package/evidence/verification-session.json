@@ -1,0 +1,46 @@
+{
+  "phase": "bundled-action-package-readback",
+  "configDigest": "1c673a6e0cc4ffb14806db2fd5babb76dbc9011142f4a4385721ab85d2fdb08c",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/finalize-existing-package.mjs",
+  "workerSha256": "a6562f9dcee755ceb1d1d20559c7beba2e59e7e2bfd7bb1a1331711789af027e",
+  "arguments": [
+    "e6a8001d3ec033fa41182edd40eedef3483e597a54cabe5b891d96a7ce89cab3",
+    "fd18381a7571e9232b62f4057d980a5bef6cd0e048efdc11edc8361a47329578"
+  ],
+  "started": "2026-11-23T23:43:33.402Z",
+  "ended": "2026-11-23T23:44:19.295Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-package-readback-LRcscp",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-package-readback-LRcscp/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 2,
+  "actors": [
+    {
+      "pid": 64624,
+      "ppid": 64615,
+      "pgid": 64624,
+      "start": "Tue Nov 24 07:43:33 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 64687,
+      "ppid": 64624,
+      "pgid": 64624,
+      "start": "Tue Nov 24 07:43:40 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-package-readback-LRcscp/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-package-readback-LRcscp/stderr.log"
+}

@@ -1,0 +1,79 @@
+{
+  "source": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "base": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "receipt": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/receipts-cow/accepted-build-input.json",
+  "sha256": "e6a8001d3ec033fa41182edd40eedef3483e597a54cabe5b891d96a7ce89cab3",
+  "files": 208,
+  "identical": true,
+  "phases": [
+    {
+      "phase": "prepare",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-build-prepare-hKUXS5/session.json",
+      "sha256": "c8794971e2ea266fa44d90ef8b5ddd21beebc0bd05cf38c1c8be3ea49ba9a982",
+      "actors": 8
+    },
+    {
+      "phase": "build1",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-build-one-8SqKFp/session.json",
+      "sha256": "6260b181a2fc1f51e8db1309ba79d34ec4d5fbbad8fa67d0fdebd4d33950329a",
+      "actors": 22
+    },
+    {
+      "phase": "build2",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-build-two-BYimBB/session.json",
+      "sha256": "a314a6141d4c3c5ae7231723d7cbb71c9ed6ea84014a8ddc54ac6b7f61f0959e",
+      "actors": 19
+    },
+    {
+      "phase": "verify",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-build-verify-ZdFaFq/session.json",
+      "sha256": "0d7a3441440c7fca6f8fab28354ddb182429da47ca4e644f9fa292fd22565826",
+      "actors": 1
+    }
+  ],
+  "originalSetupFailures": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-prepare-K7wBj0/session.json",
+      "sha256": "bdda123d7e8df500cd58184ee03ff454415ce348397371d9196b54f5305a5a35",
+      "actors": 1,
+      "reason": "Measured file sizes compared against a receipt that omits sizes",
+      "privateTmpRemoved": true,
+      "stderrSha256": "09c8fe678579bdbc2c260bc6c9bee87ec3c26db1a91debefff2526fa0165b3f8"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-v2d-prepare-HOUOK4/session.json",
+      "sha256": "ac472c2b4d3320e6cf04b13397e4384d29524c2583fb38196b06f975f872707c",
+      "actors": 1,
+      "reason": "154 package pattern matches and 150 packaged dist members have different membership",
+      "privateTmpRemoved": true,
+      "stderrSha256": "7d8e0cc1a6d1341f70ebd7d37744a9758ce17ee9ca621aa2a9a2646dee6b07d4"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-kaomoji-build-prepare-0Wb60Y/session.json",
+      "sha256": "dca64ac4d49c2d40a76b90a1e5fd0c06a09a9a6af4f1e3b89ee4d6e1caf2be6f",
+      "actors": 6,
+      "reason": "Digest in adapter omitted the final newline",
+      "privateTmpRemoved": true,
+      "stderrSha256": "dd4258a8a832350971908c766aaf93e4fc23d1fc6e101cef7720a3e533649cf9"
+    }
+  ],
+  "changed": [
+    "trusted-raycast-can-i-use/build.json",
+    "trusted-raycast-can-i-use/child.mjs",
+    "trusted-raycast-kaomoji/build.json",
+    "trusted-raycast-kaomoji/child.mjs",
+    "trusted-raycast/build.json",
+    "trusted-raycast/child.mjs",
+    "user-raycast/third-party-notices/inventory.json"
+  ],
+  "noticeInventory": {
+    "entryCount": 47,
+    "sourcedCount": 46,
+    "normalizedSha256": "9b0e0a498be535d08e3b486cc44ec08413952c49a69e8fd8541d7dcff6736d82",
+    "baselineRawIndexSha256": "a1946231afe8f8e6b482b09222e9f47c877a51813b8a8033d729675fac764f10",
+    "candidateRawIndexSha256": "b3578eb7bf8a07a1ec9ec163805fd99d98f99f85a55162bdc3802bf8a2c7d4c7",
+    "sourceRootsNormalized": true,
+    "licenseBytesPinned": true
+  },
+  "sourceMapChanges": 0
+}

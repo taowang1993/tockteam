@@ -1,0 +1,59 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "previousSignedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "remedy": "Flush bundled React view updates before sending the completed action result.",
+  "sourceReport": ".beads/reports/2026-11-24-raycast-bundled-action-order/proof.json",
+  "builds": {
+    "count": 2,
+    "matchingOutputs": 208,
+    "packedMembers": 150,
+    "changedDistMembers": [
+      "dist/trusted-raycast-can-i-use/build.json",
+      "dist/trusted-raycast-can-i-use/child.mjs",
+      "dist/trusted-raycast-kaomoji/build.json",
+      "dist/trusted-raycast-kaomoji/child.mjs",
+      "dist/trusted-raycast/build.json",
+      "dist/trusted-raycast/child.mjs",
+      "dist/user-raycast/third-party-notices/inventory.json"
+    ],
+    "licenseBodies": 47,
+    "matchingLauncherMap": true
+  },
+  "package": {
+    "version": "0.1.14",
+    "platform": "macOS arm64",
+    "signing": "ad hoc",
+    "notarized": false,
+    "asar": "24da1724e81412da9fb1ad2109c77482c8369794266fd842a8ed0e74f43228f5",
+    "bundle": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+    "verifiedAssets": 66
+  },
+  "commands": {
+    "trusted-raycast": {
+      "childSha256": "2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd",
+      "buildJsonSha256": "00376eaf97dd0fb4983818934757e7b9dc4e6421b3da2f8e11ab06f6c1907617",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+    },
+    "trusted-raycast-kaomoji": {
+      "childSha256": "b2d1b15666bb20ac3a38242dbdcc42e2269a95b93440fa8206a50dce98cf9dc3",
+      "buildJsonSha256": "f0c72fdc3dc9f974ed070914c3bc68e073132a2ff22862c76604a4cb45d8eed1",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+    },
+    "trusted-raycast-can-i-use": {
+      "childSha256": "8cbf55c5c9b345ce69fc94d41d7422d5846d24a7992d77a46673a9c9318f4110",
+      "buildJsonSha256": "f08424c319b9515500e0a80b20c54f8bbee7341c1f8c45187745e71336c34683",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+    }
+  },
+  "readback": {
+    "originalPackagingProcessExit": 0,
+    "originalVerifierError": "fingerprintMacBundle is not a function",
+    "acceptedReadbackExit": 0,
+    "originalPackageRebuilt": false,
+    "observedProcesses": {
+      "bundled-action-mac-package": 4,
+      "bundled-action-package-readback": 2
+    }
+  },
+  "appLaunchedInPackageCheck": false
+}
