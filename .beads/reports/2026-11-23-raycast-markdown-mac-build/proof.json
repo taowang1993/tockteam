@@ -1,0 +1,139 @@
+{
+  "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "previousSignedSource": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+  "version": "0.1.14",
+  "architecture": "arm64",
+  "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/package/runs/run-tSdbA9/output/mac-arm64/TockTeam Desktop.app",
+  "adHocSignatureVerified": true,
+  "archiveSHA256": "0c41c10607617e37cb94ae5aec4b0d5531993e5d55f85990f0165aee2f43cd28",
+  "bundleSHA256": "9591818439f2bdad817a49189ae0c75e8a38cbedc5317b26f5ce28af7e287577",
+  "launched": false,
+  "installed": false,
+  "published": false,
+  "notarized": false,
+  "buildFiles": 208,
+  "identicalBuildOutputs": true,
+  "unchangedVersusPreviousBuild": 205,
+  "packedDistMembers": 150,
+  "unchangedVersusPreviousPackage": 147,
+  "changedDistMembers": [
+    "dist/launcher.js",
+    "dist/launcher.js.map",
+    "dist/user-raycast/third-party-notices/inventory.json"
+  ],
+  "registeredAssets": 66,
+  "licenseBodies": 47,
+  "noticeSourcePrefixes": 46,
+  "unchangedMapPaths": 194,
+  "changedEmbeddedSources": [
+    "../src/user-raycast-detail-markdown.ts"
+  ],
+  "browserVerifiedRenderer": true,
+  "editedSourceProof": ".beads/reports/2026-11-23-raycast-detail-commonmark/proof.json",
+  "runs": [
+    {
+      "label": "source-export",
+      "started": "2026-11-23T04:33:58.625Z",
+      "ended": "2026-11-23T04:34:23.793Z",
+      "processes": 7
+    },
+    {
+      "label": "build-one",
+      "started": "2026-11-23T04:35:47.871Z",
+      "ended": "2026-11-23T04:36:03.676Z",
+      "processes": 21
+    },
+    {
+      "label": "build-two",
+      "started": "2026-11-23T04:36:29.489Z",
+      "ended": "2026-11-23T04:36:42.735Z",
+      "processes": 19
+    },
+    {
+      "label": "compare-builds",
+      "started": "2026-11-23T04:37:14.321Z",
+      "ended": "2026-11-23T04:37:14.876Z",
+      "processes": 1
+    },
+    {
+      "label": "review-builds",
+      "started": "2026-11-23T04:37:20.944Z",
+      "ended": "2026-11-23T04:37:21.266Z",
+      "processes": 1
+    },
+    {
+      "label": "sign-package",
+      "started": "2026-11-23T04:44:27.877Z",
+      "ended": "2026-11-23T04:48:17.679Z",
+      "processes": 3
+    },
+    {
+      "label": "inspect-package",
+      "started": "2026-11-23T04:56:28.468Z",
+      "ended": "2026-11-23T04:56:43.014Z",
+      "processes": 2
+    }
+  ],
+  "evidence": {
+    "reproducible-build": {
+      "path": "evidence/reproducible-build.json",
+      "sha256": "6ac8fd891c4cee9ae6710d54f19edb0fc6ad881e0ae4f2399f4e59beebb0c060",
+      "bytes": 114094
+    },
+    "build-comparison": {
+      "path": "evidence/build-comparison.json",
+      "sha256": "8bba78b3d72a4ee91b5472f3809699cf732701d19db0d24bb07ecf7d8ecda4b0",
+      "bytes": 1817
+    },
+    "git-source": {
+      "path": "evidence/git-source.json",
+      "sha256": "afa5edab0c177c968c1734e97f2b85bcd495c93495d79ceb3b03f7883554ea99",
+      "bytes": 472090
+    },
+    "package": {
+      "path": "evidence/package.json",
+      "sha256": "633b846ae2972b0bb6d47b901f3e3b53660289ddd980c7ee7e171ce4e1ad7563",
+      "bytes": 50550
+    },
+    "independent-inspection": {
+      "path": "evidence/independent-inspection.json",
+      "sha256": "4f51a64c97fae7a7df7bd08219198ec4cb2072d4cd0fef4f8b095453f7eed36f",
+      "bytes": 4189
+    },
+    "source-export-processes": {
+      "path": "evidence/source-export-processes.json",
+      "sha256": "434adab73525e74bae97b1ad420292e0fcade8af262c5510e45ed34f0782a220",
+      "bytes": 3590
+    },
+    "build-one-processes": {
+      "path": "evidence/build-one-processes.json",
+      "sha256": "db106236fbe46bb16d1fddec796caa5856925616cfcfe0e0bfffec3c9d7dab5c",
+      "bytes": 6857
+    },
+    "build-two-processes": {
+      "path": "evidence/build-two-processes.json",
+      "sha256": "117c8ba10eb0b1648df7009ea2cd3d8483e14f6f6f0e5853cc62261edec8f48d",
+      "bytes": 6368
+    },
+    "compare-builds-processes": {
+      "path": "evidence/compare-builds-processes.json",
+      "sha256": "dbf68a091ec3428572e7b11907d580359bdebbd3b5c6d1aeaa09880cde3e81e7",
+      "bytes": 2735
+    },
+    "review-builds-processes": {
+      "path": "evidence/review-builds-processes.json",
+      "sha256": "932337af7c44564746366489ace28328c6c38cb1718209f3d615f6886aaa08d2",
+      "bytes": 2780
+    },
+    "sign-package-processes": {
+      "path": "evidence/sign-package-processes.json",
+      "sha256": "daaa48c6797b7d783ca4f95fa5d4dbb1fb48969b67deca1499e71868081ca09d",
+      "bytes": 3525
+    },
+    "inspect-package-processes": {
+      "path": "evidence/inspect-package-processes.json",
+      "sha256": "4b51ac0ddcd802e48cb2fdef0e2d3f22fd6fef4c7e238a5b2aa866eda51b8d1a",
+      "bytes": 3796
+    }
+  }
+}

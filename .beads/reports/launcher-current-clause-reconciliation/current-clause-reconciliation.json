@@ -4664,6 +4664,21 @@
         "sha256": "f9884bba79505eddbefc949f5553f2e1f50ad5a8a26f7850462fb07bdbba5fc2"
       },
       "observation": "The built launcher preserved loose-list paragraph boundaries in standalone and selected Details and normalized inline-code line endings. The renderer matched all 449 static CommonMark examples under the documented comparison scope."
+    },
+    "signed-commonmark-detail-renderer": {
+      "tier": "signed-package",
+      "status": "partial",
+      "sourceRevision": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+      "clauses": [
+        128,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-markdown-mac-build/proof.json",
+        "bytes": 4917,
+        "sha256": "dd5ea3b071d765994f7750a9e99f7b4274cd18b538a11204d7e96b6710390948"
+      },
+      "observation": "Two committed-source builds matched across 208 files. The ad hoc signed arm64 app passed independent signature and archive verification including 150 packaged distribution files, 66 assets and 47 license bodies."
     }
   },
   "clauses": [
@@ -13907,7 +13922,8 @@
         "current-49dd-source-build-stage-and-notices",
         "current-39cc-source-build-stage-and-notices",
         "signed-search-and-detail-renderer",
-        "combined-renderer-and-worker-source-suite"
+        "combined-renderer-and-worker-source-suite",
+        "signed-commonmark-detail-renderer"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14028,7 +14044,8 @@
         "current-6f6d-source-package-and-private-install",
         "current-49dd-source-build-stage-and-notices",
         "current-39cc-source-build-stage-and-notices",
-        "signed-search-and-detail-renderer"
+        "signed-search-and-detail-renderer",
+        "signed-commonmark-detail-renderer"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16545,13 +16562,11 @@
       "originalSignedProduct": "5ef65a4c28e5888a85da7a2b77ebe5c4d8b63390"
     },
     "sourceAndSignedPackage": {
-      "source": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+      "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
       "version": "0.1.14",
       "platform": "macOS arm64",
       "receipts": [
-        "combined-renderer-and-worker-source-suite",
-        "signed-search-and-detail-renderer",
-        "packaged-detail-loading-and-worker-callbacks"
+        "signed-commonmark-detail-renderer"
       ],
       "normalInstalledLaunchVerified": false
     },
@@ -16605,10 +16620,22 @@
     "latestProductSource": {
       "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
       "receipts": [
-        "commonmark-list-and-code-span-semantics"
+        "commonmark-list-and-code-span-semantics",
+        "signed-commonmark-detail-renderer"
       ],
-      "signedMacPackageAt": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+      "signedMacPackageAt": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
       "installedAtThisSource": false
+    },
+    "previousSignedVerification": {
+      "source": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",
+      "version": "0.1.14",
+      "platform": "macOS arm64",
+      "receipts": [
+        "combined-renderer-and-worker-source-suite",
+        "signed-search-and-detail-renderer",
+        "packaged-detail-loading-and-worker-callbacks"
+      ],
+      "normalInstalledLaunchVerified": false
     }
   }
 }

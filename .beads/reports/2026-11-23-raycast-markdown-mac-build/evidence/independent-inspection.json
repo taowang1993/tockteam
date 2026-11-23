@@ -1,0 +1,77 @@
+{
+  "success": true,
+  "target": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "packageResult": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-NHTH4W/markdown-release.noindex-NxeRAs/package/runs/run-tSdbA9/package-result.json",
+    "sha256": "633b846ae2972b0bb6d47b901f3e3b53660289ddd980c7ee7e171ce4e1ad7563"
+  },
+  "buildInput": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-NHTH4W/markdown-release.noindex-NxeRAs/build/receipts-cow/accepted-build-input.json",
+    "sha256": "6ac8fd891c4cee9ae6710d54f19edb0fc6ad881e0ae4f2399f4e59beebb0c060",
+    "productCommit": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+    "reproducible": true,
+    "outputEntries": 208
+  },
+  "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/package/runs/run-tSdbA9/output/mac-arm64/TockTeam Desktop.app",
+  "archive": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/package/runs/run-tSdbA9/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+  "archiveSHA256": "0c41c10607617e37cb94ae5aec4b0d5531993e5d55f85990f0165aee2f43cd28",
+  "bundleSHA256": "9591818439f2bdad817a49189ae0c75e8a38cbedc5317b26f5ce28af7e287577",
+  "byteIdenticalDistFiles": 147,
+  "changedFiles": [
+    {
+      "member": "dist/launcher.js",
+      "previousSha256": "09c6bcc28ff5d28c9a7a029602dad605f47227b31c40a15b244ff1a5711aaa9e",
+      "candidateSha256": "b30629ad1b5a359596e51bdc36fabd27661c56490173710f558fa0eddacfed0a"
+    },
+    {
+      "member": "dist/launcher.js.map",
+      "previousSha256": "a3c9c037b437a7f5d21cd715744e06291b8b7d3376c214c6a9d62ff575b094c7",
+      "candidateSha256": "d0438deeeac4062a2239a720ccd3d720e4994618cbb2def9cfa8838d6842a106"
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/inventory.json",
+      "previousSha256": "ab1f41b3bd0454369da501161672c890975027be66e6add050363d25a2e636b4",
+      "candidateSha256": "c26356acb04f5c9a9e66933557aa395faa05332221fc889e8dcbf76b63de2a43"
+    }
+  ],
+  "deepStrictSignature": {
+    "verified": true,
+    "status": 0,
+    "signal": null,
+    "adHoc": true,
+    "architecture": "arm64",
+    "bundleIdentifier": "ai.deepseek.tockteam-desktop",
+    "version": "0.1.14"
+  },
+  "assetCount": 66,
+  "verifiedNoticeCount": 47,
+  "noticeInventory": {
+    "entries": 47,
+    "sourceRows": 46,
+    "supplementalRows": 1,
+    "sourceRootMetadataOnly": true
+  },
+  "changedEmbeddedSources": [
+    {
+      "source": "../src/user-raycast-detail-markdown.ts",
+      "normalizedPath": "src/user-raycast-detail-markdown.ts",
+      "sha256": "001405738afcac4ddf0fa97852271a42e81f148a8c3e8df150960c785ad5050e"
+    }
+  ],
+  "heldState": {
+    "launched": false,
+    "installed": false,
+    "published": false,
+    "notarized": false,
+    "keychainAccessRequested": false
+  },
+  "checks": {
+    "asarMembers": 150,
+    "packedSizesAndHashesMatchBuild": true,
+    "onlyExpectedDistMembersChangedFrom0ec": true,
+    "allAssetsByteIdenticalTo0ec": true,
+    "all47NoticeBodiesMatch": true,
+    "sourceMapOnlyChangesDetailMarkdownFrom0ec": true,
+    "freshBundleFingerprintMatchesReceipt": true
+  }
+}

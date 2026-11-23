@@ -1,0 +1,80 @@
+{
+  "phase": "markdown-release-source",
+  "configDigest": "ba302e1cb301d3c0d7bcd35f711cb2cca3db2027a1350ec2b4b4da6737cf3911",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/build/build-markdown.mjs",
+  "workerSha256": "52601a171d0c0c21c149e908cc44328d5369350f40d6c9da8038cfea23715cd4",
+  "arguments": [
+    "prepare"
+  ],
+  "started": "2026-11-23T04:33:58.625Z",
+  "ended": "2026-11-23T04:34:23.793Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-markdown-release-source-xkYGkJ",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-markdown-release-source-xkYGkJ/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 7,
+  "actors": [
+    {
+      "pid": 17895,
+      "ppid": 17886,
+      "pgid": 17895,
+      "start": "Mon Nov 23 12:33:58 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 17917,
+      "ppid": 17895,
+      "pgid": 17895,
+      "start": "Mon Nov 23 12:33:58 2026",
+      "program": "git"
+    },
+    {
+      "pid": 17926,
+      "ppid": 17895,
+      "pgid": 17895,
+      "start": "Mon Nov 23 12:33:58 2026",
+      "program": "tar"
+    },
+    {
+      "pid": 18036,
+      "ppid": 17895,
+      "pgid": 17895,
+      "start": "Mon Nov 23 12:33:59 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 18201,
+      "ppid": 17895,
+      "pgid": 17895,
+      "start": "Mon Nov 23 12:34:11 2026",
+      "program": "(cp)"
+    },
+    {
+      "pid": 18206,
+      "ppid": 17895,
+      "pgid": 17895,
+      "start": "Mon Nov 23 12:34:11 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 18314,
+      "ppid": 17895,
+      "pgid": 17895,
+      "start": "Mon Nov 23 12:34:18 2026",
+      "program": "/bin/cp"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-markdown-release-source-xkYGkJ/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-markdown-release-source-xkYGkJ/stderr.log"
+}
