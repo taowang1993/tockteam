@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+A first-party command in the normal signed installation preserved the selected result during search composition and cancellation, updated after commit, and showed two visible list paragraphs and the corrected inline code before and after Finish Loading. All 59 observed processes exited and the temporary app and profile were removed. [Installed Mac check](../2026-11-23-raycast-installed-search-and-detail/report.md)
+
 Two previously skipped bundled runtime cases passed on bf68cb1b. The Google Translate preview reached readiness and Kaomoji Search restored its Grid preferences. The suite and rechecks now total 7,632 passes and 11 skips. [Offline bundled checks](../2026-11-23-raycast-offline-bundled-checks/report.md)
 
 The Tinycast source index maps all 629 clause links to signed source bf68cb1b. Its 240 test citations resolve to 250 distinct passing cases. All 12 citations affected by edits have current lines and a description of what changed. [Current Source Index](../2026-11-23-raycast-current-source-index/report.md)
@@ -16,7 +18,7 @@ The signed 0ec1988e selected-text helper rejected the stale identity of a test p
 
 Three Chromium confirmation dialogs exposed their controls and keyboard focus. A saved dismissal survived restarting the extension session. [Confirmation dialog accessibility](../2026-11-23-raycast-confirmation-accessibility/report.md)
 
-The signed build and source suite use bf68cb1b. Its normal installed check is pending. The 15-command installed check last ran on 39ccba43. The JSON field `currentVerification` identifies both releases, the reference revisions and the 19 unfinished items in 11 families. [TockLauncher Reference](../../../.agents/references/tocklauncher.md)
+The signed build and source suite use bf68cb1b. Its normal installed search and standalone Detail check passed. The 15-command installed check last ran on 39ccba43. The JSON field `currentVerification` identifies both releases, the reference revisions and the 19 unfinished items in 11 families. [TockLauncher Reference](../../../.agents/references/tocklauncher.md)
 
 The 0ec1988e source suite and identified rechecks recorded 7,625 passes, 13 remaining skips and three held files. [Source suite](../2026-11-23-raycast-combined-source-suite/report.md)
 

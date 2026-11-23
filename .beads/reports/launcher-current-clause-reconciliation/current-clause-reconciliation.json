@@ -4707,6 +4707,24 @@
         "sha256": "9a97aa1a903fd014c000ecbbbe801734f86ada79c7060e86893e7ac83ccc89d2"
       },
       "observation": "The two previously skipped bundled runtime checks passed with outbound network access disabled for their four extension workers. Across the full source suite and rechecks 7,632 cases passed and 11 were skipped."
+    },
+    "installed-search-composition-and-detail-bf68": {
+      "tier": "installed",
+      "status": "partial",
+      "sourceRevision": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+      "verificationCheckout": "e1d769e2272787424498f895c0530846eecdad81",
+      "clauses": [
+        16,
+        90,
+        129
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-installed-search-and-detail/proof.json",
+        "bytes": 2609,
+        "sha256": "d98deaedaceeaa7641d3ed4a89cd499e61247efb7e3d43673bb39a4c8df0c793"
+      },
+      "observation": "A first-party command in the normal signed installation preserved the selected result during search composition and cancellation, updated after commit, and showed two visible list paragraphs and the corrected inline code before and after Finish Loading.",
+      "limit": "One standalone first-party command. Clause 90 is supplemented for root-search composition only. The 15-command matrix, physical input, VoiceOver and wider visual acceptance have their own scope."
     }
   },
   "clauses": [
@@ -5788,19 +5806,22 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "earlier-detail-links"
+          "earlier-detail-links",
+          "installed-search-composition-and-detail-bf68"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "earlier-detail-links"
+          "earlier-detail-links",
+          "installed-search-composition-and-detail-bf68"
         ]
       },
       "otherReceipts": [
         "detail-markdown-progress-while-updating",
         "packaged-detail-loading-and-worker-callbacks",
-        "commonmark-list-and-code-span-semantics"
+        "commonmark-list-and-code-span-semantics",
+        "installed-search-composition-and-detail-bf68"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10941,7 +10962,8 @@
         ]
       },
       "otherReceipts": [
-        "root-search-committed-composition"
+        "root-search-committed-composition",
+        "installed-search-composition-and-detail-bf68"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14001,7 +14023,8 @@
           "current-seven-guarded",
           "current-color-menu",
           "current-notion-default",
-          "current-bundled"
+          "current-bundled",
+          "installed-search-composition-and-detail-bf68"
         ]
       },
       "installed": {
@@ -14011,14 +14034,16 @@
           "current-seven-guarded",
           "current-color-menu",
           "current-notion-default",
-          "current-bundled"
+          "current-bundled",
+          "installed-search-composition-and-detail-bf68"
         ]
       },
       "otherReceipts": [
         "current-release-gates",
         "current-6f6d-source-package-and-private-install",
         "current-39cc-installed-bundled-commands",
-        "current-39cc-reviewed-external-commands"
+        "current-39cc-reviewed-external-commands",
+        "installed-search-composition-and-detail-bf68"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16598,14 +16623,17 @@
       "receipts": [
         "signed-commonmark-detail-renderer",
         "markdown-release-source-suite",
-        "bundled-google-preview-and-kaomoji-offline"
+        "bundled-google-preview-and-kaomoji-offline",
+        "installed-search-composition-and-detail-bf68"
       ],
-      "normalInstalledLaunchVerified": false,
+      "normalInstalledLaunchVerified": true,
       "privateInstallation": {
         "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
         "evidence": ".beads/reports/2026-11-23-raycast-markdown-source-suite/evidence/staged-copy.json",
         "sha256": "fcd9abfbdba2f0aeae93ca4bf101fc8c091cd6ac750d0cb51c5a439dff520095",
-        "launched": false
+        "launched": true,
+        "removed": true,
+        "normalInstalledCheck": "installed-search-composition-and-detail-bf68"
       },
       "sourceTests": {
         "tests": 7643,
@@ -16669,10 +16697,11 @@
         "commonmark-list-and-code-span-semantics",
         "signed-commonmark-detail-renderer",
         "markdown-release-source-suite",
-        "bundled-google-preview-and-kaomoji-offline"
+        "bundled-google-preview-and-kaomoji-offline",
+        "installed-search-composition-and-detail-bf68"
       ],
       "signedMacPackageAt": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
-      "installedAtThisSource": false
+      "installedAtThisSource": true
     },
     "previousSignedVerification": {
       "source": "0ec1988e934b0de5b0cfe442e2393fa1db5a3c53",

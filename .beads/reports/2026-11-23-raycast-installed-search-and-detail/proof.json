@@ -1,0 +1,86 @@
+{
+  "scope": "Normal installed launch of one first-party command using app-scoped input on the main display",
+  "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "version": "0.1.14",
+  "platform": "macOS arm64",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "signedPackageReceipt": "633b846ae2972b0bb6d47b901f3e3b53660289ddd980c7ee7e171ce4e1ad7563",
+  "stageReceipt": "fcd9abfbdba2f0aeae93ca4bf101fc8c091cd6ac750d0cb51c5a439dff520095",
+  "fixture": "dcba268c6e4f649b4ce0d9641dd6e3047e7106bc6c69c93bd4a6a24ae489a908",
+  "started": "2026-11-23T06:58:44.844Z",
+  "finished": "2026-11-23T07:01:57.768Z",
+  "search": {
+    "resultRevisions": [
+      2,
+      2,
+      2,
+      3,
+      4,
+      5
+    ],
+    "compositionPreservedSelection": true,
+    "canceledRestoredSelection": true,
+    "committedCandidateExcludedPinyin": true,
+    "physicalIME": false
+  },
+  "standaloneDetail": {
+    "initial": {
+      "busy": "true",
+      "progress": "PROGRESS",
+      "body": "Loading Detail CheckThe installed command is rendering its current content.First paragraph.Second paragraph.Inline code: left   right.",
+      "looseParagraphs": [
+        "First paragraph.",
+        "Second paragraph."
+      ],
+      "inlineCode": "left   right",
+      "action": [
+        "Finish Loading"
+      ]
+    },
+    "finished": {
+      "busy": "false",
+      "progress": null,
+      "body": "Loading Detail CheckThe action finished and the Detail remains mounted.First paragraph.Second paragraph.Inline code: left   right.",
+      "looseParagraphs": [
+        "First paragraph.",
+        "Second paragraph."
+      ],
+      "inlineCode": "left   right",
+      "action": [
+        "Finish Loading"
+      ]
+    }
+  },
+  "cleanup": {
+    "appRetired": true,
+    "workerRetired": true,
+    "copyRemoved": true,
+    "profileRemoved": true,
+    "outerTempRemoved": true,
+    "observedActors": 59,
+    "remainingActors": 0,
+    "exit": 0,
+    "errors": []
+  },
+  "evidence": {
+    "evidence/installed.json": {
+      "bytes": 5814,
+      "sha256": "ca68ee0e6026851cfbea7c3061c2df29eccfe0372052bdf8dc0d5acc800b950b"
+    },
+    "evidence/processes.json": {
+      "bytes": 13434,
+      "sha256": "4d6ac33277d46c0a3de4d5af917aab8103e5e6c4cc36b23d63235d79ed5023c7"
+    },
+    "evidence/terminal.json": {
+      "bytes": 1426,
+      "sha256": "b9dfc837caebcfa35105872fa0e9e9b296b2f46b8b75bb8e29f374044b5dfa1d"
+    }
+  },
+  "otherVerification": {
+    "selectedRowInstalledThisRun": false,
+    "externalExtensionCommandsThisRun": 0,
+    "physicalKeyboard": false,
+    "spokenVoiceOver": false,
+    "desktopScreenshot": false
+  }
+}

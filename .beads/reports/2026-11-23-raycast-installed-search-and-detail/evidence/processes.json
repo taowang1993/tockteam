@@ -1,0 +1,446 @@
+{
+  "phase": "installed-markdown-on-mac",
+  "configDigest": "b6d0accefe154014cec953d0a7b3f349d7ef53eeead6737684589990e4c2fee4",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/checks/bf68-installed-detail.noindex-RD978b/installed-launcher-check-bf68-fcd9abfbdba2-v3.mjs",
+  "workerSha256": "6a081afa7d72ce4fa0c774ca8bf74fad5ae546fdc4e109ec7707c38d69d8bdc1",
+  "arguments": [
+    "--run",
+    "--main-display-authorized",
+    "--search-composition"
+  ],
+  "started": "2026-11-23T06:58:44.844Z",
+  "ended": "2026-11-23T07:01:57.768Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-installed-markdown-on-mac-4BSMCL",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-installed-markdown-on-mac-4BSMCL/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 59,
+  "actors": [
+    {
+      "pid": 67742,
+      "ppid": 67733,
+      "pgid": 67742,
+      "start": "Mon Nov 23 14:58:44 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 68084,
+      "ppid": 67742,
+      "pgid": 67742,
+      "start": "Mon Nov 23 14:59:20 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 68502,
+      "ppid": 67742,
+      "pgid": 67742,
+      "start": "Mon Nov 23 15:00:05 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 68804,
+      "ppid": 67742,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:00:38 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6RkUh4/transition.noindex/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop"
+    },
+    {
+      "pid": 69024,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:00:59 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6RkUh4/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper"
+    },
+    {
+      "pid": 69026,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:00:59 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6RkUh4/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper"
+    },
+    {
+      "pid": 69027,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:00:59 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 69030,
+      "ppid": 68804,
+      "pgid": 69030,
+      "start": "Mon Nov 23 15:00:59 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 69032,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:00:59 2026",
+      "program": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 69034,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:00:59 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 69040,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:00:59 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6RkUh4/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 69042,
+      "ppid": 68804,
+      "pgid": 69042,
+      "start": "Mon Nov 23 15:00:59 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6RkUh4/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 69056,
+      "ppid": 68804,
+      "pgid": 69056,
+      "start": "Mon Nov 23 15:01:00 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 69057,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:00 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 69063,
+      "ppid": 67742,
+      "pgid": 67742,
+      "start": "Mon Nov 23 15:01:00 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 69064,
+      "ppid": 69063,
+      "pgid": 67742,
+      "start": "Mon Nov 23 15:01:00 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 69077,
+      "ppid": 67742,
+      "pgid": 67742,
+      "start": "Mon Nov 23 15:01:01 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 69078,
+      "ppid": 69077,
+      "pgid": 67742,
+      "start": "Mon Nov 23 15:01:01 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 69088,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:02 2026",
+      "program": "/usr/bin/mdfind"
+    },
+    {
+      "pid": 69089,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:02 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6RkUh4/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer)"
+    },
+    {
+      "pid": 69275,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:02 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 69276,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:02 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 69277,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:02 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 69278,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:02 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 69279,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:02 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 69280,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:02 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 69281,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:02 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 69282,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:02 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 69355,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:02 2026",
+      "program": "(mdfind)"
+    },
+    {
+      "pid": 69357,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:02 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6RkUh4/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer)"
+    },
+    {
+      "pid": 69358,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:02 2026",
+      "program": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 69359,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:02 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6RkUh4/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer)"
+    },
+    {
+      "pid": 69574,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 69575,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 69576,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 69577,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 69578,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 69579,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 69580,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 69581,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 69684,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 69783,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 69827,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6RkUh4/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer)"
+    },
+    {
+      "pid": 69830,
+      "ppid": 67742,
+      "pgid": 67742,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 69869,
+      "ppid": 69830,
+      "pgid": 67742,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 69887,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(plutil)"
+    },
+    {
+      "pid": 69888,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(plutil)"
+    },
+    {
+      "pid": 69889,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(plutil)"
+    },
+    {
+      "pid": 69890,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(plutil)"
+    },
+    {
+      "pid": 69892,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:03 2026",
+      "program": "(plutil)"
+    },
+    {
+      "pid": 70077,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:04 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 70078,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:04 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 70079,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:04 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 70080,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:04 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 70081,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:04 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 70231,
+      "ppid": 68804,
+      "pgid": 70231,
+      "start": "Mon Nov 23 15:01:06 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6RkUh4/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 70240,
+      "ppid": 68804,
+      "pgid": 68804,
+      "start": "Mon Nov 23 15:01:06 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 70243,
+      "ppid": 67742,
+      "pgid": 67742,
+      "start": "Mon Nov 23 15:01:06 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 70320,
+      "ppid": 67742,
+      "pgid": 67742,
+      "start": "Mon Nov 23 15:01:14 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-installed-markdown-on-mac-4BSMCL/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-installed-markdown-on-mac-4BSMCL/stderr.log"
+}
