@@ -1,0 +1,504 @@
+{
+  "schema": "tocklauncher-installed-command-matrix/v1",
+  "product": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "qa": "6c4d3cc8d33f364857909db5060d52d3463ff2a2",
+  "previousMatrix": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "packageComparison": {
+    "path": "evidence/signed-package-comparison.json",
+    "bytes": 1512,
+    "sha256": "dc81e514557852770d9a0d6ad3bb3f494ecc9639d7f2cda79128d23fbef4f55f"
+  },
+  "approval": {
+    "path": "evidence/test-data-scope.json",
+    "bytes": 8769,
+    "sha256": "3c5e47438eb780ef3b8e63cbeec3a0f749c751b077187408d8001997e0d2926c"
+  },
+  "scenes": {
+    "bundled": {
+      "summary": {
+        "path": "evidence/bundled-summary.json",
+        "bytes": 3495,
+        "sha256": "094da717b6ab46244b7edb37c6559ec3aec6ab93045a6ee78aeedd15f88d9c8f"
+      },
+      "originalResult": {
+        "path": "evidence/bundled-result.json",
+        "bytes": 82677,
+        "sha256": "2ba6d8fd2f4a30e090ff0ee67b6f130647784a02532685ffa295a74fa7121aea"
+      },
+      "supervisor": {
+        "path": "evidence/bundled-supervisor.json",
+        "bytes": 2654,
+        "sha256": "d71e7006aaa8d1426fb0eaef7d2df716499200b88101125251a8936a3ac1f555"
+      },
+      "additionalEvidence": [
+        {
+          "path": "evidence/bundled-process-0.json",
+          "bytes": 4738,
+          "sha256": "26d9c3f6e3da0c1f478025b03a8d4984a21da55ad2c092fdf7367db7d228686d"
+        }
+      ],
+      "commandChecks": {
+        "witnessed": [
+          {
+            "command": "google-translate",
+            "stage": "cold",
+            "processIdentityMatched": true,
+            "fullCommandMatched": false
+          },
+          {
+            "command": "google-translate",
+            "stage": "warm",
+            "processIdentityMatched": true,
+            "fullCommandMatched": true
+          },
+          {
+            "command": "kaomoji-search",
+            "stage": "cold",
+            "processIdentityMatched": true,
+            "fullCommandMatched": true
+          },
+          {
+            "command": "kaomoji-search",
+            "stage": "warm",
+            "processIdentityMatched": true,
+            "fullCommandMatched": true
+          },
+          {
+            "command": "can-i-use",
+            "stage": "details",
+            "processIdentityMatched": true,
+            "fullCommandMatched": true
+          },
+          {
+            "command": "can-i-use",
+            "stage": "warm",
+            "processIdentityMatched": true,
+            "fullCommandMatched": false
+          },
+          {
+            "command": "google-translate",
+            "stage": "restart",
+            "processIdentityMatched": true,
+            "fullCommandMatched": true
+          },
+          {
+            "command": "can-i-use",
+            "stage": "restart",
+            "processIdentityMatched": true,
+            "fullCommandMatched": true
+          }
+        ],
+        "canIUseDetailRows": 14,
+        "preservedAfterRestart": true
+      },
+      "commands": [
+        "google-translate",
+        "kaomoji-search",
+        "can-i-use"
+      ],
+      "sessions": [
+        {
+          "index": 1,
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "initialFocus": 0,
+          "finalFocus": 0,
+          "preplacement": true
+        },
+        {
+          "index": 2,
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "initialFocus": 0,
+          "finalFocus": 0,
+          "preplacement": true
+        }
+      ],
+      "observedProcesses": 148,
+      "workerWitnesses": 8,
+      "protectedFiles": 17846,
+      "images": [
+        {
+          "path": "images/bundled-1.png",
+          "bytes": 458856,
+          "sha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67"
+        },
+        {
+          "path": "images/bundled-2.png",
+          "bytes": 460291,
+          "sha256": "17233381e5d0ffa93b6c8f288619f6aff43fb60cbab13989ca6977b24c6f3d93"
+        },
+        {
+          "path": "images/bundled-3.png",
+          "bytes": 706683,
+          "sha256": "efac6538993d7bacb9728b831160fc8b6a91bb2657995909cb2c2df70c268f59"
+        }
+      ],
+      "originalExit": 0,
+      "ownedTemporaryDirectoryRemoved": true
+    },
+    "views": {
+      "summary": {
+        "path": "evidence/views-summary.json",
+        "bytes": 2959,
+        "sha256": "15b2326f7be93252e466b45db68b9e66de072a40357d169bb30a239853ba429e"
+      },
+      "originalResult": {
+        "path": "evidence/views-result.json",
+        "bytes": 57035,
+        "sha256": "9a3a25f2b801e8967a216742d564f44d01080b7b8cba3c9151c9434874d50077"
+      },
+      "supervisor": {
+        "path": "evidence/views-supervisor.json",
+        "bytes": 2646,
+        "sha256": "87f8a22d0f80d46230fda6e45c69efae25d4187b68a12d01c96b975a038a01ed"
+      },
+      "additionalEvidence": [
+        {
+          "path": "evidence/views-process-0.json",
+          "bytes": 4779,
+          "sha256": "ad8d9edcd10cb7362d8986fdf9d703d8f4228e69dd85f7aa5337e6c3f50d00c8"
+        }
+      ],
+      "commandChecks": {
+        "outcomes": [
+          [
+            "google-chrome/search-tab",
+            "Fixture Tab"
+          ],
+          [
+            "translate/translate",
+            "你好"
+          ],
+          [
+            "kill-process/index",
+            "FixtureProcess"
+          ],
+          [
+            "visual-studio-code/index",
+            "Fixture Project"
+          ]
+        ],
+        "expected": [
+          [
+            "google-chrome/search-tab",
+            "Fixture Tab"
+          ],
+          [
+            "translate/translate",
+            "你好"
+          ],
+          [
+            "kill-process/index",
+            "FixtureProcess"
+          ],
+          [
+            "visual-studio-code/index",
+            "Fixture Project"
+          ]
+        ]
+      },
+      "commands": [
+        "google-chrome/search-tab",
+        "translate/translate",
+        "kill-process/index",
+        "visual-studio-code/index"
+      ],
+      "sessions": [
+        {
+          "index": 1,
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "initialFocus": 0,
+          "finalFocus": 0,
+          "preplacement": true
+        }
+      ],
+      "observedProcesses": 48,
+      "workerWitnesses": 4,
+      "protectedFiles": 17846,
+      "images": [
+        {
+          "path": "images/views-1.png",
+          "bytes": 440543,
+          "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14"
+        },
+        {
+          "path": "images/views-2.png",
+          "bytes": 478336,
+          "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f"
+        },
+        {
+          "path": "images/views-3.png",
+          "bytes": 444190,
+          "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f"
+        },
+        {
+          "path": "images/views-4.png",
+          "bytes": 471445,
+          "sha256": "c3c984c0d519ff5ecd4bb8edb6d97cf5b8b0cc6e3c01f0f6903a8d46fb690eea"
+        }
+      ],
+      "originalExit": 0,
+      "ownedTemporaryDirectoryRemoved": true
+    },
+    "guards": {
+      "summary": {
+        "path": "evidence/guards-summary.json",
+        "bytes": 2539,
+        "sha256": "6594b3424292674a4adced2d27bd1ca85b9957402d768381809b2435bff716dc"
+      },
+      "originalResult": {
+        "path": "evidence/guards-result.json",
+        "bytes": 78372,
+        "sha256": "4da9d6cce717c3c771f608e267e31a3b0ce698d3565f3683d12d18fe76de2f36"
+      },
+      "supervisor": {
+        "path": "evidence/guards-supervisor.json",
+        "bytes": 2650,
+        "sha256": "b363a63a81fa21a37b55a0fbb4d194465eb0bb693c13c3e96da962036c0e423a"
+      },
+      "additionalEvidence": [
+        {
+          "path": "evidence/guards-process-0.json",
+          "bytes": 4788,
+          "sha256": "1a2abd889e54fb07d842a5f15254e9c74dc96beb030d62e770c78760e9f0cb19"
+        }
+      ],
+      "commandChecks": {
+        "outcomes": [
+          [
+            "google-chrome/new-window",
+            "window-close-refused"
+          ],
+          [
+            "color-picker/pick-color",
+            "window-close-refused"
+          ],
+          [
+            "translate/instant-translate-copy",
+            "selection-refused"
+          ],
+          [
+            "slack/search",
+            "oauth-credentials-refused"
+          ],
+          [
+            "notion/search-page",
+            "oauth-credentials-refused"
+          ],
+          [
+            "spotify-player/nowPlayingMenuBar",
+            "oauth-credentials-refused"
+          ],
+          [
+            "brew/services-menu",
+            "brew-fixture-action"
+          ]
+        ],
+        "expected": [
+          [
+            "google-chrome/new-window",
+            "window-close-refused"
+          ],
+          [
+            "color-picker/pick-color",
+            "window-close-refused"
+          ],
+          [
+            "translate/instant-translate-copy",
+            "selection-refused"
+          ],
+          [
+            "slack/search",
+            "oauth-credentials-refused"
+          ],
+          [
+            "notion/search-page",
+            "oauth-credentials-refused"
+          ],
+          [
+            "spotify-player/nowPlayingMenuBar",
+            "oauth-credentials-refused"
+          ],
+          [
+            "brew/services-menu",
+            "brew-fixture-action"
+          ]
+        ]
+      },
+      "commands": [
+        "google-chrome/new-window",
+        "color-picker/pick-color",
+        "translate/instant-translate-copy",
+        "slack/search",
+        "notion/search-page",
+        "spotify-player/nowPlayingMenuBar",
+        "brew/services-menu"
+      ],
+      "sessions": [
+        {
+          "index": 1,
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "initialFocus": 0,
+          "finalFocus": 0,
+          "preplacement": true
+        }
+      ],
+      "observedProcesses": 78,
+      "workerWitnesses": 4,
+      "protectedFiles": 17846,
+      "images": [],
+      "originalExit": 0,
+      "ownedTemporaryDirectoryRemoved": true
+    },
+    "color": {
+      "summary": {
+        "path": "evidence/color-summary.json",
+        "bytes": 1342,
+        "sha256": "5e0e805b5d581652e7096f8db08396ccfb42e954a225469de7dd653b699d66de"
+      },
+      "originalResult": {
+        "path": "evidence/color-result.json",
+        "bytes": 33468,
+        "sha256": "adc8709889de5b723c53f357a04cb4a55b4319cc99b4c696f056188db29232c6"
+      },
+      "supervisor": {
+        "path": "evidence/color-supervisor.json",
+        "bytes": 2646,
+        "sha256": "b281b2d301271faaca8a4abd92d866af31f2c05fae86acf67ed7e607d50a14c8"
+      },
+      "additionalEvidence": [
+        {
+          "path": "evidence/color-process-0.json",
+          "bytes": 4790,
+          "sha256": "1f0e169b0d1fff9e13107fc1364a968b8f726a9f004c959384cc162a3c96e3fc"
+        }
+      ],
+      "commandChecks": {
+        "outcomes": [
+          [
+            "color-picker/menu-bar",
+            "saved-color-copy-refused"
+          ]
+        ],
+        "expected": [
+          [
+            "color-picker/menu-bar",
+            "saved-color-copy-refused"
+          ]
+        ]
+      },
+      "commands": [
+        "color-picker/menu-bar"
+      ],
+      "sessions": [
+        {
+          "index": 1,
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "initialFocus": 0,
+          "finalFocus": 0,
+          "preplacement": true
+        }
+      ],
+      "observedProcesses": 44,
+      "workerWitnesses": 1,
+      "protectedFiles": 17846,
+      "images": [],
+      "originalExit": 0,
+      "ownedTemporaryDirectoryRemoved": true
+    }
+  },
+  "state": {
+    "sessions": 5,
+    "applications": 4,
+    "processObservations": 318,
+    "renderedCaptures": 7
+  },
+  "preliminary": {
+    "harness-regression.tap": {
+      "path": "evidence/harness-regression.tap",
+      "bytes": 29758,
+      "sha256": "2448ca38e3b07048fcc4d3eb2d89d104f20338fb85246847cb6dce1a8344e474"
+    },
+    "package-before.tap": {
+      "path": "evidence/package-before.tap.gz",
+      "bytes": 1226,
+      "sha256": "56efbff5ff2356d8f60803af149e255413da8061af5586aab0f1959d0bcd810d",
+      "originalSha256": "a20fbc0b195c1fb2752e3da1eb5f3ae6c5b20b46aeb3e062672b7a93609392e0",
+      "originalBytes": 4695
+    },
+    "package-after.tap": {
+      "path": "evidence/package-after.tap",
+      "bytes": 858,
+      "sha256": "7875cc9c4fcb08930205dac68f2dc9efdba1e356216e73767a50a28db3a35a38"
+    },
+    "producer-before.tap": {
+      "path": "evidence/producer-before.tap",
+      "bytes": 2970,
+      "sha256": "a1fac3b666689053aee8206fbeab023abf5d6fe7dd02fb4b014377e299cc11d2"
+    },
+    "producer-after.tap": {
+      "path": "evidence/producer-after.tap",
+      "bytes": 884,
+      "sha256": "5c743b6349b358827420e991494237f5e403440602c142954b3316ac364c3221"
+    },
+    "installer-preview.json": {
+      "path": "evidence/installer-preview.json",
+      "bytes": 2762,
+      "sha256": "d0c978b16ac9fb4cd9ef46742cd429c3a560b3f2248fa32694807e9f2a31f7d6"
+    },
+    "canonical-runner.json": {
+      "path": "evidence/canonical-runner.json",
+      "bytes": 2775,
+      "sha256": "f1148ea1854365a5e33d517a758bdfa84818a670657f584a23c858015986c3be"
+    },
+    "private-plan.json": {
+      "path": "evidence/private-plan.json",
+      "bytes": 12827,
+      "sha256": "85b7ce9b12903674b4e2ae6609d1a197cb902bd1dd406f1aee7f3489822cf2c1"
+    },
+    "earlier-setup-stop.json": {
+      "path": "evidence/earlier-setup-stop.json",
+      "bytes": 2635,
+      "sha256": "30d72b4b952b8f242cb4b20f88cfe8fe933da8f7b085920c32018dfe0033e9d9"
+    },
+    "earlier-setup-error.log": {
+      "path": "evidence/earlier-setup-error.log",
+      "bytes": 3060,
+      "sha256": "d88658e7034c1f0c8e7995a08f9a8d82fe5bd31d8d80785799a62c7f3300f634"
+    },
+    "earlier-setup-cleanup.json": {
+      "path": "evidence/earlier-setup-cleanup.json",
+      "bytes": 1041,
+      "sha256": "8883dcb5736fd28cfbaea1112736791115712701b5bbeb3da137c559e1d173fc"
+    },
+    "typecheck.json": {
+      "path": "evidence/typecheck.json",
+      "bytes": 3053,
+      "sha256": "dfb29e24fc5cc9b186254b4ab5c911e6019386e21d3a5ee397f46cdd36189462"
+    },
+    "typecheck-first.log": {
+      "path": "evidence/typecheck-first.log",
+      "bytes": 156,
+      "sha256": "f4da0222aea2982fee350faef3591506108b3865937e0d01c5b151d94298ab01"
+    }
+  },
+  "diagnostics": {
+    "unavailableSender": 5,
+    "failedAction": 3
+  },
+  "limit": "The checks used controlled data and effects. Native actions, physical keyboard and spoken VoiceOver, and the live provider sample retain their separate acceptance criteria."
+}

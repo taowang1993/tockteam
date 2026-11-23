@@ -1,0 +1,124 @@
+{
+  "product": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "kind": "bundled",
+  "original": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ZYRxwj/transition.noindex/result.json",
+    "sha256": "2ba6d8fd2f4a30e090ff0ee67b6f130647784a02532685ffa295a74fa7121aea",
+    "bytes": 82677
+  },
+  "sourceRevision": "e1d769e2272787424498f895c0530846eecdad81",
+  "commands": [
+    "google-translate",
+    "kaomoji-search",
+    "can-i-use"
+  ],
+  "sessions": [
+    {
+      "index": 1,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "initialFocus": 0,
+      "finalFocus": 0,
+      "preplacement": true
+    },
+    {
+      "index": 2,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "initialFocus": 0,
+      "finalFocus": 0,
+      "preplacement": true
+    }
+  ],
+  "commandChecks": {
+    "witnessed": [
+      {
+        "command": "google-translate",
+        "stage": "cold",
+        "processIdentityMatched": true,
+        "fullCommandMatched": false
+      },
+      {
+        "command": "google-translate",
+        "stage": "warm",
+        "processIdentityMatched": true,
+        "fullCommandMatched": true
+      },
+      {
+        "command": "kaomoji-search",
+        "stage": "cold",
+        "processIdentityMatched": true,
+        "fullCommandMatched": true
+      },
+      {
+        "command": "kaomoji-search",
+        "stage": "warm",
+        "processIdentityMatched": true,
+        "fullCommandMatched": true
+      },
+      {
+        "command": "can-i-use",
+        "stage": "details",
+        "processIdentityMatched": true,
+        "fullCommandMatched": true
+      },
+      {
+        "command": "can-i-use",
+        "stage": "warm",
+        "processIdentityMatched": true,
+        "fullCommandMatched": false
+      },
+      {
+        "command": "google-translate",
+        "stage": "restart",
+        "processIdentityMatched": true,
+        "fullCommandMatched": true
+      },
+      {
+        "command": "can-i-use",
+        "stage": "restart",
+        "processIdentityMatched": true,
+        "fullCommandMatched": true
+      }
+    ],
+    "canIUseDetailRows": 14,
+    "preservedAfterRestart": true
+  },
+  "workerWitnesses": 8,
+  "captures": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ZYRxwj/transition.noindex/unpublished/packaged-bundled-google-translate.png",
+      "sha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67",
+      "bytes": 458856
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ZYRxwj/transition.noindex/unpublished/packaged-bundled-kaomoji.png",
+      "sha256": "17233381e5d0ffa93b6c8f288619f6aff43fb60cbab13989ca6977b24c6f3d93",
+      "bytes": 460291
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ZYRxwj/transition.noindex/unpublished/packaged-bundled-can-i-use.png",
+      "sha256": "efac6538993d7bacb9728b831160fc8b6a91bb2657995909cb2c2df70c268f59",
+      "bytes": 706683
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "protected": 17846,
+  "observedProcesses": 148,
+  "removal": {
+    "temporaryInstallRemoved": true,
+    "backupsRemoved": true,
+    "sourcePreserved": true,
+    "profilePreserved": {
+      "entries": 1376,
+      "sha256": "98fa5a70f51d31a754302b53a6324449691de93a675dbbfa3f9a308884170721"
+    }
+  },
+  "startedAt": "2026-11-23T19:05:20.951Z",
+  "endedAt": "2026-11-23T19:12:08.594Z"
+}

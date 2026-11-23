@@ -1,0 +1,104 @@
+{
+  "product": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "kind": "views",
+  "original": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-IpcrSz/transition.noindex/result.json",
+    "sha256": "9a3a25f2b801e8967a216742d564f44d01080b7b8cba3c9151c9434874d50077",
+    "bytes": 57035
+  },
+  "sourceRevision": "e1d769e2272787424498f895c0530846eecdad81",
+  "commands": [
+    "google-chrome/search-tab",
+    "translate/translate",
+    "kill-process/index",
+    "visual-studio-code/index"
+  ],
+  "sessions": [
+    {
+      "index": 1,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "initialFocus": 0,
+      "finalFocus": 0,
+      "preplacement": true
+    }
+  ],
+  "commandChecks": {
+    "outcomes": [
+      [
+        "google-chrome/search-tab",
+        "Fixture Tab"
+      ],
+      [
+        "translate/translate",
+        "你好"
+      ],
+      [
+        "kill-process/index",
+        "FixtureProcess"
+      ],
+      [
+        "visual-studio-code/index",
+        "Fixture Project"
+      ]
+    ],
+    "expected": [
+      [
+        "google-chrome/search-tab",
+        "Fixture Tab"
+      ],
+      [
+        "translate/translate",
+        "你好"
+      ],
+      [
+        "kill-process/index",
+        "FixtureProcess"
+      ],
+      [
+        "visual-studio-code/index",
+        "Fixture Project"
+      ]
+    ]
+  },
+  "workerWitnesses": 4,
+  "captures": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-IpcrSz/transition.noindex/unpublished/reviewed-google-chrome.png",
+      "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14",
+      "bytes": 440543
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-IpcrSz/transition.noindex/unpublished/reviewed-google-translate.png",
+      "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f",
+      "bytes": 478336
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-IpcrSz/transition.noindex/unpublished/reviewed-kill-process.png",
+      "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f",
+      "bytes": 444190
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-IpcrSz/transition.noindex/unpublished/reviewed-visual-studio-code-recent-projects.png",
+      "sha256": "c3c984c0d519ff5ecd4bb8edb6d97cf5b8b0cc6e3c01f0f6903a8d46fb690eea",
+      "bytes": 471445
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "protected": 17846,
+  "observedProcesses": 48,
+  "removal": {
+    "temporaryInstallRemoved": true,
+    "backupsRemoved": true,
+    "sourcePreserved": true,
+    "profilePreserved": {
+      "entries": 1618,
+      "sha256": "24d4f1e201d19893b221f7fdda02b5747c376e73ac20fa90cdb5dfba2f700b66"
+    }
+  },
+  "startedAt": "2026-11-23T18:42:12.389Z",
+  "endedAt": "2026-11-23T18:48:32.944Z"
+}

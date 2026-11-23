@@ -1,0 +1,45 @@
+{
+  "schema": "private-reviewed-scene-launch-result/v1",
+  "scene": "views",
+  "started": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/current-compatibility.noindex-q0umgd/installed-matrix.noindex-18SktI/live-scenes-nedDRD/runs/views/launch-start.json",
+    "bytes": 4658,
+    "sha256": "ed22172f9882075c63f3af7dc24ff7b34036c226e94b7ea2586a866e34eccc34"
+  },
+  "finishedAt": "2026-11-23T18:39:21.122Z",
+  "child": {
+    "pid": 27524,
+    "exitCode": 1,
+    "signalCode": null,
+    "closeResult": {
+      "code": 1,
+      "signal": null
+    }
+  },
+  "stdout": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/current-compatibility.noindex-q0umgd/installed-matrix.noindex-18SktI/live-scenes-nedDRD/runs/views/runner.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/current-compatibility.noindex-q0umgd/installed-matrix.noindex-18SktI/live-scenes-nedDRD/runs/views/runner.stderr.log",
+    "bytes": 3060,
+    "sha256": "d88658e7034c1f0c8e7995a08f9a8d82fe5bd31d8d80785799a62c7f3300f634"
+  },
+  "tmpDir": {
+    "path": "/private/tmp/rv39-r2-v.noindex-YvWV7y",
+    "identity": {
+      "dev": 16777234,
+      "ino": 675989141,
+      "uid": 501,
+      "mode": 16832,
+      "directory": true
+    },
+    "removedIfEmpty": true,
+    "remainingEntries": []
+  },
+  "processGroupRetired": true,
+  "jitiRemoved": true,
+  "logLimitExceeded": false,
+  "failure": null
+}

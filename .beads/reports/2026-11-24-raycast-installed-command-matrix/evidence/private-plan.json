@@ -1,0 +1,177 @@
+{
+  "schema": "private-c0dd-installed-command-matrix-plan/v1",
+  "status": "prepared-no-launch",
+  "purpose": "Verify the approved three bundled and twelve external first-party commands against the archived signed c0dd package.",
+  "product": {
+    "sourceCommit": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+    "packageResult": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/package/runs/run-O55fxV/package-result.json",
+    "packageResultSha256": "cff561ddd931bb407bc96cdfe94467f9478c0f0eaddfe6cc52deccd68e5a0119",
+    "packageResultBytes": 51806,
+    "asarSha256": "04052767354940929efd54d352dda33b2ef7175b50e04b61134a44abdbc41862",
+    "bundleSha256": "ed2ef308c3d454625436a5cc888182d09862af2f3d6b65d08e55e0e92d74aaad",
+    "adHocSigned": true,
+    "archivedAppOnly": true
+  },
+  "qaSource": {
+    "commit": "6c4d3cc8d33f364857909db5060d52d3463ff2a2",
+    "canonicalCheckout": "/Users/taowang/projects/tockteam",
+    "reviewedInputs": {
+      "scripts/raycast-packaged-desktop-proof.mjs": "6a9ad6a3ddc0c422b40cf451f5f5405e7f6721345746141a2d1cedaf1a871bed",
+      "scripts/raycast-archived-matrix-package.mjs": "9d6af2b6d6d3c7742e843b47fe3398826a54b3247f04f9b7cad73b4014eca92a",
+      "scripts/raycast-bundled-installed-proof-scene.mjs": "0d979570453805eae9da1d2cd1600df05cc917667ea2380940b0699c26eb8ac0",
+      "scripts/raycast-reviewed-installed-proof-scene.mjs": "f5a7b33caaf12a1629e6a72bf98e8f04b0853cdf5fdf6d946b1234c81a0f88c8",
+      "tests/raycast-packaged-desktop-proof.test.ts": "967d287a454cafae4a446dd83174a6821ff699857edccf77492057adb578c94c"
+    },
+    "dependencyPins": {
+      "node": {
+        "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+      },
+      "playwrightManifest": {
+        "path": "/Users/taowang/Library/pnpm/store/v11/links/@playwright/cli/0.1.23/a4b36c5189e958916fbcb33a8a1a079310085d463dfa5f423e04dc63ff907422/node_modules/@playwright/cli/package.json",
+        "sha256": "9a1c812beb461e49868a66e828064aafc8478d4c7c5223de662c846306999f8a"
+      },
+      "trustedProcess": {
+        "path": "/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs",
+        "sha256": "97338f7afb0c6371954a08bd9783e617ed1dd26ad0545d059f9147c9e0663bc6"
+      },
+      "approval": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-29-raycast-controlled-runtime.json",
+        "sha256": "cd850d34362ed2e4638b66bc85b131fbf9e5d09f5989141caf74096f7cc028c3",
+        "choice": "Run With Test Data (Recommended)",
+        "date": "2026-10-29"
+      },
+      "approvedBuilds": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-29-raycast-reviewed-builds.json",
+        "sha256": "2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b"
+      },
+      "chromeFixture": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-08-raycast-current-release-verification/evidence/chrome-test-data.json",
+        "sha256": "116babd6fb0b0bdea614f0e750c8716a7d2914190403e5e6fd53b634320d4a63"
+      },
+      "controlledRuntime": {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-controlled-runtime.cjs",
+        "sha256": "773d46c8c34704b3309cb6fe29840386b2c825a94f37e3151c55e2017f1b8dc3"
+      },
+      "controlledHttp": {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-controlled-http.cjs",
+        "sha256": "8235753c427b20c976b2b1a366aefc8879735280c40b4f0b0b2379cab9c65f4f"
+      }
+    }
+  },
+  "privateOverlay": {
+    "directory": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/current-compatibility.noindex-q0umgd/installed-matrix.noindex-18SktI/matrix-runner.noindex-ChMDh6",
+    "runner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/current-compatibility.noindex-q0umgd/installed-matrix.noindex-18SktI/matrix-runner.noindex-ChMDh6/overlay-runner-v2.mjs",
+      "sha256": "5dc175fc057a464610a42534cf5546ebc408518b059ac2993e088057723ad2f2"
+    },
+    "reviewedScene": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/current-compatibility.noindex-q0umgd/installed-matrix.noindex-18SktI/matrix-runner.noindex-ChMDh6/overlay-reviewed-scene-v2.mjs",
+      "sha256": "fe3cd9baba8499053b076092060be1b531c809a3bdb7439a09963e3e25b649ea"
+    },
+    "loaderBase": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/current-compatibility.noindex-q0umgd/installed-matrix.noindex-18SktI/matrix-runner.noindex-ChMDh6/node_modules",
+      "target": "/private/var/tmp/tockteam-c0dd8e5f-pointer-suite-Dc6BvA/source/node_modules"
+    }
+  },
+  "scenes": {
+    "views": {
+      "kind": "reviewed-installed-views",
+      "arguments": [
+        "--main-display-authorized",
+        "--package-proof=/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/package/runs/run-O55fxV/package-result.json",
+        "--package-proof-sha256=cff561ddd931bb407bc96cdfe94467f9478c0f0eaddfe6cc52deccd68e5a0119",
+        "--playwright-module=/Users/taowang/Library/pnpm/store/v11/links/@playwright/cli/0.1.23/a4b36c5189e958916fbcb33a8a1a079310085d463dfa5f423e04dc63ff907422/node_modules/@playwright/cli/package.json",
+        "--disposable-installed",
+        "--single-install",
+        "--reviewed-installed-only",
+        "--reviewed-runtime-approved"
+      ],
+      "commands": 4,
+      "appStarts": 1,
+      "deadlineMs": 1800000,
+      "temporaryPrefix": "/private/tmp/rv39-r2-v.noindex-"
+    },
+    "guards": {
+      "kind": "reviewed-installed-guards",
+      "arguments": [
+        "--main-display-authorized",
+        "--package-proof=/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/package/runs/run-O55fxV/package-result.json",
+        "--package-proof-sha256=cff561ddd931bb407bc96cdfe94467f9478c0f0eaddfe6cc52deccd68e5a0119",
+        "--playwright-module=/Users/taowang/Library/pnpm/store/v11/links/@playwright/cli/0.1.23/a4b36c5189e958916fbcb33a8a1a079310085d463dfa5f423e04dc63ff907422/node_modules/@playwright/cli/package.json",
+        "--disposable-installed",
+        "--single-install",
+        "--reviewed-installed-guards-only",
+        "--reviewed-runtime-approved"
+      ],
+      "commands": 7,
+      "appStarts": 1,
+      "deadlineMs": 1800000,
+      "temporaryPrefix": "/private/tmp/rv39-r2-g.noindex-"
+    },
+    "color": {
+      "kind": "reviewed-installed-color-menu",
+      "arguments": [
+        "--main-display-authorized",
+        "--package-proof=/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/package/runs/run-O55fxV/package-result.json",
+        "--package-proof-sha256=cff561ddd931bb407bc96cdfe94467f9478c0f0eaddfe6cc52deccd68e5a0119",
+        "--playwright-module=/Users/taowang/Library/pnpm/store/v11/links/@playwright/cli/0.1.23/a4b36c5189e958916fbcb33a8a1a079310085d463dfa5f423e04dc63ff907422/node_modules/@playwright/cli/package.json",
+        "--disposable-installed",
+        "--single-install",
+        "--reviewed-installed-color-menu-only",
+        "--reviewed-runtime-approved"
+      ],
+      "commands": 1,
+      "appStarts": 1,
+      "deadlineMs": 1800000,
+      "temporaryPrefix": "/private/tmp/rv39-r2-c.noindex-"
+    },
+    "bundled": {
+      "kind": "bundled-installed",
+      "arguments": [
+        "--main-display-authorized",
+        "--package-proof=/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/package/runs/run-O55fxV/package-result.json",
+        "--package-proof-sha256=cff561ddd931bb407bc96cdfe94467f9478c0f0eaddfe6cc52deccd68e5a0119",
+        "--playwright-module=/Users/taowang/Library/pnpm/store/v11/links/@playwright/cli/0.1.23/a4b36c5189e958916fbcb33a8a1a079310085d463dfa5f423e04dc63ff907422/node_modules/@playwright/cli/package.json",
+        "--disposable-installed",
+        "--single-install",
+        "--bundled-installed-only"
+      ],
+      "commands": 3,
+      "appStarts": 2,
+      "deadlineMs": 1800000,
+      "temporaryPrefix": "/private/tmp/rv39-r2-b.noindex-"
+    }
+  },
+  "totals": {
+    "distinctCommands": 15,
+    "externalCommands": 12,
+    "bundledCommands": 3,
+    "outerInvocations": 4,
+    "appStarts": 5
+  },
+  "runtime": {
+    "home": "/Users/taowang",
+    "path": "/usr/bin:/bin",
+    "lang": "C",
+    "lcAll": "C",
+    "nodeDisableCompileCache": "1",
+    "textEncoding": "0x1F5:0x0:0x52",
+    "mockKeychain": "App's Electron args are checked by the source runner; --use-mock-keychain must be argv[0].",
+    "focus": "The source runner's launchPackaged focus client requires zero focused windows and zero inconclusive events at every recorded checkpoint.",
+    "processOwnership": "The outer supervisor uses trusted-raycast-process to retire and verify its exact detached child process group."
+  },
+  "effectBoundary": {
+    "systemInstall": false,
+    "globalInput": false,
+    "clipboard": false,
+    "realAccounts": false,
+    "externalNetwork": false,
+    "realBrowserLaunch": false,
+    "keychain": "mock only; real HOME preserved",
+    "testData": "fixed, controlled extension fixtures and the exact approved local builds",
+    "privateAppCopy": "One disposable copy per invocation, removed only after the owned app tree retires; source archive is verified unchanged.",
+    "profile": "A private temporary profile and fixture result are retained under one unique canonical-repo .cache proof root for audit; no existing user profile is used."
+  },
+  "retryPolicy": "Each launch creates a new exclusive attempt directory. Failed attempts and logs are retained; no attempt path is reused."
+}

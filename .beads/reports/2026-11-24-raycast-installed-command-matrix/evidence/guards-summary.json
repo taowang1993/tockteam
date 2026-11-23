@@ -1,0 +1,110 @@
+{
+  "product": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "kind": "guards",
+  "original": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-RoXtIJ/transition.noindex/result.json",
+    "sha256": "4da9d6cce717c3c771f608e267e31a3b0ce698d3565f3683d12d18fe76de2f36",
+    "bytes": 78372
+  },
+  "sourceRevision": "e1d769e2272787424498f895c0530846eecdad81",
+  "commands": [
+    "google-chrome/new-window",
+    "color-picker/pick-color",
+    "translate/instant-translate-copy",
+    "slack/search",
+    "notion/search-page",
+    "spotify-player/nowPlayingMenuBar",
+    "brew/services-menu"
+  ],
+  "sessions": [
+    {
+      "index": 1,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "initialFocus": 0,
+      "finalFocus": 0,
+      "preplacement": true
+    }
+  ],
+  "commandChecks": {
+    "outcomes": [
+      [
+        "google-chrome/new-window",
+        "window-close-refused"
+      ],
+      [
+        "color-picker/pick-color",
+        "window-close-refused"
+      ],
+      [
+        "translate/instant-translate-copy",
+        "selection-refused"
+      ],
+      [
+        "slack/search",
+        "oauth-credentials-refused"
+      ],
+      [
+        "notion/search-page",
+        "oauth-credentials-refused"
+      ],
+      [
+        "spotify-player/nowPlayingMenuBar",
+        "oauth-credentials-refused"
+      ],
+      [
+        "brew/services-menu",
+        "brew-fixture-action"
+      ]
+    ],
+    "expected": [
+      [
+        "google-chrome/new-window",
+        "window-close-refused"
+      ],
+      [
+        "color-picker/pick-color",
+        "window-close-refused"
+      ],
+      [
+        "translate/instant-translate-copy",
+        "selection-refused"
+      ],
+      [
+        "slack/search",
+        "oauth-credentials-refused"
+      ],
+      [
+        "notion/search-page",
+        "oauth-credentials-refused"
+      ],
+      [
+        "spotify-player/nowPlayingMenuBar",
+        "oauth-credentials-refused"
+      ],
+      [
+        "brew/services-menu",
+        "brew-fixture-action"
+      ]
+    ]
+  },
+  "workerWitnesses": 4,
+  "captures": [],
+  "errors": [],
+  "failedRequests": [],
+  "protected": 17846,
+  "observedProcesses": 78,
+  "removal": {
+    "temporaryInstallRemoved": true,
+    "backupsRemoved": true,
+    "sourcePreserved": true,
+    "profilePreserved": {
+      "entries": 1616,
+      "sha256": "84f1207697d14144c2a5ddee84ff6c9d056e8e034b4502695a83a5376b0c1119"
+    }
+  },
+  "startedAt": "2026-11-23T18:50:03.738Z",
+  "endedAt": "2026-11-23T18:56:25.708Z"
+}

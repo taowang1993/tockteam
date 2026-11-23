@@ -4963,6 +4963,22 @@
       },
       "observation": "Three namespace imports, seven exact unavailable-service reasons and two constant rows.",
       "limit": "Normal installed app behavior and physical accessibility are tracked separately."
+    },
+    "installed-command-matrix-c0dd": {
+      "tier": "installed",
+      "status": "verified-in-listed-scenes",
+      "sourceRevision": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "verificationCheckout": "e1d769e2272787424498f895c0530846eecdad81",
+      "clauses": [
+        129
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/proof.json",
+        "bytes": 14715,
+        "sha256": "4ab03e95f1325052e0cd2a5ca85e7f478112128509a04f9d88539877d459822e"
+      },
+      "observation": "Signed c0dd8e5f ran all three bundled commands and twelve selected commands from nine local extension builds. Five app sessions exited normally. No test window had focus at the recorded start or end of any session.",
+      "limit": "The checks used controlled data and effects. Native actions, physical keyboard and spoken VoiceOver, and the live provider sample retain their separate acceptance criteria."
     }
   },
   "clauses": [
@@ -14403,7 +14419,8 @@
         "current-6f6d-source-package-and-private-install",
         "current-39cc-installed-bundled-commands",
         "current-39cc-reviewed-external-commands",
-        "installed-search-composition-and-detail-bf68"
+        "installed-search-composition-and-detail-bf68",
+        "installed-command-matrix-c0dd"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14414,7 +14431,7 @@
         "External final acceptance prerequisite; source/tests alone cannot satisfy this clause. Current supplied Oct29 root/command receipts are recorded by parent and are not re-run in this census."
       ],
       "releaseGate": {
-        "remaining": "All three bundled and twelve selected external commands ran on signed 39ccba43. Native effects, the live provider sample, physical keyboard, VoiceOver and final human acceptance remain open."
+        "remaining": "The approved 15-command matrix passed on signed c0dd8e5f. Physical keyboard, spoken VoiceOver, separate native actions, the live provider sample and final human acceptance remain open."
       }
     },
     {
@@ -17004,13 +17021,12 @@
       }
     },
     "installedCommandMatrix": {
-      "source": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+      "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
       "bundledCommands": 3,
       "reviewedCommands": 12,
       "reviewedBuilds": 9,
       "receipts": [
-        "current-39cc-installed-bundled-commands",
-        "current-39cc-reviewed-external-commands"
+        "installed-command-matrix-c0dd"
       ]
     },
     "tracker": {
@@ -17053,10 +17069,11 @@
       "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
       "receipts": [
         "back-after-pending-search",
-        "signed-navigation-release-and-source-tests"
+        "signed-navigation-release-and-source-tests",
+        "installed-command-matrix-c0dd"
       ],
       "signedMacPackageAt": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
-      "installedAtThisSource": false
+      "installedAtThisSource": true
     },
     "previousSignedVerification": {
       "source": "8740c9b9aacc1485e763e9101c745e781c90987b",

@@ -1,0 +1,42 @@
+{
+  "dir": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/current-compatibility.noindex-q0umgd/installed-matrix.noindex-18SktI/canonical-runner-zqVYnt",
+  "entry": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/current-compatibility.noindex-q0umgd/installed-matrix.noindex-18SktI/canonical-runner-zqVYnt/scripts/raycast-packaged-desktop-proof.mjs",
+  "entrySHA256": "7cc66f048a8c6fd7c6c22ada2c5ef73e1d105d7f16707b717000e8f2a8bf4655",
+  "sourceHead": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "qa": "6c4d3cc8d33f364857909db5060d52d3463ff2a2",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "exactSharedHelpers": 278,
+  "privateFiles": [
+    {
+      "file": "scripts/raycast-archived-matrix-package.mjs",
+      "sha256": "9d6af2b6d6d3c7742e843b47fe3398826a54b3247f04f9b7cad73b4014eca92a",
+      "sourceSha256": "9d6af2b6d6d3c7742e843b47fe3398826a54b3247f04f9b7cad73b4014eca92a",
+      "canonicalRepositoryBinding": false
+    },
+    {
+      "file": "scripts/raycast-bundled-installed-proof-scene.mjs",
+      "sha256": "0d979570453805eae9da1d2cd1600df05cc917667ea2380940b0699c26eb8ac0",
+      "sourceSha256": "0d979570453805eae9da1d2cd1600df05cc917667ea2380940b0699c26eb8ac0",
+      "canonicalRepositoryBinding": false
+    },
+    {
+      "file": "scripts/raycast-packaged-desktop-proof.mjs",
+      "sha256": "7cc66f048a8c6fd7c6c22ada2c5ef73e1d105d7f16707b717000e8f2a8bf4655",
+      "sourceSha256": "6a9ad6a3ddc0c422b40cf451f5f5405e7f6721345746141a2d1cedaf1a871bed",
+      "canonicalRepositoryBinding": true
+    },
+    {
+      "file": "scripts/raycast-reviewed-installed-proof-scene.mjs",
+      "sha256": "1bd1f3c50754891b66c3c98a621adad25a5a9d555116987e2b96767caf9d9a8c",
+      "sourceSha256": "f5a7b33caaf12a1629e6a72bf98e8f04b0853cdf5fdf6d946b1234c81a0f88c8",
+      "canonicalRepositoryBinding": true
+    }
+  ],
+  "changedProductFiles": [
+    "src/launcher.ts",
+    "src/user-raycast-detail-markdown.ts",
+    "src/user-raycast-renderer.ts"
+  ],
+  "originalCacheBoundaryPassed": true,
+  "foreignCacheRefused": true
+}

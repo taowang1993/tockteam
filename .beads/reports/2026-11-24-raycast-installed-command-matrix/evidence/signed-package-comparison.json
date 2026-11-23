@@ -1,0 +1,34 @@
+{
+  "verifications": [
+    {
+      "proof": "52b9390c3f3df228c7e3b6cc4e21028f7e275e5e1953c9fe9ab665e05622515a",
+      "archive": "14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909",
+      "bundle": "6bb00a8ee07d7508f559f1cf5389a587df9b3a77dce512a55996c9d08138b4c9",
+      "mainSha256": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274",
+      "workers": {
+        "trusted-raycast": "92f66cbfeb26911ffb2a817c71d6cde1611be0194e86714b98cca56f24010cdb",
+        "trusted-raycast-kaomoji": "bae228467851256cf2d2f460b636f21bb7dbd85faedf34e25d90beb9758bf0c8",
+        "trusted-raycast-can-i-use": "28e9f1bcccd2fe545a247df0a110b53c6085dcdf61658f302d49559cbcde4d34"
+      }
+    },
+    {
+      "proof": "cff561ddd931bb407bc96cdfe94467f9478c0f0eaddfe6cc52deccd68e5a0119",
+      "archive": "04052767354940929efd54d352dda33b2ef7175b50e04b61134a44abdbc41862",
+      "bundle": "ed2ef308c3d454625436a5cc888182d09862af2f3d6b65d08e55e0e92d74aaad",
+      "mainSha256": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274",
+      "workers": {
+        "trusted-raycast": "92f66cbfeb26911ffb2a817c71d6cde1611be0194e86714b98cca56f24010cdb",
+        "trusted-raycast-kaomoji": "bae228467851256cf2d2f460b636f21bb7dbd85faedf34e25d90beb9758bf0c8",
+        "trusted-raycast-can-i-use": "28e9f1bcccd2fe545a247df0a110b53c6085dcdf61658f302d49559cbcde4d34"
+      }
+    }
+  ],
+  "mainBytesIdentical": true,
+  "positions": [
+    109381,
+    109384,
+    25432,
+    33849
+  ],
+  "appStarted": false
+}

@@ -2,6 +2,10 @@
 
 ## November 24, 2026
 
+Signed c0dd8e5f ran all three bundled commands and twelve selected commands from nine local extension builds. Five app sessions exited normally. No test window had focus at the recorded start or end of any session. [Installed commands](../2026-11-24-raycast-installed-command-matrix/report.md)
+
+## November 24, 2026
+
 Two real extensions checked all 17 common shortcut records and seven explicit errors from the excluded Raycast services. The shipped API preserved all six original mutable shortcuts for bundled commands. [Extension checks](../2026-11-24-raycast-signed-sdk-contracts/report.md)
 
 All 629 Tinycast source and test links resolve on signed source `c0dd8e5f`. All 250 named tests have a passing result at this revision. [Tinycast source index](../2026-11-24-raycast-tinycast-source-index/report.md)

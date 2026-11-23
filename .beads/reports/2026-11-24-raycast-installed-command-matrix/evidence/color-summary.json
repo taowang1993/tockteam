@@ -1,0 +1,56 @@
+{
+  "product": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "kind": "color",
+  "original": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-KJjrAz/transition.noindex/result.json",
+    "sha256": "adc8709889de5b723c53f357a04cb4a55b4319cc99b4c696f056188db29232c6",
+    "bytes": 33468
+  },
+  "sourceRevision": "e1d769e2272787424498f895c0530846eecdad81",
+  "commands": [
+    "color-picker/menu-bar"
+  ],
+  "sessions": [
+    {
+      "index": 1,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "initialFocus": 0,
+      "finalFocus": 0,
+      "preplacement": true
+    }
+  ],
+  "commandChecks": {
+    "outcomes": [
+      [
+        "color-picker/menu-bar",
+        "saved-color-copy-refused"
+      ]
+    ],
+    "expected": [
+      [
+        "color-picker/menu-bar",
+        "saved-color-copy-refused"
+      ]
+    ]
+  },
+  "workerWitnesses": 1,
+  "captures": [],
+  "errors": [],
+  "failedRequests": [],
+  "protected": 17846,
+  "observedProcesses": 44,
+  "removal": {
+    "temporaryInstallRemoved": true,
+    "backupsRemoved": true,
+    "sourcePreserved": true,
+    "profilePreserved": {
+      "entries": 1412,
+      "sha256": "af1506d1cff75d0a8da9e77a2ba5f92af16540415e2c1843e4d5502916885544"
+    }
+  },
+  "startedAt": "2026-11-23T18:57:38.826Z",
+  "endedAt": "2026-11-23T19:03:59.980Z"
+}

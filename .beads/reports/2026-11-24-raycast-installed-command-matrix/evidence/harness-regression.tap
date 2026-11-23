@@ -1,0 +1,815 @@
+TAP version 13
+# Subtest: owned FilePicker private test window stays visible while the operator reads instructions
+ok 1 - owned FilePicker private test window stays visible while the operator reads instructions
+  ---
+  duration_ms: 4.653625
+  type: 'test'
+  ...
+# Subtest: owned FilePicker private window preparation refuses rejected or ineffective settings updates
+ok 2 - owned FilePicker private window preparation refuses rejected or ineffective settings updates
+  ---
+  duration_ms: 1.961917
+  type: 'test'
+  ...
+# Subtest: owned FilePicker extended display marker is exclusive and boolean
+ok 3 - owned FilePicker extended display marker is exclusive and boolean
+  ---
+  duration_ms: 1.874583
+  type: 'test'
+  ...
+# Subtest: native FilePicker timeout mode requires a separately pinned observer before setup
+ok 4 - native FilePicker timeout mode requires a separately pinned observer before setup
+  ---
+  duration_ms: 0.947833
+  type: 'test'
+  ...
+# Subtest: native FilePicker interruption mode shares the pinned observer gates and is exclusive with timeout
+ok 5 - native FilePicker interruption mode shares the pinned observer gates and is exclusive with timeout
+  ---
+  duration_ms: 0.605166
+  type: 'test'
+  ...
+# Subtest: owned FilePicker interruption CLI keeps each selected kind as a separate sequential report case
+ok 6 - owned FilePicker interruption CLI keeps each selected kind as a separate sequential report case
+  ---
+  duration_ms: 0.33225
+  type: 'test'
+  ...
+# Subtest: owned FilePicker interruption CLI retires each run before the next and refuses raw census leftovers
+ok 7 - owned FilePicker interruption CLI retires each run before the next and refuses raw census leftovers
+  ---
+  duration_ms: 42.027958
+  type: 'test'
+  ...
+# Subtest: owned foreground FilePicker is exclusive and requires the separate single-install gates
+ok 8 - owned foreground FilePicker is exclusive and requires the separate single-install gates
+  ---
+  duration_ms: 1.568167
+  type: 'test'
+  ...
+# Subtest: owned FilePicker reader bounds bytes and refuses wrong digests, symlinks, and hardlinks
+ok 9 - owned FilePicker reader bounds bytes and refuses wrong digests, symlinks, and hardlinks
+  ---
+  duration_ms: 3.492333
+  type: 'test'
+  ...
+# Subtest: owned FilePicker snapshot validates source directory entries before file reads
+ok 10 - owned FilePicker snapshot validates source directory entries before file reads
+  ---
+  duration_ms: 1.824708
+  type: 'test'
+  ...
+# Subtest: owned FilePicker CLI preserves chosen sample contents across metadata-only changes
+ok 11 - owned FilePicker CLI preserves chosen sample contents across metadata-only changes
+  ---
+  duration_ms: 20.891
+  type: 'test'
+  ...
+# Subtest: owned FilePicker reports only the four selected data-sample ctime deltas without rewriting snapshots
+ok 12 - owned FilePicker reports only the four selected data-sample ctime deltas without rewriting snapshots
+  ---
+  duration_ms: 0.36
+  type: 'test'
+  ...
+# Subtest: owned FilePicker metadata comparison rejects all other data or protected source changes
+ok 13 - owned FilePicker metadata comparison rejects all other data or protected source changes
+  ---
+  duration_ms: 10.15225
+  type: 'test'
+  ...
+# Subtest: owned FilePicker report assembly preserves the frozen observation result
+ok 14 - owned FilePicker report assembly preserves the frozen observation result
+  ---
+  duration_ms: 0.223833
+  type: 'test'
+  ...
+# Subtest: owned FilePicker opens its form before asking for manual selections
+ok 15 - owned FilePicker opens its form before asking for manual selections
+  ---
+  duration_ms: 0.949958
+  type: 'test'
+  ...
+# Subtest: owned FilePicker refuses a command replacement after its automatic setup
+ok 16 - owned FilePicker refuses a command replacement after its automatic setup
+  ---
+  duration_ms: 1.112334
+  type: 'test'
+  ...
+# Subtest: owned FilePicker setup opens only its fixed form and leaves native choices manual
+ok 17 - owned FilePicker setup opens only its fixed form and leaves native choices manual
+  ---
+  duration_ms: 0.379333
+  type: 'test'
+  ...
+# Subtest: owned FilePicker setup refuses interrupted or changed owners before opening
+ok 18 - owned FilePicker setup refuses interrupted or changed owners before opening
+  ---
+  duration_ms: 0.788708
+  type: 'test'
+  ...
+# Subtest: owned FilePicker setup does not announce readiness for a failed or ambiguous form
+ok 19 - owned FilePicker setup does not announce readiness for a failed or ambiguous form
+  ---
+  duration_ms: 0.517708
+  type: 'test'
+  ...
+# Subtest: owned FilePicker observer waits for the three statuses without sending picker input
+ok 20 - owned FilePicker observer waits for the three statuses without sending picker input
+  ---
+  duration_ms: 0.245375
+  type: 'test'
+  ...
+# Subtest: owned FilePicker observer refuses interrupted, ambiguous, and replaced command observations
+ok 21 - owned FilePicker observer refuses interrupted, ambiguous, and replaced command observations
+  ---
+  duration_ms: 0.595958
+  type: 'test'
+  ...
+# Subtest: owned FilePicker timeout requires the original pending sheet, timeout error, dismissal and command retirement
+ok 22 - owned FilePicker timeout requires the original pending sheet, timeout error, dismissal and command retirement
+  ---
+  duration_ms: 2.91825
+  type: 'test'
+  ...
+# Subtest: native FilePicker CLI records its scoped window preparation before opening a dialog and refuses unready state
+ok 23 - native FilePicker CLI records its scoped window preparation before opening a dialog and refuses unready state
+  ---
+  duration_ms: 14.937709
+  type: 'test'
+  ...
+# Subtest: native FilePicker observer release remains available after the proof signal is aborted
+ok 24 - native FilePicker observer release remains available after the proof signal is aborted
+  ---
+  duration_ms: 15.033958
+  type: 'test'
+  ...
+# Subtest: owned Main bounds CDP connect and evaluate work on abort and closes only its owned client
+ok 25 - owned Main bounds CDP connect and evaluate work on abort and closes only its owned client
+  ---
+  duration_ms: 41.779917
+  type: 'test'
+  ...
+# Subtest: owned Main permits only observer release through an interruption and keeps the security guard
+ok 26 - owned Main permits only observer release through an interruption and keeps the security guard
+  ---
+  duration_ms: 13.497458
+  type: 'test'
+  ...
+# Subtest: owned FilePicker CLI validates inputs before allocating any proof root
+ok 27 - owned FilePicker CLI validates inputs before allocating any proof root
+  ---
+  duration_ms: 115.327375
+  type: 'test'
+  ...
+# Subtest: owned FilePicker progress uses its registered profile root before app launch
+ok 28 - owned FilePicker progress uses its registered profile root before app launch
+  ---
+  duration_ms: 13.550292
+  type: 'test'
+  ...
+# Subtest: owned FilePicker setup failure holds changed roots and preserves their bytes
+ok 29 - owned FilePicker setup failure holds changed roots and preserves their bytes
+  ---
+  duration_ms: 20.187958
+  type: 'test'
+  ...
+# Subtest: owned FilePicker setup preserves an externally changed ownership receipt
+ok 30 - owned FilePicker setup preserves an externally changed ownership receipt
+  ---
+  duration_ms: 6.148667
+  type: 'test'
+  ...
+# Subtest: owned FilePicker setup transfers confirmed roots once to the runtime supervisor
+ok 31 - owned FilePicker setup transfers confirmed roots once to the runtime supervisor
+  ---
+  duration_ms: 15.77575
+  type: 'test'
+  ...
+# Subtest: packaged symbol job proof refuses plain Node before reading files
+ok 32 - packaged symbol job proof refuses plain Node before reading files
+  ---
+  duration_ms: 0.362125
+  type: 'test'
+  ...
+# Subtest: packaged icon editor proof admits a direct signed app or one disposable installation
+ok 33 - packaged icon editor proof admits a direct signed app or one disposable installation
+  ---
+  duration_ms: 1588.234
+  type: 'test'
+  ...
+# Subtest: packaged saved menu restore selects a dedicated scene before launch
+ok 34 - packaged saved menu restore selects a dedicated scene before launch
+  ---
+  duration_ms: 0.860875
+  type: 'test'
+  ...
+# Subtest: packaged saved menu restore refuses disposable installation before reading a package
+ok 35 - packaged saved menu restore refuses disposable installation before reading a package
+  ---
+  duration_ms: 510.356417
+  type: 'test'
+  ...
+# Subtest: packaged background refresh admits a direct signed app or one disposable installation
+ok 36 - packaged background refresh admits a direct signed app or one disposable installation
+  ---
+  duration_ms: 1628.982459
+  type: 'test'
+  ...
+# Subtest: packaged background refresh keeps the child witness if ps replaces its command line
+ok 37 - packaged background refresh keeps the child witness if ps replaces its command line
+  ---
+  duration_ms: 0.43475
+  type: 'test'
+  ...
+# Subtest: packaged owned window close admits a direct signed app or one disposable installation
+ok 38 - packaged owned window close admits a direct signed app or one disposable installation
+  ---
+  duration_ms: 1562.045
+  type: 'test'
+  ...
+# Subtest: packaged command preferences requires one disposable installation and an exclusive scene
+ok 39 - packaged command preferences requires one disposable installation and an exclusive scene
+  ---
+  duration_ms: 1018.080167
+  type: 'test'
+  ...
+# Subtest: packaged install approval selects an exclusive direct signed proof scene
+ok 40 - packaged install approval selects an exclusive direct signed proof scene
+  ---
+  duration_ms: 500.64975
+  type: 'test'
+  ...
+# Subtest: packaged collection viewport requires an exclusive direct signed proof scene
+ok 41 - packaged collection viewport requires an exclusive direct signed proof scene
+  ---
+  duration_ms: 499.25575
+  type: 'test'
+  ...
+# Subtest: packaged window options select an exclusive signed scene with a single-install route
+ok 42 - packaged window options select an exclusive signed scene with a single-install route
+  ---
+  duration_ms: 1419.330084
+  type: 'test'
+  ...
+# Subtest: owned HUD selects an exclusive packaged proof scene
+ok 43 - owned HUD selects an exclusive packaged proof scene
+  ---
+  duration_ms: 4.075083
+  type: 'test'
+  ...
+# Subtest: packaged collection grid accepts an exclusive signed app or one disposable installation
+ok 44 - packaged collection grid accepts an exclusive signed app or one disposable installation
+  ---
+  duration_ms: 1914.613916
+  type: 'test'
+  ...
+# Subtest: packaged Grid artwork selects a dedicated direct signed proof for its sealed fixture
+ok 45 - packaged Grid artwork selects a dedicated direct signed proof for its sealed fixture
+  ---
+  duration_ms: 922.65725
+  type: 'test'
+  ...
+# Subtest: packaged Grid artwork refuses changed source bytes before staging a command
+ok 46 - packaged Grid artwork refuses changed source bytes before staging a command
+  ---
+  duration_ms: 35.201875
+  type: 'test'
+  ...
+# Subtest: packaged search fallbacks select one exclusive signed private scene
+ok 47 - packaged search fallbacks select one exclusive signed private scene
+  ---
+  duration_ms: 1395.618041
+  type: 'test'
+  ...
+# Subtest: packaged command nicknames admit a direct signed app or one disposable installation
+ok 48 - packaged command nicknames admit a direct signed app or one disposable installation
+  ---
+  duration_ms: 1459.103791
+  type: 'test'
+  ...
+# Subtest: packaged command visibility and order admit a direct signed app or one disposable installation
+ok 49 - packaged command visibility and order admit a direct signed app or one disposable installation
+  ---
+  duration_ms: 1318.68425
+  type: 'test'
+  ...
+# Subtest: packaged command visibility prepares an initially empty Launcher profile
+ok 50 - packaged command visibility prepares an initially empty Launcher profile
+  ---
+  duration_ms: 160.55275
+  type: 'test'
+  ...
+# Subtest: packaged Detail requires an exclusive direct signed proof scene
+ok 51 - packaged Detail requires an exclusive direct signed proof scene
+  ---
+  duration_ms: 414.065208
+  type: 'test'
+  ...
+# Subtest: packaged Detail Media accepts a direct signed app or one disposable installation
+ok 52 - packaged Detail Media accepts a direct signed app or one disposable installation
+  ---
+  duration_ms: 1177.803333
+  type: 'test'
+  ...
+# Subtest: packaged no-view lifecycle selects one exclusive signed private scene
+ok 53 - packaged no-view lifecycle selects one exclusive signed private scene
+  ---
+  duration_ms: 1223.19125
+  type: 'test'
+  ...
+# Subtest: packaged bundled installed scene is exclusive and requires disposable single-install before package validation
+ok 54 - packaged bundled installed scene is exclusive and requires disposable single-install before package validation
+  ---
+  duration_ms: 404.096917
+  type: 'test'
+  ...
+# Subtest: packaged bundled inputs read identities only for reviewed archive digests
+ok 55 - packaged bundled inputs read identities only for reviewed archive digests
+  ---
+  duration_ms: 2.22175
+  type: 'test'
+  ...
+# Subtest: bundled installed proof keeps browser and copy effects denied by the current Main bindings
+ok 56 - bundled installed proof keeps browser and copy effects denied by the current Main bindings
+  ---
+  duration_ms: 50.982167
+  type: 'test'
+  ...
+# Subtest: packaged reviewed installed view is an exclusive scene
+ok 57 - packaged reviewed installed view is an exclusive scene
+  ---
+  duration_ms: 1.803625
+  type: 'test'
+  ...
+# Subtest: packaged reviewed installed view flags are gated before package access
+ok 58 - packaged reviewed installed view flags are gated before package access
+  ---
+  duration_ms: 1569.354
+  type: 'test'
+  ...
+# Subtest: packaged reviewed installed guard scene is exclusive
+ok 59 - packaged reviewed installed guard scene is exclusive
+  ---
+  duration_ms: 1.469458
+  type: 'test'
+  ...
+# Subtest: packaged reviewed installed guard flags require disposable single-install and runtime approval
+ok 60 - packaged reviewed installed guard flags require disposable single-install and runtime approval
+  ---
+  duration_ms: 1579.447167
+  type: 'test'
+  ...
+# Subtest: packaged reviewed installed color menu scene is exclusive
+ok 61 - packaged reviewed installed color menu scene is exclusive
+  ---
+  duration_ms: 1.072792
+  type: 'test'
+  ...
+# Subtest: packaged reviewed installed color menu flags require disposable single-install and runtime approval
+ok 62 - packaged reviewed installed color menu flags require disposable single-install and runtime approval
+  ---
+  duration_ms: 1560.90275
+  type: 'test'
+  ...
+# Subtest: packaged Notion default proof requires an exclusive approved scene and its exact signed package
+ok 63 - packaged Notion default proof requires an exclusive approved scene and its exact signed package
+  ---
+  duration_ms: 1990.527417
+  type: 'test'
+  ...
+# Subtest: reviewed installed verification admits the current signed package and its exact Main hook positions
+ok 64 - reviewed installed verification admits the current signed package and its exact Main hook positions
+  ---
+  duration_ms: 2.534625
+  type: 'test'
+  ...
+# Subtest: only the four installed command scenes accept the archived matrix receipt location
+ok 65 - only the four installed command scenes accept the archived matrix receipt location
+  ---
+  duration_ms: 1975.026291
+  type: 'test'
+  ...
+# Subtest: reviewed installed verification keeps historical and current package scopes separate
+ok 66 - reviewed installed verification keeps historical and current package scopes separate
+  ---
+  duration_ms: 0.207542
+  type: 'test'
+  ...
+# Subtest: reviewed package derives missing Main only from dist/main.js in its canonical signed ASAR
+ok 67 - reviewed package derives missing Main only from dist/main.js in its canonical signed ASAR
+  ---
+  duration_ms: 12.215542
+  type: 'test'
+  ...
+# Subtest: reviewed installed spawn requires the exact owned view snapshot and preload
+ok 68 - reviewed installed spawn requires the exact owned view snapshot and preload
+  ---
+  duration_ms: 9.6755
+  type: 'test'
+  ...
+# Subtest: reviewed installed proof recognizes only the recorded Search Tabs fetch denial
+ok 69 - reviewed installed proof recognizes only the recorded Search Tabs fetch denial
+  ---
+  duration_ms: 0.299708
+  type: 'test'
+  ...
+# Subtest: packaged cold command links select one exclusive signed private scene
+ok 70 - packaged cold command links select one exclusive signed private scene
+  ---
+  duration_ms: 1177.611084
+  type: 'test'
+  ...
+# Subtest: packaged warm command links select one exclusive signed private scene
+ok 71 - packaged warm command links select one exclusive signed private scene
+  ---
+  duration_ms: 1161.17775
+  type: 'test'
+  ...
+# Subtest: packaged open-url command links admit a direct signed app or one disposable installation
+ok 72 - packaged open-url command links admit a direct signed app or one disposable installation
+  ---
+  duration_ms: 1164.593125
+  type: 'test'
+  ...
+# Subtest: packaged date controls select an exclusive signed private scene
+ok 73 - packaged date controls select an exclusive signed private scene
+  ---
+  duration_ms: 0.486958
+  type: 'test'
+  ...
+# Subtest: packaged Finder artwork selects an exclusive proof scene
+ok 74 - packaged Finder artwork selects an exclusive proof scene
+  ---
+  duration_ms: 0.234334
+  type: 'test'
+  ...
+# Subtest: packaged Finder presentations proof selects an exclusive scene
+ok 75 - packaged Finder presentations proof selects an exclusive scene
+  ---
+  duration_ms: 0.211416
+  type: 'test'
+  ...
+# Subtest: packaged SDK Toast Menu selects an exclusive scene and guards install mode before proof read
+ok 76 - packaged SDK Toast Menu selects an exclusive scene and guards install mode before proof read
+  ---
+  duration_ms: 1140.3885
+  type: 'test'
+  ...
+# Subtest: packaged Form presentation requires an exclusive signed disposable installation
+ok 77 - packaged Form presentation requires an exclusive signed disposable installation
+  ---
+  duration_ms: 1133.497834
+  type: 'test'
+  ...
+# Subtest: packaged Preferences Editor requires an exclusive signed disposable installation
+ok 78 - packaged Preferences Editor requires an exclusive signed disposable installation
+  ---
+  duration_ms: 1165.188167
+  type: 'test'
+  ...
+# Subtest: packaged Extension Actions requires an exclusive signed disposable installation
+ok 79 - packaged Extension Actions requires an exclusive signed disposable installation
+  ---
+  duration_ms: 1139.703208
+  type: 'test'
+  ...
+# Subtest: packaged SDK Storage requires an exclusive signed disposable installation
+ok 80 - packaged SDK Storage requires an exclusive signed disposable installation
+  ---
+  duration_ms: 1157.913
+  type: 'test'
+  ...
+# Subtest: packaged SDK Environment requires an exclusive signed disposable installation
+ok 81 - packaged SDK Environment requires an exclusive signed disposable installation
+  ---
+  duration_ms: 1145.573708
+  type: 'test'
+  ...
+# Subtest: packaged SDK Toast requires an exclusive signed disposable installation
+ok 82 - packaged SDK Toast requires an exclusive signed disposable installation
+  ---
+  duration_ms: 1201.223833
+  type: 'test'
+  ...
+# Subtest: packaged SDK Toast Expiry requires an exclusive signed disposable installation
+ok 83 - packaged SDK Toast Expiry requires an exclusive signed disposable installation
+  ---
+  duration_ms: 1189.02275
+  type: 'test'
+  ...
+# Subtest: packaged Installed Command Arguments requires an exclusive signed disposable installation
+ok 84 - packaged Installed Command Arguments requires an exclusive signed disposable installation
+  ---
+  duration_ms: 1178.435208
+  type: 'test'
+  ...
+# Subtest: packaged No-View Feedback requires an exclusive signed disposable installation
+ok 85 - packaged No-View Feedback requires an exclusive signed disposable installation
+  ---
+  duration_ms: 1163.275958
+  type: 'test'
+  ...
+# Subtest: packaged No-View Scheduler requires an exclusive signed disposable installation
+ok 86 - packaged No-View Scheduler requires an exclusive signed disposable installation
+  ---
+  duration_ms: 1163.742417
+  type: 'test'
+  ...
+# Subtest: packaged Installed Form Editing requires an exclusive signed disposable installation
+ok 87 - packaged Installed Form Editing requires an exclusive signed disposable installation
+  ---
+  duration_ms: 1128.491
+  type: 'test'
+  ...
+# Subtest: packaged date appearance options are scoped, allowlisted, and admit a direct signed app or one disposable installation
+ok 88 - packaged date appearance options are scoped, allowlisted, and admit a direct signed app or one disposable installation
+  ---
+  duration_ms: 2841.475417
+  type: 'test'
+  ...
+# Subtest: packaged remaining date callbacks use the shared exclusive date scene admission
+ok 89 - packaged remaining date callbacks use the shared exclusive date scene admission
+  ---
+  duration_ms: 1435.20475
+  type: 'test'
+  ...
+# Subtest: packaged image proof selects an exclusive scene before launching
+ok 90 - packaged image proof selects an exclusive scene before launching
+  ---
+  duration_ms: 0.682834
+  type: 'test'
+  ...
+# Subtest: private Mac installation exposes its owned container separately from the proof root
+ok 91 - private Mac installation exposes its owned container separately from the proof root
+  ---
+  duration_ms: 2.758375
+  type: 'test'
+  ...
+# Subtest: private Mac installation preserves its source and profile through reinstall and forced rollback
+ok 92 - private Mac installation preserves its source and profile through reinstall and forced rollback
+  ---
+  duration_ms: 54.988959
+  type: 'test'
+  ...
+# Subtest: private installation rejects non-private, symlinked, or replaced owner roots before touching their data
+    # Subtest: non-private root
+    ok 1 - non-private root
+      ---
+      duration_ms: 2.163292
+      type: 'test'
+      ...
+    # Subtest: symlink root
+    ok 2 - symlink root
+      ---
+      duration_ms: 1.589208
+      type: 'test'
+      ...
+    # Subtest: replaced owner root
+    ok 3 - replaced owner root
+      ---
+      duration_ms: 2.906125
+      type: 'test'
+      ...
+    1..3
+ok 93 - private installation rejects non-private, symlinked, or replaced owner roots before touching their data
+  ---
+  duration_ms: 6.879333
+  type: 'test'
+  ...
+# Subtest: private installation refuses foreign Applications and Backups entries without deleting them
+    # Subtest: Applications entry
+    ok 1 - Applications entry
+      ---
+      duration_ms: 13.57825
+      type: 'test'
+      ...
+    # Subtest: Backups entry
+    ok 2 - Backups entry
+      ---
+      duration_ms: 22.8615
+      type: 'test'
+      ...
+    1..2
+ok 94 - private installation refuses foreign Applications and Backups entries without deleting them
+  ---
+  duration_ms: 36.666459
+  type: 'test'
+  ...
+# Subtest: private installation validates source and installed ASAR before reinstall or removal
+    # Subtest: source payload
+    ok 1 - source payload
+      ---
+      duration_ms: 21.764167
+      type: 'test'
+      ...
+    # Subtest: installed payload
+    ok 2 - installed payload
+      ---
+      duration_ms: 18.228417
+      type: 'test'
+      ...
+    1..2
+ok 95 - private installation validates source and installed ASAR before reinstall or removal
+  ---
+  duration_ms: 40.250875
+  type: 'test'
+  ...
+# Subtest: a failed bundle copy preserves the existing private installation and profile
+ok 96 - a failed bundle copy preserves the existing private installation and profile
+  ---
+  duration_ms: 23.180209
+  type: 'test'
+  ...
+# Subtest: aborting an in-flight bundle copy waits for transaction settlement before owned removal
+ok 97 - aborting an in-flight bundle copy waits for transaction settlement before owned removal
+  ---
+  duration_ms: 19.031334
+  type: 'test'
+  ...
+# Subtest: aborting final validation rolls back to the original private installation
+ok 98 - aborting final validation rolls back to the original private installation
+  ---
+  duration_ms: 21.818625
+  type: 'test'
+  ...
+# Subtest: owned removal excludes a new install while its destination validation is pending
+ok 99 - owned removal excludes a new install while its destination validation is pending
+  ---
+  duration_ms: 21.725917
+  type: 'test'
+  ...
+# Subtest: packaged native loader refuses plain Node before reading files or scheduling app work
+ok 100 - packaged native loader refuses plain Node before reading files or scheduling app work
+  ---
+  duration_ms: 0.170167
+  type: 'test'
+  ...
+# Subtest: packaged proof progress records phases and detects only new SecurityAgent identities
+ok 101 - packaged proof progress records phases and detects only new SecurityAgent identities
+  ---
+  duration_ms: 1.76125
+  type: 'test'
+  ...
+# Subtest: packaged proof progress preserves a replaced evidence root
+ok 102 - packaged proof progress preserves a replaced evidence root
+  ---
+  duration_ms: 0.913625
+  type: 'test'
+  ...
+# Subtest: packaged proof checkpoint snapshots pre-cleanup checks and refuses overwrite
+ok 103 - packaged proof checkpoint snapshots pre-cleanup checks and refuses overwrite
+  ---
+  duration_ms: 0.594125
+  type: 'test'
+  ...
+# Subtest: packaged proof checkpoint rejects a replaced symlink root but finalization still cleans up
+ok 104 - packaged proof checkpoint rejects a replaced symlink root but finalization still cleans up
+  ---
+  duration_ms: 0.717417
+  type: 'test'
+  ...
+# Subtest: packaged proof finalization waits for cleanup and preserves an existing terminal receipt
+ok 105 - packaged proof finalization waits for cleanup and preserves an existing terminal receipt
+  ---
+  duration_ms: 0.61925
+  type: 'test'
+  ...
+# Subtest: packaged proof finalization refuses replaced evidence roots after completing process stop
+    # Subtest: directory
+    ok 1 - directory
+      ---
+      duration_ms: 1.299042
+      type: 'test'
+      ...
+    # Subtest: symlink
+    ok 2 - symlink
+      ---
+      duration_ms: 0.991375
+      type: 'test'
+      ...
+    1..2
+ok 106 - packaged proof finalization refuses replaced evidence roots after completing process stop
+  ---
+  duration_ms: 2.398458
+  type: 'test'
+  ...
+# Subtest: packaged proof saves a SecurityAgent interruption before supervised stop and preserves an existing receipt
+    # Subtest: the supervisor stop sees the already persisted event
+    ok 1 - the supervisor stop sees the already persisted event
+      ---
+      duration_ms: 0.58625
+      type: 'test'
+      ...
+    # Subtest: a receipt write failure still interrupts and reaches supervised stop
+    ok 2 - a receipt write failure still interrupts and reaches supervised stop
+      ---
+      duration_ms: 0.485375
+      type: 'test'
+      ...
+    1..2
+ok 107 - packaged proof saves a SecurityAgent interruption before supervised stop and preserves an existing receipt
+  ---
+  duration_ms: 1.580792
+  type: 'test'
+  ...
+# Subtest: packaged outer supervision records the consumer phase before stopping during final cleanup
+ok 108 - packaged outer supervision records the consumer phase before stopping during final cleanup
+  ---
+  duration_ms: 2.559625
+  type: 'test'
+  ...
+# Subtest: packaged outer supervision keeps recording while a failed consumer stops
+ok 109 - packaged outer supervision keeps recording while a failed consumer stops
+  ---
+  duration_ms: 21.668458
+  type: 'test'
+  ...
+# Subtest: packaged outer supervision retains inspection failures when cleanup is absent or fails
+    # Subtest: omitted / during-stop
+    ok 1 - omitted / during-stop
+      ---
+      duration_ms: 21.8985
+      type: 'test'
+      ...
+    # Subtest: omitted / terminal-only
+    ok 2 - omitted / terminal-only
+      ---
+      duration_ms: 1.037125
+      type: 'test'
+      ...
+    # Subtest: throws / during-stop
+    ok 3 - throws / during-stop
+      ---
+      duration_ms: 21.56825
+      type: 'test'
+      ...
+    # Subtest: throws / terminal-only
+    ok 4 - throws / terminal-only
+      ---
+      duration_ms: 1.071708
+      type: 'test'
+      ...
+    1..4
+ok 110 - packaged outer supervision retains inspection failures when cleanup is absent or fails
+  ---
+  duration_ms: 46.080709
+  type: 'test'
+  ...
+# Subtest: packaged cleanup failures still stop and cannot become a successful result
+    # Subtest: undefined
+    ok 1 - undefined
+      ---
+      duration_ms: 0.101833
+      type: 'test'
+      ...
+    # Subtest: Error: Cleanup failed
+    ok 2 - Error: Cleanup failed
+      ---
+      duration_ms: 0.0515
+      type: 'test'
+      ...
+    1..2
+ok 111 - packaged cleanup failures still stop and cannot become a successful result
+  ---
+  duration_ms: 0.277959
+  type: 'test'
+  ...
+# Subtest: packaged outer interruption preserves process evidence when its consumer phase is unreadable
+ok 112 - packaged outer interruption preserves process evidence when its consumer phase is unreadable
+  ---
+  duration_ms: 0.52775
+  type: 'test'
+  ...
+# Subtest: packaged fault recorder preserves fatal exception behavior
+ok 113 - packaged fault recorder preserves fatal exception behavior
+  ---
+  duration_ms: 22.554084
+  type: 'test'
+  ...
+# Subtest: packaged Desktop proof accepts only pinned private app evidence
+ok 114 - packaged Desktop proof accepts only pinned private app evidence
+  ---
+  duration_ms: 7.451
+  type: 'test'
+  ...
+# Subtest: packaged Desktop proof accepts and strictly validates private signed-copy evidence
+ok 115 - packaged Desktop proof accepts and strictly validates private signed-copy evidence
+  ---
+  duration_ms: 7.251292
+  type: 'test'
+  ...
+# Subtest: packaged protected-file enumeration includes sorted regular files and skips links
+ok 116 - packaged protected-file enumeration includes sorted regular files and skips links
+  ---
+  duration_ms: 1.866625
+  type: 'test'
+  ...
+1..116
+# tests 133
+# suites 0
+# pass 133
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51092.503917

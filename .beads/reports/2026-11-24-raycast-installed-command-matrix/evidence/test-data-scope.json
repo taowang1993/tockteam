@@ -1,0 +1,262 @@
+{
+  "originalAnswer": {
+    "date": "2026-10-29",
+    "answer": "Run With Test Data (Recommended)",
+    "scope": "Nine reviewed outputs, twelve selected commands, controlled data/effects only; no real account or user-app/clipboard/process/service/Keychain/global input authority",
+    "exactOutputReview": {
+      "path": ".beads/reports/2026-10-29-raycast-runtime-review.md",
+      "bytes": 4086,
+      "sha256": "116d4a85851ab1542359ee9ab05aa22e596a2016275364cb1f8065e10a8a2efe"
+    }
+  },
+  "originalSource": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-29-raycast-controlled-runtime.json",
+    "sha256": "cd850d34362ed2e4638b66bc85b131fbf9e5d09f5989141caf74096f7cc028c3",
+    "bytes": 4318796
+  },
+  "scopes": {
+    "bundled": {
+      "original": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-bundled-f25/scope.json",
+        "sha256": "ccb9290ce01a432b3a559c6b84b435169ed6346ce0cb179359ec181312ae4a64",
+        "bytes": 34589
+      },
+      "previousRole": "current-bundled-f25",
+      "scope": {
+        "source": "October 26 user approval and active goal",
+        "ownInactiveElectronOnly": true,
+        "preEntryPlacementRequired": true,
+        "focusable": false,
+        "showInactive": true,
+        "ownCDPOnly": true,
+        "appScopedInputOnly": true,
+        "globalInput": false,
+        "systemInstallation": false,
+        "singlePrivateInstall": true,
+        "exactBundledTrustedOutputsOnly": true,
+        "extensionExecution": true,
+        "reviewedBundledArtifacts": true,
+        "arbitraryThirdPartyExecution": false,
+        "nativeLoadProbe": false,
+        "nativeMenuApply": false,
+        "accounts": false,
+        "clipboard": false,
+        "KeychainInteraction": false,
+        "preserveHome": true,
+        "stopOnNewSecurityAgent": true,
+        "externalNetwork": false
+      }
+    },
+    "views": {
+      "original": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-views/scope.json",
+        "sha256": "f5d66559c807e4df2f66f3efdabf78f090ad159c3f1194e1b630bfe228b20655",
+        "bytes": 28267
+      },
+      "previousRole": "current-reviewed-f25-views",
+      "scope": {
+        "source": "User October 26 inactive main-display approval and October 29 Run With Test Data for the nine exact builds",
+        "ownInactiveElectronOnly": true,
+        "preEntryPlacementRequired": true,
+        "focusable": false,
+        "showInactive": true,
+        "ownCDPOnly": true,
+        "appScopedInputOnly": true,
+        "globalInput": false,
+        "systemInstallation": false,
+        "privateInstallTransitions": false,
+        "firstPartySyntheticStorageFixturesOnly": false,
+        "nativeLoadProbe": false,
+        "extensionExecution": true,
+        "accounts": false,
+        "clipboard": false,
+        "KeychainInteraction": false,
+        "preserveHome": true,
+        "stopOnNewSecurityAgent": true,
+        "privateSingleInstallation": true,
+        "reviewedViewsOnly": true,
+        "exactApprovedDigestsOnly": true,
+        "externalNetwork": false,
+        "arbitraryThirdPartyExecution": false
+      }
+    },
+    "guards": {
+      "original": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-guards/scope.json",
+        "sha256": "a0eb6106f9773c9393332a162741e5f2c668fdd8e389bddc16c0dbc34c6f6354",
+        "bytes": 29788
+      },
+      "previousRole": "current-reviewed-f25-guards",
+      "scope": {
+        "source": "User October 26 inactive main-display approval and October 29 Run With Test Data for the nine exact builds",
+        "ownInactiveElectronOnly": true,
+        "preEntryPlacementRequired": true,
+        "focusable": false,
+        "showInactive": true,
+        "ownCDPOnly": true,
+        "appScopedInputOnly": true,
+        "globalInput": false,
+        "systemInstallation": false,
+        "privateInstallTransitions": false,
+        "firstPartySyntheticStorageFixturesOnly": false,
+        "nativeLoadProbe": false,
+        "extensionExecution": true,
+        "accounts": false,
+        "clipboard": false,
+        "KeychainInteraction": false,
+        "preserveHome": true,
+        "stopOnNewSecurityAgent": true,
+        "privateSingleInstallation": true,
+        "reviewedGuardsOnly": true,
+        "exactApprovedDigestsOnly": true,
+        "externalNetwork": false,
+        "arbitraryThirdPartyExecution": false
+      }
+    },
+    "color": {
+      "original": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-reviewed-f25-color/scope.json",
+        "sha256": "17a079b004cadef39a01d978a3e7a0c9f725fad50dd3c92d66b7638c7ea658cf",
+        "bytes": 30758
+      },
+      "previousRole": "current-reviewed-f25-color",
+      "scope": {
+        "source": "User October 26 inactive main-display approval and October 29 Run With Test Data for the nine exact builds",
+        "ownInactiveElectronOnly": true,
+        "preEntryPlacementRequired": true,
+        "focusable": false,
+        "showInactive": true,
+        "ownCDPOnly": true,
+        "appScopedInputOnly": true,
+        "globalInput": false,
+        "systemInstallation": false,
+        "privateInstallTransitions": false,
+        "firstPartySyntheticStorageFixturesOnly": false,
+        "nativeLoadProbe": false,
+        "extensionExecution": true,
+        "accounts": false,
+        "clipboard": false,
+        "KeychainInteraction": false,
+        "preserveHome": true,
+        "stopOnNewSecurityAgent": true,
+        "privateSingleInstallation": true,
+        "reviewedColorMenuOnly": true,
+        "exactApprovedDigestsOnly": true,
+        "externalNetwork": false,
+        "arbitraryThirdPartyExecution": false
+      }
+    }
+  },
+  "preview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-matrix-reviewed-installer-preview-q2M5S8/stdout.log",
+    "sha256": "d0c978b16ac9fb4cd9ef46742cd429c3a560b3f2248fa32694807e9f2a31f7d6",
+    "bytes": 2762
+  },
+  "builds": [
+    {
+      "folder": "kill-process",
+      "digest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+      "commands": [
+        {
+          "command": "index",
+          "mode": "view"
+        }
+      ]
+    },
+    {
+      "folder": "color-picker",
+      "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "commands": [
+        {
+          "command": "menu-bar",
+          "mode": "menu-bar"
+        },
+        {
+          "command": "pick-color",
+          "mode": "no-view"
+        }
+      ]
+    },
+    {
+      "folder": "google-chrome",
+      "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "commands": [
+        {
+          "command": "new-window",
+          "mode": "no-view"
+        },
+        {
+          "command": "search-tab",
+          "mode": "view"
+        }
+      ]
+    },
+    {
+      "folder": "google-translate",
+      "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "commands": [
+        {
+          "command": "translate",
+          "mode": "view"
+        },
+        {
+          "command": "instant-translate-copy",
+          "mode": "no-view"
+        }
+      ]
+    },
+    {
+      "folder": "spotify-player",
+      "digest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+      "commands": [
+        {
+          "command": "nowPlayingMenuBar",
+          "mode": "menu-bar"
+        }
+      ]
+    },
+    {
+      "folder": "visual-studio-code-recent-projects",
+      "digest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+      "commands": [
+        {
+          "command": "index",
+          "mode": "view"
+        }
+      ]
+    },
+    {
+      "folder": "slack",
+      "digest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+      "commands": [
+        {
+          "command": "search",
+          "mode": "view"
+        }
+      ]
+    },
+    {
+      "folder": "brew",
+      "digest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+      "commands": [
+        {
+          "command": "services-menu",
+          "mode": "menu-bar"
+        }
+      ]
+    },
+    {
+      "folder": "notion",
+      "digest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+      "commands": [
+        {
+          "command": "search-page",
+          "mode": "view"
+        }
+      ]
+    }
+  ],
+  "preserveHome": true,
+  "personalData": false,
+  "installed": false
+}
