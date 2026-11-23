@@ -1,0 +1,99 @@
+{
+  "phase": "bundled-offline-workers",
+  "configDigest": "0bdfa10ff55af0a0ee246e6992bd82b55edc0601ef842300cef13b9ef5864d40",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/offline-bundled.noindex-NSl8Ys/run-tests-with-offline-workers.mjs",
+  "workerSha256": "0e1eca414f9f10aaf1923ebc81f053a9626c83eeb9ad87f3a1f5d627e3ca84b4",
+  "arguments": [],
+  "started": "2026-11-23T05:50:37.508Z",
+  "ended": "2026-11-23T05:50:50.196Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-bundled-offline-workers-JqKqUh",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-bundled-offline-workers-JqKqUh/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 10,
+  "actors": [
+    {
+      "pid": 64980,
+      "ppid": 64971,
+      "pgid": 64980,
+      "start": "Mon Nov 23 13:50:37 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 64987,
+      "ppid": 64980,
+      "pgid": 64980,
+      "start": "Mon Nov 23 13:50:37 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 64988,
+      "ppid": 64987,
+      "pgid": 64980,
+      "start": "Mon Nov 23 13:50:37 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 64992,
+      "ppid": 64988,
+      "pgid": 64980,
+      "start": "Mon Nov 23 13:50:37 2026",
+      "program": "/private/var/tmp/tockteam-bf68-source-suite-TYUila/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 65009,
+      "ppid": 64988,
+      "pgid": 65009,
+      "start": "Mon Nov 23 13:50:37 2026",
+      "program": "/bin/sh"
+    },
+    {
+      "pid": 65025,
+      "ppid": 64988,
+      "pgid": 65025,
+      "start": "Mon Nov 23 13:50:38 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 65143,
+      "ppid": 64988,
+      "pgid": 64980,
+      "start": "Mon Nov 23 13:50:49 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 65145,
+      "ppid": 64987,
+      "pgid": 64980,
+      "start": "Mon Nov 23 13:50:49 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 65147,
+      "ppid": 65145,
+      "pgid": 64980,
+      "start": "Mon Nov 23 13:50:49 2026",
+      "program": "/private/var/tmp/tockteam-bf68-source-suite-TYUila/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 65151,
+      "ppid": 65145,
+      "pgid": 65151,
+      "start": "Mon Nov 23 13:50:49 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-bundled-offline-workers-JqKqUh/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-bundled-offline-workers-JqKqUh/stderr.log"
+}

@@ -1,0 +1,17 @@
+{
+  "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "originalReceiptSHA256": "e78bd11aba52705c948ba0174a572f3943d7758e2385acf547e2b21594ea7161",
+  "originalExitCode": 1,
+  "originalInnerCleanupVerified": false,
+  "originalObservedActors": 7,
+  "originalRemaining": 0,
+  "temporaryFolder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-bundled-offline-cases-diHrGa/tmp",
+  "removed": {
+    "directories": 163,
+    "files": 815,
+    "links": 2
+  },
+  "dev": 16777234,
+  "ino": 668998374,
+  "temporaryFolderAbsent": true
+}

@@ -1,0 +1,34 @@
+{
+  "product": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "previousSuite": "2a009ab78dfe610d37932fb7bbd4e0a02e4d7cfdf875e0abe93bd39e48cd761b",
+  "selectedCases": [
+    "reviewed Kaomoji default and search projections stay finite in disposable trust",
+    "configured isolated preview boots the staged runtime to first readiness and tears down cleanly"
+  ],
+  "passed": [],
+  "summary": {
+    "tests": 2,
+    "pass": 0,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "sourceFilesCheckedBeforeAndAfter": 831,
+  "kaomojiArchive": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+  "googleArchive": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+  "networkProfile": "(version 1) (allow default) (deny network-outbound)",
+  "testHomeIsolated": true,
+  "desktopLaunched": false,
+  "realClipboardUsed": false,
+  "terminal": {
+    "code": 1,
+    "signal": null,
+    "error": null
+  },
+  "area": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/offline-bundled.noindex-NSl8Ys/run-jSDhmx",
+  "tapSHA256": "86233b01b3e2c6126dddf7a14065d0bf27b78293b505b41f95b047b50063185f",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "kaomojiResults": null,
+  "durationMs": 858
+}

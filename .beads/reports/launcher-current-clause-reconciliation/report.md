@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+Two previously skipped bundled runtime cases passed on bf68cb1b. The Google Translate preview reached readiness and Kaomoji Search restored its Grid preferences. The suite and rechecks now total 7,632 passes and 11 skips. [Offline bundled checks](../2026-11-23-raycast-offline-bundled-checks/report.md)
+
 The Tinycast source index maps all 629 clause links to signed source bf68cb1b. Its 240 test citations resolve to 250 distinct passing cases. All 12 citations affected by edits have current lines and a description of what changed. [Current Source Index](../2026-11-23-raycast-current-source-index/report.md)
 
 Across the default run and scoped rechecks, 7,630 distinct tests passed, 13 remained skipped and 0 failures remained. The default run selected 1,084 of 1,087 TypeScript test files and passed all five new Markdown regressions. [Source suite for Detail Markdown](../2026-11-23-raycast-markdown-source-suite/report.md)

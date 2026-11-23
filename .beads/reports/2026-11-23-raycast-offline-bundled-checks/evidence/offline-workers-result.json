@@ -1,0 +1,64 @@
+{
+  "workers": [
+    {
+      "id": "kaomoji-search",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/offline-bundled.noindex-NSl8Ys/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 65009
+    },
+    {
+      "id": "kaomoji-search",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/offline-bundled.noindex-NSl8Ys/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 65025
+    },
+    {
+      "id": "kaomoji-search",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/offline-bundled.noindex-NSl8Ys/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 65138
+    },
+    {
+      "id": "google-translate",
+      "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/offline-bundled.noindex-NSl8Ys/offline-extension-node",
+      "worker": "child.mjs",
+      "pid": 65151
+    }
+  ],
+  "profileAppliesTo": "extension workers",
+  "product": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "previousSuite": "2a009ab78dfe610d37932fb7bbd4e0a02e4d7cfdf875e0abe93bd39e48cd761b",
+  "selectedCases": [
+    "reviewed Kaomoji default and search projections stay finite in disposable trust",
+    "configured isolated preview boots the staged runtime to first readiness and tears down cleanly"
+  ],
+  "passed": [
+    "reviewed Kaomoji default and search projections stay finite in disposable trust",
+    "configured isolated preview boots the staged runtime to first readiness and tears down cleanly"
+  ],
+  "summary": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "sourceFilesCheckedBeforeAndAfter": 831,
+  "kaomojiArchive": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+  "googleArchive": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+  "networkProfile": "(version 1) (allow default) (deny network-outbound)",
+  "testHomeIsolated": true,
+  "desktopLaunched": false,
+  "realClipboardUsed": false,
+  "terminal": {
+    "code": 0,
+    "signal": null,
+    "error": null
+  },
+  "area": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/offline-bundled.noindex-NSl8Ys/run-2mwfO6",
+  "tapSHA256": "0ffc55262175f991dfbfb11ffcd58ee53f47fe881d9bcfb3aadc520bd7987f05",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "kaomojiResults": "d10e181f73722ae19fb85afe8e6e1eb004f08a98b08c16cd5b1185570bed773e",
+  "durationMs": 12348
+}

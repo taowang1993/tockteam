@@ -1,0 +1,10 @@
+{
+  "limit-extension-network.mjs": {
+    "sha256": "baf5f9bbdf55a2c3a756b0d42c7e3c1b9f5d619837f78ecad70338ab0a2129ad",
+    "text": "import assert from 'node:assert/strict'\nimport cp from 'node:child_process'\nimport {appendFileSync,realpathSync} from 'node:fs'\nimport {syncBuiltinESMExports} from 'node:module'\nimport {basename,dirname,join} from 'node:path'\n// The test host retains its normal macOS process observer. Only the two reviewed extension workers receive the extra network restriction.\nconst original=cp.spawn, launcher=join(import.meta.dirname,'offline-extension-node')\ncp.spawn=function(file,args,options) {\n  const id=options?.env?.TRUSTED_RAYCAST_EXTENSION_ID\n  if(id===undefined) return Reflect.apply(original,this,arguments)\n  assert.ok(id==='google-translate'||id==='kaomoji-search')\n  assert.equal(realpathSync(file),realpathSync(process.execPath))\n  const root=realpathSync(options.cwd)\n  assert.equal(dirname(root),realpathSync(process.env.TMPDIR))\n  assert.match(basename(root),/^tockteam-trusted-raycast-[a-zA-Z0-9]+$/)\n  assert.deepEqual(args,['--import',join(root,'resolution.mjs'),join(root,'child.mjs')])\n  assert.equal(options.detached,true)\n  const child=Reflect.apply(original,this,[launcher,args,options])\n  appendFileSync(process.env.TOCKTEAM_OFFLINE_WORKER_LOG,JSON.stringify({id,executable:child.spawnfile,worker:basename(args[2]),pid:child.pid})+'\\n',{mode:0o600})\n  return child\n}\nsyncBuiltinESMExports()\n"
+  },
+  "offline-extension-node": {
+    "sha256": "2ef49bbd7dbc43d7b0a85dc26c8c2616d2f8e01b4662c37554b82ef876cb1e34",
+    "text": "#!/bin/sh\nexec /usr/bin/sandbox-exec -p '(version 1) (allow default) (deny network-outbound)' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' \"$@\"\n"
+  }
+}

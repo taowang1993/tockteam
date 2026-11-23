@@ -1,0 +1,38 @@
+TAP version 13
+# Subtest: reviewed Kaomoji default and search projections stay finite in disposable trust
+not ok 1 - reviewed Kaomoji default and search projections stay finite in disposable trust
+  ---
+  duration_ms: 235.429959
+  type: 'test'
+  location: '/private/var/tmp/tockteam-bf68-source-suite-TYUila/source/tests/trusted-raycast-kaomoji-runtime.test.ts:38:7'
+  failureType: 'testCodeFailure'
+  error: 'Trusted command cleanup did not finish'
+  code: 'ERR_TEST_FAILURE'
+  name: 'AggregateError'
+  stack: |-
+    file:///private/var/tmp/tockteam-bf68-source-suite-TYUila/source/scripts/trusted-raycast-process.mjs:261:30
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: configured isolated preview boots the staged runtime to first readiness and tears down cleanly
+not ok 2 - configured isolated preview boots the staged runtime to first readiness and tears down cleanly
+  ---
+  duration_ms: 381.454583
+  type: 'test'
+  location: '/private/var/tmp/tockteam-bf68-source-suite-TYUila/source/tests/trusted-raycast-manager.test.ts:168:1'
+  failureType: 'testCodeFailure'
+  error: 'Trusted command cleanup did not finish'
+  code: 'ERR_TEST_FAILURE'
+  name: 'AggregateError'
+  stack: |-
+    file:///private/var/tmp/tockteam-bf68-source-suite-TYUila/source/scripts/trusted-raycast-process.mjs:261:30
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 777.806833

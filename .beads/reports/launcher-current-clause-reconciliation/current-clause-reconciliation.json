@@ -4693,6 +4693,20 @@
         "sha256": "2a009ab78dfe610d37932fb7bbd4e0a02e4d7cfdf875e0abe93bd39e48cd761b"
       },
       "observation": "Across the default run and scoped rechecks, 7,630 distinct tests passed, 13 remained skipped and 0 failures remained. The default run selected 1,084 of 1,087 TypeScript test files and passed all five new Markdown regressions."
+    },
+    "bundled-google-preview-and-kaomoji-offline": {
+      "tier": "source-suite",
+      "status": "partial",
+      "sourceRevision": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+      "clauses": [
+        128
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-offline-bundled-checks/proof.json",
+        "bytes": 4752,
+        "sha256": "9a97aa1a903fd014c000ecbbbe801734f86ada79c7060e86893e7ac83ccc89d2"
+      },
+      "observation": "The two previously skipped bundled runtime checks passed with outbound network access disabled for their four extension workers. Across the full source suite and rechecks 7,632 cases passed and 11 were skipped."
     }
   },
   "clauses": [
@@ -13938,7 +13952,8 @@
         "signed-search-and-detail-renderer",
         "combined-renderer-and-worker-source-suite",
         "signed-commonmark-detail-renderer",
-        "markdown-release-source-suite"
+        "markdown-release-source-suite",
+        "bundled-google-preview-and-kaomoji-offline"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16582,7 +16597,8 @@
       "platform": "macOS arm64",
       "receipts": [
         "signed-commonmark-detail-renderer",
-        "markdown-release-source-suite"
+        "markdown-release-source-suite",
+        "bundled-google-preview-and-kaomoji-offline"
       ],
       "normalInstalledLaunchVerified": false,
       "privateInstallation": {
@@ -16590,6 +16606,14 @@
         "evidence": ".beads/reports/2026-11-23-raycast-markdown-source-suite/evidence/staged-copy.json",
         "sha256": "fcd9abfbdba2f0aeae93ca4bf101fc8c091cd6ac750d0cb51c5a439dff520095",
         "launched": false
+      },
+      "sourceTests": {
+        "tests": 7643,
+        "pass": 7632,
+        "fail": 0,
+        "skipped": 11,
+        "heldFiles": 3,
+        "receipt": "bundled-google-preview-and-kaomoji-offline"
       }
     },
     "installedCommandMatrix": {
@@ -16644,7 +16668,8 @@
       "receipts": [
         "commonmark-list-and-code-span-semantics",
         "signed-commonmark-detail-renderer",
-        "markdown-release-source-suite"
+        "markdown-release-source-suite",
+        "bundled-google-preview-and-kaomoji-offline"
       ],
       "signedMacPackageAt": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
       "installedAtThisSource": false

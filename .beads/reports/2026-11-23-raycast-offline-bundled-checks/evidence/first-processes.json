@@ -1,0 +1,78 @@
+{
+  "phase": "bundled-offline-cases",
+  "configDigest": "eb1e760f44969bb96fee26d0ada7dc76dc73673b43a2372a40af8a0112d94104",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/markdown-release.noindex-NxeRAs/offline-bundled.noindex-NSl8Ys/run-tests.mjs",
+  "workerSha256": "e4b98c4819395e6a865c08dd111173cad194db023d9d63715911c0a2408d41bb",
+  "arguments": [],
+  "started": "2026-11-23T05:47:20.005Z",
+  "ended": "2026-11-23T05:47:21.253Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-bundled-offline-cases-diHrGa",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-bundled-offline-cases-diHrGa/tmp",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 7,
+  "actors": [
+    {
+      "pid": 64702,
+      "ppid": 64693,
+      "pgid": 64702,
+      "start": "Mon Nov 23 13:47:20 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 64711,
+      "ppid": 64702,
+      "pgid": 64702,
+      "start": "Mon Nov 23 13:47:20 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 64712,
+      "ppid": 64711,
+      "pgid": 64702,
+      "start": "Mon Nov 23 13:47:20 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 64720,
+      "ppid": 64712,
+      "pgid": 64702,
+      "start": "Mon Nov 23 13:47:20 2026",
+      "program": "/private/var/tmp/tockteam-bf68-source-suite-TYUila/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 64750,
+      "ppid": 64711,
+      "pgid": 64702,
+      "start": "Mon Nov 23 13:47:20 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 64759,
+      "ppid": 64750,
+      "pgid": 64702,
+      "start": "Mon Nov 23 13:47:20 2026",
+      "program": "/private/var/tmp/tockteam-bf68-source-suite-TYUila/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 64761,
+      "ppid": 64750,
+      "pgid": 64702,
+      "start": "Mon Nov 23 13:47:20 2026",
+      "program": "/usr/bin/tar"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-bundled-offline-cases-diHrGa/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-bundled-offline-cases-diHrGa/stderr.log"
+}

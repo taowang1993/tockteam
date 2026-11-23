@@ -1,0 +1,145 @@
+{
+  "source": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+  "previousSuite": {
+    "path": ".beads/reports/2026-11-23-raycast-markdown-source-suite/proof.json",
+    "sha256": "2a009ab78dfe610d37932fb7bbd4e0a02e4d7cfdf875e0abe93bd39e48cd761b",
+    "combined": {
+      "tests": 7643,
+      "pass": 7630,
+      "fail": 0,
+      "skipped": 13
+    }
+  },
+  "sourceFiles": 1087,
+  "selectedFiles": 1084,
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "selectedCases": [
+    "reviewed Kaomoji default and search projections stay finite in disposable trust",
+    "configured isolated preview boots the staged runtime to first readiness and tears down cleanly"
+  ],
+  "combined": {
+    "tests": 7643,
+    "pass": 7632,
+    "fail": 0,
+    "skipped": 11
+  },
+  "remainingSkips": [
+    {
+      "name": "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+      "reason": "requires a Linux /proc/self/fd parent anchor"
+    },
+    {
+      "name": "Linux trash deletion is bounded, home-derived, and no-follow",
+      "reason": ""
+    },
+    {
+      "name": "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+      "reason": ""
+    },
+    {
+      "name": "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+      "reason": ""
+    },
+    {
+      "name": "Linux trash deletion observes cancellation and does not leak descriptors",
+      "reason": ""
+    },
+    {
+      "name": "Linux trash deletion rejects a symlinked fixed directory",
+      "reason": ""
+    },
+    {
+      "name": "Linux Trash capability stays fail-closed when an open root is moved outside",
+      "reason": ""
+    },
+    {
+      "name": "foreground FilePicker mode rejects unsupported hosts before child spawn",
+      "reason": ""
+    },
+    {
+      "name": "a signal during successful consumer finalization cannot publish acceptance",
+      "reason": ""
+    },
+    {
+      "name": "configured unchanged component translates interactive input and revokes owner",
+      "reason": "set TRUSTED_RAYCAST_ARTIFACT_TAR for real Google integration"
+    },
+    {
+      "name": "the packaged macOS read helper and its bounded Host executor handle controlled data",
+      "reason": "Requires a separately authorized owned macOS verification run"
+    }
+  ],
+  "privateNodeTestHome": true,
+  "workerNetworkPolicy": "(version 1) (allow default) (deny network-outbound)",
+  "extensionWorkers": 4,
+  "testCasesRerun": 2,
+  "desktopLaunched": false,
+  "realClipboardUsed": false,
+  "translationRequested": false,
+  "original": {
+    "outerExitCode": 1,
+    "passed": 0,
+    "failed": 2,
+    "observedActors": 7,
+    "innerCleanupVerified": false,
+    "ownedOuterGroupRetired": true,
+    "scratchRemovedSeparately": true
+  },
+  "corrected": {
+    "outerExitCode": 0,
+    "observedActors": 10,
+    "ownedOuterGroupRetired": true,
+    "privateTmpRemoved": true
+  },
+  "evidence": {
+    "first-processes.json": {
+      "path": "evidence/first-processes.json",
+      "sha256": "e78bd11aba52705c948ba0174a572f3943d7758e2385acf547e2b21594ea7161",
+      "bytes": 4054
+    },
+    "first-result.json": {
+      "path": "evidence/first-result.json",
+      "sha256": "1516c7447426687815e2c9125810fb9a05024571f92779943bdac7632dc82079",
+      "bytes": 1567
+    },
+    "first.tap": {
+      "path": "evidence/first.tap",
+      "sha256": "86233b01b3e2c6126dddf7a14065d0bf27b78293b505b41f95b047b50063185f",
+      "bytes": 1536
+    },
+    "offline-workers-processes.json": {
+      "path": "evidence/offline-workers-processes.json",
+      "sha256": "f0e70941e9c250334f5f00de500262e4cdc128875256a07b06861e40d3543516",
+      "bytes": 4620
+    },
+    "offline-workers-result.json": {
+      "path": "evidence/offline-workers-result.json",
+      "sha256": "6abb4ff1a81196456eed88431174aed4b6913c0f5837f873dcd8ac4070d63f4a",
+      "bytes": 3950
+    },
+    "offline-workers.tap": {
+      "path": "evidence/offline-workers.tap",
+      "sha256": "0ffc55262175f991dfbfb11ffcd58ee53f47fe881d9bcfb3aadc520bd7987f05",
+      "bytes": 1199
+    },
+    "first-cleanup.json": {
+      "path": "evidence/first-cleanup.json",
+      "sha256": "49db46481f9412b1ac510898e522c165c04f3fb1a3d6062d0889dc942dc39600",
+      "bytes": 803
+    },
+    "kaomoji.json": {
+      "path": "evidence/kaomoji.json",
+      "sha256": "d10e181f73722ae19fb85afe8e6e1eb004f08a98b08c16cd5b1185570bed773e",
+      "bytes": 2955
+    },
+    "worker-network-policy.json": {
+      "path": "evidence/worker-network-policy.json",
+      "sha256": "79d14afa6f4cd367d045f0abec3f386f99a822aab2b3186ba0be30bf3d031fee",
+      "bytes": 1771
+    }
+  }
+}

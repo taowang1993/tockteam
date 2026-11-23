@@ -1,0 +1,26 @@
+TAP version 13
+# Subtest: reviewed Kaomoji default and search projections stay finite in disposable trust
+ok 1 - reviewed Kaomoji default and search projections stay finite in disposable trust
+  ---
+  duration_ms: 11633.181542
+  type: 'test'
+  ...
+# Retired trusted command child: 65009
+# Retired trusted command child: 65025
+# Retired trusted command child: 65138
+# Removed owned trusted fixture: /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/run-bundled-offline-workers-JqKqUh/tmp/work/tockteam-kaomoji-runtime-proof-64988-85f76a67-ece4-49f5-8c09-d4bcc0a4f458
+# Subtest: configured isolated preview boots the staged runtime to first readiness and tears down cleanly
+ok 2 - configured isolated preview boots the staged runtime to first readiness and tears down cleanly
+  ---
+  duration_ms: 480.756875
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12278.842666
