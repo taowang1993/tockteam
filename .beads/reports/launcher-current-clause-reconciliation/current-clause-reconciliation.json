@@ -17068,12 +17068,16 @@
       "normalInstalledLaunchVerified": false,
       "sourceTests": {
         "tests": 7656,
-        "pass": 7607,
+        "pass": 7620,
         "fail": 0,
-        "skipped": 49,
+        "skipped": 36,
         "heldFiles": 3,
         "receipt": "signed-date-popup-placement",
-        "defaultArchiveExit": 1
+        "defaultArchiveExit": 1,
+        "additionalCitedChecks": {
+          "path": ".beads/reports/2026-11-24-raycast-date-source-index/proof.json",
+          "sha256": "6c4aac3d99b5d513e35e681b1f0fdfe7d1b37d9d76e3e5e0e294036d4c61c289"
+        }
       }
     },
     "installedCommandMatrix": {
@@ -17156,19 +17160,19 @@
       }
     },
     "currentSourceIndex": {
-      "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
       "baseline": "fc9a6af67e9510656537b2b37396ed3c0ebfb2d1",
       "proof": {
-        "path": ".beads/reports/2026-11-24-raycast-tinycast-source-index/proof.json",
-        "sha256": "0009953e08badbcbc27de475d68312dd2badf9eadbf827aef8f5c94cf1a7b4de"
+        "path": ".beads/reports/2026-11-24-raycast-date-source-index/proof.json",
+        "sha256": "6c4aac3d99b5d513e35e681b1f0fdfe7d1b37d9d76e3e5e0e294036d4c61c289"
       },
       "clauses": 131,
       "citations": 510,
       "namedPassingCases": 250,
-      "previousSource": "bf68cb1ba960326a2cdf17f56865be9829e116e9",
+      "previousSource": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
       "previousProof": {
-        "path": ".beads/reports/2026-11-23-raycast-current-source-index/proof.json",
-        "sha256": "8cea69fb267edbcb0c8cbb7ab61907b3a59320204d68fcfee67d3798cd54825b"
+        "path": ".beads/reports/2026-11-24-raycast-tinycast-source-index/proof.json",
+        "sha256": "0009953e08badbcbc27de475d68312dd2badf9eadbf827aef8f5c94cf1a7b4de"
       },
       "links": 629,
       "files": 217

@@ -13,6 +13,8 @@ TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively por
 
 ## Product Boundary
 
+On a8a7f128 all 629 Tinycast cross-references resolve and all 250 named tests passed. [Source and tests](../../.beads/reports/2026-11-24-raycast-date-source-index/report.md)
+
 The signed Mac date picker delivered four callbacks and kept all three captured popups below their controls. [Mac results](../../.beads/reports/2026-11-24-raycast-signed-date-controls/report.md)
 
 Two matching Mac builds and the signed app verify the date-picker fix at `a8a7f128`. [Build and test results](../../.beads/reports/2026-11-24-raycast-date-popup-release/report.md)

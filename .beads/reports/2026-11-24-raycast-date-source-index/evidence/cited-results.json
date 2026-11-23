@@ -1,0 +1,112 @@
+{
+  "schema": "tockteam-current-cited-cohort/v1",
+  "target": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "group": "cohort",
+  "passed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "childGroupRetired": true,
+  "counts": {
+    "tests": 13,
+    "pass": 13,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "cases": [
+    {
+      "name": "view captures app appearance before import and a later launch gets the new snapshot",
+      "path": "tests/user-raycast-appearance-runtime.test.ts"
+    },
+    {
+      "name": "no-view captures app appearance before import and a later launch gets the new snapshot",
+      "path": "tests/user-raycast-appearance-runtime.test.ts"
+    },
+    {
+      "name": "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+      "path": "tests/user-raycast-appearance-runtime.test.ts"
+    },
+    {
+      "name": "selected view manual commands receive matching truthful SDK and top-level launch information",
+      "path": "tests/user-raycast-launch.test.ts"
+    },
+    {
+      "name": "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+      "path": "tests/user-raycast-launch.test.ts"
+    },
+    {
+      "name": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+      "path": "tests/user-raycast-launch.test.ts"
+    },
+    {
+      "name": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+      "path": "tests/user-raycast-launch.test.ts"
+    },
+    {
+      "name": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+      "path": "tests/user-raycast-open-with-runtime.test.ts"
+    },
+    {
+      "name": "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+      "path": "tests/user-raycast-open-with-runtime.test.ts"
+    },
+    {
+      "name": "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts"
+    },
+    {
+      "name": "child-only delayed choices initialize once and explicit defaults are used only when present",
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts"
+    },
+    {
+      "name": "opt-in remembered values survive cold starts and remain isolated by extension and command",
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts"
+    },
+    {
+      "name": "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts"
+    }
+  ],
+  "missingPasses": [],
+  "binding": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/cited-cohort.json",
+    "sha256": "866244ed3fd0952f74af394f4d00d0fbed09a65722fd782a1d9029df7879b673"
+  },
+  "planner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/cited-cohort.json",
+    "sha256": "866244ed3fd0952f74af394f4d00d0fbed09a65722fd782a1d9029df7879b673"
+  },
+  "defaultRun": {
+    "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.json",
+    "sha256": "3dd9e3cafe43c5baddb1e7919ece0bb710226cec74799ffd460c0553343ccd24"
+  },
+  "defaultOutcome": "13 skipped cited cases",
+  "tap": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-cohort-vslGqK/suite.tap",
+    "sha256": "6f26572d2ab1428570d0f763be8aaa82ab63efd778d395f400416161ac89b722"
+  },
+  "stderr": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-cohort-vslGqK/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tmp": {
+    "path": "/private/var/tmp/tt-root.noindex-SmTmND",
+    "identity": {
+      "dev": 16777234,
+      "ino": 679742338,
+      "uid": 501,
+      "gid": 20,
+      "mode": 16832
+    },
+    "entries": 10,
+    "disposition": "Held for removal after outer process observation"
+  }
+}

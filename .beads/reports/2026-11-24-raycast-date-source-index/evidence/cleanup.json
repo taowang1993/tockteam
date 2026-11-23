@@ -1,0 +1,32 @@
+{
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "runs": [
+    {
+      "phase": "date-cited-cohort",
+      "sha256": "574c400a92927160de8f9bf1c5c08caa8a307ffd7abfbeb6acaa6d8e5016c12d",
+      "actors": 50,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    }
+  ],
+  "removed": [
+    {
+      "label": "date-cited-cohort",
+      "path": "/private/var/tmp/tt-root.noindex-SmTmND",
+      "dev": 16777234,
+      "ino": 679742338,
+      "topLevelEntries": 10,
+      "empty": false
+    }
+  ],
+  "preserved": [
+    "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/verified-signed-date-session"
+  ]
+}

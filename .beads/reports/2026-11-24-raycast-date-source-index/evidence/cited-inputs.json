@@ -1,0 +1,70 @@
+{
+  "target": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "cases": [
+    {
+      "name": "view captures app appearance before import and a later launch gets the new snapshot",
+      "path": "tests/user-raycast-appearance-runtime.test.ts"
+    },
+    {
+      "name": "no-view captures app appearance before import and a later launch gets the new snapshot",
+      "path": "tests/user-raycast-appearance-runtime.test.ts"
+    },
+    {
+      "name": "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+      "path": "tests/user-raycast-appearance-runtime.test.ts"
+    },
+    {
+      "name": "selected view manual commands receive matching truthful SDK and top-level launch information",
+      "path": "tests/user-raycast-launch.test.ts"
+    },
+    {
+      "name": "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+      "path": "tests/user-raycast-launch.test.ts"
+    },
+    {
+      "name": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+      "path": "tests/user-raycast-launch.test.ts"
+    },
+    {
+      "name": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+      "path": "tests/user-raycast-launch.test.ts"
+    },
+    {
+      "name": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+      "path": "tests/user-raycast-open-with-runtime.test.ts"
+    },
+    {
+      "name": "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+      "path": "tests/user-raycast-open-with-runtime.test.ts"
+    },
+    {
+      "name": "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts"
+    },
+    {
+      "name": "child-only delayed choices initialize once and explicit defaults are used only when present",
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts"
+    },
+    {
+      "name": "opt-in remembered values survive cold starts and remain isolated by extension and command",
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts"
+    },
+    {
+      "name": "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts"
+    }
+  ],
+  "preparation": {
+    "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/preparation.json",
+    "sha256": "0e3fbdfcaf851fec6d2ee7258ee26ba73984f900aaa2769fe7962a82d80d8ef1"
+  },
+  "defaultSuite": {
+    "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.json",
+    "sha256": "3dd9e3cafe43c5baddb1e7919ece0bb710226cec74799ffd460c0553343ccd24"
+  },
+  "defaultTap": {
+    "path": "/private/var/tmp/tockteam-a8a7f128-date-suite-zfnRT6/evidence/suite-2026-11-23T20-13-24-840Z.tap",
+    "sha256": "ea8fac6da9b79073b2d71bd559c5ce6c9806951093b47102484aa040a5f90c49"
+  },
+  "historicalCohort": "89275a57:.beads/reports/2026-11-24-raycast-navigation-release/evidence/cohort-result.json"
+}
