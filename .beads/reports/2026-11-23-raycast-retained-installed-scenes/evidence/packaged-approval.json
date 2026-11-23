@@ -1,0 +1,33 @@
+{
+  "productChange": "24cd1e1fe609f3a5f04dd860d4daffb018121a98",
+  "controller": "e3e3508960993e491c7979e5a565a43f125a75b7",
+  "originalApp": {
+    "path": ".beads/reports/launcher-packaged-install-approval/evidence/app.json",
+    "sha256": "848a9d2399fa14b27cb984a7ba90a1e11f8a844cf9a1c85ddef7fb0353cb9ff9",
+    "bytes": 28239
+  },
+  "audit": {
+    "path": ".beads/reports/launcher-packaged-install-approval/evidence/verification.json",
+    "sha256": "efe80a8d24a7a7945061bfb72ef586ac80c88c400cc95def30c3cb0ee0067ee9"
+  },
+  "signedBuild": {
+    "path": ".beads/reports/launcher-packaged-install-approval/evidence/package-proof.json",
+    "sha256": "37a1743ff3ccb1ea7a782ebe5a2e6a43927c883d1c3e92ab9f3b296f89999dd6"
+  },
+  "firstDecision": "rejected",
+  "afterSameUrlReload": true,
+  "secondDecision": "accepted",
+  "approvedDigest": "229ec1e41484caff427fc8e94f939456de196fed2a1d76529e56b61a4bc735ff",
+  "candidateDigest": "229ec1e41484caff427fc8e94f939456de196fed2a1d76529e56b61a4bc735ff",
+  "defaultDisabled": true,
+  "previousPreserved": true,
+  "dialogStandIn": true,
+  "children": [],
+  "normalExits": [
+    {
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "installedScene": false
+}

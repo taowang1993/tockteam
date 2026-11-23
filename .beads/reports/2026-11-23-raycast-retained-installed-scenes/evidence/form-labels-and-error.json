@@ -1,0 +1,80 @@
+{
+  "labels": {
+    "id": "current-installed-form-presentation",
+    "product": "5ef65a4c28e5888a85da7a2b77ebe5c4d8b63390",
+    "controller": "1924e2186cef495445ffe496f4b7ca64bb399c8c",
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-form-presentation-retry.noindex-qwpx11/accepted-default-dark-1/verification.json",
+      "bytes": 14638,
+      "sha256": "54ebd61615ed29990f9b250f1bfe1295f37c1a4644b731a14733eb887ae5076e"
+    },
+    "originalApp": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-form-presentation-retry.noindex-qwpx11/accepted-default-dark-1/app.json",
+      "sha256": "e976eff20f89828f328aad87bc119ef4e212705664e31001f45ebbf8c36563a5",
+      "bytes": 58797
+    },
+    "normalExits": 2,
+    "ownedRemaining": 0,
+    "temporaryAppRemoved": true,
+    "sourcePreserved": true,
+    "launches": [
+      {
+        "fields": [
+          [
+            "Draft",
+            "text"
+          ],
+          [
+            "Enable Notifications",
+            "checkbox"
+          ]
+        ],
+        "description": "Choose whether to enable notifications."
+      },
+      {
+        "fields": [
+          [
+            "Draft",
+            "text"
+          ],
+          [
+            "Enable Notifications",
+            "checkbox"
+          ]
+        ],
+        "description": "Choose whether to enable notifications."
+      }
+    ]
+  },
+  "fieldError": {
+    "id": "current-installed-form-editing",
+    "product": "80bb0c87db526446b5c0913500ca93e463fd8620",
+    "controller": "a2dfd72a467fba7d7d67bc6deca7edc962855a6d",
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-acceptance-574c3ef9.noindex-ghH08p/accepted-form-editing/verification.json",
+      "bytes": 8944,
+      "sha256": "03bc3d1f78e5563567b9f34b6dfc5dd5d036210318e6ee69f2a0fd7899863297"
+    },
+    "originalApp": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-acceptance-574c3ef9.noindex-ghH08p/accepted-form-editing/app.json",
+      "sha256": "063ff24ffedc48d39f57cfffae90a621b6916ab857c7c29381e05f21dbc7da3d",
+      "bytes": 37123
+    },
+    "normalExits": 1,
+    "ownedRemaining": 0,
+    "temporaryAppRemoved": true,
+    "sourcePreserved": true,
+    "fieldTypes": [
+      "text",
+      "password",
+      "textarea",
+      "checkbox"
+    ],
+    "passwordValidation": true,
+    "witness": {
+      "bytes": 231,
+      "sha256": "7858fb5cde6c2f6158d52a400c7a12b04398acc45504bba03ce7b933fa19eab8"
+    },
+    "validSubmissions": true
+  }
+}

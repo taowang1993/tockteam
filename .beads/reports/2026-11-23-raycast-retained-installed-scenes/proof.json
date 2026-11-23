@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "recordedAt": "2026-11-23T16:06:31.886Z",
+  "parent": "0f62c6b8fc4468121ba27fbcc3199dc4172afdfc",
+  "scope": "Verified against original signed app results, pinned test drivers and their original terminal or recovery records.",
+  "newNativeRuns": 0,
+  "previousCoverage": {
+    "desktop": 100,
+    "installed": 93
+  },
+  "coverage": {
+    "desktop": 106,
+    "installed": 98,
+    "total": 131
+  },
+  "unfinishedItems": 18,
+  "unfinishedFamilies": 11,
+  "correction": {
+    "previous": ".beads/reports/2026-11-23-raycast-chooser-confirmation-coverage/report.md",
+    "conclusion": "Back was observed for both chooser actions.",
+    "evidence": {
+      "path": "evidence/open-with-back.json",
+      "bytes": 2123,
+      "sha256": "b9f09a23ed472e1a67bfd47da2c82bd61279f1742df8c819a89c06c58757f52d"
+    },
+    "qualification": "The original supervisor timed out during cleanup. A separate check verified removal of the temporary launcher, viewer and file association."
+  },
+  "clauses": [
+    {
+      "index": 36,
+      "area": "Form fields",
+      "evidence": "form-labels-and-error",
+      "ids": [
+        "current-installed-form-presentation",
+        "current-installed-form-editing"
+      ],
+      "installed": true,
+      "observed": "Two installed launches showed Draft, Enable Notifications and the checkbox description. In a separate run the password field showed its validation error, followed by two valid submissions.",
+      "limit": "Loading and field-specific help tooltips need their own observations.",
+      "sourceEvidence": {
+        "path": "evidence/form-labels-and-error.json",
+        "bytes": 2580,
+        "sha256": "d2c47e22533c1d7adc12fb03f6dda7714977a1c1a88458456fc1e3ba6947cf63"
+      }
+    },
+    {
+      "index": 45,
+      "area": "Open With",
+      "evidence": "open-with-back",
+      "ids": [
+        "native-open-with-two-chooser-deliveries"
+      ],
+      "installed": true,
+      "observed": "Both the current and legacy chooser returned to their original command after Back. The test driver clicked Back and waited for each command’s success text before recording the corresponding native file delivery.",
+      "limit": "This observation covers Back with one suitable, privately owned viewer.",
+      "sourceEvidence": {
+        "path": "evidence/open-with-back.json",
+        "bytes": 2123,
+        "sha256": "b9f09a23ed472e1a67bfd47da2c82bd61279f1742df8c819a89c06c58757f52d"
+      }
+    },
+    {
+      "index": 55,
+      "area": "Form navigation",
+      "evidence": "form-navigation",
+      "ids": [
+        "current-installed-accessible-form-choices-2026-11-22"
+      ],
+      "installed": true,
+      "observed": "Open Form Details pushed a screen. Back to Form popped it and restored the draft, selected values and focus. The next submit delivered those values and the fixture recorded the search, change and submit callbacks in order.",
+      "limit": "This run covered one mounted Form and its child screen.",
+      "sourceEvidence": {
+        "path": "evidence/form-navigation.json",
+        "bytes": 1707,
+        "sha256": "b3ad6e235a50ad3d9338f883c93c1a2f3991a4c39a4d4824bf76b43daf400afc"
+      }
+    },
+    {
+      "index": 114,
+      "area": "Installation approval",
+      "evidence": "packaged-approval",
+      "ids": [
+        "packaged-local-built-approval-after-reload"
+      ],
+      "installed": false,
+      "observed": "The packaged Desktop rejected an approval made stale by a same-URL reload. A fresh decision approved the exact pending local build digest. The previous extension was preserved and the new one was installed disabled.",
+      "limit": "The production renderer, preload and Main used a test response for the native dialog. Upstream build approval and a normal installed-app run remain open.",
+      "sourceEvidence": {
+        "path": "evidence/packaged-approval.json",
+        "bytes": 1193,
+        "sha256": "2ec5ab2adcebaea49d14fd73cb47e5ba20119a8126262365ea06fb238d829e09"
+      }
+    },
+    {
+      "index": 115,
+      "area": "Disable and restart",
+      "evidence": "disable-and-reopen",
+      "ids": [
+        "current-installed-search-fallbacks"
+      ],
+      "installed": true,
+      "observed": "Disable changed the selected peer to disabled. It remained disabled after restarting the installed launcher. The other selected command and its settings were preserved.",
+      "limit": "This observation covers disabling a selected extension and persistence across restart. Removal and rollback require separate evidence.",
+      "sourceEvidence": {
+        "path": "evidence/disable-and-reopen.json",
+        "bytes": 2187,
+        "sha256": "b10d7d83e91c693878dddbda76143f031a1485670789b1f87ab74654e1ece871"
+      }
+    },
+    {
+      "index": 116,
+      "area": "Commands and arguments",
+      "evidence": "multiple-command-arguments",
+      "ids": [
+        "current-installed-command-arguments"
+      ],
+      "installed": true,
+      "observed": "With two private extensions selected, a required argument blocked the first launch. Switching commands preserved the draft and the sibling command received its exact arguments and context in a separate worker.",
+      "limit": "Command preferences and separation of data directories require separate evidence.",
+      "sourceEvidence": {
+        "path": "evidence/multiple-command-arguments.json",
+        "bytes": 1368,
+        "sha256": "72aa30406ba2976008d9d6ba493474bbe0a056797a06b0cc9b0fe2393d0e1c67"
+      }
+    }
+  ]
+}

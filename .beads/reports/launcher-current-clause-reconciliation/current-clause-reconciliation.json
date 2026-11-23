@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 100,
-    "clausesWithBoundInstalledScene": 93
+    "clausesWithBoundDesktopScene": 106,
+    "clausesWithBoundInstalledScene": 98
   },
   "sourceGate": {
     "merged": {
@@ -1073,6 +1073,7 @@
       "proofHead": "1924e2186cef495445ffe496f4b7ca64bb399c8c",
       "clauses": [
         35,
+        36,
         37,
         38,
         40
@@ -1584,7 +1585,8 @@
         89,
         90,
         91,
-        92
+        92,
+        116
       ],
       "receipt": {
         "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-command-arguments-replay.noindex-M8ydRa/accepted-command-arguments/verification.json",
@@ -1672,7 +1674,8 @@
       "clauses": [
         22,
         23,
-        24
+        24,
+        36
       ],
       "receipt": {
         "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-acceptance-574c3ef9.noindex-ghH08p/accepted-form-editing/verification.json",
@@ -1942,7 +1945,8 @@
       "proofHead": "d02a5acddf8bc3b874c1c572839ff90bfcd1a22a",
       "clauses": [
         89,
-        90
+        90,
+        115
       ],
       "receipt": {
         "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-acceptance-d3e55197.noindex-t9mX2s/accepted-search-fallbacks/verification.json",
@@ -4254,6 +4258,7 @@
         41,
         43,
         44,
+        45,
         46,
         82,
         85,
@@ -4336,7 +4341,8 @@
       "clauses": [
         25,
         26,
-        27
+        27,
+        55
       ],
       "receipt": {
         "path": ".beads/reports/2026-11-22-raycast-installed-submenu-form/proof.json",
@@ -4840,6 +4846,26 @@
         "sha256": "027fc62e79f43a81656defe74f303f1acf6859274e23e0a4891adc3f4a13bc19"
       },
       "observation": "7,635 distinct tests passed, 11 skipped, and three files were held. The default archive gallery failure and independent canonical-path recovery are recorded separately."
+    },
+    "packaged-local-built-approval-after-reload": {
+      "tier": "desktop",
+      "status": "partial",
+      "productChange": "24cd1e1fe609f3a5f04dd860d4daffb018121a98",
+      "proofController": "e3e3508960993e491c7979e5a565a43f125a75b7",
+      "clauses": [
+        114
+      ],
+      "receipt": {
+        "path": ".beads/reports/launcher-packaged-install-approval/evidence/app.json",
+        "sha256": "848a9d2399fa14b27cb984a7ba90a1e11f8a844cf9a1c85ddef7fb0353cb9ff9",
+        "bytes": 28239
+      },
+      "signedPackage": {
+        "path": ".beads/reports/launcher-packaged-install-approval/evidence/package-proof.json",
+        "sha256": "37a1743ff3ccb1ea7a782ebe5a2e6a43927c883d1c3e92ab9f3b296f89999dd6"
+      },
+      "observation": "The packaged Desktop rejected an approval made stale by a same-URL reload. A fresh decision approved the exact pending local build digest. The previous extension was preserved and the new one was installed disabled.",
+      "limit": "The production renderer, preload and Main used a test response for the native dialog. Upstream build approval and a normal installed-app run remain open."
     }
   },
   "clauses": [
@@ -7280,12 +7306,18 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-form-presentation",
+          "current-installed-form-editing"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-form-presentation",
+          "current-installed-form-editing"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -7885,12 +7917,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "native-open-with-two-chooser-deliveries"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "native-open-with-two-chooser-deliveries"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -8530,12 +8566,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-accessible-form-choices-2026-11-22"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-accessible-form-choices-2026-11-22"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -13241,8 +13281,10 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "packaged-local-built-approval-after-reload"
+        ]
       },
       "installed": {
         "status": "unverified-in-current-reconciliation",
@@ -13307,12 +13349,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-search-fallbacks"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-search-fallbacks"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -13389,12 +13435,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-command-arguments"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "current-installed-command-arguments"
+        ]
       },
       "otherReceipts": [
         "current-6f6d-source-package-and-private-install"
@@ -17021,6 +17071,38 @@
         "bytes": 4202,
         "sha256": "6e6bf1572923327bd4ea9a938947a796e5aa8a76fe52bd44c0cf985f8a1a8dd9"
       }
+    },
+    "retainedInstalledSceneCoverage": {
+      "proof": {
+        "path": ".beads/reports/2026-11-23-raycast-retained-installed-scenes/proof.json",
+        "sha256": "7271a79492872c47b53004be829fa8aa7cb2753db3b5a1e6da13ee807b4d89e8"
+      },
+      "originalChecks": true,
+      "newNativeRuns": 0,
+      "requirements": {
+        "desktop": [
+          36,
+          45,
+          55,
+          114,
+          115,
+          116
+        ],
+        "installed": [
+          36,
+          45,
+          55,
+          115,
+          116
+        ]
+      },
+      "coverage": {
+        "desktop": 106,
+        "installed": 98,
+        "total": 131
+      },
+      "correction": "Back was observed for both chooser actions.",
+      "unfinishedItems": 18
     }
   }
 }

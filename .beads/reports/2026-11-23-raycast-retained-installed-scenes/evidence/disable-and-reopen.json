@@ -1,0 +1,58 @@
+{
+  "id": "current-installed-search-fallbacks",
+  "product": "80bb0c87db526446b5c0913500ca93e463fd8620",
+  "controller": "d02a5acddf8bc3b874c1c572839ff90bfcd1a22a",
+  "receipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-acceptance-d3e55197.noindex-t9mX2s/accepted-search-fallbacks/verification.json",
+    "bytes": 8996,
+    "sha256": "e4bb3c5f26462f0e1cb4d818d44b5028cc0f15765e733024955af4bb204ae5da"
+  },
+  "originalApp": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-acceptance-d3e55197.noindex-t9mX2s/accepted-search-fallbacks/app.json",
+    "sha256": "239e2c3bfc912a277cdd95982a2d2ea089ac399c418625dea0e2dfa3f435306b",
+    "bytes": 64959
+  },
+  "normalExits": 2,
+  "ownedRemaining": 0,
+  "temporaryAppRemoved": true,
+  "sourcePreserved": true,
+  "controllerChecks": {
+    "commit": "d02a5acddf8bc3b874c1c572839ff90bfcd1a22a",
+    "path": "scripts/raycast-search-fallbacks-proof-scene.mjs",
+    "sha256": "e408ad7c8ecc453f8a68174477c5d443535130f77cf7dd0f4c583ed0df2fd2d3",
+    "bytes": 16898,
+    "checkedExpressions": [
+      "name: 'Disable', exact: true }).click()",
+      "name: 'Enable', exact: true }).waitFor()",
+      "assert.equal((await selected()).enabled, false)"
+    ]
+  },
+  "selectedPeer": {
+    "id": "26c54693d33a392a112640cae9ae76920c99436fa91299d4a27468a01cd39545",
+    "command": "peer",
+    "digest": "c9e44799931654b95a85b17e55c08f225b79190cf5a7b406dbf8365e7b1c6ece",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "ac81c7c8493db86a002f31013d483b89cfc1c11bd1bc21634891b895049e6902",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 256
+    }
+  },
+  "independentTarget": {
+    "id": "dd7a0dcfa81558c52e529a52a9549c8f62802963d0046e3f662bb73a816209a9",
+    "command": "view",
+    "digest": "71bf841c36a4541acf0ae10ec3f58e2842496f12f0c35de18396488e8bc71264",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "220df7bcba1bf10c0b60663511136571cad7e039a2a1f77fe6a710784425aef3",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 1099
+    }
+  },
+  "retainedOnRestart": true,
+  "otherSelectionPreserved": true
+}

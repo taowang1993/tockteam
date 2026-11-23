@@ -1,0 +1,41 @@
+{
+  "id": "current-installed-command-arguments",
+  "product": "80bb0c87db526446b5c0913500ca93e463fd8620",
+  "controller": "80bb0c87db526446b5c0913500ca93e463fd8620",
+  "receipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-command-arguments-replay.noindex-M8ydRa/accepted-command-arguments/verification.json",
+    "bytes": 9022,
+    "sha256": "a6e183240a72a577c72843180c1d23beb6f30ec31bcbb0f5067b4633e52aedb0"
+  },
+  "originalApp": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-command-arguments-replay.noindex-M8ydRa/accepted-command-arguments/app.json",
+    "sha256": "12421031494c6a7f58c9897958153fbf59e7642b5cc3afadea23a3d40a8f9ac3",
+    "bytes": 44353
+  },
+  "normalExits": 1,
+  "ownedRemaining": 0,
+  "temporaryAppRemoved": true,
+  "sourcePreserved": true,
+  "targets": [
+    "source",
+    "target"
+  ],
+  "peerCommands": [
+    "peer"
+  ],
+  "distinctCatalogIDs": true,
+  "ownedWorkers": 2,
+  "requiredInputBlocked": true,
+  "privateDraftRestored": true,
+  "exactSiblingContext": true,
+  "peerSelectionPreserved": true,
+  "subtitleIsolation": true,
+  "sourceReceipt": {
+    "bytes": 184,
+    "sha256": "323f2252d83bc4f483fce9018930a7580f3301db5af909e24489ef13597d56b8"
+  },
+  "targetReceipt": {
+    "bytes": 297,
+    "sha256": "dd682e989dd2b0c36bf385314fa87bcbfddcad7c381474841dbae33a08d7c1d9"
+  }
+}

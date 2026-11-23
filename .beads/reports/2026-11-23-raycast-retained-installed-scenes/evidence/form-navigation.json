@@ -1,0 +1,68 @@
+{
+  "id": "current-installed-accessible-form-choices-2026-11-22",
+  "product": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+  "receipt": {
+    "path": ".beads/reports/2026-11-22-raycast-installed-submenu-form/proof.json",
+    "bytes": 6750,
+    "sha256": "58c84e623641f5f413747393b7d6891c85dc821b815162b4a6a0c183c2b8d27e"
+  },
+  "originalApp": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Cn5s4X/transition.noindex/result.json",
+    "sha256": "f0a817035bb1042ed8412a373d0c4e68c6756eb6f1dab5f5666a28535f5c23a8",
+    "bytes": 39362
+  },
+  "boundController": {
+    "commit": "e2dbb2dce6c5a9e64d53df7c9c4fc8b370006b36",
+    "path": "scripts/raycast-submenu-form-proof-scene.mjs",
+    "sha256": "fd4adb6b691a2c635c77b2e91aa38c549f880e92b9c2f3f9e22b320257942ef5",
+    "bytes": 23847,
+    "checkedExpressions": [
+      "navigation.push(",
+      "onAction: navigation.pop",
+      "await rootAction('Open Form Details')",
+      "name: 'Back to Form', exact: true",
+      "formDraftPreservedOnBack: true"
+    ]
+  },
+  "formDraftPreservedOnBack": true,
+  "returnFocusPreserved": true,
+  "fields": [
+    "language",
+    "region",
+    "draft",
+    "colors"
+  ],
+  "returnedValues": {
+    "draft": "Preserved Draft 雪",
+    "language": "ja",
+    "colors": [
+      "red",
+      "blue"
+    ],
+    "region": "europe"
+  },
+  "callbackOrder": [
+    {
+      "kind": "search",
+      "value": "No Matching Region 雪"
+    },
+    {
+      "kind": "change",
+      "value": "europe"
+    },
+    {
+      "kind": "search",
+      "value": ""
+    },
+    {
+      "kind": "submit"
+    }
+  ],
+  "normalExits": [
+    {
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "temporaryAppRemoved": true
+}

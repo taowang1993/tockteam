@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+Six previously unlinked requirements have original Mac observations. Desktop coverage is 106 of 131 and installed coverage is 98 of 131. Both installed Open With actions returned to the original command after Back. [Retained Mac checks](../2026-11-23-raycast-retained-installed-scenes/report.md)
+
 The source suite for the signed fallback fix has 7,635 distinct passing cases, 11 skips and three held test files. Its one failing archive case passed at its canonical checkout path. [Fallback source suite](../2026-11-23-raycast-fallback-source-suite/report.md)
 
 The signed Mac app contains the pointer fix. Its renderer matched the tested JavaScript and both 208-file builds matched. [Signed fallback build](../2026-11-23-raycast-fallback-mac-release/report.md)

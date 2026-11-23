@@ -1,0 +1,65 @@
+{
+  "id": "native-open-with-two-chooser-deliveries",
+  "product": "dd16a8202bfbcac5b33066bcd9ed46669111633a",
+  "receipt": {
+    "path": ".beads/reports/2026-11-21-raycast-native-open-with/proof.json",
+    "bytes": 11808,
+    "sha256": "6bbcfd2c26db2f38ac5c6472ca0e8118716249085c68bc792cf0a1adb2ee9d6b"
+  },
+  "originalCheckpoint": {
+    "path": ".beads/reports/2026-11-21-raycast-native-open-with/archive/checks-before-cleanup.json.gz",
+    "sha256": "0451ce7f4f39d8bcaba85ad9fd6fee184c323214034cb2b0a9567258734f7f14",
+    "bytes": 4783,
+    "uncompressedSHA256": "df97a48793f15174ccf85ba05d3624232ff135de817b1990cf70b31c4f98b631"
+  },
+  "boundController": {
+    "commit": "0634db3c3ca7655b9e7e7d63d8e8f3dd3f222fff",
+    "path": "scripts/raycast-owned-application-open-runtime.mjs",
+    "sha256": "763111674cfe5c6ee26ea67e612cab974e4bb5cc63219c1d277bf365f61b5acb",
+    "bytes": 30769,
+    "checkedExpressions": [
+      "name: 'Back', exact: true }).click()",
+      "await page.getByText(status, { exact: true }).waitFor",
+      "steps.push({ title, status, ...verified })"
+    ]
+  },
+  "returnedToCommand": [
+    {
+      "action": "Choose an Application",
+      "visibleAfterBack": "Current Action.OpenWith Succeeded",
+      "sessionId": "06943066-be36-471e-a416-723d11cd1d78",
+      "reply": true
+    },
+    {
+      "action": "Choose an Application (Legacy)",
+      "visibleAfterBack": "Legacy OpenWithAction Succeeded",
+      "sessionId": "06943066-be36-471e-a416-723d11cd1d78",
+      "reply": true
+    }
+  ],
+  "normalExits": [
+    {
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "originalWrapper": {
+    "checksPassed": false,
+    "cleanupPassed": false,
+    "controllerExit": {
+      "code": null,
+      "signal": "SIGKILL"
+    },
+    "monitorError": "spawnSync /bin/ps ETIMEDOUT",
+    "innerTerminalReceiptPresent": false,
+    "originalControllerGroupRetired": true
+  },
+  "recoveredCleanup": {
+    "viewerAbsent": true,
+    "matchingAssociationAbsent": true,
+    "disposableDesktopRemoved": true,
+    "emptyWrapperTempRemoved": true,
+    "sourceBundleVerified": true,
+    "protectedFilesVerified": 17593
+  }
+}
