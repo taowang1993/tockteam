@@ -1,0 +1,26 @@
+✖ signed 39cc SDK worker delivers Detail link then held legacy Open through the real DOM view, without external effects (12986.585708ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12988.494917
+
+✖ failing tests:
+
+test at worker-draft/offline-followup-check.test.mjs:171:1
+✖ signed 39cc SDK worker delivers Detail link then held legacy Open through the real DOM view, without external effects (12986.585708ms)
+  AssertionError [ERR_ASSERTION]: Timed out waiting for signed SDK worker ready
+      at waitFor (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/browser-recovery.noindex-ZrK7ky/worker-draft/offline-followup-check.test.mjs:158:10)
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/browser-recovery.noindex-ZrK7ky/worker-draft/offline-followup-check.test.mjs:308:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }

@@ -1,0 +1,22 @@
+{
+  "schema": "owned-http-open-prepared-reference-readonly-check/v1",
+  "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/browser-recovery.noindex-ZrK7ky/host-draft/runs/http-open-W2bnQr/prepared-copy.json",
+  "sha256": "603ff5a6bfbb623f4cc23b476e08a97e18467a4f9bbca2cb245e5b92b310615b",
+  "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-4cIfFA/transition.noindex/Applications/TockTeam Desktop.app",
+  "appIdentity": {
+    "dev": 16777234,
+    "ino": 669348209,
+    "uid": 501,
+    "mode": 16877
+  },
+  "sourceHead": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "packageResultSha256": "52b9390c3f3df228c7e3b6cc4e21028f7e275e5e1953c9fe9ab665e05622515a",
+  "preparedState": "5b5eec769e47de0482508f7151aaf6df98f139eb89ac2f04bf35fb50b2900c35",
+  "installationRoot": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-4cIfFA",
+  "hostSha256": "22147f3eca4fb86d11247d10f4ac815130a6023e8d93f2ffe2a9f1c013c1da4e",
+  "bundleSha256": "6bb00a8ee07d7508f559f1cf5389a587df9b3a77dce512a55996c9d08138b4c9",
+  "unclaimed": true,
+  "noClaim": true,
+  "noCopy": true,
+  "noHost": true
+}

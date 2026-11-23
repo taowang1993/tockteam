@@ -1,0 +1,115 @@
+{
+  "schema": "owned-http-open-prepared-copy/v1",
+  "sourceHead": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "mainSourceSha256": "dac7f693a1726abed6a10c8cfa9d7c2f13bc9a87a09622d65a92f61f2022a98b",
+  "packageAcceptance": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/package/root-package-acceptance.json",
+    "sha256": "00b439841198d1cac2ec11088c79d9d2712e8a7d47b326e93d2b1c107b60bcd2"
+  },
+  "packageResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-KUIzEL/result.json",
+    "sha256": "52b9390c3f3df228c7e3b6cc4e21028f7e275e5e1953c9fe9ab665e05622515a"
+  },
+  "packageBundleSha256": "6bb00a8ee07d7508f559f1cf5389a587df9b3a77dce512a55996c9d08138b4c9",
+  "hostPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/browser-recovery.noindex-ZrK7ky/host-draft/run-owned-http-open-followup.mjs",
+  "hostSha256": "22147f3eca4fb86d11247d10f4ac815130a6023e8d93f2ffe2a9f1c013c1da4e",
+  "fixture": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/browser-recovery.noindex-ZrK7ky/fixture-draft/owned-http-open-followup-fixture.mjs",
+    "sha256": "c563b0ee93b66657fb6ba32d5bba60a0d3969d07643e871bac81bbd3cf00aeb1"
+  },
+  "runDirectory": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/browser-recovery.noindex-ZrK7ky/host-draft/runs/http-open-W2bnQr",
+  "runDirectoryIdentity": {
+    "dev": 16777234,
+    "ino": 669348179,
+    "uid": 501,
+    "mode": 16832
+  },
+  "receiptPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/browser-recovery.noindex-ZrK7ky/host-draft/runs/http-open-W2bnQr/prepared-copy.json",
+  "cacheIdentity": {
+    "dev": 16777234,
+    "ino": 2089500,
+    "uid": 501,
+    "mode": 16877
+  },
+  "outer": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-4cIfFA",
+  "outerIdentity": {
+    "dev": 16777234,
+    "ino": 669348189,
+    "uid": 501,
+    "mode": 16832
+  },
+  "layout": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-4cIfFA",
+      "identity": {
+        "dev": 16777234,
+        "ino": 669348189,
+        "uid": 501,
+        "mode": 16832
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-4cIfFA/transition.noindex",
+      "identity": {
+        "dev": 16777234,
+        "ino": 669348197,
+        "uid": 501,
+        "mode": 16832
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-4cIfFA/transition.noindex/Applications",
+      "identity": {
+        "dev": 16777234,
+        "ino": 669348198,
+        "uid": 501,
+        "mode": 16832
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-4cIfFA/transition.noindex/Backups",
+      "identity": {
+        "dev": 16777234,
+        "ino": 669348199,
+        "uid": 501,
+        "mode": 16832
+      }
+    }
+  ],
+  "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-4cIfFA/transition.noindex/Applications/TockTeam Desktop.app",
+  "appIdentity": {
+    "dev": 16777234,
+    "ino": 669348209,
+    "uid": 501,
+    "mode": 16877
+  },
+  "asarSha256": "14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909",
+  "preparedReference": {
+    "schema": "private-mac-installation-prepared-reference/v1",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-4cIfFA/transition.noindex/prepared-installation.json",
+    "sha256": "5b5eec769e47de0482508f7151aaf6df98f139eb89ac2f04bf35fb50b2900c35",
+    "identity": {
+      "dev": 16777234,
+      "ino": 669641526,
+      "uid": 501,
+      "mode": 33152,
+      "size": 1546,
+      "mtimeMs": 1795423007901.744,
+      "ctimeMs": 1795423007901.744
+    }
+  },
+  "preparedReferenceFile": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-4cIfFA/transition.noindex/owned-http-open-installation-reference.json",
+    "sha256": "c959c03afe54b05864c23f557b93c3941a6122e8f931ca45208262ea2a4eb394",
+    "identity": {
+      "dev": 16777234,
+      "ino": 669641532,
+      "uid": 501,
+      "mode": 33152,
+      "size": 405,
+      "mtimeNs": "1795423029103910675",
+      "ctimeNs": "1795423029103910675"
+    }
+  },
+  "createdAt": "2026-11-23T08:37:09.114Z"
+}

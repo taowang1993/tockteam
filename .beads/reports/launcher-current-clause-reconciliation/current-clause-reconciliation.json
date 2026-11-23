@@ -4742,6 +4742,24 @@
       },
       "observation": "Current Open and legacy OpenAction each delivered the expected local path to the default browser. Both returned HTTP 200. Only the current action showed its exact callback target.",
       "limit": "The legacy callback observation timed out and the Detail link was not attempted. The original host exited 1 and both owned process groups retired."
+    },
+    "signed-worker-detail-then-gated-legacy-open": {
+      "tier": "signed-worker-and-renderer",
+      "status": "verified-with-in-process-opener",
+      "sourceRevision": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+      "clauses": [
+        19,
+        41,
+        43,
+        85
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-23-raycast-browser-followup/proof.json",
+        "sha256": "be9cbbd09e08a193ea899fb73ba5568c1821dd4e05c968310dac7f706fa89971",
+        "bytes": 12617
+      },
+      "observation": "The rendered Detail link and legacy action reached the test handler in order. A held legacy open produced no callback until release. The worker then recorded the original URL and displayed it in Detail metadata.",
+      "limit": "No system browser or socket ran during the worker check. The separate default-browser follow-up is staged."
     }
   },
   "clauses": [
@@ -6029,7 +6047,9 @@
           "earlier-detail-links"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "signed-worker-detail-then-gated-legacy-open"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -7492,7 +7512,8 @@
         "owned-desktop-workbench-selection-paste-35-2",
         "owned-external-selection-and-paste-native-results",
         "native-open-with-two-chooser-deliveries",
-        "native-browser-current-and-legacy-deliveries"
+        "native-browser-current-and-legacy-deliveries",
+        "signed-worker-detail-then-gated-legacy-open"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -7624,7 +7645,8 @@
         "receipts": []
       },
       "otherReceipts": [
-        "native-open-with-two-chooser-deliveries"
+        "native-open-with-two-chooser-deliveries",
+        "signed-worker-detail-then-gated-legacy-open"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10590,7 +10612,8 @@
         "signed-web-chooser",
         "current-installed-owned-application-open",
         "native-open-with-two-chooser-deliveries",
-        "native-browser-current-and-legacy-deliveries"
+        "native-browser-current-and-legacy-deliveries",
+        "signed-worker-detail-then-gated-legacy-open"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16757,7 +16780,12 @@
       "observedCallbacks": 1,
       "detailLinkAttempted": false,
       "runPassed": false,
-      "cleanupPassed": true
+      "cleanupPassed": true,
+      "twoRouteFollowup": {
+        "signedWorkerEvidence": "signed-worker-detail-then-gated-legacy-open",
+        "actualFollowupVisits": 0,
+        "staged": true
+      }
     }
   }
 }

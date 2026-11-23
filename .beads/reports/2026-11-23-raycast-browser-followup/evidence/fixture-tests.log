@@ -1,0 +1,13 @@
+✔ fixture is exactly legacy OpenAction plus Detail link and creates no marker until exact onOpen acknowledgement (18.104083ms)
+✔ receipt reader distinguishes absence from partial, wrong, linked and non-owner-only records (2.39725ms)
+✔ receipt path and loopback targets reject unowned names, origins, and route shapes (1.518667ms)
+✔ legacy writer refuses a replaced private profile directory (1.666291ms)
+✔ two-route ledger requires Detail first and legacy second, and rejects duplicates, extras, overflow, timeout, and bad close (3.064042ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29.683292

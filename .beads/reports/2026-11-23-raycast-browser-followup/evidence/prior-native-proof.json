@@ -1,0 +1,59 @@
+{
+  "source": "39ccba43d28f6b45ba80b442337dc81c6555726f",
+  "verificationCheckout": "e1d769e2272787424498f895c0530846eecdad81",
+  "started": "2026-11-23T07:44:31.288Z",
+  "finished": "2026-11-23T07:47:43.002Z",
+  "passed": false,
+  "fixture": "2a17070170b53953cfc93b52a233b9a62a68ee28a26b5e99ab1b72d45e8b7819",
+  "routeResults": [
+    {
+      "name": "Action.Open",
+      "route": "current-open",
+      "sent": true,
+      "received": 200,
+      "exactOnOpenTargetObserved": true
+    },
+    {
+      "name": "OpenAction",
+      "route": "legacy-open",
+      "sent": true,
+      "received": 200,
+      "exactOnOpenTargetObserved": false,
+      "workerCallbackExecution": "unknown"
+    },
+    {
+      "name": "Detail.Metadata.Link",
+      "route": "detail-link",
+      "sent": false,
+      "received": null
+    }
+  ],
+  "failure": "wait-legacy-callback-acknowledgement",
+  "detail": "callback-acknowledgement-timeout",
+  "cleanup": {
+    "hostGroupRetired": true,
+    "appGroupRetired": true,
+    "profileRemoved": true,
+    "copyRemoved": true,
+    "receiverClosed": true,
+    "normalQuit": false
+  },
+  "evidence": {
+    "evidence/native.json": {
+      "bytes": 10021,
+      "sha256": "57b6377ee3bbf96bbd1f6b82e5df75d724d0f25b5f825fc667f70f2d27ccba47"
+    },
+    "evidence/staging.json": {
+      "bytes": 4367,
+      "sha256": "86e140aa03d9030430bdde297c924623cd3c6b0ee10396ac9993a7a9461c147c"
+    },
+    "evidence/terminal.json": {
+      "bytes": 1298,
+      "sha256": "dd821a56dc7b7cde8ac41c2d5b06dc2b2ef4aa2691244129ca21b3f1942878ae"
+    },
+    "evidence/route-phases.json": {
+      "bytes": 807,
+      "sha256": "95a19beb732476429369f7600966ddb4e33b124c8477e428611012615f073838"
+    }
+  }
+}

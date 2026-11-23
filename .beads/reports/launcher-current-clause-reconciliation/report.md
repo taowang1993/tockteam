@@ -2,6 +2,8 @@
 
 ## November 23, 2026
 
+The signed worker completed the Detail link, then recorded and displayed the exact legacy Open target after the test handler finished. The two-page Mac check has a prepared copy. [Detail and legacy callback check](../2026-11-23-raycast-browser-followup/report.md)
+
 On signed 39ccba43, the default browser requested the current and legacy Open pages. The receiver served both with HTTP 200. The current callback was visible. The test timed out looking for the legacy callback before it clicked the Detail link. The new observations bring desktop scene coverage to 91 clauses and installed scene coverage to 84. [Browser delivery results](../2026-11-23-raycast-browser-open-deliveries/report.md)
 
 A first-party command in the normal signed installation preserved the selected result during search composition and cancellation, updated after commit, and showed two visible list paragraphs and the corrected inline code before and after Finish Loading. All 59 observed processes exited and the temporary app and profile were removed. [Installed Mac check](../2026-11-23-raycast-installed-search-and-detail/report.md)

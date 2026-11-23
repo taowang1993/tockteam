@@ -1,0 +1,27 @@
+{
+  "schema": "owned-http-open-staging-preflight/v1",
+  "checkoutHead": "e1d769e2272787424498f895c0530846eecdad81",
+  "reportPaths": 41,
+  "pinnedReferencePaths": 1,
+  "documentationAndReportPaths": 42,
+  "packageAcceptanceSha256": "00b439841198d1cac2ec11088c79d9d2712e8a7d47b326e93d2b1c107b60bcd2",
+  "packageResultSha256": "52b9390c3f3df228c7e3b6cc4e21028f7e275e5e1953c9fe9ab665e05622515a",
+  "hostSha256": "22147f3eca4fb86d11247d10f4ac815130a6023e8d93f2ffe2a9f1c013c1da4e",
+  "stagedNodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+  "checkedHostArguments": true,
+  "playwright": [
+    {
+      "name": "playwright",
+      "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+      "version": "1.65.0-alpha-2026-10-30",
+      "sha256": "fe3c6792e66cbf7277d6da6d744afe78db8cfa12138129b6eaa3a83cc1d2da37"
+    },
+    {
+      "name": "playwright-core",
+      "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright-core/1.65.0-alpha-2026-10-30/b247dbe3d0ec2f7b8bca774ffbbf3ebe0d504be8e4f4bd9639d3fc51c3b24263/node_modules/playwright-core/package.json",
+      "version": "1.65.0-alpha-2026-10-30",
+      "sha256": "29b0cb546167aafa439b2a62e4af8caad9f61fce428d34a43b144ce07d69070f"
+    }
+  ],
+  "validationOnly": true
+}

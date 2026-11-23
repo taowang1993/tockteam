@@ -1,0 +1,35 @@
+{
+  "originalResult": "2026-11-23T08:26:02.890Z",
+  "sourceBundle": {
+    "schemaVersion": 1,
+    "sha256": "6bb00a8ee07d7508f559f1cf5389a587df9b3a77dce512a55996c9d08138b4c9",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102484391
+  },
+  "currentBundle": {
+    "schemaVersion": 1,
+    "sha256": "6bb00a8ee07d7508f559f1cf5389a587df9b3a77dce512a55996c9d08138b4c9",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102484391
+  },
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-koMeM2",
+  "recovery": "content-verified removal of the uniquely named aborted run; no preparation reference recreated",
+  "noOriginalInodeReceipt": true,
+  "originalHostStarted": false,
+  "start": "2026-11-23T08:21:02.319Z",
+  "end": "2026-11-23T08:26:02.890Z",
+  "observedRootInode": 669052813,
+  "observedAppInode": 669052851,
+  "entries": 293015,
+  "regularFilesSingleLink": true,
+  "allChangeTimesInOriginalWindow": true,
+  "extraPaths": 0,
+  "removedEntries": 293015,
+  "privateRootRemoved": true,
+  "producerPresent": true,
+  "completed": "2026-11-23T08:45:40.734Z"
+}
