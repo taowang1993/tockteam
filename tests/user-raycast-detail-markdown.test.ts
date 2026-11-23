@@ -39,6 +39,14 @@ test('Detail readers receive nested emphasis, literal inline code and a real har
   assert.ok(region.querySelector('[data-slot="detail-text"]')?.textContent?.includes('& escaped *star*.'))
   assert.equal(region.querySelectorAll('script, img, a, iframe, svg').length, 0)
 })
+for (const [name, ending] of [['LF', '\n'], ['CRLF', '\r\n'], ['CR', '\r']] as const) {
+  test(`Detail converts ${name} to a single space inside inline code`, async t => {
+    const markdown = '`left  ' + ending + 'right`\n\n```\nleft  \nright\n```'
+    const detail = await show(t, markdown)
+    assert.equal(detail.querySelector('p > code')?.textContent, 'left   right')
+    assert.equal(detail.querySelector('pre > code')?.textContent, 'left  \nright\n')
+  })
+}
 test('Detail readers can follow quoted ordered lists with nested bullet items and the original start', async t => {
   const region = await show(t, '> 3. First\n>    - Nested\n> 4. Second')
   assert.ok(region)

@@ -91,7 +91,7 @@ export function renderUserRaycastDetailMarkdown(document: Document, markdown: st
         element.setAttribute('start', String(node.start))
       }
     }
-    if (node.type === 'inlineCode') element.textContent = node.value ?? ''
+    if (node.type === 'inlineCode') element.textContent = (node.value ?? '').replace(/\r\n|[\r\n]/g, ' ')
     for (const child of children) append(element, child, tightChildren)
     parent.appendChild(element)
   }
