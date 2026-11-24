@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 121,
-    "clausesWithBoundInstalledScene": 118
+    "clausesWithBoundDesktopScene": 122,
+    "clausesWithBoundInstalledScene": 119
   },
   "sourceGate": {
     "merged": {
@@ -5422,6 +5422,21 @@
       },
       "observation": "The installed current and legacy actions each moved one original file. Both files were restored through a user-approved background move and matched their original file identities and contents.",
       "limit": "Finder Put Back, the three-file API batch and showInFinder were unverified at this checkpoint. The original installed app was stopped after its Finder wait timed out."
+    },
+    "installed-command-tool-and-provider-admission": {
+      "tier": "installed",
+      "status": "partial",
+      "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [
+        125
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-entry-point-admission/proof.json",
+        "sha256": "7ecf6b04c92f0cdd395e62e7037784f88e621ebe6fde4561100b21d2c3873e5a",
+        "bytes": 4079
+      },
+      "observation": "The ordinary command opened. Both manifest-only entry points remained out of installed command search and an app-redirect OAuth request returned the local registration error.",
+      "limit": "Prebuilt fixture and one redirect method. Source building and remote provider authentication have separate evidence."
     }
   },
   "clauses": [
@@ -14717,12 +14732,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-command-tool-and-provider-admission"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-command-tool-and-provider-admission"
+        ]
       },
       "otherReceipts": [],
       "exclusion": true,

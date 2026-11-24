@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+Clause 125 now has installed evidence for ordinary command discovery, exclusion of tool and AI provider entries, and local refusal of an app-redirect OAuth request. Desktop observations cover 122 of 131 clauses and installed observations cover 119. [Installed command check](../2026-11-24-raycast-installed-entry-point-admission/report.md)
+
 Both original files moved by the installed current and legacy Trash actions were recovered with matching identities and contents. This supplies the first verified recovery for clause 86. Desktop observations now cover 121 of 131 clauses and installed observations cover 118. [Recovery report](../2026-11-24-raycast-verified-trash-restoration/report.md)
 
 The two native **Open With** actions returned private application replies at revisions 1 and 5. Each reply matched its request ID and returned four fields for the test viewer. Clause 83 now includes these installed observations. The running app’s freeze, size-limit enforcement and pending-read cancellation checks remain open. Desktop observations cover 120 of 131 clauses and installed observations cover 117. [Original Mac check](../2026-11-21-raycast-native-open-with/report.md)

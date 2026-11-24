@@ -1,0 +1,27 @@
+{
+  "tag": "entrypoint-admission-original",
+  "package": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/package-result.json",
+  "packageHash": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+  "fixture": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-entrypoint-admission.noindex-kK8B4X48/reviewed-scene.mjs",
+  "fixtureHash": "e9882b17706699df73759298ce025f6c46b7abe2bb6d85bbe1e480b52de8af9b",
+  "config": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-entrypoint-admission.noindex-kK8B4X48/entrypoint-admission-original-config.json",
+    "sha256": "1cad53508f5c73ee37d82884edfe4ce8475d5f64e2fa2a6058e603e9360fc85c"
+  },
+  "worker": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-entrypoint-admission-original.mjs",
+    "sha256": "4c511e97c73dbf536ce87063969ef41780969a37aca944878b2e362c38eb0e00"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/supervise-entrypoint-admission-original.mjs",
+    "sha256": "6444b9be51beab8bc4d543f9e868b8818a58d225cb7238c4d067bc624cdd2f31"
+  },
+  "archive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-entrypoint-admission.noindex-kK8B4X48/archive-entrypoint-admission-original.mjs",
+    "sha256": "a7a5b1bfdb95f5d15f5c9563fe3e67859e098851646e944f2b62e8a814257a14"
+  },
+  "sealed": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-entrypoint-admission.noindex-kK8B4X48/input-bindings-entrypoint-admission-original.json",
+    "sha256": "9ffc67320b2ae993d9b8e5dc2c359d5a1ca3cd5cd318b9ccee7d2ab6b72ca0a0"
+  }
+}

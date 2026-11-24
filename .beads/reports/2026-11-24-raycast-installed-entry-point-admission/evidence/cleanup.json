@@ -1,0 +1,24 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-entrypoint-admission.noindex-kK8B4X48/entrypoint-admission-original-completed/transition.noindex/result.json",
+  "resultSHA256": "14144c86fbb31601713ede5e16e0cf5d249d1607cb157fd8915cf6086792ef01",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-entrypoint-admission-original-pbCyfn/session.json",
+  "outerSHA256": "67dfdf75935911055a8151e19d71dd22c35c1c7410fdf81d9f9a1eeaf67b91ef",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 217,
+  "observedInside": 74,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1384,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-entrypoint-admission.noindex-kK8B4X48/entrypoint-admission-original-completed/transition.noindex",
+  "images": [
+    "entrypoint-admission-ready.png"
+  ]
+}

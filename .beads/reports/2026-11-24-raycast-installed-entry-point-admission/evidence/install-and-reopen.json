@@ -1,0 +1,157 @@
+{
+  "fixture": {
+    "schema": "owned-entrypoint-admission-fixture/v1",
+    "identity": {
+      "extensionId": "entrypoint-admission-proof",
+      "command": "show",
+      "title": "Entry Point Admission Check"
+    },
+    "author": "TockTeam First-Party Fixture",
+    "manifestSha256": "48e1243a61956ee23b0ed72b9011a3f8e69899d9c4c3e0217a57037943e29ab8",
+    "files": {
+      "package.json": {
+        "bytes": 499,
+        "sha256": "48e1243a61956ee23b0ed72b9011a3f8e69899d9c4c3e0217a57037943e29ab8"
+      },
+      "show.js": {
+        "bytes": 1100,
+        "sha256": "11acaf294e2764e74842fa222b52a050293db87757f54eb13d26a594097dbf8e"
+      },
+      "private-tool-check.js": {
+        "bytes": 158,
+        "sha256": "2e8c1bfd55e4ef75e421cf8ae0edf13d30da526934646661c957c1307bfe1ab8"
+      },
+      "private-provider-check.js": {
+        "bytes": 167,
+        "sha256": "7d8ec65f4d9faad74787cff361d67fa1920db5db4a5d1debef26b4b7ee3c0fcc"
+      }
+    },
+    "declarations": {
+      "tools": [
+        "private-tool-check"
+      ],
+      "modelProvider": "private-provider-check.js"
+    },
+    "expectedInventoryCommands": [
+      "show"
+    ],
+    "oauth": {
+      "redirectMethod": "app",
+      "endpoint": "https://example.invalid/authorize",
+      "clientId": "entrypoint-check",
+      "scope": "read",
+      "expectedError": "OAuth provider registration is unavailable"
+    }
+  },
+  "identity": {
+    "extensionId": "entrypoint-admission-proof",
+    "command": "show",
+    "title": "Entry Point Admission Check",
+    "installationId": "f2d8320006de960f8ef4a28315610631b4f0a2aa7f8d1400df7dffc19bf82e43",
+    "digest": "586d81aa43e137410e81429f745f8bcec9f059003b0510826f4b390af9ea1983",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "65798ff77519fc25d451ae21a3927837f08d39130795b2f12875c743b50c519c",
+      "files": 4,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 1924
+    }
+  },
+  "setup": {
+    "catalogPrepared": true,
+    "catalogApproved": true,
+    "commandEnabled": true,
+    "catalogReopened": true,
+    "inventoryCommandNames": [
+      "show"
+    ],
+    "manifestAfterReopen": {
+      "name": "entrypoint-admission-proof",
+      "title": "Entry Point Admission Check",
+      "author": "TockTeam First-Party Fixture",
+      "version": "1.0.0",
+      "commands": [
+        {
+          "name": "show",
+          "title": "Entry Point Admission Check",
+          "mode": "view"
+        }
+      ],
+      "tools": [
+        {
+          "name": "private-tool-check",
+          "title": "Private Tool Check"
+        }
+      ],
+      "ai": {
+        "modelProvider": "private-provider-check.js",
+        "instructions": "Local entry-point admission fixture."
+      }
+    },
+    "markerFilesPreserved": [
+      "private-tool-check.js",
+      "private-provider-check.js"
+    ],
+    "importOrExecutionRequested": false,
+    "oauthAuthorizationRequestOnly": true,
+    "authorizeCalled": false,
+    "tokenMethodsCalled": false,
+    "externalNetworkRequested": false,
+    "selectedIdBefore": "legacy",
+    "selectedIdAfter": "f2d8320006de960f8ef4a28315610631b4f0a2aa7f8d1400df7dffc19bf82e43",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "65798ff77519fc25d451ae21a3927837f08d39130795b2f12875c743b50c519c",
+      "files": 4,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 1924
+    },
+    "fixtureRootIdentity": {
+      "dev": 16777234,
+      "ino": 692125337,
+      "mode": 16832
+    },
+    "userDataIdentity": {
+      "dev": 16777234,
+      "ino": 692125338,
+      "mode": 16832
+    }
+  },
+  "production": {
+    "buildReceipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/receipts-cow/accepted-build-input.json",
+      "sha256": "e6a8001d3ec033fa41182edd40eedef3483e597a54cabe5b891d96a7ce89cab3"
+    },
+    "sourceArchiveReceipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/receipts-cow/prepared.json",
+      "sha256": "86ae72b46cfe77c6acb09cf6717bcf321defa5e040cb62ec3795b9071535ea41"
+    },
+    "packageResult": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/package-result.json",
+      "sha256": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4"
+    },
+    "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+    "sourceRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/source-export-cow",
+    "catalogSource": {
+      "entry": "src/user-raycast-catalog.ts",
+      "pinnedFiles": 101,
+      "productCommit": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815"
+    },
+    "signedApiModule": {
+      "path": "dist/user-raycast/api.mjs",
+      "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+    },
+    "packageIdentity": {
+      "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app",
+      "asar": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "bundleSha256": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063"
+    },
+    "oauth": {
+      "redirectMethod": "app",
+      "expectedError": "OAuth provider registration is unavailable",
+      "noAuthorizeOrTokenOperation": true
+    }
+  }
+}

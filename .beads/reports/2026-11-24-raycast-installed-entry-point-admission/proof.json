@@ -1,0 +1,134 @@
+{
+  "package": {
+    "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+    "version": "0.1.14",
+    "packageReceipt": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+    "bundle_sha256": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+    "signature": "macOS ad hoc"
+  },
+  "fixture": {
+    "extensionId": "entrypoint-admission-proof",
+    "command": "show",
+    "title": "Entry Point Admission Check",
+    "installationId": "f2d8320006de960f8ef4a28315610631b4f0a2aa7f8d1400df7dffc19bf82e43",
+    "digest": "586d81aa43e137410e81429f745f8bcec9f059003b0510826f4b390af9ea1983",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "65798ff77519fc25d451ae21a3927837f08d39130795b2f12875c743b50c519c",
+      "files": 4,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 1924
+    }
+  },
+  "ordinaryCommandOpened": true,
+  "commands": [
+    "show"
+  ],
+  "manifest": {
+    "tools": [
+      "private-tool-check"
+    ],
+    "modelProvider": "private-provider-check.js"
+  },
+  "searches": [
+    {
+      "term": "private-tool-check",
+      "rendered": [],
+      "resultSetId": "launcher-results:5",
+      "rows": [],
+      "error": null
+    },
+    {
+      "term": "private-provider-check",
+      "rendered": [],
+      "resultSetId": "launcher-results:7",
+      "rows": [],
+      "error": null
+    },
+    {
+      "term": "Entry Point Admission Check",
+      "rendered": [
+        "user-raycast:f2d8320006de960f8ef4a28315610631b4f0a2aa7f8d1400df7dffc19bf82e43:show"
+      ],
+      "resultSetId": "launcher-results:9",
+      "rows": [
+        {
+          "id": "user-raycast:f2d8320006de960f8ef4a28315610631b4f0a2aa7f8d1400df7dffc19bf82e43:show",
+          "name": "Entry Point Admission Check",
+          "sourceExtension": "User Extensions"
+        }
+      ],
+      "error": null
+    }
+  ],
+  "returnedAfterBack": [],
+  "localRefusal": "Local OAuth refusal: OAuth provider registration is unavailable",
+  "authorizeOrTokenMethodCalled": false,
+  "scope": "A locally built first-party extension installed in the signed app. The source-builder filter is separately source-tested. No remote OAuth or Linear credentials were exercised.",
+  "session": {
+    "closed": 217,
+    "inside": 74,
+    "children": 1,
+    "normalQuit": {
+      "code": 0,
+      "signal": null
+    },
+    "zeroFocusedWindowsAtBothChecks": true,
+    "removedProfileEntries": 1384
+  },
+  "cleanup": {
+    "appRemoved": true,
+    "profileRemoved": true,
+    "temporaryDirectoryRemoved": true,
+    "remaining": 0
+  },
+  "scene": "d18a897ca16e51d6de6ca35de2f50a0e36e6a12550e06a30411893222bf7921c",
+  "evidence": [
+    {
+      "path": "evidence/installed-result.json",
+      "sha256": "14144c86fbb31601713ede5e16e0cf5d249d1607cb157fd8915cf6086792ef01",
+      "bytes": 35368
+    },
+    {
+      "path": "evidence/scene.json",
+      "sha256": "d18a897ca16e51d6de6ca35de2f50a0e36e6a12550e06a30411893222bf7921c",
+      "bytes": 3890
+    },
+    {
+      "path": "evidence/install-and-reopen.json",
+      "sha256": "eaead6d9680ddba2fae0539576768a6fec3f5cf23173057a9453aa7ea071151a",
+      "bytes": 5752
+    },
+    {
+      "path": "evidence/cleanup.json",
+      "sha256": "20a4d9d4601397e6226c46c5a1d5c4e80eda487737a1a422e352bedc25390d8e",
+      "bytes": 1182
+    },
+    {
+      "path": "evidence/supervisor.json",
+      "sha256": "67dfdf75935911055a8151e19d71dd22c35c1c7410fdf81d9f9a1eeaf67b91ef",
+      "bytes": 34553
+    },
+    {
+      "path": "evidence/binding.json",
+      "sha256": "f359b302ec90386914848d7e70976f612c80109e8effd46d7878756386e2f764",
+      "bytes": 2062
+    },
+    {
+      "path": "evidence/fixture.mjs",
+      "sha256": "3e7ae869adb3f00f7d09647968a3a57464c5cd1a7c75b7452ea3a37fba9f3b9d",
+      "bytes": 17130
+    },
+    {
+      "path": "evidence/observer.mjs",
+      "sha256": "c04b475d54a89f2881c9cc1d9f3ffe9b8b249902fd0eeac72849994233b2f473",
+      "bytes": 5411
+    },
+    {
+      "path": "images/entrypoint-admission-ready.png",
+      "sha256": "7410c7ee930953e1fcfbdf8ff622c42f929ed7a7a247a5f81de8b0c67c1aaf65",
+      "bytes": 460924
+    }
+  ]
+}

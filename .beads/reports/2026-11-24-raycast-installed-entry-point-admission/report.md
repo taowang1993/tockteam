@@ -1,0 +1,7 @@
+# Extension Entry Points in the Installed Mac App
+
+The signed TockLauncher app opened **Entry Point Admission Check** from search. Its manifest declared an ordinary command, a tool and an AI model provider. Only the ordinary command appeared in the installed command list. Searching for each of the other two names returned zero entries from this extension. Returning to the original search found the command again. [Search results](evidence/scene.json) · [Installed manifest](evidence/install-and-reopen.json)
+
+The command called the SDK to create an OAuth request with an app redirect. The SDK returned “OAuth provider registration is unavailable” to the running command. The check called no authorization or token method and used no account. This tests the local refusal in a prebuilt first-party extension. The source-build filter and remote provider flows have separate records and acceptance criteria. [Screenshot](images/entrypoint-admission-ready.png) · [Fixture](evidence/fixture.mjs)
+
+The test used version 0.1.14 at product commit 0a3fbf12. The screenshot is the app’s emulated dark theme at 1512 × 949 CSS pixels and 2× resolution. Both focus checks found zero focused test windows. Back retired the command, the app exited normally, and all 217 observed processes exited. The temporary app and profile were removed. [Installed run](evidence/installed-result.json) · [Cleanup](evidence/cleanup.json)
