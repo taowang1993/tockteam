@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+The signed OAuth runtime recovered synthetic credentials in a fresh command, distinguished a rejected removal from success, cleaned up on uninstall and closed a pending callback listener when its command ended. [OAuth recovery](../2026-11-25-raycast-signed-oauth-recovery/report.md)
+
 On signed `0a3fbf12`, both saved confirmation answers and their SDK callbacks survived restart. Resetting one command preserved both sibling answers. [Installed confirmation recall](../2026-11-25-raycast-installed-confirmation-recall/report.md)
 
 One installed extension call moved three files to macOS Trash, and all three returned to their original paths with matching identities and contents. The recorder exited 1 after acknowledging the action. [Three-file Trash and recovery](../2026-11-25-raycast-verified-trash-batch/report.md)

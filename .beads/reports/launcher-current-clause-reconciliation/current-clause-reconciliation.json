@@ -5499,6 +5499,23 @@
       },
       "observation": "Both remembered answers and their matching SDK callbacks survived a full restart. Settings reset only the selected command. The sibling kept both answers.",
       "limit": "Production storage seeded the private answers. Physical modal focus, checkbox interaction and VoiceOver remain open."
+    },
+    "signed-oauth-owner-cancel-cold-recovery-and-removal": {
+      "tier": "signed-runtime-with-simulated-provider",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [
+        106,
+        107,
+        108
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-signed-oauth-recovery/proof.json",
+        "sha256": "242329a7bbbb97798f628821e43ccd9e55467f348d6f2602a739ef0ff3191c3c",
+        "bytes": 3727
+      },
+      "observation": "Closing a pending owner stopped its callback listener. A fresh command recovered synthetic tokens. Refused removal preserved them, authorized removal cleared them and uninstall removed the local credential state.",
+      "limit": "Test codec and provider. Live Linear cleanup, provider revocation, actual Keychain and installed desktop OAuth stay open."
     }
   },
   "clauses": [
@@ -13329,7 +13346,8 @@
         "receipts": []
       },
       "otherReceipts": [
-        "signed-oauth-loopback"
+        "signed-oauth-loopback",
+        "signed-oauth-owner-cancel-cold-recovery-and-removal"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13439,7 +13457,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "signed-oauth-owner-cancel-cold-recovery-and-removal"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -13510,7 +13530,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "signed-oauth-owner-cancel-cold-recovery-and-removal"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],

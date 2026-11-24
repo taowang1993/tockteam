@@ -1,0 +1,88 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "packageReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/package-result.json",
+    "sha256": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+    "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+    "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app",
+    "signatureVerified": true,
+    "installed": false,
+    "launched": false
+  },
+  "hostSource": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/receipts-cow/prepared.json",
+    "sha256": "86ae72b46cfe77c6acb09cf6717bcf321defa5e040cb62ec3795b9071535ea41",
+    "sourceRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/source-export-cow",
+    "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+    "closureFiles": 112
+  },
+  "worker": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/oauth-runtime-probe.noindex-F68FM8/run-current-private-oauth-runtime-v2.mjs",
+    "sha256": "92e0c8eeb884c58d745ff418a89cd3a8d3128d22fc6a3109fd7f2b8c273de652"
+  },
+  "sdkCommandExecutions": 5,
+  "processesObserved": 7,
+  "commandProcessesMatchedBySupervisor": 3,
+  "productionManagerRetiredAllCommands": true,
+  "observations": {
+    "seed": {
+      "renderedMarker": "Synthetic Credentials Stored",
+      "childPid": 54517
+    },
+    "restore": {
+      "renderedMarker": "Cold Credential Read Matched",
+      "childPid": 54542
+    },
+    "refuse-cleanup": {
+      "renderedMarker": "OAuth credentials are unavailable",
+      "childPid": 54557,
+      "syntheticCredentialsPreserved": true,
+      "refusalCause": "Fixture deliberately supplied a false currentness predicate to the credential provider"
+    },
+    "cleanup": {
+      "renderedMarker": "Local Credential Removal Succeeded",
+      "childPid": 54566,
+      "credentialStoreEmpty": true
+    },
+    "cancellation": {
+      "childPid": 54575,
+      "malformedCallbackStatus": 404,
+      "presenterAbortedByOwnerRetirement": true,
+      "callbackListenerClosed": true
+    },
+    "uninstall": {
+      "syntheticCredentialStateRemoved": true,
+      "noProviderRevocationRequested": true
+    }
+  },
+  "scope": {
+    "syntheticProviderOnly": true,
+    "syntheticCredentialsOnly": true,
+    "loopbackOnly": true,
+    "keychain": false,
+    "foreground": false,
+    "gui": false,
+    "nativeProviderRevocation": false
+  },
+  "storageCodec": "Reversible test codec for synthetic values only",
+  "cleanup": {
+    "allManagerChildPidsRetired": true,
+    "privateFixtureRootCreated": true,
+    "privateFixtureRootRemoved": true
+  },
+  "limits": [
+    "The credential provider was deliberately given a false currentness predicate in the rejection case.",
+    "The presenter and provider were synthetic. Live provider approval, actual credential encryption and provider revocation remain unverified.",
+    "The check ran the signed extension runtime and matching production Manager outside the installed desktop UI."
+  ],
+  "evidence": {
+    "evidence/runtime.json": {
+      "sha256": "f63bd3472dbf615287de3abf95fd829caca76dcc7846d3e725233457e1ae3a7f",
+      "bytes": 4255
+    },
+    "evidence/processes.json": {
+      "sha256": "16d02dd4fc633c34760cbd8c47ea8a0dfaf3be81c6132900c48aac965b34137b",
+      "bytes": 3169
+    }
+  }
+}

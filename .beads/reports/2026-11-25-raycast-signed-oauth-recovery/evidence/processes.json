@@ -1,0 +1,78 @@
+{
+  "phase": "check-current-oauth-recovery",
+  "configDigest": "6c85afb0a8fe08346f471053e1827363f85a53fd506fcd8ac415c78546d003c6",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/oauth-runtime-probe.noindex-F68FM8/run-current-private-oauth-runtime-v2.mjs",
+  "workerSha256": "92e0c8eeb884c58d745ff418a89cd3a8d3128d22fc6a3109fd7f2b8c273de652",
+  "arguments": [],
+  "started": "2026-11-24T21:35:04.084Z",
+  "ended": "2026-11-24T21:35:06.313Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-check-current-oauth-recovery-8QvBhX",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-check-current-oauth-recovery-8QvBhX/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 7,
+  "actors": [
+    {
+      "pid": 54501,
+      "ppid": 54492,
+      "pgid": 54501,
+      "start": "Wed Nov 25 05:35:04 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 54517,
+      "ppid": 54501,
+      "pgid": 54517,
+      "start": "Wed Nov 25 05:35:04 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 54544,
+      "ppid": 54501,
+      "pgid": 54501,
+      "start": "Wed Nov 25 05:35:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 54557,
+      "ppid": 54501,
+      "pgid": 54557,
+      "start": "Wed Nov 25 05:35:05 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 54564,
+      "ppid": 54501,
+      "pgid": 54501,
+      "start": "Wed Nov 25 05:35:05 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 54570,
+      "ppid": 54501,
+      "pgid": 54501,
+      "start": "Wed Nov 25 05:35:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 54575,
+      "ppid": 54501,
+      "pgid": 54575,
+      "start": "Wed Nov 25 05:35:05 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-check-current-oauth-recovery-8QvBhX/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-check-current-oauth-recovery-8QvBhX/stderr.log"
+}
