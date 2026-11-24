@@ -1,0 +1,48 @@
+{
+  "children": [
+    "52349:Wed Nov 25 05:28:08 2026",
+    "52778:Wed Nov 25 05:28:10 2026"
+  ],
+  "observations": [
+    {
+      "name": "show",
+      "answers": [
+        true,
+        false
+      ],
+      "visible": [
+        "Saved answers were true, false.",
+        "Callbacks were first primary, second dismiss."
+      ],
+      "actor": "52349:Wed Nov 25 05:28:08 2026"
+    },
+    {
+      "name": "peer",
+      "answers": [
+        false,
+        true
+      ],
+      "visible": [
+        "Saved answers were false, true.",
+        "Callbacks were first dismiss, second primary."
+      ],
+      "actor": "52778:Wed Nov 25 05:28:10 2026"
+    }
+  ],
+  "reset": {
+    "command": "show",
+    "feedback": "Saved confirmation choices were reset for this command.",
+    "values": {
+      "show": [
+        null,
+        null
+      ],
+      "peer": [
+        false,
+        true
+      ]
+    }
+  },
+  "reopened": true,
+  "additionalPages": 0
+}

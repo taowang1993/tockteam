@@ -1,0 +1,38 @@
+{
+  "fixture": {
+    "extensionId": "confirmation-recall-proof",
+    "command": "show",
+    "title": "Check Saved Confirmation Choices",
+    "installationId": "1c752b5d42fb6f8c509b8e358f50f0ef672e66f99b1a2980fdbc777bc97b8175",
+    "digest": "cd56766a0b78ef886a1d23d3aa0541ab6453b2bc1933b63937dbc1bb76dd519c",
+    "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+    "seededVia": "UserRaycastInstall.confirmationChoices",
+    "members": {
+      "package.json": "20da023c11147075a2d7ee439e859733968e9711623fa608dda717cd6f08e92f",
+      "show.js": "60fd395392cba33447bf9f8a7cc5faee32d8f977382c7381e98675a61a8cd6d7",
+      "peer.js": "60fd395392cba33447bf9f8a7cc5faee32d8f977382c7381e98675a61a8cd6d7"
+    }
+  },
+  "seed": {
+    "show": [
+      true,
+      false
+    ],
+    "peer": [
+      false,
+      true
+    ]
+  },
+  "afterReset": {
+    "show": [
+      null,
+      null
+    ],
+    "peer": [
+      false,
+      true
+    ]
+  },
+  "appStarted": false,
+  "commandsExecuted": 0
+}

@@ -1,0 +1,27 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-confirmation-recall.noindex-b3hbT4/installed-confirmation-recall-completed/transition.noindex/result.json",
+  "resultSHA256": "ce4bea83449fbda9d0a5ef2928a9ec62453304366993982377f426752678b12e",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-installed-confirmation-recall-wQ7tpw/session.json",
+  "outerSHA256": "f596f24dd2dbb51801bb95ce406bc4373a1cc5a61ba40d71c1ceca209765691b",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 259,
+  "observedInside": 137,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1390,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-confirmation-recall.noindex-b3hbT4/installed-confirmation-recall-completed/transition.noindex",
+  "images": [
+    "confirmation-cold-show.png",
+    "confirmation-reopened-show.png",
+    "confirmation-reset-settings.png",
+    "confirmation-reopened-peer.png"
+  ]
+}

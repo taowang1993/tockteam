@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+On signed `0a3fbf12`, both saved confirmation answers and their SDK callbacks survived restart. Resetting one command preserved both sibling answers. [Installed confirmation recall](../2026-11-25-raycast-installed-confirmation-recall/report.md)
+
 One installed extension call moved three files to macOS Trash, and all three returned to their original paths with matching identities and contents. The recorder exited 1 after acknowledging the action. [Three-file Trash and recovery](../2026-11-25-raycast-verified-trash-batch/report.md)
 
 The first three-file Trash check stopped before search. The recorder now uses the installed command title and the corrected signed copy passed preflight. All three original files were in place afterward. [Command search regression](../2026-11-24-raycast-trash-batch-command-search/report.md)

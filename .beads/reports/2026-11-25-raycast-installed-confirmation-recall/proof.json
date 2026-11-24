@@ -1,0 +1,162 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "bundleSHA256": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+  "packageSHA256": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+  "commandDigest": "cd56766a0b78ef886a1d23d3aa0541ab6453b2bc1933b63937dbc1bb76dd519c",
+  "sourceOfInitialAnswers": "UserRaycastInstall.confirmationChoices",
+  "observations": [
+    {
+      "name": "show",
+      "answers": [
+        true,
+        false
+      ],
+      "visible": [
+        "Saved answers were true, false.",
+        "Callbacks were first primary, second dismiss."
+      ],
+      "actor": "51115:Wed Nov 25 05:27:54 2026"
+    },
+    {
+      "name": "show",
+      "answers": [
+        true,
+        false
+      ],
+      "visible": [
+        "Saved answers were true, false.",
+        "Callbacks were first primary, second dismiss."
+      ],
+      "actor": "52349:Wed Nov 25 05:28:08 2026"
+    },
+    {
+      "name": "peer",
+      "answers": [
+        false,
+        true
+      ],
+      "visible": [
+        "Saved answers were false, true.",
+        "Callbacks were first dismiss, second primary."
+      ],
+      "actor": "52778:Wed Nov 25 05:28:10 2026"
+    }
+  ],
+  "reset": {
+    "command": "show",
+    "feedback": "Saved confirmation choices were reset for this command.",
+    "values": {
+      "show": [
+        null,
+        null
+      ],
+      "peer": [
+        false,
+        true
+      ]
+    }
+  },
+  "launches": 2,
+  "normalExits": 2,
+  "distinctCommandChildren": 3,
+  "focusedWindowsAtCheckpoints": 0,
+  "additionalRendererPages": 0,
+  "images": [
+    {
+      "file": "confirmation-cold-show.png",
+      "sha256": "2ca0ae752097f560f3965e0b7340ff754d6ee874fbbefbe3f1ce65de08abd386",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "file": "confirmation-reopened-show.png",
+      "sha256": "2ca0ae752097f560f3965e0b7340ff754d6ee874fbbefbe3f1ce65de08abd386",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "file": "confirmation-reset-settings.png",
+      "sha256": "8d89aeb78d6692e74dacc122b4d1ed7c2b777ac4bbc3b2f9b493f9524c43a56a",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "file": "confirmation-reopened-peer.png",
+      "sha256": "cb21c8a472a75cd71b1879e454b9f35988d0b82b2465ac986e0b72be0237c0b4",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "raw": {
+    "installedRunSha256": "ce4bea83449fbda9d0a5ef2928a9ec62453304366993982377f426752678b12e",
+    "outerSessionSha256": "f596f24dd2dbb51801bb95ce406bc4373a1cc5a61ba40d71c1ceca209765691b"
+  },
+  "clean": {
+    "observedProcesses": 259,
+    "remaining": 0,
+    "temporaryAppRemoved": true,
+    "privateProfileRemoved": true
+  },
+  "limits": [
+    "Initial private choices were seeded through production storage.",
+    "Physical interaction with the remember checkbox, focus and spoken VoiceOver remain unverified."
+  ],
+  "evidence": {
+    "evidence/cleanup.json": {
+      "bytes": 1288,
+      "sha256": "c83ca439d729a4176017eedb80dbadb80052d1c53f0ed1be9f01c4142bf05007"
+    },
+    "evidence/installed-run.gz": {
+      "bytes": 7593,
+      "sha256": "d53b252561929e3422f8c3dedd12cd917a6de44b2c6eca0853a3e16cce047bd3"
+    },
+    "evidence/observed-processes.gz": {
+      "bytes": 3282,
+      "sha256": "a6bd3e1f6a4c7b7d85c5ac8127ec6eae70cb11aa00690a7357a1d812f54c6b0e"
+    },
+    "evidence/first-launch.json": {
+      "bytes": 413,
+      "sha256": "c39666e8691c4ddd4423f0c25976f3b2e60c3da03d8640f22ce79e019c3c6156"
+    },
+    "evidence/second-launch.json": {
+      "bytes": 941,
+      "sha256": "042aed67cebbb03463155725b84b09dfa91e08eb1b1f1c5f7ac6d3e1e16d997c"
+    },
+    "images/confirmation-cold-show.png": {
+      "bytes": 461435,
+      "sha256": "2ca0ae752097f560f3965e0b7340ff754d6ee874fbbefbe3f1ce65de08abd386"
+    },
+    "images/confirmation-reopened-show.png": {
+      "bytes": 461435,
+      "sha256": "2ca0ae752097f560f3965e0b7340ff754d6ee874fbbefbe3f1ce65de08abd386"
+    },
+    "images/confirmation-reset-settings.png": {
+      "bytes": 720342,
+      "sha256": "8d89aeb78d6692e74dacc122b4d1ed7c2b777ac4bbc3b2f9b493f9524c43a56a"
+    },
+    "images/confirmation-reopened-peer.png": {
+      "bytes": 459928,
+      "sha256": "cb21c8a472a75cd71b1879e454b9f35988d0b82b2465ac986e0b72be0237c0b4"
+    },
+    "evidence/fixture-preflight.json": {
+      "bytes": 980,
+      "sha256": "f998b73258731bc7a25089fdda669e25024d0053e1b8873ec7ed7ab8863bcd2e"
+    },
+    "evidence/prepare.mjs": {
+      "bytes": 5530,
+      "sha256": "35189b0848175e595b6ae199d9a574e553a33e209631431fb0277f99a1ef633e"
+    },
+    "evidence/scene.mjs": {
+      "bytes": 4238,
+      "sha256": "d926462feaedae90fa5cccd21b460dd17fd7cf61b610a8b16d0fd33366c03b5c"
+    }
+  }
+}

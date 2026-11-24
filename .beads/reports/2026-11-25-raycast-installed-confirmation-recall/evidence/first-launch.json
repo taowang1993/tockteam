@@ -1,0 +1,22 @@
+{
+  "children": [
+    "51115:Wed Nov 25 05:27:54 2026"
+  ],
+  "observations": [
+    {
+      "name": "show",
+      "answers": [
+        true,
+        false
+      ],
+      "visible": [
+        "Saved answers were true, false.",
+        "Callbacks were first primary, second dismiss."
+      ],
+      "actor": "51115:Wed Nov 25 05:27:54 2026"
+    }
+  ],
+  "reset": null,
+  "reopened": false,
+  "additionalPages": 0
+}

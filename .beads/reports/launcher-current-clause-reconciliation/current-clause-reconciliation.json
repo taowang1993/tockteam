@@ -5484,6 +5484,21 @@
       },
       "observation": "One public SDK call moved three known files to macOS Trash. All three returned to their original paths with matching identity and contents.",
       "limit": "Finder Put Back and Reveal remain unverified. The recorder exited 1 after the SDK acknowledgement. The app group and private copy and profile were removed during cleanup."
+    },
+    "installed-saved-confirmation-callbacks-and-reset": {
+      "tier": "installed",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [
+        71
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-installed-confirmation-recall/proof.json",
+        "sha256": "824bc4d9ed677133ff30d2be37e0050fe647fd025aa23bda707bc5e30f9401c0",
+        "bytes": 4747
+      },
+      "observation": "Both remembered answers and their matching SDK callbacks survived a full restart. Settings reset only the selected command. The sibling kept both answers.",
+      "limit": "Production storage seeded the private answers. Physical modal focus, checkbox interaction and VoiceOver remain open."
     }
   },
   "clauses": [
@@ -10388,14 +10403,16 @@
         "receipts": [
           "current-signed-finder-presentations",
           "current-installed-confirmation-cancel-session",
-          "current-installed-confirmation-primary-session"
+          "current-installed-confirmation-primary-session",
+          "installed-saved-confirmation-callbacks-and-reset"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
           "current-installed-confirmation-cancel-session",
-          "current-installed-confirmation-primary-session"
+          "current-installed-confirmation-primary-session",
+          "installed-saved-confirmation-callbacks-and-reset"
         ]
       },
       "otherReceipts": [
