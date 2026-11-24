@@ -1,0 +1,22 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-image-values-contract-diagnostic-catalog/transition.noindex/result.json",
+  "resultSHA256": "b77c148669f415a4e25c5105997fe3dacaddae85562531f854acd05556253b38",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/image-values-installed/run-installed-image-values-Juf1u7/session.json",
+  "outerSHA256": "7a5141914e1d2693923c3671b0eb2ac5c45dd76dab902357f3293ed4ea9879d3",
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 101,
+  "observedInside": 0,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 3,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-image-values-contract-diagnostic-catalog/transition.noindex",
+  "images": []
+}

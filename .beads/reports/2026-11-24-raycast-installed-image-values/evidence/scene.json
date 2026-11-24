@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "flow": {
+    "success": true,
+    "identity": {
+      "extensionId": "public-image-values-proof",
+      "command": "show",
+      "title": "Public Image Values Check",
+      "installationId": "18afd36f6c63ecec8fae0f2d7b015df4672dfbf6daca02b6081bcda871898c45",
+      "digest": "ba6b85ef5fd8b7fef01abec0e3651c030385bb710d8945c33494dbd87d00df9d",
+      "sourceSeal": {
+        "schemaVersion": 1,
+        "sha256": "f9fe534817a5adbeee7f0977447a2745333bafe2ffed4b821af132acfa0cf01d",
+        "files": 2,
+        "directories": 1,
+        "symlinks": 0,
+        "bytes": 4187
+      }
+    },
+    "publicValuesVerified": true,
+    "callbackObserved": true,
+    "normalBack": true,
+    "childRetired": true,
+    "children": [
+      "9737:Tue Nov 24 08:27:55 2026"
+    ],
+    "callbackMarker": "Image Values Action Completed",
+    "checkedValues": {
+      "iconCount": 477,
+      "literalColorCount": 9,
+      "colorKeyCount": 10,
+      "canonicalMapSha256": "bbf8ecd439ecb33283e22fc3ff1e9ac68aff4f5e8cb38a956f54ee386def9eb2",
+      "brown": {
+        "light": "brown",
+        "dark": "brown"
+      },
+      "imageMask": {
+        "Circle": "circle",
+        "RoundedRectangle": "roundedRectangle"
+      }
+    },
+    "externalEffectsRequested": false
+  }
+}

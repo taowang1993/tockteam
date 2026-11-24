@@ -68,7 +68,7 @@
       "acceptance-only": 5
     },
     "clausesWithBoundDesktopScene": 109,
-    "clausesWithBoundInstalledScene": 103
+    "clausesWithBoundInstalledScene": 104
   },
   "sourceGate": {
     "merged": {
@@ -5170,6 +5170,23 @@
       },
       "clauses": [],
       "observation": "Real bundled Kaomoji Pin and Unpin through two normal launches and four callbacks."
+    },
+    "installed-public-image-values-a8a7": {
+      "tier": "installed",
+      "status": "verified-in-listed-scenes",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        109
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-image-values/proof.json",
+        "sha256": "52bdbf0aee0f643636393af61dcef99114838b3f704cee6ff04772d677923e1a",
+        "bytes": 2944
+      },
+      "observation": "The signed a8a7f128 installation verified 477 public icons, all 10 color keys, both masks and a live callback.",
+      "limits": [
+        "Public values and their callback on one first-party extension. Artwork rendering and common shortcuts have separate checks."
+      ]
     }
   },
   "clauses": [
@@ -13230,12 +13247,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "earlier-cross-surface-shapes"
+          "earlier-cross-surface-shapes",
+          "installed-public-image-values-a8a7"
         ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-public-image-values-a8a7"
+        ]
       },
       "otherReceipts": [
         "signed-native-glyphs"
@@ -17679,7 +17699,8 @@
           "installed-fallback-composition-a8a7",
           "installed-form-isolation-and-common-shortcuts",
           "installed-collection-empty-views-a8a7",
-          "installed-ordinary-composition-a8a7"
+          "installed-ordinary-composition-a8a7",
+          "installed-public-image-values-a8a7"
         ],
         "normalInstalledLaunchVerified": true,
         "sourceTests": {
@@ -17712,6 +17733,20 @@
         "sha256": "0d5bbe81c15ab540b79750715e3ea1a080c60672fe89028a3bf8eaf8f7762776",
         "bytes": 3513
       }
+    },
+    "installedPublicImageValues": {
+      "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-image-values/proof.json",
+        "sha256": "52bdbf0aee0f643636393af61dcef99114838b3f704cee6ff04772d677923e1a",
+        "bytes": 2944
+      },
+      "clauses": [
+        109
+      ],
+      "limits": [
+        "Public values and their callback on one first-party extension. Artwork rendering and common shortcuts have separate checks."
+      ]
     }
   }
 }
