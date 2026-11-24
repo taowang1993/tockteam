@@ -1,0 +1,116 @@
+{
+  "intermediateDirectRehearsal": {
+    "recordSearchRequestsRefusedInMemory": 1,
+    "observedProcesses": 5,
+    "profileRemoved": true
+  },
+  "schema": "ordinary-external-command-opening/v1",
+  "signedSource": "3aa09d773cd5e991e143c52a83128390c125afa8",
+  "installedArchiveSHA256": "5c7ac99288390103032dfa870503e7816696c1a81f9b795efb6145bc7f5f72ad",
+  "originalNativeRecorderSHA256": "d2f10c45467ae7d0ce4c44bc41cd7eb4260841ee737889d53fe67e5cb685c391",
+  "correctedSupervisedHostSHA256": "1c909fa664c1c2843122ed43274050ff4817d8232dd511d1a5052049e61dee3b",
+  "commandDriverSHA256": "01bab08d5f148f56a9142ebe100304ef7d353b086d2d0400c229ed10802d7e8d",
+  "testsPassed": 10,
+  "testsSkipped": 0,
+  "oldPageDiscovery": "fetcher(...).catch is not a function",
+  "headlessRenderer": [
+    {
+      "route": "review",
+      "bridge": "fixed review frame on Enter, launcher review UI and List renderer",
+      "archiveAssets": {
+        "launcher.html": [
+          "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+          "text/html; charset=utf-8"
+        ],
+        "launcher.css": [
+          "ccf61e659eced1fcb35f4a23f19c5e6649220355b1b8a7a288695d328caccb46",
+          "text/css; charset=utf-8"
+        ],
+        "launcher.js": [
+          "8426f5874abd7b4db5001b453708f3854765a281caa5a842a489d6a870d8f1c4",
+          "text/javascript; charset=utf-8"
+        ]
+      },
+      "originalRecorderError": "fetcher(...).catch is not a function",
+      "commandOpening": {
+        "installationId": "8c8de69f637f934cbf0d8a742cce5f2823e7be6ce01178a43a703ed80e952e83",
+        "command": "show",
+        "title": "Show External Effects Proof",
+        "resultId": "user-raycast:8c8de69f637f934cbf0d8a742cce5f2823e7be6ce01178a43a703ed80e952e83:show",
+        "resultSource": "User Extensions",
+        "selectionArrowPresses": 0,
+        "searchResetRepairs": 0,
+        "enterCount": 1,
+        "reviewOpened": true,
+        "commandViewOpened": true,
+        "commandViewSelector": "[data-item-id=\"read-external-selected-text\"]",
+        "actionInvoked": false
+      },
+      "readback": "Read Selected Text\nExternal Selection Ready",
+      "approvedOpens": 1,
+      "reviewFrames": 1,
+      "extensionItemActions": 0,
+      "unrelatedEffects": 0,
+      "clipboardOperations": 0,
+      "nativeReceiver": false,
+      "observedProcesses": 5,
+      "retired": true,
+      "profileRemoved": true,
+      "sourceResultSHA256": "f2ad573f6fe2620eb7f119e9649dfa55ac19c16fc587018a493bee4c01160e38",
+      "outerSessionSHA256": "1525523613fc93ba757fe388dd0ee29e2e2c6563bbcd5f8c1f9416dff470cd53"
+    },
+    {
+      "route": "direct",
+      "bridge": "ordinary renderer key handler, fixed invokeAction bridge and List renderer",
+      "archiveAssets": {
+        "launcher.html": [
+          "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+          "text/html; charset=utf-8"
+        ],
+        "launcher.css": [
+          "ccf61e659eced1fcb35f4a23f19c5e6649220355b1b8a7a288695d328caccb46",
+          "text/css; charset=utf-8"
+        ],
+        "launcher.js": [
+          "8426f5874abd7b4db5001b453708f3854765a281caa5a842a489d6a870d8f1c4",
+          "text/javascript; charset=utf-8"
+        ]
+      },
+      "originalRecorderError": "fetcher(...).catch is not a function",
+      "commandOpening": {
+        "installationId": "8c8de69f637f934cbf0d8a742cce5f2823e7be6ce01178a43a703ed80e952e83",
+        "command": "show",
+        "title": "Show External Effects Proof",
+        "resultId": "user-raycast:8c8de69f637f934cbf0d8a742cce5f2823e7be6ce01178a43a703ed80e952e83:show",
+        "resultSource": "User Extensions",
+        "selectionArrowPresses": 0,
+        "searchResetRepairs": 0,
+        "enterCount": 1,
+        "reviewOpened": false,
+        "commandViewOpened": true,
+        "commandViewSelector": "[data-item-id=\"read-external-selected-text\"]",
+        "actionInvoked": false
+      },
+      "readback": "Read Selected Text\nExternal Selection Ready",
+      "approvedOpens": 1,
+      "reviewFrames": 0,
+      "extensionItemActions": 0,
+      "unrelatedEffects": 0,
+      "clipboardOperations": 0,
+      "nativeReceiver": false,
+      "observedProcesses": 5,
+      "retired": true,
+      "profileRemoved": true,
+      "sourceResultSHA256": "6de617c39854c78ff93e3b6b109a9e1f06e8d89b84ada78acc2e1cda5eed9062",
+      "outerSessionSHA256": "ff636e02f0748bbc864fa087f598c5c5fed2a257ff1b986e5ada941adde56244"
+    }
+  ],
+  "controlledPreload": true,
+  "actualNativeSelectionAndPaste": false,
+  "receiverReadiness": {
+    "p8": true,
+    "p9": true,
+    "unclaimedSignedCopy": true
+  },
+  "preparationSHA256": "d84777dec4e6936a90c430f5c40cb3e30cc937396a93e1c0c34db057e0140965"
+}

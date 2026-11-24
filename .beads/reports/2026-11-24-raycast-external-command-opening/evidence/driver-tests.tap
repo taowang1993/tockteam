@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: driver exports bounded launcher discovery and ordinary command opening
+ok 1 - driver exports bounded launcher discovery and ordinary command opening
+  ---
+  duration_ms: 0.414084
+  type: 'test'
+  ...
+# Subtest: waitForExternalLauncherPage accepts synchronous Playwright page arrays and waits for the exact launcher path
+ok 2 - waitForExternalLauncherPage accepts synchronous Playwright page arrays and waits for the exact launcher path
+  ---
+  duration_ms: 2.016041
+  type: 'test'
+  ...
+# Subtest: launcher discovery refuses another app copy, HTTP pages, and duplicate exact pages
+ok 3 - launcher discovery refuses another app copy, HTTP pages, and duplicate exact pages
+  ---
+  duration_ms: 40.797042
+  type: 'test'
+  ...
+# Subtest: openExternalCommand selects the exact row before one Enter and opens its view without running an action
+ok 4 - openExternalCommand selects the exact row before one Enter and opens its view without running an action
+  ---
+  duration_ms: 0.757792
+  type: 'test'
+  ...
+# Subtest: openExternalCommand moves selection to the exact row and verifies the ordinary command review before opening
+ok 5 - openExternalCommand moves selection to the exact row and verifies the ordinary command review before opening
+  ---
+  duration_ms: 0.574042
+  type: 'test'
+  ...
+# Subtest: openExternalCommand repairs one observed focused search reset with no open dialogs
+ok 6 - openExternalCommand repairs one observed focused search reset with no open dialogs
+  ---
+  duration_ms: 2.977917
+  type: 'test'
+  ...
+# Subtest: openExternalCommand does not repair a cleared search after focus is lost
+ok 7 - openExternalCommand does not repair a cleared search after focus is lost
+  ---
+  duration_ms: 35.264125
+  type: 'test'
+  ...
+# Subtest: openExternalCommand refuses a result with an unexpected source or marker before Enter
+ok 8 - openExternalCommand refuses a result with an unexpected source or marker before Enter
+  ---
+  duration_ms: 0.191708
+  type: 'test'
+  ...
+# Subtest: openExternalCommand refuses an unrecognized review dialog without clicking through
+ok 9 - openExternalCommand refuses an unrecognized review dialog without clicking through
+  ---
+  duration_ms: 0.145416
+  type: 'test'
+  ...
+# Subtest: launcher discovery propagates page enumeration errors instead of swallowing them
+ok 10 - launcher discovery propagates page enumeration errors instead of swallowing them
+  ---
+  duration_ms: 0.136792
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 122.094167

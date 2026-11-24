@@ -18170,6 +18170,16 @@
         "bytes": 38537,
         "sha256": "ccf1c52a40f70d57375b225b90a0d01eb5e2583d9d4b3d1ff93c8310cf4ad6dd"
       }
+    },
+    "externalEffectsCommandOpening": {
+      "source": "3aa09d773cd5e991e143c52a83128390c125afa8",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-external-command-opening/proof.json",
+        "sha256": "30dc5f3d63584f8e84c4c8993a88641aab9f9d73838a8f6e3a791482431031f3"
+      },
+      "headlessReviewAndDirect": true,
+      "unitTests": 10,
+      "ordinaryInstalledNativeEffectsRun": false
     }
   }
 }
