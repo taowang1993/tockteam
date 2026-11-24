@@ -1,0 +1,12 @@
+✔ Back abort classification excludes worker timeout, server timeout, and cleanup cancellation (0.330875ms)
+✔ a real timely loopback client abort precedes owned server cleanup (12.274875ms)
+✔ a server-originated timeout is recorded separately and cannot pass as client cancellation (80.473625ms)
+✔ exact option row reads the primary command title when extension description duplicates it (47.277833ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1264.765416

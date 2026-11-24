@@ -13,6 +13,8 @@ TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively por
 
 ## Product Boundary
 
+Back to Search canceled a pending Detail image in 36 ms. Of 131 clauses, 119 have desktop observations and 114 have installed observations. [Pending image](../../.beads/reports/2026-11-24-raycast-installed-detail-image-cancellation/report.md)
+
 The approved helper returned 0 and 23 through the installed worker. The current and previous versions and saved data survived the failure. Of 131 clauses, 118 have desktop observations and 113 have installed observations. [Helper verification](../../.beads/reports/2026-11-24-raycast-installed-helper-recovery/report.md)
 
 The installed launcher fetched 25 Kaomoji Search files and matched the displayed revision and digest to the saved source. Building remained disabled pending review. Of 131 clauses, 115 have Mac desktop observations and 110 have installed observations. [Public source check](../../.beads/reports/2026-11-24-raycast-installed-public-source-review/report.md)

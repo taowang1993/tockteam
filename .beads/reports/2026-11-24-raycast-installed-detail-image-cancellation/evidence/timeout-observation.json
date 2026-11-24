@@ -1,0 +1,59 @@
+{
+  "schema": "held-detail-image-proof/v1",
+  "checksPassed": false,
+  "identity": {
+    "installationId": "legacy",
+    "extensionId": "held-detail-image-proof",
+    "command": "show",
+    "title": "Held Detail Image Proof",
+    "digest": "9249d9145dd70fd6e196ffb1cfa091e6020f8ea71ea3f6d905b56139704f9463",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "c2a7baf029976eb4c75c1a2aef0b2942e9a36a365b346c66a91a797e7d7b1adc",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 477
+    },
+    "fixtureDigest": "e16ec95f7e70c1578859cef91245015413c25a00d27552da6f586c160a4c933d",
+    "imageURL": "http://127.0.0.1:62841/fecba74403d9abf0b55a96a71d1aef643d62690b874c6f1e.png"
+  },
+  "request": null,
+  "responseHeadersSent": null,
+  "responseBodyBytes": null,
+  "responseFinished": null,
+  "abortBeforeCleanup": true,
+  "fallbackVisible": null,
+  "pageRequests": [],
+  "children": [
+    "8485:Tue Nov 24 12:48:21 2026"
+  ],
+  "childWitnesses": [
+    "8485:Tue Nov 24 12:48:21 2026"
+  ],
+  "childRetired": false,
+  "pendingAccessibleName": null,
+  "requestSource": "command-worker fetch; no renderer-page HTTP request",
+  "serverClosedByScene": true,
+  "capture": null,
+  "captureOmittedReason": "The pending worker image has not been delivered to the renderer for decoding.",
+  "failure": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[aria-label=\"Extension Detail\"]').getByRole('img', { name: 'Loading Image…: Held Loopback Image', exact: true }) to be visible\u001b[22m\n\n    at Object.runHeldDetailImageProof (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/held-detail-image.noindex-38fc6e5e/held-detail-image-proof-scene-v2.mjs:183:24)\n    at capture (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-single-held-image.mjs:1634:32)\n    at superviseMainDisplayCapture (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-single-held-image.mjs:1255:5)",
+  "server": {
+    "closed": true,
+    "closeStartedAt": "2026-11-24T04:48:36.186Z",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/fecba74403d9abf0b55a96a71d1aef643d62690b874c6f1e.png",
+        "headersSentAtStart": false,
+        "bodyBytesWritten": 0,
+        "responseFinished": false,
+        "clientAborted": true,
+        "serverTimedOut": false,
+        "closedAt": "2026-11-24T04:48:36.122Z",
+        "headersSentAtAbort": false
+      }
+    ],
+    "openSockets": 0
+  }
+}

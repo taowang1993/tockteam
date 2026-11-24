@@ -1,0 +1,24 @@
+{
+  "config": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/pending-image-back.noindex-Ow0xD1/run-config.json",
+    "sha256": "84d81b5e0463044ca4e070dd8cc5c7ebe790bba00bd860f1b9820d257de11b2d"
+  },
+  "worker": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-pending-image-back.mjs",
+    "sha256": "84cdc33849b11df8448614e11d126a10886cce7af5889cb049876756cc36dd9c"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/supervise-pending-image-back.mjs",
+    "sha256": "491daa1d9033a2c527a8a131b96eeb098aee8c36780d8350e2fedd9420cdabb3"
+  },
+  "archive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/pending-image-back.noindex-Ow0xD1/archive-pending-image-back.mjs",
+    "sha256": "f3e9291dacbed3f095f37ada65e095c937daf8e3a4d09dbb44acfa2eaf671ab1"
+  },
+  "helperInputsOrActions": 0,
+  "scene": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/held-detail-image.noindex-38fc6e5e/held-detail-image-back-proof.mjs",
+    "sha256": "16d991a4ebe1de5f9308ab9e1447889242537b16eafd9088969e7f56689fc407"
+  },
+  "pinCount": 126
+}

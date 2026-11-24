@@ -1,0 +1,84 @@
+{
+  "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "verifiedInListedScenes": true,
+  "scope": "Back to Search canceled a pending private loopback image request from the installed command worker before the normal 15-second loading timeout. No headers or body were delivered. The worker exited.",
+  "clause": 112,
+  "elapsedMs": {
+    "requestToBack": 80.96333300002152,
+    "backToAbort": 35.7867499999702,
+    "timeoutMs": 15000
+  },
+  "observation": {
+    "request": "GET",
+    "bodyBytes": 0,
+    "rendererHTTPRequests": 0,
+    "serverForcedClosure": false,
+    "workerRetired": true,
+    "sourceImageLimitTests": "Separate source evidence; the installed check exercised one request."
+  },
+  "focusChecks": [
+    0,
+    0
+  ],
+  "normalQuit": true,
+  "observedActors": 237,
+  "remaining": 0,
+  "priorAttempts": [
+    {
+      "commandOpened": false,
+      "reason": "Duplicate visible command and extension labels."
+    },
+    {
+      "commandOpened": true,
+      "backSent": false,
+      "reason": "The recorder waited for a predicted accessible loading name. The UI displayed Image Unavailable."
+    }
+  ],
+  "refs": {
+    "signed-run": {
+      "path": "evidence/signed-run.json",
+      "bytes": 38819,
+      "sha256": "ea8d040f9ebff2ef5eba3af70ab47bbaf8e5d1e0537132c3fd5e9866f8beb72c"
+    },
+    "supervisor": {
+      "path": "evidence/supervisor.json",
+      "bytes": 37581,
+      "sha256": "862af60c0c3170cf2efb400a364209e297f2abd2a15dbd7223df847d496c86a1"
+    },
+    "back-cancellation": {
+      "path": "evidence/back-cancellation.json",
+      "bytes": 3619,
+      "sha256": "3a33ca13245f364dbc02998326a1e98eacd6a20066578efe82284f9f288cf000"
+    },
+    "cleanup": {
+      "path": "evidence/cleanup.json",
+      "bytes": 1111,
+      "sha256": "ac874f3ca0d57ad4d1deffb88534e0a25d72ba5d458921b453ff3c1a616fefc2"
+    },
+    "first-search": {
+      "path": "evidence/first-search.json",
+      "bytes": 3212,
+      "sha256": "5b54cdc837dee7532c4f387ac4fa3b6543181a5536718dde00db603b77bc8fcc"
+    },
+    "timeout-observation": {
+      "path": "evidence/timeout-observation.json",
+      "bytes": 2910,
+      "sha256": "ff28f905c8d3992565a72bd6bd56d6f315b0dff49b86143c42f8dd2a7e0fa188"
+    },
+    "timeout-run": {
+      "path": "evidence/timeout-run.json",
+      "bytes": 31783,
+      "sha256": "f9a09c2171f353e8fc1e8e070055da7a0cc257238262a219516a85de6e9feda3"
+    },
+    "timeout-cleanup": {
+      "path": "evidence/timeout-cleanup.json",
+      "bytes": 1143,
+      "sha256": "ded989e7ee3cc852aea02f89c1b495d0e391bf296e4db651846662f9f7492f2b"
+    },
+    "observer": {
+      "path": "evidence/observer.json",
+      "bytes": 1423,
+      "sha256": "48e04238ea4625089c33afaa293131bbf4d79b48e81f2411ff62a01a9b9ab34f"
+    }
+  }
+}

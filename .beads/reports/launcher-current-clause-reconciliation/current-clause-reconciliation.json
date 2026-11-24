@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 118,
-    "clausesWithBoundInstalledScene": 113
+    "clausesWithBoundDesktopScene": 119,
+    "clausesWithBoundInstalledScene": 114
   },
   "sourceGate": {
     "merged": {
@@ -5292,6 +5292,20 @@
         "sha256": "ec1aa8ae6b77a1d86110676eb464cbbd3bb02dd1203cb3addbb18e98062d41b1"
       },
       "observation": "The signed Mac launcher ran the approved first-party executable through its extension worker. Exit codes 0 and 23, asset identity and permissions, the previous version, existing LocalStorage and the absence of installation-hook markers were verified."
+    },
+    "installed-pending-detail-image-back-a8a7": {
+      "tier": "installed",
+      "status": "verified-in-listed-scenes",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        112
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-detail-image-cancellation/proof.json",
+        "bytes": 2741,
+        "sha256": "c764062d43e899c3178b05b9c310f60deaf285d38d42a555f7151cab66820a9c"
+      },
+      "observation": "Back to Search canceled a pending private loopback image request from the installed command worker before the normal 15-second loading timeout. No headers or body were delivered. The worker exited."
     }
   },
   "clauses": [
@@ -13634,12 +13648,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-pending-detail-image-back-a8a7"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-pending-detail-image-back-a8a7"
+        ]
       },
       "otherReceipts": [
         "finder-component-pixels"
@@ -17869,7 +17887,8 @@
           "installed-public-service-stubs-a8a7",
           "installed-native-trash-current-and-legacy",
           "installed-public-source-prepare-a8a7",
-          "installed-helper-success-and-failure-a8a7"
+          "installed-helper-success-and-failure-a8a7",
+          "installed-pending-detail-image-back-a8a7"
         ],
         "normalInstalledLaunchVerified": true,
         "sourceTests": {
@@ -18016,6 +18035,17 @@
       ],
       "confirmedAfterFailure": true,
       "originalAggregatePassed": false
+    },
+    "installedPendingImageCancellation": {
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-detail-image-cancellation/proof.json",
+        "bytes": 2741,
+        "sha256": "c764062d43e899c3178b05b9c310f60deaf285d38d42a555f7151cab66820a9c"
+      },
+      "backToAbortMs": 35.7867499999702,
+      "sentBytes": 0,
+      "normalQuit": true
     }
   }
 }

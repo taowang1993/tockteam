@@ -1,0 +1,104 @@
+{
+  "schema": "held-detail-image-back-proof/v1",
+  "checksPassed": true,
+  "identity": {
+    "installationId": "legacy",
+    "extensionId": "held-detail-image-proof",
+    "command": "show",
+    "title": "Held Detail Image Proof",
+    "digest": "aab700fcd7adb9a58f80d6b9d50465a3c30a794fa06e1826b8b99a71da46d1fc",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "f9d157877ca5f8ca6e82e68a2aed1b3c7dcfc647c852b33fe65687e8496fc18d",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 477
+    },
+    "fixtureDigest": "eac3bfafceae4bccc025c455110f04a5e49539f50862cde9b49ecde074c0ae5f",
+    "imageURL": "http://127.0.0.1:64170/ae2908d4dc37dbc32a43c8eeda2513dce9cfd9a00c7fad8a.png"
+  },
+  "request": {
+    "method": "GET",
+    "path": "/ae2908d4dc37dbc32a43c8eeda2513dce9cfd9a00c7fad8a.png",
+    "clientAborted": true,
+    "serverTimedOut": false,
+    "headersSentAtStart": false,
+    "headersSentAtAbort": false,
+    "bodyBytesWritten": 0,
+    "responseFinished": false,
+    "receivedAt": "2026-11-24T05:03:54.152Z",
+    "receivedAtMonotonicMs": 416946.884333,
+    "abortedAt": "2026-11-24T05:03:54.268Z",
+    "abortAtMonotonicMs": 417063.634416
+  },
+  "responseHeadersSent": false,
+  "responseBodyBytes": 0,
+  "responseFinished": false,
+  "abortBeforeCleanup": true,
+  "fallbackVisible": false,
+  "pageRequests": [],
+  "children": [
+    "16292:Tue Nov 24 13:03:54 2026"
+  ],
+  "childWitnesses": [
+    "16292:Tue Nov 24 13:03:54 2026"
+  ],
+  "childRetired": true,
+  "domObserved": {
+    "regionVisible": true,
+    "images": [],
+    "text": "Markdown\nHeld Detail Image\n\nHeld Loopback ImageLoading Image…"
+  },
+  "requestSource": "command-worker fetch; renderer-page HTTP requests must remain empty",
+  "workerImageTimeoutMs": 15000,
+  "workerImageTimeoutSource": {
+    "path": "src/user-raycast-markdown-image-resources.ts",
+    "sha256": "c86be32c56fdfb71698fac3ef5cbff23a86e738bb7452c25f93beaa7a0605691",
+    "expression": "Date.now() + (options.timeoutMs ?? 15000)",
+    "caller": "src/user-raycast-child.ts",
+    "callerSha256": "8a105382fa130bbbe615a07a5919168f582b22f3da1ff3a1f89bbcf8296c447d",
+    "explicitlyOverridesTimeout": false
+  },
+  "clickStartedAtMonotonicMs": 417027.847666,
+  "navigationObserved": true,
+  "serverClosedByScene": true,
+  "failure": null,
+  "clickStartedAt": "2026-11-24T05:03:54.233Z",
+  "clickCompletedAt": "2026-11-24T05:03:54.249Z",
+  "server": {
+    "closed": true,
+    "closeStartedAt": "2026-11-24T05:03:54.401Z",
+    "closeStartedAtMonotonicMs": 417195.95725,
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/ae2908d4dc37dbc32a43c8eeda2513dce9cfd9a00c7fad8a.png",
+        "headersSentAtStart": false,
+        "bodyBytesWritten": 0,
+        "responseFinished": false,
+        "clientAborted": true,
+        "serverTimedOut": false,
+        "receivedAtMonotonicMs": 416946.884333,
+        "receivedAt": "2026-11-24T05:03:54.152Z",
+        "closedAt": "2026-11-24T05:03:54.268Z",
+        "abortAtMonotonicMs": 417063.634416,
+        "headersSentAtAbort": false
+      }
+    ],
+    "openSockets": 0
+  },
+  "cleanupStartedAt": "2026-11-24T05:03:54.401Z",
+  "timingChecks": {
+    "requestReceivedAtMonotonicMs": 416946.884333,
+    "clickStartedAtMonotonicMs": 417027.847666,
+    "clientAbortedAtMonotonicMs": 417063.634416,
+    "cleanupStartedAtMonotonicMs": 417195.95725,
+    "workerImageTimeoutMs": 15000,
+    "requestToClickMs": 80.96333300002152,
+    "clickToAbortMs": 35.7867499999702,
+    "requestRelativeAbortMarginMs": 14883.249917000008,
+    "clickBeforeDeadlineWithMargin": true,
+    "abortClassification": true
+  }
+}
