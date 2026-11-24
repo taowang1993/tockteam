@@ -1,0 +1,8 @@
+{
+  "exit": 2,
+  "signal": null,
+  "diagnostics": [
+    "tests/keyboard-session-launch-contract.test.ts(237,62): error TS2345: Argument of type '{ searchChoices: number; toastRequests: number; toastCallsReturned: number; toastPrimary: number; toastSecondary: number; confirmationRequests: number; confirmationResponses: number; confirmationConfirmed: number; ... 6 more ...; tagChanges: 0; }' is not assignable to parameter of type 'Readonly<{ searchChoices: 0; toastRequests: 0; toastCallsReturned: 0; toastPrimary: 0; toastSecondary: 0; confirmationRequests: 0; confirmationResponses: 0; confirmationConfirmed: 0; confirmationDismissed: 0; ... 5 more ...; tagChanges: 0; }>'."
+  ],
+  "files": 350
+}

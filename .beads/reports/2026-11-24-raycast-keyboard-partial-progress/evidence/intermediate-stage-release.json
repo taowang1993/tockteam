@@ -1,0 +1,23 @@
+{
+  "method": "superseded unlaunched keyboard preparation",
+  "replacedBy": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-XRsJCa/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "7285223adae3347eb70c98438a864e82610f28618c75d49cc9484ad0f09d6b2a"
+  },
+  "prior": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Psetuh/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "79c841d51362853c0f72dcae645e6b3a718a460bed5f6d462da2e853e51c902d"
+  },
+  "which": "intermediate",
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Psetuh/transition.noindex",
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Psetuh/transition.noindex/Applications/TockTeam Desktop.app",
+  "profile": "/private/tmp/raycast-packaged-desktop.noindex-Ke4jP5",
+  "profileEntries": 12,
+  "removal": {
+    "temporaryInstallRemoved": true,
+    "backupsRemoved": true,
+    "sourcePreserved": true
+  },
+  "profileRemoved": true,
+  "appSpawned": false
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-keyboard-partial-before-98dNN4",
+    "entries": [
+      {
+        "rel": "jiti",
+        "dev": 16777234,
+        "ino": 691525490,
+        "mode": 16877
+      },
+      {
+        "rel": "",
+        "dev": 16777234,
+        "ino": 691525487,
+        "mode": 16832
+      }
+    ],
+    "removed": true
+  },
+  {
+    "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-keyboard-partial-related-jU4C9j",
+    "entries": [
+      {
+        "rel": "jiti",
+        "dev": 16777234,
+        "ino": 691525589,
+        "mode": 16877
+      },
+      {
+        "rel": "",
+        "dev": 16777234,
+        "ino": 691525586,
+        "mode": 16832
+      }
+    ],
+    "removed": true
+  },
+  {
+    "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-keyboard-checkpoint-types-5XV6eL",
+    "entries": [
+      {
+        "rel": "node-compile-cache/v24.20.0-arm64-964aae3f-501/96c4f0ae",
+        "dev": 16777234,
+        "ino": 691526178,
+        "mode": 33152,
+        "sha256": "1b03946b142bd35c53ddc6e628c8b310e5cb555451fd8175df72a192f5c33cdf"
+      },
+      {
+        "rel": "node-compile-cache/v24.20.0-arm64-964aae3f-501",
+        "dev": 16777234,
+        "ino": 691526176,
+        "mode": 16877
+      },
+      {
+        "rel": "node-compile-cache",
+        "dev": 16777234,
+        "ino": 691526175,
+        "mode": 16877
+      },
+      {
+        "rel": "",
+        "dev": 16777234,
+        "ino": 691526171,
+        "mode": 16832
+      }
+    ],
+    "removed": true
+  },
+  {
+    "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-keyboard-quit-review-before-xzsSEI",
+    "entries": [
+      {
+        "rel": "jiti",
+        "dev": 16777234,
+        "ino": 691819795,
+        "mode": 16877
+      },
+      {
+        "rel": "",
+        "dev": 16777234,
+        "ino": 691819792,
+        "mode": 16832
+      }
+    ],
+    "removed": true
+  }
+]

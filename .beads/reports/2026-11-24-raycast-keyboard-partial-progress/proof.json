@@ -1,0 +1,177 @@
+{
+  "schema": "tocklauncher-keyboard-partial-checkpoints/v1",
+  "sourceCommit": "034c5c77f7a1f65ecce93f32e05033e7fc8bc440",
+  "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "fixtureDigest": "e46041f3b0dec5a26c0899776d5ab1e1cadfb0499b05b2e8c4f977feae21d042",
+  "recordedSession": "a5ad3f66-f813-464d-a3bf-9708105f7a90",
+  "capturedBytesSHA256": "0ac1e35ac32861c8f4ab95ee131fd7821d5a2acaeb832bfc77be7cff28f8e24b",
+  "recordedFullDayEdits": 1,
+  "recordedDateSubmissions": 0,
+  "earlierSessionComplete": false,
+  "physicalInputVerified": false,
+  "spokenFeedbackVerified": false,
+  "expectedReviewFailuresPreserved": true,
+  "tests": {
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "typecheckedFiles": 350
+  },
+  "runs": {
+    "readerBefore": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-keyboard-previous-ipad-reader-DetoHl/session.json",
+      "sha256": "ff57574f8f2457c05458ea13eca6f40903f0720ac411f729eb03a697b535bda3",
+      "exit": 0,
+      "observedProcesses": 1,
+      "remaining": 0
+    },
+    "initialRed": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-keyboard-partial-before-98dNN4/session.json",
+      "sha256": "c76a4c86471849fb8cec83970f59685109ca82aa3d2c5b186e3df6376b9c705d",
+      "exit": 1,
+      "observedProcesses": 3,
+      "remaining": 0
+    },
+    "firstRelated": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-keyboard-partial-related-jU4C9j/session.json",
+      "sha256": "61fbaeb86563b7ba7379ab47a75e61aa6543c5491e1b357bd04598f740a5b8b7",
+      "exit": 1,
+      "observedProcesses": 3,
+      "remaining": 0
+    },
+    "initialTypes": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-keyboard-checkpoint-types-5XV6eL/session.json",
+      "sha256": "d36e14d2cf095ee345fdc2ce1299b2d12814e827fcb6e14d6eccd34caf256b93",
+      "exit": 1,
+      "observedProcesses": 2,
+      "remaining": 0
+    },
+    "reviewRed": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-keyboard-quit-review-before-xzsSEI/session.json",
+      "sha256": "d09401c44a8cff4e9a089e0afbb57280fc8d630db759f6551f6f37bc4cd3422d",
+      "exit": 1,
+      "observedProcesses": 3,
+      "remaining": 0
+    },
+    "tests": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-keyboard-quit-review-final-Wg9Ppu/session.json",
+      "sha256": "05139f1bcc1d3718f7d493f2b4ab54f2c97dcec2db9cb0c39dc99fc3d6d9a4f0",
+      "exit": 0,
+      "observedProcesses": 4,
+      "remaining": 0
+    },
+    "types": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-keyboard-quit-checkpoint-types-final-MsAxB8/session.json",
+      "sha256": "aba84a16c9e267fdef6e89a8161f4da8b0f565ab2de90f9256ef4717c450c273",
+      "exit": 0,
+      "observedProcesses": 2,
+      "remaining": 0
+    },
+    "realRecord": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-keyboard-reviewed-ipad-readback-VAndAV/session.json",
+      "sha256": "5043e0a95dd38aec7f26720f6b78c36e358c5ef84fb3a472095b9e6eee44abd5",
+      "exit": 0,
+      "observedProcesses": 1,
+      "remaining": 0
+    },
+    "syntheticBatch": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-finder-conditional-batch-synthetic-qpHPts/session.json",
+      "sha256": "e9bd839b5efa701e1b69fd2e0301adbb05a1eb709a757c6aa7a44acd1dee9c29",
+      "exit": 0,
+      "observedProcesses": 1,
+      "remaining": 0
+    }
+  },
+  "prepared": {
+    "manifest": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-XRsJCa/transition.noindex/prepared-keyboard-session.json",
+      "sha256": "7285223adae3347eb70c98438a864e82610f28618c75d49cc9484ad0f09d6b2a"
+    },
+    "signature": {
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-XRsJCa/transition.noindex/Applications/TockTeam Desktop.app"
+      ],
+      "exitCode": 0,
+      "deepStrictSignature": true
+    },
+    "opened": false
+  },
+  "releasedUnopenedCopies": 2,
+  "fullReleaseVerified": false,
+  "receipts": [
+    {
+      "path": "evidence/source.json",
+      "bytes": 1089,
+      "sha256": "f52ffb22c56f3d6eb625290ea208a9d3d5ededb32e4f523e9ab9108e11450bec"
+    },
+    {
+      "path": "evidence/previous-reader.json",
+      "bytes": 408,
+      "sha256": "02d7d61ebf982ee57d008f60afc01026ca0ac4d1b21c0d9388c83a5327b55acf"
+    },
+    {
+      "path": "evidence/reviewed-reader.json",
+      "bytes": 1574,
+      "sha256": "a29c231856e6a54374c7597424dc9f6f726825a5130d6826db7bc122337bfc07"
+    },
+    {
+      "path": "evidence/typecheck.json",
+      "bytes": 71,
+      "sha256": "ecb43c3f5e22c549fd052f5a398836e88db6b13e9ae78780bc257c4f0581254a"
+    },
+    {
+      "path": "evidence/initial-typecheck.json",
+      "bytes": 701,
+      "sha256": "df85e6c33a0320e0d6b1e76d879429b3244b0c4dceb71bb051fb02e974be9f78"
+    },
+    {
+      "path": "evidence/scratch-cleanup.json",
+      "bytes": 2117,
+      "sha256": "cc7c8049bbe96c3db8cb3070c12c321b960704c0e9a10ce1aeab4cb7b576c0cd"
+    },
+    {
+      "path": "evidence/earlier-stage-release.json",
+      "bytes": 1085,
+      "sha256": "571629b215b8ab97200d4dbd5bd543e147eff462e9da7b2f1f78a19540b270eb"
+    },
+    {
+      "path": "evidence/intermediate-stage-release.json",
+      "bytes": 1089,
+      "sha256": "94440c14cdc14253009b294e17ebffd5b3a4c01ab3fb8e711209bd81a0027733"
+    },
+    {
+      "path": "evidence/before.tap.gz",
+      "bytes": 1173,
+      "sha256": "f1497c80c22535f03eeee8dc82e637446f5d7fdabbe9aa77d9ef5829796e54d4"
+    },
+    {
+      "path": "evidence/first-related.tap.gz",
+      "bytes": 1910,
+      "sha256": "81d6695e983a8a205435d91f394cf401f33412fda336869a1e10f72b79870549"
+    },
+    {
+      "path": "evidence/quit-before.tap.gz",
+      "bytes": 1372,
+      "sha256": "6b00facb336172bd60abc3ed7747f7b3422390a9928aadc9db475a8ec88fca9b"
+    },
+    {
+      "path": "evidence/after.tap.gz",
+      "bytes": 1547,
+      "sha256": "ff341a5fa5012e3fedfef7c69c44283b73c5afe90c5fa1c1b38e9cc202c59f26"
+    },
+    {
+      "path": "keyboard-and-voiceover.md",
+      "bytes": 1975,
+      "sha256": "fa1d20fccc42060b98f5fc99d4ac18f8a73cbbfb8d9a705696f1516af18dba9b"
+    },
+    {
+      "path": "evidence/prepared-station.json",
+      "bytes": 6574,
+      "sha256": "3402222658a4d032ea416bc802e881a332bbe0c2926536b70b224752fd90662b"
+    }
+  ]
+}

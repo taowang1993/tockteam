@@ -1,0 +1,116 @@
+{
+  "phase": "owned-keyboard-session-stage-prepared",
+  "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-XRsJCa/transition.noindex/prepared-keyboard-session.json",
+  "sha256": "7285223adae3347eb70c98438a864e82610f28618c75d49cc9484ad0f09d6b2a",
+  "installationReference": {
+    "schema": "private-mac-installation-prepared-reference/v1",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-XRsJCa/transition.noindex/prepared-installation.json",
+    "sha256": "20316700360d4f0114028b1d8ee87fcdc6cbeab7c6f0366315fd89712083262c",
+    "identity": {
+      "dev": 16777234,
+      "ino": 692113659,
+      "uid": 501,
+      "mode": 33152,
+      "size": 1583,
+      "mtimeMs": 1795515842947.2705,
+      "ctimeMs": 1795515842947.2705
+    }
+  },
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-XRsJCa/transition.noindex",
+  "isolatedProfileRoot": "/private/tmp/raycast-packaged-desktop.noindex-YvI1UB",
+  "appSpawned": false,
+  "approvalAsserted": false,
+  "mainDisplayAuthorizationAsserted": false,
+  "checksPassed": false,
+  "nativeAcceptance": false,
+  "verifiedRealPreparedAdoption": {
+    "extensionId": "keyboard-voiceover-check",
+    "command": "session",
+    "digest": "e46041f3b0dec5a26c0899776d5ab1e1cadfb0499b05b2e8c4f977feae21d042",
+    "fixtureRoot": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-XRsJCa/transition.noindex/first-party-command",
+    "stagedMemberCount": 2
+  },
+  "stageFinishedAt": "2026-11-24T10:24:22.862Z",
+  "checkedAt": "2026-11-24T10:25:28.363Z",
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "manifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-XRsJCa/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "7285223adae3347eb70c98438a864e82610f28618c75d49cc9484ad0f09d6b2a"
+  },
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-XRsJCa/transition.noindex/Applications/TockTeam Desktop.app",
+  "guide": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/keyboard-partial-progress.noindex-0v1c5AJ8/reviewed-station/keyboard-and-voiceover.md",
+    "bytes": 1975,
+    "sha256": "fa1d20fccc42060b98f5fc99d4ac18f8a73cbbfb8d9a705696f1516af18dba9b"
+  },
+  "outer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/keyboard-partial-progress.noindex-0v1c5AJ8/reviewed-station/run-prepare-keyboard-independent-steps-wtQVzV/session.json",
+    "bytes": 3332,
+    "sha256": "e7c657a0f3b381369ac6e25ef036441761183444320541d8e45e26555cc88ccd"
+  },
+  "runner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/keyboard-partial-progress.noindex-0v1c5AJ8/reviewed-station/host/scripts/raycast-packaged-desktop-proof.mjs",
+    "sha256": "39ed556cada3aee16b0ae5a7bbaabe5ad41c858c07c0525b0070061bf051ad9d"
+  },
+  "scene": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/keyboard-partial-progress.noindex-0v1c5AJ8/reviewed-station/host/scripts/raycast-owned-keyboard-session-proof-scene.mjs",
+    "sha256": "ff6e4e328bc5523a03b572626ccf8dde76f1c934084654f0de9552895899506b"
+  },
+  "focus": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/keyboard-next-prepared/host/scripts/focus-keyboard-session-color.mjs",
+    "sha256": "cb268c089e89c1447dbde614f765b97765dbf2c6197d34968f7ea8b9403ef5e2"
+  },
+  "preparer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/keyboard-prepared-stage.noindex-20261122/project/scripts/raycast-owned-keyboard-session-preparation.mjs",
+    "sha256": "581397069bec6014c2aa5ccbe11dfbe41dd762c532fc1af4371a6c327560a9fc"
+  },
+  "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app",
+  "bundle": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+  "asar": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6",
+  "identity": {
+    "installationId": "legacy",
+    "extensionId": "keyboard-voiceover-check",
+    "command": "session",
+    "title": "Keyboard and VoiceOver Check",
+    "digest": "e46041f3b0dec5a26c0899776d5ab1e1cadfb0499b05b2e8c4f977feae21d042"
+  },
+  "claimed": false,
+  "scope": "physical keyboard and VoiceOver in the app on the extended iPad display",
+  "observedPreparationActors": 7,
+  "remainingPreparationActors": 0,
+  "protectedFileCount": 17846,
+  "codesign": {
+    "command": [
+      "/usr/bin/codesign",
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-XRsJCa/transition.noindex/Applications/TockTeam Desktop.app"
+    ],
+    "exitCode": 0,
+    "deepStrictSignature": true
+  },
+  "freshApprovalRequired": true,
+  "nextArguments": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--experimental-strip-types",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/keyboard-partial-progress.noindex-0v1c5AJ8/reviewed-station/host/scripts/raycast-packaged-desktop-proof.mjs",
+    "--package-proof",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+    "--package-proof-sha256",
+    "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+    "--playwright-module",
+    "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "--disposable-installed",
+    "--single-install",
+    "--keyboard-session-only",
+    "--main-display-authorized",
+    "--keyboard-session-extended-display",
+    "--keyboard-session-stage-and-wait",
+    "--prepared-keyboard-session",
+    "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-XRsJCa/transition.noindex/prepared-keyboard-session.json",
+    "--prepared-keyboard-session-sha256",
+    "7285223adae3347eb70c98438a864e82610f28618c75d49cc9484ad0f09d6b2a"
+  ]
+}

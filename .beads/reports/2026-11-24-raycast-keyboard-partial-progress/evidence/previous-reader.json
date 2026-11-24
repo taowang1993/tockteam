@@ -1,0 +1,8 @@
+{
+  "stage": "before",
+  "sourceSHA256": "0ac1e35ac32861c8f4ab95ee131fd7821d5a2acaeb832bfc77be7cff28f8e24b",
+  "sessionId": "a5ad3f66-f813-464d-a3bf-9708105f7a90",
+  "priorRunDate": "2026-11-24",
+  "progress": null,
+  "readerError": "The expression evaluated to a falsy value:\n\n  assert.ok(value.counts.dropdownSearches >= 1 && value.counts.dropdownChanges >= 1 && value.flags.dropdownGreenSearchSeen\n"
+}

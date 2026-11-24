@@ -1,0 +1,25 @@
+{
+  "parent": "999f406daee189e5da86846c0c3285369de3c986",
+  "commit": "034c5c77f7a1f65ecce93f32e05033e7fc8bc440",
+  "ref": "refs/heads/codex/raycast-ime-search",
+  "records": [
+    {
+      "path": "scripts/raycast-owned-keyboard-session-proof-scene.mjs",
+      "before": "5a861c6995e5d859f3767752f9cab3d37baa146939350bc606a8b525c6126635",
+      "after": "a4190a544e637fa545ce56141d736f93fdc18a4353ac9542c81b771221db7af7",
+      "blob": "8b2ce371363a4a50617157c8bd650fa80ced7064"
+    },
+    {
+      "path": "scripts/raycast-packaged-desktop-proof.mjs",
+      "before": "6a9ad6a3ddc0c422b40cf451f5f5405e7f6721345746141a2d1cedaf1a871bed",
+      "after": "6b7177a2e69e1873f28b5822696015aeb83eb65ac4b41426b131b73057fbe628",
+      "blob": "fcc6868a168feaea5bc9b9673fb2970cc8fda1e5"
+    },
+    {
+      "path": "tests/keyboard-session-launch-contract.test.ts",
+      "before": "5b0b13f7f3a202bf48cd6cd2d4b012ac1e74df86f91e13fbf52b1ea84b1f0e6a",
+      "after": "9a32974c4a8c4897ee34d75e1bf54a7d6c2d292a67488789e45148dfe5c0e382",
+      "blob": "6684ee39d4b4f8c18e6d54cbba17f7e6a3ebc34e"
+    }
+  ]
+}
