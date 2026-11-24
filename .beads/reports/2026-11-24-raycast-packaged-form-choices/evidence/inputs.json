@@ -1,0 +1,16 @@
+{
+  "sourceTest": "3f4e57673ecfcc3222d0ff039d6b39e3260e8019e1b0d859a1ea349d6989db6b",
+  "actualTestBody": "f8f85b28750e542e497170df6640f88acb0cc40b0793613b4ec2a92df3b1ace3",
+  "helper": "f7bf3f1b558f35481565b0e56e7d1e98c2bed427264785bde81853b25ab952f5",
+  "runner": "475fc12d3880a5f8208a44d947128b5e051c3101bde8fd43b6467d8b33fb684a",
+  "artifact": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+  "packageReceipt": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+  "nodeArguments": [
+    "--test",
+    "--test-concurrency=1",
+    "--test-timeout=25000",
+    "--test-reporter=tap",
+    "--test-name-pattern=^(sectioned dropdown and tag picker|documented legacy choice aliases|dropdown picks the first nested item|implicit dropdown defaults come from|child-only late dropdown options|implicit dropdown initialization preserves|implicit dropdown defaults do not overwrite|choice callbacks preserve|choice arrays do not share)",
+    "tests/user-raycast-form-editing.test.ts"
+  ]
+}

@@ -5374,6 +5374,22 @@
       },
       "observation": "All three admitted bundled command workers exposed the same six writable shortcut values at initialization. The ordinary release-source manager separately started the three signed workers and observed their command views.",
       "limit": "The workers ran under the bundled Node outside the desktop application. Physical and VoiceOver input remain separate."
+    },
+    "signed-extension-form-choice-defaults": {
+      "tier": "signed-worker-runtime",
+      "status": "verified-in-listed-scenes",
+      "sourceRevision": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [
+        23,
+        25
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-packaged-form-choices/proof.json",
+        "bytes": 2588,
+        "sha256": "7c274dcbb3274233c07e10afbce46b2a92c904ed7128d089c7cd19b5af5294b5"
+      },
+      "observation": "Nine public tests covered typed submission, child-mounted defaults, reset, controlled and stored choices and immutable tag values using the signed runtime.",
+      "limit": "The signed app supplied Node, both extension worker modules and the admitted dependency archive. The matching release source supplied the production Manager and installer. The desktop UI and human input are separate checks."
     }
   },
   "clauses": [
@@ -6947,7 +6963,8 @@
         ]
       },
       "otherReceipts": [
-        "retained-signed-form-refresh"
+        "retained-signed-form-refresh",
+        "signed-extension-form-choice-defaults"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -7080,7 +7097,9 @@
           "current-installed-accessible-form-choices-2026-11-22"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "signed-extension-form-choice-defaults"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],

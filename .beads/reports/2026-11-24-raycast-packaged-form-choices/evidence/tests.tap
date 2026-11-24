@@ -1,0 +1,91 @@
+TAP version 13
+# Subtest: sectioned dropdown and tag picker submit declared defaults and exact edited selection types
+ok 1 - sectioned dropdown and tag picker submit declared defaults and exact edited selection types
+  ---
+  duration_ms: 344.2005
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-hL7ObV dev=16777234 ino=690616844
+# Stopped owned process groups: 72414
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-hL7ObV dev=16777234 ino=690616844
+# Subtest: documented legacy choice aliases use the same owned form values
+ok 2 - documented legacy choice aliases use the same owned form values
+  ---
+  duration_ms: 290.704666
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-SrajqE dev=16777234 ino=690617693
+# Stopped owned process groups: 72432
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-SrajqE dev=16777234 ino=690617693
+# Subtest: dropdown picks the first nested item by default and empty choice fields remain empty
+ok 3 - dropdown picks the first nested item by default and empty choice fields remain empty
+  ---
+  duration_ms: 293.912791
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-ZyTF1W dev=16777234 ino=690618539
+# Stopped owned process groups: 72441
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-ZyTF1W dev=16777234 ino=690618539
+# Subtest: implicit dropdown defaults come from the first rendered option through component wrappers
+ok 4 - implicit dropdown defaults come from the first rendered option through component wrappers
+  ---
+  duration_ms: 316.220709
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-HMAxWt dev=16777234 ino=690619385
+# Stopped owned process groups: 72450
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-HMAxWt dev=16777234 ino=690619385
+# Subtest: child-only late dropdown options initialize once without firing change callbacks
+ok 5 - child-only late dropdown options initialize once without firing change callbacks
+  ---
+  duration_ms: 384.901
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-q5fnZW dev=16777234 ino=690620231
+# Stopped owned process groups: 72459
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-q5fnZW dev=16777234 ino=690620231
+# Subtest: implicit dropdown initialization preserves controlled, explicit and empty values
+ok 6 - implicit dropdown initialization preserves controlled, explicit and empty values
+  ---
+  duration_ms: 330.486084
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-tTv1rO dev=16777234 ino=690621080
+# Stopped owned process groups: 72468
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-tTv1rO dev=16777234 ino=690621080
+# Subtest: implicit dropdown defaults do not overwrite restored empty or edited selections
+ok 7 - implicit dropdown defaults do not overwrite restored empty or edited selections
+  ---
+  duration_ms: 1262.211584
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-DHh9CT dev=16777234 ino=690621934
+# Stopped owned process groups: 72478, 72488, 72497
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-DHh9CT dev=16777234 ino=690621934
+# Subtest: choice callbacks preserve controlled updates, typed focus events and default reset snapshots
+ok 8 - choice callbacks preserve controlled updates, typed focus events and default reset snapshots
+  ---
+  duration_ms: 402.495666
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-vUa1MB dev=16777234 ino=690624467
+# Stopped owned process groups: 72508
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-vUa1MB dev=16777234 ino=690624467
+# Subtest: choice arrays do not share mutable defaults, callback arguments or submitted snapshots
+ok 9 - choice arrays do not share mutable defaults, callback arguments or submitted snapshots
+  ---
+  duration_ms: 355.0475
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-ls5V06 dev=16777234 ino=690625313
+# Stopped owned process groups: 72521
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-signed-late-form-choices-c7Jitw/tmp/tockteam-form-editing-ls5V06 dev=16777234 ino=690625313
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4199.000292
