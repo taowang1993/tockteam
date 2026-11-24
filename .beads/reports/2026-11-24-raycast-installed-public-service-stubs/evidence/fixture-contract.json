@@ -1,0 +1,45 @@
+{
+  "schema": "owned-unsupported-services-installed-fixture/v1",
+  "identity": {
+    "extensionId": "service-contract-proof",
+    "command": "show",
+    "title": "Unavailable Services Check"
+  },
+  "fixtureFiles": {
+    "package.json": {
+      "bytes": 231,
+      "sha256": "01bf40e2381652e1a6c1c5c8b3650b1bce27b7ff4e4143a686c4bbba055c3e7c"
+    },
+    "show.js": {
+      "bytes": 4355,
+      "sha256": "d7c12a512672513989787a4bc31a6d17f4e05ecb9a14a817ca8a1418bbb15ab0"
+    }
+  },
+  "productionSource": {
+    "commit": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+    "path": "src/user-raycast-unavailable-services.ts",
+    "sha256": "24749b482b3e1e2b50963dc4fb0fe782d35804171d4a33ca9e5043b635dd26fd",
+    "signedApiModulePath": "dist/user-raycast/api.mjs",
+    "signedApiModuleSha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+  },
+  "localCallScope": {
+    "calls": [
+      "AI.ask",
+      "BrowserExtension.getContent",
+      "BrowserExtension.getTabs",
+      "WindowManagement.getDesktops",
+      "WindowManagement.getActiveWindow",
+      "WindowManagement.getWindowsOnActiveDesktop",
+      "WindowManagement.setWindowBounds"
+    ],
+    "fixedArgument": "inert fixture input",
+    "expectedMessage": "Raycast <method> is unavailable in TockTeam; this Raycast-only service is not supported.",
+    "synchronousLocalThrow": true,
+    "hostOrExternalCalls": false
+  },
+  "limitations": [
+    "This fixture tests only the seven pinned synchronous local unsupported stubs.",
+    "It does not exercise a Raycast sign-in proxy, cloud provider, browser integration, native API, account, or permission prompt.",
+    "Tool and sign-in-proxy absence remain separately qualified."
+  ]
+}

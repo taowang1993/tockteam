@@ -1,0 +1,25 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-public-service-stubs-completed/transition.noindex/result.json",
+  "resultSHA256": "7898da732ec5d7201d6df2197d79ecd7034ec3fa3bee5ef719a1047715dc9de7",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-installed-public-service-stubs-LGn4P2/session.json",
+  "outerSHA256": "2b07c31f1061f7439f0c7c9008eb6186a451be56c5612a077e575229ee9e2f0c",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 206,
+  "observedInside": 71,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1378,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-public-service-stubs-completed/transition.noindex",
+  "images": [
+    "sdk-imports-before-callback.png",
+    "sdk-imports-after-callback.png"
+  ]
+}

@@ -13,6 +13,8 @@ TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively por
 
 ## Product Boundary
 
+The installed extension imported three Raycast-only service namespaces and displayed the expected errors for seven unsupported calls. Of 131 clauses, 114 have desktop observations and 109 have installed observations. [Installed results](../../.beads/reports/2026-11-24-raycast-installed-public-service-stubs/report.md)
+
 The TockLauncher release source-testing item is closed. The owner assigned the unverified TockTutor Graph contrast check to the existing second-display Graph issue, tockteam-jb1z. [Scope decision](../../.beads/reports/2026-11-24-raycast-root-test-scope-decision/report.md)
 
 Across the 0a3fbf12 source run and its rechecks, 7,645 distinct tests passed, 11 remained skipped and three files stayed held. [Current test results](../../.beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/report.md)

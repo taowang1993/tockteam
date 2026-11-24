@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 112,
-    "clausesWithBoundInstalledScene": 107
+    "clausesWithBoundDesktopScene": 114,
+    "clausesWithBoundInstalledScene": 109
   },
   "sourceGate": {
     "merged": {
@@ -5230,6 +5230,21 @@
         "bytes": 2212
       },
       "observation": "36 distinct default skips passed in their intended local environments."
+    },
+    "installed-public-service-stubs-a8a7": {
+      "tier": "installed",
+      "status": "verified-in-listed-scenes",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        123,
+        124
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-public-service-stubs/proof.json",
+        "sha256": "2ebc23fe6f62139b465c709103435fc14ad4e0b5a44ca0d68a449ddb69202b86",
+        "bytes": 6713
+      },
+      "observation": "The installed macOS extension imported AI, BrowserExtension and WindowManagement. All seven tested service calls threw the documented local unavailability error. Real provider access, browser access and window management are outside this check."
     }
   },
   "clauses": [
@@ -14356,12 +14371,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-public-service-stubs-a8a7"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-public-service-stubs-a8a7"
+        ]
       },
       "otherReceipts": [
         "selected-unavailable-services"
@@ -14403,12 +14422,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-public-service-stubs-a8a7"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-public-service-stubs-a8a7"
+        ]
       },
       "otherReceipts": [
         "selected-unavailable-services"
@@ -17762,7 +17785,8 @@
           "installed-collection-empty-views-a8a7",
           "installed-ordinary-composition-a8a7",
           "installed-public-image-values-a8a7",
-          "installed-loopback-node-runtime-a8a7"
+          "installed-loopback-node-runtime-a8a7",
+          "installed-public-service-stubs-a8a7"
         ],
         "normalInstalledLaunchVerified": true,
         "sourceTests": {

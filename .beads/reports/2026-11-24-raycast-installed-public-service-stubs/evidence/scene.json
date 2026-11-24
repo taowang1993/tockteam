@@ -1,0 +1,142 @@
+{
+  "success": true,
+  "identity": {
+    "extensionId": "service-contract-proof",
+    "command": "show",
+    "title": "Unavailable Services Check",
+    "installationId": "d0ce1d40ea0f4ba90fe96c1f279795c6cd03cbee1c45f031c10281c60bf47388",
+    "digest": "5d41099cf52c9d97707c18172ef8aeeef13f58d1483f2f5b025384aebded95cf",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "5885182c62fa1b8ac7537fa906295400f4f0ef94844fd6f46024c316a45e7283",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 4586
+    }
+  },
+  "ordinaryViewOpenedBySearch": true,
+  "importRows": 3,
+  "synchronouslyObservedLocalUnavailableCalls": [
+    {
+      "name": "AI.ask",
+      "error": "Raycast AI.ask is unavailable in TockTeam; this Raycast-only service is not supported."
+    },
+    {
+      "name": "BrowserExtension.getContent",
+      "error": "Raycast BrowserExtension.getContent is unavailable in TockTeam; this Raycast-only service is not supported."
+    },
+    {
+      "name": "BrowserExtension.getTabs",
+      "error": "Raycast BrowserExtension.getTabs is unavailable in TockTeam; this Raycast-only service is not supported."
+    },
+    {
+      "name": "WindowManagement.getDesktops",
+      "error": "Raycast WindowManagement.getDesktops is unavailable in TockTeam; this Raycast-only service is not supported."
+    },
+    {
+      "name": "WindowManagement.getActiveWindow",
+      "error": "Raycast WindowManagement.getActiveWindow is unavailable in TockTeam; this Raycast-only service is not supported."
+    },
+    {
+      "name": "WindowManagement.getWindowsOnActiveDesktop",
+      "error": "Raycast WindowManagement.getWindowsOnActiveDesktop is unavailable in TockTeam; this Raycast-only service is not supported."
+    },
+    {
+      "name": "WindowManagement.setWindowBounds",
+      "error": "Raycast WindowManagement.setWindowBounds is unavailable in TockTeam; this Raycast-only service is not supported."
+    }
+  ],
+  "inertConstantRows": [
+    {
+      "id": "constant:AI.Model.OpenAI_GPT-4o",
+      "title": "AI.Model.OpenAI_GPT-4o",
+      "value": "openai-gpt-4o"
+    },
+    {
+      "id": "constant:WindowManagement.DesktopType",
+      "title": "WindowManagement.DesktopType",
+      "value": "{\"User\":\"User\",\"FullScreen\":\"FullScreen\"}"
+    }
+  ],
+  "observedBefore": [
+    {
+      "id": "namespace:AI",
+      "title": "AI",
+      "value": "Frozen; expected functions available; members: Model, ask; Callback: Not Acknowledged"
+    },
+    {
+      "id": "namespace:BrowserExtension",
+      "title": "BrowserExtension",
+      "value": "Frozen; expected functions available; members: getContent, getTabs"
+    },
+    {
+      "id": "namespace:WindowManagement",
+      "title": "WindowManagement",
+      "value": "Frozen; expected functions available; members: DesktopType, getDesktops, getActiveWindow, getWindowsOnActiveDesktop, setWindowBounds"
+    },
+    {
+      "id": "AI.ask",
+      "title": "AI.ask",
+      "value": "Raycast AI.ask is unavailable in TockTeam; this Raycast-only service is not supported."
+    },
+    {
+      "id": "BrowserExtension.getContent",
+      "title": "BrowserExtension.getContent",
+      "value": "Raycast BrowserExtension.getContent is unavailable in TockTeam; this Raycast-only service is not supported."
+    },
+    {
+      "id": "BrowserExtension.getTabs",
+      "title": "BrowserExtension.getTabs",
+      "value": "Raycast BrowserExtension.getTabs is unavailable in TockTeam; this Raycast-only service is not supported."
+    },
+    {
+      "id": "WindowManagement.getDesktops",
+      "title": "WindowManagement.getDesktops",
+      "value": "Raycast WindowManagement.getDesktops is unavailable in TockTeam; this Raycast-only service is not supported."
+    },
+    {
+      "id": "WindowManagement.getActiveWindow",
+      "title": "WindowManagement.getActiveWindow",
+      "value": "Raycast WindowManagement.getActiveWindow is unavailable in TockTeam; this Raycast-only service is not supported."
+    },
+    {
+      "id": "WindowManagement.getWindowsOnActiveDesktop",
+      "title": "WindowManagement.getWindowsOnActiveDesktop",
+      "value": "Raycast WindowManagement.getWindowsOnActiveDesktop is unavailable in TockTeam; this Raycast-only service is not supported."
+    },
+    {
+      "id": "WindowManagement.setWindowBounds",
+      "title": "WindowManagement.setWindowBounds",
+      "value": "Raycast WindowManagement.setWindowBounds is unavailable in TockTeam; this Raycast-only service is not supported."
+    },
+    {
+      "id": "constant:AI.Model.OpenAI_GPT-4o",
+      "title": "AI.Model.OpenAI_GPT-4o",
+      "value": "openai-gpt-4o"
+    },
+    {
+      "id": "constant:WindowManagement.DesktopType",
+      "title": "WindowManagement.DesktopType",
+      "value": "{\"User\":\"User\",\"FullScreen\":\"FullScreen\"}"
+    }
+  ],
+  "callback": {
+    "action": "Acknowledge Unavailable Results",
+    "marker": "Callback: Local results acknowledged",
+    "row": {
+      "id": "namespace:AI",
+      "title": "AI",
+      "value": "Frozen; expected functions available; members: Model, ask; Callback: Local results acknowledged"
+    }
+  },
+  "childBirthWitness": "41963:Tue Nov 24 09:58:59 2026",
+  "sameChildBeforeAndAfterCallback": true,
+  "normalBack": true,
+  "childRetired": true,
+  "children": [
+    "41963:Tue Nov 24 09:58:59 2026"
+  ],
+  "childrenAfterBack": [],
+  "externalEffectsRequested": false
+}
