@@ -5245,6 +5245,20 @@
         "bytes": 6713
       },
       "observation": "The installed macOS extension imported AI, BrowserExtension and WindowManagement. All seven tested service calls threw the documented local unavailability error. Real provider access, browser access and window management are outside this check."
+    },
+    "installed-native-trash-current-and-legacy": {
+      "tier": "installed",
+      "status": "partial",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        86
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-finder-trash-actions/proof.json",
+        "bytes": 3687,
+        "sha256": "0356575aeaa2b91462cf3e609ebd15aff24c8a70fcc0156cce1bc6edde9834fc"
+      },
+      "observation": "Two owned native Trash actions and their callbacks passed. The first Finder restoration was unconfirmed and the API batch was never started."
     }
   },
   "clauses": [
@@ -11289,7 +11303,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "installed-native-trash-current-and-legacy"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -17733,9 +17749,9 @@
         "bytes": 1034
       },
       "keyboardReady": true,
-      "trashReady": true,
+      "trashReady": false,
       "foregroundOpened": false,
-      "actualTrashMoves": 0,
+      "actualTrashMoves": 2,
       "physicalInputVerified": false,
       "latestTrashStage": {
         "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-7fbaa53ec77b7e5584c01c53/transition.noindex/stage-manifest.json",
@@ -17747,7 +17763,9 @@
         "bytes": 60807,
         "sha256": "353f67e3174036013bef2b6dac8ef9c0ba96bf7e6ee8f51f916a3129b66353a2"
       },
-      "previousTrashWindowOpened": true
+      "previousTrashWindowOpened": true,
+      "latestTrashStageConsumed": true,
+      "actualFinderRestorations": 0
     },
     "bundledActionOrdering": {
       "receipt": {
@@ -17797,7 +17815,8 @@
           "installed-ordinary-composition-a8a7",
           "installed-public-image-values-a8a7",
           "installed-loopback-node-runtime-a8a7",
-          "installed-public-service-stubs-a8a7"
+          "installed-public-service-stubs-a8a7",
+          "installed-native-trash-current-and-legacy"
         ],
         "normalInstalledLaunchVerified": true,
         "sourceTests": {
@@ -17904,6 +17923,18 @@
       "commandStartedInSearchCheck": false,
       "nativeMoves": 0,
       "finderRestorations": 0
+    },
+    "finderNativeTrashActions": {
+      "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-finder-trash-actions/proof.json",
+        "bytes": 3687,
+        "sha256": "0356575aeaa2b91462cf3e609ebd15aff24c8a70fcc0156cce1bc6edde9834fc"
+      },
+      "observedMoves": 2,
+      "confirmedRestorations": 0,
+      "threeItemBatchStarted": false,
+      "originalFolderPreserved": true
     }
   }
 }

@@ -1,0 +1,36 @@
+{
+  "session": 9871,
+  "terminal": {
+    "chunk_id": "3b2dc7",
+    "wall_time_seconds": 0.00000675,
+    "exit_code": 1,
+    "original_token_count": 41,
+    "output": "Private receipt: /private/tmp/tockteam-owned-trash-put-back.noindex-MoMHan/result.json\r\nSHA-256: d70c786bf85fcaa9df81a0c940253894b6775cddddb355f5fef0163d34980952\r\n"
+  },
+  "firstOriginObservation": {
+    "observedAt": "2026-11-24T03:10:26.956Z",
+    "sourceReceiptSHA256": "d70c786bf85fcaa9df81a0c940253894b6775cddddb355f5fef0163d34980952",
+    "sourceReceipt": "/private/tmp/tockteam-owned-trash-put-back.noindex-MoMHan/result.json",
+    "allPresent": false,
+    "allAbsent": false,
+    "items": [
+      {
+        "kind": "current",
+        "present": false,
+        "identityAndBytesMatch": null
+      },
+      {
+        "kind": "legacy",
+        "present": false,
+        "identityAndBytesMatch": null
+      },
+      {
+        "kind": "batch",
+        "present": true,
+        "identityAndBytesMatch": true
+      }
+    ],
+    "operatorReportedFinderPutBack": false,
+    "trashDirectoryRead": false
+  }
+}

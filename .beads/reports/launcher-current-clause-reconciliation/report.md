@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+The current and legacy Trash actions each moved one test file and acknowledged it in the installed app. The two original destinations are available for Finder Put Back. The three-item batch and recovery are still open. [Native Trash actions](../2026-11-24-raycast-finder-trash-actions/report.md)
+
 The Finder recovery test stopped before its first file move. A separate installed search check selected the correct command and a new signed copy is ready for the two Finder restores. [Finder search check](../2026-11-24-raycast-finder-search-recovery/report.md)
 
 The installed extension imported three Raycast-only service namespaces and displayed the expected errors for seven unsupported calls. Of 131 clauses, 114 have desktop observations and 109 have installed observations. [Installed results](../2026-11-24-raycast-installed-public-service-stubs/report.md)
