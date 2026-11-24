@@ -1,0 +1,153 @@
+[
+  {
+    "extension": "google-translate",
+    "command": "translate",
+    "packageMember": "dist/trusted-raycast/child.mjs",
+    "artifactSHA256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+    "workerSHA256": "2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd",
+    "resolutionSHA256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+    "initializerLine": 4276,
+    "initializerSHA256": "d1cdaf924bfd84d504d814a96e2a0ed620d64a32b62950d7196419b9ffdac992",
+    "descriptorLine": 4277,
+    "observedDescriptorSHA256": "5b5a337ef0177f25aece471540a161cbfc22dc20d08ffa09dd5627a86b96acb2",
+    "values": 6,
+    "workerRecordSHA256": "71b78a5c9f80e5dff8baa3215b9ac9b618de42f778598663ef44999ec2f0deef",
+    "workerReady": {
+      "type": "ready",
+      "revision": 0,
+      "rootType": "root",
+      "querySequence": 0,
+      "nodeCount": 11,
+      "itemCount": 0,
+      "actionCount": 2
+    },
+    "workerExit": {
+      "code": 0,
+      "signal": null
+    },
+    "workerWorkspaceRemoved": true,
+    "nativeRequestsInObservedWorker": 0,
+    "unmodifiedManager": {
+      "messages": [
+        "ready"
+      ],
+      "view": {
+        "rootType": "root",
+        "viewTypes": [
+          "raycast-list"
+        ],
+        "nodeCount": 11,
+        "itemCount": 0,
+        "actionCount": 2,
+        "querySequence": 0,
+        "queryCurrent": true,
+        "searchText": "empty-observed",
+        "projectionSha256": "f73bfb1efeca8e3532a62174be48f5233936c4a5c520636bcc80b1d7e293107c"
+      },
+      "nativeCallbackCalls": 0,
+      "stopped": true,
+      "workspacesAfterClose": 0
+    }
+  },
+  {
+    "extension": "kaomoji-search",
+    "command": "index",
+    "packageMember": "dist/trusted-raycast-kaomoji/child.mjs",
+    "artifactSHA256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+    "workerSHA256": "b2d1b15666bb20ac3a38242dbdcc42e2269a95b93440fa8206a50dce98cf9dc3",
+    "resolutionSHA256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+    "initializerLine": 4269,
+    "initializerSHA256": "d1cdaf924bfd84d504d814a96e2a0ed620d64a32b62950d7196419b9ffdac992",
+    "descriptorLine": 4270,
+    "observedDescriptorSHA256": "5b5a337ef0177f25aece471540a161cbfc22dc20d08ffa09dd5627a86b96acb2",
+    "values": 6,
+    "workerRecordSHA256": "f70f277913d12a51274e57359695fbb91c328da1af254686cdc1dc391c39ef7e",
+    "workerReady": {
+      "type": "ready",
+      "revision": 0,
+      "rootType": "root",
+      "querySequence": 0,
+      "nodeCount": 2,
+      "itemCount": 0,
+      "actionCount": 0
+    },
+    "workerExit": {
+      "code": 0,
+      "signal": null
+    },
+    "workerWorkspaceRemoved": true,
+    "nativeRequestsInObservedWorker": 0,
+    "unmodifiedManager": {
+      "messages": [
+        "ready",
+        "patch"
+      ],
+      "view": {
+        "rootType": "root",
+        "viewTypes": [
+          "raycast-list"
+        ],
+        "nodeCount": 521,
+        "itemCount": 64,
+        "actionCount": 256,
+        "querySequence": 0,
+        "queryCurrent": true,
+        "searchText": "empty-input; root projection omitted searchText",
+        "projectionSha256": "66ae0f5d3afb4e531568baf0e4da9521b3b3037b3da6715765b33f53ebf7738e"
+      },
+      "nativeCallbackCalls": 0,
+      "stopped": true,
+      "workspacesAfterClose": 0
+    }
+  },
+  {
+    "extension": "can-i-use",
+    "command": "index",
+    "packageMember": "dist/trusted-raycast-can-i-use/child.mjs",
+    "artifactSHA256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+    "workerSHA256": "8cbf55c5c9b345ce69fc94d41d7422d5846d24a7992d77a46673a9c9318f4110",
+    "resolutionSHA256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+    "initializerLine": 4257,
+    "initializerSHA256": "d1cdaf924bfd84d504d814a96e2a0ed620d64a32b62950d7196419b9ffdac992",
+    "descriptorLine": 4258,
+    "observedDescriptorSHA256": "5b5a337ef0177f25aece471540a161cbfc22dc20d08ffa09dd5627a86b96acb2",
+    "values": 6,
+    "workerRecordSHA256": "71526b3e68726cc5b0f2309f315c7d5826d97e42e1fe39a86a5fcc1eb9e67c46",
+    "workerReady": {
+      "type": "ready",
+      "revision": 0,
+      "rootType": "root",
+      "querySequence": 0,
+      "nodeCount": 258,
+      "itemCount": 64,
+      "actionCount": 128
+    },
+    "workerExit": {
+      "code": 0,
+      "signal": null
+    },
+    "workerWorkspaceRemoved": true,
+    "nativeRequestsInObservedWorker": 0,
+    "unmodifiedManager": {
+      "messages": [
+        "ready"
+      ],
+      "view": {
+        "rootType": "root",
+        "viewTypes": [
+          "raycast-list"
+        ],
+        "nodeCount": 258,
+        "itemCount": 64,
+        "actionCount": 128,
+        "querySequence": 0,
+        "queryCurrent": true,
+        "searchText": "empty-input; root projection omitted searchText",
+        "projectionSha256": "a7aa87310f2e7f9bee8c2679ffec401f66aabc923e5ce10673cc4d5c08466c21"
+      },
+      "nativeCallbackCalls": 0,
+      "stopped": true,
+      "workspacesAfterClose": 0
+    }
+  }
+]

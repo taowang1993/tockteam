@@ -1,0 +1,335 @@
+{
+  "common": {
+    "prototypeIsObject": true,
+    "extensible": true,
+    "frozen": false,
+    "ownKeys": [
+      "Copy",
+      "MoveUp",
+      "MoveDown",
+      "New",
+      "Pin",
+      "RemoveAll"
+    ]
+  },
+  "entries": [
+    {
+      "name": "Copy",
+      "value": {
+        "key": "c",
+        "modifiers": [
+          "cmd"
+        ]
+      },
+      "commonProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "object": {
+        "prototypeIsObject": true,
+        "extensible": true,
+        "frozen": false,
+        "ownKeys": [
+          "modifiers",
+          "key"
+        ]
+      },
+      "keyProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "modifiersProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "modifiersArray": {
+        "isArray": true,
+        "extensible": true,
+        "frozen": false,
+        "lengthWritable": true,
+        "items": [
+          {
+            "value": "cmd",
+            "writable": true,
+            "configurable": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "MoveUp",
+      "value": {
+        "key": "arrowup",
+        "modifiers": [
+          "cmd",
+          "shift"
+        ]
+      },
+      "commonProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "object": {
+        "prototypeIsObject": true,
+        "extensible": true,
+        "frozen": false,
+        "ownKeys": [
+          "modifiers",
+          "key"
+        ]
+      },
+      "keyProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "modifiersProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "modifiersArray": {
+        "isArray": true,
+        "extensible": true,
+        "frozen": false,
+        "lengthWritable": true,
+        "items": [
+          {
+            "value": "cmd",
+            "writable": true,
+            "configurable": true
+          },
+          {
+            "value": "shift",
+            "writable": true,
+            "configurable": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "MoveDown",
+      "value": {
+        "key": "arrowdown",
+        "modifiers": [
+          "cmd",
+          "shift"
+        ]
+      },
+      "commonProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "object": {
+        "prototypeIsObject": true,
+        "extensible": true,
+        "frozen": false,
+        "ownKeys": [
+          "modifiers",
+          "key"
+        ]
+      },
+      "keyProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "modifiersProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "modifiersArray": {
+        "isArray": true,
+        "extensible": true,
+        "frozen": false,
+        "lengthWritable": true,
+        "items": [
+          {
+            "value": "cmd",
+            "writable": true,
+            "configurable": true
+          },
+          {
+            "value": "shift",
+            "writable": true,
+            "configurable": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "New",
+      "value": {
+        "key": "n",
+        "modifiers": [
+          "cmd"
+        ]
+      },
+      "commonProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "object": {
+        "prototypeIsObject": true,
+        "extensible": true,
+        "frozen": false,
+        "ownKeys": [
+          "modifiers",
+          "key"
+        ]
+      },
+      "keyProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "modifiersProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "modifiersArray": {
+        "isArray": true,
+        "extensible": true,
+        "frozen": false,
+        "lengthWritable": true,
+        "items": [
+          {
+            "value": "cmd",
+            "writable": true,
+            "configurable": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pin",
+      "value": {
+        "key": "p",
+        "modifiers": [
+          "cmd",
+          "shift"
+        ]
+      },
+      "commonProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "object": {
+        "prototypeIsObject": true,
+        "extensible": true,
+        "frozen": false,
+        "ownKeys": [
+          "modifiers",
+          "key"
+        ]
+      },
+      "keyProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "modifiersProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "modifiersArray": {
+        "isArray": true,
+        "extensible": true,
+        "frozen": false,
+        "lengthWritable": true,
+        "items": [
+          {
+            "value": "cmd",
+            "writable": true,
+            "configurable": true
+          },
+          {
+            "value": "shift",
+            "writable": true,
+            "configurable": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "RemoveAll",
+      "value": {
+        "key": "backspace",
+        "modifiers": [
+          "cmd",
+          "shift"
+        ]
+      },
+      "commonProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "object": {
+        "prototypeIsObject": true,
+        "extensible": true,
+        "frozen": false,
+        "ownKeys": [
+          "modifiers",
+          "key"
+        ]
+      },
+      "keyProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "modifiersProperty": {
+        "present": true,
+        "writable": true,
+        "configurable": true,
+        "enumerable": true
+      },
+      "modifiersArray": {
+        "isArray": true,
+        "extensible": true,
+        "frozen": false,
+        "lengthWritable": true,
+        "items": [
+          {
+            "value": "cmd",
+            "writable": true,
+            "configurable": true
+          },
+          {
+            "value": "shift",
+            "writable": true,
+            "configurable": true
+          }
+        ]
+      }
+    }
+  ]
+}

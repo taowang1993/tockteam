@@ -1,0 +1,142 @@
+{
+  "schema": "tocklauncher-bundled-worker-shortcuts/v1",
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "packageSHA256": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+  "archiveSHA256": "24da1724e81412da9fb1ad2109c77482c8369794266fd842a8ed0e74f43228f5",
+  "bundleSHA256": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+  "nodeSHA256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+  "macOSSignatureVerified": true,
+  "extensions": [
+    "google-translate",
+    "kaomoji-search",
+    "can-i-use"
+  ],
+  "distinctShortcuts": 6,
+  "checksAcrossWorkers": 18,
+  "snapshotsIdentical": true,
+  "shortcutValues": {
+    "Copy": {
+      "key": "c",
+      "modifiers": [
+        "cmd"
+      ]
+    },
+    "MoveUp": {
+      "key": "arrowup",
+      "modifiers": [
+        "cmd",
+        "shift"
+      ]
+    },
+    "MoveDown": {
+      "key": "arrowdown",
+      "modifiers": [
+        "cmd",
+        "shift"
+      ]
+    },
+    "New": {
+      "key": "n",
+      "modifiers": [
+        "cmd"
+      ]
+    },
+    "Pin": {
+      "key": "p",
+      "modifiers": [
+        "cmd",
+        "shift"
+      ]
+    },
+    "RemoveAll": {
+      "key": "backspace",
+      "modifiers": [
+        "cmd",
+        "shift"
+      ]
+    }
+  },
+  "testedPropertyMutabilityByReflection": true,
+  "controlsRejected": [
+    "wrong Copy key",
+    "missing MoveUp",
+    "frozen Common",
+    "read-only modifier entry"
+  ],
+  "normalManagerStarts": 3,
+  "inspectedWorkerStarts": 3,
+  "allWorkspacesRemoved": true,
+  "normalSession": {
+    "phase": "start-three-normal-bundled-commands",
+    "sessionSHA256": "c06a844e819ad1587516d40e7c982febde2f4b3fa3fcc75d668cc08bad109ee5",
+    "observedProcesses": 6,
+    "ownedGroupRetired": true,
+    "remaining": 0,
+    "temporaryDirectoryRemoved": true
+  },
+  "workerSession": {
+    "phase": "read-bundled-shortcut-values-verified",
+    "sessionSHA256": "16b8de17269b24dba3c007e8a3b4ceb3d2be84ce174bc079fc2b4ae3c8145483",
+    "observedProcesses": 4,
+    "ownedGroupRetired": true,
+    "remaining": 0,
+    "temporaryDirectoryRemoved": true
+  },
+  "packageSession": {
+    "phase": "bind-shortcuts-to-signed-workers",
+    "sessionSHA256": "ea54b437bdcafa5256a5855a7c0ce49bb10d783a4c6a02837cd25e630878d691",
+    "observedProcesses": 3,
+    "ownedGroupRetired": true,
+    "remaining": 0,
+    "temporaryDirectoryRemoved": true
+  },
+  "priorAttempts": {
+    "reaVersion": "4.1.0",
+    "staticAnalysisError": "unreadable_output at identity/key for both the worker directory and app.asar",
+    "reaReturnedEvidence": false,
+    "reaSessions": [
+      {
+        "phase": "collect-bundled-shortcut-artifacts",
+        "sessionSha256": "00a8c1f066554198b226ac5e1e08baa87d059af6a6c023940e0e21e303bfe0a9",
+        "retired": 3,
+        "directoryRemoved": true,
+        "filesRemoved": 0
+      },
+      {
+        "phase": "collect-signed-shortcut-package",
+        "sessionSha256": "2656c0e5a78aad8e6900462bf1c13f897924c850e5ffa271c393534b78e0ed26",
+        "retired": 3,
+        "directoryRemoved": true,
+        "filesRemoved": 0
+      }
+    ],
+    "firstWorkerObservation": {
+      "timedOut": true,
+      "sessionSHA256": "d7b78e868fd45e2b1139d220462deb247a2df188b60cef7ad498652f26e4aaf7",
+      "remaining": 0,
+      "observedProcesses": 17,
+      "emptyTemporaryDirectoryRemoved": true
+    }
+  },
+  "scope": {
+    "signedNodeOnMacOS": true,
+    "managerFromVerifiedReleaseSource": true,
+    "shippedEntrypoints": true,
+    "ordinaryInstalledDesktopStarted": false,
+    "physicalKeys": false
+  },
+  "files": {
+    "evidence/shortcut-properties.json": {
+      "sha256": "30de243d1b06d569c9dc427fa21313efba483d4550bf59fc7d82810a036dee8b",
+      "bytes": 7003
+    },
+    "evidence/command-starts.json": {
+      "sha256": "72328e1934be75fb493d9fbcda7988d27d73ef6dbcbde09aa9a49f385e7efb23",
+      "bytes": 5015
+    },
+    "evidence/validate-shortcut-properties.mjs": {
+      "sha256": "13abd2136711c760633f232c5dbd38426ed3763ee2e16236eb02a5a1f5088eb9",
+      "bytes": 3278
+    }
+  }
+}

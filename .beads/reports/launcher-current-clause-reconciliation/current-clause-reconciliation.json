@@ -5359,6 +5359,21 @@
         "sha256": "ccf1c52a40f70d57375b225b90a0d01eb5e2583d9d4b3d1ff93c8310cf4ad6dd"
       },
       "observation": "All 28 historically affected host waits have recorded outcomes in the original audit scope."
+    },
+    "signed-bundled-worker-shortcut-startup": {
+      "tier": "signed-worker-runtime",
+      "status": "verified-in-listed-scenes",
+      "sourceRevision": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [
+        53
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-bundled-worker-shortcuts/proof.json",
+        "bytes": 4040,
+        "sha256": "7235396b42873ad0659b7311ec831fbca6ab5d5d9b265ca4d26c6bbeaa792729"
+      },
+      "observation": "All three admitted bundled command workers exposed the same six writable shortcut values at initialization. The ordinary release-source manager separately started the three signed workers and observed their command views.",
+      "limit": "The workers ran under the bundled Node outside the desktop application. Physical and VoiceOver input remain separate."
     }
   },
   "clauses": [
@@ -8987,7 +9002,8 @@
         "receipts": []
       },
       "otherReceipts": [
-        "bundled-common-shortcut-values"
+        "bundled-common-shortcut-values",
+        "signed-bundled-worker-shortcut-startup"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
