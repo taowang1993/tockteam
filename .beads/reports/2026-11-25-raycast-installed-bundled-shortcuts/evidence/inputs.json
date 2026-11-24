@@ -1,0 +1,224 @@
+{
+  "phase": "installed-bundled-shortcuts",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/bundled-shortcuts-live.noindex-fBFcn5/installed-shortcut-labels.noindex-pNPOBZ/runner/raycast-packaged-desktop-proof.mjs",
+  "workerSha256": "8856374fffe4bedcde8965bf805d665b4a4a49c93762d970a44eda636ae117be",
+  "args": [
+    "--bundled-installed-only",
+    "--disposable-installed",
+    "--single-install",
+    "--main-display-authorized",
+    "--package-proof",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/package-result.json",
+    "--package-proof-sha256",
+    "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+    "--playwright-module",
+    "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json"
+  ],
+  "cwd": "/Users/taowang/projects/tockteam",
+  "timeoutMs": 1980000,
+  "productCommit": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "predecessorCommit": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "packageBinding": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package-binding.json",
+    "sha256": "22bb01e2561e09a5d7b6265665922c0187204fbfb1eb0a7de5cc1f6bbae939ce"
+  },
+  "build": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/receipts-cow/accepted-build-input.json",
+    "sha256": "e6a8001d3ec033fa41182edd40eedef3483e597a54cabe5b891d96a7ce89cab3",
+    "sourceRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/source-export-cow"
+  },
+  "distMembers": {
+    "dist/launcher.html": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+    "dist/launcher.js": "9d52d16723f776e5ab4a96839f14c49892588dfe7fb946383c47776077ed1e08",
+    "dist/launcher.js.map": "a81f6d42de8afda49b5586978843934afaf11689a1688e294726b37045d63530",
+    "dist/launcher.css": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+    "dist/main.js": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274",
+    "dist/preload.cjs": "89a08da694448b83c70e4bd7e883a69242adfb100d56122e6569a2cff687758a",
+    "dist/splash.html": "add105dc29bbe2081d5d7f316dd289ed77c9a14c465412de702988b9e4e0341d"
+  },
+  "workerBindings": {
+    "kaomoji-search": {
+      "extensionId": "kaomoji-search",
+      "command": "index",
+      "childSha256": "b2d1b15666bb20ac3a38242dbdcc42e2269a95b93440fa8206a50dce98cf9dc3",
+      "buildJsonSha256": "f0c72fdc3dc9f974ed070914c3bc68e073132a2ff22862c76604a4cb45d8eed1"
+    },
+    "google-translate": {
+      "extensionId": "google-translate",
+      "command": "translate",
+      "childSha256": "2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd",
+      "buildJsonSha256": "00376eaf97dd0fb4983818934757e7b9dc4e6421b3da2f8e11ab06f6c1907617"
+    },
+    "can-i-use": {
+      "extensionId": "can-i-use",
+      "childSha256": "8cbf55c5c9b345ce69fc94d41d7422d5846d24a7992d77a46673a9c9318f4110",
+      "buildJsonSha256": "f08424c319b9515500e0a80b20c54f8bbee7341c1f8c45187745e71336c34683"
+    }
+  },
+  "appArguments": {
+    "useMockKeychainFirst": true,
+    "HOME": "/Users/taowang",
+    "workbenchOnly": true,
+    "showInactive": true,
+    "focusable": false,
+    "noNativeEffectLoad": true
+  },
+  "observationPlan": [
+    {
+      "order": 1,
+      "extensionId": "kaomoji-search",
+      "command": "index",
+      "query": "Upside Down Lenny",
+      "expectedActions": [
+        "Pin to Favorites"
+      ],
+      "screenshot": "packaged-bundled-kaomoji-pin-shortcut.png",
+      "next": "Back to Results"
+    },
+    {
+      "order": 2,
+      "extensionId": "google-translate",
+      "command": "translate",
+      "query": "",
+      "expectedActions": [
+        "Go to Previous Language Set",
+        "Go to Next Language Set",
+        "Add New Language Set\u2026",
+        "Remove All"
+      ],
+      "screenshots": [
+        "packaged-bundled-translate-navigation-shortcuts.png",
+        "packaged-bundled-translate-manager-shortcuts.png"
+      ],
+      "next": [
+        "Back",
+        "Back to Results"
+      ]
+    }
+  ],
+  "omitted": [
+    {
+      "action": "Copy",
+      "reason": "Requires a real translation result; generating one would perform live translation/network activity."
+    }
+  ],
+  "effects": {
+    "invokeActions": false,
+    "clipboardRead": false,
+    "clipboardWrite": false,
+    "paste": false,
+    "globalKeyboard": false,
+    "systemSettings": false,
+    "networkIntent": false
+  },
+  "integrityPins": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/bundled-shortcuts-live.noindex-fBFcn5/installed-shortcut-labels.noindex-pNPOBZ/runner/raycast-packaged-desktop-proof.mjs",
+      "sha256": "8856374fffe4bedcde8965bf805d665b4a4a49c93762d970a44eda636ae117be"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/bundled-shortcuts-live.noindex-fBFcn5/installed-shortcut-labels.noindex-pNPOBZ/runner/raycast-bundled-installed-proof-scene.mjs",
+      "sha256": "4369faec9625099ad104b187c72c288dd1958bb15a3baa85ad5c642e8cc517ce"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/package-result.json",
+      "sha256": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package-binding.json",
+      "sha256": "22bb01e2561e09a5d7b6265665922c0187204fbfb1eb0a7de5cc1f6bbae939ce"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/receipts-cow/accepted-build-input.json",
+      "sha256": "e6a8001d3ec033fa41182edd40eedef3483e597a54cabe5b891d96a7ce89cab3"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "sha256": "24da1724e81412da9fb1ad2109c77482c8369794266fd842a8ed0e74f43228f5"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/smoke/scripts/raycast-packaged-desktop-proof.mjs",
+      "sha256": "767a5cde3570dd9904ac3cb624ffc49b314057e92fe4635af4463e0ddce4f802"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/smoke/scripts/raycast-bundled-installed-proof-scene.mjs",
+      "sha256": "ac9015557fe583548af92bf203e02fe4208c038b1440589fe3b15d1e2d8c2834"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/kaomoji-installed-state-scene.mjs",
+      "sha256": "51f57adb3d3dcc6f2cdb02d7b17035a4a15e4b2b42cc0099214e374ced73e37a"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/smoke/supervise-installed-kaomoji.mjs",
+      "sha256": "f99525b8240c5ba18944e4a67217ab0ca390c98c612f5c176a7adccf1f0bc1be"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/source-export-cow/src/launcher-persistence.ts",
+      "sha256": "9f8c780671d9ddd69f7a1ed13b7818871070db2a5ce98d3918259d7574d926f3"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/source-export-cow/src/trusted-raycast-artifact-admission.ts",
+      "sha256": "e59b636693044bea1ad7c976a635a71ca95851585cec3cb39593fc43a0e33ad6"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/source-export-cow/src/trusted-raycast-descriptors.ts",
+      "sha256": "0cfd4354fa0bc95dc97321f3021bd11ba50f3dd304842879e23a0915d8868f0e"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs",
+      "sha256": "0fcd26c054fad28635de23e82c48aef73e90ae9b0df43f3290d8567ad3128837"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-installed-proof.mjs",
+      "sha256": "9ad973ad223fa6adac767f98539e96acd8fe4d794ee8d21a96bab933228df2ff"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs",
+      "sha256": "97338f7afb0c6371954a08bd9783e617ed1dd26ad0545d059f9147c9e0663bc6"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-installation.mjs",
+      "sha256": "940f12ec4b019598fb09f12802b7569adf9b2c4c83d73b692ca639f8cfffd722"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-bundle.mjs",
+      "sha256": "b8a5f4e6e8f897061863cb53c0e0fb06eb891160b5029c551b487c117f2c5f3b"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+      "sha256": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-application-helper.ts",
+      "sha256": "4b56eff96c03fdcc1cc72151da81de1df7e75f30a523b622f0e2f48766a3d559"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-proof-mode.ts",
+      "sha256": "164d4d8783d9f2a222f81b9525d180eb5bb68c6dd05bfa2d6d28a64620e89802"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs",
+      "sha256": "11452f74cbd90195f7c5879cc311f2724652347636cc1b0fc7db776c7b7f29de"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-command-owner-proof.mjs",
+      "sha256": "436f757df6d143c068a67ebfab3be0687827ec1f453ea33324f81d900ea253d3"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/capture-tocktutor.mjs",
+      "sha256": "c5f3af0017c9c79449026175bd47d8874cceef0545eb35b8fbf0dabc74a437a0"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/plugins/skins/src/skin-ids.ts",
+      "sha256": "78728216bda182e075c43c11729d1893c8cf920aa37fe190c1cd568a451de08e"
+    },
+    {
+      "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+      "sha256": "fe3c6792e66cbf7277d6da6d744afe78db8cfa12138129b6eaa3a83cc1d2da37"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/bundled-shortcuts-live.noindex-fBFcn5/installed-shortcut-labels.noindex-pNPOBZ/supervise-installed-bundled-shortcuts.mjs",
+      "sha256": "6fb0f96cececc976508123af1995db0dfd985cdd85095f23012319e80439bfed"
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+[
+  {
+    "host": "kaomoji",
+    "rows": [
+      {
+        "title": "Paste in Active App",
+        "display": "",
+        "aria": "",
+        "disabled": false,
+        "rect": {
+          "x": 1205,
+          "y": 730,
+          "width": 288,
+          "height": 36
+        },
+        "shortcutRect": null
+      },
+      {
+        "title": "Copy to Clipboard",
+        "display": "",
+        "aria": "",
+        "disabled": false,
+        "rect": {
+          "x": 1205,
+          "y": 770,
+          "width": 288,
+          "height": 36
+        },
+        "shortcutRect": null
+      },
+      {
+        "title": "Pin to Favorites",
+        "display": "⌘ ⇧ P",
+        "aria": "Meta+Shift+P",
+        "disabled": false,
+        "rect": {
+          "x": 1205,
+          "y": 810,
+          "width": 288,
+          "height": 36
+        },
+        "shortcutRect": {
+          "x": 1446.875,
+          "y": 820,
+          "width": 36.125,
+          "height": 16
+        }
+      },
+      {
+        "title": "Open Extension Preferences",
+        "display": "",
+        "aria": "",
+        "disabled": false,
+        "rect": {
+          "x": 1205,
+          "y": 850,
+          "width": 288,
+          "height": 36
+        },
+        "shortcutRect": null
+      }
+    ],
+    "checks": [
+      {
+        "title": "Pin to Favorites",
+        "count": 1,
+        "expected": {
+          "display": "⌘ ⇧ P",
+          "aria": "Meta+Shift+P"
+        },
+        "actual": {
+          "display": "⌘ ⇧ P",
+          "aria": "Meta+Shift+P",
+          "disabled": false
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "actionToggle": {
+      "count": 1,
+      "visible": true,
+      "enabled": true
+    },
+    "geometry": {
+      "viewport": {
+        "width": 1512,
+        "height": 949,
+        "scale": 2
+      },
+      "section": {
+        "x": 1,
+        "y": 1,
+        "width": 1510,
+        "height": 947
+      },
+      "menu": {
+        "x": 1198,
+        "y": 695,
+        "width": 302,
+        "height": 198
+      },
+      "actionsButton": {
+        "x": 1389.9921875,
+        "y": 912.5,
+        "width": 107.0078125,
+        "height": 28
+      }
+    }
+  },
+  {
+    "host": "google-translate-root",
+    "firstUsePreferencesSubmitted": true,
+    "rows": [
+      {
+        "title": "Go to Previous Language Set",
+        "display": "⌘ ⇧ ARROWUP",
+        "aria": "Meta+Shift+ARROWUP",
+        "disabled": false,
+        "rect": {
+          "x": 1205,
+          "y": 778,
+          "width": 288,
+          "height": 52
+        },
+        "shortcutRect": {
+          "x": 1403.5234375,
+          "y": 796,
+          "width": 79.4765625,
+          "height": 16
+        }
+      },
+      {
+        "title": "Go to Next Language Set",
+        "display": "⌘ ⇧ ARROWDOWN",
+        "aria": "Meta+Shift+ARROWDOWN",
+        "disabled": false,
+        "rect": {
+          "x": 1205,
+          "y": 834,
+          "width": 288,
+          "height": 52
+        },
+        "shortcutRect": {
+          "x": 1389.078125,
+          "y": 852,
+          "width": 93.921875,
+          "height": 16
+        }
+      }
+    ],
+    "checks": [
+      {
+        "title": "Go to Previous Language Set",
+        "count": 1,
+        "expected": {
+          "display": "⌘ ⇧ ARROWUP",
+          "aria": "Meta+Shift+ARROWUP"
+        },
+        "actual": {
+          "display": "⌘ ⇧ ARROWUP",
+          "aria": "Meta+Shift+ARROWUP",
+          "disabled": false
+        },
+        "passed": true
+      },
+      {
+        "title": "Go to Next Language Set",
+        "count": 1,
+        "expected": {
+          "display": "⌘ ⇧ ARROWDOWN",
+          "aria": "Meta+Shift+ARROWDOWN"
+        },
+        "actual": {
+          "display": "⌘ ⇧ ARROWDOWN",
+          "aria": "Meta+Shift+ARROWDOWN",
+          "disabled": false
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "actionToggle": {
+      "count": 1,
+      "visible": true,
+      "enabled": true
+    },
+    "geometry": {
+      "viewport": {
+        "width": 1512,
+        "height": 949,
+        "scale": 2
+      },
+      "section": {
+        "x": 1,
+        "y": 1,
+        "width": 1510,
+        "height": 947
+      },
+      "menu": {
+        "x": 1198,
+        "y": 743,
+        "width": 302,
+        "height": 150
+      },
+      "actionsButton": {
+        "x": 1389.9921875,
+        "y": 912.5,
+        "width": 107.0078125,
+        "height": 28
+      }
+    }
+  },
+  {
+    "host": "google-translate-language-manager",
+    "rows": [
+      {
+        "title": "Add New Language Set…",
+        "display": "⌘ N",
+        "aria": "Meta+N",
+        "disabled": false,
+        "rect": {
+          "x": 1205,
+          "y": 810,
+          "width": 288,
+          "height": 36
+        },
+        "shortcutRect": {
+          "x": 1461.3203125,
+          "y": 820,
+          "width": 21.6796875,
+          "height": 16
+        }
+      },
+      {
+        "title": "Remove All",
+        "display": "⌘ ⇧ BACKSPACE",
+        "aria": "Meta+Shift+BACKSPACE",
+        "disabled": false,
+        "rect": {
+          "x": 1205,
+          "y": 850,
+          "width": 288,
+          "height": 36
+        },
+        "shortcutRect": {
+          "x": 1389.078125,
+          "y": 860,
+          "width": 93.921875,
+          "height": 16
+        }
+      }
+    ],
+    "checks": [
+      {
+        "title": "Add New Language Set…",
+        "count": 1,
+        "expected": {
+          "display": "⌘ N",
+          "aria": "Meta+N"
+        },
+        "actual": {
+          "display": "⌘ N",
+          "aria": "Meta+N",
+          "disabled": false
+        },
+        "passed": true
+      },
+      {
+        "title": "Remove All",
+        "count": 1,
+        "expected": {
+          "display": "⌘ ⇧ BACKSPACE",
+          "aria": "Meta+Shift+BACKSPACE"
+        },
+        "actual": {
+          "display": "⌘ ⇧ BACKSPACE",
+          "aria": "Meta+Shift+BACKSPACE",
+          "disabled": false
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "actionToggle": {
+      "count": 1,
+      "visible": true,
+      "enabled": true
+    },
+    "geometry": {
+      "viewport": {
+        "width": 1512,
+        "height": 949,
+        "scale": 2
+      },
+      "section": {
+        "x": 1,
+        "y": 1,
+        "width": 1510,
+        "height": 947
+      },
+      "menu": {
+        "x": 1198,
+        "y": 775,
+        "width": 302,
+        "height": 118
+      },
+      "actionsButton": {
+        "x": 1389.9921875,
+        "y": 912.5,
+        "width": 107.0078125,
+        "height": 28
+      }
+    }
+  }
+]

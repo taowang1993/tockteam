@@ -1,0 +1,26 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-oauth-custody.noindex-BP8oQ051/installed-bundled-shortcuts-completed/transition.noindex/result.json",
+  "resultSHA256": "78b778645c4fcc139dbcff096731a4ed417c25b0b493e64bdc4957497effa4be",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/bundled-shortcuts-live.noindex-fBFcn5/installed-shortcut-labels.noindex-pNPOBZ/run-installed-bundled-shortcuts-NX0mv2/session.json",
+  "outerSHA256": "f00e4ad737192535acbdcebd4b888d55fd4bde6d665adad36c76bbfacea7945a",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 297,
+  "observedInside": 90,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1377,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-oauth-custody.noindex-BP8oQ051/installed-bundled-shortcuts-completed/transition.noindex",
+  "images": [
+    "packaged-bundled-kaomoji-pin-shortcut.png",
+    "packaged-bundled-translate-navigation-shortcuts.png",
+    "packaged-bundled-translate-manager-shortcuts.png"
+  ]
+}

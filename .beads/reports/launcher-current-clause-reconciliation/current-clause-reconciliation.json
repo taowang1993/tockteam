@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 123,
-    "clausesWithBoundInstalledScene": 120
+    "clausesWithBoundDesktopScene": 124,
+    "clausesWithBoundInstalledScene": 121
   },
   "sourceGate": {
     "merged": {
@@ -5534,6 +5534,21 @@
       },
       "observation": "Three public credential operations reported a refusal without changing either credential file. Confirm Remove deleted only the selected installation and its file. The enabled sibling retained its original file and a fresh reader recovered its synthetic credentials.",
       "limit": "Synthetic codec and host configured to refuse OS effects. Production Keychain, provider revocation and Linear cleanup diagnostics remain open."
+    },
+    "installed-five-visible-bundled-common-shortcuts": {
+      "tier": "installed",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [
+        53
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-installed-bundled-shortcuts/proof.json",
+        "sha256": "8ec49228fce4c596f60d5a4000394bec1dd43b7f2d4c81398ecfd910460b5efd",
+        "bytes": 5545
+      },
+      "observation": "Two installed bundled commands displayed five original common shortcut values with matching accessibility attributes in three menus.",
+      "limit": "The empty-query test did not display a translated result or its Copy shortcut. Physical keys and speech remain open."
     }
   },
   "clauses": [
@@ -9161,12 +9176,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-five-visible-bundled-common-shortcuts"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-five-visible-bundled-common-shortcuts"
+        ]
       },
       "otherReceipts": [
         "bundled-common-shortcut-values",

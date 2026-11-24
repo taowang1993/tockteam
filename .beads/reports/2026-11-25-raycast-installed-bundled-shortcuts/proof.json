@@ -1,0 +1,168 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "packageSHA256": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+  "bundleSHA256": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+  "commands": [
+    {
+      "command": "kaomoji-search:index",
+      "worker": {
+        "pid": 70547,
+        "birth": "Wed Nov 25 06:28:29 2026",
+        "group": 70547,
+        "parent": 69056,
+        "identity": "70547:Wed Nov 25 06:28:29 2026",
+        "extensionId": "kaomoji-search",
+        "command": "index",
+        "childSha256": "b2d1b15666bb20ac3a38242dbdcc42e2269a95b93440fa8206a50dce98cf9dc3",
+        "buildJsonSha256": "f0c72fdc3dc9f974ed070914c3bc68e073132a2ff22862c76604a4cb45d8eed1",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+      },
+      "retirement": {
+        "childIdentity": "70547:Wed Nov 25 06:28:29 2026",
+        "activeChildrenAfterBack": []
+      },
+      "query": "Upside Down Lenny"
+    },
+    {
+      "command": "google-translate:translate",
+      "worker": {
+        "pid": 71836,
+        "birth": "Wed Nov 25 06:28:51 2026",
+        "group": 71836,
+        "parent": 70742,
+        "identity": "71836:Wed Nov 25 06:28:51 2026",
+        "extensionId": "google-translate",
+        "command": "translate",
+        "childSha256": "2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd",
+        "buildJsonSha256": "00376eaf97dd0fb4983818934757e7b9dc4e6421b3da2f8e11ab06f6c1907617",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+      },
+      "retirement": {
+        "childIdentity": "71836:Wed Nov 25 06:28:51 2026",
+        "activeChildrenAfterBack": []
+      },
+      "query": ""
+    }
+  ],
+  "visibleShortcuts": [
+    {
+      "menu": "kaomoji",
+      "title": "Pin to Favorites",
+      "display": "⌘ ⇧ P",
+      "ariaKeyShortcuts": "Meta+Shift+P"
+    },
+    {
+      "menu": "google-translate-root",
+      "title": "Go to Previous Language Set",
+      "display": "⌘ ⇧ ARROWUP",
+      "ariaKeyShortcuts": "Meta+Shift+ARROWUP"
+    },
+    {
+      "menu": "google-translate-root",
+      "title": "Go to Next Language Set",
+      "display": "⌘ ⇧ ARROWDOWN",
+      "ariaKeyShortcuts": "Meta+Shift+ARROWDOWN"
+    },
+    {
+      "menu": "google-translate-language-manager",
+      "title": "Add New Language Set…",
+      "display": "⌘ N",
+      "ariaKeyShortcuts": "Meta+N"
+    },
+    {
+      "menu": "google-translate-language-manager",
+      "title": "Remove All",
+      "display": "⌘ ⇧ BACKSPACE",
+      "ariaKeyShortcuts": "Meta+Shift+BACKSPACE"
+    }
+  ],
+  "visibleShortcutsVerified": 5,
+  "originalCommonShortcuts": 6,
+  "previousSignedRuntimeEvidence": "71591152",
+  "actionsInvoked": [],
+  "clipboardAccess": false,
+  "translationQuery": "",
+  "externalNetwork": false,
+  "physicalKeyboard": false,
+  "voiceOver": false,
+  "images": [
+    {
+      "file": "packaged-bundled-kaomoji-pin-shortcut.png",
+      "sha256": "bd764c857d2c975b13aa0eada844aab034a54b06a19d620d71c0bc6d7cc62372",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "file": "packaged-bundled-translate-navigation-shortcuts.png",
+      "sha256": "242e457dddc7cc4d491ede510287755920cf452f5d5198b8e97b67c3a62dc204",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "file": "packaged-bundled-translate-manager-shortcuts.png",
+      "sha256": "1ad6728aeeb03a37a1c2b4c0e9e3b47ad709dd6359cdafd10a51a8c0eb7e2308",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "cleanup": {
+    "normalQuits": 2,
+    "inside": 90,
+    "observedProcesses": 297,
+    "remaining": 0,
+    "appRemoved": true,
+    "profileRemoved": true
+  },
+  "limits": [
+    "The Copy shortcut on a translated result was outside the empty-query check.",
+    "The check reads visible labels and accessibility attributes. Physical shortcuts and spoken VoiceOver remain unverified."
+  ],
+  "evidence": {
+    "evidence/cleanup.json": {
+      "bytes": 1367,
+      "sha256": "34a9746c0f17aafacc1491f9e4a81bcf1c1e68779489672b0d31a06288304c7c"
+    },
+    "evidence/installed-run.gz": {
+      "bytes": 8700,
+      "sha256": "d352cc807f9bf3feacb07a326cddd657275f266510e86ea73c3e943ac4dac46d"
+    },
+    "evidence/processes.gz": {
+      "bytes": 3502,
+      "sha256": "63471472e0fa52718db75d3196214fa9e59e770c3221995f78b92460a0640897"
+    },
+    "images/packaged-bundled-kaomoji-pin-shortcut.png": {
+      "bytes": 478712,
+      "sha256": "bd764c857d2c975b13aa0eada844aab034a54b06a19d620d71c0bc6d7cc62372"
+    },
+    "images/packaged-bundled-translate-navigation-shortcuts.png": {
+      "bytes": 480668,
+      "sha256": "242e457dddc7cc4d491ede510287755920cf452f5d5198b8e97b67c3a62dc204"
+    },
+    "images/packaged-bundled-translate-manager-shortcuts.png": {
+      "bytes": 496006,
+      "sha256": "1ad6728aeeb03a37a1c2b4c0e9e3b47ad709dd6359cdafd10a51a8c0eb7e2308"
+    },
+    "evidence/test-scene.mjs": {
+      "bytes": 21004,
+      "sha256": "4369faec9625099ad104b187c72c288dd1958bb15a3baa85ad5c642e8cc517ce"
+    },
+    "evidence/inputs.json": {
+      "bytes": 11527,
+      "sha256": "715825dabe563f600715152918842252eebb2c689a6af72b645ef6a2799f4d43"
+    },
+    "evidence/menu-rows.json": {
+      "bytes": 6600,
+      "sha256": "6423c4d1a2918ff7157b96ccbed13c5449218400884362733345a4ea9f53221e"
+    },
+    "evidence/signed-shortcut-values.json": {
+      "bytes": 4040,
+      "sha256": "7235396b42873ad0659b7311ec831fbca6ab5d5d9b265ca4d26c6bbeaa792729"
+    }
+  }
+}

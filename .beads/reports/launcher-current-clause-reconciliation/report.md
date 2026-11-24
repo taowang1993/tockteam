@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+Two installed bundled extensions displayed five common shortcuts with matching accessibility attributes. All six original values were previously verified in the signed runtime. [Installed shortcut menus](../2026-11-25-raycast-installed-bundled-shortcuts/report.md)
+
 The installed app removed only the selected extension’s credential file. A sibling using the same provider remained enabled and its original credentials reopened successfully. [Installed OAuth isolation](../2026-11-25-raycast-installed-oauth-custody/report.md)
 
 The signed OAuth runtime recovered synthetic credentials in a fresh command, distinguished a rejected removal from success, cleaned up on uninstall and closed a pending callback listener when its command ended. [OAuth recovery](../2026-11-25-raycast-signed-oauth-recovery/report.md)
