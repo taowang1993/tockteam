@@ -124,7 +124,7 @@ registerWorkbenchLauncherIpcHandlers({ ipcMain, assertTrustedMainIpc: guard, con
  importSettings: async () => ({ ok: true, canceled: true }), exportSettings: async () => ({ ok: true, canceled: true }), resetSettings: async () => ({ ok: true, canceled: true }), selectExternalSettings: async () => ({ ok: true, canceled: true }), revokeExternalSettings: async () => ({ ok: true }), selectCustomBrowser: async () => ({ ok: true, canceled: true }), revokeCustomBrowser: async () => ({ ok: true }),
 } });
 ipcMain.handle('desktop:launch-on-start:get', event => { guard(event); return false; });
-ipcMain.handle(DESKTOP_APP_UPDATE_CHANNELS.getState, event => { guard(event); return createDisabledDesktopAppUpdateState('0.0.0'); });
+ipcMain.handle(DESKTOP_APP_UPDATE_CHANNELS.getState, event => { guard(event); return createDisabledDesktopAppUpdateState('0.0.0', 'Updates are disabled in this test.'); });
 await window.loadURL(origin + '/settings/tocklauncher/extensions');
 console.log('PROOF_READY');
 app.on('before-quit', () => { server.closeAllConnections(); server.close(); });
