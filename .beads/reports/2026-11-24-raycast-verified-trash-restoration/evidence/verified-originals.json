@@ -1,0 +1,35 @@
+{
+  "observation": {
+    "observedAt": "2026-11-24T13:06:22.425Z",
+    "allPresent": true,
+    "present": [
+      "current",
+      "legacy",
+      "batch"
+    ],
+    "absent": []
+  },
+  "originalFiles": [
+    {
+      "kind": "current",
+      "name": "tockteam-trash-current-v1.txt",
+      "bytes": 49,
+      "sha256": "239c627a3f85062cc1cf66bd8207639812b74e8cf7b5e2d54e3b3df8cf176811",
+      "originalFileIdentityVerified": true
+    },
+    {
+      "kind": "legacy",
+      "name": "tockteam-trash-legacy-v1.txt",
+      "bytes": 48,
+      "sha256": "f0d0cd85824a589b2d4e5fef31fc7bfd525936db3c78d5981614bc9557a8c76d",
+      "originalFileIdentityVerified": true
+    },
+    {
+      "kind": "batch",
+      "name": "tockteam-trash-batch-v1.txt",
+      "bytes": 47,
+      "sha256": "eb9c3f95d5434a91d13daf45f6a87eb5aad3d50a910de8618f76813e07e85d4d",
+      "originalFileIdentityVerified": true
+    }
+  ]
+}

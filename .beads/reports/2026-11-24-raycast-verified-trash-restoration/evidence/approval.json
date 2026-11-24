@@ -1,0 +1,8 @@
+{
+  "source": "user-chat",
+  "request": "Both test files are still in Trash. May I return just those two files to their original folder in the background and verify that their contents match? This would complete the recovery step without another Finder attempt. I’ll record Finder’s Put Back separately as unverified. The three-file test would come afterward.",
+  "answer": "Restore the Two Test Files",
+  "scope": "two named original files from Trash to original folder; record background recovery separately from Finder Put Back",
+  "inputSHA256": "cdeb83bdf5593efd179fa8b28008fc7727ed1a181ed525abb6f318020eff251a",
+  "questionId": "call_db47fb068a0048908da2536ca6bbb6cc"
+}

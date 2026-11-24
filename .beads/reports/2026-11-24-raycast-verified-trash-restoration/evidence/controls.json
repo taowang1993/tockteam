@@ -1,0 +1,15 @@
+{
+  "schema": "owned-trash-return-primitive-check/v1",
+  "cases": [
+    "successful current move preserves inode and bytes",
+    "successful legacy move preserves inode and bytes",
+    "existing destination refuses replacement and preserves both files",
+    "unrecognized kind refuses without changing either directory",
+    "symlink at the admitted source name refuses",
+    "wrong held regular file refuses even when bytes match",
+    "same-name inode replacement refuses the stale original descriptor"
+  ],
+  "caseCount": 7,
+  "actualTrashOrFinderEffects": false,
+  "fixtureRootRemoved": true
+}

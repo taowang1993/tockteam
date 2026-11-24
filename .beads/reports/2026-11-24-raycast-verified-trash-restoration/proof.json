@@ -1,0 +1,83 @@
+{
+  "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "nativeProofSha256": "0356575aeaa2b91462cf3e609ebd15aff24c8a70fcc0156cce1bc6edde9834fc",
+  "nativeActions": [
+    {
+      "action": "current",
+      "acknowledged": true
+    },
+    {
+      "action": "legacy",
+      "acknowledged": true
+    }
+  ],
+  "confirmedOriginalFiles": 2,
+  "untouchedBatchFile": true,
+  "restoredAt": "2026-11-24T13:00:37.891Z",
+  "verified": [
+    {
+      "kind": "current",
+      "name": "tockteam-trash-current-v1.txt",
+      "bytes": 49,
+      "sha256": "239c627a3f85062cc1cf66bd8207639812b74e8cf7b5e2d54e3b3df8cf176811",
+      "originalFileIdentityVerified": true
+    },
+    {
+      "kind": "legacy",
+      "name": "tockteam-trash-legacy-v1.txt",
+      "bytes": 48,
+      "sha256": "f0d0cd85824a589b2d4e5fef31fc7bfd525936db3c78d5981614bc9557a8c76d",
+      "originalFileIdentityVerified": true
+    },
+    {
+      "kind": "batch",
+      "name": "tockteam-trash-batch-v1.txt",
+      "bytes": 47,
+      "sha256": "eb9c3f95d5434a91d13daf45f6a87eb5aad3d50a910de8618f76813e07e85d4d",
+      "originalFileIdentityVerified": true
+    }
+  ],
+  "method": "background-file-move",
+  "finderPutBackObserved": false,
+  "approvalSHA256": "12d8fa3e68e73a22d9a78f090bc27915048cffebd91a9dea4f5b8d346a21d0a0",
+  "batchAtThisCheckpoint": "prepared",
+  "originalWrapperQuitNormally": false,
+  "sourceReadMode": "O_SEARCH for named entries",
+  "receipts": [
+    {
+      "path": "evidence/return.json",
+      "sha256": "b14fe797b82961cf80f7447a609c84a4bdac9ce0e16caa517f6d583df9dfef14",
+      "bytes": 545
+    },
+    {
+      "path": "evidence/approval.json",
+      "sha256": "12d8fa3e68e73a22d9a78f090bc27915048cffebd91a9dea4f5b8d346a21d0a0",
+      "bytes": 680
+    },
+    {
+      "path": "evidence/verified-originals.json",
+      "sha256": "f927ea55c3936e878e1df1d2943d6ef8719ab14b8c7e6b127e7c84b21e3ba777",
+      "bytes": 897
+    },
+    {
+      "path": "evidence/native-actions.json",
+      "sha256": "0356575aeaa2b91462cf3e609ebd15aff24c8a70fcc0156cce1bc6edde9834fc",
+      "bytes": 3687
+    },
+    {
+      "path": "evidence/permissions.json",
+      "sha256": "dd541f348e3f0b712b9115e035759123680f7f2c550aad0ede673dd2a4a57340",
+      "bytes": 1613
+    },
+    {
+      "path": "evidence/controls.json",
+      "sha256": "4f73ccce6618236aecd86f44bffe230aacad24154ae80a29af101bee57f75b20",
+      "bytes": 598
+    },
+    {
+      "path": "evidence/batch-preflight.json",
+      "sha256": "2af0729250be602574c4371f3e0da0c45199466d931e3cbadeed708a368ec916",
+      "bytes": 1966
+    }
+  ]
+}

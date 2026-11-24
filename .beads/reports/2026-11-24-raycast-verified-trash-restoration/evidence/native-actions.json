@@ -1,0 +1,139 @@
+{
+  "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "packageReceipt": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+  "fixture": {
+    "spec": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/trash-current-prepare/prepared-current/prepared-trash-kit.json",
+    "specSha256": "bdb210a98c125fd94dbe4751b4c0050c17baf0936387b1cbac4155aa9a28c76c",
+    "extensionId": "owned-trash-put-back",
+    "command": "show",
+    "commandTitle": "Owned Trash Put Back Check",
+    "digest": "68c28c3f8d5b509e395e19369cf57ab7b91eb0cb8936fb7838c80362b6158123",
+    "selectionId": "user-raycast:legacy:show",
+    "fileNames": [
+      "tockteam-trash-current-v1.txt",
+      "tockteam-trash-legacy-v1.txt",
+      "tockteam-trash-batch-v1.txt"
+    ]
+  },
+  "search": {
+    "applied": {
+      "value": "Owned Trash Put Back Check",
+      "focused": true
+    },
+    "resetCount": 0,
+    "samples": [
+      {
+        "focused": true,
+        "matches": true,
+        "empty": false,
+        "openDialogs": 0,
+        "visibleRows": 1,
+        "candidates": [
+          {
+            "exactId": true,
+            "exactTitle": true,
+            "exactSource": true,
+            "exactMarker": true,
+            "visible": true,
+            "selected": true
+          }
+        ]
+      }
+    ]
+  },
+  "recordedAt": "2026-11-24T03:08:14.245Z",
+  "nativeItemMoves": 2,
+  "operatorRestorations": 0,
+  "batchRan": false,
+  "plannedItemMoves": 5,
+  "initialState": {
+    "items": [
+      {
+        "kind": "current",
+        "present": true,
+        "identityAndBytesMatch": true
+      },
+      {
+        "kind": "legacy",
+        "present": true,
+        "identityAndBytesMatch": true
+      },
+      {
+        "kind": "batch",
+        "present": true,
+        "identityAndBytesMatch": true
+      }
+    ],
+    "allExpected": true
+  },
+  "actions": [
+    {
+      "action": "current",
+      "publicCallbackAcknowledged": true,
+      "supportState": {
+        "allExpected": true,
+        "items": [
+          {
+            "kind": "current",
+            "present": false,
+            "identityAndBytesMatch": null
+          },
+          {
+            "kind": "legacy",
+            "present": true,
+            "identityAndBytesMatch": true
+          },
+          {
+            "kind": "batch",
+            "present": true,
+            "identityAndBytesMatch": true
+          }
+        ]
+      }
+    },
+    {
+      "action": "legacy",
+      "publicCallbackAcknowledged": true,
+      "supportState": {
+        "allExpected": true,
+        "items": [
+          {
+            "kind": "current",
+            "present": false,
+            "identityAndBytesMatch": null
+          },
+          {
+            "kind": "legacy",
+            "present": false,
+            "identityAndBytesMatch": null
+          },
+          {
+            "kind": "batch",
+            "present": true,
+            "identityAndBytesMatch": true
+          }
+        ]
+      }
+    }
+  ],
+  "finalOrigins": {
+    "allPresent": false,
+    "allAbsent": false,
+    "presentKinds": [
+      "batch"
+    ],
+    "absentKinds": [
+      "current",
+      "legacy"
+    ],
+    "allOriginalIdentitiesAndBytesMatch": false
+  },
+  "privateSupport": "/private/tmp/tockteam-owned-trash-put-back.noindex-MoMHan/profile/user-data/launcher/user-raycast-install/state/owned-trash-put-back.support",
+  "normalQuit": false,
+  "processGroupRetired": true,
+  "tempAppRemoved": true,
+  "recoveryProfilePreserved": true,
+  "terminalCode": 1,
+  "failure": "First Finder Put Back checkpoint was not confirmed",
+  "originalSHA256": "d70c786bf85fcaa9df81a0c940253894b6775cddddb355f5fef0163d34980952"
+}

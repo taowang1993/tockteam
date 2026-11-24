@@ -1,0 +1,22 @@
+{
+  "method": "background-file-move",
+  "finderPutBackObserved": false,
+  "approvalSHA256": "12d8fa3e68e73a22d9a78f090bc27915048cffebd91a9dea4f5b8d346a21d0a0",
+  "originalReceiptSHA256": "d70c786bf85fcaa9df81a0c940253894b6775cddddb355f5fef0163d34980952",
+  "alreadyPresent": [],
+  "moved": [
+    "current",
+    "legacy"
+  ],
+  "allThreeOriginalsVerified": true,
+  "finalStatus": {
+    "observedAt": "2026-11-24T13:00:37.891Z",
+    "allPresent": true,
+    "present": [
+      "current",
+      "legacy",
+      "batch"
+    ],
+    "absent": []
+  }
+}

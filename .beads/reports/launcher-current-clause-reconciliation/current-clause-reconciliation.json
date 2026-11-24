@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 120,
-    "clausesWithBoundInstalledScene": 117
+    "clausesWithBoundDesktopScene": 121,
+    "clausesWithBoundInstalledScene": 118
   },
   "sourceGate": {
     "merged": {
@@ -5407,6 +5407,21 @@
       },
       "observation": "The installed extension reported empty, first rendered French and edited English after reordering. The controlled choice stayed English throughout. The app quit normally.",
       "limits": "Physical keyboard and spoken VoiceOver remain unverified."
+    },
+    "installed-native-trash-and-verified-background-restoration": {
+      "tier": "installed",
+      "status": "partial",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        86
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-verified-trash-restoration/proof.json",
+        "sha256": "779bfb4d1dd0b2e83b53fc982dd8dd374a742b30ffdfe8813cf5e2c09d95e1e9",
+        "bytes": 2553
+      },
+      "observation": "The installed current and legacy actions each moved one original file. Both files were restored through a user-approved background move and matched their original file identities and contents.",
+      "limit": "Finder Put Back, the three-file API batch and showInFinder were unverified at this checkpoint. The original installed app was stopped after its Finder wait timed out."
     }
   },
   "clauses": [
@@ -11456,12 +11471,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-native-trash-and-verified-background-restoration"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-native-trash-and-verified-background-restoration"
+        ]
       },
       "otherReceipts": [
         "installed-native-trash-current-and-legacy"
