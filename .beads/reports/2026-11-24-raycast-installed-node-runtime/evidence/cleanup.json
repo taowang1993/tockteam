@@ -1,0 +1,26 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-public-runtime-completed/transition.noindex/result.json",
+  "resultSHA256": "36e87a6ab18a2c10414f131f0deb189d90bc5721089a7a24e4084eddbb770a46",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-installed-public-values-and-runtime-qWwtF0/session.json",
+  "outerSHA256": "a12e83aa208d8628874898b0dde70cfa8b4c702f2da71aa44ce3e014df65062e",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 191,
+  "observedInside": 73,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1383,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-public-runtime-completed/transition.noindex",
+  "images": [
+    "image-values-public-values.png",
+    "image-values-callback.png",
+    "node-runtime-six-results.png"
+  ]
+}

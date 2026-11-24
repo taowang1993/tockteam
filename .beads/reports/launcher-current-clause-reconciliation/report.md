@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+The signed a8a7f128 installation verified file, HTTP and TCP streaming, HTTP cancellation, WebAssembly and subprocess retirement. Of 131 clauses, 112 have desktop observations and 107 have installed observations. [Installed results](../2026-11-24-raycast-installed-node-runtime/report.md)
+
 The signed a8a7f128 installation verified 477 public icons, all 10 color keys, both masks and a live callback. Of 131 clauses, 109 have desktop observations and 104 have installed observations. [Installed results](../2026-11-24-raycast-installed-image-values/report.md)
 
 Signed 0a3fbf12 passed bundled Kaomoji Pin and Unpin in two installed sessions. Across source checks, 7,609 distinct tests passed and 47 stayed skipped. [Installed and source results](../2026-11-24-raycast-installed-bundled-action-order/report.md)

@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 109,
-    "clausesWithBoundInstalledScene": 104
+    "clausesWithBoundDesktopScene": 112,
+    "clausesWithBoundInstalledScene": 107
   },
   "sourceGate": {
     "merged": {
@@ -5186,6 +5186,25 @@
       "observation": "The signed a8a7f128 installation verified 477 public icons, all 10 color keys, both masks and a live callback.",
       "limits": [
         "Public values and their callback on one first-party extension. Artwork rendering and common shortcuts have separate checks."
+      ]
+    },
+    "installed-loopback-node-runtime-a8a7": {
+      "tier": "installed",
+      "status": "verified-in-listed-scenes",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        120,
+        121,
+        122
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-node-runtime/proof.json",
+        "sha256": "680e087fea5f0119382e870c0a8d46925c61906766adca3b94a7160db14bc2fc",
+        "bytes": 3793
+      },
+      "observation": "The signed a8a7f128 installation verified file, HTTP and TCP streaming, HTTP cancellation, WebAssembly and subprocess retirement.",
+      "limits": [
+        "A bounded first-party workload used private files and loopback HTTP and TCP. WebSocket, TLS, UDP, external services and resource-limit enforcement fall outside this installed check."
       ]
     }
   },
@@ -14087,12 +14106,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-loopback-node-runtime-a8a7"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-loopback-node-runtime-a8a7"
+        ]
       },
       "otherReceipts": [
         "signed-runtime-network"
@@ -14169,12 +14192,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-loopback-node-runtime-a8a7"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-loopback-node-runtime-a8a7"
+        ]
       },
       "otherReceipts": [
         "signed-runtime-network"
@@ -14241,12 +14268,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-loopback-node-runtime-a8a7"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-loopback-node-runtime-a8a7"
+        ]
       },
       "otherReceipts": [
         "signed-runtime-network"
@@ -17700,7 +17731,8 @@
           "installed-form-isolation-and-common-shortcuts",
           "installed-collection-empty-views-a8a7",
           "installed-ordinary-composition-a8a7",
-          "installed-public-image-values-a8a7"
+          "installed-public-image-values-a8a7",
+          "installed-loopback-node-runtime-a8a7"
         ],
         "normalInstalledLaunchVerified": true,
         "sourceTests": {
@@ -17746,6 +17778,22 @@
       ],
       "limits": [
         "Public values and their callback on one first-party extension. Artwork rendering and common shortcuts have separate checks."
+      ]
+    },
+    "installedLoopbackNodeRuntime": {
+      "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-node-runtime/proof.json",
+        "sha256": "680e087fea5f0119382e870c0a8d46925c61906766adca3b94a7160db14bc2fc",
+        "bytes": 3793
+      },
+      "clauses": [
+        120,
+        121,
+        122
+      ],
+      "limits": [
+        "A bounded first-party workload used private files and loopback HTTP and TCP. WebSocket, TLS, UDP, external services and resource-limit enforcement fall outside this installed check."
       ]
     }
   }

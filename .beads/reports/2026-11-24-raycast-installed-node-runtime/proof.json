@@ -1,0 +1,110 @@
+{
+  "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "signedAppVersion": "0.1.14",
+  "packageReceiptSHA256": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+  "asarSHA256": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6",
+  "bundleSHA256": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+  "clauses": [
+    120,
+    121,
+    122
+  ],
+  "flow": {
+    "success": true,
+    "identity": {
+      "extensionId": "node-runtime-installed-proof",
+      "command": "exercise",
+      "title": "Exercise Node Runtime",
+      "installationId": "1639796ce13713e3ff8f5be4899d325b25e882cf3215f6342599a17f6ee4b303",
+      "digest": "38323409ea2bf9fa19a68c6c075f3a92266e8dec31fa5ebe8f4bf7ac094d9de1"
+    },
+    "renderedResults": {
+      "File Stream": {
+        "passed": true,
+        "transformChunks": 13,
+        "exactBytes": 89,
+        "runtimeVersion": "v24.20.0",
+        "execPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NCHXad/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+      },
+      "HTTP Stream": {
+        "passed": true,
+        "exactBytes": 89
+      },
+      "HTTP Cancellation": {
+        "passed": true,
+        "abortName": "AbortError",
+        "localResponseClosed": true
+      },
+      "TCP Echo": {
+        "passed": true,
+        "exactBytes": 89
+      },
+      "WebAssembly": {
+        "passed": true,
+        "result": 42
+      },
+      "Owned Descendant": {
+        "running": true,
+        "pid": 9762,
+        "version": "v24.20.0",
+        "execPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NCHXad/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+        "safetyTimeoutMs": 75000
+      }
+    },
+    "sixRowsVisible": true,
+    "sameChildObserved": true,
+    "bundledNodeVersionAndExecPathVisible": true,
+    "runtimeNodePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NCHXad/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+    "descendantPid": 9762,
+    "commandChildWitness": "9760:Tue Nov 24 08:27:56 2026",
+    "descendantWitness": "9762:Tue Nov 24 08:27:56 2026",
+    "normalBack": true,
+    "commandGroupRetired": true,
+    "children": [
+      "9760:Tue Nov 24 08:27:56 2026"
+    ],
+    "externalEffectsRequested": false,
+    "limits": [
+      "first-party fixture only",
+      "loopback networking only",
+      "no arbitrary host, account, or external-service acceptance"
+    ]
+  },
+  "installedIdentities": [
+    {
+      "id": "1639796ce13713e3ff8f5be4899d325b25e882cf3215f6342599a17f6ee4b303",
+      "digest": "38323409ea2bf9fa19a68c6c075f3a92266e8dec31fa5ebe8f4bf7ac094d9de1",
+      "enabled": true
+    },
+    {
+      "id": "18afd36f6c63ecec8fae0f2d7b015df4672dfbf6daca02b6081bcda871898c45",
+      "digest": "ba6b85ef5fd8b7fef01abec0e3651c030385bb710d8945c33494dbd87d00df9d",
+      "enabled": true
+    }
+  ],
+  "sharedSession": {
+    "normalExits": 1,
+    "focusCheckpoints": [
+      0,
+      0
+    ],
+    "observedActors": 191,
+    "observedInside": 73,
+    "temporaryProfileEntriesRemoved": 1383,
+    "cleanupSHA256": "0ce415fe0d54da0f40179105925246336bdb7d734555788078091aa8831c9661",
+    "caseSharesAppSession": true
+  },
+  "images": [
+    {
+      "file": "node-runtime-six-results.png",
+      "sha256": "28e49c4c2f931f701628fdb8062b6a9a9c788b9101e3e6b9a82a9b107b7e6a3f",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "limits": [
+    "A bounded first-party workload used private files and loopback HTTP and TCP. WebSocket, TLS, UDP, external services and resource-limit enforcement fall outside this installed check."
+  ]
+}

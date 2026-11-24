@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "flow": {
+    "success": true,
+    "identity": {
+      "extensionId": "node-runtime-installed-proof",
+      "command": "exercise",
+      "title": "Exercise Node Runtime",
+      "installationId": "1639796ce13713e3ff8f5be4899d325b25e882cf3215f6342599a17f6ee4b303",
+      "digest": "38323409ea2bf9fa19a68c6c075f3a92266e8dec31fa5ebe8f4bf7ac094d9de1"
+    },
+    "renderedResults": {
+      "File Stream": {
+        "passed": true,
+        "transformChunks": 13,
+        "exactBytes": 89,
+        "runtimeVersion": "v24.20.0",
+        "execPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NCHXad/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+      },
+      "HTTP Stream": {
+        "passed": true,
+        "exactBytes": 89
+      },
+      "HTTP Cancellation": {
+        "passed": true,
+        "abortName": "AbortError",
+        "localResponseClosed": true
+      },
+      "TCP Echo": {
+        "passed": true,
+        "exactBytes": 89
+      },
+      "WebAssembly": {
+        "passed": true,
+        "result": 42
+      },
+      "Owned Descendant": {
+        "running": true,
+        "pid": 9762,
+        "version": "v24.20.0",
+        "execPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NCHXad/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+        "safetyTimeoutMs": 75000
+      }
+    },
+    "sixRowsVisible": true,
+    "sameChildObserved": true,
+    "bundledNodeVersionAndExecPathVisible": true,
+    "runtimeNodePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NCHXad/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+    "descendantPid": 9762,
+    "commandChildWitness": "9760:Tue Nov 24 08:27:56 2026",
+    "descendantWitness": "9762:Tue Nov 24 08:27:56 2026",
+    "normalBack": true,
+    "commandGroupRetired": true,
+    "children": [
+      "9760:Tue Nov 24 08:27:56 2026"
+    ],
+    "externalEffectsRequested": false,
+    "limits": [
+      "first-party fixture only",
+      "loopback networking only",
+      "no arbitrary host, account, or external-service acceptance"
+    ]
+  }
+}
