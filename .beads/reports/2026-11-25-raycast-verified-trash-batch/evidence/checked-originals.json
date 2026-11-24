@@ -1,0 +1,47 @@
+{
+  "status": {
+    "observedAt": "2026-11-24T21:12:17.105Z",
+    "allPresent": true,
+    "present": [
+      "current",
+      "legacy",
+      "batch"
+    ],
+    "absent": []
+  },
+  "identities": [
+    {
+      "kind": "current",
+      "name": "tockteam-trash-current-v1.txt",
+      "dev": "16777234",
+      "ino": "687881339",
+      "birthtimeNs": "1795489337345461224",
+      "uid": 501,
+      "mode": 384,
+      "size": 49,
+      "sha256": "239c627a3f85062cc1cf66bd8207639812b74e8cf7b5e2d54e3b3df8cf176811"
+    },
+    {
+      "kind": "legacy",
+      "name": "tockteam-trash-legacy-v1.txt",
+      "dev": "16777234",
+      "ino": "687881340",
+      "birthtimeNs": "1795489337351879154",
+      "uid": 501,
+      "mode": 384,
+      "size": 48,
+      "sha256": "f0d0cd85824a589b2d4e5fef31fc7bfd525936db3c78d5981614bc9557a8c76d"
+    },
+    {
+      "kind": "batch",
+      "name": "tockteam-trash-batch-v1.txt",
+      "dev": "16777234",
+      "ino": "687881342",
+      "birthtimeNs": "1795489337364160349",
+      "uid": 501,
+      "mode": 384,
+      "size": 47,
+      "sha256": "eb9c3f95d5434a91d13daf45f6a87eb5aad3d50a910de8618f76813e07e85d4d"
+    }
+  ]
+}

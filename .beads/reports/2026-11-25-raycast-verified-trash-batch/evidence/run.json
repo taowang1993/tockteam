@@ -1,0 +1,51 @@
+{
+  "configSHA256": "ae89931a5a45139ae76a7d3f1e1c55cf253e81530837af39682f642e15ad6df1",
+  "originalTwoFileReturn": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/trash-search-recovery.noindex-cnBJ6y/remaining-three.noindex-JZ2bkQ/background-return.noindex-RHtHvZ/returned-1795525237894.json",
+    "sha256": "b14fe797b82961cf80f7447a609c84a4bdac9ce0e16caa517f6d583df9dfef14"
+  },
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "nativeReceipt": {
+    "path": "/private/tmp/tockteam-owned-trash-put-back.noindex-OsrqWW/result.json",
+    "sha256": "cf0c4bdccc37e8abb9f57166eceac737316ef6a55eeeb84f44f4225393277002"
+  },
+  "nativeChecksPassed": false,
+  "before": {
+    "observedAt": "2026-11-24T21:03:43.890Z",
+    "allPresent": true,
+    "present": [
+      "current",
+      "legacy",
+      "batch"
+    ],
+    "absent": []
+  },
+  "atExit": {
+    "observedAt": "2026-11-24T21:07:04.024Z",
+    "allPresent": false,
+    "present": [],
+    "absent": [
+      "current",
+      "legacy",
+      "batch"
+    ]
+  },
+  "batchClaimPresent": true,
+  "returnRecord": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/trash-search-recovery.noindex-cnBJ6y/remaining-three.noindex-JZ2bkQ/background-return.noindex-RHtHvZ/final-three/returned-1795554424129.json",
+    "sha256": "bc94039b3bd039076f8b6ac9eec2a5a2f8b346d5a5e43ecb56f58281160f2614"
+  },
+  "finished": {
+    "observedAt": "2026-11-24T21:07:04.162Z",
+    "allPresent": true,
+    "present": [
+      "current",
+      "legacy",
+      "batch"
+    ],
+    "absent": []
+  }
+}

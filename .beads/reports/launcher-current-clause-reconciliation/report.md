@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+One installed extension call moved three files to macOS Trash, and all three returned to their original paths with matching identities and contents. The recorder exited 1 after acknowledging the action. [Three-file Trash and recovery](../2026-11-25-raycast-verified-trash-batch/report.md)
+
 The first three-file Trash check stopped before search. The recorder now uses the installed command title and the corrected signed copy passed preflight. All three original files were in place afterward. [Command search regression](../2026-11-24-raycast-trash-batch-command-search/report.md)
 
 The signed 0a3fbf12 package and its source now have a reconciled reference index. All 629 compatibility links resolve and all 250 named tests have passing results. Clauses 128–130 identify the completed build, notices and installed matrix with their respective revisions. [Release and reference checks](../2026-11-24-raycast-current-release-reference-index/report.md)

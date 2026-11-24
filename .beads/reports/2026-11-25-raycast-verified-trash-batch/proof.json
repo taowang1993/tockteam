@@ -1,0 +1,118 @@
+{
+  "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "command": "Finish Recovered Trash Batch",
+  "digest": "9d8ca4c866b8a502ebd65be714f7fdc811e972729362b0c7cc6fdeb78ed56f62",
+  "sdkCalls": 1,
+  "acknowledgedPaths": 3,
+  "originalPathsAbsentAfterCall": true,
+  "restored": [
+    {
+      "kind": "current",
+      "name": "tockteam-trash-current-v1.txt",
+      "dev": "16777234",
+      "ino": "687881339",
+      "birthtimeNs": "1795489337345461224",
+      "uid": 501,
+      "mode": 384,
+      "size": 49,
+      "sha256": "239c627a3f85062cc1cf66bd8207639812b74e8cf7b5e2d54e3b3df8cf176811"
+    },
+    {
+      "kind": "legacy",
+      "name": "tockteam-trash-legacy-v1.txt",
+      "dev": "16777234",
+      "ino": "687881340",
+      "birthtimeNs": "1795489337351879154",
+      "uid": 501,
+      "mode": 384,
+      "size": 48,
+      "sha256": "f0d0cd85824a589b2d4e5fef31fc7bfd525936db3c78d5981614bc9557a8c76d"
+    },
+    {
+      "kind": "batch",
+      "name": "tockteam-trash-batch-v1.txt",
+      "dev": "16777234",
+      "ino": "687881342",
+      "birthtimeNs": "1795489337364160349",
+      "uid": 501,
+      "mode": 384,
+      "size": 47,
+      "sha256": "eb9c3f95d5434a91d13daf45f6a87eb5aad3d50a910de8618f76813e07e85d4d"
+    }
+  ],
+  "restoredAt": "2026-11-24T21:07:04.126Z",
+  "restoreMethod": "background-file-move",
+  "finderPutBackObserved": false,
+  "earlierIndividuallyTrashedAndReturned": [
+    "current",
+    "legacy"
+  ],
+  "recorder": {
+    "exitCode": 1,
+    "error": "Cannot add property batchDispatchClaimed, object is not extensible",
+    "wholeRunPassed": false,
+    "normalQuitObserved": false,
+    "appGroupRetired": true,
+    "temporaryAppAndProfileRemoved": true,
+    "fixedRegressionCases": 4
+  },
+  "earlierSearchRepair": "823d54d44725188b6102fd30976960766ed569f2",
+  "evidence": {
+    "evidence/run.json": {
+      "bytes": 1643,
+      "sha256": "dbafde9c4aca27fcb4209c4722271439169636b581ded8a86463aedfc03bcf9d"
+    },
+    "evidence/native-result.json": {
+      "bytes": 64422,
+      "sha256": "cf0c4bdccc37e8abb9f57166eceac737316ef6a55eeeb84f44f4225393277002"
+    },
+    "evidence/acknowledgement.json": {
+      "bytes": 387,
+      "sha256": "788ac4dc97bf218690f9499d5b6196c7bc74616438bf8fbb422aa4e3d01c7446"
+    },
+    "evidence/background-return.json": {
+      "bytes": 719,
+      "sha256": "bc94039b3bd039076f8b6ac9eec2a5a2f8b346d5a5e43ecb56f58281160f2614"
+    },
+    "evidence/dispatch-claim.json": {
+      "bytes": 376,
+      "sha256": "20ae49e9dd09052ddd8633a08a174f86342a8be1f28f1f8ee75954e8d0273f56"
+    },
+    "evidence/earlier-two-file-return.json": {
+      "bytes": 545,
+      "sha256": "b14fe797b82961cf80f7447a609c84a4bdac9ce0e16caa517f6d583df9dfef14"
+    },
+    "evidence/file-manifest.json": {
+      "bytes": 1606,
+      "sha256": "f9a1e76d4aab430f26f91ea254178ee272c2a49e00a7c8158d1472ad85f68b7c"
+    },
+    "evidence/checked-originals.json": {
+      "bytes": 1150,
+      "sha256": "3b9540873610b1de9727192253db59fd6e470f59da752b53eaa8b8680802a879"
+    },
+    "evidence/recorder-regression.json": {
+      "bytes": 820,
+      "sha256": "775c4ba284150151c58733dfb0db3028c76e2c2844e3fd0eaa92463f9f1b812f"
+    },
+    "evidence/fix-recorder.mjs": {
+      "bytes": 3319,
+      "sha256": "c001cdbc0f6f083cb94595bd1d750879f1bcdcca6c103eca07fa90f7094317e7"
+    },
+    "evidence/test-recorder.mjs": {
+      "bytes": 4368,
+      "sha256": "e62e2c94fe6a3282e29fdfaa74970755926ac577805b7201d1560f5da4fa8445"
+    },
+    "evidence/first-test-cleanup.json": {
+      "bytes": 342,
+      "sha256": "df50d8371d37ba4d7beb55457f026d92794fcb3fde29e061c964dd446cfbeed2"
+    },
+    "evidence/regression-before.json": {
+      "bytes": 1805,
+      "sha256": "5d0f14e3907496c53270a290e631cf398755a0299582d6ae15f4ca30ff290fd6"
+    },
+    "evidence/regression-after.json": {
+      "bytes": 1798,
+      "sha256": "9bdbbb021b6b53b2f11955311cef835e8b022758f6e34358637009161a9ae115"
+    }
+  }
+}

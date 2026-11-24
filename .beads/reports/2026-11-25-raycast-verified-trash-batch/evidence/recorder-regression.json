@@ -1,0 +1,27 @@
+{
+  "observedOriginalError": "Cannot add property batchDispatchClaimed, object is not extensible",
+  "originalReceiptSha256": "cf0c4bdccc37e8abb9f57166eceac737316ef6a55eeeb84f44f4225393277002",
+  "generator": "fc9051c68dbd05c0184671554b419979f2ba443ae29bd5c4bb357fc9bf304d09",
+  "nativeHarness": "94f6f5c7b27044ae6c8e5ee61cefd332016cd2fc0599aec8bda7a776f5464ccc",
+  "generatedSyntheticHarness": "1b5495ac6f960ff71d792a754e16d77dc190f12c58535b1aaf7b55a7e84787b6",
+  "cases": [
+    {
+      "originalUnchanged": true,
+      "claimPresent": true
+    },
+    {
+      "originalUnchanged": true,
+      "claimPresent": false
+    },
+    {
+      "originalUnchanged": true,
+      "claimPresent": true
+    },
+    {
+      "originalUnchanged": true,
+      "claimPresent": false
+    }
+  ],
+  "actualAppLaunches": 0,
+  "trashCalls": 0
+}

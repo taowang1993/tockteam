@@ -1,0 +1,26 @@
+{
+  "method": "background-file-move",
+  "stage": "after-three-file-batch",
+  "batchReceiptRecognized": true,
+  "batchClaimSHA256": "20ae49e9dd09052ddd8633a08a174f86342a8be1f28f1f8ee75954e8d0273f56",
+  "finderPutBackObserved": false,
+  "approvalSHA256": "2f41e04017c3b00d19ae2a87e81e58cd65383d77c6c9137212df0deb8ac1d54d",
+  "originalReceiptSHA256": "d70c786bf85fcaa9df81a0c940253894b6775cddddb355f5fef0163d34980952",
+  "alreadyPresent": [],
+  "moved": [
+    "current",
+    "legacy",
+    "batch"
+  ],
+  "allThreeOriginalsVerified": true,
+  "finalStatus": {
+    "observedAt": "2026-11-24T21:07:04.126Z",
+    "allPresent": true,
+    "present": [
+      "current",
+      "legacy",
+      "batch"
+    ],
+    "absent": []
+  }
+}

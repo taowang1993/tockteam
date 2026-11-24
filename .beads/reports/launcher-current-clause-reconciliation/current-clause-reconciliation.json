@@ -5469,6 +5469,21 @@
       },
       "observation": "The old title stopped the native recorder before search. The manifest title and installed catalog now agree. Three originals passed identity and content verification after the attempt.",
       "limit": "Pending a three-file native move and verified return."
+    },
+    "installed-native-trash-three-file-batch-and-return": {
+      "tier": "installed",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        86
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-verified-trash-batch/proof.json",
+        "sha256": "e7c41cb4020324fa13bcf4f1610f5d523dcd516585dcf16897bb2f03834cb63b",
+        "bytes": 3910
+      },
+      "observation": "One public SDK call moved three known files to macOS Trash. All three returned to their original paths with matching identity and contents.",
+      "limit": "Finder Put Back and Reveal remain unverified. The recorder exited 1 after the SDK acknowledgement. The app group and private copy and profile were removed during cleanup."
     }
   },
   "clauses": [
@@ -11520,13 +11535,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "installed-native-trash-and-verified-background-restoration"
+          "installed-native-trash-and-verified-background-restoration",
+          "installed-native-trash-three-file-batch-and-return"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "installed-native-trash-and-verified-background-restoration"
+          "installed-native-trash-and-verified-background-restoration",
+          "installed-native-trash-three-file-batch-and-return"
         ]
       },
       "otherReceipts": [

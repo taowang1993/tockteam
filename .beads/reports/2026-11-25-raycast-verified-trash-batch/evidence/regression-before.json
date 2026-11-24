@@ -1,0 +1,38 @@
+{
+  "phase": "verify-immutable-trash-summary-before",
+  "configDigest": "32d153719d2355cd5c42a7c0c4113aae9c3c31e132b0cabd36ccecc00258a138",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/trash-search-recovery.noindex-cnBJ6y/remaining-three.noindex-JZ2bkQ/batch-command-search.noindex-i3NYQutz/completed-return.noindex-VLcpRK/test-batch-summary.mjs",
+  "workerSha256": "e62e2c94fe6a3282e29fdfaa74970755926ac577805b7201d1560f5da4fa8445",
+  "arguments": [
+    "before"
+  ],
+  "started": "2026-11-24T21:10:15.604Z",
+  "ended": "2026-11-24T21:10:15.943Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-verify-immutable-trash-summary-before-bUXxlZ",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-verify-immutable-trash-summary-before-bUXxlZ/tmp",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 42744,
+      "ppid": 42735,
+      "pgid": 42744,
+      "start": "Wed Nov 25 05:10:15 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-verify-immutable-trash-summary-before-bUXxlZ/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-verify-immutable-trash-summary-before-bUXxlZ/stderr.log"
+}
