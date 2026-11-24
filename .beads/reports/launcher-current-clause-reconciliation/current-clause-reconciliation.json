@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 119,
-    "clausesWithBoundInstalledScene": 116
+    "clausesWithBoundDesktopScene": 120,
+    "clausesWithBoundInstalledScene": 117
   },
   "sourceGate": {
     "merged": {
@@ -4261,6 +4261,7 @@
         45,
         46,
         82,
+        83,
         85,
         87
       ],
@@ -4274,8 +4275,8 @@
         "bytes": 1451,
         "sha256": "686ada261e6280fec947cd6210b7802d9d1c95dcec7d9be7216521e141fdb38c"
       },
-      "observation": "The modern and legacy chooser in the disposable Mac installation selected the same suitable application. Each selection produced an acknowledged open request, a successful extension callback and a separate viewer receipt for the same 73-byte file. Both apps exited normally.",
-      "limit": "These are successful local-file selections with one explicitly owned viewer. Default handlers, cancellation, Web targets, refused openings, paging and human accessibility require their own evidence. The original wrapper timed out during final cleanup. Separate checks verified the disposable copy and association were removed and all 17,593 protected files matched."
+      "observation": "The modern and legacy chooser in the disposable Mac installation selected the same suitable application. Each selection produced an acknowledged open request, a successful extension callback and a separate viewer receipt for the same 73-byte file. Both apps exited normally. Both private application lookup replies matched their original session, revision and request ID and returned one four-field application record.",
+      "limit": "These are successful local-file selections with one explicitly owned viewer. Default handlers, cancellation, Web targets, refused openings, paging and human accessibility require their own evidence. The original wrapper timed out during final cleanup. Separate checks verified the disposable copy and association were removed and all 17,593 protected files matched. The installed scene did not inspect object freezing, exercise overflow, or cancel an application lookup in flight."
     },
     "public-date-phrases-without-a-preposition": {
       "tier": "source",
@@ -11245,12 +11246,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "native-open-with-two-chooser-deliveries"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "native-open-with-two-chooser-deliveries"
+        ]
       },
       "otherReceipts": [
         "signed-owned-app-catalog",
@@ -18235,6 +18240,68 @@
       "headlessReviewAndDirect": true,
       "unitTests": 10,
       "ordinaryInstalledNativeEffectsRun": false
+    },
+    "installedSuitableApplicationReplies": {
+      "proof": {
+        "path": ".beads/reports/2026-11-21-raycast-native-open-with/proof.json",
+        "sha256": "6bbcfd2c26db2f38ac5c6472ca0e8118716249085c68bc792cf0a1adb2ee9d6b"
+      },
+      "archive": {
+        "path": ".beads/reports/2026-11-21-raycast-native-open-with/archive/checks-before-cleanup.json.gz",
+        "sha256": "0451ce7f4f39d8bcaba85ad9fd6fee184c323214034cb2b0a9567258734f7f14",
+        "originalSHA256": "df97a48793f15174ccf85ba05d3624232ff135de817b1990cf70b31c4f98b631"
+      },
+      "sessionId": "06943066-be36-471e-a416-723d11cd1d78",
+      "details": [
+        {
+          "requestId": "application-1",
+          "revision": 1,
+          "kind": "suitable",
+          "resultEntries": 1,
+          "applicationFields": [
+            "bundleId",
+            "localizedName",
+            "name",
+            "path"
+          ],
+          "jsonPayloadBytes": 192
+        },
+        {
+          "requestId": "application-2",
+          "revision": 5,
+          "kind": "suitable",
+          "resultEntries": 1,
+          "applicationFields": [
+            "bundleId",
+            "localizedName",
+            "name",
+            "path"
+          ],
+          "jsonPayloadBytes": 192
+        }
+      ],
+      "pathChecks": [
+        {
+          "path": "src/user-raycast-application-lookup.ts",
+          "sha256": "c2537dec9f0bc475db8ac798dce0aadb39abf8af5f52b6825262a575af87e11f"
+        },
+        {
+          "path": "src/user-raycast-read.ts",
+          "sha256": "271f9f401b39800dadc2d1e5eb85db8c4b32cb4d2014c7200561a20c2ab7d53e"
+        },
+        {
+          "path": "src/user-raycast-applications.ts",
+          "sha256": "dd755a17ba68167c430355b692e029ad5023439fe446cd63c4b16f3924c917ed"
+        }
+      ],
+      "recordedIn": "72a873f40bb7bf8c7b8759c3790bbf0dcbb2486f",
+      "clause": 83,
+      "checks": {
+        "correlatedPrivateReplies": true,
+        "freezeInspectedInRunningApp": false,
+        "overflowTestedInInstalledScene": false,
+        "cancellationObservedInInstalledScene": false
+      }
     }
   }
 }

@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+The two native **Open With** actions returned private application replies at revisions 1 and 5. Each reply matched its request ID and returned four fields for the test viewer. Clause 83 now includes these installed observations. The running app’s freeze, size-limit enforcement and pending-read cancellation checks remain open. Desktop observations cover 120 of 131 clauses and installed observations cover 117. [Original Mac check](../2026-11-21-raycast-native-open-with/report.md)
+
 All 28 originally affected host waits have recorded outcomes. Twelve component cases rechecked 71 response transitions. [Async wait audit](../2026-11-24-raycast-action-host-waits/report.md)
 
 Ten host-backed Settings checks verified saved preferences through the production preload and private settings stores. [Settings readbacks](../2026-11-24-raycast-settings-host-waits/report.md)
