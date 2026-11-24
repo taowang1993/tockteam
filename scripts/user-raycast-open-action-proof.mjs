@@ -237,9 +237,28 @@ export async function verifyShortcutActionFlow(page, sample, snapshot, observati
   await waitValue('Callback Count', '0'); await waitValue('Root Mount', '1')
   assert.equal(await button('Run Current').getAttribute('aria-keyshortcuts'), 'Meta+K'); assert.equal(await button('Run Current').locator('kbd').getAttribute('aria-hidden'), 'true')
   observations.push({ phase: 'initial-keyboard-bindings', state: await sample(), host: await snapshot() })
-  await button('Run Current').focus(); await button('Run Current').press('Meta+k'); await waitValue('Callback Count', '1'); await waitValue('Last Callback', 'Current'); await outcome(true)
+  const invokeCurrentFromMenu = async (count, previous) => {
+    const before = await snapshot()
+    await button('Run Current').focus()
+    await button('Run Current').press('Meta+k')
+    const search = page.getByRole('combobox', { name: 'Search Actions', exact: true })
+    await search.waitFor()
+    const current = page.getByRole('option', { name: 'Run Current', exact: true })
+    assert.equal(await current.getAttribute('aria-selected'), 'true')
+    await waitValue('Callback Count', String(count - 1))
+    await waitValue('Last Callback', previous)
+    const opened = await snapshot()
+    assert.equal(opened.events, before.events)
+    assert.equal(opened.calls, 0)
+    assert.deepEqual(opened.messages, before.messages)
+    await search.press('Enter')
+    await waitValue('Callback Count', String(count))
+    await waitValue('Last Callback', 'Current')
+    await outcome(true)
+  }
+  await invokeCurrentFromMenu(1, 'Not Called')
   const before = (await snapshot()).events; await button('Run Current').press('Meta+Shift+K'); await sample(); assert.equal((await snapshot()).events, before)
-  observations.push({ phase: 'current-shortcut-and-extra-modifier-rejection', state: await sample(), host: await snapshot() })
+  observations.push({ phase: 'command-k-menu-selection-and-extra-modifier-rejection', state: await sample(), host: await snapshot() })
   await button('Run Legacy').focus(); await button('Run Legacy').press('Alt+l'); await waitValue('Callback Count', '2'); await waitValue('Last Callback', 'Legacy'); await outcome(true)
   observations.push({ phase: 'legacy-option-shortcut', state: await sample(), host: await snapshot() })
   await button('Push Child').focus(); await button('Push Child').press('Control+p'); await button('Return to Root').waitFor(); await outcome(true); await waitValue('Callback Count', '2'); await waitValue('Root Mount', '1')
@@ -248,10 +267,10 @@ export async function verifyShortcutActionFlow(page, sample, snapshot, observati
   observations.push({ phase: 'keyboard-return-keeps-root', state: await sample(), host: await snapshot() })
   await button('Callback Error').focus(); await button('Callback Error').press('Meta+e'); await waitValue('Callback Count', '4'); await outcome(false); await page.getByRole('alert').filter({ hasText: 'Keyboard Callback Failed' }).waitFor(); assert.equal(await page.evaluate(() => window.fixtureProof.stale()), true)
   observations.push({ phase: 'keyboard-callback-error-no-replay', state: await sample(), host: await snapshot() })
-  await button('Run Current').focus(); await button('Run Current').press('Meta+k'); await waitValue('Callback Count', '5'); await waitValue('Last Callback', 'Current'); await waitValue('Root Mount', '1'); await outcome(true)
+  await invokeCurrentFromMenu(5, 'Error'); await waitValue('Root Mount', '1')
   const draft = page.getByRole('textbox', { name: 'Public Extension', exact: true }); await draft.fill('Draft Value'); await draft.press('Meta+a'); const selection = await draft.evaluate(input => [input.selectionStart, input.selectionEnd, input.value]); assert.deepEqual(selection, [0, 11, 'Draft Value']); assert.equal((await snapshot()).events, 6)
   observations.push({ phase: 'native-draft-selection-and-recovery', state: await sample(), host: await snapshot(), selection }); await button('Run Current').focus()
-  return { callbacks: 5, rootMounts: 1, currentAndLegacy: true, modifiedKeyboardOnly: true, pushAndReturn: true, ordinaryDraftSelection: true, staleActionRejected: true, nativeCalls: 0 }
+  return { callbacks: 5, rootMounts: 1, currentAndLegacy: true, commandKOpensActions: true, modifiedKeyboardOnly: true, pushAndReturn: true, ordinaryDraftSelection: true, staleActionRejected: true, nativeCalls: 0 }
 }
 
 export async function verifyActionStyleFlow(page, sample, snapshot, observations) {
