@@ -1,0 +1,158 @@
+{
+  "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "scope": {
+    "97": "Enabling and disabling a first-party menu installation left its module unimported. A separate candidate stayed pending. No extension worker or saved menu record appeared.",
+    "114": "The installed launcher displayed separate digests for a fetched public source and a pending built command. Each local review checkbox enabled only its matching action. Both candidates and the installed selection survived reopening the settings."
+  },
+  "source": {
+    "extensionId": "kaomoji-search",
+    "command": "index",
+    "digest": "e10cdef3578d1bd7ae3e3b4e4f03e78eea36744b4e19f13b62cebcd06ca69f67",
+    "revision": "2f7569b4d77b67cbf9d1006db064766fb6bafead",
+    "files": 25
+  },
+  "built": {
+    "extensionId": "menu-inert-pending",
+    "command": "show",
+    "digest": "1365f883931adb3ae760542d9d730fb14671906fc2f1274b18823d78223f8916",
+    "mode": "menu-bar"
+  },
+  "states": [
+    {
+      "name": "both-unchecked",
+      "sourceChecked": false,
+      "builtChecked": false,
+      "buildAvailable": false,
+      "installAvailable": false
+    },
+    {
+      "name": "source-only",
+      "sourceChecked": true,
+      "builtChecked": false,
+      "buildAvailable": true,
+      "installAvailable": false
+    },
+    {
+      "name": "both-checked",
+      "sourceChecked": true,
+      "builtChecked": true,
+      "buildAvailable": true,
+      "installAvailable": true
+    },
+    {
+      "name": "built-only",
+      "sourceChecked": false,
+      "builtChecked": true,
+      "buildAvailable": false,
+      "installAvailable": true
+    },
+    {
+      "name": "both-cleared",
+      "sourceChecked": false,
+      "builtChecked": false,
+      "buildAvailable": false,
+      "installAvailable": false
+    },
+    {
+      "name": "reopened-unchecked",
+      "sourceChecked": false,
+      "builtChecked": false,
+      "buildAvailable": false,
+      "installAvailable": false
+    }
+  ],
+  "installedMenu": {
+    "initial": {
+      "pending": {
+        "extensionId": "menu-inert-pending",
+        "title": "Pending Menu Fixture",
+        "command": "show",
+        "digest": "1365f883931adb3ae760542d9d730fb14671906fc2f1274b18823d78223f8916",
+        "mode": "menu-bar"
+      },
+      "installation": {
+        "id": "591c38835d6be241c94a46915bca137bb6f3442786f74a20fe89ef2c21c9d549",
+        "extensionId": "menu-inert-disabled",
+        "title": "Disabled Menu Fixture",
+        "digest": "19e32306648a9f774d459ed8ab32883e12ef75b83fe2f89128dd6e222eaa2088",
+        "enabled": false,
+        "mode": "menu-bar"
+      }
+    },
+    "enabledWithoutActivation": {
+      "pending": {
+        "extensionId": "menu-inert-pending",
+        "title": "Pending Menu Fixture",
+        "command": "show",
+        "digest": "1365f883931adb3ae760542d9d730fb14671906fc2f1274b18823d78223f8916",
+        "mode": "menu-bar"
+      },
+      "installation": {
+        "id": "591c38835d6be241c94a46915bca137bb6f3442786f74a20fe89ef2c21c9d549",
+        "extensionId": "menu-inert-disabled",
+        "title": "Disabled Menu Fixture",
+        "digest": "19e32306648a9f774d459ed8ab32883e12ef75b83fe2f89128dd6e222eaa2088",
+        "enabled": true,
+        "mode": "menu-bar"
+      }
+    },
+    "disabledAfterRollback": {
+      "pending": {
+        "extensionId": "menu-inert-pending",
+        "title": "Pending Menu Fixture",
+        "command": "show",
+        "digest": "1365f883931adb3ae760542d9d730fb14671906fc2f1274b18823d78223f8916",
+        "mode": "menu-bar"
+      },
+      "installation": {
+        "id": "591c38835d6be241c94a46915bca137bb6f3442786f74a20fe89ef2c21c9d549",
+        "extensionId": "menu-inert-disabled",
+        "title": "Disabled Menu Fixture",
+        "digest": "19e32306648a9f774d459ed8ab32883e12ef75b83fe2f89128dd6e222eaa2088",
+        "enabled": false,
+        "mode": "menu-bar"
+      }
+    }
+  },
+  "extensionWorkers": 0,
+  "focusChecks": [
+    0,
+    0
+  ],
+  "normalQuit": true,
+  "observedProcesses": 250,
+  "limits": [
+    "The installed menu was prepared before launch. Explicit native status-item opening and callbacks require a separate check.",
+    "The source and built extension were independent candidates. A package build and native install confirmation remain outside this observation."
+  ],
+  "refs": {
+    "evidence/cleanup.json": {
+      "bytes": 1175,
+      "sha256": "a6fa521ff4d82828c8388c49cc73a19c31e7615b03d31632e9b65843c47fdb2d"
+    },
+    "evidence/installed-session.json": {
+      "bytes": 49609,
+      "sha256": "2d92cc1d2a852af29b354fb48081d0b43d581d4a2af6a76207cf52ef86d21971"
+    },
+    "evidence/process-observer.json": {
+      "bytes": 39635,
+      "sha256": "6f027773add2d8fda7e75b24ba8e2ef993627f19112391fe3548b479affbd071"
+    },
+    "evidence/menu-and-reviews.json": {
+      "bytes": 5964,
+      "sha256": "62716360f0a5db05c324b92fbc0feff3161229a65d6bb7a49a3f779092969055"
+    },
+    "images/independent-extension-reviews.png": {
+      "bytes": 885278,
+      "sha256": "8596ed0476081226af6dbb87bd6c2d03a8aa05b7c4fe10c634d2bfdce5cf9802"
+    },
+    "evidence/fixture-tests.log": {
+      "bytes": 563,
+      "sha256": "758a842523a9e0958987b72a5bf60487a9c8561af8c6fff1d969f18bea34bbed"
+    },
+    "evidence/run-binding.json": {
+      "bytes": 1688,
+      "sha256": "901a77004d816aa9d5238d6f33c4f7de4e8a233c54eb7d830b4dea4d4d1e85e2"
+    }
+  }
+}

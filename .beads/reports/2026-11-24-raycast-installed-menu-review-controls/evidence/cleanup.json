@@ -1,0 +1,24 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/installed-menu-review-controls-completed/transition.noindex/result.json",
+  "resultSHA256": "2d92cc1d2a852af29b354fb48081d0b43d581d4a2af6a76207cf52ef86d21971",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-installed-menu-review-controls-WewtMi/session.json",
+  "outerSHA256": "6f027773add2d8fda7e75b24ba8e2ef993627f19112391fe3548b479affbd071",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 250,
+  "observedInside": 104,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1420,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/installed-menu-review-controls-completed/transition.noindex",
+  "images": [
+    "independent-extension-reviews.png"
+  ]
+}

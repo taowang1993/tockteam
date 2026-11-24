@@ -1,0 +1,27 @@
+{
+  "config": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/run-menu-reviews.json",
+    "sha256": "12b6895f58622be954029bd4cb1ffbe42a35c1e555cac49448abd59298d21307"
+  },
+  "worker": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-menu-inert-reviews.mjs",
+    "sha256": "948b18ed4a7869a6f20ed6443b659171f96d34b6b2d3bcf456cfe9646d3587c7"
+  },
+  "archive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/archive-menu-reviews.mjs",
+    "sha256": "76fc9ea3fc8dc294404c492e8749620e29475b7c9eb8f4a38a8ea65a0c677156"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/supervise-menu-inert-reviews.mjs",
+    "sha256": "4162483b11e48efffda1378684264495a6f6f5364f8ebb5a446c7e615dfd2a89"
+  },
+  "inputs": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/menu-input-seals.json",
+    "sha256": "25ae2d97876101ce3c5afd88af0a152b23c98e10ad3d4edc7ccc411fd9062b84"
+  },
+  "sourceCount": 477,
+  "scene": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/installed-menu-and-reviews.mjs",
+    "sha256": "f6f60dbedb56fdc57a033c8d0ece9f4a6a3dbae848ed87577057491934684a35"
+  }
+}

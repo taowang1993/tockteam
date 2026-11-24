@@ -68,7 +68,7 @@
       "acceptance-only": 5
     },
     "clausesWithBoundDesktopScene": 119,
-    "clausesWithBoundInstalledScene": 114
+    "clausesWithBoundInstalledScene": 116
   },
   "sourceGate": {
     "merged": {
@@ -5306,6 +5306,21 @@
         "sha256": "c764062d43e899c3178b05b9c310f60deaf285d38d42a555f7151cab66820a9c"
       },
       "observation": "Back to Search canceled a pending private loopback image request from the installed command worker before the normal 15-second loading timeout. No headers or body were delivered. The worker exited."
+    },
+    "installed-menu-inert-and-independent-reviews-a8a7": {
+      "tier": "installed",
+      "status": "verified-in-listed-scenes",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        97,
+        114
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-menu-review-controls/proof.json",
+        "bytes": 5345,
+        "sha256": "b5bf31a79b7524cba6ecab94eabc9eeae7cf28de8d38357edb823336cddf4a85"
+      },
+      "observation": "Enabling and disabling a first-party menu installation left its module unimported. A separate candidate stayed pending. No extension worker or saved menu record appeared. The installed launcher displayed separate digests for a fetched public source and a pending built command. Each local review checkbox enabled only its matching action. Both candidates and the installed selection survived reopening the settings."
     }
   },
   "clauses": [
@@ -12196,12 +12211,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "earlier-background-refresh"
+          "earlier-background-refresh",
+          "installed-menu-inert-and-independent-reviews-a8a7"
         ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-menu-inert-and-independent-reviews-a8a7"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -13792,12 +13810,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "packaged-local-built-approval-after-reload"
+          "packaged-local-built-approval-after-reload",
+          "installed-menu-inert-and-independent-reviews-a8a7"
         ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-menu-inert-and-independent-reviews-a8a7"
+        ]
       },
       "otherReceipts": [
         "installed-public-source-prepare-a8a7"
@@ -17888,7 +17909,8 @@
           "installed-native-trash-current-and-legacy",
           "installed-public-source-prepare-a8a7",
           "installed-helper-success-and-failure-a8a7",
-          "installed-pending-detail-image-back-a8a7"
+          "installed-pending-detail-image-back-a8a7",
+          "installed-menu-inert-and-independent-reviews-a8a7"
         ],
         "normalInstalledLaunchVerified": true,
         "sourceTests": {
@@ -18045,6 +18067,19 @@
       },
       "backToAbortMs": 35.7867499999702,
       "sentBytes": 0,
+      "normalQuit": true
+    },
+    "installedMenuAndReviewControls": {
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-menu-review-controls/proof.json",
+        "bytes": 5345,
+        "sha256": "b5bf31a79b7524cba6ecab94eabc9eeae7cf28de8d38357edb823336cddf4a85"
+      },
+      "extensionWorkers": 0,
+      "nativeMenuOpened": false,
+      "buildRequested": false,
+      "installationRequested": false,
       "normalQuit": true
     }
   }

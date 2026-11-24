@@ -1,0 +1,12 @@
+✔ real catalog preparation stays inert and the runner sends exact public mutation selections (256.03975ms)
+✔ public state guard accepts the pending candidate alongside installed disabled and enabled MenuBar entries (0.40075ms)
+✔ public state guard rejects a changed pending identity, unexpected source candidate, or enabled mismatch (0.568042ms)
+✔ public enable and disable mutations use installationId as the preload selection id (2.941ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 303.08625

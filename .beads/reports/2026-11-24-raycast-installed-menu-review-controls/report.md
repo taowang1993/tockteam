@@ -1,0 +1,7 @@
+# Installed Menu and Extension Review Controls
+
+The signed Mac launcher started with one disabled first-party menu extension and a separate menu extension pending review. Enabling the installed extension and disabling it again left both import markers absent. The production catalog retained both extension identities, and the process observer recorded zero extension workers. Opening a native menu and receiving its callbacks remain open. [Menu observations](evidence/menu-and-reviews.json)
+
+The launcher fetched 25 public source files for Kaomoji Search. It displayed the public source digest and the digest of the independently prepared local menu command. Checking only the source review enabled **Build Reviewed Source**. Checking only the built command review enabled **Review and Install**. Both buttons were disabled when both boxes were cleared. Both candidate records retained their hashes after returning to search and reopening the settings. A live build and native approval dialog remain open. [Review controls](images/independent-extension-reviews.png) · [Recorded states and digests](evidence/menu-and-reviews.json)
+
+The launcher reported zero focused windows at both checkpoints and quit normally. All 250 observed processes exited, and cleanup removed the temporary app and private profile. Four file-only fixture tests passed before launch. [Signed session](evidence/installed-session.json) · [Cleanup](evidence/cleanup.json) · [Fixture tests](evidence/fixture-tests.log)
