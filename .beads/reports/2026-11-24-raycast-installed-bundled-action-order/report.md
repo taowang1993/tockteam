@@ -1,0 +1,7 @@
+# Installed Kaomoji Actions and Source Verification
+
+The signed `0a3fbf12` Mac app opened Kaomoji Search from the launcher in two separate sessions. In each, **Pin to Favorites** saved Upside Down Lenny, and **Unpin from Favorites** removed it. Both actions ran in the same extension process within each session. Each launch used a fresh extension process. [Installed results](proof.json) · [App after Pin](images/packaged-bundled-kaomoji-pinned.png) · [App after Unpin on relaunch](images/packaged-bundled-kaomoji-unpinned-reopened.png)
+
+Both app sessions quit normally. The four focus checkpoints recorded zero focused windows. All 227 processes observed in the installation and launches exited, and the test app and its 1,349-entry profile were removed. The installed check used only favorite actions. The burst Copy test used a separate mock clipboard. [Cleanup](evidence/installed-cleanup.json)
+
+Across the source run and targeted checks, **7,609 distinct tests passed**, 47 stayed skipped and three files stayed held. The default run recorded 7,603 passes, four failures and 49 skips. Three failures passed in their required checkout or temporary-directory context. The fourth passed after the legacy Paste test renderer implemented the synchronous flush method. That change touched only the test fixture and kept its original Paste assertions. Two default skips passed in earlier focused runs of this product. [Original test log](evidence/default.tap.gz) · [Paste recheck](evidence/paste-recheck.tap.gz) · [Test fixture revision](evidence/paste-fixture-revision.json)

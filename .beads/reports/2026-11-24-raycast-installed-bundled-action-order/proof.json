@@ -1,0 +1,100 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "testRevision": "3fe067a98a5665af25c7464b6c2e93ac4366dec7",
+  "installed": {
+    "appSessions": 2,
+    "callbacks": 4,
+    "flows": [
+      {
+        "command": "kaomoji-search:index",
+        "query": "Upside Down Lenny",
+        "resultText": "( ͜。 ͡ʖ ͜。)",
+        "child": "95741:Tue Nov 24 08:03:30 2026",
+        "stateFile": "launcher/trusted-raycast-state-kaomoji-search.json",
+        "favoriteCountBefore": 0,
+        "favoriteCountAfterPin": 1,
+        "favoriteCountAfterUnpin": 0,
+        "successfulCallbacks": [
+          "Pin to Favorites",
+          "Unpin from Favorites"
+        ],
+        "clipboardRead": false,
+        "clipboardWrite": false,
+        "paste": false
+      },
+      {
+        "command": "kaomoji-search:index",
+        "query": "Upside Down Lenny",
+        "resultText": "( ͜。 ͡ʖ ͜。)",
+        "child": "96854:Tue Nov 24 08:03:51 2026",
+        "stateFile": "launcher/trusted-raycast-state-kaomoji-search.json",
+        "favoriteCountBefore": 0,
+        "favoriteCountAfterPin": 1,
+        "favoriteCountAfterUnpin": 0,
+        "successfulCallbacks": [
+          "Pin to Favorites",
+          "Unpin from Favorites"
+        ],
+        "clipboardRead": false,
+        "clipboardWrite": false,
+        "paste": false
+      }
+    ],
+    "appNormalExits": 2,
+    "clipboardEffects": 0,
+    "observedProcesses": 227,
+    "retired": true,
+    "profileEntriesRemoved": 1349,
+    "screenshots": [
+      {
+        "path": "images/packaged-bundled-kaomoji-pinned.png",
+        "sha256": "5cb5f97642bc73c6a9f8da103924081d2dfa8166961df78a27b2410505699070"
+      },
+      {
+        "path": "images/packaged-bundled-kaomoji-unpinned.png",
+        "sha256": "fdc19d7ecb4b37d206258d84c054eaf0f1cad0e25f9e8eb9c08110ec73d9fb3e"
+      },
+      {
+        "path": "images/packaged-bundled-kaomoji-pinned-reopened.png",
+        "sha256": "c0b0f8e4f33082b636f2297e0935cff8822bbe57eaa72898540471dcf45390b3"
+      },
+      {
+        "path": "images/packaged-bundled-kaomoji-unpinned-reopened.png",
+        "sha256": "c0b0f8e4f33082b636f2297e0935cff8822bbe57eaa72898540471dcf45390b3"
+      }
+    ]
+  },
+  "suite": {
+    "total": 7656,
+    "default": {
+      "tests": 7656,
+      "pass": 7603,
+      "fail": 4,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "originalFailures": [
+      "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+      "accounts for every gallery and supplemental capture without stale links",
+      "the trusted child keeps Action.Paste on its plain-text legacy native wire",
+      "source setuid, setgid and sticky modes cannot replace a reviewed candidate"
+    ],
+    "threeContextRechecksPassed": true,
+    "pasteFixtureCorrectedAndPassed": true,
+    "focusedPassesAmongDefaultSkips": [
+      "reviewed Kaomoji default and search projections stay finite in disposable trust",
+      "configured isolated preview boots the staged runtime to first readiness and tears down cleanly"
+    ],
+    "distinctPassed": 7609,
+    "remainingSkipped": 47,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ],
+    "defaultProcessCount": 4182,
+    "defaultScratchRetired": true
+  },
+  "qualifier": "Scoped installed verification of state callbacks. The burst Copy regression used a mock clipboard."
+}

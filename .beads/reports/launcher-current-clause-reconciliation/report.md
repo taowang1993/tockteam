@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+Signed 0a3fbf12 passed bundled Kaomoji Pin and Unpin in two installed sessions. Across source checks, 7,609 distinct tests passed and 47 stayed skipped. [Installed and source results](../2026-11-24-raycast-installed-bundled-action-order/report.md)
+
 Signed macOS arm64 build 0a3fbf12 contains the bundled action-ordering fix. All 150 packaged build files and 47 license bodies were checked. [Signed package](../2026-11-24-raycast-bundled-action-package/report.md)
 
 Bundled commands publish a state-changing callback’s view before its outcome. The old Kaomoji child failed the ordering regression and the corrected child passed twice. [Action ordering](../2026-11-24-raycast-bundled-action-order/report.md)

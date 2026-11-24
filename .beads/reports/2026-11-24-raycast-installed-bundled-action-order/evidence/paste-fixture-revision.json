@@ -1,0 +1,12 @@
+{
+  "commit": "3fe067a98a5665af25c7464b6c2e93ac4366dec7",
+  "parent": "0ac4a5460646c9f35e85fe893bb0993665ebc3d8",
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "test": "tests/trusted-raycast-paste-compat.test.ts",
+  "oldFileSha256": "29b5f411a8b00d349f33021bb68d4e83ce21a622ccb690e4d0fd9b1f445ba305",
+  "fixedFileSha256": "c83770745c34fa75159139151de3a339b2cb1caf36191f204be64c0171a84c24",
+  "defaultResultSha256": "6ad39a2126e41b0d74c6ab166e16537f24bdda40760596fb9bac3a49cfa42131",
+  "redTapSha256": "86a3199969e47f56fdd398d167ccddb13f38e417e99f50ebaee3b2d837daed0e",
+  "greenTapSha256": "c8f1d4905ccdd6b266025a6c3151d4b42a24e9b3ae754d03c3948bccf1dbb624",
+  "productFilesChanged": 0
+}

@@ -5158,6 +5158,18 @@
       },
       "clauses": [],
       "observed": "macOS arm64 ad-hoc signature, the three bundled child/manifest pairs, 150 build files, 47 license bodies and 66 required assets."
+    },
+    "installed-bundled-action-order": {
+      "tier": "installed",
+      "status": "verified-in-listed-scenes",
+      "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-bundled-action-order/proof.json",
+        "sha256": "0d5bbe81c15ab540b79750715e3ea1a080c60672fe89028a3bf8eaf8f7762776",
+        "bytes": 3513
+      },
+      "clauses": [],
+      "observation": "Real bundled Kaomoji Pin and Unpin through two normal launches and four callbacks."
     }
   },
   "clauses": [
@@ -17218,13 +17230,26 @@
       "version": "0.1.14",
       "platform": "macOS arm64",
       "receipts": [
-        "signed-bundled-action-order"
+        "signed-bundled-action-order",
+        "installed-bundled-action-order"
       ],
-      "normalInstalledLaunchVerified": false,
+      "normalInstalledLaunchVerified": true,
       "sourceTests": {
-        "focusedPassing": 47,
-        "typescriptDiagnostics": 0,
-        "fullSuiteReported": false
+        "tests": 7656,
+        "pass": 7609,
+        "fail": 0,
+        "skipped": 47,
+        "heldFiles": 3,
+        "rawDefault": {
+          "tests": 7656,
+          "pass": 7603,
+          "fail": 4,
+          "cancelled": 0,
+          "skipped": 49,
+          "todo": 0
+        },
+        "testFixtureRevision": "3fe067a98a5665af25c7464b6c2e93ac4366dec7",
+        "receipt": "installed-bundled-action-order"
       }
     },
     "installedCommandMatrix": {
@@ -17275,10 +17300,14 @@
       "source": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
       "receipts": [
         "bundled-action-update-order",
-        "signed-bundled-action-order"
+        "signed-bundled-action-order",
+        "installed-bundled-action-order"
       ],
       "signedMacPackageAt": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
-      "installedAtThisSource": false
+      "installedAtThisSource": true,
+      "installedScenes": [
+        "Bundled Kaomoji Pin and Unpin"
+      ]
     },
     "previousSignedVerification": {
       "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
@@ -17677,6 +17706,11 @@
         "path": ".beads/reports/2026-11-24-raycast-bundled-action-package/proof.json",
         "bytes": 2454,
         "sha256": "15ccca541ac46ee44e947432d5559760f8f7128417680935ea32c83f1307aef4"
+      },
+      "installedKaomojiStateCallbacks": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-bundled-action-order/proof.json",
+        "sha256": "0d5bbe81c15ab540b79750715e3ea1a080c60672fe89028a3bf8eaf8f7762776",
+        "bytes": 3513
       }
     }
   }

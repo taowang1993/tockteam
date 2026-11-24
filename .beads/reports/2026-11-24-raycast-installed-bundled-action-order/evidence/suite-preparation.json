@@ -1,0 +1,18 @@
+{
+  "schema": "tockteam-0a3fbf12-bundled-action-private-archive-preparation/v1",
+  "root": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN",
+  "sourceRoot": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source",
+  "evidence": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/evidence",
+  "inventory": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/suite-input.json",
+  "inventorySha256": "9ee6e21219f63639c78d74382c6ec30cadd6cbf97d686d6e410d63aee9fe85cd",
+  "target": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "status": "prepared-not-executed",
+  "testFiles": 1087,
+  "selectedFiles": 1084,
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "omittedNonTypeScriptTestFiles": 18
+}

@@ -1,0 +1,27 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-bundled-action-completed/transition.noindex/result.json",
+  "resultSHA256": "4c5345f43e46d9e80bf7adacd28892478b562835758f75fbe7e428883c53e481",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/smoke/run-installed-bundled-action-order-bC2SW0/session.json",
+  "outerSHA256": "af6eff654c9e12b3350ecc86f9712665bd06690e06906c4038d4cb9771e0cff6",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 227,
+  "observedInside": 94,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1349,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-bundled-action-completed/transition.noindex",
+  "images": [
+    "packaged-bundled-kaomoji-pinned.png",
+    "packaged-bundled-kaomoji-unpinned.png",
+    "packaged-bundled-kaomoji-pinned-reopened.png",
+    "packaged-bundled-kaomoji-unpinned-reopened.png"
+  ]
+}

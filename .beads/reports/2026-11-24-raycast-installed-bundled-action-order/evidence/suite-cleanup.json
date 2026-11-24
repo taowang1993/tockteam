@@ -1,0 +1,41 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "runs": [
+    {
+      "phase": "bundled-action-source-suite",
+      "sha256": "386adc1dc83f8bd3d2e663262dce7c2d3eb2e7e0f8261f0be862ba795a7a1648",
+      "actors": 4182,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stopReason": null,
+      "groupRetired": true,
+      "remaining": 0
+    }
+  ],
+  "removed": [
+    {
+      "label": "bundled-action-source-suite private supervisor temp",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-source-suite-fihiX9/tmp",
+      "dev": 16777234,
+      "ino": 683773698,
+      "topLevelEntries": 0,
+      "empty": true
+    },
+    {
+      "label": "bundled-action-source-suite",
+      "path": "/private/var/tmp/tt-root.noindex-bmCSXG",
+      "dev": 16777234,
+      "ino": 683773703,
+      "topLevelEntries": 219,
+      "empty": false
+    }
+  ],
+  "preserved": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90",
+    "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-action-order-DvduzN"
+  ]
+}

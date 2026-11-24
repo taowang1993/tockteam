@@ -1,0 +1,149 @@
+{
+  "schema": "tockteam-0a3fbf12-helper-mode-environment-recheck/v1",
+  "target": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "defaultResult": {
+    "path": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/evidence/suite-2026-11-23T23-47-02-290Z.json",
+    "sha256": "6ad39a2126e41b0d74c6ab166e16537f24bdda40760596fb9bac3a49cfa42131",
+    "tapPath": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/evidence/suite-2026-11-23T23-47-02-290Z.tap",
+    "tapSha256": "86a3199969e47f56fdd398d167ccddb13f38e417e99f50ebaee3b2d837daed0e",
+    "exactCaseFailed": "source setuid, setgid and sticky modes cannot replace a reviewed candidate"
+  },
+  "preparation": {
+    "path": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/preparation.json",
+    "sha256": "0b635f007dd0aeafabd061e9cf9773f818cdad00f5ee1807a1b4111f3453f915",
+    "sourceRoot": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source",
+    "target": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815"
+  },
+  "case": {
+    "path": "tests/user-raycast-helper-modes.test.ts",
+    "gitBlob": "b82b91b67fe91309e9205d39a84ccf62410a2a87",
+    "title": "source setuid, setgid and sticky modes cannot replace a reviewed candidate",
+    "result": "ok 1 - source setuid, setgid and sticky modes cannot replace a reviewed candidate"
+  },
+  "inputsBefore": [
+    {
+      "path": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/tests/user-raycast-helper-modes.test.ts",
+      "bytes": 25692,
+      "mode": 420,
+      "sha256": "dfabbbdb6ed2cb15414df66a1de13d08793796b7bc63546f33ecc9227cc5ffc4",
+      "gitBlob": "b82b91b67fe91309e9205d39a84ccf62410a2a87",
+      "dev": 16777234,
+      "ino": 683355422,
+      "mtimeMs": 1795475523000
+    },
+    {
+      "path": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/src/user-raycast-install.ts",
+      "bytes": 62172,
+      "mode": 420,
+      "sha256": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+      "gitBlob": "216f7632ded0dc51562fe7a55570be53906b160a",
+      "dev": 16777234,
+      "ino": 683354510,
+      "mtimeMs": 1795475523000
+    },
+    {
+      "path": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/src/trusted-raycast-artifact-admission.ts",
+      "bytes": 10644,
+      "mode": 420,
+      "sha256": "e59b636693044bea1ad7c976a635a71ca95851585cec3cb39593fc43a0e33ad6",
+      "gitBlob": "d0cb7835779163faf9de961e31d669754b2d14f7",
+      "dev": 16777234,
+      "ino": 683354351,
+      "mtimeMs": 1795475523000
+    }
+  ],
+  "inputsAfter": [
+    {
+      "path": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/tests/user-raycast-helper-modes.test.ts",
+      "bytes": 25692,
+      "mode": 420,
+      "sha256": "dfabbbdb6ed2cb15414df66a1de13d08793796b7bc63546f33ecc9227cc5ffc4",
+      "gitBlob": "b82b91b67fe91309e9205d39a84ccf62410a2a87",
+      "dev": 16777234,
+      "ino": 683355422,
+      "mtimeMs": 1795475523000
+    },
+    {
+      "path": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/src/user-raycast-install.ts",
+      "bytes": 62172,
+      "mode": 420,
+      "sha256": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+      "gitBlob": "216f7632ded0dc51562fe7a55570be53906b160a",
+      "dev": 16777234,
+      "ino": 683354510,
+      "mtimeMs": 1795475523000
+    },
+    {
+      "path": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/src/trusted-raycast-artifact-admission.ts",
+      "bytes": 10644,
+      "mode": 420,
+      "sha256": "e59b636693044bea1ad7c976a635a71ca95851585cec3cb39593fc43a0e33ad6",
+      "gitBlob": "d0cb7835779163faf9de961e31d669754b2d14f7",
+      "dev": 16777234,
+      "ino": 683354351,
+      "mtimeMs": 1795475523000
+    }
+  ],
+  "inputReadError": null,
+  "inputIntegrity": true,
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-timeout=90000",
+    "--test-reporter=tap",
+    "--test-name-pattern=^source setuid, setgid and sticky modes cannot replace a reviewed candidate$",
+    "tests/user-raycast-helper-modes.test.ts"
+  ],
+  "cwd": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source",
+  "approvedTmp": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-date-mode-check-8RwcvZ/tmp",
+    "dev": 16777234,
+    "ino": 685145601,
+    "uid": 501,
+    "gid": 20,
+    "mode": 448,
+    "namesBefore": [],
+    "identityAfter": {
+      "dev": 16777234,
+      "ino": 685145601,
+      "uid": 501,
+      "gid": 20,
+      "mode": 448
+    },
+    "namesAfter": [],
+    "tmpReadError": null,
+    "sameIdentityAfter": true,
+    "sameContentsAfter": true
+  },
+  "homePreserved": true,
+  "stagedNode": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "version": "v24.20.0"
+  },
+  "startedAt": "2026-11-23T23:55:15.393Z",
+  "endedAt": "2026-11-23T23:55:15.675Z",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "retirementError": null,
+  "childGroupRetired": true,
+  "tap": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-suite-rechecks/runs/mode-2026-11-23T23-55-15-391Z/suite.tap",
+    "sha256": "02d8ba1607668224be3ea95da927c28eaa2050d4165194495b10e08542ca49b5",
+    "summary": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "stderrPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-suite-rechecks/runs/mode-2026-11-23T23-55-15-391Z/stderr.log",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
