@@ -1,0 +1,37 @@
+{
+  "originalFailed": true,
+  "newInput": [
+    {
+      "type": "insertText",
+      "data": "Finish Recovered Trash Batch",
+      "value": "Finish Recovered Trash Batch",
+      "focused": true
+    },
+    {
+      "type": "insertText",
+      "data": "",
+      "value": "",
+      "focused": true
+    },
+    {
+      "type": "insertText",
+      "data": "Finish Recovered Trash Batch",
+      "value": "Finish Recovered Trash Batch",
+      "focused": true
+    }
+  ],
+  "unrelatedQueriesRejected": 3,
+  "unavailableSurfaceRefusals": [
+    "readonly",
+    "wrong-document",
+    "inert",
+    "disabled"
+  ],
+  "catalogTitle": "Finish Recovered Trash Batch",
+  "catalogId": "user-raycast:legacy:show",
+  "digest": "9d8ca4c866b8a502ebd65be714f7fdc811e972729362b0c7cc6fdeb78ed56f62",
+  "fixtureCodeExecuted": false,
+  "appStarted": false,
+  "trashCalls": 0,
+  "priorDiagnosticSha256": "bf03325f02c5537b977bcc8fe3792c0a16a6264f53e5c5571165074c2a62ed70"
+}

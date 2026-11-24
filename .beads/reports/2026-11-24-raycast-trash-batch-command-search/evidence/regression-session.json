@@ -1,0 +1,36 @@
+{
+  "phase": "test-restored-batch-command-search",
+  "configDigest": "b5e75b60918530f743b41a8ca2be8bf7a91fd8a3b83f532a22a79c1d48ea782a",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/trash-search-recovery.noindex-cnBJ6y/remaining-three.noindex-JZ2bkQ/batch-command-search.noindex-i3NYQutz/verify-command-search.mjs",
+  "workerSha256": "a142a7302b647c419064011bf59f602dce3030c4abac740c9739a210510fc1b3",
+  "arguments": [],
+  "started": "2026-11-24T14:33:27.582Z",
+  "ended": "2026-11-24T14:33:28.948Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-test-restored-batch-command-search-omntzp",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-test-restored-batch-command-search-omntzp/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 30036,
+      "ppid": 30026,
+      "pgid": 30036,
+      "start": "Tue Nov 24 22:33:27 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-test-restored-batch-command-search-omntzp/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-test-restored-batch-command-search-omntzp/stderr.log"
+}

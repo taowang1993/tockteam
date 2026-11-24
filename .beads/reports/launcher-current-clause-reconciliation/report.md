@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+The first three-file Trash check stopped before search. The recorder now uses the installed command title and the corrected signed copy passed preflight. All three original files were in place afterward. [Command search regression](../2026-11-24-raycast-trash-batch-command-search/report.md)
+
 The signed 0a3fbf12 package and its source now have a reconciled reference index. All 629 compatibility links resolve and all 250 named tests have passing results. Clauses 128–130 identify the completed build, notices and installed matrix with their respective revisions. [Release and reference checks](../2026-11-24-raycast-current-release-reference-index/report.md)
 
 Clause 125 now has installed evidence for ordinary command discovery, exclusion of tool and AI provider entries, and local refusal of an app-redirect OAuth request. Desktop observations cover 122 of 131 clauses and installed observations cover 119. [Installed command check](../2026-11-24-raycast-installed-entry-point-admission/report.md)

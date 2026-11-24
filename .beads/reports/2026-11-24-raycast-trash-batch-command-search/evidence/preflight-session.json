@@ -1,0 +1,50 @@
+{
+  "phase": "preflight-repaired-trash-batch-search",
+  "configDigest": "712dc3c894c5368a76c47d05297c9adce3e801e369b756d4090dab45b288caad",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/trash-search-recovery.noindex-cnBJ6y/remaining-three.noindex-JZ2bkQ/batch-command-search.noindex-i3NYQutz/run-batch.mjs",
+  "workerSha256": "a7027d7569a2b0c037ba0cc5d29f7f94ed325bc5fe49544d5fd9139575d8cf19",
+  "arguments": [
+    "--preflight-only",
+    "--package-proof",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+    "--package-proof-sha256",
+    "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+    "--package-acceptance",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+    "--package-acceptance-sha256",
+    "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+    "--source-head",
+    "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+    "--main-source-sha256",
+    "dac7f693a1726abed6a10c8cfa9d7c2f13bc9a87a09622d65a92f61f2022a98b"
+  ],
+  "started": "2026-11-24T14:34:32.180Z",
+  "ended": "2026-11-24T14:35:10.730Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-preflight-repaired-trash-batch-search-bGCElV",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-preflight-repaired-trash-batch-search-bGCElV/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 30658,
+      "ppid": 30649,
+      "pgid": 30658,
+      "start": "Tue Nov 24 22:34:32 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-preflight-repaired-trash-batch-search-bGCElV/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-preflight-repaired-trash-batch-search-bGCElV/stderr.log"
+}

@@ -1,0 +1,1704 @@
+{
+  "schema": "owned-trash-background-recovery-batch/v1",
+  "startedAt": "2026-11-24T14:24:05.589Z",
+  "sourceRevision": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "mainSourceSha256": "dac7f693a1726abed6a10c8cfa9d7c2f13bc9a87a09622d65a92f61f2022a98b",
+  "packageProof": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+    "sha256": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+    "signatureVerified": true,
+    "sourceRevision": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+    "bundleSha256": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741"
+  },
+  "packageAcceptance": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+    "sha256": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+    "source": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/receipts-cow/accepted-build-input.json",
+      "sha256": "49168db8af9b32d37061da543b50999d4a9ab2d5f9d6f6cd5798686006d56757",
+      "productCommit": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "distRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/final-dist-cow",
+      "outputEntries": 208,
+      "reproducible": true,
+      "phaseReceipts": {
+        "build1": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/receipts-cow/build1.json",
+          "bytes": 122838,
+          "sha256": "c9414dc937cdd49e6319df3daa95423bca5b8462d3db77cb9941761e162fc790"
+        },
+        "build2": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/receipts-cow/build2.json",
+          "bytes": 122838,
+          "sha256": "0dfafb7da63e9c857af9862bc2ad4c60de6c370033c5767c3857f93351ac95ae"
+        }
+      },
+      "sourceArchiveGitBlobReceipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/receipts-cow/prepared.json",
+        "sha256": "fc6b0e2c760dd4b509c46289df17072b6a7503cd7ee736bc46584075ab9b1d30"
+      },
+      "submodules": {
+        "upstream/DSH-better-sidebar": {
+          "revision": "9e1a03452794532cda1f6ac677b72579dff48dfc",
+          "rootGitlinkOid": "9e1a03452794532cda1f6ac677b72579dff48dfc",
+          "entryCount": 152,
+          "gitlinkPaths": [],
+          "entries": [
+            {
+              "path": "package.json",
+              "mode": "100644",
+              "gitBlob": "4d9de7707445715f3ece02e3f1c25cd2eec021d4"
+            },
+            {
+              "path": "src/agent-opens.ts",
+              "mode": "100644",
+              "gitBlob": "f0af56d01cd41e355c9251b7358dc2dd44351603"
+            },
+            {
+              "path": "src/agent-pty.ts",
+              "mode": "100644",
+              "gitBlob": "561bfc2f7f173688e922311b2ae7b71c04ff416f"
+            },
+            {
+              "path": "src/browser-probe.ts",
+              "mode": "100644",
+              "gitBlob": "ab356a6a2aa54dbbc066b67ad047a7e3674d43bf"
+            },
+            {
+              "path": "src/bundle-route.ts",
+              "mode": "100644",
+              "gitBlob": "4f098ecb28f51a9f42bb952640088e1c8f665d52"
+            },
+            {
+              "path": "src/client/BrowserView.tsx",
+              "mode": "100644",
+              "gitBlob": "c44d41a3106619e14e1ccb584f7b4f2897f9ee47"
+            },
+            {
+              "path": "src/client/DiffTab.tsx",
+              "mode": "100644",
+              "gitBlob": "2720abcd238235bed48d6c61037555392727e776"
+            },
+            {
+              "path": "src/client/EditorHost.tsx",
+              "mode": "100644",
+              "gitBlob": "e1459a951256cf4cf9ccda63cd229195a9e188d0"
+            },
+            {
+              "path": "src/client/FenceErrorNotice.tsx",
+              "mode": "100644",
+              "gitBlob": "4049288fea8de26f73804494bf33c25a09fbd109"
+            },
+            {
+              "path": "src/client/FileTree.tsx",
+              "mode": "100644",
+              "gitBlob": "9f0a7dc8923975515590d4a89f75fe4c034506ec"
+            },
+            {
+              "path": "src/client/FreeWindow.tsx",
+              "mode": "100644",
+              "gitBlob": "6b37a6deb4f94fc0dac2dc6238ffd363c733f744"
+            },
+            {
+              "path": "src/client/MarkdownHtml.tsx",
+              "mode": "100644",
+              "gitBlob": "70011ab5737147d201c9069c2d48b77f399d2755"
+            },
+            {
+              "path": "src/client/OrphanedTab.tsx",
+              "mode": "100644",
+              "gitBlob": "2884a4df2940b1494dd0639f204f47211b1aef78"
+            },
+            {
+              "path": "src/client/PdfView.tsx",
+              "mode": "100644",
+              "gitBlob": "c59ccb988a4c2e55d0b29afbdc8419e8e578c435"
+            },
+            {
+              "path": "src/client/RenderBoundary.tsx",
+              "mode": "100644",
+              "gitBlob": "f856adfcb286a44880c41cc456254537558bdad2"
+            },
+            {
+              "path": "src/client/SandboxStatusBar.tsx",
+              "mode": "100644",
+              "gitBlob": "e46f2f0561befb8320b5fa1b19172b08550523a4"
+            },
+            {
+              "path": "src/client/SideCardSection.module.css",
+              "mode": "100644",
+              "gitBlob": "ff19d7cf0e14c3e44bcdeba3bff491875518a96f"
+            },
+            {
+              "path": "src/client/SideCardSection.tsx",
+              "mode": "100644",
+              "gitBlob": "5a6e0a2689cc6eb9f071d2e5f1ae9d306047303c"
+            },
+            {
+              "path": "src/client/SideChatView.module.css",
+              "mode": "100644",
+              "gitBlob": "fbae146aae83d0fb98bd6aaa922b0b39cc8dd2aa"
+            },
+            {
+              "path": "src/client/SideChatView.tsx",
+              "mode": "100644",
+              "gitBlob": "f6ed82559bee64b76867639b3703d6ff56c62ef3"
+            },
+            {
+              "path": "src/client/Sidebar.tsx",
+              "mode": "100644",
+              "gitBlob": "264591ec7fb743ce559fb3c5119f079d8ef0b6e2"
+            },
+            {
+              "path": "src/client/SubagentView.module.css",
+              "mode": "100644",
+              "gitBlob": "14ddd9b3ccb1e2024db8c24aa49e2713f6275daa"
+            },
+            {
+              "path": "src/client/SubagentView.tsx",
+              "mode": "100644",
+              "gitBlob": "3f28979862b3d17713530da322a555876328b97a"
+            },
+            {
+              "path": "src/client/TabBar.tsx",
+              "mode": "100644",
+              "gitBlob": "586031b8cf19500b7d0ad975701bcc596ec6875c"
+            },
+            {
+              "path": "src/client/TerminalView.tsx",
+              "mode": "100644",
+              "gitBlob": "ffaee8a681b70866fa63539ed7bea0c7fb4af8c0"
+            },
+            {
+              "path": "src/client/TextEditor.tsx",
+              "mode": "100644",
+              "gitBlob": "4ce8318489d1727a49b93bfd48bb39ba5f066782"
+            },
+            {
+              "path": "src/client/TreePanel.tsx",
+              "mode": "100644",
+              "gitBlob": "942291f3da726d278439d2816d4e470a61dd7e6c"
+            },
+            {
+              "path": "src/client/UploadOverlay.tsx",
+              "mode": "100644",
+              "gitBlob": "d6c0122b56b1f2ffb423c2657dab01c90cf37240"
+            },
+            {
+              "path": "src/client/add-plugin-modal.tsx",
+              "mode": "100644",
+              "gitBlob": "fa6351a76523428d31790c629d1d6afbe0ab59bb"
+            },
+            {
+              "path": "src/client/api.ts",
+              "mode": "100644",
+              "gitBlob": "e780f28266dfbb346ccb9dbb6e793df3e6b5d731"
+            },
+            {
+              "path": "src/client/binary-download.tsx",
+              "mode": "100644",
+              "gitBlob": "71ea3ef4d5b5611078295cc5069760c0a00001f5"
+            },
+            {
+              "path": "src/client/breakpoints.ts",
+              "mode": "100644",
+              "gitBlob": "25358615c5e45a62513fc16deebefbd1634ec4a8"
+            },
+            {
+              "path": "src/client/browser.ts",
+              "mode": "100644",
+              "gitBlob": "3aab45e19cb35d32be378b14ecbc5b3b1b367318"
+            },
+            {
+              "path": "src/client/builtins/index.ts",
+              "mode": "100644",
+              "gitBlob": "b7ec72b4dbc10064858e8c9b53f279a7599ce910"
+            },
+            {
+              "path": "src/client/builtins/tabs.tsx",
+              "mode": "100644",
+              "gitBlob": "a4a131c48b4ef5d6232863e3e6c06ea1ce60dffa"
+            },
+            {
+              "path": "src/client/builtins/viewers.tsx",
+              "mode": "100644",
+              "gitBlob": "8e5f53405e0e12b8d53adedebc136ee3da9fac6f"
+            },
+            {
+              "path": "src/client/center-column.ts",
+              "mode": "100644",
+              "gitBlob": "5bf7e73771e4d386373543bcbcbbe9eb93f3302f"
+            },
+            {
+              "path": "src/client/changes/ChangesTab.tsx",
+              "mode": "100644",
+              "gitBlob": "772606553dea89efe9c237582a6711128bb6ada8"
+            },
+            {
+              "path": "src/client/changes/DiffPane.tsx",
+              "mode": "100644",
+              "gitBlob": "436cb536ce4eceba67ac5abc1b3c426e77070efa"
+            },
+            {
+              "path": "src/client/changes/GitLens.tsx",
+              "mode": "100644",
+              "gitBlob": "106d06e2bdfa34ddbdf7e01961289b337e0d79d5"
+            },
+            {
+              "path": "src/client/changes/SessionLens.tsx",
+              "mode": "100644",
+              "gitBlob": "8e33319ea0755f96540b16a064c7da9a562be9cb"
+            },
+            {
+              "path": "src/client/changes/changes.module.css",
+              "mode": "100644",
+              "gitBlob": "132839310fc1b1e97afdea4a9c198dd87d3322d8"
+            },
+            {
+              "path": "src/client/changes/ops.ts",
+              "mode": "100644",
+              "gitBlob": "8eb9ca843c3c589f6f0eb150d988fa7d93486385"
+            },
+            {
+              "path": "src/client/chunk-loader.ts",
+              "mode": "100644",
+              "gitBlob": "169da7c0310ba4b1afb2014d1fdb83341cc7d556"
+            },
+            {
+              "path": "src/client/chunks/editor.tsx",
+              "mode": "100644",
+              "gitBlob": "6c4324f6c124480b7e19a5208733bba86f701808"
+            },
+            {
+              "path": "src/client/chunks/locale.tsx",
+              "mode": "100644",
+              "gitBlob": "b2a439e107122bf2bcf74fef202a71990876bb2f"
+            },
+            {
+              "path": "src/client/chunks/mermaid.tsx",
+              "mode": "100644",
+              "gitBlob": "d533fbae44ea2ae87803fb598d44563d7729ea94"
+            },
+            {
+              "path": "src/client/chunks/terminal.tsx",
+              "mode": "100644",
+              "gitBlob": "9e8f002f11130dbe58697df17e4166267e4412fd"
+            },
+            {
+              "path": "src/client/cm-themes.ts",
+              "mode": "100644",
+              "gitBlob": "673c4645bde2dee5765356f03d9b382037ae0421"
+            },
+            {
+              "path": "src/client/conversation-draft.ts",
+              "mode": "100644",
+              "gitBlob": "3432523460ec24cfe960841e7f782f832aadf9fa"
+            },
+            {
+              "path": "src/client/css-modules.d.ts",
+              "mode": "100644",
+              "gitBlob": "72cf9441024f61ce51911542769365e9c2c4ea5a"
+            },
+            {
+              "path": "src/client/desktop-env.ts",
+              "mode": "100644",
+              "gitBlob": "49ffdcb8dfc34c758ec2809f2beb727e38704f71"
+            },
+            {
+              "path": "src/client/diff/DiffFiles.tsx",
+              "mode": "100644",
+              "gitBlob": "ce03cbf84a3b13dadc967b3a7f358af1562caad9"
+            },
+            {
+              "path": "src/client/diff/DiffRows.tsx",
+              "mode": "100644",
+              "gitBlob": "e40b8775702091b0e67d1b2ec8ac88a3bcad245b"
+            },
+            {
+              "path": "src/client/diff/diff.module.css",
+              "mode": "100644",
+              "gitBlob": "ac706c3c84e70b2087a6ad16b6591340d5306bab"
+            },
+            {
+              "path": "src/client/diff/highlight.ts",
+              "mode": "100644",
+              "gitBlob": "7981a991d7237c3adac1a671d410e66437ac35f0"
+            },
+            {
+              "path": "src/client/diff/rows.ts",
+              "mode": "100644",
+              "gitBlob": "bfd7e68c2f84d30c1b63fe1cc7acc8a0f8986d18"
+            },
+            {
+              "path": "src/client/editor-load.ts",
+              "mode": "100644",
+              "gitBlob": "96249ca3c07ca06546ec1b36c6b20fee5dd67c5e"
+            },
+            {
+              "path": "src/client/frame-batcher.ts",
+              "mode": "100644",
+              "gitBlob": "2eac7c9de72b9fa899209d427971daff37473a73"
+            },
+            {
+              "path": "src/client/icons.tsx",
+              "mode": "100644",
+              "gitBlob": "bd728f6c896955dc1ef5f4a5354ffacd9ecd931b"
+            },
+            {
+              "path": "src/client/image-types.ts",
+              "mode": "100644",
+              "gitBlob": "c9c72a2e0a1f1d45ccff077cf6bc4abb21734dae"
+            },
+            {
+              "path": "src/client/ime-guard.ts",
+              "mode": "100644",
+              "gitBlob": "1ee5b40b595d80fa9447476d39fe3cec5ee953ac"
+            },
+            {
+              "path": "src/client/index.tsx",
+              "mode": "100644",
+              "gitBlob": "2915d427249f61ad9ff2181dabf5e4edfa8fb6cc"
+            },
+            {
+              "path": "src/client/intercept.tsx",
+              "mode": "100644",
+              "gitBlob": "8630a8b8f522a0230b87bc4982e3aced58c812ef"
+            },
+            {
+              "path": "src/client/lang.ts",
+              "mode": "100644",
+              "gitBlob": "424ddc069d144ddf1ad1f5a3ddd3a2fd7119a67b"
+            },
+            {
+              "path": "src/client/layout-push.ts",
+              "mode": "100644",
+              "gitBlob": "8b53cb277e67da4a242afe2c34327b9cfa0752e9"
+            },
+            {
+              "path": "src/client/layout.css",
+              "mode": "100644",
+              "gitBlob": "19347ebdf66149fe32132abf2e4be588e91dddfd"
+            },
+            {
+              "path": "src/client/lazy-chunk.tsx",
+              "mode": "100644",
+              "gitBlob": "b8ce62a9ffd25476f29bd70e183680268c360258"
+            },
+            {
+              "path": "src/client/link-intercept.ts",
+              "mode": "100644",
+              "gitBlob": "3d50c4ae2e26a284d179acfcdddf66283a60d281"
+            },
+            {
+              "path": "src/client/locales-ar.ts",
+              "mode": "100644",
+              "gitBlob": "5ab861eb9a3183109914e3ba0426704569254df4"
+            },
+            {
+              "path": "src/client/locales-de.ts",
+              "mode": "100644",
+              "gitBlob": "b48c396266670bf351ac574d3131f17aa421b43a"
+            },
+            {
+              "path": "src/client/locales-fr.ts",
+              "mode": "100644",
+              "gitBlob": "5df03a204766b45b07c0ef7b00c0bf42d8c4cd7a"
+            },
+            {
+              "path": "src/client/locales-hi.ts",
+              "mode": "100644",
+              "gitBlob": "54f856370ea3540446bf00d3391c1408dd89926d"
+            },
+            {
+              "path": "src/client/locales-id.ts",
+              "mode": "100644",
+              "gitBlob": "d8fcf19bd44d516f42640d93f4ad5529231c7cde"
+            },
+            {
+              "path": "src/client/locales-it.ts",
+              "mode": "100644",
+              "gitBlob": "b147739807240eccff42563f7ea3c36951ccc51d"
+            },
+            {
+              "path": "src/client/locales-ja.ts",
+              "mode": "100644",
+              "gitBlob": "79dfb0f189c2156efd7f7fab4cf3da591c6a6cb5"
+            },
+            {
+              "path": "src/client/locales-ko.ts",
+              "mode": "100644",
+              "gitBlob": "d4d8e5a2628a3b3c87c00df714336cff3e352d34"
+            },
+            {
+              "path": "src/client/locales-nl.ts",
+              "mode": "100644",
+              "gitBlob": "82b463ba34e13cd68d011f0941dc7ce8820dde81"
+            },
+            {
+              "path": "src/client/locales-pl.ts",
+              "mode": "100644",
+              "gitBlob": "a0a304d797b44d79ad8e24003e6dc314184bff72"
+            },
+            {
+              "path": "src/client/locales-pt.ts",
+              "mode": "100644",
+              "gitBlob": "8b62b13dae09e2bf66e7b1489fdfbd4562eed40d"
+            },
+            {
+              "path": "src/client/locales-ru.ts",
+              "mode": "100644",
+              "gitBlob": "d3d28b188734ffcce09c69d3b7bed09c4f2855c5"
+            },
+            {
+              "path": "src/client/locales-sv.ts",
+              "mode": "100644",
+              "gitBlob": "a304a1eb8e15ccc3495e964eb2b24accd89474f1"
+            },
+            {
+              "path": "src/client/locales-th.ts",
+              "mode": "100644",
+              "gitBlob": "23f5e2a327d98a9b1e0f5f120fd0afdf9f37f0b3"
+            },
+            {
+              "path": "src/client/locales-tr.ts",
+              "mode": "100644",
+              "gitBlob": "848d11c339fed4f9742edee3c7067053108ac7a2"
+            },
+            {
+              "path": "src/client/locales-vi.ts",
+              "mode": "100644",
+              "gitBlob": "898b64237ccf9be9768bda8ee02c4a5d5d6f5f66"
+            },
+            {
+              "path": "src/client/locales-zh-HK.ts",
+              "mode": "100644",
+              "gitBlob": "6a26b55e59cd19f7f84dbb944eb4b3cb1a3dca70"
+            },
+            {
+              "path": "src/client/locales-zh-MO.ts",
+              "mode": "100644",
+              "gitBlob": "8de6d9b3f5ae71e3caf079f7431de766203243ac"
+            },
+            {
+              "path": "src/client/locales-zh-TW.ts",
+              "mode": "100644",
+              "gitBlob": "f2d4cbf67fe75ced6c3e6237d3650d82da277fc5"
+            },
+            {
+              "path": "src/client/locales.ts",
+              "mode": "100644",
+              "gitBlob": "a00530dfa7efea5da59840083e4b3d4e4584c082"
+            },
+            {
+              "path": "src/client/markdown-frontmatter.ts",
+              "mode": "100644",
+              "gitBlob": "2c31dffcc7db0c04b25a5555266558564f3e6d13"
+            },
+            {
+              "path": "src/client/markdown-html.ts",
+              "mode": "100644",
+              "gitBlob": "6dd403b4dfbba95f940c846f3f402074dfd0be19"
+            },
+            {
+              "path": "src/client/markdown-images.ts",
+              "mode": "100644",
+              "gitBlob": "cb223c9fb87a74dcac732131811f67cf226b011d"
+            },
+            {
+              "path": "src/client/markdown-labels.tsx",
+              "mode": "100644",
+              "gitBlob": "1058d56c7f19f44a580b2559477d2c020d999380"
+            },
+            {
+              "path": "src/client/md-toc.tsx",
+              "mode": "100644",
+              "gitBlob": "11c6b4738920595478a37ecdc867bf51be7d68e7"
+            },
+            {
+              "path": "src/client/mermaid-blocks.ts",
+              "mode": "100644",
+              "gitBlob": "e89b6462da0dda75eefb0bcb53f4327f7772f35f"
+            },
+            {
+              "path": "src/client/mermaid-sanitize.ts",
+              "mode": "100644",
+              "gitBlob": "e226548659a95fd4802438b2cbc71f53969f49d7"
+            },
+            {
+              "path": "src/client/mermaid.tsx",
+              "mode": "100644",
+              "gitBlob": "7a7806c5922aa33e7f61fde8d9e501a4cc0f7745"
+            },
+            {
+              "path": "src/client/open-when-sized.ts",
+              "mode": "100644",
+              "gitBlob": "481b554359a5e7968fc0249059318a018b9ade9d"
+            },
+            {
+              "path": "src/client/open-with-settings.tsx",
+              "mode": "100644",
+              "gitBlob": "a56d9fbc45e2d53116478b868a1501d260e2b493"
+            },
+            {
+              "path": "src/client/open-with.ts",
+              "mode": "100644",
+              "gitBlob": "b2556304e4bd781860386da6993aa9b051cb4364"
+            },
+            {
+              "path": "src/client/openpath-intercept.ts",
+              "mode": "100644",
+              "gitBlob": "f87e05dd0e13cf98a72f386e34cd128a2cfcaa20"
+            },
+            {
+              "path": "src/client/paths.ts",
+              "mode": "100644",
+              "gitBlob": "e43ea104b01733a68f3978613720bafc12cf7856"
+            },
+            {
+              "path": "src/client/pdf-types.ts",
+              "mode": "100644",
+              "gitBlob": "10725fd9324b489e6dc0b107eb8782c675e4def9"
+            },
+            {
+              "path": "src/client/pinned.ts",
+              "mode": "100644",
+              "gitBlob": "6ebdcb6e48f5386d17ac7c75cda7b318f8ba35cc"
+            },
+            {
+              "path": "src/client/plugin-settings.ts",
+              "mode": "100644",
+              "gitBlob": "db6658f2d2f1e70fee268233756047b12a1e1735"
+            },
+            {
+              "path": "src/client/plugins-shared.ts",
+              "mode": "100644",
+              "gitBlob": "44df762b7c7bd6061be601a39de66d43b82e6c6b"
+            },
+            {
+              "path": "src/client/plugins-tabs.ts",
+              "mode": "100644",
+              "gitBlob": "1ac1ec8e9c41c7c607d49aef33c16b405c7128a0"
+            },
+            {
+              "path": "src/client/plugins-viewers.ts",
+              "mode": "100644",
+              "gitBlob": "4ef36ca30ea89903dd129aeab2392847616b63c1"
+            },
+            {
+              "path": "src/client/prefs.ts",
+              "mode": "100644",
+              "gitBlob": "082523a12577a63a577272a07497aabfab48b9e5"
+            },
+            {
+              "path": "src/client/produced-files.ts",
+              "mode": "100644",
+              "gitBlob": "23a2f1ea8494ab806e424d4971500c6881a9f76e"
+            },
+            {
+              "path": "src/client/selection-payload.ts",
+              "mode": "100644",
+              "gitBlob": "0f6e7e0fabfc1b0fedf0c821195f2a10525d084b"
+            },
+            {
+              "path": "src/client/selection-popup.ts",
+              "mode": "100644",
+              "gitBlob": "5386d9cb5d8164c983d9e0d30cd940e074997a98"
+            },
+            {
+              "path": "src/client/service.ts",
+              "mode": "100644",
+              "gitBlob": "9663ac9ccdc7100394b31fa399c3f39c96818a7b"
+            },
+            {
+              "path": "src/client/settings-nav-icon.ts",
+              "mode": "100644",
+              "gitBlob": "e2b574e41e606070a708cc1c9b17c8acc51054c1"
+            },
+            {
+              "path": "src/client/shell-presets.ts",
+              "mode": "100644",
+              "gitBlob": "4f15949e3df188a900ded2742d662fc35ed66e8e"
+            },
+            {
+              "path": "src/client/sidebar.module.css",
+              "mode": "100644",
+              "gitBlob": "7078cc062901426aac2da6d0d13b2525f080e3dd"
+            },
+            {
+              "path": "src/client/sidechat-transcript.ts",
+              "mode": "100644",
+              "gitBlob": "0c9e4008063151c2b688de8c7671ea881cb64880"
+            },
+            {
+              "path": "src/client/split-pane.tsx",
+              "mode": "100644",
+              "gitBlob": "2ed592a3aae9e841499cae113233f71e686dfc46"
+            },
+            {
+              "path": "src/client/state.ts",
+              "mode": "100644",
+              "gitBlob": "172415c57d08cefd605d5972b45d26f5523bded8"
+            },
+            {
+              "path": "src/client/subagent-detect.ts",
+              "mode": "100644",
+              "gitBlob": "a8668ef5d286c476c6dd33d0312b41827e64deb4"
+            },
+            {
+              "path": "src/client/subagent-jobs.ts",
+              "mode": "100644",
+              "gitBlob": "76af4a654164d2c0c8411c44f5e5f79c0398b8c8"
+            },
+            {
+              "path": "src/client/subagent-lineage.ts",
+              "mode": "100644",
+              "gitBlob": "d4cce663d1fd17e43f0fd12d49718f4c0e4f05b7"
+            },
+            {
+              "path": "src/client/tab-content-memo.ts",
+              "mode": "100644",
+              "gitBlob": "e8084eb8e209465fb1ba78800f62956267b0adfa"
+            },
+            {
+              "path": "src/client/terminal-font.ts",
+              "mode": "100644",
+              "gitBlob": "e726c3e65d47337bb10f6e358359a84fa818f74e"
+            },
+            {
+              "path": "src/client/terminal-links.ts",
+              "mode": "100644",
+              "gitBlob": "37834b94597fd25d0ac7114476611e0b525fa021"
+            },
+            {
+              "path": "src/client/theme.ts",
+              "mode": "100644",
+              "gitBlob": "789986c8b0d5636d561424ece76a490b7c24b33b"
+            },
+            {
+              "path": "src/client/titlebar-strip.ts",
+              "mode": "100644",
+              "gitBlob": "c5aada29585b4c18717acac98c85f37492adf048"
+            },
+            {
+              "path": "src/client/upload.ts",
+              "mode": "100644",
+              "gitBlob": "f8cf553c041e69761a1e6c7a6c2d14c93d647d8c"
+            },
+            {
+              "path": "src/client/wco.ts",
+              "mode": "100644",
+              "gitBlob": "00edf348fbaa276421ba4cc5e7dc49522afc16dc"
+            },
+            {
+              "path": "src/config.ts",
+              "mode": "100644",
+              "gitBlob": "4f1b2273cf9ceca437fff6ab4057b786aa289569"
+            },
+            {
+              "path": "src/context-types.ts",
+              "mode": "100644",
+              "gitBlob": "d17faa1fedbaaeb34ba3c650c785e540baa92303"
+            },
+            {
+              "path": "src/fs-operations.ts",
+              "mode": "100644",
+              "gitBlob": "919fe8a6ee38dfd42ac65c2ffdb2d84506a1ca98"
+            },
+            {
+              "path": "src/fs-search.ts",
+              "mode": "100644",
+              "gitBlob": "c78d98f07947ca829703004ae5be7f1a238a991f"
+            },
+            {
+              "path": "src/fs-tree.ts",
+              "mode": "100644",
+              "gitBlob": "89cdc5f9731cc69ceafca8019149eb43eb3348af"
+            },
+            {
+              "path": "src/git.ts",
+              "mode": "100644",
+              "gitBlob": "29e5aad480d2b29d8d898baad309475e9a07ce05"
+            },
+            {
+              "path": "src/html-route.ts",
+              "mode": "100644",
+              "gitBlob": "cc742615e8dff11614a50c183609b852a93837aa"
+            },
+            {
+              "path": "src/index.ts",
+              "mode": "100644",
+              "gitBlob": "85c53d6c04278ba0dfab3d0c819b3a99c2c828a8"
+            },
+            {
+              "path": "src/invariant.ts",
+              "mode": "100644",
+              "gitBlob": "8b6a5aea8754e13f82212283ab73112177b24d74"
+            },
+            {
+              "path": "src/jobs-routes.ts",
+              "mode": "100644",
+              "gitBlob": "beb802bef6f6a65de1395095f01f9f4af6612d19"
+            },
+            {
+              "path": "src/open-external.ts",
+              "mode": "100644",
+              "gitBlob": "6a1ef67ff9d2fee006e82d5812514d1e25fb65cd"
+            },
+            {
+              "path": "src/path-security.ts",
+              "mode": "100644",
+              "gitBlob": "fb31027d039b48f565db1f5b98ee768ed7b199d6"
+            },
+            {
+              "path": "src/prefs-shared.ts",
+              "mode": "100644",
+              "gitBlob": "9bc87fe504259b61e31e2b57f29e2757c54c732c"
+            },
+            {
+              "path": "src/pty-deps.ts",
+              "mode": "100644",
+              "gitBlob": "cfd695c672916c8247743656dcaf58b1b3f3f957"
+            },
+            {
+              "path": "src/pty-manager.ts",
+              "mode": "100644",
+              "gitBlob": "5d5712d09e2fc6923a7558b87ebb6e88f3ec560c"
+            },
+            {
+              "path": "src/session-path.ts",
+              "mode": "100644",
+              "gitBlob": "040058e007e0677e0c07254deb4fee047f7df0a8"
+            },
+            {
+              "path": "src/sidechat-core.ts",
+              "mode": "100644",
+              "gitBlob": "51b2a4bc61eaf1a162920a0626c56127e00f4e40"
+            },
+            {
+              "path": "src/sidechat-routes.ts",
+              "mode": "100644",
+              "gitBlob": "acdeadba0155348e31776b8bc9bf500cbed4490d"
+            },
+            {
+              "path": "src/subagent-activity.ts",
+              "mode": "100644",
+              "gitBlob": "6a5d582390175281adf67e031bda8e92f3d9e4c8"
+            },
+            {
+              "path": "src/subagent-live-route.ts",
+              "mode": "100644",
+              "gitBlob": "f4e3d244a3cfdfd22cdca6fd106335afa9ae837c"
+            },
+            {
+              "path": "src/tools.ts",
+              "mode": "100644",
+              "gitBlob": "d16bb386f583f851b143465e7ffab17e8a6a14ea"
+            },
+            {
+              "path": "src/trust-fence.ts",
+              "mode": "100644",
+              "gitBlob": "431d6f5e6c115d5e926ad660c4499276cdb79602"
+            },
+            {
+              "path": "src/wire.ts",
+              "mode": "100644",
+              "gitBlob": "ccea91c51f6e04d012661e260552619bf63b2187"
+            }
+          ]
+        }
+      }
+    },
+    "build": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/receipts-cow/accepted-build-input.json",
+      "sha256": "49168db8af9b32d37061da543b50999d4a9ab2d5f9d6f6cd5798686006d56757",
+      "productCommit": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "distRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/final-dist-cow",
+      "outputEntries": 208,
+      "reproducible": true,
+      "phaseReceipts": {
+        "build1": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/receipts-cow/build1.json",
+          "bytes": 122838,
+          "sha256": "c9414dc937cdd49e6319df3daa95423bca5b8462d3db77cb9941761e162fc790"
+        },
+        "build2": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/receipts-cow/build2.json",
+          "bytes": 122838,
+          "sha256": "0dfafb7da63e9c857af9862bc2ad4c60de6c370033c5767c3857f93351ac95ae"
+        }
+      },
+      "sourceArchiveGitBlobReceipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/receipts-cow/prepared.json",
+        "sha256": "fc6b0e2c760dd4b509c46289df17072b6a7503cd7ee736bc46584075ab9b1d30"
+      },
+      "submodules": {
+        "upstream/DSH-better-sidebar": {
+          "revision": "9e1a03452794532cda1f6ac677b72579dff48dfc",
+          "rootGitlinkOid": "9e1a03452794532cda1f6ac677b72579dff48dfc",
+          "entryCount": 152,
+          "gitlinkPaths": [],
+          "entries": [
+            {
+              "path": "package.json",
+              "mode": "100644",
+              "gitBlob": "4d9de7707445715f3ece02e3f1c25cd2eec021d4"
+            },
+            {
+              "path": "src/agent-opens.ts",
+              "mode": "100644",
+              "gitBlob": "f0af56d01cd41e355c9251b7358dc2dd44351603"
+            },
+            {
+              "path": "src/agent-pty.ts",
+              "mode": "100644",
+              "gitBlob": "561bfc2f7f173688e922311b2ae7b71c04ff416f"
+            },
+            {
+              "path": "src/browser-probe.ts",
+              "mode": "100644",
+              "gitBlob": "ab356a6a2aa54dbbc066b67ad047a7e3674d43bf"
+            },
+            {
+              "path": "src/bundle-route.ts",
+              "mode": "100644",
+              "gitBlob": "4f098ecb28f51a9f42bb952640088e1c8f665d52"
+            },
+            {
+              "path": "src/client/BrowserView.tsx",
+              "mode": "100644",
+              "gitBlob": "c44d41a3106619e14e1ccb584f7b4f2897f9ee47"
+            },
+            {
+              "path": "src/client/DiffTab.tsx",
+              "mode": "100644",
+              "gitBlob": "2720abcd238235bed48d6c61037555392727e776"
+            },
+            {
+              "path": "src/client/EditorHost.tsx",
+              "mode": "100644",
+              "gitBlob": "e1459a951256cf4cf9ccda63cd229195a9e188d0"
+            },
+            {
+              "path": "src/client/FenceErrorNotice.tsx",
+              "mode": "100644",
+              "gitBlob": "4049288fea8de26f73804494bf33c25a09fbd109"
+            },
+            {
+              "path": "src/client/FileTree.tsx",
+              "mode": "100644",
+              "gitBlob": "9f0a7dc8923975515590d4a89f75fe4c034506ec"
+            },
+            {
+              "path": "src/client/FreeWindow.tsx",
+              "mode": "100644",
+              "gitBlob": "6b37a6deb4f94fc0dac2dc6238ffd363c733f744"
+            },
+            {
+              "path": "src/client/MarkdownHtml.tsx",
+              "mode": "100644",
+              "gitBlob": "70011ab5737147d201c9069c2d48b77f399d2755"
+            },
+            {
+              "path": "src/client/OrphanedTab.tsx",
+              "mode": "100644",
+              "gitBlob": "2884a4df2940b1494dd0639f204f47211b1aef78"
+            },
+            {
+              "path": "src/client/PdfView.tsx",
+              "mode": "100644",
+              "gitBlob": "c59ccb988a4c2e55d0b29afbdc8419e8e578c435"
+            },
+            {
+              "path": "src/client/RenderBoundary.tsx",
+              "mode": "100644",
+              "gitBlob": "f856adfcb286a44880c41cc456254537558bdad2"
+            },
+            {
+              "path": "src/client/SandboxStatusBar.tsx",
+              "mode": "100644",
+              "gitBlob": "e46f2f0561befb8320b5fa1b19172b08550523a4"
+            },
+            {
+              "path": "src/client/SideCardSection.module.css",
+              "mode": "100644",
+              "gitBlob": "ff19d7cf0e14c3e44bcdeba3bff491875518a96f"
+            },
+            {
+              "path": "src/client/SideCardSection.tsx",
+              "mode": "100644",
+              "gitBlob": "5a6e0a2689cc6eb9f071d2e5f1ae9d306047303c"
+            },
+            {
+              "path": "src/client/SideChatView.module.css",
+              "mode": "100644",
+              "gitBlob": "fbae146aae83d0fb98bd6aaa922b0b39cc8dd2aa"
+            },
+            {
+              "path": "src/client/SideChatView.tsx",
+              "mode": "100644",
+              "gitBlob": "f6ed82559bee64b76867639b3703d6ff56c62ef3"
+            },
+            {
+              "path": "src/client/Sidebar.tsx",
+              "mode": "100644",
+              "gitBlob": "264591ec7fb743ce559fb3c5119f079d8ef0b6e2"
+            },
+            {
+              "path": "src/client/SubagentView.module.css",
+              "mode": "100644",
+              "gitBlob": "14ddd9b3ccb1e2024db8c24aa49e2713f6275daa"
+            },
+            {
+              "path": "src/client/SubagentView.tsx",
+              "mode": "100644",
+              "gitBlob": "3f28979862b3d17713530da322a555876328b97a"
+            },
+            {
+              "path": "src/client/TabBar.tsx",
+              "mode": "100644",
+              "gitBlob": "586031b8cf19500b7d0ad975701bcc596ec6875c"
+            },
+            {
+              "path": "src/client/TerminalView.tsx",
+              "mode": "100644",
+              "gitBlob": "ffaee8a681b70866fa63539ed7bea0c7fb4af8c0"
+            },
+            {
+              "path": "src/client/TextEditor.tsx",
+              "mode": "100644",
+              "gitBlob": "4ce8318489d1727a49b93bfd48bb39ba5f066782"
+            },
+            {
+              "path": "src/client/TreePanel.tsx",
+              "mode": "100644",
+              "gitBlob": "942291f3da726d278439d2816d4e470a61dd7e6c"
+            },
+            {
+              "path": "src/client/UploadOverlay.tsx",
+              "mode": "100644",
+              "gitBlob": "d6c0122b56b1f2ffb423c2657dab01c90cf37240"
+            },
+            {
+              "path": "src/client/add-plugin-modal.tsx",
+              "mode": "100644",
+              "gitBlob": "fa6351a76523428d31790c629d1d6afbe0ab59bb"
+            },
+            {
+              "path": "src/client/api.ts",
+              "mode": "100644",
+              "gitBlob": "e780f28266dfbb346ccb9dbb6e793df3e6b5d731"
+            },
+            {
+              "path": "src/client/binary-download.tsx",
+              "mode": "100644",
+              "gitBlob": "71ea3ef4d5b5611078295cc5069760c0a00001f5"
+            },
+            {
+              "path": "src/client/breakpoints.ts",
+              "mode": "100644",
+              "gitBlob": "25358615c5e45a62513fc16deebefbd1634ec4a8"
+            },
+            {
+              "path": "src/client/browser.ts",
+              "mode": "100644",
+              "gitBlob": "3aab45e19cb35d32be378b14ecbc5b3b1b367318"
+            },
+            {
+              "path": "src/client/builtins/index.ts",
+              "mode": "100644",
+              "gitBlob": "b7ec72b4dbc10064858e8c9b53f279a7599ce910"
+            },
+            {
+              "path": "src/client/builtins/tabs.tsx",
+              "mode": "100644",
+              "gitBlob": "a4a131c48b4ef5d6232863e3e6c06ea1ce60dffa"
+            },
+            {
+              "path": "src/client/builtins/viewers.tsx",
+              "mode": "100644",
+              "gitBlob": "8e5f53405e0e12b8d53adedebc136ee3da9fac6f"
+            },
+            {
+              "path": "src/client/center-column.ts",
+              "mode": "100644",
+              "gitBlob": "5bf7e73771e4d386373543bcbcbbe9eb93f3302f"
+            },
+            {
+              "path": "src/client/changes/ChangesTab.tsx",
+              "mode": "100644",
+              "gitBlob": "772606553dea89efe9c237582a6711128bb6ada8"
+            },
+            {
+              "path": "src/client/changes/DiffPane.tsx",
+              "mode": "100644",
+              "gitBlob": "436cb536ce4eceba67ac5abc1b3c426e77070efa"
+            },
+            {
+              "path": "src/client/changes/GitLens.tsx",
+              "mode": "100644",
+              "gitBlob": "106d06e2bdfa34ddbdf7e01961289b337e0d79d5"
+            },
+            {
+              "path": "src/client/changes/SessionLens.tsx",
+              "mode": "100644",
+              "gitBlob": "8e33319ea0755f96540b16a064c7da9a562be9cb"
+            },
+            {
+              "path": "src/client/changes/changes.module.css",
+              "mode": "100644",
+              "gitBlob": "132839310fc1b1e97afdea4a9c198dd87d3322d8"
+            },
+            {
+              "path": "src/client/changes/ops.ts",
+              "mode": "100644",
+              "gitBlob": "8eb9ca843c3c589f6f0eb150d988fa7d93486385"
+            },
+            {
+              "path": "src/client/chunk-loader.ts",
+              "mode": "100644",
+              "gitBlob": "169da7c0310ba4b1afb2014d1fdb83341cc7d556"
+            },
+            {
+              "path": "src/client/chunks/editor.tsx",
+              "mode": "100644",
+              "gitBlob": "6c4324f6c124480b7e19a5208733bba86f701808"
+            },
+            {
+              "path": "src/client/chunks/locale.tsx",
+              "mode": "100644",
+              "gitBlob": "b2a439e107122bf2bcf74fef202a71990876bb2f"
+            },
+            {
+              "path": "src/client/chunks/mermaid.tsx",
+              "mode": "100644",
+              "gitBlob": "d533fbae44ea2ae87803fb598d44563d7729ea94"
+            },
+            {
+              "path": "src/client/chunks/terminal.tsx",
+              "mode": "100644",
+              "gitBlob": "9e8f002f11130dbe58697df17e4166267e4412fd"
+            },
+            {
+              "path": "src/client/cm-themes.ts",
+              "mode": "100644",
+              "gitBlob": "673c4645bde2dee5765356f03d9b382037ae0421"
+            },
+            {
+              "path": "src/client/conversation-draft.ts",
+              "mode": "100644",
+              "gitBlob": "3432523460ec24cfe960841e7f782f832aadf9fa"
+            },
+            {
+              "path": "src/client/css-modules.d.ts",
+              "mode": "100644",
+              "gitBlob": "72cf9441024f61ce51911542769365e9c2c4ea5a"
+            },
+            {
+              "path": "src/client/desktop-env.ts",
+              "mode": "100644",
+              "gitBlob": "49ffdcb8dfc34c758ec2809f2beb727e38704f71"
+            },
+            {
+              "path": "src/client/diff/DiffFiles.tsx",
+              "mode": "100644",
+              "gitBlob": "ce03cbf84a3b13dadc967b3a7f358af1562caad9"
+            },
+            {
+              "path": "src/client/diff/DiffRows.tsx",
+              "mode": "100644",
+              "gitBlob": "e40b8775702091b0e67d1b2ec8ac88a3bcad245b"
+            },
+            {
+              "path": "src/client/diff/diff.module.css",
+              "mode": "100644",
+              "gitBlob": "ac706c3c84e70b2087a6ad16b6591340d5306bab"
+            },
+            {
+              "path": "src/client/diff/highlight.ts",
+              "mode": "100644",
+              "gitBlob": "7981a991d7237c3adac1a671d410e66437ac35f0"
+            },
+            {
+              "path": "src/client/diff/rows.ts",
+              "mode": "100644",
+              "gitBlob": "bfd7e68c2f84d30c1b63fe1cc7acc8a0f8986d18"
+            },
+            {
+              "path": "src/client/editor-load.ts",
+              "mode": "100644",
+              "gitBlob": "96249ca3c07ca06546ec1b36c6b20fee5dd67c5e"
+            },
+            {
+              "path": "src/client/frame-batcher.ts",
+              "mode": "100644",
+              "gitBlob": "2eac7c9de72b9fa899209d427971daff37473a73"
+            },
+            {
+              "path": "src/client/icons.tsx",
+              "mode": "100644",
+              "gitBlob": "bd728f6c896955dc1ef5f4a5354ffacd9ecd931b"
+            },
+            {
+              "path": "src/client/image-types.ts",
+              "mode": "100644",
+              "gitBlob": "c9c72a2e0a1f1d45ccff077cf6bc4abb21734dae"
+            },
+            {
+              "path": "src/client/ime-guard.ts",
+              "mode": "100644",
+              "gitBlob": "1ee5b40b595d80fa9447476d39fe3cec5ee953ac"
+            },
+            {
+              "path": "src/client/index.tsx",
+              "mode": "100644",
+              "gitBlob": "2915d427249f61ad9ff2181dabf5e4edfa8fb6cc"
+            },
+            {
+              "path": "src/client/intercept.tsx",
+              "mode": "100644",
+              "gitBlob": "8630a8b8f522a0230b87bc4982e3aced58c812ef"
+            },
+            {
+              "path": "src/client/lang.ts",
+              "mode": "100644",
+              "gitBlob": "424ddc069d144ddf1ad1f5a3ddd3a2fd7119a67b"
+            },
+            {
+              "path": "src/client/layout-push.ts",
+              "mode": "100644",
+              "gitBlob": "8b53cb277e67da4a242afe2c34327b9cfa0752e9"
+            },
+            {
+              "path": "src/client/layout.css",
+              "mode": "100644",
+              "gitBlob": "19347ebdf66149fe32132abf2e4be588e91dddfd"
+            },
+            {
+              "path": "src/client/lazy-chunk.tsx",
+              "mode": "100644",
+              "gitBlob": "b8ce62a9ffd25476f29bd70e183680268c360258"
+            },
+            {
+              "path": "src/client/link-intercept.ts",
+              "mode": "100644",
+              "gitBlob": "3d50c4ae2e26a284d179acfcdddf66283a60d281"
+            },
+            {
+              "path": "src/client/locales-ar.ts",
+              "mode": "100644",
+              "gitBlob": "5ab861eb9a3183109914e3ba0426704569254df4"
+            },
+            {
+              "path": "src/client/locales-de.ts",
+              "mode": "100644",
+              "gitBlob": "b48c396266670bf351ac574d3131f17aa421b43a"
+            },
+            {
+              "path": "src/client/locales-fr.ts",
+              "mode": "100644",
+              "gitBlob": "5df03a204766b45b07c0ef7b00c0bf42d8c4cd7a"
+            },
+            {
+              "path": "src/client/locales-hi.ts",
+              "mode": "100644",
+              "gitBlob": "54f856370ea3540446bf00d3391c1408dd89926d"
+            },
+            {
+              "path": "src/client/locales-id.ts",
+              "mode": "100644",
+              "gitBlob": "d8fcf19bd44d516f42640d93f4ad5529231c7cde"
+            },
+            {
+              "path": "src/client/locales-it.ts",
+              "mode": "100644",
+              "gitBlob": "b147739807240eccff42563f7ea3c36951ccc51d"
+            },
+            {
+              "path": "src/client/locales-ja.ts",
+              "mode": "100644",
+              "gitBlob": "79dfb0f189c2156efd7f7fab4cf3da591c6a6cb5"
+            },
+            {
+              "path": "src/client/locales-ko.ts",
+              "mode": "100644",
+              "gitBlob": "d4d8e5a2628a3b3c87c00df714336cff3e352d34"
+            },
+            {
+              "path": "src/client/locales-nl.ts",
+              "mode": "100644",
+              "gitBlob": "82b463ba34e13cd68d011f0941dc7ce8820dde81"
+            },
+            {
+              "path": "src/client/locales-pl.ts",
+              "mode": "100644",
+              "gitBlob": "a0a304d797b44d79ad8e24003e6dc314184bff72"
+            },
+            {
+              "path": "src/client/locales-pt.ts",
+              "mode": "100644",
+              "gitBlob": "8b62b13dae09e2bf66e7b1489fdfbd4562eed40d"
+            },
+            {
+              "path": "src/client/locales-ru.ts",
+              "mode": "100644",
+              "gitBlob": "d3d28b188734ffcce09c69d3b7bed09c4f2855c5"
+            },
+            {
+              "path": "src/client/locales-sv.ts",
+              "mode": "100644",
+              "gitBlob": "a304a1eb8e15ccc3495e964eb2b24accd89474f1"
+            },
+            {
+              "path": "src/client/locales-th.ts",
+              "mode": "100644",
+              "gitBlob": "23f5e2a327d98a9b1e0f5f120fd0afdf9f37f0b3"
+            },
+            {
+              "path": "src/client/locales-tr.ts",
+              "mode": "100644",
+              "gitBlob": "848d11c339fed4f9742edee3c7067053108ac7a2"
+            },
+            {
+              "path": "src/client/locales-vi.ts",
+              "mode": "100644",
+              "gitBlob": "898b64237ccf9be9768bda8ee02c4a5d5d6f5f66"
+            },
+            {
+              "path": "src/client/locales-zh-HK.ts",
+              "mode": "100644",
+              "gitBlob": "6a26b55e59cd19f7f84dbb944eb4b3cb1a3dca70"
+            },
+            {
+              "path": "src/client/locales-zh-MO.ts",
+              "mode": "100644",
+              "gitBlob": "8de6d9b3f5ae71e3caf079f7431de766203243ac"
+            },
+            {
+              "path": "src/client/locales-zh-TW.ts",
+              "mode": "100644",
+              "gitBlob": "f2d4cbf67fe75ced6c3e6237d3650d82da277fc5"
+            },
+            {
+              "path": "src/client/locales.ts",
+              "mode": "100644",
+              "gitBlob": "a00530dfa7efea5da59840083e4b3d4e4584c082"
+            },
+            {
+              "path": "src/client/markdown-frontmatter.ts",
+              "mode": "100644",
+              "gitBlob": "2c31dffcc7db0c04b25a5555266558564f3e6d13"
+            },
+            {
+              "path": "src/client/markdown-html.ts",
+              "mode": "100644",
+              "gitBlob": "6dd403b4dfbba95f940c846f3f402074dfd0be19"
+            },
+            {
+              "path": "src/client/markdown-images.ts",
+              "mode": "100644",
+              "gitBlob": "cb223c9fb87a74dcac732131811f67cf226b011d"
+            },
+            {
+              "path": "src/client/markdown-labels.tsx",
+              "mode": "100644",
+              "gitBlob": "1058d56c7f19f44a580b2559477d2c020d999380"
+            },
+            {
+              "path": "src/client/md-toc.tsx",
+              "mode": "100644",
+              "gitBlob": "11c6b4738920595478a37ecdc867bf51be7d68e7"
+            },
+            {
+              "path": "src/client/mermaid-blocks.ts",
+              "mode": "100644",
+              "gitBlob": "e89b6462da0dda75eefb0bcb53f4327f7772f35f"
+            },
+            {
+              "path": "src/client/mermaid-sanitize.ts",
+              "mode": "100644",
+              "gitBlob": "e226548659a95fd4802438b2cbc71f53969f49d7"
+            },
+            {
+              "path": "src/client/mermaid.tsx",
+              "mode": "100644",
+              "gitBlob": "7a7806c5922aa33e7f61fde8d9e501a4cc0f7745"
+            },
+            {
+              "path": "src/client/open-when-sized.ts",
+              "mode": "100644",
+              "gitBlob": "481b554359a5e7968fc0249059318a018b9ade9d"
+            },
+            {
+              "path": "src/client/open-with-settings.tsx",
+              "mode": "100644",
+              "gitBlob": "a56d9fbc45e2d53116478b868a1501d260e2b493"
+            },
+            {
+              "path": "src/client/open-with.ts",
+              "mode": "100644",
+              "gitBlob": "b2556304e4bd781860386da6993aa9b051cb4364"
+            },
+            {
+              "path": "src/client/openpath-intercept.ts",
+              "mode": "100644",
+              "gitBlob": "f87e05dd0e13cf98a72f386e34cd128a2cfcaa20"
+            },
+            {
+              "path": "src/client/paths.ts",
+              "mode": "100644",
+              "gitBlob": "e43ea104b01733a68f3978613720bafc12cf7856"
+            },
+            {
+              "path": "src/client/pdf-types.ts",
+              "mode": "100644",
+              "gitBlob": "10725fd9324b489e6dc0b107eb8782c675e4def9"
+            },
+            {
+              "path": "src/client/pinned.ts",
+              "mode": "100644",
+              "gitBlob": "6ebdcb6e48f5386d17ac7c75cda7b318f8ba35cc"
+            },
+            {
+              "path": "src/client/plugin-settings.ts",
+              "mode": "100644",
+              "gitBlob": "db6658f2d2f1e70fee268233756047b12a1e1735"
+            },
+            {
+              "path": "src/client/plugins-shared.ts",
+              "mode": "100644",
+              "gitBlob": "44df762b7c7bd6061be601a39de66d43b82e6c6b"
+            },
+            {
+              "path": "src/client/plugins-tabs.ts",
+              "mode": "100644",
+              "gitBlob": "1ac1ec8e9c41c7c607d49aef33c16b405c7128a0"
+            },
+            {
+              "path": "src/client/plugins-viewers.ts",
+              "mode": "100644",
+              "gitBlob": "4ef36ca30ea89903dd129aeab2392847616b63c1"
+            },
+            {
+              "path": "src/client/prefs.ts",
+              "mode": "100644",
+              "gitBlob": "082523a12577a63a577272a07497aabfab48b9e5"
+            },
+            {
+              "path": "src/client/produced-files.ts",
+              "mode": "100644",
+              "gitBlob": "23a2f1ea8494ab806e424d4971500c6881a9f76e"
+            },
+            {
+              "path": "src/client/selection-payload.ts",
+              "mode": "100644",
+              "gitBlob": "0f6e7e0fabfc1b0fedf0c821195f2a10525d084b"
+            },
+            {
+              "path": "src/client/selection-popup.ts",
+              "mode": "100644",
+              "gitBlob": "5386d9cb5d8164c983d9e0d30cd940e074997a98"
+            },
+            {
+              "path": "src/client/service.ts",
+              "mode": "100644",
+              "gitBlob": "9663ac9ccdc7100394b31fa399c3f39c96818a7b"
+            },
+            {
+              "path": "src/client/settings-nav-icon.ts",
+              "mode": "100644",
+              "gitBlob": "e2b574e41e606070a708cc1c9b17c8acc51054c1"
+            },
+            {
+              "path": "src/client/shell-presets.ts",
+              "mode": "100644",
+              "gitBlob": "4f15949e3df188a900ded2742d662fc35ed66e8e"
+            },
+            {
+              "path": "src/client/sidebar.module.css",
+              "mode": "100644",
+              "gitBlob": "7078cc062901426aac2da6d0d13b2525f080e3dd"
+            },
+            {
+              "path": "src/client/sidechat-transcript.ts",
+              "mode": "100644",
+              "gitBlob": "0c9e4008063151c2b688de8c7671ea881cb64880"
+            },
+            {
+              "path": "src/client/split-pane.tsx",
+              "mode": "100644",
+              "gitBlob": "2ed592a3aae9e841499cae113233f71e686dfc46"
+            },
+            {
+              "path": "src/client/state.ts",
+              "mode": "100644",
+              "gitBlob": "172415c57d08cefd605d5972b45d26f5523bded8"
+            },
+            {
+              "path": "src/client/subagent-detect.ts",
+              "mode": "100644",
+              "gitBlob": "a8668ef5d286c476c6dd33d0312b41827e64deb4"
+            },
+            {
+              "path": "src/client/subagent-jobs.ts",
+              "mode": "100644",
+              "gitBlob": "76af4a654164d2c0c8411c44f5e5f79c0398b8c8"
+            },
+            {
+              "path": "src/client/subagent-lineage.ts",
+              "mode": "100644",
+              "gitBlob": "d4cce663d1fd17e43f0fd12d49718f4c0e4f05b7"
+            },
+            {
+              "path": "src/client/tab-content-memo.ts",
+              "mode": "100644",
+              "gitBlob": "e8084eb8e209465fb1ba78800f62956267b0adfa"
+            },
+            {
+              "path": "src/client/terminal-font.ts",
+              "mode": "100644",
+              "gitBlob": "e726c3e65d47337bb10f6e358359a84fa818f74e"
+            },
+            {
+              "path": "src/client/terminal-links.ts",
+              "mode": "100644",
+              "gitBlob": "37834b94597fd25d0ac7114476611e0b525fa021"
+            },
+            {
+              "path": "src/client/theme.ts",
+              "mode": "100644",
+              "gitBlob": "789986c8b0d5636d561424ece76a490b7c24b33b"
+            },
+            {
+              "path": "src/client/titlebar-strip.ts",
+              "mode": "100644",
+              "gitBlob": "c5aada29585b4c18717acac98c85f37492adf048"
+            },
+            {
+              "path": "src/client/upload.ts",
+              "mode": "100644",
+              "gitBlob": "f8cf553c041e69761a1e6c7a6c2d14c93d647d8c"
+            },
+            {
+              "path": "src/client/wco.ts",
+              "mode": "100644",
+              "gitBlob": "00edf348fbaa276421ba4cc5e7dc49522afc16dc"
+            },
+            {
+              "path": "src/config.ts",
+              "mode": "100644",
+              "gitBlob": "4f1b2273cf9ceca437fff6ab4057b786aa289569"
+            },
+            {
+              "path": "src/context-types.ts",
+              "mode": "100644",
+              "gitBlob": "d17faa1fedbaaeb34ba3c650c785e540baa92303"
+            },
+            {
+              "path": "src/fs-operations.ts",
+              "mode": "100644",
+              "gitBlob": "919fe8a6ee38dfd42ac65c2ffdb2d84506a1ca98"
+            },
+            {
+              "path": "src/fs-search.ts",
+              "mode": "100644",
+              "gitBlob": "c78d98f07947ca829703004ae5be7f1a238a991f"
+            },
+            {
+              "path": "src/fs-tree.ts",
+              "mode": "100644",
+              "gitBlob": "89cdc5f9731cc69ceafca8019149eb43eb3348af"
+            },
+            {
+              "path": "src/git.ts",
+              "mode": "100644",
+              "gitBlob": "29e5aad480d2b29d8d898baad309475e9a07ce05"
+            },
+            {
+              "path": "src/html-route.ts",
+              "mode": "100644",
+              "gitBlob": "cc742615e8dff11614a50c183609b852a93837aa"
+            },
+            {
+              "path": "src/index.ts",
+              "mode": "100644",
+              "gitBlob": "85c53d6c04278ba0dfab3d0c819b3a99c2c828a8"
+            },
+            {
+              "path": "src/invariant.ts",
+              "mode": "100644",
+              "gitBlob": "8b6a5aea8754e13f82212283ab73112177b24d74"
+            },
+            {
+              "path": "src/jobs-routes.ts",
+              "mode": "100644",
+              "gitBlob": "beb802bef6f6a65de1395095f01f9f4af6612d19"
+            },
+            {
+              "path": "src/open-external.ts",
+              "mode": "100644",
+              "gitBlob": "6a1ef67ff9d2fee006e82d5812514d1e25fb65cd"
+            },
+            {
+              "path": "src/path-security.ts",
+              "mode": "100644",
+              "gitBlob": "fb31027d039b48f565db1f5b98ee768ed7b199d6"
+            },
+            {
+              "path": "src/prefs-shared.ts",
+              "mode": "100644",
+              "gitBlob": "9bc87fe504259b61e31e2b57f29e2757c54c732c"
+            },
+            {
+              "path": "src/pty-deps.ts",
+              "mode": "100644",
+              "gitBlob": "cfd695c672916c8247743656dcaf58b1b3f3f957"
+            },
+            {
+              "path": "src/pty-manager.ts",
+              "mode": "100644",
+              "gitBlob": "5d5712d09e2fc6923a7558b87ebb6e88f3ec560c"
+            },
+            {
+              "path": "src/session-path.ts",
+              "mode": "100644",
+              "gitBlob": "040058e007e0677e0c07254deb4fee047f7df0a8"
+            },
+            {
+              "path": "src/sidechat-core.ts",
+              "mode": "100644",
+              "gitBlob": "51b2a4bc61eaf1a162920a0626c56127e00f4e40"
+            },
+            {
+              "path": "src/sidechat-routes.ts",
+              "mode": "100644",
+              "gitBlob": "acdeadba0155348e31776b8bc9bf500cbed4490d"
+            },
+            {
+              "path": "src/subagent-activity.ts",
+              "mode": "100644",
+              "gitBlob": "6a5d582390175281adf67e031bda8e92f3d9e4c8"
+            },
+            {
+              "path": "src/subagent-live-route.ts",
+              "mode": "100644",
+              "gitBlob": "f4e3d244a3cfdfd22cdca6fd106335afa9ae837c"
+            },
+            {
+              "path": "src/tools.ts",
+              "mode": "100644",
+              "gitBlob": "d16bb386f583f851b143465e7ffab17e8a6a14ea"
+            },
+            {
+              "path": "src/trust-fence.ts",
+              "mode": "100644",
+              "gitBlob": "431d6f5e6c115d5e926ad660c4499276cdb79602"
+            },
+            {
+              "path": "src/wire.ts",
+              "mode": "100644",
+              "gitBlob": "ccea91c51f6e04d012661e260552619bf63b2187"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "fixture": {
+    "binding": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/trash-search-recovery.noindex-cnBJ6y/remaining-three.noindex-JZ2bkQ/background-return.noindex-RHtHvZ/batch-method-candidate/continuation-generator/generated-bound/reviewed-binding.json",
+    "bindingSha256": "adc2b6d0e889e26be3adfc10f68166d39ec6da293a72015672a539b04cef14df",
+    "extensionId": "owned-trash-batch-continuation",
+    "command": "show",
+    "commandTitle": "Finish Recovered Trash Batch",
+    "digest": "9d8ca4c866b8a502ebd65be714f7fdc811e972729362b0c7cc6fdeb78ed56f62",
+    "selectionId": "user-raycast:legacy:show",
+    "sourceFiles": {
+      "package.json": "28d8fbc55356142688e8ead3f54e6632fce13214ff5b6e5892d8fd386886a7ea",
+      "show.js": "95166de2426ab81d123b736b280c7a2d52232ff2313881fb32a02acb57987e01",
+      "trash-put-back-support.mjs": "5afe8b307bf2ddc24162eddca7a4e1a005902ec83895fea9e6beb63807981551",
+      "background-recovery-contract.mjs": "389f2d23fb6d6a8155a7eef9649982d33cd4709973c6d9da1624b866ced37250",
+      "background-recovery-gate.mjs": "29c66a3a53424ab2846cac66433b99770582951b3c4160efa7867e926e9bcbde"
+    },
+    "fileNames": [
+      "tockteam-trash-current-v1.txt",
+      "tockteam-trash-legacy-v1.txt",
+      "tockteam-trash-batch-v1.txt"
+    ]
+  },
+  "originalSupportPath": "/private/tmp/tockteam-owned-trash-put-back.noindex-MoMHan/profile/user-data/launcher/user-raycast-install/state/owned-trash-put-back.support",
+  "originalInputsSha256": "cdeb83bdf5593efd179fa8b28008fc7727ed1a181ed525abb6f318020eff251a",
+  "privateProfileSettings": {
+    "value": false,
+    "hideWindowOn": [
+      "escapePressed"
+    ],
+    "settingsSha256": "6e1cca9cc049a16a737e43bd0c2bbb6cfa71463ecee30c9664661496e977d4ba",
+    "unchangedAfterStartup": true,
+    "unchangedAfterSearch": false,
+    "startupDefaultShortcutAttemptPossible": true,
+    "osShortcutStateObserved": false,
+    "defaultBlurBehaviorOutsideCheck": true
+  },
+  "homePreserved": true,
+  "displaySelection": "ordinary",
+  "appStarted": true,
+  "appSpawnAttempted": true,
+  "appGroupRetired": true,
+  "appNormalExit": false,
+  "quitMethod": null,
+  "privateAppRemoved": true,
+  "profileRemoved": true,
+  "recoveryProfilePreserved": false,
+  "recoveryProfileReason": null,
+  "supportPath": "/private/tmp/tockteam-owned-trash-put-back.noindex-G64BD3/profile/user-data/launcher/user-raycast-install/state/owned-trash-batch-continuation.support",
+  "runApproved": true,
+  "userActions": [],
+  "originalBackgroundRestoration": {
+    "method": "background-file-move",
+    "finderPutBackObserved": false,
+    "receiptSha256": "b14fe797b82961cf80f7447a609c84a4bdac9ce0e16caa517f6d583df9dfef14",
+    "approvalSha256": "12d8fa3e68e73a22d9a78f090bc27915048cffebd91a9dea4f5b8d346a21d0a0",
+    "alreadyPresent": [],
+    "moved": [
+      "current",
+      "legacy"
+    ],
+    "allThreeOriginalsVerified": true,
+    "finalStatusObservedAt": "2026-11-24T13:00:37.891Z"
+  },
+  "finalVerification": null,
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "failure": "Unexpected search text for the Finder fixture",
+  "securityMonitor": {
+    "method": "createPackagedProofProgress+superviseMainDisplayCapture",
+    "intervalMs": 200,
+    "preflightSecurityAgentCount": 0,
+    "preflightClear": true,
+    "interruptionObserved": false,
+    "originalAppGroupRetiredBeforeCleanup": true,
+    "defaultBlurBehaviorOutsideCheck": true
+  },
+  "output": {
+    "stdout": {
+      "prefixBytes": 0,
+      "prefixSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exceeded": false
+    },
+    "stderr": {
+      "prefixBytes": 370,
+      "prefixSha256": "63e60e9b37ac1a3a023664d8d6f9ef683c4284df94a6ff751bfc3bf9c4afb2f7",
+      "exceeded": false
+    }
+  },
+  "freshCommandSupportEmpty": true,
+  "originalSupportFinalState": {
+    "allAbsent": false,
+    "presentKinds": [
+      "current",
+      "legacy",
+      "batch"
+    ],
+    "absentKinds": []
+  },
+  "finishedAt": "2026-11-24T14:27:45.431Z",
+  "runRoot": "/private/tmp/tockteam-owned-trash-put-back.noindex-G64BD3"
+}

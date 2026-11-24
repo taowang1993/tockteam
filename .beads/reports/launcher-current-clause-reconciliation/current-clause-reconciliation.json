@@ -5454,6 +5454,21 @@
       },
       "observation": "All 629 references resolve on the signed product source. All 250 tests named by the index passed, and the package retained the recorded license bodies. The 15-command matrix and later narrower installed runs are distinguished by product revision.",
       "limit": "This reconciliation reuses existing test and installed records. Remaining native and human acceptance is open."
+    },
+    "trash-batch-command-search-regression": {
+      "tier": "test-recorder",
+      "status": "regression-verified",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        86
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-trash-batch-command-search/proof.json",
+        "sha256": "edc7d175746fd35d8aa8da74402bea5b5a6e0f75b0be3143abd3ad8084158688",
+        "bytes": 2845
+      },
+      "observation": "The old title stopped the native recorder before search. The manifest title and installed catalog now agree. Three originals passed identity and content verification after the attempt.",
+      "limit": "Pending a three-file native move and verified return."
     }
   },
   "clauses": [
@@ -11515,7 +11530,8 @@
         ]
       },
       "otherReceipts": [
-        "installed-native-trash-current-and-legacy"
+        "installed-native-trash-current-and-legacy",
+        "trash-batch-command-search-regression"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

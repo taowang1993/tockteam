@@ -1,0 +1,81 @@
+{
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "command": "Finish Recovered Trash Batch",
+  "commandDigest": "9d8ca4c866b8a502ebd65be714f7fdc811e972729362b0c7cc6fdeb78ed56f62",
+  "firstRun": {
+    "started": "2026-11-24T14:24:05.589Z",
+    "ended": "2026-11-24T14:27:45.431Z",
+    "error": "Unexpected search text for the Finder fixture",
+    "actionCount": 0,
+    "allFilesAtOriginalPaths": true,
+    "appRemoved": true,
+    "profileRemoved": true,
+    "appGroupRetired": true,
+    "normalExit": false
+  },
+  "regression": {
+    "oldRecorderFailed": true,
+    "newRecorderTitle": "Finish Recovered Trash Batch",
+    "sourceCatalogId": "user-raycast:legacy:show",
+    "unrelatedTitlesRejected": 3,
+    "unavailableFieldsRejected": [
+      "readonly",
+      "wrong-document",
+      "inert",
+      "disabled"
+    ],
+    "checkedSearchReset": true
+  },
+  "stagedBundle": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+  "stageSignatureCheck": {
+    "verified": true,
+    "method": "/usr/bin/codesign --verify --deep --strict"
+  },
+  "consent": "2f41e04017c3b00d19ae2a87e81e58cd65383d77c6c9137212df0deb8ac1d54d",
+  "previousTwoFileReturn": "b14fe797b82961cf80f7447a609c84a4bdac9ce0e16caa517f6d583df9dfef14",
+  "preparationNativeMoves": 0,
+  "finalThreeFileBatch": "pending",
+  "finderPutBack": "unverified",
+  "evidence": {
+    "evidence/ready.json": {
+      "bytes": 8527,
+      "sha256": "ae89931a5a45139ae76a7d3f1e1c55cf253e81530837af39682f642e15ad6df1"
+    },
+    "evidence/original-attempt.json": {
+      "bytes": 63159,
+      "sha256": "bf03325f02c5537b977bcc8fe3792c0a16a6264f53e5c5571165074c2a62ed70"
+    },
+    "evidence/command-search.json": {
+      "bytes": 941,
+      "sha256": "3012a4b9620ca4d6d252ba95b5f0028e420609dc06f00916dbb80593699a418a"
+    },
+    "evidence/search-helper.mjs": {
+      "bytes": 1175,
+      "sha256": "ecc5273f4dd72977cf318b033ccf2211b74e92d92fbcc901760b78ebba8d606a"
+    },
+    "evidence/stage-session.json": {
+      "bytes": 2271,
+      "sha256": "137ae3f6525a163ca199a43da63ca2515ccd86a1abcb40bc05124d5d7ea42d71"
+    },
+    "evidence/preflight-session.json": {
+      "bytes": 2496,
+      "sha256": "da32429e10f7ce0abd5eccc81cc4a2d015ddfcbf227c1581c222875a2977606f"
+    },
+    "evidence/regression-session.json": {
+      "bytes": 1744,
+      "sha256": "55e59a35b5baf0a943567cdc4fa6c1140eb7267f5d36c1453e4b424dfafa547c"
+    },
+    "evidence/signed-preflight.json": {
+      "bytes": 1966,
+      "sha256": "2af0729250be602574c4371f3e0da0c45199466d931e3cbadeed708a368ec916"
+    },
+    "evidence/search-regression.mjs": {
+      "bytes": 4873,
+      "sha256": "a142a7302b647c419064011bf59f602dce3030c4abac740c9739a210510fc1b3"
+    },
+    "evidence/bind-host.mjs": {
+      "bytes": 3269,
+      "sha256": "1c419086ba96659f5cf7c24e5b8e755abc64697761a37299a16955f2d57055b3"
+    }
+  }
+}

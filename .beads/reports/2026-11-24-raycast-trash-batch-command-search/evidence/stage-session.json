@@ -1,0 +1,66 @@
+{
+  "phase": "stage-repaired-three-file-check",
+  "configDigest": "5ea7c35d5ce4dabaffd474fc6bed19d38dc3733984703c1d9ad6f50da9de6621",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/stage-owned-trash-copy-only.mjs",
+  "workerSha256": "e5b5cac865d17407ff3772b6c7caea377e87d0e6281000295ac583714b64b046",
+  "arguments": [
+    "--stage-only"
+  ],
+  "started": "2026-11-24T14:30:41.659Z",
+  "ended": "2026-11-24T14:37:25.723Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-stage-repaired-three-file-check-YCo7zs",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-stage-repaired-three-file-check-YCo7zs/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 28396,
+      "ppid": 28387,
+      "pgid": 28396,
+      "start": "Tue Nov 24 22:30:41 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 28837,
+      "ppid": 28396,
+      "pgid": 28396,
+      "start": "Tue Nov 24 22:31:26 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 29948,
+      "ppid": 28396,
+      "pgid": 28396,
+      "start": "Tue Nov 24 22:33:18 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 30426,
+      "ppid": 28396,
+      "pgid": 28396,
+      "start": "Tue Nov 24 22:34:11 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 31727,
+      "ppid": 28396,
+      "pgid": 28396,
+      "start": "Tue Nov 24 22:35:54 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-stage-repaired-three-file-check-YCo7zs/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-stage-repaired-three-file-check-YCo7zs/stderr.log"
+}
