@@ -1,0 +1,143 @@
+{
+  "schema": "tocklauncher-installed-late-form-choices/v1",
+  "installedSignedSource": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "packageSHA256": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+  "archiveSHA256": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6",
+  "comparedSignedSource": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "identicalPackagedFiles": {
+    "dist/launcher.html": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+    "dist/launcher.css": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+    "dist/launcher.js": "9d52d16723f776e5ab4a96839f14c49892588dfe7fb946383c47776077ed1e08",
+    "dist/launcher-preload.cjs": "9e2997a31845790e7a52fe478b610cdbdf7d31e8d45bad954390c4911cde6971",
+    "dist/main.js": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274",
+    "dist/user-raycast/child.mjs": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718",
+    "dist/user-raycast/api.mjs": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+  },
+  "normalInstall": true,
+  "installation": "disposable private macOS app",
+  "normalQuit": true,
+  "focusCounts": [
+    0,
+    0
+  ],
+  "extensionWorkerCount": 1,
+  "submittedValues": [
+    {
+      "attempt": 1,
+      "values": {
+        "late": "",
+        "controlled": "en"
+      },
+      "changes": []
+    },
+    {
+      "attempt": 2,
+      "values": {
+        "controlled": "en",
+        "late": "fr"
+      },
+      "changes": []
+    },
+    {
+      "attempt": 3,
+      "values": {
+        "controlled": "en",
+        "late": "en"
+      },
+      "changes": [
+        "en"
+      ]
+    }
+  ],
+  "choiceOrderAfterEdit": [
+    "de",
+    "fr",
+    "en"
+  ],
+  "command": {
+    "extensionId": "late-form-choice-defaults",
+    "installationId": "f9941bbaa139f8f9e52e11d292aa4f842e29c731c4e643089d6b7628693dddbf",
+    "digest": "9c485b82a9107e5a2a84332323596011c646a625dd2ad68f50f858c8ce0ce71f",
+    "name": "show"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "empty profile preparation",
+      "passed": false,
+      "sessionSHA256": "de719a0904e841867e6bb521b816ebbb5ed4152effd6ce448f7457326e641060",
+      "resultSHA256": "dd3cb68cc8742afa759d0bb0599564c4f8eea6f845e3e6c46e1339bf545318d3",
+      "originalExit": 1,
+      "observedProcesses": 126,
+      "remaining": 0,
+      "privateApplicationRemoved": true,
+      "temporaryProfileRemoved": true,
+      "failure": "AssertionError [ERR_ASSERTION]: Expected the runner-owned directory: /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-roAeBj/transition.noindex/user-data/launcher"
+    },
+    {
+      "attempt": 2,
+      "stage": "callback text comparison",
+      "passed": false,
+      "sessionSHA256": "69bb653fb17a31e2f0d00f243a1ad7e2bc4ae5856e827db0fca808eef8a78ad0",
+      "resultSHA256": "a79900fed9bf0f5b7cad0578b94f882a72122274800de886a17609cbe3dcfea5",
+      "originalExit": 1,
+      "observedProcesses": 222,
+      "remaining": 0,
+      "privateApplicationRemoved": true,
+      "temporaryProfileRemoved": true,
+      "failure": "locator.waitFor: Timeout 8000ms exceeded."
+    },
+    {
+      "attempt": 3,
+      "stage": "field value comparison",
+      "passed": true,
+      "sessionSHA256": "daf1c9e8ead0b9d4ec36b4a0dcf71f2a4047aa2bcb1ee1351be31f3044007900",
+      "resultSHA256": "e05eaf8d600f9703c8199a52c8512d66bfc541cb902bb62b38c5960773472627",
+      "originalExit": 0,
+      "observedProcesses": 221,
+      "remaining": 0,
+      "privateApplicationRemoved": true,
+      "temporaryProfileRemoved": true,
+      "failure": null
+    }
+  ],
+  "additionalWorkerCheck": "ad81746a205a0f004b699badad04f3fb062dbae639c97b8657649707759305dd",
+  "cleanup": [
+    {
+      "sourceResult": "dd3cb68cc8742afa759d0bb0599564c4f8eea6f845e3e6c46e1339bf545318d3",
+      "entries": 2,
+      "profileSha256": "79ff94ac199a53838b270ce013237091c835e1ee4ad2b5028e2cff3903ad385d",
+      "removed": true
+    },
+    {
+      "sourceResult": "a79900fed9bf0f5b7cad0578b94f882a72122274800de886a17609cbe3dcfea5",
+      "entries": 1376,
+      "profileSha256": "6ca54abb26af095cec6da025215eb42836a29b2a482deb243597b186839cfc7c",
+      "removed": true
+    },
+    {
+      "sourceResult": "e05eaf8d600f9703c8199a52c8512d66bfc541cb902bb62b38c5960773472627",
+      "entries": 1379,
+      "profileSha256": "3d3aac309908337ae198001aa5bb6258a433cdaa6e93a87ab71f2d925f6c803d",
+      "removed": true
+    }
+  ],
+  "capture": {
+    "file": "images/late-form-choice-defaults-final.png",
+    "bytes": 489161,
+    "sha256": "14a2ed3c2912519e748e5f21d6461f20885dacbd6ec249e4ffbb9ca354da4196",
+    "pixels": [
+      3024,
+      1898
+    ],
+    "cssGeometry": [
+      1512,
+      949,
+      2
+    ],
+    "emulated": true,
+    "dark": true,
+    "skin": null
+  },
+  "limits": "Physical keyboard and spoken VoiceOver remain unverified."
+}

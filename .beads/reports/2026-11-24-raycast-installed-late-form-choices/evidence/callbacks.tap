@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: read each public submission from the installed Form fixture
+ok 1 - read each public submission from the installed Form fixture
+  ---
+  duration_ms: 381.771042
+  type: 'test'
+  ...
+# Owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-read-installed-form-callback-v2-ec9T3E/tmp/tockteam-form-editing-KZQmQR dev=16777234 ino=691222650
+# Actual callback: {"attempt":1,"values":{"late":"","controlled":"en"},"changes":[]}
+# Actual callback: {"attempt":2,"values":{"controlled":"en","late":"fr"},"changes":[]}
+# Actual callback: {"attempt":3,"values":{"controlled":"en","late":"en"},"changes":["en"]}
+# Stopped owned process groups: 86742
+# Removed owned form fixture root: /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-read-installed-form-callback-v2-ec9T3E/tmp/tockteam-form-editing-KZQmQR dev=16777234 ino=691222650
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 641.915209

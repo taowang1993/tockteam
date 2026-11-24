@@ -5390,6 +5390,22 @@
       },
       "observation": "Nine public tests covered typed submission, child-mounted defaults, reset, controlled and stored choices and immutable tag values using the signed runtime.",
       "limit": "The signed app supplied Node, both extension worker modules and the admitted dependency archive. The matching release source supplied the production Manager and installer. The desktop UI and human input are separate checks."
+    },
+    "installed-child-only-form-choice-submission": {
+      "tier": "installed",
+      "status": "verified-in-listed-scenes",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        23,
+        25
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-late-form-choices/proof.json",
+        "bytes": 4866,
+        "sha256": "51a2815eac2a6ebc1570a0dc394121f9389bed6c61a33966f0a15b1edf0ab6a5"
+      },
+      "observation": "The installed extension reported empty, first rendered French and edited English after reordering. The controlled choice stayed English throughout. The app quit normally.",
+      "limits": "Physical keyboard and spoken VoiceOver remain unverified."
     }
   },
   "clauses": [
@@ -6952,14 +6968,16 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "current-installed-form-editing",
-          "current-installed-form-keypad"
+          "current-installed-form-keypad",
+          "installed-child-only-form-choice-submission"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
           "current-installed-form-editing",
-          "current-installed-form-keypad"
+          "current-installed-form-keypad",
+          "installed-child-only-form-choice-submission"
         ]
       },
       "otherReceipts": [
@@ -7087,14 +7105,16 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "current-installed-submenu-form-choices",
-          "current-installed-accessible-form-choices-2026-11-22"
+          "current-installed-accessible-form-choices-2026-11-22",
+          "installed-child-only-form-choice-submission"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
           "current-installed-submenu-form-choices",
-          "current-installed-accessible-form-choices-2026-11-22"
+          "current-installed-accessible-form-choices-2026-11-22",
+          "installed-child-only-form-choice-submission"
         ]
       },
       "otherReceipts": [
