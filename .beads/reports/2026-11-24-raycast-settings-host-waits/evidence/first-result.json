@@ -1,0 +1,253 @@
+{
+  "session": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/session-seboQo",
+  "input": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/reviewed-runtime-inputs.json",
+    "sha256": "0c3f49f14f641e236750970c72f76a33da0cdfee2d5ee16a1be57d4250e5ea17"
+  },
+  "assetSeal": "0820be55fe57d4027fb232a886d44cf00320cf093a9cbcef1478785f13ba2151",
+  "stages": [
+    {
+      "name": "open-settings",
+      "at": "2026-11-24T06:31:00.969Z"
+    },
+    {
+      "name": "built-in-tools-initial-state",
+      "ariaExpanded": false,
+      "at": "2026-11-24T06:31:02.079Z"
+    },
+    {
+      "name": "calculator-precision-4",
+      "kind": "host-store",
+      "observation": {
+        "id": "calculator-precision-4",
+        "expected": 4,
+        "actual": 4,
+        "passed": true
+      },
+      "at": "2026-11-24T06:31:02.618Z"
+    },
+    {
+      "name": "calculator-rejected-13",
+      "kind": "visible-error",
+      "passed": true,
+      "at": "2026-11-24T06:31:02.775Z"
+    },
+    {
+      "name": "calculator-precision-6",
+      "kind": "host-store",
+      "observation": {
+        "id": "calculator-precision-6",
+        "expected": 6,
+        "actual": 6,
+        "passed": true
+      },
+      "at": "2026-11-24T06:31:03.056Z"
+    },
+    {
+      "name": "uuid-formats-empty-array",
+      "kind": "host-store",
+      "observation": {
+        "id": "uuid-formats-empty-array",
+        "expected": [],
+        "actual": [],
+        "passed": true
+      },
+      "at": "2026-11-24T06:31:03.471Z"
+    },
+    {
+      "name": "google-translate-primary-zh-cn",
+      "kind": "host-store",
+      "observation": {
+        "id": "google-translate-primary-zh-cn",
+        "expected": "zh-CN",
+        "actual": "zh-CN",
+        "passed": true
+      },
+      "at": "2026-11-24T06:31:03.745Z"
+    },
+    {
+      "name": "google-translate-proxy-set",
+      "kind": "host-store",
+      "observation": {
+        "id": "google-translate-proxy-set",
+        "expected": "http://127.0.0.1:58309",
+        "actual": "http://127.0.0.1:58309",
+        "passed": true
+      },
+      "at": "2026-11-24T06:31:03.838Z"
+    },
+    {
+      "name": "google-translate-proxy-reset",
+      "kind": "host-store",
+      "observation": {
+        "id": "google-translate-proxy-reset",
+        "expected": "",
+        "actual": "",
+        "passed": true
+      },
+      "at": "2026-11-24T06:31:03.864Z"
+    },
+    {
+      "name": "google-translate-enabled",
+      "kind": "host-store",
+      "observation": {
+        "id": "google-translate-enabled",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      "at": "2026-11-24T06:31:03.947Z"
+    },
+    {
+      "name": "google-translate-explicit-save-de",
+      "kind": "host-store",
+      "observation": {
+        "id": "google-translate-explicit-save-de",
+        "expected": "de",
+        "actual": "de",
+        "passed": true
+      },
+      "at": "2026-11-24T06:31:04.215Z"
+    }
+  ],
+  "unexpectedRequests": [],
+  "pageErrors": [],
+  "checksPassed": false,
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "remaining": null,
+  "failure": "AssertionError [ERR_ASSERTION]: screenshot pixels match the original viewport at 2×\n+ actual - expected\n\n  {\n+   height: 949,\n+   width: 1512\n-   height: 1898,\n-   width: 3024\n  }\n\n    at run (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/interaction/settings-waits.mjs:214:12)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/run-settings-component.mjs:125:16",
+  "privateTemporaryDirectory": {
+    "path": "/private/tmp/tt-installed-actions-oYGspN",
+    "dev": 16777234,
+    "ino": 690583219,
+    "uid": 501
+  },
+  "lastScreen": "Settings\nSettings\nGeneral\nModels\nPlugins\nAgent Presets\nSide Panel\nTockLauncher\nGeneral\nExtensions\nGoogle Translate\nKaomoji Search\nCan I Use\nBuilt-In Tools\nAppearance Switcher\nApplication Search\nBase64 Conversion\nBrowser Bookmarks\nCalculator\nColor Converter\nCurrency Conversion\nCustom Web Search\nDeepL Translator\nFile Search\nJetBrains Toolbox\nPassword Generator\nQuick Formatter\nRowland Text Editor\nSimple File Search\nSystem Commands\nSystem Settings\nTerminal Launcher\nUeli Commands\nUUID / GUID Generator\nVisual Studio Code\nWeb Search\nWorkflow\nClose\n\nTockLauncher / Extensions\n\nGoogle Translate\nEnabled\n\nOpening settings does not install or start this extension.\n\nChanges apply the next time you open this extension.\n\nLanguage defaults do not replace your saved language sets.\n\nLanguages\nSource Language\nAuto-Detect\nAbkhaz\nAcehnese\nAcholi\nAfar\nAfrikaans\nAlbanian\nAlur\nAmharic\nArabic\nArmenian\nAssamese\nAvar\nAwadhi\nAymara\nAzerbaijani\nBalinese\nBaluchi\nBambara\nBaoulé\nBashkir\nBasque\nBatak Karo\nBatak Simalungun\nBatak Toba\nBelarusian\nBemba\nBengali\nBetawi\nBhojpuri\nBikol\nBosnian\nBreton\nBulgarian\nBuryat\nCantonese\nCatalan\nCebuano\nChamorro\nChechen\nChichewa\nChinese (Simplified)\nChinese (Traditional)\nChuukese\nChuvash\nCorsican\nCrimean Tatar (Cyrillic)\nCrimean Tatar (Latin)\nCroatian\nCzech\nDanish\nDari\nDhivehi\nDinka\nDogri\nDombe\nDutch\nDyula\nDzongkha\nEnglish\nEsperanto\nEstonian\nEwe\nFaroese\nFijian\nFilipino\nFinnish\nFon\nFrench\nFrench (Canada)\nFrisian\nFriulian\nFulani\nGa\nGalician\nGeorgian\nGerman\nGreek\nGuarani\nGujarati\nHaitian Creole\nHakha Chin\nHausa\nHawaiian\nHebrew\nHiligaynon\nHindi\nHmong\nHungarian\nHunsrik\nIban\nIcelandic\nIgbo\nIlocano\nIndonesian\nInuktut (Latin)\nInuktut (Syllabics)\nIrish\nItalian\nJamaican Patois\nJapanese\nJavanese\nJingpo\nKalaallisut\nKannada\nKanuri\nKapampangan\nKazakh\nKhasi\nKhmer\nKiga\nKikongo\nKinyarwanda\nKituba\nKokborok\nKomi\nKonkani\nKorean\nKrio\nKurdish (Kurmanji)\nKurdish (Sorani)\nKyrgyz\nLao\nLatgalian\nLatin\nLatvian\nLigurian\nLimburgish\nLingala\nLithuanian\nLombard\nLuganda\nLuo\nLuxembourgish\nMacedonian\nMadurese\nMaithili\nMakassar\nMalagasy\nMalay\nMalay (Jawi)\nMalayalam\nMaltese\nMam\nManx\nMaori\nMarathi\nMarshallese\nMarwadi\nMauritian Creole\nMeadow Mari\nMeiteilon (Manipuri)\nMinang\nMizo\nMongolian\nMyanmar (Burmese)\nNKo\nNahuatl (Eastern Huasteca)\nNdau\nNdebele (South)\nNepalbhasa (Newari)\nNepali\nNorwegian\nNuer\nOccitan\nOdia (Oriya)\nOromo\nOssetian\nPangasinan\nPapiamento\nPashto\nPersian\nPolish\nPortuguese (Brazil)\nPortuguese (Portugal)\nPunjabi (Gurmukhi)\nPunjabi (Shahmukhi)\nQuechua\nQʼeqchiʼ\nRomani\nRomanian\nRundi\nRussian\nSami (North)\nSamoan\nSango\nSanskrit\nSantali (Latin)\nSantali (Ol Chiki)\nScots Gaelic\nSepedi\nSerbian\nSesotho\nSeychellois Creole\nShan\nShona\nSicilian\nSilesian\nSindhi\nSinhala\nSlovak\nSlovenian\nSomali\nSpanish\nSundanese\nSusu\nSwahili\nSwati\nSwedish\nTahitian\nTajik\nTamazight\nTamazight (Tifinagh)\nTamil\nTatar\nTelugu\nTetum\nThai\nTibetan\nTigrinya\nTiv\nTok Pisin\nTongan\nTshiluba\nTsonga\nTswana\nTulu\nTumbuka\nTurkish\nTurkmen\nTuvan\nTwi\nUdmurt\nUkrainian\nUrdu\nUyghur\nUzbek\nVenda\nVenetian\nVietnamese\nWaray\nWelsh\nWolof\nXhosa\nYakut\nYiddish\nYoruba\nYucatec Maya\nZapotec\nZulu\nPrimary Language\nAuto-Detect\nAbkhaz\nAcehnese\nAcholi\nAfar\nAfrikaans\nAlbanian\nAlur\nAmharic\nArabic\nArmenian\nAssamese\nAvar\nAwadhi\nAymara\nAzerbaijani\nBalinese\nBaluchi\nBambara\nBaoulé\nBashkir\nBasque\nBatak Karo\nBatak Simalungun\nBatak Toba\nBelarusian\nBemba\nBengali\nBetawi\nBhojpuri\nBikol\nBosnian\nBreton\nBulgarian\nBuryat\nCantonese\nCatalan\nCebuano\nChamorro\nChechen\nChichewa\nChinese (Simplified)\nChinese (Traditional)\nChuukese\nChuvash\nCorsican\nCrimean Tatar (Cyrillic)\nCrimean Tatar (Latin)\nCroatian\nCzech\nDanish\nDari\nDhivehi\nDinka\nDogri\nDombe\nDutch\nDyula\nDzongkha\nEnglish\nEsperanto\nEstonian\nEwe\nFaroese\nFijian\nFilipino\nFinnish\nFon\nFrench\nFrench (Canada)\nFrisian\nFriulian\nFulani\nGa\nGalician\nGeorgian\nGerman\nGreek\nGuarani\nGujarati\nHaitian Creole\nHakha Chin\nHausa\nHawaiian\nHebrew\nHiligaynon\nHindi\nHmong\nHungarian\nHunsrik\nIban\nIcelandic\nIgbo\nIlocano\nIndonesian\nInuktut (Latin)\nInuktut (Syllabics)\nIrish\nItalian\nJamaican Patois\nJapanese\nJavanese\nJingpo\nKalaallisut\nKannada\nKanuri\nKapampangan\nKazakh\nKhasi\nKhmer\nKiga\nKikongo\nKinyarwanda\nKituba\nKokborok\nKomi\nKonkani\nKorean\nKrio\nKurdish (Kurmanji)\nKurdish (Sorani)\nKyrgyz\nLao\nLatgalian\nLatin\nLatvian\nLigurian\nLimburgish\nLingala\nLithuanian\nLombard\nLuganda\nLuo\nLuxembourgish\nMacedonian\nMadurese\nMaithili\nMakassar\nMalagasy\nMalay\nMalay (Jawi)\nMalayalam\nMaltese\nMam\nManx\nMaori\nMarathi\nMarshallese\nMarwadi\nMauritian Creole\nMeadow Mari\nMeiteilon (Manipuri)\nMinang\nMizo\nMongolian\nMyanmar (Burmese)\nNKo\nNahuatl (Eastern Huasteca)\nNdau\nNdebele (South)\nNepalbhasa (Newari)\nNepali\nNorwegian\nNuer\nOccitan\nOdia (Oriya)\nOromo\nOssetian\nPangasinan\nPapiamento\nPashto\nPersian\nPolish\nPortuguese (Brazil)\nPortuguese (Portugal)\nPunjabi (Gurmukhi)\nPunjabi (Shahmukhi)\nQuechua\nQʼeqchiʼ\nRomani\nRomanian\nRundi\nRussian\nSami (North)\nSamoan\nSango\nSanskrit\nSantali (Latin)\nSantali (Ol Chiki)\nScots Gaelic\nSepedi\nSerbian\nSesotho\nSeychellois Creole\nShan\nShona\nSicilian\nSilesian\nSindhi\nSinhala\nSlovak\nSlovenian\nSomali\nSpanish\nSundanese\nSusu\nSwahili\nSwati\nSwedish\nTahitian\nTajik\nTamazight\nTamazight (Tifinagh)\nTamil\nTatar\nTelugu\nTetum\nThai\nTibetan\nTigrinya\nTiv\nTok Pisin\nTongan\nTshiluba\nTsonga\nTswana\nTulu\nTumbuka\nTurkish\nTurkmen\nTuvan\nTwi\nUdmurt\nUkrainian\nUrdu\nUyghur\nUzbek\nVenda\nVenetian\nVietnamese\nWaray\nWelsh\nWolof\nXhosa\nYakut\nYiddish\nYoruba\nYucatec Maya\nZapotec\nZulu\nSecondary Language\nAuto-Detect\nAbkhaz\nAcehnese\nAcholi\nAfar\nAfrikaans\nAlbanian\nAlur\nAmharic\nArabic\nArmenian\nAssamese\nAvar\nAwadhi\nAymara\nAzerbaijani\nBalinese\nBaluchi\nBambara\nBaoulé",
+  "processGroupRetired": true,
+  "stderr": [
+    "    at createDisabledDesktopAppUpdateState (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/build/ready-assets/main.mjs:3533:22)",
+    "    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/build/ready-assets/main.mjs:3661:12",
+    "    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)",
+    "    at Session.emit (node:events:509:28)",
+    "Error occurred in handler for 'launcher-window:settings:update': Error: TockLauncher settings operation failed",
+    "    at operationFailure (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/build/ready-assets/main.mjs:2400:36)",
+    "    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/build/ready-assets/main.mjs:2418:17",
+    "Error occurred in handler for 'desktop:app-update:get-state': TypeError: Cannot read properties of undefined (reading 'slice')",
+    "    at createDisabledDesktopAppUpdateState (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/build/ready-assets/main.mjs:3533:22)",
+    "    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/build/ready-assets/main.mjs:3661:12",
+    "    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)",
+    "    at Session.emit (node:events:509:28)"
+  ],
+  "stdout": [
+    "PROOF_READY"
+  ],
+  "mainFinal": {
+    "pid": 52698,
+    "reason": "acknowledged",
+    "request": {
+      "quit": true,
+      "pid": 52698
+    },
+    "origin": "http://127.0.0.1:57040",
+    "route": "http://127.0.0.1:57040/settings/tocklauncher/extensions",
+    "focusCount": 0,
+    "shownCount": 0,
+    "repository": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 6,
+        "extension[UuidGenerator].searchResultFormats": []
+      }
+    },
+    "extensions": {
+      "google-translate": {
+        "extensionId": "google-translate",
+        "revision": "a59a0352af5f4b407c364f13ab348d319b57cbd8eaef75a202a9a4553323091e",
+        "values": {
+          "langFrom": "auto",
+          "lang1": "de",
+          "lang2": "fr",
+          "autoInput": true,
+          "defaultAction": "copy",
+          "prioritizeCrossLanguage": false,
+          "proxy": ""
+        },
+        "state": {
+          "active": true,
+          "installed": true,
+          "enabled": true,
+          "candidateAvailable": true,
+          "candidateDigest": "",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digestApproved": true,
+          "hasPrevious": false,
+          "previewed": true,
+          "recovery": "",
+          "staged": false
+        },
+        "proxyRedacted": false
+      },
+      "kaomoji-search": {
+        "extensionId": "kaomoji-search",
+        "revision": "07bd6c5298af75e1edec81291619a915b096ae4a8e1372c8fcbae27575cd62c3",
+        "values": {
+          "displayMode": "list",
+          "primaryAction": "paste-to-active-app"
+        },
+        "state": {
+          "active": true,
+          "installed": true,
+          "enabled": true,
+          "candidateAvailable": true,
+          "candidateDigest": "",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digestApproved": true,
+          "hasPrevious": false,
+          "previewed": true,
+          "recovery": "",
+          "staged": false
+        },
+        "proxyRedacted": false
+      },
+      "can-i-use": {
+        "extensionId": "can-i-use",
+        "revision": "e819c59105e6b0b9f1bdd472cdd73aade131dbf3143a48b9da7316a4765709f8",
+        "values": {
+          "showReleaseDate": true,
+          "showPartialSupport": false,
+          "briefMode": false,
+          "defaultQuery": "and_chr 143,and_ff 146,and_qq 14.9,and_uc 15.5,android 143,chrome 109,chrome 112,chrome 126,chrome 130,chrome 134,chrome 139,chrome 140,chrome 141,chrome 142,chrome 143,edge 141,edge 142,edge 143,firefox 140,firefox 144,firefox 145,firefox 146,ios_saf 18.5-18.7,ios_saf 26.0,ios_saf 26.1,ios_saf 26.2,kaios 2.5,kaios 3.0-3.1,op_mini all,op_mob 80,opera 124,opera 125,safari 26.1,safari 26.2,samsung 28,samsung 29",
+          "path": "",
+          "environment": "production"
+        },
+        "state": {
+          "active": true,
+          "installed": true,
+          "enabled": true,
+          "candidateAvailable": true,
+          "candidateDigest": "",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digestApproved": true,
+          "hasPrevious": false,
+          "previewed": true,
+          "recovery": "",
+          "staged": false
+        },
+        "proxyRedacted": false
+      }
+    },
+    "unexpectedRequests": []
+  },
+  "inputFilesIntact": true,
+  "genericExecutableIntact": true
+}

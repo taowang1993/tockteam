@@ -1,0 +1,218 @@
+{
+  "sourceRevision": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "scope": "Ten host-backed waits in the first-party Settings component under .7.1",
+  "mode": "Hidden Electron with the signed package’s DSH Settings shell and production preload, local preference stores, and fixture installation flags",
+  "firstAttempt": {
+    "hostReadbacks": 8,
+    "observerExit": 1,
+    "reason": "Screenshot size 1512 by 949 instead of 3024 by 1898",
+    "processes": 9,
+    "cleaned": true
+  },
+  "completed": {
+    "settings": [
+      {
+        "id": "calculator-precision-4",
+        "expected": 4,
+        "actual": 4,
+        "passed": true
+      },
+      {
+        "id": "calculator-precision-6",
+        "expected": 6,
+        "actual": 6,
+        "passed": true
+      },
+      {
+        "id": "uuid-formats-empty-array",
+        "expected": [],
+        "actual": [],
+        "passed": true
+      },
+      {
+        "id": "google-translate-primary-zh-cn",
+        "expected": "zh-CN",
+        "actual": "zh-CN",
+        "passed": true
+      },
+      {
+        "id": "google-translate-proxy-set",
+        "expected": "http://127.0.0.1:58309",
+        "actual": "http://127.0.0.1:58309",
+        "passed": true
+      },
+      {
+        "id": "google-translate-proxy-reset",
+        "expected": "",
+        "actual": "",
+        "passed": true
+      },
+      {
+        "id": "google-translate-enabled",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "id": "google-translate-explicit-save-de",
+        "expected": "de",
+        "actual": "de",
+        "passed": true
+      },
+      {
+        "id": "kaomoji-display-mode-grid",
+        "expected": "grid",
+        "actual": "grid",
+        "passed": true
+      },
+      {
+        "id": "can-i-use-default-query",
+        "expected": "chrome 100,firefox 100",
+        "actual": "chrome 100,firefox 100",
+        "passed": true,
+        "reopen": {
+          "expectedDisplay": "chrome 100,firefox 100",
+          "actualDisplay": "chrome 100,firefox 100",
+          "expectedCanonical": "chrome 100,firefox 100",
+          "actualCanonical": "chrome 100,firefox 100"
+        }
+      }
+    ],
+    "expectedErrors": [
+      "Calculator 13",
+      "competing saved revision",
+      "invalid browser targets"
+    ],
+    "finalValues": {
+      "calculator": 6,
+      "uuid": [],
+      "languages": [
+        "de",
+        "fr"
+      ],
+      "proxy": "",
+      "enabled": true,
+      "kaomoji": "grid",
+      "browserTargets": "chrome 100,firefox 100"
+    },
+    "png": {
+      "file": "settings-saved-dark.png",
+      "sha256": "539d55639dfa23fc4b0bfa649335c51e98036e32b36810525f2bb543621dc71c",
+      "bytes": 245628,
+      "metadata": {
+        "width": 1512,
+        "height": 949,
+        "deviceScaleFactor": 2,
+        "layout": [
+          {
+            "tag": "HTML",
+            "width": 1512,
+            "scrollWidth": 1512
+          },
+          {
+            "tag": "BODY",
+            "width": 1512,
+            "scrollWidth": 1512
+          },
+          {
+            "tag": "DIV",
+            "width": 1512,
+            "scrollWidth": 1512
+          },
+          {
+            "tag": "NAV",
+            "width": 271,
+            "scrollWidth": 271
+          },
+          {
+            "tag": "DIV",
+            "width": 1176,
+            "scrollWidth": 1187
+          }
+        ],
+        "route": "/settings/tocklauncher/extensions",
+        "extensionId": "google-translate",
+        "mode": "Hidden Electron with Pinned DSH Settings Shell",
+        "colorScheme": "dark",
+        "skin": null,
+        "advancedExpanded": false,
+        "saved": true,
+        "scrollY": 0,
+        "pngDimensions": {
+          "width": 3024,
+          "height": 1898
+        }
+      }
+    },
+    "processes": 8,
+    "shown": 0,
+    "focus": 0,
+    "normalExit": {
+      "code": 0,
+      "signal": null
+    },
+    "profileRemoved": true
+  },
+  "evidence": {
+    "evidence/first-cleanup.json": {
+      "sha256": "2e2919978dd1eb1fae4468a9f6fe3b244de22771aba45b4adef7fe0e4f8ee2a5",
+      "bytes": 3725
+    },
+    "evidence/first-result.json": {
+      "sha256": "0833aa9b826a519a535ec80bb1b1467787aad0a31d5d18bf80fe4bc3bb90faf8",
+      "bytes": 15892
+    },
+    "evidence/first-observer.json": {
+      "sha256": "1c528b8e1264182e6a681c706a6e32e3aac03443cf35bd0eac51e4dfd9067e4b",
+      "bytes": 4075
+    },
+    "evidence/completed-cleanup.json": {
+      "sha256": "e13d6d7e31791a8c26130747be5c6c2bb6d321e171c7ccd177e94f30f20c4f6b",
+      "bytes": 4061
+    },
+    "evidence/completed-result.json": {
+      "sha256": "72f6dd09ecb96ea48ed32fd7e429070b0477e53946dd1f148834caa9a9c6ca1b",
+      "bytes": 14348
+    },
+    "evidence/completed-observer.json": {
+      "sha256": "e4b2c2f3aa9047dbc337fe80ddfa38bdb7b2bd38df51a42ddba03d1888c7193b",
+      "bytes": 2920
+    },
+    "evidence/settings-journal.json": {
+      "sha256": "2c8a5ede0e38ac1b0dd07ed6c5ab50de74e26a452043dfc2529bb8d63155cf55",
+      "bytes": 47232
+    },
+    "evidence/saved-settings.json": {
+      "sha256": "0d04208487d3b242e753195a6f37f191e31f163f8f7b9acc7d878fd46afa50bc",
+      "bytes": 2679
+    },
+    "images/saved-settings.png": {
+      "sha256": "539d55639dfa23fc4b0bfa649335c51e98036e32b36810525f2bb543621dc71c",
+      "bytes": 245628
+    },
+    "evidence/runtime-inputs.json": {
+      "sha256": "52b22f79e9baadcda30965e403684fb1377cb40dc2bb8ede847a8c105982a19f",
+      "bytes": 2786
+    },
+    "evidence/session-inputs.json": {
+      "sha256": "d422455133cf7554b1d6513f37044023ac3dfa9164f34c5bf82da8fc4a5c91c2",
+      "bytes": 1819
+    },
+    "evidence/build-inputs.json": {
+      "sha256": "07faefbdd495f9fc241f4fd648b1d0d7261d793d1effa57365fb27fd5c161589",
+      "bytes": 3441
+    },
+    "evidence/signed-settings-shell-inputs.json": {
+      "sha256": "c613d0dcaee1aa98f217094296290991c48b479c3cdc4d11021e5f3522d614e3",
+      "bytes": 1843
+    },
+    "evidence/build-configuration.json": {
+      "sha256": "9314b5f85f4894e5953dc0d3ab8aff5bb08ae3fced3e5c95c763a6e865bebe11",
+      "bytes": 1557
+    },
+    "evidence/test-driver-changes.json": {
+      "sha256": "ea9eb2ab2ca1b603b1ff5a5747afbe6e830c5c2a00ce405939c1c8af988ba62f",
+      "bytes": 2128
+    }
+  }
+}

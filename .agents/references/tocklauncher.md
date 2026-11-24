@@ -13,6 +13,8 @@ TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively por
 
 ## Product Boundary
 
+Ten host-backed Settings checks verified saved preferences through the production preload and private settings stores. [Settings readbacks](../../.beads/reports/2026-11-24-raycast-settings-host-waits/report.md)
+
 All 16 runs of the original startup-metadata command passed in the installed app across eight appearances. Each worker retired before the next invocation. [Installed command metadata](../../.beads/reports/2026-11-24-raycast-installed-command-metadata/report.md)
 
 The installed launcher kept both menu fixtures inert and gated the source build and local installation independently. Of 131 clauses, 119 have desktop observations and 116 have installed observations. [Menu and review controls](../../.beads/reports/2026-11-24-raycast-installed-menu-review-controls/report.md)

@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+Ten host-backed Settings checks verified saved preferences through the production preload and private settings stores. [Settings readbacks](../2026-11-24-raycast-settings-host-waits/report.md)
+
 All 16 runs of the original startup-metadata command passed in the installed app across eight appearances. Each worker retired before the next invocation. [Installed command metadata](../2026-11-24-raycast-installed-command-metadata/report.md)
 
 The installed launcher kept both menu fixtures inert and gated the source build and local installation independently. Of 131 clauses, 119 have desktop observations and 116 have installed observations. [Menu and review controls](../2026-11-24-raycast-installed-menu-review-controls/report.md)

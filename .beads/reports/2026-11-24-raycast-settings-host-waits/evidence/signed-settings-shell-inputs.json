@@ -1,0 +1,27 @@
+{
+  "schema": "launcher-settings-stage/v1",
+  "stageRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/dsh-runtime",
+  "signedPackageSha256": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+  "files": [
+    {
+      "path": "node_modules/.pnpm/node_modules/@deepseek-ai/dsh-client-ui-settings-general/lib/client.js",
+      "physical": "node_modules/.pnpm/@deepseek-ai+dsh-client-ui-settings-general@0.1.2-rc.1_@deepseek-ai+cordis@4.0.2/node_modules/@deepseek-ai/dsh-client-ui-settings-general/lib/client.js",
+      "sha256": "903bb84407104d5511f38eac13fc740ad147bab6a9c8d51bde52d90cfd996aff"
+    },
+    {
+      "path": "node_modules/.pnpm/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js",
+      "physical": "node_modules/.pnpm/@deepseek-ai+dsh-client-ui-theme@0.1.2-rc.1_@deepseek-ai+cordis@4.0.2/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js",
+      "sha256": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+    },
+    {
+      "path": "node_modules/.pnpm/node_modules/@deepseek-ai/dsh-web-frontend/dist/assets/index-b24khbeK.css",
+      "physical": "node_modules/.pnpm/@deepseek-ai+dsh-web-frontend@0.1.2-rc.1/node_modules/@deepseek-ai/dsh-web-frontend/dist/assets/index-b24khbeK.css",
+      "sha256": "9694138b84b0f07c6e1c29f34172b27865d1250a79001ec11ed6a4468bcd5923"
+    },
+    {
+      "path": "node_modules/.pnpm/node_modules/@deepseek-ai/dsh-web-frontend/dist/assets/vendor-BNsW4eBh.css",
+      "physical": "node_modules/.pnpm/@deepseek-ai+dsh-web-frontend@0.1.2-rc.1/node_modules/@deepseek-ai/dsh-web-frontend/dist/assets/vendor-BNsW4eBh.css",
+      "sha256": "9860041e810431da5a6b83e63f883ab8ff4fc49b4af3fc76681b46f778783a9f"
+    }
+  ]
+}

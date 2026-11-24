@@ -1,0 +1,1660 @@
+[
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "c045e096c6db44d1a2c8e2bd47d0cf01ebc1eb3b54371cd4612313c4984dc5bf",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "en",
+        "lang2": "en",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": false,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "kaomoji-search",
+      "revision": "da6da6ffc09c3551a88c345e4e1547b4a8a6e55eeb89bac37250fd7fdce93402",
+      "values": {
+        "displayMode": "list",
+        "primaryAction": "paste-to-active-app"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": false,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "can-i-use",
+      "revision": "ae8fb6bea03b02c96846e2915914381985557d14a998ac6f14b4b5f60fec7f68",
+      "values": {
+        "showReleaseDate": true,
+        "showPartialSupport": false,
+        "briefMode": false,
+        "defaultQuery": "and_chr 143,and_ff 146,and_qq 14.9,and_uc 15.5,android 143,chrome 109,chrome 112,chrome 126,chrome 130,chrome 134,chrome 139,chrome 140,chrome 141,chrome 142,chrome 143,edge 141,edge 142,edge 143,firefox 140,firefox 144,firefox 145,firefox 146,ios_saf 18.5-18.7,ios_saf 26.0,ios_saf 26.1,ios_saf 26.2,kaios 2.5,kaios 3.0-3.1,op_mini all,op_mob 80,opera 124,opera 125,safari 26.1,safari 26.2,samsung 28,samsung 29",
+        "path": "",
+        "environment": "production"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": false,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "settingsSnapshot",
+    "value": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {},
+      "secureStorageAvailable": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "c045e096c6db44d1a2c8e2bd47d0cf01ebc1eb3b54371cd4612313c4984dc5bf",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "en",
+        "lang2": "en",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": false,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "kaomoji-search",
+      "revision": "da6da6ffc09c3551a88c345e4e1547b4a8a6e55eeb89bac37250fd7fdce93402",
+      "values": {
+        "displayMode": "list",
+        "primaryAction": "paste-to-active-app"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": false,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "can-i-use",
+      "revision": "ae8fb6bea03b02c96846e2915914381985557d14a998ac6f14b4b5f60fec7f68",
+      "values": {
+        "showReleaseDate": true,
+        "showPartialSupport": false,
+        "briefMode": false,
+        "defaultQuery": "and_chr 143,and_ff 146,and_qq 14.9,and_uc 15.5,android 143,chrome 109,chrome 112,chrome 126,chrome 130,chrome 134,chrome 139,chrome 140,chrome 141,chrome 142,chrome 143,edge 141,edge 142,edge 143,firefox 140,firefox 144,firefox 145,firefox 146,ios_saf 18.5-18.7,ios_saf 26.0,ios_saf 26.1,ios_saf 26.2,kaios 2.5,kaios 3.0-3.1,op_mini all,op_mob 80,opera 124,opera 125,safari 26.1,safari 26.2,samsung 28,samsung 29",
+        "path": "",
+        "environment": "production"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": false,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "settingsSnapshot",
+    "value": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {},
+      "secureStorageAvailable": false
+    }
+  },
+  {
+    "operation": "settingsWrite",
+    "key": "extension[Calculator].precision",
+    "value": 4,
+    "snapshot": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 4
+      }
+    }
+  },
+  {
+    "operation": "settingsSnapshot",
+    "value": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 4
+      },
+      "secureStorageAvailable": false
+    }
+  },
+  {
+    "operation": "settingsSnapshot",
+    "value": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 4
+      },
+      "secureStorageAvailable": false
+    }
+  },
+  {
+    "operation": "settingsSnapshot",
+    "value": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 4
+      },
+      "secureStorageAvailable": false
+    }
+  },
+  {
+    "operation": "settingsSnapshot",
+    "value": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 4
+      },
+      "secureStorageAvailable": false
+    }
+  },
+  {
+    "operation": "settingsSnapshot",
+    "value": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 4
+      },
+      "secureStorageAvailable": false
+    }
+  },
+  {
+    "operation": "settingsWrite",
+    "key": "extension[Calculator].precision",
+    "value": 6,
+    "snapshot": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 6
+      }
+    }
+  },
+  {
+    "operation": "settingsSnapshot",
+    "value": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 6
+      },
+      "secureStorageAvailable": false
+    }
+  },
+  {
+    "operation": "settingsSnapshot",
+    "value": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 6
+      },
+      "secureStorageAvailable": false
+    }
+  },
+  {
+    "operation": "settingsSnapshot",
+    "value": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 6
+      },
+      "secureStorageAvailable": false
+    }
+  },
+  {
+    "operation": "settingsSnapshot",
+    "value": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 6
+      },
+      "secureStorageAvailable": false
+    }
+  },
+  {
+    "operation": "settingsSnapshot",
+    "value": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 6
+      },
+      "secureStorageAvailable": false
+    }
+  },
+  {
+    "operation": "settingsWrite",
+    "key": "extension[UuidGenerator].searchResultFormats",
+    "value": [],
+    "snapshot": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 6,
+        "extension[UuidGenerator].searchResultFormats": []
+      }
+    }
+  },
+  {
+    "operation": "settingsSnapshot",
+    "value": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 6,
+        "extension[UuidGenerator].searchResultFormats": []
+      },
+      "secureStorageAvailable": false
+    }
+  },
+  {
+    "operation": "settingsSnapshot",
+    "value": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 6,
+        "extension[UuidGenerator].searchResultFormats": []
+      },
+      "secureStorageAvailable": false
+    }
+  },
+  {
+    "operation": "settingsSnapshot",
+    "value": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 6,
+        "extension[UuidGenerator].searchResultFormats": []
+      },
+      "secureStorageAvailable": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "c045e096c6db44d1a2c8e2bd47d0cf01ebc1eb3b54371cd4612313c4984dc5bf",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "en",
+        "lang2": "en",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": false,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "updateExtension-request",
+    "input": {
+      "extensionId": "google-translate",
+      "revision": "c045e096c6db44d1a2c8e2bd47d0cf01ebc1eb3b54371cd4612313c4984dc5bf",
+      "patch": {
+        "langFrom": "auto",
+        "lang1": "zh-CN",
+        "lang2": "en",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      }
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "c045e096c6db44d1a2c8e2bd47d0cf01ebc1eb3b54371cd4612313c4984dc5bf",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "en",
+        "lang2": "en",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": false,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "updateExtension-result",
+    "result": {
+      "ok": true,
+      "snapshot": {
+        "extensionId": "google-translate",
+        "revision": "c71d00952b05ceb8d5a0e6d5acfbeeaba610c5c043ac8c2c91fe005355f35f2c",
+        "values": {
+          "langFrom": "auto",
+          "lang1": "zh-CN",
+          "lang2": "en",
+          "autoInput": true,
+          "defaultAction": "copy",
+          "prioritizeCrossLanguage": false,
+          "proxy": ""
+        },
+        "state": {
+          "active": true,
+          "installed": true,
+          "enabled": false,
+          "candidateAvailable": true,
+          "candidateDigest": "",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digestApproved": true,
+          "hasPrevious": false,
+          "previewed": true,
+          "recovery": "",
+          "staged": false
+        },
+        "proxyRedacted": false
+      }
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "c71d00952b05ceb8d5a0e6d5acfbeeaba610c5c043ac8c2c91fe005355f35f2c",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "zh-CN",
+        "lang2": "en",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": false,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "c71d00952b05ceb8d5a0e6d5acfbeeaba610c5c043ac8c2c91fe005355f35f2c",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "zh-CN",
+        "lang2": "en",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": false,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "updateExtension-request",
+    "input": {
+      "extensionId": "google-translate",
+      "revision": "c71d00952b05ceb8d5a0e6d5acfbeeaba610c5c043ac8c2c91fe005355f35f2c",
+      "patch": {
+        "langFrom": "auto",
+        "lang1": "zh-CN",
+        "lang2": "en",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": "http://127.0.0.1:58309"
+      }
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "c71d00952b05ceb8d5a0e6d5acfbeeaba610c5c043ac8c2c91fe005355f35f2c",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "zh-CN",
+        "lang2": "en",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": false,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "updateExtension-result",
+    "result": {
+      "ok": true,
+      "snapshot": {
+        "extensionId": "google-translate",
+        "revision": "6e0df4e2c1d799d8657e340e4670dc138da4f429fe4179be9d8c090abca81181",
+        "values": {
+          "langFrom": "auto",
+          "lang1": "zh-CN",
+          "lang2": "en",
+          "autoInput": true,
+          "defaultAction": "copy",
+          "prioritizeCrossLanguage": false,
+          "proxy": "http://127.0.0.1:58309"
+        },
+        "state": {
+          "active": true,
+          "installed": true,
+          "enabled": false,
+          "candidateAvailable": true,
+          "candidateDigest": "",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digestApproved": true,
+          "hasPrevious": false,
+          "previewed": true,
+          "recovery": "",
+          "staged": false
+        },
+        "proxyRedacted": false
+      }
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "6e0df4e2c1d799d8657e340e4670dc138da4f429fe4179be9d8c090abca81181",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "zh-CN",
+        "lang2": "en",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": "http://127.0.0.1:58309"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": false,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "6e0df4e2c1d799d8657e340e4670dc138da4f429fe4179be9d8c090abca81181",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "zh-CN",
+        "lang2": "en",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": "http://127.0.0.1:58309"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": false,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "updateExtension-request",
+    "input": {
+      "extensionId": "google-translate",
+      "revision": "6e0df4e2c1d799d8657e340e4670dc138da4f429fe4179be9d8c090abca81181",
+      "patch": {
+        "langFrom": "auto",
+        "lang1": "zh-CN",
+        "lang2": "en",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      }
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "c71d00952b05ceb8d5a0e6d5acfbeeaba610c5c043ac8c2c91fe005355f35f2c",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "zh-CN",
+        "lang2": "en",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": false,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "c71d00952b05ceb8d5a0e6d5acfbeeaba610c5c043ac8c2c91fe005355f35f2c",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "zh-CN",
+        "lang2": "en",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": false,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "updateExtension-result",
+    "result": {
+      "ok": true,
+      "snapshot": {
+        "extensionId": "google-translate",
+        "revision": "c71d00952b05ceb8d5a0e6d5acfbeeaba610c5c043ac8c2c91fe005355f35f2c",
+        "values": {
+          "langFrom": "auto",
+          "lang1": "zh-CN",
+          "lang2": "en",
+          "autoInput": true,
+          "defaultAction": "copy",
+          "prioritizeCrossLanguage": false,
+          "proxy": ""
+        },
+        "state": {
+          "active": true,
+          "installed": true,
+          "enabled": false,
+          "candidateAvailable": true,
+          "candidateDigest": "",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digestApproved": true,
+          "hasPrevious": false,
+          "previewed": true,
+          "recovery": "",
+          "staged": false
+        },
+        "proxyRedacted": false
+      }
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "c71d00952b05ceb8d5a0e6d5acfbeeaba610c5c043ac8c2c91fe005355f35f2c",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "zh-CN",
+        "lang2": "en",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": false,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "updateExtension-request",
+    "input": {
+      "extensionId": "google-translate",
+      "revision": "c71d00952b05ceb8d5a0e6d5acfbeeaba610c5c043ac8c2c91fe005355f35f2c",
+      "patch": {
+        "lang2": "fr"
+      }
+    }
+  },
+  {
+    "operation": "updateExtension-result",
+    "result": {
+      "ok": true,
+      "snapshot": {
+        "extensionId": "google-translate",
+        "revision": "a9ed125c3a10643df7d4b7c86ed78b3064f43b4ada2dc00446ea5bc761287df2",
+        "values": {
+          "langFrom": "auto",
+          "lang1": "zh-CN",
+          "lang2": "fr",
+          "autoInput": true,
+          "defaultAction": "copy",
+          "prioritizeCrossLanguage": false,
+          "proxy": ""
+        },
+        "state": {
+          "active": true,
+          "installed": true,
+          "enabled": false,
+          "candidateAvailable": true,
+          "candidateDigest": "",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digestApproved": true,
+          "hasPrevious": false,
+          "previewed": true,
+          "recovery": "",
+          "staged": false
+        },
+        "proxyRedacted": false
+      }
+    }
+  },
+  {
+    "operation": "setEnabled",
+    "id": "google-translate",
+    "enabled": true,
+    "result": {
+      "extensionId": "google-translate",
+      "revision": "a9ed125c3a10643df7d4b7c86ed78b3064f43b4ada2dc00446ea5bc761287df2",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "zh-CN",
+        "lang2": "fr",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "a9ed125c3a10643df7d4b7c86ed78b3064f43b4ada2dc00446ea5bc761287df2",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "zh-CN",
+        "lang2": "fr",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "a9ed125c3a10643df7d4b7c86ed78b3064f43b4ada2dc00446ea5bc761287df2",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "zh-CN",
+        "lang2": "fr",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "updateExtension-request",
+    "input": {
+      "extensionId": "google-translate",
+      "revision": "c71d00952b05ceb8d5a0e6d5acfbeeaba610c5c043ac8c2c91fe005355f35f2c",
+      "patch": {
+        "langFrom": "auto",
+        "lang1": "de",
+        "lang2": "en",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      }
+    }
+  },
+  {
+    "operation": "updateExtension-result",
+    "result": {
+      "ok": false,
+      "reason": "conflict"
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "a9ed125c3a10643df7d4b7c86ed78b3064f43b4ada2dc00446ea5bc761287df2",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "zh-CN",
+        "lang2": "fr",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "updateExtension-request",
+    "input": {
+      "extensionId": "google-translate",
+      "revision": "a9ed125c3a10643df7d4b7c86ed78b3064f43b4ada2dc00446ea5bc761287df2",
+      "patch": {
+        "langFrom": "auto",
+        "lang1": "de",
+        "lang2": "fr",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      }
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "21e00d1cbb46bcf2a34818a365cfcf93fe521dacf3ee8334746820306b25d2f2",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "de",
+        "lang2": "fr",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "21e00d1cbb46bcf2a34818a365cfcf93fe521dacf3ee8334746820306b25d2f2",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "de",
+        "lang2": "fr",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "updateExtension-result",
+    "result": {
+      "ok": true,
+      "snapshot": {
+        "extensionId": "google-translate",
+        "revision": "21e00d1cbb46bcf2a34818a365cfcf93fe521dacf3ee8334746820306b25d2f2",
+        "values": {
+          "langFrom": "auto",
+          "lang1": "de",
+          "lang2": "fr",
+          "autoInput": true,
+          "defaultAction": "copy",
+          "prioritizeCrossLanguage": false,
+          "proxy": ""
+        },
+        "state": {
+          "active": true,
+          "installed": true,
+          "enabled": true,
+          "candidateAvailable": true,
+          "candidateDigest": "",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digestApproved": true,
+          "hasPrevious": false,
+          "previewed": true,
+          "recovery": "",
+          "staged": false
+        },
+        "proxyRedacted": false
+      }
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "kaomoji-search",
+      "revision": "da6da6ffc09c3551a88c345e4e1547b4a8a6e55eeb89bac37250fd7fdce93402",
+      "values": {
+        "displayMode": "list",
+        "primaryAction": "paste-to-active-app"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "updateExtension-request",
+    "input": {
+      "extensionId": "kaomoji-search",
+      "revision": "da6da6ffc09c3551a88c345e4e1547b4a8a6e55eeb89bac37250fd7fdce93402",
+      "patch": {
+        "displayMode": "grid",
+        "primaryAction": "paste-to-active-app"
+      }
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "kaomoji-search",
+      "revision": "da6da6ffc09c3551a88c345e4e1547b4a8a6e55eeb89bac37250fd7fdce93402",
+      "values": {
+        "displayMode": "list",
+        "primaryAction": "paste-to-active-app"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "updateExtension-result",
+    "result": {
+      "ok": true,
+      "snapshot": {
+        "extensionId": "kaomoji-search",
+        "revision": "08f9134cfecf172575ab321ac847a1ca5ee31a87acc1d1cc4e29a929046ccba4",
+        "values": {
+          "displayMode": "grid",
+          "primaryAction": "paste-to-active-app"
+        },
+        "state": {
+          "active": true,
+          "installed": true,
+          "enabled": true,
+          "candidateAvailable": true,
+          "candidateDigest": "",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digestApproved": true,
+          "hasPrevious": false,
+          "previewed": true,
+          "recovery": "",
+          "staged": false
+        },
+        "proxyRedacted": false
+      }
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "kaomoji-search",
+      "revision": "08f9134cfecf172575ab321ac847a1ca5ee31a87acc1d1cc4e29a929046ccba4",
+      "values": {
+        "displayMode": "grid",
+        "primaryAction": "paste-to-active-app"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "kaomoji-search",
+      "revision": "08f9134cfecf172575ab321ac847a1ca5ee31a87acc1d1cc4e29a929046ccba4",
+      "values": {
+        "displayMode": "grid",
+        "primaryAction": "paste-to-active-app"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "can-i-use",
+      "revision": "ae8fb6bea03b02c96846e2915914381985557d14a998ac6f14b4b5f60fec7f68",
+      "values": {
+        "showReleaseDate": true,
+        "showPartialSupport": false,
+        "briefMode": false,
+        "defaultQuery": "and_chr 143,and_ff 146,and_qq 14.9,and_uc 15.5,android 143,chrome 109,chrome 112,chrome 126,chrome 130,chrome 134,chrome 139,chrome 140,chrome 141,chrome 142,chrome 143,edge 141,edge 142,edge 143,firefox 140,firefox 144,firefox 145,firefox 146,ios_saf 18.5-18.7,ios_saf 26.0,ios_saf 26.1,ios_saf 26.2,kaios 2.5,kaios 3.0-3.1,op_mini all,op_mob 80,opera 124,opera 125,safari 26.1,safari 26.2,samsung 28,samsung 29",
+        "path": "",
+        "environment": "production"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "updateExtension-request",
+    "input": {
+      "extensionId": "can-i-use",
+      "revision": "ae8fb6bea03b02c96846e2915914381985557d14a998ac6f14b4b5f60fec7f68",
+      "patch": {
+        "showReleaseDate": true,
+        "showPartialSupport": false,
+        "briefMode": false,
+        "defaultQuery": "defaults",
+        "path": "",
+        "environment": "production"
+      }
+    }
+  },
+  {
+    "operation": "updateExtension-result",
+    "result": {
+      "ok": false,
+      "reason": "invalid"
+    }
+  },
+  {
+    "operation": "updateExtension-request",
+    "input": {
+      "extensionId": "can-i-use",
+      "revision": "ae8fb6bea03b02c96846e2915914381985557d14a998ac6f14b4b5f60fec7f68",
+      "patch": {
+        "showReleaseDate": true,
+        "showPartialSupport": false,
+        "briefMode": false,
+        "defaultQuery": "chrome 100, firefox 100",
+        "path": "",
+        "environment": "production"
+      }
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "can-i-use",
+      "revision": "ae8fb6bea03b02c96846e2915914381985557d14a998ac6f14b4b5f60fec7f68",
+      "values": {
+        "showReleaseDate": true,
+        "showPartialSupport": false,
+        "briefMode": false,
+        "defaultQuery": "and_chr 143,and_ff 146,and_qq 14.9,and_uc 15.5,android 143,chrome 109,chrome 112,chrome 126,chrome 130,chrome 134,chrome 139,chrome 140,chrome 141,chrome 142,chrome 143,edge 141,edge 142,edge 143,firefox 140,firefox 144,firefox 145,firefox 146,ios_saf 18.5-18.7,ios_saf 26.0,ios_saf 26.1,ios_saf 26.2,kaios 2.5,kaios 3.0-3.1,op_mini all,op_mob 80,opera 124,opera 125,safari 26.1,safari 26.2,samsung 28,samsung 29",
+        "path": "",
+        "environment": "production"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "updateExtension-result",
+    "result": {
+      "ok": true,
+      "snapshot": {
+        "extensionId": "can-i-use",
+        "revision": "07d8be8918056e1a05d3a22014106edd57c18baba7d963750bacf54a5cf55c30",
+        "values": {
+          "showReleaseDate": true,
+          "showPartialSupport": false,
+          "briefMode": false,
+          "defaultQuery": "chrome 100,firefox 100",
+          "path": "",
+          "environment": "production"
+        },
+        "state": {
+          "active": true,
+          "installed": true,
+          "enabled": true,
+          "candidateAvailable": true,
+          "candidateDigest": "",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digestApproved": true,
+          "hasPrevious": false,
+          "previewed": true,
+          "recovery": "",
+          "staged": false
+        },
+        "proxyRedacted": false
+      }
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "can-i-use",
+      "revision": "07d8be8918056e1a05d3a22014106edd57c18baba7d963750bacf54a5cf55c30",
+      "values": {
+        "showReleaseDate": true,
+        "showPartialSupport": false,
+        "briefMode": false,
+        "defaultQuery": "chrome 100,firefox 100",
+        "path": "",
+        "environment": "production"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "can-i-use",
+      "revision": "07d8be8918056e1a05d3a22014106edd57c18baba7d963750bacf54a5cf55c30",
+      "values": {
+        "showReleaseDate": true,
+        "showPartialSupport": false,
+        "briefMode": false,
+        "defaultQuery": "chrome 100,firefox 100",
+        "path": "",
+        "environment": "production"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "can-i-use",
+      "revision": "07d8be8918056e1a05d3a22014106edd57c18baba7d963750bacf54a5cf55c30",
+      "values": {
+        "showReleaseDate": true,
+        "showPartialSupport": false,
+        "briefMode": false,
+        "defaultQuery": "chrome 100,firefox 100",
+        "path": "",
+        "environment": "production"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "google-translate",
+      "revision": "21e00d1cbb46bcf2a34818a365cfcf93fe521dacf3ee8334746820306b25d2f2",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "de",
+        "lang2": "fr",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "kaomoji-search",
+      "revision": "08f9134cfecf172575ab321ac847a1ca5ee31a87acc1d1cc4e29a929046ccba4",
+      "values": {
+        "displayMode": "grid",
+        "primaryAction": "paste-to-active-app"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  },
+  {
+    "operation": "getExtension",
+    "value": {
+      "extensionId": "can-i-use",
+      "revision": "07d8be8918056e1a05d3a22014106edd57c18baba7d963750bacf54a5cf55c30",
+      "values": {
+        "showReleaseDate": true,
+        "showPartialSupport": false,
+        "briefMode": false,
+        "defaultQuery": "chrome 100,firefox 100",
+        "path": "",
+        "environment": "production"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  }
+]

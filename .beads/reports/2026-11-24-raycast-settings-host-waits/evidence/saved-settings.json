@@ -1,0 +1,93 @@
+{
+  "repository": {
+    "externalGrantStatus": "none",
+    "logs": [],
+    "missingSensitiveKeys": [
+      "extension[DeeplTranslator].apiKey"
+    ],
+    "recoveredArtifacts": [],
+    "recoveredSettings": false,
+    "settingsSource": "managed",
+    "values": {
+      "extension[Calculator].precision": 6,
+      "extension[UuidGenerator].searchResultFormats": []
+    }
+  },
+  "extensions": {
+    "google-translate": {
+      "extensionId": "google-translate",
+      "revision": "21e00d1cbb46bcf2a34818a365cfcf93fe521dacf3ee8334746820306b25d2f2",
+      "values": {
+        "langFrom": "auto",
+        "lang1": "de",
+        "lang2": "fr",
+        "autoInput": true,
+        "defaultAction": "copy",
+        "prioritizeCrossLanguage": false,
+        "proxy": ""
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    },
+    "kaomoji-search": {
+      "extensionId": "kaomoji-search",
+      "revision": "08f9134cfecf172575ab321ac847a1ca5ee31a87acc1d1cc4e29a929046ccba4",
+      "values": {
+        "displayMode": "grid",
+        "primaryAction": "paste-to-active-app"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    },
+    "can-i-use": {
+      "extensionId": "can-i-use",
+      "revision": "07d8be8918056e1a05d3a22014106edd57c18baba7d963750bacf54a5cf55c30",
+      "values": {
+        "showReleaseDate": true,
+        "showPartialSupport": false,
+        "briefMode": false,
+        "defaultQuery": "chrome 100,firefox 100",
+        "path": "",
+        "environment": "production"
+      },
+      "state": {
+        "active": true,
+        "installed": true,
+        "enabled": true,
+        "candidateAvailable": true,
+        "candidateDigest": "",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digestApproved": true,
+        "hasPrevious": false,
+        "previewed": true,
+        "recovery": "",
+        "staged": false
+      },
+      "proxyRedacted": false
+    }
+  }
+}

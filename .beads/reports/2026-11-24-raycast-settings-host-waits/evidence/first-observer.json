@@ -1,0 +1,95 @@
+{
+  "phase": "settings-store-waits",
+  "configDigest": "b72d1bdaf028c3038d0884910c00d5eee8b889e222e4e7f354a0d6446c687796",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/run-settings-component.mjs",
+  "workerSha256": "e0c00fd45f2e972dd38c1e144b62828195d33b97357732c9f370b24c0d019c77",
+  "arguments": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/binding-settings-store-waits.json",
+    "0820be55fe57d4027fb232a886d44cf00320cf093a9cbcef1478785f13ba2151"
+  ],
+  "started": "2026-11-24T06:30:57.349Z",
+  "ended": "2026-11-24T06:31:04.810Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-settings-store-waits-hkO9Uo",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tt-installed-actions-oYGspN",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 9,
+  "actors": [
+    {
+      "pid": 52693,
+      "ppid": 52691,
+      "pgid": 52693,
+      "start": "Tue Nov 24 14:30:57 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 52698,
+      "ppid": 52693,
+      "pgid": 52698,
+      "start": "Tue Nov 24 14:30:57 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron"
+    },
+    {
+      "pid": 52728,
+      "ppid": 52693,
+      "pgid": 52693,
+      "start": "Tue Nov 24 14:30:59 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 52738,
+      "ppid": 52698,
+      "pgid": 52698,
+      "start": "Tue Nov 24 14:31:00 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper"
+    },
+    {
+      "pid": 52739,
+      "ppid": 52698,
+      "pgid": 52698,
+      "start": "Tue Nov 24 14:31:00 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper"
+    },
+    {
+      "pid": 52741,
+      "ppid": 52698,
+      "pgid": 52698,
+      "start": "Tue Nov 24 14:31:00 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer)"
+    },
+    {
+      "pid": 52746,
+      "ppid": 52693,
+      "pgid": 52693,
+      "start": "Tue Nov 24 14:31:00 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 52747,
+      "ppid": 52746,
+      "pgid": 52693,
+      "start": "Tue Nov 24 14:31:00 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 52806,
+      "ppid": 52693,
+      "pgid": 52693,
+      "start": "Tue Nov 24 14:31:04 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-settings-store-waits-hkO9Uo/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-settings-store-waits-hkO9Uo/stderr.log"
+}

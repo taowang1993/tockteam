@@ -5335,6 +5335,18 @@
         "sha256": "a0d612d75b848e9c16410fe68b66165b9cdfd78d94ed39870c840e3646d96724"
       },
       "observation": "The original offline no-view fixture reported its numbered subtitle before readiness and completed successfully in the same session across 16 installed command runs and eight appearances."
+    },
+    "first-party-settings-ten-host-readbacks": {
+      "tier": "first-party-settings-component",
+      "status": "verified-in-listed-scenes",
+      "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-settings-host-waits/proof.json",
+        "bytes": 6222,
+        "sha256": "ce582da9fad90bf4993deaa113051d289bcf7fb1abdb23a40978fbafcf2356f3"
+      },
+      "observation": "Ten original host-backed Settings predicates used production IPC and private stores with inert installation state."
     }
   },
   "clauses": [
@@ -18109,6 +18121,20 @@
       "appearances": 8,
       "originalPreviewPassed": false,
       "normalQuit": true
+    },
+    "settingsHostWaits": {
+      "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-settings-host-waits/proof.json",
+        "bytes": 6222,
+        "sha256": "ce582da9fad90bf4993deaa113051d289bcf7fb1abdb23a40978fbafcf2356f3"
+      },
+      "hostReadbacks": 10,
+      "firstAttemptHostReadbacks": 8,
+      "firstAttemptExit": 1,
+      "normalExit": 0,
+      "focusedWindows": 0,
+      "closedProfiles": 2
     }
   }
 }

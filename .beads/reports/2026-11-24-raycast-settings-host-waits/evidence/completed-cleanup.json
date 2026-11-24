@@ -1,0 +1,68 @@
+{
+  "originalTerminal": {
+    "code": 0,
+    "signal": null
+  },
+  "observedActors": 8,
+  "outer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-settings-reviewed-store-waits-vB6m9D/session.json",
+    "sha256": "e4b2c2f3aa9047dbc337fe80ddfa38bdb7b2bd38df51a42ddba03d1888c7193b"
+  },
+  "inner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/session-KGVbVw/result.json",
+    "sha256": "72f6dd09ecb96ea48ed32fd7e429070b0477e53946dd1f148834caa9a9c6ca1b"
+  },
+  "lease": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/session-KGVbVw-start.json",
+    "sha256": "a6c03505b1ae041072962814f54f768b8e8d95e4c9973205d7fa78eff89347b4"
+  },
+  "temporaryDirectoryLease": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-settings-reviewed-store-waits-vB6m9D/owned-temp.json",
+    "sha256": "0bc8645d18daa5d2711f433d4317bbb9a4490d0cf95ad2a7810a16ebe5b1d35d"
+  },
+  "normalQuit": {
+    "code": 0,
+    "signal": null
+  },
+  "groupRetired": true,
+  "profileRemoved": true,
+  "profileEntriesRemoved": 85,
+  "temporaryDirectoryRemoved": true,
+  "extraTemporaryEntriesRemoved": 0,
+  "unchangedRuntimeInputs": true,
+  "originalChecksPassed": true,
+  "retained": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/session-KGVbVw/result.json",
+      "sha256": "72f6dd09ecb96ea48ed32fd7e429070b0477e53946dd1f148834caa9a9c6ca1b"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/session-KGVbVw/progress.ndjson",
+      "sha256": "38173d819aba2bba37c8c10d903ba2ffb823e6b3dc528e6e50c023b22c8eb6f1"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/session-KGVbVw/settings-journal.json",
+      "sha256": "2c8a5ede0e38ac1b0dd07ed6c5ab50de74e26a452043dfc2529bb8d63155cf55"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/session-KGVbVw/settings-final-snapshot.json",
+      "sha256": "0d04208487d3b242e753195a6f37f191e31f163f8f7b9acc7d878fd46afa50bc"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/session-KGVbVw/quit-receipt.json",
+      "sha256": "50d99ff015ac07f19d7aea53abdef0c5092673ec59c788cf8079615aebc1e01d"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/session-KGVbVw/ready.json",
+      "sha256": "527de6a03e3705fa48d08f297036489c567246d557dcfa13f20cf00c745d92ef"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/session-KGVbVw/quit-request.json",
+      "sha256": "a6047b463af02ef7585e37d86227a40085ec1612ee6306d0bcbeed4898416aa2"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/session-KGVbVw/settings-saved-dark.png",
+      "sha256": "539d55639dfa23fc4b0bfa649335c51e98036e32b36810525f2bb543621dc71c"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schema": "launcher-settings-proof-build/v1",
+  "originalFixture": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/scripts/launcher-extension-settings-proof.mts",
+    "sha256": "7cb35c18f1b91cacaa3c7e18cb1fa1187598d7717b4b6945aba15015a0ac09cc"
+  },
+  "sourceRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow",
+  "stageRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/dsh-runtime",
+  "stageManifest": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/reviewed-stage-files.json",
+    "sha256": "c613d0dcaee1aa98f217094296290991c48b479c3cdc4d11021e5f3522d614e3"
+  },
+  "preload": {
+    "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/final-dist-cow/preload.cjs",
+    "sha256": "89a08da694448b83c70e4bd7e883a69242adfb100d56122e6569a2cff687758a",
+    "output": "preload.cjs"
+  },
+  "browserInputs": [
+    "settings-shell.js",
+    "fixture.js",
+    "react.js",
+    "react-dom.js",
+    "react-dom-client.js",
+    "jsx-runtime.js"
+  ],
+  "dshStyles": [
+    {
+      "path": "node_modules/.pnpm/node_modules/@deepseek-ai/dsh-web-frontend/dist/assets/index-b24khbeK.css",
+      "sha256": "9694138b84b0f07c6e1c29f34172b27865d1250a79001ec11ed6a4468bcd5923"
+    },
+    {
+      "path": "node_modules/.pnpm/node_modules/@deepseek-ai/dsh-web-frontend/dist/assets/vendor-BNsW4eBh.css",
+      "sha256": "9860041e810431da5a6b83e63f883ab8ff4fc49b4af3fc76681b46f778783a9f"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "settings-shell.js",
+      "bytes": 29514,
+      "sha256": "903bb84407104d5511f38eac13fc740ad147bab6a9c8d51bde52d90cfd996aff"
+    },
+    {
+      "path": "fixture.js",
+      "bytes": 611783,
+      "sha256": "4411a7dbd5a41a80c91b2f4ff8f5dff71261c5a2d093a32821e865d64603c7b6"
+    },
+    {
+      "path": "react.js",
+      "bytes": 13052,
+      "sha256": "a56c09dbb66bc98808f3cc94080f04add352bf578349f41442abced754f72a13"
+    },
+    {
+      "path": "react-dom.js",
+      "bytes": 233214,
+      "sha256": "8dad2425e398abde1862f1ab6e18e25c87b2df9d42b81532a7c00839224e1e9a"
+    },
+    {
+      "path": "react-dom-client.js",
+      "bytes": 3076,
+      "sha256": "bec4d767237cde9953edc6355cf7ffea344b2c597f0aaa27c6a0c509c643b582"
+    },
+    {
+      "path": "jsx-runtime.js",
+      "bytes": 3982,
+      "sha256": "f8273bf9deb09f8a52cc09be27b1ce6fdbddbc6073714f2da0b2f527a1146b6e"
+    },
+    {
+      "path": "style.css",
+      "bytes": 1847261,
+      "sha256": "e92c0fdfdb211cf65671bb60b0da0ac6892085d89bc7fe03c2abd064d067a8b5"
+    },
+    {
+      "path": "preload.cjs",
+      "bytes": 169054,
+      "sha256": "89a08da694448b83c70e4bd7e883a69242adfb100d56122e6569a2cff687758a"
+    },
+    {
+      "path": "main.mjs",
+      "bytes": 224537,
+      "sha256": "5b4739c171994692869c239f6535b573865e71588a87d2daaa151f3e6e174c20"
+    }
+  ],
+  "runtimeSessionEnv": "TOCKTEAM_SETTINGS_PROOF_SESSION",
+  "runtimeSessionFiles": [
+    "ready.json",
+    "quit-request.json",
+    "settings-final-snapshot.json",
+    "settings-journal.json",
+    "quit-receipt.json"
+  ]
+}

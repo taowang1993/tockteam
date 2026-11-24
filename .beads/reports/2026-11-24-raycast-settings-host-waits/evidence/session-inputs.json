@@ -1,0 +1,49 @@
+{
+  "inputs": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/reviewed-runtime-inputs-reviewed.json",
+    "sha256": "52b22f79e9baadcda30965e403684fb1377cb40dc2bb8ede847a8c105982a19f"
+  },
+  "assetsRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/build/ready-assets-reviewed",
+  "files": [
+    {
+      "name": "fixture.js",
+      "sha256": "4411a7dbd5a41a80c91b2f4ff8f5dff71261c5a2d093a32821e865d64603c7b6"
+    },
+    {
+      "name": "jsx-runtime.js",
+      "sha256": "f8273bf9deb09f8a52cc09be27b1ce6fdbddbc6073714f2da0b2f527a1146b6e"
+    },
+    {
+      "name": "main.mjs",
+      "sha256": "5b4739c171994692869c239f6535b573865e71588a87d2daaa151f3e6e174c20"
+    },
+    {
+      "name": "preload.cjs",
+      "sha256": "89a08da694448b83c70e4bd7e883a69242adfb100d56122e6569a2cff687758a"
+    },
+    {
+      "name": "react-dom-client.js",
+      "sha256": "bec4d767237cde9953edc6355cf7ffea344b2c597f0aaa27c6a0c509c643b582"
+    },
+    {
+      "name": "react-dom.js",
+      "sha256": "8dad2425e398abde1862f1ab6e18e25c87b2df9d42b81532a7c00839224e1e9a"
+    },
+    {
+      "name": "react.js",
+      "sha256": "a56c09dbb66bc98808f3cc94080f04add352bf578349f41442abced754f72a13"
+    },
+    {
+      "name": "settings-shell.js",
+      "sha256": "903bb84407104d5511f38eac13fc740ad147bab6a9c8d51bde52d90cfd996aff"
+    },
+    {
+      "name": "style.css",
+      "sha256": "e92c0fdfdb211cf65671bb60b0da0ac6892085d89bc7fe03c2abd064d067a8b5"
+    },
+    {
+      "name": "build-inputs.json",
+      "sha256": "07faefbdd495f9fc241f4fd648b1d0d7261d793d1effa57365fb27fd5c161589"
+    }
+  ]
+}

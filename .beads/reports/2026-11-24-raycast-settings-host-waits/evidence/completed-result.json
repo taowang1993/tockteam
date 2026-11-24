@@ -1,0 +1,518 @@
+{
+  "session": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/session-KGVbVw",
+  "input": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/reviewed-runtime-inputs-reviewed.json",
+    "sha256": "52b22f79e9baadcda30965e403684fb1377cb40dc2bb8ede847a8c105982a19f"
+  },
+  "assetSeal": "d422455133cf7554b1d6513f37044023ac3dfa9164f34c5bf82da8fc4a5c91c2",
+  "stages": [
+    {
+      "name": "open-settings",
+      "at": "2026-11-24T06:37:11.345Z"
+    },
+    {
+      "name": "built-in-tools-initial-state",
+      "ariaExpanded": false,
+      "at": "2026-11-24T06:37:12.116Z"
+    },
+    {
+      "name": "calculator-precision-4",
+      "kind": "host-store",
+      "observation": {
+        "id": "calculator-precision-4",
+        "expected": 4,
+        "actual": 4,
+        "passed": true
+      },
+      "at": "2026-11-24T06:37:12.559Z"
+    },
+    {
+      "name": "calculator-rejected-13",
+      "kind": "visible-error",
+      "passed": true,
+      "at": "2026-11-24T06:37:12.736Z"
+    },
+    {
+      "name": "calculator-precision-6",
+      "kind": "host-store",
+      "observation": {
+        "id": "calculator-precision-6",
+        "expected": 6,
+        "actual": 6,
+        "passed": true
+      },
+      "at": "2026-11-24T06:37:13.042Z"
+    },
+    {
+      "name": "uuid-formats-empty-array",
+      "kind": "host-store",
+      "observation": {
+        "id": "uuid-formats-empty-array",
+        "expected": [],
+        "actual": [],
+        "passed": true
+      },
+      "at": "2026-11-24T06:37:13.436Z"
+    },
+    {
+      "name": "google-translate-primary-zh-cn",
+      "kind": "host-store",
+      "observation": {
+        "id": "google-translate-primary-zh-cn",
+        "expected": "zh-CN",
+        "actual": "zh-CN",
+        "passed": true
+      },
+      "at": "2026-11-24T06:37:13.719Z"
+    },
+    {
+      "name": "google-translate-proxy-set",
+      "kind": "host-store",
+      "observation": {
+        "id": "google-translate-proxy-set",
+        "expected": "http://127.0.0.1:58309",
+        "actual": "http://127.0.0.1:58309",
+        "passed": true
+      },
+      "at": "2026-11-24T06:37:13.814Z"
+    },
+    {
+      "name": "google-translate-proxy-reset",
+      "kind": "host-store",
+      "observation": {
+        "id": "google-translate-proxy-reset",
+        "expected": "",
+        "actual": "",
+        "passed": true
+      },
+      "at": "2026-11-24T06:37:13.841Z"
+    },
+    {
+      "name": "google-translate-enabled",
+      "kind": "host-store",
+      "observation": {
+        "id": "google-translate-enabled",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      "at": "2026-11-24T06:37:13.922Z"
+    },
+    {
+      "name": "google-translate-explicit-save-de",
+      "kind": "host-store",
+      "observation": {
+        "id": "google-translate-explicit-save-de",
+        "expected": "de",
+        "actual": "de",
+        "passed": true
+      },
+      "at": "2026-11-24T06:37:14.090Z"
+    },
+    {
+      "name": "google-translate-screenshot",
+      "kind": "page-screenshot",
+      "passed": true,
+      "metadata": {
+        "width": 1512,
+        "height": 949,
+        "deviceScaleFactor": 2,
+        "layout": [
+          {
+            "tag": "HTML",
+            "width": 1512,
+            "scrollWidth": 1512
+          },
+          {
+            "tag": "BODY",
+            "width": 1512,
+            "scrollWidth": 1512
+          },
+          {
+            "tag": "DIV",
+            "width": 1512,
+            "scrollWidth": 1512
+          },
+          {
+            "tag": "NAV",
+            "width": 271,
+            "scrollWidth": 271
+          },
+          {
+            "tag": "DIV",
+            "width": 1176,
+            "scrollWidth": 1187
+          }
+        ],
+        "route": "/settings/tocklauncher/extensions",
+        "extensionId": "google-translate",
+        "mode": "Hidden Electron with Pinned DSH Settings Shell",
+        "colorScheme": "dark",
+        "skin": null,
+        "advancedExpanded": false,
+        "saved": true,
+        "scrollY": 0
+      },
+      "pngDimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "at": "2026-11-24T06:37:14.343Z"
+    },
+    {
+      "name": "kaomoji-display-mode-grid",
+      "kind": "host-store",
+      "observation": {
+        "id": "kaomoji-display-mode-grid",
+        "expected": "grid",
+        "actual": "grid",
+        "passed": true
+      },
+      "at": "2026-11-24T06:37:14.519Z"
+    },
+    {
+      "name": "can-i-use-default-query",
+      "kind": "host-store",
+      "observation": {
+        "id": "can-i-use-default-query",
+        "expected": "chrome 100,firefox 100",
+        "actual": "chrome 100,firefox 100",
+        "passed": true,
+        "reopen": {
+          "expectedDisplay": "chrome 100,firefox 100",
+          "actualDisplay": "chrome 100,firefox 100",
+          "expectedCanonical": "chrome 100,firefox 100",
+          "actualCanonical": "chrome 100,firefox 100"
+        }
+      },
+      "at": "2026-11-24T06:37:14.711Z"
+    },
+    {
+      "name": "complete",
+      "kind": "summary",
+      "observationCount": 10,
+      "observations": [
+        {
+          "id": "calculator-precision-4",
+          "expected": 4,
+          "actual": 4,
+          "passed": true
+        },
+        {
+          "id": "calculator-precision-6",
+          "expected": 6,
+          "actual": 6,
+          "passed": true
+        },
+        {
+          "id": "uuid-formats-empty-array",
+          "expected": [],
+          "actual": [],
+          "passed": true
+        },
+        {
+          "id": "google-translate-primary-zh-cn",
+          "expected": "zh-CN",
+          "actual": "zh-CN",
+          "passed": true
+        },
+        {
+          "id": "google-translate-proxy-set",
+          "expected": "http://127.0.0.1:58309",
+          "actual": "http://127.0.0.1:58309",
+          "passed": true
+        },
+        {
+          "id": "google-translate-proxy-reset",
+          "expected": "",
+          "actual": "",
+          "passed": true
+        },
+        {
+          "id": "google-translate-enabled",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "google-translate-explicit-save-de",
+          "expected": "de",
+          "actual": "de",
+          "passed": true
+        },
+        {
+          "id": "kaomoji-display-mode-grid",
+          "expected": "grid",
+          "actual": "grid",
+          "passed": true
+        },
+        {
+          "id": "can-i-use-default-query",
+          "expected": "chrome 100,firefox 100",
+          "actual": "chrome 100,firefox 100",
+          "passed": true,
+          "reopen": {
+            "expectedDisplay": "chrome 100,firefox 100",
+            "actualDisplay": "chrome 100,firefox 100",
+            "expectedCanonical": "chrome 100,firefox 100",
+            "actualCanonical": "chrome 100,firefox 100"
+          }
+        }
+      ],
+      "screenshotBytes": 245628,
+      "pngDimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "at": "2026-11-24T06:37:14.976Z"
+    }
+  ],
+  "unexpectedRequests": [],
+  "pageErrors": [],
+  "checksPassed": true,
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "remaining": null,
+  "failure": null,
+  "privateTemporaryDirectory": {
+    "path": "/private/tmp/tt-installed-actions-9iFXgy",
+    "dev": 16777234,
+    "ino": 690583686,
+    "uid": 501
+  },
+  "observations": [
+    {
+      "id": "calculator-precision-4",
+      "expected": 4,
+      "actual": 4,
+      "passed": true
+    },
+    {
+      "id": "calculator-precision-6",
+      "expected": 6,
+      "actual": 6,
+      "passed": true
+    },
+    {
+      "id": "uuid-formats-empty-array",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "google-translate-primary-zh-cn",
+      "expected": "zh-CN",
+      "actual": "zh-CN",
+      "passed": true
+    },
+    {
+      "id": "google-translate-proxy-set",
+      "expected": "http://127.0.0.1:58309",
+      "actual": "http://127.0.0.1:58309",
+      "passed": true
+    },
+    {
+      "id": "google-translate-proxy-reset",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "id": "google-translate-enabled",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "google-translate-explicit-save-de",
+      "expected": "de",
+      "actual": "de",
+      "passed": true
+    },
+    {
+      "id": "kaomoji-display-mode-grid",
+      "expected": "grid",
+      "actual": "grid",
+      "passed": true
+    },
+    {
+      "id": "can-i-use-default-query",
+      "expected": "chrome 100,firefox 100",
+      "actual": "chrome 100,firefox 100",
+      "passed": true,
+      "reopen": {
+        "expectedDisplay": "chrome 100,firefox 100",
+        "actualDisplay": "chrome 100,firefox 100",
+        "expectedCanonical": "chrome 100,firefox 100",
+        "actualCanonical": "chrome 100,firefox 100"
+      }
+    }
+  ],
+  "screenshot": {
+    "file": "settings-saved-dark.png",
+    "sha256": "539d55639dfa23fc4b0bfa649335c51e98036e32b36810525f2bb543621dc71c",
+    "bytes": 245628,
+    "metadata": {
+      "width": 1512,
+      "height": 949,
+      "deviceScaleFactor": 2,
+      "layout": [
+        {
+          "tag": "HTML",
+          "width": 1512,
+          "scrollWidth": 1512
+        },
+        {
+          "tag": "BODY",
+          "width": 1512,
+          "scrollWidth": 1512
+        },
+        {
+          "tag": "DIV",
+          "width": 1512,
+          "scrollWidth": 1512
+        },
+        {
+          "tag": "NAV",
+          "width": 271,
+          "scrollWidth": 271
+        },
+        {
+          "tag": "DIV",
+          "width": 1176,
+          "scrollWidth": 1187
+        }
+      ],
+      "route": "/settings/tocklauncher/extensions",
+      "extensionId": "google-translate",
+      "mode": "Hidden Electron with Pinned DSH Settings Shell",
+      "colorScheme": "dark",
+      "skin": null,
+      "advancedExpanded": false,
+      "saved": true,
+      "scrollY": 0,
+      "pngDimensions": {
+        "width": 3024,
+        "height": 1898
+      }
+    }
+  },
+  "processGroupRetired": true,
+  "stderr": [
+    "DevTools listening on ws://127.0.0.1:57538/devtools/browser/f0042da3-ccd0-4448-aff8-fd5fce326cb1",
+    "Error occurred in handler for 'launcher-window:settings:update': Error: TockLauncher settings operation failed",
+    "    at operationFailure (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/build/ready-assets-reviewed/main.mjs:2400:36)",
+    "    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/build/ready-assets-reviewed/main.mjs:2418:17"
+  ],
+  "stdout": [
+    "PROOF_READY"
+  ],
+  "mainFinal": {
+    "pid": 53054,
+    "reason": "acknowledged",
+    "request": {
+      "quit": true,
+      "pid": 53054
+    },
+    "origin": "http://127.0.0.1:57539",
+    "route": "http://127.0.0.1:57539/settings/tocklauncher/extensions",
+    "focusCount": 0,
+    "shownCount": 0,
+    "repository": {
+      "externalGrantStatus": "none",
+      "logs": [],
+      "missingSensitiveKeys": [
+        "extension[DeeplTranslator].apiKey"
+      ],
+      "recoveredArtifacts": [],
+      "recoveredSettings": false,
+      "settingsSource": "managed",
+      "values": {
+        "extension[Calculator].precision": 6,
+        "extension[UuidGenerator].searchResultFormats": []
+      }
+    },
+    "extensions": {
+      "google-translate": {
+        "extensionId": "google-translate",
+        "revision": "21e00d1cbb46bcf2a34818a365cfcf93fe521dacf3ee8334746820306b25d2f2",
+        "values": {
+          "langFrom": "auto",
+          "lang1": "de",
+          "lang2": "fr",
+          "autoInput": true,
+          "defaultAction": "copy",
+          "prioritizeCrossLanguage": false,
+          "proxy": ""
+        },
+        "state": {
+          "active": true,
+          "installed": true,
+          "enabled": true,
+          "candidateAvailable": true,
+          "candidateDigest": "",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digestApproved": true,
+          "hasPrevious": false,
+          "previewed": true,
+          "recovery": "",
+          "staged": false
+        },
+        "proxyRedacted": false
+      },
+      "kaomoji-search": {
+        "extensionId": "kaomoji-search",
+        "revision": "08f9134cfecf172575ab321ac847a1ca5ee31a87acc1d1cc4e29a929046ccba4",
+        "values": {
+          "displayMode": "grid",
+          "primaryAction": "paste-to-active-app"
+        },
+        "state": {
+          "active": true,
+          "installed": true,
+          "enabled": true,
+          "candidateAvailable": true,
+          "candidateDigest": "",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digestApproved": true,
+          "hasPrevious": false,
+          "previewed": true,
+          "recovery": "",
+          "staged": false
+        },
+        "proxyRedacted": false
+      },
+      "can-i-use": {
+        "extensionId": "can-i-use",
+        "revision": "07d8be8918056e1a05d3a22014106edd57c18baba7d963750bacf54a5cf55c30",
+        "values": {
+          "showReleaseDate": true,
+          "showPartialSupport": false,
+          "briefMode": false,
+          "defaultQuery": "chrome 100,firefox 100",
+          "path": "",
+          "environment": "production"
+        },
+        "state": {
+          "active": true,
+          "installed": true,
+          "enabled": true,
+          "candidateAvailable": true,
+          "candidateDigest": "",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digestApproved": true,
+          "hasPrevious": false,
+          "previewed": true,
+          "recovery": "",
+          "staged": false
+        },
+        "proxyRedacted": false
+      }
+    },
+    "unexpectedRequests": []
+  },
+  "inputFilesIntact": true,
+  "genericExecutableIntact": true
+}

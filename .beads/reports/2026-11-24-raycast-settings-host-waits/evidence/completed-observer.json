@@ -1,0 +1,88 @@
+{
+  "phase": "settings-reviewed-store-waits",
+  "configDigest": "f8b7546547a10d69085d04b014c95c6996b942378d9615ec987fb32115a596da",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/run-reviewed-component.mjs",
+  "workerSha256": "3b3efdc8d22f04fa9b9a978dfa8fc178e094d17b48e4964764f971586868958b",
+  "arguments": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/binding-settings-reviewed-store-waits.json",
+    "d422455133cf7554b1d6513f37044023ac3dfa9164f34c5bf82da8fc4a5c91c2"
+  ],
+  "started": "2026-11-24T06:37:10.526Z",
+  "ended": "2026-11-24T06:37:15.361Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-settings-reviewed-store-waits-vB6m9D",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tt-installed-actions-9iFXgy",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 8,
+  "actors": [
+    {
+      "pid": 53049,
+      "ppid": 53040,
+      "pgid": 53049,
+      "start": "Tue Nov 24 14:37:10 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 53054,
+      "ppid": 53049,
+      "pgid": 53054,
+      "start": "Tue Nov 24 14:37:10 2026",
+      "program": "(Electron)"
+    },
+    {
+      "pid": 53056,
+      "ppid": 53054,
+      "pgid": 53054,
+      "start": "Tue Nov 24 14:37:10 2026",
+      "program": "(Electron Helper)"
+    },
+    {
+      "pid": 53057,
+      "ppid": 53054,
+      "pgid": 53054,
+      "start": "Tue Nov 24 14:37:10 2026",
+      "program": "(Electron Helper)"
+    },
+    {
+      "pid": 53061,
+      "ppid": 53054,
+      "pgid": 53054,
+      "start": "Tue Nov 24 14:37:11 2026",
+      "program": "(Electron Helper )"
+    },
+    {
+      "pid": 53062,
+      "ppid": 53049,
+      "pgid": 53049,
+      "start": "Tue Nov 24 14:37:11 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 53063,
+      "ppid": 53062,
+      "pgid": 53049,
+      "start": "Tue Nov 24 14:37:11 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 53101,
+      "ppid": 53049,
+      "pgid": 53049,
+      "start": "Tue Nov 24 14:37:13 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-settings-reviewed-store-waits-vB6m9D/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-settings-reviewed-store-waits-vB6m9D/stderr.log"
+}

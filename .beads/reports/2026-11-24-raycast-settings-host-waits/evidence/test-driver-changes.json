@@ -1,0 +1,27 @@
+{
+  "build": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/build/prepare-corrected-capture.mjs",
+    "sha256": "521aafcf2d5ee31f1e036a5aed79089e55a9185e52df5c8bd56086b6a7c5201b"
+  },
+  "interaction": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/interaction/settings-waits-original-capture.mjs",
+    "sha256": "9550463031beb4d81b3f847f50d6e5769484b6fe3488ac4fedffb2d4f45632af"
+  },
+  "updatedInput": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/reviewed-build-input-reviewed.json",
+    "sha256": "9314b5f85f4894e5953dc0d3ab8aff5bb08ae3fced3e5c95c763a6e865bebe11"
+  },
+  "runtime": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/reviewed-runtime-inputs-reviewed.json",
+    "sha256": "52b22f79e9baadcda30965e403684fb1377cb40dc2bb8ede847a8c105982a19f"
+  },
+  "runner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/run-reviewed-component.mjs",
+    "sha256": "3b3efdc8d22f04fa9b9a978dfa8fc178e094d17b48e4964764f971586868958b"
+  },
+  "binder": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/bind-reviewed-component.mjs",
+    "sha256": "b9b3d3ac50da7c7206c2b1f77362bfa095c1b663cc71ce30d96d82ebc078d4f8"
+  },
+  "assets": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/build/ready-assets-reviewed"
+}

@@ -1,0 +1,40 @@
+{
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "sourceRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow",
+  "sourceFilesVerified": 2167,
+  "stageManifest": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/reviewed-stage-files.json",
+    "sha256": "c613d0dcaee1aa98f217094296290991c48b479c3cdc4d11021e5f3522d614e3"
+  },
+  "input": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/reviewed-build-input-reviewed.json",
+    "sha256": "9314b5f85f4894e5953dc0d3ab8aff5bb08ae3fced3e5c95c763a6e865bebe11"
+  },
+  "electron": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron",
+    "sha256": "03e1f18f7d123bab134f38686759010e0f4c76d5d185704714696f0304cf059f"
+  },
+  "bundle": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app",
+  "genericRuntime": {
+    "schemaVersion": 1,
+    "sha256": "314d5fa34d410416d47c7dc4df09b4a1c4222f19b478b9b771c4921b9d22e9f9",
+    "files": 258,
+    "directories": 310,
+    "symlinks": 14,
+    "bytes": 280001965
+  },
+  "preload": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/final-dist-cow/preload.cjs",
+    "sha256": "89a08da694448b83c70e4bd7e883a69242adfb100d56122e6569a2cff687758a"
+  },
+  "playwright": {
+    "path": "/Users/taowang/Library/pnpm/store/v11/links/@playwright/cli/0.1.23/a4b36c5189e958916fbcb33a8a1a079310085d463dfa5f423e04dc63ff907422/node_modules/@playwright/cli/package.json",
+    "sha256": "9a1c812beb461e49868a66e828064aafc8478d4c7c5223de662c846306999f8a"
+  },
+  "signedFile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+  "packageDigest": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+  "interaction": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/settings-waits.noindex-8wFsXQ/interaction/settings-waits-original-capture.mjs",
+    "sha256": "9550463031beb4d81b3f847f50d6e5769484b6fe3488ac4fedffb2d4f45632af"
+  }
+}
