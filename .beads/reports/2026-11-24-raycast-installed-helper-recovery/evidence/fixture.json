@@ -1,0 +1,48 @@
+{
+  "files": [
+    {
+      "relative": "assets/approved-helper",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/fixture/assets/approved-helper",
+      "mode": 448,
+      "bytes": 33568,
+      "sha256": "24c03a4d4eb4961f639a1d7883e9df4780ac145a8a211670cc789f9b2e9924d3"
+    },
+    {
+      "relative": "assets/private-data.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/fixture/assets/private-data.json",
+      "mode": 384,
+      "bytes": 77,
+      "sha256": "9e4cced1a07e1334e9748ede26e51e7e8e0b3f7b57f932c23b96e76570bbb684"
+    },
+    {
+      "relative": "assets/retained-swift",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/fixture/assets/retained-swift",
+      "mode": 448,
+      "bytes": 552064,
+      "sha256": "2890a07883b18553e8126fd557e8a940a57d6849083e1e0ed5268aee88fbb955"
+    },
+    {
+      "relative": "lifecycle/install-marker.js",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/fixture/lifecycle/install-marker.js",
+      "mode": 384,
+      "bytes": 248,
+      "sha256": "43a8b1b0fa3f20937cb45a5f64c8d81d78b31e3c3121df8337695a5dc942d08a"
+    },
+    {
+      "relative": "package.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/fixture/package.json",
+      "mode": 384,
+      "bytes": 316,
+      "sha256": "de29c2b18359bd77beb4fa3335903396aa83f817705c047541a906564efa4c2f"
+    },
+    {
+      "relative": "show.js",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/fixture/show.js",
+      "mode": 384,
+      "bytes": 11299,
+      "sha256": "5a018f96e6cb9d857d7fc608637e56d2bb5db2674c15b05c8b94460e5dff36cd"
+    }
+  ],
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/fixture",
+  "helperExecuted": false
+}

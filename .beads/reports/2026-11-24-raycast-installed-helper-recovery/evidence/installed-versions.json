@@ -1,0 +1,26 @@
+{
+  "identity": {
+    "extensionId": "owned-helper-recovery",
+    "command": "show",
+    "title": "Check Extension Helper",
+    "installationId": "c072d23200d61d8c70c2a4cefc074600258ec337f42fd2edee4788ef312cbbfa",
+    "digest": "733fdd1f70c85f3b4965d8b9eda44825974a4710aa9170d7cc3f94d34a6ac604",
+    "previousDigest": "a516645214c9c11b10c8000347fd88be22c1f13ac5e39b208fd8205c9b324f4b"
+  },
+  "initial": {
+    "installed": true,
+    "enabled": true,
+    "currentDigest": "733fdd1f70c85f3b4965d8b9eda44825974a4710aa9170d7cc3f94d34a6ac604",
+    "previousDigest": "a516645214c9c11b10c8000347fd88be22c1f13ac5e39b208fd8205c9b324f4b",
+    "storageSha256": "9823b0f056e482766832ed897b532cb9f7fafb979b17ea89a56752c825211dd2",
+    "savedValue": "Saved before update 李",
+    "lifecycleMarkerPresent": false
+  },
+  "installer": {
+    "entry": "src/user-raycast-catalog.ts",
+    "pinnedFiles": 101,
+    "productCommit": "a8a7f128be3afcb9b0b3f732f008912882d3ae08"
+  },
+  "noCommandLaunched": true,
+  "ownedSmokeRootRemoved": true
+}

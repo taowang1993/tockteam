@@ -1,0 +1,65 @@
+{
+  "source": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/approved-helper.c",
+    "bytes": 658,
+    "sha256": "a4c57ee3e94fc9c40dd4c34a9b3fafce69a450c7254fe03b95436e2b0408eacf",
+    "mode": 420
+  },
+  "build": {
+    "tool": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+    "args": [
+      "-isysroot",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+      "-arch",
+      "arm64",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/approved-helper.c",
+      "-o",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/fixture/assets/approved-helper"
+    ],
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "architecture": {
+    "tool": "/usr/bin/file",
+    "args": [
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/fixture/assets/approved-helper"
+    ],
+    "status": 0,
+    "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/fixture/assets/approved-helper: Mach-O 64-bit executable arm64",
+    "stderr": ""
+  },
+  "helper": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/fixture/assets/approved-helper",
+    "bytes": 33568,
+    "sha256": "24c03a4d4eb4961f639a1d7883e9df4780ac145a8a211670cc789f9b2e9924d3",
+    "mode": 448
+  },
+  "retainedSwift": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/fixture/assets/retained-swift",
+    "bytes": 552064,
+    "sha256": "2890a07883b18553e8126fd557e8a940a57d6849083e1e0ed5268aee88fbb955",
+    "mode": 448
+  },
+  "originalSwift": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/owned-swift-fixture.noindex-HnScxs/run/output/assets/compiled_raycast_swift/swift",
+    "bytes": 552064,
+    "sha256": "2890a07883b18553e8126fd557e8a940a57d6849083e1e0ed5268aee88fbb955",
+    "mode": 493
+  },
+  "originalReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/owned-swift-fixture.noindex-HnScxs/run/result.json",
+    "bytes": 4734,
+    "sha256": "0e75d354853d7efdc4d193b590586375ddfc90087ad98f9832ad8ad10dd1a395",
+    "mode": 384
+  },
+  "compilerTool": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+  "helperExecuted": false,
+  "swiftExecuted": false,
+  "completedAt": "2026-11-24T04:13:49.077Z"
+}

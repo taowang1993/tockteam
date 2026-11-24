@@ -1,0 +1,25 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/installed-owned-helper-media-contract-diagnostic-labels/transition.noindex/result.json",
+  "resultSHA256": "24b5950acd39751983199ede241b50dc8802fcf651b4a60607f0a39b28d96ef9",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-installed-owned-helper-media-gnQh4o/session.json",
+  "outerSHA256": "49a7fe294848dcf51013046e428491c10654a653f2f3aa9c6f9980650dc6a47f",
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 251,
+  "observedInside": 60,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1410,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/installed-owned-helper-media-contract-diagnostic-labels/transition.noindex",
+  "images": [
+    "approved-helper-success.png",
+    "approved-helper-diagnostic.png"
+  ]
+}

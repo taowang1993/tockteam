@@ -1,0 +1,123 @@
+{
+  "completedAfterOriginalProcessExit": true,
+  "originalSession": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-installed-owned-helper-media-gnQh4o/session.json",
+  "originalSessionSha256": "49a7fe294848dcf51013046e428491c10654a653f2f3aa9c6f9980650dc6a47f",
+  "originalAggregatePassed": false,
+  "originalObserverError": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Error: Approved helper failure path produced the expected exit status 23.'\n- 'Approved helper failure path produced the expected exit status 23.'",
+  "visibleError": "Error: Approved helper failure path produced the expected exit status 23.",
+  "childWitness": "890:Tue Nov 24 12:34:20 2026",
+  "receipts": [
+    {
+      "phase": "success",
+      "sha256": "3875f48e6cd326c9adaecb4af3cfca19c9f02a773d2fa89f845be7f7ef143b01",
+      "bytes": 875,
+      "receipt": {
+        "schema": "owned-helper-install-proof/v1",
+        "phase": "success",
+        "extensionId": "owned-helper-recovery",
+        "command": "show",
+        "helperSha256": "24c03a4d4eb4961f639a1d7883e9df4780ac145a8a211670cc789f9b2e9924d3",
+        "privateDataSha256": "9e4cced1a07e1334e9748ede26e51e7e8e0b3f7b57f932c23b96e76570bbb684",
+        "mode": "success",
+        "expectedStatus": 0,
+        "actualStatus": 0,
+        "childPid": 892,
+        "childParentPid": 890,
+        "stdout": "OWNED_HELPER_RESULT|success|pid=892|ppid=890|arg=helper-李\n",
+        "storageKey": "owned-helper-recovery.initialized.v1",
+        "storageValue": "Approved Helper Ready | helper-李",
+        "retainedSdkAsset": {
+          "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6qinRv/transition.noindex/user-data/tmp/tockteam-user-raycast-qjTcRc/source/assets/retained-swift",
+          "sha256": "2890a07883b18553e8126fd557e8a940a57d6849083e1e0ed5268aee88fbb955",
+          "size": 552064,
+          "mode": "0700"
+        },
+        "checksPassed": true
+      }
+    },
+    {
+      "phase": "expected-failure",
+      "sha256": "a7db8d997bec636e0da6f6e71dc9938221e54bc44570e4060fa117d28f113364",
+      "bytes": 582,
+      "receipt": {
+        "schema": "owned-helper-install-proof/v1",
+        "phase": "expected-failure",
+        "extensionId": "owned-helper-recovery",
+        "command": "show",
+        "helperSha256": "24c03a4d4eb4961f639a1d7883e9df4780ac145a8a211670cc789f9b2e9924d3",
+        "privateDataSha256": "9e4cced1a07e1334e9748ede26e51e7e8e0b3f7b57f932c23b96e76570bbb684",
+        "mode": "failure",
+        "expectedStatus": 23,
+        "actualStatus": 23,
+        "childPid": 918,
+        "childParentPid": 890,
+        "stdout": "OWNED_HELPER_RESULT|failure|pid=918|ppid=890|arg=helper-李\n",
+        "storageKey": "owned-helper-recovery.initialized.v1",
+        "storageValue": "Approved Helper Ready | helper-李",
+        "checksPassed": true
+      }
+    }
+  ],
+  "currentDigest": "733fdd1f70c85f3b4965d8b9eda44825974a4710aa9170d7cc3f94d34a6ac604",
+  "previousDigest": "a516645214c9c11b10c8000347fd88be22c1f13ac5e39b208fd8205c9b324f4b",
+  "installed": true,
+  "enabled": true,
+  "assets": [
+    {
+      "snapshot": "current",
+      "asset": "assets/approved-helper",
+      "sha256": "24c03a4d4eb4961f639a1d7883e9df4780ac145a8a211670cc789f9b2e9924d3",
+      "mode": "700",
+      "bytes": 33568
+    },
+    {
+      "snapshot": "current",
+      "asset": "assets/private-data.json",
+      "sha256": "9e4cced1a07e1334e9748ede26e51e7e8e0b3f7b57f932c23b96e76570bbb684",
+      "mode": "600",
+      "bytes": 77
+    },
+    {
+      "snapshot": "current",
+      "asset": "assets/retained-swift",
+      "sha256": "2890a07883b18553e8126fd557e8a940a57d6849083e1e0ed5268aee88fbb955",
+      "mode": "700",
+      "bytes": 552064
+    },
+    {
+      "snapshot": "previous",
+      "asset": "assets/approved-helper",
+      "sha256": "24c03a4d4eb4961f639a1d7883e9df4780ac145a8a211670cc789f9b2e9924d3",
+      "mode": "700",
+      "bytes": 33568
+    },
+    {
+      "snapshot": "previous",
+      "asset": "assets/private-data.json",
+      "sha256": "9e4cced1a07e1334e9748ede26e51e7e8e0b3f7b57f932c23b96e76570bbb684",
+      "mode": "600",
+      "bytes": 77
+    },
+    {
+      "snapshot": "previous",
+      "asset": "assets/retained-swift",
+      "sha256": "2890a07883b18553e8126fd557e8a940a57d6849083e1e0ed5268aee88fbb955",
+      "mode": "700",
+      "bytes": 552064
+    }
+  ],
+  "savedData": {
+    "version": 1,
+    "values": {
+      "previous-version-test": "Saved before update 李",
+      "owned-helper-recovery.initialized.v1": "Approved Helper Ready | helper-李"
+    }
+  },
+  "storageShaBefore": "86c3361bbdcb9fb5053b2821c04fcc99b39cc089a29f2acde2b9b292592ebec0",
+  "storageShaAfterFailure": "86c3361bbdcb9fb5053b2821c04fcc99b39cc089a29f2acde2b9b292592ebec0",
+  "lifecycleMarkers": 0,
+  "verifiedMarkerRoots": 5,
+  "commandRetired": true,
+  "originalActors": 251,
+  "remaining": 0
+}

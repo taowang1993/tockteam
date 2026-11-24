@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 115,
-    "clausesWithBoundInstalledScene": 110
+    "clausesWithBoundDesktopScene": 118,
+    "clausesWithBoundInstalledScene": 113
   },
   "sourceGate": {
     "merged": {
@@ -5276,6 +5276,22 @@
         "sha256": "bfc63914d560a73fd352949d591635fde21034074c91c134b77f84fd276ed209"
       },
       "observation": "The installed launcher fetched public extension source, showed the declared license and source revision, and matched the staged digest. Approval, build, install and execution were outside this run."
+    },
+    "installed-helper-success-and-failure-a8a7": {
+      "tier": "installed",
+      "status": "verified-in-listed-scenes",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        117,
+        118,
+        119
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-helper-recovery/proof.json",
+        "bytes": 4131,
+        "sha256": "ec1aa8ae6b77a1d86110676eb464cbbd3bb02dd1203cb3addbb18e98062d41b1"
+      },
+      "observation": "The signed Mac launcher ran the approved first-party executable through its extension worker. Exit codes 0 and 23, asset identity and permissions, the previous version, existing LocalStorage and the absence of installation-hook markers were verified."
     }
   },
   "clauses": [
@@ -13984,12 +14000,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-helper-success-and-failure-a8a7"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-helper-success-and-failure-a8a7"
+        ]
       },
       "otherReceipts": [
         "retained-swift-sdk-9887"
@@ -14052,12 +14072,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-helper-success-and-failure-a8a7"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-helper-success-and-failure-a8a7"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -14118,12 +14142,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-helper-success-and-failure-a8a7"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-helper-success-and-failure-a8a7"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -17840,7 +17868,8 @@
           "installed-loopback-node-runtime-a8a7",
           "installed-public-service-stubs-a8a7",
           "installed-native-trash-current-and-legacy",
-          "installed-public-source-prepare-a8a7"
+          "installed-public-source-prepare-a8a7",
+          "installed-helper-success-and-failure-a8a7"
         ],
         "normalInstalledLaunchVerified": true,
         "sourceTests": {
@@ -17973,6 +18002,20 @@
       "approved": false,
       "built": false,
       "extensionExecuted": false
+    },
+    "installedHelperRecovery": {
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-helper-recovery/proof.json",
+        "bytes": 4131,
+        "sha256": "ec1aa8ae6b77a1d86110676eb464cbbd3bb02dd1203cb3addbb18e98062d41b1"
+      },
+      "statuses": [
+        0,
+        23
+      ],
+      "confirmedAfterFailure": true,
+      "originalAggregatePassed": false
     }
   }
 }

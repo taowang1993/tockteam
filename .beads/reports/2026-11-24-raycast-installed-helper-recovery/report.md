@@ -1,0 +1,9 @@
+# Installed Extension Helper and Saved Data
+
+TockLauncher build a8a7f128 ran the approved first-party arm64 helper twice. The success action returned 0. The deliberate failure returned 23 and displayed the expected error. Both subprocesses reported the installed extension worker as their parent and received the same Unicode argument. [Helper actions](evidence/helper-actions.json) · [Success screenshot](images/approved-helper-success.png) · [Failure screenshot](images/approved-helper-diagnostic.png)
+
+The current version stayed enabled. The current and previous versions kept their reviewed digests, both executable assets retained mode 0700, and the data file retained mode 0600. LocalStorage contained both the value saved before the update and the command’s value. Its bytes matched the snapshot taken before the failure. The installation hook left no marker in the five checked source and catalog locations. The historic 552,064-byte Swift asset was read and hashed. [Saved state](evidence/saved-state.json) · [Version preparation](evidence/installed-versions.json) · [Asset manifest](evidence/fixture.json)
+
+The original recorder exited 1 because it expected the message without its displayed Error: prefix. Its sibling image check stopped at a duplicated title before opening the command. The error screenshot, two original helper receipts and a separate read of the stopped app’s profile establish the helper results. All 251 observed processes exited. Cleanup removed the temporary app, private profile and temporary directory. The app started with zero focused windows. [Original run](evidence/original-run.json) · [Cleanup](evidence/cleanup.json)
+
+The C helper was compiled with the local macOS SDK after a first compile could not locate the standard headers. The broader build-failure case and release acceptance remain open. [Compiler](evidence/compiler.json) · [Evidence index](proof.json)

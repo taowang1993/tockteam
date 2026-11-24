@@ -1,0 +1,43 @@
+{
+  "schema": "held-detail-image-proof/v1",
+  "checksPassed": false,
+  "identity": {
+    "installationId": "legacy",
+    "extensionId": "held-detail-image-proof",
+    "command": "show",
+    "title": "Held Detail Image Proof",
+    "digest": "936e14625af0c4e4818db629c6f7931d694f790ca77849323213020322976960",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "cb2192c506386cf557f64f669c0718595a4b5be693a4f4747c91fb7a050245ad",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 477
+    },
+    "fixtureDigest": "a1bdfcd31f42772f2c2de5dc04634070bccec99764b41c9ecb72b83c61dc898c",
+    "imageURL": "http://127.0.0.1:61781/36292248c5c82ce37569b7cf3a2f4e2d6514125094030e48.png"
+  },
+  "request": null,
+  "responseHeadersSent": null,
+  "responseBodyBytes": null,
+  "responseFinished": null,
+  "abortBeforeCleanup": false,
+  "fallbackVisible": null,
+  "pageRequests": [],
+  "children": [],
+  "childWitnesses": [],
+  "childRetired": false,
+  "pendingAccessibleName": null,
+  "requestSource": "command-worker fetch; no renderer-page HTTP request",
+  "serverClosedByScene": true,
+  "capture": null,
+  "captureOmittedReason": "The pending worker image has not been delivered to the renderer for decoding.",
+  "failure": "locator.waitFor: Error: strict mode violation: locator('[data-result-id=\"user-raycast:legacy:show\"]').getByText('Held Detail Image Proof', { exact: true }) resolved to 2 elements:\n    1) <strong class=\"min-w-0 max-w-[42%] shrink-0 truncate text-[13px] font-medium tracking-[0.004em]\">Held Detail Image Proof</strong> aka getByRole('option', { name: 'Held Detail Image Proof Held' })\n    2) <span class=\"min-w-0 flex-1 truncate text-xs font-medium text-[var(--dsw-alias-label-secondary,CanvasText)]\">Held Detail Image Proof</span> aka getByRole('option', { name: 'Held Detail Image Proof Held' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-result-id=\"user-raycast:legacy:show\"]').getByText('Held Detail Image Proof', { exact: true }) to be visible\u001b[22m\n\n    at runHeldDetailImageProof (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/held-detail-image.noindex-38fc6e5e/held-detail-image-proof-scene.mjs:156:20)\n    at Object.observeOwnedChecks (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/installed-helpers-and-media.mjs:60:21)\n    at capture (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-owned-helper-media.mjs:1634:32)\n    at superviseMainDisplayCapture (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-owned-helper-media.mjs:1255:5)",
+  "server": {
+    "closed": true,
+    "closeStartedAt": "2026-11-24T04:34:22.806Z",
+    "requests": [],
+    "openSockets": 0
+  }
+}

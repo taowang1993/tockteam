@@ -1,0 +1,17 @@
+{
+  "helper": null,
+  "image": null,
+  "children": [],
+  "failures": [
+    {
+      "scene": "helper",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Error: Approved helper failure path produced the expected exit status 23.'\n- 'Approved helper failure path produced the expected exit status 23.'\n\n    at observeApprovedHelper (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/observe-approved-helper.mjs:220:12)\n    at Object.observeOwnedChecks [as run] (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/installed-helpers-and-media.mjs:49:22)\n    at capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-owned-helper-media.mjs:1634:32)\n    at superviseMainDisplayCapture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-owned-helper-media.mjs:1255:5)"
+    },
+    {
+      "scene": "image",
+      "error": "locator.waitFor: Error: strict mode violation: locator('[data-result-id=\"user-raycast:legacy:show\"]').getByText('Held Detail Image Proof', { exact: true }) resolved to 2 elements:\n    1) <strong class=\"min-w-0 max-w-[42%] shrink-0 truncate text-[13px] font-medium tracking-[0.004em]\">Held Detail Image Proof</strong> aka getByRole('option', { name: 'Held Detail Image Proof Held' })\n    2) <span class=\"min-w-0 flex-1 truncate text-xs font-medium text-[var(--dsw-alias-label-secondary,CanvasText)]\">Held Detail Image Proof</span> aka getByRole('option', { name: 'Held Detail Image Proof Held' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-result-id=\"user-raycast:legacy:show\"]').getByText('Held Detail Image Proof', { exact: true }) to be visible\u001b[22m\n\n    at runHeldDetailImageProof (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/held-detail-image.noindex-38fc6e5e/held-detail-image-proof-scene.mjs:156:20)\n    at Object.observeOwnedChecks (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/installed-helpers-and-media.mjs:60:21)\n    at capture (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-owned-helper-media.mjs:1634:32)\n    at superviseMainDisplayCapture (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-owned-helper-media.mjs:1255:5)"
+    }
+  ],
+  "checksPassed": false,
+  "serverClosed": true
+}

@@ -13,6 +13,8 @@ TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively por
 
 ## Product Boundary
 
+The approved helper returned 0 and 23 through the installed worker. The current and previous versions and saved data survived the failure. Of 131 clauses, 118 have desktop observations and 113 have installed observations. [Helper verification](../../.beads/reports/2026-11-24-raycast-installed-helper-recovery/report.md)
+
 The installed launcher fetched 25 Kaomoji Search files and matched the displayed revision and digest to the saved source. Building remained disabled pending review. Of 131 clauses, 115 have Mac desktop observations and 110 have installed observations. [Public source check](../../.beads/reports/2026-11-24-raycast-installed-public-source-review/report.md)
 
 The current and legacy Trash actions each moved one test file and acknowledged it in the installed app. The two original destinations are available for Finder Put Back. The three-item batch and recovery are still open. [Native Trash actions](../../.beads/reports/2026-11-24-raycast-finder-trash-actions/report.md)

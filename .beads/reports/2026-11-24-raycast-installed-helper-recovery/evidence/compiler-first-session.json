@@ -1,0 +1,36 @@
+{
+  "phase": "build-owned-native-helper",
+  "configDigest": "8e487cf5965bc3541517587197f6631b6d7a357d682d4be4257f0e118e4229e8",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/selected-helper-install.noindex-WcSfTK/build-first-party-helper.mjs",
+  "workerSha256": "38174cc01fc792269c88e0cc7ba6c09a15f8da9c1c38ec7996644b8179e2680e",
+  "arguments": [],
+  "started": "2026-11-24T04:13:27.199Z",
+  "ended": "2026-11-24T04:13:27.545Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-build-owned-native-helper-E0Hjks",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-build-owned-native-helper-E0Hjks/tmp",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 92893,
+      "ppid": 92884,
+      "pgid": 92893,
+      "start": "Tue Nov 24 12:13:27 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-build-owned-native-helper-E0Hjks/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-build-owned-native-helper-E0Hjks/stderr.log"
+}

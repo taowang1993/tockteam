@@ -1,0 +1,110 @@
+{
+  "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "scope": "The signed Mac launcher ran the approved first-party executable through its extension worker. Exit codes 0 and 23, asset identity and permissions, the previous version, existing LocalStorage and the absence of installation-hook markers were verified.",
+  "verifiedInListedScenes": true,
+  "clauses": [
+    117,
+    118,
+    119
+  ],
+  "originalAggregatePassed": false,
+  "checks": {
+    "statuses": [
+      0,
+      23
+    ],
+    "current": "733fdd1f70c85f3b4965d8b9eda44825974a4710aa9170d7cc3f94d34a6ac604",
+    "previous": "a516645214c9c11b10c8000347fd88be22c1f13ac5e39b208fd8205c9b324f4b",
+    "storage": "86c3361bbdcb9fb5053b2821c04fcc99b39cc089a29f2acde2b9b292592ebec0",
+    "markerCount": 0,
+    "commandWorker": "890:Tue Nov 24 12:34:20 2026",
+    "retainedSwiftAssetExecuted": false,
+    "imageDelivered": false
+  },
+  "sourceEvidence": {
+    "original-run": {
+      "path": "evidence/original-run.json",
+      "bytes": 31038,
+      "sha256": "24b5950acd39751983199ede241b50dc8802fcf651b4a60607f0a39b28d96ef9"
+    },
+    "supervisor": {
+      "path": "evidence/supervisor.json",
+      "bytes": 40814,
+      "sha256": "49a7fe294848dcf51013046e428491c10654a653f2f3aa9c6f9980650dc6a47f"
+    },
+    "helper-actions": {
+      "path": "evidence/helper-actions.json",
+      "bytes": 6308,
+      "sha256": "339299e48a048241b8530da91737b97bb2af8d61ee85398a80cb5ee47e27bf4e"
+    },
+    "first-image-attempt": {
+      "path": "evidence/first-image-attempt.json",
+      "bytes": 3212,
+      "sha256": "5b54cdc837dee7532c4f387ac4fa3b6543181a5536718dde00db603b77bc8fcc"
+    },
+    "combined-result": {
+      "path": "evidence/combined-result.json",
+      "bytes": 3404,
+      "sha256": "3b3b7fc7a955874beb22359d70c596e9435b29a618739e423e5a5ad497840de5"
+    },
+    "cleanup": {
+      "path": "evidence/cleanup.json",
+      "bytes": 1231,
+      "sha256": "3adf29eeb47aca34b6b0425e7e26de342b29b7aa96d2ac2f98d07ce743424452"
+    },
+    "saved-state": {
+      "path": "evidence/saved-state.json",
+      "bytes": 4957,
+      "sha256": "6a276051eea16ae6b5404857e1c21f5c39127158885fddbb9e2852f8efc65646"
+    },
+    "fixture": {
+      "path": "evidence/fixture.json",
+      "bytes": 2343,
+      "sha256": "5c844adec4461c8d20d0b2ea635afb1424ee973431d1ddb18e7e8dd91a1e724c"
+    },
+    "compiler": {
+      "path": "evidence/compiler.json",
+      "bytes": 3000,
+      "sha256": "91a4c66259e9ce44d627b3745641dd993e09b58d6b48f7eeae52f3e3c8297f78"
+    },
+    "installed-versions": {
+      "path": "evidence/installed-versions.json",
+      "bytes": 1020,
+      "sha256": "197a449845b094467b8c6878797faa6ceb8b9f6390d70b52871c1e0a4313c42f"
+    },
+    "compiler-cleanup": {
+      "path": "evidence/compiler-cleanup.json",
+      "bytes": 618,
+      "sha256": "11c7ab5dd23e20ff8442a3cf236449bc6e48a2b35f322ffc18f6e42fb02d64a7"
+    },
+    "compiler-first-session": {
+      "path": "evidence/compiler-first-session.json",
+      "bytes": 1636,
+      "sha256": "5a4129dd4d936d49292f9afedd7953fcb60f498054bc02b6889c657f2e0480c3"
+    },
+    "compiler-completed-session": {
+      "path": "evidence/compiler-completed-session.json",
+      "bytes": 1642,
+      "sha256": "c12589452d487c1b1641aa7e9bbedab0fbe36adaa0161194f25da9a5a3ce2e14"
+    }
+  },
+  "screenshots": [
+    {
+      "path": "images/approved-helper-success.png",
+      "sha256": "70e91344ab96e7abde6a651f6529a5199e5f458cd9aa26562d2a9b690e5073f4",
+      "bytes": 483400
+    },
+    {
+      "path": "images/approved-helper-diagnostic.png",
+      "sha256": "5d5c438db9904938879c6a3997f2cd5fa34bc684b20b3f6fd495215965ce62d6",
+      "bytes": 478636
+    }
+  ],
+  "observedActors": 251,
+  "remaining": 0,
+  "qualifications": [
+    "The first recorder omitted the displayed Error: prefix. The saved state was verified independently after the process exited, before private-profile cleanup.",
+    "The separate image command was not opened in this run. Its command and extension labels shared the same text.",
+    "Swift asset identity was checked passively. Public source build failure and full requirement acceptance remain open."
+  ]
+}
