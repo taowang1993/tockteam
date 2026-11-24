@@ -1,0 +1,3905 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "byEvidence": {
+    "default": 237,
+    "core": 13,
+    "artwork": 0,
+    "local": 0
+  },
+  "tests": [
+    {
+      "name": "32 accepted menu actions settle in order with independent awaited native results and explicit saturation",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5578,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "AI imports and interops without executing or pretending to provide its excluded service",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 7114,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "BrowserExtension imports and interops without executing or pretending to provide its excluded service",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 7115,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Cache subscribers receive public keys and saved data only for their namespace",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3825,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Calendar navigation keeps the current value until a deliberate keyboard choice",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3833,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Clipboard reads plain text and inert HTML/file data without borrowing a native action",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3893,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Clipboard.paste and Action.Paste are acknowledged through one captured session provider",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6180,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Cmd+K belongs to the action panel and Return keeps the first Detail action as the primary action",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3014,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Cmd+K opens current actions with fuzzy title search, sections and all actions beyond the old footer limit",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3013,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Desktop application reads use the fixed native query and return fresh application data",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5755,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Detail admits its exact UTF-8 text, metadata-row and tag-count boundaries",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4476,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Detail metadata shows ordered static labels, separators and literal tags without links or callbacks",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4557,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Detail readers see a semantic CommonMark heading rather than literal heading marks",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4537,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Detail tags snapshot optional text, icon, ColorLike, and no callback data",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4473,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Disable cancels the running and queued menu work before any later callback can publish metadata",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4363,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Disable removes a restored cold button and re-enabling restores it without starting code",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4359,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Escape clears search, then pops the current screen; only a root Escape closes the command",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5790,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "FilePicker submits private typed path arrays while the inert field exposes only display names",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4986,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Finder result snapshots are frozen copies with exact canonical paths",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4829,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Finder reveal API sends a bounded private request and waits for its acknowledgement",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4846,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Grid image and color tiles keep their body geometry and show icon accessories in a conditional metadata footer",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5093,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Grid keyboard geometry follows each section and the actually displayed rows across finite pages and mounted Back",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3998,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "HUD exposes exact close behavior values and snapshots explicit options without changing title text",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5149,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "JPEG, GIF, and WebP menu artwork retain MIME and orientation through the owned runtime",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5671,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "List accessories keep literal labels, tags and artwork beside Detail while its subtitle is hidden",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5452,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "List and Grid display their filter, seed its owned choice once, and keep search independent",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6618,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "List and Grid expose the same directly callable search dropdown with section and item components",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6613,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "List and Grid publish bounded native filtering rules and searchable keywords without a custom callback",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5808,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6637,
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "run": "core",
+          "records": [
+            {
+              "tapNumber": 20,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "core"
+    },
+    {
+      "name": "List and Grid show the declared search hint without losing drafts or treating it as HTML",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3992,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "LocalStorage preserves primitive types across cold opens without changing Cache bytes or subscribers",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6771,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Main reads the existing launcher appearance owner, not nativeTheme or a second theme loader",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3240,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "OAuth requests and stored results are complete immutable snapshots with canonical token values",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5892,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5410,
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "run": "core",
+          "records": [
+            {
+              "tapNumber": 8,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "core"
+    },
+    {
+      "name": "Shift+Tab closes an open TagPicker and clears its query while focus stays in the field row",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5002,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "Toast exposes exact uppercase styles and the deprecated alias shares the same values",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6954,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "WindowManagement imports and interops without executing or pretending to provide its excluded service",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 7116,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a due no-view tick leaves an already open foreground command alone until the next interval",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5839,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a due refresh still starts when its own discovery takes longer than the late-wake threshold",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5708,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a failed child stop retains cleanup ownership and blocks another extension until retry succeeds",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6592,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a field callback and ambient work cannot borrow a Trash action",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 7095,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a field callback cannot approve a Finder request",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4858,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a foreground session keeps its original private process identity and exact selected text",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6654,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a foreign approved namespace still rejects malformed saved state before button or error publication",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4430,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a generated executable helper stays inert through source review and runs only in the approved catalog child",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6707,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a generic public client creates complete independent PKCE values from its Host registration",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5975,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a menu link asks before saving any inputs and starts only after a current affirmative answer",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4318,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a missing assets folder stays an absent absolute locator without changing the approved snapshot",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4691,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a modified shortcut activates its visible action using the current session and revision",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3052,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a normal Grid ImageLike URL resolves through the selected first-party child",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6508,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a post-ready HUD call awaits its exact Host presenter instead of its transport admission",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5191,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a preference chooser returns a draft that is saved only by Save Preferences",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6367,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a public first-party command exposes frozen dynamic Brown and projects it through existing icon and accessory paths",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4022,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a real first-party child completes registered loopback authorization through a private Manager presenter",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5966,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a real first-party child gets only its current Manager-owned registration and creates a public request",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5961,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a refused metadata commit rejects truthfully without publishing success or leaking a private path",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4076,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a replacement command never reuses a disposed filter with the same local handle or misses its initial callback",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6620,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a same-command and digest target from another install cannot borrow a restored menu",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4445,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a saved button is restored without running code and its first native opening coalesces a fresh launch",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4379,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a selected Node command verifies TLS trust and hostname, streams HTTPS bytes and cancels a held response",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5863,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a selected command can use bounded Node file, HTTP, TCP and WebAssembly APIs",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5861,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a selected command collects declared inputs, blocks missing values and submits exact digest-owned arguments",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3463,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a selected command exchanges exact binary UDP bytes over loopback and observes socket closure",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5858,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a selected command exchanges masked binary WebSocket frames, reassembles fragments and observes close and refusal",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5864,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a selected command publishes 20+ public ActionPanel actions, flattens Submenu for fuzzy search and rejects a stale replay",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3034,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a selected-mode visible action dispatches Copy, Pin and Remove keys without taking unmodified editing keys",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4216,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a separately approved extension survives cold selection without replacing or moving the existing installation",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3848,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "a synchronous run authenticates and persists its target while full discovery restarts",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6427,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "aborted and retired file selections cannot publish late paths or open a stale dialog",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4817,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "actual Main schedules only an activated interval menu and its native opening adopts the background child",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5685,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "actual Main sends rich Paste to the original TockTeam browser document and then hides only the launcher",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 7176,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "actual native SQLITE_FULL rolls back a staged Cache set and preserves current, previous and legacy values",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3806,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "an SDK background menu is usable but does not return after restart unless enabled in Settings",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4371,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "an SDK userInitiated menu is usable but does not return after restart unless enabled in Settings",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4368,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "an actual separately approved target starts only after exact Host permission and uses its own environment and private state",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4225,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "an approved child publishes only its own command subtitle before ready and after acknowledged real persistence",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4074,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "an exact owner identity wins among duplicate slugs and returns prepared immutable input without changing selection",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4338,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "an explicit menu from a separate install takes priority over queued refresh and keeps its saved launch",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5695,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "an explicitly rendered menu carries native Option alternates and current typed clicks without lending native authority",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4383,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "an interrupted or tampered current install is not discarded by a later update",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5277,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "an old held Paste completion cannot publish or run callbacks after close and reopen",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6184,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "appearance and its legacy theme alias retain the validated launch snapshot until reconfiguration",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3237,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "application Open snapshots selection and waits for acknowledgement; callback errors do not replay",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3391,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "application and clipboard reads share one eight-slot bound while keeping identities and cancellation separate",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3269,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "application reads receive private host results before the first view exists",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3248,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "approved installation credentials are encrypted, survive a fresh owner, and leave only on scoped removal or uninstall",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5899,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "approved raster assets resolve without browser paths and reject traversal, links, oversized files and wrong formats",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5131,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "background no-view feedback remains silent and does not retain a Toast action runtime",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6967,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "browser palette cache follows the real root tokens and keeps documents independent",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5229,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "bundled Keyboard.Shortcut.Common retains exactly its prior six mutable shortcut values",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4215,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "bundled List dropdowns retain their reviewed inert element and callback behavior",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6614,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "canceling a build waits for the SDK and its helper process group and publishes no candidate",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6740,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "candidate mutation or links fail closed and a previous installation can be recovered",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5275,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "child-only delayed choices initialize once and explicit defaults are used only when present",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6638,
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "run": "core",
+          "records": [
+            {
+              "tapNumber": 21,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "core"
+    },
+    {
+      "name": "choice callbacks preserve controlled updates, typed focus events and default reset snapshots",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4954,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "chosen built command is inert until separately approved and enabled",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5274,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "cleanup details admit only bounded coarse codes and counts, never a renderer message",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5885,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "clearSearchBar awaits the active search callback and publishes an owned empty query",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5801,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "close revokes cold callbacks, closes every handle, and keeps failed cleanup retryable",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4446,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "closeMainWindow waits for its captured provider with immutable default options",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 7125,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "closing a real command aborts cooperative OAuth presentation and closes its callback listener",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5970,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "closing a selected command stops its exchanged-stdin descendant in the owned process group",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5862,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "closing a selected view command retires its authenticated TLS and held HTTPS peers",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5860,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "closing the selected image owner aborts its outstanding loopback request",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6513,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "cold preferences expose validated metadata and defaults without creating state",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6324,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "cold selection preserves each installation’s enabled decision, private state, support and command subtitle",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3849,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "command builds omit unsupported tools and AI providers without changing approved AI metadata",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6711,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "confirmation waits for the selected answer and its original callback while preserving literal text",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3095,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "controlled date callbacks, focus events and reset refs receive fresh Dates or null",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4933,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "controlled values win while reset uses declared defaults and submit mutations cannot change persisted snapshots",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5013,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "creates a frozen request with an S256 challenge, configured scope, and provider parameters",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5991,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "custom filtering retains extension results while explicit native filtering and empty states are truthful",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4001,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "date and local date-time controls keep exact projected instants on focus, expose inclusive bounds and clear to null",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4920,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "date fields submit real JavaScript Dates and nulls while only canonical strings enter the renderer",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4931,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "declared arguments preserve exact strings and supply every unfilled optional value",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5396,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "default Cache clear preserves exact legacy LocalStorage strings before its first mutation",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6769,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "disable cancels queued work, and stop cancels its only timer without replaying work",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5701,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "disabled installs keep malformed saved menu state inert during restoration",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4429,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "disabled, unapproved and missing-command exact namespaces never redirect to another owner",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4343,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "disposing preferences clears passwords and discards a late chooser result",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6370,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "documented command gestures work from primary search without taking native editing or browser zoom",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3053,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "documented special keys and modifier aliases use native key names without replay",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3057,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "each command keeps its captured app while background menus use the current app",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5760,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "each separate external launch asks for fresh consent rather than reusing installation approval or a previous grant",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4247,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "encrypted credentials round-trip normalized Unicode fields without writing plaintext",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5904,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "explicitly stored dropdown and ordered tag choices restore after accepted submission, not edits or cancellation",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5010,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "exposes the pinned SDK icon and color names as frozen literal maps",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5237,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "failed child startup discards only new empty support while preserving existing and newly written data",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4692,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "failed refreshes keep their start time, back off, and clear failure state after a successful retry",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5700,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "failed, missing and own-process captures never fall back to an older application",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6657,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "field keyboard navigation returns to search at the boundary and Enter respects native editing rules",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 359,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "file icons stand in for a missing appearance and compose with ordinary primary and fallback sources",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4778,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "implicit dropdown initialization preserves controlled, explicit and empty values",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4951,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "inline, first-definition reference, linked, and table images retain source order and literal labels",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5522,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "inline, reference and autolinks stay in source order with Markdown emphasis and literal labels",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5541,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "invalid Open With paths fail before looking up apps or invoking success callbacks",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6046,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "invalid local targets and explicit applications fail before dispatch or success callbacks",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6064,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "invalid values and callback accessors fail without truncation, coercion or path disclosure",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4816,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "keyboard choice navigation, Escape, focus exit, and IME input follow picker ownership",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4910,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "large and disabled choice sets page in place and report loading and empty states",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4912,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "launch context is an immutable JSON snapshot, preserving false/zero/null/empty and prototype-like keys",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5401,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "legacy LocalStorage names share exact set, get, enumerate, remove and clear semantics",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5478,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "loading has one sixty-second deadline across repeated renders even while the native menu is open",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5641,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "local fuzzy search keeps source section order and custom search callbacks leave filtering to the owner",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4911,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6051,
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "run": "core",
+          "records": [
+            {
+              "tapNumber": 15,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "core"
+    },
+    {
+      "name": "malformed saved menu state at final authorization rejects before any button publication",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4428,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "malformed saved menu state is reported once and skips cold button restoration",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4427,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "managed Cache scopes isolate keys, notifications and clearing while preserving legacy default data",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3828,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "menu artwork returns MIME-bearing static PNGs and canonical tint, mask, and template metadata",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5598,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "menu buttons, rows and submenus retain public ImageLike artwork and their owned actions",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5576,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "menu presentation keeps exact bounded text, row, nesting and metadata byte budgets",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5668,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3235,
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "run": "core",
+          "records": [
+            {
+              "tapNumber": 3,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "core"
+    },
+    {
+      "name": "menus and no-view commands share one timer and one flight through full retirement",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5737,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "missing, foreign, unsafe and secret-throwing registrations fail without granting callback authority",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5978,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "modern and legacy Open With expose the documented defaults without projecting private paths",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6045,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6049,
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "run": "core",
+          "records": [
+            {
+              "tapNumber": 13,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "core"
+    },
+    {
+      "name": "named and approved custom Cache directories persist exact strings without importing legacy values",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4649,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "native List and Grid filtering matches title, subtitle and keywords while preserving search focus and caret",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4000,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "native form patches preserve a pending draft, caret and focus and submit only after the edit finishes",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5059,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "no-view captures app appearance before import and a later launch gets the new snapshot",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3234,
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "run": "core",
+          "records": [
+            {
+              "tapNumber": 2,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "core"
+    },
+    {
+      "name": "no-view commands enumerate exact private data across cold opens without exposing Cache namespaces",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5473,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "offline view and no-view commands share persistent Cache only within their extension and namespace",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3830,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "one private pool deduplicates ImageLike URLs across collection icons, actions, Detail metadata and Markdown",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6511,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "only current menu handles receive exact left/right click events and asynchronous rejection remains a real failure",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5577,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "only explicit menu activation creates a cold-persistent digest-bound command record with immutable launch inputs",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5715,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "only opted-in interval menus arm one timer and the run waits for its actual start and completion",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5699,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "open API accepts an explicit application through a private acknowledged Host request",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3376,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "openExtensionPreferences returns a promise that waits for the captured Host provider",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6335,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "opt-in remembered values survive cold starts and remain isolated by extension and command",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6640,
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "run": "core",
+          "records": [
+            {
+              "tapNumber": 23,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "core"
+    },
+    {
+      "name": "ordinary patches preserve a focused password draft and caret without stealing outside focus after acknowledgement",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4970,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6643,
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "run": "core",
+          "records": [
+            {
+              "tapNumber": 26,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "core"
+    },
+    {
+      "name": "owner or author uses the approved declared owner at import without changing its text",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4686,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "panel results keep action artwork, destructive styling and shortcut hints through appearance and filtering",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3030,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "password, textarea and checkbox use native typed controls and keyboard submission",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5075,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "paste snapshots bounded content before native acknowledgement and detaches callback values",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6158,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "pasteText is an alias for the same paste-only clipboard operation",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6157,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "pinned compatibility matrix records real commands without claiming unmeasured support",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 1762,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "platform editing stays native while non-editing Copy commands work in a focused form field",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3054,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "pre-abort, clear, and close settle transient readers even when an adapter ignores cancellation",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5248,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "preference schema exposes supported kinds, labels, options, and safe fallbacks",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6385,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "preference state is private and a replaced file or symlink is rejected without touching its target",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6330,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "prepared refresh intervals come from authenticated command metadata without changing selection identity",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5709,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "production Main forwards a chosen fallback with exact transient query and arguments",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4731,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "production file selection is bound to the current launcher window and finite native dialog flags",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4810,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "production restoration is cold and native opening starts a fresh owned session with the saved launch unchanged",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4358,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "public Detail tags register owned callbacks while static tags remain inert",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4452,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "public Grid color content paints tile-sized swatches, keeps captions outside the inset, and uses literal tooltips",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5102,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "public SDK tokens survive real child retirement and restore through the selected Main storage binding",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5941,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "public accessories normalize text, dates, tags, tooltips and empty input into frozen primitive projections",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5441,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "public descriptions and both separator names render in Form order without becoming submitted or saved fields",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5038,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "public helper source preserves reviewed executable mode and rejects unsupported modes",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5147,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "public image constants use the pinned SDK literals and preserve declared icon aliases",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5220,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "public source review admits 512 files and preserves its last review across capacity failures and a private fake build",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6704,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "public static action submenus expose both names and preserve nested child order and callbacks",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3076,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "push and pop preserve mounted root state while only the visible screen owns actions and search",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5800,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "quiet Cache clearing persists only the selected namespace without notifying subscribers",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3826,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "rate-limited Git fallback preserves executable helper mode and rejects symlink helpers",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5148,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "refresh intervals parse supported units and apply surface minimums",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6455,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "refresh state survives cold reads, button changes, loading/null projections, and identical activation",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5710,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "remembered true and false choices answer without native UI and preserve false distinctly",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3218,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "remote and FileIcon work share four flights and eight pending lease slots",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5249,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "removeTokens aborts pending authorization and waits for its callback listener to close before removal",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5986,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "removing choices during a pending edit does not erase accepted selections or their labels",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5062,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "replacing the owner or quitting during a paused scan prevents late publication",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6428,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "required preferences block import until saved and then allow a child launch",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6275,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "reviewed commands are listed without execution, enablement or mutation of the saved primary",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5355,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "saved caller settings flow through the real menu child, Host, IPC, preload and dialog after caller teardown via openCommandPreferences",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6359,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "saved caller settings flow through the real menu child, Host, IPC, preload and dialog after caller teardown via openExtensionPreferences",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6358,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "saved menu restoration authenticates one bundle per discovery and reads no unrelated subtitles",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4424,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "saved values survive cold reopen and are shared across commands while command defaults win last",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6325,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "saved values that no longer fit a changed definition are reported and fall back",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6389,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "search ownership is limited to declared dropdown callbacks, with opt-in native filtering and no effects",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4945,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "selected Keyboard.Shortcut.Common exposes all documented macOS and Windows tuples as immutable serializable data",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4214,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "selected extension reads approved asset files and writes its own stable save folder",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4690,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "selected item IDs, clicks and filtered row identity changes report the visible selection and null without stealing search focus",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4008,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "selected menu-bar commands expose immutable SDK identity at import and namespace Cache by command",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4685,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5409,
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "run": "core",
+          "records": [
+            {
+              "tapNumber": 7,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "core"
+    },
+    {
+      "name": "selected no-view commands expose immutable SDK identity at import and namespace Cache by command",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4684,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5408,
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "run": "core",
+          "records": [
+            {
+              "tapNumber": 6,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "core"
+    },
+    {
+      "name": "selected view commands expose immutable SDK identity at import and namespace Cache by command",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4683,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "selected view manual commands receive matching truthful SDK and top-level launch information",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5407,
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "run": "core",
+          "records": [
+            {
+              "tapNumber": 5,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "core"
+    },
+    {
+      "name": "shared Detail metadata projects ordered static labels, separators and text tags",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4451,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "sleep coalesces missed no-view periods and shutdown waits for the only pending flight",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5742,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "source build retains every declared command and approved assets through review and snapshot",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6710,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "stopping during discovery prevents later reads and publication, then explicit sync works",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6424,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "stored choices survive submit-triggered unmount and remain separate between extensions and commands",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5014,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "subtitle overrides are command-owned, cold-persistent, nullable and independent of manifest/local storage bytes",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4065,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "suppressed menu Toast handles still settle their API operations without forwarding actions",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 7072,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "switching targets preserves only bounded non-password drafts and success clears live passwords",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 352,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "table cells preserve escaped pipes, code, emphasis and literal HTML while unsafe links stay unavailable",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5557,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "tag selections preserve selection order and pending arrays across patches and keyboard submission",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5061,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "the Manager privately returns an application read without native-action authority",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3281,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "the file Host maps only finite flags and copies the bounded private result",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4815,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "the finite Desktop clipboard reader returns plain text, inert HTML and a decoded local file path",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3918,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "the legacy SDK context retains immutable JSON launch data without inventing absent context",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5394,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "the public menu API preserves generic sections, submenus, separators and inert presentation without exposing callbacks",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5575,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "the real child preserves one Toast handle through updates and hide operations",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 7070,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "the real sibling no-view child receives target-owned inputs, mode, preferences, storage and metadata",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4192,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "the shared action proof provides a labeled modern/legacy Open With command",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 6047,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "the shared live-entry ceiling evicts the oldest new entry without discarding its candidate",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4599,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "trash API accepts a local file through a private acknowledged Host request",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 7078,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "typed LocalStorage survives disable, update and rollback, then is removed with its owning installation",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5477,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "unavailable codec fails closed and preserves existing ciphertext",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5908,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "unsafe destinations, duplicate definitions, HTML and Markdown images never create browser links",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5544,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "updating, recovering and removing one catalog member never touches another install or the legacy capsule",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3850,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "view captures app appearance before import and a later launch gets the new snapshot",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 3233,
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "run": "core",
+          "records": [
+            {
+              "tapNumber": 1,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "core"
+    },
+    {
+      "name": "view commands enumerate exact private data across cold opens without exposing Cache namespaces",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5472,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "visible List and Grid selection callbacks own bounded IDs, current closures and async failure without native authority",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5814,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "waking far past the deadline phases one run and never replays missed periods",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 5705,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    },
+    {
+      "name": "year 1 and 10000 stay exact, while unsupported calendar years remain visible failures rather than null submissions",
+      "evidence": [
+        {
+          "run": "default",
+          "records": [
+            {
+              "tapNumber": 4923,
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "passedIn": "default"
+    }
+  ],
+  "unmatched": [],
+  "inputs": [
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-installed-bundled-action-order/evidence/default.tap.gz",
+      "bytes": 368429,
+      "sha256": "beb85baf0de681a30d47fec52d035ded42be37fd432e6461f42f2e9b8e52409a"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/evidence/core.tap.gz",
+      "bytes": 2218,
+      "sha256": "841b533aa7f48e355a6839d467387b9bf9e2e212b68daabb169b51e192e78e2f"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/evidence/artwork.tap.gz",
+      "bytes": 79216,
+      "sha256": "3b543e52e2d353d2c9359d15c643274490febf75d1b8b32be8f631c9a08ea3dc"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/evidence/local.tap.gz",
+      "bytes": 429,
+      "sha256": "22ac235f038aa70efa2afc95f856bd2825eccaf19cd685af137e3956dd8dc186"
+    }
+  ]
+}

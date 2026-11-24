@@ -1,0 +1,54 @@
+[
+  {
+    "receipt": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-read-current-release-reference-index-uxtfJj/session.json",
+    "sha256": "d7663dd509bddfa6651e96adb7200f0260c203e1fd248526645407c57a3c7504",
+    "exit": 1,
+    "error": "The matrix stores its four scenes in a named object.",
+    "actors": 1,
+    "remaining": 0,
+    "emptyDirectoryRemoved": true,
+    "identity": {
+      "dev": 16777234,
+      "ino": 692423770
+    }
+  },
+  {
+    "receipt": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-verify-current-release-reference-index-WuiiZs/session.json",
+    "sha256": "5eee6df56295eabc614dcc3ebff2c07795a7b75c9d32bc4a05a90f5efe28805f",
+    "exit": 1,
+    "error": "The signed build source intentionally omits most tests. Test references use the frozen product Git objects.",
+    "actors": 1,
+    "remaining": 0,
+    "emptyDirectoryRemoved": true,
+    "identity": {
+      "dev": 16777234,
+      "ino": 692423945
+    }
+  },
+  {
+    "receipt": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-verify-frozen-release-source-index-LBiWLj/session.json",
+    "sha256": "9b47a875b86e85588125ae01f79c1b1741c2900258e0166d7c975cb774f0149f",
+    "exit": 1,
+    "error": "One preference test template expands into two named cases. Both names are checked against the committed source and the actual test records.",
+    "actors": 11,
+    "remaining": 0,
+    "emptyDirectoryRemoved": true,
+    "identity": {
+      "dev": 16777234,
+      "ino": 692423962
+    }
+  },
+  {
+    "receipt": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-verify-release-references-and-test-cases-fPV1lV/session.json",
+    "sha256": "da203aa3282da34c9cb3fe38cfdf5bc57235de43c95442b350c6120ab7e31cf3",
+    "exit": 1,
+    "error": "The top-level TAP plan has 7286 entries. The test runner counts 7656 cases including nested cases.",
+    "actors": 12,
+    "remaining": 0,
+    "emptyDirectoryRemoved": true,
+    "identity": {
+      "dev": 16777234,
+      "ino": 692424069
+    }
+  }
+]

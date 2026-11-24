@@ -5437,6 +5437,23 @@
       },
       "observation": "The ordinary command opened. Both manifest-only entry points remained out of installed command search and an app-redirect OAuth request returned the local registration error.",
       "limit": "Prebuilt fixture and one redirect method. Source building and remote provider authentication have separate evidence."
+    },
+    "current-release-reference-index-0a3f": {
+      "tier": "release-reconciliation",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [
+        128,
+        129,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-current-release-reference-index/proof.json",
+        "sha256": "306de78fd90dccf7ba9a7dfa59f43e0c8997edc3aa3df81130e025b05a64b512",
+        "bytes": 1669
+      },
+      "observation": "All 629 references resolve on the signed product source. All 250 tests named by the index passed, and the package retained the recorded license bodies. The 15-command matrix and later narrower installed runs are distinguished by product revision.",
+      "limit": "This reconciliation reuses existing test and installed records. Remaining native and human acceptance is open."
     }
   },
   "clauses": [
@@ -14925,7 +14942,8 @@
         "signed-mac-fallback-composition",
         "fallback-pointer-8740-source-suite",
         "signed-navigation-release-and-source-tests",
-        "signed-date-popup-placement"
+        "signed-date-popup-placement",
+        "current-release-reference-index-0a3f"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14936,7 +14954,7 @@
         "External final acceptance prerequisite; source/tests alone cannot satisfy this clause. Current supplied Oct29 root/command receipts are recorded by parent and are not re-run in this census."
       ],
       "releaseGate": {
-        "remaining": "On 0ec1988e the eligible suite and matched rechecks passed 7,625 distinct cases. Thirteen remain skipped and three files were held. The signed build and stage have separate verification. The normal installed launch and human checks remain open."
+        "remaining": "On 0a3fbf12 the default run and rechecks account for 7,645 distinct passes, 11 skipped tests and three held files. Two builds matched on 208 outputs and 150 packaged build files were verified. Final acceptance still includes the agreed native, operator and release checks."
       }
     },
     {
@@ -14994,7 +15012,8 @@
         "current-39cc-installed-bundled-commands",
         "current-39cc-reviewed-external-commands",
         "installed-search-composition-and-detail-bf68",
-        "installed-command-matrix-c0dd"
+        "installed-command-matrix-c0dd",
+        "current-release-reference-index-0a3f"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15005,7 +15024,7 @@
         "External final acceptance prerequisite; source/tests alone cannot satisfy this clause. Current supplied Oct29 root/command receipts are recorded by parent and are not re-run in this census."
       ],
       "releaseGate": {
-        "remaining": "The approved 15-command matrix passed on signed c0dd8e5f. Physical keyboard, spoken VoiceOver, separate native actions, the live provider sample and final human acceptance remain open."
+        "remaining": "The approved 15-command matrix passed on c0dd8e5f. On 0a3fbf12 the separate installed Kaomoji and ordinary-extension checks passed. Physical keyboard, VoiceOver speech, remaining native actions, live provider coverage and human acceptance are open."
       }
     },
     {
@@ -15055,7 +15074,8 @@
         "signed-mac-fallback-composition",
         "fallback-pointer-8740-source-suite",
         "signed-navigation-release-and-source-tests",
-        "signed-date-popup-placement"
+        "signed-date-popup-placement",
+        "current-release-reference-index-0a3f"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15066,7 +15086,7 @@
         "External final acceptance prerequisite; source/tests alone cannot satisfy this clause. Current supplied Oct29 root/command receipts are recorded by parent and are not re-run in this census."
       ],
       "releaseGate": {
-        "remaining": "The signed 39cc archive passed its asset and notice checks. Final reference reconciliation, own-scheme macOS delivery, the installed matrix and human accessibility acceptance remain open."
+        "remaining": "The signed 0a3fbf12 package passed the 66 required asset checks and retained all 47 license bodies. All 629 links to the pinned Tinycast reference resolve and the 250 cited tests have passing results. Own-scheme macOS delivery and final human accessibility acceptance are open."
       }
     }
   ],

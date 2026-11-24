@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+The signed 0a3fbf12 package and its source now have a reconciled reference index. All 629 compatibility links resolve and all 250 named tests have passing results. Clauses 128–130 identify the completed build, notices and installed matrix with their respective revisions. [Release and reference checks](../2026-11-24-raycast-current-release-reference-index/report.md)
+
 Clause 125 now has installed evidence for ordinary command discovery, exclusion of tool and AI provider entries, and local refusal of an app-redirect OAuth request. Desktop observations cover 122 of 131 clauses and installed observations cover 119. [Installed command check](../2026-11-24-raycast-installed-entry-point-admission/report.md)
 
 Both original files moved by the installed current and legacy Trash actions were recovered with matching identities and contents. This supplies the first verified recovery for clause 86. Desktop observations now cover 121 of 131 clauses and installed observations cover 118. [Recovery report](../2026-11-24-raycast-verified-trash-restoration/report.md)

@@ -1,0 +1,222 @@
+{
+  "parent": "92911661f191838ddcc4cc2f285da3522583a474",
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "previous": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "tinycast": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+  "groups": 37,
+  "clauses": 131,
+  "links": 629,
+  "citations": 510,
+  "citedFiles": 217,
+  "namedTests": 250,
+  "namedTestRuns": {
+    "default": 237,
+    "core": 13,
+    "artwork": 0,
+    "local": 0
+  },
+  "sourceChanges": [
+    "src/trusted-raycast-child.ts",
+    "tests/trusted-raycast-kaomoji-runtime.test.ts"
+  ],
+  "suite": {
+    "passed": 7645,
+    "total": 7656,
+    "skipped": [
+      "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+      "Linux trash deletion is bounded, home-derived, and no-follow",
+      "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+      "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+      "Linux trash deletion observes cancellation and does not leak descriptors",
+      "Linux trash deletion rejects a symlinked fixed directory",
+      "Linux Trash capability stays fail-closed when an open root is moved outside",
+      "foreground FilePicker mode rejects unsupported hosts before child spawn",
+      "a signal during successful consumer finalization cannot publish acceptance",
+      "configured unchanged component translates interactive input and revokes owner",
+      "the packaged macOS read helper and its bounded Host executor handle controlled data"
+    ],
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "signed": {
+    "version": "0.1.14",
+    "platform": "macOS arm64",
+    "signing": "ad hoc",
+    "notarized": false,
+    "asar": "24da1724e81412da9fb1ad2109c77482c8369794266fd842a8ed0e74f43228f5",
+    "bundle": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+    "verifiedAssets": 66,
+    "count": 2,
+    "matchingOutputs": 208,
+    "packedMembers": 150,
+    "changedDistMembers": [
+      "dist/trusted-raycast-can-i-use/build.json",
+      "dist/trusted-raycast-can-i-use/child.mjs",
+      "dist/trusted-raycast-kaomoji/build.json",
+      "dist/trusted-raycast-kaomoji/child.mjs",
+      "dist/trusted-raycast/build.json",
+      "dist/trusted-raycast/child.mjs",
+      "dist/user-raycast/third-party-notices/inventory.json"
+    ],
+    "licenseBodies": 47,
+    "matchingLauncherMap": true,
+    "noticesVerified": true,
+    "firstReadback": {
+      "originalPackagingProcessExit": 0,
+      "originalVerifierError": "fingerprintMacBundle is not a function",
+      "acceptedReadbackExit": 0,
+      "originalPackageRebuilt": false,
+      "observedProcesses": {
+        "bundled-action-mac-package": 4,
+        "bundled-action-package-readback": 2
+      }
+    }
+  },
+  "installedMatrix": {
+    "product": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+    "commands": [
+      "google-translate",
+      "kaomoji-search",
+      "can-i-use",
+      "google-chrome/search-tab",
+      "translate/translate",
+      "kill-process/index",
+      "visual-studio-code/index",
+      "google-chrome/new-window",
+      "color-picker/pick-color",
+      "translate/instant-translate-copy",
+      "slack/search",
+      "notion/search-page",
+      "spotify-player/nowPlayingMenuBar",
+      "brew/services-menu",
+      "color-picker/menu-bar"
+    ],
+    "sessions": 5,
+    "applications": 4,
+    "processObservations": 318,
+    "renderedCaptures": 7
+  },
+  "latestInstall": {
+    "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+    "ordinaryCommandOpened": true,
+    "session": {
+      "closed": 217,
+      "inside": 74,
+      "children": 1,
+      "normalQuit": {
+        "code": 0,
+        "signal": null
+      },
+      "zeroFocusedWindowsAtBothChecks": true,
+      "removedProfileEntries": 1384
+    },
+    "earlierActionCheck": 2
+  },
+  "inputs": [
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+      "bytes": 871036,
+      "sha256": "cd19fad8b2efb72913346191b4e938259cf9c3ba9606be508fef11edd93417fa"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-date-source-index/proof.json",
+      "bytes": 575597,
+      "sha256": "6c4aac3d99b5d513e35e681b1f0fdfe7d1b37d9d76e3e5e0e294036d4c61c289"
+    },
+    {
+      "revision": "27ed38a9a51d419ba685337820789340f72a3792",
+      "path": ".beads/reports/2026-11-24-raycast-tinycast-source-index/proof.json",
+      "bytes": 843943,
+      "sha256": "0009953e08badbcbc27de475d68312dd2badf9eadbf827aef8f5c94cf1a7b4de"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-bundled-action-package/proof.json",
+      "bytes": 2454,
+      "sha256": "15ccca541ac46ee44e947432d5559760f8f7128417680935ea32c83f1307aef4"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-bundled-action-package/evidence/macos-package.json",
+      "bytes": 20614,
+      "sha256": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/proof.json",
+      "bytes": 2212,
+      "sha256": "143127b962cea1b77fd5ba3b517abfff06a6363da076e45dbb1b11c50fa94200"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/proof.json",
+      "bytes": 14715,
+      "sha256": "4ab03e95f1325052e0cd2a5ca85e7f478112128509a04f9d88539877d459822e"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-installed-entry-point-admission/proof.json",
+      "bytes": 4079,
+      "sha256": "7ecf6b04c92f0cdd395e62e7037784f88e621ebe6fde4561100b21d2c3873e5a"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-installed-bundled-action-order/proof.json",
+      "bytes": 3513,
+      "sha256": "0d5bbe81c15ab540b79750715e3ea1a080c60672fe89028a3bf8eaf8f7762776"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-installed-bundled-action-order/evidence/default-suite.json",
+      "bytes": 4580,
+      "sha256": "6ad39a2126e41b0d74c6ab166e16537f24bdda40760596fb9bac3a49cfa42131"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-installed-bundled-action-order/evidence/default.tap.gz",
+      "bytes": 368429,
+      "sha256": "beb85baf0de681a30d47fec52d035ded42be37fd432e6461f42f2e9b8e52409a"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/evidence/core-result.json",
+      "bytes": 14936,
+      "sha256": "61c27f9c18c0277cded224e1988e058cf4a1cd2c08272955d35bf4f4c2b17e11"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/evidence/core.tap.gz",
+      "bytes": 2218,
+      "sha256": "841b533aa7f48e355a6839d467387b9bf9e2e212b68daabb169b51e192e78e2f"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/evidence/artwork-result.json",
+      "bytes": 5254,
+      "sha256": "c7f8ec35916130a3f528ed76d110db5d888e67e16a7e2c08ea8af066267f5342"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/evidence/artwork.tap.gz",
+      "bytes": 79216,
+      "sha256": "3b543e52e2d353d2c9359d15c643274490febf75d1b8b32be8f631c9a08ea3dc"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/evidence/local-result.json",
+      "bytes": 4925,
+      "sha256": "475927ee18ab38ea2c4c99f136a6793daaa7618a649c27e659d42cf5e18f30e6"
+    },
+    {
+      "revision": "92911661f191838ddcc4cc2f285da3522583a474",
+      "path": ".beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/evidence/local.tap.gz",
+      "bytes": 429,
+      "sha256": "22ac235f038aa70efa2afc95f856bd2825eccaf19cd685af137e3956dd8dc186"
+    }
+  ]
+}

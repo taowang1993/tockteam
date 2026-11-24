@@ -1,0 +1,120 @@
+{
+  "phase": "verify-current-citations-and-tap-plans",
+  "configDigest": "2d8c01abed5bf8473b14e8812b5a48581ae2195565f839254c0110f53b67ed3a",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/release-index.noindex-E2EOY9Ed/verify-index-and-results.mjs",
+  "workerSha256": "169242466533a287f7f1bc8e06fe29a8cbeed8ddf597b34c5086158e5e16a48b",
+  "arguments": [],
+  "started": "2026-11-24T13:33:44.381Z",
+  "ended": "2026-11-24T13:33:47.524Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-verify-current-citations-and-tap-plans-kBoULs",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-verify-current-citations-and-tap-plans-kBoULs/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 13,
+  "actors": [
+    {
+      "pid": 24883,
+      "ppid": 24874,
+      "pgid": 24883,
+      "start": "Tue Nov 24 21:33:44 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 24899,
+      "ppid": 24883,
+      "pgid": 24883,
+      "start": "Tue Nov 24 21:33:44 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 24920,
+      "ppid": 24883,
+      "pgid": 24883,
+      "start": "Tue Nov 24 21:33:44 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 24942,
+      "ppid": 24883,
+      "pgid": 24883,
+      "start": "Tue Nov 24 21:33:45 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 24966,
+      "ppid": 24883,
+      "pgid": 24883,
+      "start": "Tue Nov 24 21:33:45 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 24987,
+      "ppid": 24883,
+      "pgid": 24883,
+      "start": "Tue Nov 24 21:33:45 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 25010,
+      "ppid": 24883,
+      "pgid": 24883,
+      "start": "Tue Nov 24 21:33:45 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 25033,
+      "ppid": 24883,
+      "pgid": 24883,
+      "start": "Tue Nov 24 21:33:46 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 25059,
+      "ppid": 24883,
+      "pgid": 24883,
+      "start": "Tue Nov 24 21:33:46 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 25082,
+      "ppid": 24883,
+      "pgid": 24883,
+      "start": "Tue Nov 24 21:33:46 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 25105,
+      "ppid": 24883,
+      "pgid": 24883,
+      "start": "Tue Nov 24 21:33:46 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 25128,
+      "ppid": 24883,
+      "pgid": 24883,
+      "start": "Tue Nov 24 21:33:46 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 25148,
+      "ppid": 24883,
+      "pgid": 24883,
+      "start": "Tue Nov 24 21:33:47 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-verify-current-citations-and-tap-plans-kBoULs/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-verify-current-citations-and-tap-plans-kBoULs/stderr.log"
+}

@@ -1,0 +1,57 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "tinycast": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+  "priorIndexProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "groups": 37,
+  "clauses": 131,
+  "links": 629,
+  "citations": 510,
+  "citedFiles": 217,
+  "namedTests": 250,
+  "namedTestRuns": {
+    "default": 237,
+    "core": 13,
+    "artwork": 0,
+    "local": 0
+  },
+  "release": {
+    "passed": 7645,
+    "total": 7656,
+    "skipped": 11,
+    "heldFiles": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ],
+    "identicalBuildOutputs": 208,
+    "packedBuildFiles": 150,
+    "licenseBodies": 47,
+    "requiredAssets": 66,
+    "matrixProduct": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+    "matrixCommands": 15,
+    "matrixInstallations": 4,
+    "matrixSessions": 5
+  },
+  "evidence": {
+    "evidence/release.json": {
+      "bytes": 8720,
+      "sha256": "9e3edc347f1060ba9eb4c60852a80a5527e61756d882d8956e73fdedaf09dbac"
+    },
+    "evidence/verification.json": {
+      "bytes": 3354,
+      "sha256": "e8f9c6038f911fbe666b8b5c04f72c3919cec7f9304aae5fedcc05f651cfc025"
+    },
+    "evidence/citations.json": {
+      "bytes": 208673,
+      "sha256": "56f08daf388fed70a4525ae85b9e60627c2df32d038570880e695837bc9bd6f6"
+    },
+    "evidence/named-tests.json": {
+      "bytes": 93011,
+      "sha256": "c703a9b8bddf4b0881e92ad5d54dd931c1f34ba2e7d1738a8d3fc6cc48b178d0"
+    },
+    "evidence/preliminary-checks.json": {
+      "bytes": 2165,
+      "sha256": "2244e4d1d9ab3e09ab88414073c943e0ab96b8940a8526281b95fc8a12306166"
+    }
+  }
+}
