@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+All 16 runs of the original startup-metadata command passed in the installed app across eight appearances. Each worker retired before the next invocation. [Installed command metadata](../2026-11-24-raycast-installed-command-metadata/report.md)
+
 The installed launcher kept both menu fixtures inert and gated the source build and local installation independently. Of 131 clauses, 119 have desktop observations and 116 have installed observations. [Menu and review controls](../2026-11-24-raycast-installed-menu-review-controls/report.md)
 
 Back to Search canceled a pending Detail image in 36 ms. Of 131 clauses, 119 have desktop observations and 114 have installed observations. [Pending image](../2026-11-24-raycast-installed-detail-image-cancellation/report.md)

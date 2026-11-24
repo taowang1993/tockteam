@@ -1,0 +1,13 @@
+Prepared the original 1.5-second command and verified its digest without importing it.
+✔ first-party metadata fixture preserves the original no-view startup timing (0.878875ms)
+✔ normal install preparation admits the exact original fixture digest without approval or launch (70.913125ms)
+✔ terminal UI result is matched only to the same retired single child (0.1025ms)
+✔ public preload observer requires same-session metadata, ready, then successful run outcome (0.211125ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120.07975

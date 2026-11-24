@@ -1,0 +1,32 @@
+{
+  "config": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/run-corrected-metadata.json",
+    "sha256": "f2e4c72c8c791a53d0050771e5603c2f524ca0342c8249310055a349962a51ef"
+  },
+  "worker": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-corrected-metadata-palettes.mjs",
+    "sha256": "8a6a3e9afe3ab213bbecb41063a9dea5736f396a71f35021f849a469ef1f709a"
+  },
+  "archive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/archive-corrected-metadata.mjs",
+    "sha256": "489081bd3e3cdfd9ad2316ea238ee8d78b229ed7b4a44c48e9a49dafcfeb26db"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/supervise-corrected-metadata-palettes.mjs",
+    "sha256": "c2421dcb30fd4eedf7954d8cde7f5c715eb6f3ff041d215d165e9a6e1d3d4c3c"
+  },
+  "inputs": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/metadata-input-seals.json",
+    "sha256": "c5c9e60874c7d87d7a2b6ef87933758bd0cfad3a1a0d5c53b6e46ce5d3d24dd8"
+  },
+  "sourceCount": 477,
+  "scene": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/metadata-signed-managed.mjs",
+    "sha256": "f44c992b2aaa3cdea49e484145eb749d6b3bdb0f2cb14d66445b766a60676578"
+  },
+  "previousBinding": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/metadata-binding.json",
+    "sha256": "02656f0080e685ae5a616b1e677682394f7d820f6862b69b1d82b803eef7aa01"
+  },
+  "observerAssertions": 27
+}

@@ -1,0 +1,24 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/installed-metadata-palettes-contract-diagnostic-palette/transition.noindex/result.json",
+  "resultSHA256": "28d2d31934a14de70a4f7ba3455228feab5d98623fcf93abf37d3c4033b49031",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-installed-metadata-palettes-oIPS4B/session.json",
+  "outerSHA256": "65d343d2efce0c9b4fd6a28f796104cb408b33b45bcdaa9d63c29b0d57e991da",
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 266,
+  "observedInside": 98,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1341,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/installed-metadata-palettes-contract-diagnostic-palette/transition.noindex",
+  "images": [
+    "command-metadata-builtin-dark.png"
+  ]
+}

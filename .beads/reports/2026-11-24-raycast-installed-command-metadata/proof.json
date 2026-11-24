@@ -1,0 +1,142 @@
+{
+  "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "scope": "The original offline no-view fixture reported its numbered subtitle before readiness and completed successfully in the same session across 16 installed command runs and eight appearances.",
+  "fixtureDigest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+  "ordinaryInstalledApplication": true,
+  "invocations": 16,
+  "distinctCommandWorkers": 16,
+  "appearances": [
+    {
+      "skin": null,
+      "mode": "dark",
+      "contrast": 7.414322225029538,
+      "image": "images/command-metadata-builtin-dark.png"
+    },
+    {
+      "skin": null,
+      "mode": "light",
+      "contrast": 4.832895561154151,
+      "image": "images/command-metadata-builtin-light.png"
+    },
+    {
+      "skin": "tockteam-skin-navy",
+      "mode": "dark",
+      "contrast": 7.8816168765078425,
+      "image": "images/command-metadata-navy-dark.png"
+    },
+    {
+      "skin": "tockteam-skin-navy",
+      "mode": "light",
+      "contrast": 7.226627634051431,
+      "image": "images/command-metadata-navy-light.png"
+    },
+    {
+      "skin": "tockteam-skin-jade",
+      "mode": "dark",
+      "contrast": 7.125841006586056,
+      "image": "images/command-metadata-jade-dark.png"
+    },
+    {
+      "skin": "tockteam-skin-jade",
+      "mode": "light",
+      "contrast": 7.427897502549618,
+      "image": "images/command-metadata-jade-light.png"
+    },
+    {
+      "skin": "tockteam-skin-ember",
+      "mode": "dark",
+      "contrast": 7.371869738513878,
+      "image": "images/command-metadata-ember-dark.png"
+    },
+    {
+      "skin": "tockteam-skin-ember",
+      "mode": "light",
+      "contrast": 8.142157149183822,
+      "image": "images/command-metadata-ember-light.png"
+    }
+  ],
+  "minimumContrast": 4.832895561154151,
+  "normalQuit": true,
+  "observedProcesses": 444,
+  "remaining": 0,
+  "originalPreview": {
+    "commit": "ba7aae5f",
+    "completedFullSequence": false
+  },
+  "priorSignedAttempt": {
+    "commandsCompleted": 4,
+    "appearanceCaptures": 1,
+    "error": "The screenshot recorder expected dark mode during the light check.",
+    "cleanupPassed": true
+  },
+  "refs": {
+    "evidence/cleanup.json": {
+      "sha256": "72473f2402e2c6699f1a6bc8f5066c6d32d3fc22a6e383dbbcac682e67c1cc30",
+      "bytes": 1465
+    },
+    "evidence/signed-session.json": {
+      "sha256": "62bda2e93382e2c6c28b9fc49ce78c40989b70962fc93e55c8308be8896cbe7b",
+      "bytes": 162406
+    },
+    "evidence/process-observer.json": {
+      "sha256": "8cefb56822de4e0a59423cdec4f462da24aa858742bc01d075c61f531b2780f3",
+      "bytes": 69693
+    },
+    "evidence/metadata-observations.json": {
+      "sha256": "053870f2faa4886d6e5ee6dbb6857ac544ac3af5ecd162da5ad150ca49257686",
+      "bytes": 41547
+    },
+    "images/command-metadata-builtin-dark.png": {
+      "sha256": "95979c4ab24f00e4d1f704592ccf7070a6f9a51d1eb8c757b280aeda6e6aa864",
+      "bytes": 705072
+    },
+    "images/command-metadata-builtin-light.png": {
+      "sha256": "a3aa4a27dbca62d9e1ed52e1458af83814b35e44374249f6a6f7a0ad3886550b",
+      "bytes": 773703
+    },
+    "images/command-metadata-navy-dark.png": {
+      "sha256": "74bafff860f87b61552cb92a79ff8abf3548b6dd0e37c4492d626b521d28df21",
+      "bytes": 782945
+    },
+    "images/command-metadata-navy-light.png": {
+      "sha256": "3b17fb3f1a8dba1caee080e825df7c9f8e6f2ec6b3ac145b3dee9ba916652b45",
+      "bytes": 760930
+    },
+    "images/command-metadata-jade-dark.png": {
+      "sha256": "b57759ad0356958e29459aa2de1384ad5ec34653628a3cf6795359df296e6637",
+      "bytes": 785397
+    },
+    "images/command-metadata-jade-light.png": {
+      "sha256": "5dbdf3fd78e13b967aa2852da301806fda5277b6538dc7eb4f364e68c5678150",
+      "bytes": 722627
+    },
+    "images/command-metadata-ember-dark.png": {
+      "sha256": "06bff0004ffb4ead4a3cde2b50dd0c52c3c02645644266e9fa2bc27e0f131d5a",
+      "bytes": 760908
+    },
+    "images/command-metadata-ember-light.png": {
+      "sha256": "17da4145c790e19d8d28af264c464fb11bd8a29692acf196bb81f077b6d6eb00",
+      "bytes": 757584
+    },
+    "evidence/fixture-and-observer-tests.log": {
+      "sha256": "7106e44593f3089e4baa677fae3ac1277196c8344775ae0e7b9fdb590f7ccb93",
+      "bytes": 597
+    },
+    "evidence/run-binding.json": {
+      "sha256": "ed00498e6f5d3a4e6639078e699ddf983ad0801e73fe32cf90d6c829515d4c76",
+      "bytes": 2030
+    },
+    "evidence/first-attempt-cleanup.json": {
+      "sha256": "fb103ab435dd08d0d86e98731c612ffa4e57866b0a40abdc6651dd92e9a1fbb4",
+      "bytes": 1202
+    },
+    "evidence/first-attempt.json": {
+      "sha256": "28d2d31934a14de70a4f7ba3455228feab5d98623fcf93abf37d3c4033b49031",
+      "bytes": 39766
+    },
+    "evidence/first-attempt-observations.json": {
+      "sha256": "472a8ba072a65207bdc39a47dcc8e00a5d7118a5567b6e2df1962554c8cd605c",
+      "bytes": 10175
+    }
+  }
+}

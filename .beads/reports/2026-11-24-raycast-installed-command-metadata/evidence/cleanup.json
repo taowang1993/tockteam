@@ -1,0 +1,31 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/installed-metadata-palette-captures-completed/transition.noindex/result.json",
+  "resultSHA256": "62bda2e93382e2c6c28b9fc49ce78c40989b70962fc93e55c8308be8896cbe7b",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-installed-metadata-palette-captures-LhTh1d/session.json",
+  "outerSHA256": "8cefb56822de4e0a59423cdec4f462da24aa858742bc01d075c61f531b2780f3",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 444,
+  "observedInside": 321,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1341,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/installed-metadata-palette-captures-completed/transition.noindex",
+  "images": [
+    "command-metadata-builtin-dark.png",
+    "command-metadata-builtin-light.png",
+    "command-metadata-navy-dark.png",
+    "command-metadata-navy-light.png",
+    "command-metadata-jade-dark.png",
+    "command-metadata-jade-light.png",
+    "command-metadata-ember-dark.png",
+    "command-metadata-ember-light.png"
+  ]
+}

@@ -5321,6 +5321,20 @@
         "sha256": "b5bf31a79b7524cba6ecab94eabc9eeae7cf28de8d38357edb823336cddf4a85"
       },
       "observation": "Enabling and disabling a first-party menu installation left its module unimported. A separate candidate stayed pending. No extension worker or saved menu record appeared. The installed launcher displayed separate digests for a fetched public source and a pending built command. Each local review checkbox enabled only its matching action. Both candidates and the installed selection survived reopening the settings."
+    },
+    "installed-original-no-view-command-metadata-a8a7": {
+      "tier": "installed",
+      "status": "verified-in-listed-scenes",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        92
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-command-metadata/proof.json",
+        "bytes": 4838,
+        "sha256": "a0d612d75b848e9c16410fe68b66165b9cdfd78d94ed39870c840e3646d96724"
+      },
+      "observation": "The original offline no-view fixture reported its numbered subtitle before readiness and completed successfully in the same session across 16 installed command runs and eight appearances."
     }
   },
   "clauses": [
@@ -11875,7 +11889,8 @@
         ]
       },
       "otherReceipts": [
-        "current-6f6d-source-package-and-private-install"
+        "current-6f6d-source-package-and-private-install",
+        "installed-original-no-view-command-metadata-a8a7"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17910,7 +17925,8 @@
           "installed-public-source-prepare-a8a7",
           "installed-helper-success-and-failure-a8a7",
           "installed-pending-detail-image-back-a8a7",
-          "installed-menu-inert-and-independent-reviews-a8a7"
+          "installed-menu-inert-and-independent-reviews-a8a7",
+          "installed-original-no-view-command-metadata-a8a7"
         ],
         "normalInstalledLaunchVerified": true,
         "sourceTests": {
@@ -18080,6 +18096,18 @@
       "nativeMenuOpened": false,
       "buildRequested": false,
       "installationRequested": false,
+      "normalQuit": true
+    },
+    "installedCommandMetadataWait": {
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-command-metadata/proof.json",
+        "bytes": 4838,
+        "sha256": "a0d612d75b848e9c16410fe68b66165b9cdfd78d94ed39870c840e3646d96724"
+      },
+      "commands": 16,
+      "appearances": 8,
+      "originalPreviewPassed": false,
       "normalQuit": true
     }
   }

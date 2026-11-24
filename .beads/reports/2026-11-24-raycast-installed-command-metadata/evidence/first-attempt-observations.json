@@ -1,0 +1,320 @@
+{
+  "identity": {
+    "installationId": "legacy",
+    "extensionId": "command-metadata-proof",
+    "command": "show",
+    "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df"
+  },
+  "invocations": [
+    {
+      "n": 1,
+      "marker": "Startup 1",
+      "theme": "builtin-dark",
+      "child": "34129:Tue Nov 24 13:52:41 2026",
+      "frames": {
+        "metadataIndex": 1,
+        "readyIndex": 2,
+        "outcomeIndex": 3,
+        "sessionId": "812648a3-29eb-4432-bfc5-12d86ee55b18",
+        "metadataRevision": 0,
+        "readyRevision": 0,
+        "outcomeRevision": 0,
+        "metadataAt": 1349.8999996185303,
+        "readyAt": 1400.8999996185303,
+        "outcomeAt": 2853.199999809265,
+        "timestampsOrdered": true
+      },
+      "visibleSubtitle": "Startup 1",
+      "visibleOutcome": "Command Complete",
+      "counter": 1,
+      "retired": true
+    },
+    {
+      "n": 2,
+      "marker": "Startup 2",
+      "theme": "builtin-dark",
+      "child": "34555:Tue Nov 24 13:52:43 2026",
+      "frames": {
+        "metadataIndex": 1,
+        "readyIndex": 2,
+        "outcomeIndex": 3,
+        "sessionId": "36235e3e-8e2d-44bf-aa46-d26469e94556",
+        "metadataRevision": 0,
+        "readyRevision": 0,
+        "outcomeRevision": 0,
+        "metadataAt": 3225.8999996185303,
+        "readyAt": 3274.5,
+        "outcomeAt": 4729.199999809265,
+        "timestampsOrdered": true
+      },
+      "visibleSubtitle": "Startup 2",
+      "visibleOutcome": "Command Complete",
+      "counter": 2,
+      "retired": true
+    },
+    {
+      "n": 3,
+      "marker": "Startup 3",
+      "theme": "builtin-light",
+      "child": "35002:Tue Nov 24 13:52:46 2026",
+      "frames": {
+        "metadataIndex": 1,
+        "readyIndex": 2,
+        "outcomeIndex": 3,
+        "sessionId": "c10f6d7d-8b96-443a-b5f1-e425f015ce17",
+        "metadataRevision": 0,
+        "readyRevision": 0,
+        "outcomeRevision": 0,
+        "metadataAt": 6236.10000038147,
+        "readyAt": 6286.699999809265,
+        "outcomeAt": 7738.89999961853,
+        "timestampsOrdered": true
+      },
+      "visibleSubtitle": "Startup 3",
+      "visibleOutcome": "Command Complete",
+      "counter": 3,
+      "retired": true
+    },
+    {
+      "n": 4,
+      "marker": "Startup 4",
+      "theme": "builtin-light",
+      "child": "35412:Tue Nov 24 13:52:48 2026",
+      "frames": {
+        "metadataIndex": 1,
+        "readyIndex": 2,
+        "outcomeIndex": 3,
+        "sessionId": "6bd50c67-0568-4c8c-8df3-a9f29206fc62",
+        "metadataRevision": 0,
+        "readyRevision": 0,
+        "outcomeRevision": 0,
+        "metadataAt": 8100.89999961853,
+        "readyAt": 8149.300000190735,
+        "outcomeAt": 9603.89999961853,
+        "timestampsOrdered": true
+      },
+      "visibleSubtitle": "Startup 4",
+      "visibleOutcome": "Command Complete",
+      "counter": 4,
+      "retired": true
+    }
+  ],
+  "palettes": [
+    {
+      "id": null,
+      "mode": "dark",
+      "label": "builtin-dark",
+      "measurement": {
+        "viewport": [
+          1512,
+          949
+        ],
+        "dpr": 2,
+        "systemDark": false,
+        "reducedMotion": true,
+        "subtitle": {
+          "text": "Startup 2",
+          "role": "status",
+          "hidden": false,
+          "bounds": {
+            "x": 17,
+            "y": 447,
+            "right": 1480,
+            "bottom": 467,
+            "width": 1463,
+            "height": 20,
+            "clientWidth": 1463,
+            "scrollWidth": 1463
+          },
+          "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "inheritedFont": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "foreground": [
+            170,
+            170,
+            170,
+            255
+          ],
+          "expectedForeground": [
+            170,
+            170,
+            170,
+            255
+          ],
+          "contrast": 7.414322225029538
+        },
+        "input": null,
+        "animations": 0
+      },
+      "filename": "command-metadata-builtin-dark.png",
+      "sha256": "95979c4ab24f00e4d1f704592ccf7070a6f9a51d1eb8c757b280aeda6e6aa864",
+      "bytes": 705072,
+      "inheritsFont": true,
+      "matchesSecondaryColor": true,
+      "sufficientContrast": true
+    }
+  ],
+  "started": [
+    {
+      "n": 1,
+      "marker": "Startup 1",
+      "theme": "builtin-dark"
+    },
+    {
+      "n": 2,
+      "marker": "Startup 2",
+      "theme": "builtin-dark"
+    },
+    {
+      "n": 3,
+      "marker": "Startup 3",
+      "theme": "builtin-light"
+    },
+    {
+      "n": 4,
+      "marker": "Startup 4",
+      "theme": "builtin-light"
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'light' !== 'dark'\n\n    at shot (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-metadata-palettes.mjs:1092:12)\n    at Object.run (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/metadata-signed-managed.mjs:128:60)\n    at capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-metadata-palettes.mjs:1640:32)\n    at superviseMainDisplayCapture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-metadata-palettes.mjs:1254:5)",
+  "checksPassed": false,
+  "publicFrames": [
+    {
+      "type": "launching",
+      "sessionId": "812648a3-29eb-4432-bfc5-12d86ee55b18",
+      "extensionId": "command-metadata-proof",
+      "revision": 0,
+      "at": 1275.1000003814697
+    },
+    {
+      "type": "metadata",
+      "sessionId": "812648a3-29eb-4432-bfc5-12d86ee55b18",
+      "extensionId": "command-metadata-proof",
+      "revision": 0,
+      "at": 1349.8999996185303,
+      "command": "show",
+      "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+      "subtitle": "Startup 1"
+    },
+    {
+      "type": "ready",
+      "sessionId": "812648a3-29eb-4432-bfc5-12d86ee55b18",
+      "extensionId": "command-metadata-proof",
+      "revision": 0,
+      "at": 1400.8999996185303
+    },
+    {
+      "type": "outcome",
+      "sessionId": "812648a3-29eb-4432-bfc5-12d86ee55b18",
+      "extensionId": "command-metadata-proof",
+      "revision": 0,
+      "at": 2853.199999809265,
+      "eventId": "run",
+      "succeeded": true
+    },
+    {
+      "type": "launching",
+      "sessionId": "36235e3e-8e2d-44bf-aa46-d26469e94556",
+      "extensionId": "command-metadata-proof",
+      "revision": 0,
+      "at": 3151.800000190735
+    },
+    {
+      "type": "metadata",
+      "sessionId": "36235e3e-8e2d-44bf-aa46-d26469e94556",
+      "extensionId": "command-metadata-proof",
+      "revision": 0,
+      "at": 3225.8999996185303,
+      "command": "show",
+      "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+      "subtitle": "Startup 2"
+    },
+    {
+      "type": "ready",
+      "sessionId": "36235e3e-8e2d-44bf-aa46-d26469e94556",
+      "extensionId": "command-metadata-proof",
+      "revision": 0,
+      "at": 3274.5
+    },
+    {
+      "type": "outcome",
+      "sessionId": "36235e3e-8e2d-44bf-aa46-d26469e94556",
+      "extensionId": "command-metadata-proof",
+      "revision": 0,
+      "at": 4729.199999809265,
+      "eventId": "run",
+      "succeeded": true
+    },
+    {
+      "type": "launching",
+      "sessionId": "c10f6d7d-8b96-443a-b5f1-e425f015ce17",
+      "extensionId": "command-metadata-proof",
+      "revision": 0,
+      "at": 6165.800000190735
+    },
+    {
+      "type": "metadata",
+      "sessionId": "c10f6d7d-8b96-443a-b5f1-e425f015ce17",
+      "extensionId": "command-metadata-proof",
+      "revision": 0,
+      "at": 6236.10000038147,
+      "command": "show",
+      "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+      "subtitle": "Startup 3"
+    },
+    {
+      "type": "ready",
+      "sessionId": "c10f6d7d-8b96-443a-b5f1-e425f015ce17",
+      "extensionId": "command-metadata-proof",
+      "revision": 0,
+      "at": 6286.699999809265
+    },
+    {
+      "type": "outcome",
+      "sessionId": "c10f6d7d-8b96-443a-b5f1-e425f015ce17",
+      "extensionId": "command-metadata-proof",
+      "revision": 0,
+      "at": 7738.89999961853,
+      "eventId": "run",
+      "succeeded": true
+    },
+    {
+      "type": "launching",
+      "sessionId": "6bd50c67-0568-4c8c-8df3-a9f29206fc62",
+      "extensionId": "command-metadata-proof",
+      "revision": 0,
+      "at": 8030.5
+    },
+    {
+      "type": "metadata",
+      "sessionId": "6bd50c67-0568-4c8c-8df3-a9f29206fc62",
+      "extensionId": "command-metadata-proof",
+      "revision": 0,
+      "at": 8100.89999961853,
+      "command": "show",
+      "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+      "subtitle": "Startup 4"
+    },
+    {
+      "type": "ready",
+      "sessionId": "6bd50c67-0568-4c8c-8df3-a9f29206fc62",
+      "extensionId": "command-metadata-proof",
+      "revision": 0,
+      "at": 8149.300000190735
+    },
+    {
+      "type": "outcome",
+      "sessionId": "6bd50c67-0568-4c8c-8df3-a9f29206fc62",
+      "extensionId": "command-metadata-proof",
+      "revision": 0,
+      "at": 9603.89999961853,
+      "eventId": "run",
+      "succeeded": true
+    }
+  ],
+  "children": [
+    "34129:Tue Nov 24 13:52:41 2026",
+    "34555:Tue Nov 24 13:52:43 2026",
+    "35002:Tue Nov 24 13:52:46 2026",
+    "35412:Tue Nov 24 13:52:48 2026"
+  ]
+}

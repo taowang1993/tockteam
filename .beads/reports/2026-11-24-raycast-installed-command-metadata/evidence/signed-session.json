@@ -1,0 +1,4440 @@
+{
+  "startedAt": "2026-11-24T05:58:49.886Z",
+  "sourceRevision": "e1d769e2272787424498f895c0530846eecdad81",
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "packageProof": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+    "sha256": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+    "sourceAsar": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102494546
+    }
+  },
+  "privateInstallation": {
+    "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app",
+    "destination": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app",
+    "systemInstallation": false,
+    "singleInstall": true,
+    "sameArtifactReinstall": false,
+    "skippedTransitionRequest": "same-artifact-reinstall-and-forced-final-validation-rollback",
+    "transactions": [
+      {
+        "phase": "initial",
+        "destination": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app",
+        "asarSha256": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6"
+      }
+    ],
+    "removal": {
+      "temporaryInstallRemoved": true,
+      "backupsRemoved": true,
+      "sourcePreserved": true,
+      "profilePreserved": {
+        "entries": 1341,
+        "sha256": "714389f235daea744d30e4f8cc1a0e1ae766d15b27fa8a50b3d02db0b76b11d7"
+      }
+    }
+  },
+  "systemUrlPermissionOnly": false,
+  "storageOnly": false,
+  "imageOnly": false,
+  "nativeOnly": false,
+  "iconEditorOnly": false,
+  "artworkOnly": false,
+  "nativeSVGArtworkOnly": false,
+  "nativeOwnerOnly": false,
+  "nativeQuitOnly": false,
+  "ownedFilePickerOnly": false,
+  "keyboardSessionOnly": false,
+  "confirmationCancelOnly": false,
+  "confirmationPrimaryOnly": false,
+  "sessions": [
+    {
+      "index": 1,
+      "rootPid": 40873,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--inspect-brk=127.0.0.1:0",
+        "--lang=en-US",
+        "--no-proxy-server",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=53844",
+        "--user-data-dir=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data",
+        "--tockteam-launcher-packaged-smoke"
+      ],
+      "launchTiming": {
+        "spawnedAt": "2026-11-24T06:03:36.766Z",
+        "focusReadyAfterMs": 20714,
+        "requestedReadyTimeoutMs": 60000
+      },
+      "placementPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/placement-1.json",
+      "focus": {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "nativeLoad": {
+        "performed": false,
+        "reason": "Installed Command Metadata scene"
+      },
+      "rendererListenerOwned": true,
+      "afterCommandMetadata": {
+        "checkpoint": "after-image-values",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "cleanQuit": true,
+      "output": "\nDebugger listening on ws://127.0.0.1:53895/fc00ecec-856c-488a-9b6c-78c82c1d75de\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:53895/fc00ecec-856c-488a-9b6c-78c82c1d75de\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:53844/devtools/browser/2f54beb1-d579-465d-a573-eba1e56369ad\nError occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:112361:13)\n    at file:///Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:112465:5\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\n",
+      "placement": {
+        "armedBeforeWindows": true,
+        "windows": [
+          {
+            "id": 1,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            },
+            "readyToShow": true,
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "closed": true
+          },
+          {
+            "id": 2,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 381,
+              "y": 222,
+              "width": 750,
+              "height": 475
+            },
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 381,
+                "y": 146,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 381,
+                "y": 146,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "readyToShow": true,
+            "closed": true
+          }
+        ]
+      },
+      "normalExit": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "command-metadata-builtin-dark.png",
+      "sha256": "95979c4ab24f00e4d1f704592ccf7070a6f9a51d1eb8c757b280aeda6e6aa864",
+      "bytes": 705072,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nMetadata Fixture\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Metadata · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df\n\nStartup 2\n\nFetch Public Source\nChoose Built Folder\nRun Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nNo text actions have been saved.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nMetadata Fixture\nShow in Launcher\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nMetadata Fixture\nNickname\nLeave empty to remove the nickname.\nSave Nickname\nClear Nickname\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nMetadata Fixture\n\nNot Set\n\nShortcut\nRecord Shortcut\nSave Shortcut\nClear Shortcut\nReload Shortcuts\nExtension Icon\n\nChoose a symbol and color for this extension in TockLauncher. Commands without their own icon use this choice.\n\nSymbol\nCategory\nSuggested\nAll Symbols\nVariable\nMulticolor\nEditing\nObjectsandtools\nWhatsnew\nHuman\nConnectivity\nPrivacyandsecurity\nHealth\nArrows\nAutomotive\nAccessibility\nFitness\nMaps\nTransportation\nHome\nKeyboard\nDevices\nTime\nNature\nWeather\nMedia\nCommerce\nCameraandphotos\nCommunication\nShapes\nGaming\nTextformatting\nMath\nIndices\nFolder\nFolder Fill\nPaperplane\nTray\nArchivebox\nCalendar\nBook\nBookmark\nPaperclip\nLink\nCommand\nKeyboard\nGlobe\nNetwork\nSun Max\nMoon\nSparkles\nCloud\nDrop\nFlame\nPlay Circle\nSpeaker Wave 2\nMusic Note\nMagnifyingglass\nSquare Split 2x2\nSquare Stack\nApp\nTablecells\nSquare Grid 2x2\nHeart\nStar\nFlag\nPrevious Symbols\n1–32 of 78\nNext Symbols\n\nChoose a symbol to preview the icon.\n\nColor\n\nSlate\nGray\nZinc\nBrown\nRed\nOrange\nAmber\nYellow\nLime\nGreen\nMint\nTeal\nCyan\nBlue\nIndigo\nViolet\nPurple\nPink\nSave Icon\nUse Original\n\nCommand Complete"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": true
+    },
+    {
+      "file": "command-metadata-builtin-light.png",
+      "sha256": "a3aa4a27dbca62d9e1ed52e1458af83814b35e44374249f6a6f7a0ad3886550b",
+      "bytes": 773703,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "light",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nMetadata Fixture\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Metadata · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df\n\nStartup 4\n\nFetch Public Source\nChoose Built Folder\nRun Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nNo text actions have been saved.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nMetadata Fixture\nShow in Launcher\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nMetadata Fixture\nNickname\nLeave empty to remove the nickname.\nSave Nickname\nClear Nickname\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nMetadata Fixture\n\nNot Set\n\nShortcut\nRecord Shortcut\nSave Shortcut\nClear Shortcut\nReload Shortcuts\nExtension Icon\n\nChoose a symbol and color for this extension in TockLauncher. Commands without their own icon use this choice.\n\nSymbol\nCategory\nSuggested\nAll Symbols\nVariable\nMulticolor\nEditing\nObjectsandtools\nWhatsnew\nHuman\nConnectivity\nPrivacyandsecurity\nHealth\nArrows\nAutomotive\nAccessibility\nFitness\nMaps\nTransportation\nHome\nKeyboard\nDevices\nTime\nNature\nWeather\nMedia\nCommerce\nCameraandphotos\nCommunication\nShapes\nGaming\nTextformatting\nMath\nIndices\nFolder\nFolder Fill\nPaperplane\nTray\nArchivebox\nCalendar\nBook\nBookmark\nPaperclip\nLink\nCommand\nKeyboard\nGlobe\nNetwork\nSun Max\nMoon\nSparkles\nCloud\nDrop\nFlame\nPlay Circle\nSpeaker Wave 2\nMusic Note\nMagnifyingglass\nSquare Split 2x2\nSquare Stack\nApp\nTablecells\nSquare Grid 2x2\nHeart\nStar\nFlag\nPrevious Symbols\n1–32 of 78\nNext Symbols\n\nChoose a symbol to preview the icon.\n\nColor\n\nSlate\nGray\nZinc\nBrown\nRed\nOrange\nAmber\nYellow\nLime\nGreen\nMint\nTeal\nCyan\nBlue\nIndigo\nViolet\nPurple\nPink\nSave Icon\nUse Original\n\nCommand Complete"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": false
+    },
+    {
+      "file": "command-metadata-navy-dark.png",
+      "sha256": "74bafff860f87b61552cb92a79ff8abf3548b6dd0e37c4492d626b521d28df21",
+      "bytes": 782945,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": "tockteam-skin-navy",
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nMetadata Fixture\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Metadata · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df\n\nStartup 6\n\nFetch Public Source\nChoose Built Folder\nRun Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nNo text actions have been saved.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nMetadata Fixture\nShow in Launcher\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nMetadata Fixture\nNickname\nLeave empty to remove the nickname.\nSave Nickname\nClear Nickname\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nMetadata Fixture\n\nNot Set\n\nShortcut\nRecord Shortcut\nSave Shortcut\nClear Shortcut\nReload Shortcuts\nExtension Icon\n\nChoose a symbol and color for this extension in TockLauncher. Commands without their own icon use this choice.\n\nSymbol\nCategory\nSuggested\nAll Symbols\nVariable\nMulticolor\nEditing\nObjectsandtools\nWhatsnew\nHuman\nConnectivity\nPrivacyandsecurity\nHealth\nArrows\nAutomotive\nAccessibility\nFitness\nMaps\nTransportation\nHome\nKeyboard\nDevices\nTime\nNature\nWeather\nMedia\nCommerce\nCameraandphotos\nCommunication\nShapes\nGaming\nTextformatting\nMath\nIndices\nFolder\nFolder Fill\nPaperplane\nTray\nArchivebox\nCalendar\nBook\nBookmark\nPaperclip\nLink\nCommand\nKeyboard\nGlobe\nNetwork\nSun Max\nMoon\nSparkles\nCloud\nDrop\nFlame\nPlay Circle\nSpeaker Wave 2\nMusic Note\nMagnifyingglass\nSquare Split 2x2\nSquare Stack\nApp\nTablecells\nSquare Grid 2x2\nHeart\nStar\nFlag\nPrevious Symbols\n1–32 of 78\nNext Symbols\n\nChoose a symbol to preview the icon.\n\nColor\n\nSlate\nGray\nZinc\nBrown\nRed\nOrange\nAmber\nYellow\nLime\nGreen\nMint\nTeal\nCyan\nBlue\nIndigo\nViolet\nPurple\nPink\nSave Icon\nUse Original\n\nCommand Complete"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": false
+    },
+    {
+      "file": "command-metadata-navy-light.png",
+      "sha256": "3b17fb3f1a8dba1caee080e825df7c9f8e6f2ec6b3ac145b3dee9ba916652b45",
+      "bytes": 760930,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "light",
+        "skin": "tockteam-skin-navy",
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nMetadata Fixture\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Metadata · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df\n\nStartup 8\n\nFetch Public Source\nChoose Built Folder\nRun Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nNo text actions have been saved.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nMetadata Fixture\nShow in Launcher\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nMetadata Fixture\nNickname\nLeave empty to remove the nickname.\nSave Nickname\nClear Nickname\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nMetadata Fixture\n\nNot Set\n\nShortcut\nRecord Shortcut\nSave Shortcut\nClear Shortcut\nReload Shortcuts\nExtension Icon\n\nChoose a symbol and color for this extension in TockLauncher. Commands without their own icon use this choice.\n\nSymbol\nCategory\nSuggested\nAll Symbols\nVariable\nMulticolor\nEditing\nObjectsandtools\nWhatsnew\nHuman\nConnectivity\nPrivacyandsecurity\nHealth\nArrows\nAutomotive\nAccessibility\nFitness\nMaps\nTransportation\nHome\nKeyboard\nDevices\nTime\nNature\nWeather\nMedia\nCommerce\nCameraandphotos\nCommunication\nShapes\nGaming\nTextformatting\nMath\nIndices\nFolder\nFolder Fill\nPaperplane\nTray\nArchivebox\nCalendar\nBook\nBookmark\nPaperclip\nLink\nCommand\nKeyboard\nGlobe\nNetwork\nSun Max\nMoon\nSparkles\nCloud\nDrop\nFlame\nPlay Circle\nSpeaker Wave 2\nMusic Note\nMagnifyingglass\nSquare Split 2x2\nSquare Stack\nApp\nTablecells\nSquare Grid 2x2\nHeart\nStar\nFlag\nPrevious Symbols\n1–32 of 78\nNext Symbols\n\nChoose a symbol to preview the icon.\n\nColor\n\nSlate\nGray\nZinc\nBrown\nRed\nOrange\nAmber\nYellow\nLime\nGreen\nMint\nTeal\nCyan\nBlue\nIndigo\nViolet\nPurple\nPink\nSave Icon\nUse Original\n\nCommand Complete"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": false
+    },
+    {
+      "file": "command-metadata-jade-dark.png",
+      "sha256": "b57759ad0356958e29459aa2de1384ad5ec34653628a3cf6795359df296e6637",
+      "bytes": 785397,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": "tockteam-skin-jade",
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nMetadata Fixture\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Metadata · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df\n\nStartup 10\n\nFetch Public Source\nChoose Built Folder\nRun Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nNo text actions have been saved.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nMetadata Fixture\nShow in Launcher\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nMetadata Fixture\nNickname\nLeave empty to remove the nickname.\nSave Nickname\nClear Nickname\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nMetadata Fixture\n\nNot Set\n\nShortcut\nRecord Shortcut\nSave Shortcut\nClear Shortcut\nReload Shortcuts\nExtension Icon\n\nChoose a symbol and color for this extension in TockLauncher. Commands without their own icon use this choice.\n\nSymbol\nCategory\nSuggested\nAll Symbols\nVariable\nMulticolor\nEditing\nObjectsandtools\nWhatsnew\nHuman\nConnectivity\nPrivacyandsecurity\nHealth\nArrows\nAutomotive\nAccessibility\nFitness\nMaps\nTransportation\nHome\nKeyboard\nDevices\nTime\nNature\nWeather\nMedia\nCommerce\nCameraandphotos\nCommunication\nShapes\nGaming\nTextformatting\nMath\nIndices\nFolder\nFolder Fill\nPaperplane\nTray\nArchivebox\nCalendar\nBook\nBookmark\nPaperclip\nLink\nCommand\nKeyboard\nGlobe\nNetwork\nSun Max\nMoon\nSparkles\nCloud\nDrop\nFlame\nPlay Circle\nSpeaker Wave 2\nMusic Note\nMagnifyingglass\nSquare Split 2x2\nSquare Stack\nApp\nTablecells\nSquare Grid 2x2\nHeart\nStar\nFlag\nPrevious Symbols\n1–32 of 78\nNext Symbols\n\nChoose a symbol to preview the icon.\n\nColor\n\nSlate\nGray\nZinc\nBrown\nRed\nOrange\nAmber\nYellow\nLime\nGreen\nMint\nTeal\nCyan\nBlue\nIndigo\nViolet\nPurple\nPink\nSave Icon\nUse Original\n\nCommand Complete"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": false
+    },
+    {
+      "file": "command-metadata-jade-light.png",
+      "sha256": "5dbdf3fd78e13b967aa2852da301806fda5277b6538dc7eb4f364e68c5678150",
+      "bytes": 722627,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "light",
+        "skin": "tockteam-skin-jade",
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nMetadata Fixture\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Metadata · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df\n\nStartup 12\n\nFetch Public Source\nChoose Built Folder\nRun Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nNo text actions have been saved.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nMetadata Fixture\nShow in Launcher\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nMetadata Fixture\nNickname\nLeave empty to remove the nickname.\nSave Nickname\nClear Nickname\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nMetadata Fixture\n\nNot Set\n\nShortcut\nRecord Shortcut\nSave Shortcut\nClear Shortcut\nReload Shortcuts\nExtension Icon\n\nChoose a symbol and color for this extension in TockLauncher. Commands without their own icon use this choice.\n\nSymbol\nCategory\nSuggested\nAll Symbols\nVariable\nMulticolor\nEditing\nObjectsandtools\nWhatsnew\nHuman\nConnectivity\nPrivacyandsecurity\nHealth\nArrows\nAutomotive\nAccessibility\nFitness\nMaps\nTransportation\nHome\nKeyboard\nDevices\nTime\nNature\nWeather\nMedia\nCommerce\nCameraandphotos\nCommunication\nShapes\nGaming\nTextformatting\nMath\nIndices\nFolder\nFolder Fill\nPaperplane\nTray\nArchivebox\nCalendar\nBook\nBookmark\nPaperclip\nLink\nCommand\nKeyboard\nGlobe\nNetwork\nSun Max\nMoon\nSparkles\nCloud\nDrop\nFlame\nPlay Circle\nSpeaker Wave 2\nMusic Note\nMagnifyingglass\nSquare Split 2x2\nSquare Stack\nApp\nTablecells\nSquare Grid 2x2\nHeart\nStar\nFlag\nPrevious Symbols\n1–32 of 78\nNext Symbols\n\nChoose a symbol to preview the icon.\n\nColor\n\nSlate\nGray\nZinc\nBrown\nRed\nOrange\nAmber\nYellow\nLime\nGreen\nMint\nTeal\nCyan\nBlue\nIndigo\nViolet\nPurple\nPink\nSave Icon\nUse Original\n\nCommand Complete"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": false
+    },
+    {
+      "file": "command-metadata-ember-dark.png",
+      "sha256": "06bff0004ffb4ead4a3cde2b50dd0c52c3c02645644266e9fa2bc27e0f131d5a",
+      "bytes": 760908,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": "tockteam-skin-ember",
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nMetadata Fixture\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Metadata · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df\n\nStartup 14\n\nFetch Public Source\nChoose Built Folder\nRun Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nNo text actions have been saved.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nMetadata Fixture\nShow in Launcher\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nMetadata Fixture\nNickname\nLeave empty to remove the nickname.\nSave Nickname\nClear Nickname\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nMetadata Fixture\n\nNot Set\n\nShortcut\nRecord Shortcut\nSave Shortcut\nClear Shortcut\nReload Shortcuts\nExtension Icon\n\nChoose a symbol and color for this extension in TockLauncher. Commands without their own icon use this choice.\n\nSymbol\nCategory\nSuggested\nAll Symbols\nVariable\nMulticolor\nEditing\nObjectsandtools\nWhatsnew\nHuman\nConnectivity\nPrivacyandsecurity\nHealth\nArrows\nAutomotive\nAccessibility\nFitness\nMaps\nTransportation\nHome\nKeyboard\nDevices\nTime\nNature\nWeather\nMedia\nCommerce\nCameraandphotos\nCommunication\nShapes\nGaming\nTextformatting\nMath\nIndices\nFolder\nFolder Fill\nPaperplane\nTray\nArchivebox\nCalendar\nBook\nBookmark\nPaperclip\nLink\nCommand\nKeyboard\nGlobe\nNetwork\nSun Max\nMoon\nSparkles\nCloud\nDrop\nFlame\nPlay Circle\nSpeaker Wave 2\nMusic Note\nMagnifyingglass\nSquare Split 2x2\nSquare Stack\nApp\nTablecells\nSquare Grid 2x2\nHeart\nStar\nFlag\nPrevious Symbols\n1–32 of 78\nNext Symbols\n\nChoose a symbol to preview the icon.\n\nColor\n\nSlate\nGray\nZinc\nBrown\nRed\nOrange\nAmber\nYellow\nLime\nGreen\nMint\nTeal\nCyan\nBlue\nIndigo\nViolet\nPurple\nPink\nSave Icon\nUse Original\n\nCommand Complete"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": false
+    },
+    {
+      "file": "command-metadata-ember-light.png",
+      "sha256": "17da4145c790e19d8d28af264c464fb11bd8a29692acf196bb81f077b6d6eb00",
+      "bytes": 757584,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "light",
+        "skin": "tockteam-skin-ember",
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nMetadata Fixture\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Metadata · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df\n\nStartup 16\n\nFetch Public Source\nChoose Built Folder\nRun Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nNo text actions have been saved.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nMetadata Fixture\nShow in Launcher\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nMetadata Fixture\nNickname\nLeave empty to remove the nickname.\nSave Nickname\nClear Nickname\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nMetadata Fixture\n\nNot Set\n\nShortcut\nRecord Shortcut\nSave Shortcut\nClear Shortcut\nReload Shortcuts\nExtension Icon\n\nChoose a symbol and color for this extension in TockLauncher. Commands without their own icon use this choice.\n\nSymbol\nCategory\nSuggested\nAll Symbols\nVariable\nMulticolor\nEditing\nObjectsandtools\nWhatsnew\nHuman\nConnectivity\nPrivacyandsecurity\nHealth\nArrows\nAutomotive\nAccessibility\nFitness\nMaps\nTransportation\nHome\nKeyboard\nDevices\nTime\nNature\nWeather\nMedia\nCommerce\nCameraandphotos\nCommunication\nShapes\nGaming\nTextformatting\nMath\nIndices\nFolder\nFolder Fill\nPaperplane\nTray\nArchivebox\nCalendar\nBook\nBookmark\nPaperclip\nLink\nCommand\nKeyboard\nGlobe\nNetwork\nSun Max\nMoon\nSparkles\nCloud\nDrop\nFlame\nPlay Circle\nSpeaker Wave 2\nMusic Note\nMagnifyingglass\nSquare Split 2x2\nSquare Stack\nApp\nTablecells\nSquare Grid 2x2\nHeart\nStar\nFlag\nPrevious Symbols\n1–32 of 78\nNext Symbols\n\nChoose a symbol to preview the icon.\n\nColor\n\nSlate\nGray\nZinc\nBrown\nRed\nOrange\nAmber\nYellow\nLime\nGreen\nMint\nTeal\nCyan\nBlue\nIndigo\nViolet\nPurple\nPink\nSave Icon\nUse Original\n\nCommand Complete"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": false
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "publication": false,
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-11-24T05:58:49.939Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0001.json"
+    },
+    {
+      "phase": "initial-installation",
+      "sequence": 2,
+      "recordedAt": "2026-11-24T05:58:49.976Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0002.json"
+    },
+    {
+      "phase": "launch-1-bundle-validation",
+      "sequence": 3,
+      "recordedAt": "2026-11-24T06:03:03.381Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0003.json"
+    },
+    {
+      "phase": "launch-1-starting",
+      "sequence": 4,
+      "recordedAt": "2026-11-24T06:03:36.729Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0004.json"
+    },
+    {
+      "phase": "launch-1-ready",
+      "sequence": 5,
+      "recordedAt": "2026-11-24T06:04:03.153Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0005.json"
+    },
+    {
+      "phase": "metadata-theme-builtin-dark",
+      "sequence": 6,
+      "recordedAt": "2026-11-24T06:04:03.280Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0006.json"
+    },
+    {
+      "phase": "metadata-run-1",
+      "sequence": 7,
+      "recordedAt": "2026-11-24T06:04:03.371Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0007.json"
+    },
+    {
+      "phase": "metadata-run-2",
+      "sequence": 8,
+      "recordedAt": "2026-11-24T06:04:05.234Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0008.json"
+    },
+    {
+      "phase": "metadata-theme-builtin-light",
+      "sequence": 9,
+      "recordedAt": "2026-11-24T06:04:08.216Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0009.json"
+    },
+    {
+      "phase": "metadata-run-3",
+      "sequence": 10,
+      "recordedAt": "2026-11-24T06:04:08.281Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0010.json"
+    },
+    {
+      "phase": "metadata-run-4",
+      "sequence": 11,
+      "recordedAt": "2026-11-24T06:04:10.140Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0011.json"
+    },
+    {
+      "phase": "metadata-theme-navy-dark",
+      "sequence": 12,
+      "recordedAt": "2026-11-24T06:04:12.268Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0012.json"
+    },
+    {
+      "phase": "metadata-run-5",
+      "sequence": 13,
+      "recordedAt": "2026-11-24T06:04:12.336Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0013.json"
+    },
+    {
+      "phase": "metadata-run-6",
+      "sequence": 14,
+      "recordedAt": "2026-11-24T06:04:14.184Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0014.json"
+    },
+    {
+      "phase": "metadata-theme-navy-light",
+      "sequence": 15,
+      "recordedAt": "2026-11-24T06:04:16.323Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0015.json"
+    },
+    {
+      "phase": "metadata-run-7",
+      "sequence": 16,
+      "recordedAt": "2026-11-24T06:04:16.388Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0016.json"
+    },
+    {
+      "phase": "metadata-run-8",
+      "sequence": 17,
+      "recordedAt": "2026-11-24T06:04:18.267Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0017.json"
+    },
+    {
+      "phase": "metadata-theme-jade-dark",
+      "sequence": 18,
+      "recordedAt": "2026-11-24T06:04:20.396Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0018.json"
+    },
+    {
+      "phase": "metadata-run-9",
+      "sequence": 19,
+      "recordedAt": "2026-11-24T06:04:20.463Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0019.json"
+    },
+    {
+      "phase": "metadata-run-10",
+      "sequence": 20,
+      "recordedAt": "2026-11-24T06:04:22.328Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0020.json"
+    },
+    {
+      "phase": "metadata-theme-jade-light",
+      "sequence": 21,
+      "recordedAt": "2026-11-24T06:04:24.465Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0021.json"
+    },
+    {
+      "phase": "metadata-run-11",
+      "sequence": 22,
+      "recordedAt": "2026-11-24T06:04:24.531Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0022.json"
+    },
+    {
+      "phase": "metadata-run-12",
+      "sequence": 23,
+      "recordedAt": "2026-11-24T06:04:26.465Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0023.json"
+    },
+    {
+      "phase": "metadata-theme-ember-dark",
+      "sequence": 24,
+      "recordedAt": "2026-11-24T06:04:28.528Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0024.json"
+    },
+    {
+      "phase": "metadata-run-13",
+      "sequence": 25,
+      "recordedAt": "2026-11-24T06:04:28.644Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0025.json"
+    },
+    {
+      "phase": "metadata-run-14",
+      "sequence": 26,
+      "recordedAt": "2026-11-24T06:04:30.517Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0026.json"
+    },
+    {
+      "phase": "metadata-theme-ember-light",
+      "sequence": 27,
+      "recordedAt": "2026-11-24T06:04:32.612Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0027.json"
+    },
+    {
+      "phase": "metadata-run-15",
+      "sequence": 28,
+      "recordedAt": "2026-11-24T06:04:32.708Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0028.json"
+    },
+    {
+      "phase": "metadata-run-16",
+      "sequence": 29,
+      "recordedAt": "2026-11-24T06:04:34.570Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0029.json"
+    },
+    {
+      "phase": "launch-1-quitting",
+      "sequence": 30,
+      "recordedAt": "2026-11-24T06:04:36.670Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0030.json"
+    },
+    {
+      "phase": "launch-1-stopped",
+      "sequence": 31,
+      "recordedAt": "2026-11-24T06:04:37.012Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0031.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 32,
+      "recordedAt": "2026-11-24T06:04:37.079Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0032.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 33,
+      "recordedAt": "2026-11-24T06:04:37.079Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0033.json"
+    },
+    {
+      "phase": "cleanup-remove-owned-copies",
+      "sequence": 34,
+      "recordedAt": "2026-11-24T06:04:37.127Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0034.json"
+    },
+    {
+      "phase": "cleanup-source-payload-validation",
+      "sequence": 35,
+      "recordedAt": "2026-11-24T06:05:59.622Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0035.json"
+    },
+    {
+      "phase": "cleanup-source-bundle-validation",
+      "sequence": 36,
+      "recordedAt": "2026-11-24T06:05:59.640Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0036.json"
+    },
+    {
+      "phase": "cleanup-protected-files",
+      "sequence": 37,
+      "recordedAt": "2026-11-24T06:06:11.415Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/proof-phase-0037.json"
+    }
+  ],
+  "commandMetadata": {
+    "fixtures": {
+      "installationId": "legacy",
+      "extensionId": "command-metadata-proof",
+      "command": "show",
+      "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df"
+    },
+    "flow": {
+      "identity": {
+        "installationId": "legacy",
+        "extensionId": "command-metadata-proof",
+        "command": "show",
+        "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df"
+      },
+      "invocations": [
+        {
+          "n": 1,
+          "marker": "Startup 1",
+          "theme": "builtin-dark",
+          "child": "42471:Tue Nov 24 14:04:03 2026",
+          "frames": {
+            "metadataIndex": 1,
+            "readyIndex": 2,
+            "outcomeIndex": 3,
+            "sessionId": "01734477-3aff-4f78-b697-24ceb49331fc",
+            "metadataRevision": 0,
+            "readyRevision": 0,
+            "outcomeRevision": 0,
+            "metadataAt": 1291.7000007629395,
+            "readyAt": 1341.3000001907349,
+            "outcomeAt": 2794.9000005722046,
+            "timestampsOrdered": true
+          },
+          "visibleSubtitle": "Startup 1",
+          "visibleOutcome": "Command Complete",
+          "counter": 1,
+          "retired": true
+        },
+        {
+          "n": 2,
+          "marker": "Startup 2",
+          "theme": "builtin-dark",
+          "child": "42892:Tue Nov 24 14:04:05 2026",
+          "frames": {
+            "metadataIndex": 1,
+            "readyIndex": 2,
+            "outcomeIndex": 3,
+            "sessionId": "6e269c87-0ca2-463a-a9fa-3fd47436fbe5",
+            "metadataRevision": 0,
+            "readyRevision": 0,
+            "outcomeRevision": 0,
+            "metadataAt": 3162.1000003814697,
+            "readyAt": 3211.1000003814697,
+            "outcomeAt": 4665.200000762939,
+            "timestampsOrdered": true
+          },
+          "visibleSubtitle": "Startup 2",
+          "visibleOutcome": "Command Complete",
+          "counter": 2,
+          "retired": true
+        },
+        {
+          "n": 3,
+          "marker": "Startup 3",
+          "theme": "builtin-light",
+          "child": "43333:Tue Nov 24 14:04:08 2026",
+          "frames": {
+            "metadataIndex": 1,
+            "readyIndex": 2,
+            "outcomeIndex": 3,
+            "sessionId": "c75bdfd8-d9e6-4e67-bdb6-4964e2a7b172",
+            "metadataRevision": 0,
+            "readyRevision": 0,
+            "outcomeRevision": 0,
+            "metadataAt": 6201.10000038147,
+            "readyAt": 6250.900000572205,
+            "outcomeAt": 7704.10000038147,
+            "timestampsOrdered": true
+          },
+          "visibleSubtitle": "Startup 3",
+          "visibleOutcome": "Command Complete",
+          "counter": 3,
+          "retired": true
+        },
+        {
+          "n": 4,
+          "marker": "Startup 4",
+          "theme": "builtin-light",
+          "child": "43742:Tue Nov 24 14:04:10 2026",
+          "frames": {
+            "metadataIndex": 1,
+            "readyIndex": 2,
+            "outcomeIndex": 3,
+            "sessionId": "797973e1-6fdf-4d18-8ec6-90c146cda6a9",
+            "metadataRevision": 0,
+            "readyRevision": 0,
+            "outcomeRevision": 0,
+            "metadataAt": 8088.5,
+            "readyAt": 8136.60000038147,
+            "outcomeAt": 9591.5,
+            "timestampsOrdered": true
+          },
+          "visibleSubtitle": "Startup 4",
+          "visibleOutcome": "Command Complete",
+          "counter": 4,
+          "retired": true
+        },
+        {
+          "n": 5,
+          "marker": "Startup 5",
+          "theme": "navy-dark",
+          "child": "44084:Tue Nov 24 14:04:12 2026",
+          "frames": {
+            "metadataIndex": 1,
+            "readyIndex": 2,
+            "outcomeIndex": 3,
+            "sessionId": "4aa5da34-ebc6-46dd-a258-f7761e442ebf",
+            "metadataRevision": 0,
+            "readyRevision": 0,
+            "outcomeRevision": 0,
+            "metadataAt": 10238.900000572205,
+            "readyAt": 10289.60000038147,
+            "outcomeAt": 11741.800000190735,
+            "timestampsOrdered": true
+          },
+          "visibleSubtitle": "Startup 5",
+          "visibleOutcome": "Command Complete",
+          "counter": 5,
+          "retired": true
+        },
+        {
+          "n": 6,
+          "marker": "Startup 6",
+          "theme": "navy-dark",
+          "child": "44492:Tue Nov 24 14:04:14 2026",
+          "frames": {
+            "metadataIndex": 1,
+            "readyIndex": 2,
+            "outcomeIndex": 3,
+            "sessionId": "cb5d473d-d320-4ac3-a00b-08cc746cd29b",
+            "metadataRevision": 0,
+            "readyRevision": 0,
+            "outcomeRevision": 0,
+            "metadataAt": 12126.60000038147,
+            "readyAt": 12177.900000572205,
+            "outcomeAt": 13630,
+            "timestampsOrdered": true
+          },
+          "visibleSubtitle": "Startup 6",
+          "visibleOutcome": "Command Complete",
+          "counter": 6,
+          "retired": true
+        },
+        {
+          "n": 7,
+          "marker": "Startup 7",
+          "theme": "navy-light",
+          "child": "44897:Tue Nov 24 14:04:16 2026",
+          "frames": {
+            "metadataIndex": 1,
+            "readyIndex": 2,
+            "outcomeIndex": 3,
+            "sessionId": "8df78747-bda3-43d0-820a-26b498f2d6aa",
+            "metadataRevision": 0,
+            "readyRevision": 0,
+            "outcomeRevision": 0,
+            "metadataAt": 14310.400000572205,
+            "readyAt": 14362.10000038147,
+            "outcomeAt": 15812.60000038147,
+            "timestampsOrdered": true
+          },
+          "visibleSubtitle": "Startup 7",
+          "visibleOutcome": "Command Complete",
+          "counter": 7,
+          "retired": true
+        },
+        {
+          "n": 8,
+          "marker": "Startup 8",
+          "theme": "navy-light",
+          "child": "45235:Tue Nov 24 14:04:18 2026",
+          "frames": {
+            "metadataIndex": 1,
+            "readyIndex": 2,
+            "outcomeIndex": 3,
+            "sessionId": "cc598e2d-5eb1-4810-be85-0ac0254bb733",
+            "metadataRevision": 0,
+            "readyRevision": 0,
+            "outcomeRevision": 0,
+            "metadataAt": 16225.20000076294,
+            "readyAt": 16275.900000572205,
+            "outcomeAt": 17728.400000572205,
+            "timestampsOrdered": true
+          },
+          "visibleSubtitle": "Startup 8",
+          "visibleOutcome": "Command Complete",
+          "counter": 8,
+          "retired": true
+        },
+        {
+          "n": 9,
+          "marker": "Startup 9",
+          "theme": "jade-dark",
+          "child": "45657:Tue Nov 24 14:04:20 2026",
+          "frames": {
+            "metadataIndex": 1,
+            "readyIndex": 2,
+            "outcomeIndex": 3,
+            "sessionId": "70e7cf41-fcb4-489d-b7df-39447e385736",
+            "metadataRevision": 0,
+            "readyRevision": 0,
+            "outcomeRevision": 0,
+            "metadataAt": 18388.70000076294,
+            "readyAt": 18440.300000190735,
+            "outcomeAt": 19891.800000190735,
+            "timestampsOrdered": true
+          },
+          "visibleSubtitle": "Startup 9",
+          "visibleOutcome": "Command Complete",
+          "counter": 9,
+          "retired": true
+        },
+        {
+          "n": 10,
+          "marker": "Startup 10",
+          "theme": "jade-dark",
+          "child": "46055:Tue Nov 24 14:04:22 2026",
+          "frames": {
+            "metadataIndex": 1,
+            "readyIndex": 2,
+            "outcomeIndex": 3,
+            "sessionId": "946ff473-c7fd-4f0a-9d4d-2fdb17bf9ba0",
+            "metadataRevision": 0,
+            "readyRevision": 0,
+            "outcomeRevision": 0,
+            "metadataAt": 20292.900000572205,
+            "readyAt": 20344.400000572205,
+            "outcomeAt": 21796.20000076294,
+            "timestampsOrdered": true
+          },
+          "visibleSubtitle": "Startup 10",
+          "visibleOutcome": "Command Complete",
+          "counter": 10,
+          "retired": true
+        },
+        {
+          "n": 11,
+          "marker": "Startup 11",
+          "theme": "jade-light",
+          "child": "46391:Tue Nov 24 14:04:24 2026",
+          "frames": {
+            "metadataIndex": 1,
+            "readyIndex": 2,
+            "outcomeIndex": 3,
+            "sessionId": "db945a2f-713a-419d-a6df-a9119e27eded",
+            "metadataRevision": 0,
+            "readyRevision": 0,
+            "outcomeRevision": 0,
+            "metadataAt": 22483.900000572205,
+            "readyAt": 22536.900000572205,
+            "outcomeAt": 23987,
+            "timestampsOrdered": true
+          },
+          "visibleSubtitle": "Startup 11",
+          "visibleOutcome": "Command Complete",
+          "counter": 11,
+          "retired": true
+        },
+        {
+          "n": 12,
+          "marker": "Startup 12",
+          "theme": "jade-light",
+          "child": "46799:Tue Nov 24 14:04:26 2026",
+          "frames": {
+            "metadataIndex": 1,
+            "readyIndex": 2,
+            "outcomeIndex": 3,
+            "sessionId": "f23c12e8-ad04-48ef-aa35-2c895dcc418b",
+            "metadataRevision": 0,
+            "readyRevision": 0,
+            "outcomeRevision": 0,
+            "metadataAt": 24392.20000076294,
+            "readyAt": 24443.70000076294,
+            "outcomeAt": 25894.400000572205,
+            "timestampsOrdered": true
+          },
+          "visibleSubtitle": "Startup 12",
+          "visibleOutcome": "Command Complete",
+          "counter": 12,
+          "retired": true
+        },
+        {
+          "n": 13,
+          "marker": "Startup 13",
+          "theme": "ember-dark",
+          "child": "47187:Tue Nov 24 14:04:28 2026",
+          "frames": {
+            "metadataIndex": 1,
+            "readyIndex": 2,
+            "outcomeIndex": 3,
+            "sessionId": "5936e795-3f57-43a5-b76c-7c57895e8e91",
+            "metadataRevision": 0,
+            "readyRevision": 0,
+            "outcomeRevision": 0,
+            "metadataAt": 26574.60000038147,
+            "readyAt": 26624.900000572205,
+            "outcomeAt": 28078.10000038147,
+            "timestampsOrdered": true
+          },
+          "visibleSubtitle": "Startup 13",
+          "visibleOutcome": "Command Complete",
+          "counter": 13,
+          "retired": true
+        },
+        {
+          "n": 14,
+          "marker": "Startup 14",
+          "theme": "ember-dark",
+          "child": "47545:Tue Nov 24 14:04:30 2026",
+          "frames": {
+            "metadataIndex": 1,
+            "readyIndex": 2,
+            "outcomeIndex": 3,
+            "sessionId": "1cc10dc9-6498-45a5-bf73-cd22436fb0b4",
+            "metadataRevision": 0,
+            "readyRevision": 0,
+            "outcomeRevision": 0,
+            "metadataAt": 28460.10000038147,
+            "readyAt": 28515.10000038147,
+            "outcomeAt": 29963.800000190735,
+            "timestampsOrdered": true
+          },
+          "visibleSubtitle": "Startup 14",
+          "visibleOutcome": "Command Complete",
+          "counter": 14,
+          "retired": true
+        },
+        {
+          "n": 15,
+          "marker": "Startup 15",
+          "theme": "ember-light",
+          "child": "47957:Tue Nov 24 14:04:32 2026",
+          "frames": {
+            "metadataIndex": 1,
+            "readyIndex": 2,
+            "outcomeIndex": 3,
+            "sessionId": "d4cffd60-40d2-4626-80b1-2f53885ac2be",
+            "metadataRevision": 0,
+            "readyRevision": 0,
+            "outcomeRevision": 0,
+            "metadataAt": 30627.5,
+            "readyAt": 30678.400000572205,
+            "outcomeAt": 32130.70000076294,
+            "timestampsOrdered": true
+          },
+          "visibleSubtitle": "Startup 15",
+          "visibleOutcome": "Command Complete",
+          "counter": 15,
+          "retired": true
+        },
+        {
+          "n": 16,
+          "marker": "Startup 16",
+          "theme": "ember-light",
+          "child": "48329:Tue Nov 24 14:04:34 2026",
+          "frames": {
+            "metadataIndex": 1,
+            "readyIndex": 2,
+            "outcomeIndex": 3,
+            "sessionId": "1b395e49-6fdd-4b9c-a28a-ec05a76e983d",
+            "metadataRevision": 0,
+            "readyRevision": 0,
+            "outcomeRevision": 0,
+            "metadataAt": 32498.20000076294,
+            "readyAt": 32548.70000076294,
+            "outcomeAt": 34000.400000572205,
+            "timestampsOrdered": true
+          },
+          "visibleSubtitle": "Startup 16",
+          "visibleOutcome": "Command Complete",
+          "counter": 16,
+          "retired": true
+        }
+      ],
+      "palettes": [
+        {
+          "id": null,
+          "mode": "dark",
+          "label": "builtin-dark",
+          "measurement": {
+            "viewport": [
+              1512,
+              949
+            ],
+            "dpr": 2,
+            "systemDark": false,
+            "reducedMotion": true,
+            "subtitle": {
+              "text": "Startup 2",
+              "role": "status",
+              "hidden": false,
+              "bounds": {
+                "x": 17,
+                "y": 447,
+                "right": 1480,
+                "bottom": 467,
+                "width": 1463,
+                "height": 20,
+                "clientWidth": 1463,
+                "scrollWidth": 1463
+              },
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "inheritedFont": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                170,
+                170,
+                170,
+                255
+              ],
+              "expectedForeground": [
+                170,
+                170,
+                170,
+                255
+              ],
+              "contrast": 7.414322225029538
+            },
+            "input": null,
+            "animations": 0
+          },
+          "filename": "command-metadata-builtin-dark.png",
+          "sha256": "95979c4ab24f00e4d1f704592ccf7070a6f9a51d1eb8c757b280aeda6e6aa864",
+          "bytes": 705072,
+          "inheritsFont": true,
+          "matchesSecondaryColor": true,
+          "sufficientContrast": true
+        },
+        {
+          "id": null,
+          "mode": "light",
+          "label": "builtin-light",
+          "measurement": {
+            "viewport": [
+              1512,
+              949
+            ],
+            "dpr": 2,
+            "systemDark": true,
+            "reducedMotion": true,
+            "subtitle": {
+              "text": "Startup 4",
+              "role": "status",
+              "hidden": false,
+              "bounds": {
+                "x": 17,
+                "y": 447,
+                "right": 1480,
+                "bottom": 467,
+                "width": 1463,
+                "height": 20,
+                "clientWidth": 1463,
+                "scrollWidth": 1463
+              },
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "inheritedFont": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                113,
+                113,
+                122,
+                255
+              ],
+              "expectedForeground": [
+                113,
+                113,
+                122,
+                255
+              ],
+              "contrast": 4.832895561154151
+            },
+            "input": null,
+            "animations": 0
+          },
+          "filename": "command-metadata-builtin-light.png",
+          "sha256": "a3aa4a27dbca62d9e1ed52e1458af83814b35e44374249f6a6f7a0ad3886550b",
+          "bytes": 773703,
+          "inheritsFont": true,
+          "matchesSecondaryColor": true,
+          "sufficientContrast": true
+        },
+        {
+          "id": "tockteam-skin-navy",
+          "mode": "dark",
+          "label": "navy-dark",
+          "measurement": {
+            "viewport": [
+              1512,
+              949
+            ],
+            "dpr": 2,
+            "systemDark": false,
+            "reducedMotion": true,
+            "subtitle": {
+              "text": "Startup 6",
+              "role": "status",
+              "hidden": false,
+              "bounds": {
+                "x": 17,
+                "y": 447,
+                "right": 1480,
+                "bottom": 467,
+                "width": 1463,
+                "height": 20,
+                "clientWidth": 1463,
+                "scrollWidth": 1463
+              },
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "inheritedFont": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                185,
+                219,
+                228,
+                255
+              ],
+              "expectedForeground": [
+                185,
+                219,
+                228,
+                255
+              ],
+              "contrast": 7.8816168765078425
+            },
+            "input": null,
+            "animations": 0
+          },
+          "filename": "command-metadata-navy-dark.png",
+          "sha256": "74bafff860f87b61552cb92a79ff8abf3548b6dd0e37c4492d626b521d28df21",
+          "bytes": 782945,
+          "inheritsFont": true,
+          "matchesSecondaryColor": true,
+          "sufficientContrast": true
+        },
+        {
+          "id": "tockteam-skin-navy",
+          "mode": "light",
+          "label": "navy-light",
+          "measurement": {
+            "viewport": [
+              1512,
+              949
+            ],
+            "dpr": 2,
+            "systemDark": true,
+            "reducedMotion": true,
+            "subtitle": {
+              "text": "Startup 8",
+              "role": "status",
+              "hidden": false,
+              "bounds": {
+                "x": 17,
+                "y": 447,
+                "right": 1480,
+                "bottom": 467,
+                "width": 1463,
+                "height": 20,
+                "clientWidth": 1463,
+                "scrollWidth": 1463
+              },
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "inheritedFont": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                57,
+                92,
+                103,
+                255
+              ],
+              "expectedForeground": [
+                57,
+                92,
+                103,
+                255
+              ],
+              "contrast": 7.226627634051431
+            },
+            "input": null,
+            "animations": 0
+          },
+          "filename": "command-metadata-navy-light.png",
+          "sha256": "3b17fb3f1a8dba1caee080e825df7c9f8e6f2ec6b3ac145b3dee9ba916652b45",
+          "bytes": 760930,
+          "inheritsFont": true,
+          "matchesSecondaryColor": true,
+          "sufficientContrast": true
+        },
+        {
+          "id": "tockteam-skin-jade",
+          "mode": "dark",
+          "label": "jade-dark",
+          "measurement": {
+            "viewport": [
+              1512,
+              949
+            ],
+            "dpr": 2,
+            "systemDark": false,
+            "reducedMotion": true,
+            "subtitle": {
+              "text": "Startup 10",
+              "role": "status",
+              "hidden": false,
+              "bounds": {
+                "x": 17,
+                "y": 447,
+                "right": 1480,
+                "bottom": 467,
+                "width": 1463,
+                "height": 20,
+                "clientWidth": 1463,
+                "scrollWidth": 1463
+              },
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "inheritedFont": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                185,
+                221,
+                206,
+                255
+              ],
+              "expectedForeground": [
+                185,
+                221,
+                206,
+                255
+              ],
+              "contrast": 7.125841006586056
+            },
+            "input": null,
+            "animations": 0
+          },
+          "filename": "command-metadata-jade-dark.png",
+          "sha256": "b57759ad0356958e29459aa2de1384ad5ec34653628a3cf6795359df296e6637",
+          "bytes": 785397,
+          "inheritsFont": true,
+          "matchesSecondaryColor": true,
+          "sufficientContrast": true
+        },
+        {
+          "id": "tockteam-skin-jade",
+          "mode": "light",
+          "label": "jade-light",
+          "measurement": {
+            "viewport": [
+              1512,
+              949
+            ],
+            "dpr": 2,
+            "systemDark": true,
+            "reducedMotion": true,
+            "subtitle": {
+              "text": "Startup 12",
+              "role": "status",
+              "hidden": false,
+              "bounds": {
+                "x": 17,
+                "y": 447,
+                "right": 1480,
+                "bottom": 467,
+                "width": 1463,
+                "height": 20,
+                "clientWidth": 1463,
+                "scrollWidth": 1463
+              },
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "inheritedFont": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                57,
+                92,
+                72,
+                255
+              ],
+              "expectedForeground": [
+                57,
+                92,
+                72,
+                255
+              ],
+              "contrast": 7.427897502549618
+            },
+            "input": null,
+            "animations": 0
+          },
+          "filename": "command-metadata-jade-light.png",
+          "sha256": "5dbdf3fd78e13b967aa2852da301806fda5277b6538dc7eb4f364e68c5678150",
+          "bytes": 722627,
+          "inheritsFont": true,
+          "matchesSecondaryColor": true,
+          "sufficientContrast": true
+        },
+        {
+          "id": "tockteam-skin-ember",
+          "mode": "dark",
+          "label": "ember-dark",
+          "measurement": {
+            "viewport": [
+              1512,
+              949
+            ],
+            "dpr": 2,
+            "systemDark": false,
+            "reducedMotion": true,
+            "subtitle": {
+              "text": "Startup 14",
+              "role": "status",
+              "hidden": false,
+              "bounds": {
+                "x": 17,
+                "y": 447,
+                "right": 1480,
+                "bottom": 467,
+                "width": 1463,
+                "height": 20,
+                "clientWidth": 1463,
+                "scrollWidth": 1463
+              },
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "inheritedFont": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                208,
+                169,
+                138,
+                255
+              ],
+              "expectedForeground": [
+                208,
+                169,
+                138,
+                255
+              ],
+              "contrast": 7.371869738513878
+            },
+            "input": null,
+            "animations": 0
+          },
+          "filename": "command-metadata-ember-dark.png",
+          "sha256": "06bff0004ffb4ead4a3cde2b50dd0c52c3c02645644266e9fa2bc27e0f131d5a",
+          "bytes": 760908,
+          "inheritsFont": true,
+          "matchesSecondaryColor": true,
+          "sufficientContrast": true
+        },
+        {
+          "id": "tockteam-skin-ember",
+          "mode": "light",
+          "label": "ember-light",
+          "measurement": {
+            "viewport": [
+              1512,
+              949
+            ],
+            "dpr": 2,
+            "systemDark": true,
+            "reducedMotion": true,
+            "subtitle": {
+              "text": "Startup 16",
+              "role": "status",
+              "hidden": false,
+              "bounds": {
+                "x": 17,
+                "y": 447,
+                "right": 1480,
+                "bottom": 467,
+                "width": 1463,
+                "height": 20,
+                "clientWidth": 1463,
+                "scrollWidth": 1463
+              },
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "inheritedFont": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                97,
+                74,
+                51,
+                255
+              ],
+              "expectedForeground": [
+                97,
+                74,
+                51,
+                255
+              ],
+              "contrast": 8.142157149183822
+            },
+            "input": null,
+            "animations": 0
+          },
+          "filename": "command-metadata-ember-light.png",
+          "sha256": "17da4145c790e19d8d28af264c464fb11bd8a29692acf196bb81f077b6d6eb00",
+          "bytes": 757584,
+          "inheritsFont": true,
+          "matchesSecondaryColor": true,
+          "sufficientContrast": true
+        }
+      ],
+      "started": [
+        {
+          "n": 1,
+          "marker": "Startup 1",
+          "theme": "builtin-dark"
+        },
+        {
+          "n": 2,
+          "marker": "Startup 2",
+          "theme": "builtin-dark"
+        },
+        {
+          "n": 3,
+          "marker": "Startup 3",
+          "theme": "builtin-light"
+        },
+        {
+          "n": 4,
+          "marker": "Startup 4",
+          "theme": "builtin-light"
+        },
+        {
+          "n": 5,
+          "marker": "Startup 5",
+          "theme": "navy-dark"
+        },
+        {
+          "n": 6,
+          "marker": "Startup 6",
+          "theme": "navy-dark"
+        },
+        {
+          "n": 7,
+          "marker": "Startup 7",
+          "theme": "navy-light"
+        },
+        {
+          "n": 8,
+          "marker": "Startup 8",
+          "theme": "navy-light"
+        },
+        {
+          "n": 9,
+          "marker": "Startup 9",
+          "theme": "jade-dark"
+        },
+        {
+          "n": 10,
+          "marker": "Startup 10",
+          "theme": "jade-dark"
+        },
+        {
+          "n": 11,
+          "marker": "Startup 11",
+          "theme": "jade-light"
+        },
+        {
+          "n": 12,
+          "marker": "Startup 12",
+          "theme": "jade-light"
+        },
+        {
+          "n": 13,
+          "marker": "Startup 13",
+          "theme": "ember-dark"
+        },
+        {
+          "n": 14,
+          "marker": "Startup 14",
+          "theme": "ember-dark"
+        },
+        {
+          "n": 15,
+          "marker": "Startup 15",
+          "theme": "ember-light"
+        },
+        {
+          "n": 16,
+          "marker": "Startup 16",
+          "theme": "ember-light"
+        }
+      ],
+      "failure": null,
+      "checksPassed": true,
+      "publicFrames": [
+        {
+          "type": "launching",
+          "sessionId": "01734477-3aff-4f78-b697-24ceb49331fc",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 1217
+        },
+        {
+          "type": "metadata",
+          "sessionId": "01734477-3aff-4f78-b697-24ceb49331fc",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 1291.7000007629395,
+          "command": "show",
+          "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+          "subtitle": "Startup 1"
+        },
+        {
+          "type": "ready",
+          "sessionId": "01734477-3aff-4f78-b697-24ceb49331fc",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 1341.3000001907349
+        },
+        {
+          "type": "outcome",
+          "sessionId": "01734477-3aff-4f78-b697-24ceb49331fc",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 2794.9000005722046,
+          "eventId": "run",
+          "succeeded": true
+        },
+        {
+          "type": "launching",
+          "sessionId": "6e269c87-0ca2-463a-a9fa-3fd47436fbe5",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 3087.2000007629395
+        },
+        {
+          "type": "metadata",
+          "sessionId": "6e269c87-0ca2-463a-a9fa-3fd47436fbe5",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 3162.1000003814697,
+          "command": "show",
+          "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+          "subtitle": "Startup 2"
+        },
+        {
+          "type": "ready",
+          "sessionId": "6e269c87-0ca2-463a-a9fa-3fd47436fbe5",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 3211.1000003814697
+        },
+        {
+          "type": "outcome",
+          "sessionId": "6e269c87-0ca2-463a-a9fa-3fd47436fbe5",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 4665.200000762939,
+          "eventId": "run",
+          "succeeded": true
+        },
+        {
+          "type": "launching",
+          "sessionId": "c75bdfd8-d9e6-4e67-bdb6-4964e2a7b172",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 6131.800000190735
+        },
+        {
+          "type": "metadata",
+          "sessionId": "c75bdfd8-d9e6-4e67-bdb6-4964e2a7b172",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 6201.10000038147,
+          "command": "show",
+          "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+          "subtitle": "Startup 3"
+        },
+        {
+          "type": "ready",
+          "sessionId": "c75bdfd8-d9e6-4e67-bdb6-4964e2a7b172",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 6250.900000572205
+        },
+        {
+          "type": "outcome",
+          "sessionId": "c75bdfd8-d9e6-4e67-bdb6-4964e2a7b172",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 7704.10000038147,
+          "eventId": "run",
+          "succeeded": true
+        },
+        {
+          "type": "launching",
+          "sessionId": "797973e1-6fdf-4d18-8ec6-90c146cda6a9",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 8017.200000762939
+        },
+        {
+          "type": "metadata",
+          "sessionId": "797973e1-6fdf-4d18-8ec6-90c146cda6a9",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 8088.5,
+          "command": "show",
+          "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+          "subtitle": "Startup 4"
+        },
+        {
+          "type": "ready",
+          "sessionId": "797973e1-6fdf-4d18-8ec6-90c146cda6a9",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 8136.60000038147
+        },
+        {
+          "type": "outcome",
+          "sessionId": "797973e1-6fdf-4d18-8ec6-90c146cda6a9",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 9591.5,
+          "eventId": "run",
+          "succeeded": true
+        },
+        {
+          "type": "launching",
+          "sessionId": "4aa5da34-ebc6-46dd-a258-f7761e442ebf",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 10168.800000190735
+        },
+        {
+          "type": "metadata",
+          "sessionId": "4aa5da34-ebc6-46dd-a258-f7761e442ebf",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 10238.900000572205,
+          "command": "show",
+          "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+          "subtitle": "Startup 5"
+        },
+        {
+          "type": "ready",
+          "sessionId": "4aa5da34-ebc6-46dd-a258-f7761e442ebf",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 10289.60000038147
+        },
+        {
+          "type": "outcome",
+          "sessionId": "4aa5da34-ebc6-46dd-a258-f7761e442ebf",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 11741.800000190735,
+          "eventId": "run",
+          "succeeded": true
+        },
+        {
+          "type": "launching",
+          "sessionId": "cb5d473d-d320-4ac3-a00b-08cc746cd29b",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 12042.900000572205
+        },
+        {
+          "type": "metadata",
+          "sessionId": "cb5d473d-d320-4ac3-a00b-08cc746cd29b",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 12126.60000038147,
+          "command": "show",
+          "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+          "subtitle": "Startup 6"
+        },
+        {
+          "type": "ready",
+          "sessionId": "cb5d473d-d320-4ac3-a00b-08cc746cd29b",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 12177.900000572205
+        },
+        {
+          "type": "outcome",
+          "sessionId": "cb5d473d-d320-4ac3-a00b-08cc746cd29b",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 13630,
+          "eventId": "run",
+          "succeeded": true
+        },
+        {
+          "type": "launching",
+          "sessionId": "8df78747-bda3-43d0-820a-26b498f2d6aa",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 14235.800000190735
+        },
+        {
+          "type": "metadata",
+          "sessionId": "8df78747-bda3-43d0-820a-26b498f2d6aa",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 14310.400000572205,
+          "command": "show",
+          "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+          "subtitle": "Startup 7"
+        },
+        {
+          "type": "ready",
+          "sessionId": "8df78747-bda3-43d0-820a-26b498f2d6aa",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 14362.10000038147
+        },
+        {
+          "type": "outcome",
+          "sessionId": "8df78747-bda3-43d0-820a-26b498f2d6aa",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 15812.60000038147,
+          "eventId": "run",
+          "succeeded": true
+        },
+        {
+          "type": "launching",
+          "sessionId": "cc598e2d-5eb1-4810-be85-0ac0254bb733",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 16150.70000076294
+        },
+        {
+          "type": "metadata",
+          "sessionId": "cc598e2d-5eb1-4810-be85-0ac0254bb733",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 16225.20000076294,
+          "command": "show",
+          "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+          "subtitle": "Startup 8"
+        },
+        {
+          "type": "ready",
+          "sessionId": "cc598e2d-5eb1-4810-be85-0ac0254bb733",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 16275.900000572205
+        },
+        {
+          "type": "outcome",
+          "sessionId": "cc598e2d-5eb1-4810-be85-0ac0254bb733",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 17728.400000572205,
+          "eventId": "run",
+          "succeeded": true
+        },
+        {
+          "type": "launching",
+          "sessionId": "70e7cf41-fcb4-489d-b7df-39447e385736",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 18311.400000572205
+        },
+        {
+          "type": "metadata",
+          "sessionId": "70e7cf41-fcb4-489d-b7df-39447e385736",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 18388.70000076294,
+          "command": "show",
+          "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+          "subtitle": "Startup 9"
+        },
+        {
+          "type": "ready",
+          "sessionId": "70e7cf41-fcb4-489d-b7df-39447e385736",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 18440.300000190735
+        },
+        {
+          "type": "outcome",
+          "sessionId": "70e7cf41-fcb4-489d-b7df-39447e385736",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 19891.800000190735,
+          "eventId": "run",
+          "succeeded": true
+        },
+        {
+          "type": "launching",
+          "sessionId": "946ff473-c7fd-4f0a-9d4d-2fdb17bf9ba0",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 20218.5
+        },
+        {
+          "type": "metadata",
+          "sessionId": "946ff473-c7fd-4f0a-9d4d-2fdb17bf9ba0",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 20292.900000572205,
+          "command": "show",
+          "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+          "subtitle": "Startup 10"
+        },
+        {
+          "type": "ready",
+          "sessionId": "946ff473-c7fd-4f0a-9d4d-2fdb17bf9ba0",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 20344.400000572205
+        },
+        {
+          "type": "outcome",
+          "sessionId": "946ff473-c7fd-4f0a-9d4d-2fdb17bf9ba0",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 21796.20000076294,
+          "eventId": "run",
+          "succeeded": true
+        },
+        {
+          "type": "launching",
+          "sessionId": "db945a2f-713a-419d-a6df-a9119e27eded",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 22407.60000038147
+        },
+        {
+          "type": "metadata",
+          "sessionId": "db945a2f-713a-419d-a6df-a9119e27eded",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 22483.900000572205,
+          "command": "show",
+          "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+          "subtitle": "Startup 11"
+        },
+        {
+          "type": "ready",
+          "sessionId": "db945a2f-713a-419d-a6df-a9119e27eded",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 22536.900000572205
+        },
+        {
+          "type": "outcome",
+          "sessionId": "db945a2f-713a-419d-a6df-a9119e27eded",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 23987,
+          "eventId": "run",
+          "succeeded": true
+        },
+        {
+          "type": "launching",
+          "sessionId": "f23c12e8-ad04-48ef-aa35-2c895dcc418b",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 24315.60000038147
+        },
+        {
+          "type": "metadata",
+          "sessionId": "f23c12e8-ad04-48ef-aa35-2c895dcc418b",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 24392.20000076294,
+          "command": "show",
+          "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+          "subtitle": "Startup 12"
+        },
+        {
+          "type": "ready",
+          "sessionId": "f23c12e8-ad04-48ef-aa35-2c895dcc418b",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 24443.70000076294
+        },
+        {
+          "type": "outcome",
+          "sessionId": "f23c12e8-ad04-48ef-aa35-2c895dcc418b",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 25894.400000572205,
+          "eventId": "run",
+          "succeeded": true
+        },
+        {
+          "type": "launching",
+          "sessionId": "5936e795-3f57-43a5-b76c-7c57895e8e91",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 26501
+        },
+        {
+          "type": "metadata",
+          "sessionId": "5936e795-3f57-43a5-b76c-7c57895e8e91",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 26574.60000038147,
+          "command": "show",
+          "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+          "subtitle": "Startup 13"
+        },
+        {
+          "type": "ready",
+          "sessionId": "5936e795-3f57-43a5-b76c-7c57895e8e91",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 26624.900000572205
+        },
+        {
+          "type": "outcome",
+          "sessionId": "5936e795-3f57-43a5-b76c-7c57895e8e91",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 28078.10000038147,
+          "eventId": "run",
+          "succeeded": true
+        },
+        {
+          "type": "launching",
+          "sessionId": "1cc10dc9-6498-45a5-bf73-cd22436fb0b4",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 28375.70000076294
+        },
+        {
+          "type": "metadata",
+          "sessionId": "1cc10dc9-6498-45a5-bf73-cd22436fb0b4",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 28460.10000038147,
+          "command": "show",
+          "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+          "subtitle": "Startup 14"
+        },
+        {
+          "type": "ready",
+          "sessionId": "1cc10dc9-6498-45a5-bf73-cd22436fb0b4",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 28515.10000038147
+        },
+        {
+          "type": "outcome",
+          "sessionId": "1cc10dc9-6498-45a5-bf73-cd22436fb0b4",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 29963.800000190735,
+          "eventId": "run",
+          "succeeded": true
+        },
+        {
+          "type": "launching",
+          "sessionId": "d4cffd60-40d2-4626-80b1-2f53885ac2be",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 30545.70000076294
+        },
+        {
+          "type": "metadata",
+          "sessionId": "d4cffd60-40d2-4626-80b1-2f53885ac2be",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 30627.5,
+          "command": "show",
+          "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+          "subtitle": "Startup 15"
+        },
+        {
+          "type": "ready",
+          "sessionId": "d4cffd60-40d2-4626-80b1-2f53885ac2be",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 30678.400000572205
+        },
+        {
+          "type": "outcome",
+          "sessionId": "d4cffd60-40d2-4626-80b1-2f53885ac2be",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 32130.70000076294,
+          "eventId": "run",
+          "succeeded": true
+        },
+        {
+          "type": "launching",
+          "sessionId": "1b395e49-6fdd-4b9c-a28a-ec05a76e983d",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 32423.400000572205
+        },
+        {
+          "type": "metadata",
+          "sessionId": "1b395e49-6fdd-4b9c-a28a-ec05a76e983d",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 32498.20000076294,
+          "command": "show",
+          "digest": "1a840060d356fd62c48bb0e30019ff80c3c4787881a400b39781d19ac811a9df",
+          "subtitle": "Startup 16"
+        },
+        {
+          "type": "ready",
+          "sessionId": "1b395e49-6fdd-4b9c-a28a-ec05a76e983d",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 32548.70000076294
+        },
+        {
+          "type": "outcome",
+          "sessionId": "1b395e49-6fdd-4b9c-a28a-ec05a76e983d",
+          "extensionId": "command-metadata-proof",
+          "revision": 0,
+          "at": 34000.400000572205,
+          "eventId": "run",
+          "succeeded": true
+        }
+      ],
+      "children": [
+        "42471:Tue Nov 24 14:04:03 2026",
+        "42892:Tue Nov 24 14:04:05 2026",
+        "43333:Tue Nov 24 14:04:08 2026",
+        "43742:Tue Nov 24 14:04:10 2026",
+        "44084:Tue Nov 24 14:04:12 2026",
+        "44492:Tue Nov 24 14:04:14 2026",
+        "44897:Tue Nov 24 14:04:16 2026",
+        "45235:Tue Nov 24 14:04:18 2026",
+        "45657:Tue Nov 24 14:04:20 2026",
+        "46055:Tue Nov 24 14:04:22 2026",
+        "46391:Tue Nov 24 14:04:24 2026",
+        "46799:Tue Nov 24 14:04:26 2026",
+        "47187:Tue Nov 24 14:04:28 2026",
+        "47545:Tue Nov 24 14:04:30 2026",
+        "47957:Tue Nov 24 14:04:32 2026",
+        "48329:Tue Nov 24 14:04:34 2026"
+      ]
+    },
+    "childWitnesses": [
+      {
+        "pid": 42471,
+        "parent": 40873,
+        "group": 42471,
+        "birth": "Tue Nov 24 14:04:03 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-ml2OWA/child.mjs"
+      },
+      {
+        "pid": 42892,
+        "parent": 40873,
+        "group": 42892,
+        "birth": "Tue Nov 24 14:04:05 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-8SXKvr/child.mjs"
+      },
+      {
+        "pid": 43333,
+        "parent": 40873,
+        "group": 43333,
+        "birth": "Tue Nov 24 14:04:08 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-VNJkY5/child.mjs"
+      },
+      {
+        "pid": 43742,
+        "parent": 40873,
+        "group": 43742,
+        "birth": "Tue Nov 24 14:04:10 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-f0GXQH/child.mjs"
+      },
+      {
+        "pid": 44084,
+        "parent": 40873,
+        "group": 44084,
+        "birth": "Tue Nov 24 14:04:12 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-o2kNbm/child.mjs"
+      },
+      {
+        "pid": 44492,
+        "parent": 40873,
+        "group": 44492,
+        "birth": "Tue Nov 24 14:04:14 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-qEMNAj/child.mjs"
+      },
+      {
+        "pid": 44897,
+        "parent": 40873,
+        "group": 44897,
+        "birth": "Tue Nov 24 14:04:16 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-g7uNBJ/child.mjs"
+      },
+      {
+        "pid": 45235,
+        "parent": 40873,
+        "group": 45235,
+        "birth": "Tue Nov 24 14:04:18 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-kmVLKo/child.mjs"
+      },
+      {
+        "pid": 45657,
+        "parent": 40873,
+        "group": 45657,
+        "birth": "Tue Nov 24 14:04:20 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-YojOwh/child.mjs"
+      },
+      {
+        "pid": 46055,
+        "parent": 40873,
+        "group": 46055,
+        "birth": "Tue Nov 24 14:04:22 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-AJ1tv2/child.mjs"
+      },
+      {
+        "pid": 46391,
+        "parent": 40873,
+        "group": 46391,
+        "birth": "Tue Nov 24 14:04:24 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-b9I1SR/child.mjs"
+      },
+      {
+        "pid": 46799,
+        "parent": 40873,
+        "group": 46799,
+        "birth": "Tue Nov 24 14:04:26 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-45jjgW/child.mjs"
+      },
+      {
+        "pid": 47187,
+        "parent": 40873,
+        "group": 47187,
+        "birth": "Tue Nov 24 14:04:28 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-gtRCMo/child.mjs"
+      },
+      {
+        "pid": 47545,
+        "parent": 40873,
+        "group": 47545,
+        "birth": "Tue Nov 24 14:04:30 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-XtFGZN/child.mjs"
+      },
+      {
+        "pid": 47957,
+        "parent": 40873,
+        "group": 47957,
+        "birth": "Tue Nov 24 14:04:32 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-1oOOv1/child.mjs"
+      },
+      {
+        "pid": 48329,
+        "parent": 40873,
+        "group": 48329,
+        "birth": "Tue Nov 24 14:04:34 2026",
+        "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-is0V3j/child.mjs"
+      }
+    ]
+  },
+  "remainingOwned": [],
+  "processTree": [
+    {
+      "pid": 40873,
+      "parent": 36636,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:03:36 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop --use-mock-keychain --tockteam-launcher-installed-first-use-smoke --inspect-brk=127.0.0.1:0 --lang=en-US --no-proxy-server --remote-debugging-address=127.0.0.1 --remote-debugging-port=53844 --user-data-dir=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data --tockteam-launcher-packaged-smoke"
+    },
+    {
+      "pid": 41233,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:03:57 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=gpu-process --user-data-dir=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,8190636153107783592,5168777146816723521,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,16767643605230570732,10810521617127131464,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=37"
+    },
+    {
+      "pid": 41235,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:03:57 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data --shared-files --field-trial-handle=1718379636,r,8190636153107783592,5168777146816723521,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,16767643605230570732,10810521617127131464,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=39"
+    },
+    {
+      "pid": 41240,
+      "parent": 40873,
+      "group": 41240,
+      "birth": "Tue Nov 24 14:03:57 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 41244,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:03:57 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=53844 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789780673475220 --launch-time-ticks=5719564372999 --shared-files --field-trial-handle=1718379636,r,8190636153107783592,5168777146816723521,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,16767643605230570732,10810521617127131464,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=77"
+    },
+    {
+      "pid": 41251,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:03:58 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 41264,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:03:58 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 41275,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:03:58 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 41315,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:00 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=53844 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1789780673475220 --launch-time-ticks=5719567132704 --shared-files --field-trial-handle=1718379636,r,8190636153107783592,5168777146816723521,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,16767643605230570732,10810521617127131464,4 --trace-process-track-uuid=3190708990997080739 --seatbelt-client=79"
+    },
+    {
+      "pid": 41340,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:00 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 41342,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:00 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 41343,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:00 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 41344,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:00 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 41345,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:00 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 41346,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:00 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 41347,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:00 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 41544,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:00 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 41584,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(mdfind)"
+    },
+    {
+      "pid": 41585,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 41587,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --enable-blink-features --disable-blink-features --remote-debugging-port=53844 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=8 --time-ticks-at-unix-epoch=-1789780673475220 --launch-time-ticks=5719567668451 --shared-files --field-trial-handle=1718379636,r,8190636153107783592,5168777146816723521,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,16767643605230570732,10810521617127131464,4 --trace-process-track-uuid=3190708993808206286 --tockteam-web-clip-guest --seatbelt-client=88"
+    },
+    {
+      "pid": 41804,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 41805,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 41806,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 41807,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 41808,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 41809,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 41810,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 41811,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 41884,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 41885,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 41964,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 41965,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 41966,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 41967,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 41968,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 41969,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:01 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42038,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42039,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42040,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42041,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42042,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42043,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42063,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 42183,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 42184,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 42308,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42309,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42310,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42311,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42312,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42313,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42314,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42315,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42378,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 42379,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 42380,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 42381,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 42382,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 42383,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 42384,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 42385,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:02 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 42471,
+      "parent": 40873,
+      "group": 42471,
+      "birth": "Tue Nov 24 14:04:03 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-ml2OWA/child.mjs"
+    },
+    {
+      "pid": 42573,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:03 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 42574,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:03 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 42575,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:03 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 42576,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:03 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 42577,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:03 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 42707,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:03 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42708,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:03 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42783,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:04 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 42784,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:04 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 42785,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:04 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 42786,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:04 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 42787,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:04 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 42788,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:04 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 42789,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:04 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 42790,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:04 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 42864,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:04 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42865,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:04 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42866,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:04 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42867,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:04 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42868,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:04 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42869,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:04 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 42884,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:05 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 42890,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:05 2026",
+      "command": "(bsdtar)"
+    },
+    {
+      "pid": 42892,
+      "parent": 40873,
+      "group": 42892,
+      "birth": "Tue Nov 24 14:04:05 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 43110,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43111,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43112,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43113,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43114,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43115,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43116,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43117,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43186,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:05 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 43187,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:05 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 43256,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:06 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43257,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:06 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43258,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:06 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43259,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:06 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43260,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:06 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43261,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:06 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43262,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:06 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43302,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:06 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 43330,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:08 2026",
+      "command": "/usr/bin/tar xf - -C /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-VNJkY5"
+    },
+    {
+      "pid": 43333,
+      "parent": 40873,
+      "group": 43333,
+      "birth": "Tue Nov 24 14:04:08 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 43336,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:08 2026",
+      "command": "(mdfind)"
+    },
+    {
+      "pid": 43620,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:08 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 43691,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:09 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43692,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:09 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43693,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:09 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43694,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:09 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43695,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:09 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43696,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:09 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43697,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:09 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43698,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:09 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 43742,
+      "parent": 40873,
+      "group": 43742,
+      "birth": "Tue Nov 24 14:04:10 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-f0GXQH/child.mjs"
+    },
+    {
+      "pid": 43928,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:10 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 43929,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:10 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 43930,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:10 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 44021,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:10 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 44023,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:10 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 44082,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:12 2026",
+      "command": "(bsdtar)"
+    },
+    {
+      "pid": 44084,
+      "parent": 40873,
+      "group": 44084,
+      "birth": "Tue Nov 24 14:04:12 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 44096,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:12 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 44097,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:12 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 44098,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:12 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 44099,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:12 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 44296,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:12 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44298,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:12 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44299,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:12 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44300,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:12 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44301,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:12 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44302,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:12 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44369,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:13 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 44447,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44448,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44449,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44450,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44451,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44452,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44480,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 44492,
+      "parent": 40873,
+      "group": 44492,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-qEMNAj/child.mjs"
+    },
+    {
+      "pid": 44673,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 44674,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 44675,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 44676,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 44678,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 44679,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 44680,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 44681,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 44745,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44746,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44747,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44748,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44749,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44750,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44751,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44752,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:14 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44821,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:15 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44822,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:15 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44823,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:15 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44824,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:15 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44825,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:15 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44826,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:15 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44827,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:15 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44828,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:15 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 44895,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:16 2026",
+      "command": "/usr/bin/tar xf - -C /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-g7uNBJ"
+    },
+    {
+      "pid": 44897,
+      "parent": 40873,
+      "group": 44897,
+      "birth": "Tue Nov 24 14:04:16 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 44900,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:16 2026",
+      "command": "(mdfind)"
+    },
+    {
+      "pid": 45099,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:16 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45100,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:16 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45101,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:16 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45102,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:16 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45103,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:16 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45104,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:16 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45105,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:16 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45106,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:16 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45165,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:17 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45166,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:17 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45167,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:17 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45168,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:17 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45235,
+      "parent": 40873,
+      "group": 45235,
+      "birth": "Tue Nov 24 14:04:18 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-kmVLKo/child.mjs"
+    },
+    {
+      "pid": 45361,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:18 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 45362,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:18 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 45364,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:18 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 45365,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:18 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 45366,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:18 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 45367,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:18 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 45368,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:18 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 45481,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:18 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45550,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:19 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 45551,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:19 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 45657,
+      "parent": 40873,
+      "group": 45657,
+      "birth": "Tue Nov 24 14:04:20 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-YojOwh/child.mjs"
+    },
+    {
+      "pid": 45848,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:20 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45849,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:20 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45850,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:20 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45908,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:21 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45909,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:21 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45910,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:21 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45911,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:21 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45912,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:21 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45913,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:21 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45914,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:21 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45915,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:21 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45985,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:21 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45986,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:21 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45987,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:21 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45988,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:21 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45989,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:21 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45991,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:21 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45992,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:21 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 45993,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:21 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 46055,
+      "parent": 40873,
+      "group": 46055,
+      "birth": "Tue Nov 24 14:04:22 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-AJ1tv2/child.mjs"
+    },
+    {
+      "pid": 46172,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:22 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 46174,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:22 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 46175,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:22 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 46176,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:22 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 46177,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:22 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 46178,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:22 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 46291,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:22 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 46292,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:22 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 46293,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:22 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 46294,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:22 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 46295,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:22 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 46296,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:22 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 46391,
+      "parent": 40873,
+      "group": 46391,
+      "birth": "Tue Nov 24 14:04:24 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-b9I1SR/child.mjs"
+    },
+    {
+      "pid": 46531,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:24 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 46532,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:24 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 46533,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:24 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 46534,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:24 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 46536,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:24 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 46537,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:24 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 46538,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:24 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 46539,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:24 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 46631,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:25 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 46632,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:25 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 46633,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:25 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 46634,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:25 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 46635,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:25 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 46636,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:25 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 46701,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:25 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 46702,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:25 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 46797,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:26 2026",
+      "command": "(bsdtar)"
+    },
+    {
+      "pid": 46799,
+      "parent": 40873,
+      "group": 46799,
+      "birth": "Tue Nov 24 14:04:26 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 46816,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:26 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 47001,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:26 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 47002,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:26 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47170,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:28 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 47187,
+      "parent": 40873,
+      "group": 47187,
+      "birth": "Tue Nov 24 14:04:28 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-gtRCMo/child.mjs"
+    },
+    {
+      "pid": 47296,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:29 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 47297,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:29 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 47298,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:29 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 47299,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:29 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 47300,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:29 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 47302,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:29 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 47303,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:29 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 47304,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:29 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 47427,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:29 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47428,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:29 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47429,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:29 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47430,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:29 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47431,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:29 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47502,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:29 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 47503,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:29 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 47522,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:30 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 47528,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:30 2026",
+      "command": "(bsdtar)"
+    },
+    {
+      "pid": 47545,
+      "parent": 40873,
+      "group": 47545,
+      "birth": "Tue Nov 24 14:04:30 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 47548,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:30 2026",
+      "command": "(mdfind)"
+    },
+    {
+      "pid": 47747,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47748,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47749,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47750,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47810,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 47811,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 47812,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 47813,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 47814,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 47815,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 47816,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 47817,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 47885,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47886,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47887,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47888,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47889,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47890,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47891,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47892,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:31 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 47957,
+      "parent": 40873,
+      "group": 47957,
+      "birth": "Tue Nov 24 14:04:32 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HhHQGU/transition.noindex/user-data/tmp/tockteam-user-raycast-1oOOv1/child.mjs"
+    },
+    {
+      "pid": 48056,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:33 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 48057,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:33 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 48182,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:33 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 48183,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:33 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 48184,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:33 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 48185,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:33 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 48258,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:33 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 48259,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:33 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 48261,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:33 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 48262,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:33 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 48263,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:33 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 48264,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:33 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 48265,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:33 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 48266,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:33 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 48321,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:34 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 48327,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:34 2026",
+      "command": "(bsdtar)"
+    },
+    {
+      "pid": 48329,
+      "parent": 40873,
+      "group": 48329,
+      "birth": "Tue Nov 24 14:04:34 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 48341,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:34 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 48342,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:34 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 48343,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:34 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 48344,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:34 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 48539,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 48540,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 48541,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 48542,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 48543,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 48544,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 48545,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 48546,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 48619,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:35 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 48672,
+      "parent": 40873,
+      "group": 40873,
+      "birth": "Tue Nov 24 14:04:36 2026",
+      "command": "(ps)"
+    }
+  ],
+  "unownedGroupMatches": [],
+  "unownedMarkerMatches": [],
+  "asarUnchanged": true,
+  "nativeUnchanged": true,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "sourceBundleMatches": true,
+  "securityAgentAppeared": false,
+  "changedProtectedFiles": [],
+  "endedAt": "2026-11-24T06:06:15.529Z"
+}
