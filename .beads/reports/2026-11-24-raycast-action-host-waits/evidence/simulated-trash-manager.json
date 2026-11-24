@@ -1,0 +1,708 @@
+{
+  "kind": "Independent first-party child/Manager/renderer with simulated Trash batch responses; zero actual Trash/filesystem mutation effects",
+  "rootPid": 58948,
+  "groups": [
+    58972
+  ],
+  "calls": [
+    [
+      "/tmp/tockteam-fake-trash-current file.txt",
+      "/tmp/tockteam-fake-trash-current-folder"
+    ],
+    [
+      "/tmp/tockteam-fake-trash-current file.txt",
+      "/tmp/tockteam-fake-trash-current-folder"
+    ],
+    [
+      "/tmp/tockteam-fake-trash-legacy.txt"
+    ],
+    [
+      "/tmp/tockteam-fake-trash-api-file.txt",
+      "/tmp/tockteam-fake-trash-api-folder"
+    ],
+    [
+      "/tmp/tockteam-fake-trash-error.txt"
+    ],
+    [
+      "/tmp/tockteam-fake-trash-current file.txt",
+      "/tmp/tockteam-fake-trash-current-folder"
+    ]
+  ],
+  "lookups": [],
+  "events": [
+    {
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 0,
+      "eventId": "action-0",
+      "kind": "action"
+    },
+    {
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 0,
+      "eventId": "action-0",
+      "kind": "action"
+    },
+    {
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 1,
+      "eventId": "action-1",
+      "kind": "action"
+    },
+    {
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 2,
+      "eventId": "action-2",
+      "kind": "action"
+    },
+    {
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 3,
+      "eventId": "action-3",
+      "kind": "action"
+    },
+    {
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 3,
+      "eventId": "action-0",
+      "kind": "action"
+    }
+  ],
+  "messages": [
+    {
+      "type": "ready",
+      "extensionId": "open-action-proof",
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 0,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Trash Actions\n\nAn isolated first-party command. Trash batch responses are simulated; files are never moved or deleted.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Not Called"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Move to Trash",
+                      "style": "destructive",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"t\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Trash",
+                      "style": "destructive",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Trash API",
+                      "style": "destructive",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "style": "destructive",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 0,
+      "eventId": "action-0",
+      "succeeded": false,
+      "message": "Error: Fixture Trash Unavailable"
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 1,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Trash Actions\n\nAn isolated first-party command. Trash batch responses are simulated; files are never moved or deleted.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Current"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Move to Trash",
+                      "style": "destructive",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"t\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Trash",
+                      "style": "destructive",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Trash API",
+                      "style": "destructive",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "style": "destructive",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 0,
+      "eventId": "action-0",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 2,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Trash Actions\n\nAn isolated first-party command. Trash batch responses are simulated; files are never moved or deleted.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Legacy"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Move to Trash",
+                      "style": "destructive",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"t\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Trash",
+                      "style": "destructive",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Trash API",
+                      "style": "destructive",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "style": "destructive",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 1,
+      "eventId": "action-1",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 3,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Trash Actions\n\nAn isolated first-party command. Trash batch responses are simulated; files are never moved or deleted.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "3"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "API"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Move to Trash",
+                      "style": "destructive",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"t\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Trash",
+                      "style": "destructive",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Trash API",
+                      "style": "destructive",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "style": "destructive",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 2,
+      "eventId": "action-2",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 3,
+      "eventId": "action-3",
+      "succeeded": false,
+      "message": "Error: Trash Callback Failed"
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 4,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Trash Actions\n\nAn isolated first-party command. Trash batch responses are simulated; files are never moved or deleted.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "4"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Current"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Move to Trash",
+                      "style": "destructive",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"t\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Trash",
+                      "style": "destructive",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Trash API",
+                      "style": "destructive",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "style": "destructive",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDZoMTgiPjwvcGF0aD48cGF0aCBkPSJNMTkgNnYxNGMwIDEtMSAyLTIgMkg3Yy0xIDAtMi0xLTItMlY2Ij48L3BhdGg+PHBhdGggZD0iTTggNlY0YzAtMSAxLTIgMi0yaDRjMSAwIDIgMSAyIDJ2MiI+PC9wYXRoPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+      "revision": 3,
+      "eventId": "action-0",
+      "succeeded": true,
+      "message": ""
+    }
+  ],
+  "errors": [],
+  "cleanup": true
+}

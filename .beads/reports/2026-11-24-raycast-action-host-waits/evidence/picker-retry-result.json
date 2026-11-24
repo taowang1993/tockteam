@@ -1,0 +1,60 @@
+{
+  "mode": "file-picker",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/picker-retry-t5SVIC",
+  "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/picker-retry-t5SVIC/profile",
+  "assetSeal": "50ffeb8562781e983509e50217dcf6417873cfbdd1b91975dbca6ce6ce31c571",
+  "birth": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/picker-retry-t5SVIC-birth.json",
+    "sha256": "72778eaa136a4c380fa16e3313ce014a5d8fa44f232d3806947364801037df42",
+    "bytes": 4910
+  },
+  "input": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/picker-retry-t5SVIC-input.json",
+    "sha256": "871faa966342e316f6d4d19be1e6b186edca08bd627b2e0795fbcceb4b3e3e78",
+    "bytes": 1027
+  },
+  "startedAt": "2026-11-24T07:05:57.278Z",
+  "assetCount": 10,
+  "privateTemporaryDirectory": {
+    "path": "/private/tmp/tt-installed-actions-UZoxcm",
+    "dev": 16777234,
+    "ino": 690585814,
+    "uid": 501
+  },
+  "shownCount": 0,
+  "focusedCount": 0,
+  "stages": [],
+  "errors": [],
+  "unexpectedRequests": [],
+  "checksPassed": false,
+  "ready": {
+    "pid": 56229,
+    "url": "file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/picker-retry-t5SVIC/scene-owned/fixture.html",
+    "focusCount": 0,
+    "shownCount": 0
+  },
+  "failure": "locator.waitFor: Error: strict mode violation: locator('[data-user-raycast-action=\"open\"]') resolved to 2 elements:\n    1) <button type=\"button\" data-user-raycast-action=\"open\">Open Command</button> aka getByRole('banner').getByRole('button', { name: 'Open Command' })\n    2) <button type=\"button\" data-user-raycast-action=\"open\" class=\"rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50\">Open Command</button> aka getByRole('region', { name: 'Raycast-Compatible Extensions' }).getByRole('button', { name: 'Open Command' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-user-raycast-action=\"open\"]') to be visible\u001b[22m\n\n    at /Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/run-host-wait.mjs:74:58",
+  "lastScreen": "File Fields — No Native Effects\nOpen Command\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline File Field · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: f8e7a38345ecc27f93abce9b8215d8cd222f3a00a1560aa83bb1ce7caa48de5d\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details",
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "processGroupRetired": true,
+  "stdout": [
+    ""
+  ],
+  "stderr": [
+    "DevTools listening on ws://127.0.0.1:60836/devtools/browser/4d3fcbe9-9286-4256-a42c-0407deb5f8e4"
+  ],
+  "quitSHA256": "c4f3e85f56303de2b8cdb32d8d5f1be37faaed1de0c4f4ab8a736650ad69c812",
+  "quit": {
+    "pid": 56229,
+    "focusCount": 0,
+    "shownCount": 0,
+    "reason": "quit-request"
+  },
+  "managerSHA256": "02bb2d858581bf31f99f299e59a92e7f79f3e3d12bf6b2ea7177eba7b62c9841",
+  "assetsIntact": true,
+  "genericRuntimeIntact": true,
+  "endedAt": "2026-11-24T07:05:57.931Z"
+}

@@ -1,0 +1,22 @@
+{
+  "neverLaunched": true,
+  "reason": "Superseded before launch after the duplicate fixture button was found",
+  "removed": [
+    {
+      "file": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/chooser-options-aMVzep/metadata/stage/selection.json",
+      "sha256": "3b4d6becf9132ec67f43957b02fc40f491afdfda936097d19b619c091eac7a9d",
+      "inode": 690585800
+    },
+    {
+      "file": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/chooser-options-aMVzep/metadata/stage/package.json",
+      "sha256": "b89ef8206a304db018d7bc116473b39ceeb0e36f579c100928c786a0b0079f8f",
+      "inode": 690585798
+    },
+    {
+      "file": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/chooser-options-aMVzep/metadata/stage/show.js",
+      "sha256": "df08182365ed76c866f700bae890cbd2ebc2628c16b21f2ce0616bcc3b5b38df",
+      "inode": 690585799
+    }
+  ],
+  "sourceFilesRetained": true
+}

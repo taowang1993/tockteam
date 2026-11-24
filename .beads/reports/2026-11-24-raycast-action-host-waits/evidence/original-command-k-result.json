@@ -1,0 +1,60 @@
+{
+  "mode": "shortcut",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/original-command-k-nzk6Hl",
+  "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/original-command-k-nzk6Hl/profile",
+  "assetSeal": "77bbe35478d266927303e867888cb9a0751538d4c11ecf108c5e6a7ff087a60d",
+  "birth": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/original-command-k-nzk6Hl-birth.json",
+    "sha256": "3ed622ab95cf2e66da9da049082e72684344c3e0565660eee35353bc559748a4",
+    "bytes": 4923
+  },
+  "input": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/original-command-k-nzk6Hl-input.json",
+    "sha256": "8f689fe29b1e12a5e23298b9c16e39a202ab5686fd1b4c7f2dfaed20ca941851",
+    "bytes": 1030
+  },
+  "startedAt": "2026-11-24T07:26:06.353Z",
+  "assetCount": 10,
+  "privateTemporaryDirectory": {
+    "path": "/private/tmp/tt-installed-actions-7qcIzB",
+    "dev": 16777234,
+    "ino": 690600937,
+    "uid": 501
+  },
+  "shownCount": 0,
+  "focusedCount": 0,
+  "stages": [],
+  "errors": [],
+  "unexpectedRequests": [],
+  "checksPassed": false,
+  "ready": {
+    "pid": 61252,
+    "url": "file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/original-command-k-nzk6Hl/scene-owned/fixture.html",
+    "focusCount": 0,
+    "shownCount": 0
+  },
+  "failure": "page.waitForFunction: Timeout 10000ms exceeded.\n    at waitValue (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/scripts/user-raycast-open-action-proof.mjs:231:61)\n    at verifyShortcutActionFlow (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/scripts/user-raycast-open-action-proof.mjs:240:91)\n    at async runGeneric (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/actions/run-before-keys.mjs:14:15)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/run-host-wait.mjs:82:14",
+  "lastScreen": "Website Actions — Simulated Browser\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 5be70a59dfb80a434b602e4466e35519e24707f2438ddcd00ab648fb87976fe6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nMarkdown\nKeyboard Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n0\nLast Callback\nNot Called\nRoot Mount\n1\nRun Current⌘K\nRun Legacy⌥L\nPush Child⌃P\nCallback Error⌘E\nActions⌘ K\nActions\nRun Current⌘KRun Legacy⌥LPush Child⌃PCallback Error⌘E",
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "processGroupRetired": true,
+  "stdout": [
+    ""
+  ],
+  "stderr": [
+    "DevTools listening on ws://127.0.0.1:62865/devtools/browser/14289d85-20e8-41ce-8db8-f8b621599220"
+  ],
+  "quitSHA256": "75a428ab5ae6211af1e2267614be990b9765ea5178efcf8de388fa9ae133e1df",
+  "quit": {
+    "pid": 61252,
+    "focusCount": 0,
+    "shownCount": 0,
+    "reason": "quit-request"
+  },
+  "managerSHA256": "47da5f93d126fa8f4757d2bfbaad21e48d5a7ff1a2522ccd5fdd97c8344c9d5a",
+  "assetsIntact": true,
+  "genericRuntimeIntact": true,
+  "endedAt": "2026-11-24T07:26:18.076Z"
+}

@@ -1,0 +1,131 @@
+{
+  "kind": "Independent first-party child/Manager/renderer with fake browser adapter only",
+  "rootPid": 57860,
+  "groups": [
+    57894
+  ],
+  "calls": [],
+  "lookups": [],
+  "events": [],
+  "messages": [
+    {
+      "type": "ready",
+      "extensionId": "open-action-proof",
+      "sessionId": "3e06e133-fe0d-48b8-b8ec-b03913f34f72",
+      "revision": 0,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Website Actions\n\nAn isolated first-party command. Browser responses are simulated.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Not Called"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action-section",
+                    "props": {
+                      "title": "More"
+                    },
+                    "children": [
+                      {
+                        "type": "raycast-action-section",
+                        "props": {
+                          "title": "Older"
+                        },
+                        "children": [
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Open Website",
+                              "shortcut": "null",
+                              "actionEventId": "action-0"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Legacy Open",
+                              "shortcut": "null",
+                              "actionEventId": "action-1"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Browser Action",
+                              "shortcut": "null",
+                              "actionEventId": "action-2"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Legacy Browser",
+                              "shortcut": "null",
+                              "actionEventId": "action-3"
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "raycast-action",
+                            "props": {
+                              "title": "Callback Error",
+                              "shortcut": "null",
+                              "actionEventId": "action-4"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "cleanup": true
+}

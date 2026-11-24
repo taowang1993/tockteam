@@ -1,0 +1,81 @@
+{
+  "phase": "action-keyboard-menu-fixed",
+  "configDigest": "025351f8111ebe0f6caa0f14b4e5d2606ad6941f706a5ad1d7b90517ca873eb2",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/run-host-wait.mjs",
+  "workerSha256": "2e4ca944eea5610afe746fdec2a0ff27af36ca2245c21fbfe126e74f8a89ae57",
+  "arguments": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/action-keyboard-menu-fixed-binding.json",
+    "29e747d18be4eb282eb68f50b6c879f7345137bc10e6c8096f4e2d157cb45f2d"
+  ],
+  "started": "2026-11-24T07:29:47.103Z",
+  "ended": "2026-11-24T07:29:49.565Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-keyboard-menu-fixed-ckiMsP",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tt-installed-actions-9S1Y0v",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 7,
+  "actors": [
+    {
+      "pid": 61964,
+      "ppid": 61955,
+      "pgid": 61964,
+      "start": "Tue Nov 24 15:29:47 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 61969,
+      "ppid": 61964,
+      "pgid": 61969,
+      "start": "Tue Nov 24 15:29:47 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron"
+    },
+    {
+      "pid": 61975,
+      "ppid": 61969,
+      "pgid": 61969,
+      "start": "Tue Nov 24 15:29:47 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper"
+    },
+    {
+      "pid": 61977,
+      "ppid": 61969,
+      "pgid": 61969,
+      "start": "Tue Nov 24 15:29:47 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper"
+    },
+    {
+      "pid": 61983,
+      "ppid": 61969,
+      "pgid": 61969,
+      "start": "Tue Nov 24 15:29:47 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer)"
+    },
+    {
+      "pid": 62009,
+      "ppid": 61969,
+      "pgid": 62009,
+      "start": "Tue Nov 24 15:29:48 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 62020,
+      "ppid": 61964,
+      "pgid": 61964,
+      "start": "Tue Nov 24 15:29:49 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-keyboard-menu-fixed-ckiMsP/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-keyboard-menu-fixed-ckiMsP/stderr.log"
+}

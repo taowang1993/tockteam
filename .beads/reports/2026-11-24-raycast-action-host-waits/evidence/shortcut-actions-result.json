@@ -1,0 +1,537 @@
+{
+  "mode": "shortcut",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/shortcut-actions-K4Cc5j",
+  "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/shortcut-actions-K4Cc5j/profile",
+  "assetSeal": "85c0dfa144fea8865e241dd63ffc1224f9cc402dcab98c64a760c84b0406860c",
+  "birth": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/shortcut-actions-K4Cc5j-birth.json",
+    "sha256": "0012f1035582daa0b3010d34210bccf038f0177302a7dc75798e5f3403ea3efb",
+    "bytes": 4922
+  },
+  "input": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/shortcut-actions-K4Cc5j-input.json",
+    "sha256": "7dcc4b5c5e05d624e5cefd24a3669867948d500293ace0364b8a74bba0b6122d",
+    "bytes": 1028
+  },
+  "startedAt": "2026-11-24T07:16:09.877Z",
+  "assetCount": 10,
+  "privateTemporaryDirectory": {
+    "path": "/private/tmp/tt-installed-actions-7XgabC",
+    "dev": 16777234,
+    "ino": 690592283,
+    "uid": 501
+  },
+  "shownCount": 0,
+  "focusedCount": 0,
+  "stages": [
+    {
+      "name": "current-action-in-command-k-menu",
+      "observation": {
+        "phase": "current-action-in-command-k-menu",
+        "baseline": {
+          "pending": false,
+          "calls": 0,
+          "events": 0,
+          "outcomes": []
+        },
+        "final": {
+          "calls": 0,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 1,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:16:11.539Z"
+    },
+    {
+      "name": "shortcut-legacy",
+      "observation": {
+        "phase": "shortcut-legacy",
+        "baseline": {
+          "pending": false,
+          "calls": 0,
+          "events": 1,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "final": {
+          "calls": 0,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 2,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:16:11.587Z"
+    },
+    {
+      "name": "shortcut-push-child",
+      "observation": {
+        "phase": "shortcut-push-child",
+        "baseline": {
+          "pending": false,
+          "calls": 0,
+          "events": 2,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "final": {
+          "calls": 0,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 3,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:16:11.600Z"
+    },
+    {
+      "name": "shortcut-return-root",
+      "observation": {
+        "phase": "shortcut-return-root",
+        "baseline": {
+          "pending": false,
+          "calls": 0,
+          "events": 3,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "final": {
+          "calls": 0,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 4,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:16:11.640Z"
+    },
+    {
+      "name": "shortcut-callback-error",
+      "observation": {
+        "phase": "shortcut-callback-error",
+        "baseline": {
+          "pending": false,
+          "calls": 0,
+          "events": 4,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "final": {
+          "calls": 0,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 5,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Keyboard Callback Failed"
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": false
+      },
+      "at": "2026-11-24T07:16:11.689Z"
+    },
+    {
+      "name": "current-action-menu-recovery",
+      "observation": {
+        "phase": "current-action-menu-recovery",
+        "baseline": {
+          "pending": false,
+          "calls": 0,
+          "events": 5,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Keyboard Callback Failed"
+            }
+          ]
+        },
+        "final": {
+          "calls": 0,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 6,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Keyboard Callback Failed"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:16:11.771Z"
+    }
+  ],
+  "errors": [],
+  "unexpectedRequests": [],
+  "checksPassed": true,
+  "ready": {
+    "pid": 58373,
+    "url": "file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/shortcut-actions-K4Cc5j/scene-owned/fixture.html",
+    "focusCount": 0,
+    "shownCount": 0
+  },
+  "flow": {
+    "mode": "shortcut",
+    "callbacks": 5,
+    "rootMounts": 1,
+    "currentLegacyAndPushReturn": true,
+    "callbackFailureAndRecovery": true,
+    "staleCallbackRejected": true,
+    "styleChecked": false,
+    "commandKOpensActions": true,
+    "nativeCalls": 0,
+    "terminalOutcomes": 6
+  },
+  "command": {
+    "sessionIds": [
+      "4c41a04e-2732-4efb-8797-f363763920b9"
+    ],
+    "readyFrames": 1,
+    "outcomes": [
+      {
+        "sessionId": "4c41a04e-2732-4efb-8797-f363763920b9",
+        "succeeded": true
+      },
+      {
+        "sessionId": "4c41a04e-2732-4efb-8797-f363763920b9",
+        "succeeded": true
+      },
+      {
+        "sessionId": "4c41a04e-2732-4efb-8797-f363763920b9",
+        "succeeded": true
+      },
+      {
+        "sessionId": "4c41a04e-2732-4efb-8797-f363763920b9",
+        "succeeded": true
+      },
+      {
+        "sessionId": "4c41a04e-2732-4efb-8797-f363763920b9",
+        "succeeded": false
+      },
+      {
+        "sessionId": "4c41a04e-2732-4efb-8797-f363763920b9",
+        "succeeded": true
+      }
+    ],
+    "workers": [
+      {
+        "pid": 58405,
+        "ppid": 58373,
+        "group": 58405,
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      }
+    ]
+  },
+  "managerClosed": true,
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "processGroupRetired": true,
+  "stdout": [
+    ""
+  ],
+  "stderr": [
+    "DevTools listening on ws://127.0.0.1:61768/devtools/browser/33e5d870-dfc2-4704-816b-9e6460677881"
+  ],
+  "quitSHA256": "5982409dedf312e53d5401214dbd6f1eeb09bdbf9fe03baaaef4c2bc10a0f923",
+  "quit": {
+    "pid": 58373,
+    "focusCount": 0,
+    "shownCount": 0,
+    "reason": "quit-request"
+  },
+  "managerSHA256": "46ca76225d9636689f485f3be8d5098d1478e0b32080c813c7c3ba69223a5884",
+  "assetsIntact": true,
+  "genericRuntimeIntact": true,
+  "endedAt": "2026-11-24T07:16:12.088Z"
+}

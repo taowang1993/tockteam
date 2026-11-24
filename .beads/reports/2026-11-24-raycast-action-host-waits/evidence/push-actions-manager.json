@@ -1,0 +1,1246 @@
+{
+  "kind": "Independent first-party child/Manager/renderer with fake browser adapter only",
+  "rootPid": 58114,
+  "groups": [
+    58143
+  ],
+  "calls": [],
+  "lookups": [],
+  "events": [
+    {
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 0,
+      "eventId": "action-0",
+      "kind": "action"
+    },
+    {
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 2,
+      "eventId": "navigation-2",
+      "kind": "action"
+    },
+    {
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 3,
+      "eventId": "action-1",
+      "kind": "action"
+    },
+    {
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 5,
+      "eventId": "navigation-5",
+      "kind": "action"
+    },
+    {
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 6,
+      "eventId": "action-2",
+      "kind": "action"
+    },
+    {
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 8,
+      "eventId": "navigation-8",
+      "kind": "action"
+    },
+    {
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 9,
+      "eventId": "action-0",
+      "kind": "action"
+    },
+    {
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 11,
+      "eventId": "navigation-11",
+      "kind": "action"
+    }
+  ],
+  "messages": [
+    {
+      "type": "ready",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 0,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Push Actions\n\nAn isolated first-party command. No native effects are used.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Not Called"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Push Current",
+                      "shortcut": "null",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Push Legacy",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 1,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 1,
+          "navigationEventId": "navigation-1",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Pushed View\n\nThe target is mounted once. No native effect is requested.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Not Called"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Target Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Return to Root",
+                      "shortcut": "null",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 2,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 1,
+          "navigationEventId": "navigation-2",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Pushed View\n\nThe target is mounted once. No native effect is requested.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Current"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Target Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Return to Root",
+                      "shortcut": "null",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 0,
+      "eventId": "action-0",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 3,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Push Actions\n\nAn isolated first-party command. No native effects are used.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Current"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Push Current",
+                      "shortcut": "null",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Push Legacy",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 2,
+      "eventId": "navigation-2",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 4,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 2,
+          "navigationEventId": "navigation-4",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Pushed View\n\nThe target is mounted once. No native effect is requested.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Current"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Target Mount",
+                      "text": "2"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Return to Root",
+                      "shortcut": "null",
+                      "actionEventId": "action-4"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 5,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 2,
+          "navigationEventId": "navigation-5",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Pushed View\n\nThe target is mounted once. No native effect is requested.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Legacy"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Target Mount",
+                      "text": "2"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Return to Root",
+                      "shortcut": "null",
+                      "actionEventId": "action-4"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 3,
+      "eventId": "action-1",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 6,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Push Actions\n\nAn isolated first-party command. No native effects are used.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Legacy"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Push Current",
+                      "shortcut": "null",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Push Legacy",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 5,
+      "eventId": "navigation-5",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 7,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 3,
+          "navigationEventId": "navigation-7",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Pushed View\n\nThe target is mounted once. No native effect is requested.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Legacy"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Target Mount",
+                      "text": "3"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Return to Root",
+                      "shortcut": "null",
+                      "actionEventId": "action-5"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 8,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 3,
+          "navigationEventId": "navigation-8",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Pushed View\n\nThe target is mounted once. No native effect is requested.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "3"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Error"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Target Mount",
+                      "text": "3"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Return to Root",
+                      "shortcut": "null",
+                      "actionEventId": "action-5"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 6,
+      "eventId": "action-2",
+      "succeeded": false,
+      "message": "Error: Push Callback Failed"
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 9,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Push Actions\n\nAn isolated first-party command. No native effects are used.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "3"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Error"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Push Current",
+                      "shortcut": "null",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Push Legacy",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 8,
+      "eventId": "navigation-8",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 10,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 4,
+          "navigationEventId": "navigation-10",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Pushed View\n\nThe target is mounted once. No native effect is requested.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "3"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Error"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Target Mount",
+                      "text": "4"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Return to Root",
+                      "shortcut": "null",
+                      "actionEventId": "action-6"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 11,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 4,
+          "navigationEventId": "navigation-11",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Pushed View\n\nThe target is mounted once. No native effect is requested.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "4"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Current"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Target Mount",
+                      "text": "4"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Return to Root",
+                      "shortcut": "null",
+                      "actionEventId": "action-6"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 9,
+      "eventId": "action-0",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 12,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Push Actions\n\nAn isolated first-party command. No native effects are used.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "4"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Current"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Push Current",
+                      "shortcut": "null",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Push Legacy",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "65afc972-921b-4b71-9f54-a35854d827c5",
+      "revision": 11,
+      "eventId": "navigation-11",
+      "succeeded": true,
+      "message": ""
+    }
+  ],
+  "errors": [],
+  "cleanup": true
+}

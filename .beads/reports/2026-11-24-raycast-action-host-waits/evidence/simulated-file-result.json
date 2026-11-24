@@ -1,0 +1,733 @@
+{
+  "mode": "local-open",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-file-NUmwjp",
+  "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-file-NUmwjp/profile",
+  "assetSeal": "d8281c54e638c105cc7d4a57d88d92f62d3aa0a0ce287883b32d7a27209ef02b",
+  "birth": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-file-NUmwjp-birth.json",
+    "sha256": "6c1185e2eb3cc640246c0cfa03e2527e89a7f3450e0d508cea56ba300790a4eb",
+    "bytes": 4916
+  },
+  "input": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-file-NUmwjp-input.json",
+    "sha256": "fd50f60aa9ab2e7e6f4ecaf8d5cb53d273572b2cdd2ea2cc0e77b28050c46c21",
+    "bytes": 1028
+  },
+  "startedAt": "2026-11-24T07:16:23.324Z",
+  "assetCount": 10,
+  "privateTemporaryDirectory": {
+    "path": "/private/tmp/tt-installed-actions-y50g1B",
+    "dev": 16777234,
+    "ino": 690595201,
+    "uid": 501
+  },
+  "shownCount": 0,
+  "focusedCount": 0,
+  "stages": [
+    {
+      "name": "local-open-initial-pending-pending-baseline",
+      "baseline": {
+        "calls": 1,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 1,
+        "messages": [
+          {
+            "type": "ready"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:16:24.752Z"
+    },
+    {
+      "name": "local-open-pending-duplicate-blocked",
+      "baseline": {
+        "calls": 1,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 1,
+        "messages": [
+          {
+            "type": "ready"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:16:24.759Z"
+    },
+    {
+      "name": "local-open-adapter-refusal",
+      "observation": {
+        "phase": "local-open-adapter-refusal",
+        "baseline": {
+          "pending": true,
+          "calls": 1,
+          "events": 1,
+          "outcomes": []
+        },
+        "final": {
+          "calls": 1,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 1,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture File Opening Unavailable"
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": false
+      },
+      "at": "2026-11-24T07:16:24.762Z"
+    },
+    {
+      "name": "local-open-Current-pending-pending-baseline",
+      "baseline": {
+        "calls": 2,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 2,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture File Opening Unavailable"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:16:24.782Z"
+    },
+    {
+      "name": "local-open-Current-success",
+      "observation": {
+        "phase": "local-open-Current-success",
+        "baseline": {
+          "pending": true,
+          "calls": 2,
+          "events": 2,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture File Opening Unavailable"
+            }
+          ]
+        },
+        "final": {
+          "calls": 2,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 2,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture File Opening Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:16:24.831Z"
+    },
+    {
+      "name": "local-open-Legacy-pending-pending-baseline",
+      "baseline": {
+        "calls": 3,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 3,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture File Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:16:24.843Z"
+    },
+    {
+      "name": "local-open-Legacy-success",
+      "observation": {
+        "phase": "local-open-Legacy-success",
+        "baseline": {
+          "pending": true,
+          "calls": 3,
+          "events": 3,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture File Opening Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "final": {
+          "calls": 3,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 3,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture File Opening Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:16:24.890Z"
+    },
+    {
+      "name": "local-open-API-pending-pending-baseline",
+      "baseline": {
+        "calls": 4,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 4,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture File Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:16:24.903Z"
+    },
+    {
+      "name": "local-open-API-success",
+      "observation": {
+        "phase": "local-open-API-success",
+        "baseline": {
+          "pending": true,
+          "calls": 4,
+          "events": 4,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture File Opening Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "final": {
+          "calls": 4,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 4,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture File Opening Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:16:24.910Z"
+    },
+    {
+      "name": "local-open-callback-error-pending-pending-baseline",
+      "baseline": {
+        "calls": 5,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 5,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture File Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:16:24.923Z"
+    },
+    {
+      "name": "local-open-callback-failure",
+      "observation": {
+        "phase": "local-open-callback-failure",
+        "baseline": {
+          "pending": true,
+          "calls": 5,
+          "events": 5,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture File Opening Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "final": {
+          "calls": 5,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 5,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture File Opening Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: File Callback Failed"
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": false
+      },
+      "at": "2026-11-24T07:16:24.927Z"
+    },
+    {
+      "name": "local-open-recovery-pending-pending-baseline",
+      "baseline": {
+        "calls": 6,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 6,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture File Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: File Callback Failed"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:16:24.936Z"
+    },
+    {
+      "name": "local-open-recovered",
+      "observation": {
+        "phase": "local-open-recovered",
+        "baseline": {
+          "pending": true,
+          "calls": 6,
+          "events": 6,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture File Opening Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: File Callback Failed"
+            }
+          ]
+        },
+        "final": {
+          "calls": 6,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 6,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture File Opening Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: File Callback Failed"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:16:24.985Z"
+    }
+  ],
+  "errors": [],
+  "unexpectedRequests": [],
+  "checksPassed": true,
+  "ready": {
+    "pid": 58813,
+    "url": "file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-file-NUmwjp/scene-owned/fixture.html",
+    "focusCount": 0,
+    "shownCount": 0
+  },
+  "flow": {
+    "mode": "local-open",
+    "callbacks": 4,
+    "fakeEffectRequests": 6,
+    "nativeCalls": 0,
+    "pendingDuplicateBlocked": true,
+    "refusalRecovery": true,
+    "currentLegacyAndApi": true,
+    "callbackFailureDidNotReplay": true,
+    "targetsPrivate": true,
+    "rootMounts": 1,
+    "terminalOutcomes": 6
+  },
+  "command": {
+    "sessionIds": [
+      "b6526183-6b69-4911-8f3e-3953cc1776f3"
+    ],
+    "readyFrames": 1,
+    "outcomes": [
+      {
+        "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+        "succeeded": false
+      },
+      {
+        "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+        "succeeded": true
+      },
+      {
+        "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+        "succeeded": true
+      },
+      {
+        "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+        "succeeded": true
+      },
+      {
+        "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+        "succeeded": false
+      },
+      {
+        "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+        "succeeded": true
+      }
+    ],
+    "workers": [
+      {
+        "pid": 58837,
+        "ppid": 58813,
+        "group": 58837,
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      }
+    ]
+  },
+  "managerClosed": true,
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "processGroupRetired": true,
+  "stdout": [
+    ""
+  ],
+  "stderr": [
+    "DevTools listening on ws://127.0.0.1:61805/devtools/browser/f8a17a6b-ba80-4b7a-bfd6-5261b9ef4911"
+  ],
+  "quitSHA256": "2c05a299da656425934be9f4120952849e2767bf35f6c87902ed6b7b2b931713",
+  "quit": {
+    "pid": 58813,
+    "focusCount": 0,
+    "shownCount": 0,
+    "reason": "quit-request"
+  },
+  "managerSHA256": "8e6e0a3e74bd3fe3c4b1fa2b427a0e9eb001b9309999d5ddff94418af62bfef3",
+  "assetsIntact": true,
+  "genericRuntimeIntact": true,
+  "endedAt": "2026-11-24T07:16:25.274Z"
+}

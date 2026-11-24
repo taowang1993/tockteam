@@ -1,0 +1,648 @@
+{
+  "kind": "Independent first-party child/Manager/renderer with simulated chosen-application responses; zero actual app/file/browser/OS effects",
+  "rootPid": 59080,
+  "groups": [
+    59105
+  ],
+  "calls": [
+    {
+      "target": "/tmp/tockteam-fake-application-open-current file.txt",
+      "application": {
+        "kind": "path",
+        "value": "/Applications/TockTeam Fake.app"
+      }
+    },
+    {
+      "target": "/tmp/tockteam-fake-application-open-current file.txt",
+      "application": {
+        "kind": "path",
+        "value": "/Applications/TockTeam Fake.app"
+      }
+    },
+    {
+      "target": "http://example.invalid/application-open#original",
+      "application": {
+        "kind": "bundleId",
+        "value": "com.example.TockTeamFake"
+      }
+    },
+    {
+      "target": "/private/tmp/tt-installed-actions-qTvuHZ/tockteam-user-raycast-cMJqZE/tockteam-fake-application-open-api.txt",
+      "application": {
+        "kind": "name",
+        "value": "TockTeam Fake"
+      }
+    },
+    {
+      "target": "https://example.invalid/application-open-error",
+      "application": {
+        "kind": "path",
+        "value": "/Applications/TockTeam Fake.app"
+      }
+    },
+    {
+      "target": "/tmp/tockteam-fake-application-open-current file.txt",
+      "application": {
+        "kind": "path",
+        "value": "/Applications/TockTeam Fake.app"
+      }
+    }
+  ],
+  "lookups": [],
+  "events": [
+    {
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 0,
+      "eventId": "action-0",
+      "kind": "action"
+    },
+    {
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 0,
+      "eventId": "action-0",
+      "kind": "action"
+    },
+    {
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 1,
+      "eventId": "action-1",
+      "kind": "action"
+    },
+    {
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 2,
+      "eventId": "action-2",
+      "kind": "action"
+    },
+    {
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 3,
+      "eventId": "action-3",
+      "kind": "action"
+    },
+    {
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 3,
+      "eventId": "action-0",
+      "kind": "action"
+    }
+  ],
+  "messages": [
+    {
+      "type": "ready",
+      "extensionId": "open-action-proof",
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 0,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Application Open Actions\n\nAn isolated first-party command. Chosen-application responses are simulated; files and applications are never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Not Called"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open With Chosen App",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"o\"}",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Application Open",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Application Open API",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 0,
+      "eventId": "action-0",
+      "succeeded": false,
+      "message": "Error: Fixture Application Opening Unavailable"
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 1,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Application Open Actions\n\nAn isolated first-party command. Chosen-application responses are simulated; files and applications are never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Current"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open With Chosen App",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"o\"}",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Application Open",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Application Open API",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 0,
+      "eventId": "action-0",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 2,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Application Open Actions\n\nAn isolated first-party command. Chosen-application responses are simulated; files and applications are never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Legacy"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open With Chosen App",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"o\"}",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Application Open",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Application Open API",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 1,
+      "eventId": "action-1",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 3,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Application Open Actions\n\nAn isolated first-party command. Chosen-application responses are simulated; files and applications are never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "3"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "API"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open With Chosen App",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"o\"}",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Application Open",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Application Open API",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 2,
+      "eventId": "action-2",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 3,
+      "eventId": "action-3",
+      "succeeded": false,
+      "message": "Error: Application Callback Failed"
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 4,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Application Open Actions\n\nAn isolated first-party command. Chosen-application responses are simulated; files and applications are never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "4"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Current"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open With Chosen App",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"o\"}",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Application Open",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Application Open API",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "deab9463-4668-4adf-a26b-7b70089a055b",
+      "revision": 3,
+      "eventId": "action-0",
+      "succeeded": true,
+      "message": ""
+    }
+  ],
+  "errors": [],
+  "cleanup": true
+}

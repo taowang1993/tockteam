@@ -1,0 +1,27 @@
+✔ Raycast proof predicates poll synchronous DOM state, never a Promise from the Host bridge (196.275416ms)
+✔ common-shortcut proof waits for this action outcome, not a previous successful receipt (87.352375ms)
+✔ successful shortcut captures can retain their bounded child for native status, but failed/default captures close it (2.576ms)
+✔ Host polling awaits repeated false IPC results before accepting a real true result (83.829416ms)
+✔ Host polling forwards the exact argument and stops after one successful read (0.288333ms)
+✔ Host read failures reject the proof instead of being retried or treated as success (0.245334ms)
+✔ a malformed non-boolean Host predicate cannot pass as truthy (0.473083ms)
+✔ the original remaining deadline bounds even a never-resolving read and suppresses late retries (0.44875ms)
+✔ an already expired or invalid deadline rejects before reading the Host (0.288584ms)
+✔ Host polling never borrows a longer supplied deadline beyond its eight-second per-read budget (0.189291ms)
+✔ Open With waits for a fresh response after earlier chooser navigation (127.6355ms)
+✔ the guarded entry can load without requiring top-level await (34.367125ms)
+✔ compiled fixture bytes remain exact rather than becoming a JSON object (1.976375ms)
+✔ the independent Open proof command exercises all four public controls and records acknowledged callbacks (0.270042ms)
+✔ the proof renderer uses the existing inert view and receives no private URL or callback (0.145125ms)
+✔ the sandboxed proof preload exposes finite fixture channels instead of raw IPC (0.3895ms)
+✔ optional grouped proof mode nests both public submenu names while keeping the existing controls (0.233208ms)
+✔ the shared action proof provides a labeled modern/legacy Open With command (0.740583ms)
+✔ the shared proof binds finite fake application reads without adding any native capability (2.994125ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 684.796958

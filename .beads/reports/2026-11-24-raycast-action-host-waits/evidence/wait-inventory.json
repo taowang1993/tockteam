@@ -1,0 +1,328 @@
+{
+  "originalRevision": "19086c4ecb13e44a63db0525388af874d7d67c43",
+  "proofHead": "647327bc4ecfb9a013de8cf1305b731d197105c0",
+  "signedComponentInput": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "newerProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "sites": [
+    {
+      "path": "scripts/launcher-extension-settings-proof.mts",
+      "originalLine": 319,
+      "originalFileSHA256": "b31da448caf62630a7e1746af25d6f4397f43183f379f795fe98e082bfde0678",
+      "reason": "Calculator precision 4",
+      "cases": [
+        "settings"
+      ]
+    },
+    {
+      "path": "scripts/launcher-extension-settings-proof.mts",
+      "originalLine": 325,
+      "originalFileSHA256": "b31da448caf62630a7e1746af25d6f4397f43183f379f795fe98e082bfde0678",
+      "reason": "Calculator retry at 6",
+      "cases": [
+        "settings"
+      ]
+    },
+    {
+      "path": "scripts/launcher-extension-settings-proof.mts",
+      "originalLine": 330,
+      "originalFileSHA256": "b31da448caf62630a7e1746af25d6f4397f43183f379f795fe98e082bfde0678",
+      "reason": "Empty UUID list",
+      "cases": [
+        "settings"
+      ]
+    },
+    {
+      "path": "scripts/launcher-extension-settings-proof.mts",
+      "originalLine": 332,
+      "originalFileSHA256": "b31da448caf62630a7e1746af25d6f4397f43183f379f795fe98e082bfde0678",
+      "reason": "Initial language change",
+      "cases": [
+        "settings"
+      ]
+    },
+    {
+      "path": "scripts/launcher-extension-settings-proof.mts",
+      "originalLine": 334,
+      "originalFileSHA256": "b31da448caf62630a7e1746af25d6f4397f43183f379f795fe98e082bfde0678",
+      "reason": "Set proxy",
+      "cases": [
+        "settings"
+      ]
+    },
+    {
+      "path": "scripts/launcher-extension-settings-proof.mts",
+      "originalLine": 335,
+      "originalFileSHA256": "b31da448caf62630a7e1746af25d6f4397f43183f379f795fe98e082bfde0678",
+      "reason": "Clear proxy",
+      "cases": [
+        "settings"
+      ]
+    },
+    {
+      "path": "scripts/launcher-extension-settings-proof.mts",
+      "originalLine": 338,
+      "originalFileSHA256": "b31da448caf62630a7e1746af25d6f4397f43183f379f795fe98e082bfde0678",
+      "reason": "Enable extension",
+      "cases": [
+        "settings"
+      ]
+    },
+    {
+      "path": "scripts/launcher-extension-settings-proof.mts",
+      "originalLine": 342,
+      "originalFileSHA256": "b31da448caf62630a7e1746af25d6f4397f43183f379f795fe98e082bfde0678",
+      "reason": "Save after competing language edits",
+      "cases": [
+        "settings"
+      ]
+    },
+    {
+      "path": "scripts/launcher-extension-settings-proof.mts",
+      "originalLine": 351,
+      "originalFileSHA256": "b31da448caf62630a7e1746af25d6f4397f43183f379f795fe98e082bfde0678",
+      "reason": "Kaomoji grid",
+      "cases": [
+        "settings"
+      ]
+    },
+    {
+      "path": "scripts/launcher-extension-settings-proof.mts",
+      "originalLine": 353,
+      "originalFileSHA256": "b31da448caf62630a7e1746af25d6f4397f43183f379f795fe98e082bfde0678",
+      "reason": "Canonical browser targets",
+      "cases": [
+        "settings"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-command-metadata-proof.mjs",
+      "originalLine": 87,
+      "originalFileSHA256": "47a2843f82f1fdcc3533925ac6645c77885324447e785e6b8ffd35f13b5e62ad",
+      "reason": "Completion belongs to the invocation that published the numbered startup subtitle",
+      "cases": [
+        "metadata"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-common-shortcuts-proof.mjs",
+      "originalLine": 66,
+      "originalFileSHA256": "fbd2053f520b7e22fbbf93b1c2e495bbfdab7a8da3b9139a59615bc5432e0da0",
+      "reason": "Read a fresh successful or failed shortcut outcome before advancing",
+      "cases": [
+        "common-shortcuts",
+        "installed-shortcut-definitions"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-file-picker-proof.mjs",
+      "originalLine": 71,
+      "originalFileSHA256": "8564426de8bdfbb779bcc3e4e83a1a595bf847e86912d1952996ae25211485f4",
+      "reason": "Observe the pending file dialog before Cancel and before the second selection",
+      "cases": [
+        "picker-control"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-open-action-proof.mjs",
+      "originalLine": 182,
+      "originalFileSHA256": "84c3ee217d5944f14f33cb505dff518809fba12f5d31a8d8749b0a255248bac8",
+      "reason": "Push and Back reach a new terminal result",
+      "cases": [
+        "push-actions"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-open-action-proof.mjs",
+      "originalLine": 209,
+      "originalFileSHA256": "84c3ee217d5944f14f33cb505dff518809fba12f5d31a8d8749b0a255248bac8",
+      "reason": "Push and explicit pop settle the current return callback",
+      "cases": [
+        "return-actions"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-open-action-proof.mjs",
+      "originalLine": 233,
+      "originalFileSHA256": "84c3ee217d5944f14f33cb505dff518809fba12f5d31a8d8749b0a255248bac8",
+      "reason": "Keyboard invocation and styled callback reach a new terminal result",
+      "cases": [
+        "shortcut-actions",
+        "style-actions",
+        "keyboard-menu-fixed",
+        "keyboard-theme-fixed"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-open-action-proof.mjs",
+      "originalLine": 303,
+      "originalFileSHA256": "84c3ee217d5944f14f33cb505dff518809fba12f5d31a8d8749b0a255248bac8",
+      "reason": "Each simulated file or application operation has its own terminal response",
+      "cases": [
+        "simulated-finder",
+        "simulated-file",
+        "simulated-trash",
+        "simulated-application"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-open-action-proof.mjs",
+      "originalLine": 306,
+      "originalFileSHA256": "84c3ee217d5944f14f33cb505dff518809fba12f5d31a8d8749b0a255248bac8",
+      "reason": "File, Finder, application and Trash requests become pending before the test releases them",
+      "cases": [
+        "simulated-finder",
+        "simulated-file",
+        "simulated-trash",
+        "simulated-application"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-open-action-proof.mjs",
+      "originalLine": 367,
+      "originalFileSHA256": "84c3ee217d5944f14f33cb505dff518809fba12f5d31a8d8749b0a255248bac8",
+      "reason": "First browser request is pending before refusal",
+      "cases": [
+        "web-actions",
+        "static-sections"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-open-action-proof.mjs",
+      "originalLine": 372,
+      "originalFileSHA256": "84c3ee217d5944f14f33cb505dff518809fba12f5d31a8d8749b0a255248bac8",
+      "reason": "Each current or legacy browser request becomes pending",
+      "cases": [
+        "web-actions",
+        "static-sections"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-open-action-proof.mjs",
+      "originalLine": 373,
+      "originalFileSHA256": "84c3ee217d5944f14f33cb505dff518809fba12f5d31a8d8749b0a255248bac8",
+      "reason": "Browser success waits for the result for that request",
+      "cases": [
+        "web-actions",
+        "static-sections"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-open-action-proof.mjs",
+      "originalLine": 376,
+      "originalFileSHA256": "84c3ee217d5944f14f33cb505dff518809fba12f5d31a8d8749b0a255248bac8",
+      "reason": "A successful provider response can produce a callback failure",
+      "cases": [
+        "web-actions",
+        "static-sections"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-open-action-proof.mjs",
+      "originalLine": 378,
+      "originalFileSHA256": "84c3ee217d5944f14f33cb505dff518809fba12f5d31a8d8749b0a255248bac8",
+      "reason": "A subsequent browser request succeeds after the failure",
+      "cases": [
+        "web-actions",
+        "static-sections"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-open-with-proof.mjs",
+      "originalLine": 79,
+      "originalFileSHA256": "37af9dcbf298f7d43c35f7fd27a0369b8b7fef3f2a854212249cfdf4cd1e3765",
+      "reason": "Settle the current selection after its simulated reply",
+      "cases": [
+        "chooser-control"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-open-with-proof.mjs",
+      "originalLine": 82,
+      "originalFileSHA256": "37af9dcbf298f7d43c35f7fd27a0369b8b7fef3f2a854212249cfdf4cd1e3765",
+      "reason": "Lookup is pending before candidate delivery",
+      "cases": [
+        "chooser-control"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-open-with-proof.mjs",
+      "originalLine": 88,
+      "originalFileSHA256": "37af9dcbf298f7d43c35f7fd27a0369b8b7fef3f2a854212249cfdf4cd1e3765",
+      "reason": "First legacy open is pending before refusal",
+      "cases": [
+        "chooser-control"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-open-with-proof.mjs",
+      "originalLine": 90,
+      "originalFileSHA256": "37af9dcbf298f7d43c35f7fd27a0369b8b7fef3f2a854212249cfdf4cd1e3765",
+      "reason": "Retried legacy open is pending before success",
+      "cases": [
+        "chooser-control"
+      ]
+    },
+    {
+      "path": "scripts/user-raycast-open-with-proof.mjs",
+      "originalLine": 92,
+      "originalFileSHA256": "37af9dcbf298f7d43c35f7fd27a0369b8b7fef3f2a854212249cfdf4cd1e3765",
+      "reason": "Current open is pending before its callback fails",
+      "cases": [
+        "chooser-control"
+      ]
+    }
+  ],
+  "priorProofs": {
+    "common-shortcuts": {
+      "commit": "b31d56af0bf46daa4c7cffce0ef7410b2942bc6a",
+      "path": ".beads/reports/2026-10-17-raycast-proof-waits-common/proof.json",
+      "sha256": "da59aaacfcfbaad6622962ce6ad59922098c159877e39455370680e7c2dd237f"
+    },
+    "installed-shortcut-definitions": {
+      "commit": "647327bc4ecfb9a013de8cf1305b731d197105c0",
+      "path": ".beads/reports/2026-11-24-raycast-installed-extension-contracts/proof.json",
+      "sha256": "f977bc3099fc42d1074e4548a861a1aea253a22d0088f0af2fee6a99a1ed0ba8"
+    },
+    "metadata": {
+      "commit": "e56a1a9a3fd3141ba9bf3cc67dd154c8005d7ebf",
+      "path": ".beads/reports/2026-11-24-raycast-installed-command-metadata/proof.json",
+      "sha256": "a0d612d75b848e9c16410fe68b66165b9cdfd78d94ed39870c840e3646d96724"
+    },
+    "settings": {
+      "commit": "094590202aa1166e1bca4e7936961c14882d4a52",
+      "path": ".beads/reports/2026-11-24-raycast-settings-host-waits/proof.json",
+      "sha256": "ce582da9fad90bf4993deaa113051d289bcf7fb1abdb23a40978fbafcf2356f3"
+    },
+    "package": {
+      "commit": "0ac4a5460646c9f35e85fe893bb0993665ebc3d8",
+      "path": ".beads/reports/2026-11-24-raycast-bundled-action-package/proof.json",
+      "sha256": "15ccca541ac46ee44e947432d5559760f8f7128417680935ea32c83f1307aef4",
+      "changedMembers": [
+        "dist/trusted-raycast-can-i-use/build.json",
+        "dist/trusted-raycast-can-i-use/child.mjs",
+        "dist/trusted-raycast-kaomoji/build.json",
+        "dist/trusted-raycast-kaomoji/child.mjs",
+        "dist/trusted-raycast/build.json",
+        "dist/trusted-raycast/child.mjs",
+        "dist/user-raycast/third-party-notices/inventory.json"
+      ]
+    }
+  },
+  "packed": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/final-dist-cow/user-raycast/api.mjs",
+      "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8",
+      "bytes": 204187
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/final-dist-cow/user-raycast/child.mjs",
+      "sha256": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718",
+      "bytes": 784879
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/final-dist-cow/launcher.css",
+      "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+      "bytes": 1569346
+    }
+  ]
+}

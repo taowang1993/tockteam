@@ -1,0 +1,19 @@
+✖ Open With waits for a fresh response after earlier chooser navigation (1511.621292ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1669.535
+
+✖ failing tests:
+
+test at tests/raycast-proof-waits.test.ts:132:1
+✖ Open With waits for a fresh response after earlier chooser navigation (1511.621292ms)
+  Error: Host proof condition timed out
+      at expired (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/open-with-regression-k4zbPK/scripts/user-raycast-proof-waits.mjs:8:25)
+      at Timeout.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/open-with-regression-k4zbPK/scripts/user-raycast-proof-waits.mjs:11:70)
+      at listOnTimeout (node:internal/timers:685:17)
+      at process.processTimers (node:internal/timers:618:7)

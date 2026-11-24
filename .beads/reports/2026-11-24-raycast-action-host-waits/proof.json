@@ -1,0 +1,707 @@
+{
+  "scope": "Async host wait audit .7.1",
+  "originalSites": 28,
+  "originalScripts": 6,
+  "sourceRevision": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "proofHead": "647327bc4ecfb9a013de8cf1305b731d197105c0",
+  "laterProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "firstPartyComponents": {
+    "pass": 12,
+    "retainedFailures": 2,
+    "passActors": 95,
+    "failedActors": 17,
+    "observedActors": 112,
+    "sdkCommandSessions": 13,
+    "managerOutcomes": 83,
+    "checkedTransitions": 71,
+    "callbacks": 46,
+    "nativeCalls": 0
+  },
+  "sourceVerifierChecks": 19,
+  "sourceVerifierSessions": [
+    {
+      "label": "original-command-k",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/original-command-k-nzk6Hl/verified-cleanup.json",
+        "sha256": "c0d7c94133c3b877a322ce1a44d27176dcb7ddf2df7770822f6cf1468647b2e5"
+      },
+      "terminal": 1,
+      "actors": 11
+    },
+    {
+      "label": "keyboard-menu-fixed",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-menu-fixed-JVFEet/verified-cleanup.json",
+        "sha256": "5bfc30e5dd6ba41331df5999d71c8078c8cfa9de992256669dbcc978aa66d48c"
+      },
+      "terminal": 0,
+      "actors": 7
+    },
+    {
+      "label": "keyboard-style-fixed",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-style-fixed-OnpJvp/verified-cleanup.json",
+        "sha256": "b4be4a6f09c35a6e9652a1a0c9ce1d1be47da8c4c56e64002bd46bc9c33a31c9"
+      },
+      "terminal": 1,
+      "actors": 6
+    },
+    {
+      "label": "keyboard-theme-fixed",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-theme-fixed-wbvfbz/verified-cleanup.json",
+        "sha256": "87e3304f0109f2327585b6aea6970d0920a81aa9effb2d5b9726bca83c6168cb"
+      },
+      "terminal": 0,
+      "actors": 10
+    }
+  ],
+  "sourceCorrections": {
+    "openWith": "0b34fc588660d063eb7cf6fc807e4a77de196d09",
+    "keyboard": "647327bc4ecfb9a013de8cf1305b731d197105c0"
+  },
+  "perSession": [
+    {
+      "mode": "file-picker",
+      "label": "picker-control",
+      "passed": true,
+      "terminal": 0,
+      "normalExit": 0,
+      "actors": 7,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "open-with",
+      "label": "chooser-control",
+      "passed": true,
+      "terminal": 0,
+      "normalExit": 0,
+      "actors": 8,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "open",
+      "label": "web-actions",
+      "passed": true,
+      "terminal": 0,
+      "normalExit": 0,
+      "actors": 7,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "grouped",
+      "label": "static-sections",
+      "passed": true,
+      "terminal": 0,
+      "normalExit": 0,
+      "actors": 8,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "push",
+      "label": "push-actions",
+      "passed": true,
+      "terminal": 0,
+      "normalExit": 0,
+      "actors": 9,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "pop",
+      "label": "return-actions",
+      "passed": true,
+      "terminal": 0,
+      "normalExit": 0,
+      "actors": 9,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "shortcut",
+      "label": "shortcut-actions",
+      "passed": true,
+      "terminal": 0,
+      "normalExit": 0,
+      "actors": 8,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "style",
+      "label": "style-actions",
+      "passed": true,
+      "terminal": 0,
+      "normalExit": 0,
+      "actors": 9,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "finder",
+      "label": "simulated-finder",
+      "passed": true,
+      "terminal": 0,
+      "normalExit": 0,
+      "actors": 9,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "local-open",
+      "label": "simulated-file",
+      "passed": true,
+      "terminal": 0,
+      "normalExit": 0,
+      "actors": 7,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "trash",
+      "label": "simulated-trash",
+      "passed": true,
+      "terminal": 0,
+      "normalExit": 0,
+      "actors": 6,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "application-open",
+      "label": "simulated-application",
+      "passed": true,
+      "terminal": 0,
+      "normalExit": 0,
+      "actors": 8,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "file-picker",
+      "label": "picker-retry",
+      "passed": false,
+      "terminal": 1,
+      "normalExit": 0,
+      "actors": 6,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "grouped",
+      "label": "nested-actions",
+      "passed": false,
+      "terminal": 1,
+      "normalExit": 0,
+      "actors": 11,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "shortcut",
+      "label": "original-command-k",
+      "passed": false,
+      "terminal": 1,
+      "normalExit": 0,
+      "actors": 11,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "shortcut",
+      "label": "keyboard-menu-fixed",
+      "passed": true,
+      "terminal": 0,
+      "normalExit": 0,
+      "actors": 7,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "style",
+      "label": "keyboard-style-fixed",
+      "passed": false,
+      "terminal": 1,
+      "normalExit": 0,
+      "actors": 6,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    },
+    {
+      "mode": "style",
+      "label": "keyboard-theme-fixed",
+      "passed": true,
+      "terminal": 0,
+      "normalExit": 0,
+      "actors": 10,
+      "cleanup": true,
+      "visible": 0,
+      "focus": 0
+    }
+  ],
+  "priorProofs": {
+    "common-shortcuts": {
+      "commit": "b31d56af0bf46daa4c7cffce0ef7410b2942bc6a",
+      "path": ".beads/reports/2026-10-17-raycast-proof-waits-common/proof.json",
+      "sha256": "da59aaacfcfbaad6622962ce6ad59922098c159877e39455370680e7c2dd237f"
+    },
+    "installed-shortcut-definitions": {
+      "commit": "647327bc4ecfb9a013de8cf1305b731d197105c0",
+      "path": ".beads/reports/2026-11-24-raycast-installed-extension-contracts/proof.json",
+      "sha256": "f977bc3099fc42d1074e4548a861a1aea253a22d0088f0af2fee6a99a1ed0ba8"
+    },
+    "metadata": {
+      "commit": "e56a1a9a3fd3141ba9bf3cc67dd154c8005d7ebf",
+      "path": ".beads/reports/2026-11-24-raycast-installed-command-metadata/proof.json",
+      "sha256": "a0d612d75b848e9c16410fe68b66165b9cdfd78d94ed39870c840e3646d96724"
+    },
+    "settings": {
+      "commit": "094590202aa1166e1bca4e7936961c14882d4a52",
+      "path": ".beads/reports/2026-11-24-raycast-settings-host-waits/proof.json",
+      "sha256": "ce582da9fad90bf4993deaa113051d289bcf7fb1abdb23a40978fbafcf2356f3"
+    },
+    "package": {
+      "commit": "0ac4a5460646c9f35e85fe893bb0993665ebc3d8",
+      "path": ".beads/reports/2026-11-24-raycast-bundled-action-package/proof.json",
+      "sha256": "15ccca541ac46ee44e947432d5559760f8f7128417680935ea32c83f1307aef4",
+      "changedMembers": [
+        "dist/trusted-raycast-can-i-use/build.json",
+        "dist/trusted-raycast-can-i-use/child.mjs",
+        "dist/trusted-raycast-kaomoji/build.json",
+        "dist/trusted-raycast-kaomoji/child.mjs",
+        "dist/trusted-raycast/build.json",
+        "dist/trusted-raycast/child.mjs",
+        "dist/user-raycast/third-party-notices/inventory.json"
+      ]
+    }
+  },
+  "scopeOfEvidence": "Hidden first-party components using the packaged public SDK and test providers, joined to the earlier installed and private preview evidence. Dedicated native and human checks have their own tracking.",
+  "evidence": {
+    "evidence/picker-control-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/picker-control-ZMVntc/verified-cleanup.json",
+      "sha256": "356b7286bdbcab1119311beba9e9e214cee993e9f2faea8bf5d2417e11a17ac2",
+      "bytes": 3248
+    },
+    "evidence/picker-control-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/picker-control-ZMVntc/host-result.json",
+      "sha256": "1bb86562f211734edcc08c10804e9f27cfaed9256ec30befd39c8022ed39d8a6",
+      "bytes": 12081
+    },
+    "evidence/picker-control-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-picker-control-rquqLI/session.json",
+      "sha256": "edd3ab51ce0815a48c6731037b36cf06250bd58a88d11d4621f926f459cc5bdc",
+      "bytes": 3845
+    },
+    "evidence/picker-control-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/picker-control-ZMVntc/manager-proof.json",
+      "sha256": "9e3ffced4fedd8520d31de4b359b3ef692002fea89e44e4723a4aca0b460d474",
+      "bytes": 5667
+    },
+    "evidence/chooser-control-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/chooser-control-POnKUj/verified-cleanup.json",
+      "sha256": "aa6e8b0df35b9411a4f5a07caa6bdc6a5cd3f86a413a6f39ed0c5cbd9918e2a8",
+      "bytes": 3246
+    },
+    "evidence/chooser-control-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/chooser-control-POnKUj/host-result.json",
+      "sha256": "7eb972480eebd2c28136946a254d5e0241254d234744effc255798452fe1af00",
+      "bytes": 51058
+    },
+    "evidence/chooser-control-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-chooser-control-ybUBGv/session.json",
+      "sha256": "3baa037ae3bd82373bbb6d85461fb061e0e4dcedfbe7cd611cf7acf65c059325",
+      "bytes": 3992
+    },
+    "evidence/chooser-control-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/chooser-control-POnKUj/manager-proof.json",
+      "sha256": "b13a48a1d692790c5846bd862fcc24f5246a6e2884e32ed1571060f01ba0de16",
+      "bytes": 95944
+    },
+    "evidence/web-actions-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/web-actions-jl4W75/verified-cleanup.json",
+      "sha256": "37aa82af5255e55b2b5aeff9db8c080ad7198e12c19935192055b20bb922b4e0",
+      "bytes": 3205
+    },
+    "evidence/web-actions-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/web-actions-jl4W75/host-result.json",
+      "sha256": "bc6f1abc1d3058163edaba0342c0ab473f321c279c7afca036538350d0af3485",
+      "bytes": 23405
+    },
+    "evidence/web-actions-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-web-actions-zaz7YE/session.json",
+      "sha256": "5d85ba355dc54d324c365a7e292387fab66ea233e3aa220082ce7a6893b63e45",
+      "bytes": 3838
+    },
+    "evidence/web-actions-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/web-actions-jl4W75/manager-proof.json",
+      "sha256": "b3cf70a76f6b4ba512363d4e89818eed970ecb14c78085c2b81bff71dd3e2e02",
+      "bytes": 22404
+    },
+    "evidence/static-sections-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/static-sections-ZQA5NY/verified-cleanup.json",
+      "sha256": "8a78b9ddcf6280698167425392456a6f3fffe570295535582b06e206515be7d9",
+      "bytes": 3244
+    },
+    "evidence/static-sections-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/static-sections-ZQA5NY/host-result.json",
+      "sha256": "5aae12d8dcd877f10e8c43da94b1d0923553457b5c16f8dcc9070f06777404a2",
+      "bytes": 23694
+    },
+    "evidence/static-sections-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-static-sections-pbQAuv/session.json",
+      "sha256": "42b0e68796e2947e53917f621a5a297f31d23ce9545d7a7cd46197d4529bd2b8",
+      "bytes": 3992
+    },
+    "evidence/static-sections-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/static-sections-ZQA5NY/manager-proof.json",
+      "sha256": "b062db7cc9ae2564edac7df99c72eb265b571bcd4be3bae1ba0f4f1b0d1ba880",
+      "bytes": 27666
+    },
+    "evidence/push-actions-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/push-actions-RbjvQP/verified-cleanup.json",
+      "sha256": "ac07f352922911a1b7ede52791534a97ed60eb9e2937fdab72b88424c29b6f11",
+      "bytes": 3214
+    },
+    "evidence/push-actions-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/push-actions-RbjvQP/host-result.json",
+      "sha256": "b7c97c0c8a0e7f8959e572921b792230d8f27b502d8295ddce86fd4e66b7ade3",
+      "bytes": 20221
+    },
+    "evidence/push-actions-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-push-actions-zsMXDr/session.json",
+      "sha256": "49ca21a29d6f161eeb61925f22712a8a5c23e8404448e53dd949ad77c62c1d92",
+      "bytes": 4128
+    },
+    "evidence/push-actions-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/push-actions-RbjvQP/manager-proof.json",
+      "sha256": "c5a4a50491e7b239e238a6f4785ea7bd04ca2947a3daa099fd74bf545fe9f2b9",
+      "bytes": 37208
+    },
+    "evidence/return-actions-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/return-actions-88E1Bw/verified-cleanup.json",
+      "sha256": "586522fa206a3f6081d826248d63a7629cde771c2b97f30c3399e07badd7973b",
+      "bytes": 3231
+    },
+    "evidence/return-actions-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/return-actions-88E1Bw/host-result.json",
+      "sha256": "607b3f8f98d575887c12cf57911d6daf89e7883a08661c61f2b52034cbeca363",
+      "bytes": 27635
+    },
+    "evidence/return-actions-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-return-actions-0mpxSk/session.json",
+      "sha256": "bff839968147d6a8237632417ebb6b062d378f12c56746a689462ff967e55ed3",
+      "bytes": 4133
+    },
+    "evidence/return-actions-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/return-actions-88E1Bw/manager-proof.json",
+      "sha256": "fbac1d78dd44896a555f65b28c43827e87567e2ee8b2a8bf6c0499659d6d7513",
+      "bytes": 50812
+    },
+    "evidence/shortcut-actions-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/shortcut-actions-K4Cc5j/verified-cleanup.json",
+      "sha256": "88f00605061bf6ee0a7a54f37d2d4b2b32d0b466877d09272b2d0427b5e699ad",
+      "bytes": 3254
+    },
+    "evidence/shortcut-actions-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/shortcut-actions-K4Cc5j/host-result.json",
+      "sha256": "b5a4090c5088fa87f3305ce525dd3f2ce7edda674ece917787f09e741a86f20a",
+      "bytes": 13597
+    },
+    "evidence/shortcut-actions-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-shortcut-actions-N0DBcS/session.json",
+      "sha256": "a4b4a0fa4fb81d7d9d003a84b0d6036a1f4d1acc938cc33740b444c6320246a8",
+      "bytes": 4005
+    },
+    "evidence/shortcut-actions-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/shortcut-actions-K4Cc5j/manager-proof.json",
+      "sha256": "46ca76225d9636689f485f3be8d5098d1478e0b32080c813c7c3ba69223a5884",
+      "bytes": 27598
+    },
+    "evidence/style-actions-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/style-actions-bO495c/verified-cleanup.json",
+      "sha256": "bb976d49762d74c2d2be478ca71c97277f5d5e6820eb3bb717b4c45cbd4ae0e2",
+      "bytes": 3224
+    },
+    "evidence/style-actions-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/style-actions-bO495c/host-result.json",
+      "sha256": "0b9f89ef9a7a01eca89eab5e55a4d0fe5a028139abd2ce8cd2abd282f3dba04f",
+      "bytes": 13575
+    },
+    "evidence/style-actions-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-style-actions-vdZoZS/session.json",
+      "sha256": "59d60805e3b6f26aa07b8c0f5abd0d780f6c83309d54d001ebf29db278c9dd86",
+      "bytes": 4128
+    },
+    "evidence/style-actions-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/style-actions-bO495c/manager-proof.json",
+      "sha256": "b2f5ab42a5a2a20329f3ce78ef911fa115a667679a31e66d081e5719fe845b40",
+      "bytes": 27920
+    },
+    "evidence/simulated-finder-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-finder-m0YYNu/verified-cleanup.json",
+      "sha256": "e75daa867070b213b89f276ffc4d3bbe15a979343343109c5f04bf1f470cb077",
+      "bytes": 3252
+    },
+    "evidence/simulated-finder-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-finder-m0YYNu/host-result.json",
+      "sha256": "ff00e2d2c474c610f09360070585fac7e16e113c6fa8460e2a1528fc0c3563fe",
+      "bytes": 18397
+    },
+    "evidence/simulated-finder-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-simulated-finder-fsAczw/session.json",
+      "sha256": "c047a5bd788cf3549bd81a7d020ae8266307c10dc60620f9ecbfbdf829870ab3",
+      "bytes": 4143
+    },
+    "evidence/simulated-finder-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-finder-m0YYNu/manager-proof.json",
+      "sha256": "59ec42ccf58e987769913399d215ba390ff3e036169907431c6c473d13067708",
+      "bytes": 37937
+    },
+    "evidence/simulated-file-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-file-NUmwjp/verified-cleanup.json",
+      "sha256": "17f4c205c421a07a747e51187619be64b69c93c88253bbde600a3e0e1acce7e2",
+      "bytes": 3238
+    },
+    "evidence/simulated-file-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-file-NUmwjp/host-result.json",
+      "sha256": "044d678968a7d28e575aece6ed645c572a84efe174b27fe8e5f8203c6e0ec68d",
+      "bytes": 18559
+    },
+    "evidence/simulated-file-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-simulated-file-kxqPoU/session.json",
+      "sha256": "449f25fd739b97212be11bc68a7017eae56bb4237839ff4bb15238b7ff928b4b",
+      "bytes": 3845
+    },
+    "evidence/simulated-file-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-file-NUmwjp/manager-proof.json",
+      "sha256": "8e6e0a3e74bd3fe3c4b1fa2b427a0e9eb001b9309999d5ddff94418af62bfef3",
+      "bytes": 19192
+    },
+    "evidence/simulated-trash-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-trash-q5PwyX/verified-cleanup.json",
+      "sha256": "a275df0f4850ba08614970710831a4793932ddfa852133cc06d449ea8b398ca0",
+      "bytes": 3242
+    },
+    "evidence/simulated-trash-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-trash-q5PwyX/host-result.json",
+      "sha256": "29e93f5acdd20190a0a675cef334d8c222b44bd627235d7d72a7e2b9c128d30d",
+      "bytes": 18351
+    },
+    "evidence/simulated-trash-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-simulated-trash-LCwCQX/session.json",
+      "sha256": "081b9c536d9aae3146a7b3411e97900ef44f6b98b91117e105b25fc3aef3d89a",
+      "bytes": 3708
+    },
+    "evidence/simulated-trash-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-trash-q5PwyX/manager-proof.json",
+      "sha256": "6c4de14df8516f234b5c7945167f64a0a81ef4e110bca9fb13f9c1e73eba907c",
+      "bytes": 36704
+    },
+    "evidence/simulated-application-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-application-W5LQiD/verified-cleanup.json",
+      "sha256": "20c84d20948e7dd62472ccc00386dc62e6a51c9d862d32ca4dc1ba84dfff8da3",
+      "bytes": 3307
+    },
+    "evidence/simulated-application-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-application-W5LQiD/host-result.json",
+      "sha256": "5fe7d3cdb110131bc625421586bfe09fb14280ef06477a9626d7b3e241ea0381",
+      "bytes": 18860
+    },
+    "evidence/simulated-application-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-simulated-application-RXwMr7/session.json",
+      "sha256": "309bebc6eebce0ced7c752158587fe79501eadc568e0185eafa4779332aab551",
+      "bytes": 4026
+    },
+    "evidence/simulated-application-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-application-W5LQiD/manager-proof.json",
+      "sha256": "f7925d5afd0f27085ea0646a78423fff22ee2df87213d3c59fc45f6e87986558",
+      "bytes": 20253
+    },
+    "evidence/picker-retry-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/picker-retry-t5SVIC/verified-cleanup.json",
+      "sha256": "44856fed7ec57901ac89f8b84fb810d5c090b62c41549d831ea764f0ce030b8a",
+      "bytes": 2921
+    },
+    "evidence/picker-retry-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/picker-retry-t5SVIC/host-result.json",
+      "sha256": "4c7a2ca399317a2d96c57fe83becb03469aa446801b1516cb3372c1716507cff",
+      "bytes": 5411
+    },
+    "evidence/picker-retry-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-picker-retry-a59Kje/session.json",
+      "sha256": "8d83c5a07616ad5da34e9a4bb85b01a151c9a480343f2f7cc9b87d3f434dab86",
+      "bytes": 3637
+    },
+    "evidence/picker-retry-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/picker-retry-t5SVIC/manager-proof.json",
+      "sha256": "02bb2d858581bf31f99f299e59a92e7f79f3e3d12bf6b2ea7177eba7b62c9841",
+      "bytes": 406
+    },
+    "evidence/nested-actions-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/nested-actions-Fgeh2t/verified-cleanup.json",
+      "sha256": "04f5250de03df92e01f28d481a4d28b78d3204e263efb3f4d9a7e87256764999",
+      "bytes": 3251
+    },
+    "evidence/nested-actions-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/nested-actions-Fgeh2t/host-result.json",
+      "sha256": "bb728af3507f024912b33f6e397ec9b0be5cb1c2072107bfd385e987ae621d13",
+      "bytes": 5881
+    },
+    "evidence/nested-actions-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-nested-actions-UWUne8/session.json",
+      "sha256": "b92325b97e89eeb3ba8cdcc13ed4f8151437cbb2abd60c465bcc4e12743b9f42",
+      "bytes": 4415
+    },
+    "evidence/nested-actions-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/nested-actions-Fgeh2t/manager-proof.json",
+      "sha256": "2eb3de8bd2098dc1aa863b80832f2969cf345637bffe224834e7fccedc4f9e76",
+      "bytes": 4309
+    },
+    "evidence/open-with-source.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/open-with-correction.json",
+      "sha256": "18274526e5c6afdf9429644c8a30ac4061028ecd377fc22c842d30fccd449597",
+      "bytes": 2376
+    },
+    "evidence/keyboard-source.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/shortcut-correction.json",
+      "sha256": "69d597fddcf4fc84fd37ad3a58c632957a127ea1303847ca3ec10e3fb9a6e7f3",
+      "bytes": 2577
+    },
+    "evidence/original-command-k-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/original-command-k-nzk6Hl/verified-cleanup.json",
+      "sha256": "c0d7c94133c3b877a322ce1a44d27176dcb7ddf2df7770822f6cf1468647b2e5",
+      "bytes": 2958
+    },
+    "evidence/original-command-k-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/original-command-k-nzk6Hl/host-result.json",
+      "sha256": "a8c84bfc6f511fadbc4e03e1fef55a9f6d9f2432c1ae3e073ac958f9c32fac25",
+      "bytes": 5509
+    },
+    "evidence/original-command-k-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-original-command-k-SK2fjh/session.json",
+      "sha256": "fa083180ec26321bfb310e7dd10dda1602e31386eaa4a395ddb123bd13d3b86f",
+      "bytes": 4445
+    },
+    "evidence/original-command-k-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/original-command-k-nzk6Hl/manager-proof.json",
+      "sha256": "47da5f93d126fa8f4757d2bfbaad21e48d5a7ff1a2522ccd5fdd97c8344c9d5a",
+      "bytes": 3507
+    },
+    "evidence/keyboard-menu-fixed-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-menu-fixed-JVFEet/verified-cleanup.json",
+      "sha256": "5bfc30e5dd6ba41331df5999d71c8078c8cfa9de992256669dbcc978aa66d48c",
+      "bytes": 3281
+    },
+    "evidence/keyboard-menu-fixed-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-menu-fixed-JVFEet/host-result.json",
+      "sha256": "12b632be2ccbac60281f4881499825c3463a16e683b71eae0744247317aec54d",
+      "bytes": 47481
+    },
+    "evidence/keyboard-menu-fixed-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-keyboard-menu-fixed-ckiMsP/session.json",
+      "sha256": "4223458e20877e986b249ffb7792adda6187e14e447c4ddbc09cd6a92f856342",
+      "bytes": 3870
+    },
+    "evidence/keyboard-menu-fixed-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-menu-fixed-JVFEet/manager-proof.json",
+      "sha256": "a09a6a53eed343c79b0f8107d1ea618f7767f038b6d8c12eb84685783c2aae22",
+      "bytes": 27598
+    },
+    "evidence/keyboard-style-fixed-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-style-fixed-OnpJvp/verified-cleanup.json",
+      "sha256": "b4be4a6f09c35a6e9652a1a0c9ce1d1be47da8c4c56e64002bd46bc9c33a31c9",
+      "bytes": 2970
+    },
+    "evidence/keyboard-style-fixed-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-style-fixed-OnpJvp/host-result.json",
+      "sha256": "b538079c2dde4eda13bd410e959f4d04de2de2b1f4a03ea2aac0f4b156d1fdc0",
+      "bytes": 5794
+    },
+    "evidence/keyboard-style-fixed-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-keyboard-style-fixed-RbRbP2/session.json",
+      "sha256": "2ea2c93d4f7efd11541950db8a93a994f3c5c9620c833d506f052b817680b8cc",
+      "bytes": 3444
+    },
+    "evidence/keyboard-style-fixed-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-style-fixed-OnpJvp/manager-proof.json",
+      "sha256": "f5254b91d429755cbb5109fcc0d401212f3de4beadee9e149a037eadf49bb04a",
+      "bytes": 3553
+    },
+    "evidence/keyboard-theme-fixed-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-theme-fixed-wbvfbz/verified-cleanup.json",
+      "sha256": "87e3304f0109f2327585b6aea6970d0920a81aa9effb2d5b9726bca83c6168cb",
+      "bytes": 3288
+    },
+    "evidence/keyboard-theme-fixed-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-theme-fixed-wbvfbz/host-result.json",
+      "sha256": "5c98e9e02a88b5e6c47b5b5c48b44ca6f757550fb7d5e49e2126999d6152313f",
+      "bytes": 59629
+    },
+    "evidence/keyboard-theme-fixed-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-keyboard-theme-fixed-xWPxqY/session.json",
+      "sha256": "b3ed9bebcee34d8ee0c87ea785b1b5f6d3467b6d5f7fcea659b3137dc119fb5a",
+      "bytes": 4251
+    },
+    "evidence/keyboard-theme-fixed-manager.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-theme-fixed-wbvfbz/manager-proof.json",
+      "sha256": "6a31487fce911aba1e1169b6aa0e0761a73fb6953ed2fed5da58d4e3c2f7a4d0",
+      "bytes": 27920
+    },
+    "evidence/open-with-before.log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/open-with-regression-k4zbPK/before.log",
+      "sha256": "6b474cc621a140b4346eae4e14edb8f99c48b47f3333b2ee156fe3cc08a4fbe6",
+      "bytes": 1060
+    },
+    "evidence/open-with-after.log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/open-with-regression-k4zbPK/after.log",
+      "sha256": "77d75bca3e9d9700a670f23034b415331f0378b6b00dcf96b73adf1e59dea7ef",
+      "bytes": 204
+    },
+    "evidence/open-with-suites.log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/open-with-regression-k4zbPK/proof-suites.log",
+      "sha256": "a2475f7cf1cc930b7cd7fd87aefacdf0691b2802965db512ab1e1035de4684bd",
+      "bytes": 2031
+    },
+    "evidence/keyboard-suites.log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/shortcut-source-KRCi3p/proof-suites.log",
+      "sha256": "57feb33c57163aea1390afc2f3022b3fc1d82c59817137ed998b7cc444b93e20",
+      "bytes": 2036
+    },
+    "evidence/first-fixture-preparation.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/canceled-picker-Zdncit/build-outcome.json",
+      "sha256": "2a35aac72cb443f11fc7c7041fe439499d9bdc351b11378a2446bb4c89027ab5",
+      "bytes": 428
+    },
+    "evidence/first-preparation-observer.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-fixture-build-canceled-picker-WmViUH/session.json",
+      "sha256": "32d408d56047bede616c125b8a616fa66a7ec5e597c46cbae4ac86e1e67c8086",
+      "bytes": 2287
+    },
+    "evidence/unlaunched-chooser-retired.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/chooser-options-aMVzep/unlaunched-fixture-retired.json",
+      "sha256": "2db1ab52015650c8660e91ca402d66f1ebab344347b7943f5f1b02ef83877bb9",
+      "bytes": 1240
+    }
+  }
+}

@@ -5347,6 +5347,18 @@
         "sha256": "ce582da9fad90bf4993deaa113051d289bcf7fb1abdb23a40978fbafcf2356f3"
       },
       "observation": "Ten original host-backed Settings predicates used production IPC and private stores with inert installation state."
+    },
+    "async-host-wait-audit": {
+      "tier": "first-party-component-and-linked-installed-checks",
+      "status": "verified-in-listed-scenes",
+      "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-action-host-waits/proof.json",
+        "bytes": 38537,
+        "sha256": "ccf1c52a40f70d57375b225b90a0d01eb5e2583d9d4b3d1ff93c8310cf4ad6dd"
+      },
+      "observation": "All 28 historically affected host waits have recorded outcomes in the original audit scope."
     }
   },
   "clauses": [
@@ -18135,6 +18147,22 @@
       "normalExit": 0,
       "focusedWindows": 0,
       "closedProfiles": 2
+    },
+    "actionHostWaits": {
+      "originalSites": 28,
+      "scripts": 6,
+      "components": 12,
+      "checkedTransitions": 71,
+      "callbacks": 46,
+      "sourceCorrections": [
+        "0b34fc588660d063eb7cf6fc807e4a77de196d09",
+        null
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-action-host-waits/proof.json",
+        "bytes": 38537,
+        "sha256": "ccf1c52a40f70d57375b225b90a0d01eb5e2583d9d4b3d1ff93c8310cf4ad6dd"
+      }
     }
   }
 }

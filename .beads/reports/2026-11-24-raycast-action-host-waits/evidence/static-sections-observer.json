@@ -1,0 +1,88 @@
+{
+  "phase": "action-static-sections",
+  "configDigest": "8dca6c08bc38fdf7386edd0f9381e89756867d5d64f2cfb568ff8d41b0e3a5a3",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/run-host-wait.mjs",
+  "workerSha256": "2e4ca944eea5610afe746fdec2a0ff27af36ca2245c21fbfe126e74f8a89ae57",
+  "arguments": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/action-static-sections-binding.json",
+    "7590d1ee9593ee9c9256e4fb48e805c22f07d7976b8cc2f1505722c7845c0553"
+  ],
+  "started": "2026-11-24T07:18:18.379Z",
+  "ended": "2026-11-24T07:18:20.850Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-static-sections-pbQAuv",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tt-installed-actions-XLq4fc",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 8,
+  "actors": [
+    {
+      "pid": 59498,
+      "ppid": 59489,
+      "pgid": 59498,
+      "start": "Tue Nov 24 15:18:18 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 59503,
+      "ppid": 59498,
+      "pgid": 59503,
+      "start": "Tue Nov 24 15:18:18 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron"
+    },
+    {
+      "pid": 59509,
+      "ppid": 59503,
+      "pgid": 59503,
+      "start": "Tue Nov 24 15:18:18 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper"
+    },
+    {
+      "pid": 59512,
+      "ppid": 59503,
+      "pgid": 59503,
+      "start": "Tue Nov 24 15:18:18 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper"
+    },
+    {
+      "pid": 59517,
+      "ppid": 59503,
+      "pgid": 59503,
+      "start": "Tue Nov 24 15:18:19 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer)"
+    },
+    {
+      "pid": 59542,
+      "ppid": 59503,
+      "pgid": 59542,
+      "start": "Tue Nov 24 15:18:19 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 59546,
+      "ppid": 59498,
+      "pgid": 59498,
+      "start": "Tue Nov 24 15:18:20 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59554,
+      "ppid": 59498,
+      "pgid": 59498,
+      "start": "Tue Nov 24 15:18:20 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-static-sections-pbQAuv/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-static-sections-pbQAuv/stderr.log"
+}

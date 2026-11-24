@@ -1,0 +1,88 @@
+{
+  "phase": "action-simulated-application",
+  "configDigest": "b40a826fc7e1ef5047a074960ee5da9606a5f790abea7e09c75326e44eb94411",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/run-host-wait.mjs",
+  "workerSha256": "2e4ca944eea5610afe746fdec2a0ff27af36ca2245c21fbfe126e74f8a89ae57",
+  "arguments": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/action-simulated-application-binding.json",
+    "77887f04d678b28b41716fdd17647ffab91efddf9adbe1d54e9c13e400e22e0c"
+  ],
+  "started": "2026-11-24T07:16:31.361Z",
+  "ended": "2026-11-24T07:16:33.843Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-simulated-application-RXwMr7",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tt-installed-actions-qTvuHZ",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 8,
+  "actors": [
+    {
+      "pid": 59072,
+      "ppid": 59063,
+      "pgid": 59072,
+      "start": "Tue Nov 24 15:16:31 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 59080,
+      "ppid": 59072,
+      "pgid": 59080,
+      "start": "Tue Nov 24 15:16:31 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron"
+    },
+    {
+      "pid": 59084,
+      "ppid": 59080,
+      "pgid": 59080,
+      "start": "Tue Nov 24 15:16:31 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper"
+    },
+    {
+      "pid": 59085,
+      "ppid": 59080,
+      "pgid": 59080,
+      "start": "Tue Nov 24 15:16:32 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper"
+    },
+    {
+      "pid": 59088,
+      "ppid": 59080,
+      "pgid": 59080,
+      "start": "Tue Nov 24 15:16:32 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer)"
+    },
+    {
+      "pid": 59102,
+      "ppid": 59080,
+      "pgid": 59080,
+      "start": "Tue Nov 24 15:16:32 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 59105,
+      "ppid": 59080,
+      "pgid": 59105,
+      "start": "Tue Nov 24 15:16:33 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 59107,
+      "ppid": 59072,
+      "pgid": 59072,
+      "start": "Tue Nov 24 15:16:33 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-simulated-application-RXwMr7/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-simulated-application-RXwMr7/stderr.log"
+}

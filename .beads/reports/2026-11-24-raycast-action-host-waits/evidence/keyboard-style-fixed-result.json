@@ -1,0 +1,60 @@
+{
+  "mode": "style",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-style-fixed-OnpJvp",
+  "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-style-fixed-OnpJvp/profile",
+  "assetSeal": "aa1c77051c7a847926894e1fa673e584a187c42284e533c5fc9d64087a5fad08",
+  "birth": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-style-fixed-OnpJvp-birth.json",
+    "sha256": "ce8782e6de9b3fed12d5c7227fc97a9c118b9e766217498645d95a56e74f4615",
+    "bytes": 4932
+  },
+  "input": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-style-fixed-OnpJvp-input.json",
+    "sha256": "05822e2f043929626567bdca75f27707cd386a14fdaad51e8c4708e6fe610507",
+    "bytes": 1029
+  },
+  "startedAt": "2026-11-24T07:29:51.604Z",
+  "assetCount": 10,
+  "privateTemporaryDirectory": {
+    "path": "/private/tmp/tt-installed-actions-LpVM3N",
+    "dev": 16777234,
+    "ino": 690604337,
+    "uid": 501
+  },
+  "shownCount": 0,
+  "focusedCount": 0,
+  "stages": [],
+  "errors": [],
+  "unexpectedRequests": [],
+  "checksPassed": false,
+  "ready": {
+    "pid": 62105,
+    "url": "file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-style-fixed-OnpJvp/scene-owned/fixture.html",
+    "focusCount": 0,
+    "shownCount": 0
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to:\n\n'rgb(255, 255, 255)'\n    at measure (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/shortcut-source-KRCi3p/scripts/user-raycast-open-action-proof.mjs:286:55)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:541:9)\n    at async verifyActionStyleFlow (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/shortcut-source-KRCi3p/scripts/user-raycast-open-action-proof.mjs:296:19)\n    at async runGeneric (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/actions/run-corrected-keys.mjs:14:15)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/run-host-wait.mjs:82:14",
+  "lastScreen": "Website Actions — Simulated Browser\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 9d69f55a438a815d849e75e1eee0376a6943eea97f33baccd457c1b8235df59b\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nMarkdown\nKeyboard Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n0\nLast Callback\nNot Called\nRoot Mount\n1\nRun Current⌘K\nRun Legacy⌥L\nPush Child⌃P\nCallback Error⌘E\nActions⌘ K",
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "processGroupRetired": true,
+  "stdout": [
+    ""
+  ],
+  "stderr": [
+    "DevTools listening on ws://127.0.0.1:63339/devtools/browser/63fb07cb-8ad3-4565-93a2-b5123ab6db48"
+  ],
+  "quitSHA256": "0a38221e40f5dd50f73783c842e1ff85bfe1aeaacd97b3cccd2f5ab74ac62601",
+  "quit": {
+    "pid": 62105,
+    "focusCount": 0,
+    "shownCount": 0,
+    "reason": "quit-request"
+  },
+  "managerSHA256": "f5254b91d429755cbb5109fcc0d401212f3de4beadee9e149a037eadf49bb04a",
+  "assetsIntact": true,
+  "genericRuntimeIntact": true,
+  "endedAt": "2026-11-24T07:29:53.359Z"
+}

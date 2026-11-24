@@ -1,0 +1,114 @@
+{
+  "kind": "Independent first-party child/Manager/renderer with fake browser adapter only",
+  "rootPid": 61252,
+  "groups": [
+    61290
+  ],
+  "calls": [],
+  "lookups": [],
+  "events": [],
+  "messages": [
+    {
+      "type": "ready",
+      "extensionId": "open-action-proof",
+      "sessionId": "ee0f19f1-bf0c-47fe-811b-95fe7a6543b8",
+      "revision": 0,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Keyboard Actions\n\nAn isolated first-party command. No native effects are used.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Not Called"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Run Current",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"k\"}",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Run Legacy",
+                      "shortcut": "{\"modifiers\":[\"opt\"],\"key\":\"l\"}",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Push Child",
+                      "shortcut": "{\"modifiers\":[\"ctrl\"],\"key\":\"p\"}",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "cleanup": true
+}

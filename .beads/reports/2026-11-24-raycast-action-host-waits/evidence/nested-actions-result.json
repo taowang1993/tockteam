@@ -1,0 +1,66 @@
+{
+  "mode": "grouped",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/nested-actions-Fgeh2t",
+  "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/nested-actions-Fgeh2t/profile",
+  "assetSeal": "2dea8346a05d40e13630a932bf7380666dcf640c5696ce84efb429c562c561ac",
+  "birth": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/nested-actions-Fgeh2t-birth.json",
+    "sha256": "86f7a835bc0634c7123623d53333ddae2c774cc0ceddb9a13da16b9c02ffa5a4",
+    "bytes": 4916
+  },
+  "input": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/nested-actions-Fgeh2t-input.json",
+    "sha256": "968d970dd10cfcaf80d266ffb802f79bc86f7e725161426066d4b246a476cb5c",
+    "bytes": 1025
+  },
+  "startedAt": "2026-11-24T07:15:45.955Z",
+  "assetCount": 10,
+  "privateTemporaryDirectory": {
+    "path": "/private/tmp/tt-installed-actions-M3AXe6",
+    "dev": 16777234,
+    "ino": 690589390,
+    "uid": 501
+  },
+  "shownCount": 0,
+  "focusedCount": 0,
+  "stages": [
+    {
+      "name": "grouped-tree-inspection-not-in-page-contract",
+      "limitation": "manager ready-tree receipt is owned by the outer runner",
+      "at": "2026-11-24T07:15:47.320Z"
+    }
+  ],
+  "errors": [],
+  "unexpectedRequests": [],
+  "checksPassed": false,
+  "ready": {
+    "pid": 57860,
+    "url": "file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/nested-actions-Fgeh2t/scene-owned/fixture.html",
+    "focusCount": 0,
+    "shownCount": 0
+  },
+  "failure": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('option', { name: 'More', exact: true }) to be visible\u001b[22m\n\n    at startEffect (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/actions/run-current-actions.mjs:115:24)\n    at async runBrowserActions (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/actions/run-current-actions.mjs:129:28)\n    at async runGeneric (/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/actions/run-current-actions.mjs:91:53)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/run-host-wait.mjs:82:14",
+  "lastScreen": "Website Actions — Simulated Browser\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: db5cbbfb8ee05b1f0cbcbf5ae1b9003599c6e751a92fc03cb25f192c676b452b\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nMarkdown\nWebsite Actions\n\nAn isolated first-party command. Browser responses are simulated.\n\nCallback Count\n0\nLast Callback\nNot Called\nOpen Website\nLegacy Open\nBrowser Action\nLegacy Browser\nCallback Error\nActions⌘ K\nActions\nOlder\nOpen WebsiteLegacy OpenBrowser ActionLegacy BrowserCallback Error",
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "processGroupRetired": true,
+  "stdout": [
+    ""
+  ],
+  "stderr": [
+    "DevTools listening on ws://127.0.0.1:61711/devtools/browser/4ff50d43-881b-4cfa-be25-2b3344434909"
+  ],
+  "quitSHA256": "d95f3c49f8a0d9d7df771db2b9d5fc6ef1c4fd135e035f85a61297590cd73b67",
+  "quit": {
+    "pid": 57860,
+    "focusCount": 0,
+    "shownCount": 0,
+    "reason": "quit-request"
+  },
+  "managerSHA256": "2eb3de8bd2098dc1aa863b80832f2969cf345637bffe224834e7fccedc4f9e76",
+  "assetsIntact": true,
+  "genericRuntimeIntact": true,
+  "endedAt": "2026-11-24T07:15:57.641Z"
+}

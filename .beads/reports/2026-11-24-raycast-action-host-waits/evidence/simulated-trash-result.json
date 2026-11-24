@@ -1,0 +1,733 @@
+{
+  "mode": "trash",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-trash-q5PwyX",
+  "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-trash-q5PwyX/profile",
+  "assetSeal": "31d69a43b4a2f82543bf1abbdefc4f5d46c7861e3724de10f07253a98fc36e42",
+  "birth": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-trash-q5PwyX-birth.json",
+    "sha256": "79688bb07f8a3c89dbab73cfae98b6663743f8b5d3c7b8c4a413e8e074da4bd6",
+    "bytes": 4919
+  },
+  "input": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-trash-q5PwyX-input.json",
+    "sha256": "7ce2d4209f50c5616009fe79a60f1e8c2899a3bf445a377995cf8fce70f661e1",
+    "bytes": 1024
+  },
+  "startedAt": "2026-11-24T07:16:27.489Z",
+  "assetCount": 10,
+  "privateTemporaryDirectory": {
+    "path": "/private/tmp/tt-installed-actions-tScDEy",
+    "dev": 16777234,
+    "ino": 690596161,
+    "uid": 501
+  },
+  "shownCount": 0,
+  "focusedCount": 0,
+  "stages": [
+    {
+      "name": "trash-initial-pending-pending-baseline",
+      "baseline": {
+        "calls": 1,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 1,
+        "messages": [
+          {
+            "type": "ready"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:16:28.913Z"
+    },
+    {
+      "name": "trash-pending-duplicate-blocked",
+      "baseline": {
+        "calls": 1,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 1,
+        "messages": [
+          {
+            "type": "ready"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:16:28.920Z"
+    },
+    {
+      "name": "trash-adapter-refusal",
+      "observation": {
+        "phase": "trash-adapter-refusal",
+        "baseline": {
+          "pending": true,
+          "calls": 1,
+          "events": 1,
+          "outcomes": []
+        },
+        "final": {
+          "calls": 1,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 1,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Trash Unavailable"
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": false
+      },
+      "at": "2026-11-24T07:16:28.924Z"
+    },
+    {
+      "name": "trash-Current-pending-pending-baseline",
+      "baseline": {
+        "calls": 2,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 2,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Trash Unavailable"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:16:28.938Z"
+    },
+    {
+      "name": "trash-Current-success",
+      "observation": {
+        "phase": "trash-Current-success",
+        "baseline": {
+          "pending": true,
+          "calls": 2,
+          "events": 2,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Trash Unavailable"
+            }
+          ]
+        },
+        "final": {
+          "calls": 2,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 2,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Trash Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:16:28.985Z"
+    },
+    {
+      "name": "trash-Legacy-pending-pending-baseline",
+      "baseline": {
+        "calls": 3,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 3,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Trash Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:16:28.998Z"
+    },
+    {
+      "name": "trash-Legacy-success",
+      "observation": {
+        "phase": "trash-Legacy-success",
+        "baseline": {
+          "pending": true,
+          "calls": 3,
+          "events": 3,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Trash Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "final": {
+          "calls": 3,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 3,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Trash Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:16:29.048Z"
+    },
+    {
+      "name": "trash-API-pending-pending-baseline",
+      "baseline": {
+        "calls": 4,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 4,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Trash Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:16:29.060Z"
+    },
+    {
+      "name": "trash-API-success",
+      "observation": {
+        "phase": "trash-API-success",
+        "baseline": {
+          "pending": true,
+          "calls": 4,
+          "events": 4,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Trash Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "final": {
+          "calls": 4,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 4,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Trash Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:16:29.108Z"
+    },
+    {
+      "name": "trash-callback-error-pending-pending-baseline",
+      "baseline": {
+        "calls": 5,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 5,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Trash Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:16:29.120Z"
+    },
+    {
+      "name": "trash-callback-failure",
+      "observation": {
+        "phase": "trash-callback-failure",
+        "baseline": {
+          "pending": true,
+          "calls": 5,
+          "events": 5,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Trash Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "final": {
+          "calls": 5,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 5,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Trash Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Trash Callback Failed"
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": false
+      },
+      "at": "2026-11-24T07:16:29.127Z"
+    },
+    {
+      "name": "trash-recovery-pending-pending-baseline",
+      "baseline": {
+        "calls": 6,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 6,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Trash Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Trash Callback Failed"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:16:29.137Z"
+    },
+    {
+      "name": "trash-recovered",
+      "observation": {
+        "phase": "trash-recovered",
+        "baseline": {
+          "pending": true,
+          "calls": 6,
+          "events": 6,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Trash Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Trash Callback Failed"
+            }
+          ]
+        },
+        "final": {
+          "calls": 6,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 6,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Trash Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Trash Callback Failed"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:16:29.186Z"
+    }
+  ],
+  "errors": [],
+  "unexpectedRequests": [],
+  "checksPassed": true,
+  "ready": {
+    "pid": 58948,
+    "url": "file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/simulated-trash-q5PwyX/scene-owned/fixture.html",
+    "focusCount": 0,
+    "shownCount": 0
+  },
+  "flow": {
+    "mode": "trash",
+    "callbacks": 4,
+    "fakeEffectRequests": 6,
+    "nativeCalls": 0,
+    "pendingDuplicateBlocked": true,
+    "refusalRecovery": true,
+    "currentLegacyAndApi": true,
+    "callbackFailureDidNotReplay": true,
+    "targetsPrivate": true,
+    "rootMounts": 1,
+    "terminalOutcomes": 6
+  },
+  "command": {
+    "sessionIds": [
+      "7a0b4896-baea-4333-806e-83aab452a6a1"
+    ],
+    "readyFrames": 1,
+    "outcomes": [
+      {
+        "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+        "succeeded": false
+      },
+      {
+        "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+        "succeeded": true
+      },
+      {
+        "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+        "succeeded": true
+      },
+      {
+        "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+        "succeeded": true
+      },
+      {
+        "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+        "succeeded": false
+      },
+      {
+        "sessionId": "7a0b4896-baea-4333-806e-83aab452a6a1",
+        "succeeded": true
+      }
+    ],
+    "workers": [
+      {
+        "pid": 58972,
+        "ppid": 58948,
+        "group": 58972,
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      }
+    ]
+  },
+  "managerClosed": true,
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "processGroupRetired": true,
+  "stdout": [
+    ""
+  ],
+  "stderr": [
+    "DevTools listening on ws://127.0.0.1:61818/devtools/browser/5d1da2aa-e13c-4745-91d1-4c1bb4321106"
+  ],
+  "quitSHA256": "97b2611cd96cef126554e55e6d21cbce1a012ad862886a9d7e15c5afe0940b1b",
+  "quit": {
+    "pid": 58948,
+    "focusCount": 0,
+    "shownCount": 0,
+    "reason": "quit-request"
+  },
+  "managerSHA256": "6c4de14df8516f234b5c7945167f64a0a81ef4e110bca9fb13f9c1e73eba907c",
+  "assetsIntact": true,
+  "genericRuntimeIntact": true,
+  "endedAt": "2026-11-24T07:16:29.489Z"
+}

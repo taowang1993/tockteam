@@ -1,0 +1,672 @@
+{
+  "kind": "Independent first-party child/Manager/renderer with simulated Finder responses; zero actual Finder effects",
+  "rootPid": 58686,
+  "groups": [
+    58711
+  ],
+  "calls": [
+    "/tmp/tockteam-fake-finder-current.txt",
+    "/tmp/tockteam-fake-finder-current.txt",
+    "/tmp/tockteam-fake-finder-legacy.txt",
+    "/tmp/tockteam-fake-finder-api.txt",
+    "/tmp/tockteam-fake-finder-error.txt",
+    "/tmp/tockteam-fake-finder-current.txt"
+  ],
+  "lookups": [],
+  "events": [
+    {
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 0,
+      "eventId": "action-0",
+      "kind": "action"
+    },
+    {
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 0,
+      "eventId": "action-0",
+      "kind": "action"
+    },
+    {
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 1,
+      "eventId": "action-1",
+      "kind": "action"
+    },
+    {
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 2,
+      "eventId": "action-2",
+      "kind": "action"
+    },
+    {
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 3,
+      "eventId": "action-3",
+      "kind": "action"
+    },
+    {
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 3,
+      "eventId": "action-0",
+      "kind": "action"
+    }
+  ],
+  "messages": [
+    {
+      "type": "ready",
+      "extensionId": "open-action-proof",
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 0,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Finder Actions\n\nAn isolated first-party command. Finder responses are simulated; Finder is never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Not Called"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Show in Finder",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"f\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Finder",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Finder API",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 0,
+      "eventId": "action-0",
+      "succeeded": false,
+      "message": "Error: Fixture Finder Unavailable"
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 1,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Finder Actions\n\nAn isolated first-party command. Finder responses are simulated; Finder is never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Current"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Show in Finder",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"f\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Finder",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Finder API",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 0,
+      "eventId": "action-0",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 2,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Finder Actions\n\nAn isolated first-party command. Finder responses are simulated; Finder is never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Legacy"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Show in Finder",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"f\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Finder",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Finder API",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 1,
+      "eventId": "action-1",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 3,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Finder Actions\n\nAn isolated first-party command. Finder responses are simulated; Finder is never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "3"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "API"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Show in Finder",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"f\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Finder",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Finder API",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 2,
+      "eventId": "action-2",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 3,
+      "eventId": "action-3",
+      "succeeded": false,
+      "message": "Error: Finder Callback Failed"
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 4,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Finder Actions\n\nAn isolated first-party command. Finder responses are simulated; Finder is never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "4"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Current"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Show in Finder",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"f\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Finder",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Finder API",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMC43IDIwSDRhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMy45YTIgMiAwIDAgMSAxLjY5LjlsLjgxIDEuMmEyIDIgMCAwIDAgMS42Ny45SDIwYTIgMiAwIDAgMSAyIDJ2NC4xIj48L3BhdGg+PHBhdGggZD0ibTIxIDIxLTEuOS0xLjkiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNyIgY3k9IjE3IiByPSIzIj48L2NpcmNsZT48L3N2Zz4=",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "3e306f49-5884-4ec3-83c8-0a153c5161ee",
+      "revision": 3,
+      "eventId": "action-0",
+      "succeeded": true,
+      "message": ""
+    }
+  ],
+  "errors": [],
+  "cleanup": true
+}

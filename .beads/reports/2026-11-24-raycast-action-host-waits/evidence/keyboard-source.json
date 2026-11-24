@@ -1,0 +1,53 @@
+{
+  "commit": "647327bc4ecfb9a013de8cf1305b731d197105c0",
+  "parent": "0b34fc588660d063eb7cf6fc807e4a77de196d09",
+  "ref": "refs/heads/codex/raycast-ime-search",
+  "source": "scripts/user-raycast-open-action-proof.mjs",
+  "sha256": "d831cf71993dfd294d54892767168a403457a3c2636640366cde2906c40bc22c",
+  "focusedChecks": 19,
+  "log": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/shortcut-source-KRCi3p/proof-suites.log",
+    "sha256": "57feb33c57163aea1390afc2f3022b3fc1d82c59817137ed998b7cc444b93e20"
+  },
+  "contrast": 4.7747704581995825,
+  "themeSHA256": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761",
+  "productChanged": false,
+  "cases": [
+    {
+      "label": "original-command-k",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/original-command-k-nzk6Hl/verified-cleanup.json",
+        "sha256": "c0d7c94133c3b877a322ce1a44d27176dcb7ddf2df7770822f6cf1468647b2e5"
+      },
+      "terminal": 1,
+      "actors": 11
+    },
+    {
+      "label": "keyboard-menu-fixed",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-menu-fixed-JVFEet/verified-cleanup.json",
+        "sha256": "5bfc30e5dd6ba41331df5999d71c8078c8cfa9de992256669dbcc978aa66d48c"
+      },
+      "terminal": 0,
+      "actors": 7
+    },
+    {
+      "label": "keyboard-style-fixed",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-style-fixed-OnpJvp/verified-cleanup.json",
+        "sha256": "b4be4a6f09c35a6e9652a1a0c9ce1d1be47da8c4c56e64002bd46bc9c33a31c9"
+      },
+      "terminal": 1,
+      "actors": 6
+    },
+    {
+      "label": "keyboard-theme-fixed",
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-theme-fixed-wbvfbz/verified-cleanup.json",
+        "sha256": "87e3304f0109f2327585b6aea6970d0920a81aa9effb2d5b9726bca83c6168cb"
+      },
+      "terminal": 0,
+      "actors": 10
+    }
+  ]
+}

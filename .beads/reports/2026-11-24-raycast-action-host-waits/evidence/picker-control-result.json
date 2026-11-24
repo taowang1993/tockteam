@@ -1,0 +1,420 @@
+{
+  "mode": "file-picker",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/picker-control-ZMVntc",
+  "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/picker-control-ZMVntc/profile",
+  "assetSeal": "5a82cd1aa521037296f135aebb425eb5d1f3fe71491d7ffeb8e12c55f36db3d7",
+  "birth": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/picker-control-ZMVntc-birth.json",
+    "sha256": "caefa464c0959957dc5489f24ba985ebe56aee9ba755f5379e8edf1ad9ef68a8",
+    "bytes": 4924
+  },
+  "input": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/picker-control-ZMVntc-input.json",
+    "sha256": "22823957933f56eb633c14ce3af311862729056e776b23c3938fcd0d646ef695",
+    "bytes": 1029
+  },
+  "startedAt": "2026-11-24T07:07:11.463Z",
+  "assetCount": 10,
+  "privateTemporaryDirectory": {
+    "path": "/private/tmp/tt-installed-actions-t8ACYk",
+    "dev": 16777234,
+    "ino": 690586030,
+    "uid": 501
+  },
+  "shownCount": 0,
+  "focusedCount": 0,
+  "stages": [
+    {
+      "stage": "initial-empty",
+      "snapshot": {
+        "launches": 1,
+        "nativeCalls": 0,
+        "selections": 0,
+        "dialogHolds": 0,
+        "dialogReleases": 0,
+        "dialogActive": false,
+        "installSelection": {
+          "id": "legacy",
+          "digest": "f8e7a38345ecc27f93abce9b8215d8cd222f3a00a1560aa83bb1ce7caa48de5d",
+          "enabled": true,
+          "installed": true
+        },
+        "filePending": false,
+        "outcomes": [],
+        "errors": [],
+        "groups": [
+          56429
+        ],
+        "cleanup": false
+      },
+      "filenames": [
+        "No Files Selected"
+      ],
+      "savedSubmissions": 0,
+      "at": "2026-11-24T07:07:14.503Z"
+    },
+    {
+      "stage": "cancel-pending",
+      "snapshot": {
+        "launches": 1,
+        "nativeCalls": 0,
+        "selections": 1,
+        "dialogHolds": 1,
+        "dialogReleases": 0,
+        "dialogActive": true,
+        "dialogOwnerWebContentsId": 1,
+        "installSelection": {
+          "id": "legacy",
+          "digest": "f8e7a38345ecc27f93abce9b8215d8cd222f3a00a1560aa83bb1ce7caa48de5d",
+          "enabled": true,
+          "installed": true
+        },
+        "filePending": true,
+        "outcomes": [],
+        "errors": [],
+        "groups": [
+          56429
+        ],
+        "cleanup": false
+      },
+      "disabled": true,
+      "ariaBusy": "true",
+      "visibleText": "Choosing Files…",
+      "at": "2026-11-24T07:07:14.516Z"
+    },
+    {
+      "stage": "cancel-terminal",
+      "snapshot": {
+        "launches": 1,
+        "nativeCalls": 0,
+        "selections": 1,
+        "dialogHolds": 1,
+        "dialogReleases": 1,
+        "dialogActive": false,
+        "dialogOwnerWebContentsId": 1,
+        "installSelection": {
+          "id": "legacy",
+          "digest": "f8e7a38345ecc27f93abce9b8215d8cd222f3a00a1560aa83bb1ce7caa48de5d",
+          "enabled": true,
+          "installed": true
+        },
+        "filePending": false,
+        "outcomes": [],
+        "errors": [],
+        "groups": [
+          56429
+        ],
+        "cleanup": false
+      },
+      "filenames": [
+        "No Files Selected"
+      ],
+      "savedSubmissions": 0,
+      "enabled": true,
+      "ariaBusy": "false",
+      "visibleText": "Choose Files",
+      "onChangeCountObservable": false,
+      "at": "2026-11-24T07:07:14.529Z"
+    },
+    {
+      "stage": "retry-pending",
+      "snapshot": {
+        "launches": 1,
+        "nativeCalls": 0,
+        "selections": 2,
+        "dialogHolds": 2,
+        "dialogReleases": 1,
+        "dialogActive": true,
+        "dialogOwnerWebContentsId": 1,
+        "installSelection": {
+          "id": "legacy",
+          "digest": "f8e7a38345ecc27f93abce9b8215d8cd222f3a00a1560aa83bb1ce7caa48de5d",
+          "enabled": true,
+          "installed": true
+        },
+        "filePending": true,
+        "outcomes": [],
+        "errors": [],
+        "groups": [
+          56429
+        ],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:07:14.537Z"
+    },
+    {
+      "stage": "retry-terminal",
+      "snapshot": {
+        "launches": 1,
+        "nativeCalls": 0,
+        "selections": 2,
+        "dialogHolds": 2,
+        "dialogReleases": 2,
+        "dialogActive": false,
+        "dialogOwnerWebContentsId": 1,
+        "installSelection": {
+          "id": "legacy",
+          "digest": "f8e7a38345ecc27f93abce9b8215d8cd222f3a00a1560aa83bb1ce7caa48de5d",
+          "enabled": true,
+          "installed": true
+        },
+        "filePending": false,
+        "outcomes": [],
+        "errors": [],
+        "groups": [
+          56429
+        ],
+        "cleanup": false
+      },
+      "filenames": [
+        "Étude 李.md",
+        "back\\slash.txt"
+      ],
+      "savedSubmissions": 0,
+      "privatePathsVisible": false,
+      "at": "2026-11-24T07:07:14.562Z"
+    }
+  ],
+  "errors": [],
+  "unexpectedRequests": [],
+  "checksPassed": true,
+  "ready": {
+    "pid": 56403,
+    "url": "file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/picker-control-ZMVntc/scene-owned/fixture.html",
+    "focusCount": 0,
+    "shownCount": 0
+  },
+  "flow": {
+    "checksPassed": true,
+    "scope": "First-party FilePicker rendered control, production renderer/Main child path, fake chooser replies only; no native dialog opened.",
+    "hostWaitHelper": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/scripts/user-raycast-proof-waits.mjs",
+      "sha256": "35bc55f2aeb7f585a87c5389dc020e48d9783a323914552196c2123c0cde590c"
+    },
+    "stages": [
+      {
+        "stage": "initial-empty",
+        "snapshot": {
+          "launches": 1,
+          "nativeCalls": 0,
+          "selections": 0,
+          "dialogHolds": 0,
+          "dialogReleases": 0,
+          "dialogActive": false,
+          "installSelection": {
+            "id": "legacy",
+            "digest": "f8e7a38345ecc27f93abce9b8215d8cd222f3a00a1560aa83bb1ce7caa48de5d",
+            "enabled": true,
+            "installed": true
+          },
+          "filePending": false,
+          "outcomes": [],
+          "errors": [],
+          "groups": [
+            56429
+          ],
+          "cleanup": false
+        },
+        "filenames": [
+          "No Files Selected"
+        ],
+        "savedSubmissions": 0
+      },
+      {
+        "stage": "cancel-pending",
+        "snapshot": {
+          "launches": 1,
+          "nativeCalls": 0,
+          "selections": 1,
+          "dialogHolds": 1,
+          "dialogReleases": 0,
+          "dialogActive": true,
+          "dialogOwnerWebContentsId": 1,
+          "installSelection": {
+            "id": "legacy",
+            "digest": "f8e7a38345ecc27f93abce9b8215d8cd222f3a00a1560aa83bb1ce7caa48de5d",
+            "enabled": true,
+            "installed": true
+          },
+          "filePending": true,
+          "outcomes": [],
+          "errors": [],
+          "groups": [
+            56429
+          ],
+          "cleanup": false
+        },
+        "disabled": true,
+        "ariaBusy": "true",
+        "visibleText": "Choosing Files…"
+      },
+      {
+        "stage": "cancel-terminal",
+        "snapshot": {
+          "launches": 1,
+          "nativeCalls": 0,
+          "selections": 1,
+          "dialogHolds": 1,
+          "dialogReleases": 1,
+          "dialogActive": false,
+          "dialogOwnerWebContentsId": 1,
+          "installSelection": {
+            "id": "legacy",
+            "digest": "f8e7a38345ecc27f93abce9b8215d8cd222f3a00a1560aa83bb1ce7caa48de5d",
+            "enabled": true,
+            "installed": true
+          },
+          "filePending": false,
+          "outcomes": [],
+          "errors": [],
+          "groups": [
+            56429
+          ],
+          "cleanup": false
+        },
+        "filenames": [
+          "No Files Selected"
+        ],
+        "savedSubmissions": 0,
+        "enabled": true,
+        "ariaBusy": "false",
+        "visibleText": "Choose Files",
+        "onChangeCountObservable": false
+      },
+      {
+        "stage": "retry-pending",
+        "snapshot": {
+          "launches": 1,
+          "nativeCalls": 0,
+          "selections": 2,
+          "dialogHolds": 2,
+          "dialogReleases": 1,
+          "dialogActive": true,
+          "dialogOwnerWebContentsId": 1,
+          "installSelection": {
+            "id": "legacy",
+            "digest": "f8e7a38345ecc27f93abce9b8215d8cd222f3a00a1560aa83bb1ce7caa48de5d",
+            "enabled": true,
+            "installed": true
+          },
+          "filePending": true,
+          "outcomes": [],
+          "errors": [],
+          "groups": [
+            56429
+          ],
+          "cleanup": false
+        }
+      },
+      {
+        "stage": "retry-terminal",
+        "snapshot": {
+          "launches": 1,
+          "nativeCalls": 0,
+          "selections": 2,
+          "dialogHolds": 2,
+          "dialogReleases": 2,
+          "dialogActive": false,
+          "dialogOwnerWebContentsId": 1,
+          "installSelection": {
+            "id": "legacy",
+            "digest": "f8e7a38345ecc27f93abce9b8215d8cd222f3a00a1560aa83bb1ce7caa48de5d",
+            "enabled": true,
+            "installed": true
+          },
+          "filePending": false,
+          "outcomes": [],
+          "errors": [],
+          "groups": [
+            56429
+          ],
+          "cleanup": false
+        },
+        "filenames": [
+          "Étude 李.md",
+          "back\\slash.txt"
+        ],
+        "savedSubmissions": 0,
+        "privatePathsVisible": false
+      }
+    ],
+    "cancellation": {
+      "pendingSelections": 1,
+      "terminalSelections": 1,
+      "filePending": false,
+      "filenames": [
+        "No Files Selected"
+      ],
+      "savedSubmissions": 0,
+      "nativeCalls": 0,
+      "successfulOutcomeCounts": {
+        "before": 0,
+        "pending": 0,
+        "terminal": 0
+      },
+      "noFailedOutcomes": true,
+      "onChangeCountObservable": false,
+      "fakeReply": {
+        "canceled": true,
+        "filePaths": []
+      }
+    },
+    "retry": {
+      "pendingSelections": 2,
+      "terminalSelections": 2,
+      "filePending": false,
+      "filenames": [
+        "Étude 李.md",
+        "back\\slash.txt"
+      ],
+      "savedSubmissions": 0,
+      "nativeCalls": 0,
+      "successfulOutcomeCounts": {
+        "pending": 0,
+        "terminal": 0
+      },
+      "noFailedOutcomes": true,
+      "privatePathsVisible": false
+    },
+    "completeFilePickerAcceptance": false,
+    "actualNativeDialogObserved": false
+  },
+  "command": {
+    "sessionIds": [
+      "23400aac-a1ff-45be-a42f-becddf9bca89"
+    ],
+    "readyFrames": 1,
+    "outcomes": [],
+    "workers": [
+      {
+        "pid": 56429,
+        "ppid": 56403,
+        "group": 56429,
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      }
+    ]
+  },
+  "managerClosed": true,
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "processGroupRetired": true,
+  "stdout": [
+    ""
+  ],
+  "stderr": [
+    "DevTools listening on ws://127.0.0.1:60983/devtools/browser/1b418d3c-a688-4486-913a-20a0f4610a6c"
+  ],
+  "quitSHA256": "00757d353861dbd06b97187db6271b72fd6cacada27e93cbfc501daa03da36c7",
+  "quit": {
+    "pid": 56403,
+    "focusCount": 0,
+    "shownCount": 0,
+    "reason": "quit-request"
+  },
+  "managerSHA256": "9e3ffced4fedd8520d31de4b359b3ef692002fea89e44e4723a4aca0b460d474",
+  "assetsIntact": true,
+  "genericRuntimeIntact": true,
+  "endedAt": "2026-11-24T07:07:14.845Z"
+}

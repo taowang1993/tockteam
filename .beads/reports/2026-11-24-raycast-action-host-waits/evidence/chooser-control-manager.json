@@ -1,0 +1,2156 @@
+{
+  "kind": "Independent first-party child/Manager/renderer with simulated chosen-application responses; zero actual app/file/browser/OS effects",
+  "rootPid": 56535,
+  "groups": [
+    56559
+  ],
+  "calls": [
+    {
+      "target": "/private/tockteam-fake-open-with-file.txt",
+      "application": {
+        "kind": "path",
+        "value": "/Applications/Fake Saffron Notes.app"
+      }
+    },
+    {
+      "target": "/private/tockteam-fake-open-with-file.txt",
+      "application": {
+        "kind": "path",
+        "value": "/Applications/Fake Saffron Notes.app"
+      }
+    },
+    {
+      "target": "/private/tockteam-fake-open-with-file.txt",
+      "application": {
+        "kind": "path",
+        "value": "/Applications/Fake Cobalt Editor.app"
+      }
+    }
+  ],
+  "lookups": [
+    {
+      "kind": "suitable",
+      "path": "/private/tockteam-fake-open-with-file.txt"
+    },
+    {
+      "kind": "suitable",
+      "path": "/private/tockteam-fake-open-with-file.txt"
+    },
+    {
+      "kind": "suitable",
+      "path": "/private/tockteam-fake-open-with-file.txt"
+    },
+    {
+      "kind": "suitable",
+      "path": "/private/tockteam-fake-open-with-file.txt"
+    },
+    {
+      "kind": "suitable",
+      "path": "/private/tockteam-fake-open-with-file.txt"
+    },
+    {
+      "kind": "suitable",
+      "path": "/private/tockteam-fake-open-with-file.txt"
+    },
+    {
+      "kind": "suitable",
+      "path": "/private/tockteam-fake-open-with-file.txt"
+    }
+  ],
+  "events": [
+    {
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 0,
+      "eventId": "action-0",
+      "kind": "action"
+    },
+    {
+      "kind": "searchChanged",
+      "value": "Saffron",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 2,
+      "eventId": "search",
+      "requestId": "collection-request-1"
+    },
+    {
+      "kind": "searchChanged",
+      "value": "",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 3,
+      "eventId": "search",
+      "requestId": "collection-request-2"
+    },
+    {
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 4,
+      "eventId": "navigation-4",
+      "kind": "action"
+    },
+    {
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 5,
+      "eventId": "action-1",
+      "kind": "action"
+    },
+    {
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 7,
+      "eventId": "action-7",
+      "kind": "action"
+    },
+    {
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 7,
+      "eventId": "action-7",
+      "kind": "action"
+    },
+    {
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 8,
+      "eventId": "navigation-8",
+      "kind": "action"
+    },
+    {
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 9,
+      "eventId": "action-2",
+      "kind": "action"
+    },
+    {
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 11,
+      "eventId": "action-8",
+      "kind": "action"
+    },
+    {
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 11,
+      "eventId": "navigation-11",
+      "kind": "action"
+    },
+    {
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 12,
+      "eventId": "action-0",
+      "kind": "action"
+    },
+    {
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 14,
+      "eventId": "action-10",
+      "kind": "action"
+    },
+    {
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 16,
+      "eventId": "navigation-16",
+      "kind": "action"
+    },
+    {
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 17,
+      "eventId": "action-0",
+      "kind": "action"
+    },
+    {
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 19,
+      "eventId": "navigation-19",
+      "kind": "action"
+    },
+    {
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 20,
+      "eventId": "action-0",
+      "kind": "action"
+    }
+  ],
+  "messages": [
+    {
+      "type": "ready",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 0,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Open With\n\nApplication lookup and opening responses are simulated. Files and applications are never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Not Called"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open With",
+                      "shortcut": "{\"modifiers\":[\"cmd\",\"shift\"],\"key\":\"o\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Open With",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 1,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 1,
+          "navigationEventId": "navigation-1",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": true,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": []
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "No Applications Found",
+                  "description": "No compatible applications were found.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 0,
+      "eventId": "action-0",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 2,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 1,
+          "navigationEventId": "navigation-2",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": false,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": []
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "No Applications Found",
+                  "description": "No compatible applications were found.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              },
+              {
+                "type": "raycast-list-item",
+                "props": {
+                  "title": "Cobalt Editor",
+                  "subtitle": "",
+                  "selected": false,
+                  "id": "application-0",
+                  "keywords": "[]"
+                },
+                "children": [
+                  {
+                    "type": "raycast-action-panel",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Open With Cobalt Editor",
+                          "shortcut": "null",
+                          "actionEventId": "action-3"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "raycast-list-item",
+                "props": {
+                  "title": "Saffron Notes",
+                  "subtitle": "",
+                  "selected": false,
+                  "id": "application-1",
+                  "keywords": "[]"
+                },
+                "children": [
+                  {
+                    "type": "raycast-action-panel",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Open With Saffron Notes",
+                          "shortcut": "null",
+                          "actionEventId": "action-4"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 3,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "Saffron",
+          "navigationDepth": 1,
+          "navigationKey": 1,
+          "navigationEventId": "navigation-3",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": false,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": []
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "No Matching Applications",
+                  "description": "Try another application name.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              },
+              {
+                "type": "raycast-list-item",
+                "props": {
+                  "title": "Saffron Notes",
+                  "subtitle": "",
+                  "selected": false,
+                  "id": "application-1",
+                  "keywords": "[]"
+                },
+                "children": [
+                  {
+                    "type": "raycast-action-panel",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Open With Saffron Notes",
+                          "shortcut": "null",
+                          "actionEventId": "action-4"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 4,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 1,
+          "navigationEventId": "navigation-4",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": false,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": []
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "No Applications Found",
+                  "description": "No compatible applications were found.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              },
+              {
+                "type": "raycast-list-item",
+                "props": {
+                  "title": "Cobalt Editor",
+                  "subtitle": "",
+                  "selected": false,
+                  "id": "application-0",
+                  "keywords": "[]"
+                },
+                "children": [
+                  {
+                    "type": "raycast-action-panel",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Open With Cobalt Editor",
+                          "shortcut": "null",
+                          "actionEventId": "action-5"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "raycast-list-item",
+                "props": {
+                  "title": "Saffron Notes",
+                  "subtitle": "",
+                  "selected": false,
+                  "id": "application-1",
+                  "keywords": "[]"
+                },
+                "children": [
+                  {
+                    "type": "raycast-action-panel",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Open With Saffron Notes",
+                          "shortcut": "null",
+                          "actionEventId": "action-4"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 5,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Open With\n\nApplication lookup and opening responses are simulated. Files and applications are never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Not Called"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open With",
+                      "shortcut": "{\"modifiers\":[\"cmd\",\"shift\"],\"key\":\"o\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Open With",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 4,
+      "eventId": "navigation-4",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 6,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 2,
+          "navigationEventId": "navigation-6",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": true,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": []
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "No Applications Found",
+                  "description": "No compatible applications were found.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 5,
+      "eventId": "action-1",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 7,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 2,
+          "navigationEventId": "navigation-7",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": false,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": []
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "No Applications Found",
+                  "description": "No compatible applications were found.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              },
+              {
+                "type": "raycast-list-item",
+                "props": {
+                  "title": "Cobalt Editor",
+                  "subtitle": "",
+                  "selected": false,
+                  "id": "application-0",
+                  "keywords": "[]"
+                },
+                "children": [
+                  {
+                    "type": "raycast-action-panel",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Open With Cobalt Editor",
+                          "shortcut": "null",
+                          "actionEventId": "action-6"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "raycast-list-item",
+                "props": {
+                  "title": "Saffron Notes",
+                  "subtitle": "",
+                  "selected": false,
+                  "id": "application-1",
+                  "keywords": "[]"
+                },
+                "children": [
+                  {
+                    "type": "raycast-action-panel",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Open With Saffron Notes",
+                          "shortcut": "null",
+                          "actionEventId": "action-7"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 7,
+      "eventId": "action-7",
+      "succeeded": false,
+      "message": "Error: Fixture Application Opening Unavailable"
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 8,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 2,
+          "navigationEventId": "navigation-8",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": false,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": []
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "No Applications Found",
+                  "description": "No compatible applications were found.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              },
+              {
+                "type": "raycast-list-item",
+                "props": {
+                  "title": "Cobalt Editor",
+                  "subtitle": "",
+                  "selected": false,
+                  "id": "application-0",
+                  "keywords": "[]"
+                },
+                "children": [
+                  {
+                    "type": "raycast-action-panel",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Open With Cobalt Editor",
+                          "shortcut": "null",
+                          "actionEventId": "action-6"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "raycast-list-item",
+                "props": {
+                  "title": "Saffron Notes",
+                  "subtitle": "",
+                  "selected": false,
+                  "id": "application-1",
+                  "keywords": "[]"
+                },
+                "children": [
+                  {
+                    "type": "raycast-action-panel",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Open With Saffron Notes",
+                          "shortcut": "null",
+                          "actionEventId": "action-7"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 7,
+      "eventId": "action-7",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 9,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Open With\n\nApplication lookup and opening responses are simulated. Files and applications are never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Legacy"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open With",
+                      "shortcut": "{\"modifiers\":[\"cmd\",\"shift\"],\"key\":\"o\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Open With",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 8,
+      "eventId": "navigation-8",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 10,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 3,
+          "navigationEventId": "navigation-10",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": true,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": []
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "No Applications Found",
+                  "description": "No compatible applications were found.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 9,
+      "eventId": "action-2",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 11,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 3,
+          "navigationEventId": "navigation-11",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": false,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": []
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "No Applications Found",
+                  "description": "No compatible applications were found.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              },
+              {
+                "type": "raycast-list-item",
+                "props": {
+                  "title": "Cobalt Editor",
+                  "subtitle": "",
+                  "selected": false,
+                  "id": "application-0",
+                  "keywords": "[]"
+                },
+                "children": [
+                  {
+                    "type": "raycast-action-panel",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Open With Cobalt Editor",
+                          "shortcut": "null",
+                          "actionEventId": "action-8"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "raycast-list-item",
+                "props": {
+                  "title": "Saffron Notes",
+                  "subtitle": "",
+                  "selected": false,
+                  "id": "application-1",
+                  "keywords": "[]"
+                },
+                "children": [
+                  {
+                    "type": "raycast-action-panel",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Open With Saffron Notes",
+                          "shortcut": "null",
+                          "actionEventId": "action-9"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 11,
+      "eventId": "action-8",
+      "succeeded": false,
+      "message": "Error: Open With Callback Failed"
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 12,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Open With\n\nApplication lookup and opening responses are simulated. Files and applications are never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Legacy"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open With",
+                      "shortcut": "{\"modifiers\":[\"cmd\",\"shift\"],\"key\":\"o\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Open With",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 11,
+      "eventId": "navigation-11",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 13,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 4,
+          "navigationEventId": "navigation-13",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": true,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": []
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "No Applications Found",
+                  "description": "No compatible applications were found.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 12,
+      "eventId": "action-0",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 14,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 4,
+          "navigationEventId": "navigation-14",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": false,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Try Again",
+                      "shortcut": "null",
+                      "actionEventId": "action-10"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "Applications Unavailable",
+                  "description": "Could not load applications. Try again or go back.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 15,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 4,
+          "navigationEventId": "navigation-15",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": true,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": []
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "No Applications Found",
+                  "description": "No compatible applications were found.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 14,
+      "eventId": "action-10",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 16,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 4,
+          "navigationEventId": "navigation-16",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": false,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": []
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "No Applications Found",
+                  "description": "No compatible applications were found.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              },
+              {
+                "type": "raycast-list-item",
+                "props": {
+                  "title": "Cobalt Editor",
+                  "subtitle": "",
+                  "selected": false,
+                  "id": "application-0",
+                  "keywords": "[]"
+                },
+                "children": [
+                  {
+                    "type": "raycast-action-panel",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Open With Cobalt Editor",
+                          "shortcut": "null",
+                          "actionEventId": "action-11"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "raycast-list-item",
+                "props": {
+                  "title": "Saffron Notes",
+                  "subtitle": "",
+                  "selected": false,
+                  "id": "application-1",
+                  "keywords": "[]"
+                },
+                "children": [
+                  {
+                    "type": "raycast-action-panel",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Open With Saffron Notes",
+                          "shortcut": "null",
+                          "actionEventId": "action-12"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 17,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Open With\n\nApplication lookup and opening responses are simulated. Files and applications are never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Legacy"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open With",
+                      "shortcut": "{\"modifiers\":[\"cmd\",\"shift\"],\"key\":\"o\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Open With",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 16,
+      "eventId": "navigation-16",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 18,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 5,
+          "navigationEventId": "navigation-18",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": true,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": []
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "No Applications Found",
+                  "description": "No compatible applications were found.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 17,
+      "eventId": "action-0",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 19,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 5,
+          "navigationEventId": "navigation-19",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": false,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": []
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "No Applications Found",
+                  "description": "No compatible applications were found.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 20,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Open With\n\nApplication lookup and opening responses are simulated. Files and applications are never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Legacy"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open With",
+                      "shortcut": "{\"modifiers\":[\"cmd\",\"shift\"],\"key\":\"o\"}",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Open With",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "null",
+                      "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingLight": "template",
+                      "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxNXY0YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0ydi00Ij48L3BhdGg+PHBvbHlsaW5lIHBvaW50cz0iMTcgOCAxMiAzIDcgOCI+PC9wb2x5bGluZT48bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIxNSI+PC9saW5lPjwvc3ZnPg==",
+                      "iconRenderingDark": "template",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 19,
+      "eventId": "navigation-19",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 21,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 6,
+          "navigationEventId": "navigation-21",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": true,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": []
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "No Applications Found",
+                  "description": "No compatible applications were found.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 20,
+      "eventId": "action-0",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-with-proof",
+      "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+      "revision": 22,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": true,
+          "searchText": "",
+          "navigationDepth": 1,
+          "navigationKey": 6,
+          "navigationEventId": "navigation-22",
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-list",
+            "props": {
+              "isLoading": false,
+              "filtering": false,
+              "searchBarPlaceholder": "Search Applications…",
+              "keepSectionOrder": false
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": []
+              },
+              {
+                "type": "raycast-empty",
+                "props": {
+                  "title": "No Applications Found",
+                  "description": "No compatible applications were found.",
+                  "iconLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingLight": "template",
+                  "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiPjwvY2lyY2xlPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIj48L3BhdGg+PC9zdmc+",
+                  "iconRenderingDark": "template"
+                },
+                "children": []
+              },
+              {
+                "type": "raycast-list-item",
+                "props": {
+                  "title": "Cobalt Editor",
+                  "subtitle": "",
+                  "selected": false,
+                  "id": "application-0",
+                  "keywords": "[]"
+                },
+                "children": [
+                  {
+                    "type": "raycast-action-panel",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Open With Cobalt Editor",
+                          "shortcut": "null",
+                          "actionEventId": "action-13"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "raycast-list-item",
+                "props": {
+                  "title": "Saffron Notes",
+                  "subtitle": "",
+                  "selected": false,
+                  "id": "application-1",
+                  "keywords": "[]"
+                },
+                "children": [
+                  {
+                    "type": "raycast-action-panel",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "raycast-action",
+                        "props": {
+                          "title": "Open With Saffron Notes",
+                          "shortcut": "null",
+                          "actionEventId": "action-14"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "cleanup": true
+}

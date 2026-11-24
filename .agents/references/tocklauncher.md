@@ -13,6 +13,8 @@ TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively por
 
 ## Product Boundary
 
+All 28 originally affected host waits have recorded outcomes. Twelve component cases rechecked 71 response transitions. [Async wait audit](../../.beads/reports/2026-11-24-raycast-action-host-waits/report.md)
+
 Ten host-backed Settings checks verified saved preferences through the production preload and private settings stores. [Settings readbacks](../../.beads/reports/2026-11-24-raycast-settings-host-waits/report.md)
 
 All 16 runs of the original startup-metadata command passed in the installed app across eight appearances. Each worker retired before the next invocation. [Installed command metadata](../../.beads/reports/2026-11-24-raycast-installed-command-metadata/report.md)

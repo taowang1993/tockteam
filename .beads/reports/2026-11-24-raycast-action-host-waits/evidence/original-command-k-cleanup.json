@@ -1,0 +1,56 @@
+{
+  "mode": "shortcut",
+  "outer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-original-command-k-SK2fjh/session.json",
+    "sha256": "fa083180ec26321bfb310e7dd10dda1602e31386eaa4a395ddb123bd13d3b86f"
+  },
+  "inner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/original-command-k-nzk6Hl/host-result.json",
+    "sha256": "a8c84bfc6f511fadbc4e03e1fef55a9f6d9f2432c1ae3e073ac958f9c32fac25"
+  },
+  "assets": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/action-original-command-k-binding.json",
+    "sha256": "77bbe35478d266927303e867888cb9a0751538d4c11ecf108c5e6a7ff087a60d"
+  },
+  "originalTerminal": {
+    "code": 1,
+    "signal": null
+  },
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "observedActors": 11,
+  "groupRetired": true,
+  "fixtureProfilesAndInstallsRemoved": true,
+  "privateTemporaryDirectoryRemoved": true,
+  "removedEntries": {
+    "profile": 61,
+    "installed": 8,
+    "metadata": 5,
+    "tmp": 1
+  },
+  "retained": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/original-command-k-nzk6Hl/host-result.json",
+      "sha256": "a8c84bfc6f511fadbc4e03e1fef55a9f6d9f2432c1ae3e073ac958f9c32fac25"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/original-command-k-nzk6Hl/ready.json",
+      "sha256": "0f3127d1ccc11f5c706b1ebabefadd8d4c7c7d16975504e8bed53c5930f99156"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/original-command-k-nzk6Hl/quit-request.json",
+      "sha256": "915f9491288f4ea4fdab6542977f34e3bf69eab56a24f04be7780d163e6f3056"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/original-command-k-nzk6Hl/quit-receipt.json",
+      "sha256": "75a428ab5ae6211af1e2267614be990b9765ea5178efcf8de388fa9ae133e1df"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/original-command-k-nzk6Hl/manager-proof.json",
+      "sha256": "47da5f93d126fa8f4757d2bfbaad21e48d5a7ff1a2522ccd5fdd97c8344c9d5a"
+    }
+  ],
+  "passed": false
+}

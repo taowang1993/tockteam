@@ -1,0 +1,2167 @@
+{
+  "mode": "open-with",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/chooser-control-POnKUj",
+  "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/chooser-control-POnKUj/profile",
+  "assetSeal": "397a8c54b6661f1cdeb9f244d07a3fb9689196abc95e3d7aa6f8f54cd03a8799",
+  "birth": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/chooser-control-POnKUj-birth.json",
+    "sha256": "cf219b56e6b42ece3cc7709e6d02def12770ea6381b1316fef54d7d8bdf25b5f",
+    "bytes": 4913
+  },
+  "input": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/chooser-control-POnKUj-input.json",
+    "sha256": "2b3e680ddfce1c2516409b7ec85be0f3cb8a5dd07240280a8e976f06f4d91132",
+    "bytes": 1028
+  },
+  "startedAt": "2026-11-24T07:07:43.314Z",
+  "assetCount": 10,
+  "privateTemporaryDirectory": {
+    "path": "/private/tmp/tt-installed-actions-eOy0td",
+    "dev": 16777234,
+    "ino": 690586974,
+    "uid": 501
+  },
+  "shownCount": 0,
+  "focusedCount": 0,
+  "stages": [
+    {
+      "name": "candidate-lookup-pending-host-condition",
+      "at": "2026-11-24T07:07:44.729Z"
+    },
+    {
+      "name": "lookup-held-no-open",
+      "observation": {
+        "phase": "lookup-held-no-open",
+        "calls": 0,
+        "pending": false,
+        "lookups": 1,
+        "lookupPending": true,
+        "events": 1,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:07:44.732Z"
+    },
+    {
+      "name": "candidate-list-ready",
+      "lookups": 1,
+      "at": "2026-11-24T07:07:46.529Z"
+    },
+    {
+      "name": "legacy-open-rejected-pending-host-condition",
+      "at": "2026-11-24T07:07:46.635Z"
+    },
+    {
+      "name": "legacy-open-pending-before-rejection",
+      "observation": {
+        "phase": "legacy-open-pending-before-rejection",
+        "calls": 1,
+        "pending": true,
+        "lookups": 2,
+        "lookupPending": false,
+        "events": 6,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:07:46.637Z"
+    },
+    {
+      "name": "outcome-4-failure-host-condition",
+      "at": "2026-11-24T07:07:46.640Z"
+    },
+    {
+      "name": "legacy-open-rejected-no-callback",
+      "observation": {
+        "phase": "legacy-open-rejected-no-callback",
+        "expectedSucceeded": false,
+        "baseline": {
+          "pending": true,
+          "calls": 1,
+          "lookupPending": false,
+          "events": 6,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "finalOutcomes": [
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          }
+        ],
+        "outcomeDelta": 1,
+        "calls": 1,
+        "pending": false,
+        "lookups": 2,
+        "lookupPending": false,
+        "events": 6,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:07:46.642Z"
+    },
+    {
+      "name": "legacy-open-success-pending-host-condition",
+      "at": "2026-11-24T07:07:46.674Z"
+    },
+    {
+      "name": "legacy-open-success-pending-before-response",
+      "observation": {
+        "phase": "legacy-open-success-pending-before-response",
+        "calls": 2,
+        "pending": true,
+        "lookups": 2,
+        "lookupPending": false,
+        "events": 7,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:07:46.675Z"
+    },
+    {
+      "name": "outcome-5-success-host-condition",
+      "at": "2026-11-24T07:07:46.678Z"
+    },
+    {
+      "name": "legacy-open-success",
+      "observation": {
+        "phase": "legacy-open-success",
+        "expectedSucceeded": true,
+        "baseline": {
+          "pending": true,
+          "calls": 2,
+          "lookupPending": false,
+          "events": 7,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Application Opening Unavailable"
+            }
+          ]
+        },
+        "finalOutcomes": [
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "outcomeDelta": 1,
+        "calls": 2,
+        "pending": false,
+        "lookups": 2,
+        "lookupPending": false,
+        "events": 7,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:07:46.679Z"
+    },
+    {
+      "name": "current-open-callback-error-pending-host-condition",
+      "at": "2026-11-24T07:07:46.774Z"
+    },
+    {
+      "name": "current-open-callback-error-pending-before-response",
+      "observation": {
+        "phase": "current-open-callback-error-pending-before-response",
+        "calls": 3,
+        "pending": true,
+        "lookups": 3,
+        "lookupPending": false,
+        "events": 10,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:07:46.775Z"
+    },
+    {
+      "name": "outcome-8-failure-host-condition",
+      "at": "2026-11-24T07:07:46.777Z"
+    },
+    {
+      "name": "current-open-succeeded-callback-failed",
+      "observation": {
+        "phase": "current-open-succeeded-callback-failed",
+        "expectedSucceeded": false,
+        "baseline": {
+          "pending": true,
+          "calls": 3,
+          "lookupPending": false,
+          "events": 10,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Application Opening Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "finalOutcomes": [
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Open With Callback Failed"
+          }
+        ],
+        "outcomeDelta": 1,
+        "calls": 3,
+        "pending": false,
+        "lookups": 3,
+        "lookupPending": false,
+        "events": 10,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Open With Callback Failed"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:07:46.778Z"
+    },
+    {
+      "name": "lookup-error-no-open",
+      "observation": {
+        "phase": "lookup-error-no-open",
+        "calls": 3,
+        "pending": false,
+        "lookups": 4,
+        "lookupPending": false,
+        "events": 12,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Open With Callback Failed"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:07:46.845Z"
+    },
+    {
+      "name": "lookup-retry-recovered-no-open",
+      "observation": {
+        "phase": "lookup-retry-recovered-no-open",
+        "calls": 3,
+        "pending": false,
+        "lookups": 5,
+        "lookupPending": false,
+        "events": 13,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Open With Callback Failed"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:07:46.879Z"
+    },
+    {
+      "name": "empty-lookup-no-open",
+      "observation": {
+        "phase": "empty-lookup-no-open",
+        "calls": 3,
+        "pending": false,
+        "lookups": 6,
+        "lookupPending": false,
+        "events": 15,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Open With Callback Failed"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:07:46.944Z"
+    },
+    {
+      "name": "lookup-recovered-no-open",
+      "observation": {
+        "phase": "lookup-recovered-no-open",
+        "calls": 3,
+        "pending": false,
+        "lookups": 7,
+        "lookupPending": false,
+        "events": 17,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Open With Callback Failed"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:07:47.011Z"
+    },
+    {
+      "name": "open-with-waits-complete",
+      "observations": [
+        {
+          "phase": "legacy-open-rejected-no-callback",
+          "expectedSucceeded": false,
+          "baseline": {
+            "pending": true,
+            "calls": 1,
+            "lookupPending": false,
+            "events": 6,
+            "outcomes": [
+              {
+                "type": "outcome",
+                "succeeded": true,
+                "message": ""
+              },
+              {
+                "type": "outcome",
+                "succeeded": true,
+                "message": ""
+              },
+              {
+                "type": "outcome",
+                "succeeded": true,
+                "message": ""
+              }
+            ]
+          },
+          "finalOutcomes": [
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Application Opening Unavailable"
+            }
+          ],
+          "outcomeDelta": 1,
+          "calls": 1,
+          "pending": false,
+          "lookups": 2,
+          "lookupPending": false,
+          "events": 6,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Application Opening Unavailable"
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        {
+          "phase": "legacy-open-success",
+          "expectedSucceeded": true,
+          "baseline": {
+            "pending": true,
+            "calls": 2,
+            "lookupPending": false,
+            "events": 7,
+            "outcomes": [
+              {
+                "type": "outcome",
+                "succeeded": true,
+                "message": ""
+              },
+              {
+                "type": "outcome",
+                "succeeded": true,
+                "message": ""
+              },
+              {
+                "type": "outcome",
+                "succeeded": true,
+                "message": ""
+              },
+              {
+                "type": "outcome",
+                "succeeded": false,
+                "message": "Error: Fixture Application Opening Unavailable"
+              }
+            ]
+          },
+          "finalOutcomes": [
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Application Opening Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "outcomeDelta": 1,
+          "calls": 2,
+          "pending": false,
+          "lookups": 2,
+          "lookupPending": false,
+          "events": 7,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Application Opening Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        {
+          "phase": "current-open-succeeded-callback-failed",
+          "expectedSucceeded": false,
+          "baseline": {
+            "pending": true,
+            "calls": 3,
+            "lookupPending": false,
+            "events": 10,
+            "outcomes": [
+              {
+                "type": "outcome",
+                "succeeded": true,
+                "message": ""
+              },
+              {
+                "type": "outcome",
+                "succeeded": true,
+                "message": ""
+              },
+              {
+                "type": "outcome",
+                "succeeded": true,
+                "message": ""
+              },
+              {
+                "type": "outcome",
+                "succeeded": false,
+                "message": "Error: Fixture Application Opening Unavailable"
+              },
+              {
+                "type": "outcome",
+                "succeeded": true,
+                "message": ""
+              },
+              {
+                "type": "outcome",
+                "succeeded": true,
+                "message": ""
+              },
+              {
+                "type": "outcome",
+                "succeeded": true,
+                "message": ""
+              }
+            ]
+          },
+          "finalOutcomes": [
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Application Opening Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Open With Callback Failed"
+            }
+          ],
+          "outcomeDelta": 1,
+          "calls": 3,
+          "pending": false,
+          "lookups": 3,
+          "lookupPending": false,
+          "events": 10,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Application Opening Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Open With Callback Failed"
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        }
+      ],
+      "asyncWaitSites": 5,
+      "terminalOutcomes": 3,
+      "successfulLegacyCallbackCount": 1,
+      "callbackRemainedUnchangedOnFailure": true,
+      "lookupFailureAndEmptyIssuedNoOpen": true,
+      "simulatedOpenRequests": 3,
+      "nativeCalls": 0,
+      "managerCleanup": "caller-owned; close the fixture Manager/worker after this function returns",
+      "at": "2026-11-24T07:07:47.012Z"
+    }
+  ],
+  "errors": [],
+  "unexpectedRequests": [],
+  "checksPassed": true,
+  "ready": {
+    "pid": 56535,
+    "url": "file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/chooser-control-POnKUj/scene-owned/fixture.html",
+    "focusCount": 0,
+    "shownCount": 0
+  },
+  "flow": {
+    "observations": [
+      {
+        "phase": "legacy-open-rejected-no-callback",
+        "expectedSucceeded": false,
+        "baseline": {
+          "pending": true,
+          "calls": 1,
+          "lookupPending": false,
+          "events": 6,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "finalOutcomes": [
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          }
+        ],
+        "outcomeDelta": 1,
+        "calls": 1,
+        "pending": false,
+        "lookups": 2,
+        "lookupPending": false,
+        "events": 6,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      {
+        "phase": "legacy-open-success",
+        "expectedSucceeded": true,
+        "baseline": {
+          "pending": true,
+          "calls": 2,
+          "lookupPending": false,
+          "events": 7,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Application Opening Unavailable"
+            }
+          ]
+        },
+        "finalOutcomes": [
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "outcomeDelta": 1,
+        "calls": 2,
+        "pending": false,
+        "lookups": 2,
+        "lookupPending": false,
+        "events": 7,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      {
+        "phase": "current-open-succeeded-callback-failed",
+        "expectedSucceeded": false,
+        "baseline": {
+          "pending": true,
+          "calls": 3,
+          "lookupPending": false,
+          "events": 10,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Application Opening Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "finalOutcomes": [
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Open With Callback Failed"
+          }
+        ],
+        "outcomeDelta": 1,
+        "calls": 3,
+        "pending": false,
+        "lookups": 3,
+        "lookupPending": false,
+        "events": 10,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Open With Callback Failed"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      }
+    ],
+    "asyncWaitSites": 5,
+    "terminalOutcomes": 3,
+    "successfulLegacyCallbackCount": 1,
+    "callbackRemainedUnchangedOnFailure": true,
+    "lookupFailureAndEmptyIssuedNoOpen": true,
+    "simulatedOpenRequests": 3,
+    "nativeCalls": 0,
+    "managerCleanup": "caller-owned; close the fixture Manager/worker after this function returns"
+  },
+  "command": {
+    "sessionIds": [
+      "8038f326-8360-403b-8e88-653bb2446a8a"
+    ],
+    "readyFrames": 1,
+    "outcomes": [
+      {
+        "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+        "succeeded": true
+      },
+      {
+        "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+        "succeeded": true
+      },
+      {
+        "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+        "succeeded": true
+      },
+      {
+        "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+        "succeeded": false
+      },
+      {
+        "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+        "succeeded": true
+      },
+      {
+        "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+        "succeeded": true
+      },
+      {
+        "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+        "succeeded": true
+      },
+      {
+        "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+        "succeeded": false
+      },
+      {
+        "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+        "succeeded": true
+      },
+      {
+        "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+        "succeeded": true
+      },
+      {
+        "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+        "succeeded": true
+      },
+      {
+        "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+        "succeeded": true
+      },
+      {
+        "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+        "succeeded": true
+      },
+      {
+        "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+        "succeeded": true
+      },
+      {
+        "sessionId": "8038f326-8360-403b-8e88-653bb2446a8a",
+        "succeeded": true
+      }
+    ],
+    "workers": [
+      {
+        "pid": 56559,
+        "ppid": 56535,
+        "group": 56559,
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      }
+    ]
+  },
+  "managerClosed": true,
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "processGroupRetired": true,
+  "stdout": [
+    ""
+  ],
+  "stderr": [
+    "DevTools listening on ws://127.0.0.1:61051/devtools/browser/180d1fd3-5113-42a2-9e0f-99283def2e44"
+  ],
+  "quitSHA256": "0b26cc63a5ffd3649eac5c89f8c43d141dcab6cbfc6bb4fa29c293b699f8f68e",
+  "quit": {
+    "pid": 56535,
+    "focusCount": 0,
+    "shownCount": 0,
+    "reason": "quit-request"
+  },
+  "managerSHA256": "b13a48a1d692790c5846bd862fcc24f5246a6e2884e32ed1571060f01ba0de16",
+  "assetsIntact": true,
+  "genericRuntimeIntact": true,
+  "endedAt": "2026-11-24T07:07:47.257Z"
+}

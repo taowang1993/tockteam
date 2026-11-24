@@ -1,0 +1,612 @@
+{
+  "kind": "Independent first-party child/Manager/renderer with simulated file-opening responses; zero actual file/application effects",
+  "rootPid": 58813,
+  "groups": [
+    58837
+  ],
+  "calls": [
+    "/tmp/tockteam-fake-local-open-current file.txt",
+    "/tmp/tockteam-fake-local-open-current file.txt",
+    "/tmp/tockteam-fake-local-open-legacy-folder",
+    "/tmp/tockteam-fake-local-open-api-folder",
+    "/tmp/tockteam-fake-local-open-error.txt",
+    "/tmp/tockteam-fake-local-open-current file.txt"
+  ],
+  "lookups": [],
+  "events": [
+    {
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 0,
+      "eventId": "action-0",
+      "kind": "action"
+    },
+    {
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 0,
+      "eventId": "action-0",
+      "kind": "action"
+    },
+    {
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 1,
+      "eventId": "action-1",
+      "kind": "action"
+    },
+    {
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 2,
+      "eventId": "action-2",
+      "kind": "action"
+    },
+    {
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 3,
+      "eventId": "action-3",
+      "kind": "action"
+    },
+    {
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 3,
+      "eventId": "action-0",
+      "kind": "action"
+    }
+  ],
+  "messages": [
+    {
+      "type": "ready",
+      "extensionId": "open-action-proof",
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 0,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Local File Actions\n\nAn isolated first-party command. File-opening responses are simulated; files and applications are never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Not Called"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open Local File",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"o\"}",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Local Open",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open API",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 0,
+      "eventId": "action-0",
+      "succeeded": false,
+      "message": "Error: Fixture File Opening Unavailable"
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 1,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Local File Actions\n\nAn isolated first-party command. File-opening responses are simulated; files and applications are never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Current"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open Local File",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"o\"}",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Local Open",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open API",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 0,
+      "eventId": "action-0",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 2,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Local File Actions\n\nAn isolated first-party command. File-opening responses are simulated; files and applications are never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Legacy"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open Local File",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"o\"}",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Local Open",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open API",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 1,
+      "eventId": "action-1",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 3,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Local File Actions\n\nAn isolated first-party command. File-opening responses are simulated; files and applications are never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "3"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "API"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open Local File",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"o\"}",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Local Open",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open API",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 2,
+      "eventId": "action-2",
+      "succeeded": true,
+      "message": ""
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 3,
+      "eventId": "action-3",
+      "succeeded": false,
+      "message": "Error: File Callback Failed"
+    },
+    {
+      "type": "patch",
+      "extensionId": "open-action-proof",
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 4,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-detail",
+            "props": {
+              "markdown": "# Local File Actions\n\nAn isolated first-party command. File-opening responses are simulated; files and applications are never opened.",
+              "isLoading": false
+            },
+            "children": [
+              {
+                "type": "raycast-detail-metadata",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Callback Count",
+                      "text": "4"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Last Callback",
+                      "text": "Current"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-detail-label",
+                    "props": {
+                      "title": "Root Mount",
+                      "text": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open Local File",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"o\"}",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Legacy Local Open",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Open API",
+                      "shortcut": "null",
+                      "actionEventId": "action-2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Callback Error",
+                      "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"e\"}",
+                      "actionEventId": "action-3"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "extensionId": "open-action-proof",
+      "sessionId": "b6526183-6b69-4911-8f3e-3953cc1776f3",
+      "revision": 3,
+      "eventId": "action-0",
+      "succeeded": true,
+      "message": ""
+    }
+  ],
+  "errors": [],
+  "cleanup": true
+}

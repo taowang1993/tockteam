@@ -1,0 +1,45 @@
+{
+  "phase": "action-fixture-build-canceled-picker",
+  "configDigest": "e84c74e5710c36ffadb7900cf8b51acd9a1e98dcda6e09ef1e0239913138cad0",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/preparation/prepare.mjs",
+  "workerSha256": "414af0356409bcbe1376fcf707f8ff115e4366e37fec8ed35fbffc3e414db846",
+  "arguments": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/canceled-picker-Zdncit-input.json"
+  ],
+  "started": "2026-11-24T07:03:30.188Z",
+  "ended": "2026-11-24T07:03:31.233Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-fixture-build-canceled-picker-WmViUH",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-fixture-build-canceled-picker-WmViUH/tmp",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 2,
+  "actors": [
+    {
+      "pid": 55980,
+      "ppid": 55971,
+      "pgid": 55980,
+      "start": "Tue Nov 24 15:03:30 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 55983,
+      "ppid": 55980,
+      "pgid": 55980,
+      "start": "Tue Nov 24 15:03:30 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-fixture-build-canceled-picker-WmViUH/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-fixture-build-canceled-picker-WmViUH/stderr.log"
+}

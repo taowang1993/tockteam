@@ -1,0 +1,955 @@
+{
+  "mode": "open",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/web-actions-jl4W75",
+  "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/web-actions-jl4W75/profile",
+  "assetSeal": "be49b1d570f0579fddf0b62baa54fac2ae65173e9d1e0b03669d86c8ee682880",
+  "birth": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/web-actions-jl4W75-birth.json",
+    "sha256": "ee17cb818c08443e738b5c1a2026352468267b3c18776db234872c0a376a09b0",
+    "bytes": 4907
+  },
+  "input": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/web-actions-jl4W75-input.json",
+    "sha256": "36460abc323901bbc84b519af23da959bf94a9c964ca21676b06f18b30dcd7bb",
+    "bytes": 1019
+  },
+  "startedAt": "2026-11-24T07:14:27.765Z",
+  "assetCount": 10,
+  "privateTemporaryDirectory": {
+    "path": "/private/tmp/tt-installed-actions-fxkXRo",
+    "dev": 16777234,
+    "ino": 690588235,
+    "uid": 501
+  },
+  "shownCount": 0,
+  "focusedCount": 0,
+  "stages": [
+    {
+      "name": "browser-open-initial-pending-baseline",
+      "baseline": {
+        "calls": 1,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 1,
+        "messages": [
+          {
+            "type": "ready"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:14:29.482Z"
+    },
+    {
+      "name": "browser-open-rejected",
+      "observation": {
+        "phase": "browser-open-rejected",
+        "baseline": {
+          "pending": true,
+          "calls": 1,
+          "events": 1,
+          "outcomes": []
+        },
+        "final": {
+          "calls": 1,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 1,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Browser Unavailable"
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": false
+      },
+      "at": "2026-11-24T07:14:29.488Z"
+    },
+    {
+      "name": "browser-Open Website-pending-baseline",
+      "baseline": {
+        "calls": 2,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 2,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Browser Unavailable"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:14:29.529Z"
+    },
+    {
+      "name": "browser-Open Website-success",
+      "observation": {
+        "phase": "browser-Open Website-success",
+        "baseline": {
+          "pending": true,
+          "calls": 2,
+          "events": 2,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Browser Unavailable"
+            }
+          ]
+        },
+        "final": {
+          "calls": 2,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 2,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Browser Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:14:29.578Z"
+    },
+    {
+      "name": "browser-Legacy Open-pending-baseline",
+      "baseline": {
+        "calls": 3,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 3,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Browser Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:14:29.595Z"
+    },
+    {
+      "name": "browser-Legacy Open-success",
+      "observation": {
+        "phase": "browser-Legacy Open-success",
+        "baseline": {
+          "pending": true,
+          "calls": 3,
+          "events": 3,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Browser Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "final": {
+          "calls": 3,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 3,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Browser Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:14:29.643Z"
+    },
+    {
+      "name": "browser-Browser Action-pending-baseline",
+      "baseline": {
+        "calls": 4,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 4,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Browser Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:14:29.659Z"
+    },
+    {
+      "name": "browser-Browser Action-success",
+      "observation": {
+        "phase": "browser-Browser Action-success",
+        "baseline": {
+          "pending": true,
+          "calls": 4,
+          "events": 4,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Browser Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "final": {
+          "calls": 4,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 4,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Browser Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:14:29.666Z"
+    },
+    {
+      "name": "browser-Legacy Browser-pending-baseline",
+      "baseline": {
+        "calls": 5,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 5,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Browser Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:14:29.685Z"
+    },
+    {
+      "name": "browser-Legacy Browser-success",
+      "observation": {
+        "phase": "browser-Legacy Browser-success",
+        "baseline": {
+          "pending": true,
+          "calls": 5,
+          "events": 5,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Browser Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "final": {
+          "calls": 5,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 5,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Browser Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:14:29.695Z"
+    },
+    {
+      "name": "browser-callback-error-pending-baseline",
+      "baseline": {
+        "calls": 6,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 6,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Browser Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:14:29.715Z"
+    },
+    {
+      "name": "browser-callback-throws",
+      "observation": {
+        "phase": "browser-callback-throws",
+        "baseline": {
+          "pending": true,
+          "calls": 6,
+          "events": 6,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Browser Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ]
+        },
+        "final": {
+          "calls": 6,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 6,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Browser Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture callback rejected"
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": false
+      },
+      "at": "2026-11-24T07:14:29.721Z"
+    },
+    {
+      "name": "browser-recovery-pending-baseline",
+      "baseline": {
+        "calls": 7,
+        "pending": true,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 7,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Browser Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture callback rejected"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:14:29.738Z"
+    },
+    {
+      "name": "browser-recovered",
+      "observation": {
+        "phase": "browser-recovered",
+        "baseline": {
+          "pending": true,
+          "calls": 7,
+          "events": 7,
+          "outcomes": [
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Browser Unavailable"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture callback rejected"
+            }
+          ]
+        },
+        "final": {
+          "calls": 7,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 7,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture Browser Unavailable"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Fixture callback rejected"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "expectedSucceeded": true
+      },
+      "at": "2026-11-24T07:14:29.746Z"
+    }
+  ],
+  "errors": [],
+  "unexpectedRequests": [],
+  "checksPassed": true,
+  "ready": {
+    "pid": 57547,
+    "url": "file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/web-actions-jl4W75/scene-owned/fixture.html",
+    "focusCount": 0,
+    "shownCount": 0
+  },
+  "flow": {
+    "mode": "open",
+    "callbacks": 5,
+    "fakeBrowserRequests": 7,
+    "nativeCalls": 0,
+    "failureRecovery": true,
+    "callbackFailureDidNotReplay": true,
+    "groupedTreeProjectionAsserted": false,
+    "terminalOutcomes": 7,
+    "final": {
+      "calls": 7,
+      "pending": false,
+      "lookups": 0,
+      "lookupPending": false,
+      "events": 7,
+      "messages": [
+        {
+          "type": "ready"
+        },
+        {
+          "type": "outcome",
+          "succeeded": false,
+          "message": "Error: Fixture Browser Unavailable"
+        },
+        {
+          "type": "patch"
+        },
+        {
+          "type": "outcome",
+          "succeeded": true,
+          "message": ""
+        },
+        {
+          "type": "patch"
+        },
+        {
+          "type": "outcome",
+          "succeeded": true,
+          "message": ""
+        },
+        {
+          "type": "patch"
+        },
+        {
+          "type": "outcome",
+          "succeeded": true,
+          "message": ""
+        },
+        {
+          "type": "patch"
+        },
+        {
+          "type": "outcome",
+          "succeeded": true,
+          "message": ""
+        },
+        {
+          "type": "outcome",
+          "succeeded": false,
+          "message": "Error: Fixture callback rejected"
+        },
+        {
+          "type": "patch"
+        },
+        {
+          "type": "outcome",
+          "succeeded": true,
+          "message": ""
+        }
+      ],
+      "errors": [],
+      "cleanup": false
+    }
+  },
+  "command": {
+    "sessionIds": [
+      "d8cdd999-efb6-42c2-88eb-636501d3d1a3"
+    ],
+    "readyFrames": 1,
+    "outcomes": [
+      {
+        "sessionId": "d8cdd999-efb6-42c2-88eb-636501d3d1a3",
+        "succeeded": false
+      },
+      {
+        "sessionId": "d8cdd999-efb6-42c2-88eb-636501d3d1a3",
+        "succeeded": true
+      },
+      {
+        "sessionId": "d8cdd999-efb6-42c2-88eb-636501d3d1a3",
+        "succeeded": true
+      },
+      {
+        "sessionId": "d8cdd999-efb6-42c2-88eb-636501d3d1a3",
+        "succeeded": true
+      },
+      {
+        "sessionId": "d8cdd999-efb6-42c2-88eb-636501d3d1a3",
+        "succeeded": true
+      },
+      {
+        "sessionId": "d8cdd999-efb6-42c2-88eb-636501d3d1a3",
+        "succeeded": false
+      },
+      {
+        "sessionId": "d8cdd999-efb6-42c2-88eb-636501d3d1a3",
+        "succeeded": true
+      }
+    ],
+    "workers": [
+      {
+        "pid": 57576,
+        "ppid": 57547,
+        "group": 57576,
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      }
+    ]
+  },
+  "managerClosed": true,
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "processGroupRetired": true,
+  "stdout": [
+    ""
+  ],
+  "stderr": [
+    "DevTools listening on ws://127.0.0.1:61581/devtools/browser/7f5776f7-35a3-4dcf-b8a5-038922170b01"
+  ],
+  "quitSHA256": "ee7011de908acb9a1642a0254339de82bd19ddccf9cf9bc011de3e0031577d8b",
+  "quit": {
+    "pid": 57547,
+    "focusCount": 0,
+    "shownCount": 0,
+    "reason": "quit-request"
+  },
+  "managerSHA256": "b3cf70a76f6b4ba512363d4e89818eed970ecb14c78085c2b81bff71dd3e2e02",
+  "assetsIntact": true,
+  "genericRuntimeIntact": true,
+  "endedAt": "2026-11-24T07:14:30.211Z"
+}

@@ -1,0 +1,8 @@
+{
+  "stage": "file-only-build",
+  "error": "A fixture binding was incorrectly immutable",
+  "originalObserver": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-action-fixture-build-canceled-picker-WmViUH/session.json",
+  "observerSHA256": "32d408d56047bede616c125b8a616fa66a7ec5e597c46cbae4ac86e1e67c8086",
+  "profileAndTemporaryDirectoryRemoved": true,
+  "launched": false
+}

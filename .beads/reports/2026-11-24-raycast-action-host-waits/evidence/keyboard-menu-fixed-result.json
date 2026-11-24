@@ -1,0 +1,815 @@
+{
+  "mode": "shortcut",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-menu-fixed-JVFEet",
+  "profile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-menu-fixed-JVFEet/profile",
+  "assetSeal": "29e747d18be4eb282eb68f50b6c879f7345137bc10e6c8096f4e2d157cb45f2d",
+  "birth": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-menu-fixed-JVFEet-birth.json",
+    "sha256": "7ff7dcd5a4be3b5294488b114987ebfc06c91f376a8b343db704eef0a30bd4c8",
+    "bytes": 4929
+  },
+  "input": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-menu-fixed-JVFEet-input.json",
+    "sha256": "afa8b38b759704dc9340f39e25f81a46df4bf3fc5bfbbc8334a46e6de1508665",
+    "bytes": 1031
+  },
+  "startedAt": "2026-11-24T07:29:47.456Z",
+  "assetCount": 10,
+  "privateTemporaryDirectory": {
+    "path": "/private/tmp/tt-installed-actions-9S1Y0v",
+    "dev": 16777234,
+    "ino": 690603360,
+    "uid": 501
+  },
+  "shownCount": 0,
+  "focusedCount": 0,
+  "stages": [
+    {
+      "name": "initial-keyboard-bindings",
+      "onScreen": "Website Actions — Simulated Browser\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 5be70a59dfb80a434b602e4466e35519e24707f2438ddcd00ab648fb87976fe6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nMarkdown\nKeyboard Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n0\nLast Callback\nNot Called\nRoot Mount\n1\nRun Current⌘K\nRun Legacy⌥L\nPush Child⌃P\nCallback Error⌘E\nActions⌘ K",
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 0,
+        "messages": [
+          {
+            "type": "ready"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:29:49.117Z"
+    },
+    {
+      "name": "command-k-menu-selection-and-extra-modifier-rejection",
+      "onScreen": "Website Actions — Simulated Browser\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 5be70a59dfb80a434b602e4466e35519e24707f2438ddcd00ab648fb87976fe6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nAction Complete\n\nMarkdown\nKeyboard Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n1\nLast Callback\nCurrent\nRoot Mount\n1\nRun Current⌘K\nRun Legacy⌥L\nPush Child⌃P\nCallback Error⌘E\nActions⌘ K",
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 1,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:29:49.117Z"
+    },
+    {
+      "name": "legacy-option-shortcut",
+      "onScreen": "Website Actions — Simulated Browser\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 5be70a59dfb80a434b602e4466e35519e24707f2438ddcd00ab648fb87976fe6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nAction Complete\n\nMarkdown\nKeyboard Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n2\nLast Callback\nLegacy\nRoot Mount\n1\nRun Current⌘K\nRun Legacy⌥L\nPush Child⌃P\nCallback Error⌘E\nActions⌘ K",
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 2,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:29:49.117Z"
+    },
+    {
+      "name": "keyboard-push-without-return-callback",
+      "onScreen": "Website Actions — Simulated Browser\nBack\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 5be70a59dfb80a434b602e4466e35519e24707f2438ddcd00ab648fb87976fe6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nAction Complete\n\nMarkdown\nShortcut Child\n\nNo native effect is requested.\n\nCallback Count\n2\nLast Callback\nLegacy\nRoot Mount\n1\nReturn to Root⌘Enter\nActions⌘ K",
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 3,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:29:49.117Z"
+    },
+    {
+      "name": "keyboard-return-keeps-root",
+      "onScreen": "Website Actions — Simulated Browser\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 5be70a59dfb80a434b602e4466e35519e24707f2438ddcd00ab648fb87976fe6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nAction Complete\n\nMarkdown\nKeyboard Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n3\nLast Callback\nReturned\nRoot Mount\n1\nRun Current⌘K\nRun Legacy⌥L\nPush Child⌃P\nCallback Error⌘E\nActions⌘ K",
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 4,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:29:49.117Z"
+    },
+    {
+      "name": "keyboard-callback-error-no-replay",
+      "onScreen": "Website Actions — Simulated Browser\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 5be70a59dfb80a434b602e4466e35519e24707f2438ddcd00ab648fb87976fe6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nError: Keyboard Callback Failed\n\nMarkdown\nKeyboard Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n4\nLast Callback\nError\nRoot Mount\n1\nRun Current⌘K\nRun Legacy⌥L\nPush Child⌃P\nCallback Error⌘E\nActions⌘ K",
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 5,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Keyboard Callback Failed"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:29:49.117Z"
+    },
+    {
+      "name": "native-draft-selection-and-recovery",
+      "onScreen": "Website Actions — Simulated Browser\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 5be70a59dfb80a434b602e4466e35519e24707f2438ddcd00ab648fb87976fe6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nAction Complete\n\nMarkdown\nKeyboard Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n5\nLast Callback\nCurrent\nRoot Mount\n1\nRun Current⌘K\nRun Legacy⌥L\nPush Child⌃P\nCallback Error⌘E\nActions⌘ K",
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "lookups": 0,
+        "lookupPending": false,
+        "events": 6,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Keyboard Callback Failed"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      },
+      "at": "2026-11-24T07:29:49.117Z"
+    }
+  ],
+  "errors": [],
+  "unexpectedRequests": [],
+  "checksPassed": true,
+  "ready": {
+    "pid": 61969,
+    "url": "file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/keyboard-menu-fixed-JVFEet/scene-owned/fixture.html",
+    "focusCount": 0,
+    "shownCount": 0
+  },
+  "flow": {
+    "mode": "shortcut",
+    "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/shortcut-source-KRCi3p/scripts/user-raycast-open-action-proof.mjs",
+    "sourceSHA256": "d831cf71993dfd294d54892767168a403457a3c2636640366cde2906c40bc22c",
+    "facts": {
+      "callbacks": 5,
+      "rootMounts": 1,
+      "currentAndLegacy": true,
+      "commandKOpensActions": true,
+      "modifiedKeyboardOnly": true,
+      "pushAndReturn": true,
+      "ordinaryDraftSelection": true,
+      "staleActionRejected": true,
+      "nativeCalls": 0
+    },
+    "observations": [
+      {
+        "phase": "initial-keyboard-bindings",
+        "state": {
+          "text": "Website Actions — Simulated Browser\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 5be70a59dfb80a434b602e4466e35519e24707f2438ddcd00ab648fb87976fe6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nMarkdown\nKeyboard Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n0\nLast Callback\nNot Called\nRoot Mount\n1\nRun Current⌘K\nRun Legacy⌥L\nPush Child⌃P\nCallback Error⌘E\nActions⌘ K"
+        },
+        "host": {
+          "calls": 0,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 0,
+          "messages": [
+            {
+              "type": "ready"
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        }
+      },
+      {
+        "phase": "command-k-menu-selection-and-extra-modifier-rejection",
+        "state": {
+          "text": "Website Actions — Simulated Browser\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 5be70a59dfb80a434b602e4466e35519e24707f2438ddcd00ab648fb87976fe6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nAction Complete\n\nMarkdown\nKeyboard Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n1\nLast Callback\nCurrent\nRoot Mount\n1\nRun Current⌘K\nRun Legacy⌥L\nPush Child⌃P\nCallback Error⌘E\nActions⌘ K"
+        },
+        "host": {
+          "calls": 0,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 1,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        }
+      },
+      {
+        "phase": "legacy-option-shortcut",
+        "state": {
+          "text": "Website Actions — Simulated Browser\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 5be70a59dfb80a434b602e4466e35519e24707f2438ddcd00ab648fb87976fe6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nAction Complete\n\nMarkdown\nKeyboard Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n2\nLast Callback\nLegacy\nRoot Mount\n1\nRun Current⌘K\nRun Legacy⌥L\nPush Child⌃P\nCallback Error⌘E\nActions⌘ K"
+        },
+        "host": {
+          "calls": 0,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 2,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        }
+      },
+      {
+        "phase": "keyboard-push-without-return-callback",
+        "state": {
+          "text": "Website Actions — Simulated Browser\nBack\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 5be70a59dfb80a434b602e4466e35519e24707f2438ddcd00ab648fb87976fe6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nAction Complete\n\nMarkdown\nShortcut Child\n\nNo native effect is requested.\n\nCallback Count\n2\nLast Callback\nLegacy\nRoot Mount\n1\nReturn to Root⌘Enter\nActions⌘ K"
+        },
+        "host": {
+          "calls": 0,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 3,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        }
+      },
+      {
+        "phase": "keyboard-return-keeps-root",
+        "state": {
+          "text": "Website Actions — Simulated Browser\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 5be70a59dfb80a434b602e4466e35519e24707f2438ddcd00ab648fb87976fe6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nAction Complete\n\nMarkdown\nKeyboard Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n3\nLast Callback\nReturned\nRoot Mount\n1\nRun Current⌘K\nRun Legacy⌥L\nPush Child⌃P\nCallback Error⌘E\nActions⌘ K"
+        },
+        "host": {
+          "calls": 0,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 4,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        }
+      },
+      {
+        "phase": "keyboard-callback-error-no-replay",
+        "state": {
+          "text": "Website Actions — Simulated Browser\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 5be70a59dfb80a434b602e4466e35519e24707f2438ddcd00ab648fb87976fe6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nError: Keyboard Callback Failed\n\nMarkdown\nKeyboard Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n4\nLast Callback\nError\nRoot Mount\n1\nRun Current⌘K\nRun Legacy⌥L\nPush Child⌃P\nCallback Error⌘E\nActions⌘ K"
+        },
+        "host": {
+          "calls": 0,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 5,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Keyboard Callback Failed"
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        }
+      },
+      {
+        "phase": "native-draft-selection-and-recovery",
+        "state": {
+          "text": "Website Actions — Simulated Browser\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nSelect Extension\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 5be70a59dfb80a434b602e4466e35519e24707f2438ddcd00ab648fb87976fe6\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\nBuild Storage\n\nCheck recorded extension build files, including while extensions are disabled. TockTeam removes only build files it can verify as inactive. Shared npm and pnpm caches are kept.\n\nCheck Storage\n\nLauncher Visibility\nShow Installed Extension Commands\n\nHiding these commands also hides their saved text actions. Your extension settings and individual choices are kept.\n\nSaved Text Actions\n\nManage the commands chosen for Use Search Text With, including actions hidden from search or no longer available.\n\nCommand Visibility\n\nVisibility changes preserve saved choices and the extension’s enabled setting.\n\nShow Extension in Launcher\n\nShow or hide every compatible command in this extension.\n\nCommand Nicknames\n\nUse a nickname to find a command without changing its name.\n\nReload Nicknames\nCommand Shortcuts\n\nAssign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.\n\nReload Shortcuts\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nAction Complete\n\nMarkdown\nKeyboard Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n5\nLast Callback\nCurrent\nRoot Mount\n1\nRun Current⌘K\nRun Legacy⌥L\nPush Child⌃P\nCallback Error⌘E\nActions⌘ K"
+        },
+        "host": {
+          "calls": 0,
+          "pending": false,
+          "lookups": 0,
+          "lookupPending": false,
+          "events": 6,
+          "messages": [
+            {
+              "type": "ready"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": false,
+              "message": "Error: Keyboard Callback Failed"
+            },
+            {
+              "type": "patch"
+            },
+            {
+              "type": "outcome",
+              "succeeded": true,
+              "message": ""
+            }
+          ],
+          "errors": [],
+          "cleanup": false
+        },
+        "selection": [
+          0,
+          11,
+          "Draft Value"
+        ]
+      }
+    ],
+    "final": {
+      "calls": 0,
+      "pending": false,
+      "lookups": 0,
+      "lookupPending": false,
+      "events": 6,
+      "messages": [
+        {
+          "type": "ready"
+        },
+        {
+          "type": "patch"
+        },
+        {
+          "type": "outcome",
+          "succeeded": true,
+          "message": ""
+        },
+        {
+          "type": "patch"
+        },
+        {
+          "type": "outcome",
+          "succeeded": true,
+          "message": ""
+        },
+        {
+          "type": "patch"
+        },
+        {
+          "type": "outcome",
+          "succeeded": true,
+          "message": ""
+        },
+        {
+          "type": "patch"
+        },
+        {
+          "type": "patch"
+        },
+        {
+          "type": "outcome",
+          "succeeded": true,
+          "message": ""
+        },
+        {
+          "type": "patch"
+        },
+        {
+          "type": "outcome",
+          "succeeded": false,
+          "message": "Error: Keyboard Callback Failed"
+        },
+        {
+          "type": "patch"
+        },
+        {
+          "type": "outcome",
+          "succeeded": true,
+          "message": ""
+        }
+      ],
+      "errors": [],
+      "cleanup": false
+    }
+  },
+  "command": {
+    "sessionIds": [
+      "5041efc8-3c0f-49e8-a2ca-5f4deab3c356"
+    ],
+    "readyFrames": 1,
+    "outcomes": [
+      {
+        "sessionId": "5041efc8-3c0f-49e8-a2ca-5f4deab3c356",
+        "succeeded": true
+      },
+      {
+        "sessionId": "5041efc8-3c0f-49e8-a2ca-5f4deab3c356",
+        "succeeded": true
+      },
+      {
+        "sessionId": "5041efc8-3c0f-49e8-a2ca-5f4deab3c356",
+        "succeeded": true
+      },
+      {
+        "sessionId": "5041efc8-3c0f-49e8-a2ca-5f4deab3c356",
+        "succeeded": true
+      },
+      {
+        "sessionId": "5041efc8-3c0f-49e8-a2ca-5f4deab3c356",
+        "succeeded": false
+      },
+      {
+        "sessionId": "5041efc8-3c0f-49e8-a2ca-5f4deab3c356",
+        "succeeded": true
+      }
+    ],
+    "workers": [
+      {
+        "pid": 62009,
+        "ppid": 61969,
+        "group": 62009,
+        "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+      }
+    ]
+  },
+  "managerClosed": true,
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "processGroupRetired": true,
+  "stdout": [
+    ""
+  ],
+  "stderr": [
+    "DevTools listening on ws://127.0.0.1:63318/devtools/browser/de2f4482-5e64-49a4-a2d0-fa66751aa285"
+  ],
+  "quitSHA256": "bc2365c0fc5d0f75c9ab21c7aa033eaa650c12e783d46b0eb5ab2d87a589633b",
+  "quit": {
+    "pid": 61969,
+    "focusCount": 0,
+    "shownCount": 0,
+    "reason": "quit-request"
+  },
+  "managerSHA256": "a09a6a53eed343c79b0f8107d1ea618f7767f038b6d8c12eb84685783c2aae22",
+  "assetsIntact": true,
+  "genericRuntimeIntact": true,
+  "endedAt": "2026-11-24T07:29:49.407Z"
+}

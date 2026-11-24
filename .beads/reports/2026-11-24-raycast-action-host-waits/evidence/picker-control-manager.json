@@ -1,0 +1,199 @@
+{
+  "rootPid": 56403,
+  "groups": [
+    56429
+  ],
+  "messages": [
+    {
+      "type": "ready",
+      "extensionId": "file-field-proof",
+      "sessionId": "23400aac-a1ff-45be-a42f-becddf9bca89",
+      "revision": 0,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-form",
+            "props": {
+              "formId": ":r0:"
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Submit Files",
+                      "submitForm": true,
+                      "shortcut": "null",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Reset Files",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-text-field",
+                "props": {
+                  "id": "files",
+                  "title": "Attachments",
+                  "info": "Only filenames are shown. Selected paths stay private.",
+                  "storeValue": true,
+                  "canChooseFiles": true,
+                  "canChooseDirectories": false,
+                  "showHiddenFiles": false,
+                  "allowMultipleSelection": true,
+                  "fieldKind": "file",
+                  "fieldEventId": "field-1",
+                  "focusRequest": 0,
+                  "value": null,
+                  "fileNames": "[]"
+                },
+                "children": []
+              },
+              {
+                "type": "raycast-form-description",
+                "props": {
+                  "text": "Saved Submissions: 0",
+                  "title": "Submission"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "patch",
+      "extensionId": "file-field-proof",
+      "sessionId": "23400aac-a1ff-45be-a42f-becddf9bca89",
+      "revision": 1,
+      "root": {
+        "type": "root",
+        "props": {
+          "searchable": false,
+          "searchText": "",
+          "navigationDepth": 0,
+          "navigationKey": 0,
+          "collectionItemLimit": 256,
+          "collectionLimited": false
+        },
+        "children": [
+          {
+            "type": "raycast-form",
+            "props": {
+              "formId": ":r0:"
+            },
+            "children": [
+              {
+                "type": "raycast-action-panel",
+                "props": {},
+                "children": [
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Submit Files",
+                      "submitForm": true,
+                      "shortcut": "null",
+                      "actionEventId": "action-0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "raycast-action",
+                    "props": {
+                      "title": "Reset Files",
+                      "shortcut": "null",
+                      "actionEventId": "action-1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "raycast-text-field",
+                "props": {
+                  "id": "files",
+                  "title": "Attachments",
+                  "info": "Only filenames are shown. Selected paths stay private.",
+                  "storeValue": true,
+                  "canChooseFiles": true,
+                  "canChooseDirectories": false,
+                  "showHiddenFiles": false,
+                  "allowMultipleSelection": true,
+                  "fieldKind": "file",
+                  "fieldEventId": "field-1",
+                  "focusRequest": 0,
+                  "value": null,
+                  "fileNames": "[\"Étude 李.md\",\"back\\\\slash.txt\"]"
+                },
+                "children": []
+              },
+              {
+                "type": "raycast-form-description",
+                "props": {
+                  "text": "Saved Submissions: 0",
+                  "title": "Submission"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "selections": [
+    {
+      "title": "Choose Files",
+      "properties": [
+        "openFile",
+        "multiSelections",
+        "dontAddToRecent"
+      ]
+    },
+    {
+      "title": "Choose Files",
+      "properties": [
+        "openFile",
+        "multiSelections",
+        "dontAddToRecent"
+      ]
+    }
+  ],
+  "launches": 1,
+  "nativeCalls": 0,
+  "cleanup": true,
+  "rescans": 0,
+  "dialogHolds": 2,
+  "dialogReleases": 2,
+  "dialogActive": false,
+  "installSelection": {
+    "id": "legacy",
+    "digest": "f8e7a38345ecc27f93abce9b8215d8cd222f3a00a1560aa83bb1ce7caa48de5d",
+    "enabled": true,
+    "installed": true
+  },
+  "dialogOwnerWebContentsId": 1
+}

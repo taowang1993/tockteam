@@ -1,0 +1,55 @@
+{
+  "commit": "0b34fc588660d063eb7cf6fc807e4a77de196d09",
+  "parent": "4909d4d4968c5340873e501c2218b6f35e25c191",
+  "ref": "refs/heads/codex/raycast-ime-search",
+  "files": [
+    "scripts/user-raycast-open-with-proof.mjs",
+    "tests/raycast-proof-waits.test.ts"
+  ],
+  "oldSource": "3c56a93f09eaa2a438ef681017677a7174791b556e43b2f4c4d2fb3e152e07e1",
+  "newSource": "91fd5211d09d3b8e59b23d66528379072db9edc0362f4f799faafb0b2e9aef5f",
+  "before": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/open-with-regression-k4zbPK/before.log",
+    "sha256": "6b474cc621a140b4346eae4e14edb8f99c48b47f3333b2ee156fe3cc08a4fbe6"
+  },
+  "narrow": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/open-with-regression-k4zbPK/after.log",
+    "sha256": "77d75bca3e9d9700a670f23034b415331f0378b6b00dcf96b73adf1e59dea7ef",
+    "passed": 1
+  },
+  "focused": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/open-with-regression-k4zbPK/proof-suites.log",
+    "sha256": "a2475f7cf1cc930b7cd7fd87aefacdf0691b2802965db512ab1e1035de4684bd",
+    "passed": 19
+  },
+  "sourceTests": [
+    "tests/raycast-proof-waits.test.ts",
+    "tests/user-raycast-open-with-proof.test.ts",
+    "tests/user-raycast-open-action-proof.test.ts"
+  ],
+  "actualChooserReplay": [
+    {
+      "phase": "legacy-open-rejected-no-callback",
+      "prior": 3,
+      "final": 4,
+      "succeeded": false
+    },
+    {
+      "phase": "legacy-open-success",
+      "prior": 4,
+      "final": 5,
+      "succeeded": true
+    },
+    {
+      "phase": "current-open-succeeded-callback-failed",
+      "prior": 7,
+      "final": 8,
+      "succeeded": false
+    }
+  ],
+  "originalCase": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-inert-lifecycle.noindex-CZ7LN7/action-host-waits.noindex-ykV19y/chooser-control-POnKUj/host-result.json",
+    "sha256": "7eb972480eebd2c28136946a254d5e0241254d234744effc255798452fe1af00"
+  },
+  "productSourceChanged": false
+}

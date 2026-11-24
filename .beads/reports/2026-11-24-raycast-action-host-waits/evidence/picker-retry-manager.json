@@ -1,0 +1,20 @@
+{
+  "rootPid": 56229,
+  "groups": [],
+  "messages": [],
+  "errors": [],
+  "selections": [],
+  "launches": 0,
+  "nativeCalls": 0,
+  "cleanup": true,
+  "rescans": 0,
+  "dialogHolds": 0,
+  "dialogReleases": 0,
+  "dialogActive": false,
+  "installSelection": {
+    "id": "legacy",
+    "digest": "f8e7a38345ecc27f93abce9b8215d8cd222f3a00a1560aa83bb1ce7caa48de5d",
+    "enabled": true,
+    "installed": true
+  }
+}
