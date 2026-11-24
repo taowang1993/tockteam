@@ -1,0 +1,162 @@
+{
+  "startedAt": "2026-11-24T00:47:27.146Z",
+  "sourceRevision": "e1d769e2272787424498f895c0530846eecdad81",
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex",
+  "authorization": {
+    "provider": "user-authorized-extended-display",
+    "requestedBy": "--keyboard-session-extended-display",
+    "extendedDisplayGuardUsed": true
+  },
+  "packageProof": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/package-result.json",
+    "sha256": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+    "sourceAsar": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102494546
+    }
+  },
+  "privateInstallation": {
+    "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app",
+    "destination": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex/Applications/TockTeam Desktop.app",
+    "systemInstallation": false,
+    "singleInstall": true,
+    "sameArtifactReinstall": false,
+    "skippedTransitionRequest": "same-artifact-reinstall-and-forced-final-validation-rollback",
+    "transactions": [
+      {
+        "phase": "prepared-adoption",
+        "destination": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex/Applications/TockTeam Desktop.app",
+        "asarSha256": "99362e13b217196193defacdc48e19ac2f4bec0f8a49a22b79dd3e26b75e35a6",
+        "adoptedWithoutRecopy": true
+      }
+    ],
+    "preparedKeyboardSessionCopy": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex/prepared-keyboard-session.json",
+      "sha256": "8e22702954034b83519c3b75b2d052ca0e5f33abf9765ebdb15ce791b0a16206",
+      "adoptedWithoutRecopy": true
+    },
+    "removal": {
+      "temporaryInstallRemoved": true,
+      "backupsRemoved": true,
+      "sourcePreserved": true,
+      "profilePreserved": {
+        "entries": 11,
+        "sha256": "af76248e3769f5c575f5eef59c687d268616c7c8ce5ac7f5d91d1dc89e441823"
+      }
+    }
+  },
+  "systemUrlPermissionOnly": false,
+  "storageOnly": false,
+  "imageOnly": false,
+  "nativeOnly": false,
+  "iconEditorOnly": false,
+  "artworkOnly": false,
+  "nativeSVGArtworkOnly": false,
+  "nativeOwnerOnly": false,
+  "nativeQuitOnly": false,
+  "ownedFilePickerOnly": false,
+  "keyboardSessionOnly": true,
+  "keyboardSessionApprovalAssertion": {
+    "mode": "stage-and-wait",
+    "requiredFlag": "--keyboard-session-stage-and-wait",
+    "supplied": false,
+    "readyGatePending": true,
+    "extendedDisplayRequested": true,
+    "approvalReceiptVerified": false
+  },
+  "confirmationCancelOnly": false,
+  "confirmationPrimaryOnly": false,
+  "sessions": [],
+  "captures": [],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "publication": false,
+  "isolatedProfileRoot": "/private/tmp/raycast-packaged-desktop.noindex-whEai6",
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-11-24T00:47:27.208Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex/proof-phase-0001.json"
+    },
+    {
+      "phase": "prepared-installation-adopted",
+      "sequence": 2,
+      "recordedAt": "2026-11-24T00:47:27.240Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex/proof-phase-0002.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 3,
+      "recordedAt": "2026-11-24T00:47:27.242Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex/proof-phase-0003.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 4,
+      "recordedAt": "2026-11-24T00:47:27.242Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex/proof-phase-0004.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 5,
+      "recordedAt": "2026-11-24T00:47:27.275Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex/proof-phase-0005.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 6,
+      "recordedAt": "2026-11-24T00:47:27.275Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex/proof-phase-0006.json"
+    },
+    {
+      "phase": "cleanup-remove-owned-copies",
+      "sequence": 7,
+      "recordedAt": "2026-11-24T00:47:27.320Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex/proof-phase-0007.json"
+    },
+    {
+      "phase": "cleanup-source-payload-validation",
+      "sequence": 8,
+      "recordedAt": "2026-11-24T00:48:55.291Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex/proof-phase-0008.json"
+    },
+    {
+      "phase": "cleanup-source-bundle-validation",
+      "sequence": 9,
+      "recordedAt": "2026-11-24T00:48:55.310Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex/proof-phase-0009.json"
+    },
+    {
+      "phase": "cleanup-protected-files",
+      "sequence": 10,
+      "recordedAt": "2026-11-24T00:49:05.682Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex/proof-phase-0010.json"
+    }
+  ],
+  "failure": "TypeError: scene.adoptPreparedKeyboardSessionProof is not a function\n    at Object.adopt (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/a8a-keyboard-host/scripts/raycast-packaged-desktop-proof.mjs:627:50)\n    at capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/a8a-keyboard-host/scripts/raycast-packaged-desktop-proof.mjs:1526:16)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at superviseMainDisplayCapture (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/a8a-keyboard-host/scripts/raycast-packaged-desktop-proof.mjs:1311:5)",
+  "remainingOwned": [],
+  "processTree": [],
+  "unownedGroupMatches": [],
+  "unownedMarkerMatches": [],
+  "asarUnchanged": true,
+  "nativeUnchanged": true,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "sourceBundleMatches": true,
+  "securityAgentAppeared": false,
+  "changedProtectedFiles": [],
+  "endedAt": "2026-11-24T00:49:09.402Z"
+}

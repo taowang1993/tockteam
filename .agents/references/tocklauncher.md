@@ -13,6 +13,8 @@ TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively por
 
 ## Product Boundary
 
+The November 24 iPad session recorded one full-day date change after the operator saw Color. The Green selection and spoken VoiceOver checks remain open. [iPad session](../../.beads/reports/2026-11-24-raycast-ipad-keyboard-observation/report.md)
+
 The signed a8a7f128 installation verified file, HTTP and TCP streaming, HTTP cancellation, WebAssembly and subprocess retirement. Of 131 clauses, 112 have desktop observations and 107 have installed observations. [Installed results](../../.beads/reports/2026-11-24-raycast-installed-node-runtime/report.md)
 
 The signed a8a7f128 installation verified 477 public icons, all 10 color keys, both masks and a live callback. Of 131 clauses, 109 have desktop observations and 104 have installed observations. [Installed results](../../.beads/reports/2026-11-24-raycast-installed-image-values/report.md)

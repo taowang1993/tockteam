@@ -5206,6 +5206,18 @@
       "limits": [
         "A bounded first-party workload used private files and loopback HTTP and TCP. WebSocket, TLS, UDP, external services and resource-limit enforcement fall outside this installed check."
       ]
+    },
+    "ipad-keyboard-date-edit-a8a7": {
+      "tier": "installed",
+      "status": "partial-operator-observation",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-ipad-keyboard-observation/proof.json",
+        "bytes": 1630,
+        "sha256": "2869932fcdefc2bbd5a3d78487266ff6b08829ee779965d27eb21323bb11d594"
+      },
+      "observation": "Operator saw Color. One full-day Form Date edit reached the extension. The Color step timed out."
     }
   },
   "clauses": [
@@ -17795,6 +17807,19 @@
       "limits": [
         "A bounded first-party workload used private files and loopback HTTP and TCP. WebSocket, TLS, UDP, external services and resource-limit enforcement fall outside this installed check."
       ]
+    },
+    "latestPhysicalKeyboardObservation": {
+      "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-ipad-keyboard-observation/proof.json",
+        "bytes": 1630,
+        "sha256": "2869932fcdefc2bbd5a3d78487266ff6b08829ee779965d27eb21323bb11d594"
+      },
+      "operatorSawColor": true,
+      "formDateChanges": 1,
+      "greenPass": false,
+      "speechReported": false,
+      "temporaryCopyRemoved": true
     }
   }
 }

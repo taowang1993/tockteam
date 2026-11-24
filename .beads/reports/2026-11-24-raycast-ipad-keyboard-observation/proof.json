@@ -1,0 +1,59 @@
+{
+  "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "operatorSawColor": true,
+  "appOwnedFocus": {
+    "focusedControl": "Color",
+    "dateSuggestionsClosed": true,
+    "valuesUnchanged": true,
+    "callbacksUntouched": true,
+    "visibleAndUnobscured": true,
+    "colorChoicesClosed": true,
+    "runnerTypedOrSelected": false
+  },
+  "observedScreen": {
+    "name": "OpenDisplay — iPad",
+    "y": 0,
+    "w": 1366,
+    "x": 1512,
+    "h": 1024
+  },
+  "counts": {
+    "searchChoices": 0,
+    "toastRequests": 0,
+    "toastCallsReturned": 0,
+    "toastPrimary": 0,
+    "toastSecondary": 0,
+    "confirmationRequests": 0,
+    "confirmationResponses": 0,
+    "confirmationConfirmed": 0,
+    "confirmationDismissed": 0,
+    "formDateChanges": 1,
+    "formDateSubmissions": 0,
+    "actionDateChanges": 0,
+    "dropdownSearches": 0,
+    "dropdownChanges": 0,
+    "tagChanges": 0
+  },
+  "flags": {
+    "formDateKindKnown": true,
+    "formDateFullDay": true,
+    "actionDateKindKnown": false,
+    "actionDateFullDay": false,
+    "dropdownGreenSearchSeen": false,
+    "dropdownSelectionKnown": false,
+    "dropdownGreenSelected": false,
+    "tagSelectionKnown": false,
+    "tagHasRed": false,
+    "tagHasBlue": false
+  },
+  "normalQuit": false,
+  "spokenFeedbackReported": false,
+  "physicalKeystrokesIndependentlyObserved": false,
+  "firstStepReached": false,
+  "checksPassed": false,
+  "appRemoved": true,
+  "profileEntriesRemoved": 1373,
+  "processes": 66,
+  "originalSetupFailure": "Prepared scene had no adoptPreparedKeyboardSessionProof export",
+  "raw": "7366226de3bf257de332959d866d7f19935b428dab3162959c93d8715fef8690"
+}

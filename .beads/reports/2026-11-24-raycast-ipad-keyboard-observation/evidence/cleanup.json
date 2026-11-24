@@ -1,0 +1,110 @@
+{
+  "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "originatingApproval": "call_d88cd04f19a4420982716eb06b395509",
+  "operatorConfirmedColorVisible": true,
+  "voiceOverSpeechReported": false,
+  "keyboardCompletion": false,
+  "firstAttempt": {
+    "terminal": {
+      "code": 1,
+      "signal": null
+    },
+    "result": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-mmnp4g/transition.noindex/result.json",
+    "sha256": "8ba01ea4021a52711a626649fb7b4af9098176e28e844e33f1c3890963629541",
+    "noAppLaunch": true,
+    "copyAndProfileRemoved": true,
+    "reason": "Prepared scene had no adoptPreparedKeyboardSessionProof export"
+  },
+  "directAttempt": {
+    "terminal": {
+      "code": 1,
+      "signal": null
+    },
+    "result": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-gcBtUH/transition.noindex/result.json",
+    "sha256": "7366226de3bf257de332959d866d7f19935b428dab3162959c93d8715fef8690",
+    "started": "2026-11-24T00:52:55.232Z",
+    "ended": "2026-11-24T01:19:50.278Z",
+    "observedProcesses": 66,
+    "remaining": 0,
+    "appRemoved": true,
+    "profileRemoved": true,
+    "profileEntries": 1373,
+    "privateTmpRemoved": true,
+    "normalQuit": false,
+    "focus": {
+      "focusedControl": "Color",
+      "dateSuggestionsClosed": true,
+      "valuesUnchanged": true,
+      "callbacksUntouched": true,
+      "visibleAndUnobscured": true,
+      "colorChoicesClosed": true,
+      "runnerTypedOrSelected": false
+    },
+    "display": {
+      "screens": [
+        {
+          "x": 0,
+          "h": 982,
+          "w": 1512,
+          "name": "Built-in Retina Display",
+          "y": 0
+        },
+        {
+          "name": "OpenDisplay — iPad",
+          "y": 0,
+          "w": 1366,
+          "x": 1512,
+          "h": 1024
+        }
+      ],
+      "ownWindows": [
+        {
+          "bounds": {
+            "X": 1512,
+            "Height": 994,
+            "Y": 30,
+            "Width": 1366
+          },
+          "alpha": 1
+        }
+      ],
+      "appCount": 1,
+      "hasConsoleSession": true,
+      "screenLocked": false
+    },
+    "ownScreenshotSHA256": "29ad27e743579114f4f525616a6db3e4a9a43861b0288fa54ac8d4e42ecb6531",
+    "originalConsoleSHA256": "3346e35a32bfa65568926f0c56281c6e1b565c984c25e2313c4899e11541204b",
+    "progressSHA256": "0ac1e35ac32861c8f4ab95ee131fd7821d5a2acaeb832bfc77be7cff28f8e24b",
+    "counts": {
+      "searchChoices": 0,
+      "toastRequests": 0,
+      "toastCallsReturned": 0,
+      "toastPrimary": 0,
+      "toastSecondary": 0,
+      "confirmationRequests": 0,
+      "confirmationResponses": 0,
+      "confirmationConfirmed": 0,
+      "confirmationDismissed": 0,
+      "formDateChanges": 1,
+      "formDateSubmissions": 0,
+      "actionDateChanges": 0,
+      "dropdownSearches": 0,
+      "dropdownChanges": 0,
+      "tagChanges": 0
+    },
+    "flags": {
+      "formDateKindKnown": true,
+      "formDateFullDay": true,
+      "actionDateKindKnown": false,
+      "actionDateFullDay": false,
+      "dropdownGreenSearchSeen": false,
+      "dropdownSelectionKnown": false,
+      "dropdownGreenSelected": false,
+      "tagSelectionKnown": false,
+      "tagHasRed": false,
+      "tagHasBlue": false
+    },
+    "caseStatus": "A full-day form date edit was received. Green and subsequent required callbacks were not recorded before the 20-minute first-step timeout."
+  },
+  "directory": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/physical-ipad-a8a-TXBsdQ"
+}
