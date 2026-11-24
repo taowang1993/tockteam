@@ -1,0 +1,52 @@
+{
+  "schema": "finder-put-back-followup/v1",
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "sourceSessionSHA256": "d70c786bf85fcaa9df81a0c940253894b6775cddddb355f5fef0163d34980952",
+  "fixtureManifestSHA256": "f9a1e76d4aab430f26f91ea254178ee272c2a49e00a7c8158d1472ad85f68b7c",
+  "operatorReportedPutBack": true,
+  "checkedAt": "2026-11-24T07:56:27Z",
+  "originalFolderChecks": [
+    {
+      "at": "2026-11-24T07:48:56.312Z",
+      "present": [
+        "batch"
+      ],
+      "absent": [
+        "current",
+        "legacy"
+      ]
+    },
+    {
+      "at": "2026-11-24T07:50:16.329Z",
+      "present": [
+        "batch"
+      ],
+      "absent": [
+        "current",
+        "legacy"
+      ]
+    }
+  ],
+  "observedLocations": {
+    "current": {
+      "fileId": "687881339",
+      "location": "trash",
+      "originalName": true
+    },
+    "legacy": {
+      "fileId": "687881340",
+      "location": "trash",
+      "originalName": true
+    },
+    "batch": {
+      "fileId": "687881342",
+      "location": "original-folder",
+      "originalName": true
+    }
+  },
+  "lookupSourceSHA256": "0b92ad0ddd849bfad5b15bdc68840591f3a27ceb60df471513c158f8dac1550d",
+  "lookupScope": "Three known fixture file IDs on their original volume",
+  "filesMovedByLookup": 0,
+  "firstRestoreVerified": false,
+  "batchRun": false
+}

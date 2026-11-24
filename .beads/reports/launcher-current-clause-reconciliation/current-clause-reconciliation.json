@@ -18068,7 +18068,14 @@
       "observedMoves": 2,
       "confirmedRestorations": 0,
       "threeItemBatchStarted": false,
-      "originalFolderPreserved": true
+      "originalFolderPreserved": true,
+      "originalFileLocationsAfterReport": {
+        "path": ".beads/reports/2026-11-24-raycast-finder-trash-actions/evidence/original-file-locations.json",
+        "sha256": "821ed9a91b15c4fb5968e4f792ae45a15864871c4c869fd9b108033d7a6b43ad",
+        "checkedAt": "2026-11-24T07:56:27Z",
+        "firstRestoreVerified": false,
+        "batchRun": false
+      }
     },
     "installedPublicSource": {
       "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
