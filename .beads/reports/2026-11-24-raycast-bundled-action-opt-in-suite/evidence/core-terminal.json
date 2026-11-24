@@ -1,0 +1,598 @@
+{
+  "phase": "bundled-action-opt-in-fixed-core",
+  "configDigest": "ba724cc4e2f30767909e08a645fb8b3d3494017511b4022f388f2b4201b9804d",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-opt-in-suite/run-verified-group.mjs",
+  "workerSha256": "39c5d240015f48f9e1ac16dc483f8d0fd1adaf3cb0b79ab118559b5e47016aef",
+  "arguments": [
+    "core"
+  ],
+  "started": "2026-11-24T01:25:55.387Z",
+  "ended": "2026-11-24T01:26:22.238Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-opt-in-fixed-core-T3cj66",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-opt-in-fixed-core-T3cj66/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 81,
+  "actors": [
+    {
+      "pid": 24299,
+      "ppid": 24290,
+      "pgid": 24299,
+      "start": "Tue Nov 24 09:25:55 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24304,
+      "ppid": 24299,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:25:55 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24306,
+      "ppid": 24304,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:25:55 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 24307,
+      "ppid": 24304,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:25:55 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24308,
+      "ppid": 24304,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:25:55 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24309,
+      "ppid": 24304,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:25:55 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24311,
+      "ppid": 24306,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:25:55 2026",
+      "program": "<defunct>"
+    },
+    {
+      "pid": 24312,
+      "ppid": 24307,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:25:55 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 24313,
+      "ppid": 24308,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:25:55 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 24316,
+      "ppid": 24306,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:25:56 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 24317,
+      "ppid": 24308,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:25:56 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 24318,
+      "ppid": 24307,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:25:56 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 24322,
+      "ppid": 24306,
+      "pgid": 24322,
+      "start": "Tue Nov 24 09:25:56 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24323,
+      "ppid": 24308,
+      "pgid": 24323,
+      "start": "Tue Nov 24 09:25:56 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24324,
+      "ppid": 24307,
+      "pgid": 24324,
+      "start": "Tue Nov 24 09:25:56 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24329,
+      "ppid": 24309,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:25:56 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 24332,
+      "ppid": 24309,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:25:56 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 24334,
+      "ppid": 24309,
+      "pgid": 24334,
+      "start": "Tue Nov 24 09:25:56 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 24359,
+      "ppid": 24306,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:25:57 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 24360,
+      "ppid": 24307,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:25:57 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 24362,
+      "ppid": 24299,
+      "pgid": 24299,
+      "start": "Tue Nov 24 09:25:57 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24365,
+      "ppid": 24307,
+      "pgid": 24365,
+      "start": "Tue Nov 24 09:25:58 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24366,
+      "ppid": 24306,
+      "pgid": 24366,
+      "start": "Tue Nov 24 09:25:58 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24367,
+      "ppid": 24308,
+      "pgid": 24367,
+      "start": "Tue Nov 24 09:25:58 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24371,
+      "ppid": 24309,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:25:58 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24379,
+      "ppid": 24309,
+      "pgid": 24379,
+      "start": "Tue Nov 24 09:25:58 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24413,
+      "ppid": 24307,
+      "pgid": 24413,
+      "start": "Tue Nov 24 09:25:59 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24414,
+      "ppid": 24306,
+      "pgid": 24414,
+      "start": "Tue Nov 24 09:25:59 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24415,
+      "ppid": 24308,
+      "pgid": 24415,
+      "start": "Tue Nov 24 09:25:59 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24425,
+      "ppid": 24309,
+      "pgid": 24425,
+      "start": "Tue Nov 24 09:26:00 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24437,
+      "ppid": 24299,
+      "pgid": 24299,
+      "start": "Tue Nov 24 09:26:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24455,
+      "ppid": 24306,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:26:01 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 24456,
+      "ppid": 24307,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:26:01 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 24461,
+      "ppid": 24307,
+      "pgid": 24461,
+      "start": "Tue Nov 24 09:26:01 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24462,
+      "ppid": 24306,
+      "pgid": 24462,
+      "start": "Tue Nov 24 09:26:01 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24463,
+      "ppid": 24308,
+      "pgid": 24463,
+      "start": "Tue Nov 24 09:26:01 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24475,
+      "ppid": 24309,
+      "pgid": 24475,
+      "start": "Tue Nov 24 09:26:02 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24508,
+      "ppid": 24306,
+      "pgid": 24508,
+      "start": "Tue Nov 24 09:26:03 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24509,
+      "ppid": 24307,
+      "pgid": 24509,
+      "start": "Tue Nov 24 09:26:03 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24512,
+      "ppid": 24308,
+      "pgid": 24512,
+      "start": "Tue Nov 24 09:26:03 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24522,
+      "ppid": 24309,
+      "pgid": 24522,
+      "start": "Tue Nov 24 09:26:04 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24523,
+      "ppid": 24299,
+      "pgid": 24299,
+      "start": "Tue Nov 24 09:26:04 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24556,
+      "ppid": 24306,
+      "pgid": 24556,
+      "start": "Tue Nov 24 09:26:05 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24557,
+      "ppid": 24307,
+      "pgid": 24557,
+      "start": "Tue Nov 24 09:26:05 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24558,
+      "ppid": 24308,
+      "pgid": 24558,
+      "start": "Tue Nov 24 09:26:05 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24566,
+      "ppid": 24309,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:26:05 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 24568,
+      "ppid": 24309,
+      "pgid": 24568,
+      "start": "Tue Nov 24 09:26:05 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24597,
+      "ppid": 24308,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:26:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24603,
+      "ppid": 24308,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:26:07 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 24604,
+      "ppid": 24307,
+      "pgid": 24604,
+      "start": "Tue Nov 24 09:26:07 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24605,
+      "ppid": 24306,
+      "pgid": 24605,
+      "start": "Tue Nov 24 09:26:07 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24607,
+      "ppid": 24299,
+      "pgid": 24299,
+      "start": "Tue Nov 24 09:26:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24608,
+      "ppid": 24309,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:26:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24611,
+      "ppid": 24308,
+      "pgid": 24611,
+      "start": "Tue Nov 24 09:26:07 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24615,
+      "ppid": 24309,
+      "pgid": 24615,
+      "start": "Tue Nov 24 09:26:07 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24643,
+      "ppid": 24308,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:26:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24654,
+      "ppid": 24306,
+      "pgid": 24654,
+      "start": "Tue Nov 24 09:26:09 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24656,
+      "ppid": 24307,
+      "pgid": 24656,
+      "start": "Tue Nov 24 09:26:09 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24659,
+      "ppid": 24309,
+      "pgid": 24659,
+      "start": "Tue Nov 24 09:26:09 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24672,
+      "ppid": 24299,
+      "pgid": 24299,
+      "start": "Tue Nov 24 09:26:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24685,
+      "ppid": 24307,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:26:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24692,
+      "ppid": 24307,
+      "pgid": 24692,
+      "start": "Tue Nov 24 09:26:11 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24698,
+      "ppid": 24309,
+      "pgid": 24698,
+      "start": "Tue Nov 24 09:26:11 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24736,
+      "ppid": 24307,
+      "pgid": 24736,
+      "start": "Tue Nov 24 09:26:12 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24740,
+      "ppid": 24309,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:26:13 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 24742,
+      "ppid": 24309,
+      "pgid": 24742,
+      "start": "Tue Nov 24 09:26:13 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 24744,
+      "ppid": 24299,
+      "pgid": 24299,
+      "start": "Tue Nov 24 09:26:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24767,
+      "ppid": 24307,
+      "pgid": 24767,
+      "start": "Tue Nov 24 09:26:14 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24777,
+      "ppid": 24309,
+      "pgid": 24777,
+      "start": "Tue Nov 24 09:26:15 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24791,
+      "ppid": 24309,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:26:15 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 24794,
+      "ppid": 24309,
+      "pgid": 24794,
+      "start": "Tue Nov 24 09:26:15 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 24808,
+      "ppid": 24299,
+      "pgid": 24299,
+      "start": "Tue Nov 24 09:26:16 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24812,
+      "ppid": 24307,
+      "pgid": 24812,
+      "start": "Tue Nov 24 09:26:16 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24839,
+      "ppid": 24307,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:26:18 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 24841,
+      "ppid": 24307,
+      "pgid": 24841,
+      "start": "Tue Nov 24 09:26:18 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 24855,
+      "ppid": 24299,
+      "pgid": 24299,
+      "start": "Tue Nov 24 09:26:19 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24861,
+      "ppid": 24307,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:26:19 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24867,
+      "ppid": 24307,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:26:19 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 24870,
+      "ppid": 24307,
+      "pgid": 24870,
+      "start": "Tue Nov 24 09:26:20 2026",
+      "program": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24893,
+      "ppid": 24307,
+      "pgid": 24304,
+      "start": "Tue Nov 24 09:26:21 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24898,
+      "ppid": 24299,
+      "pgid": 24299,
+      "start": "Tue Nov 24 09:26:21 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-opt-in-fixed-core-T3cj66/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-opt-in-fixed-core-T3cj66/stderr.log"
+}

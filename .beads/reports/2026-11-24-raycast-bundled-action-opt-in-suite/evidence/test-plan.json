@@ -1,0 +1,386 @@
+{
+  "schema": "tockteam-kaomoji-0a3fbf12-opt-in-suite-plan/v1",
+  "target": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "priorTarget": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "archive": {
+    "preparation": {
+      "path": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/preparation.json",
+      "sha256": "0b635f007dd0aeafabd061e9cf9773f818cdad00f5ee1807a1b4111f3453f915"
+    },
+    "sourceRoot": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source",
+    "inventory": {
+      "path": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/suite-input.json",
+      "sha256": "9ee6e21219f63639c78d74382c6ec30cadd6cbf97d686d6e410d63aee9fe85cd"
+    },
+    "stagedNode": {
+      "path": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/.stage/node-runtime/bin/node",
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    "processHelper": {
+      "path": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/scripts/trusted-raycast-process.mjs",
+      "sha256": "97338f7afb0c6371954a08bd9783e617ed1dd26ad0545d059f9147c9e0663bc6"
+    },
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ],
+    "selectedCount": 1084
+  },
+  "currentDefault": {
+    "result": {
+      "path": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/evidence/suite-2026-11-23T23-47-02-290Z.json",
+      "sha256": "6ad39a2126e41b0d74c6ab166e16537f24bdda40760596fb9bac3a49cfa42131"
+    },
+    "tap": {
+      "path": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/evidence/suite-2026-11-23T23-47-02-290Z.tap",
+      "sha256": "86a3199969e47f56fdd398d167ccddb13f38e417e99f50ebaee3b2d837daed0e"
+    },
+    "counts": {
+      "tests": 7656,
+      "pass": 7603,
+      "fail": 4,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "terminal": {
+      "code": 1,
+      "signal": null
+    },
+    "childGroupRetired": true,
+    "temporary": {
+      "entriesRemaining": 219,
+      "emptyDirectoryRemoved": false
+    },
+    "unrelatedKnownFailures": [
+      "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+      "accounts for every gallery and supplemental capture without stale links",
+      "the trusted child keeps Action.Paste on its plain-text legacy native wire",
+      "source setuid, setgid and sticky modes cannot replace a reviewed candidate"
+    ]
+  },
+  "priorRuns": [
+    {
+      "group": "core",
+      "config": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/cited-cohort.json",
+        "sha256": "866244ed3fd0952f74af394f4d00d0fbed09a65722fd782a1d9029df7879b673"
+      },
+      "result": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-cohort-vslGqK/result.json",
+        "sha256": "a8beb839e01c0b099804cc8ee18c67374c8f1745bfdec6b77780467782e9eafe"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-cohort-vslGqK/suite.tap",
+        "sha256": "6f26572d2ab1428570d0f763be8aaa82ab63efd778d395f400416161ac89b722"
+      },
+      "count": 13
+    },
+    {
+      "group": "core",
+      "config": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/remaining-runtime-cases.json",
+        "sha256": "4e8a6dec427619d5cd31e41bb5aeb885a88a7dd508873d38fb2974104498b65b"
+      },
+      "result": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-cohort-XYanfA/result.json",
+        "sha256": "73ff2a224f26f4e6e1240936c065fd3aa59d6c5c22170c226aa86122b0a71da9"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-cohort-XYanfA/suite.tap",
+        "sha256": "9338684ddeafb113116011e90499b129d88faf116335f617db40322f2b0d0610"
+      },
+      "count": 14
+    },
+    {
+      "group": "local",
+      "config": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/current-optional-local.json",
+        "sha256": "ef45f06250c2dcd56f5e3b24dd702c5c3ab2248c4488909006a392e590c29e17"
+      },
+      "result": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-local-mNGHu9/result.json",
+        "sha256": "59b0bec017e956eac3a98f225725e2c5abe2a9cc78de3575a26a795cf8c4f8a7"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-local-mNGHu9/suite.tap",
+        "sha256": "489a5b53d440a7fa3cf1d7aaf877f2754073014fdfb008f255748a4b0f6aa17e"
+      },
+      "count": 4
+    },
+    {
+      "group": "artwork",
+      "config": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/current-optional-artwork.json",
+        "sha256": "4eff4b3064c0b1f9416760306e2a6de54beeb670fe9d0ef4ed4451e54885f836"
+      },
+      "result": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-artwork-7e22Xv/result.json",
+        "sha256": "dbc1bdf13eaae16133ef4ea0146bab95ff2b3cbadc265dcb61d3ff7071cb054f"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-artwork-7e22Xv/suite.tap",
+        "sha256": "1a87e9847f0b45d9ca066f0affc4260427ebd00e45e25d072513f0cf6d087b9a"
+      },
+      "count": 5
+    }
+  ],
+  "groups": {
+    "core": {
+      "cases": [
+        {
+          "path": "tests/user-raycast-appearance-runtime.test.ts",
+          "name": "view captures app appearance before import and a later launch gets the new snapshot",
+          "priorGroup": "core",
+          "sourceSha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90"
+        },
+        {
+          "path": "tests/user-raycast-appearance-runtime.test.ts",
+          "name": "no-view captures app appearance before import and a later launch gets the new snapshot",
+          "priorGroup": "core",
+          "sourceSha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90"
+        },
+        {
+          "path": "tests/user-raycast-appearance-runtime.test.ts",
+          "name": "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+          "priorGroup": "core",
+          "sourceSha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90"
+        },
+        {
+          "path": "tests/user-raycast-launch.test.ts",
+          "name": "selected view manual commands receive matching truthful SDK and top-level launch information",
+          "priorGroup": "core",
+          "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+        },
+        {
+          "path": "tests/user-raycast-launch.test.ts",
+          "name": "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+          "priorGroup": "core",
+          "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+        },
+        {
+          "path": "tests/user-raycast-launch.test.ts",
+          "name": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+          "priorGroup": "core",
+          "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+        },
+        {
+          "path": "tests/user-raycast-launch.test.ts",
+          "name": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+          "priorGroup": "core",
+          "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+        },
+        {
+          "path": "tests/user-raycast-open-with-runtime.test.ts",
+          "name": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+          "priorGroup": "core",
+          "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+        },
+        {
+          "path": "tests/user-raycast-open-with-runtime.test.ts",
+          "name": "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+          "priorGroup": "core",
+          "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+        },
+        {
+          "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+          "name": "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+          "priorGroup": "core",
+          "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+        },
+        {
+          "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+          "name": "child-only delayed choices initialize once and explicit defaults are used only when present",
+          "priorGroup": "core",
+          "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+        },
+        {
+          "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+          "name": "opt-in remembered values survive cold starts and remain isolated by extension and command",
+          "priorGroup": "core",
+          "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+        },
+        {
+          "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+          "name": "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+          "priorGroup": "core",
+          "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+        },
+        {
+          "path": "tests/user-raycast-appearance-runtime.test.ts",
+          "name": "an unavailable appearance remains explicit and malformed provider data never spawns a command",
+          "priorGroup": "core",
+          "sourceSha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90"
+        },
+        {
+          "path": "tests/user-raycast-launch.test.ts",
+          "name": "view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+          "priorGroup": "core",
+          "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+        },
+        {
+          "path": "tests/user-raycast-launch.test.ts",
+          "name": "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+          "priorGroup": "core",
+          "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+        },
+        {
+          "path": "tests/user-raycast-launch.test.ts",
+          "name": "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+          "priorGroup": "core",
+          "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+        },
+        {
+          "path": "tests/user-raycast-launch.test.ts",
+          "name": "rejected launch inputs never import a command or create support data and do not prevent a valid next launch",
+          "priorGroup": "core",
+          "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+        },
+        {
+          "path": "tests/user-raycast-open-with-runtime.test.ts",
+          "name": "Open With looks up web applications privately and opens only after an application is chosen",
+          "priorGroup": "core",
+          "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+        },
+        {
+          "path": "tests/user-raycast-open-with-runtime.test.ts",
+          "name": "empty and malformed app lists remain honest empty/error states without any native request",
+          "priorGroup": "core",
+          "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+        },
+        {
+          "path": "tests/user-raycast-open-with-runtime.test.ts",
+          "name": "large app lists page within the action limit and search the entire admitted collection",
+          "priorGroup": "core",
+          "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+        },
+        {
+          "path": "tests/user-raycast-open-with-runtime.test.ts",
+          "name": "Back discards a late lookup instead of reopening the chooser over the original screen",
+          "priorGroup": "core",
+          "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+        },
+        {
+          "path": "tests/user-raycast-open-with-runtime.test.ts",
+          "name": "owner close aborts pending chooser reads and refuses late application data",
+          "priorGroup": "core",
+          "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+        },
+        {
+          "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+          "name": "controlled values override defaults and async edits/searches retain ownership without native authority",
+          "priorGroup": "core",
+          "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+        },
+        {
+          "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+          "name": "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority",
+          "priorGroup": "core",
+          "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+        },
+        {
+          "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+          "name": "leaving the screen retires old dropdown handles and Back keeps the mounted selection",
+          "priorGroup": "core",
+          "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+        },
+        {
+          "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+          "name": "the approved collection choices scene flows through its child, Manager, and actual renderer",
+          "priorGroup": "core",
+          "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+        }
+      ],
+      "timeoutMs": 90000,
+      "wallLimitMs": 250000,
+      "env": {
+        "TOCKTEAM_OWNED_CHECK_ROOT": "<fresh-private-TMPDIR>"
+      }
+    },
+    "local": {
+      "cases": [
+        {
+          "path": "tests/raycast-compatibility-matrix.test.ts",
+          "name": "optional local research samples match pinned source and command blobs without executing them",
+          "priorGroup": "local",
+          "sourceSha256": "e5dd0a592901e35eae2a8a26c319b88b1add758a74364b453d614cb4ddbef6a7"
+        },
+        {
+          "path": "tests/tocktutor-graph-capture-handoff.test.ts",
+          "name": "the actual pinned Playwright CDP failure path creates and cleans only admitted artifacts",
+          "priorGroup": "local",
+          "sourceSha256": "cab8e17b306384214d226056e1c5b27b85e8f58c295bb874a48f652e870c8172"
+        },
+        {
+          "path": "tests/trusted-raycast-activation.test.ts",
+          "name": "Host activation remains live beyond fetch body timeout and disposal revokes it",
+          "priorGroup": "local",
+          "sourceSha256": "4353628f74a304ce64be5bc0ef2631b74ebc826fb431d767f8820568f3c1b099"
+        },
+        {
+          "path": "tests/trusted-raycast-package-contract.test.ts",
+          "name": "configured archive preserves all 35 source files and notice/dependency inventory",
+          "priorGroup": "local",
+          "sourceSha256": "cc3bf4423e1c4052ca992a1dce96fad2981a900eafd99a43cbe34a2f5c8b07e6"
+        }
+      ],
+      "timeoutMs": 345000,
+      "wallLimitMs": 480000,
+      "env": {
+        "RAYCAST_EXTENSION_SAMPLES": "/Users/taowang/research/launcher/raycast-extension-samples",
+        "TOCKTEAM_GRAPH_PLAYWRIGHT_MODULE": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+        "TRUSTED_RAYCAST_ARTIFACT_TAR": "/private/var/tmp/tockteam-0a3fbf12-bundled-action-suite-JadKYN/source/plugins/trusted-raycast/vendor/google-translate.tar",
+        "TRUSTED_RAYCAST_IDLE_TEST_MS": "305000"
+      },
+      "prerequisitePins": {
+        "playwrightPackageSha256": "fe3c6792e66cbf7277d6da6d744afe78db8cfa12138129b6eaa3a83cc1d2da37",
+        "trustedRaycastTarSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+      }
+    },
+    "artwork": {
+      "cases": [
+        {
+          "path": "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+          "name": "native menu artwork decodes and paints bounded pixels by appearance",
+          "priorGroup": "artwork",
+          "sourceSha256": "7f4e71e3ba798b5a66e2b3ced5b8d16ced664c3e6eb37c15f3b91dabca091483"
+        },
+        {
+          "path": "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+          "name": "fixed first-party SVG arcs Sink pixel coverage",
+          "priorGroup": "artwork",
+          "sourceSha256": "1ab0ba0675e9c141f5ec3241c83f4279ea03e406ad0f1a97948efd2d74fc9808"
+        },
+        {
+          "path": "tests/user-raycast-svg-curved-outline-native.test.ts",
+          "name": "opt-in fixed CoreGraphics path geometry is captured without rendering",
+          "priorGroup": "artwork",
+          "sourceSha256": "541dc1adb57e92a3daf8404cdf816e099f793134021005954ccef3d643f29a42"
+        },
+        {
+          "path": "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+          "name": "opt-in fixed first-party CoreGraphics fill coverage characterization",
+          "priorGroup": "artwork",
+          "sourceSha256": "8f497f80c701c2123ba7f4cf039c40144d86f48d91b24d68dafa89fa2eb9ef84"
+        },
+        {
+          "path": "tests/user-raycast-svg-text-render-native.test.ts",
+          "name": "first-party SVG text produces native pixels through the Host walker",
+          "priorGroup": "artwork",
+          "sourceSha256": "f06c566922b6aa2285b72dde0449d9395480f003da9f9ed88157a66d32206955"
+        }
+      ],
+      "timeoutMs": 90000,
+      "wallLimitMs": 250000,
+      "env": {
+        "TOCKTEAM_RAYCAST_ARTWORK_PIXELS_MODE": "run",
+        "TOCKTEAM_RAYCAST_ARCS_COVERAGE_MODE": "run",
+        "TOCKTEAM_RAYCAST_FIXED_NATIVE_GEOMETRY": "1",
+        "TOCKTEAM_RAYCAST_FIXED_NATIVE_COVERAGE_MODE": "run",
+        "TOCKTEAM_RAYCAST_TEXT_RENDER_MODE": "run"
+      }
+    }
+  },
+  "tests": 36
+}

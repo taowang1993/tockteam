@@ -5218,6 +5218,18 @@
         "sha256": "2869932fcdefc2bbd5a3d78487266ff6b08829ee779965d27eb21323bb11d594"
       },
       "observation": "Operator saw Color. One full-day Form Date edit reached the extension. The Color step timed out."
+    },
+    "bundled-action-opt-in-source-suite": {
+      "tier": "source",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/proof.json",
+        "sha256": "143127b962cea1b77fd5ba3b517abfff06a6363da076e45dbb1b11c50fa94200",
+        "bytes": 2212
+      },
+      "observation": "36 distinct default skips passed in their intended local environments."
     }
   },
   "clauses": [
@@ -17294,14 +17306,15 @@
       "platform": "macOS arm64",
       "receipts": [
         "signed-bundled-action-order",
-        "installed-bundled-action-order"
+        "installed-bundled-action-order",
+        "bundled-action-opt-in-source-suite"
       ],
       "normalInstalledLaunchVerified": true,
       "sourceTests": {
         "tests": 7656,
-        "pass": 7609,
+        "pass": 7645,
         "fail": 0,
-        "skipped": 47,
+        "skipped": 11,
         "heldFiles": 3,
         "rawDefault": {
           "tests": 7656,
@@ -17312,7 +17325,12 @@
           "todo": 0
         },
         "testFixtureRevision": "3fe067a98a5665af25c7464b6c2e93ac4366dec7",
-        "receipt": "installed-bundled-action-order"
+        "receipt": "installed-bundled-action-order",
+        "additionalTests": {
+          "path": ".beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/proof.json",
+          "sha256": "143127b962cea1b77fd5ba3b517abfff06a6363da076e45dbb1b11c50fa94200",
+          "bytes": 2212
+        }
       }
     },
     "installedCommandMatrix": {
@@ -17776,6 +17794,11 @@
         "path": ".beads/reports/2026-11-24-raycast-installed-bundled-action-order/proof.json",
         "sha256": "0d5bbe81c15ab540b79750715e3ea1a080c60672fe89028a3bf8eaf8f7762776",
         "bytes": 3513
+      },
+      "optionalSourceTests": {
+        "path": ".beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/proof.json",
+        "sha256": "143127b962cea1b77fd5ba3b517abfff06a6363da076e45dbb1b11c50fa94200",
+        "bytes": 2212
       }
     },
     "installedPublicImageValues": {

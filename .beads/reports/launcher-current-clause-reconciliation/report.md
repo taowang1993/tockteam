@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+Across the 0a3fbf12 source run and its rechecks, 7,645 distinct tests passed, 11 remained skipped and three files stayed held. [Current test results](../2026-11-24-raycast-bundled-action-opt-in-suite/report.md)
+
 The November 24 iPad session recorded one full-day date change after the operator saw Color. The Green selection and spoken VoiceOver checks remain open. [iPad session](../2026-11-24-raycast-ipad-keyboard-observation/report.md)
 
 The signed a8a7f128 installation verified file, HTTP and TCP streaming, HTTP cancellation, WebAssembly and subprocess retirement. Of 131 clauses, 112 have desktop observations and 107 have installed observations. [Installed results](../2026-11-24-raycast-installed-node-runtime/report.md)

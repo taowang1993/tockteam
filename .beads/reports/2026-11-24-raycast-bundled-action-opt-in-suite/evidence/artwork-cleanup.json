@@ -1,0 +1,24 @@
+{
+  "name": "artwork",
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-opt-in-suite/run-artwork-NSqMmt/result.json",
+  "resultSHA256": "c7f8ec35916130a3f528ed76d110db5d888e67e16a7e2c08ea8af066267f5342",
+  "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-opt-in-fixed-artwork-oxflTJ/session.json",
+  "digest": "3df4375a3c8a0566120c7cc85bef151125c3ab1c7989a84a2b7e69cc70b15776",
+  "actors": 43,
+  "counts": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "groupRetired": true,
+  "removed": "/private/var/tmp/tt-root.noindex-zs52Fg",
+  "entries": 1
+}

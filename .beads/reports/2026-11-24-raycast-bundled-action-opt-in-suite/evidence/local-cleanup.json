@@ -1,0 +1,24 @@
+{
+  "name": "local",
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-opt-in-suite/run-local-e5SNCu/result.json",
+  "resultSHA256": "475927ee18ab38ea2c4c99f136a6793daaa7618a649c27e659d42cf5e18f30e6",
+  "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-bundled-action-opt-in-fixed-local-TDyJJj/session.json",
+  "digest": "06e7202c212a4efdff4e17baac6750bda41a173c4d8188070e83d945ecfd99ad",
+  "actors": 97,
+  "counts": {
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "groupRetired": true,
+  "removed": "/private/var/tmp/tt-root.noindex-4ArFBS",
+  "entries": 1
+}

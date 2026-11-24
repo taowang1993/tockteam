@@ -1,0 +1,63 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "previousSourceReport": ".beads/reports/2026-11-24-raycast-installed-bundled-action-order/proof.json",
+  "previousDistinct": 7609,
+  "groups": [
+    {
+      "name": "core",
+      "passed": 27,
+      "actors": 81,
+      "retired": true,
+      "temporaryEntriesRemoved": 1594
+    },
+    {
+      "name": "artwork",
+      "passed": 5,
+      "actors": 43,
+      "retired": true,
+      "temporaryEntriesRemoved": 1
+    },
+    {
+      "name": "local",
+      "passed": 4,
+      "actors": 97,
+      "retired": true,
+      "temporaryEntriesRemoved": 1
+    }
+  ],
+  "additionalPasses": 36,
+  "total": 7656,
+  "distinctPassing": 7645,
+  "originalDefault": {
+    "tests": 7656,
+    "pass": 7603,
+    "fail": 4,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0
+  },
+  "remainingSkipped": [
+    "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+    "Linux trash deletion is bounded, home-derived, and no-follow",
+    "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+    "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+    "Linux trash deletion observes cancellation and does not leak descriptors",
+    "Linux trash deletion rejects a symlinked fixed directory",
+    "Linux Trash capability stays fail-closed when an open root is moved outside",
+    "foreground FilePicker mode rejects unsupported hosts before child spawn",
+    "a signal during successful consumer finalization cannot publish acceptance",
+    "configured unchanged component translates interactive input and revokes owner",
+    "the packaged macOS read helper and its bounded Host executor handle controlled data"
+  ],
+  "heldFiles": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "observedActorsByGroup": [
+    81,
+    43,
+    97
+  ],
+  "initialHarnessError": "An initial core runner misspelled its HOME binding. No test was launched in that attempt. The repaired runner preserved the real home and ran all three groups in separate temporary roots."
+}
