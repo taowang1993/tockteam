@@ -1,0 +1,26 @@
+{
+  "signedSource": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "source": [
+    {
+      "path": "plugins/skins/src/client/skin-controller.ts",
+      "sha256": "62379af494d9e6d8fa046dc55b068f13c064f55c5a1cea4dc5d7d78107e1c6c9"
+    },
+    {
+      "path": "plugins/skins/src/client/preferences-storage.ts",
+      "sha256": "aeb0055e2dc1a43ef2839186e2c6b8c23bef6e4c1fcd6bd96e73917ad686df85"
+    },
+    {
+      "path": "plugins/skins/src/preferences.ts",
+      "sha256": "98376559fc8d91cd4c3fa348397bc0300153bd74703c91ecf78d71403e2be579"
+    }
+  ],
+  "originalFailure": "Prepared theme seed bytes changed",
+  "confirmedFromOriginalResult": "1fbc08459faa39740265b256b199130606fcbde309282f6b7fb554f7d6b8c10a",
+  "migratedBytes": 66,
+  "migratedSha256": "da8dd451b99bcacd0598a3cf742c1aabdcfc996b0e34bc2f89ff1f1389dadd1e",
+  "cases": [
+    "exact prepared input and its unchanged runtime form",
+    "exact signed version-two migration only after startup",
+    "different theme, skin, and version all rejected"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "owned-public-source-review-observation/v1",
+  "identity": {
+    "extensionId": "kaomoji-search",
+    "command": "index",
+    "title": "Kaomoji Search",
+    "sourceKind": "public GitHub source lookup"
+  },
+  "success": true,
+  "steps": [
+    "fresh-empty-source-and-build-state",
+    "single-normal-fetch-public-source-click",
+    "source-summary-matches-staged-candidate-review-unchecked-build-disabled"
+  ],
+  "source": {
+    "title": "Kaomoji Search",
+    "extensionId": "kaomoji-search",
+    "command": "index",
+    "license": "MIT",
+    "files": 25,
+    "revision": "41c4399494d4546199e997f15b030c1c70545962",
+    "digest": "e10cdef3578d1bd7ae3e3b4e4f03e78eea36744b4e19f13b62cebcd06ca69f67",
+    "source": "https://github.com/raycast/extensions/tree/41c4399494d4546199e997f15b030c1c70545962/extensions/kaomoji-search"
+  },
+  "stagedCandidate": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-SE8gcK/transition.noindex/user-data/launcher/user-raycast-source/stage/candidate.json",
+    "bytes": 433,
+    "sha256": "e1d37f6f5ff88d60f398a9b47ba3acdbd86ad1a39ef4a906a7345b01cc8a7a48",
+    "mode": 384,
+    "observed": {
+      "extensionId": "kaomoji-search",
+      "command": "index",
+      "revision": "41c4399494d4546199e997f15b030c1c70545962",
+      "digest": "e10cdef3578d1bd7ae3e3b4e4f03e78eea36744b4e19f13b62cebcd06ca69f67",
+      "files": 25,
+      "source": "https://github.com/raycast/extensions/tree/41c4399494d4546199e997f15b030c1c70545962/extensions/kaomoji-search",
+      "title": "Kaomoji Search",
+      "license": "MIT"
+    }
+  },
+  "childrenBefore": [],
+  "childrenAfter": [],
+  "reviewChecked": false,
+  "buildDisabled": true,
+  "builtSummary": "No built extension selected.",
+  "screenshot": {
+    "filename": "public-source-review.png",
+    "bytes": 761996,
+    "sha256": "001a173b38ec899771e74e6f277c91ae957d1d86cfc414b6aedc4f33a4dd29a3"
+  },
+  "error": null,
+  "skinSeed": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-SE8gcK/transition.noindex/user-data/skins.json",
+    "sha256": "da8dd451b99bcacd0598a3cf742c1aabdcfc996b0e34bc2f89ff1f1389dadd1e",
+    "bytes": 66,
+    "uid": 501,
+    "mode": 384
+  }
+}

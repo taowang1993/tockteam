@@ -1,0 +1,50 @@
+{
+  "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "version": "0.1.14",
+  "packageReceipt": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+  "clause": 113,
+  "relatedApprovalClause": 114,
+  "source": {
+    "title": "Kaomoji Search",
+    "extensionId": "kaomoji-search",
+    "command": "index",
+    "license": "MIT",
+    "files": 25,
+    "revision": "41c4399494d4546199e997f15b030c1c70545962",
+    "digest": "e10cdef3578d1bd7ae3e3b4e4f03e78eea36744b4e19f13b62cebcd06ca69f67",
+    "source": "https://github.com/raycast/extensions/tree/41c4399494d4546199e997f15b030c1c70545962/extensions/kaomoji-search"
+  },
+  "stagedCandidateSHA256": "e1d37f6f5ff88d60f398a9b47ba3acdbd86ad1a39ef4a906a7345b01cc8a7a48",
+  "reviewChecked": false,
+  "buildDisabled": true,
+  "extensionWorkersObserved": 0,
+  "capture": {
+    "filename": "public-source-review.png",
+    "bytes": 761996,
+    "sha256": "001a173b38ec899771e74e6f277c91ae957d1d86cfc414b6aedc4f33a4dd29a3"
+  },
+  "pixels": [
+    3024,
+    1898
+  ],
+  "geometryEmulated": true,
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "focusedWindowCounts": [
+    0,
+    0
+  ],
+  "actors": 236,
+  "actorsRemaining": 0,
+  "disposableAppRemoved": true,
+  "profileEntriesRemoved": 1396,
+  "scope": "The installed launcher fetched public extension source, showed the declared license and source revision, and matched the staged digest. Approval, build, install and execution were outside this run.",
+  "firstAttempt": {
+    "stoppedBeforeSourceFetch": true,
+    "appNormalizedThemeVersion": 2,
+    "result": "1fbc08459faa39740265b256b199130606fcbde309282f6b7fb554f7d6b8c10a",
+    "cleanup": true
+  }
+}

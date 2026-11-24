@@ -1,0 +1,24 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-public-source-review-contract-diagnostic-theme/transition.noindex/result.json",
+  "resultSHA256": "1fbc08459faa39740265b256b199130606fcbde309282f6b7fb554f7d6b8c10a",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-installed-public-source-review-xW3DPl/session.json",
+  "outerSHA256": "7e5cfe4f095cb3ef9b7f700bb871dacd0e50e92fae574ed0e3993cff0e693bf1",
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 188,
+  "observedInside": 60,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1359,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-public-source-review-contract-diagnostic-theme/transition.noindex",
+  "images": [
+    "public-source-review-diagnostic.png"
+  ]
+}

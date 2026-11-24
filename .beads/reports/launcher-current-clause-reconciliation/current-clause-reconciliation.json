@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 114,
-    "clausesWithBoundInstalledScene": 109
+    "clausesWithBoundDesktopScene": 115,
+    "clausesWithBoundInstalledScene": 110
   },
   "sourceGate": {
     "merged": {
@@ -5259,6 +5259,23 @@
         "sha256": "0356575aeaa2b91462cf3e609ebd15aff24c8a70fcc0156cce1bc6edde9834fc"
       },
       "observation": "Two owned native Trash actions and their callbacks passed. The first Finder restoration was unconfirmed and the API batch was never started."
+    },
+    "installed-public-source-prepare-a8a7": {
+      "tier": "installed",
+      "status": "verified-in-listed-scenes",
+      "signedProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "clauses": [
+        113
+      ],
+      "relatedClauses": [
+        114
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-public-source-review/proof.json",
+        "bytes": 1676,
+        "sha256": "bfc63914d560a73fd352949d591635fde21034074c91c134b77f84fd276ed209"
+      },
+      "observation": "The installed launcher fetched public extension source, showed the declared license and source revision, and matched the staged digest. Approval, build, install and execution were outside this run."
     }
   },
   "clauses": [
@@ -13663,12 +13680,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-public-source-prepare-a8a7"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-public-source-prepare-a8a7"
+        ]
       },
       "otherReceipts": [],
       "exclusion": false,
@@ -13744,7 +13765,9 @@
         "status": "unverified-in-current-reconciliation",
         "receipts": []
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "installed-public-source-prepare-a8a7"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -17816,7 +17839,8 @@
           "installed-public-image-values-a8a7",
           "installed-loopback-node-runtime-a8a7",
           "installed-public-service-stubs-a8a7",
-          "installed-native-trash-current-and-legacy"
+          "installed-native-trash-current-and-legacy",
+          "installed-public-source-prepare-a8a7"
         ],
         "normalInstalledLaunchVerified": true,
         "sourceTests": {
@@ -17935,6 +17959,20 @@
       "confirmedRestorations": 0,
       "threeItemBatchStarted": false,
       "originalFolderPreserved": true
+    },
+    "installedPublicSource": {
+      "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-installed-public-source-review/proof.json",
+        "bytes": 1676,
+        "sha256": "bfc63914d560a73fd352949d591635fde21034074c91c134b77f84fd276ed209"
+      },
+      "sourceRevision": "41c4399494d4546199e997f15b030c1c70545962",
+      "sourceDigest": "e10cdef3578d1bd7ae3e3b4e4f03e78eea36744b4e19f13b62cebcd06ca69f67",
+      "files": 25,
+      "approved": false,
+      "built": false,
+      "extensionExecuted": false
     }
   }
 }

@@ -1,0 +1,24 @@
+{
+  "schema": "owned-public-source-review-observation/v1",
+  "identity": {
+    "extensionId": "kaomoji-search",
+    "command": "index",
+    "title": "Kaomoji Search",
+    "sourceKind": "public GitHub source lookup"
+  },
+  "success": false,
+  "steps": [],
+  "source": null,
+  "stagedCandidate": null,
+  "childrenBefore": null,
+  "childrenAfter": [],
+  "reviewChecked": null,
+  "buildDisabled": null,
+  "builtSummary": null,
+  "screenshot": {
+    "filename": "public-source-review-diagnostic.png",
+    "bytes": 679744,
+    "sha256": "99daef24a756bc1911b65cf0b631b84ed19dcb1a573ff932ffe5166509ccd772"
+  },
+  "error": "AssertionError [ERR_ASSERTION]: Prepared theme seed bytes changed\n+ actual - expected\n... Skipped lines\n\n+ Buffer(66) [Uint8Array] [\n- Buffer(50) [Uint8Array] [\n    123,\n    10,\n    32,\n    32,\n    34,\n...\n    34,\n+   44,\n    10,\n+   32,\n+   32,\n+   34,\n+   118,\n+   101,\n+   114,\n+   115,\n+   105,\n+   111,\n+   110,\n+   34,\n+   58,\n+   32,\n+   50,\n+   10,\n    125,\n    10\n  ]\n\n    at verifySkinSeed (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/public-source-review.noindex-z9Symr/observe-public-source.mjs:32:10)\n    at Object.observePublicSourceReview [as run] (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/public-source-review.noindex-z9Symr/observe-public-source.mjs:127:23)\n    at runFlow (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-public-source-review.mjs:1599:31)\n    at capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/runtime-installed-candidate/driver/raycast-packaged-public-source-review.mjs:1632:38)\n    at superviseMainDisplayCapture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-"
+}
