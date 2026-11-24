@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+The installed Mac app restored a saved native menu button without starting the extension. Disabling it through Settings closed the same handle. [Installed menu lifecycle](../2026-11-25-raycast-installed-saved-menu-retirement/report.md)
+
 Two installed bundled extensions displayed five common shortcuts with matching accessibility attributes. All six original values were previously verified in the signed runtime. [Installed shortcut menus](../2026-11-25-raycast-installed-bundled-shortcuts/report.md)
 
 The installed app removed only the selected extension’s credential file. A sibling using the same provider remained enabled and its original credentials reopened successfully. [Installed OAuth isolation](../2026-11-25-raycast-installed-oauth-custody/report.md)

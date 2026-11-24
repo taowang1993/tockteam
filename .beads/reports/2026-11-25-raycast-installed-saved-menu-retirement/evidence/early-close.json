@@ -1,0 +1,106 @@
+{
+  "cold": {
+    "handles": [
+      {
+        "id": 1,
+        "at": 1795560890967,
+        "phase": "pre-entry",
+        "updates": [
+          {
+            "startedAt": 1795560890967,
+            "completedAt": 1795560890970,
+            "title": "Saved Menu Disable Lifecycle",
+            "placeholder": true,
+            "rows": [
+              "Loading…"
+            ]
+          }
+        ],
+        "closes": []
+      }
+    ],
+    "callbacks": {
+      "click": 0,
+      "tracking": 0
+    }
+  },
+  "atDisable": {
+    "handles": [
+      {
+        "id": 1,
+        "at": 1795560890967,
+        "phase": "pre-entry",
+        "updates": [
+          {
+            "startedAt": 1795560890967,
+            "completedAt": 1795560890970,
+            "title": "Saved Menu Disable Lifecycle",
+            "placeholder": true,
+            "rows": [
+              "Loading…"
+            ]
+          }
+        ],
+        "closes": [
+          {
+            "startedAt": 1795560896933,
+            "phase": "disable-request-pending",
+            "mutationAction": "disable",
+            "mutationStatus": "pending",
+            "mutationInstallationId": "12bbc268e815ec3d63320c68e56f9918067e59b2348f83e425a4e44b6a698c83",
+            "mutationDigest": "bc97223e611ebfe92e8f18db241cc9bf4f488c5f4067ea45fcd90fdfa4d3cb42",
+            "completedAt": 1795560896934,
+            "returnedNormally": true
+          }
+        ]
+      }
+    ],
+    "callbacks": {
+      "click": 0,
+      "tracking": 0
+    },
+    "request": {
+      "index": 1,
+      "action": "disable",
+      "installationId": "12bbc268e815ec3d63320c68e56f9918067e59b2348f83e425a4e44b6a698c83",
+      "digest": "bc97223e611ebfe92e8f18db241cc9bf4f488c5f4067ea45fcd90fdfa4d3cb42",
+      "status": "pending",
+      "startedAt": 1795560896918,
+      "owner": {
+        "windowId": 2,
+        "contentsId": 3,
+        "url": "file:///Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DAp1D0/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html"
+      }
+    }
+  },
+  "observation": "The native close returned normally while the disable request was pending. The fixture had already read disabled status through the renderer. Its phase label anticipated a reply that had not arrived yet.",
+  "firstCompletedRun": false,
+  "rawHashes": {
+    "result": "101c64bc37130ae2735ac50bb74cc8c817962dba090a351dc4361528a84bbaf0",
+    "outer": "4d282bd471a63f53d95a7fa24be76a0ec1270e9806cb781b7cf1448524b887fd"
+  },
+  "cleanup": {
+    "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/installed-menu-disable-lifecycle-contract-diagnostic-pending/transition.noindex/result.json",
+    "resultSHA256": "101c64bc37130ae2735ac50bb74cc8c817962dba090a351dc4361528a84bbaf0",
+    "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/run-installed-menu-disable-lifecycle-xSXn2q/session.json",
+    "outerSHA256": "4d282bd471a63f53d95a7fa24be76a0ec1270e9806cb781b7cf1448524b887fd",
+    "checksPassed": false,
+    "cleanupPassed": true,
+    "terminal": {
+      "code": 1,
+      "signal": null
+    },
+    "ownedGroupRetired": true,
+    "observedActors": 212,
+    "observedInside": 66,
+    "remaining": 0,
+    "installedCopyRemoved": true,
+    "privateProfileRemoved": true,
+    "privateProfileEntries": 1357,
+    "outerTemporaryRemoved": true,
+    "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/installed-menu-disable-lifecycle-contract-diagnostic-pending/transition.noindex",
+    "images": [
+      "saved-menu-before-disable.png"
+    ]
+  }
+}

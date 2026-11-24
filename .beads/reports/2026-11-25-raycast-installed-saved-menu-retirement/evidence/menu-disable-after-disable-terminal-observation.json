@@ -1,0 +1,191 @@
+{
+  "schema": "installed-menu-disable-observation/v1",
+  "phase": "main-disable-attempt-terminal-fulfilled",
+  "capturedAt": "2026-11-24T23:09:24.301Z",
+  "observer": {
+    "nonce": "70831388c34f90ba4cac3fef0ecfb376ae3a2bd5a7315639",
+    "initializedAt": 1795561757193,
+    "process": {
+      "pid": 91141,
+      "executable": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-s8kkNO/transition.noindex/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+      "userData": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-s8kkNO/transition.noindex/user-data",
+      "home": "/Users/taowang"
+    },
+    "package": {
+      "asar": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-s8kkNO/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "asarSha256": "24da1724e81412da9fb1ad2109c77482c8369794266fd842a8ed0e74f43228f5",
+      "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-s8kkNO/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+      "nativeSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+      "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-s8kkNO/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar"
+    },
+    "policy": {
+      "useMockKeychain": true,
+      "mockKeychainIsFirstArgument": true,
+      "userDataIsolated": true,
+      "homePreserved": true,
+      "inactiveVisualProof": true,
+      "denyEffects": true,
+      "packagedSmoke": true,
+      "installedFirstUse": true,
+      "noToggle": true
+    },
+    "nativeModule": {
+      "loadCount": 1,
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-s8kkNO/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+      "exportTraits": {
+        "create": {
+          "valueType": "function",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "abiVersion": {
+          "valueType": "number",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "renderLauncherSymbol": {
+          "valueType": "function",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "launcherSymbolAbiVersion": {
+          "valueType": "number",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "renderLauncherArtwork": {
+          "valueType": "function",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "launcherArtworkAbiVersion": {
+          "valueType": "number",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "cancelLauncherIconJob": {
+          "valueType": "function",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "readSavedMenuBatch": {
+          "valueType": "function",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "readSavedMenuBatchWithRevisionCheck": {
+          "valueType": "function",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "startSavedMenuBatch": {
+          "valueType": "function",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        }
+      },
+      "abiVersion": 6,
+      "createCalls": [
+        {
+          "id": 1,
+          "at": 1795561757738,
+          "phase": "pre-entry",
+          "updates": [
+            {
+              "startedAt": 1795561757739,
+              "completedAt": 1795561757744,
+              "title": "Saved Menu Disable Lifecycle",
+              "placeholder": true,
+              "rows": [
+                "Loading…"
+              ]
+            }
+          ],
+          "closes": [
+            {
+              "startedAt": 1795561763409,
+              "phase": "disable-request-pending",
+              "mutationAction": "disable",
+              "mutationStatus": "pending",
+              "mutationInstallationId": "12bbc268e815ec3d63320c68e56f9918067e59b2348f83e425a4e44b6a698c83",
+              "mutationDigest": "f253d786f05ae0270bae78db4ceef259ab2bbda53e8e3ee86e1044ce1fbedd07",
+              "completedAt": 1795561763410,
+              "returnedNormally": true
+            }
+          ]
+        }
+      ]
+    },
+    "handles": [
+      {
+        "id": 1,
+        "at": 1795561757738,
+        "phase": "pre-entry",
+        "updates": [
+          {
+            "startedAt": 1795561757739,
+            "completedAt": 1795561757744,
+            "title": "Saved Menu Disable Lifecycle",
+            "placeholder": true,
+            "rows": [
+              "Loading…"
+            ]
+          }
+        ],
+        "closes": [
+          {
+            "startedAt": 1795561763409,
+            "phase": "disable-request-pending",
+            "mutationAction": "disable",
+            "mutationStatus": "pending",
+            "mutationInstallationId": "12bbc268e815ec3d63320c68e56f9918067e59b2348f83e425a4e44b6a698c83",
+            "mutationDigest": "f253d786f05ae0270bae78db4ceef259ab2bbda53e8e3ee86e1044ce1fbedd07",
+            "completedAt": 1795561763410,
+            "returnedNormally": true
+          }
+        ]
+      }
+    ],
+    "callbacks": {
+      "click": 0,
+      "tracking": 0
+    },
+    "mutation": {
+      "registrationInstalled": true,
+      "requestCount": 1,
+      "attempts": [
+        {
+          "index": 1,
+          "action": "disable",
+          "installationId": "12bbc268e815ec3d63320c68e56f9918067e59b2348f83e425a4e44b6a698c83",
+          "digest": "f253d786f05ae0270bae78db4ceef259ab2bbda53e8e3ee86e1044ce1fbedd07",
+          "status": "fulfilled",
+          "startedAt": 1795561763399,
+          "owner": {
+            "windowId": 2,
+            "contentsId": 3,
+            "url": "file:///Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-s8kkNO/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html"
+          },
+          "completedAt": 1795561764230,
+          "result": {
+            "selectedId": "12bbc268e815ec3d63320c68e56f9918067e59b2348f83e425a4e44b6a698c83",
+            "digest": "f253d786f05ae0270bae78db4ceef259ab2bbda53e8e3ee86e1044ce1fbedd07",
+            "installed": true,
+            "enabled": false
+          }
+        }
+      ]
+    },
+    "phase": "after-disable-request"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "cleanup": {
+    "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/installed-menu-disable-lifecycle-contract-diagnostic-observer/transition.noindex/result.json",
+    "resultSHA256": "1c038e5b83d6251d8cf7ca3aadb53b86b0c212ff2c45bc779aa69681cb1b30a2",
+    "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/run-installed-menu-disable-lifecycle-d6A5jG/session.json",
+    "outerSHA256": "b389e18c24d055c17a5d72f3c10a028244121e31affbde7ec6f0ca9a22fefc44",
+    "checksPassed": false,
+    "cleanupPassed": true,
+    "terminal": {
+      "code": 1,
+      "signal": null
+    },
+    "ownedGroupRetired": true,
+    "observedActors": 199,
+    "observedInside": 57,
+    "remaining": 0,
+    "installedCopyRemoved": true,
+    "privateProfileRemoved": true,
+    "privateProfileEntries": 1380,
+    "outerTemporaryRemoved": true,
+    "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/installed-menu-disable-lifecycle-contract-diagnostic-observer/transition.noindex",
+    "images": []
+  },
+  "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- true\n\n    at evaluateOwnedMain (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/driver/raycast-packaged-menu-disable-lifecycle-v3.mjs:1141:49)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at waitForNative (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/menu-disable-proof-scene.mjs:448:16)\n    at Object.runMenuDisableProof [as run] (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/menu-disable-proof-scene.mjs:461:23)\n    at capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/driver/raycast-packaged-menu-disable-lifecycle-v3.mjs:1632:32)\n    at superviseMainDisplayCapture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/build/source-export-cow/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/driver/raycast-packaged-menu-disable-lifecycle-v3.mjs:1254:5)",
+  "menuVerified": false
+}

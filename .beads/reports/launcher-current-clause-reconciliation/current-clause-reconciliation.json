@@ -68,7 +68,7 @@
       "acceptance-only": 5
     },
     "clausesWithBoundDesktopScene": 124,
-    "clausesWithBoundInstalledScene": 121
+    "clausesWithBoundInstalledScene": 123
   },
   "sourceGate": {
     "merged": {
@@ -5549,6 +5549,22 @@
       },
       "observation": "Two installed bundled commands displayed five original common shortcut values with matching accessibility attributes in three menus.",
       "limit": "The empty-query test did not display a translated result or its Copy shortcut. Physical keys and speech remain open."
+    },
+    "installed-saved-menu-cold-handle-and-disable": {
+      "tier": "installed",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [
+        98,
+        100
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-installed-saved-menu-retirement/proof.json",
+        "sha256": "e4efc0dba09863cf65dad3f7bb0fa713c10286405dd990af7736e142604935f2",
+        "bytes": 3435
+      },
+      "observation": "One saved native menu handle restored without a command child or import. Disabling the selected installation through Settings closed the handle before the IPC reply and no replacement was created.",
+      "limit": "No native menu opening or tracked item selection. Other teardown paths and physical keyboard or spoken VoiceOver acceptance remain open."
     }
   },
   "clauses": [
@@ -12594,12 +12610,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "saved-menu-earlier-appkit"
+          "saved-menu-earlier-appkit",
+          "installed-saved-menu-cold-handle-and-disable"
         ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-saved-menu-cold-handle-and-disable"
+        ]
       },
       "otherReceipts": [
         "saved-menu-catalog-generation",
@@ -12797,12 +12816,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "earlier-background-refresh"
+          "earlier-background-refresh",
+          "installed-saved-menu-cold-handle-and-disable"
         ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-saved-menu-cold-handle-and-disable"
+        ]
       },
       "otherReceipts": [
         "saved-menu-catalog-generation"
