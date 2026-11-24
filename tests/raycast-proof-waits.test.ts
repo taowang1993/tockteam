@@ -128,3 +128,34 @@ test('Host polling never borrows a longer supplied deadline beyond its eight-sec
   const rejected = assert.rejects(waitForHostFunction(page, () => true, undefined, 100000), /timed out/u)
   t.mock.timers.tick(8000); await rejected
 })
+
+test('Open With waits for a fresh response after earlier chooser navigation', async () => {
+  const path = new URL('user-raycast-open-with-proof.mjs', scripts)
+  const source = ts.createSourceFile(path.pathname, readFileSync(path, 'utf8'), ts.ScriptTarget.ES2024, true)
+  let initializer: string | undefined
+  const visit = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'settled') initializer = node.initializer?.getText(source)
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+  assert.ok(initializer)
+  const prior = { type: 'outcome', succeeded: true, message: '' }
+  const refused = { type: 'outcome', succeeded: false, message: 'Opening was refused.' }
+  const history = [prior, prior, prior]
+  const pending = { calls: 1, pending: true, messages: history }
+  const completed = { ...pending, pending: false, messages: [...history, refused] }
+  const frames = [
+    { ...pending, pending: false },
+    { ...completed, messages: [refused, prior, prior, refused] },
+    { ...completed, pending: true },
+    completed,
+  ]
+  let read = 0
+  const page: HostProofPage = { evaluate: async (callback, argument) => await callback(argument) }
+  const window = { fixtureProof: { snapshot: async () => frames[Math.min(read++, frames.length - 1)] } }
+  const settled = runInNewContext(`(${initializer})`, {
+    assert, page, window, outcomes: 0, waitForHostFunction, plan: { captureDeadline: Date.now() + 1500 },
+  }) as (succeeded: boolean, baseline: typeof pending) => Promise<void>
+  await settled(false, pending)
+  assert.equal(read, frames.length)
+})
