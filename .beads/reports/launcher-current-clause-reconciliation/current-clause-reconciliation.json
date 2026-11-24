@@ -67,8 +67,8 @@
       "explicit-exclusion": 3,
       "acceptance-only": 5
     },
-    "clausesWithBoundDesktopScene": 122,
-    "clausesWithBoundInstalledScene": 119
+    "clausesWithBoundDesktopScene": 123,
+    "clausesWithBoundInstalledScene": 120
   },
   "sourceGate": {
     "merged": {
@@ -5516,6 +5516,24 @@
       },
       "observation": "Closing a pending owner stopped its callback listener. A fresh command recovered synthetic tokens. Refused removal preserved them, authorized removal cleared them and uninstall removed the local credential state.",
       "limit": "Test codec and provider. Live Linear cleanup, provider revocation, actual Keychain and installed desktop OAuth stay open."
+    },
+    "installed-oauth-refusals-and-per-extension-uninstall": {
+      "tier": "installed",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [
+        107
+      ],
+      "relatedClauses": [
+        108
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-installed-oauth-custody/proof.json",
+        "sha256": "e1ef0d82dc9e1a66497554c04fe44c60e6b9a43d12cbbb23d5aa5a4b156d9868",
+        "bytes": 3404
+      },
+      "observation": "Three public credential operations reported a refusal without changing either credential file. Confirm Remove deleted only the selected installation and its file. The enabled sibling retained its original file and a fresh reader recovered its synthetic credentials.",
+      "limit": "Synthetic codec and host configured to refuse OS effects. Production Keychain, provider revocation and Linear cleanup diagnostics remain open."
     }
   },
   "clauses": [
@@ -13450,12 +13468,16 @@
         }
       ],
       "desktop": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-oauth-refusals-and-per-extension-uninstall"
+        ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-oauth-refusals-and-per-extension-uninstall"
+        ]
       },
       "otherReceipts": [
         "signed-oauth-owner-cancel-cold-recovery-and-removal"
@@ -13531,7 +13553,8 @@
         "receipts": []
       },
       "otherReceipts": [
-        "signed-oauth-owner-cancel-cold-recovery-and-removal"
+        "signed-oauth-owner-cancel-cold-recovery-and-removal",
+        "installed-oauth-refusals-and-per-extension-uninstall"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

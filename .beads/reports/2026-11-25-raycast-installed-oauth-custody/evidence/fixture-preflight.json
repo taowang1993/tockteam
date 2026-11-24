@@ -1,0 +1,32 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "primary": {
+    "extensionId": "oauth-custody-proof",
+    "command": "show",
+    "title": "OAuth Credential Custody Check",
+    "installationId": "3c265d6190d459f69454ce33cb8d9058f13c613447ffb894bd9cd3f5253d72cc",
+    "digest": "19eecad47c8ee08f12375816a2af1941d4eb8a7bf4179e19e9e8db7616e4259e"
+  },
+  "sibling": {
+    "extensionId": "oauth-custody-sibling",
+    "command": "show",
+    "title": "Sibling Credential Canary",
+    "installationId": "f93720c2ed6f122fa52dc3ec4ced9d7e818d61975a3a513f6ae16bbb3b4c9aab",
+    "digest": "1454bd36639e0576f7f75d7d476f0161bbc9060c4529cb4059beafdc9070c07b"
+  },
+  "command": "show",
+  "before": {
+    "filesDistinct": true,
+    "unchanged": true
+  },
+  "after": {
+    "removed": true,
+    "primaryFileAbsent": true,
+    "siblingBytesUnchanged": true,
+    "siblingColdReadMatched": true
+  },
+  "sourceSyntaxPasses": 2,
+  "appLaunches": 0,
+  "providerRequests": 0,
+  "tempRemoved": true
+}

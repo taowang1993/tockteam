@@ -1,0 +1,25 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-oauth-custody.noindex-BP8oQ051/installed-oauth-custody-completed/transition.noindex/result.json",
+  "resultSHA256": "b5a8741073d471a384463af42ff80b0e809707544312c8f077d3bfac6214411b",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-installed-oauth-custody-E3yCWj/session.json",
+  "outerSHA256": "e99b47d265e75929298793030ed40cea246779f41f23fcf375927b1263f80114",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 206,
+  "observedInside": 79,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1379,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-oauth-custody.noindex-BP8oQ051/installed-oauth-custody-completed/transition.noindex",
+  "images": [
+    "oauth-custody-primary-refusals.png",
+    "oauth-custody-primary-removed-sibling-preserved.png"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "packageSHA256": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+  "bundleSHA256": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+  "sourceOfInitialValues": "UserRaycastInstall.oauthTokens with a reversible synthetic codec for two independent test installations",
+  "installedExtensionCommands": 1,
+  "hostCredentialMode": "The installed host rejected OS credential access before constructing secure storage.",
+  "operations": {
+    "getTokens": "refused",
+    "setTokens": "refused",
+    "removeTokens": "refused",
+    "refusalMessage": "OAuth credentials are unavailable"
+  },
+  "sameProvider": "synthetic-shared-provider",
+  "beforeRemoval": {
+    "primaryUnchanged": true,
+    "siblingUnchanged": true
+  },
+  "afterRemoval": {
+    "primaryInstallationRemoved": true,
+    "primaryCredentialFileAbsent": true,
+    "siblingInstallationEnabled": true,
+    "siblingCredentialFileUnchanged": true,
+    "siblingColdReadMatched": true
+  },
+  "focusedWindowsAtCheckpoints": 0,
+  "captures": [
+    {
+      "file": "oauth-custody-primary-refusals.png",
+      "sha256": "6fcfac40387031de3cb6755202a7b149146463a55445e57466ae803673ab5422",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "file": "oauth-custody-primary-removed-sibling-preserved.png",
+      "sha256": "f62b986e46d7352b18461c878b3db28e9fd0e951cfa9702864327370205b6827",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "raw": {
+    "installed": "b5a8741073d471a384463af42ff80b0e809707544312c8f077d3bfac6214411b",
+    "outer": "e99b47d265e75929298793030ed40cea246779f41f23fcf375927b1263f80114"
+  },
+  "cleanup": {
+    "normalExit": true,
+    "observedInside": 79,
+    "observedProcesses": 206,
+    "remaining": 0,
+    "appRemoved": true,
+    "profileRemoved": true
+  },
+  "limits": [
+    "The fresh reader used the test codec. macOS Keychain behavior and live provider authorization and revocation remain unverified.",
+    "The public SDK refusal preceded secure storage access. Linear cleanup codes and warnings were outside this check.",
+    "The Settings screenshot shows Confirm Remove while the interface was updating. Catalog and storage readbacks establish the completed removal."
+  ],
+  "evidence": {
+    "evidence/cleanup.json": {
+      "bytes": 1213,
+      "sha256": "bb3e4cf7bc68d66d002e0f5e3cacc119a553b756487bb65fb4aa3c0f90335c27"
+    },
+    "evidence/fixture-preflight.json": {
+      "bytes": 987,
+      "sha256": "18fbd0b65fb92b4438377993ec788bcc1d2eb2397846be18afad63c667779c23"
+    },
+    "evidence/credential-observations.json": {
+      "bytes": 3517,
+      "sha256": "d6e861579da34a6ced8e655c9b7df65f5baf8bd0dea4297701b9aa810e0d0479"
+    },
+    "images/oauth-custody-primary-refusals.png": {
+      "bytes": 487332,
+      "sha256": "6fcfac40387031de3cb6755202a7b149146463a55445e57466ae803673ab5422"
+    },
+    "images/oauth-custody-primary-removed-sibling-preserved.png": {
+      "bytes": 732033,
+      "sha256": "f62b986e46d7352b18461c878b3db28e9fd0e951cfa9702864327370205b6827"
+    },
+    "evidence/installed-run.gz": {
+      "bytes": 7301,
+      "sha256": "0c609397abfad9f390073087b73a67e2d896a1432f72c1e4fbc2b2db4f57afab"
+    },
+    "evidence/observed-processes.gz": {
+      "bytes": 2778,
+      "sha256": "93e88558329965fd50de7512d45dd0d5badec525f8494d31c0b7152c7d048712"
+    }
+  }
+}
