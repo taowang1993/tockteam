@@ -179,21 +179,83 @@ export async function openKeyboardSessionCommand({ page, fixtures, phase, active
     runnerSentGlobalKeyboardInput: false, childWitnesses: children })
 }
 
-export async function waitForKeyboardSessionSelections({ page, phase, activeChildren, signal, childWitnesses, waitMs = 20 * 60_000 }) {
-  assert.ok(Number.isSafeInteger(waitMs) && waitMs > 0 && waitMs <= 20 * 60_000)
-  const waitForStatus = async (pattern, stage) => {
-    signal.throwIfAborted()
-    await page.waitForFunction(value => [...document.querySelectorAll('form *')]
-      .some(element => element.childElementCount === 0 && (element.textContent ?? '').includes(value)), pattern, { timeout: waitMs })
-    signal.throwIfAborted()
-    phase(stage)
-  }
+export async function waitForKeyboardSessionSelections({ page, phase, activeChildren, signal, childWitnesses,
+  waitMs = 20 * 60_000, sessionId, normalQuit, onObservation }) {
+  assert.ok(Number.isSafeInteger(waitMs) && waitMs > 0 && waitMs <= 30 * 60_000)
+  const choices = [
+    { key: 'dropdown', text: 'Green Search Yes · Green Selected Yes', stage: 'keyboard-session-dropdown-selection-observed', message: 'The Green choice is recorded.' },
+    { key: 'tags', text: 'Red Removed · Blue Present', stage: 'keyboard-session-tag-selection-observed', message: 'The tag choices are recorded.' },
+  ]
+  signal.throwIfAborted()
   assert.deepEqual(activeChildren(), childWitnesses, 'Keyboard command child changed before operator input')
-  await waitForStatus('Green Search Yes · Green Selected Yes', 'keyboard-session-dropdown-selection-observed')
-  await waitForStatus('Red Removed · Blue Present', 'keyboard-session-tag-selection-observed')
-  assert.deepEqual(activeChildren(), childWitnesses, 'Keyboard command child changed during operator input')
-  return Object.freeze({ statuses: ['Green Search Yes · Green Selected Yes', 'Red Removed · Blue Present'],
-    runnerSentGlobalKeyboardInput: false, voiceOverSpeechObservedByRunner: false, physicalKeypressObservedByRunner: false })
+  const watch = async choice => {
+    try {
+      await page.waitForFunction(expected => {
+        const text = typeof expected === 'string' ? expected : expected.text
+        return [...document.querySelectorAll('form')].some(form => {
+          const leaves = [...form.querySelectorAll('*')].filter(element => !element.childElementCount)
+            .map(element => (element.textContent ?? '').trim())
+          return (typeof expected === 'string' || leaves.includes(expected.sessionId))
+            && leaves.some(value => value.includes(text))
+        })
+      }, sessionId ? { text: choice.text, sessionId } : choice.text, { timeout: waitMs })
+    } catch (error) {
+      signal.throwIfAborted()
+      if (page.isClosed?.()) return false
+      throw error
+    }
+    signal.throwIfAborted()
+    const children = activeChildren()
+    if (children.length === 0 && sessionId && normalQuit) {
+      // The frame reported this exact session before its child retired. The retained Main exit confirms the quit.
+      assert.deepEqual(await normalQuit, { code: 0, signal: null })
+    } else {
+      assert.deepEqual(children, childWitnesses, 'Keyboard command child changed during operator input')
+    }
+    phase(choice.stage, choice.message)
+    return true
+  }
+  const results = await Promise.allSettled(choices.map(watch))
+  const checks = {}, errors = {}, statuses = []
+  for (const [index, choice] of choices.entries()) {
+    const result = results[index]
+    checks[choice.key] = result.status === 'fulfilled' && result.value
+    if (checks[choice.key]) statuses.push(choice.text)
+    if (result.status === 'rejected') errors[choice.key] = String(result.reason).slice(0, 512)
+  }
+  const observation = Object.freeze({ statuses, pickerChecks: Object.freeze(checks), errors: Object.freeze(errors),
+    allPickerChecksPassed: statuses.length === choices.length, runnerSentGlobalKeyboardInput: false,
+    voiceOverSpeechObservedByRunner: false, physicalKeypressObservedByRunner: false })
+  onObservation?.(observation)
+  const failure = results.find(result => result.status === 'rejected')
+  if (failure) throw failure.reason
+  return observation
+}
+
+export async function observeKeyboardSessionUntilQuit({ fixtures, waitForQuit, report, ...selectionOptions }) {
+  const { sessionId } = readKeyboardSessionProgress(fixtures)
+  const normalQuit = waitForQuit()
+  report.flow = { children: [...selectionOptions.childWitnesses], statuses: [] }
+  const observing = waitForKeyboardSessionSelections({
+    ...selectionOptions, sessionId, normalQuit,
+    onObservation: observation => {
+      report.operatorObservation = observation
+      report.flow.statuses = observation.statuses
+    },
+  }).catch(error => { report.selectionObservationError = String(error).slice(0, 512) })
+  let exit
+  try {
+    exit = await normalQuit
+  } finally {
+    // The runner removes the private profile after shutdown, including on a partial run.
+    try {
+      const progress = readKeyboardSessionProgress(fixtures)
+      assert.equal(progress.sessionId, sessionId, 'Keyboard session changed before its final readback')
+      report.progress = progress
+    } catch (error) { report.progressReadError = String(error).slice(0, 512) }
+  }
+  await observing
+  return exit
 }
 
 export function readKeyboardSessionProgress(fixtures) {
@@ -239,12 +301,14 @@ export function readKeyboardSessionProgress(fixtures) {
   assert.deepEqual(Object.keys(value.flags).sort(), [...flagKeys].sort())
   for (const count of Object.values(value.counts)) assert.ok(Number.isSafeInteger(count) && count >= 0 && count <= 999999)
   for (const flag of Object.values(value.flags)) assert.equal(typeof flag, 'boolean')
-  assert.ok(value.counts.dropdownSearches >= 1 && value.counts.dropdownChanges >= 1 && value.flags.dropdownGreenSearchSeen
-    && value.flags.dropdownSelectionKnown && value.flags.dropdownGreenSelected)
-  assert.ok(value.counts.tagChanges >= 2 && value.flags.tagSelectionKnown && !value.flags.tagHasRed && value.flags.tagHasBlue)
   const { counts, flags } = value
+  const pickerChecks = Object.freeze({
+    dropdown: counts.dropdownSearches >= 1 && counts.dropdownChanges >= 1 && flags.dropdownGreenSearchSeen
+      && flags.dropdownSelectionKnown && flags.dropdownGreenSelected,
+    tags: counts.tagChanges >= 2 && flags.tagSelectionKnown && !flags.tagHasRed && flags.tagHasBlue,
+  })
   const callbackChecks = Object.freeze({
-    dropdownAndTags: true,
+    dropdownAndTags: pickerChecks.dropdown && pickerChecks.tags,
     search: counts.searchChoices >= 1,
     bothToastActions: counts.toastPrimary >= 1 && counts.toastSecondary >= 1 && counts.toastCallsReturned >= 2,
     twoDismissalResponses: counts.confirmationRequests >= 2 && counts.confirmationResponses >= 2 && counts.confirmationDismissed >= 2,
@@ -252,6 +316,6 @@ export function readKeyboardSessionProgress(fixtures) {
     actionDate: counts.actionDateChanges >= 1 && flags.actionDateKindKnown && !flags.actionDateFullDay,
   })
   return Object.freeze({ sessionId: value.sessionId, counts: Object.freeze(value.counts), flags: Object.freeze(value.flags),
-    callbackChecks, allCallbackChecksPassed: Object.values(callbackChecks).every(Boolean),
+    pickerChecks, callbackChecks, allCallbackChecksPassed: Object.values(callbackChecks).every(Boolean),
     runnerSentGlobalKeyboardInput: false, voiceOverSpeechObservedByRunner: false, physicalKeypressObservedByRunner: false })
 }

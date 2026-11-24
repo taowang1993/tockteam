@@ -585,7 +585,7 @@ async function main(){
     'keyboard-session': {label:'Keyboard and VoiceOver Check',reportKey:'keyboardSession',checkpoint:'afterKeyboardSession',singleDisposableInstall:true,
       load:()=>import('./raycast-owned-keyboard-session-proof-scene.mjs').then(scene=>({
         prepare:(fixture,userData)=>scene.prepareKeyboardSessionProof(fixture,userData,keyboardSessionInputSnapshot),
-        verify:scene.verifyPreparedKeyboardSessionProof,open:scene.openKeyboardSessionCommand,wait:scene.waitForKeyboardSessionSelections,readProgress:scene.readKeyboardSessionProgress,
+        verify:scene.verifyPreparedKeyboardSessionProof,open:scene.openKeyboardSessionCommand,observeUntilQuit:scene.observeKeyboardSessionUntilQuit,
       }))},
     'owned-application-open': {label:'Owned Application Opening',reportKey:'ownedApplicationOpen',checkpoint:'afterOwnedApplicationOpen',singleDisposableInstall:true,
       load:()=>import('./raycast-owned-application-open-proof-scene.mjs').then(scene=>({
@@ -1604,8 +1604,6 @@ async function main(){
         ]
         phase('keyboard-session-operator-actions-required',commandReport.operatorActions.join(' '))
         console.log(JSON.stringify({phase:'keyboard-session-operator-actions-required',scene:'keyboard-session',actions:commandReport.operatorActions,runnerSentGlobalKeyboardInput:false}))
-        commandReport.operatorObservation=await proof.wait({page,phase,activeChildren,signal,childWitnesses:commandReport.commandOpening.childWitnesses})
-        commandReport.flow={children:commandReport.commandOpening.childWitnesses,statuses:commandReport.operatorObservation.statuses}
       }else commandReport.flow=await runFlow()
       if(ownedApplicationOpenOnly){
         ownedViewer.quit();commandReport.viewerNormalExit=await waitForAppExit(ownedViewerChild,signal,10000)
@@ -1617,14 +1615,22 @@ async function main(){
       const exit=appExits.get(child)
       if(preferencePickersOnly||keyboardSessionOnly){
         phase(keyboardSessionOnly?'keyboard-session-await-normal-quit':'preference-picker-await-normal-quit',keyboardSessionOnly
-          ?'The Dropdown and TagPicker choices are recorded. Finish the search, notification, confirmation and date steps, then quit the temporary app normally.'
+          ?'Quit the temporary app when you finish or want to stop. The recorder will save the steps completed in this session.'
           :'The choices and SDK readback are complete. Quit the temporary TockTeam app normally.')
-        const normalExit=await waitForAppExit(child,signal,Math.max(1,Math.min(deadline-Date.now(),1800000)))
+        const waitMs=Math.max(1,Math.min(deadline-Date.now(),1800000))
+        const waitForQuit=()=>waitForAppExit(child,signal,waitMs)
+        const normalExit=keyboardSessionOnly
+          ?await proof.observeUntilQuit({page,phase,activeChildren,signal,fixtures,report:commandReport,
+            childWitnesses:commandReport.commandOpening.childWitnesses,waitMs,waitForQuit})
+          :await waitForQuit()
+        session.normalExit=normalExit
         await shutdown(session,normalExit)
         if(keyboardSessionOnly){
-          commandReport.progress=proof.readProgress(fixtures)
+          assert.ok(commandReport.progress,commandReport.progressReadError)
+          assert.ok(commandReport.operatorObservation,commandReport.selectionObservationError)
           const missing=Object.entries(commandReport.progress.callbackChecks).filter(([,passed])=>!passed).map(([name])=>name)
-          assert.equal(missing.length,0,'Keyboard session callbacks still pending: '+missing.join(', '))
+          if(!commandReport.operatorObservation.allPickerChecksPassed)missing.push('visible picker results')
+          assert.equal(missing.length,0,'Keyboard session checks still pending: '+missing.join(', '))
         }
       }else await shutdown(session)
       session.normalExit=await exit

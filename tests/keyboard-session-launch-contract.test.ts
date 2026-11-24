@@ -5,6 +5,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { syncBuiltinESMExports } from 'node:module'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
+import { runInNewContext } from 'node:vm'
 import { hasOwnedChildRetired } from '../src/user-raycast-process.ts'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { createUserRaycastLauncherSearch } from '../src/user-raycast-launcher-search.ts'
@@ -34,6 +35,75 @@ const options = {
   preserveHome: true,
   flag: '--tockteam-launcher-installed-smoke',
   env: { TOCKTEAM_INSTALLED_SMOKE: '1' },
+}
+
+const partialKeyboardCounts = Object.freeze({
+  searchChoices: 0,
+  toastRequests: 0,
+  toastCallsReturned: 0,
+  toastPrimary: 0,
+  toastSecondary: 0,
+  confirmationRequests: 0,
+  confirmationResponses: 0,
+  confirmationConfirmed: 0,
+  confirmationDismissed: 0,
+  formDateChanges: 1,
+  formDateSubmissions: 0,
+  actionDateChanges: 0,
+  dropdownSearches: 0,
+  dropdownChanges: 0,
+  tagChanges: 0,
+})
+const partialKeyboardFlags = Object.freeze({
+  formDateKindKnown: true,
+  formDateFullDay: true,
+  actionDateKindKnown: false,
+  actionDateFullDay: false,
+  dropdownGreenSearchSeen: false,
+  dropdownSelectionKnown: false,
+  dropdownGreenSelected: false,
+  tagSelectionKnown: false,
+  tagHasRed: false,
+  tagHasBlue: false,
+})
+
+async function writeKeyboardProgressFixture(
+  supportPath: string,
+  sessionId: string,
+  countOverrides: Partial<Record<keyof typeof partialKeyboardCounts, number>> = {},
+  flagOverrides: Partial<Record<keyof typeof partialKeyboardFlags, boolean>> = {},
+) {
+  const directory = join(supportPath, 'keyboard-voiceover-sessions')
+  await mkdir(directory, { mode: 0o700 })
+  const progressPath = join(directory, `session-${sessionId}.json`)
+  const counts = { ...partialKeyboardCounts, ...countOverrides }
+  const flags = { ...partialKeyboardFlags, ...flagOverrides }
+  await writeFile(progressPath, JSON.stringify({ schema: keyboardScene.KEYBOARD_SESSION_PROGRESS_SCHEMA, sessionId, counts, flags }), { mode: 0o600 })
+  return { progressPath, counts, flags }
+}
+
+function evaluateSessionStatusPredicate(
+  predicate: (argument: { text: string; sessionId: string }) => boolean,
+  argument: { text: string; sessionId: string },
+  displayedSessionId: string,
+) {
+  const form = {
+    querySelectorAll(selector: string) {
+      assert.equal(selector, '*')
+      return [
+        { childElementCount: 0, textContent: 'Progress Session' },
+        { childElementCount: 0, textContent: displayedSessionId },
+        { childElementCount: 0, textContent: argument.text },
+      ]
+    },
+  }
+  const document = {
+    querySelectorAll(selector: string) {
+      assert.equal(selector, 'form')
+      return [form]
+    },
+  }
+  return runInNewContext(`(${predicate.toString()})(argument)`, { argument, document }) as boolean
 }
 
 test('keyboard session gets a dedicated foreground, preserved-HOME launch contract', () => {
@@ -169,6 +239,42 @@ test('the saved picker choices cannot qualify missing search, Toast, confirmatio
   assert.equal(complete.voiceOverSpeechObservedByRunner, false)
 })
 
+test('partial progress preserves a full-day Form Date edit without claiming the unfinished picker or submission steps', { skip: process.platform !== 'darwin' }, async t => {
+  const supportPath = await mkdtemp('/private/tmp/keyboard-session-partial.noindex-')
+  t.after(() => rm(supportPath, { recursive: true, force: true }))
+  const sessionId = '13d8d6fa-d2b1-44e3-9e0c-18ec9aef39a1'
+  const { counts } = await writeKeyboardProgressFixture(supportPath, sessionId, {
+    searchChoices: 1,
+    toastRequests: 2,
+    toastCallsReturned: 2,
+    toastPrimary: 1,
+    toastSecondary: 1,
+    confirmationRequests: 2,
+    confirmationResponses: 2,
+    confirmationConfirmed: 0,
+    confirmationDismissed: 2,
+    actionDateChanges: 1,
+  }, {
+    actionDateKindKnown: true,
+    actionDateFullDay: false,
+  })
+
+  const progress = keyboardScene.readKeyboardSessionProgress({ supportPath })
+  assert.deepEqual(progress.counts, counts)
+  assert.deepEqual(progress.pickerChecks, { dropdown: false, tags: false })
+  assert.deepEqual(progress.callbackChecks, {
+    dropdownAndTags: false,
+    search: true,
+    bothToastActions: true,
+    twoDismissalResponses: true,
+    formDate: false,
+    actionDate: true,
+  })
+  assert.equal(progress.allCallbackChecksPassed, false)
+  assert.equal(progress.physicalKeypressObservedByRunner, false)
+  assert.equal(progress.voiceOverSpeechObservedByRunner, false)
+})
+
 test('the admitted Electron argv keeps mock keychain first and the new proof flag exact', () => {
   assert.equal(LAUNCHER_INSTALLED_FIRST_USE_FLAG, '--tockteam-launcher-installed-first-use-smoke')
   assert.deepEqual([LAUNCHER_INSTALLED_FIRST_USE_FLAG, LAUNCHER_OWNED_KEYBOARD_SESSION_PROOF_FLAG], [
@@ -289,6 +395,7 @@ test('keyboard session reports each selection only after its visible result arri
   const dropdown = Promise.withResolvers<void>()
   const tagWaitStarted = Promise.withResolvers<void>()
   const tag = Promise.withResolvers<void>()
+  const dropdownObserved = Promise.withResolvers<void>()
   const events: string[] = []
   const childWitnesses = ['owned-keyboard-child']
   const waiting = keyboardScene.waitForKeyboardSessionSelections({
@@ -300,14 +407,18 @@ test('keyboard session reports each selection only after its visible result arri
         return tag.promise
       },
     },
-    phase: (name: string) => events.push(name),
+    phase(name: string) {
+      events.push(name)
+      if (name === 'keyboard-session-dropdown-selection-observed') dropdownObserved.resolve()
+    },
     activeChildren: () => childWitnesses,
     childWitnesses,
     signal: new AbortController().signal,
   })
+  await tagWaitStarted.promise
   const atStart = [...events]
   dropdown.resolve()
-  await tagWaitStarted.promise
+  await dropdownObserved.promise
   const afterDropdown = [...events]
   const timedOut = assert.rejects(waiting, /tag selection timed out/)
   tag.reject(new Error('tag selection timed out'))
@@ -315,6 +426,214 @@ test('keyboard session reports each selection only after its visible result arri
   assert.deepEqual(atStart, [])
   assert.deepEqual(afterDropdown, ['keyboard-session-dropdown-selection-observed'])
   assert.deepEqual(events, afterDropdown, 'A timed-out tag choice has no observation')
+})
+
+test('a visible Tags result is retained when the window closes before Color is observed', async () => {
+  const color = Promise.withResolvers<void>()
+  const tags = Promise.withResolvers<void>()
+  const tagsObserved = Promise.withResolvers<void>()
+  const requested: string[] = []
+  const phases: string[] = []
+  let closed = false
+  let liveChildren = ['owned-keyboard-child']
+  const page = {
+    isClosed: () => closed,
+    async waitForFunction(_predicate: unknown, expectedText: string) {
+      requested.push(expectedText)
+      if (expectedText === 'Green Search Yes · Green Selected Yes') return color.promise
+      assert.equal(expectedText, 'Red Removed · Blue Present')
+      return tags.promise
+    },
+  }
+  const waiting = keyboardScene.waitForKeyboardSessionSelections({
+    page,
+    phase(name: string) {
+      phases.push(name)
+      if (name === 'keyboard-session-tag-selection-observed') tagsObserved.resolve()
+    },
+    activeChildren: () => liveChildren,
+    childWitnesses: ['owned-keyboard-child'],
+    signal: new AbortController().signal,
+  })
+
+  assert.deepEqual(requested.sort(), ['Green Search Yes · Green Selected Yes', 'Red Removed · Blue Present'])
+  tags.resolve()
+  await tagsObserved.promise
+  assert.deepEqual(phases, ['keyboard-session-tag-selection-observed'])
+  assert.equal(closed, false)
+
+  // This is only a read-side wait observation: no keyboard or callback is synthesized.
+  closed = true
+  liveChildren = []
+  color.reject(new Error('Target closed before Color result appeared'))
+  const result = await waiting
+  assert.deepEqual(result.pickerChecks, { dropdown: false, tags: true })
+  assert.equal(result.allPickerChecksPassed, false)
+  assert.deepEqual(phases, ['keyboard-session-tag-selection-observed'])
+  assert.equal(result.runnerSentGlobalKeyboardInput, false)
+  assert.equal(result.physicalKeypressObservedByRunner, false)
+  assert.equal(result.voiceOverSpeechObservedByRunner, false)
+})
+
+test('normal quit publishes authenticated partial progress without promoting unfinished keyboard checks', { skip: process.platform !== 'darwin' }, async t => {
+  const supportPath = await mkdtemp('/private/tmp/keyboard-session-quit-partial.noindex-')
+  t.after(() => rm(supportPath, { recursive: true, force: true }))
+  const sessionId = '214de12e-4e40-4f37-b47f-efc00f38a3c5'
+  const { counts, flags } = await writeKeyboardProgressFixture(supportPath, sessionId,
+    { tagChanges: 2 }, { tagSelectionKnown: true, tagHasRed: false, tagHasBlue: true })
+
+  const color = Promise.withResolvers<void>()
+  const tags = Promise.withResolvers<void>()
+  const quit = Promise.withResolvers<{ code: number; signal: null }>()
+  const requested: Array<{ text: string; sessionId: string }> = []
+  let tagPredicateMatched = false
+  let closed = false
+  let liveChildren = ['owned-keyboard-child']
+  const report: {
+    progress?: ReturnType<typeof keyboardScene.readKeyboardSessionProgress>
+    operatorObservation?: Awaited<ReturnType<typeof keyboardScene.waitForKeyboardSessionSelections>>
+    flow?: { children: string[]; statuses: string[] }
+  } = {}
+  const waiting = keyboardScene.observeKeyboardSessionUntilQuit({
+    page: {
+      isClosed: () => closed,
+      async waitForFunction(predicate: (argument: { text: string; sessionId: string }) => boolean,
+        expected: { text: string; sessionId: string }) {
+        assert.equal(expected.sessionId, sessionId)
+        requested.push(expected)
+        if (expected.text === 'Green Search Yes · Green Selected Yes') return color.promise
+        assert.equal(expected.text, 'Red Removed · Blue Present')
+        assert.equal(evaluateSessionStatusPredicate(predicate, expected, sessionId), true)
+        tagPredicateMatched = true
+        return tags.promise
+      },
+    },
+    fixtures: { supportPath },
+    phase: () => {},
+    activeChildren: () => liveChildren,
+    signal: new AbortController().signal,
+    childWitnesses: ['owned-keyboard-child'],
+    waitForQuit: () => quit.promise,
+    report,
+    waitMs: 250,
+  })
+
+  assert.deepEqual(requested.sort((left, right) => left.text.localeCompare(right.text)), [
+    { text: 'Green Search Yes · Green Selected Yes', sessionId },
+    { text: 'Red Removed · Blue Present', sessionId },
+  ].sort((left, right) => left.text.localeCompare(right.text)))
+  assert.equal(tagPredicateMatched, true)
+  closed = true
+  liveChildren = []
+  tags.resolve()
+  color.reject(new Error('Target closed before Color result appeared'))
+  quit.resolve({ code: 0, signal: null })
+  const outcome = await waiting
+
+  assert.deepEqual(outcome, { code: 0, signal: null })
+  assert.ok(report.progress)
+  assert.ok(report.operatorObservation)
+  assert.ok(report.flow)
+  assert.deepEqual(report.progress.counts, counts)
+  assert.deepEqual(report.progress.flags, flags)
+  assert.deepEqual(report.progress.pickerChecks, { dropdown: false, tags: true })
+  assert.equal(report.progress.allCallbackChecksPassed, false)
+  assert.deepEqual(report.operatorObservation.pickerChecks, { dropdown: false, tags: true })
+  assert.equal(report.operatorObservation.allPickerChecksPassed, false)
+  assert.deepEqual(report.operatorObservation.statuses, ['Red Removed · Blue Present'])
+  assert.deepEqual(report.flow.children, ['owned-keyboard-child'])
+  assert.deepEqual(report.flow.statuses, ['Red Removed · Blue Present'])
+  assert.equal(report.operatorObservation.physicalKeypressObservedByRunner, false)
+  assert.equal(report.operatorObservation.voiceOverSpeechObservedByRunner, false)
+})
+
+test('normal quit retains the Tag observation when Color times out on the same session', { skip: process.platform !== 'darwin' }, async t => {
+  const supportPath = await mkdtemp('/private/tmp/keyboard-session-tag-before-color.noindex-')
+  t.after(() => rm(supportPath, { recursive: true, force: true }))
+  const sessionId = 'b3801152-7f14-4447-8305-39f3877a3f10'
+  const { counts, flags } = await writeKeyboardProgressFixture(supportPath, sessionId,
+    { tagChanges: 2 }, { tagSelectionKnown: true, tagHasRed: false, tagHasBlue: true })
+
+  const color = Promise.withResolvers<void>()
+  const tags = Promise.withResolvers<void>()
+  const tagObserved = Promise.withResolvers<void>()
+  const quit = Promise.withResolvers<{ code: number; signal: null }>()
+  const requests: Array<{ text: string; sessionId: string }> = []
+  const phases: string[] = []
+  const report: {
+    progress?: ReturnType<typeof keyboardScene.readKeyboardSessionProgress>
+    operatorObservation?: Awaited<ReturnType<typeof keyboardScene.waitForKeyboardSessionSelections>>
+    flow?: { children: string[]; statuses: string[] }
+    selectionObservationError?: string
+  } = {}
+  const waiting = keyboardScene.observeKeyboardSessionUntilQuit({
+    page: {
+      isClosed: () => false,
+      async waitForFunction(_predicate: unknown, expected: { text: string; sessionId: string }) {
+        requests.push(expected)
+        assert.equal(expected.sessionId, sessionId)
+        if (expected.text === 'Green Search Yes · Green Selected Yes') return color.promise
+        assert.equal(expected.text, 'Red Removed · Blue Present')
+        return tags.promise
+      },
+    },
+    fixtures: { supportPath },
+    phase(name: string) {
+      phases.push(name)
+      if (name === 'keyboard-session-tag-selection-observed') tagObserved.resolve()
+    },
+    activeChildren: () => ['owned-keyboard-child'],
+    signal: new AbortController().signal,
+    childWitnesses: ['owned-keyboard-child'],
+    waitForQuit: () => quit.promise,
+    report,
+    waitMs: 250,
+  })
+
+  assert.deepEqual(requests.sort((left, right) => left.text.localeCompare(right.text)), [
+    { text: 'Green Search Yes · Green Selected Yes', sessionId },
+    { text: 'Red Removed · Blue Present', sessionId },
+  ].sort((left, right) => left.text.localeCompare(right.text)))
+  tags.resolve()
+  await tagObserved.promise
+  color.reject(new Error('Timeout 250ms exceeded while waiting for Color'))
+  quit.resolve({ code: 0, signal: null })
+  assert.deepEqual(await waiting, { code: 0, signal: null })
+
+  assert.ok(report.progress)
+  assert.ok(report.operatorObservation)
+  assert.deepEqual(report.progress.counts, counts)
+  assert.deepEqual(report.progress.flags, flags)
+  assert.deepEqual(report.operatorObservation.pickerChecks, { dropdown: false, tags: true })
+  assert.equal(report.operatorObservation.allPickerChecksPassed, false)
+  assert.deepEqual(report.operatorObservation.statuses, ['Red Removed · Blue Present'])
+  assert.match(report.selectionObservationError ?? '', /timeout/iu)
+  assert.deepEqual(phases, ['keyboard-session-tag-selection-observed'])
+})
+
+test('a different nonempty session owner cannot satisfy the visible picker predicate', async () => {
+  const sessionId = '9787aa94-2a83-4c5d-97e7-3e2f14289277'
+  const otherSessionId = '8405ef4d-3ef9-4939-a12e-477c18616d35'
+  const observedPhases: string[] = []
+  const page = {
+    isClosed: () => false,
+    async waitForFunction(predicate: (argument: { text: string; sessionId: string }) => boolean,
+      argument: { text: string; sessionId: string }) {
+      const matched = evaluateSessionStatusPredicate(predicate, argument, otherSessionId)
+      if (!matched) throw new Error('No matching owned session status before timeout')
+    },
+  }
+
+  await assert.rejects(keyboardScene.waitForKeyboardSessionSelections({
+    page,
+    sessionId,
+    phase: (name: string) => observedPhases.push(name),
+    activeChildren: () => ['owned-keyboard-child'],
+    childWitnesses: ['owned-keyboard-child'],
+    signal: new AbortController().signal,
+    waitMs: 250,
+  }), /No matching owned session status/u)
+  assert.deepEqual(observedPhases, [])
 })
 
 test('a changed staged keyboard command is refused when the operator returns', { skip: process.platform !== 'darwin' }, async t => {
