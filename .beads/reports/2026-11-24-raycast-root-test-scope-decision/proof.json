@@ -1,0 +1,43 @@
+{
+  "userDecision": "Track Graph Separately",
+  "decisionQuestionId": "call_489a2fbe3449453f90912999c71ba417",
+  "source": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "sourceTests": {
+    "defaultFailures": 4,
+    "individuallyRechecked": 4,
+    "passing": 7645,
+    "skipped": 11,
+    "heldFiles": 3,
+    "reportCommit": "14063267234326ef17b6c28f100363bb4f375d9f"
+  },
+  "before": {
+    "launcher": {
+      "id": "tockteam-qwzg.7.20",
+      "status": "blocked",
+      "updated_at": "2026-10-24T08:46:56Z"
+    },
+    "graph": {
+      "id": "tockteam-jb1z",
+      "status": "open",
+      "updated_at": "2026-10-18T07:57:26Z"
+    }
+  },
+  "launcher": {
+    "id": "tockteam-qwzg.7.20",
+    "title": "Resolve Current Root Compatibility Test Failures",
+    "status": "closed",
+    "closedAt": "2026-11-24T01:44:45Z",
+    "reason": "All four TockLauncher source-test failures passed their rechecks. The user moved the still-unverified TockTutor Graph contrast check to tockteam-jb1z."
+  },
+  "graph": {
+    "id": "tockteam-jb1z",
+    "title": "Recheck the Full TockTutor Graph in Electron on the Second Display",
+    "status": "open",
+    "test": "tests/tocktutor-graph-validation-contrast.test.ts",
+    "result": "unverified",
+    "newIssueCreated": false
+  },
+  "relationship": "relates-to",
+  "commentsVerified": true,
+  "scope": "Release source-test tracker .7.20. The .8 compatibility-family count excludes this separate release tracker."
+}

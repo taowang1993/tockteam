@@ -17843,6 +17843,19 @@
       "greenPass": false,
       "speechReported": false,
       "temporaryCopyRemoved": true
+    },
+    "tockLauncherSourceTestingScope": {
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-root-test-scope-decision/proof.json",
+        "sha256": "c398969c7d2519991d96e7bd75dc5bbcbbf97d88af3abe6a9c0bf001b4fd56d0",
+        "bytes": 1442
+      },
+      "releaseTestIssue": "tockteam-qwzg.7.20",
+      "releaseTestStatus": "closed",
+      "graphIssue": "tockteam-jb1z",
+      "graphStatus": "open",
+      "graphResult": "unverified",
+      "changedCompatibilityScope": false
     }
   }
 }
