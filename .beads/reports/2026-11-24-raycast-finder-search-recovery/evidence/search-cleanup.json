@@ -1,0 +1,25 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-finder-label-completed/transition.noindex/result.json",
+  "resultSHA256": "3fbba573e79df7a943775c72d47a1cdc790d3600f5fd8187e574628bcdcd560c",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-installed-finder-label-9u4EJp/session.json",
+  "outerSHA256": "1bf634193b6e7ff39065d0d64a7834f02cd5d704d4e7b36b5c99ca6f2b7ebb62",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 218,
+  "observedInside": 56,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1365,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-finder-label-completed/transition.noindex",
+  "images": [
+    "trash-search-insert-text.png",
+    "trash-search-dom-fill.png"
+  ]
+}

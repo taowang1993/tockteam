@@ -1,0 +1,76 @@
+{
+  "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "original": {
+    "failure": "Timed out waiting for the pinned Trash test command",
+    "confirmedMoves": 0,
+    "restorations": 0,
+    "normalExit": false,
+    "cleanupPassed": true
+  },
+  "catalog": [
+    {
+      "id": "user-raycast:legacy:show",
+      "title": "Owned Trash Put Back Check",
+      "source": "User Extensions"
+    }
+  ],
+  "search": {
+    "insertTextMatched": true,
+    "explicitFieldInputMatched": true,
+    "selected": {
+      "id": "user-raycast:legacy:show",
+      "title": "Owned Trash Put Back Check",
+      "tooltipTitle": "",
+      "source": "User Extensions",
+      "marker": "user-raycast:legacy:show",
+      "visible": true,
+      "selected": true
+    },
+    "workers": 0,
+    "normalExit": {
+      "code": 0,
+      "signal": null
+    },
+    "focusedWindows": [
+      0,
+      0
+    ],
+    "allStopped": true,
+    "observedProcesses": 218
+  },
+  "actualTrashMoves": 0,
+  "actualFinderRestorations": 0,
+  "ready": {
+    "stage": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-7fbaa53ec77b7e5584c01c53/transition.noindex/stage-manifest.json",
+      "bytes": 1274,
+      "sha256": "6a16e59eeef196af56df6b76a3c8b783a1608167209445bd3ea1f4cdef57f132"
+    },
+    "operator": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/trash-search-recovery.noindex-cnBJ6y/run-verified-finder-recovery.mjs",
+      "bytes": 60807,
+      "sha256": "353f67e3174036013bef2b6dac8ef9c0ba96bf7e6ee8f51f916a3129b66353a2"
+    },
+    "preflight": {
+      "schema": "owned-trash-put-back-preflight/v1",
+      "sourceHead": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "fixture": {
+        "specSha256": "bdb210a98c125fd94dbe4751b4c0050c17baf0936387b1cbac4155aa9a28c76c",
+        "commandTitle": "Owned Trash Put Back Check",
+        "candidateDigest": "68c28c3f8d5b509e395e19369cf57ab7b91eb0cb8936fb7838c80362b6158123"
+      },
+      "package": {
+        "acceptanceSha256": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+        "resultSha256": "7bf1ae9e1a8ffa6889717e8fcd67fceed96e7d4ec2523595343be4f55ea9925e",
+        "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/package/runs/run-oZbzpj/output/mac-arm64/TockTeam Desktop.app",
+        "bundleSha256": "2ea82114e4e15da8f1378e940eb7e5c0de189af1518358bcde2a98665096e741",
+        "signed": true
+      },
+      "noAppStarted": true,
+      "noInstallCopyCreated": true,
+      "noTrashCalls": true,
+      "noPermissionQueries": true
+    }
+  },
+  "limits": "The first foreground run ended before command activation. The separate background check observed search and selection. Real Trash moves and Finder Put Back remain unverified."
+}

@@ -17736,7 +17736,18 @@
       "trashReady": true,
       "foregroundOpened": false,
       "actualTrashMoves": 0,
-      "physicalInputVerified": false
+      "physicalInputVerified": false,
+      "latestTrashStage": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-7fbaa53ec77b7e5584c01c53/transition.noindex/stage-manifest.json",
+        "bytes": 1274,
+        "sha256": "6a16e59eeef196af56df6b76a3c8b783a1608167209445bd3ea1f4cdef57f132"
+      },
+      "latestTrashOperator": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/trash-search-recovery.noindex-cnBJ6y/run-verified-finder-recovery.mjs",
+        "bytes": 60807,
+        "sha256": "353f67e3174036013bef2b6dac8ef9c0ba96bf7e6ee8f51f916a3129b66353a2"
+      },
+      "previousTrashWindowOpened": true
     },
     "bundledActionOrdering": {
       "receipt": {
@@ -17880,6 +17891,19 @@
       "graphStatus": "open",
       "graphResult": "unverified",
       "changedCompatibilityScope": false
+    },
+    "finderRecoverySearch": {
+      "product": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "receipt": {
+        "path": ".beads/reports/2026-11-24-raycast-finder-search-recovery/proof.json",
+        "bytes": 2834,
+        "sha256": "d194a5abc9ea435fd9782803d144cc2f325de9e9cf4248a33dc77fa50af84267"
+      },
+      "originalAttempt": "Timed out waiting for the pinned Trash test command",
+      "queryConfirmed": true,
+      "commandStartedInSearchCheck": false,
+      "nativeMoves": 0,
+      "finderRestorations": 0
     }
   }
 }

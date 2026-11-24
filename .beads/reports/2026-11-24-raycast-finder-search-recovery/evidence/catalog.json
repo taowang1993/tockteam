@@ -1,0 +1,21 @@
+{
+  "writerCheckout": "e1d769e2",
+  "readerProduct": "a8a7f128",
+  "legacyNames": [
+    {
+      "id": "legacy",
+      "enabled": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "user-raycast:legacy:show",
+      "title": "Owned Trash Put Back Check",
+      "source": "User Extensions"
+    }
+  ],
+  "searchError": null,
+  "candidateDigest": "68c28c3f8d5b509e395e19369cf57ab7b91eb0cb8936fb7838c80362b6158123",
+  "fixtureExecuted": false,
+  "stageFolderRemoved": true
+}

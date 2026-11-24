@@ -1,0 +1,7 @@
+# Finder Recovery Search Check
+
+The signed Mac app opened for the approved Finder check. Its recorder timed out while looking for **Owned Trash Put Back Check**. No Trash action ran and no files required restoration. The supervisor stopped the app and removed its temporary copy and profile. [Original result](evidence/first-live-run.json)
+
+The catalog returned one enabled legacy command titled **Owned Trash Put Back Check**. A separate inactive installation of the same signed build exercised the launcher search box. The earlier signed search check selected the correct row with both input methods, but the row had an empty tooltip. The old recorder required its title to equal the command name. Reading the displayed label fixed the check with both methods in a fresh installation. [Earlier readbacks](evidence/first-search-readbacks.json) The selected result matched the command ID, title, source and result marker. [Catalog](evidence/catalog.json) · [Search readbacks](evidence/query-observations.json)
+
+Search started no extension worker. The background app quit normally and all 218 observed processes stopped. The Finder recorder now reads the displayed command name, checks the query and focus, and verifies the command ID and marker before pressing Enter. A new signed copy passed file-only verification. The next foreground run still needs five real file moves and two manual Finder restorations. [Cleanup](evidence/search-cleanup.json) · [Prepared check](evidence/prepared-retry.json)

@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+The Finder recovery test stopped before its first file move. A separate installed search check selected the correct command and a new signed copy is ready for the two Finder restores. [Finder search check](../2026-11-24-raycast-finder-search-recovery/report.md)
+
 The installed extension imported three Raycast-only service namespaces and displayed the expected errors for seven unsupported calls. Of 131 clauses, 114 have desktop observations and 109 have installed observations. [Installed results](../2026-11-24-raycast-installed-public-service-stubs/report.md)
 
 The TockLauncher release source-testing item is closed. The owner assigned the unverified TockTutor Graph contrast check to the existing second-display Graph issue, tockteam-jb1z. [Scope decision](../2026-11-24-raycast-root-test-scope-decision/report.md)

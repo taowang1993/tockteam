@@ -1,0 +1,124 @@
+{
+  "success": false,
+  "fixture": {
+    "installationId": "legacy",
+    "extensionId": "owned-trash-put-back",
+    "command": "show",
+    "title": "Owned Trash Put Back Check",
+    "resultId": "user-raycast:legacy:show",
+    "digest": "68c28c3f8d5b509e395e19369cf57ab7b91eb0cb8936fb7838c80362b6158123"
+  },
+  "ordinarySearchOnly": true,
+  "commandActivated": false,
+  "trashOperations": 0,
+  "supportHelperExecuted": false,
+  "before": {
+    "input": {
+      "exists": true,
+      "value": "",
+      "visible": true,
+      "focused": true,
+      "disabled": false,
+      "ariaActiveDescendant": "launcher-result-ueliCommand%3Aextensions",
+      "ariaExpanded": "true"
+    },
+    "statusTone": "ready",
+    "resultRevision": "1",
+    "optionCount": 50,
+    "candidateRows": [
+      {
+        "id": "user-raycast:legacy:show",
+        "title": "",
+        "source": "User Extensions",
+        "marker": "user-raycast:legacy:show",
+        "visible": true,
+        "selected": false
+      }
+    ],
+    "exactMatchCount": 0,
+    "candidateIdOccurrences": 1,
+    "theme": ""
+  },
+  "methods": [
+    {
+      "method": "renderer-focus+CDP-Input.insertText",
+      "focus": {
+        "value": "",
+        "focused": true
+      },
+      "query": "Owned Trash Put Back Check",
+      "matched": false,
+      "after": {
+        "input": {
+          "exists": true,
+          "value": "Owned Trash Put Back Check",
+          "visible": true,
+          "focused": true,
+          "disabled": false,
+          "ariaActiveDescendant": "launcher-result-user-raycast%3Alegacy%3Ashow",
+          "ariaExpanded": "true"
+        },
+        "statusTone": "ready",
+        "resultRevision": "2",
+        "optionCount": 1,
+        "candidateRows": [
+          {
+            "id": "user-raycast:legacy:show",
+            "title": "",
+            "source": "User Extensions",
+            "marker": "user-raycast:legacy:show",
+            "visible": true,
+            "selected": true
+          }
+        ],
+        "exactMatchCount": 0,
+        "candidateIdOccurrences": 1,
+        "theme": ""
+      }
+    },
+    {
+      "method": "ownedSearchInputSource+page.evaluate",
+      "reset": {
+        "value": "",
+        "focused": true
+      },
+      "fill": {
+        "value": "Owned Trash Put Back Check",
+        "focused": true
+      },
+      "matched": false,
+      "after": {
+        "input": {
+          "exists": true,
+          "value": "Owned Trash Put Back Check",
+          "visible": true,
+          "focused": true,
+          "disabled": false,
+          "ariaActiveDescendant": "launcher-result-user-raycast%3Alegacy%3Ashow",
+          "ariaExpanded": "true"
+        },
+        "statusTone": "ready",
+        "resultRevision": "4",
+        "optionCount": 1,
+        "candidateRows": [
+          {
+            "id": "user-raycast:legacy:show",
+            "title": "",
+            "source": "User Extensions",
+            "marker": "user-raycast:legacy:show",
+            "visible": true,
+            "selected": true
+          }
+        ],
+        "exactMatchCount": 0,
+        "candidateIdOccurrences": 1,
+        "theme": ""
+      }
+    }
+  ],
+  "childrenBefore": [],
+  "childrenAfterInsertText": [],
+  "childrenAfterHelperFill": [],
+  "noWorkerStarted": true,
+  "unrelatedRowNamesRecorded": false
+}
