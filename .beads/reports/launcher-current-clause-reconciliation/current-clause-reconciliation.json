@@ -5580,6 +5580,21 @@
       },
       "observation": "One signed extension command completed the exact registered localhost callback after three rejected inputs. Its local token request rejected the wrong verifier and accepted the correct S256 verifier. Both listeners and command processes stopped.",
       "limit": "A synthetic presenter and token endpoint exercised the production Manager and signed SDK child. Live provider approval, provider revocation, Keychain and the installed browser flow remain open."
+    },
+    "installed-saved-menu-removed-and-quit": {
+      "tier": "installed",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [
+        100
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-installed-menu-removal-and-quit/proof.json",
+        "sha256": "07b2059e64d7f7a94c1f29cd62ee0bd9a525b20e2d6bd801afa8115eeaad6d72",
+        "bytes": 4979
+      },
+      "observation": "A private installed app retired the removed extension’s native item. Its saved sibling stayed installed and rebuilt with a new native handle. Normal quit retired that handle once.",
+      "limit": "Observed Settings uninstall and normal app quit. Update and native menu presentation, input and speech remain pending."
     }
   },
   "clauses": [
@@ -12832,13 +12847,15 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "earlier-background-refresh",
-          "installed-saved-menu-cold-handle-and-disable"
+          "installed-saved-menu-cold-handle-and-disable",
+          "installed-saved-menu-removed-and-quit"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "installed-saved-menu-cold-handle-and-disable"
+          "installed-saved-menu-cold-handle-and-disable",
+          "installed-saved-menu-removed-and-quit"
         ]
       },
       "otherReceipts": [

@@ -1,0 +1,60 @@
+{
+  "schema": "installed-menu-retirement-observation/v1",
+  "phase": "still-installed-sibling-handle-active-before-normal-app-quit",
+  "capturedAt": "2026-11-25T01:53:19.489Z",
+  "observer": {
+    "handle": {
+      "id": 3,
+      "at": 1795571596966,
+      "phase": "remove-request-pending",
+      "updates": [
+        {
+          "startedAt": 1795571596967,
+          "completedAt": 1795571596970,
+          "title": "Saved Menu Quit Sibling",
+          "placeholder": true,
+          "rows": [
+            "Loading…"
+          ]
+        }
+      ],
+      "closes": []
+    },
+    "installation": {
+      "handleId": 3,
+      "title": "Saved Menu Quit Sibling",
+      "installationId": "edb38e26d17313b8e39ff7df6f52411770e111efb8a66a9fc0b2b79b86bdc8af",
+      "digest": "245242c270de3dbda229215689435929ed25df23d3c06515476c71d98079c28e",
+      "installed": true,
+      "enabled": true,
+      "closeCount": 0
+    },
+    "primaryRemoval": {
+      "index": 1,
+      "action": "remove",
+      "installationId": "b67bfc6dca1e603521219ca3f5583094e3966ed61e39ac488f2dd1c775bf6b37",
+      "digest": "06ba17e78f36eef8d22dbf3803d2b77970206ffd5e3f5144e30dd33508fe426a",
+      "status": "fulfilled",
+      "startedAt": 1795571596819,
+      "owner": {
+        "windowId": 2,
+        "contentsId": 3,
+        "url": "file:///Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-2oobwQ/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html"
+      },
+      "completedAt": 1795571597865,
+      "result": {
+        "selectedId": "legacy",
+        "digest": "",
+        "installed": false,
+        "enabled": false,
+        "primaryStillInstalled": false,
+        "sibling": {
+          "id": "edb38e26d17313b8e39ff7df6f52411770e111efb8a66a9fc0b2b79b86bdc8af",
+          "digest": "245242c270de3dbda229215689435929ed25df23d3c06515476c71d98079c28e",
+          "installed": true,
+          "enabled": true
+        }
+      }
+    }
+  }
+}

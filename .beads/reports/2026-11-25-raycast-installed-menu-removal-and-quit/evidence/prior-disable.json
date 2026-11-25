@@ -1,0 +1,98 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "packageSHA256": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+  "bundleSHA256": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+  "nativeAddonSHA256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+  "observations": {
+    "coldSavedButton": "Saved Menu Disable Lifecycle",
+    "nativeHandles": 1,
+    "extensionWorkers": 0,
+    "commandImport": false,
+    "visibleDisableUsed": true,
+    "closeDuringDisable": true,
+    "enabledAfterDisable": false,
+    "replacementHandle": false,
+    "clickCallbacks": 0,
+    "trackingCallbacks": 0
+  },
+  "images": [
+    {
+      "file": "saved-menu-before-disable.png",
+      "sha256": "37f082283f1b2def8cb0f78927202986ab5185b7baaef2d498a0c8f9799b8d94",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "file": "saved-menu-after-disable.png",
+      "sha256": "856654c5c848a7c2a6be54ffeb9ef77468f0354f43a5811a656cb820370adfbf",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "cleanup": {
+    "observedInside": 78,
+    "observedProcesses": 226,
+    "normalExit": true,
+    "appRemoved": true,
+    "profileRemoved": true,
+    "remaining": 0
+  },
+  "limits": [
+    "The test seeded a persisted menu snapshot through the production catalog.",
+    "The test observed the app’s native handle and Settings action. Opening the native menu, delivering its items, physical keyboard travel and spoken VoiceOver remain open."
+  ],
+  "evidence": {
+    "evidence/cleanup.json": {
+      "sha256": "64b97f6a63a580f376c0f9c95df29febc838e465bc5e0cbf0fc110269ab298d0",
+      "bytes": 1244
+    },
+    "evidence/installed-run.gz": {
+      "sha256": "e776e8062f2c391a8442c4988ee9ab6931ed96e26837fd1de863647b19f0cda9",
+      "bytes": 9133
+    },
+    "evidence/processes.gz": {
+      "sha256": "e2c8e86297d16119328042e9edfbbc06576e6d9cf3e157a1a7881c21aa4755be",
+      "bytes": 2907
+    },
+    "images/saved-menu-before-disable.png": {
+      "sha256": "37f082283f1b2def8cb0f78927202986ab5185b7baaef2d498a0c8f9799b8d94",
+      "bytes": 679577
+    },
+    "images/saved-menu-after-disable.png": {
+      "sha256": "856654c5c848a7c2a6be54ffeb9ef77468f0354f43a5811a656cb820370adfbf",
+      "bytes": 716336
+    },
+    "evidence/menu-disable-cold-observation.json": {
+      "sha256": "7cb53ca1f222042ad762418bd19feae8b62e6e413358ba03da67525936751041",
+      "bytes": 4853
+    },
+    "evidence/menu-disable-after-disable-observation.json": {
+      "sha256": "074499a71cfccd74e3162d5b896ead7ad21135ca8bf8e5e25bfa66ffbc80762d",
+      "bytes": 6491
+    },
+    "evidence/menu-disable-after-disable-terminal-observation.json": {
+      "sha256": "e21b6b31d7c62dade98f1a1701c2694396cf69ab8be2fbc8b691338a6896960f",
+      "bytes": 6811
+    },
+    "evidence/menu-disable-after-disable-settled-observation.json": {
+      "sha256": "cfdc9bacc955abb6ae3ccd55507ce03155faf3cd8b7e9676e7524c27010bf048",
+      "bytes": 6815
+    },
+    "evidence/menu-lifecycle.json": {
+      "sha256": "77c551d8d72cd3cefc4f99a816bb5d10a35fc43963acee5c260e70c687cecb00",
+      "bytes": 13368
+    },
+    "evidence/first-attempt.json": {
+      "sha256": "aec53ab0fa5e54556a40286bee8c5b947c3158bd964cfa6561a5a673c3987cc4",
+      "bytes": 2804
+    },
+    "evidence/early-close.json": {
+      "sha256": "b96b3e6f8976eac0fd2994b4e509a31286cbcd4a803aaf13ec22ef13a2e74399",
+      "bytes": 3828
+    }
+  }
+}
