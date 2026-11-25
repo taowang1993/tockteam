@@ -2,14 +2,24 @@
 audience: agent
 canonical: .agents/references/tocklauncher.md
 owner: TockTeam
-last_reviewed: 2026-10-02
+last_reviewed: 2026-11-25
 ---
 
 # TockLauncher
 
-_Last reviewed: 2026-10-02_
+_Last reviewed: 2026-11-25_
 
 TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively ports the reviewed Ueli `v9.29.0` behavior while keeping the Electron lifecycle, renderer, persistence, security boundary, platform effects, and product routing under TockTeam ownership.
+
+## Raycast Compatibility on macOS
+
+The November 25 checkpoint follows 37 groups and 131 clauses from the pinned Tinycast documentation. Desktop and installed observations each cover 124 clauses. The current tracker has 29 of 39 compatibility families closed and 15 acceptance items open across 23 records. [Compatibility ledger](../../.beads/reports/launcher-current-clause-reconciliation/report.md)
+
+The signed macOS arm64 build `78aa9a81` has 7,650 passing source cases, 13 skipped cases and three held test files. Three checks that failed in the original archive passed with their required checkout or filesystem conditions. All 629 Tinycast links resolve, 510 citations match, and all 250 cited tests passed. [Source and reference checks](../../.beads/reports/2026-11-25-raycast-signed-source-checks/report.md)
+
+Two builds matched all 208 outputs. The signed package passed its signature and 150 packed-file checks. The current runner verified the reviewed fixtures and built and reopened the four private profiles for the 15-command matrix. The live installed matrix on this build awaits authorization. [Signed package](../../.beads/reports/2026-11-25-raycast-form-notification-signed-package/report.md) · [Installed matrix setup](../../.beads/reports/2026-11-25-raycast-installed-matrix-setup/report.md)
+
+The remaining acceptance covers physical keyboard and spoken VoiceOver, command-link delivery and other macOS integrations, and the live provider and release review. `AI`, `BrowserExtension` and `WindowManagement` return documented local errors for Raycast-only services. Raycast-owned callback schemes, non-PKCE proxy sign-in, and tool and AI provider entry points are excluded. The agreed extension scope is the measured Mac behavior. Windows, Linux and Store-wide compatibility remain outside that scope. [Service checks](../../.beads/reports/2026-11-24-raycast-installed-public-service-stubs/report.md)
 
 ## Product Boundary
 
@@ -35,7 +45,7 @@ The installed extension imported three Raycast-only service namespaces and displ
 
 The TockLauncher release source-testing item is closed. The owner assigned the unverified TockTutor Graph contrast check to the existing second-display Graph issue, tockteam-jb1z. [Scope decision](../../.beads/reports/2026-11-24-raycast-root-test-scope-decision/report.md)
 
-Across the 0a3fbf12 source run and its rechecks, 7,645 distinct tests passed, 11 remained skipped and three files stayed held. [Current test results](../../.beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/report.md)
+Across the 0a3fbf12 source run and its rechecks, 7,645 distinct tests passed, 11 remained skipped and three files stayed held. [0a3fbf12 Source Results](../../.beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/report.md)
 
 The November 24 iPad session recorded one full-day date change after the operator saw Color. The Green selection and spoken VoiceOver checks remain open. [iPad session](../../.beads/reports/2026-11-24-raycast-ipad-keyboard-observation/report.md)
 
@@ -61,7 +71,7 @@ The privately installed a8a7f128 fallback received the committed input exactly o
 
 On a8a7f128, 7,645 distinct tests passed across the default and targeted runs. Two paired Kaomoji checks failed before the original test passed in isolation. [Source checks](../../.beads/reports/2026-11-24-raycast-extended-source-checks/report.md)
 
-The privately installed a8a7f128 app passed both Detail layouts. Installed observations cover 99 of 131 clauses. Seventeen items remain across ten families. [Installed Detail](../../.beads/reports/2026-11-24-raycast-installed-detail-current/report.md)
+The privately installed a8a7f128 app passed both Detail layouts. That checkpoint recorded installed observations for 99 clauses and 17 remaining items across ten families. [Installed Detail](../../.beads/reports/2026-11-24-raycast-installed-detail-current/report.md)
 
 On a8a7f128 all 629 Tinycast cross-references resolve and all 250 named tests passed. [Source and tests](../../.beads/reports/2026-11-24-raycast-date-source-index/report.md)
 
@@ -228,6 +238,8 @@ Bundled preview approval binds the complete verified build identity, including t
 
 Translate resolves Google's fixed origin through Electron main's system proxy settings on each command launch. An explicit extension proxy takes precedence; HTTP/HTTPS proxies and direct connections are supported, while unsupported proxy rules fail without silently bypassing them. The first-party network adapter applies the same route to the unchanged source's token lookup and translation requests, with a 10-second deadline covering each request and response body. Proxy configuration stays in the trusted child, not renderer projections or persisted preference defaults.
 
+On signed `78aa9a81`, the packaged Google Translate worker exposed **Copy Translation** with ⌘C for a fixture result. The normal manager passed the exact translated text to the test callback and waited for acknowledgement. The installed user interface and physical Copy shortcut remain open. [Signed Copy Translation test](../../.beads/reports/2026-11-25-raycast-signed-translate-copy/report.md)
+
 The bundled artifacts cover these reviewed API subsets.
 
 | Extension | Command | Finite Feature Scope |
@@ -258,7 +270,9 @@ On `39ccba43`, the default browser received the current Open, legacy Open, and D
 
 ### Measured Installed Raycast Commands
 
-Signed TockLauncher 0.1.14 for macOS arm64 (`39ccba43`) ran all 15 selected commands. In the three bundled commands, Google Translate retained French after restart, Kaomoji Search retained its disabled state, and Can I Use displayed 14 browser rows and preserved the search when navigating back. [Three Bundled Commands](../../.beads/reports/2026-11-23-raycast-installed-bundled-commands/report.md)
+The latest completed installed matrix is signed macOS arm64 build `c0dd8e5f`. It covered the three bundled commands and twelve commands from nine reviewed builds across four private installations. All five app sessions quit normally. The report records boot, render, action and effect per command, including fixture responses, refusals and unobserved effects. [Installed command outcomes](../../.beads/reports/2026-11-25-raycast-installed-command-outcomes/report.md)
+
+An earlier signed TockLauncher 0.1.14 macOS arm64 build (`39ccba43`) ran all 15 selected commands. In the three bundled commands, Google Translate retained French after restart, Kaomoji Search retained its disabled state, and Can I Use displayed 14 browser rows and preserved the search when navigating back. [Three Bundled Commands](../../.beads/reports/2026-11-23-raycast-installed-bundled-commands/report.md)
 
 Twelve commands came from nine reviewed external builds. Chrome Search Tabs, Google Translate, Kill Process and VS Code Search Recent Projects displayed their test data. The host refused window closing for Chrome Create New Window and Color Picker Pick Color, selected-text access for Instant Translate Copy, and OAuth credentials for Slack Open Channel, Search Notion and Spotify Menu Bar Player. Brew Services Menu Bar started a simulated service. Color Picker Menu Bar displayed the saved favorite `#3B82F6` and the host refused its clipboard request. [Twelve External Commands](../../.beads/reports/2026-11-23-raycast-reviewed-external-commands/report.md)
 
