@@ -5733,6 +5733,23 @@
       },
       "observation": "A Detail Tag kept focus, selected both image appearances, painted the measured colors, and applied the circle mask through a light, dark, and light sequence.",
       "limit": "This proves one renderer consumer with fixed inputs. Full cross-consumer fidelity and native acceptance remain open."
+    },
+    "installed-matrix-setup-78aa9a81": {
+      "tier": "private-fixture-preparation",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "clauses": [
+        126,
+        127,
+        129
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-installed-matrix-setup/proof.json",
+        "sha256": "e83c93b047607e2674da7be7b2fd3b9740ac661dffab1a25d9358ddca94ae059",
+        "bytes": 1319
+      },
+      "observation": "The exact signed package’s existing preparation helpers built and reopened the four private profiles for all 15 commands. The launcher entry point refused the four scenes before package read when the required approval flags were absent.",
+      "limit": "The setup ran without launching the app or extension code. The last complete installed command matrix remains on signed c0dd8e5f."
     }
   },
   "clauses": [
@@ -15137,7 +15154,8 @@
         ]
       },
       "otherReceipts": [
-        "current-release-gates"
+        "current-release-gates",
+        "installed-matrix-setup-78aa9a81"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15199,7 +15217,8 @@
         ]
       },
       "otherReceipts": [
-        "current-release-gates"
+        "current-release-gates",
+        "installed-matrix-setup-78aa9a81"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15336,7 +15355,8 @@
         "installed-search-composition-and-detail-bf68",
         "installed-command-matrix-c0dd",
         "current-release-reference-index-0a3f",
-        "current-signed-installed-matrix-runner-inputs"
+        "current-signed-installed-matrix-runner-inputs",
+        "installed-matrix-setup-78aa9a81"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18684,6 +18704,21 @@
         "overflowTestedInInstalledScene": false,
         "cancellationObservedInInstalledScene": false
       }
+    },
+    "currentInstalledMatrixSetup": {
+      "source": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "qa": "772372cd34593ba2b9a736ae088332dd68123dd0",
+      "proof": {
+        "path": ".beads/reports/2026-11-25-raycast-installed-matrix-setup/proof.json",
+        "sha256": "e83c93b047607e2674da7be7b2fd3b9740ac661dffab1a25d9358ddca94ae059",
+        "bytes": 1319
+      },
+      "scenes": 4,
+      "commands": 15,
+      "priorInstalledSource": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "appLaunch": false,
+      "fullInstalledMatrixPassed": false,
+      "approvalRecorded": false
     }
   },
   "currentSignedSourceVerification": {

@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+The signed 78aa9a81 runner prepared and reopened all four private command profiles with the reviewed fixtures. All 15 commands are represented in the input checks. Missing approval stopped each scene before package read. The current installed matrix still awaits its live run. [Installed matrix setup](../2026-11-25-raycast-installed-matrix-setup/report.md)
+
 The signed app enforced its original menu loading timeout after four loading rerenders, retired the worker, and ran the waiting refresh. Clause 99 links the installed deadline receipt. [Installed Menu Bar Loading Deadline](../2026-11-25-raycast-scheduled-menu-deadline/report.md)
 
 Two overdue closed-menu refreshes ran in sequence in the signed Mac app. Each kept its own saved inputs and updated its native button. Clause 99 now links the installed observation. [Installed Scheduled Menu Bar Refresh](../2026-11-25-raycast-scheduled-menu-refresh/report.md)
