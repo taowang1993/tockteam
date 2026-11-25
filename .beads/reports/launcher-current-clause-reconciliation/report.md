@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+Two overdue closed-menu refreshes ran in sequence in the signed Mac app. Each kept its own saved inputs and updated its native button. Clause 99 now links the installed observation. [Installed Scheduled Menu Bar Refresh](../2026-11-25-raycast-scheduled-menu-refresh/report.md)
+
 The installed update replay completed with the corrected recorder and clean process retirement. The signed app retained the previous version, left the update disabled, restored the sibling button and removed it on normal quit. The approval response was simulated. [Installed Menu Update Recheck](../2026-11-25-raycast-installed-menu-update-clean-replay/report.md)
 
 The installed Mac app retired the original menu button when an update installed disabled, kept the previous version for recovery and restored the sibling’s button. The approval response was simulated and the recorder failed after the app exited normally. [Installed Menu Update](../2026-11-25-raycast-installed-menu-update/report.md)

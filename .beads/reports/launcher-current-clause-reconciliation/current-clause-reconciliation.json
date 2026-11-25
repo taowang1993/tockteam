@@ -68,7 +68,7 @@
       "acceptance-only": 5
     },
     "clausesWithBoundDesktopScene": 124,
-    "clausesWithBoundInstalledScene": 123
+    "clausesWithBoundInstalledScene": 124
   },
   "sourceGate": {
     "merged": {
@@ -5625,6 +5625,21 @@
       },
       "observation": "The actual isolated installed Settings handler retired the prior menu button on update, preserved the previous version, left the new version disabled and restored the enabled sibling.",
       "limit": "Approval response simulated. Native menu presentation, keyboard and spoken VoiceOver remain pending."
+    },
+    "installed-scheduled-menu-refresh-isolation": {
+      "tier": "installed",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [
+        99
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-scheduled-menu-refresh/proof.json",
+        "sha256": "a47cf3d388704f6f0200f34abf1836c5effd0d6ac57637c55315be0f05fbc6da",
+        "bytes": 8064
+      },
+      "observation": "Two overdue closed-menu refreshes ran once each, with the first worker retired before the second started. Each received its own saved launch context and updated its AppKit button.",
+      "limit": "Closed-menu startup scheduling only. Actual tracking deadlines, interactive menu input and spoken VoiceOver remain pending."
     }
   },
   "clauses": [
@@ -12776,12 +12791,15 @@
       "desktop": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "saved-menu-earlier-appkit"
+          "saved-menu-earlier-appkit",
+          "installed-scheduled-menu-refresh-isolation"
         ]
       },
       "installed": {
-        "status": "unverified-in-current-reconciliation",
-        "receipts": []
+        "status": "verified-in-listed-scenes",
+        "receipts": [
+          "installed-scheduled-menu-refresh-isolation"
+        ]
       },
       "otherReceipts": [
         "saved-menu-catalog-generation"

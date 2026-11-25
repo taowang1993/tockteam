@@ -1,0 +1,246 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "packageSHA256": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+  "bundleSHA256": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+  "nativeAddonSHA256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+  "observations": {
+    "intervalMs": 3600000,
+    "firstHeldForMs": 1685,
+    "quietForMs": 2439,
+    "runs": [
+      {
+        "extensionId": "scheduled-menu-refresh-sibling",
+        "installationId": "3c23a83e15115765d481a40f21089f949f2124bcad88a40ab687854f263d1402",
+        "digest": "deeb263f0ad3a59911ae62ac83415cceac91bcca742b0a9924ed4f65ea99370a",
+        "start": {
+          "pid": 38665,
+          "at": 1795576727583,
+          "extensionId": "scheduled-menu-refresh-sibling",
+          "launchType": "background",
+          "fixtureContext": {
+            "role": "sibling",
+            "token": "refresh-sibling-owned-token",
+            "query": "sibling scheduled query 李",
+            "fallbackText": "sibling scheduled fallback 李",
+            "launchContext": {
+              "source": "scheduled-menu-refresh-proof",
+              "fixture": "sibling",
+              "sequence": 2
+            }
+          },
+          "props": {
+            "launchType": "background",
+            "arguments": {
+              "query": "sibling scheduled query 李"
+            },
+            "fallbackText": "sibling scheduled fallback 李",
+            "launchContext": {
+              "source": "scheduled-menu-refresh-proof",
+              "fixture": "sibling",
+              "sequence": 2
+            }
+          }
+        },
+        "settled": {
+          "pid": 38665,
+          "at": 1795576733878,
+          "extensionId": "scheduled-menu-refresh-sibling"
+        },
+        "actor": {
+          "id": "38665:Wed Nov 25 11:18:47 2026",
+          "row": {
+            "pid": 38665,
+            "birth": "Wed Nov 25 11:18:47 2026",
+            "parent": 38331,
+            "group": 38665
+          }
+        },
+        "seededLastRun": 1795555068357,
+        "history": {
+          "lastRun": 1795576727386,
+          "failures": 0
+        },
+        "savedLaunch": {
+          "launchType": "userInitiated",
+          "arguments": {
+            "query": "sibling scheduled query 李"
+          },
+          "launchContext": {
+            "source": "scheduled-menu-refresh-proof",
+            "fixture": "sibling",
+            "sequence": 2
+          },
+          "fallbackText": "sibling scheduled fallback 李"
+        },
+        "initialTitle": "Sibling Refresh Pending",
+        "refreshedTitle": "Sibling Refresh Complete",
+        "handleId": 1
+      },
+      {
+        "extensionId": "scheduled-menu-refresh-primary",
+        "installationId": "a3fa9b0806a53c73651e41649d09eb03857496e18f84af05c2a463c1a0d38169",
+        "digest": "a49a5a4f9b9886d7cdd5c69a930ece50319a46760f9b95c0e7bfe001caa54782",
+        "start": {
+          "pid": 39942,
+          "at": 1795576735240,
+          "extensionId": "scheduled-menu-refresh-primary",
+          "launchType": "background",
+          "fixtureContext": {
+            "role": "primary",
+            "token": "refresh-primary-owned-token",
+            "query": "primary scheduled query 李",
+            "fallbackText": "primary scheduled fallback 李",
+            "launchContext": {
+              "source": "scheduled-menu-refresh-proof",
+              "fixture": "primary",
+              "sequence": 1
+            }
+          },
+          "props": {
+            "launchType": "background",
+            "arguments": {
+              "query": "primary scheduled query 李"
+            },
+            "fallbackText": "primary scheduled fallback 李",
+            "launchContext": {
+              "source": "scheduled-menu-refresh-proof",
+              "fixture": "primary",
+              "sequence": 1
+            }
+          }
+        },
+        "settled": {
+          "pid": 39942,
+          "at": 1795576735658,
+          "extensionId": "scheduled-menu-refresh-primary"
+        },
+        "actor": {
+          "id": "39942:Wed Nov 25 11:18:55 2026",
+          "row": {
+            "pid": 39942,
+            "birth": "Wed Nov 25 11:18:55 2026",
+            "parent": 38331,
+            "group": 39942
+          }
+        },
+        "seededLastRun": 1795555068287,
+        "history": {
+          "lastRun": 1795576735084,
+          "failures": 0
+        },
+        "savedLaunch": {
+          "launchType": "userInitiated",
+          "arguments": {
+            "query": "primary scheduled query 李"
+          },
+          "launchContext": {
+            "source": "scheduled-menu-refresh-proof",
+            "fixture": "primary",
+            "sequence": 1
+          },
+          "fallbackText": "primary scheduled fallback 李"
+        },
+        "initialTitle": "Primary Refresh Pending",
+        "refreshedTitle": "Primary Refresh Complete",
+        "handleId": 2
+      }
+    ],
+    "onlyOneWorkerAtATime": true,
+    "frozenInputsPreserved": true,
+    "menuButtonsClosed": [
+      {
+        "file": "menu-native-close-01-01.json",
+        "sha256": "8ea95082dd11d798a5492646ee7b4d32a6f77f455184c7ed68bda292370ea270",
+        "handleId": 1,
+        "title": "Sibling Refresh Complete"
+      },
+      {
+        "file": "menu-native-close-02-01.json",
+        "sha256": "68efb4bd43a1133e4e8ff3f774cdc8c3e344e60fba1aef5c771c6957f0d98a4f",
+        "handleId": 2,
+        "title": "Primary Refresh Complete"
+      }
+    ],
+    "callbackCounts": {
+      "click": 0,
+      "tracking": 0
+    },
+    "effects": {
+      "nativeMenuOpened": false,
+      "globalInput": false,
+      "appActivatedByProof": false,
+      "noSyntheticOpenOrTimerEvents": true,
+      "contextSource": "per-install-saved-menu-activation"
+    }
+  },
+  "cleanup": {
+    "observedProcesses": 219,
+    "remaining": 0,
+    "appNormalExit": {
+      "code": 0,
+      "signal": null
+    },
+    "copyRemoved": true,
+    "profileRemoved": true
+  },
+  "images": [
+    {
+      "file": "scheduled-menu-refresh-settings.png",
+      "sha256": "34d3ba215795703ad3e9fc9969528cb861f97ab0f488ee350f8617155a0bbe41",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "evidence": {
+    "evidence/cleanup.json": {
+      "sha256": "ba4e2683f3e796f307fa69efad9f8a23a713a562826ad8bb6d6b8715b4088ff3",
+      "bytes": 1298
+    },
+    "evidence/installed-run.gz": {
+      "sha256": "66d47d3d7448678ec149c15e7ea5eeab9f6f185bb9f72e16f309bff556bd73a0",
+      "bytes": 8633
+    },
+    "evidence/processes.gz": {
+      "sha256": "b07410b20406c03af852e5917d6553d1319f720c0799dcb12943e1b948c2f8cd",
+      "bytes": 2971
+    },
+    "images/scheduled-menu-refresh-settings.png": {
+      "sha256": "34d3ba215795703ad3e9fc9969528cb861f97ab0f488ee350f8617155a0bbe41",
+      "bytes": 711999
+    },
+    "evidence/menu-refresh-first-held.json": {
+      "sha256": "35d652ab4187ec3f9d8b09e64fca2489d0ec685a5f2d3200886661617c357c7a",
+      "bytes": 7464
+    },
+    "evidence/menu-refresh-second-held.json": {
+      "sha256": "16db8f1fc3b63487dc44d558e0021302047b736d9309bdb26775b0b0384f2da3",
+      "bytes": 8910
+    },
+    "evidence/menu-refresh-settled.json": {
+      "sha256": "e41cafb2f21ac105a9821caa9c6a95fbd2cc917a849d491b32b6267c7df5df8d",
+      "bytes": 12786
+    },
+    "evidence/menu-before-quit-observation.json": {
+      "sha256": "767fb8e51520deccff7d775b2e38ccd4289f4ef86e0755c4e594edcd3cd6ede7",
+      "bytes": 4251
+    },
+    "evidence/menu-native-close-01-01.json": {
+      "sha256": "8ea95082dd11d798a5492646ee7b4d32a6f77f455184c7ed68bda292370ea270",
+      "bytes": 2968
+    },
+    "evidence/menu-native-close-02-01.json": {
+      "sha256": "68efb4bd43a1133e4e8ff3f774cdc8c3e344e60fba1aef5c771c6957f0d98a4f",
+      "bytes": 2968
+    },
+    "evidence/scene.mjs": {
+      "sha256": "1daecebe220135b19b310b351b9b3c151352e4cf893d1d0210c8c06c906266c5",
+      "bytes": 14976
+    },
+    "evidence/fixture.mjs": {
+      "sha256": "35f48faf983b9f1a52d9685afb767613bb69131c71b1cabdb613374f4922b9ae",
+      "bytes": 15217
+    }
+  }
+}
