@@ -1,0 +1,1 @@
+tests/pi-verification-extension.test.ts(3,57): error TS2307: Cannot find module '../.pi/extensions/verification.ts' or its corresponding type declarations.

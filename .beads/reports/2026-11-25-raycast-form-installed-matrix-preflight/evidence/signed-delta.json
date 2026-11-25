@@ -1,0 +1,175 @@
+{
+  "schema": "installed-matrix-signed-app-payload-comparison/v1",
+  "earlier": {
+    "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app",
+    "archiveSHA256": "24da1724e81412da9fb1ad2109c77482c8369794266fd842a8ed0e74f43228f5",
+    "bundleSHA256": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+    "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102496608
+    },
+    "archiveEntries": 4280,
+    "physicalEntries": 293015
+  },
+  "current": {
+    "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/output/mac-arm64/TockTeam Desktop.app",
+    "archiveSHA256": "97f809a868698d740495b9bf8902ba9730cfc6698d348c4540418ef5ac12ab17",
+    "bundleSHA256": "36dafb4eb140ae3d6b0122fb31de2e6b99d4911757e93b637ba780e7a35daa51",
+    "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "36dafb4eb140ae3d6b0122fb31de2e6b99d4911757e93b637ba780e7a35daa51",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102499587
+    },
+    "archiveEntries": 4280,
+    "physicalEntries": 293015
+  },
+  "application": {
+    "identical": 293010,
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "path": "Contents/Info.plist",
+        "before": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 5282,
+          "sha256": "ad5186b713a32217257cd46dec7e88a41c9533780f116b0830a5c9874f92ed77"
+        },
+        "after": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 5282,
+          "sha256": "c295b3b74a0b93792db85fa53211acb94fd492d1d8ac58c139ceb2145258c087"
+        }
+      },
+      {
+        "path": "Contents/MacOS/TockTeam Desktop",
+        "before": {
+          "kind": "file",
+          "mode": 493,
+          "bytes": 51920,
+          "sha256": "c03a0ee57a471c0866cd66470630366468a2653f2bf37dd55293e6f50da77878"
+        },
+        "after": {
+          "kind": "file",
+          "mode": 493,
+          "bytes": 51920,
+          "sha256": "fe791ea3f66f1288e4d8f822577a70844feea3072b05d3c1d5c74491a0fd8456"
+        }
+      },
+      {
+        "path": "Contents/Resources/app.asar",
+        "before": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 37349698,
+          "sha256": "24da1724e81412da9fb1ad2109c77482c8369794266fd842a8ed0e74f43228f5"
+        },
+        "after": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 37349917,
+          "sha256": "97f809a868698d740495b9bf8902ba9730cfc6698d348c4540418ef5ac12ab17"
+        }
+      },
+      {
+        "path": "Contents/Resources/app.asar.unpacked/dist/user-raycast/third-party-notices/inventory.json",
+        "before": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 19148,
+          "sha256": "b3578eb7bf8a07a1ec9ec163805fd99d98f99f85a55162bdc3802bf8a2c7d4c7"
+        },
+        "after": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 21908,
+          "sha256": "f2c9eac4f91253ce3c54e40705d466854b702d385100d372d0b656b01ca49788"
+        }
+      },
+      {
+        "path": "Contents/_CodeSignature/CodeResources",
+        "before": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 134517693,
+          "sha256": "be15991ccf00f070cca886e8f8bfdf8ba3c975e119883c5067501f50b60884ad"
+        },
+        "after": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 134517693,
+          "sha256": "ad90b5e032d8dd9d2f661c0795656d7d560297305697200f2c3de859cf0d8cdd"
+        }
+      }
+    ]
+  },
+  "archive": {
+    "identical": 4277,
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "path": "dist/launcher.js",
+        "before": {
+          "kind": "file",
+          "location": "packed",
+          "executable": false,
+          "bytes": 1182634,
+          "sha256": "9d52d16723f776e5ab4a96839f14c49892588dfe7fb946383c47776077ed1e08"
+        },
+        "after": {
+          "kind": "file",
+          "location": "packed",
+          "executable": false,
+          "bytes": 1182706,
+          "sha256": "1a2376267fde830a5fea1fca1b046e8a00db16b51559a2e875934584bba55955"
+        }
+      },
+      {
+        "path": "dist/launcher.js.map",
+        "before": {
+          "kind": "file",
+          "location": "packed",
+          "executable": false,
+          "bytes": 2259656,
+          "sha256": "a81f6d42de8afda49b5586978843934afaf11689a1688e294726b37045d63530"
+        },
+        "after": {
+          "kind": "file",
+          "location": "packed",
+          "executable": false,
+          "bytes": 2259803,
+          "sha256": "cb426322f51b643822f843db699a188833e6a42e7bc1200dda7cfa3e752c690e"
+        }
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/inventory.json",
+        "before": {
+          "kind": "file",
+          "location": "unpacked",
+          "executable": false,
+          "bytes": 19148,
+          "sha256": "b3578eb7bf8a07a1ec9ec163805fd99d98f99f85a55162bdc3802bf8a2c7d4c7"
+        },
+        "after": {
+          "kind": "file",
+          "location": "unpacked",
+          "executable": false,
+          "bytes": 21908,
+          "sha256": "f2c9eac4f91253ce3c54e40705d466854b702d385100d372d0b656b01ca49788"
+        }
+      }
+    ]
+  }
+}

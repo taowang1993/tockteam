@@ -1,0 +1,90 @@
+{
+  "schema": "tockteam-current-signed-matrix-harness/v2",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "qaCommit": "772372cd34593ba2b9a736ae088332dd68123dd0",
+  "package": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/package-result.json",
+      "sha256": "f4824fbf04d9c1567d5fc7b20192aa15a86fe1e52c041d38a95991fab9cfa71d",
+      "bytes": 74622
+    },
+    "archive": "97f809a868698d740495b9bf8902ba9730cfc6698d348c4540418ef5ac12ab17",
+    "bundle": "36dafb4eb140ae3d6b0122fb31de2e6b99d4911757e93b637ba780e7a35daa51",
+    "main": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274",
+    "workers": {
+      "google-translate": "2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd",
+      "kaomoji-search": "b2d1b15666bb20ac3a38242dbdcc42e2269a95b93440fa8206a50dce98cf9dc3",
+      "can-i-use": "8cbf55c5c9b345ce69fc94d41d7422d5846d24a7992d77a46673a9c9318f4110"
+    }
+  },
+  "commands": {
+    "all": 15,
+    "reviewed": 12,
+    "bundled": 3,
+    "sceneCases": {
+      "bundled": 3,
+      "views": 4,
+      "guards": 7,
+      "color": 1
+    },
+    "reviewedBuilds": 9,
+    "reviewedFiles": 142
+  },
+  "diagnostics": {
+    "harnessPassed": 133,
+    "typeScript": 0,
+    "initialHarnessRejections": 3
+  },
+  "earlierInstalledMatrix": {
+    "product": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+    "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+    "commands": 15,
+    "installations": 4,
+    "normalQuits": 5,
+    "observedProcessExits": 318
+  },
+  "currentInstalledMatrixExecuted": false,
+  "reviewedRuntimeConsentUsed": false,
+  "evidence": [
+    {
+      "path": "evidence/harness.tap",
+      "sha256": "fe8de943538e5618fba83bb1da3d99d8add440e3d1d6db40f6cc53d6b89ed2d7",
+      "bytes": 29762
+    },
+    {
+      "path": "evidence/package-and-fixtures.json",
+      "sha256": "2f615a58461c05b83d8e8476e3642b16894025bd8f8e5748cce0e1f56c3642f1",
+      "bytes": 8359
+    },
+    {
+      "path": "evidence/preflight-setup.log",
+      "sha256": "c677c865d80fb3b8a04a2ce5054991add604348105ba0fed3c83187ed1f38d95",
+      "bytes": 775
+    },
+    {
+      "path": "evidence/prior-rejection.tap.gz",
+      "sha256": "a0e686d7cb7e7ab8a54b9a15453abb77292acd3fdcd7f0bab0cfbf14f9a3c4fe",
+      "bytes": 1363
+    },
+    {
+      "path": "evidence/signed-delta.json",
+      "sha256": "b0fea84ec095b445009975e1ea0ff201bf8107d18eac5a08d53621d2091ea92f",
+      "bytes": 5762
+    },
+    {
+      "path": "evidence/typescript-archive-setup.log",
+      "sha256": "f4da0222aea2982fee350faef3591506108b3865937e0d01c5b151d94298ab01",
+      "bytes": 156
+    },
+    {
+      "path": "evidence/verification.json",
+      "sha256": "da598729f0033f186b836a4842ca2d852e0840294f398bbef3a9e2d8c4c5cf75",
+      "bytes": 5298
+    },
+    {
+      "path": "report.md",
+      "sha256": "668bc2a0130ac9a4b7d19289d6625e444164269ecb0f3260b6def24eb91ca624",
+      "bytes": 1614
+    }
+  ]
+}

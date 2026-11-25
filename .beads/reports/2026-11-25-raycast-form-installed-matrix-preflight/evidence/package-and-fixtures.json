@@ -1,0 +1,240 @@
+{
+  "scope": "static package and existing fixture checks",
+  "signedProduct": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "packageReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/package-result.json",
+    "sha256": "f4824fbf04d9c1567d5fc7b20192aa15a86fe1e52c041d38a95991fab9cfa71d",
+    "bytes": 74622
+  },
+  "archive": "97f809a868698d740495b9bf8902ba9730cfc6698d348c4540418ef5ac12ab17",
+  "bundle": "36dafb4eb140ae3d6b0122fb31de2e6b99d4911757e93b637ba780e7a35daa51",
+  "main": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274",
+  "hooks": {
+    "color": {
+      "beforeLine": 109381,
+      "nativeLine": 109384
+    },
+    "notion": {
+      "beforeLine": 25432,
+      "startLine": 33849
+    }
+  },
+  "reviewedWorkerHashes": {
+    "google-translate": "2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd",
+    "kaomoji-search": "b2d1b15666bb20ac3a38242dbdcc42e2269a95b93440fa8206a50dce98cf9dc3",
+    "can-i-use": "8cbf55c5c9b345ce69fc94d41d7422d5846d24a7992d77a46673a9c9318f4110"
+  },
+  "reviewedBuilds": [
+    {
+      "folder": "kill-process",
+      "digest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+      "files": 5,
+      "commands": [
+        {
+          "key": "kill-process/index",
+          "mode": "view"
+        }
+      ]
+    },
+    {
+      "folder": "color-picker",
+      "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "files": 14,
+      "commands": [
+        {
+          "key": "color-picker/menu-bar",
+          "mode": "menu-bar"
+        },
+        {
+          "key": "color-picker/pick-color",
+          "mode": "no-view"
+        }
+      ]
+    },
+    {
+      "folder": "google-chrome",
+      "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "files": 14,
+      "commands": [
+        {
+          "key": "google-chrome/new-window",
+          "mode": "no-view"
+        },
+        {
+          "key": "google-chrome/search-tab",
+          "mode": "view"
+        }
+      ]
+    },
+    {
+      "folder": "google-translate",
+      "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "files": 8,
+      "commands": [
+        {
+          "key": "google-translate/translate",
+          "mode": "view"
+        },
+        {
+          "key": "google-translate/instant-translate-copy",
+          "mode": "no-view"
+        }
+      ]
+    },
+    {
+      "folder": "spotify-player",
+      "digest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+      "files": 42,
+      "commands": [
+        {
+          "key": "spotify-player/nowPlayingMenuBar",
+          "mode": "menu-bar"
+        }
+      ]
+    },
+    {
+      "folder": "visual-studio-code-recent-projects",
+      "digest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+      "files": 10,
+      "commands": [
+        {
+          "key": "visual-studio-code-recent-projects/index",
+          "mode": "view"
+        }
+      ]
+    },
+    {
+      "folder": "slack",
+      "digest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+      "files": 13,
+      "commands": [
+        {
+          "key": "slack/search",
+          "mode": "view"
+        }
+      ]
+    },
+    {
+      "folder": "brew",
+      "digest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+      "files": 13,
+      "commands": [
+        {
+          "key": "brew/services-menu",
+          "mode": "menu-bar"
+        }
+      ]
+    },
+    {
+      "folder": "notion",
+      "digest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+      "files": 23,
+      "commands": [
+        {
+          "key": "notion/search-page",
+          "mode": "view"
+        }
+      ]
+    }
+  ],
+  "controlFiles": [
+    {
+      "path": "scripts/user-raycast-controlled-runtime.cjs",
+      "sha256": "773d46c8c34704b3309cb6fe29840386b2c825a94f37e3151c55e2017f1b8dc3"
+    },
+    {
+      "path": "scripts/user-raycast-controlled-http.cjs",
+      "sha256": "8235753c427b20c976b2b1a366aefc8879735280c40b4f0b0b2379cab9c65f4f"
+    }
+  ],
+  "controlReceipts": {
+    "builds": {
+      "path": ".beads/reports/2026-10-29-raycast-reviewed-builds.json",
+      "sha256": "2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b"
+    },
+    "chrome": {
+      "path": ".beads/reports/2026-11-08-raycast-current-release-verification/evidence/chrome-test-data.json",
+      "sha256": "116babd6fb0b0bdea614f0e750c8716a7d2914190403e5e6fd53b634320d4a63"
+    },
+    "runtime": {
+      "path": "scripts/user-raycast-controlled-runtime.cjs",
+      "sha256": "773d46c8c34704b3309cb6fe29840386b2c825a94f37e3151c55e2017f1b8dc3"
+    },
+    "http": {
+      "path": "scripts/user-raycast-controlled-http.cjs",
+      "sha256": "8235753c427b20c976b2b1a366aefc8879735280c40b4f0b0b2379cab9c65f4f"
+    }
+  },
+  "chromeFunctions": [
+    "createNewWindow",
+    "checkAppInstalled",
+    "getOpenTabs"
+  ],
+  "playwright": {
+    "manifest": {
+      "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+      "sha256": "fe3c6792e66cbf7277d6da6d744afe78db8cfa12138129b6eaa3a83cc1d2da37"
+    },
+    "binding": {
+      "requested": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+      "physicalInput": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+      "manifestPath": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+      "packageName": "playwright",
+      "bindings": [
+        {
+          "name": "playwright",
+          "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+          "version": "1.65.0-alpha-2026-10-30",
+          "sha256": "fe3c6792e66cbf7277d6da6d744afe78db8cfa12138129b6eaa3a83cc1d2da37"
+        },
+        {
+          "name": "playwright-core",
+          "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright-core/1.65.0-alpha-2026-10-30/b247dbe3d0ec2f7b8bca774ffbbf3ebe0d504be8e4f4bd9639d3fc51c3b24263/node_modules/playwright-core/package.json",
+          "version": "1.65.0-alpha-2026-10-30",
+          "sha256": "29b0cb546167aafa439b2a62e4af8caad9f61fce428d34a43b144ce07d69070f"
+        }
+      ],
+      "packageVersion": "1.65.0-alpha-2026-10-30",
+      "manifestSha256": "fe3c6792e66cbf7277d6da6d744afe78db8cfa12138129b6eaa3a83cc1d2da37",
+      "modulePath": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/index.js",
+      "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+      "connectOnlyApiVerified": true
+    }
+  },
+  "archiveEntries": 4280,
+  "archiveChanges": [
+    "dist/launcher.js",
+    "dist/launcher.js.map",
+    "dist/user-raycast/third-party-notices/inventory.json"
+  ],
+  "physicalEntries": 293015,
+  "physicalChanges": [
+    "Contents/Info.plist",
+    "Contents/MacOS/TockTeam Desktop",
+    "Contents/Resources/app.asar",
+    "Contents/Resources/app.asar.unpacked/dist/user-raycast/third-party-notices/inventory.json",
+    "Contents/_CodeSignature/CodeResources"
+  ],
+  "plistChangedKeys": [
+    "ElectronAsarIntegrity"
+  ],
+  "identicalMachOCodePrefix": "46fa9ee5c169fe7b9537c669a77b0dd3b6e63d63acad9aad7c148d1883f8b3cd",
+  "signatureRange": {
+    "command": 1072,
+    "offset": 33552,
+    "size": 18368
+  },
+  "commandCount": 15,
+  "cases": {
+    "bundled": 3,
+    "views": 4,
+    "guards": 7,
+    "color": 1
+  },
+  "effects": {
+    "copied": false,
+    "installed": false,
+    "launched": false,
+    "extensionExecuted": false
+  }
+}

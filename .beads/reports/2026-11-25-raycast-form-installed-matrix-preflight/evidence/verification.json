@@ -1,0 +1,121 @@
+{
+  "red": {
+    "discovered": 3,
+    "passed": 0,
+    "expectedRejections": 3
+  },
+  "harness": {
+    "command": "node --experimental-strip-types --test --test-reporter=tap tests/raycast-packaged-desktop-proof.test.ts",
+    "node": "v24.20.0",
+    "passed": 133,
+    "failed": 0,
+    "skipped": 0
+  },
+  "types": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit --project tsconfig.json",
+    "exit": 0,
+    "diagnostics": 0,
+    "firstExit": 2,
+    "correction": "Read the tracked .pi/extensions/verification.ts from the exact Git parent into the private copy."
+  },
+  "staticPackage": {
+    "exit": 0,
+    "firstExit": 1,
+    "correction": "Import the existing Playwright resolver from its exporting module."
+  },
+  "sourceHashes": [
+    {
+      "path": "scripts/raycast-archived-matrix-package.mjs",
+      "sha256": "1527827ed5c64cb141b98ba6a7519e9ef47391e719d2a77ab21562e090c19996"
+    },
+    {
+      "path": "scripts/raycast-bundled-installed-proof-scene.mjs",
+      "sha256": "7cd4092ecd3c2c627fe54ce59f07429bdfca78f87ad24168d08ae9bba5855d09"
+    },
+    {
+      "path": "scripts/raycast-reviewed-installed-proof-scene.mjs",
+      "sha256": "fe784ecc1c831f7e0681df13e56196faa7cd3c636ba5e40153b18a13f5972b30"
+    },
+    {
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "sha256": "e7fe8a958b65eaa7823be761bea9889b4fc3b60a77f1f3df56f60444df819819"
+    }
+  ],
+  "independentReview": {
+    "accepted": true,
+    "workerHashesReadFromBundle": 3,
+    "productionChanges": false,
+    "existingSceneScopeRetained": true
+  },
+  "sessions": [
+    {
+      "phase": "compare-signed-matrix-packages",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-signed-form-package.noindex-Sry5yJ/run-compare-signed-matrix-packages-RgtyD7/session.json",
+      "sha256": "790181873c134233a9642eb10fc50a56543b25f52c30738e66d6d1e232402474",
+      "exit": 0,
+      "actors": 1,
+      "ownedGroupRetired": true,
+      "privateTmpRemoved": true
+    },
+    {
+      "phase": "matrix-rejection",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-signed-form-package.noindex-Sry5yJ/run-matrix-rejection-zoj3EN/session.json",
+      "sha256": "3d949d49abee7be13984942a52348b12a0fb0d67a06780fd4c7e8053a97dbd4e",
+      "exit": 1,
+      "actors": 14,
+      "ownedGroupRetired": true,
+      "privateTmpRemoved": true
+    },
+    {
+      "phase": "matrix-harness-tests",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-signed-form-package.noindex-Sry5yJ/run-matrix-harness-tests-AvlLfz/session.json",
+      "sha256": "0704fd8781a91d199eca31ea32e1ba84b6e94e68db3bf764e68a6d77ee8c0a64",
+      "exit": 0,
+      "actors": 132,
+      "ownedGroupRetired": true,
+      "privateTmpRemoved": true
+    },
+    {
+      "phase": "matrix-file-preflight",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-signed-form-package.noindex-Sry5yJ/run-matrix-file-preflight-DPrxr1/session.json",
+      "sha256": "af7b96e2335cfbc8643e3783498f80623d0c2f0c3184705b0e8de0508ea2cf9d",
+      "exit": 1,
+      "actors": 1,
+      "ownedGroupRetired": true,
+      "privateTmpRemoved": true
+    },
+    {
+      "phase": "matrix-file-preflight-v2",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-signed-form-package.noindex-Sry5yJ/run-matrix-file-preflight-v2-JGs4D0/session.json",
+      "sha256": "29744ec89cb4e0242b698c25920acf4fec855aa42f0d5438bb2d08f02d17c362",
+      "exit": 0,
+      "actors": 2,
+      "ownedGroupRetired": true,
+      "privateTmpRemoved": true
+    },
+    {
+      "phase": "matrix-typecheck",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-signed-form-package.noindex-Sry5yJ/run-matrix-typecheck-i4WHNj/session.json",
+      "sha256": "529fade5c91e0c8e8dafc02fdff9a8b6be136e765d50d033da2679aec8dfa9bd",
+      "exit": 2,
+      "actors": 2,
+      "ownedGroupRetired": true,
+      "privateTmpRemoved": true
+    },
+    {
+      "phase": "matrix-typecheck",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-signed-form-package.noindex-Sry5yJ/run-matrix-typecheck-wtQdPu/session.json",
+      "sha256": "2457b3b5cf4326dc30e87c58dee635378acb8ba22ff8e31a7c6eb0ac1a1749d7",
+      "exit": 0,
+      "actors": 2,
+      "ownedGroupRetired": true,
+      "privateTmpRemoved": true
+    }
+  ],
+  "cleanup": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-signed-form-package.noindex-Sry5yJ/retired-failed-check-scratch.json",
+    "sha256": "303c7cde5f4402918567d7896467aeddadc7e4e6b435f86558633d28748bf5f8",
+    "removedDirectories": 3,
+    "originalReceiptsPreserved": true
+  }
+}
