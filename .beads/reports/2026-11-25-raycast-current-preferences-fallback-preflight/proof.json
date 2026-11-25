@@ -1,0 +1,56 @@
+{
+  "schema": "tockteam-current-preferences-fallback-keyboard-preflight/v1",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "readiness": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/keyboard-preferences-fallback-current.noindex-FbaLzG/preferences-fallback-prepared-current.json",
+    "sha256": "3e1bba6b21f8de06bc3462a66406871ed9f127ceb875876eab61934bc22bc51b",
+    "bytes": 5241
+  },
+  "supervision": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-preferences-fallback-operator-78aa-RZKp2c/session.json",
+    "sha256": "e420231ea94c5c2bed305b9686121b88c1f8c290690403ed9adbff6b4c929381",
+    "bytes": 3164,
+    "actors": 7,
+    "remaining": 0
+  },
+  "session": {
+    "cliGuard": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/keyboard-preferences-fallback-current.noindex-FbaLzG/case-foreground-requires-interactive-approval.json",
+      "sha256": "11f1605b086133d5c54a35c552177d276ba194eeadf5421f11774b64e3ef959a",
+      "bytes": 182
+    },
+    "profilePreflight": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/keyboard-preferences-fallback-current.noindex-FbaLzG/current-input-file-preflight.json",
+      "sha256": "ecddc8915e5eb722339c70b4bca7f85462e58e89f637daddd1dde63751772e6e",
+      "bytes": 3514
+    },
+    "fixtureCount": 6,
+    "profileOrigin": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+    "scopes": [
+      "8.2.18",
+      "8.2.20",
+      "8.13.9.1"
+    ],
+    "physicalKeyboardObserved": false,
+    "spokenVoiceOverObserved": false,
+    "liveFallbackExecuted": false
+  },
+  "keyboardGuide": {
+    "current": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/keyboard-preferences-fallback-current.noindex-FbaLzG/keyboard-and-voiceover-midnight.md",
+      "sha256": "fd06cf0a3c979079c7926d41c07088db69c4d1e45aaf3b288389d5e81f0eaa1d",
+      "bytes": 2093
+    },
+    "proof": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/keyboard-preferences-fallback-current.noindex-FbaLzG/keyboard-midnight-guide-proof.json",
+      "sha256": "5bb64c721a9f4ac3e65786b63fb5f771e13e318f31e7972846a07bfbb375d152"
+    },
+    "scopes": [
+      "8.3.6.5"
+    ],
+    "timedMidnightVerifiedByParser": true,
+    "actualPickerOutcomeStillPending": true
+  },
+  "wholeGoalComplete": false
+}
