@@ -1,0 +1,378 @@
+{
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "baseline": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "tinycast": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+  "package": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/package-result.json",
+    "sha256": "f4824fbf04d9c1567d5fc7b20192aa15a86fe1e52c041d38a95991fab9cfa71d",
+    "bytes": 74622
+  },
+  "defaultRun": {
+    "result": {
+      "path": "/private/var/tmp/tockteam-78aa9a81-signed-form-suite-xPwlNz/evidence/suite-2026-11-25T06-16-58-155Z.json",
+      "sha256": "ecbe5239897f85670337f0396bbecc2c7433093ad7a6057c83f2ba4920ea0fd4"
+    },
+    "tap": {
+      "path": "/private/var/tmp/tockteam-78aa9a81-signed-form-suite-xPwlNz/evidence/suite-2026-11-25T06-16-58-155Z.tap",
+      "sha256": "ccff0c7b3902933dbe9ade9bd9e7b1debb2a65ab6e041898720d36b00a2190fb"
+    },
+    "supervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/run-signed-form-full-source-suite-fTrC5c/session.json",
+      "sha256": "b1152693a236c757110c8f5a8caec1cd2d7c5f89940e1a477ac90619ff1473d6"
+    }
+  },
+  "defaultCounts": {
+    "tests": 7663,
+    "pass": 7611,
+    "fail": 3,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0
+  },
+  "retiredDefaultProcesses": 4448,
+  "defaultScratchCleanup": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/environment-rechecks/verified-test-scratch-cleanup.json",
+    "sha256": "bd50039aa0c660c8e35931605947163e8ebef1573eff2a7c84f5bc9d003e1b38"
+  },
+  "optedInResults": [
+    {
+      "kind": "checkout-recheck",
+      "expected": 2,
+      "recheck": true,
+      "result": {
+        "path": "/private/var/tmp/tt-checkout-controls-evidence-7Idf9B/checkout-controls-2026-11-25T06-26-12-519Z.json",
+        "sha256": "46d3f4759517b2f53088056bf56c5eb0366435334512fc09cb35b57788180fa3"
+      },
+      "tap": {
+        "path": "/private/var/tmp/tt-checkout-controls-evidence-7Idf9B/checkout-controls-2026-11-25T06-26-12-519Z.tap",
+        "sha256": "3608ac51ecec9d187e9b4ac2fbca2927579bf2a0ba4d533fe51ebeed3787bf5c"
+      },
+      "supervisor": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/run-form-suite-checkout-controls-U2P2Xj/session.json",
+        "sha256": "c46edbd1d8903db5a957ea75df613c2b524b78b29f99a92b3021909d3b54c348"
+      }
+    },
+    {
+      "kind": "mode-recheck",
+      "expected": 1,
+      "recheck": true,
+      "result": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/runs/mode-2026-11-25T06-26-45-970Z/result.json",
+        "sha256": "824abff66089b0994da0cb319a776595f37be40d9dd5d4fab15548d18779c531"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/runs/mode-2026-11-25T06-26-45-970Z/suite.tap",
+        "sha256": "7dd182269badb315b3f02dcd5001e11b3a24a8263935309696970fa0f77d18a9"
+      },
+      "supervisor": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/run-date-mode-check-jIXGuv/session.json",
+        "sha256": "56ec73dcdb06fcb3003f66c9d4d4c24cfb4a4c1e56ebc2a5d67cb2610f12f5a2"
+      }
+    },
+    {
+      "kind": "opt-in-core",
+      "expected": 27,
+      "recheck": false,
+      "result": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/run-core-02kRa3/result.json",
+        "sha256": "b43e3135512bc53596b664b19946af0a8187b5a888e1623ed347622cf39a804a"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/run-core-02kRa3/suite.tap",
+        "sha256": "3ad1401d3645b7ced44a61e256bf1984ac6b3e3ee6fcefb2c3c7e91d7257613c"
+      },
+      "supervisor": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/run-signed-form-opt-in-core-Ut53lA/session.json",
+        "sha256": "8d883492a2b4aa1cbfdd3876477e48c47804b365a734872eefcb1a92a05f9d80"
+      }
+    },
+    {
+      "kind": "opt-in-artwork",
+      "expected": 5,
+      "recheck": false,
+      "result": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/run-artwork-L0euvj/result.json",
+        "sha256": "4e446a110d9263b8f6db6adcaa852c74f29cf7d329093cd2bea212afead18ea6"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/run-artwork-L0euvj/suite.tap",
+        "sha256": "7d6c6658291c1d015b3c3b641821a4da5444d368828f344ef2bc59c5c064e824"
+      },
+      "supervisor": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/run-signed-form-opt-in-artwork-Kd6ASv/session.json",
+        "sha256": "6029a897f8334c345d4d47f49e2edd4ce3f4ed37b972c0c8f2661fc7ceedcd59"
+      }
+    },
+    {
+      "kind": "opt-in-local",
+      "expected": 4,
+      "recheck": false,
+      "result": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/run-local-E2Th81/result.json",
+        "sha256": "97326938a98676c269defc840912b6aaa38388267e5d77b5b6872bc35390569c"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/run-local-E2Th81/suite.tap",
+        "sha256": "4e8d9ca77406622285e01b70f87bf33a08dded53c433e4a05d3f4ddb870a0195"
+      },
+      "supervisor": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/run-signed-form-opt-in-local-y7Bv5J/session.json",
+        "sha256": "51337e815e285175975fd15b9694b4f9de98e1f5bf9af8980cc3375a81a58e63"
+      }
+    }
+  ],
+  "optedInScratchCleanup": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/opt-in-scratch-cleanup.json",
+    "sha256": "1fab9e1f0d844425cd46145e691548ce1d17da43187a25f68576e7dbd19d3410",
+    "directories": 3
+  },
+  "sourceTests": {
+    "passed": 7650,
+    "total": 7663,
+    "skipped": [
+      "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+      "Linux trash deletion is bounded, home-derived, and no-follow",
+      "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+      "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+      "Linux trash deletion observes cancellation and does not leak descriptors",
+      "Linux trash deletion rejects a symlinked fixed directory",
+      "Linux Trash capability stays fail-closed when an open root is moved outside",
+      "foreground FilePicker mode rejects unsupported hosts before child spawn",
+      "a signal during successful consumer finalization cannot publish acceptance",
+      "reviewed Kaomoji default and search projections stay finite in disposable trust",
+      "configured unchanged component translates interactive input and revokes owner",
+      "configured isolated preview boots the staged runtime to first readiness and tears down cleanly",
+      "the packaged macOS read helper and its bounded Host executor handle controlled data"
+    ],
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ],
+    "rechecked": [
+      {
+        "name": "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+        "group": "checkout-recheck"
+      },
+      {
+        "name": "accounts for every gallery and supplemental capture without stale links",
+        "group": "checkout-recheck"
+      },
+      {
+        "name": "source setuid, setgid and sticky modes cannot replace a reviewed candidate",
+        "group": "mode-recheck"
+      }
+    ],
+    "supplemental": [
+      {
+        "name": "view captures app appearance before import and a later launch gets the new snapshot",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "no-view captures app appearance before import and a later launch gets the new snapshot",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "an unavailable appearance remains explicit and malformed provider data never spawns a command",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "selected view manual commands receive matching truthful SDK and top-level launch information",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "rejected launch inputs never import a command or create support data and do not prevent a valid next launch",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "Open With looks up web applications privately and opens only after an application is chosen",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "empty and malformed app lists remain honest empty/error states without any native request",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "large app lists page within the action limit and search the entire admitted collection",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "Back discards a late lookup instead of reopening the chooser over the original screen",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "owner close aborts pending chooser reads and refuses late application data",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "child-only delayed choices initialize once and explicit defaults are used only when present",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "controlled values override defaults and async edits/searches retain ownership without native authority",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "opt-in remembered values survive cold starts and remain isolated by extension and command",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "leaving the screen retires old dropdown handles and Back keeps the mounted selection",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "the approved collection choices scene flows through its child, Manager, and actual renderer",
+        "group": "opt-in-core"
+      },
+      {
+        "name": "native menu artwork decodes and paints bounded pixels by appearance",
+        "group": "opt-in-artwork"
+      },
+      {
+        "name": "fixed first-party SVG arcs Sink pixel coverage",
+        "group": "opt-in-artwork"
+      },
+      {
+        "name": "opt-in fixed CoreGraphics path geometry is captured without rendering",
+        "group": "opt-in-artwork"
+      },
+      {
+        "name": "opt-in fixed first-party CoreGraphics fill coverage characterization",
+        "group": "opt-in-artwork"
+      },
+      {
+        "name": "first-party SVG text produces native pixels through the Host walker",
+        "group": "opt-in-artwork"
+      },
+      {
+        "name": "optional local research samples match pinned source and command blobs without executing them",
+        "group": "opt-in-local"
+      },
+      {
+        "name": "the actual pinned Playwright CDP failure path creates and cleans only admitted artifacts",
+        "group": "opt-in-local"
+      },
+      {
+        "name": "Host activation remains live beyond fetch body timeout and disposal revokes it",
+        "group": "opt-in-local"
+      },
+      {
+        "name": "configured archive preserves all 35 source files and notice/dependency inventory",
+        "group": "opt-in-local"
+      }
+    ]
+  },
+  "sourceCitations": {
+    "groups": 37,
+    "clauses": 131,
+    "links": 629,
+    "anchors": 510,
+    "files": 217,
+    "citedArchiveFiles": 81,
+    "moved": 11,
+    "namedTestsWithHistoricalPassingReceipt": 250,
+    "executedTests": 0
+  },
+  "namedTestsWithCurrentPass": 250,
+  "tag": {
+    "fixture": "first-party renderer with fixed PNG data URLs and owned projected metadata",
+    "artifactInput": {
+      "result": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/detail-tag-verified.noindex-vmRcDc/browser-result-tag.json",
+        "sha256": "6e097dbb8062704a5f58dca4611a7711aa785d4510e86d6be931d0448d4124a6"
+      },
+      "dark": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/detail-tag-verified.noindex-vmRcDc/metadata-tag-dark-switch.png",
+        "sha256": "e8215deec395c14e4afa2e7a939d3167ecb8a8cb3ff5b7252c9c12724e5c3c4a"
+      },
+      "light": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/detail-tag-verified.noindex-vmRcDc/metadata-tag-light-initial.png",
+        "sha256": "ed8385fe156ef717f0c8101a787fd8bf70fd81e751cebdc1451b5814aea050a6"
+      },
+      "lightReturnSha256": "ed8385fe156ef717f0c8101a787fd8bf70fd81e751cebdc1451b5814aea050a6",
+      "previousResults": [
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/detail-tag-renderer.noindex-FPm4pp/browser-result-tag.json",
+          "sha256": "aa18ebb284dcacabd2f24f9b340c140c17465ac9117c54ce0ceb754cf912c63e"
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/detail-tag-recheck.noindex-eLWdmO/browser-result-tag.json",
+          "sha256": "1a4cebd2cbbb388d8b7af50d9fe307ca6b9308b3d2b91236013080886dba07b3"
+        }
+      ],
+      "source": {
+        "cssSha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+        "scriptSha256": "2d1a0fc2421447a7bb197285439b7af8b32025bc158dc2b6948526b8624088a5"
+      }
+    },
+    "result": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/detail-tag-verified.noindex-vmRcDc/browser-result-tag.json",
+      "sha256": "6e097dbb8062704a5f58dca4611a7711aa785d4510e86d6be931d0448d4124a6"
+    },
+    "viewport": [
+      1512,
+      949
+    ],
+    "pixels": [
+      3024,
+      1898
+    ],
+    "phaseOrder": [
+      "light",
+      "dark",
+      "light"
+    ],
+    "fullImageCompatibilityVerified": false
+  },
+  "nativeAppLaunched": false,
+  "completeCurrentInstalledMatrix": false,
+  "wholeGoalComplete": false
+}

@@ -5701,6 +5701,38 @@
       },
       "observation": "Form Tab and Shift+Tab reached enabled current notification controls. Chromium activated each action once and observed the original tab wrap after the notification closed. All 193 focused tests and TypeScript passed.",
       "limit": "The headless command used controlled messages. A signed Mac build with the correction, physical keyboard use and spoken VoiceOver remain open."
+    },
+    "current-release-source-78aa9a81": {
+      "tier": "source-and-package-reconciliation",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "clauses": [
+        128,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-signed-source-checks/proof.json",
+        "bytes": 2410,
+        "sha256": "103be68786603228b56cf65b6876c759c5280d30e178516b2ec7a660312b4e7c"
+      },
+      "observation": "The signed revision has 7650 current passing source cases after three separate rechecks and 36 optional cases. All 629 links and 250 named tests match.",
+      "limit": "The original archive recorded three failures. The cited source and static package scopes leave installed and human acceptance open."
+    },
+    "current-detail-tag-theme-78aa9a81": {
+      "tier": "headless-renderer",
+      "status": "verified-in-listed-cases",
+      "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "clauses": [
+        110,
+        111
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-signed-source-checks/proof.json",
+        "bytes": 2410,
+        "sha256": "103be68786603228b56cf65b6876c759c5280d30e178516b2ec7a660312b4e7c"
+      },
+      "observation": "A Detail Tag kept focus, selected both image appearances, painted the measured colors, and applied the circle mask through a light, dark, and light sequence.",
+      "limit": "This proves one renderer consumer with fixed inputs. Full cross-consumer fidelity and native acceptance remain open."
     }
   },
   "clauses": [
@@ -13937,7 +13969,8 @@
         "retained-native-menu-svg-image-samples",
         "same-command-appearance-2026-11-23",
         "signed-list-form-appearance-49dd",
-        "signed-detail-metadata-light-and-dark"
+        "signed-detail-metadata-light-and-dark",
+        "current-detail-tag-theme-78aa9a81"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14034,7 +14067,8 @@
         "retained-native-menu-svg-image-samples",
         "same-command-appearance-2026-11-23",
         "signed-list-form-appearance-49dd",
-        "signed-detail-metadata-light-and-dark"
+        "signed-detail-metadata-light-and-dark",
+        "current-detail-tag-theme-78aa9a81"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15230,7 +15264,8 @@
         "fallback-pointer-8740-source-suite",
         "signed-navigation-release-and-source-tests",
         "signed-date-popup-placement",
-        "current-release-reference-index-0a3f"
+        "current-release-reference-index-0a3f",
+        "current-release-source-78aa9a81"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15363,7 +15398,8 @@
         "fallback-pointer-8740-source-suite",
         "signed-navigation-release-and-source-tests",
         "signed-date-popup-placement",
-        "current-release-reference-index-0a3f"
+        "current-release-reference-index-0a3f",
+        "current-release-source-78aa9a81"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18649,5 +18685,19 @@
         "cancellationObservedInInstalledScene": false
       }
     }
+  },
+  "currentSignedSourceVerification": {
+    "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+    "proof": {
+      "path": ".beads/reports/2026-11-25-raycast-signed-source-checks/proof.json",
+      "bytes": 2410,
+      "sha256": "103be68786603228b56cf65b6876c759c5280d30e178516b2ec7a660312b4e7c"
+    },
+    "passed": 7650,
+    "skips": 13,
+    "held": 3,
+    "referenceLinks": 629,
+    "citations": 510,
+    "namedCurrentPasses": 250
   }
 }

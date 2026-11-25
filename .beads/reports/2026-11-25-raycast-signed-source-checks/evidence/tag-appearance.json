@@ -1,0 +1,188 @@
+{
+  "states": [
+    {
+      "visit": "initial",
+      "screenshot": "metadata-tag-light-initial.png",
+      "pixels": {
+        "size": [
+          3024,
+          1898
+        ],
+        "center": [
+          224,
+          62,
+          49,
+          255
+        ],
+        "upper": [
+          224,
+          62,
+          49,
+          255
+        ],
+        "clippedCorner": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      "mode": "light",
+      "activeSkin": null,
+      "viewport": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "sameTag": true,
+      "sameSlot": true,
+      "focused": true,
+      "tagText": "Verified Artwork",
+      "iconLabel": "Metadata Tag Icon",
+      "decoded": true,
+      "maskSourceMatches": true,
+      "sourceMatches": true,
+      "tint": "rgb(224, 62, 49)",
+      "clipPath": "circle()",
+      "box": {
+        "x": 779.5,
+        "y": 188,
+        "width": 16,
+        "height": 16,
+        "top": 188,
+        "right": 795.5,
+        "bottom": 204,
+        "left": 779.5
+      },
+      "actions": 0,
+      "errorVisible": false
+    },
+    {
+      "visit": "switch",
+      "screenshot": "metadata-tag-dark-switch.png",
+      "pixels": {
+        "size": [
+          3024,
+          1898
+        ],
+        "center": [
+          40,
+          114,
+          225,
+          255
+        ],
+        "upper": [
+          27,
+          27,
+          27,
+          255
+        ],
+        "clippedCorner": [
+          27,
+          27,
+          27,
+          255
+        ]
+      },
+      "mode": "dark",
+      "activeSkin": null,
+      "viewport": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "sameTag": true,
+      "sameSlot": true,
+      "focused": true,
+      "tagText": "Verified Artwork",
+      "iconLabel": "Metadata Tag Icon",
+      "decoded": true,
+      "maskSourceMatches": true,
+      "sourceMatches": true,
+      "tint": "rgb(40, 114, 225)",
+      "clipPath": "circle()",
+      "box": {
+        "x": 779.5,
+        "y": 188,
+        "width": 16,
+        "height": 16,
+        "top": 188,
+        "right": 795.5,
+        "bottom": 204,
+        "left": 779.5
+      },
+      "actions": 0,
+      "errorVisible": false
+    },
+    {
+      "visit": "return",
+      "screenshot": "metadata-tag-light-return.png",
+      "pixels": {
+        "size": [
+          3024,
+          1898
+        ],
+        "center": [
+          224,
+          62,
+          49,
+          255
+        ],
+        "upper": [
+          224,
+          62,
+          49,
+          255
+        ],
+        "clippedCorner": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      "mode": "light",
+      "activeSkin": null,
+      "viewport": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "sameTag": true,
+      "sameSlot": true,
+      "focused": true,
+      "tagText": "Verified Artwork",
+      "iconLabel": "Metadata Tag Icon",
+      "decoded": true,
+      "maskSourceMatches": true,
+      "sourceMatches": true,
+      "tint": "rgb(224, 62, 49)",
+      "clipPath": "circle()",
+      "box": {
+        "x": 779.5,
+        "y": 188,
+        "width": 16,
+        "height": 16,
+        "top": 188,
+        "right": 795.5,
+        "bottom": 204,
+        "left": 779.5
+      },
+      "actions": 0,
+      "errorVisible": false
+    }
+  ],
+  "observedProcesses": 4,
+  "remaining": [],
+  "attempts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/detail-tag-renderer.noindex-FPm4pp/browser-result-tag.json",
+      "sha256": "aa18ebb284dcacabd2f24f9b340c140c17465ac9117c54ce0ceb754cf912c63e"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/signed-source-reconciliation.noindex-vsgFRF/detail-tag-recheck.noindex-eLWdmO/browser-result-tag.json",
+      "sha256": "1a4cebd2cbbb388d8b7af50d9fe307ca6b9308b3d2b91236013080886dba07b3"
+    }
+  ],
+  "compiledFrom": "78aa9a81a82e644946560b46608b9bedd05f32be"
+}

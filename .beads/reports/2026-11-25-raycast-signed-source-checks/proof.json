@@ -1,0 +1,74 @@
+{
+  "schema": "tockteam-signed-source-and-tinycast-reconciliation/v1",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "prior": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "tinycast": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+  "groups": 37,
+  "clauses": 131,
+  "links": 629,
+  "citations": 510,
+  "files": 217,
+  "moved": 11,
+  "passed": 7650,
+  "skipped": 13,
+  "heldFiles": 3,
+  "namedTestsPassed": 250,
+  "unresolvedImageClauses": [
+    110,
+    111
+  ],
+  "evidence": {
+    "evidence/citations.json": {
+      "bytes": 297661,
+      "sha256": "f9731877b1c784e4c15a4cf69836164ad7ba7f18e67062c8f82da5b00233d971"
+    },
+    "evidence/default.tap.gz": {
+      "bytes": 368920,
+      "sha256": "9a60eb6931926c2bffe2957b2b1acf84f61c812ec184e930175aead296529898"
+    },
+    "evidence/named-tests.json": {
+      "bytes": 60557,
+      "sha256": "a033061c3530c9e83a8fd70d78fd7baa05bde221ea49d7a3a2bed94f3616f16d"
+    },
+    "evidence/checkout-recheck.tap.gz": {
+      "bytes": 295,
+      "sha256": "66fc807e1408d7c149e4767263979fc51c77894b0cf8bd7509eecb4d941d2fac"
+    },
+    "evidence/mode-recheck.tap.gz": {
+      "bytes": 211,
+      "sha256": "4fe2174e463dd57c6ec5f1945c85afc9490390767ae04ac5c21786991998d813"
+    },
+    "evidence/opt-in-core.tap.gz": {
+      "bytes": 2228,
+      "sha256": "901d31bb74b131895454dbf4b46ebf66c647622b6f58c7b3f92d571378ea3156"
+    },
+    "evidence/opt-in-artwork.tap.gz": {
+      "bytes": 79204,
+      "sha256": "85e8ada426dd3e4f2ee11d6735a5f59c2ba68f838b410634a7c44ea87d98fb59"
+    },
+    "evidence/opt-in-local.tap.gz": {
+      "bytes": 428,
+      "sha256": "17b8719c7048ec3a208982ce0ea6a146ba0e5051f7c6791f532e385653e45e6d"
+    },
+    "evidence/tag-appearance.json": {
+      "bytes": 4170,
+      "sha256": "de850e5ed20fec9b3950ca80e43b81384db288daaf1954eae8033f6b8e6a337c"
+    },
+    "images/metadata-tag-dark.png": {
+      "bytes": 58021,
+      "sha256": "e8215deec395c14e4afa2e7a939d3167ecb8a8cb3ff5b7252c9c12724e5c3c4a"
+    },
+    "images/metadata-tag-light.png": {
+      "bytes": 60689,
+      "sha256": "ed8385fe156ef717f0c8101a787fd8bf70fd81e751cebdc1451b5814aea050a6"
+    },
+    "evidence/verification.json": {
+      "bytes": 18544,
+      "sha256": "796939878ba42698823a35afcc5ae97fbbb6cecedb8baefba35ff15479c12b9d"
+    },
+    "report.md": {
+      "bytes": 1635,
+      "sha256": "83aec2815b17e9b14ad463239a3ddf3f7a5412fb7432b4c76ba7ddaf352aa2f9"
+    }
+  }
+}

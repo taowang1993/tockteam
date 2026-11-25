@@ -225,3 +225,5 @@ The numeric clause attachments are a reconciliation of the existing clause text 
 The November 13 issue snapshot recorded **26 of 39 broad families closed, 12 in progress and one open: 13 remain**. The earlier 15-family tracker summary is retained verbatim in the tracker amendment; no issue status was changed by this reconciliation.
 
 Scope remains **37 groups, 131 clauses, exactly three exclusions and six adjacent controls**. Full requirement acceptance and whole-goal completion remain false. Wider native operation, physical input, accessibility, provider and human acceptance remain open. The November 13 review identified zero new product defects.
+
+Signed 78aa9a81 has 7650 current passing source cases, 629 resolved Tinycast links, 250 current cited test passes, and a Detail Tag appearance check. [Signed source checks](../2026-11-25-raycast-signed-source-checks/report.md)
