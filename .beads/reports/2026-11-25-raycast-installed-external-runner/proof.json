@@ -1,0 +1,66 @@
+{
+  "schema": "tockteam-installed-selection-paste-runner-preparation/v1",
+  "signedSource": "3aa09d773cd5e991e143c52a83128390c125afa8",
+  "priorProof": "cd200add",
+  "scope": [
+    "tockteam-qwzg.8.33",
+    "tockteam-qwzg.8.35"
+  ],
+  "implementation": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/external-command-selection.noindex-U1gziI/receiver-focus.noindex-CABORc/supervise-external-selection-paste.mjs",
+      "sha256": "90e2d3d83b928cce2719240c8b0459fbbc60fb71217564af9829d9e8b8dfa7b5"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/external-command-selection.noindex-U1gziI/receiver-focus.noindex-CABORc/external/run-approved-check.mjs",
+      "sha256": "c2a53e8e4c7e74a2cacf54a0ddc7aaf384146072299982ea4ae53282b6ef45c4"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/external-command-selection.noindex-U1gziI/receiver-focus.noindex-CABORc/result.test.mjs",
+      "sha256": "c248b24ae06a53c3b9fccbf1098ecc2e0045d2ad309340d0ef08eec64396318a"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/external-command-selection.noindex-U1gziI/receiver-focus.noindex-CABORc/receiver-focus.test.mjs",
+      "sha256": "86e1e90abacddf71f634f0fa6f9572a3084dca7aa3f622f69a9b533b4aa892a5"
+    }
+  ],
+  "preflight": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/external-command-selection.noindex-U1gziI/receiver-focus.noindex-CABORc/preflight.json",
+    "sha256": "f585ae09af17fc8b6307b7c23e073dc3e87649bbfc22039839dc2f5984436089",
+    "exit": 0,
+    "approvalUsed": false
+  },
+  "preparationInputs": {
+    "externalReferenceMatched": true,
+    "innerReferenceMatched": true,
+    "outerReferenceSha256": "95b47d9a915fc37b203a676d405b963f868495c0eb6c313a7ef1cdf5abe1f92f",
+    "innerReferenceSha256": "c5278a1726587c57388c470e7e1f391f8f78192320102f4c5e01cd85ff571fe2",
+    "transitionKeys": [
+      "schema",
+      "outer",
+      "source",
+      "asarSha256",
+      "bundle",
+      "sourceIdentity",
+      "parents",
+      "installed"
+    ]
+  },
+  "tests": {
+    "pass": 18,
+    "fail": 0,
+    "new": 8,
+    "oldRunnerRegression": {
+      "test": "keeps confirmed selection and cleanup when Paste never starts",
+      "failedWith": "Expected exactly the selected-text and Paste cases"
+    }
+  },
+  "mode": "file-only",
+  "appLaunched": false,
+  "receiverLaunched": false,
+  "selectedTextRead": false,
+  "clipboardChanged": false,
+  "nativeDenialObserved": false,
+  "completedLeafItems": 0,
+  "remainingLeafItems": 15
+}

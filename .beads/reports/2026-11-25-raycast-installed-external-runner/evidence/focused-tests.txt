@@ -1,0 +1,26 @@
+✔ driver exports bounded launcher discovery and ordinary command opening (1.019541ms)
+✔ waitForExternalLauncherPage accepts synchronous Playwright page arrays and waits for the exact launcher path (1.834334ms)
+✔ launcher discovery refuses another app copy, HTTP pages, and duplicate exact pages (41.735541ms)
+✔ openExternalCommand selects the exact row before one Enter and opens its view without running an action (0.921542ms)
+✔ openExternalCommand moves selection to the exact row and verifies the ordinary command review before opening (0.86725ms)
+✔ openExternalCommand repairs one observed focused search reset with no open dialogs (3.332083ms)
+✔ openExternalCommand does not repair a cleared search after focus is lost (35.168417ms)
+✔ openExternalCommand refuses a result with an unexpected source or marker before Enter (0.237833ms)
+✔ openExternalCommand refuses an unrecognized review dialog without clicking through (0.291625ms)
+✔ launcher discovery propagates page enumeration errors instead of swallowing them (0.181875ms)
+✔ opens from the owned receiver after the normal workbench becomes ready (0.806667ms)
+✔ stops before opening the launcher if the receiver lost focus or selection (1.213167ms)
+✔ refuses an already visible launcher before arming the receiver (0.258ms)
+✔ refuses ambiguous local workbench pages (0.166625ms)
+✔ keeps confirmed selection and cleanup when Paste never starts (0.575458ms)
+✔ keeps selection when Paste fails after dispatch and marks a retained owned copy (0.102292ms)
+✔ requires the exact two behaviors and their owner-bound teardown for overall success (0.825333ms)
+✔ reports cleanup after a failure before either case spawns an app or receiver (0.055416ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 416.981084
