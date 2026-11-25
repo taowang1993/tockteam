@@ -1,0 +1,237 @@
+{
+  "schema": "tockteam-raycast-compatibility-tracker-census/v1",
+  "observedAt": "2026-11-25T07:50:55.483Z",
+  "command": [
+    "bd",
+    "--readonly",
+    "--sandbox",
+    "list",
+    "--all",
+    "--brief",
+    "--limit",
+    "0",
+    "--json"
+  ],
+  "scope": "Descendants of tockteam-qwzg.8. A leaf has no unfinished descendant.",
+  "familyTotals": {
+    "total": 39,
+    "closed": 29,
+    "in_progress": 9,
+    "open": 1
+  },
+  "unfinishedRecords": [
+    {
+      "id": "tockteam-qwzg.8.2",
+      "title": "Complete the Shared SDK Data, Feedback and Environment Contract",
+      "status": "open"
+    },
+    {
+      "id": "tockteam-qwzg.8.2.15",
+      "title": "Implement Owned Confirmation Dialogs and Remembered Choices",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.2.18",
+      "title": "Edit Preferences for Installed Extensions",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.2.20",
+      "title": "Open an Extension’s Preferences From Its Command",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.3",
+      "title": "Support Controlled Form Editing and Typed Submission",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.5",
+      "title": "Complete Picker Search, Persistence and Rich Keyboard Behavior",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.6",
+      "title": "Edit and Submit Typed Date Fields",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.6.5",
+      "title": "Choose Full-Day or Timed Dates",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.6.6",
+      "title": "Parse Date Phrases and Offer Date Suggestions",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.4",
+      "title": "Reconcile Remaining Tinycast Coverage and Source Ownership",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.5",
+      "title": "Conduct Raycast Compatibility to Verified Completion",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.9",
+      "title": "Complete Action Convenience Behaviors and Acknowledged Native Effects",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.9.31",
+      "title": "Search and Choose Current Extension Actions",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.13",
+      "title": "Launch Installed Commands Through the Public SDK",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.13.9",
+      "title": "Run Installed Commands From Main Launcher Search",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.13.9.1",
+      "title": "Choose Installed Commands as Search Fallbacks",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.13.10",
+      "title": "Open Installed Commands From TockTeam Links",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.14",
+      "title": "Generalize Explicit Extension Menus and Bounded Refresh",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.14.2",
+      "title": "Own Mac Menu Alternates and Typed Actions in Desktop",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.14.2.1",
+      "title": "Verify Native Mac Menu Presentation and Keyboard Behavior",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.33",
+      "title": "Complete Owned Selected-Text Reads",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.34",
+      "title": "Complete Owned Finder Selection Reads",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.35",
+      "title": "Complete Owned Clipboard Paste",
+      "status": "in_progress"
+    }
+  ],
+  "unfinishedLeaves": [
+    "tockteam-qwzg.8.2.15",
+    "tockteam-qwzg.8.2.18",
+    "tockteam-qwzg.8.2.20",
+    "tockteam-qwzg.8.3.5",
+    "tockteam-qwzg.8.3.6.5",
+    "tockteam-qwzg.8.3.6.6",
+    "tockteam-qwzg.8.4",
+    "tockteam-qwzg.8.5",
+    "tockteam-qwzg.8.9.31",
+    "tockteam-qwzg.8.13.9.1",
+    "tockteam-qwzg.8.13.10",
+    "tockteam-qwzg.8.14.2.1",
+    "tockteam-qwzg.8.33",
+    "tockteam-qwzg.8.34",
+    "tockteam-qwzg.8.35"
+  ],
+  "remainingWork": {
+    "keyboardFocusVoiceOver": [
+      [
+        "8.13.9.1",
+        "Search fallback selection with physical input and VoiceOver"
+      ],
+      [
+        "8.14.2.1",
+        "Mac menu presentation, keyboard navigation and VoiceOver"
+      ],
+      [
+        "8.2.15",
+        "Remember checkbox, native confirmation focus and speech"
+      ],
+      [
+        "8.2.18",
+        "Preferences chooser labels, keyboard travel and return focus"
+      ],
+      [
+        "8.2.20",
+        "Command-initiated preferences, modal focus and speech"
+      ],
+      [
+        "8.3.5",
+        "Form picker and tag selection by keyboard and VoiceOver"
+      ],
+      [
+        "8.3.6.5",
+        "All-day and timed native date controls"
+      ],
+      [
+        "8.3.6.6",
+        "Date suggestions and native calendar interaction"
+      ],
+      [
+        "8.9.31",
+        "Searching and choosing extension actions using the keyboard and VoiceOver"
+      ]
+    ],
+    "macOS": [
+      [
+        "8.13.10",
+        "Warm and cold system delivery of TockTeam command links"
+      ],
+      [
+        "8.33",
+        "Ordinary installed command reading selected text from a separate app and handling denied permission"
+      ],
+      [
+        "8.34",
+        "Finder selection and Reveal"
+      ],
+      [
+        "8.35",
+        "Ordinary installed command pasting into a separate app"
+      ]
+    ],
+    "finalReview": [
+      [
+        "8.4",
+        "Reconcile pinned Tinycast behavior and source ownership over the full scope"
+      ],
+      [
+        "8.5",
+        "Verify completion, including the live provider and shared release checks"
+      ]
+    ]
+  },
+  "closedSincePrevious": [
+    "tockteam-qwzg.8.9.19",
+    "tockteam-qwzg.8.9.20"
+  ],
+  "previousCensus": {
+    "path": ".beads/reports/2026-11-24-raycast-installed-detail-current/evidence/remaining-items.json",
+    "sha256": "0ceb03e9e683bffe868cf04658c05c71f734bd6f6f41283addc35598d577a403"
+  },
+  "trashClosure": {
+    "path": ".beads/reports/2026-11-25-raycast-verified-trash-batch/proof.json",
+    "sha256": "e7c41cb4020324fa13bcf4f1610f5d523dcd516585dcf16897bb2f03834cb63b",
+    "bytes": 3910
+  }
+}

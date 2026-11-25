@@ -18047,13 +18047,15 @@
     },
     "tracker": {
       "census": {
-        "path": ".beads/reports/2026-11-24-raycast-installed-detail-current/evidence/remaining-items.json",
-        "sha256": "0ceb03e9e683bffe868cf04658c05c71f734bd6f6f41283addc35598d577a403"
+        "path": ".beads/reports/launcher-current-clause-reconciliation/current-tracker-census.json",
+        "sha256": "cc5be6eba0e03608adb6d45881e8554e3e0ebd543f27d74d5ed677014761b4df",
+        "bytes": 6415
       },
+      "observedAt": "2026-11-25T07:50:55.483Z",
       "families": 39,
       "closedFamilies": 29,
       "unfinishedFamilies": 10,
-      "unfinishedRecords": 25,
+      "unfinishedRecords": 23,
       "unfinishedLeafIds": [
         "tockteam-qwzg.8.2.15",
         "tockteam-qwzg.8.2.18",
@@ -18063,8 +18065,6 @@
         "tockteam-qwzg.8.3.6.6",
         "tockteam-qwzg.8.4",
         "tockteam-qwzg.8.5",
-        "tockteam-qwzg.8.9.19",
-        "tockteam-qwzg.8.9.20",
         "tockteam-qwzg.8.9.31",
         "tockteam-qwzg.8.13.9.1",
         "tockteam-qwzg.8.13.10",
@@ -18073,8 +18073,43 @@
         "tockteam-qwzg.8.34",
         "tockteam-qwzg.8.35"
       ],
-      "remainingFromPriorList": 16,
-      "acceptedMenuInteractions": "accepted-six-mac-menu-interactions"
+      "unfinishedItems": 15,
+      "closedSincePrevious": [
+        "tockteam-qwzg.8.9.19",
+        "tockteam-qwzg.8.9.20"
+      ],
+      "acceptedMenuInteractions": "accepted-six-mac-menu-interactions",
+      "previous": {
+        "census": {
+          "path": ".beads/reports/2026-11-24-raycast-installed-detail-current/evidence/remaining-items.json",
+          "sha256": "0ceb03e9e683bffe868cf04658c05c71f734bd6f6f41283addc35598d577a403"
+        },
+        "families": 39,
+        "closedFamilies": 29,
+        "unfinishedFamilies": 10,
+        "unfinishedRecords": 25,
+        "unfinishedLeafIds": [
+          "tockteam-qwzg.8.2.15",
+          "tockteam-qwzg.8.2.18",
+          "tockteam-qwzg.8.2.20",
+          "tockteam-qwzg.8.3.5",
+          "tockteam-qwzg.8.3.6.5",
+          "tockteam-qwzg.8.3.6.6",
+          "tockteam-qwzg.8.4",
+          "tockteam-qwzg.8.5",
+          "tockteam-qwzg.8.9.19",
+          "tockteam-qwzg.8.9.20",
+          "tockteam-qwzg.8.9.31",
+          "tockteam-qwzg.8.13.9.1",
+          "tockteam-qwzg.8.13.10",
+          "tockteam-qwzg.8.14.2.1",
+          "tockteam-qwzg.8.33",
+          "tockteam-qwzg.8.34",
+          "tockteam-qwzg.8.35"
+        ],
+        "remainingFromPriorList": 16,
+        "acceptedMenuInteractions": "accepted-six-mac-menu-interactions"
+      }
     },
     "totalClauses": 131,
     "clauseGroups": 37,
