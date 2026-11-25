@@ -17,9 +17,17 @@ export const actionOrderingMatrixPackage = Object.freeze({
   bundleSha256: 'ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063',
 })
 
+export const formNotificationMatrixPackage = Object.freeze({
+  target: '78aa9a81a82e644946560b46608b9bedd05f32be',
+  proofSha256: 'f4824fbf04d9c1567d5fc7b20192aa15a86fe1e52c041d38a95991fab9cfa71d',
+  asarSha256: '97f809a868698d740495b9bf8902ba9730cfc6698d348c4540418ef5ac12ab17',
+  bundleSha256: '36dafb4eb140ae3d6b0122fb31de2e6b99d4911757e93b637ba780e7a35daa51',
+})
+
 const reviewedPackages = new Map([
   [navigationMatrixPackage.proofSha256, { binding: navigationMatrixPackage, bytes: 51_806 }],
   [actionOrderingMatrixPackage.proofSha256, { binding: actionOrderingMatrixPackage, bytes: 20_614 }],
+  [formNotificationMatrixPackage.proofSha256, { binding: formNotificationMatrixPackage, bytes: 74_622 }],
 ])
 
 export function readArchivedMatrixPackage(path, expectedSha256) {

@@ -5,7 +5,7 @@ import { createRequire } from 'node:module'
 import { lstatSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { actionOrderingMatrixPackage, navigationMatrixPackage } from './raycast-archived-matrix-package.mjs'
+import { actionOrderingMatrixPackage, formNotificationMatrixPackage, navigationMatrixPackage } from './raycast-archived-matrix-package.mjs'
 import { LauncherPersistenceRepository } from '../src/launcher-persistence.ts'
 import { LAUNCHER_INSTALLED_FIRST_USE_FLAG } from '../src/launcher-proof-mode.ts'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
@@ -98,6 +98,11 @@ const actionOrderingReviewedPackage = {
   ...actionOrderingMatrixPackage,
 }
 
+const formNotificationReviewedPackage = {
+  ...actionOrderingReviewedPackage,
+  ...formNotificationMatrixPackage,
+}
+
 export function reviewedInstalledPackage(proofSha256, notionDefaultOnly = false) {
   if (proofSha256 === datePickerReviewedPackage.proofSha256) return datePickerReviewedPackage
   if (proofSha256 === menuOverlapReviewedPackage.proofSha256) return menuOverlapReviewedPackage
@@ -106,6 +111,7 @@ export function reviewedInstalledPackage(proofSha256, notionDefaultOnly = false)
   if (proofSha256 === current39ReviewedPackage.proofSha256) return current39ReviewedPackage
   if (proofSha256 === navigationReviewedPackage.proofSha256) return navigationReviewedPackage
   if (proofSha256 === actionOrderingReviewedPackage.proofSha256) return actionOrderingReviewedPackage
+  if (proofSha256 === formNotificationReviewedPackage.proofSha256) return formNotificationReviewedPackage
   const previous = notionDefaultOnly ? reviewedNotionPackage : originalReviewedPackage
   assert.equal(proofSha256, previous.proofSha256,
     notionDefaultOnly ? 'Require the exact signed Notion default package' : 'Require an exact signed reviewed command package')

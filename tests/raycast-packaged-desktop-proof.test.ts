@@ -1304,6 +1304,7 @@ test('packaged bundled inputs read identities only for reviewed archive digests'
     '14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909',
     '04052767354940929efd54d352dda33b2ef7175b50e04b61134a44abdbc41862',
     '24da1724e81412da9fb1ad2109c77482c8369794266fd842a8ed0e74f43228f5',
+    '97f809a868698d740495b9bf8902ba9730cfc6698d348c4540418ef5ac12ab17',
   ]) {
     assert.throws(() => readBundledInstalledInputs(app, sha256), { code: 'ENOENT' })
   }
@@ -1522,6 +1523,14 @@ test('reviewed installed verification admits the current signed package and its 
       color: { beforeLine: 109381, nativeLine: 109384 },
       notion: { beforeLine: 25432, startLine: 33849 },
     },
+    {
+      proof: 'f4824fbf04d9c1567d5fc7b20192aa15a86fe1e52c041d38a95991fab9cfa71d',
+      asar: '97f809a868698d740495b9bf8902ba9730cfc6698d348c4540418ef5ac12ab17',
+      main: '4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274',
+      bundle: '36dafb4eb140ae3d6b0122fb31de2e6b99d4911757e93b637ba780e7a35daa51',
+      color: { beforeLine: 109381, nativeLine: 109384 },
+      notion: { beforeLine: 25432, startLine: 33849 },
+    },
   ]
   for (const { proof, asar, main, bundle, color, notion } of packages) {
     const pkg = { bundle: { sha256: bundle }, inspection: { main: { sha256: main } } }
@@ -1545,6 +1554,7 @@ test('only the four installed command scenes accept the archived matrix receipt 
   const digests = [
     'cff561ddd931bb407bc96cdfe94467f9478c0f0eaddfe6cc52deccd68e5a0119',
     '2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4',
+    'f4824fbf04d9c1567d5fc7b20192aa15a86fe1e52c041d38a95991fab9cfa71d',
   ]
   const run = (digest: string, ...sceneFlags: string[]) => spawnSync(process.execPath, [
     resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),

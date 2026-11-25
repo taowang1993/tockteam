@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { actionOrderingMatrixPackage, navigationMatrixPackage } from './raycast-archived-matrix-package.mjs'
+import { actionOrderingMatrixPackage, formNotificationMatrixPackage, navigationMatrixPackage } from './raycast-archived-matrix-package.mjs'
 import { LauncherPersistenceRepository } from '../src/launcher-persistence.ts'
 import { readTrustedRaycastBuildIdentity, readTrustedRaycastDerivedFile } from '../src/trusted-raycast-artifact-admission.ts'
 import { trustedRaycastDescriptors } from '../src/trusted-raycast-descriptors.ts'
@@ -45,6 +45,7 @@ const reviewedChildrenByArchive = new Map([
   ['14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909', formAndSubmenuChildren],
   [navigationMatrixPackage.asarSha256, formAndSubmenuChildren],
   [actionOrderingMatrixPackage.asarSha256, actionOrderingChildren],
+  [formNotificationMatrixPackage.asarSha256, actionOrderingChildren],
 ])
 
 export function readBundledInstalledInputs(app, asarSha256) {
