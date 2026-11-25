@@ -1,0 +1,115 @@
+{
+  "schema": "tockteam-current-signed-matrix-harness/v1",
+  "qa": "f6c41a02a0da094dd8181d6ce4baad7dbd48734f",
+  "currentProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "completeInstalledMatrix": {
+    "product": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+    "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+    "commands": 15,
+    "sessions": 5
+  },
+  "changed": {
+    "products": [
+      "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815"
+    ],
+    "physicalIdentical": 293004,
+    "physicalEntries": 293015,
+    "archiveIdentical": 4271,
+    "archiveEntries": 4280,
+    "archiveChanged": [
+      "dist/launcher.js",
+      "dist/launcher.js.map",
+      "dist/trusted-raycast-can-i-use/build.json",
+      "dist/trusted-raycast-can-i-use/child.mjs",
+      "dist/trusted-raycast-kaomoji/build.json",
+      "dist/trusted-raycast-kaomoji/child.mjs",
+      "dist/trusted-raycast/build.json",
+      "dist/trusted-raycast/child.mjs",
+      "dist/user-raycast/third-party-notices/inventory.json"
+    ],
+    "archiveAdded": [],
+    "archiveRemoved": [],
+    "executablePayloadUnchanged": true,
+    "plistKeysChanged": [
+      "ElectronAsarIntegrity"
+    ]
+  },
+  "fileOnlyCurrentAdmission": {
+    "packageReceipt": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+    "archive": "24da1724e81412da9fb1ad2109c77482c8369794266fd842a8ed0e74f43228f5",
+    "appBundle": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+    "main": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274",
+    "hooks": {
+      "color": {
+        "beforeLine": 109381,
+        "nativeLine": 109384
+      },
+      "notion": {
+        "beforeLine": 25432,
+        "startLine": 33849
+      }
+    },
+    "reviewedWorkerHashes": {
+      "google-translate": "2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd",
+      "kaomoji-search": "b2d1b15666bb20ac3a38242dbdcc42e2269a95b93440fa8206a50dce98cf9dc3",
+      "can-i-use": "8cbf55c5c9b345ce69fc94d41d7422d5846d24a7992d77a46673a9c9318f4110"
+    },
+    "admissionLimitedToMatrixScenes": true,
+    "effects": {
+      "copied": false,
+      "installed": false,
+      "launched": false,
+      "extensionExecuted": false
+    }
+  },
+  "allowedExistingScenes": [
+    "bundled",
+    "views",
+    "guards",
+    "color"
+  ],
+  "reviewedRuntimeConsentStillRequired": true,
+  "verification": {
+    "focusedCasesDiscoveredBeforeFix": 3,
+    "focusedCasesPassedBeforeFix": 0,
+    "testsPassed": 133,
+    "testsFailed": 0,
+    "node": "v24.20.0",
+    "command": "node --experimental-strip-types --test --test-reporter=tap tests/raycast-packaged-desktop-proof.test.ts",
+    "typeScript": {
+      "exit": 0,
+      "diagnostics": 0,
+      "initialExit": 2,
+      "correction": "Linked the existing per-plugin dependencies in the private copy."
+    },
+    "reviewedSourceHashes": [
+      {
+        "sha256": "38d65c36771800cfdf1e9e45186855327d478e50f89d66ba21b493451231357f",
+        "path": "scripts/raycast-archived-matrix-package.mjs"
+      },
+      {
+        "sha256": "ab969bda5e3945d1f01cd0a177d80e4b77af3b848b4e7ca878dc38b7c517932e",
+        "path": "scripts/raycast-reviewed-installed-proof-scene.mjs"
+      },
+      {
+        "sha256": "9337d2bcd711614a667f6bc4efdb55bb7912f9f5d9fbc2af07e8ef51335caf3d",
+        "path": "scripts/raycast-bundled-installed-proof-scene.mjs"
+      },
+      {
+        "sha256": "8f1bc8934d44cbce40e7bbfea22913e4dea0f4e7ca9037ac2c137da5083653f0",
+        "path": "tests/raycast-packaged-desktop-proof.test.ts"
+      }
+    ],
+    "currentPackageLaunchAttempted": false,
+    "currentFullMatrixPassed": false,
+    "confirmationScopeChanged": false
+  },
+  "evidence": {
+    "archiveDelta": "evidence/signed-delta.json",
+    "binaryMetadata": "evidence/binary-metadata.json",
+    "completedTests": "evidence/harness.tap",
+    "failedRegressions": "evidence/prior-rejection.tap.gz",
+    "fileOnly": "evidence/file-only-admission.json"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "plistChanged": [
+    "ElectronAsarIntegrity"
+  ],
+  "binaryBefore": {
+    "size": 51920,
+    "signatureOffset": 33552,
+    "signatureBytes": 18368,
+    "codeSha256": "46fa9ee5c169fe7b9537c669a77b0dd3b6e63d63acad9aad7c148d1883f8b3cd",
+    "signatureSha256": "edf4f2a6132de00d7f179fb3076ddfbc6292fb0aed4a13a4a8fd0ef1aa71e020"
+  },
+  "binaryAfter": {
+    "size": 51920,
+    "signatureOffset": 33552,
+    "signatureBytes": 18368,
+    "codeSha256": "46fa9ee5c169fe7b9537c669a77b0dd3b6e63d63acad9aad7c148d1883f8b3cd",
+    "signatureSha256": "6763e95fac524f23289eebeec24bc240c4fec3078f29d13bae032476af1c3d25"
+  },
+  "executablePayloadUnchanged": true,
+  "infoDiffs": [
+    {
+      "key": "ElectronAsarIntegrity",
+      "before": {
+        "Resources/app.asar": {
+          "hash": "ce247bbead55e31c32c7cfb8ec96fc854951a285a6a02f0663a5b185495013ac",
+          "algorithm": "SHA256"
+        },
+        "Resources/default_app.asar": {
+          "hash": "553d6dd413d71a62ae1e67b1db59bd83fadf16ae529f015415dce85787ea437b",
+          "algorithm": "SHA256"
+        }
+      },
+      "after": {
+        "Resources/app.asar": {
+          "hash": "a48ff8ad24bd51365c179ea23052e5bbc34b105eb11383c242b1c272fda42bb6",
+          "algorithm": "SHA256"
+        },
+        "Resources/default_app.asar": {
+          "hash": "553d6dd413d71a62ae1e67b1db59bd83fadf16ae529f015415dce85787ea437b",
+          "algorithm": "SHA256"
+        }
+      }
+    }
+  ]
+}

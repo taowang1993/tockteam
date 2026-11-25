@@ -1,0 +1,367 @@
+{
+  "schema": "installed-matrix-signed-app-payload-comparison/v1",
+  "earlier": {
+    "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/startup-search-browser.noindex-BTjXHS/picker-placement.noindex-ziCGxn/combined-signed-release.noindex-nHTH4W/fallback-ime-pointer.noindex-kuTRfo/retained-scenes.noindex-GiuAPr/navigation-revision.noindex-KCTMQ1/release/package/runs/run-O55fxV/output/mac-arm64/TockTeam Desktop.app",
+    "archiveSHA256": "04052767354940929efd54d352dda33b2ef7175b50e04b61134a44abdbc41862",
+    "bundleSHA256": "ed2ef308c3d454625436a5cc888182d09862af2f3d6b65d08e55e0e92d74aaad",
+    "product": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "ed2ef308c3d454625436a5cc888182d09862af2f3d6b65d08e55e0e92d74aaad",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102509618
+    },
+    "archiveEntries": 4280,
+    "physicalEntries": 293015
+  },
+  "current": {
+    "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app",
+    "archiveSHA256": "24da1724e81412da9fb1ad2109c77482c8369794266fd842a8ed0e74f43228f5",
+    "bundleSHA256": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+    "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102496608
+    },
+    "archiveEntries": 4280,
+    "physicalEntries": 293015
+  },
+  "application": {
+    "identical": 293004,
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "path": "Contents/Info.plist",
+        "before": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 5282,
+          "sha256": "6b754782f206d5669686695626622e7e6509ccf8b2c60581ff55ff288c9e1c6d"
+        },
+        "after": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 5282,
+          "sha256": "ad5186b713a32217257cd46dec7e88a41c9533780f116b0830a5c9874f92ed77"
+        }
+      },
+      {
+        "path": "Contents/MacOS/TockTeam Desktop",
+        "before": {
+          "kind": "file",
+          "mode": 493,
+          "bytes": 51920,
+          "sha256": "8d38d3e5ce4525ae1953c02686fa24fcffbf69f6e768cb8193cdbbd3985f55ab"
+        },
+        "after": {
+          "kind": "file",
+          "mode": 493,
+          "bytes": 51920,
+          "sha256": "c03a0ee57a471c0866cd66470630366468a2653f2bf37dd55293e6f50da77878"
+        }
+      },
+      {
+        "path": "Contents/Resources/app.asar",
+        "before": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 37349590,
+          "sha256": "04052767354940929efd54d352dda33b2ef7175b50e04b61134a44abdbc41862"
+        },
+        "after": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 37349698,
+          "sha256": "24da1724e81412da9fb1ad2109c77482c8369794266fd842a8ed0e74f43228f5"
+        }
+      },
+      {
+        "path": "Contents/Resources/app.asar.unpacked/dist/trusted-raycast-can-i-use/build.json",
+        "before": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 505,
+          "sha256": "ff35dbad8ba3dacde41dd0181a839b61ac0089f347bf0d8bd2135a955637efba"
+        },
+        "after": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 505,
+          "sha256": "f08424c319b9515500e0a80b20c54f8bbee7341c1f8c45187745e71336c34683"
+        }
+      },
+      {
+        "path": "Contents/Resources/app.asar.unpacked/dist/trusted-raycast-can-i-use/child.mjs",
+        "before": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 269526,
+          "sha256": "28e9f1bcccd2fe545a247df0a110b53c6085dcdf61658f302d49559cbcde4d34"
+        },
+        "after": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 269600,
+          "sha256": "8cbf55c5c9b345ce69fc94d41d7422d5846d24a7992d77a46673a9c9318f4110"
+        }
+      },
+      {
+        "path": "Contents/Resources/app.asar.unpacked/dist/trusted-raycast-kaomoji/build.json",
+        "before": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 510,
+          "sha256": "aa1cdf14d47c7c2c6cd0061bf43b26395a42d0f47bb20ad061570530af7dd301"
+        },
+        "after": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 510,
+          "sha256": "f0c72fdc3dc9f974ed070914c3bc68e073132a2ff22862c76604a4cb45d8eed1"
+        }
+      },
+      {
+        "path": "Contents/Resources/app.asar.unpacked/dist/trusted-raycast-kaomoji/child.mjs",
+        "before": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 342170,
+          "sha256": "bae228467851256cf2d2f460b636f21bb7dbd85faedf34e25d90beb9758bf0c8"
+        },
+        "after": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 342244,
+          "sha256": "b2d1b15666bb20ac3a38242dbdcc42e2269a95b93440fa8206a50dce98cf9dc3"
+        }
+      },
+      {
+        "path": "Contents/Resources/app.asar.unpacked/dist/trusted-raycast/build.json",
+        "before": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 516,
+          "sha256": "e6395c095bc8c40fac6573021ac68f2b842df7f811f1d7b68b6b83e46c83ef72"
+        },
+        "after": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 516,
+          "sha256": "00376eaf97dd0fb4983818934757e7b9dc4e6421b3da2f8e11ab06f6c1907617"
+        }
+      },
+      {
+        "path": "Contents/Resources/app.asar.unpacked/dist/trusted-raycast/child.mjs",
+        "before": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 427973,
+          "sha256": "92f66cbfeb26911ffb2a817c71d6cde1611be0194e86714b98cca56f24010cdb"
+        },
+        "after": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 428047,
+          "sha256": "2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd"
+        }
+      },
+      {
+        "path": "Contents/Resources/app.asar.unpacked/dist/user-raycast/third-party-notices/inventory.json",
+        "before": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 32488,
+          "sha256": "99add8ce89e23ae68efe55e96d5895a9384c89e7cd714d76b53b04926bf80b54"
+        },
+        "after": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 19148,
+          "sha256": "b3578eb7bf8a07a1ec9ec163805fd99d98f99f85a55162bdc3802bf8a2c7d4c7"
+        }
+      },
+      {
+        "path": "Contents/_CodeSignature/CodeResources",
+        "before": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 134517693,
+          "sha256": "199c1dadd008531de82dc3f4bc62b43783631de1a0c6bf72b66b5de3dc208d59"
+        },
+        "after": {
+          "kind": "file",
+          "mode": 420,
+          "bytes": 134517693,
+          "sha256": "be15991ccf00f070cca886e8f8bfdf8ba3c975e119883c5067501f50b60884ad"
+        }
+      }
+    ]
+  },
+  "archive": {
+    "identical": 4271,
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "path": "dist/launcher.js",
+        "before": {
+          "kind": "file",
+          "location": "packed",
+          "executable": false,
+          "bytes": 1182684,
+          "sha256": "8873eebc822e2073018fcf8c0ff3ed786771f0a8b6cb281ef170afffe02c2a02"
+        },
+        "after": {
+          "kind": "file",
+          "location": "packed",
+          "executable": false,
+          "bytes": 1182634,
+          "sha256": "9d52d16723f776e5ab4a96839f14c49892588dfe7fb946383c47776077ed1e08"
+        }
+      },
+      {
+        "path": "dist/launcher.js.map",
+        "before": {
+          "kind": "file",
+          "location": "packed",
+          "executable": false,
+          "bytes": 2259498,
+          "sha256": "8866f5c1666d7f73f29127d56401528cd445f1c24229f9302aa93ca5ef6dc110"
+        },
+        "after": {
+          "kind": "file",
+          "location": "packed",
+          "executable": false,
+          "bytes": 2259656,
+          "sha256": "a81f6d42de8afda49b5586978843934afaf11689a1688e294726b37045d63530"
+        }
+      },
+      {
+        "path": "dist/trusted-raycast-can-i-use/build.json",
+        "before": {
+          "kind": "file",
+          "location": "unpacked",
+          "executable": false,
+          "bytes": 505,
+          "sha256": "ff35dbad8ba3dacde41dd0181a839b61ac0089f347bf0d8bd2135a955637efba"
+        },
+        "after": {
+          "kind": "file",
+          "location": "unpacked",
+          "executable": false,
+          "bytes": 505,
+          "sha256": "f08424c319b9515500e0a80b20c54f8bbee7341c1f8c45187745e71336c34683"
+        }
+      },
+      {
+        "path": "dist/trusted-raycast-can-i-use/child.mjs",
+        "before": {
+          "kind": "file",
+          "location": "unpacked",
+          "executable": false,
+          "bytes": 269526,
+          "sha256": "28e9f1bcccd2fe545a247df0a110b53c6085dcdf61658f302d49559cbcde4d34"
+        },
+        "after": {
+          "kind": "file",
+          "location": "unpacked",
+          "executable": false,
+          "bytes": 269600,
+          "sha256": "8cbf55c5c9b345ce69fc94d41d7422d5846d24a7992d77a46673a9c9318f4110"
+        }
+      },
+      {
+        "path": "dist/trusted-raycast-kaomoji/build.json",
+        "before": {
+          "kind": "file",
+          "location": "unpacked",
+          "executable": false,
+          "bytes": 510,
+          "sha256": "aa1cdf14d47c7c2c6cd0061bf43b26395a42d0f47bb20ad061570530af7dd301"
+        },
+        "after": {
+          "kind": "file",
+          "location": "unpacked",
+          "executable": false,
+          "bytes": 510,
+          "sha256": "f0c72fdc3dc9f974ed070914c3bc68e073132a2ff22862c76604a4cb45d8eed1"
+        }
+      },
+      {
+        "path": "dist/trusted-raycast-kaomoji/child.mjs",
+        "before": {
+          "kind": "file",
+          "location": "unpacked",
+          "executable": false,
+          "bytes": 342170,
+          "sha256": "bae228467851256cf2d2f460b636f21bb7dbd85faedf34e25d90beb9758bf0c8"
+        },
+        "after": {
+          "kind": "file",
+          "location": "unpacked",
+          "executable": false,
+          "bytes": 342244,
+          "sha256": "b2d1b15666bb20ac3a38242dbdcc42e2269a95b93440fa8206a50dce98cf9dc3"
+        }
+      },
+      {
+        "path": "dist/trusted-raycast/build.json",
+        "before": {
+          "kind": "file",
+          "location": "unpacked",
+          "executable": false,
+          "bytes": 516,
+          "sha256": "e6395c095bc8c40fac6573021ac68f2b842df7f811f1d7b68b6b83e46c83ef72"
+        },
+        "after": {
+          "kind": "file",
+          "location": "unpacked",
+          "executable": false,
+          "bytes": 516,
+          "sha256": "00376eaf97dd0fb4983818934757e7b9dc4e6421b3da2f8e11ab06f6c1907617"
+        }
+      },
+      {
+        "path": "dist/trusted-raycast/child.mjs",
+        "before": {
+          "kind": "file",
+          "location": "unpacked",
+          "executable": false,
+          "bytes": 427973,
+          "sha256": "92f66cbfeb26911ffb2a817c71d6cde1611be0194e86714b98cca56f24010cdb"
+        },
+        "after": {
+          "kind": "file",
+          "location": "unpacked",
+          "executable": false,
+          "bytes": 428047,
+          "sha256": "2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd"
+        }
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/inventory.json",
+        "before": {
+          "kind": "file",
+          "location": "unpacked",
+          "executable": false,
+          "bytes": 32488,
+          "sha256": "99add8ce89e23ae68efe55e96d5895a9384c89e7cd714d76b53b04926bf80b54"
+        },
+        "after": {
+          "kind": "file",
+          "location": "unpacked",
+          "executable": false,
+          "bytes": 19148,
+          "sha256": "b3578eb7bf8a07a1ec9ec163805fd99d98f99f85a55162bdc3802bf8a2c7d4c7"
+        }
+      }
+    ]
+  }
+}

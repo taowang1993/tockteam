@@ -1,0 +1,28 @@
+{
+  "packageReceipt": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+  "archive": "24da1724e81412da9fb1ad2109c77482c8369794266fd842a8ed0e74f43228f5",
+  "appBundle": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+  "main": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274",
+  "hooks": {
+    "color": {
+      "beforeLine": 109381,
+      "nativeLine": 109384
+    },
+    "notion": {
+      "beforeLine": 25432,
+      "startLine": 33849
+    }
+  },
+  "reviewedWorkerHashes": {
+    "google-translate": "2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd",
+    "kaomoji-search": "b2d1b15666bb20ac3a38242dbdcc42e2269a95b93440fa8206a50dce98cf9dc3",
+    "can-i-use": "8cbf55c5c9b345ce69fc94d41d7422d5846d24a7992d77a46673a9c9318f4110"
+  },
+  "admissionLimitedToMatrixScenes": true,
+  "effects": {
+    "copied": false,
+    "installed": false,
+    "launched": false,
+    "extensionExecuted": false
+  }
+}

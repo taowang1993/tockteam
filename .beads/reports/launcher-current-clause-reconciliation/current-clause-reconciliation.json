@@ -5670,6 +5670,21 @@
       },
       "observation": "All 15 signed runtime cases preserved one cleanup warning and excluded private diagnostics from Launcher messages. Mixed HTTP 200 and 401 reported two attempts, one confirmation and one failure. All command workers retired.",
       "limit": "Controlled provider responses with the signed SDK child and production Manager source. Real Linear revocation, the historical warning, Keychain and ordinary installed presentation remain open."
+    },
+    "current-signed-installed-matrix-runner-inputs": {
+      "tier": "signed-package-readback-with-harness-verification",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [
+        129
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-current-installed-matrix-package/proof.json",
+        "sha256": "45bca93d0f8b118555fa8086f9d7c94a68e5dc531f39f059a9dce04e83958910",
+        "bytes": 3984
+      },
+      "observation": "The exact current signed package passed file-level admission and all 133 harness checks. Main, the native binaries and the ordinary user extension runtime matched the prior complete installed matrix package.",
+      "limit": "The completed 15-command installed run is at c0dd8e5f. The current-build full installed run and the remaining live acceptance are pending."
     }
   },
   "clauses": [
@@ -15267,7 +15282,8 @@
         "current-39cc-reviewed-external-commands",
         "installed-search-composition-and-detail-bf68",
         "installed-command-matrix-c0dd",
-        "current-release-reference-index-0a3f"
+        "current-release-reference-index-0a3f",
+        "current-signed-installed-matrix-runner-inputs"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
