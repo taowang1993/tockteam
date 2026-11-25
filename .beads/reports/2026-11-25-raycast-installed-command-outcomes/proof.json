@@ -1,0 +1,32 @@
+{
+  "schema": "tockteam-installed-command-outcomes/v1",
+  "installedSource": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "proofSource": {
+    "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+    "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/proof.json",
+    "sha256": "4ab03e95f1325052e0cd2a5ca85e7f478112128509a04f9d88539877d459822e",
+    "bytes": 14715
+  },
+  "rows": 15,
+  "commandOutcomeFields": [
+    "boot",
+    "render",
+    "action",
+    "effect"
+  ],
+  "freshRuntime": false,
+  "apps": 4,
+  "sessions": 5,
+  "evidence": [
+    {
+      "path": "command-outcomes.json",
+      "sha256": "ea65c3632f8d844ab60103b4a3d6130f80a33012df92a6aff6b4f6a254b74240",
+      "bytes": 18144
+    },
+    {
+      "path": "report.md",
+      "sha256": "1025e861b989b7db7e552e61488c66ee1e0deab9a939d087e6308c614bef5931",
+      "bytes": 4686
+    }
+  ]
+}

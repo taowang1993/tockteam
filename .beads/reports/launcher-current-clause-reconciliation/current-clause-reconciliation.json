@@ -5750,6 +5750,22 @@
       },
       "observation": "The exact signed package’s existing preparation helpers built and reopened the four private profiles for all 15 commands. The launcher entry point refused the four scenes before package read when the required approval flags were absent.",
       "limit": "The setup ran without launching the app or extension code. The last complete installed command matrix remains on signed c0dd8e5f."
+    },
+    "installed-command-outcomes-c0dd": {
+      "tier": "historical-installed-outcome-reconciliation",
+      "status": "verified-in-listed-cases",
+      "sourceRevision": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "clauses": [
+        126,
+        127
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-installed-command-outcomes/proof.json",
+        "sha256": "5c5f800e18c911279d6dae12e1df6d3432c558d4b5f3f419f5d227bac703b188",
+        "bytes": 866
+      },
+      "observation": "All 15 command records now list boot, render, action and effect separately. The records distinguish simulated responses, refusals and unobserved actions and link the original five sessions and seven captures.",
+      "limit": "The outcomes are from the signed c0dd8e5f run. The current 78aa9a81 installed matrix and the human, native and live provider requirements remain open."
     }
   },
   "clauses": [
@@ -15155,7 +15171,8 @@
       },
       "otherReceipts": [
         "current-release-gates",
-        "installed-matrix-setup-78aa9a81"
+        "installed-matrix-setup-78aa9a81",
+        "installed-command-outcomes-c0dd"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15218,7 +15235,8 @@
       },
       "otherReceipts": [
         "current-release-gates",
-        "installed-matrix-setup-78aa9a81"
+        "installed-matrix-setup-78aa9a81",
+        "installed-command-outcomes-c0dd"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17970,7 +17988,24 @@
       "reviewedBuilds": 9,
       "receipts": [
         "installed-command-matrix-c0dd"
-      ]
+      ],
+      "commandOutcomes": {
+        "receipt": {
+          "path": ".beads/reports/2026-11-25-raycast-installed-command-outcomes/proof.json",
+          "sha256": "5c5f800e18c911279d6dae12e1df6d3432c558d4b5f3f419f5d227bac703b188",
+          "bytes": 866
+        },
+        "count": 15,
+        "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+        "sharedAppSessions": 5,
+        "sourceRowFields": [
+          "boot",
+          "render",
+          "action",
+          "effect"
+        ],
+        "replayed": false
+      }
     },
     "tracker": {
       "census": {

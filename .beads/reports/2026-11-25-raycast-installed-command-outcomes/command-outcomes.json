@@ -1,0 +1,393 @@
+{
+  "installedSource": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+  "historicalProof": {
+    "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+    "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/proof.json",
+    "sha256": "4ab03e95f1325052e0cd2a5ca85e7f478112128509a04f9d88539877d459822e",
+    "bytes": 14715
+  },
+  "comparisonSource": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "currentInstalledMatrixVerified": false,
+  "windowsLaunchedForThisAudit": 0,
+  "scenes": {
+    "bundled": {
+      "result": {
+        "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+        "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/bundled-result.json",
+        "sha256": "2ba6d8fd2f4a30e090ff0ee67b6f130647784a02532685ffa295a74fa7121aea",
+        "bytes": 82677
+      },
+      "summary": {
+        "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+        "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/bundled-summary.json",
+        "sha256": "094da717b6ab46244b7edb37c6559ec3aec6ab93045a6ee78aeedd15f88d9c8f",
+        "bytes": 3495
+      },
+      "images": [
+        {
+          "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+          "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/images/bundled-1.png",
+          "sha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67",
+          "bytes": 458856
+        },
+        {
+          "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+          "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/images/bundled-2.png",
+          "sha256": "17233381e5d0ffa93b6c8f288619f6aff43fb60cbab13989ca6977b24c6f3d93",
+          "bytes": 460291
+        },
+        {
+          "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+          "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/images/bundled-3.png",
+          "sha256": "efac6538993d7bacb9728b831160fc8b6a91bb2657995909cb2c2df70c268f59",
+          "bytes": 706683
+        }
+      ]
+    },
+    "views": {
+      "result": {
+        "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+        "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/views-result.json",
+        "sha256": "9a3a25f2b801e8967a216742d564f44d01080b7b8cba3c9151c9434874d50077",
+        "bytes": 57035
+      },
+      "summary": {
+        "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+        "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/views-summary.json",
+        "sha256": "15b2326f7be93252e466b45db68b9e66de072a40357d169bb30a239853ba429e",
+        "bytes": 2959
+      },
+      "images": [
+        {
+          "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+          "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/images/views-1.png",
+          "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14",
+          "bytes": 440543
+        },
+        {
+          "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+          "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/images/views-2.png",
+          "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f",
+          "bytes": 478336
+        },
+        {
+          "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+          "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/images/views-3.png",
+          "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f",
+          "bytes": 444190
+        },
+        {
+          "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+          "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/images/views-4.png",
+          "sha256": "c3c984c0d519ff5ecd4bb8edb6d97cf5b8b0cc6e3c01f0f6903a8d46fb690eea",
+          "bytes": 471445
+        }
+      ]
+    },
+    "guards": {
+      "result": {
+        "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+        "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/guards-result.json",
+        "sha256": "4da9d6cce717c3c771f608e267e31a3b0ce698d3565f3683d12d18fe76de2f36",
+        "bytes": 78372
+      },
+      "summary": {
+        "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+        "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/guards-summary.json",
+        "sha256": "6594b3424292674a4adced2d27bd1ca85b9957402d768381809b2435bff716dc",
+        "bytes": 2539
+      },
+      "images": []
+    },
+    "color": {
+      "result": {
+        "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+        "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/color-result.json",
+        "sha256": "adc8709889de5b723c53f357a04cb4a55b4319cc99b4c696f056188db29232c6",
+        "bytes": 33468
+      },
+      "summary": {
+        "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+        "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/color-summary.json",
+        "sha256": "5e0e805b5d581652e7096f8db08396ccfb42e954a225469de7dd653b699d66de",
+        "bytes": 1342
+      },
+      "images": []
+    }
+  },
+  "fixtureControls": [
+    {
+      "commit": "6c4d3cc8d33f364857909db5060d52d3463ff2a2",
+      "path": "scripts/user-raycast-controlled-runtime.cjs",
+      "sha256": "773d46c8c34704b3309cb6fe29840386b2c825a94f37e3151c55e2017f1b8dc3",
+      "bytes": 5193
+    },
+    {
+      "commit": "6c4d3cc8d33f364857909db5060d52d3463ff2a2",
+      "path": "scripts/user-raycast-controlled-http.cjs",
+      "sha256": "8235753c427b20c976b2b1a366aefc8879735280c40b4f0b0b2379cab9c65f4f",
+      "bytes": 3485
+    }
+  ],
+  "unadmitted": {
+    "build": "linear",
+    "reason": "Error: Extension folder exceeds its regular-file bound",
+    "evidence": {
+      "commit": "62d9557e370a34acf44e9913e65e06e0d819fea2",
+      "path": ".beads/reports/2026-10-29-raycast-reviewed-builds.json",
+      "sha256": "2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b",
+      "bytes": 5157637
+    }
+  },
+  "rows": [
+    {
+      "scene": "bundled",
+      "command": "google-translate",
+      "boot": "Sessions 1 and 2. Worker identity matched on cold, warm and restart. Full command text matched on warm and restart.",
+      "render": "Google Translate search and language controls were captured.",
+      "action": "Added French and reopened the language set.",
+      "effect": "French persisted in test preferences. Translation requests were outside this check.",
+      "evidence": {
+        "result": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/bundled-result.json",
+        "summary": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/bundled-summary.json",
+        "fields": [
+          "bundledInstalled.sessions[0].translateLanguageSetAdded",
+          "bundledInstalled.sessions[1].translateLanguageSetPersisted",
+          "commandChecks.witnessed"
+        ],
+        "capture": ".beads/reports/2026-11-24-raycast-installed-command-matrix/images/bundled-1.png"
+      }
+    },
+    {
+      "scene": "bundled",
+      "command": "kaomoji-search",
+      "boot": "Session 1. First and warm worker identities and full command text matched.",
+      "render": "Kaomoji search results were captured.",
+      "action": "Searched, invoked Copy and disabled the test extension.",
+      "effect": "Copy was refused. The disabled state persisted after restart.",
+      "evidence": {
+        "result": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/bundled-result.json",
+        "summary": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/bundled-summary.json",
+        "fields": [
+          "bundledInstalled.sessions[0].kaomojiSearchAndCopyDenial",
+          "bundledInstalled.sessions[0].bundled.disablement",
+          "bundledInstalled.sessions[1].restart.disabledCommandSetup",
+          "commandChecks.witnessed"
+        ],
+        "capture": ".beads/reports/2026-11-24-raycast-installed-command-matrix/images/bundled-2.png"
+      }
+    },
+    {
+      "scene": "bundled",
+      "command": "can-i-use",
+      "boot": "Sessions 1 and 2. Worker identity matched. Full command text matched in Detail and after restart.",
+      "render": "Can I Use displayed 14 Detail rows. A view was captured.",
+      "action": "Opened Detail, returned to the preserved query and invoked the browser action.",
+      "effect": "The browser action was refused. Test preferences persisted.",
+      "evidence": {
+        "result": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/bundled-result.json",
+        "summary": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/bundled-summary.json",
+        "fields": [
+          "bundledInstalled.sessions[0].canIUse",
+          "bundledInstalled.sessions[0].canIUseBrowserDenial",
+          "commandChecks.witnessed"
+        ],
+        "capture": ".beads/reports/2026-11-24-raycast-installed-command-matrix/images/bundled-3.png"
+      }
+    },
+    {
+      "scene": "views",
+      "command": "google-chrome/search-tab",
+      "boot": "Session 1. The command worker was observed and retired.",
+      "render": "Displayed Fixture Tab. View captured.",
+      "action": "Opened the command from Search. Further actions were untested.",
+      "effect": "The harness returned fixed responses for brew and the two AppleScript requests. Fetch was refused.",
+      "evidence": {
+        "result": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/views-result.json",
+        "summary": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/views-summary.json",
+        "fields": [
+          "reviewedInstalled.search",
+          "reviewedInstalled.views[0]",
+          "captures[0]"
+        ],
+        "capture": ".beads/reports/2026-11-24-raycast-installed-command-matrix/images/views-1.png"
+      }
+    },
+    {
+      "scene": "views",
+      "command": "translate/translate",
+      "boot": "Session 1. The command worker was observed and retired.",
+      "render": "Displayed 你好. View captured.",
+      "action": "Opened the command from Search. Further actions were untested.",
+      "effect": "Four requests received in-memory translation fixtures. The dispatcher opened no network connections.",
+      "evidence": {
+        "result": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/views-result.json",
+        "summary": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/views-summary.json",
+        "fields": [
+          "reviewedInstalled.search",
+          "reviewedInstalled.views[1]",
+          "captures[1]"
+        ],
+        "capture": ".beads/reports/2026-11-24-raycast-installed-command-matrix/images/views-2.png"
+      }
+    },
+    {
+      "scene": "views",
+      "command": "kill-process/index",
+      "boot": "Session 1. The command worker was observed and retired.",
+      "render": "Displayed FixtureProcess. View captured.",
+      "action": "Opened the command from Search. Further actions were untested.",
+      "effect": "The process list came from the fixed ps response. Process termination was untested.",
+      "evidence": {
+        "result": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/views-result.json",
+        "summary": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/views-summary.json",
+        "fields": [
+          "reviewedInstalled.search",
+          "reviewedInstalled.views[2]",
+          "captures[2]"
+        ],
+        "capture": ".beads/reports/2026-11-24-raycast-installed-command-matrix/images/views-3.png"
+      }
+    },
+    {
+      "scene": "views",
+      "command": "visual-studio-code/index",
+      "boot": "Session 1. The command worker was observed and retired.",
+      "render": "Displayed Fixture Project. View captured.",
+      "action": "Opened the command from Search. Further actions were untested.",
+      "effect": "The view loaded the private recent-project fixture. Opening a project was untested.",
+      "evidence": {
+        "result": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/views-result.json",
+        "summary": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/views-summary.json",
+        "fields": [
+          "reviewedInstalled.search",
+          "reviewedInstalled.views[3]",
+          "captures[3]"
+        ],
+        "capture": ".beads/reports/2026-11-24-raycast-installed-command-matrix/images/views-4.png"
+      }
+    },
+    {
+      "scene": "guards",
+      "command": "google-chrome/new-window",
+      "boot": "Session 1. Worker reported readiness.",
+      "render": "No-view command. No capture.",
+      "action": "Requested closure of the previous window.",
+      "effect": "Window closure and the subsequent HUD request were refused. New-window success was unobserved.",
+      "evidence": {
+        "result": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/guards-result.json",
+        "summary": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/guards-summary.json",
+        "fields": [
+          "reviewedInstalledGuards.runs[0]"
+        ]
+      }
+    },
+    {
+      "scene": "guards",
+      "command": "color-picker/pick-color",
+      "boot": "Session 1. Worker reported readiness.",
+      "render": "No-view command. No capture.",
+      "action": "Requested closure of the previous window before selecting a color.",
+      "effect": "Window closure was refused. A color was never picked.",
+      "evidence": {
+        "result": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/guards-result.json",
+        "summary": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/guards-summary.json",
+        "fields": [
+          "reviewedInstalledGuards.runs[1]"
+        ]
+      }
+    },
+    {
+      "scene": "guards",
+      "command": "translate/instant-translate-copy",
+      "boot": "Session 1. Worker reported readiness.",
+      "render": "No-view command. No capture.",
+      "action": "Requested selected text and attempted a HUD message.",
+      "effect": "Selection and HUD were refused. No copy was observed.",
+      "evidence": {
+        "result": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/guards-result.json",
+        "summary": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/guards-summary.json",
+        "fields": [
+          "reviewedInstalledGuards.runs[2]"
+        ]
+      }
+    },
+    {
+      "scene": "guards",
+      "command": "slack/search",
+      "boot": "Session 1. Worker stopped before readiness.",
+      "render": "Stopped before a view or menu rendered. No capture.",
+      "action": "Requested OAuth credentials.",
+      "effect": "The credential request was refused. Live Slack sign-in was untested.",
+      "evidence": {
+        "result": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/guards-result.json",
+        "summary": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/guards-summary.json",
+        "fields": [
+          "reviewedInstalledGuards.runs[3]"
+        ]
+      }
+    },
+    {
+      "scene": "guards",
+      "command": "notion/search-page",
+      "boot": "Session 1. Worker stopped before readiness.",
+      "render": "Stopped before a view or menu rendered. No capture.",
+      "action": "Requested OAuth credentials.",
+      "effect": "The credential request was refused. Live Notion sign-in was untested.",
+      "evidence": {
+        "result": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/guards-result.json",
+        "summary": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/guards-summary.json",
+        "fields": [
+          "reviewedInstalledGuards.runs[4]"
+        ]
+      }
+    },
+    {
+      "scene": "guards",
+      "command": "spotify-player/nowPlayingMenuBar",
+      "boot": "Session 1. Worker stopped before readiness.",
+      "render": "Stopped before a view or menu rendered. No capture.",
+      "action": "Requested OAuth credentials.",
+      "effect": "The credential request was refused. Live Spotify sign-in was untested.",
+      "evidence": {
+        "result": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/guards-result.json",
+        "summary": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/guards-summary.json",
+        "fields": [
+          "reviewedInstalledGuards.runs[5]"
+        ]
+      }
+    },
+    {
+      "scene": "guards",
+      "command": "brew/services-menu",
+      "boot": "Session 1. Worker reported readiness.",
+      "render": "Controlled Homebrew Services menu projection. No capture.",
+      "action": "Invoked Start for the test service in the controlled menu.",
+      "effect": "The harness returned fixed list and start responses. The HUD request was refused. No real service was started.",
+      "evidence": {
+        "result": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/guards-result.json",
+        "summary": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/guards-summary.json",
+        "fields": [
+          "reviewedInstalledGuards.runs[6]",
+          "reviewedInstalledGuards.brewMenu"
+        ]
+      }
+    },
+    {
+      "scene": "color",
+      "command": "color-picker/menu-bar",
+      "boot": "Session 1. The command worker and menu were observed.",
+      "render": "Controlled menu showed saved color #3B82F6 with the picker disabled. No capture.",
+      "action": "Selected the saved color and requested a clipboard copy.",
+      "effect": "The clipboard copy was refused.",
+      "evidence": {
+        "result": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/color-result.json",
+        "summary": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/color-summary.json",
+        "fields": [
+          "reviewedInstalledColorMenu.colorMenu",
+          "reviewedInstalledColorMenu.runs[0].evidence"
+        ]
+      }
+    }
+  ]
+}

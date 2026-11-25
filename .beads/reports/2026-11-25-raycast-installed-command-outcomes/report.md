@@ -1,0 +1,23 @@
+# Installed TockLauncher Command Outcomes
+
+These 15 command results come from the signed c0dd8e5f Mac build. Four private installations supplied five app sessions. Each session quit normally. Commands in the same scene shared the indicated app session. The screenshots cover the three bundled commands and four views. The interactive fixtures used controlled data and mocked effects. [Evidence and source references](command-outcomes.json)
+
+| Command | Boot | Render | Action | Effect |
+| --- | --- | --- | --- | --- |
+| google-translate | Sessions 1 and 2. Worker identity matched on cold, warm and restart. Full command text matched on warm and restart. | Google Translate search and language controls were captured. | Added French and reopened the language set. | French persisted in test preferences. Translation requests were outside this check. |
+| kaomoji-search | Session 1. First and warm worker identities and full command text matched. | Kaomoji search results were captured. | Searched, invoked Copy and disabled the test extension. | Copy was refused. The disabled state persisted after restart. |
+| can-i-use | Sessions 1 and 2. Worker identity matched. Full command text matched in Detail and after restart. | Can I Use displayed 14 Detail rows. A view was captured. | Opened Detail, returned to the preserved query and invoked the browser action. | The browser action was refused. Test preferences persisted. |
+| google-chrome/search-tab | Session 1. The command worker was observed and retired. | Displayed Fixture Tab. View captured. | Opened the command from Search. Further actions were untested. | The harness returned fixed responses for brew and the two AppleScript requests. Fetch was refused. |
+| translate/translate | Session 1. The command worker was observed and retired. | Displayed 你好. View captured. | Opened the command from Search. Further actions were untested. | Four requests received in-memory translation fixtures. The dispatcher opened no network connections. |
+| kill-process/index | Session 1. The command worker was observed and retired. | Displayed FixtureProcess. View captured. | Opened the command from Search. Further actions were untested. | The process list came from the fixed ps response. Process termination was untested. |
+| visual-studio-code/index | Session 1. The command worker was observed and retired. | Displayed Fixture Project. View captured. | Opened the command from Search. Further actions were untested. | The view loaded the private recent-project fixture. Opening a project was untested. |
+| google-chrome/new-window | Session 1. Worker reported readiness. | No-view command. No capture. | Requested closure of the previous window. | Window closure and the subsequent HUD request were refused. New-window success was unobserved. |
+| color-picker/pick-color | Session 1. Worker reported readiness. | No-view command. No capture. | Requested closure of the previous window before selecting a color. | Window closure was refused. A color was never picked. |
+| translate/instant-translate-copy | Session 1. Worker reported readiness. | No-view command. No capture. | Requested selected text and attempted a HUD message. | Selection and HUD were refused. No copy was observed. |
+| slack/search | Session 1. Worker stopped before readiness. | Stopped before a view or menu rendered. No capture. | Requested OAuth credentials. | The credential request was refused. Live Slack sign-in was untested. |
+| notion/search-page | Session 1. Worker stopped before readiness. | Stopped before a view or menu rendered. No capture. | Requested OAuth credentials. | The credential request was refused. Live Notion sign-in was untested. |
+| spotify-player/nowPlayingMenuBar | Session 1. Worker stopped before readiness. | Stopped before a view or menu rendered. No capture. | Requested OAuth credentials. | The credential request was refused. Live Spotify sign-in was untested. |
+| brew/services-menu | Session 1. Worker reported readiness. | Controlled Homebrew Services menu projection. No capture. | Invoked Start for the test service in the controlled menu. | The harness returned fixed list and start responses. The HUD request was refused. No real service was started. |
+| color-picker/menu-bar | Session 1. The command worker and menu were observed. | Controlled menu showed saved color #3B82F6 with the picker disabled. No capture. | Selected the saved color and requested a clipboard copy. | The clipboard copy was refused. |
+
+The pinned Linear build exceeded the extension folder’s regular-file limit and never entered this matrix. Provider sign-in, real native effects and the live matrix on signed 78aa9a81 remain open.

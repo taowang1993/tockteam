@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+The c0dd8e5f installed matrix now records boot, render, action and effect separately for each of its 15 commands. The record identifies mock responses, refusals and unobserved effects and links the five original app sessions. [Installed Command Outcomes](../2026-11-25-raycast-installed-command-outcomes/report.md)
+
 The signed 78aa9a81 runner prepared and reopened all four private command profiles with the reviewed fixtures. All 15 commands are represented in the input checks. Missing approval stopped each scene before package read. The current installed matrix still awaits its live run. [Installed matrix setup](../2026-11-25-raycast-installed-matrix-setup/report.md)
 
 The signed app enforced its original menu loading timeout after four loading rerenders, retired the worker, and ran the waiting refresh. Clause 99 links the installed deadline receipt. [Installed Menu Bar Loading Deadline](../2026-11-25-raycast-scheduled-menu-deadline/report.md)
