@@ -1,0 +1,43 @@
+{
+  "phase": "signed-local-oauth-exchange",
+  "configDigest": "c208c8433d250c455b3a6364abea234baf673ac4b959515efd361129b9394562",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/oauth-runtime-probe.noindex-F68FM8/run-current-signed-local-exchange.mjs",
+  "workerSha256": "b82cfffeaf7fd38d034441897e9b221c96b6f91c9b4f455ebad4f47b78e49703",
+  "arguments": [],
+  "started": "2026-11-25T01:15:14.477Z",
+  "ended": "2026-11-25T01:15:15.277Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/oauth-runtime-probe.noindex-F68FM8/run-signed-local-oauth-exchange-OSbRjo",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tt-signed-oauth-8GUbO4",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 2,
+  "actors": [
+    {
+      "pid": 2005,
+      "ppid": 1995,
+      "pgid": 2005,
+      "start": "Wed Nov 25 09:15:14 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 2013,
+      "ppid": 2005,
+      "pgid": 2013,
+      "start": "Wed Nov 25 09:15:14 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/oauth-runtime-probe.noindex-F68FM8/run-signed-local-oauth-exchange-OSbRjo/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/oauth-runtime-probe.noindex-F68FM8/run-signed-local-oauth-exchange-OSbRjo/stderr.log"
+}

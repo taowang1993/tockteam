@@ -5565,6 +5565,21 @@
       },
       "observation": "One saved native menu handle restored without a command child or import. Disabling the selected installation through Settings closed the handle before the IPC reply and no replacement was created.",
       "limit": "No native menu opening or tracked item selection. Other teardown paths and physical keyboard or spoken VoiceOver acceptance remain open."
+    },
+    "signed-current-oauth-state-verifier-and-token-exchange": {
+      "tier": "signed-runtime-with-simulated-provider",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [
+        106
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-signed-oauth-local-exchange/proof.json",
+        "sha256": "8e102e5cda032e3a9c58449a2a56d0b13e871f2cfe19fdc1f587a59845e8e6e0",
+        "bytes": 2192
+      },
+      "observation": "One signed extension command completed the exact registered localhost callback after three rejected inputs. Its local token request rejected the wrong verifier and accepted the correct S256 verifier. Both listeners and command processes stopped.",
+      "limit": "A synthetic presenter and token endpoint exercised the production Manager and signed SDK child. Live provider approval, provider revocation, Keychain and the installed browser flow remain open."
     }
   },
   "clauses": [
@@ -13406,7 +13421,8 @@
       },
       "otherReceipts": [
         "signed-oauth-loopback",
-        "signed-oauth-owner-cancel-cold-recovery-and-removal"
+        "signed-oauth-owner-cancel-cold-recovery-and-removal",
+        "signed-current-oauth-state-verifier-and-token-exchange"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

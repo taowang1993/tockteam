@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+The signed OAuth child verified the callback state and path and completed a synthetic token exchange after rejecting a mismatched S256 verifier. [Local OAuth exchange](../2026-11-25-raycast-signed-oauth-local-exchange/report.md)
+
 The installed Mac app restored a saved native menu button without starting the extension. Disabling it through Settings closed the same handle. [Installed menu lifecycle](../2026-11-25-raycast-installed-saved-menu-retirement/report.md)
 
 Two installed bundled extensions displayed five common shortcuts with matching accessibility attributes. All six original values were previously verified in the signed runtime. [Installed shortcut menus](../2026-11-25-raycast-installed-bundled-shortcuts/report.md)

@@ -1,0 +1,75 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "package": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/package-result.json",
+    "sha256": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+    "bundle": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063"
+  },
+  "source": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/receipts-cow/prepared.json",
+    "sha256": "86ae72b46cfe77c6acb09cf6717bcf321defa5e040cb62ec3795b9071535ea41",
+    "criticalFiles": 112
+  },
+  "callbacks": [
+    {
+      "probe": "single-slash",
+      "status": 404
+    },
+    {
+      "probe": "wrong-state",
+      "status": 400
+    },
+    {
+      "probe": "duplicate-code",
+      "status": 400
+    },
+    {
+      "probe": "registered-callback",
+      "status": 200
+    }
+  ],
+  "challengeMethod": "S256",
+  "tokenExchanges": [
+    {
+      "status": 400,
+      "reason": "verifier-mismatch"
+    },
+    {
+      "status": 200,
+      "reason": "verified-code-and-verifier"
+    }
+  ],
+  "publicResult": "Local OAuth Exchange Passed",
+  "cleanup": {
+    "callbackListenerReleased": true,
+    "signedNodeGroupRetired": true,
+    "tokenListenerReleased": true,
+    "privateProfileRemoved": true,
+    "signedPayloadUnchanged": true,
+    "outerProcesses": 2,
+    "remaining": 0,
+    "outerTempRemoved": true
+  },
+  "scope": {
+    "syntheticCredentials": true,
+    "localhostOnly": true,
+    "ordinaryProviderConsent": false,
+    "realProviderRevocation": false,
+    "keychain": false,
+    "appSpawned": false
+  },
+  "evidence": {
+    "evidence/runtime.json": {
+      "sha256": "c5b8d752f52817690b20bf3809d2c058b81a93d1d961117083d31280532c28fa",
+      "bytes": 3323
+    },
+    "evidence/processes.json": {
+      "sha256": "b3d6d23290f97c2b32dc7bbdeea839e7409303d129376dafbb385a9f0ec4bcf3",
+      "bytes": 2005
+    },
+    "evidence/fixture.mjs": {
+      "sha256": "b82cfffeaf7fd38d034441897e9b221c96b6f91c9b4f455ebad4f47b78e49703",
+      "bytes": 26058
+    }
+  }
+}
