@@ -1,0 +1,64 @@
+{
+  "schema": "tockteam-command-links-phase-audit/v1",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "product": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+  "previous": {
+    "runner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/run-command-links-sequence-isolated-warm.mjs",
+      "sha256": "4f4d1c62dff3738214386f120a40602778fecd48651abff1fcb7e7ca2680aacd"
+    },
+    "config": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/command-links-sequence-isolated-warm.json",
+      "sha256": "1bd34b20714a0448d498ebc422ef802716901c5fe095a7643d81a8946a04af75"
+    }
+  },
+  "config": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/paired-resume.noindex-ie3lft/command-links-sequence.json",
+    "sha256": "bb245f1c39b33dc3d29f4d3d904012248abddd43d3bdb887d93436257aa5b792"
+  },
+  "runner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/paired-resume.noindex-ie3lft/run-command-links-sequence.mjs",
+    "sha256": "d2199592cf0d3470b7aa2ad104f16f38150e85632923bf01c52309ccc45e6099"
+  },
+  "journal": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/paired-resume.noindex-ie3lft/command-link-phases.mjs",
+    "sha256": "4a5a0921ac19dfe526788e9cbf201cb1a50b8014744a32f4b4507df3b2dce965"
+  },
+  "originalCold": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/cold-lifecycle-ready.noindex-20261122/run-cold-url-lifecycle-current.mjs",
+    "sha256": "b48c6102f832cf977fedb6169d2a15badb95a31db35e0a310d1ed775ca1c7408"
+  },
+  "originalWarm": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/supervise-warm-isolated-after-cold.mjs",
+    "sha256": "cc0ea16e84194a5b388a8c8291c6d5979691ce62c7e9b8638b0803d0fbf21b75"
+  },
+  "preflight": {
+    "phase": "command-links-sequence-ready",
+    "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+    "signedProduct": "1a0d9710db18bcb396c24ec1470028b8289288ac",
+    "coldPrepared": true,
+    "coldCarriedFromEarlierRun": false,
+    "warm": true,
+    "hostHandlerCount": 2,
+    "appLaunched": false
+  },
+  "scope": {
+    "actualDeliveryAttempted": false,
+    "coldAccepted": false,
+    "warmAccepted": false,
+    "appsLaunched": false,
+    "approvalClaimed": false,
+    "existingApprovalExpired": true
+  },
+  "tests": {
+    "passed": 6,
+    "failures": 0,
+    "handlerLookupOnFailure": true,
+    "resumeAfterVerifiedColdBeforeWarm": true,
+    "transientAssociationChangeRejected": true,
+    "missingColdReceiptRefused": true,
+    "approvalMissingRefused": true
+  },
+  "remaining": 15,
+  "unfinishedTrackerRecords": 23
+}
