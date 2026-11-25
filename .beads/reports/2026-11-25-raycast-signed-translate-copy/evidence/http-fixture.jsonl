@@ -1,0 +1,4 @@
+{"pid":21055,"kind":"network","method":"undici.dispatch","allowed":true,"path":"https://translate.google.com/"}
+{"pid":21055,"kind":"network","method":"undici.dispatch","allowed":true,"path":"https://translate.google.com/"}
+{"pid":21055,"kind":"network","method":"undici.dispatch","allowed":true,"path":"https://translate.google.com/translate_a/single"}
+{"pid":21055,"kind":"network","method":"undici.dispatch","allowed":true,"path":"https://translate.google.com/translate_a/single"}

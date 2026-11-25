@@ -1,0 +1,34 @@
+{
+  "schema": "tockteam-signed-translate-copy-fixture/v1",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "workerSha256": "2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd",
+  "sourceInputs": 55,
+  "copyRequests": 2,
+  "clipboardRefusals": 1,
+  "acknowledged": 1,
+  "testHttpResponses": 4,
+  "installedAppVerified": false,
+  "physicalKeysObserved": false,
+  "evidence": [
+    {
+      "path": "evidence/translation-copy.json",
+      "sha256": "d91faff1f11526830f05f41ab8653582170a8f16002fb228622393e02fb79f7c",
+      "bytes": 3805
+    },
+    {
+      "path": "evidence/http-fixture.jsonl",
+      "sha256": "fe8262324a1927573086bbb0825e979cf3cafab417ee9ae53ebe6c51ebf774ec",
+      "bytes": 484
+    },
+    {
+      "path": "evidence/runs.json",
+      "sha256": "80fecad19e89a7bd9f9e30485e84db5260175dba94c91a80c96a376a7d138ab4",
+      "bytes": 3621
+    },
+    {
+      "path": "report.md",
+      "sha256": "f36493f575f3f40485ba84c05e25ac11425f556bb883f34719e510e3861c73ea",
+      "bytes": 1354
+    }
+  ]
+}

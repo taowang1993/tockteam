@@ -5766,6 +5766,23 @@
       },
       "observation": "All 15 command records now list boot, render, action and effect separately. The records distinguish simulated responses, refusals and unobserved actions and link the original five sessions and seven captures.",
       "limit": "The outcomes are from the signed c0dd8e5f run. The current 78aa9a81 installed matrix and the human, native and live provider requirements remain open."
+    },
+    "signed-bundled-translate-copy-78aa": {
+      "tier": "signed-worker-with-injected-effects",
+      "status": "verified-in-listed-cases",
+      "sourceRevision": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "clauses": [
+        41,
+        50,
+        78
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-signed-translate-copy/proof.json",
+        "sha256": "a1d6bae1c9f0aad4411978ece768f296d2040cb9116594cf48fa65343baca7b2",
+        "bytes": 1028
+      },
+      "observation": "The signed Google Translate worker projected Copy Translation with Command-C. The normal manager refused the wrong owner and sent the exact fixture translation to the injected callback twice. The first attempt was refused and the second waited for acknowledgement.",
+      "limit": "This records shortcut metadata, action dispatch and copy with a test callback. Real clipboard, translated-result UI in the installed app, physical keyboard and native delivery remain open."
     }
   },
   "clauses": [
@@ -8594,7 +8611,8 @@
         "native-browser-current-and-legacy-deliveries",
         "signed-worker-detail-then-gated-legacy-open",
         "native-browser-detail-and-legacy-callback",
-        "bundled-action-update-order"
+        "bundled-action-update-order",
+        "signed-bundled-translate-copy-78aa"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9208,7 +9226,8 @@
         ]
       },
       "otherReceipts": [
-        "retained-eight-action-finite-acceptances"
+        "retained-eight-action-finite-acceptances",
+        "signed-bundled-translate-copy-78aa"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -11267,7 +11286,8 @@
         "current-clipboard-quit-receipts",
         "current-installed-owned-clipboard-copy-clear",
         "owned-desktop-workbench-selection-paste-35-2",
-        "owned-external-selection-and-paste-native-results"
+        "owned-external-selection-and-paste-native-results",
+        "signed-bundled-translate-copy-78aa"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18754,6 +18774,20 @@
       "appLaunch": false,
       "fullInstalledMatrixPassed": false,
       "approvalRecorded": false
+    },
+    "signedTranslateCopy": {
+      "source": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "proof": {
+        "path": ".beads/reports/2026-11-25-raycast-signed-translate-copy/proof.json",
+        "sha256": "a1d6bae1c9f0aad4411978ece768f296d2040cb9116594cf48fa65343baca7b2",
+        "bytes": 1028
+      },
+      "copyText": "你好",
+      "mockAcknowledged": true,
+      "shortcutMetadata": "Command-C",
+      "mainWindowLaunched": false,
+      "installedAppVerified": false,
+      "physicalKeyboardVerified": false
     }
   },
   "currentSignedSourceVerification": {

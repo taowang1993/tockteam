@@ -1,0 +1,105 @@
+{
+  "scope": "packaged extension worker through normal Manager with fixed transport and injected clipboard",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "packageReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/package-result.json",
+    "sha256": "f4824fbf04d9c1567d5fc7b20192aa15a86fe1e52c041d38a95991fab9cfa71d",
+    "bytes": 74622
+  },
+  "appArchive": "97f809a868698d740495b9bf8902ba9730cfc6698d348c4540418ef5ac12ab17",
+  "bundledNode": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "worker": {
+    "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+    "childSha256": "2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd",
+    "command": "translate",
+    "extensionId": "google-translate",
+    "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+    "react": "19.0.0",
+    "reconciler": "0.31.0",
+    "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+    "metadataSha256": "cb88d3f12738f713784410ceb63a045d9374c97e1595e036599d34f28fb95f7c"
+  },
+  "authority": {
+    "exactChildBytes": true,
+    "sourceFiles": 55,
+    "network": "in-memory responses",
+    "realSockets": false,
+    "clipboard": "test callback",
+    "osClipboardAccess": false
+  },
+  "renderedProjection": {
+    "text": "你好",
+    "sourceText": "hello",
+    "action": "Copy Translation",
+    "shortcut": "{\"modifiers\":[\"cmd\"],\"key\":\"c\"}",
+    "queryCurrent": true,
+    "revision": 6
+  },
+  "wrongOwnerRejected": true,
+  "rejectedEffect": {
+    "revision": 6,
+    "message": "Error: The test clipboard refused Copy",
+    "succeeded": false
+  },
+  "acknowledgedEffect": {
+    "revision": 6,
+    "succeeded": true,
+    "waitedForCallback": true
+  },
+  "nativeRequests": [
+    {
+      "kind": "copy",
+      "text": "你好",
+      "eventId": "33c3a405-d959-4f40-81f5-70ad57b72081",
+      "revision": 6
+    },
+    {
+      "kind": "copy",
+      "text": "你好",
+      "eventId": "33c3a405-d959-4f40-81f5-70ad57b72081",
+      "revision": 6
+    }
+  ],
+  "controlled": [
+    {
+      "pid": 21055,
+      "kind": "network",
+      "method": "undici.dispatch",
+      "allowed": true,
+      "path": "https://translate.google.com/"
+    },
+    {
+      "pid": 21055,
+      "kind": "network",
+      "method": "undici.dispatch",
+      "allowed": true,
+      "path": "https://translate.google.com/"
+    },
+    {
+      "pid": 21055,
+      "kind": "network",
+      "method": "undici.dispatch",
+      "allowed": true,
+      "path": "https://translate.google.com/translate_a/single"
+    },
+    {
+      "pid": 21055,
+      "kind": "network",
+      "method": "undici.dispatch",
+      "allowed": true,
+      "path": "https://translate.google.com/translate_a/single"
+    }
+  ],
+  "appLaunched": false,
+  "physicalKeysObserved": false,
+  "installedAppRun": false,
+  "ownedChildRetired": true,
+  "privateChildWorkspaceRemoved": true,
+  "journal": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/packaged-translate-copy.noindex-hjICvg/translate-copy-controls-1795591705989.jsonl",
+    "sha256": "fe8262324a1927573086bbb0825e979cf3cafab417ee9ae53ebe6c51ebf774ec"
+  }
+}
