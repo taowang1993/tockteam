@@ -99,7 +99,8 @@ async function fixture(initialRoot: unknown = root(), options: { sessionId?: str
   await flush()
   document.querySelector<HTMLButtonElement>('button[data-user-raycast-action="open"]')!.click()
   await flush()
-  return { dom, document, events, emit, view, close: () => { view.dispose(); dom.window.close() } }
+  return { dom, document, events, emit, view, message: (message: UserRaycastMessage) => listener?.(message),
+    close: () => { view.dispose(); dom.window.close() } }
 }
 
 function keydown(element: HTMLElement, key: string, shiftKeyOrOptions: boolean | KeyboardEventInit = false): KeyboardEvent {
@@ -139,6 +140,49 @@ test('form arrow and Tab navigation stays within the current form and follows it
     assert.equal(f.document.activeElement, enabled, 'Shift+Tab wraps from the first control to the final control in the same form')
     assert.notEqual(f.document.activeElement, secondary, 'Navigation does not cross into a second form')
     assert.notEqual(f.document.activeElement, presentation, 'Navigation does not move into the surrounding launcher presentation')
+  } finally { f.close() }
+})
+
+test('Tab from a Form reaches the current notification actions and wraps again after dismissal', async () => {
+  const f = await fixture()
+  try {
+    const first = f.document.querySelector<HTMLInputElement>('input[aria-label="name"]')
+    const last = f.document.querySelector<HTMLInputElement>('input[aria-label="Enabled"]')
+    assert.ok(first && last)
+    const toast = {
+      type: 'toast', extensionId: 'form-navigation', sessionId: 'session-primary', revision: 0, feedbackKind: 'toast',
+      style: 'animated', title: 'Session Toast', message: '', toastId: 'toast-1',
+    } as const
+    f.message({ ...toast, toastRevision: 1, toastOperation: 'show',
+      primaryAction: { title: 'Record Primary', eventId: 'toast-action-1' },
+      secondaryAction: { title: 'Record Secondary', eventId: 'toast-action-2' } })
+    const primary = f.document.querySelector<HTMLButtonElement>('[data-toast-id="toast-1"] [data-toast-action="primaryAction"]')
+    const dismiss = f.document.querySelector<HTMLButtonElement>('[data-toast-id="toast-1"] [data-toast-dismiss]')
+    assert.ok(primary && dismiss)
+
+    last.focus()
+    keydown(last, 'ArrowDown')
+    assert.equal(f.document.activeElement, last, 'Arrow keys still navigate only the form fields')
+    keydown(last, 'Tab')
+    assert.equal(f.document.activeElement, primary, 'Tab reaches the visible notification action')
+
+    first.focus()
+    keydown(first, 'Tab', true)
+    assert.equal(f.document.activeElement, dismiss, 'Shift+Tab reaches the other end of the notification controls')
+
+    primary.click()
+    await flush()
+    assert.equal(primary.disabled, true, 'A notification action stays disabled while its callback is pending')
+    last.focus()
+    keydown(last, 'Tab')
+    assert.equal(f.document.activeElement, dismiss, 'Tab skips disabled notification actions')
+    f.message({ type: 'outcome', extensionId: toast.extensionId, sessionId: toast.sessionId,
+      revision: 0, eventId: 'toast-action-1', succeeded: true, message: '' })
+    f.message({ ...toast, toastRevision: 2, toastOperation: 'hide' })
+    assert.equal(primary.isConnected, false)
+    last.focus()
+    keydown(last, 'Tab')
+    assert.equal(f.document.activeElement, first, 'Form Tab wrapping resumes when the notification closes')
   } finally { f.close() }
 })
 

@@ -1137,7 +1137,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
             const ordered = orderedFormFields(formId, sessionId)
             const controls = tab
               ? [...ordered.flatMap(field => Array.from(field.row.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement>('input,textarea,select,button'))),
-                ...(current!.actions.childElementCount > 1 ? Array.from(current!.actions.querySelectorAll<HTMLButtonElement>('button')) : [])]
+                ...(current!.actions.childElementCount > 1 ? Array.from(current!.actions.querySelectorAll<HTMLButtonElement>('button')) : []),
+                ...Array.from(toasts.element.querySelectorAll<HTMLButtonElement>('button'))]
                 .filter(control => control.isConnected && !control.disabled && control.tabIndex >= 0 && !control.closest('[hidden], [inert], [aria-hidden="true"]'))
               : ordered.map(field => field.accessory?.control ?? field.input)
             const index = controls.findIndex((control, index) => control === target || arrow && ordered[index]!.allDay?.input === target)
