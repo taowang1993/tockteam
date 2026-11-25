@@ -1,7 +1,7 @@
 # Installed iPad Menu Check
 
-The signed 0a3fbf12 runner now has a menu-only scene. Before it reports the test ready, the scene matches the AppKit status item to **OpenDisplay — iPad** and checks its bounds. It watches the original AppKit tracking callbacks and the test extension’s receipts. The session uses the existing owned-process quit and cleanup path.
+The signed 0a3fbf12 menu runner now requires an extended display at launch and keeps its temporary workbench hidden. Before reporting readiness, it matches the original AppKit status item’s display and frame to **OpenDisplay — iPad**. The runner records native menu tracking alongside receipts from the three test actions and uses the existing verified process cleanup path.
 
-File verification matched the signed bundle and the runner inputs. Five tests passed, including the signed SDK worker and rejection of a menu on the wrong display. The supervisor and a direct worker call both refused to start without a session approval. No approval or app copy was claimed.
+The review caught a main-display setting inherited from the earlier runner. The dedicated iPad setting passed its regression check. The signed package and file seals matched. All seven tests passed, including the hidden workbench, display origin, tracking cycles and signed SDK callbacks. The supervisor and direct worker both rejected a missing approval before any app launch.
 
-Live placement, keyboard behavior, VoiceOver, popup contrast and capture, and normal shutdown still need observation. The six accepted October 29 interactions remain complete. The overall count is 15 items across 23 tracker records.
+Live iPad placement, physical keyboard input, spoken VoiceOver, popup contrast and capture, and normal shutdown remain unverified. The six accepted October 29 interactions stay complete. The overall count remains 15 items across 23 tracker records.
