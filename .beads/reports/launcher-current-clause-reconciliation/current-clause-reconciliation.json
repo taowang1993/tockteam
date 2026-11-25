@@ -5845,7 +5845,12 @@
         "bytes": 4189
       },
       "observation": "The four disposable installations completed all fifteen controlled command checks with five normal quits and zero remaining processes. Each command has boot, render, action and effect outcomes. The VS Code fixture still displayed the application lookup warning recorded on the earlier signed build.",
-      "limit": "Guarded effects use the approved controlled data. Live native effects, provider sign-in, physical keyboard and VoiceOver, and the application lookup warning remain open."
+      "limit": "Guarded effects use the approved controlled data. Live native effects, provider sign-in, physical keyboard and VoiceOver, and the application lookup warning remain open.",
+      "warningScope": {
+        "path": ".beads/reports/2026-11-25-raycast-current-installed-matrix/evidence/application-lookup-scope.json",
+        "sha256": "b27d6e18a7398fd02e5cfe5150254c8b1912a40c8c0c66d48bb98c902d185254",
+        "bytes": 1106
+      }
     }
   },
   "clauses": [
@@ -18135,6 +18140,18 @@
           ],
           "replayed": false
         }
+      },
+      "applicationLookupScope": {
+        "proof": {
+          "path": ".beads/reports/2026-11-25-raycast-current-installed-matrix/evidence/application-lookup-scope.json",
+          "sha256": "b27d6e18a7398fd02e5cfe5150254c8b1912a40c8c0c66d48bb98c902d185254",
+          "bytes": 1106
+        },
+        "scope": "guarded-first-use-only",
+        "isolatedSceneDeniedBeforeHelper": true,
+        "ordinaryInstalledVSCodeChecked": false,
+        "ordinaryInjectedCurrentOwnerPassed": true,
+        "retiredAndWrongOwnerRefused": true
       }
     },
     "tracker": {

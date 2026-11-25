@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+The VS Code fixture’s application-list warning is produced by the installed-first-use guard. The exact signed Main route rejected the fixture request before invoking the application reader’s helper. The same route accepted an injected result for an ordinary current owner and refused retired and unrelated owners. Ordinary installed VS Code lookup remains outside this check. [Lookup Scope](../2026-11-25-raycast-current-installed-matrix/evidence/application-lookup-scope.json)
+
 Signed 78aa9a81 completed all fifteen controlled installed checks. All five sessions quit normally and all 864 observed processes stopped. The VS Code fixture displayed its project and the same application lookup warning seen on c0dd8e5f. Native effects, spoken accessibility and live-provider checks remain pending. [Current Installed Matrix](../2026-11-25-raycast-current-installed-matrix/report.md)
 
 All three bundled commands passed in the disposable installed 78aa9a81 app. Both sessions quit normally and all 263 observed processes stopped. The twelve reviewed command runs on this build remain open. [Current Bundled Commands](../2026-11-25-raycast-installed-bundled-current/report.md)

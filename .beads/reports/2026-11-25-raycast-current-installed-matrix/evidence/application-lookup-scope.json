@@ -1,0 +1,25 @@
+{
+  "schema": "tockteam-installed-application-lookup-scope/v1",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "main": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274",
+  "asar": "97f809a868698d740495b9bf8902ba9730cfc6698d348c4540418ef5ac12ab17",
+  "currentReceipt": {
+    "path": ".beads/reports/2026-11-25-raycast-current-installed-matrix/evidence/views-result.json",
+    "sha256": "1342310c9b0ce942821da43b221bc0d60402388eeaefd952bf77d6fe1a5e3364"
+  },
+  "sourceModule": {
+    "file": "src/user-raycast-applications.ts",
+    "sha256": "dd755a17ba68167c430355b692e029ad5023439fe446cd63c4b16f3924c917ed"
+  },
+  "compiledFactorySha256": "8e0ad2a1d75b6187dfb350023fe70f16e4522541fae23f6ba0b8a223537cac76",
+  "checks": {
+    "proofSceneRefusedBeforeHelper": true,
+    "proofSceneHelperCalls": 0,
+    "testFixtureMessage": "Application lookup is no longer current",
+    "ordinaryCurrentOwnerReceivedInjectedApplication": true,
+    "retiredAndWrongOwnerRefused": true,
+    "ordinaryHelperCalls": 1
+  },
+  "nativeAppCatalogRead": false,
+  "ordinaryInstalledVSCodeChecked": false
+}
