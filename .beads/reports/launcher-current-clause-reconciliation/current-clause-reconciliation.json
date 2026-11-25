@@ -5685,6 +5685,22 @@
       },
       "observation": "The exact current signed package passed file-level admission and all 133 harness checks. Main, the native binaries and the ordinary user extension runtime matched the prior complete installed matrix package.",
       "limit": "The completed 15-command installed run is at c0dd8e5f. The current-build full installed run and the remaining live acceptance are pending."
+    },
+    "form-tab-reaches-current-notification-keyboard-actions": {
+      "tier": "verified-source-and-headless-renderer",
+      "status": "verified-in-listed-cases",
+      "source": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "clauses": [
+        24,
+        69
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-form-notification-keyboard/proof.json",
+        "sha256": "aee77fd7ef8f01a231d69cac13be11b860e46d439fbd2923fb7fb164dbda5397",
+        "bytes": 1991
+      },
+      "observation": "Form Tab and Shift+Tab reached enabled current notification controls. Chromium activated each action once and observed the original tab wrap after the notification closed. All 193 focused tests and TypeScript passed.",
+      "limit": "The headless command used controlled messages. A signed Mac build with the correction, physical keyboard use and spoken VoiceOver remain open."
     }
   },
   "clauses": [
@@ -7327,7 +7343,8 @@
         ]
       },
       "otherReceipts": [
-        "retained-signed-form-refresh"
+        "retained-signed-form-refresh",
+        "form-tab-reaches-current-notification-keyboard-actions"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10456,7 +10473,8 @@
         ]
       },
       "otherReceipts": [
-        "current-mounted-no-view-toast-navigation"
+        "current-mounted-no-view-toast-navigation",
+        "form-tab-reaches-current-notification-keyboard-actions"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

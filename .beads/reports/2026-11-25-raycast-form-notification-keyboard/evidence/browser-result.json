@@ -1,0 +1,45 @@
+{
+  "failure": null,
+  "overrides": {
+    "headless": true,
+    "profileIsolated": true,
+    "mockKeychain": true,
+    "homePreserved": true
+  },
+  "observedBrowserProcesses": [
+    {
+      "pid": 72934,
+      "birth": "Wed Nov 25 13:40:51 2026"
+    },
+    {
+      "pid": 72935,
+      "birth": "Wed Nov 25 13:40:51 2026"
+    },
+    {
+      "pid": 72936,
+      "birth": "Wed Nov 25 13:40:51 2026"
+    },
+    {
+      "pid": 72937,
+      "birth": "Wed Nov 25 13:40:51 2026"
+    }
+  ],
+  "remaining": [],
+  "commands": {
+    "open": {
+      "status": 0,
+      "output": "### Browser `tockteam-form-toast-swi9iz` opened with pid 72933.\n### Ran Playwright code\n```js\nawait page.goto('http://127.0.0.1:53706/');\n```\n### Page\n- Page URL: http://127.0.0.1:53706/\n- Page Title: TockLauncher Keyboard Check\n- Console: 60 errors, 0 warnings\n### Snapshot\n- [Snapshot](.playwright-cli/page-2026-11-25T05-40-51-545Z.yml)\n### Events\n- New console entries: .playwright-cli/console-2026-11-25T05-40-51-467Z.log#L1-L60\n",
+      "errors": ""
+    },
+    "verification": {
+      "status": 0,
+      "output": "### Result\n{\"viewport\":[1512,949],\"deviceScaleFactor\":2,\"colorScheme\":\"dark\",\"activeSkin\":null,\"callbacks\":[\"toast-action-1\",\"toast-action-2\"],\"onShowFocus\":\"Record Primary\",\"reverseFocus\":\"Dismiss Notification\",\"afterHide\":\"First Field\"}\n### Ran Playwright code\n```js\nawait (async page => {\n  const assert = (condition, message) => { if (!condition) throw Error(message) }\n  const events = []\n  page.on('pageerror', error => events.push(error.message))\n  const focus = () => page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.textContent.trim())\n  const expect = async value => {\n    const focused = await focus()\n    assert(value === focused, 'Expected focus on ' + value + ', got ' + focused)\n  }\n  const last = page.getByRole('textbox', { name: 'Last Field', exact: true })\n  await last.waitFor()\n  await last.focus()\n  await page.keyboard.press('Tab')\n  await expect('First Field')\n  await page.evaluate(() => window.fixture.show())\n  await last.focus()\n  await page.keyboard.press('Tab')\n  await expect('Record Primary')\n  assert(await page.locator('button[data-toast-action=\"primaryAction\"]').evaluate(button => button.matches(':focus-visible')), 'The focused action needs a visible keyboard indicator')\n  const context = await page.evaluate(() => ({ viewport: [innerWidth,innerHeight], deviceScaleFactor:devicePixelRatio,\n    colorScheme: document.documentElement.style.colorScheme, activeSkin:document.documentElement.dataset.tockteamSkin ?? null }))\n  assert(context.viewport.join() === '1512,949' && context.deviceScaleFactor === 2\n    && context.colorScheme === 'dark' && context.activeSkin === null, 'Unexpected capture settings')\n  await page.screenshot({ path: 'command-notification-keyboard-focus.png' })\n  await page.keyboard.press('Enter')\n  await page.keyboard.press('Tab')\n  await expect('Record Secondary')\n  await page.keyboard.press('Enter')\n  const callbacks = await page.evaluate(() => window.fixture.actions())\n  assert(callbacks.join() === 'toast-action-1,toast-action-2', 'Each notification action should dispatch exactly once')\n  await page.getByRole('textbox', { name: 'First Field', exact: true }).focus()\n  await page.keyboard.press('Shift+Tab')\n  await expect('Dismiss Notification')\n  await page.evaluate(() => window.fixture.hide())\n  await last.focus()\n  await page.keyboard.press('Tab')\n  await expect('First Field')\n  assert(events.length === 0, events.join('\\n'))\n  return { ...context, callbacks, onShowFocus:'Record Primary', reverseFocus:'Dismiss Notification', afterHide:'First Field' }\n}\n)(page);\n```\n",
+      "errors": ""
+    },
+    "close": {
+      "status": 0,
+      "output": "Browser 'tockteam-form-toast-swi9iz' closed\n\n",
+      "errors": ""
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "tockteam-form-notification-keyboard/v1",
+  "productSource": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "modifiedProductFiles": [
+    "src/user-raycast-renderer.ts"
+  ],
+  "previousSignedCandidate": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "originalKeyboardStationProduct": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+  "requirements": [
+    24,
+    69
+  ],
+  "tests": {
+    "focusedPass": 193,
+    "focusedFail": 0,
+    "skipped": 0,
+    "typeScriptDiagnostics": 0,
+    "regressionBeforeFixExit": 1
+  },
+  "verification": {
+    "browser": {
+      "viewport": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "colorScheme": "dark",
+      "activeSkin": null,
+      "callbacks": [
+        "toast-action-1",
+        "toast-action-2"
+      ],
+      "onShowFocus": "Record Primary",
+      "reverseFocus": "Dismiss Notification",
+      "afterHide": "First Field"
+    },
+    "chromium": "Playwright cached chromium_headless_shell-1247",
+    "observedProcesses": 4,
+    "remaining": 0,
+    "beforeFix": "Tab from the last form control focused a form input while the notification was visible.",
+    "sourceInputHashes": [
+      {
+        "sha256": "076de20c3adb4537cef7859dc664b0e157f0e5f00707125ed351df706e9fd571",
+        "path": "src/user-raycast-renderer.ts"
+      },
+      {
+        "sha256": "dec31d4214485d82dd9787cf6367e1d9d4c6ac561b892945fbd5233c17012662",
+        "path": "tests/user-raycast-form-navigation.test.ts"
+      }
+    ],
+    "manualFixtureUnchanged": true,
+    "physicalKeysVerified": false,
+    "spokenVoiceOverVerified": false,
+    "newMacPackageBuilt": false
+  },
+  "screenshot": {
+    "path": "images/notification-keyboard-focus.png",
+    "sha256": "263f1c193aeba58c39e31bb40fe31967209f5fb7026ed9e25a6883711b1ff244",
+    "pixels": [
+      3024,
+      1898
+    ]
+  },
+  "evidence": {
+    "sourceTests": "evidence/focused.tap",
+    "failingRegression": "evidence/before.tap.gz",
+    "browser": "evidence/browser-result.json"
+  }
+}
