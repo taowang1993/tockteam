@@ -1,0 +1,41 @@
+{"inputsVerified":true,"product":"0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815","sourceFiles":476}
+✔ mocked shutdown rejection or timeout stays visible and stops every owned process (8401.915042ms)
+ℹ {"scenario":"http","reason":"http-503","counts":{"attempted":1,"confirmed":0,"failed":1},"warningCount":1,"noPrivateDiagnosticInView":true,"noAuthorizationRequest":true}
+ℹ {"scenario":"unauthorized","reason":"http-401","counts":{"attempted":1,"confirmed":0,"failed":1},"warningCount":1,"noPrivateDiagnosticInView":true,"noAuthorizationRequest":true}
+ℹ {"scenario":"mixed-unauthorized","reason":"http-401","counts":{"attempted":2,"confirmed":1,"failed":1},"warningCount":1,"noPrivateDiagnosticInView":true,"noAuthorizationRequest":true}
+ℹ {"scenario":"all-unauthorized","reason":"http-401","counts":{"attempted":2,"confirmed":0,"failed":2},"warningCount":1,"noPrivateDiagnosticInView":true,"noAuthorizationRequest":true}
+ℹ {"scenario":"unconfirmed-success","reason":"http-202","counts":{"attempted":1,"confirmed":0,"failed":1},"warningCount":1,"noPrivateDiagnosticInView":true,"noAuthorizationRequest":true}
+ℹ {"scenario":"transport","reason":"transport","counts":{"attempted":1,"confirmed":0,"failed":1},"warningCount":1,"noPrivateDiagnosticInView":true,"noAuthorizationRequest":true}
+ℹ {"scenario":"timeout","reason":"timeout","counts":{"attempted":1,"confirmed":0,"failed":1},"warningCount":1,"noPrivateDiagnosticInView":true,"noAuthorizationRequest":true}
+ℹ {"scenario":"fragmented","reason":"http-503","counts":{"attempted":1,"confirmed":0,"failed":1},"warningCount":1,"noPrivateDiagnosticInView":true,"noAuthorizationRequest":true}
+ℹ {"scenario":"extra-field","reason":"unknown","counts":null,"warningCount":1,"noPrivateDiagnosticInView":true,"noAuthorizationRequest":true}
+ℹ {"scenario":"inconsistent-counts","reason":"unknown","counts":null,"warningCount":1,"noPrivateDiagnosticInView":true,"noAuthorizationRequest":true}
+ℹ {"scenario":"legacy-frame","reason":"http-503","counts":null,"warningCount":1,"noPrivateDiagnosticInView":true,"noAuthorizationRequest":true}
+ℹ {"scenario":"stale-session","reason":"unknown","counts":null,"warningCount":1,"noPrivateDiagnosticInView":true,"noAuthorizationRequest":true}
+ℹ {"scenario":"no-frame","reason":"unknown","counts":null,"warningCount":1,"noPrivateDiagnosticInView":true,"noAuthorizationRequest":true}
+ℹ {"scenario":"early-frame","reason":"unknown","counts":null,"warningCount":1,"noPrivateDiagnosticInView":true,"noAuthorizationRequest":true}
+ℹ {"scenario":"interrupted","reason":"unknown","counts":null,"warningCount":1,"noPrivateDiagnosticInView":true,"noAuthorizationRequest":true}
+ℹ Retired owned runtime fixture child: 57810
+ℹ Retired owned runtime fixture child: 57819
+ℹ Retired owned runtime fixture child: 57827
+ℹ Retired owned runtime fixture child: 57836
+ℹ Retired owned runtime fixture child: 57844
+ℹ Retired owned runtime fixture child: 57853
+ℹ Retired owned runtime fixture child: 57862
+ℹ Retired owned runtime fixture child: 57885
+ℹ Retired owned runtime fixture child: 57893
+ℹ Retired owned runtime fixture child: 57902
+ℹ Retired owned runtime fixture child: 57911
+ℹ Retired owned runtime fixture child: 57920
+ℹ Retired owned runtime fixture child: 57928
+ℹ Retired owned runtime fixture child: 57939
+ℹ Retired owned runtime fixture child: 57947
+ℹ Removed owned runtime fixture root: tockteam-linear-cleanup-runtime-tlKADz
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8454.819708

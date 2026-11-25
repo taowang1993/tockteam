@@ -5655,6 +5655,21 @@
       },
       "observation": "A closed AppKit menu loading session timed out 60.3 seconds after its first render marker despite four loading renders. It retired before the next scheduled worker, which completed.",
       "limit": "Closed-menu loading timer only. Open menu tracking, action deadlines, physical keyboard and spoken VoiceOver remain open."
+    },
+    "signed-current-oauth-cleanup-warning-diagnostics": {
+      "tier": "signed-runtime-with-simulated-provider",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [
+        108
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-signed-oauth-cleanup-diagnostics/proof.json",
+        "sha256": "a5c39ccebb1c5f4a0cceddb6bcecc238916926e33a40e7fb608de9a9832e0f28",
+        "bytes": 7736
+      },
+      "observation": "All 15 signed runtime cases preserved one cleanup warning and excluded private diagnostics from Launcher messages. Mixed HTTP 200 and 401 reported two attempts, one confirmation and one failure. All command workers retired.",
+      "limit": "Controlled provider responses with the signed SDK child and production Manager source. Real Linear revocation, the historical warning, Keychain and ordinary installed presentation remain open."
     }
   },
   "clauses": [
@@ -13697,7 +13712,8 @@
       },
       "otherReceipts": [
         "signed-oauth-owner-cancel-cold-recovery-and-removal",
-        "installed-oauth-refusals-and-per-extension-uninstall"
+        "installed-oauth-refusals-and-per-extension-uninstall",
+        "signed-current-oauth-cleanup-warning-diagnostics"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

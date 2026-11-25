@@ -1,0 +1,237 @@
+{
+  "schema": "tockteam-signed-linear-cleanup-diagnostics/v1",
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "clause": 108,
+  "package": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/package-result.json",
+    "sha256": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+    "bundle": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063"
+  },
+  "signedPayloads": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "bytes": 204187,
+      "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+      "bytes": 784879,
+      "sha256": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+      "bytes": 9031680,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    }
+  ],
+  "source": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-release-prep/build-canonical-0a3fbf12/receipts-cow/prepared.json",
+    "sha256": "86ae72b46cfe77c6acb09cf6717bcf321defa5e040cb62ec3795b9071535ea41",
+    "criticalFiles": 112,
+    "verifiedGitBlobs": 476
+  },
+  "check": {
+    "sourceCase": "tests/user-raycast-oauth-runtime.test.ts",
+    "sha256": "79ec5f2e659d018f34c737ee6ed5e857bfc8cf1d9cbc313dfd53d32ea758312d",
+    "test": "mocked shutdown rejection or timeout stays visible and stops every owned process",
+    "verifierSHA256": "97621be8ef91019afc846112c86e1bd7138a3e8c20d7d4e5c3db95be5708ce70",
+    "observerSHA256": "cca3105bcfa993c8db98518cb5e8929436faa83b90685d0d149738492080ddb5",
+    "supervisorSHA256": "640892cfc5b981043aa488860e916f9a227de377eee3dd16fad2735e2a428e74",
+    "nodeTests": {
+      "pass": 1,
+      "fail": 0,
+      "skip": 0
+    },
+    "scenarioCount": 15
+  },
+  "results": [
+    {
+      "scenario": "http",
+      "reason": "http-503",
+      "counts": {
+        "attempted": 1,
+        "confirmed": 0,
+        "failed": 1
+      },
+      "warningCount": 1,
+      "noPrivateDiagnosticInView": true,
+      "noAuthorizationRequest": true
+    },
+    {
+      "scenario": "unauthorized",
+      "reason": "http-401",
+      "counts": {
+        "attempted": 1,
+        "confirmed": 0,
+        "failed": 1
+      },
+      "warningCount": 1,
+      "noPrivateDiagnosticInView": true,
+      "noAuthorizationRequest": true
+    },
+    {
+      "scenario": "mixed-unauthorized",
+      "reason": "http-401",
+      "counts": {
+        "attempted": 2,
+        "confirmed": 1,
+        "failed": 1
+      },
+      "warningCount": 1,
+      "noPrivateDiagnosticInView": true,
+      "noAuthorizationRequest": true
+    },
+    {
+      "scenario": "all-unauthorized",
+      "reason": "http-401",
+      "counts": {
+        "attempted": 2,
+        "confirmed": 0,
+        "failed": 2
+      },
+      "warningCount": 1,
+      "noPrivateDiagnosticInView": true,
+      "noAuthorizationRequest": true
+    },
+    {
+      "scenario": "unconfirmed-success",
+      "reason": "http-202",
+      "counts": {
+        "attempted": 1,
+        "confirmed": 0,
+        "failed": 1
+      },
+      "warningCount": 1,
+      "noPrivateDiagnosticInView": true,
+      "noAuthorizationRequest": true
+    },
+    {
+      "scenario": "transport",
+      "reason": "transport",
+      "counts": {
+        "attempted": 1,
+        "confirmed": 0,
+        "failed": 1
+      },
+      "warningCount": 1,
+      "noPrivateDiagnosticInView": true,
+      "noAuthorizationRequest": true
+    },
+    {
+      "scenario": "timeout",
+      "reason": "timeout",
+      "counts": {
+        "attempted": 1,
+        "confirmed": 0,
+        "failed": 1
+      },
+      "warningCount": 1,
+      "noPrivateDiagnosticInView": true,
+      "noAuthorizationRequest": true
+    },
+    {
+      "scenario": "fragmented",
+      "reason": "http-503",
+      "counts": {
+        "attempted": 1,
+        "confirmed": 0,
+        "failed": 1
+      },
+      "warningCount": 1,
+      "noPrivateDiagnosticInView": true,
+      "noAuthorizationRequest": true
+    },
+    {
+      "scenario": "extra-field",
+      "reason": "unknown",
+      "counts": null,
+      "warningCount": 1,
+      "noPrivateDiagnosticInView": true,
+      "noAuthorizationRequest": true
+    },
+    {
+      "scenario": "inconsistent-counts",
+      "reason": "unknown",
+      "counts": null,
+      "warningCount": 1,
+      "noPrivateDiagnosticInView": true,
+      "noAuthorizationRequest": true
+    },
+    {
+      "scenario": "legacy-frame",
+      "reason": "http-503",
+      "counts": null,
+      "warningCount": 1,
+      "noPrivateDiagnosticInView": true,
+      "noAuthorizationRequest": true
+    },
+    {
+      "scenario": "stale-session",
+      "reason": "unknown",
+      "counts": null,
+      "warningCount": 1,
+      "noPrivateDiagnosticInView": true,
+      "noAuthorizationRequest": true
+    },
+    {
+      "scenario": "no-frame",
+      "reason": "unknown",
+      "counts": null,
+      "warningCount": 1,
+      "noPrivateDiagnosticInView": true,
+      "noAuthorizationRequest": true
+    },
+    {
+      "scenario": "early-frame",
+      "reason": "unknown",
+      "counts": null,
+      "warningCount": 1,
+      "noPrivateDiagnosticInView": true,
+      "noAuthorizationRequest": true
+    },
+    {
+      "scenario": "interrupted",
+      "reason": "unknown",
+      "counts": null,
+      "warningCount": 1,
+      "noPrivateDiagnosticInView": true,
+      "noAuthorizationRequest": true
+    }
+  ],
+  "cleanup": {
+    "exit": {
+      "code": 0,
+      "signal": null
+    },
+    "originalWorkersRetired": 15,
+    "observedProcesses": 19,
+    "remaining": 0,
+    "ownedGroupRetired": true,
+    "privateTmpRemoved": true
+  },
+  "evidence": {
+    "supervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/oauth-runtime-probe.noindex-F68FM8/signed-cleanup-diagnostics.noindex-6j49Ad/run-signed-oauth-cleanup-diagnostics-6s6ca7/session.json",
+      "sha256": "7d1619aa00c5edbef5e8d392f79f2069551d84ab1427ae8575f5ea33768c59cd"
+    },
+    "stdoutSha256": "a859a0ac1e02e66bb295b9aec871ae05588be1ccef6a7b44f50590ff083ee095",
+    "emptyStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scope": {
+    "syntheticProviderOnly": true,
+    "noAuthorizationRequest": true,
+    "packagedSDKAndChild": true,
+    "signedNode": true,
+    "productManagerSource": true,
+    "desktopStarted": false,
+    "installedAppUsed": false,
+    "realProviderRevocationVerified": false,
+    "keychainUsed": false,
+    "historicalWarningExplained": false
+  }
+}

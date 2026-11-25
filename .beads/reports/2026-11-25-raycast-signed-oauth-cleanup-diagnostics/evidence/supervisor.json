@@ -1,0 +1,162 @@
+{
+  "phase": "signed-oauth-cleanup-diagnostics",
+  "configDigest": "9e7c1299b11e9aaf7f63e39d150dad87ca6e6e3645bf62e2e9789f65152bf380",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/oauth-runtime-probe.noindex-F68FM8/signed-cleanup-diagnostics.noindex-6j49Ad/signed-cleanup-diagnostics.test.ts",
+  "workerSha256": "97621be8ef91019afc846112c86e1bd7138a3e8c20d7d4e5c3db95be5708ce70",
+  "arguments": [],
+  "started": "2026-11-25T05:07:31.882Z",
+  "ended": "2026-11-25T05:07:40.876Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/oauth-runtime-probe.noindex-F68FM8/signed-cleanup-diagnostics.noindex-6j49Ad/run-signed-oauth-cleanup-diagnostics-6s6ca7",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tt-signed-oauth-Jj4IMG",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 19,
+  "actors": [
+    {
+      "pid": 57804,
+      "ppid": 57795,
+      "pgid": 57804,
+      "start": "Wed Nov 25 13:07:31 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 57810,
+      "ppid": 57804,
+      "pgid": 57810,
+      "start": "Wed Nov 25 13:07:32 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 57817,
+      "ppid": 57804,
+      "pgid": 57804,
+      "start": "Wed Nov 25 13:07:32 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 57825,
+      "ppid": 57804,
+      "pgid": 57804,
+      "start": "Wed Nov 25 13:07:32 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 57832,
+      "ppid": 57804,
+      "pgid": 57804,
+      "start": "Wed Nov 25 13:07:33 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57838,
+      "ppid": 57804,
+      "pgid": 57804,
+      "start": "Wed Nov 25 13:07:33 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57844,
+      "ppid": 57804,
+      "pgid": 57844,
+      "start": "Wed Nov 25 13:07:33 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 57853,
+      "ppid": 57804,
+      "pgid": 57853,
+      "start": "Wed Nov 25 13:07:33 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 57860,
+      "ppid": 57804,
+      "pgid": 57804,
+      "start": "Wed Nov 25 13:07:33 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 57862,
+      "ppid": 57804,
+      "pgid": 57862,
+      "start": "Wed Nov 25 13:07:34 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 57882,
+      "ppid": 57804,
+      "pgid": 57804,
+      "start": "Wed Nov 25 13:07:35 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 57889,
+      "ppid": 57804,
+      "pgid": 57804,
+      "start": "Wed Nov 25 13:07:36 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57893,
+      "ppid": 57804,
+      "pgid": 57893,
+      "start": "Wed Nov 25 13:07:36 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 57900,
+      "ppid": 57804,
+      "pgid": 57804,
+      "start": "Wed Nov 25 13:07:36 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 57911,
+      "ppid": 57804,
+      "pgid": 57911,
+      "start": "Wed Nov 25 13:07:37 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 57918,
+      "ppid": 57804,
+      "pgid": 57804,
+      "start": "Wed Nov 25 13:07:37 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 57928,
+      "ppid": 57804,
+      "pgid": 57928,
+      "start": "Wed Nov 25 13:07:37 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 57935,
+      "ppid": 57804,
+      "pgid": 57804,
+      "start": "Wed Nov 25 13:07:37 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 57947,
+      "ppid": 57804,
+      "pgid": 57947,
+      "start": "Wed Nov 25 13:07:38 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/kaomoji-packaging-plan/package/runs/run-bK0p90/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/oauth-runtime-probe.noindex-F68FM8/signed-cleanup-diagnostics.noindex-6j49Ad/run-signed-oauth-cleanup-diagnostics-6s6ca7/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/oauth-runtime-probe.noindex-F68FM8/signed-cleanup-diagnostics.noindex-6j49Ad/run-signed-oauth-cleanup-diagnostics-6s6ca7/stderr.log"
+}
