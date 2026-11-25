@@ -1,0 +1,162 @@
+{
+  "schema": "tockteam-current-offscreen-native-menu-artwork-evidence/v1",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "execution": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/native-shared-artwork.noindex-elXyeD/appkit-menu-artwork-execution.json",
+    "sha256": "d4fbd7251661a732c52e17e807ccf87061489d86b4436c38db9bd2ae88c2064a"
+  },
+  "supervision": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-current-appkit-artwork-pixels-GlTFHE/session.json",
+    "sha256": "4330aae583e92cf06ddc8f5f2650f15a8cb7b298c49bd5054e8afe098a78f462"
+  },
+  "source": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/source/tests/user-raycast-menu-artwork-pixels-native.test.ts",
+      "sha256": "7f4e71e3ba798b5a66e2b3ced5b8d16ced664c3e6eb37c15f3b91dabca091483",
+      "bytes": 27314,
+      "blob": "ae4beb2b4825eb496cdb88133d48e5a19eb79e60"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/source/src/user-raycast-menu-native.mm",
+      "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+      "bytes": 34434,
+      "blob": "90959a5d6b1586c29581020d79a053348f7ce59e"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/source/src/user-raycast-menu-raster.h",
+      "sha256": "1380ed01f296142d8394dad7c2a84733f6251edaa49f0989c6323883acc94e52",
+      "bytes": 13150,
+      "blob": "fd45a003544b20df2e4516e4cd3a161df44f6f14"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/source/src/user-raycast-menu-artwork.h",
+      "sha256": "5cbfe65f590553ea0d8066a61ef8c5a676725d53dac3763c4df427e5919c2bc7",
+      "bytes": 2330,
+      "blob": "34bf78489bc1b93846c490429d622660c0effb47"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/source/src/user-raycast-menu-svg-draw.h",
+      "sha256": "57344297775e1f5ca43a460ca97461aa3d6bf2eac633b431fc993a626119f9ae",
+      "bytes": 45711,
+      "blob": "64f1c73141805ac2274b031e80319a8f408e0b5e"
+    }
+  ],
+  "publicPacket": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/native-shared-artwork.noindex-elXyeD/native-artwork-packets.json",
+    "sha256": "1fa8479a18270941f8d87957548b93fa87ab59572c4bcdc9d57fc04383f65f35",
+    "bytes": 10959
+  },
+  "rawFrames": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/native-shared-artwork.noindex-elXyeD/appkit-menu-artwork-raw.json",
+    "sha256": "3a3bc4369e32078eb593cd7ebb19f83e81fbbb7f94cb69e5703f1120a75b664e",
+    "bytes": 140911
+  },
+  "tested": {
+    "publicMenuSurfaces": 5,
+    "appearanceFrames": 15,
+    "controlFrames": 6,
+    "shapeSampleTolerancePixelsPerAxis": 1,
+    "distinctDarkSlots": [
+      "promoted-dark-primary",
+      "explicit-dark-fallback"
+    ],
+    "closedReadbackUsesAppKit": true,
+    "bitmap": [
+      32,
+      32
+    ],
+    "colorSpace": "premultiplied sRGB"
+  },
+  "paths": {
+    "localAsset": true,
+    "fileURL": true,
+    "inlinePNG": true,
+    "loopbackResponse200And404": true,
+    "simulatedFileIcon": true
+  },
+  "process": {
+    "compilerAndDrawerRetired": true,
+    "extensionChildRetired": true,
+    "loopbackServerClosed": true,
+    "remaining": 0
+  },
+  "boundaries": {
+    "appLaunched": false,
+    "nativeMenuCreated": false,
+    "actualFileIconQuery": false,
+    "physicalAccessibility": false
+  },
+  "result": [
+    {
+      "name": "status",
+      "blueInside": 616,
+      "outsideClip": 128,
+      "unclippedOutside": 128,
+      "darkStroke": 42,
+      "darkOffStroke": 778,
+      "opaqueRed": 44,
+      "frameHashes": [
+        "8055d66ec019b1b274a967218a77ce2fd7f971dbd3adb614db395117953b89f4",
+        "873675bd92e162c751d574d18127e73fe3296e57b51ba1924a07c33ada48062b",
+        "8055d66ec019b1b274a967218a77ce2fd7f971dbd3adb614db395117953b89f4"
+      ]
+    },
+    {
+      "name": "file-url",
+      "blueInside": 616,
+      "outsideClip": 128,
+      "unclippedOutside": 128,
+      "darkStroke": 42,
+      "darkOffStroke": 778,
+      "opaqueRed": 44,
+      "frameHashes": [
+        "8055d66ec019b1b274a967218a77ce2fd7f971dbd3adb614db395117953b89f4",
+        "873675bd92e162c751d574d18127e73fe3296e57b51ba1924a07c33ada48062b",
+        "8055d66ec019b1b274a967218a77ce2fd7f971dbd3adb614db395117953b89f4"
+      ]
+    },
+    {
+      "name": "inline-png",
+      "blueInside": 616,
+      "outsideClip": 128,
+      "unclippedOutside": 128,
+      "darkStroke": 42,
+      "darkOffStroke": 778,
+      "opaqueRed": 44,
+      "frameHashes": [
+        "8055d66ec019b1b274a967218a77ce2fd7f971dbd3adb614db395117953b89f4",
+        "873675bd92e162c751d574d18127e73fe3296e57b51ba1924a07c33ada48062b",
+        "8055d66ec019b1b274a967218a77ce2fd7f971dbd3adb614db395117953b89f4"
+      ]
+    },
+    {
+      "name": "loopback",
+      "blueInside": 616,
+      "outsideClip": 128,
+      "unclippedOutside": 128,
+      "darkStroke": 42,
+      "darkOffStroke": 778,
+      "opaqueRed": 44,
+      "frameHashes": [
+        "5e59530f35a38beae30100d051629f88d5c4e4118127826f8fa6be5bc6291f4c",
+        "873675bd92e162c751d574d18127e73fe3296e57b51ba1924a07c33ada48062b",
+        "5e59530f35a38beae30100d051629f88d5c4e4118127826f8fa6be5bc6291f4c"
+      ]
+    },
+    {
+      "name": "file-icon",
+      "blueInside": 616,
+      "outsideClip": 128,
+      "unclippedOutside": 128,
+      "darkStroke": 42,
+      "darkOffStroke": 778,
+      "opaqueRed": 44,
+      "frameHashes": [
+        "7be84fa82aab4c625d7f2b370183c19ecde52fbc2bc33b76c36b5782eeaab839",
+        "873675bd92e162c751d574d18127e73fe3296e57b51ba1924a07c33ada48062b",
+        "7be84fa82aab4c625d7f2b370183c19ecde52fbc2bc33b76c36b5782eeaab839"
+      ]
+    }
+  ],
+  "wholeGoalComplete": false
+}

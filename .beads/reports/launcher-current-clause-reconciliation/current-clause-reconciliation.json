@@ -5899,6 +5899,22 @@
       },
       "observation": "Seven surfaces rendered the light PNG, dark Checkmark fallback, and identical restored light pixels in Chromium. The unclipped control identified the circular boundary.",
       "limit": "This uses the signed extension runtime, packaged CSS, and the source renderer in a headless browser. Native rendering and live accessibility remain open."
+    },
+    "current-shared-menu-artwork-appkit-78aa9a81": {
+      "tier": "offscreen-appkit-pixels",
+      "status": "verified-in-listed-cases",
+      "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "clauses": [
+        110,
+        111
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-native-menu-fallback-pixels/proof.json",
+        "sha256": "5314edda9ed63a5619856d48e3c9bcea99e641b39704735bfe9ea2e4228500ce",
+        "bytes": 6773
+      },
+      "observation": "Five status and menu row artwork cases passed the PNG, Checkmark fallback and exact restored light bitmap checks. The signed child and production Desktop projection supplied the artwork to the offscreen AppKit drawing harness.",
+      "limit": "This uses offscreen AppKit drawing code from the signed source revision and a simulated Desktop and File Icon transport. Live menu presentation and accessibility remain open."
     }
   },
   "clauses": [
@@ -14144,7 +14160,8 @@
         "signed-detail-metadata-light-and-dark",
         "current-detail-tag-theme-78aa9a81",
         "current-shared-image-fallback-78aa9a81",
-        "current-shared-image-fallback-chromium-78aa9a81"
+        "current-shared-image-fallback-chromium-78aa9a81",
+        "current-shared-menu-artwork-appkit-78aa9a81"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14244,7 +14261,8 @@
         "signed-detail-metadata-light-and-dark",
         "current-detail-tag-theme-78aa9a81",
         "current-shared-image-fallback-78aa9a81",
-        "current-shared-image-fallback-chromium-78aa9a81"
+        "current-shared-image-fallback-chromium-78aa9a81",
+        "current-shared-menu-artwork-appkit-78aa9a81"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -19083,6 +19101,14 @@
         "Form Tag Picker"
       ],
       "themeChecks": 21,
+      "wholeGoalComplete": false
+    },
+    "offscreenMenuArtworkFallback": {
+      "evidence": "current-shared-menu-artwork-appkit-78aa9a81",
+      "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "menuSurfaces": 5,
+      "appearanceFrames": 15,
+      "controlFrames": 6,
       "wholeGoalComplete": false
     }
   },
