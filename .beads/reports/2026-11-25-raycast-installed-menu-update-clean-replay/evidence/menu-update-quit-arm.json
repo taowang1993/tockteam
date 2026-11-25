@@ -1,0 +1,16 @@
+{
+  "schema": "installed-menu-update-quit-arm/v1",
+  "nonce": "5fe61adfa7a6eb87ec4211a42ed8abffb3f4b17350337782",
+  "source": "supervisor-default-shutdown",
+  "armedAt": 1795574445537,
+  "process": {
+    "pid": 29343,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-cVPpMm/transition.noindex/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop"
+  },
+  "package": {
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-cVPpMm/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "24da1724e81412da9fb1ad2109c77482c8369794266fd842a8ed0e74f43228f5",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-cVPpMm/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742"
+  }
+}

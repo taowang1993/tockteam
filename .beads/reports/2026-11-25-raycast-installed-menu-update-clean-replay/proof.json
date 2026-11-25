@@ -1,0 +1,156 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "packageSHA256": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+  "bundleSHA256": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+  "nativeAddonSHA256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+  "images": [
+    {
+      "file": "saved-menu-after-update.png",
+      "sha256": "723ef18b2033bfc854d5049bc07a1237cc77ff7d74073eee943968d962ec9f24",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "observations": {
+    "update": {
+      "installationId": "ce992be909a74904148740b0551012d32e5422854891efd57155dca1e5ab34c5",
+      "previousDigest": "d6079116f86531eb75677742537ea7baa09585271bed1ecb6b8c2595809fb024",
+      "digest": "774cdf643bab51eeafdac91a4ad02e70c304e8a55cc8a2b71b86b410881f4a92",
+      "installed": true,
+      "enabled": false,
+      "previousRecoverable": true,
+      "pendingCleared": true,
+      "oldPrimaryNativeHandleClosedBeforeApprovalResolved": true,
+      "primaryHandleRestored": false
+    },
+    "sibling": {
+      "installationId": "0db1f01a75df27b88603201fc1313a9e9d347db47f5499229cbcd177bdd4ef51",
+      "digest": "f3dcdd9cbe76d376e8306d03ddc228a8535b6f3690886060c1fc981523e72991",
+      "title": "Saved Menu Update Sibling",
+      "activeHandleId": 3,
+      "restoredAfterUpdate": true,
+      "closedOnceDuringNormalShutdown": true
+    },
+    "approvalResponseSimulated": true,
+    "nativeCloses": [
+      {
+        "file": "menu-native-close-01-01.json",
+        "handleId": 1,
+        "title": "Saved Menu Update Sibling",
+        "phase": "exact-digest-simulated-approval-response",
+        "action": "approve",
+        "closeCount": 1
+      },
+      {
+        "file": "menu-native-close-02-01.json",
+        "handleId": 2,
+        "title": "Saved Menu Update Primary v1",
+        "phase": "exact-digest-simulated-approval-response",
+        "action": "approve",
+        "closeCount": 1
+      },
+      {
+        "file": "menu-native-close-03-01.json",
+        "handleId": 3,
+        "title": "Saved Menu Update Sibling",
+        "phase": "driver-normal-quit-teardown-armed",
+        "action": null,
+        "closeCount": 1
+      }
+    ],
+    "effects": {
+      "commandMarkersPresent": [],
+      "extensionChildren": [],
+      "clickCallbacks": 0,
+      "trackingCallbacks": 0,
+      "globalInputHooksAddedByProof": false,
+      "unrelatedAppsLaunched": false,
+      "appActivatedByProof": false,
+      "nativeMenuOpened": false,
+      "nativeDialogShown": false,
+      "simulatedApprovalResponseCount": 1
+    }
+  },
+  "cleanup": {
+    "observedProcesses": 208,
+    "remaining": 0,
+    "normalExit": {
+      "code": 0,
+      "signal": null
+    },
+    "copyRemoved": true,
+    "profileRemoved": true
+  },
+  "evidence": {
+    "evidence/cleanup.json": {
+      "sha256": "668823a450fab2d989b326d14277a18e6edf9db0beac46c06841a87b83920603",
+      "bytes": 1374
+    },
+    "evidence/installed-run.gz": {
+      "sha256": "a9470de5d74dcece34460469babc55e1e48602b837c64d510d3896f943714b4e",
+      "bytes": 11105
+    },
+    "evidence/processes.gz": {
+      "sha256": "bdcd1ecc8bb7d933e67e1a7bd1a187658ea03f9b8d3155de778e17fbd75e4887",
+      "bytes": 2897
+    },
+    "images/saved-menu-after-update.png": {
+      "sha256": "723ef18b2033bfc854d5049bc07a1237cc77ff7d74073eee943968d962ec9f24",
+      "bytes": 706112
+    },
+    "evidence/menu-update-cold-observation.json": {
+      "sha256": "5da19d75d8a47f0294cf577fd609c6fdbd9ce29388cce5bcb25557beffca8061",
+      "bytes": 5970
+    },
+    "evidence/menu-update-after-approval-observation.json": {
+      "sha256": "5444e229f672f61cd671fceb108928b20e7167485881978ff9f3185629f09efb",
+      "bytes": 12068
+    },
+    "evidence/menu-update-after-approval-terminal-observation.json": {
+      "sha256": "c412e4f150ea0a36055468d1e56ed2c7d983b61452ab7a6cc00ebc1601c85b52",
+      "bytes": 12033
+    },
+    "evidence/menu-update-after-restore-settled-observation.json": {
+      "sha256": "7968e84d2db26d7f6d81e307c971eebe96fa6eafacf68095776e4106960f2bf7",
+      "bytes": 12032
+    },
+    "evidence/menu-update-sibling-active-before-quit.json": {
+      "sha256": "7fba33a512f3b19bde6cbf16cabd7e88921d8e0bdd91df7ee3438be5e3bca21d",
+      "bytes": 2888
+    },
+    "evidence/menu-update-before-quit.json": {
+      "sha256": "5894deede31ffce5500aab2f0e3589dbe282b0488ac0c4bbd8f671c4864fff22",
+      "bytes": 4987
+    },
+    "evidence/menu-update-quit-arm.json": {
+      "sha256": "57cc955c10bec6a3845dc1c2acb1edf2ab07f7965a35ec4dbbc0b96699408684",
+      "bytes": 1001
+    },
+    "evidence/menu-native-close-01-01.json": {
+      "sha256": "de525d0f2e9c43a152492ccd50572c76bb2a480f7e5c7be7405bcf20a821ac6f",
+      "bytes": 2181
+    },
+    "evidence/menu-native-close-02-01.json": {
+      "sha256": "e1284c72978a92be7ed5bbbd680b719260fdb0a138041241f11e100d81169978",
+      "bytes": 2184
+    },
+    "evidence/menu-native-close-03-01.json": {
+      "sha256": "c4a86e270ad64024bc20d32a796be8a05d127b34dbc384fbd426fe315316d9f4",
+      "bytes": 2846
+    },
+    "evidence/scene.mjs": {
+      "sha256": "bf0c1ab5127f6e76dff589b0ecedcb92708c2f08589890947efc5bb8b1dd0f06",
+      "bytes": 58413
+    },
+    "evidence/prior-removal-and-quit.json": {
+      "sha256": "07b2059e64d7f7a94c1f29cd62ee0bd9a525b20e2d6bd801afa8115eeaad6d72",
+      "bytes": 4979
+    },
+    "evidence/prior-qualified-update.json": {
+      "sha256": "1cb322522b1866c5af418522e8e261e57c0b5d0ebe1987ad488ef6e87b2434f0",
+      "bytes": 5807
+    }
+  }
+}

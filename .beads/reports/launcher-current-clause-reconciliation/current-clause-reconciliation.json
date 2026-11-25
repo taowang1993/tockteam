@@ -5610,6 +5610,21 @@
       },
       "observation": "The actual isolated installed Settings handler retired the prior menu button on update, preserved the previous version, left the new version disabled and restored the enabled sibling.",
       "limit": "Approval response simulated. After normal app exit the recorder failed and the supervisor reached its deadline during cleanup. Native menu presentation, keyboard and spoken VoiceOver remain pending."
+    },
+    "installed-saved-menu-update-clean-replay": {
+      "tier": "installed",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [
+        100
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-installed-menu-update-clean-replay/proof.json",
+        "sha256": "5c3b288a6e9cba1a8c5abb169a7dd9ac750d2bb2b4e2a7ee1edaec74a11209d4",
+        "bytes": 5507
+      },
+      "observation": "The actual isolated installed Settings handler retired the prior menu button on update, preserved the previous version, left the new version disabled and restored the enabled sibling.",
+      "limit": "Approval response simulated. Native menu presentation, keyboard and spoken VoiceOver remain pending."
     }
   },
   "clauses": [
@@ -12864,7 +12879,8 @@
           "earlier-background-refresh",
           "installed-saved-menu-cold-handle-and-disable",
           "installed-saved-menu-removed-and-quit",
-          "installed-saved-menu-update-disabled-and-retained"
+          "installed-saved-menu-update-disabled-and-retained",
+          "installed-saved-menu-update-clean-replay"
         ]
       },
       "installed": {
@@ -12872,7 +12888,8 @@
         "receipts": [
           "installed-saved-menu-cold-handle-and-disable",
           "installed-saved-menu-removed-and-quit",
-          "installed-saved-menu-update-disabled-and-retained"
+          "installed-saved-menu-update-disabled-and-retained",
+          "installed-saved-menu-update-clean-replay"
         ]
       },
       "otherReceipts": [

@@ -1,0 +1,25 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/menu-update.noindex-S7MUKv/clean-replay.noindex-wDPZOo/installed-menu-update-completed/transition.noindex/result.json",
+  "resultSHA256": "f2ec075c7d0d5d87ce5a4818314cb76f8af682bfa25c493b9f6a3fbb94d1565c",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/menu-update.noindex-S7MUKv/clean-replay.noindex-wDPZOo/run-installed-menu-update-qxGr8U/session.json",
+  "outerSHA256": "fdb5ba1b5014576b500e22435898feadfa4d32e6a1fe625b1403d40f77f129c1",
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "ownedGroupRetired": true,
+  "observedActors": 208,
+  "observedInside": 76,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1393,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/menu-update.noindex-S7MUKv/clean-replay.noindex-wDPZOo/installed-menu-update-completed/transition.noindex",
+  "images": [
+    "saved-menu-before-update.png",
+    "saved-menu-after-update.png"
+  ]
+}
