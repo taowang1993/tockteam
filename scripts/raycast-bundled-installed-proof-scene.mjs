@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { navigationMatrixPackage } from './raycast-archived-matrix-package.mjs'
+import { actionOrderingMatrixPackage, navigationMatrixPackage } from './raycast-archived-matrix-package.mjs'
 import { LauncherPersistenceRepository } from '../src/launcher-persistence.ts'
 import { readTrustedRaycastBuildIdentity, readTrustedRaycastDerivedFile } from '../src/trusted-raycast-artifact-admission.ts'
 import { trustedRaycastDescriptors } from '../src/trusted-raycast-descriptors.ts'
@@ -30,6 +30,11 @@ const formAndSubmenuChildren = {
   'kaomoji-search': 'bae228467851256cf2d2f460b636f21bb7dbd85faedf34e25d90beb9758bf0c8',
   'can-i-use': '28e9f1bcccd2fe545a247df0a110b53c6085dcdf61658f302d49559cbcde4d34',
 }
+const actionOrderingChildren = {
+  'google-translate': '2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd',
+  'kaomoji-search': 'b2d1b15666bb20ac3a38242dbdcc42e2269a95b93440fa8206a50dce98cf9dc3',
+  'can-i-use': '8cbf55c5c9b345ce69fc94d41d7422d5846d24a7992d77a46673a9c9318f4110',
+}
 // The audited Main in each archive denies the two system actions exercised below.
 const reviewedChildrenByArchive = new Map([
   ['49f8b47faf8dc53f80c4998acdfce17173cc92cca934ed7b5504d66694d2e3ab', originalChildren],
@@ -39,6 +44,7 @@ const reviewedChildrenByArchive = new Map([
   ['bf531a0c3f2e27709026507c928051bb3c831b4a18dc2cc207affa487d00b189', environmentAccessChildren],
   ['14e8a77ced45e0f208d676693323708b42128838a005aad1d06225450b103909', formAndSubmenuChildren],
   [navigationMatrixPackage.asarSha256, formAndSubmenuChildren],
+  [actionOrderingMatrixPackage.asarSha256, actionOrderingChildren],
 ])
 
 export function readBundledInstalledInputs(app, asarSha256) {

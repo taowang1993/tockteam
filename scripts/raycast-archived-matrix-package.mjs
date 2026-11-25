@@ -10,18 +10,31 @@ export const navigationMatrixPackage = Object.freeze({
   bundleSha256: 'ed2ef308c3d454625436a5cc888182d09862af2f3d6b65d08e55e0e92d74aaad',
 })
 
+export const actionOrderingMatrixPackage = Object.freeze({
+  target: '0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815',
+  proofSha256: '2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4',
+  asarSha256: '24da1724e81412da9fb1ad2109c77482c8369794266fd842a8ed0e74f43228f5',
+  bundleSha256: 'ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063',
+})
+
+const reviewedPackages = new Map([
+  [navigationMatrixPackage.proofSha256, { binding: navigationMatrixPackage, bytes: 51_806 }],
+  [actionOrderingMatrixPackage.proofSha256, { binding: actionOrderingMatrixPackage, bytes: 20_614 }],
+])
+
 export function readArchivedMatrixPackage(path, expectedSha256) {
   const root = dirname(path)
-  assert.equal(expectedSha256, navigationMatrixPackage.proofSha256, 'Require the reviewed archived matrix receipt')
+  const reviewed = reviewedPackages.get(expectedSha256)
+  assert.ok(reviewed, 'Require the reviewed archived matrix receipt')
   assert.equal(path, join(root, 'package-result.json'), 'Require the original archived package result')
   const entry = lstatSync(path)
   assert.ok(entry.isFile() && realpathSync(path) === path, 'Require a canonical archived package result')
-  assert.equal(entry.size, 51_806, 'Private package proof changed')
+  assert.equal(entry.size, reviewed.bytes, 'Private package proof changed')
   const bytes = readFileSync(path)
   assert.equal(createHash('sha256').update(bytes).digest('hex'), expectedSha256, 'Private package proof changed')
   const record = JSON.parse(bytes)
   assert.equal(record.schema, 'private-archived-source-mac-package/v1')
-  assert.equal(record.target, navigationMatrixPackage.target)
+  assert.equal(record.target, reviewed.binding.target)
   assert.ok(record.built === true && record.homePreserved === true)
   for (const flag of ['launched', 'installed', 'published', 'notarized', 'keychainAccessRequested']) {
     assert.equal(record[flag], false, flag)
@@ -32,6 +45,6 @@ export function readArchivedMatrixPackage(path, expectedSha256) {
   assert.equal(pkg.asarPath, join(pkg.privateApp, 'Contents', 'Resources', 'app.asar'))
   assert.equal(pkg.inspection.appPath, pkg.asarPath)
   assert.ok(pkg.signatureVerified === true && pkg.adHoc === true)
-  assert.equal(pkg.bundle.sha256, navigationMatrixPackage.bundleSha256)
+  assert.equal(pkg.bundle.sha256, reviewed.binding.bundleSha256)
   return { ...pkg, built: record.built, installed: record.installed, launched: record.launched }
 }
