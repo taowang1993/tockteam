@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+The signed app enforced its original menu loading timeout after four loading rerenders, retired the worker, and ran the waiting refresh. Clause 99 links the installed deadline receipt. [Installed Menu Bar Loading Deadline](../2026-11-25-raycast-scheduled-menu-deadline/report.md)
+
 Two overdue closed-menu refreshes ran in sequence in the signed Mac app. Each kept its own saved inputs and updated its native button. Clause 99 now links the installed observation. [Installed Scheduled Menu Bar Refresh](../2026-11-25-raycast-scheduled-menu-refresh/report.md)
 
 The installed update replay completed with the corrected recorder and clean process retirement. The signed app retained the previous version, left the update disabled, restored the sibling button and removed it on normal quit. The approval response was simulated. [Installed Menu Update Recheck](../2026-11-25-raycast-installed-menu-update-clean-replay/report.md)

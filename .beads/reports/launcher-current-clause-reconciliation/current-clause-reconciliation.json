@@ -5640,6 +5640,21 @@
       },
       "observation": "Two overdue closed-menu refreshes ran once each, with the first worker retired before the second started. Each received its own saved launch context and updated its AppKit button.",
       "limit": "Closed-menu startup scheduling only. Actual tracking deadlines, interactive menu input and spoken VoiceOver remain pending."
+    },
+    "installed-scheduled-menu-loading-deadline": {
+      "tier": "installed",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "clauses": [
+        99
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-scheduled-menu-deadline/proof.json",
+        "sha256": "64ef4aae52aa612868d6f6524c7cd69795c5df59900714b14f244f6a2cbc896b",
+        "bytes": 9897
+      },
+      "observation": "A closed AppKit menu loading session timed out 60.3 seconds after its first render marker despite four loading renders. It retired before the next scheduled worker, which completed.",
+      "limit": "Closed-menu loading timer only. Open menu tracking, action deadlines, physical keyboard and spoken VoiceOver remain open."
     }
   },
   "clauses": [
@@ -12792,13 +12807,15 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "saved-menu-earlier-appkit",
-          "installed-scheduled-menu-refresh-isolation"
+          "installed-scheduled-menu-refresh-isolation",
+          "installed-scheduled-menu-loading-deadline"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "installed-scheduled-menu-refresh-isolation"
+          "installed-scheduled-menu-refresh-isolation",
+          "installed-scheduled-menu-loading-deadline"
         ]
       },
       "otherReceipts": [
