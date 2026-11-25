@@ -5883,6 +5883,22 @@
       },
       "observation": "Four first-party extension commands and seven mounted surfaces preserved the same ImageLike circle mask, switched from the blue-tinted PNG to the red-tinted Checkmark when the dark asset was missing, and restored the PNG on return to light. The SDK and renderer matched the exact built-in SVG digest.",
       "limit": "The fixture covers one per-theme local fallback in the signed extension runtime and JSDOM renderer. Platform pixels, native rendering and live accessibility remain open."
+    },
+    "current-shared-image-fallback-chromium-78aa9a81": {
+      "tier": "headless-chromium-pixels",
+      "status": "verified-in-listed-cases",
+      "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "clauses": [
+        110,
+        111
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-shared-image-fallback-pixels/proof.json",
+        "bytes": 12002,
+        "sha256": "6e02ba9cfef35e4f517450e61aea2dae81c42a372a71a44a96c048154c1c2f2c"
+      },
+      "observation": "Seven surfaces rendered the light PNG, dark Checkmark fallback, and identical restored light pixels in Chromium. The unclipped control identified the circular boundary.",
+      "limit": "This uses the signed extension runtime, packaged CSS, and the source renderer in a headless browser. Native rendering and live accessibility remain open."
     }
   },
   "clauses": [
@@ -14127,7 +14143,8 @@
         "signed-list-form-appearance-49dd",
         "signed-detail-metadata-light-and-dark",
         "current-detail-tag-theme-78aa9a81",
-        "current-shared-image-fallback-78aa9a81"
+        "current-shared-image-fallback-78aa9a81",
+        "current-shared-image-fallback-chromium-78aa9a81"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14226,7 +14243,8 @@
         "signed-list-form-appearance-49dd",
         "signed-detail-metadata-light-and-dark",
         "current-detail-tag-theme-78aa9a81",
-        "current-shared-image-fallback-78aa9a81"
+        "current-shared-image-fallback-78aa9a81",
+        "current-shared-image-fallback-chromium-78aa9a81"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -19040,6 +19058,21 @@
       "evidence": "current-shared-image-fallback-78aa9a81",
       "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
       "commands": 4,
+      "surfaces": [
+        "List Item",
+        "Action",
+        "Grid Item",
+        "Detail Label",
+        "Detail Tag",
+        "Form Dropdown",
+        "Form Tag Picker"
+      ],
+      "themeChecks": 21,
+      "wholeGoalComplete": false
+    },
+    "sharedImageFallbackPixels": {
+      "evidence": "current-shared-image-fallback-chromium-78aa9a81",
+      "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
       "surfaces": [
         "List Item",
         "Action",

@@ -1,0 +1,241 @@
+{
+  "schema": "tockteam-current-image-fallback-pixel-evidence/v1",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "clauses": [
+    110,
+    111
+  ],
+  "source": {
+    "collection": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/signed-packet-collection.json",
+      "sha256": "e81b5c29d7aa19483507076a3d5a030608377b6a1c23ccae47061c17951c89fc"
+    },
+    "compiled": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/chromium-fixture-compiled.json",
+      "bytes": 3669,
+      "sha256": "d48b4befb33259562c69e7180447e7444e1eebc06cb7e5e07f8a85cbf679f3d8"
+    },
+    "css": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/launcher.css",
+      "bytes": 1569346,
+      "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611"
+    },
+    "archive": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "sha256": "97f809a868698d740495b9bf8902ba9730cfc6698d348c4540418ef5ac12ab17",
+      "member": "dist/launcher.css"
+    },
+    "source": {
+      "count": 493,
+      "sha256": "1362db7e76c375ea22719d4c26afbb3dbae895ed2f8a73c60eff085bdaff469f"
+    },
+    "validPngSha256": "d5a51b6aed15684ec8c123e30fe5703155359d6543b6d7b47cb5766ef44939de"
+  },
+  "original": {
+    "browser": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/browser-attempt.noindex-9Q4wR0/browser-pixel-result.json",
+      "sha256": "e13065aaee6fe88138f5b64cc03ef56033db99b130d4a1603f95656d63caf26c"
+    },
+    "supervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-shared-image-chromium-uycg7k/session.json",
+      "sha256": "89274cb61fdcab2d9b57727b4205c5233eb9ed0a345155209b9f284465298524"
+    },
+    "compilation": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-compile-signed-image-pixels-ssXQih/session.json",
+      "sha256": "bfeda4a31d95c590795a6ba36fe20a3d3408f83990a3a4b7e4bde36b31af9097"
+    },
+    "collector": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-signed-image-packets-V0XvXH/session.json",
+      "sha256": "5728250fbd59410ced21dae76f6deb1d7769fe459f221dcba656c2b1e45e9ac5"
+    },
+    "verifier": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/verify-shared-pixels-raster-alignment.js",
+      "sha256": "66513031914e822126c18bef03b84526bb8a939f24d8d9efd95c593059b18592"
+    },
+    "chromium": {
+      "sha256": "b1d31c829102c02c86f7d2613e9a6e561aae24fb378589a8d34361100a624a36",
+      "path": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    }
+  },
+  "measured": {
+    "surfaces": [
+      "List Item",
+      "Action",
+      "Grid Item",
+      "Detail Label",
+      "Detail Tag",
+      "Form Dropdown",
+      "Form Tag Picker"
+    ],
+    "themeChecks": 21,
+    "totals": {
+      "initial": {
+        "tinted": 85095,
+        "outside": 11964,
+        "unclipped": 11964
+      },
+      "fallback": {
+        "tinted": 3627,
+        "exact": 3587,
+        "untinted": 59683,
+        "outside": 11964
+      },
+      "restored": {
+        "tinted": 85095,
+        "outside": 11964
+      }
+    },
+    "geometry": [
+      3024,
+      1898
+    ],
+    "viewport": [
+      1512,
+      949
+    ],
+    "deviceScale": 2,
+    "templateSampleToleranceDevicePixelsPerAxis": 1,
+    "pixelChannelTolerance": 3,
+    "exactRestoredLightCropHashes": 7
+  },
+  "captured": [
+    {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/browser-attempt.noindex-9Q4wR0/shared-image-list-initial.png",
+        "bytes": 48944,
+        "sha256": "ca24ea601eb163552b314c0e55662e347e57d6b652cd77c856f852d3378d9a03"
+      },
+      "phase": "initial",
+      "command": "list"
+    },
+    {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/browser-attempt.noindex-9Q4wR0/shared-image-list-fallback.png",
+        "bytes": 47052,
+        "sha256": "b30a3ec541cffd300df6c340b875221c55691c807babbc7db2a2ac0292487ea0"
+      },
+      "phase": "fallback",
+      "command": "list"
+    },
+    {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/browser-attempt.noindex-9Q4wR0/shared-image-list-restored.png",
+        "bytes": 48944,
+        "sha256": "ca24ea601eb163552b314c0e55662e347e57d6b652cd77c856f852d3378d9a03"
+      },
+      "phase": "restored",
+      "command": "list"
+    },
+    {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/browser-attempt.noindex-9Q4wR0/shared-image-grid-initial.png",
+        "bytes": 45203,
+        "sha256": "2b2db4ae204867fb9e9bc6611b840ee9d192307a62be0a13ddbb1e46e88c17d8"
+      },
+      "phase": "initial",
+      "command": "grid"
+    },
+    {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/browser-attempt.noindex-9Q4wR0/shared-image-grid-fallback.png",
+        "bytes": 39582,
+        "sha256": "85eb157d43b6a0c18c3896019e3fb956bb8a70a5d87243d9eb7296db3bf866e6"
+      },
+      "phase": "fallback",
+      "command": "grid"
+    },
+    {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/browser-attempt.noindex-9Q4wR0/shared-image-grid-restored.png",
+        "bytes": 45203,
+        "sha256": "2b2db4ae204867fb9e9bc6611b840ee9d192307a62be0a13ddbb1e46e88c17d8"
+      },
+      "phase": "restored",
+      "command": "grid"
+    },
+    {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/browser-attempt.noindex-9Q4wR0/shared-image-detail-initial.png",
+        "bytes": 53215,
+        "sha256": "29002a9ef3532eddbfa8e27ef0c86151d45b8ecb881e8e5674a7ff7c72b656c6"
+      },
+      "phase": "initial",
+      "command": "detail"
+    },
+    {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/browser-attempt.noindex-9Q4wR0/shared-image-detail-fallback.png",
+        "bytes": 51758,
+        "sha256": "7ebbfa7f06011f488afed056b45387ae602b7014d8dc96dae1c517c70e500bd0"
+      },
+      "phase": "fallback",
+      "command": "detail"
+    },
+    {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/browser-attempt.noindex-9Q4wR0/shared-image-detail-restored.png",
+        "bytes": 53215,
+        "sha256": "29002a9ef3532eddbfa8e27ef0c86151d45b8ecb881e8e5674a7ff7c72b656c6"
+      },
+      "phase": "restored",
+      "command": "detail"
+    },
+    {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/browser-attempt.noindex-9Q4wR0/shared-image-form-initial.png",
+        "bytes": 64286,
+        "sha256": "45710f30e38b6742e8668ba0f2e5d492502abd75427fdc7dcab85d0a69cc73f1"
+      },
+      "phase": "initial",
+      "command": "form"
+    },
+    {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/browser-attempt.noindex-9Q4wR0/shared-image-form-fallback.png",
+        "bytes": 62371,
+        "sha256": "b2623983c945f06e93eec02ee6e8c53e042962fccc6b2db6ebb76e5e845920bb"
+      },
+      "phase": "fallback",
+      "command": "form"
+    },
+    {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-pixels.noindex-YhDsBl/valid-png.noindex-BCKxqn/browser-attempt.noindex-9Q4wR0/shared-image-form-restored.png",
+        "bytes": 64286,
+        "sha256": "45710f30e38b6742e8668ba0f2e5d492502abd75427fdc7dcab85d0a69cc73f1"
+      },
+      "phase": "restored",
+      "command": "form"
+    }
+  ],
+  "reportImages": [
+    {
+      "path": ".beads/reports/2026-11-25-raycast-shared-image-fallback-pixels/images/shared-image-form-initial.png",
+      "bytes": 64286,
+      "sha256": "45710f30e38b6742e8668ba0f2e5d492502abd75427fdc7dcab85d0a69cc73f1"
+    },
+    {
+      "path": ".beads/reports/2026-11-25-raycast-shared-image-fallback-pixels/images/shared-image-form-fallback.png",
+      "bytes": 62371,
+      "sha256": "b2623983c945f06e93eec02ee6e8c53e042962fccc6b2db6ebb76e5e845920bb"
+    }
+  ],
+  "process": {
+    "browserObserved": 4,
+    "supervisorObserved": 9,
+    "remaining": 0,
+    "browserTempRemoved": true,
+    "supervisorTempRemoved": true,
+    "ownedGroupRetired": true
+  },
+  "scope": {
+    "headlessChromium": true,
+    "simulatedHostBridge": true,
+    "noSkin": true,
+    "installedApp": false,
+    "nativeRendering": false,
+    "physicalAccessibility": false
+  },
+  "wholeGoalComplete": false
+}
