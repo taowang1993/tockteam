@@ -1,0 +1,12 @@
+{
+  "schema": "installed-menu-update-recorder-correction/v1",
+  "originalSceneSHA256": "dac6424d9202840423e6a9edcf7a15ebdd75a119ae5f589b9dc07a406d633c79",
+  "revisedSceneSHA256": "bf0c1ab5127f6e76dff589b0ecedcb92708c2f08589890947efc5bb8b1dd0f06",
+  "observedResultSHA256": "914207272fc6af512b45ccf84b9f4285f1f7f8221f7a6047936b54b191067770",
+  "observedFailure": "commandReport.flow.children is not iterable",
+  "originalContractFailed": true,
+  "revisedRecorderContractPassed": true,
+  "appLaunched": false,
+  "supervisorOriginalDeadlineMs": 420000,
+  "replayRequiredForCleanSupervisorPass": true
+}

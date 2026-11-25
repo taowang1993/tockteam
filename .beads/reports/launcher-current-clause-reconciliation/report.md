@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+The installed Mac app retired the original menu button when an update installed disabled, kept the previous version for recovery and restored the sibling’s button. The approval response was simulated and the recorder failed after the app exited normally. [Installed Menu Update](../2026-11-25-raycast-installed-menu-update/report.md)
+
 The installed Mac app closed the removed extension’s native menu button, rebuilt the surviving sibling’s button and closed it during normal quit. [Installed removing and quitting](../2026-11-25-raycast-installed-menu-removal-and-quit/report.md)
 
 The signed OAuth child verified the callback state and path and completed a synthetic token exchange after rejecting a mismatched S256 verifier. [Local OAuth exchange](../2026-11-25-raycast-signed-oauth-local-exchange/report.md)

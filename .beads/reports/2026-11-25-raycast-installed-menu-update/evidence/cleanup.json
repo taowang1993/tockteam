@@ -1,0 +1,31 @@
+{
+  "result": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/menu-update.noindex-S7MUKv/installed-menu-update-contract-diagnostic-recorder/transition.noindex/result.json",
+  "resultSHA256": "914207272fc6af512b45ccf84b9f4285f1f7f8221f7a6047936b54b191067770",
+  "outer": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/menu-update.noindex-S7MUKv/run-installed-menu-update-mJwiPz/session.json",
+  "outerSHA256": "1cc8b05a3b7d676c7e35b0b33fb1052f2fa83b3fb1bdcacb2f61b2075d0c0a48",
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "appNormalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "supervisorStopReason": "Phase deadline",
+  "driverFailure": "TypeError: commandReport.flow.children is not iterable",
+  "ownedGroupRetired": true,
+  "observedActors": 255,
+  "observedInside": 93,
+  "remaining": 0,
+  "installedCopyRemoved": true,
+  "privateProfileRemoved": true,
+  "privateProfileEntries": 1392,
+  "outerTemporaryRemoved": true,
+  "privateEvidence": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/menu-update.noindex-S7MUKv/installed-menu-update-contract-diagnostic-recorder/transition.noindex",
+  "images": [
+    "saved-menu-before-update.png",
+    "saved-menu-after-update.png"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "installed-menu-update-observation/v1",
+  "phase": "still-installed-sibling-native-handle-active-before-normal-shutdown",
+  "capturedAt": "2026-11-25T02:19:48.256Z",
+  "observer": {
+    "handle": {
+      "id": 3,
+      "at": 1795573185745,
+      "phase": "exact-digest-simulated-approval-response",
+      "updates": [
+        {
+          "startedAt": 1795573185745,
+          "completedAt": 1795573185748,
+          "title": "Saved Menu Update Sibling",
+          "placeholder": true,
+          "rows": [
+            "Loading…"
+          ]
+        }
+      ],
+      "closes": []
+    },
+    "installation": {
+      "handleId": 3,
+      "title": "Saved Menu Update Sibling",
+      "installationId": "0db1f01a75df27b88603201fc1313a9e9d347db47f5499229cbcd177bdd4ef51",
+      "digest": "3029eec9be440733b011ef5faf86d7ed553184c51bf89c0b1cf033dad7d17f3c",
+      "installed": true,
+      "enabled": true,
+      "closeCount": 0
+    },
+    "approval": {
+      "index": 1,
+      "action": "approve",
+      "installationId": "ce992be909a74904148740b0551012d32e5422854891efd57155dca1e5ab34c5",
+      "digest": "ff1d1fc589220224bdb6625d8ffd7e6f7c72ddfe5908f40fe845781d5e7f12cb",
+      "outcome": "accepted",
+      "startedAt": 1795573185637,
+      "owner": {
+        "windowId": 2,
+        "contentsId": 3,
+        "url": "file:///Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-yz3Saj/transition.noindex/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html"
+      },
+      "dialog": {
+        "title": "Approve a Local Extension",
+        "type": "warning",
+        "buttons": [
+          "Approve and Install",
+          "Cancel"
+        ],
+        "defaultId": 1,
+        "cancelId": 1,
+        "message": "Run Saved Menu Update Primary v2 as a local program?",
+        "digestLine": "SHA-256: ff1d1fc589220224bdb6625d8ffd7e6f7c72ddfe5908f40fe845781d5e7f12cb",
+        "response": 0,
+        "simulated": true
+      },
+      "result": {
+        "selectedId": "ce992be909a74904148740b0551012d32e5422854891efd57155dca1e5ab34c5",
+        "digest": "ff1d1fc589220224bdb6625d8ffd7e6f7c72ddfe5908f40fe845781d5e7f12cb",
+        "installed": true,
+        "enabled": false,
+        "hasPrevious": true,
+        "pendingDigest": null,
+        "primary": {
+          "id": "ce992be909a74904148740b0551012d32e5422854891efd57155dca1e5ab34c5",
+          "digest": "ff1d1fc589220224bdb6625d8ffd7e6f7c72ddfe5908f40fe845781d5e7f12cb",
+          "installed": true,
+          "enabled": false,
+          "hasPrevious": true
+        },
+        "sibling": {
+          "id": "0db1f01a75df27b88603201fc1313a9e9d347db47f5499229cbcd177bdd4ef51",
+          "digest": "3029eec9be440733b011ef5faf86d7ed553184c51bf89c0b1cf033dad7d17f3c",
+          "installed": true,
+          "enabled": true
+        }
+      },
+      "completedAt": 1795573186625
+    }
+  }
+}

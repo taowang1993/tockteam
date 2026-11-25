@@ -1,0 +1,166 @@
+{
+  "product": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "packageSHA256": "2c623f3e9929d8cd24e071b5597f1da4a3e5541a0361fcd5356087d184a489a4",
+  "bundleSHA256": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+  "nativeAddonSHA256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+  "images": [
+    {
+      "file": "saved-menu-after-update.png",
+      "sha256": "c7d05d9b8ef66d192d781d67505736dd74bd5a8b435134815c74d7b826599032",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "observations": {
+    "update": {
+      "installationId": "ce992be909a74904148740b0551012d32e5422854891efd57155dca1e5ab34c5",
+      "previousDigest": "fa62ba0d50317a716304a1dff22b7e01634f2777ebc8577f74eef054cf79416d",
+      "digest": "ff1d1fc589220224bdb6625d8ffd7e6f7c72ddfe5908f40fe845781d5e7f12cb",
+      "installed": true,
+      "enabled": false,
+      "previousRecoverable": true,
+      "pendingCleared": true,
+      "oldPrimaryNativeHandleClosedBeforeApprovalResolved": true,
+      "primaryHandleRestored": false
+    },
+    "sibling": {
+      "installationId": "0db1f01a75df27b88603201fc1313a9e9d347db47f5499229cbcd177bdd4ef51",
+      "digest": "3029eec9be440733b011ef5faf86d7ed553184c51bf89c0b1cf033dad7d17f3c",
+      "title": "Saved Menu Update Sibling",
+      "activeHandleId": 3,
+      "restoredAfterUpdate": true,
+      "closedOnceDuringNormalShutdown": true
+    },
+    "approvalResponseSimulated": true,
+    "nativeCloses": [
+      {
+        "file": "menu-native-close-01-01.json",
+        "handleId": 1,
+        "title": "Saved Menu Update Sibling",
+        "phase": "exact-digest-simulated-approval-response",
+        "action": "approve",
+        "closeCount": 1
+      },
+      {
+        "file": "menu-native-close-02-01.json",
+        "handleId": 2,
+        "title": "Saved Menu Update Primary v1",
+        "phase": "exact-digest-simulated-approval-response",
+        "action": "approve",
+        "closeCount": 1
+      },
+      {
+        "file": "menu-native-close-03-01.json",
+        "handleId": 3,
+        "title": "Saved Menu Update Sibling",
+        "phase": "driver-normal-quit-teardown-armed",
+        "action": null,
+        "closeCount": 1
+      }
+    ],
+    "effects": {
+      "commandMarkersPresent": [],
+      "extensionChildren": [],
+      "clickCallbacks": 0,
+      "trackingCallbacks": 0,
+      "globalInputHooksAddedByProof": false,
+      "unrelatedAppsLaunched": false,
+      "appActivatedByProof": false,
+      "nativeMenuOpened": false,
+      "nativeDialogShown": false,
+      "simulatedApprovalResponseCount": 1
+    }
+  },
+  "cleanup": {
+    "observedProcesses": 255,
+    "remaining": 0,
+    "normalExit": {
+      "code": 0,
+      "signal": null
+    },
+    "copyRemoved": true,
+    "profileRemoved": true
+  },
+  "qualification": {
+    "overallRunnerPassed": false,
+    "supervisorStopReason": "Phase deadline",
+    "originalWorkerExit": {
+      "code": 1,
+      "signal": null
+    },
+    "recorderFailure": "TypeError: commandReport.flow.children is not iterable",
+    "recorderCorrection": "file-only check"
+  },
+  "evidence": {
+    "evidence/cleanup.json": {
+      "sha256": "8a2c25ffefcefd0e6eb8d058ff0efbb887e6fab6e471cf1501fd8a80b1995545",
+      "bytes": 1510
+    },
+    "evidence/installed-run.gz": {
+      "sha256": "fe810cd74419a86e80b75da1b87ca6ed4b398fc7170bac6c5202235d1aaa2daf",
+      "bytes": 11659
+    },
+    "evidence/processes.gz": {
+      "sha256": "4f8691eb1a34260f561106b15182d92e1b2cfea054af01e4d5a92f672d935940",
+      "bytes": 3216
+    },
+    "images/saved-menu-after-update.png": {
+      "sha256": "c7d05d9b8ef66d192d781d67505736dd74bd5a8b435134815c74d7b826599032",
+      "bytes": 705577
+    },
+    "evidence/menu-update-cold-observation.json": {
+      "sha256": "94af5d80664bd08d9c70ebcd033c474ee84eb132a1b08bea0741627659ad555c",
+      "bytes": 5970
+    },
+    "evidence/menu-update-after-approval-observation.json": {
+      "sha256": "e798d9de0155e9825bd19ab2342f99430e608fd7d76bf9ab7f44930a147572e4",
+      "bytes": 12068
+    },
+    "evidence/menu-update-after-approval-terminal-observation.json": {
+      "sha256": "3c9144c750cc0984d35c210fcd7a388a3a8d1b80c571e3b4abd824473203fdfb",
+      "bytes": 12033
+    },
+    "evidence/menu-update-after-restore-settled-observation.json": {
+      "sha256": "e4fb683304a13b755202703a457132a8380df12ac836a1feca935f97c71488f5",
+      "bytes": 12032
+    },
+    "evidence/menu-update-sibling-active-before-quit.json": {
+      "sha256": "97ffca8238aec46c7a176e0c829ef9b2186bdeeb211592b04e53bb6d4f18c897",
+      "bytes": 2888
+    },
+    "evidence/menu-update-before-quit.json": {
+      "sha256": "a8de53c3f54f35d5952f0765746ea1c0cc0bc7de2afc23d94f2c4551e7acd9cb",
+      "bytes": 4987
+    },
+    "evidence/menu-update-quit-arm.json": {
+      "sha256": "ecb655680b9a649fd07ddee143be6da372d23d7c1d4013f0a442e5e69f1b7e52",
+      "bytes": 1001
+    },
+    "evidence/menu-native-close-01-01.json": {
+      "sha256": "012d35c8398561d4c9b48764ac823b7d404e0462f96d637aee5aa3e4e37c287d",
+      "bytes": 2181
+    },
+    "evidence/menu-native-close-02-01.json": {
+      "sha256": "9d6b2305ca4c1a525b59656078fbcb8a497fb9e2f38097bbbb337ec3d7f66eb2",
+      "bytes": 2184
+    },
+    "evidence/menu-native-close-03-01.json": {
+      "sha256": "2a5a4b75e786b95046a471e6697ec4d019b104d6c0893a304169cb3cc57edeed",
+      "bytes": 2846
+    },
+    "evidence/scene.mjs": {
+      "sha256": "dac6424d9202840423e6a9edcf7a15ebdd75a119ae5f589b9dc07a406d633c79",
+      "bytes": 58338
+    },
+    "evidence/prior-removal-and-quit.json": {
+      "sha256": "07b2059e64d7f7a94c1f29cd62ee0bd9a525b20e2d6bd801afa8115eeaad6d72",
+      "bytes": 4979
+    },
+    "evidence/recorder-correction.json": {
+      "sha256": "35162f13f641d4e36bc853107a57abe14c157b3afa6fa10d8086565f311f02e7",
+      "bytes": 599
+    }
+  }
+}
