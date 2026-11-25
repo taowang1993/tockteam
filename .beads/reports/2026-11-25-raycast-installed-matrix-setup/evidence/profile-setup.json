@@ -1,0 +1,293 @@
+{
+  "source": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "scope": "disposable profile preparation using installed-matrix production helpers",
+  "checkedScenes": [
+    {
+      "scene": "views",
+      "commands": [
+        "google-chrome/search-tab",
+        "google-translate/translate",
+        "kill-process/index",
+        "visual-studio-code-recent-projects/index"
+      ],
+      "installedFixtureBuilds": 9,
+      "verified": [
+        {
+          "command": "kill-process/index",
+          "mode": "view",
+          "checkedDigest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f"
+        },
+        {
+          "command": "color-picker/menu-bar",
+          "mode": "menu-bar",
+          "checkedDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b"
+        },
+        {
+          "command": "color-picker/pick-color",
+          "mode": "no-view",
+          "checkedDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b"
+        },
+        {
+          "command": "google-chrome/new-window",
+          "mode": "no-view",
+          "checkedDigest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e"
+        },
+        {
+          "command": "google-chrome/search-tab",
+          "mode": "view",
+          "checkedDigest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e"
+        },
+        {
+          "command": "google-translate/translate",
+          "mode": "view",
+          "checkedDigest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741"
+        },
+        {
+          "command": "google-translate/instant-translate-copy",
+          "mode": "no-view",
+          "checkedDigest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741"
+        },
+        {
+          "command": "spotify-player/nowPlayingMenuBar",
+          "mode": "menu-bar",
+          "checkedDigest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b"
+        },
+        {
+          "command": "visual-studio-code-recent-projects/index",
+          "mode": "view",
+          "checkedDigest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2"
+        },
+        {
+          "command": "slack/search",
+          "mode": "view",
+          "checkedDigest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01"
+        },
+        {
+          "command": "brew/services-menu",
+          "mode": "menu-bar",
+          "checkedDigest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba"
+        },
+        {
+          "command": "notion/search-page",
+          "mode": "view",
+          "checkedDigest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4"
+        }
+      ],
+      "preferenceOverrides": [
+        "google-translate/translate",
+        "visual-studio-code-recent-projects/index"
+      ],
+      "controls": [
+        {
+          "file": "user-raycast-controlled-runtime.cjs",
+          "sha256": "773d46c8c34704b3309cb6fe29840386b2c825a94f37e3151c55e2017f1b8dc3"
+        },
+        {
+          "file": "user-raycast-controlled-http.cjs",
+          "sha256": "8235753c427b20c976b2b1a366aefc8879735280c40b4f0b0b2379cab9c65f4f"
+        }
+      ],
+      "preloads": [
+        {
+          "command": "kill-process/index",
+          "sha256": "f24e316a9265fe1644f7d1bb557e9d48d473e87e971abe5e2776a94dda2b965f"
+        },
+        {
+          "command": "google-chrome/search-tab",
+          "sha256": "f34076e8dddb2c1554807d1ef51f75a6eaa0cf801805235d3cf3c903382837ec"
+        },
+        {
+          "command": "google-translate/translate",
+          "sha256": "5af76f885c9f803dde5fe623367d51a95f0b1aadb84740d166b188060796a570"
+        },
+        {
+          "command": "visual-studio-code-recent-projects/index",
+          "sha256": "449a2fd758019b0e8d0459cdafcec3d9a7120d960d826015d6483b7afccda910"
+        }
+      ],
+      "nativeHooksDeclared": false
+    },
+    {
+      "scene": "guards",
+      "commands": [
+        "brew/services-menu",
+        "color-picker/pick-color",
+        "google-chrome/new-window",
+        "google-translate/instant-translate-copy",
+        "notion/search-page",
+        "slack/search",
+        "spotify-player/nowPlayingMenuBar"
+      ],
+      "installedFixtureBuilds": 9,
+      "verified": [
+        {
+          "command": "kill-process/index",
+          "mode": "view",
+          "checkedDigest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f"
+        },
+        {
+          "command": "color-picker/menu-bar",
+          "mode": "menu-bar",
+          "checkedDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b"
+        },
+        {
+          "command": "color-picker/pick-color",
+          "mode": "no-view",
+          "checkedDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b"
+        },
+        {
+          "command": "google-chrome/new-window",
+          "mode": "no-view",
+          "checkedDigest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e"
+        },
+        {
+          "command": "google-chrome/search-tab",
+          "mode": "view",
+          "checkedDigest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e"
+        },
+        {
+          "command": "google-translate/translate",
+          "mode": "view",
+          "checkedDigest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741"
+        },
+        {
+          "command": "google-translate/instant-translate-copy",
+          "mode": "no-view",
+          "checkedDigest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741"
+        },
+        {
+          "command": "spotify-player/nowPlayingMenuBar",
+          "mode": "menu-bar",
+          "checkedDigest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b"
+        },
+        {
+          "command": "visual-studio-code-recent-projects/index",
+          "mode": "view",
+          "checkedDigest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2"
+        },
+        {
+          "command": "slack/search",
+          "mode": "view",
+          "checkedDigest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01"
+        },
+        {
+          "command": "brew/services-menu",
+          "mode": "menu-bar",
+          "checkedDigest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba"
+        },
+        {
+          "command": "notion/search-page",
+          "mode": "view",
+          "checkedDigest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4"
+        }
+      ],
+      "preferenceOverrides": [
+        "notion/search-page"
+      ],
+      "controls": [
+        {
+          "file": "user-raycast-controlled-runtime.cjs",
+          "sha256": "773d46c8c34704b3309cb6fe29840386b2c825a94f37e3151c55e2017f1b8dc3"
+        },
+        {
+          "file": "user-raycast-controlled-http.cjs",
+          "sha256": "8235753c427b20c976b2b1a366aefc8879735280c40b4f0b0b2379cab9c65f4f"
+        }
+      ],
+      "preloads": [
+        {
+          "command": "color-picker/pick-color",
+          "sha256": "6e10b4160b8a757ba62958f41463f3a52c2e8000c689acda869e55f7c156d8bd"
+        },
+        {
+          "command": "google-chrome/new-window",
+          "sha256": "5ff6e1ef7304277df250d699ae440af788c186d1bec9577316483573b74e8c09"
+        },
+        {
+          "command": "google-translate/instant-translate-copy",
+          "sha256": "6d4a8190b0ba06e7758794654523cb063b9e717503177ba97634cb72c6345bd9"
+        },
+        {
+          "command": "spotify-player/nowPlayingMenuBar",
+          "sha256": "55950f7ccafa8aa1cfecd861b9af33d63fcfee39f446fa5daa1798738155da92"
+        },
+        {
+          "command": "slack/search",
+          "sha256": "c3ed48e6533be98075d36e579561735fe3ad777d667d5640139ec30dca128548"
+        },
+        {
+          "command": "brew/services-menu",
+          "sha256": "7c527082c00b99c080a5df9543161bf7a51cc63987e35bd57b42bd94186168bb"
+        },
+        {
+          "command": "notion/search-page",
+          "sha256": "2d5bd7e88bb84dcb59a2558212ab6febee04ca5eb9f2f32e2b88767895386bdb"
+        }
+      ],
+      "nativeHooksDeclared": true
+    },
+    {
+      "scene": "color",
+      "commands": [
+        "color-picker/menu-bar"
+      ],
+      "installedFixtureBuilds": 1,
+      "verified": [
+        {
+          "command": "color-picker/menu-bar",
+          "mode": "menu-bar",
+          "checkedDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b"
+        },
+        {
+          "command": "color-picker/pick-color",
+          "mode": "no-view",
+          "checkedDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b"
+        }
+      ],
+      "preferenceOverrides": [
+        "color-picker/menu-bar"
+      ],
+      "controls": [
+        {
+          "file": "user-raycast-controlled-runtime.cjs",
+          "sha256": "773d46c8c34704b3309cb6fe29840386b2c825a94f37e3151c55e2017f1b8dc3"
+        },
+        {
+          "file": "user-raycast-controlled-http.cjs",
+          "sha256": "8235753c427b20c976b2b1a366aefc8879735280c40b4f0b0b2379cab9c65f4f"
+        }
+      ],
+      "preloads": [
+        {
+          "command": "color-picker/menu-bar",
+          "sha256": "7d1687366bb04e458d392446e18ca8d63cbe8b878249481e3af511c1dcd6e6fd"
+        }
+      ],
+      "nativeHooksDeclared": true
+    },
+    {
+      "scene": "bundled",
+      "commands": [
+        "can-i-use",
+        "google-translate",
+        "kaomoji-search"
+      ],
+      "installedFixtureBuilds": 0,
+      "workerDigests": {
+        "google-translate": "2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd",
+        "kaomoji-search": "b2d1b15666bb20ac3a38242dbdcc42e2269a95b93440fa8206a50dce98cf9dc3",
+        "can-i-use": "8cbf55c5c9b345ce69fc94d41d7422d5846d24a7992d77a46673a9c9318f4110"
+      }
+    }
+  ],
+  "totalSelectedCommands": 15,
+  "processOrNetworkAttempts": [],
+  "secureStorageAvailable": false,
+  "effects": {
+    "appLaunched": false,
+    "systemInstalled": false,
+    "extensionExecuted": false,
+    "foregroundControl": false,
+    "credentialsAccessed": false
+  }
+}

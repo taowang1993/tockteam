@@ -1,0 +1,40 @@
+{
+  "schema": "tockteam-current-installed-matrix-setup/v1",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "qa": "772372cd34593ba2b9a736ae088332dd68123dd0",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "preflightCommit": "e86b87bdf14a2dac9399ca4d3eafa5b61a564828",
+  "verificationScope": "private installed fixture and profile preparation only",
+  "scenes": 4,
+  "commands": 15,
+  "canonicalSourceFiles": 868,
+  "declinedWithoutApproval": 4,
+  "liveInstalledMatrixExecuted": false,
+  "evidence": [
+    {
+      "path": "evidence/profile-setup.json",
+      "sha256": "020dcd9fc8399be48453672ebd4ee3b205c6cd08309aaadb707e3311e4b5cc7a",
+      "bytes": 10168
+    },
+    {
+      "path": "evidence/runner-guards.json",
+      "sha256": "7974203d04a267c8b3ed4bf590fd3fa8fea55ae4bcd7b3a85226f1fcacd04820",
+      "bytes": 780
+    },
+    {
+      "path": "evidence/verification.json",
+      "sha256": "437d8df5264559d83493934bc3cf409d6ccd117f9272f6b7dc1a0f6e4d9c63d5",
+      "bytes": 5232
+    },
+    {
+      "path": "evidence/launch-plan.json",
+      "sha256": "f55cc3eb5473942c6273a5918dd2fe8ebf369fb86c4e5f79116174353f9a8cec",
+      "bytes": 7445
+    },
+    {
+      "path": "report.md",
+      "sha256": "fc961277d806dc56a55f55c3e99b19fd9d8193ce629a0609c80529702824a69b",
+      "bytes": 1441
+    }
+  ]
+}

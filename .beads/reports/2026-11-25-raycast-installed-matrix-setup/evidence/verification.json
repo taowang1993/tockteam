@@ -1,0 +1,96 @@
+{
+  "canonicalBeforeBind": 868,
+  "profileSetup": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/verified-profile-setup.json",
+    "sha256": "020dcd9fc8399be48453672ebd4ee3b205c6cd08309aaadb707e3311e4b5cc7a",
+    "bytes": 10168
+  },
+  "runnerGuards": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/verified-runner-guards.json",
+    "sha256": "7974203d04a267c8b3ed4bf590fd3fa8fea55ae4bcd7b3a85226f1fcacd04820",
+    "bytes": 780
+  },
+  "cleanup": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/failed-setup-cleanup.json",
+    "sha256": "581395ae9735d1a258444a25d8c4d69bfe65eb1c06a9deac0586412bfa725740",
+    "bytes": 2036
+  },
+  "phases": [
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-matrix-profile-baseline-1obTC7/session.json",
+        "sha256": "f3c4cef0e185c6e00018b30f8e645eabc556041e9b3d60b749d202df7c407f3d",
+        "bytes": 2158
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-matrix-profile-baseline-1obTC7/stderr.log",
+        "sha256": "2d17a46390d47c358526c7746e21c5a6d0107e366cac0575364edf24a8013971",
+        "bytes": 1145
+      },
+      "exit": 1,
+      "actors": 1,
+      "scratchRetired": true
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-matrix-profile-setup-g8lePd/session.json",
+        "sha256": "c7386efc255f2ad287d3fc8ee777fab0737f4753d1b73852764896f4e919da4d",
+        "bytes": 2139
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-matrix-profile-setup-g8lePd/stderr.log",
+        "sha256": "3a3a8eef7480a7892f7593cf66efdc427b2eabcb1a36437a76af48ad076ab8d9",
+        "bytes": 531
+      },
+      "exit": 1,
+      "actors": 1,
+      "scratchRetired": true
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-matrix-profile-setup-jfniyt/session.json",
+        "sha256": "f6403db9a6d151a488cdaee678bf3c9c514b11fac02025cd2b4d361206c06c84",
+        "bytes": 2142
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-matrix-profile-setup-jfniyt/stderr.log",
+        "sha256": "6bca3f6dbcc2171abe8f35b53ef86590b988bef7bf26a141bcfbe376f01da54d",
+        "bytes": 555
+      },
+      "exit": 1,
+      "actors": 1,
+      "scratchRetired": true
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-matrix-profile-verified-NodRsW/session.json",
+        "sha256": "7e0f560587c8850818b08a7f2b309c83d173f010d02b81c592800af20cbd2164",
+        "bytes": 2156
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-matrix-profile-verified-NodRsW/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exit": 0,
+      "actors": 1,
+      "scratchRetired": true
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-matrix-runner-guards-sdVTVq/session.json",
+        "sha256": "049236bdaa022d357d75c7c563a37552769de0467c491eae59504e8d4460ebaf",
+        "bytes": 2563
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-matrix-runner-guards-sdVTVq/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exit": 0,
+      "actors": 5,
+      "scratchRetired": true
+    }
+  ],
+  "independentReview": "Fixture and profile setup is verified, and launch authorization remains required."
+}

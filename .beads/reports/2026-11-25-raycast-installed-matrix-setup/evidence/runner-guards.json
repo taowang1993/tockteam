@@ -1,0 +1,31 @@
+{
+  "refused": [
+    {
+      "scene": "views",
+      "refusedBeforeReadingAnyPackage": true,
+      "reason": "Requires separate reviewed runtime approval",
+      "exit": 1
+    },
+    {
+      "scene": "guards",
+      "refusedBeforeReadingAnyPackage": true,
+      "reason": "Requires separate reviewed runtime approval",
+      "exit": 1
+    },
+    {
+      "scene": "color",
+      "refusedBeforeReadingAnyPackage": true,
+      "reason": "Requires separate reviewed runtime approval",
+      "exit": 1
+    },
+    {
+      "scene": "bundled",
+      "refusedBeforeReadingAnyPackage": true,
+      "reason": "Requires direct human main-display authorization",
+      "exit": 1
+    }
+  ],
+  "foreignCacheRefusedWithoutCreatingIt": true,
+  "appLaunched": false,
+  "approvalFlagsUsed": false
+}

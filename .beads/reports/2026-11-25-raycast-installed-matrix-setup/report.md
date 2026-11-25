@@ -1,0 +1,7 @@
+# Signed TockLauncher Installed Matrix Setup
+
+The private runner now builds and reads back all four test profiles for the signed `78aa9a81` package. The checks selected four view commands, seven guarded commands, one Color Picker menu command, and three bundled commands. The production helpers reopened the exact fixture digests, command modes, saved settings, and Color Picker test history. [Profile results](evidence/profile-setup.json)
+
+The source archive initially looked for the reviewed build receipt in its own directory. Binding the three runner paths to the canonical checkout fixed that failure. The check matched 868 archived files to Git before binding those paths. Two subsequent readback attempts exposed incorrect assumptions in the verifier about catalog access and cleared app-picker values. The corrected verification passed, and the three failed attempts’ temporary folders were removed. [Verification and cleanup](evidence/verification.json)
+
+The executable entry point rejected all four scenes when the required approval flags were absent. The installer also refused a cache path outside the canonical checkout. The setup launched no app or extension code and made no process or network requests. The original 15-command runtime result is still from `c0dd8e5f`. The installed run for `78aa9a81` awaits authorization. [Launch guard results](evidence/runner-guards.json) · [Prepared inputs](evidence/launch-plan.json)
