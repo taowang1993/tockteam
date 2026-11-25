@@ -5915,6 +5915,57 @@
       },
       "observation": "Five status and menu row artwork cases passed the PNG, Checkmark fallback and exact restored light bitmap checks. The signed child and production Desktop projection supplied the artwork to the offscreen AppKit drawing harness.",
       "limit": "This uses offscreen AppKit drawing code from the signed source revision and a simulated Desktop and File Icon transport. Live menu presentation and accessibility remain open."
+    },
+    "historical-linear-pkce-read-2026-09-30": {
+      "tier": "historical-live-managed-runtime",
+      "status": "verified-in-listed-cases",
+      "clauses": [
+        105,
+        106,
+        108
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-09-30-linear-readonly-ready-now.md",
+        "sha256": "e8eb777c81870cad3bb18a80d11a3d951b9c50da429555c66eeccba374251ad7",
+        "bytes": 4697,
+        "commit": "03cb6d4ceaea60ad45b513f2c63e0f9e9cf87b11",
+        "blob": "9469e90173fc270c2ab19c4a60f86d145f2812aa"
+      },
+      "observation": "A prior authorized independent S256 pilot loaded four issue rows. The original warning and local retirement were observed.",
+      "limit": "Per-request revocation results were not retained. This is a historical managed-child proof."
+    },
+    "historical-linear-pkce-read-and-cleanup-401-2026-10-01": {
+      "tier": "historical-live-managed-runtime",
+      "status": "verified-in-listed-cases",
+      "clauses": [
+        108
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-10-01-linear-readonly-cleanup-status.md",
+        "sha256": "ae8fceee9b63b11f54f24422fb2a3a2860819b294209149781fdfda9eb238e03",
+        "bytes": 6455,
+        "commit": "9a05ace8e060be66213ac348bee3a97f7b06bd9c",
+        "blob": "99f632f204fc0d996ab6d282cd1c53bd1c9267c7"
+      },
+      "observation": "The separate October 1 live measurement saved an HTTP 401 revocation category. At least one request was unconfirmed.",
+      "limit": "The response does not identify the request, the companion outcome, or the September warning’s cause."
+    },
+    "current-signed-linear-offline-fixture-78aa9a81": {
+      "tier": "signed-runtime-with-simulated-provider",
+      "status": "verified-in-listed-cases",
+      "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "clauses": [
+        105,
+        106,
+        108
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-current-linear-offline/proof.json",
+        "sha256": "ce48e1364d0c7ff0244d647497a87d3e7eb21a8135be0e0f73e3e81f4686f72f",
+        "bytes": 4604
+      },
+      "observation": "Seven fake-provider and local-page checks passed with the 78aa9a81 extension runtime. The staged live pilot remains disabled.",
+      "limit": "Current provider revocation and real Keychain acceptance remain open."
     }
   },
   "clauses": [
@@ -13695,7 +13746,9 @@
         "receipts": []
       },
       "otherReceipts": [
-        "signed-oauth-loopback"
+        "signed-oauth-loopback",
+        "historical-linear-pkce-read-2026-09-30",
+        "current-signed-linear-offline-fixture-78aa9a81"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13776,7 +13829,9 @@
       "otherReceipts": [
         "signed-oauth-loopback",
         "signed-oauth-owner-cancel-cold-recovery-and-removal",
-        "signed-current-oauth-state-verifier-and-token-exchange"
+        "signed-current-oauth-state-verifier-and-token-exchange",
+        "historical-linear-pkce-read-2026-09-30",
+        "current-signed-linear-offline-fixture-78aa9a81"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13966,7 +14021,10 @@
       "otherReceipts": [
         "signed-oauth-owner-cancel-cold-recovery-and-removal",
         "installed-oauth-refusals-and-per-extension-uninstall",
-        "signed-current-oauth-cleanup-warning-diagnostics"
+        "signed-current-oauth-cleanup-warning-diagnostics",
+        "historical-linear-pkce-read-2026-09-30",
+        "historical-linear-pkce-read-and-cleanup-401-2026-10-01",
+        "current-signed-linear-offline-fixture-78aa9a81"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -19109,6 +19167,17 @@
       "menuSurfaces": 5,
       "appearanceFrames": 15,
       "controlFrames": 6,
+      "wholeGoalComplete": false
+    },
+    "currentLinearOfflineAndHistory": {
+      "source": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "evidence": "current-signed-linear-offline-fixture-78aa9a81",
+      "testsPassed": 7,
+      "historical": [
+        "historical-linear-pkce-read-2026-09-30",
+        "historical-linear-pkce-read-and-cleanup-401-2026-10-01"
+      ],
+      "liveRevocationConfirmed": false,
       "wholeGoalComplete": false
     }
   },

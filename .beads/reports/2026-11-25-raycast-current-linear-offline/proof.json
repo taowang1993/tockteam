@@ -1,0 +1,101 @@
+{
+  "schema": "tockteam-linear-offline-and-historical-evidence/v1",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "sources": {
+    "tests": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/linear-offline-current.noindex-uRXBgz/current-linear-offline-evidence.json",
+      "bytes": 4027,
+      "sha256": "3582e9a98364704d2c6d72a3dd610484c7526f18b9179af819f58e0b45fd34d6"
+    },
+    "execution": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-verify-current-linear-offline-VCD0U0/session.json",
+      "sha256": "7a59333a9f4b46ef49a0c2266a8dfcf2b46c3a86fd783d2a8cd0eb4b6f522f04"
+    },
+    "inputPin": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/linear-offline-current.noindex-uRXBgz/current-linear-offline-inputs.json",
+      "sha256": "f8748293c0ec89e7cf45809660c8cbdb82d13d54f8d01520b1836e1b2df35a30"
+    },
+    "priorPreparation": "3fa65aef",
+    "runtime": [
+      {
+        "name": "api.mjs",
+        "bytes": 204187,
+        "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+      },
+      {
+        "name": "child.mjs",
+        "bytes": 784879,
+        "sha256": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718"
+      }
+    ],
+    "signedPackage": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/package-result.json",
+      "sha256": "f4824fbf04d9c1567d5fc7b20192aa15a86fe1e52c041d38a95991fab9cfa71d",
+      "bytes": 74622
+    },
+    "disabledRunner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/linear-offline-current.noindex-uRXBgz/manager-one-attempt.test.mjs",
+      "sha256": "bac034f10367122e0e5dcb08015932c776d6d108f548b351126a4a1787e11859",
+      "bytes": 14570
+    }
+  },
+  "historical": [
+    {
+      "day": "2026-09-30",
+      "receipt": {
+        "path": ".beads/reports/2026-09-30-linear-readonly-ready-now.md",
+        "sha256": "e8eb777c81870cad3bb18a80d11a3d951b9c50da429555c66eeccba374251ad7",
+        "bytes": 4697,
+        "commit": "03cb6d4ceaea60ad45b513f2c63e0f9e9cf87b11",
+        "blob": "9469e90173fc270c2ab19c4a60f86d145f2812aa"
+      },
+      "issueRows": 4,
+      "cleanupWarning": true,
+      "perRequestResultsRetained": false,
+      "localTeardownVerified": true,
+      "originalSanitizedTemporaryPresent": false
+    },
+    {
+      "day": "2026-10-01",
+      "receipt": {
+        "path": ".beads/reports/2026-10-01-linear-readonly-cleanup-status.md",
+        "sha256": "ae8fceee9b63b11f54f24422fb2a3a2860819b294209149781fdfda9eb238e03",
+        "bytes": 6455,
+        "commit": "9a05ace8e060be66213ac348bee3a97f7b06bd9c",
+        "blob": "99f632f204fc0d996ab6d282cd1c53bd1c9267c7"
+      },
+      "issueRows": 4,
+      "cleanupWarning": true,
+      "observedFailureReasons": [
+        "http-401"
+      ],
+      "minimumFailedRequests": 1,
+      "tokenKindKnown": false,
+      "otherRequestOutcomeKnown": false,
+      "originalSanitizedTemporaryPresent": false,
+      "localTeardownVerified": true
+    }
+  ],
+  "providerReference": {
+    "checkedOn": "2026-11-25",
+    "source": "https://linear.app/developers/oauth-2-0-authentication",
+    "evidence": "Linear documents the token form field, token_type_hint when available, and HTTP 200 confirmation. The public documentation reviewed does not specify the outcome for the companion token.",
+    "inference": "The public wording and both saved runs cannot attribute the September warning or establish a current grant state."
+  },
+  "testsPassed": 7,
+  "processGroupsRetired": true,
+  "authority": {
+    "existingTestClientIdPresentInCurrentFixture": false,
+    "liveRunnerEnabled": false,
+    "freshLiveAuthority": false
+  },
+  "limits": {
+    "originalWarningCauseKnown": false,
+    "newProviderRequest": false,
+    "actualKeychain": false,
+    "currentInstalledDesktop": false,
+    "liveRevocationConfirmed": false
+  },
+  "wholeGoalComplete": false
+}
