@@ -1,0 +1,108 @@
+{
+  "schema": "tockteam-current-reviewed-installed-result/v1",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "configDigest": "532d7dfc2bd441132c0b4f5a0d5e1f9de59cbf079def6775b2730e5e63e42136",
+  "attempts": [
+    {
+      "scene": "views",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-sequence-Qmi4Z0/views.stdout",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-sequence-Qmi4Z0/views.stderr",
+      "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-views-jIXCGr/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-W6asMF/transition.noindex/result.json"
+    },
+    {
+      "scene": "guards",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-sequence-Qmi4Z0/guards.stdout",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-sequence-Qmi4Z0/guards.stderr",
+      "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-guards-Aq11t4/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-hqcScT/transition.noindex/result.json"
+    },
+    {
+      "scene": "color",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-sequence-Qmi4Z0/color.stdout",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-sequence-Qmi4Z0/color.stderr",
+      "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-color-LVx32Q/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-dkO0X5/transition.noindex/result.json"
+    }
+  ],
+  "passes": [
+    {
+      "scene": "views",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-sequence-Qmi4Z0/views.stdout",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-sequence-Qmi4Z0/views.stderr",
+      "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-views-jIXCGr/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-W6asMF/transition.noindex/result.json",
+      "observedOwners": 197,
+      "privateTmpRemoved": true,
+      "commands": [
+        "google-chrome/search-tab",
+        "google-translate/translate",
+        "kill-process/index",
+        "visual-studio-code-recent-projects/index"
+      ]
+    },
+    {
+      "scene": "guards",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-sequence-Qmi4Z0/guards.stdout",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-sequence-Qmi4Z0/guards.stderr",
+      "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-guards-Aq11t4/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-hqcScT/transition.noindex/result.json",
+      "observedOwners": 203,
+      "privateTmpRemoved": true,
+      "commands": [
+        "brew/services-menu",
+        "color-picker/pick-color",
+        "google-chrome/new-window",
+        "google-translate/instant-translate-copy",
+        "notion/search-page",
+        "slack/search",
+        "spotify-player/nowPlayingMenuBar"
+      ]
+    },
+    {
+      "scene": "color",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-sequence-Qmi4Z0/color.stdout",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-sequence-Qmi4Z0/color.stderr",
+      "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-reviewed-78-color-LVx32Q/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-dkO0X5/transition.noindex/result.json",
+      "observedOwners": 201,
+      "privateTmpRemoved": true,
+      "commands": [
+        "color-picker/menu-bar"
+      ]
+    }
+  ],
+  "handlerIdentitiesMatched": true,
+  "outcome": true,
+  "failure": null
+}

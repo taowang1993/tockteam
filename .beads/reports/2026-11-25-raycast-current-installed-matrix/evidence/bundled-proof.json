@@ -1,0 +1,100 @@
+{
+  "schema": "tockteam-current-signed-bundled-installed/v1",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "qa": "772372cd34593ba2b9a736ae088332dd68123dd0",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "commands": [
+    {
+      "id": "google-translate",
+      "boot": "verified",
+      "render": "Translation view and saved language set",
+      "action": "Save French language set and reopen",
+      "effect": "Private language set persisted after restart"
+    },
+    {
+      "id": "kaomoji-search",
+      "boot": "verified",
+      "render": "Upside Down Lenny result",
+      "action": "Search, copy attempt and disable",
+      "effect": "Controlled clipboard refusal and persisted disabled state"
+    },
+    {
+      "id": "can-i-use",
+      "boot": "verified",
+      "render": "14 Node.textContent browser-detail rows",
+      "action": "Back, preferences, open attempt and restart",
+      "effect": "Controlled browser refusal and retained query and preferences"
+    }
+  ],
+  "appSessions": 2,
+  "normalAppQuits": 2,
+  "focusChecks": 4,
+  "workerObservations": 8,
+  "observedProcesses": 263,
+  "remainingProcesses": 0,
+  "temporaryInstallRemoved": true,
+  "privateProfilesRemoved": 2,
+  "defaultHandlersMatched": true,
+  "currentMatrixTotal": 15,
+  "reviewedCommandRunsRemaining": 12,
+  "controlledEffectsOnly": true,
+  "physicalKeyboardVerified": false,
+  "spokenVoiceOverVerified": false,
+  "evidence": [
+    {
+      "path": "evidence/installed-result.json",
+      "sha256": "2f105ff9dfe7e3533e8531bb1e26d6444b9b1535e4c0cef0f7586283c7dba9ae",
+      "bytes": 84812
+    },
+    {
+      "path": "evidence/supervisor.json",
+      "sha256": "6b1ee71125922a759ad6813fc401723ff5940948660f990d6229441ead820e32",
+      "bytes": 45198
+    },
+    {
+      "path": "evidence/admission.json",
+      "sha256": "5c43713830507ad943e588ecf3bf7a43b23c49c05d4aaf6ed884698c55d76f24",
+      "bytes": 1842
+    },
+    {
+      "path": "evidence/original-rejection-cleanup.json",
+      "sha256": "6f6219313eb2863018fbbca5fe221c120a5881b314a3ee5b3efdf7b876e08af4",
+      "bytes": 1161
+    },
+    {
+      "path": "evidence/original-rejected-result.json",
+      "sha256": "96561dd16a9a4fffb3986167be93ee6377c3235cd7649473aa5786c349af8c4f",
+      "bytes": 8990
+    },
+    {
+      "path": "evidence/retirement.json",
+      "sha256": "c665276e800bb86efcdaf009663a547256f2d325bc134870cfa307f4b59493b6",
+      "bytes": 2127
+    },
+    {
+      "path": "evidence/copy-diagnosis.json",
+      "sha256": "9bd5abc4f63324a147d4c6eedf2fd5d1891f3a99832430c58ae5b9a96e4c6f53",
+      "bytes": 1030
+    },
+    {
+      "path": "images/packaged-bundled-google-translate.png",
+      "sha256": "f0582a53150600ca5d472d8d60cc890901383582d5d780de72ed2125cdc47d0c",
+      "bytes": 458863
+    },
+    {
+      "path": "images/packaged-bundled-kaomoji.png",
+      "sha256": "c905c1987f356bcb1ad285c7986b4f2528dad80115f02c322c3cfe6ce65d46b2",
+      "bytes": 460278
+    },
+    {
+      "path": "images/packaged-bundled-can-i-use.png",
+      "sha256": "efac6538993d7bacb9728b831160fc8b6a91bb2657995909cb2c2df70c268f59",
+      "bytes": 706683
+    },
+    {
+      "path": "report.md",
+      "sha256": "a21751f246b257ab5494206592d28a77ea8b7f3ac971c73862a0ed377cdc2e70",
+      "bytes": 1975
+    }
+  ]
+}

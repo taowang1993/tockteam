@@ -1,0 +1,166 @@
+{
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "rows": [
+    {
+      "id": "google-translate",
+      "boot": "verified",
+      "render": "Translation view and saved language set",
+      "action": "Save French language set and reopen",
+      "effect": "Private language set persisted after restart",
+      "scene": "bundled",
+      "evidence": "evidence/bundled-proof.json"
+    },
+    {
+      "id": "kaomoji-search",
+      "boot": "verified",
+      "render": "Upside Down Lenny result",
+      "action": "Search, copy attempt and disable",
+      "effect": "Controlled clipboard refusal and persisted disabled state",
+      "scene": "bundled",
+      "evidence": "evidence/bundled-proof.json"
+    },
+    {
+      "id": "can-i-use",
+      "boot": "verified",
+      "render": "14 Node.textContent browser-detail rows",
+      "action": "Back, preferences, open attempt and restart",
+      "effect": "Controlled browser refusal and retained query and preferences",
+      "scene": "bundled",
+      "evidence": "evidence/bundled-proof.json"
+    },
+    {
+      "id": "google-chrome/search-tab",
+      "scene": "views",
+      "boot": "Worker started and retired",
+      "render": "Displayed Fixture Tab",
+      "action": "Opened from search",
+      "effect": "Returned the fixed tab responses and refused Fetch.",
+      "evidence": "evidence/views-result.json",
+      "capture": "images/reviewed-google-chrome.png"
+    },
+    {
+      "id": "google-translate/translate",
+      "scene": "views",
+      "boot": "Worker started and retired",
+      "render": "Displayed 你好",
+      "action": "Opened from search",
+      "effect": "Four translation requests received in-memory responses.",
+      "evidence": "evidence/views-result.json",
+      "capture": "images/reviewed-google-translate.png"
+    },
+    {
+      "id": "kill-process/index",
+      "scene": "views",
+      "boot": "Worker started and retired",
+      "render": "Displayed FixtureProcess",
+      "action": "Opened from search",
+      "effect": "Displayed the fixed process list. Termination was outside the check.",
+      "evidence": "evidence/views-result.json",
+      "capture": "images/reviewed-kill-process.png"
+    },
+    {
+      "id": "visual-studio-code-recent-projects/index",
+      "scene": "views",
+      "boot": "Worker started and retired",
+      "render": "Displayed Fixture Project",
+      "action": "Opened from search",
+      "effect": "Loaded the private test project and displayed the application lookup warning. Opening a project was outside the check.",
+      "evidence": "evidence/views-result.json",
+      "capture": "images/reviewed-visual-studio-code-recent-projects.png",
+      "warning": "Application lookup is no longer current"
+    },
+    {
+      "id": "google-chrome/new-window",
+      "scene": "guards",
+      "boot": "Worker activity observed",
+      "render": "No-view command",
+      "action": "Requested window closure",
+      "effect": "Window closure and HUD were refused",
+      "evidence": "evidence/guards-result.json"
+    },
+    {
+      "id": "color-picker/pick-color",
+      "scene": "guards",
+      "boot": "Worker activity observed",
+      "render": "No-view command",
+      "action": "Requested window closure before color sampling",
+      "effect": "Window closure was refused before sampling",
+      "evidence": "evidence/guards-result.json"
+    },
+    {
+      "id": "google-translate/instant-translate-copy",
+      "scene": "guards",
+      "boot": "Worker activity observed",
+      "render": "No-view command",
+      "action": "Requested selected text and HUD",
+      "effect": "Selection and HUD were refused",
+      "evidence": "evidence/guards-result.json"
+    },
+    {
+      "id": "slack/search",
+      "scene": "guards",
+      "boot": "Worker stopped before readiness",
+      "render": "Credential refusal before render",
+      "action": "Requested OAuth credentials",
+      "effect": "Test OAuth credentials were refused",
+      "evidence": "evidence/guards-result.json"
+    },
+    {
+      "id": "notion/search-page",
+      "scene": "guards",
+      "boot": "Worker stopped before readiness",
+      "render": "Credential refusal before render",
+      "action": "Requested OAuth credentials",
+      "effect": "Test OAuth credentials were refused",
+      "evidence": "evidence/guards-result.json"
+    },
+    {
+      "id": "spotify-player/nowPlayingMenuBar",
+      "scene": "guards",
+      "boot": "Worker stopped before readiness",
+      "render": "Credential refusal before render",
+      "action": "Requested OAuth credentials",
+      "effect": "Test OAuth credentials were refused",
+      "evidence": "evidence/guards-result.json"
+    },
+    {
+      "id": "brew/services-menu",
+      "scene": "guards",
+      "boot": "Worker activity observed",
+      "render": "Controlled Homebrew Services menu",
+      "action": "Selected Start for fixture-service",
+      "effect": "List and Start used fixed responses. HUD was refused",
+      "evidence": "evidence/guards-result.json"
+    },
+    {
+      "id": "color-picker/menu-bar",
+      "scene": "color",
+      "boot": "Worker and controlled menu observed",
+      "render": "Saved #3B82F6 shown with picker disabled",
+      "action": "Selected saved color and requested Copy",
+      "effect": "Clipboard Copy was refused by the test policy",
+      "evidence": "evidence/color-result.json"
+    }
+  ],
+  "warning": {
+    "command": "visual-studio-code-recent-projects/index",
+    "message": "Application lookup is no longer current",
+    "fixtureRendered": true,
+    "causeVerified": false,
+    "current": "images/reviewed-visual-studio-code-recent-projects.png",
+    "previous": {
+      "revision": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "receipt": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/views-result.json",
+      "sha256": "9a3a25f2b801e8967a216742d564f44d01080b7b8cba3c9151c9434874d50077"
+    }
+  },
+  "unadmitted": {
+    "command": "Linear",
+    "reason": "The reviewed build exceeded the regular-file limit before runtime admission."
+  },
+  "bundledLink": {
+    "path": ".beads/reports/2026-11-25-raycast-installed-bundled-current/proof.json",
+    "sha256": "56fda96c48f62f10cc3709156ff12273d3f5170be2000a91f3aafb5e0b8efa20",
+    "bytes": 3267
+  }
+}

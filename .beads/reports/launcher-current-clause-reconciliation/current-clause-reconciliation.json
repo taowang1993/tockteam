@@ -5822,6 +5822,30 @@
       },
       "observation": "Three bundled commands ran in an inactive disposable signed app, with separate boot, render, action and effect results. French language preference and Kaomoji disabled state survived restart. Can I Use preserved its query and preferences. Both app sessions quit normally and the temporary profiles were removed.",
       "limit": "The other twelve reviewed commands, native effects and physical keyboard and spoken VoiceOver remain open on this signed release."
+    },
+    "installed-controlled-matrix-78aa": {
+      "tier": "installed",
+      "status": "partial",
+      "sourceRevision": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "verificationCheckout": "e1d769e2272787424498f895c0530846eecdad81",
+      "clauses": [
+        83,
+        126,
+        127,
+        129
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-current-installed-matrix/proof.json",
+        "sha256": "2c0759f5c0fdd18343155d44b962861834be729c61784f0e48eae194613e3a3e",
+        "bytes": 4329
+      },
+      "report": {
+        "path": ".beads/reports/2026-11-25-raycast-current-installed-matrix/report.md",
+        "sha256": "78e32715a1e19d10dc0541161faa4c77e000a1147e54e959766f4f51d990316c",
+        "bytes": 4189
+      },
+      "observation": "The four disposable installations completed all fifteen controlled command checks with five normal quits and zero remaining processes. Each command has boot, render, action and effect outcomes. The VS Code fixture still displayed the application lookup warning recorded on the earlier signed build.",
+      "limit": "Guarded effects use the approved controlled data. Live native effects, provider sign-in, physical keyboard and VoiceOver, and the application lookup warning remain open."
     }
   },
   "clauses": [
@@ -11687,7 +11711,8 @@
       },
       "otherReceipts": [
         "signed-owned-app-catalog",
-        "signed-application-modes"
+        "signed-application-modes",
+        "installed-controlled-matrix-78aa"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15234,7 +15259,8 @@
         "current-release-gates",
         "installed-matrix-setup-78aa9a81",
         "installed-command-outcomes-c0dd",
-        "installed-current-bundled-78aa"
+        "installed-current-bundled-78aa",
+        "installed-controlled-matrix-78aa"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15299,7 +15325,8 @@
         "current-release-gates",
         "installed-matrix-setup-78aa9a81",
         "installed-command-outcomes-c0dd",
-        "installed-current-bundled-78aa"
+        "installed-current-bundled-78aa",
+        "installed-controlled-matrix-78aa"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15438,7 +15465,8 @@
         "current-release-reference-index-0a3f",
         "current-signed-installed-matrix-runner-inputs",
         "installed-matrix-setup-78aa9a81",
-        "installed-current-bundled-78aa"
+        "installed-current-bundled-78aa",
+        "installed-controlled-matrix-78aa"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18046,29 +18074,67 @@
       }
     },
     "installedCommandMatrix": {
-      "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "source": "78aa9a81a82e644946560b46608b9bedd05f32be",
       "bundledCommands": 3,
       "reviewedCommands": 12,
       "reviewedBuilds": 9,
       "receipts": [
-        "installed-command-matrix-c0dd"
+        "installed-controlled-matrix-78aa"
       ],
-      "commandOutcomes": {
-        "receipt": {
-          "path": ".beads/reports/2026-11-25-raycast-installed-command-outcomes/proof.json",
-          "sha256": "5c5f800e18c911279d6dae12e1df6d3432c558d4b5f3f419f5d227bac703b188",
-          "bytes": 866
-        },
-        "count": 15,
+      "proof": {
+        "path": ".beads/reports/2026-11-25-raycast-current-installed-matrix/proof.json",
+        "sha256": "2c0759f5c0fdd18343155d44b962861834be729c61784f0e48eae194613e3a3e",
+        "bytes": 4329
+      },
+      "controlledChecksPassed": true,
+      "controlledMatrixExecuted": true,
+      "installations": 4,
+      "normalQuits": 5,
+      "observedProcesses": 864,
+      "commandOutcomeFields": [
+        "boot",
+        "render",
+        "action",
+        "effect"
+      ],
+      "warning": {
+        "command": "visual-studio-code-recent-projects/index",
+        "message": "Application lookup is no longer current",
+        "fixtureRendered": true,
+        "causeVerified": false,
+        "current": "images/reviewed-visual-studio-code-recent-projects.png",
+        "previous": {
+          "revision": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+          "receipt": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/views-result.json",
+          "sha256": "9a3a25f2b801e8967a216742d564f44d01080b7b8cba3c9151c9434874d50077"
+        }
+      },
+      "finalReleaseAcceptance": false,
+      "previous": {
         "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
-        "sharedAppSessions": 5,
-        "sourceRowFields": [
-          "boot",
-          "render",
-          "action",
-          "effect"
+        "bundledCommands": 3,
+        "reviewedCommands": 12,
+        "reviewedBuilds": 9,
+        "receipts": [
+          "installed-command-matrix-c0dd"
         ],
-        "replayed": false
+        "commandOutcomes": {
+          "receipt": {
+            "path": ".beads/reports/2026-11-25-raycast-installed-command-outcomes/proof.json",
+            "sha256": "5c5f800e18c911279d6dae12e1df6d3432c558d4b5f3f419f5d227bac703b188",
+            "bytes": 866
+          },
+          "count": 15,
+          "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+          "sharedAppSessions": 5,
+          "sourceRowFields": [
+            "boot",
+            "render",
+            "action",
+            "effect"
+          ],
+          "replayed": false
+        }
       }
     },
     "tracker": {

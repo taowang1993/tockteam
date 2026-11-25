@@ -1,0 +1,128 @@
+{
+  "schema": "tockteam-current-signed-installed-matrix/v1",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "qa": "772372cd34593ba2b9a736ae088332dd68123dd0",
+  "controlledMatrixExecuted": true,
+  "recordedChecksPassed": true,
+  "commands": 15,
+  "bundledCommands": 3,
+  "reviewedCommands": 12,
+  "reviewedBuilds": 9,
+  "installations": 4,
+  "normalQuits": 5,
+  "focusChecks": 10,
+  "observedProcesses": 864,
+  "remainingProcesses": 0,
+  "installedCopiesRemoved": 4,
+  "privateProfilesRemoved": 4,
+  "newReviewedCaptures": 4,
+  "bundledCaptures": 3,
+  "defaultHandlersMatched": true,
+  "warning": {
+    "command": "visual-studio-code-recent-projects/index",
+    "message": "Application lookup is no longer current",
+    "fixtureRendered": true,
+    "causeVerified": false,
+    "current": "images/reviewed-visual-studio-code-recent-projects.png",
+    "previous": {
+      "revision": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
+      "receipt": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/views-result.json",
+      "sha256": "9a3a25f2b801e8967a216742d564f44d01080b7b8cba3c9151c9434874d50077"
+    }
+  },
+  "unadmitted": {
+    "command": "Linear",
+    "reason": "The reviewed build exceeded the regular-file limit before runtime admission."
+  },
+  "bundledLink": {
+    "path": ".beads/reports/2026-11-25-raycast-installed-bundled-current/proof.json",
+    "sha256": "56fda96c48f62f10cc3709156ff12273d3f5170be2000a91f3aafb5e0b8efa20",
+    "bytes": 3267
+  },
+  "finalReleaseAcceptance": false,
+  "physicalKeyboardAndVoiceOver": false,
+  "liveProvider": false,
+  "evidence": [
+    {
+      "path": "evidence/reviewed-sequence.json",
+      "sha256": "fbed99034136a25fa72e31035f18074bc6f3d9fd6793e95b0bf860d1cb28ad9f",
+      "bytes": 6796
+    },
+    {
+      "path": "evidence/reviewed-retirement.json",
+      "sha256": "c0b8183b7839d3ace4edf6da47125f0bafac27b3bd04440b979dfe62d0a39f37",
+      "bytes": 3482
+    },
+    {
+      "path": "evidence/reviewed-admission.json",
+      "sha256": "532d7dfc2bd441132c0b4f5a0d5e1f9de59cbf079def6775b2730e5e63e42136",
+      "bytes": 6124
+    },
+    {
+      "path": "evidence/bundled-proof.json",
+      "sha256": "56fda96c48f62f10cc3709156ff12273d3f5170be2000a91f3aafb5e0b8efa20",
+      "bytes": 3267
+    },
+    {
+      "path": "evidence/views-result.json",
+      "sha256": "1342310c9b0ce942821da43b221bc0d60402388eeaefd952bf77d6fe1a5e3364",
+      "bytes": 59720
+    },
+    {
+      "path": "evidence/views-supervisor.json",
+      "sha256": "2546ff90575c3664fbd770993c91b419088aa46f399632717426c0466530fcd4",
+      "bytes": 33012
+    },
+    {
+      "path": "images/reviewed-google-chrome.png",
+      "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14",
+      "bytes": 440543
+    },
+    {
+      "path": "images/reviewed-google-translate.png",
+      "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f",
+      "bytes": 478336
+    },
+    {
+      "path": "images/reviewed-kill-process.png",
+      "sha256": "2f7b11ede30e565b0e3001b38b38fddc3bba2187bb3ebfcdf687e92ce90b0140",
+      "bytes": 444027
+    },
+    {
+      "path": "images/reviewed-visual-studio-code-recent-projects.png",
+      "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5",
+      "bytes": 471432
+    },
+    {
+      "path": "evidence/guards-result.json",
+      "sha256": "0e933fc33ef960be7d1b3e6a8282bd49d692265ee4f553feea5d578f153daa02",
+      "bytes": 75320
+    },
+    {
+      "path": "evidence/guards-supervisor.json",
+      "sha256": "45d625dfff1ef3c38519a64fa12dc6f751f66a55a5a5ee92d7df37dcc5cb82e8",
+      "bytes": 34194
+    },
+    {
+      "path": "evidence/color-result.json",
+      "sha256": "b3c943e9c9a9236cf5953541dca22834d8b3a4a416c71f809cf58e14916849bf",
+      "bytes": 37186
+    },
+    {
+      "path": "evidence/color-supervisor.json",
+      "sha256": "95c716bd85a03dc03aeec33e1573524a76bba716b1151b05bdf5a2183fe0e197",
+      "bytes": 33150
+    },
+    {
+      "path": "evidence/command-outcomes.json",
+      "sha256": "ad17cc743c922095521dc5f2c6e1eef38de1804e794d1f9767f50fcd66c72c8d",
+      "bytes": 6249
+    },
+    {
+      "path": "report.md",
+      "sha256": "78e32715a1e19d10dc0541161faa4c77e000a1147e54e959766f4f51d990316c",
+      "bytes": 4189
+    }
+  ]
+}
