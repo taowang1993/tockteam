@@ -1,0 +1,148 @@
+{
+  "schema": "tockteam-raycast-form-keyboard-signed-package-proof/v1",
+  "productSource": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "predecessor": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "sourceProofCommit": "6bde53e2bf3bfbbcc0487b02fe15c12585c7c10e",
+  "requirements": [
+    24,
+    69
+  ],
+  "build": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/receipts-cow/accepted-build-input.json",
+      "sha256": "f70cbf7a698d3ee41e78196d1880203cdd0265a7d3a1da575839a986fe3b395a"
+    },
+    "preparation": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/receipts-cow/prepared.json",
+      "sha256": "54d86eb2fdd5e19d337803ae871839f666f3295c2b1baf57ff1f1a4ed2b64659"
+    },
+    "supervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/run-form-notification-reproducible-build-mKEGi2/session.json",
+      "sha256": "b07cc229440dcdf658aac872ef7f5ad01b2947a42be43562dca1a971961b9a30"
+    },
+    "reproducible": true,
+    "outputEntries": 208,
+    "observedProcesses": 46,
+    "remainingProcesses": 0
+  },
+  "macPackage": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/package-result.json",
+      "sha256": "f4824fbf04d9c1567d5fc7b20192aa15a86fe1e52c041d38a95991fab9cfa71d",
+      "bytes": 74622
+    },
+    "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/output/mac-arm64/TockTeam Desktop.app",
+    "asarSha256": "97f809a868698d740495b9bf8902ba9730cfc6698d348c4540418ef5ac12ab17",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "36dafb4eb140ae3d6b0122fb31de2e6b99d4911757e93b637ba780e7a35daa51",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102499587
+    },
+    "changedArchiveMembers": [
+      "dist/launcher.js",
+      "dist/launcher.js.map",
+      "dist/user-raycast/third-party-notices/inventory.json"
+    ],
+    "verifiedDistFiles": 150,
+    "unchangedNonDistFiles": 3746,
+    "changedSourceMapContents": [
+      "src/user-raycast-renderer.ts"
+    ],
+    "assets": 66,
+    "noticeBodiesIdentical": 47,
+    "adHocSignatureVerified": true,
+    "appLaunch": false,
+    "systemInstallation": false,
+    "notarized": false,
+    "published": false,
+    "staticSealSupervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/run-seal-existing-form-signed-package-PAVkvM/session.json",
+      "sha256": "4823cdf310c53a81c6b9770d52a71ef73288d7fd6d760bdbcadc8f0a0cdbc06f"
+    }
+  },
+  "receiptFailures": {
+    "initial": {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/run-form-notification-sign-package-SsYTIZ/session.json",
+        "sha256": "0a56d80cfbcae92d1ebc691ffa920073b8f3eb30366428b4a8b428e1f7b03ed2"
+      },
+      "stdoutSha256": "553839328f020e312916791ef2e08cb31ad33201910749800a31bd66c2789ac9",
+      "stderrSha256": "118f93b50c513894430051697cfc4ee3af1de590284dd758e71b233be6b25994",
+      "exitCode": 0,
+      "error": "The packager imported the package fingerprint from the wrong module and produced no ready receipt."
+    },
+    "firstReadback": {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/run-verify-existing-form-signed-package-9LqHLK/session.json",
+        "sha256": "fb50bcc0eb9d27af0976b59b6f4b4aa4436b6492f635a6c7574a54899091e71f"
+      },
+      "stderrSha256": "aa17c32bdd2fb95c352f9259a3e5585cfb1a611018e43df96911079434148e5e",
+      "exitCode": 1,
+      "error": "An undefined receipt field prevented readback from writing a ready receipt.",
+      "emptyDirectoryCleanup": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/run-verify-existing-form-signed-package-9LqHLK/empty-temp-retirement.json",
+        "directoriesRemoved": 2,
+        "filesRemoved": 0
+      }
+    },
+    "packagerRepeated": false
+  },
+  "keyboardStage": {
+    "verification": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/keyboard-stage.noindex-lQHNNs/verified-stage.json",
+      "sha256": "64f66c374dd65f10b786cd951bdc292b11942718d91064d6db0d832514b88ed3",
+      "bytes": 6991
+    },
+    "manifest": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Q7GCcM/transition.noindex/prepared-keyboard-session.json",
+      "sha256": "8edfe918f179e3dee97d47f882718056151dba7adeb6b5b0b2ed0cd5be2dc0f1"
+    },
+    "preparedApp": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Q7GCcM/transition.noindex/Applications/TockTeam Desktop.app",
+    "preparedWith": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/keyboard-stage.noindex-lQHNNs/run-stage-form-keyboard-file-only-WLAyvA/session.json",
+      "bytes": 3798,
+      "sha256": "ed97f36f7e5265012a36504b678dbb52e413885d2e4a412750f75f8758b3a335"
+    },
+    "checkedWith": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/keyboard-stage.noindex-lQHNNs/run-verify-staged-form-keyboard-jWCTgZ/session.json",
+      "sha256": "cb43e96c8d4642f04ea43e1c7c0f49cf02d6d982ae7981f4ca8927025d79c20a"
+    },
+    "fixture": {
+      "installationId": "legacy",
+      "extensionId": "keyboard-voiceover-check",
+      "command": "session",
+      "title": "Keyboard and VoiceOver Check",
+      "digest": "e46041f3b0dec5a26c0899776d5ab1e1cadfb0499b05b2e8c4f977feae21d042"
+    },
+    "guide": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/keyboard-partial-progress.noindex-0v1c5AJ8/reviewed-station/keyboard-and-voiceover.md",
+      "bytes": 1975,
+      "sha256": "fa1d20fccc42060b98f5fc99d4ac18f8a73cbbfb8d9a705696f1516af18dba9b"
+    },
+    "protectedFiles": 17846,
+    "ownedStageProcesses": 6,
+    "remainingStageProcesses": 0,
+    "unclaimed": true,
+    "appLaunched": false,
+    "mainDisplayAuthorized": false,
+    "physicalKeysVerified": false,
+    "voiceOverSpeechVerified": false
+  },
+  "review": {
+    "independentPackageEvidenceChecked": true,
+    "unresolvedPackageFindings": 0,
+    "installedRuntimeVerified": false
+  },
+  "openAcceptance": {
+    "count": 15,
+    "unfinishedRecords": 23,
+    "nineHandsOn": 9,
+    "macOS": 4,
+    "overall": 2,
+    "coldCommandLinkStarted": false,
+    "warmCommandLinkStarted": false
+  }
+}
