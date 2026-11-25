@@ -1,0 +1,40 @@
+{
+  "schema": "tockteam-current-finder-verification-preflight/v1",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "package": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/package-result.json",
+    "sha256": "f4824fbf04d9c1567d5fc7b20192aa15a86fe1e52c041d38a95991fab9cfa71d",
+    "bytes": 74622
+  },
+  "ready": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/finder-selection-reveal-current.noindex-mnrG9M/finder-current-preparation.json",
+    "sha256": "3fa0dfa7fe550c245c11f9ed2a1673fb48e4150b028be017b359c21f6349ac73",
+    "bytes": 5942
+  },
+  "signedHelper": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/finder-selection-reveal-current.noindex-mnrG9M/signed-finder-helper-refusals.json",
+    "sha256": "bd9c637be6a5df9cfe1a73cefe0b32843af4d7b31ef58bedc35c41240a6ca1c2",
+    "bytes": 1076
+  },
+  "filesChecked": 3,
+  "preparationProcess": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-finder-selection-reveal-78aa-hxHln5/session.json",
+    "sha256": "24101bcc144faa4c5eca345453f85f4b04ea278204a7174593d6b6b3bdddc085",
+    "bytes": 3315
+  },
+  "oldCopyRelease": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/finder-selection-reveal-current.noindex-mnrG9M/superseded-finder-release.json",
+    "sha256": "f9448ef12cb3470898fc1fa862f34aacd1e1d942671c3fd04a0d4974c710b7d5",
+    "bytes": 1551
+  },
+  "oldCopyReleaseProcess": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-finder-release-3aa-V9Wgis/session.json",
+    "sha256": "94ac619fce662df19892aa1bd17700f6e1ccb48f2d714a43ef8aec2330bc2e55",
+    "bytes": 5619
+  },
+  "actualFinderSelectionObserved": false,
+  "actualFinderRevealObserved": false,
+  "actualMacAutomationPermissionObserved": false,
+  "wholeGoalComplete": false
+}
