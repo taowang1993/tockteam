@@ -1,0 +1,142 @@
+{
+  "startedAt": "2026-11-25T08:01:10.397Z",
+  "sourceRevision": "e1d769e2272787424498f895c0530846eecdad81",
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-wF3T6r/transition.noindex",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "packageProof": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/package-result.json",
+    "sha256": "f4824fbf04d9c1567d5fc7b20192aa15a86fe1e52c041d38a95991fab9cfa71d",
+    "sourceAsar": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-wF3T6r/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "97f809a868698d740495b9bf8902ba9730cfc6698d348c4540418ef5ac12ab17",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-wF3T6r/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "36dafb4eb140ae3d6b0122fb31de2e6b99d4911757e93b637ba780e7a35daa51",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102499587
+    }
+  },
+  "privateInstallation": {
+    "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/output/mac-arm64/TockTeam Desktop.app",
+    "destination": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-wF3T6r/transition.noindex/Applications/TockTeam Desktop.app",
+    "systemInstallation": false,
+    "singleInstall": true,
+    "sameArtifactReinstall": false,
+    "skippedTransitionRequest": "same-artifact-reinstall-and-forced-final-validation-rollback",
+    "transactions": [],
+    "removal": {
+      "temporaryInstallRemoved": true,
+      "backupsRemoved": true,
+      "sourcePreserved": true,
+      "profilePreserved": {
+        "entries": 4,
+        "sha256": "c7c8bd1981735a1506dffce1c7157ba695ea7445e6a7eeb96a10eb20d36e8cb9"
+      }
+    }
+  },
+  "systemUrlPermissionOnly": false,
+  "storageOnly": false,
+  "imageOnly": false,
+  "nativeOnly": false,
+  "iconEditorOnly": false,
+  "artworkOnly": false,
+  "nativeSVGArtworkOnly": false,
+  "nativeOwnerOnly": false,
+  "nativeQuitOnly": false,
+  "ownedFilePickerOnly": false,
+  "keyboardSessionOnly": false,
+  "confirmationCancelOnly": false,
+  "confirmationPrimaryOnly": false,
+  "sessions": [],
+  "captures": [],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "publication": false,
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-11-25T08:01:10.455Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-wF3T6r/transition.noindex/proof-phase-0001.json"
+    },
+    {
+      "phase": "initial-installation",
+      "sequence": 2,
+      "recordedAt": "2026-11-25T08:01:10.488Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-wF3T6r/transition.noindex/proof-phase-0002.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 3,
+      "recordedAt": "2026-11-25T08:04:16.022Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-wF3T6r/transition.noindex/proof-phase-0003.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 4,
+      "recordedAt": "2026-11-25T08:04:16.023Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-wF3T6r/transition.noindex/proof-phase-0004.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 5,
+      "recordedAt": "2026-11-25T08:04:16.055Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-wF3T6r/transition.noindex/proof-phase-0005.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 6,
+      "recordedAt": "2026-11-25T08:04:16.055Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-wF3T6r/transition.noindex/proof-phase-0006.json"
+    },
+    {
+      "phase": "cleanup-remove-owned-copies",
+      "sequence": 7,
+      "recordedAt": "2026-11-25T08:04:16.087Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-wF3T6r/transition.noindex/proof-phase-0007.json"
+    },
+    {
+      "phase": "cleanup-source-payload-validation",
+      "sequence": 8,
+      "recordedAt": "2026-11-25T08:04:16.132Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-wF3T6r/transition.noindex/proof-phase-0008.json"
+    },
+    {
+      "phase": "cleanup-source-bundle-validation",
+      "sequence": 9,
+      "recordedAt": "2026-11-25T08:04:16.148Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-wF3T6r/transition.noindex/proof-phase-0009.json"
+    },
+    {
+      "phase": "cleanup-protected-files",
+      "sequence": 10,
+      "recordedAt": "2026-11-25T08:04:27.508Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-wF3T6r/transition.noindex/proof-phase-0010.json"
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: Copied bundle differs from its producer seal\n+ actual - expected\n\n  {\n    bytes: 3102499587,\n    directories: 41012,\n    files: 233158,\n    schemaVersion: 1,\n+   sha256: '9809670254a646429cb5fad5c71aa3670eb0a80f1321564c56cee5623106e309',\n-   sha256: '36dafb4eb140ae3d6b0122fb31de2e6b99d4911757e93b637ba780e7a35daa51',\n    symlinks: 18845\n  }\n\n    at validateBundle (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/canonical-source/scripts/raycast-private-installation.mjs:183:36)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at replaceMacBundle (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/canonical-source/scripts/install-mac.mjs:98:5)\n    at replace (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/canonical-source/scripts/raycast-private-installation.mjs:171:20)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/canonical-source/scripts/raycast-private-installation.mjs:143:42\n    at capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/canonical-source/scripts/raycast-packaged-desktop-proof.mjs:1250:107)\n    at superviseMainDisplayCapture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/canonical-source/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/canonical-source/scripts/raycast-packaged-desktop-proof.mjs:1231:5)",
+  "remainingOwned": [],
+  "processTree": [],
+  "unownedGroupMatches": [],
+  "unownedMarkerMatches": [],
+  "asarUnchanged": false,
+  "nativeUnchanged": false,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "sourceBundleMatches": true,
+  "securityAgentAppeared": false,
+  "changedProtectedFiles": [],
+  "endedAt": "2026-11-25T08:04:31.256Z"
+}

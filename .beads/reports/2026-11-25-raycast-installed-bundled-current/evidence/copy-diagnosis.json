@@ -1,0 +1,36 @@
+{
+  "observations": {
+    "22": {
+      "sourceDirectoryMode": 493,
+      "copiedDirectoryMode": 493,
+      "sourceLinkMode": 493,
+      "copiedLinkMode": 493
+    },
+    "77": {
+      "sourceDirectoryMode": 493,
+      "copiedDirectoryMode": 493,
+      "sourceLinkMode": 493,
+      "copiedLinkMode": 448
+    }
+  },
+  "scope": "Actual private installer with an inert bundle",
+  "restrictive": {
+    "umask": "0077",
+    "rejectedAtSeal": true,
+    "copyRemoved": true
+  },
+  "standard": {
+    "umask": "0022",
+    "installedDirectoryMode": "755",
+    "equalSeal": true,
+    "copyRemoved": true
+  },
+  "realPackage": {
+    "directoryCount": 41012,
+    "producerSeal": "36dafb4eb140ae3d6b0122fb31de2e6b99d4911757e93b637ba780e7a35daa51",
+    "failedSealWithOnlyModeChange": "9809670254a646429cb5fad5c71aa3670eb0a80f1321564c56cee5623106e309",
+    "standardReconstruction": "36dafb4eb140ae3d6b0122fb31de2e6b99d4911757e93b637ba780e7a35daa51",
+    "contentChangesNeededToReproduce": 0,
+    "changedMode": "symbolic-link permissions"
+  }
+}

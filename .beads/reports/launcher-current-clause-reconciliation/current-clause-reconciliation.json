@@ -5799,6 +5799,29 @@
       },
       "observation": "In Chromium the renderer editor exposed distinct chooser names and returned focus with a visible outline after three fixture selections and Cancel. Cancel preserved the draft. Tab resumed at the restored chooser, Escape returned to the opener, and a late response did not reopen the editor.",
       "limit": "The test fixture supplied the presentation event and simulated picker responses. Native chooser focus, end-to-end installed command-to-dialog behavior, physical keyboard and spoken VoiceOver remain pending."
+    },
+    "installed-current-bundled-78aa": {
+      "tier": "installed",
+      "status": "partial",
+      "sourceRevision": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "verificationCheckout": "e1d769e2272787424498f895c0530846eecdad81",
+      "clauses": [
+        126,
+        127,
+        129
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-installed-bundled-current/proof.json",
+        "sha256": "56fda96c48f62f10cc3709156ff12273d3f5170be2000a91f3aafb5e0b8efa20",
+        "bytes": 3267
+      },
+      "report": {
+        "path": ".beads/reports/2026-11-25-raycast-installed-bundled-current/report.md",
+        "sha256": "a21751f246b257ab5494206592d28a77ea8b7f3ac971c73862a0ed377cdc2e70",
+        "bytes": 1975
+      },
+      "observation": "Three bundled commands ran in an inactive disposable signed app, with separate boot, render, action and effect results. French language preference and Kaomoji disabled state survived restart. Can I Use preserved its query and preferences. Both app sessions quit normally and the temporary profiles were removed.",
+      "limit": "The other twelve reviewed commands, native effects and physical keyboard and spoken VoiceOver remain open on this signed release."
     }
   },
   "clauses": [
@@ -15210,7 +15233,8 @@
       "otherReceipts": [
         "current-release-gates",
         "installed-matrix-setup-78aa9a81",
-        "installed-command-outcomes-c0dd"
+        "installed-command-outcomes-c0dd",
+        "installed-current-bundled-78aa"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15274,7 +15298,8 @@
       "otherReceipts": [
         "current-release-gates",
         "installed-matrix-setup-78aa9a81",
-        "installed-command-outcomes-c0dd"
+        "installed-command-outcomes-c0dd",
+        "installed-current-bundled-78aa"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15412,7 +15437,8 @@
         "installed-command-matrix-c0dd",
         "current-release-reference-index-0a3f",
         "current-signed-installed-matrix-runner-inputs",
-        "installed-matrix-setup-78aa9a81"
+        "installed-matrix-setup-78aa9a81",
+        "installed-current-bundled-78aa"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18856,6 +18882,27 @@
       "installedAppVerified": false,
       "physicalKeyboardVerified": false,
       "spokenVoiceOverVerified": false
+    },
+    "currentInstalledBundledCommands": {
+      "source": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "proof": {
+        "path": ".beads/reports/2026-11-25-raycast-installed-bundled-current/proof.json",
+        "sha256": "56fda96c48f62f10cc3709156ff12273d3f5170be2000a91f3aafb5e0b8efa20",
+        "bytes": 3267
+      },
+      "commands": [
+        "google-translate",
+        "kaomoji-search",
+        "can-i-use"
+      ],
+      "normalQuits": 2,
+      "workerObservations": 8,
+      "retiredProcesses": 263,
+      "profileRemovalVerified": true,
+      "defaultHandlersMatched": true,
+      "coveredMatrixRows": 3,
+      "totalMatrixRows": 15,
+      "fullInstalledMatrixPassed": false
     }
   },
   "currentSignedSourceVerification": {

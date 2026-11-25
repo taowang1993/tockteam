@@ -1,0 +1,63 @@
+{
+  "schema": "tockteam-current-bundled-profile-retirement/v1",
+  "retired": [
+    {
+      "profile": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-wF3T6r/transition.noindex/user-data",
+      "profileIdentity": {
+        "dev": 16777234,
+        "inode": 699005588
+      },
+      "profileSeal": {
+        "entries": 4,
+        "sha256": "c7c8bd1981735a1506dffce1c7157ba695ea7445e6a7eeb96a10eb20d36e8cb9"
+      },
+      "binding": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-wF3T6r/transition.noindex/result.json",
+        "sha256": "96561dd16a9a4fffb3986167be93ee6377c3235cd7649473aa5786c349af8c4f"
+      },
+      "removed": true
+    },
+    {
+      "profile": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UtoCDx/transition.noindex/user-data",
+      "profileIdentity": {
+        "dev": 16777234,
+        "inode": 699299445
+      },
+      "profileSeal": {
+        "entries": 1375,
+        "sha256": "12483772c7cb1d06afb54e9555a2bcfdede1303684e7dc01ff0bd27db05b4e30"
+      },
+      "binding": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-UtoCDx/transition.noindex/result.json",
+        "sha256": "2f105ff9dfe7e3533e8531bb1e26d6444b9b1535e4c0cef0f7586283c7dba9ae"
+      },
+      "removed": true
+    }
+  ],
+  "handlerObserver": {
+    "before": {
+      "tockteam": {
+        "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+        "registered": true
+      },
+      "tocktutor": {
+        "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+        "registered": true
+      }
+    },
+    "after": {
+      "tockteam": {
+        "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+        "registered": true
+      },
+      "tocktutor": {
+        "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+        "registered": true
+      }
+    },
+    "identitiesMatched": true
+  },
+  "observedActors": 263,
+  "remaining": [],
+  "privateTmpRemoved": true
+}

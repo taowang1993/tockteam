@@ -1,0 +1,45 @@
+{
+  "schema": "tockteam-current-bundled-installed-admission/v1",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "qa": "772372cd34593ba2b9a736ae088332dd68123dd0",
+  "planDigest": "f55cc3eb5473942c6273a5918dd2fe8ebf369fb86c4e5f79116174353f9a8cec",
+  "appLaunched": false,
+  "allowedScene": "bundled",
+  "commands": [
+    "can-i-use",
+    "google-translate",
+    "kaomoji-search"
+  ],
+  "profile": "disposable private installation",
+  "authority": {
+    "source": "October 26 main-display authorization for owned inactive app-scoped verification",
+    "foreground": false,
+    "reviewedThirdPartyExecution": false,
+    "physicalInput": false,
+    "externalEffects": false,
+    "homePreserved": true,
+    "mockKeychainFirst": true
+  },
+  "archiveFiles": 868,
+  "dependenciesVerified": true,
+  "packageSignatureVerified": true,
+  "baselineHandlers": {
+    "tockteam": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    },
+    "tocktutor": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    }
+  },
+  "config": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/current-bundled-installed-config.json",
+    "sha256": "7635e87620a73b34cf8c1d54e18a1e465bb75a99c183f7cb1278c409cc146fda"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/supervise-bundled-78.mjs",
+    "sha256": "884d62d4b33288773e311d9b27e0f90a993f254ddefc777b9a89bb9c7d9d8b61"
+  }
+}

@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+All three bundled commands passed in the disposable installed 78aa9a81 app. Both sessions quit normally and all 263 observed processes stopped. The twelve reviewed command runs on this build remain open. [Current Bundled Commands](../2026-11-25-raycast-installed-bundled-current/report.md)
+
 Beads records 29 of 39 compatibility families closed and 15 acceptance items open across 23 records. Nine items cover keyboard, focus and VoiceOver, four cover macOS integrations, and two cover the final reviews. [Current Tracker Census](current-tracker-census.json)
 
 The 78aa9a81 preferences renderer passed chooser focus return after three simulated selections and Cancel, draft preservation, keyboard travel and Escape in Chromium. Native focus and spoken VoiceOver remain pending. [Preference Chooser Keyboard Focus](../2026-11-25-raycast-preference-keyboard-focus/report.md)
