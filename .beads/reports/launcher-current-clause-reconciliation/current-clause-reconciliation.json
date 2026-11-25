@@ -5716,7 +5716,7 @@
         "sha256": "103be68786603228b56cf65b6876c759c5280d30e178516b2ec7a660312b4e7c"
       },
       "observation": "The signed revision has 7650 current passing source cases after three separate rechecks and 36 optional cases. All 629 links and 250 named tests match.",
-      "limit": "The original archive recorded three failures. The cited source and static package scopes leave installed and human acceptance open."
+      "limit": "The original archive recorded three failures that passed on recheck. Thirteen cases stayed skipped and three files stayed held."
     },
     "current-detail-tag-theme-78aa9a81": {
       "tier": "headless-renderer",
@@ -5749,7 +5749,7 @@
         "bytes": 1319
       },
       "observation": "The exact signed package’s existing preparation helpers built and reopened the four private profiles for all 15 commands. The launcher entry point refused the four scenes before package read when the required approval flags were absent.",
-      "limit": "The setup ran without launching the app or extension code. The last complete installed command matrix remains on signed c0dd8e5f."
+      "limit": "Preparation ended before any app or extension launch. The separate 78aa9a81 installed receipt covers executing the controlled checks."
     },
     "installed-command-outcomes-c0dd": {
       "tier": "historical-installed-outcome-reconciliation",
@@ -5845,12 +5845,28 @@
         "bytes": 4189
       },
       "observation": "The four disposable installations completed all fifteen controlled command checks with five normal quits and zero remaining processes. Each command has boot, render, action and effect outcomes. The VS Code fixture still displayed the application lookup warning recorded on the earlier signed build.",
-      "limit": "Guarded effects use the approved controlled data. Live native effects, provider sign-in, physical keyboard and VoiceOver, and the application lookup warning remain open.",
+      "limit": "Effects use the approved controlled data. Ordinary installed VS Code lookup, remaining native effects, live provider sign-in, physical keyboard and spoken VoiceOver remain open.",
       "warningScope": {
         "path": ".beads/reports/2026-11-25-raycast-current-installed-matrix/evidence/application-lookup-scope.json",
         "sha256": "b27d6e18a7398fd02e5cfe5150254c8b1912a40c8c0c66d48bb98c902d185254",
         "bytes": 1106
       }
+    },
+    "current-release-package-78aa9a81": {
+      "tier": "build-and-signed-package",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "clauses": [
+        128,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-form-notification-signed-package/proof.json",
+        "sha256": "4183e3de6c5054cf2d24d01dbf01a2f69c62dc4b8a1b2b98b85826e7697f5e44",
+        "bytes": 8105
+      },
+      "observation": "Two builds matched all 208 outputs. The ad hoc signed arm64 package passed its signature, 150 packed-file checks and all 66 required asset checks. The 47 notice bodies matched the previous package.",
+      "limit": "The signed package and notices were checked statically. The installed matrix and human acceptance use their own evidence."
     }
   },
   "clauses": [
@@ -15397,7 +15413,8 @@
         "signed-navigation-release-and-source-tests",
         "signed-date-popup-placement",
         "current-release-reference-index-0a3f",
-        "current-release-source-78aa9a81"
+        "current-release-source-78aa9a81",
+        "current-release-package-78aa9a81"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15408,7 +15425,7 @@
         "External final acceptance prerequisite; source/tests alone cannot satisfy this clause. Current supplied Oct29 root/command receipts are recorded by parent and are not re-run in this census."
       ],
       "releaseGate": {
-        "remaining": "On 0a3fbf12 the default run and rechecks account for 7,645 distinct passes, 11 skipped tests and three held files. Two builds matched on 208 outputs and 150 packaged build files were verified. Final acceptance still includes the agreed native, operator and release checks."
+        "remaining": "On 78aa9a81, 7,650 of 7,663 source cases passed after three rechecks and 36 opt-ins. Thirteen cases stayed skipped and three files stayed held. Two builds matched on 208 outputs and all 150 packed build files matched. Final release acceptance remains open."
       }
     },
     {
@@ -15482,7 +15499,7 @@
         "External final acceptance prerequisite; source/tests alone cannot satisfy this clause. Current supplied Oct29 root/command receipts are recorded by parent and are not re-run in this census."
       ],
       "releaseGate": {
-        "remaining": "The approved 15-command matrix passed on c0dd8e5f. On 0a3fbf12 the separate installed Kaomoji and ordinary-extension checks passed. Physical keyboard, VoiceOver speech, remaining native actions, live provider coverage and human acceptance are open."
+        "remaining": "On 78aa9a81, all fifteen controlled installed command checks completed across four disposable installations and five normal quits. The VS Code fixture guard refused the application lookup. Physical keyboard, spoken VoiceOver, remaining native integrations, live provider sign-in and human acceptance are open."
       }
     },
     {
@@ -15534,7 +15551,8 @@
         "signed-navigation-release-and-source-tests",
         "signed-date-popup-placement",
         "current-release-reference-index-0a3f",
-        "current-release-source-78aa9a81"
+        "current-release-source-78aa9a81",
+        "current-release-package-78aa9a81"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15545,7 +15563,7 @@
         "External final acceptance prerequisite; source/tests alone cannot satisfy this clause. Current supplied Oct29 root/command receipts are recorded by parent and are not re-run in this census."
       ],
       "releaseGate": {
-        "remaining": "The signed 0a3fbf12 package passed the 66 required asset checks and retained all 47 license bodies. All 629 links to the pinned Tinycast reference resolve and the 250 cited tests have passing results. Own-scheme macOS delivery and final human accessibility acceptance are open."
+        "remaining": "The signed 78aa9a81 package passed all 66 required asset checks and retained all 47 notice bodies. All 629 Tinycast links resolve and all 250 cited tests have passing results. Native command-link delivery and final human accessibility acceptance remain open."
       }
     }
   ],
@@ -18039,43 +18057,58 @@
     "fullAcceptance": false
   },
   "currentVerification": {
-    "recordedOn": "2026-11-24",
+    "recordedOn": "2026-11-25",
     "referenceBaseline": {
       "tinycast": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
       "clauseSourceIndexRevision": "fc9a6af67e9510656537b2b37396ed3c0ebfb2d1",
       "originalSignedProduct": "5ef65a4c28e5888a85da7a2b77ebe5c4d8b63390"
     },
     "sourceAndSignedPackage": {
-      "source": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "source": "78aa9a81a82e644946560b46608b9bedd05f32be",
       "version": "0.1.14",
       "platform": "macOS arm64",
       "receipts": [
-        "signed-bundled-action-order",
-        "installed-bundled-action-order",
-        "bundled-action-opt-in-source-suite"
+        "current-release-source-78aa9a81",
+        "current-release-package-78aa9a81",
+        "installed-controlled-matrix-78aa"
       ],
-      "normalInstalledLaunchVerified": true,
+      "controlledInstalledLaunchVerified": true,
+      "privateCopyStaged": true,
+      "stageEvidence": {
+        "path": ".beads/reports/2026-11-25-raycast-form-notification-signed-package/proof.json",
+        "sha256": "4183e3de6c5054cf2d24d01dbf01a2f69c62dc4b8a1b2b98b85826e7697f5e44",
+        "bytes": 8105
+      },
+      "build": {
+        "reproducible": true,
+        "matchingOutputs": 208
+      },
+      "package": {
+        "signatureVerified": true,
+        "signature": "ad hoc",
+        "notarized": false,
+        "published": false,
+        "archiveSHA256": "97f809a868698d740495b9bf8902ba9730cfc6698d348c4540418ef5ac12ab17",
+        "bundleSHA256": "36dafb4eb140ae3d6b0122fb31de2e6b99d4911757e93b637ba780e7a35daa51",
+        "verifiedDistFiles": 150,
+        "requiredAssets": 66,
+        "unchangedNoticeBodies": 47
+      },
       "sourceTests": {
-        "tests": 7656,
-        "pass": 7645,
+        "tests": 7663,
+        "pass": 7650,
         "fail": 0,
-        "skipped": 11,
+        "skipped": 13,
         "heldFiles": 3,
         "rawDefault": {
-          "tests": 7656,
-          "pass": 7603,
-          "fail": 4,
+          "tests": 7663,
+          "pass": 7611,
+          "fail": 3,
           "cancelled": 0,
           "skipped": 49,
           "todo": 0
         },
-        "testFixtureRevision": "3fe067a98a5665af25c7464b6c2e93ac4366dec7",
-        "receipt": "installed-bundled-action-order",
-        "additionalTests": {
-          "path": ".beads/reports/2026-11-24-raycast-bundled-action-opt-in-suite/proof.json",
-          "sha256": "143127b962cea1b77fd5ba3b517abfff06a6363da076e45dbb1b11c50fa94200",
-          "bytes": 2212
-        }
+        "receipt": "current-release-source-78aa9a81"
       }
     },
     "installedCommandMatrix": {
@@ -18106,13 +18139,15 @@
         "command": "visual-studio-code-recent-projects/index",
         "message": "Application lookup is no longer current",
         "fixtureRendered": true,
-        "causeVerified": false,
+        "causeVerified": true,
         "current": "images/reviewed-visual-studio-code-recent-projects.png",
         "previous": {
           "revision": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
           "receipt": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/views-result.json",
           "sha256": "9a3a25f2b801e8967a216742d564f44d01080b7b8cba3c9151c9434874d50077"
-        }
+        },
+        "cause": "guarded-first-use-fixture-refusal",
+        "ordinaryInstalledVSCodeChecked": false
       },
       "finalReleaseAcceptance": false,
       "previous": {
@@ -18225,17 +18260,15 @@
     "physicalKeyboardAndSpokenVoiceOverComplete": false,
     "fullGoalAccepted": false,
     "latestProductSource": {
-      "source": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "source": "78aa9a81a82e644946560b46608b9bedd05f32be",
       "receipts": [
-        "bundled-action-update-order",
-        "signed-bundled-action-order",
-        "installed-bundled-action-order"
+        "current-release-source-78aa9a81",
+        "current-release-package-78aa9a81",
+        "installed-controlled-matrix-78aa"
       ],
-      "signedMacPackageAt": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "signedMacPackageAt": "78aa9a81a82e644946560b46608b9bedd05f32be",
       "installedAtThisSource": true,
-      "installedScenes": [
-        "Bundled Kaomoji Pin and Unpin"
-      ]
+      "installedScope": "controlled-command-matrix"
     },
     "previousSignedVerification": {
       "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
@@ -18262,22 +18295,20 @@
       }
     },
     "currentSourceIndex": {
-      "source": "a8a7f128be3afcb9b0b3f732f008912882d3ae08",
+      "source": "78aa9a81a82e644946560b46608b9bedd05f32be",
       "baseline": "fc9a6af67e9510656537b2b37396ed3c0ebfb2d1",
+      "tinycast": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
       "proof": {
-        "path": ".beads/reports/2026-11-24-raycast-date-source-index/proof.json",
-        "sha256": "6c4aac3d99b5d513e35e681b1f0fdfe7d1b37d9d76e3e5e0e294036d4c61c289"
+        "path": ".beads/reports/2026-11-25-raycast-signed-source-checks/proof.json",
+        "sha256": "103be68786603228b56cf65b6876c759c5280d30e178516b2ec7a660312b4e7c",
+        "bytes": 2410
       },
       "clauses": 131,
       "citations": 510,
       "namedPassingCases": 250,
-      "previousSource": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
-      "previousProof": {
-        "path": ".beads/reports/2026-11-24-raycast-tinycast-source-index/proof.json",
-        "sha256": "0009953e08badbcbc27de475d68312dd2badf9eadbf827aef8f5c94cf1a7b4de"
-      },
       "links": 629,
-      "files": 217
+      "files": 217,
+      "moved": 11
     },
     "nativeBrowserOpen": {
       "source": "39ccba43d28f6b45ba80b442337dc81c6555726f",

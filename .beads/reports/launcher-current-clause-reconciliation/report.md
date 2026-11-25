@@ -4,7 +4,7 @@ The VS Code fixture’s application-list warning is produced by the installed-fi
 
 Signed 78aa9a81 completed all fifteen controlled installed checks. All five sessions quit normally and all 864 observed processes stopped. The VS Code fixture displayed its project and the same application lookup warning seen on c0dd8e5f. Native effects, spoken accessibility and live-provider checks remain pending. [Current Installed Matrix](../2026-11-25-raycast-current-installed-matrix/report.md)
 
-All three bundled commands passed in the disposable installed 78aa9a81 app. Both sessions quit normally and all 263 observed processes stopped. The twelve reviewed command runs on this build remain open. [Current Bundled Commands](../2026-11-25-raycast-installed-bundled-current/report.md)
+For 78aa9a81 the source suite, two matching builds, package, notices and installed command checks now share one product revision in clauses 128–130. The source runs recorded 7,650 passes, 13 skips and three held files. The signed package retained all 47 notice bodies, and the current Tinycast checks resolve all 629 links and account for all 250 cited tests. Final release acceptance remains open. [Signed Source Checks](../2026-11-25-raycast-signed-source-checks/report.md) · [Signed Package and Notices](../2026-11-25-raycast-form-notification-signed-package/report.md)
 
 Beads records 29 of 39 compatibility families closed and 15 acceptance items open across 23 records. Nine items cover keyboard, focus and VoiceOver, four cover macOS integrations, and two cover the final reviews. [Current Tracker Census](current-tracker-census.json)
 
@@ -14,7 +14,7 @@ The signed 78aa9a81 Google Translate worker projected the fixture result and its
 
 The c0dd8e5f installed matrix now records boot, render, action and effect separately for each of its 15 commands. The record identifies mock responses, refusals and unobserved effects and links the five original app sessions. [Installed Command Outcomes](../2026-11-25-raycast-installed-command-outcomes/report.md)
 
-The signed 78aa9a81 runner prepared and reopened all four private command profiles with the reviewed fixtures. All 15 commands are represented in the input checks. Missing approval stopped each scene before package read. The current installed matrix still awaits its live run. [Installed matrix setup](../2026-11-25-raycast-installed-matrix-setup/report.md)
+The signed 78aa9a81 runner prepared and reopened all four private command profiles with the reviewed fixtures. All 15 commands are represented in the input checks. Missing approval stopped each scene before package read. The preparation receipt covers the profiles and approval checks before launch. [Installed matrix setup](../2026-11-25-raycast-installed-matrix-setup/report.md)
 
 The signed app enforced its original menu loading timeout after four loading rerenders, retired the worker, and ran the waiting refresh. Clause 99 links the installed deadline receipt. [Installed Menu Bar Loading Deadline](../2026-11-25-raycast-scheduled-menu-deadline/report.md)
 
@@ -42,7 +42,7 @@ One installed extension call moved three files to macOS Trash, and all three ret
 
 The first three-file Trash check stopped before search. The recorder now uses the installed command title and the corrected signed copy passed preflight. All three original files were in place afterward. [Command search regression](../2026-11-24-raycast-trash-batch-command-search/report.md)
 
-The signed 0a3fbf12 package and its source now have a reconciled reference index. All 629 compatibility links resolve and all 250 named tests have passing results. Clauses 128–130 identify the completed build, notices and installed matrix with their respective revisions. [Release and reference checks](../2026-11-24-raycast-current-release-reference-index/report.md)
+The signed 0a3fbf12 package and its source now have a reconciled reference index. All 629 compatibility links resolve and all 250 named tests have passing results. That checkpoint records the earlier build, notices and installed matrix with their respective revisions. [Release and reference checks](../2026-11-24-raycast-current-release-reference-index/report.md)
 
 Clause 125 now has installed evidence for ordinary command discovery, exclusion of tool and AI provider entries, and local refusal of an app-redirect OAuth request. Desktop observations cover 122 of 131 clauses and installed observations cover 119. [Installed command check](../2026-11-24-raycast-installed-entry-point-admission/report.md)
 
