@@ -1,0 +1,93 @@
+{
+  "schema": "tockteam-current-shared-image-fallback-acceptance/v1",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "clauses": [
+    110,
+    111
+  ],
+  "evidence": {
+    "worker": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-fallback.noindex-toOW6e/measure-shared-image-fallback.mjs",
+      "bytes": 14547,
+      "sha256": "566fdece6452eb01aaab3404ca33ade0cc3cd5946c7d0379d946c8d0448402fc"
+    },
+    "inputs": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-fallback.noindex-toOW6e/image-fallback-inputs.json",
+      "bytes": 902,
+      "sha256": "62dbfbb61d6f8aef0a7834e9ada8dd4b78b85565193293253a0a95eaf7205199"
+    },
+    "originalResult": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/shared-image-fallback.noindex-toOW6e/shared-image-fallback-proof.json",
+      "bytes": 12712,
+      "sha256": "b706c9a64652a115db6cbd4e77e77cd69c007636b5a60f928bbe6beee4af01b5"
+    },
+    "session": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-shared-image-fallback-current-ST9Nzg/session.json",
+      "bytes": 3499,
+      "sha256": "4a4df8ed61ded459bcc1269385d99b20719f8c0e22842a727f57367a60e910f4"
+    },
+    "output": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-shared-image-fallback-current-ST9Nzg/stdout.log",
+      "bytes": 823,
+      "sha256": "2a19417569ad974cd6b347c6f36434f515018b4b6e33096512bb98b459403df3"
+    }
+  },
+  "source": {
+    "count": 493,
+    "sha256": "1362db7e76c375ea22719d4c26afbb3dbae895ed2f8a73c60eff085bdaff469f"
+  },
+  "signedMembers": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+      "sha256": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/form-notification-focus.noindex-swI9iZ/signed-release.noindex-ACFaMy/runs/run-DUACWV/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  ],
+  "expectedFallback": {
+    "icon": "Icon.Checkmark",
+    "sourceId": "checkmark-16",
+    "assetBlob": "6d9bb64c6ac59fa917296418dadbef3504e2302a",
+    "enumBlob": "8c5134c805557a5158f2912124e4ebb0c0149538",
+    "svgSha256": "7e98b1799764c52845a1501b8acc8532ccee36b29371358a38130642a7a23b3d",
+    "confirmedInSdkAndRenderer": true
+  },
+  "runtime": {
+    "commands": 4,
+    "surfaces": [
+      "List Item",
+      "Action",
+      "Grid Item",
+      "Detail Label",
+      "Detail Tag",
+      "Form Dropdown",
+      "Form Tag Picker"
+    ],
+    "themeChecks": 21,
+    "originalChildrenRetired": true,
+    "remainingTrackedProcesses": 0,
+    "fixtureRootRemoved": true
+  },
+  "scope": {
+    "renderer": "JSDOM",
+    "liveApp": false,
+    "realBrowser": false,
+    "physicalInput": false,
+    "screenPixels": false,
+    "platformDecode": false,
+    "callbackExecuted": false,
+    "liveNativeAcceptance": false
+  },
+  "wholeGoalComplete": false
+}
