@@ -1,0 +1,113 @@
+{
+  "schema": "tockteam-raycast-operator-readiness/v1",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "signedMenuProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "menu": {
+    "stage": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/operator-native-menu.noindex-jPgBIz/catalog-preflight.json",
+      "sha256": "2f6c20fee8b2be13382011c62f618b68a0e9b6bd286362a3e91296d040ddd345"
+    },
+    "fixtureDigest": "ec36d572e11753e1f9d63aea79d6b05a169e402a053cbf23c144ab61dd734e05",
+    "title": "Menu Check",
+    "fixtureUnconsumed": true,
+    "guide": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/operator-native-menu.noindex-jPgBIz/operator-guide.md",
+      "sha256": "a1362d67053cda953b81993a05bbab91bffe42c17ee41d348036a02cd199cbd7"
+    },
+    "script": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/operator-native-menu.noindex-jPgBIz/prepare-menu-catalog.mjs",
+      "sha256": "ed52b7ce19eb711a92cad30d29cf5ce04c97e73d76ab27144321cc07602d002b"
+    },
+    "placement": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/operator-native-menu.noindex-jPgBIz/menu-placement.mjs",
+      "sha256": "51e59d81a3ea65e391fc548e050a64b67ab588888ee138124647a73f5446f738"
+    },
+    "observer": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/operator-native-menu.noindex-jPgBIz/native-menu-observer.node",
+      "sha256": "d517d378577e94f5bb0438eaab9b5d8a4ca9dfe49d946ca141b9d9b04d7c32fe",
+      "bytes": 96680,
+      "sourceSha256": "57df1baa072d27a467ef93f486f1d19f8d4780163095843642dcf19199201e04",
+      "compilerRetired": true
+    },
+    "sdkWorker": {
+      "appLaunched": false,
+      "recordsPerAction": 1,
+      "callbackNames": [
+        "Record Keyboard Choice",
+        "Record Backspace",
+        "Record Forward Delete"
+      ],
+      "exactWorkerRetired": true,
+      "temporaryProfileRemoved": true
+    },
+    "tests": {
+      "prepare-menu-catalog.test.mjs": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/operator-native-menu.noindex-jPgBIz/prepare-menu-catalog.test.mjs",
+        "sha256": "d8040614f79db4c187fa0b9ccfc9b9f52fac092ec94d1b1554289b3bb8b3f815"
+      },
+      "menu-placement.test.mjs": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/operator-native-menu.noindex-jPgBIz/menu-placement.test.mjs",
+        "sha256": "cc9f068985fef1b204383fb24a1213fe495827e98afc528bb744c0c2952d4d4d"
+      },
+      "signed-sdk-menu.test.mjs": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/operator-native-menu.noindex-jPgBIz/signed-sdk-menu.test.mjs",
+        "sha256": "761d323883eba0a58e12056e6207d34f22127c41dc13d3d9a984609546149492"
+      }
+    },
+    "testsPassed": 3,
+    "geometryReplayed": "2026-10-29 camera-cutout measurement",
+    "alreadyAccepted": "d3140774",
+    "liveRunnerBound": false,
+    "livePlacementObserved": false,
+    "nativeInputObserved": false,
+    "voiceOverObserved": false
+  },
+  "checks": {
+    "keyboardAndVoiceOver": {
+      "pass": true,
+      "claimed": false,
+      "appLaunched": false,
+      "ready": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/keyboard-partial-progress.noindex-0v1c5AJ8/reviewed-station/verified-stage.json"
+    },
+    "preferencesAndSearchFallback": {
+      "pass": true,
+      "appLaunched": false,
+      "signedSource": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+      "catalogEntryCount": 6,
+      "preparedProfile": "/private/tmp/raycast-packaged-desktop.noindex-IIghsz/operator-profile-prepared.json"
+    },
+    "finder": {
+      "pass": true,
+      "appLaunched": false,
+      "finderAccessed": false,
+      "prepared": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/finder-current-session.noindex-Jzal0q/finder-inputs-current-nov25.json"
+    },
+    "separateAppSelectionAndPaste": {
+      "pass": true,
+      "appLaunched": false,
+      "receiverLaunched": false,
+      "clipboardRead": false,
+      "clipboardWritten": false,
+      "prepared": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/external-command-selection.noindex-U1gziI/external-preflight-current-nov25.json"
+    },
+    "commandLinks": {
+      "pass": true,
+      "appLaunched": false,
+      "coldStarted": false,
+      "warmStarted": false,
+      "defaultHandlersInspected": 2,
+      "approvalExpired": true,
+      "approvalRecordedAt": "2026-11-25T02:14:35.000Z",
+      "config": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/command-links-sequence-isolated-warm.json",
+      "configSHA256": "1bd34b20714a0448d498ebc422ef802716901c5fe095a7643d81a8946a04af75"
+    }
+  },
+  "scope": {
+    "leafItemsOpen": 15,
+    "unfinishedRecords": 23,
+    "clausesWithInstalledEvidence": 124,
+    "clausesWithDesktopEvidence": 124,
+    "clauses": 131
+  },
+  "liveLaunches": 0
+}
