@@ -1,0 +1,101 @@
+{
+  "schema": "tockteam-installed-native-menu-operator-binding/v3",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "baseCommit": "10d8ce9ad048616d0e7269c6505621cdf4eec03a",
+  "signedProduct": "0a3fbf121eb3af7aad7cc82e6cde9d4a11dd7815",
+  "runner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/operator-native-menu.noindex-jPgBIz/owned-popup-capture.noindex-qWOM30/supervise-ipad-menu-operator.mjs",
+    "sha256": "d898549ebd8c2583b673d9fc3590ac8cd05c0e5b193cc04663822b88e0afa97c"
+  },
+  "config": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/operator-native-menu.noindex-jPgBIz/owned-popup-capture.noindex-qWOM30/menu-run-config.json",
+    "sha256": "7531a76401ee391053f8b371fd663ecde7af96d1575ef49c66a4abc27d62866c"
+  },
+  "worker": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/driver/raycast-packaged-menu-operator-ipad-popup-nov25.mjs",
+    "sha256": "752c21ee87ecd0392259f77874afb27bb21b769026e6d461df1562848bf399d2"
+  },
+  "scene": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/operator-native-menu.noindex-jPgBIz/owned-popup-capture.noindex-qWOM30/menu-operator-scene.mjs",
+    "sha256": "32f84c160ac34fefe04892915e1ddb8eb87c36d0ef25b53c3617b35cda657aff"
+  },
+  "display": "OpenDisplay — iPad",
+  "filePreflight": {
+    "phase": "native-menu-operator-file-check",
+    "inputPins": true,
+    "appLaunched": false,
+    "claimed": false,
+    "popupSelfTest": "selection-tests-passed",
+    "display": "OpenDisplay — iPad",
+    "bundleSha256": "ba8967d701f716c627b061ec146e73aaec22569ce1565ca3f650c304b2ead063",
+    "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/installed-menu-disable.XXXXXX.noindex/driver/raycast-packaged-menu-operator-ipad-popup-nov25.mjs",
+    "scene": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/operator-native-menu.noindex-jPgBIz/owned-popup-capture.noindex-qWOM30/menu-operator-scene.mjs"
+  },
+  "tests": {
+    "passed": 10,
+    "failures": 0,
+    "nativeSelectorSelfTest": "selection-tests-passed",
+    "nativeSelectorCases": 10,
+    "retiredSignedWorker": true
+  },
+  "admission": {
+    "supervisorRejectsMissingReceipt": true,
+    "captureToolRejectsOutOfScopeRequest": true,
+    "receiptConsumed": false,
+    "appLaunched": false
+  },
+  "live": {
+    "runnerBound": true,
+    "started": false,
+    "placementVerified": false,
+    "menuTrackingVerified": false,
+    "keyboardVerified": false,
+    "voiceOverVerified": false,
+    "popupPixelsCaptured": false,
+    "quitAndCleanupVerified": false
+  },
+  "deferredAcceptedHistoricalInteractions": 6,
+  "unfinishedLeafItems": 15,
+  "unfinishedRecords": 23,
+  "supersedes": "c62feaf8ff1df14c94f8f4ed1118b9dac80c9e4a",
+  "launchHelper": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/operator-native-menu.noindex-jPgBIz/verified-ipad-menu.noindex-IFo57T/launcher-packaged-smoke-ipad-menu.mjs",
+    "sha256": "1196d58d8cb8fb22e398286b2478b70571f8eaeb156c0f88a30841e22d714939"
+  },
+  "launch": {
+    "displayPolicy": "user-approved-ipad-native-menu",
+    "requireExtendedDisplay": true,
+    "playbackOfInput": false,
+    "workbenchHidden": true,
+    "mainDisplayPlacement": false
+  },
+  "machineGate": {
+    "minimumTrackedOpenClosePairs": 3,
+    "callbacksInSameRun": 3,
+    "independentPopupPixelEvidence": false
+  },
+  "popupCapture": {
+    "buildTarget": "arm64-apple-macosx14.2",
+    "macOSSDK": "27.2",
+    "binary": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/operator-native-menu.noindex-jPgBIz/owned-popup-capture.noindex-qWOM30/owned-popup-capture-guarded",
+      "sha256": "85b801135b052735ea998459f98af65c26830bbc07047892c4fa1fa44ff29098"
+    },
+    "helper": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/operator-native-menu.noindex-jPgBIz/owned-popup-capture.noindex-qWOM30/owned-popup-runtime.mjs",
+      "sha256": "24fbd316f7e05970f0a28c021712da1deabbb95f9c6eb54dc7e92840cc3d9060"
+    },
+    "windowFilter": "desktopIndependentWindow",
+    "scope": "one anchored popup in the disposable TockTeam process on OpenDisplay — iPad",
+    "sameWitnessPidAndWindowId": true,
+    "checksExistingScreenRecordingAccess": true,
+    "requestsAccess": false,
+    "includesCursor": false,
+    "includesChildWindows": false,
+    "captureRequiresSeparateExplicitScope": true,
+    "fallbackToDisplayCapture": false,
+    "triedRealCapture": false,
+    "pixelsCaptured": false,
+    "visualReviewComplete": false
+  }
+}
