@@ -1,0 +1,179 @@
+{
+  "failure": null,
+  "overrides": {
+    "headless": true,
+    "profileIsolated": true,
+    "mockKeychain": true,
+    "homePreserved": true
+  },
+  "observedBrowserProcesses": [
+    {
+      "pid": 22512,
+      "birth": "Wed Nov 25 15:45:09 2026"
+    },
+    {
+      "pid": 22513,
+      "birth": "Wed Nov 25 15:45:09 2026"
+    },
+    {
+      "pid": 22514,
+      "birth": "Wed Nov 25 15:45:09 2026"
+    },
+    {
+      "pid": 22515,
+      "birth": "Wed Nov 25 15:45:09 2026"
+    }
+  ],
+  "remaining": [],
+  "commands": {
+    "open": {
+      "status": 0,
+      "output": "### Browser `tockteam-preferences-focus-wsclgn` opened with pid 22511.\n### Ran Playwright code\n```js\nawait page.goto('http://127.0.0.1:63753/');\n```\n### Page\n- Page URL: http://127.0.0.1:63753/\n- Page Title: Preference Keyboard and Focus Check\n### Snapshot\n- [Snapshot](.playwright-cli/page-2026-11-25T07-45-09-987Z.yml)\n",
+      "errors": ""
+    },
+    "verification": {
+      "status": 0,
+      "output": "### Result\n{\"scope\":\"current preference editor and real Chromium HTML dialog with fixture chooser replies\",\"geometry\":[1512,949,2],\"modalName\":\"Fixture Preferences\",\"aria\":\"- dialog \\\"Fixture Preferences\\\":\\n  - heading \\\"Fixture Preferences\\\" [level=2]\\n  - region \\\"Extension Preferences\\\":\\n    - heading \\\"Extension Preferences\\\" [level=3]\\n    - status\\n    - form \\\"Edit Extension Preferences\\\":\\n      - paragraph: \\\"Command: test-preferences\\\"\\n      - text: Fixture File\\n      - textbox \\\"Fixture File\\\":\\n        - /placeholder: \\\"\\\"\\n      - button \\\"Choose Fixture File\\\": Choose File\\n      - button \\\"Reset Fixture File to Default\\\": Reset to Default\\n      - paragraph: Enter the full path or choose it. Save Preferences stores your choice.\\n      - text: Fixture Folder\\n      - textbox \\\"Fixture Folder\\\":\\n        - /placeholder: \\\"\\\"\\n      - button \\\"Choose Fixture Folder\\\": Choose Folder\\n      - button \\\"Reset Fixture Folder to Default\\\": Reset to Default\\n      - paragraph: Enter the full path or choose it. Save Preferences stores your choice.\\n      - text: Fixture Application\\n      - textbox \\\"Fixture Application\\\":\\n        - /placeholder: \\\"\\\"\\n      - button \\\"Choose Fixture Application\\\": Choose Application\\n      - button \\\"Reset Fixture Application to Default\\\": Reset to Default\\n      - paragraph: Choose an application, then save preferences. Reset restores the extension’s default.\\n      - text: Retained Draft\\n      - textbox \\\"Retained Draft\\\":\\n        - /placeholder: \\\"\\\"\\n        - text: Starting Note\\n      - button \\\"Reset Retained Draft to Default\\\": Reset to Default\\n      - button \\\"Save Preferences\\\" [disabled]\\n      - button \\\"Close Preferences\\\"\",\"records\":[{\"label\":\"Choose Fixture File\",\"field\":\"fixtureFile\",\"path\":\"/private/fixture/Notes.txt\",\"returnFocus\":\"Choose Fixture File\",\"outline\":{\"style\":\"solid\",\"width\":\"2px\",\"color\":\"rgb(255, 255, 255)\"},\"focusVisible\":true,\"status\":\"Unsaved Changes\",\"values\":{\"fixtureFile\":\"/private/fixture/Notes.txt\",\"fixtureFolder\":\"\",\"fixtureApplication\":\"\",\"retainedDraft\":\"Starting Note\"}},{\"label\":\"Choose Fixture Folder\",\"field\":\"fixtureFolder\",\"path\":\"/private/fixture/Sample Folder\",\"returnFocus\":\"Choose Fixture Folder\",\"outline\":{\"style\":\"solid\",\"width\":\"2px\",\"color\":\"rgb(255, 255, 255)\"},\"focusVisible\":true,\"status\":\"Unsaved Changes\",\"values\":{\"fixtureFile\":\"/private/fixture/Notes.txt\",\"fixtureFolder\":\"/private/fixture/Sample Folder\",\"fixtureApplication\":\"\",\"retainedDraft\":\"Starting Note\"}},{\"label\":\"Choose Fixture Application\",\"field\":\"fixtureApplication\",\"path\":\"/private/fixture/Sample.app\",\"returnFocus\":\"Choose Fixture Application\",\"outline\":{\"style\":\"solid\",\"width\":\"2px\",\"color\":\"rgb(255, 255, 255)\"},\"focusVisible\":true,\"status\":\"Unsaved Changes\",\"values\":{\"fixtureFile\":\"/private/fixture/Notes.txt\",\"fixtureFolder\":\"/private/fixture/Sample Folder\",\"fixtureApplication\":\"/private/fixture/Sample.app\",\"retainedDraft\":\"Starting Note\"}},{\"label\":\"Choose Fixture File\",\"field\":\"fixtureFile\",\"path\":null,\"returnFocus\":\"Choose Fixture File\",\"outline\":{\"style\":\"solid\",\"width\":\"2px\",\"color\":\"rgb(255, 255, 255)\"},\"focusVisible\":true,\"status\":\"Selection cancelled. Your changes are still here.\",\"values\":{\"fixtureFile\":\"/private/fixture/Notes.txt\",\"fixtureFolder\":\"/private/fixture/Sample Folder\",\"fixtureApplication\":\"/private/fixture/Sample.app\",\"retainedDraft\":\"Retained Keyboard Note\"}}],\"nextFocus\":\"Reset Fixture File to Default\",\"returnedFocus\":\"open-preferences\",\"lateResponseDiscarded\":true,\"bridgeRequests\":[{\"id\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"command\":\"test-preferences\",\"revision\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"name\":\"fixtureFile\"},{\"id\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"command\":\"test-preferences\",\"revision\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"name\":\"fixtureFolder\"},{\"id\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"command\":\"test-preferences\",\"revision\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"name\":\"fixtureApplication\"},{\"id\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"command\":\"test-preferences\",\"revision\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"name\":\"fixtureFile\"},{\"id\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"command\":\"test-preferences\",\"revision\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"name\":\"fixtureFile\"}],\"saved\":[],\"pageErrors\":[],\"consoleErrors\":[],\"failedRequests\":[],\"blocked\":[],\"fontLoadErrors\":0}\n### Ran Playwright code\n```js\nawait (async page => {\n const check=(condition,label)=>{if(!condition)throw Error(label)}\n const pageErrors=[], consoleErrors=[], blocked=[], failedRequests=[]\n const testOrigin=new URL(page.url()).origin\n page.on('pageerror',error=>pageErrors.push(error.message))\n page.on('console',message=>{if(message.type()==='error')consoleErrors.push(message.text())})\n page.on('requestfailed',request=>failedRequests.push({url:request.url(),reason:request.failure()?.errorText}))\n await page.route('**/*',route=>{\n  const url=new URL(route.request().url())\n  if(url.origin===testOrigin) return route.continue()\n  blocked.push(url.origin)\n  return route.abort()\n })\n await page.reload({waitUntil:'load'})\n const read=()=>page.evaluate(()=>window.fixture.snapshot())\n const wait=async predicate=>{\n  for(let i=0;i<60;i++){const a=await read();if(predicate(a))return a;await new Promise(r=>setTimeout(r,20))}\n  throw Error('Waiting for browser state '+JSON.stringify(await read()))\n }\n const focus=async (name,reverse=false)=>{\n  for(let i=0;i<14;i++){\n    const current=await read()\n    check(current.dialogOpen,'Focus traversal left the test dialog')\n    if(current.focusName===name&&current.inside)return current\n    check(current.activeId!=='open-preferences'&&current.activeId!=='outside-control','The modal allowed focus behind it')\n    await page.keyboard.press(reverse?'Shift+Tab':'Tab')\n  }\n  throw Error('Could not reach '+name+' by tabbing. '+JSON.stringify(await read()))\n }\n const open=page.getByRole('button',{name:'Open Fixture Preferences',exact:true})\n await open.waitFor()\n await page.keyboard.press('Tab')\n check((await read()).activeId==='open-preferences','The first Tab must reach the opener')\n await page.keyboard.press('Enter')\n const dialog=page.getByRole('dialog',{name:'Fixture Preferences',exact:true})\n await dialog.waitFor()\n const initial=await wait(state=>state.presented.length===1&&state.dialogOpen)\n check(initial.inside&&initial.activeTag==='H3','Loading the dialog must place focus in the setting form')\n check(initial.presented[0].applied===true,'The command owner did not acknowledge the dialog')\n check(initial.geometry.join()==='1512,949,2'&&initial.skin===null&&initial.colorScheme==='dark','Unexpected viewport or theme')\n const aria=await dialog.ariaSnapshot()\n const chooserNames=['Choose Fixture File','Choose Fixture Folder','Choose Fixture Application']\n for(const label of chooserNames)check(aria.includes('button \"'+label+'\"'),'Missing accessibility name for '+label)\n const records=[]\n async function choose(label,field,path,reverse=false){\n   const before=await focus(label,reverse)\n   check(before.focusVisible,'Keyboard tab target lost its focus indication')\n   await page.keyboard.press('Enter')\n   const waiting=await wait(s=>s.pending?.name===field)\n   check(waiting.disabledDuringPick,'The editor kept another chooser active while waiting')\n   await page.evaluate(path=>window.fixture.respond(path),path)\n   const after=await wait(s=>s.pending===null&&s.focusName===label&&s.inside)\n   check(after.focusVisible&&after.outline.width==='2px'&&after.outline.style==='solid','Chooser returned without its keyboard focus outline')\n   if(path===null){\n     check(JSON.stringify(after.values)===JSON.stringify(before.values),'Cancel changed a draft')\n     check(after.status==='Selection cancelled. Your changes are still here.','Cancel status is absent')\n   }else check(after.values[field]===path,'The selected value did not reach the field')\n   check(after.saved.length===0,'The chooser wrote persisted settings')\n   records.push({label,field,path,returnFocus:after.focusName,outline:after.outline,focusVisible:after.focusVisible,status:after.status,values:after.values})\n }\n await choose(chooserNames[0],'fixtureFile','/private/fixture/Notes.txt')\n await choose(chooserNames[1],'fixtureFolder','/private/fixture/Sample Folder')\n await choose(chooserNames[2],'fixtureApplication','/private/fixture/Sample.app')\n await focus('Retained Draft')\n await dialog.getByRole('textbox',{name:'Retained Draft',exact:true}).fill('Retained Keyboard Note')\n await choose(chooserNames[0],'fixtureFile',null,true)\n // Compare the next Tab with the restored chooser position, not the page origin.\n await page.keyboard.press('Tab')\n const next=await read()\n check(next.focusName==='Reset Fixture File to Default'&&next.inside,'Tab did not resume at the returned chooser')\n check(next.values.retainedDraft==='Retained Keyboard Note','The draft changed while testing navigation')\n await page.keyboard.press('Shift+Tab')\n check((await read()).focusName==='Choose Fixture File','Reverse Tab did not return to the chooser')\n await page.screenshot({path:'chooser-cancel-focus-dark.png',animations:'disabled'})\n await page.keyboard.press('Escape')\n const returned=await wait(s=>!s.dialogOpen&&s.closed.length===1)\n check(returned.activeId==='open-preferences','Closing the modal did not restore command focus')\n // A retired owner must not allow a deferred chooser to bring the old settings back.\n await page.keyboard.press('Enter')\n await wait(s=>s.presented.length===2&&s.dialogOpen)\n await focus(chooserNames[0])\n await page.keyboard.press('Enter')\n await wait(s=>s.pending?.name==='fixtureFile')\n await page.evaluate(()=>window.fixture.ownerClosed())\n await wait(s=>!s.dialogOpen&&s.activeId==='open-preferences')\n await page.evaluate(()=>window.fixture.respond('/private/fixture/late.txt'))\n await page.waitForTimeout(50)\n const last=await read()\n check(!last.dialogOpen&&last.activeId==='open-preferences','A late response restored the retired editor')\n check(last.picks.length===5&&last.saved.length===0&&last.closed.length===1,'Unexpected bridge requests')\n for(const [kind,list] of Object.entries({pageErrors,consoleErrors,failedRequests,blocked}))\n  check(list.length===0,kind+': '+JSON.stringify(list))\n const fonts=await page.evaluate(async()=>{await document.fonts.ready;return Array.from(document.fonts).filter(font=>font.status==='error').length})\n check(fonts===0,'An embedded font failed to load')\n return {scope:'current preference editor and real Chromium HTML dialog with fixture chooser replies',\n   geometry:initial.geometry,modalName:'Fixture Preferences',aria,records,nextFocus:next.focusName,\n   returnedFocus:returned.activeId,lateResponseDiscarded:true,bridgeRequests:last.picks,saved:last.saved,pageErrors,consoleErrors,failedRequests,blocked,fontLoadErrors:fonts}\n}\n)(page);\n```\n",
+      "errors": ""
+    },
+    "observations": {
+      "scope": "current preference editor and real Chromium HTML dialog with fixture chooser replies",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "modalName": "Fixture Preferences",
+      "aria": "- dialog \"Fixture Preferences\":\n  - heading \"Fixture Preferences\" [level=2]\n  - region \"Extension Preferences\":\n    - heading \"Extension Preferences\" [level=3]\n    - status\n    - form \"Edit Extension Preferences\":\n      - paragraph: \"Command: test-preferences\"\n      - text: Fixture File\n      - textbox \"Fixture File\":\n        - /placeholder: \"\"\n      - button \"Choose Fixture File\": Choose File\n      - button \"Reset Fixture File to Default\": Reset to Default\n      - paragraph: Enter the full path or choose it. Save Preferences stores your choice.\n      - text: Fixture Folder\n      - textbox \"Fixture Folder\":\n        - /placeholder: \"\"\n      - button \"Choose Fixture Folder\": Choose Folder\n      - button \"Reset Fixture Folder to Default\": Reset to Default\n      - paragraph: Enter the full path or choose it. Save Preferences stores your choice.\n      - text: Fixture Application\n      - textbox \"Fixture Application\":\n        - /placeholder: \"\"\n      - button \"Choose Fixture Application\": Choose Application\n      - button \"Reset Fixture Application to Default\": Reset to Default\n      - paragraph: Choose an application, then save preferences. Reset restores the extension’s default.\n      - text: Retained Draft\n      - textbox \"Retained Draft\":\n        - /placeholder: \"\"\n        - text: Starting Note\n      - button \"Reset Retained Draft to Default\": Reset to Default\n      - button \"Save Preferences\" [disabled]\n      - button \"Close Preferences\"",
+      "records": [
+        {
+          "label": "Choose Fixture File",
+          "field": "fixtureFile",
+          "path": "/private/fixture/Notes.txt",
+          "returnFocus": "Choose Fixture File",
+          "outline": {
+            "style": "solid",
+            "width": "2px",
+            "color": "rgb(255, 255, 255)"
+          },
+          "focusVisible": true,
+          "status": "Unsaved Changes",
+          "values": {
+            "fixtureFile": "/private/fixture/Notes.txt",
+            "fixtureFolder": "",
+            "fixtureApplication": "",
+            "retainedDraft": "Starting Note"
+          }
+        },
+        {
+          "label": "Choose Fixture Folder",
+          "field": "fixtureFolder",
+          "path": "/private/fixture/Sample Folder",
+          "returnFocus": "Choose Fixture Folder",
+          "outline": {
+            "style": "solid",
+            "width": "2px",
+            "color": "rgb(255, 255, 255)"
+          },
+          "focusVisible": true,
+          "status": "Unsaved Changes",
+          "values": {
+            "fixtureFile": "/private/fixture/Notes.txt",
+            "fixtureFolder": "/private/fixture/Sample Folder",
+            "fixtureApplication": "",
+            "retainedDraft": "Starting Note"
+          }
+        },
+        {
+          "label": "Choose Fixture Application",
+          "field": "fixtureApplication",
+          "path": "/private/fixture/Sample.app",
+          "returnFocus": "Choose Fixture Application",
+          "outline": {
+            "style": "solid",
+            "width": "2px",
+            "color": "rgb(255, 255, 255)"
+          },
+          "focusVisible": true,
+          "status": "Unsaved Changes",
+          "values": {
+            "fixtureFile": "/private/fixture/Notes.txt",
+            "fixtureFolder": "/private/fixture/Sample Folder",
+            "fixtureApplication": "/private/fixture/Sample.app",
+            "retainedDraft": "Starting Note"
+          }
+        },
+        {
+          "label": "Choose Fixture File",
+          "field": "fixtureFile",
+          "path": null,
+          "returnFocus": "Choose Fixture File",
+          "outline": {
+            "style": "solid",
+            "width": "2px",
+            "color": "rgb(255, 255, 255)"
+          },
+          "focusVisible": true,
+          "status": "Selection cancelled. Your changes are still here.",
+          "values": {
+            "fixtureFile": "/private/fixture/Notes.txt",
+            "fixtureFolder": "/private/fixture/Sample Folder",
+            "fixtureApplication": "/private/fixture/Sample.app",
+            "retainedDraft": "Retained Keyboard Note"
+          }
+        }
+      ],
+      "nextFocus": "Reset Fixture File to Default",
+      "returnedFocus": "open-preferences",
+      "lateResponseDiscarded": true,
+      "bridgeRequests": [
+        {
+          "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "command": "test-preferences",
+          "revision": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "fixtureFile"
+        },
+        {
+          "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "command": "test-preferences",
+          "revision": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "fixtureFolder"
+        },
+        {
+          "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "command": "test-preferences",
+          "revision": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "fixtureApplication"
+        },
+        {
+          "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "command": "test-preferences",
+          "revision": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "fixtureFile"
+        },
+        {
+          "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "command": "test-preferences",
+          "revision": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "fixtureFile"
+        }
+      ],
+      "saved": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "blocked": [],
+      "fontLoadErrors": 0
+    },
+    "close": {
+      "status": 0,
+      "output": "Browser 'tockteam-preferences-focus-wsclgn' closed\n\n",
+      "errors": ""
+    }
+  }
+}

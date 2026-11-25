@@ -1,5 +1,7 @@
 # Current Clause Reconciliation
 
+The 78aa9a81 preferences renderer passed chooser focus return after three simulated selections and Cancel, draft preservation, keyboard travel and Escape in Chromium. Native focus and spoken VoiceOver remain pending. [Preference Chooser Keyboard Focus](../2026-11-25-raycast-preference-keyboard-focus/report.md)
+
 The signed 78aa9a81 Google Translate worker projected the fixture result and its Command-C action. The normal manager acknowledged the exact text after the injected callback completed. The operating-system clipboard was outside this test. [Copy Translation](../2026-11-25-raycast-signed-translate-copy/report.md)
 
 The c0dd8e5f installed matrix now records boot, render, action and effect separately for each of its 15 commands. The record identifies mock responses, refusals and unobserved effects and links the five original app sessions. [Installed Command Outcomes](../2026-11-25-raycast-installed-command-outcomes/report.md)

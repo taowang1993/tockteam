@@ -5783,6 +5783,22 @@
       },
       "observation": "The signed Google Translate worker projected Copy Translation with Command-C. The normal manager refused the wrong owner and sent the exact fixture translation to the injected callback twice. The first attempt was refused and the second waited for acknowledgement.",
       "limit": "This records shortcut metadata, action dispatch and copy with a test callback. Real clipboard, translated-result UI in the installed app, physical keyboard and native delivery remain open."
+    },
+    "browser-preference-chooser-keyboard-focus": {
+      "tier": "browser-renderer-fixture",
+      "status": "verified-in-listed-cases",
+      "sourceRevision": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "clauses": [
+        66,
+        67
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-preference-keyboard-focus/proof.json",
+        "sha256": "5bf1cce732d8d4e2727c6efb0572e4cad6f953cbfb527d780fd3ed908548bb50",
+        "bytes": 1544
+      },
+      "observation": "In Chromium the renderer editor exposed distinct chooser names and returned focus with a visible outline after three fixture selections and Cancel. Cancel preserved the draft. Tab resumed at the restored chooser, Escape returned to the opener, and a late response did not reopen the editor.",
+      "limit": "The test fixture supplied the presentation event and simulated picker responses. Native chooser focus, end-to-end installed command-to-dialog behavior, physical keyboard and spoken VoiceOver remain pending."
     }
   },
   "clauses": [
@@ -10327,7 +10343,8 @@
       "otherReceipts": [
         "retained-signed-preferences-refresh",
         "native-preference-picker-partial-outcomes",
-        "packaged-application-preferences-across-command-restarts"
+        "packaged-application-preferences-across-command-restarts",
+        "browser-preference-chooser-keyboard-focus"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10423,7 +10440,8 @@
         "retained-signed-preferences-refresh",
         "current-6f6d-source-package-and-private-install",
         "native-preference-picker-partial-outcomes",
-        "packaged-application-preferences-across-command-restarts"
+        "packaged-application-preferences-across-command-restarts",
+        "browser-preference-chooser-keyboard-focus"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18788,6 +18806,21 @@
       "mainWindowLaunched": false,
       "installedAppVerified": false,
       "physicalKeyboardVerified": false
+    },
+    "preferenceKeyboardFocus": {
+      "source": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "proof": {
+        "path": ".beads/reports/2026-11-25-raycast-preference-keyboard-focus/proof.json",
+        "sha256": "5bf1cce732d8d4e2727c6efb0572e4cad6f953cbfb527d780fd3ed908548bb50",
+        "bytes": 1544
+      },
+      "chooserFocusReturns": 4,
+      "cancelRetainedDraft": true,
+      "escapeRestoredOpener": true,
+      "nativeChooserVerified": false,
+      "installedAppVerified": false,
+      "physicalKeyboardVerified": false,
+      "spokenVoiceOverVerified": false
     }
   },
   "currentSignedSourceVerification": {

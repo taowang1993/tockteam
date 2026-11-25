@@ -1,0 +1,96 @@
+{
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "launcherStyleSha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+  "bundleSha256": "6dd8e273f328b6b739280d1d8e00c4f4995d4f63ec7562326a1c13ad3922dcbe",
+  "htmlSha256": "f18c3eedda4c4df18ec5d15451e16805d1355cde14f2e9ace7be11b8795a18e6",
+  "sourceInputs": [
+    {
+      "path": "src/user-raycast-source-url.ts",
+      "sha256": "fb13144f613362fd3f3eb7a22d7d1035feef4a16dbbd3b8f943b5fef3bd9a572"
+    },
+    {
+      "path": "src/user-raycast-source-limits.ts",
+      "sha256": "33c338751640c23a985bd392a2d0e4ad3df34a2983d148e7ea15a513450c21a1"
+    },
+    {
+      "path": "src/user-raycast-files.ts",
+      "sha256": "20ca8f457256089c811794ca395a90dfd8afa8cc8130febf97c54c0220151546"
+    },
+    {
+      "path": "src/user-raycast-shortcut.ts",
+      "sha256": "6ba3772c0df49b720d0935f7ebfd7f52cdbe112f347e8d810feb455cf53c19b6"
+    },
+    {
+      "path": "src/user-raycast-toast-contract.ts",
+      "sha256": "4304327fbd0082f299d1b933f9d97dd679714ac8da5a60a77f808251e259eff4"
+    },
+    {
+      "path": "src/user-raycast-hud-contract.ts",
+      "sha256": "f57656d380b4669f1a84a3f663bb3344d572dc2bd52715e1261e6dcaecd0c019"
+    },
+    {
+      "path": "src/user-raycast-window-contract.ts",
+      "sha256": "e4fb16bb9a0310e1bac9c3a28411a8e544b6b162e685fbebda4c2c2342d5911b"
+    },
+    {
+      "path": "src/user-raycast-date.ts",
+      "sha256": "bf462edfca110ca58b1cafcd3dfa1eb272519445adffb57afecae2ae33565cae"
+    },
+    {
+      "path": "src/user-raycast-file-icon-contract.ts",
+      "sha256": "41f4379562da5258b0a61c6292094b033ccee38fb6605c9fbf5b33aafcb79927"
+    },
+    {
+      "path": "src/user-raycast-system-icon-contract.ts",
+      "sha256": "66be0de3d4d38c627c5ca87ead2e73aa292b50838aee0929921219b5c71fd0dc"
+    },
+    {
+      "path": "src/launcher-command-aliases.ts",
+      "sha256": "2d8e4e079c97651078760871389315b4e0bc61ad7cab3e05b9ab9ffd382de7e8"
+    },
+    {
+      "path": "src/user-raycast-command-alias-contract.ts",
+      "sha256": "fbc0401f816f4ad6f9de2814bb34f8a03be56b1ff2d598328d5d6a4d39bb36bf"
+    },
+    {
+      "path": "src/launcher-command-shortcuts.ts",
+      "sha256": "74ae5986fab81250076ac05dec34fdafcd1539d91bf3d018863ed3ae6d91273c"
+    },
+    {
+      "path": "src/user-raycast-command-shortcut-contract.ts",
+      "sha256": "328324376efb2b8249e8bc592718eacedfd83dcb2a3c0d8c9265a4a2461085be"
+    },
+    {
+      "path": "src/user-raycast-command-visibility-contract.ts",
+      "sha256": "995f3880576972af88c34619d020b3138a9fdfc4572104db765c86926c656024"
+    },
+    {
+      "path": "src/launcher-command-fallbacks.ts",
+      "sha256": "7cf304f3debb7d6f6be3029982cbe7ccbf9ce4b8ae852b9dd966f45e36254913"
+    },
+    {
+      "path": "src/user-raycast-saved-text-actions-contract.ts",
+      "sha256": "b6c85a02dc04c72c8f35d05154e961c69a648f3be38d1b5e566516633ede2718"
+    },
+    {
+      "path": "src/launcher-extension-appearances.ts",
+      "sha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9"
+    },
+    {
+      "path": "src/user-raycast-contract.ts",
+      "sha256": "5bc1823552a4c1093383297a403564d3740231d1c0fdba60bab99d5e7c2ba58b"
+    },
+    {
+      "path": "src/user-raycast-preferences.ts",
+      "sha256": "653f7596102fb7f0581b44d498467d9505e6936c9b1eafdb864e13bb2ab3d1f7"
+    },
+    {
+      "path": "src/user-raycast-preference-contract.ts",
+      "sha256": "fc51d422b173f5f9796f7104a104c784b76964b43d389f392fa2beeaa195c86c"
+    },
+    {
+      "path": "src/launcher-user-raycast-preferences.ts",
+      "sha256": "e94def72f8e2890912b5e918bbd71a507750e79843f99321132e4c6a5a756099"
+    }
+  ]
+}

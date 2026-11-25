@@ -1,0 +1,7 @@
+# Preference Chooser Keyboard Focus
+
+The 78aa9a81 preferences editor returned keyboard focus to **Choose File**, **Choose Folder**, and **Choose Application** after each simulated selection. The browser exposed distinct accessible names for the three buttons. Each return showed a 2px outline. Cancel kept all three selected values and an unsaved text edit, then displayed “Selection cancelled. Your changes are still here.” Tab advanced from the restored file button to **Reset to Default** for that field. Escape returned focus to **Open Fixture Preferences**. A late picker reply after the owning command closed left the dialog closed. [Focus After Cancel](images/chooser-cancel-focus-dark.png)
+
+The headless Chromium fixture used the production HTML dialog and editor, with 22 source files matched to Git and the stylesheet matched to the signed package. The fixture supplied the picker replies and the opening event. These observations cover renderer keyboard and accessibility attributes. Actual macOS chooser focus, the installed app’s command-to-dialog path, and physical keyboard and spoken VoiceOver remain pending under tockteam-qwzg.8.2.18, .8.2.20 and .7. [Source Inputs](evidence/source-inputs.json)
+
+The first fixture run blocked embedded fonts under its content security policy. The corrected fixture allowed those fonts and recorded zero console errors, uncaught exceptions, failed requests or attempted remote requests. Chromium closed and all four observed browser processes exited. [Browser Result](evidence/browser-result.json)

@@ -1,0 +1,50 @@
+{
+  "schema": "tockteam-preference-keyboard-focus-browser-proof/v1",
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "tier": "browser-renderer-fixture",
+  "sourceInputs": 22,
+  "accessibilityButtonNames": [
+    "Choose Fixture File",
+    "Choose Fixture Folder",
+    "Choose Fixture Application"
+  ],
+  "chooserFocusReturns": 4,
+  "cancelRetainedDraft": true,
+  "tabResumedAtChooser": true,
+  "escapeRestoredOpener": true,
+  "lateResponseDiscarded": true,
+  "nativeChooserVerified": false,
+  "installedAppVerified": false,
+  "physicalKeyboardVerified": false,
+  "spokenVoiceOverVerified": false,
+  "chromium": {
+    "observed": 4,
+    "remaining": 0,
+    "consoleErrors": 0,
+    "uncaughtExceptions": 0,
+    "failedRequests": 0,
+    "attemptedRemoteRequests": 0
+  },
+  "priorFixtureRun": {
+    "sha256": "2424f5c6ca090024ceebf48bccc3353f50698a50f84ceafaabbc413914d6b1e4",
+    "embeddedFontsBlockedByFixturePolicy": true
+  },
+  "verifierSha256": "85ed14034f6c630325cd04d415f857da6a194e349999a2744dfc2cb4d12a6b86",
+  "evidence": [
+    {
+      "path": "evidence/browser-result.json",
+      "bytes": 19775,
+      "sha256": "cbb981b469d9fe2e3ba9587f804ac39d5f70e9b4339a14b778613fc63bd5d2be"
+    },
+    {
+      "path": "evidence/source-inputs.json",
+      "bytes": 3627,
+      "sha256": "7af97e24628afe8a8357d6e04110208ef907ad528f898444f5b847a32a576f02"
+    },
+    {
+      "path": "images/chooser-cancel-focus-dark.png",
+      "bytes": 170187,
+      "sha256": "e62e8f9fed874aa8dfb474c5cf84689a16bdb2b3d10a4279bb7ddd242982c7c8"
+    }
+  ]
+}
