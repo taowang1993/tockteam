@@ -1,0 +1,20 @@
+TAP version 13
+# Subtest: reviewed Kaomoji default and search projections stay finite in disposable trust
+ok 1 - reviewed Kaomoji default and search projections stay finite in disposable trust
+  ---
+  duration_ms: 11355.213041
+  type: 'test'
+  ...
+# Retired trusted command child: 48657
+# Retired trusted command child: 48669
+# Retired trusted command child: 48786
+# Removed owned trusted fixture: /Users/taowang/Documents/Codex/2026-10-31/read/work/remaining-owned-source-checks.noindex-17Cx4X/kaomoji-taIISn/tmp-Gv4G6O/tockteam-kaomoji-runtime-proof-48626-5e204f76-5760-4fb9-989d-e5a1de9c2e41
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11455.135625

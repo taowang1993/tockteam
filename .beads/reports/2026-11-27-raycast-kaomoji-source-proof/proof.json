@@ -1,0 +1,67 @@
+{
+  "schema": "tockteam-current-kaomoji-source-opt-in/v1",
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "parent": "941db7952a0da555c2bba6d04d6bd55388016e7b",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "reconcilesClause": 128,
+  "case": "reviewed Kaomoji default and search projections stay finite in disposable trust",
+  "originalSkip": "ok 2800 - reviewed Kaomoji default and search projections stay finite in disposable trust # SKIP",
+  "counts": {
+    "passed": 7654,
+    "skipped": 11,
+    "heldFiles": 3
+  },
+  "previousSourceProof": {
+    "path": ".beads/reports/2026-11-27-raycast-isolated-source-and-app-lookup/proof.json",
+    "bytes": 3785,
+    "sha256": "b6fec9d72b8d09c4aec202808b9ae22d34b2d70c3fdd48058e85788dddfa8326"
+  },
+  "archiveSourceTest": "tests/trusted-raycast-kaomoji-runtime.test.ts",
+  "archiveArtifact": {
+    "path": "plugins/trusted-raycast/vendor/kaomoji-search.tar",
+    "sha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f"
+  },
+  "workerRetirements": 3,
+  "privateWorkspaceRemoved": true,
+  "priorLedger": {
+    "path": ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+    "bytes": 921605,
+    "sha256": "44b32df289f5ec9c1d89bd86d9dd1baa1cac08fe951e02642f4d5be049ebb150"
+  },
+  "ledger": {
+    "path": ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+    "bytes": 923536,
+    "sha256": "399e65acebe8a0c2b2d27c36cef242e25862f9649dc90de5463abd9a564d00ab"
+  },
+  "files": {
+    "evidence/kaomoji-result.json": {
+      "path": ".beads/reports/2026-11-27-raycast-kaomoji-source-proof/evidence/kaomoji-result.json",
+      "bytes": 2198,
+      "sha256": "3c2a2e5230442e6631b0b4a25b34a4e642630e58ce46b2220cdc1339d695d886"
+    },
+    "evidence/kaomoji.tap": {
+      "path": ".beads/reports/2026-11-27-raycast-kaomoji-source-proof/evidence/kaomoji.tap",
+      "bytes": 701,
+      "sha256": "644d2679f9ee7196f24505e111d91e40efbddf0a9f821015b7bae9ea49e0277a"
+    },
+    "evidence/kaomoji-runtime.json": {
+      "path": ".beads/reports/2026-11-27-raycast-kaomoji-source-proof/evidence/kaomoji-runtime.json",
+      "bytes": 2955,
+      "sha256": "04c57bfb0d40eaa2bf9f73fa471ca0b844af2dcced1e1524ae8770cb239fb2e0"
+    },
+    "evidence/guard-absent-tockteam-profile.mjs": {
+      "path": ".beads/reports/2026-11-27-raycast-kaomoji-source-proof/evidence/guard-absent-tockteam-profile.mjs",
+      "bytes": 745,
+      "sha256": "880a7681b4c44563e3418f911198adf12ab95b2308d20d7c2b8baf163dfc9ac9"
+    },
+    "evidence/source-residuals.json": {
+      "path": ".beads/reports/2026-11-27-raycast-kaomoji-source-proof/evidence/source-residuals.json",
+      "bytes": 3107,
+      "sha256": "3334a364207e111137f21bc99ebbbd686b941cf2747b014b5ab4989ffe5768b0"
+    }
+  },
+  "compatibilityLeaves": 15,
+  "epicLeaves": 18,
+  "finalReleaseAcceptance": false,
+  "wholeGoalComplete": false
+}

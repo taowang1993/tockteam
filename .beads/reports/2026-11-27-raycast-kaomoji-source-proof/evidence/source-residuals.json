@@ -1,0 +1,91 @@
+{
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "counts": {
+    "passed": 7654,
+    "skipped": 11,
+    "heldFiles": 3
+  },
+  "cases": [
+    {
+      "name": "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+      "status": "SKIP",
+      "reason": "requires a Linux /proc/self/fd parent anchor",
+      "disposition": "Linux-specific test"
+    },
+    {
+      "name": "Linux trash deletion is bounded, home-derived, and no-follow",
+      "status": "SKIP",
+      "reason": null,
+      "disposition": "Linux-specific test"
+    },
+    {
+      "name": "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+      "status": "SKIP",
+      "reason": null,
+      "disposition": "Linux-specific test"
+    },
+    {
+      "name": "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+      "status": "SKIP",
+      "reason": null,
+      "disposition": "Linux-specific test"
+    },
+    {
+      "name": "Linux trash deletion observes cancellation and does not leak descriptors",
+      "status": "SKIP",
+      "reason": null,
+      "disposition": "Linux-specific test"
+    },
+    {
+      "name": "Linux trash deletion rejects a symlinked fixed directory",
+      "status": "SKIP",
+      "reason": null,
+      "disposition": "Linux-specific test"
+    },
+    {
+      "name": "Linux Trash capability stays fail-closed when an open root is moved outside",
+      "status": "SKIP",
+      "reason": null,
+      "disposition": "Linux-specific test"
+    },
+    {
+      "name": "foreground FilePicker mode rejects unsupported hosts before child spawn",
+      "status": "SKIP",
+      "reason": null,
+      "disposition": "Unsupported-platform guard skips on Darwin"
+    },
+    {
+      "name": "a signal during successful consumer finalization cannot publish acceptance",
+      "status": "SKIP",
+      "reason": null,
+      "disposition": "Requires the configured live model consumer"
+    },
+    {
+      "name": "configured unchanged component translates interactive input and revokes owner",
+      "status": "SKIP",
+      "reason": "set TRUSTED_RAYCAST_ARTIFACT_TAR for real Google integration",
+      "disposition": "Requires a live Translate provider result and explicit target locale"
+    },
+    {
+      "name": "the packaged macOS read helper and its bounded Host executor handle controlled data",
+      "status": "SKIP",
+      "reason": "Requires a separately authorized owned macOS verification run",
+      "disposition": "Requires separately authorized owned macOS verification"
+    }
+  ],
+  "heldFiles": [
+    {
+      "file": "tests/tocktutor-graph-validation-contrast.test.ts",
+      "disposition": "Tracked separately at tockteam-jb1z and requires guarded display"
+    },
+    {
+      "file": "tests/trusted-raycast-native-effects.test.ts",
+      "disposition": "Explicit hold includes live audio and networking paths"
+    },
+    {
+      "file": "tests/user-raycast-menu-build.test.ts",
+      "disposition": "Explicit hold on the native build test file"
+    }
+  ],
+  "finalReleaseAcceptance": false
+}
