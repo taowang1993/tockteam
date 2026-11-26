@@ -9,7 +9,7 @@ export type UserRaycastSearchAccessory = { readonly control: HTMLInputElement | 
 export type UserRaycastFieldInteraction = UserRaycastFieldEvent['kind'] | 'fileRequested' | 'dateModeChanged'
 export type UserRaycastField = { input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement; fileNames?: HTMLElement; filePending?: boolean; row: HTMLElement; title: HTMLElement; label: HTMLLabelElement; info: HTMLElement; error: HTMLElement; node: UserRaycastFieldNode; sessionId: string; formId?: string; dateError?: string | undefined; dateModeError?: boolean; dateControl?: UserRaycastDateControl; dateChoice?: string | null; resetRequest?: number; allDay?: UserRaycastAllDayControl; fullDay?: boolean; emptyFullDay?: boolean; version: number; dirty?: number; focused: number; autoFocused: boolean; selection?: readonly string[]; search?: HTMLInputElement; results?: HTMLElement; searchTimer?: ReturnType<typeof setTimeout>; searchPending?: boolean; searchText?: string; seeded?: boolean; accessory?: UserRaycastSearchAccessory; choiceNodes?: WeakMap<HTMLOptionElement, UserRaycastFieldNode> }
 
-type UserRaycastAllDayControl = { element: HTMLLabelElement; input: HTMLInputElement }
+type UserRaycastAllDayControl = { element: HTMLLabelElement; input: HTMLInputElement; setHidden(hidden: boolean): void }
 /** Both date surfaces use the same accessible choice and native Space/owned Return behavior. */
 export function createUserRaycastAllDayControl(document: Document, change: () => void): UserRaycastAllDayControl {
   const element = document.createElement('label'), input = document.createElement('input'), text = document.createElement('span')
@@ -22,7 +22,12 @@ export function createUserRaycastAllDayControl(document: Document, change: () =>
     event.preventDefault(); event.stopPropagation()
     if (!event.repeat && document.activeElement === input && input.isConnected && !input.disabled && !input.closest('[hidden], [inert], [aria-hidden="true"]')) input.click()
   })
-  return { element, input }
+  const setHidden = (hidden: boolean): void => {
+    element.hidden = hidden
+    element.classList.toggle('hidden', hidden)
+    element.classList.toggle('flex', !hidden)
+  }
+  return { element, input, setHidden }
 }
 
 /** The same inert field controls back forms and collection accessories. */

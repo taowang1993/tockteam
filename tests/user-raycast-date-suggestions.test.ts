@@ -5,7 +5,7 @@ import { createUserRaycastDateControl } from '../src/user-raycast-date-renderer.
 import { createUserRaycastLocalDateCalendar, type UserRaycastDateExpressionContext } from '../src/user-raycast-date-expression.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
-type State = { now: number; type: 'date' | 'date_time'; min?: string; max?: string; current: boolean; disabled: boolean }
+type State = { now: number; type: 'date' | 'date_time'; min?: string; max?: string; current: boolean; disabled: boolean; value?: string | null }
 
 function fixture(t: TestContext) {
   const previous = process.env.TZ
@@ -17,7 +17,7 @@ function fixture(t: TestContext) {
   const chosen: Array<string | null> = []
   let changed = 0
   const context = (): UserRaycastDateExpressionContext => ({ now: state.now, calendar: createUserRaycastLocalDateCalendar('mdy'), type: state.type, ...(state.min === undefined ? {} : { min: state.min }), ...(state.max === undefined ? {} : { max: state.max }) })
-  const date = createUserRaycastDateControl(document, input, { label: () => 'When', context, value: () => null, current: () => state.current, disabled: () => state.disabled, choose: value => { chosen.push(value); return true }, changed: () => { changed++ } })
+  const date = createUserRaycastDateControl(document, input, { label: () => 'When', context, value: () => state.value ?? null, current: () => state.current, disabled: () => state.disabled, choose: value => { chosen.push(value); return true }, changed: () => { changed++ } })
   t.after(() => {
     date.dispose()
     dom.window.close()
@@ -33,6 +33,62 @@ function fixture(t: TestContext) {
   }
   return { dom, document, input, date, state, chosen, rows, row, key, get changed() { return changed } }
 }
+
+test('the closed date expression exposes its selected value without treating it as a draft', t => {
+  const f = fixture(t)
+  const control = f.date.control
+  const instant = '2026-10-19T10:35:15.123Z'
+  const formatted = new Intl.DateTimeFormat(undefined, {
+    weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+  }).format(new Date(instant))
+  f.input.type = 'datetime-local'
+  f.state.value = instant
+  f.date.update()
+  control.focus()
+  assert.equal(control.value, formatted)
+  assert.equal(f.date.error(), undefined)
+  assert.equal(f.date.commit(), true)
+  assert.equal(f.key('Escape').defaultPrevented, false)
+
+  f.key('ArrowDown')
+  assert.equal(control.value, '')
+  assert.ok(f.row('tomorrow'), 'The selected date must not filter the suggestions')
+  assert.equal(f.key('Escape').defaultPrevented, true)
+  assert.equal(control.value, formatted)
+  assert.equal(f.key('Tab').defaultPrevented, false)
+  f.document.querySelector<HTMLButtonElement>('#outside')!.focus()
+  assert.deepEqual(f.chosen, [])
+  assert.equal(control.value, formatted)
+
+  f.state.value = null
+  f.date.update()
+  assert.equal(control.value, '')
+  assert.equal(control.placeholder, 'No Date')
+})
+
+test('closing empty date suggestions restores the existing selection', t => {
+  const f = fixture(t)
+  const control = f.date.control
+  f.state.value = '2026-10-19'
+  f.date.update()
+  const selected = control.value
+  assert.ok(selected)
+  control.focus()
+  const deletion = new f.dom.window.InputEvent('beforeinput', {
+    inputType: 'deleteContentBackward', bubbles: true, cancelable: true,
+  })
+  assert.equal(control.dispatchEvent(deletion), false)
+  assert.equal(control.value, selected)
+  for (const text of ['tom', '']) {
+    control.value = text
+    control.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+  }
+  assert.equal(control.getAttribute('aria-expanded'), 'true')
+  f.dom.window.dispatchEvent(new f.dom.window.Event('resize'))
+  assert.equal(control.getAttribute('aria-expanded'), 'false')
+  assert.equal(control.value, selected)
+  assert.deepEqual(f.chosen, [])
+})
 
 test('presets stay ordered, range filtering updates rows, and replaced results cannot be replayed', t => {
   const f = fixture(t)

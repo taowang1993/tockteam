@@ -682,7 +682,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (invalidDraft) field.dateModeError = true
       input.type = type; input.value = value
     }
-    field.fullDay = fullDay; allDay.input.checked = fullDay; allDay.element.hidden = dated
+    field.fullDay = fullDay; allDay.input.checked = fullDay; allDay.setHidden(dated)
     allDay.input.disabled = dated || fieldDisabled(field)
     input.step = 'any'; input.min = dateControlValue(node.props.min, type).value; input.max = dateControlValue(node.props.max, type).value
   }
@@ -1028,7 +1028,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       for (const key of ['min', 'max'] as const) input[key] = dateControlValue(action.props[key], input.type).value
       dateControl?.reset(); dateControl?.update(); validate()
     })
-    allDay.input.setAttribute('aria-label', 'All Day'); allDay.element.hidden = type === 'date'; allDay.input.disabled = type === 'date'
+    allDay.input.setAttribute('aria-label', 'All Day'); allDay.setHidden(type === 'date'); allDay.input.disabled = type === 'date'
     actions.className = 'flex flex-wrap gap-2'; label.append(caption, input); group.append(label, allDay.element, error, actions)
     const current = () => !disposed && active?.sessionId === sessionId && active.revision === revision && group.isConnected && control.isConnected && !control.closest('[hidden], [inert], [aria-hidden="true"]') && (!isVisible || isVisible())
     const dismiss = () => { const restore = current(); dateControl?.dispose(); group.remove(); if (closeDatePicker === dismiss) closeDatePicker = undefined; if (restore) control.focus() }; closeDatePicker = dismiss

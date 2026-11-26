@@ -78,7 +78,11 @@ test('a Form can choose Tomorrow or No Date from an incomplete matching word', a
     assert.ok(row, 'a matching preset remains selectable while typing')
     row.click(); await flush()
     assert.equal(f.events.filter(event => event.kind === 'fieldChanged').at(-1)?.value, expected)
-    assert.equal(query.value, ''); assert.equal(query.getAttribute('aria-invalid'), 'false')
+    const selected = expected === null ? '' : new Intl.DateTimeFormat(undefined, {
+      weekday: 'short', year: 'numeric', month: 'short', day: 'numeric',
+    }).format(new Date(expected))
+    assert.equal(query.value, selected)
+    assert.equal(query.getAttribute('aria-invalid'), 'false')
   }
 })
 

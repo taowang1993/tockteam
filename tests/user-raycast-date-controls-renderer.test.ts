@@ -43,8 +43,12 @@ test('an empty All Day preference is local until a date is chosen and reset or d
   assert.equal(f.events.filter(event => event.kind === 'fieldChanged').at(-1)?.value, null); assert.equal(allDay.checked, true)
   f.emit(form(null, { resetRequest: 1 })); assert.equal(allDay.checked, false); assert.equal(date.type, 'datetime-local')
   f.emit(form('2026-10-22', { dateType: 'date', resetRequest: 1 })); assert.equal(date.type, 'date'); assert.equal(allDay.closest('label')!.hidden, true); assert.equal(allDay.disabled, true)
+  assert.equal(allDay.closest('label')!.classList.contains('hidden'), true)
+  assert.equal(allDay.closest('label')!.classList.contains('flex'), false)
   const before = f.events.length; allDay.click(); await flush(); assert.equal(f.events.length, before)
   f.emit(form('2026-10-22', { resetRequest: 1 })); assert.equal(allDay.checked, true); assert.equal(allDay.closest('label')!.hidden, false); assert.equal(allDay.disabled, false)
+  assert.equal(allDay.closest('label')!.classList.contains('hidden'), false)
+  assert.equal(allDay.closest('label')!.classList.contains('flex'), true)
 })
 
 test('All Day Return is focused, composition-safe and repeat-safe while Tab still visits the date choice and next field', async t => {
