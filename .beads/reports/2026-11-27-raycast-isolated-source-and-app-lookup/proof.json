@@ -1,0 +1,85 @@
+{
+  "schema": "tockteam-current-isolated-source-and-app-lookup/v1",
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "parent": "f980d71f14e1ff27f2f8fa8aff0072cb32ff04a3",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "source": {
+    "baseline": {
+      "path": ".beads/reports/2026-11-26-raycast-signed-source-checks/proof.json",
+      "bytes": 12321,
+      "sha256": "5c5ec2f6cfa485af6589dba1a3e9ccc96b371dc6aff297ccb9c6c3f781e23750"
+    },
+    "baselineCommit": "0e919e26b46338a596b6cee868ed21b5343c03fd",
+    "originallySkipped": "ok 2832 - configured isolated preview boots the staged runtime to first readiness and tears down cleanly # SKIP set TRUSTED_RAYCAST_ARTIFACT_TAR for the real preview boot",
+    "newExactPass": "configured isolated preview boots the staged runtime to first readiness and tears down cleanly",
+    "counts": {
+      "passed": 7653,
+      "skipped": 12,
+      "heldFiles": 3
+    },
+    "firstAttemptFailed": true,
+    "originalScratchRemoved": true
+  },
+  "lookup": {
+    "clauses": [
+      82,
+      83
+    ],
+    "receiptId": "signed-c709-vscode-one-app-metadata",
+    "app": "com.microsoft.VSCode",
+    "mode": "ordinary current simulated owner, actual native bundle metadata",
+    "recentProjectsVerified": false,
+    "macNativeAggregateSourceTestVerified": false
+  },
+  "priorRelease": {
+    "path": ".beads/reports/2026-11-27-raycast-current-release-evidence/proof.json",
+    "bytes": 10395,
+    "sha256": "e0a8f2bec0569093217234147664a450e396bee485600f75d88b71aa817fe795"
+  },
+  "previousLedger": {
+    "path": ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+    "bytes": 919272,
+    "sha256": "516a7cdc7382e8f5563bf7320b98c8bddbad08571d341a2069b49b8626162500"
+  },
+  "ledger": {
+    "path": ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+    "bytes": 921605,
+    "sha256": "44b32df289f5ec9c1d89bd86d9dd1baa1cac08fe951e02642f4d5be049ebb150"
+  },
+  "compatibilityLeaves": 15,
+  "epicLeaves": 18,
+  "finalReleaseAcceptance": false,
+  "wholeGoalComplete": false,
+  "files": {
+    "evidence/google-preview.json": {
+      "path": ".beads/reports/2026-11-27-raycast-isolated-source-and-app-lookup/evidence/google-preview.json",
+      "bytes": 1744,
+      "sha256": "75d1f6767481b81d32feb8f8695aa9bb156a87a1fdd5d50517b3e504fc45b6b2"
+    },
+    "evidence/google-preview.tap": {
+      "path": ".beads/reports/2026-11-27-raycast-isolated-source-and-app-lookup/evidence/google-preview.tap",
+      "bytes": 380,
+      "sha256": "0d31b9d0852d515df4f59238e8e2aa624480e93999b0a8090a162c4e21e11033"
+    },
+    "evidence/google-preview-sandbox-failure.json": {
+      "path": ".beads/reports/2026-11-27-raycast-isolated-source-and-app-lookup/evidence/google-preview-sandbox-failure.json",
+      "bytes": 1683,
+      "sha256": "7d8c005599889408217e969714e7929d3cc08edcb00edff1f6a4624984422548"
+    },
+    "evidence/google-preview-sandbox-failure.tap": {
+      "path": ".beads/reports/2026-11-27-raycast-isolated-source-and-app-lookup/evidence/google-preview-sandbox-failure.tap",
+      "bytes": 777,
+      "sha256": "f0a2d9653c57df5666bcec7fe30f7a7c3c7433ab9a31398877bd08ac3e188f94"
+    },
+    "evidence/google-preview-scratch-retirement.json": {
+      "path": ".beads/reports/2026-11-27-raycast-isolated-source-and-app-lookup/evidence/google-preview-scratch-retirement.json",
+      "bytes": 447,
+      "sha256": "f17ea9d7e9aab114c51f57d08c2be5cfd0ab56425d826a43ee363478467ca8af"
+    },
+    "evidence/vscode-metadata.json": {
+      "path": ".beads/reports/2026-11-27-raycast-isolated-source-and-app-lookup/evidence/vscode-metadata.json",
+      "bytes": 1869,
+      "sha256": "d50029d81f7499cc0ce1e04e7d61bbe02b71c384451e1baf052c7490b8ac7326"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "tockteam-owned-failed-preview-scratch-retirement/v1",
+  "originalSha256": "7d8c005599889408217e969714e7929d3cc08edcb00edff1f6a4624984422548",
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "originalProcessGroupRetired": true,
+  "originalFailurePreserved": true,
+  "pathCount": 2,
+  "device": 16777234,
+  "inode": 708991540,
+  "allocatedBeforeBytes": 20389888,
+  "removed": true,
+  "finished": "2026-11-26T23:41:13.653Z"
+}

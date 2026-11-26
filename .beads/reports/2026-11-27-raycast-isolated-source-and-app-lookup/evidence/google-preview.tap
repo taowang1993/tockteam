@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: configured isolated preview boots the staged runtime to first readiness and tears down cleanly
+ok 1 - configured isolated preview boots the staged runtime to first readiness and tears down cleanly
+  ---
+  duration_ms: 461.132625
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 553.930333

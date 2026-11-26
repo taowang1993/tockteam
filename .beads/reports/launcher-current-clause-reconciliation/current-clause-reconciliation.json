@@ -6038,6 +6038,21 @@
       },
       "observation": "All 15 controlled command checks passed with the same application archive and executable code as the signed release. Both link handlers matched the recorded baseline.",
       "limit": "The test app used a separate identifier and omitted URL declarations. VS Code retained the application lookup warning. Native, human and final release acceptance remain open."
+    },
+    "signed-c709-vscode-one-app-metadata": {
+      "tier": "signed-sdk-and-native-helper-with-simulated-window-owner",
+      "signedProduct": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+      "receipt": {
+        "path": ".beads/reports/2026-11-27-raycast-isolated-source-and-app-lookup/evidence/vscode-metadata.json",
+        "bytes": 1869,
+        "sha256": "d50029d81f7499cc0ce1e04e7d61bbe02b71c384451e1baf052c7490b8ac7326"
+      },
+      "clauses": [
+        82,
+        83
+      ],
+      "observation": "The signed SDK and compiled ordinary Main callback returned one actual installed VS Code bundle via the packaged macOS metadata helper. A simulated current window supplied owner identity. A mismatched owner, retired owner, closed window and guarded first-use request were rejected before lookup.",
+      "limit": "Single application root and all-apps lookup only. Native suitability, defaults, frontmost queries and the VS Code Recent Projects extension are outside this result."
     }
   },
   "clauses": [
@@ -11838,7 +11853,8 @@
         "signed-application-modes",
         "signed-web-chooser",
         "retained-macos-readonly-application-lookups",
-        "native-open-with-two-chooser-deliveries"
+        "native-open-with-two-chooser-deliveries",
+        "signed-c709-vscode-one-app-metadata"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -11912,7 +11928,8 @@
       "otherReceipts": [
         "signed-owned-app-catalog",
         "signed-application-modes",
-        "installed-controlled-matrix-78aa"
+        "installed-controlled-matrix-78aa",
+        "signed-c709-vscode-one-app-metadata"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -19356,5 +19373,31 @@
     "referenceLinks": 629,
     "citations": 510,
     "namedCurrentPasses": 250
+  },
+  "currentSignedSourcePreviewSupplement": {
+    "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+    "earlierSource": {
+      "path": ".beads/reports/2026-11-26-raycast-signed-source-checks/proof.json",
+      "bytes": 12321,
+      "sha256": "5c5ec2f6cfa485af6589dba1a3e9ccc96b371dc6aff297ccb9c6c3f781e23750"
+    },
+    "exactCase": "configured isolated preview boots the staged runtime to first readiness and tears down cleanly",
+    "originalSkip": "ok 2832 - configured isolated preview boots the staged runtime to first readiness and tears down cleanly # SKIP set TRUSTED_RAYCAST_ARTIFACT_TAR for the real preview boot",
+    "tap": {
+      "path": ".beads/reports/2026-11-27-raycast-isolated-source-and-app-lookup/evidence/google-preview.tap",
+      "bytes": 380,
+      "sha256": "0d31b9d0852d515df4f59238e8e2aa624480e93999b0a8090a162c4e21e11033"
+    },
+    "result": {
+      "path": ".beads/reports/2026-11-27-raycast-isolated-source-and-app-lookup/evidence/google-preview.json",
+      "bytes": 1744,
+      "sha256": "75d1f6767481b81d32feb8f8695aa9bb156a87a1fdd5d50517b3e504fc45b6b2"
+    },
+    "currentCoverage": {
+      "passed": 7653,
+      "skipped": 12,
+      "heldFiles": 3
+    },
+    "fullSourceReleaseAcceptance": false
   }
 }

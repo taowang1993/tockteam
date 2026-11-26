@@ -1,0 +1,52 @@
+{
+  "schema": "tockteam-current-isolated-translate-preview/v1",
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "started": "2026-11-26T23:38:30.094Z",
+  "ended": "2026-11-26T23:38:30.800Z",
+  "inventory": {
+    "count": 787,
+    "treeListingSha256": "c2f588422864a31ece4dc3c3d3d0015cbd1a5e0f8c7c9b08cd6b28442cc8fcbf"
+  },
+  "case": "configured isolated preview boots the staged runtime to first readiness and tears down cleanly",
+  "test": "tests/trusted-raycast-manager.test.ts",
+  "arguments": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "--test-timeout=40000",
+    "--test-name-pattern=^configured isolated preview boots the staged runtime to first readiness and tears down cleanly$",
+    "tests/trusted-raycast-manager.test.ts"
+  ],
+  "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+  "processHelperSha256": "97338f7afb0c6371954a08bd9783e617ed1dd26ad0545d059f9147c9e0663bc6",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "retirementError": null,
+  "ownedGroupRetired": true,
+  "scratchRemoved": true,
+  "scratchEntries": 0,
+  "counts": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "exactPass": true,
+  "passed": true,
+  "outerNetworkPolicy": null,
+  "knownSandboxAttemptRetained": "sandbox-exec denies executing the system ps used by child retirement",
+  "homePreserved": true,
+  "foreground": false,
+  "scope": "staged runtime to protocol readiness; no query, provider result, or live extension session",
+  "tap": {
+    "bytes": 380,
+    "sha256": "0d31b9d0852d515df4f59238e8e2aa624480e93999b0a8090a162c4e21e11033"
+  },
+  "stderrBytes": 0
+}
