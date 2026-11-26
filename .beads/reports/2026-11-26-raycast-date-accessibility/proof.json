@@ -1,0 +1,216 @@
+{
+  "schema": "tockteam-raycast-date-accessibility/v1",
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "previousSignedProduct": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "source": {
+    "src/launcher-user-raycast-fields.ts": {
+      "sha256": "8dc38d08fa4666ce20cb32e269b867498d889c817619e407b15fe69681fddcb7",
+      "blob": "0bf81f7d8cead300524b0f989981d4d3e91662a2"
+    },
+    "src/user-raycast-date-renderer.ts": {
+      "sha256": "694f9925f124a6141e064c0854733a15ee72e3097d81a69c54e397c62ee9aac0",
+      "blob": "e0851bfa2f3adef2807fa8854bd7c4142ac8e3ae"
+    },
+    "src/user-raycast-renderer.ts": {
+      "sha256": "6b156e504338c124f650a63f6290402da30a5f3f8061f0bb92ebeea512295551",
+      "blob": "98a3d131caf75f8e5129341db8e19e5391deef42"
+    },
+    "tests/user-raycast-date-controls-renderer.test.ts": {
+      "sha256": "ff691d96c2207b9d39a81a6e5212e7f33557b3b4c45bf59440bee442a9c6e43f",
+      "blob": "98b0f9820f65df368b084ad7e0bb0aca899387df"
+    },
+    "tests/user-raycast-date-expression-renderer.test.ts": {
+      "sha256": "1704af02379e9704425b4bc729d054966108b8341a8e6db4de2059267e512269",
+      "blob": "ee384aa43b9faf5bb894e12e5861bb32cc18b84b"
+    },
+    "tests/user-raycast-date-suggestions.test.ts": {
+      "sha256": "69c46247d14cf4db16cc3ab80eba08145b81e865d01e3263e46bd48b246bd9bd",
+      "blob": "882d1c4d9e71e207de317d07ec84638e0aa962a4"
+    },
+    "tests/user-raycast-pick-date-renderer.test.ts": {
+      "sha256": "b9d04a0a9e1f0cb43121e95c0566d88226c0586e8e57c16f2092e212aa17b5cf",
+      "blob": "75b50bee8c58f08edd2049e523dc50c46841659c"
+    }
+  },
+  "clauses": [
+    28,
+    29,
+    30,
+    42,
+    128,
+    130
+  ],
+  "findingsFixed": 2,
+  "focusedTests": 84,
+  "typeDiagnostics": 0,
+  "renderer": {
+    "closedTimedFormValue": "Wed, Nov 25, 2026, 3:35 PM",
+    "closedDateOnlyFormValue": "Mon, Nov 23, 2026",
+    "closedActionValue": "Wed, Nov 25, 2026, 3:35 PM",
+    "emptyRemainsEmpty": true,
+    "dateOnlyToggleHidden": [
+      "none",
+      "none"
+    ],
+    "timedToggleDisplay": "flex",
+    "appScopedChromium": true,
+    "physicalKeys": false,
+    "spokenVoiceOver": false
+  },
+  "package": {
+    "result": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/package-result.json",
+      "bytes": 74834,
+      "sha256": "551eddc4acd43ba96e7569d1f3e3982c1dc5289901237d295ab92a95c224f84a"
+    },
+    "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app",
+    "asar": "84e7906b8e277e14784e72ad0be176a0577a0e4bdd08dcce9c838c0531d0bb18",
+    "bundle": "9598d5fb65042873a598138683f22677fa1365d8518fef3dac4ef5cab9aac364",
+    "assets": 66,
+    "noticeBodies": 47,
+    "reproducibleOutputs": 208,
+    "archiveOutputs": 150,
+    "original": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-date-accessibility-sign-package-GQBzkx/session.json",
+      "bytes": 2931,
+      "sha256": "fec9159e2ebcfa03d169075f8367c98a2d791fe3df72352ebda8752c3c8e50c2"
+    },
+    "initialReadback": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-date-accessibility-package-readback-pWZqBE/session.json",
+      "bytes": 2369,
+      "sha256": "173505043d3b5d298e0c4f2c150369e90debd457702fdac0d1f122b544c46380"
+    },
+    "seal": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-date-accessibility-package-seal-pQ0G9f/session.json",
+      "bytes": 2346,
+      "sha256": "278aadbe0ad11d0a2f92bd3b8d3e9fd3dc73720709b64532fc380dfaaa9e2dea"
+    },
+    "signed": true,
+    "notarized": false,
+    "systemInstalled": false,
+    "appLaunched": false
+  },
+  "stage": {
+    "proof": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/keyboard-stage/verified-stage.json",
+      "bytes": 7061,
+      "sha256": "e7bbdfff7b37af48d087ff0e25617b7d34257b9bc25ed9a1a852625dfe422847"
+    },
+    "manifest": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-YgrfHy/transition.noindex/prepared-keyboard-session.json",
+      "sha256": "a823b119b9ee3299b52f429aa3410e2974e80d8cce25d9e639055066d427843b"
+    },
+    "guide": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/keyboard-stage/keyboard-and-voiceover-date.md",
+      "bytes": 2204,
+      "sha256": "947293f8afef8c6a10a207261c87ed8dceacfe04b32dd5a6d1d0396b30646dbf"
+    },
+    "fixture": {
+      "installationId": "legacy",
+      "extensionId": "keyboard-voiceover-check",
+      "command": "session",
+      "title": "Keyboard and VoiceOver Check",
+      "digest": "e46041f3b0dec5a26c0899776d5ab1e1cadfb0499b05b2e8c4f977feae21d042"
+    },
+    "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-YgrfHy/transition.noindex/Applications/TockTeam Desktop.app",
+    "privateUnclaimed": true,
+    "appLaunched": false,
+    "inputRequired": true,
+    "scope": "physical keyboard and VoiceOver in the app on the extended iPad display",
+    "original": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-stage-date-keyboard-file-only-nHlEY2/session.json",
+      "bytes": 3562,
+      "sha256": "232ab4657eb20b787e62919ba508b733842878020cd1ff8847cc0f5eb5066382"
+    },
+    "readback": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-date-keyboard-stage-static-verification-2ggY7d/session.json",
+      "bytes": 2504,
+      "sha256": "59c71cc89a83ca50c3503cce7c4621c28356a847405e12ce4d4c6d4d0ed95544"
+    }
+  },
+  "supervision": {
+    "baseline": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-date-accessibility-baseline-FOf1kB/session.json",
+      "bytes": 3263,
+      "sha256": "d1f11bc124b0acaeb8201b1c0bcd931f3097d1ae30bf8d32b55265bd2b2cad1c"
+    },
+    "browser": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-date-accessibility-release-g08m21/session.json",
+      "bytes": 3513,
+      "sha256": "460bf063080cc1283ebb87b5247afaf764092b390fc770f6519bda2797732fcc"
+    },
+    "tests": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-date-selection-release-tests-z6aw4U/session.json",
+      "bytes": 13615,
+      "sha256": "ac27c454bb05416b92c5e22da96c9df2c7bb77f4a4628b326d34d54568684bac"
+    },
+    "types": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-date-selection-release-types-opZ7Uu/session.json",
+      "bytes": 2309,
+      "sha256": "9a6a664289f3ad9e19f74c2797f9e9a80b1b63f7ceada058e7eaf976b9d3dcac"
+    },
+    "build": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-date-accessibility-reproducible-build-8GenG3/session.json",
+      "bytes": 11183,
+      "sha256": "b3e3a8b13163a4b611061fafbc31d40c446c4c011c94b97bc47ddc20591260f9"
+    },
+    "totalObservedActors": 144
+  },
+  "review": {
+    "rootAndIndependent": true,
+    "confirmedRemainingSourceFindings": 0
+  },
+  "fullCurrentSourceSuiteVerified": false,
+  "wholeGoalComplete": false,
+  "openLeafItems": 15,
+  "evidence": {
+    "evidence/previous-renderer.json": {
+      "bytes": 2978,
+      "sha256": "2229bec670d8f4eca7eda0b87459fd43599f61cfbaaca3e3c86741948473197d"
+    },
+    "evidence/fixed-renderer.json": {
+      "bytes": 7632,
+      "sha256": "3f62602c0cb3c761d6b8c40264182cf6e3930a6e1182a95b7782447daf48bcc5"
+    },
+    "evidence/closed-value-red.tap.gz": {
+      "bytes": 676,
+      "sha256": "c85d57840fa774d892770e8493f0f2aca6bbad9182c0d6bf93c82b1f4ca10194"
+    },
+    "evidence/empty-draft-red.tap.gz": {
+      "bytes": 650,
+      "sha256": "df4ddb02f3da635f8a1db1a4c2c3159c4671c0939c31da7408416d5efd8a46df"
+    },
+    "evidence/date-only-red.tap.gz": {
+      "bytes": 730,
+      "sha256": "6d98918e9143fd932c96f52b812883afea4090ac4dd5793da81f2633546714a7"
+    },
+    "evidence/date-only-green.tap": {
+      "bytes": 666,
+      "sha256": "28b4c0bffae29856436fdfcbcde9ef0a76a6c359865d91f690e61acfd7851c81"
+    },
+    "evidence/date-checks.tap.gz": {
+      "bytes": 6033,
+      "sha256": "811d354124b12a90d990a8bf43b280ed20eab67b84db59ad22d214f7e0026d08"
+    },
+    "evidence/failed-temporary-retirement.json": {
+      "bytes": 2871,
+      "sha256": "950c18fb06262afdde1c48f8e29a87afa94d0e9891de03826e71fb2b298ec8da"
+    },
+    "evidence/types.json": {
+      "bytes": 429,
+      "sha256": "339352bc3735183a921555358a1e55409654ad6a930c3101fe9501bbdc3d0099"
+    },
+    "images/closed-date-values.png": {
+      "bytes": 207020,
+      "sha256": "e98bdfc491be27683081224d5c2e36e45cd76636183229cdf1ab260a5b3550f9"
+    },
+    "keyboard-and-voiceover.md": {
+      "bytes": 2204,
+      "sha256": "947293f8afef8c6a10a207261c87ed8dceacfe04b32dd5a6d1d0396b30646dbf"
+    },
+    "report.md": {
+      "bytes": 2121,
+      "sha256": "96fca801a74f99c2862b3ad7f6592d629b4b19fa424d59d426b2881c1571d7d0"
+    }
+  }
+}

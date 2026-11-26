@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: an empty All Day preference is local until a date is chosen and reset or date-only mode controls its availability
+ok 1 - an empty All Day preference is local until a date is chosen and reset or date-only mode controls its availability
+  ---
+  duration_ms: 85.454833
+  type: 'test'
+  ...
+# Subtest: date action day mode has inclusive day bounds and Enter applies only a valid local draft
+ok 2 - date action day mode has inclusive day bounds and Enter applies only a valid local draft
+  ---
+  duration_ms: 100.102542
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 452.506542

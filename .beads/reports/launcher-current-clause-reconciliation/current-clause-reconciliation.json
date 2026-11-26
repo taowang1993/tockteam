@@ -5966,6 +5966,26 @@
       },
       "observation": "Seven fake-provider and local-page checks passed with the 78aa9a81 extension runtime. The staged live pilot remains disabled.",
       "limit": "Current provider revocation and real Keychain acceptance remain open."
+    },
+    "signed-date-accessibility-c709d381": {
+      "tier": "scoped-renderer-and-signed-Mac-package",
+      "status": "verified-source-renderer-package-and-unopened-stage",
+      "sourceRevision": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+      "clauses": [
+        28,
+        29,
+        30,
+        42,
+        128,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-26-raycast-date-accessibility/proof.json",
+        "sha256": "e12113a0352f754e16517f0f0f1d3e3a57a483fc15cfcca5f7bd7740be4f917e",
+        "bytes": 10615
+      },
+      "observation": "Chromium exposed closed date values and hid All Day for date-only controls. All 84 related tests passed. Two builds matched 208 outputs, all 150 packaged outputs matched, and the iPad copy passed static verification.",
+      "limit": "The current full source and installed matrix gates, physical keyboard, native date controls and spoken VoiceOver are still open."
     }
   },
   "clauses": [
@@ -7887,7 +7907,8 @@
         "retained-date-appearances-light-jade",
         "public-date-phrases-without-a-preposition",
         "date-field-popup-placement",
-        "signed-date-popup-placement"
+        "signed-date-popup-placement",
+        "signed-date-accessibility-c709d381"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -7959,7 +7980,8 @@
       "otherReceipts": [
         "current-date-parser-and-browser",
         "retained-date-appearances-light-jade",
-        "public-date-phrases-without-a-preposition"
+        "public-date-phrases-without-a-preposition",
+        "signed-date-accessibility-c709d381"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8033,7 +8055,8 @@
         "retained-date-appearances-light-jade",
         "public-date-phrases-without-a-preposition",
         "date-field-popup-placement",
-        "signed-date-popup-placement"
+        "signed-date-popup-placement",
+        "signed-date-accessibility-c709d381"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8866,7 +8889,8 @@
       "otherReceipts": [
         "current-date-parser-and-browser",
         "retained-eight-action-finite-acceptances",
-        "public-date-phrases-without-a-preposition"
+        "public-date-phrases-without-a-preposition",
+        "signed-date-accessibility-c709d381"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15526,7 +15550,8 @@
         "signed-date-popup-placement",
         "current-release-reference-index-0a3f",
         "current-release-source-78aa9a81",
-        "current-release-package-78aa9a81"
+        "current-release-package-78aa9a81",
+        "signed-date-accessibility-c709d381"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15664,7 +15689,8 @@
         "signed-date-popup-placement",
         "current-release-reference-index-0a3f",
         "current-release-source-78aa9a81",
-        "current-release-package-78aa9a81"
+        "current-release-package-78aa9a81",
+        "signed-date-accessibility-c709d381"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -19178,6 +19204,21 @@
         "historical-linear-pkce-read-and-cleanup-401-2026-10-01"
       ],
       "liveRevocationConfirmed": false,
+      "wholeGoalComplete": false
+    },
+    "latestDateAccessibility": {
+      "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+      "proof": {
+        "path": ".beads/reports/2026-11-26-raycast-date-accessibility/proof.json",
+        "sha256": "e12113a0352f754e16517f0f0f1d3e3a57a483fc15cfcca5f7bd7740be4f917e",
+        "bytes": 10615
+      },
+      "focusedTests": 84,
+      "archiveFiles": 150,
+      "packageSigned": true,
+      "privateKeyboardStagePrepared": true,
+      "physicalKeys": false,
+      "spokenVoiceOver": false,
       "wholeGoalComplete": false
     }
   },

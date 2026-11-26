@@ -1,0 +1,281 @@
+{
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "sourcePins": {
+    "src/user-raycast-renderer.ts": "6b156e504338c124f650a63f6290402da30a5f3f8061f0bb92ebeea512295551",
+    "src/user-raycast-date-renderer.ts": "694f9925f124a6141e064c0854733a15ee72e3097d81a69c54e397c62ee9aac0",
+    "src/user-raycast-calendar-renderer.ts": "93fe5ff325b7c92cb36e19a27b0b695c1680c8d4210b8475ff588c232973afb9",
+    "src/launcher-user-raycast-fields.ts": "8dc38d08fa4666ce20cb32e269b867498d889c817619e407b15fe69681fddcb7"
+  },
+  "css": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+  "fixture": "a7c24c39071e748d0741bd40632bafe43e47911a6cd486a5b5271e212a484b72",
+  "bundle": "e1b2cb9bbfa9ca0e9e27069c4b55cbc1059735cb7b6d92a9bd8f3d6699b4dff1",
+  "headless": true,
+  "homePreserved": true,
+  "requestRefusals": [],
+  "served": [
+    "/",
+    "/launcher.css",
+    "/scene.js"
+  ],
+  "errors": [],
+  "steps": {
+    "formClosed": {
+      "name": "When Date Expression",
+      "dom": {
+        "id": "user-date-ax-session-field-when-expression",
+        "value": "Wed, Nov 25, 2026, 3:35 PM",
+        "placeholder": "No Date",
+        "focused": true,
+        "expanded": "false"
+      },
+      "ax": {
+        "role": "combobox",
+        "name": "When Date Expression",
+        "value": "Wed, Nov 25, 2026, 3:35 PM",
+        "description": null,
+        "nameSource": [
+          "aria-labelledby",
+          "aria-label"
+        ]
+      }
+    },
+    "fullDayClosed": {
+      "name": "Day Date Expression",
+      "dom": {
+        "id": "user-date-ax-session-field-day-expression",
+        "value": "Mon, Nov 23, 2026",
+        "placeholder": "No Date",
+        "focused": false,
+        "expanded": "false"
+      },
+      "ax": {
+        "role": "combobox",
+        "name": "Day Date Expression",
+        "value": "Mon, Nov 23, 2026",
+        "description": null,
+        "nameSource": [
+          "aria-labelledby",
+          "aria-label"
+        ]
+      }
+    },
+    "actionInitial": {
+      "name": "Date and Time Date Expression",
+      "dom": {
+        "id": "user-date-1-expression",
+        "value": "",
+        "placeholder": "No Date",
+        "focused": true,
+        "expanded": "false"
+      },
+      "ax": {
+        "role": "combobox",
+        "name": "Date and Time Date Expression",
+        "value": null,
+        "description": null,
+        "nameSource": [
+          "aria-labelledby",
+          "aria-label"
+        ]
+      }
+    },
+    "actionClosedAfterEdit": {
+      "name": "Date and Time Date Expression",
+      "dom": {
+        "id": "user-date-1-expression",
+        "value": "Wed, Nov 25, 2026, 3:35 PM",
+        "placeholder": "No Date",
+        "focused": true,
+        "expanded": "false"
+      },
+      "ax": {
+        "role": "combobox",
+        "name": "Date and Time Date Expression",
+        "value": "Wed, Nov 25, 2026, 3:35 PM",
+        "description": null,
+        "nameSource": [
+          "aria-labelledby",
+          "aria-label"
+        ]
+      }
+    },
+    "composing": {
+      "name": "When Date Expression",
+      "dom": {
+        "id": "user-date-ax-session-field-when-expression",
+        "value": "tom",
+        "placeholder": "No Date",
+        "focused": true,
+        "expanded": "false"
+      },
+      "ax": {
+        "role": "combobox",
+        "name": "When Date Expression",
+        "value": "tom",
+        "description": null,
+        "nameSource": [
+          "aria-labelledby",
+          "aria-label"
+        ]
+      }
+    },
+    "compositionCommitted": {
+      "name": "When Date Expression",
+      "dom": {
+        "id": "user-date-ax-session-field-when-expression",
+        "value": "tomorrow",
+        "placeholder": "Enter date expression such as: tomorrow at 10",
+        "focused": true,
+        "expanded": "true"
+      },
+      "ax": {
+        "role": "combobox",
+        "name": "When Date Expression",
+        "value": "tomorrow",
+        "description": null,
+        "nameSource": [
+          "aria-labelledby",
+          "aria-label"
+        ]
+      }
+    },
+    "firstKey": {
+      "name": "When Date Expression",
+      "dom": {
+        "id": "user-date-ax-session-field-when-expression",
+        "value": "t",
+        "placeholder": "Enter date expression such as: tomorrow at 10",
+        "focused": true,
+        "expanded": "true"
+      },
+      "ax": {
+        "role": "combobox",
+        "name": "When Date Expression",
+        "value": "t",
+        "description": "Enter a date such as tomorrow at 10am, or choose a suggestion.",
+        "nameSource": [
+          "aria-labelledby",
+          "aria-label"
+        ]
+      }
+    },
+    "updated": {
+      "name": "When Date Expression",
+      "dom": {
+        "id": "user-date-ax-session-field-when-expression",
+        "value": "Thu, Nov 26, 2026, 10:00 AM",
+        "placeholder": "No Date",
+        "focused": true,
+        "expanded": "false"
+      },
+      "ax": {
+        "role": "combobox",
+        "name": "When Date Expression",
+        "value": "Thu, Nov 26, 2026, 10:00 AM",
+        "description": null,
+        "nameSource": [
+          "aria-labelledby",
+          "aria-label"
+        ]
+      }
+    },
+    "pendingDraft": {
+      "name": "When Date Expression",
+      "dom": {
+        "id": "user-date-ax-session-field-when-expression",
+        "value": "unrecognized draft",
+        "placeholder": "Enter date expression such as: tomorrow at 10",
+        "focused": true,
+        "expanded": "true"
+      },
+      "ax": {
+        "role": "combobox",
+        "name": "When Date Expression",
+        "value": "unrecognized draft",
+        "description": "Enter a date such as tomorrow at 10am, or choose a suggestion.",
+        "nameSource": [
+          "aria-labelledby",
+          "aria-label"
+        ]
+      }
+    },
+    "restored": {
+      "name": "When Date Expression",
+      "dom": {
+        "id": "user-date-ax-session-field-when-expression",
+        "value": "Fri, Nov 27, 2026, 4:45 PM",
+        "placeholder": "No Date",
+        "focused": true,
+        "expanded": "false"
+      },
+      "ax": {
+        "role": "combobox",
+        "name": "When Date Expression",
+        "value": "Fri, Nov 27, 2026, 4:45 PM",
+        "description": null,
+        "nameSource": [
+          "aria-labelledby",
+          "aria-label"
+        ]
+      }
+    },
+    "cleared": {
+      "name": "When Date Expression",
+      "dom": {
+        "id": "user-date-ax-session-field-when-expression",
+        "value": "",
+        "placeholder": "No Date",
+        "focused": true,
+        "expanded": "false"
+      },
+      "ax": {
+        "role": "combobox",
+        "name": "When Date Expression",
+        "value": null,
+        "description": null,
+        "nameSource": [
+          "aria-labelledby",
+          "aria-label"
+        ]
+      }
+    },
+    "dateOnlyForm": {
+      "hidden": true,
+      "disabled": true,
+      "display": "none"
+    },
+    "dateTimeForm": {
+      "hidden": false,
+      "disabled": false,
+      "display": "flex"
+    },
+    "dateOnlyAction": {
+      "hidden": true,
+      "disabled": true,
+      "display": "none"
+    }
+  },
+  "browserClosed": true,
+  "mockKeychainFirst": true,
+  "capture": {
+    "geometry": {
+      "width": 1512,
+      "height": 949,
+      "scale": 2,
+      "appearance": "dark",
+      "skin": null
+    },
+    "sha256": "e98bdfc491be27683081224d5c2e36e45cd76636183229cdf1ab260a5b3550f9",
+    "bytes": 207020
+  },
+  "submitted": [
+    {
+      "sessionId": "date-ax-session",
+      "revision": 0,
+      "eventId": "field-when",
+      "requestId": "field-request-4",
+      "kind": "fieldChanged",
+      "value": "2026-11-26T10:00:00.000Z"
+    }
+  ]
+}

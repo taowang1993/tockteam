@@ -1,0 +1,105 @@
+{
+  "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "sourcePins": {
+    "src/user-raycast-renderer.ts": "076de20c3adb4537cef7859dc664b0e157f0e5f00707125ed351df706e9fd571",
+    "src/user-raycast-date-renderer.ts": "e6a3e99dedf97840d32ccf16cf054021afb4785ec67dea8c96d5bbd66f3241f6",
+    "src/user-raycast-calendar-renderer.ts": "93fe5ff325b7c92cb36e19a27b0b695c1680c8d4210b8475ff588c232973afb9",
+    "src/launcher-user-raycast-fields.ts": "6d6f30ae5d9bb442853a8705f4ae816114daf999754c4220ac9a975b93b67e12"
+  },
+  "css": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+  "fixture": "e26675084da0c175e49248ec56633e9b89c8ec5af90d62d0d1972f81b2a32fc2",
+  "bundle": "d7fbc389bacbcd02823486fd3850b61fa2dccb893a5ddc889dfe1fc2084c5b38",
+  "headless": true,
+  "homePreserved": true,
+  "requestRefusals": [],
+  "served": [
+    "/",
+    "/launcher.css",
+    "/scene.js"
+  ],
+  "errors": [],
+  "steps": {
+    "formClosed": {
+      "name": "When Date Expression",
+      "dom": {
+        "id": "user-date-ax-session-field-when-expression",
+        "value": "",
+        "placeholder": "Wed, Nov 25, 2026, 3:35 PM",
+        "focused": true,
+        "expanded": "false"
+      },
+      "ax": {
+        "role": "combobox",
+        "name": "When Date Expression",
+        "value": null,
+        "description": null,
+        "nameSource": [
+          "aria-labelledby",
+          "aria-label"
+        ]
+      }
+    },
+    "fullDayClosed": {
+      "name": "Day Date Expression",
+      "dom": {
+        "id": "user-date-ax-session-field-day-expression",
+        "value": "",
+        "placeholder": "Mon, Nov 23, 2026",
+        "focused": false,
+        "expanded": "false"
+      },
+      "ax": {
+        "role": "combobox",
+        "name": "Day Date Expression",
+        "value": null,
+        "description": null,
+        "nameSource": [
+          "aria-labelledby",
+          "aria-label"
+        ]
+      }
+    },
+    "actionInitial": {
+      "name": "Date and Time Date Expression",
+      "dom": {
+        "id": "user-date-1-expression",
+        "value": "",
+        "placeholder": "No Date",
+        "focused": true,
+        "expanded": "false"
+      },
+      "ax": {
+        "role": "combobox",
+        "name": "Date and Time Date Expression",
+        "value": null,
+        "description": null,
+        "nameSource": [
+          "aria-labelledby",
+          "aria-label"
+        ]
+      }
+    },
+    "actionClosedAfterEdit": {
+      "name": "Date and Time Date Expression",
+      "dom": {
+        "id": "user-date-1-expression",
+        "value": "",
+        "placeholder": "Wed, Nov 25, 2026, 3:35 PM",
+        "focused": true,
+        "expanded": "false"
+      },
+      "ax": {
+        "role": "combobox",
+        "name": "Date and Time Date Expression",
+        "value": null,
+        "description": null,
+        "nameSource": [
+          "aria-labelledby",
+          "aria-label"
+        ]
+      }
+    }
+  },
+  "browserClosed": true,
+  "mockKeychainFirst": true
+}

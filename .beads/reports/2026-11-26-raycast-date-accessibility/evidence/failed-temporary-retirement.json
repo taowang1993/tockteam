@@ -1,0 +1,50 @@
+[
+  {
+    "phase": "date-accessibility-baseline",
+    "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-date-accessibility-baseline-VeYCqy/session.json",
+    "originalSha256": "adce0dbd4f92cb5dfa00ff151beaa1789efcc0b4ea0d0ee4d7b1de50926eb513",
+    "removedEmptyDirectories": 1,
+    "retainedEntries": 0,
+    "originalReceiptPreserved": true
+  },
+  {
+    "phase": "date-accessibility-baseline",
+    "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-date-accessibility-baseline-SghLZ8/session.json",
+    "originalSha256": "882e23617b93d1b115951928c7d775d66230f819986d00dc60221e72575b0735",
+    "removedEmptyDirectories": 0,
+    "retainedEntries": 50,
+    "originalReceiptPreserved": true
+  },
+  {
+    "phase": "date-selection-related",
+    "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-date-selection-related-q8ori8/session.json",
+    "originalSha256": "27d7bd75f3af5698390a8018bb4dd7f91a6792dbf24ed73f53fb0657539d357a",
+    "removedEmptyDirectories": 1,
+    "retainedEntries": 0,
+    "originalReceiptPreserved": true
+  },
+  {
+    "phase": "date-selection-types",
+    "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-date-selection-types-f3p3Rh/session.json",
+    "originalSha256": "920cd3e9178ae592b2421feaa5e334ff55c93835eb8a3971ca9716295a3b541c",
+    "removedEmptyDirectories": 1,
+    "retainedEntries": 0,
+    "originalReceiptPreserved": true
+  },
+  {
+    "phase": "date-accessibility-final",
+    "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-date-accessibility-final-VRfTDl/session.json",
+    "originalSha256": "39ca32ded4cd62b204c9d0b81b9d9758ab2dc0a38d3484460d5a521f4482c376",
+    "removedEmptyDirectories": 0,
+    "retainedEntries": 51,
+    "originalReceiptPreserved": true
+  },
+  {
+    "phase": "date-accessibility-package-readback",
+    "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-date-accessibility-package-readback-pWZqBE/session.json",
+    "originalSha256": "173505043d3b5d298e0c4f2c150369e90debd457702fdac0d1f122b544c46380",
+    "removedEmptyDirectories": 2,
+    "retainedEntries": 0,
+    "originalReceiptPreserved": true
+  }
+]
