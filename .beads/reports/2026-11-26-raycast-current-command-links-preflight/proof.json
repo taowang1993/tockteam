@@ -1,0 +1,94 @@
+{
+  "schema": "tockteam-current-command-link-preflight/v2",
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "package": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/package-result.json",
+    "bytes": 74834,
+    "sha256": "551eddc4acd43ba96e7569d1f3e3982c1dc5289901237d295ab92a95c224f84a"
+  },
+  "pair": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/current-system-command-links.noindex-0McPQk/current-command-links-ready.json",
+    "sha256": "40d123db00ce0a4f50d9da5159ff80fd13c344e5a9c7965ec3d8ce2fc21fa096"
+  },
+  "coldPrepared": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/current-system-command-links.noindex-0McPQk/cold-current/runs/cold-url-eMQdQ7/prepared.json",
+    "sha256": "fefed41253d7fe00bbcef9dc57af503be764cf9cc0bdc86de0351f8af6c047a9"
+  },
+  "warmPreflight": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/current-system-command-links.noindex-0McPQk/warm-preflight-current.json",
+    "sha256": "6b9b524b566668ac5a2b2633823db3098c4e30604b4066d1aa563d9006a56bf5"
+  },
+  "coldPrerequisite": {
+    "resultPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/current-system-command-links.noindex-0McPQk/cold-current/runs/cold-url-eMQdQ7/delivery-result.json",
+    "prepared": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/current-system-command-links.noindex-0McPQk/cold-current/runs/cold-url-eMQdQ7/prepared.json",
+      "sha256": "fefed41253d7fe00bbcef9dc57af503be764cf9cc0bdc86de0351f8af6c047a9"
+    },
+    "product": "c709d3818e9bea1d9885191fc6139d45e374dca2"
+  },
+  "signedChild": {
+    "proof": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/current-system-command-links.noindex-0McPQk/signed-child-result.json",
+      "sha256": "c1489bd5753913614973c499e157b569b7ab0556f24f9e9e6f255678187ffac1",
+      "bytes": 1831
+    },
+    "selectionPreserved": true,
+    "argumentMarker": "exact-match",
+    "childRetired": true
+  },
+  "warmReceiptRegression": {
+    "red": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/current-system-command-links.noindex-0McPQk/warm-prerequisite-red.tap",
+      "sha256": "710ed26ea014f9783ffee43dcf65eb9b2add0754499d3b2ca240f43fd2b0ae52",
+      "bytes": 2058
+    },
+    "green": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/current-system-command-links.noindex-0McPQk/warm-prerequisite-green.tap",
+      "sha256": "b74b4a2ec8b0cb30cdddd03ff2f6c6d3871b49eacad5d59f98cf3316cda7c20c"
+    },
+    "cases": 8,
+    "previousDigestRefusedCorrectReceipt": true,
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/current-system-command-links.noindex-0McPQk/bound-warm-cold-prerequisite.test.mjs",
+      "sha256": "9a9a5348be9ee591a61b6e1733f1bb15445b7ef45d8555233f5cddb5d2ad9bb8"
+    }
+  },
+  "processReceipts": {
+    "child": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-current-command-link-child-check-PDdp9l/session.json",
+      "sha256": "ae0894e82bb58ab105666f7d9c098cac0d70983f98bb54bb7f5fbb36a1b3c706",
+      "bytes": 3422
+    },
+    "cold": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-current-command-link-cold-preparation-4cpHMp/session.json",
+      "sha256": "4d7db9b462f5f0f0818a61f6e48bfca643bf49365e3c96690dcdef5b490992c4"
+    },
+    "pair": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-current-command-links-pair-preflight-UZ04uS/session.json",
+      "sha256": "1698c1f5eade1d9aa84c4f2444b5a67326bee961a3ed8f067c7131cd9e684159",
+      "bytes": 4137
+    },
+    "actors": {
+      "child": 4,
+      "cold": 13,
+      "pair": 10
+    },
+    "remaining": 0
+  },
+  "preflightInputs": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/current-system-command-links.noindex-0McPQk/current-command-link-inputs.json",
+    "sha256": "d220b6b4114fa4bbea86ebcff167ed8e35d459daafb3483a678f82b904b7c476",
+    "bytes": 3272
+  },
+  "handlerCount": 2,
+  "handlerLookupOnly": true,
+  "refusals": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/current-system-command-links.noindex-0McPQk/pair-rejection-checks.json",
+    "sha256": "4d4d4f2ba7280fdcdaed6716c20de92ed17cadb6ae924790f89fa87a918ef823"
+  },
+  "coldDeliveryObserved": false,
+  "warmDeliveryObserved": false,
+  "liveApprovalClaimed": false,
+  "wholeGoalComplete": false
+}
