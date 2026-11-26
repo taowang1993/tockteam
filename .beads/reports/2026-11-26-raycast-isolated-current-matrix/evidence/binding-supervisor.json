@@ -1,0 +1,76 @@
+{
+  "phase": "bind-isolated-current-matrix",
+  "configDigest": "aae1884f6bd1e94a48703d18e412510a72e593bd40575b5ac659b8677880f636",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/isolated-signed-matrix.noindex-kL24HP/bind-isolated-installed-matrix.mjs",
+  "workerSha256": "237ddb547767989caed0b7f56bb7a7982598c1df9ad8c0ecf804bdfae1e9c0dd",
+  "arguments": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/isolated-signed-matrix.noindex-kL24HP/verification-package.noindex-f3iS0F/package-result.json",
+    "0c8c675b0cc988e15a244f7b52cfa21875f2f34a0980f89284b0f699a79b10ef",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-verify-existing-isolated-matrix-package-isFbk7/session.json",
+    "b57917e7532ccb5bdeaf08a53a291804d032d40045e81aac5665f46f721287ea"
+  ],
+  "started": "2026-11-26T06:51:19.447Z",
+  "ended": "2026-11-26T06:51:57.383Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-bind-isolated-current-matrix-fzeKRy",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-bind-isolated-current-matrix-fzeKRy/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 70411,
+      "ppid": 70402,
+      "pgid": 70411,
+      "start": "Thu Nov 26 14:51:19 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 70416,
+      "ppid": 70411,
+      "pgid": 70411,
+      "start": "Thu Nov 26 14:51:19 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 70418,
+      "ppid": 70416,
+      "pgid": 70411,
+      "start": "Thu Nov 26 14:51:19 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 70420,
+      "ppid": 70418,
+      "pgid": 70411,
+      "start": "Thu Nov 26 14:51:19 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 70421,
+      "ppid": 70420,
+      "pgid": 70411,
+      "start": "Thu Nov 26 14:51:19 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 70426,
+      "ppid": 70411,
+      "pgid": 70411,
+      "start": "Thu Nov 26 14:51:19 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/scheme-handler-receipts.noindex-Gpfnox/scheme-handlers"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-bind-isolated-current-matrix-fzeKRy/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-bind-isolated-current-matrix-fzeKRy/stderr.log"
+}

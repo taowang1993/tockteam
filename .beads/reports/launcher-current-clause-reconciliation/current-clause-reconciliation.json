@@ -6021,6 +6021,23 @@
       },
       "observation": "The signed app exposed the selected date in Chromium accessibility, accepted timed and all-day inputs, and returned four callbacks.",
       "limit": "The outer wrapper detected a temporary default handler change. Unregistering the private app restored both handlers. Physical keyboard and spoken VoiceOver remain open."
+    },
+    "installed-current-code-isolated-matrix-c709d381": {
+      "tier": "disposable-installed-verification-bundle-with-exact-release-code",
+      "status": "verified-at-controlled-fixture-scope",
+      "sourceRevision": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+      "clauses": [
+        126,
+        127,
+        129
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-26-raycast-isolated-current-matrix/proof.json",
+        "bytes": 5566,
+        "sha256": "b6e27cb98a38513f5a496a37daa7322e7e8586485e3617ed2641f11df07f77ae"
+      },
+      "observation": "All 15 controlled command checks passed with the same application archive and executable code as the signed release. Both link handlers matched the recorded baseline.",
+      "limit": "The test app used a separate identifier and omitted URL declarations. VS Code retained the application lookup warning. Native, human and final release acceptance remain open."
     }
   },
   "clauses": [
@@ -15438,7 +15455,8 @@
           "current-seven-guarded",
           "current-color-menu",
           "current-notion-default",
-          "current-bundled"
+          "current-bundled",
+          "installed-current-code-isolated-matrix-c709d381"
         ]
       },
       "installed": {
@@ -15448,7 +15466,8 @@
           "current-seven-guarded",
           "current-color-menu",
           "current-notion-default",
-          "current-bundled"
+          "current-bundled",
+          "installed-current-code-isolated-matrix-c709d381"
         ]
       },
       "otherReceipts": [
@@ -15504,7 +15523,8 @@
           "current-seven-guarded",
           "current-color-menu",
           "current-notion-default",
-          "current-bundled"
+          "current-bundled",
+          "installed-current-code-isolated-matrix-c709d381"
         ]
       },
       "installed": {
@@ -15514,7 +15534,8 @@
           "current-seven-guarded",
           "current-color-menu",
           "current-notion-default",
-          "current-bundled"
+          "current-bundled",
+          "installed-current-code-isolated-matrix-c709d381"
         ]
       },
       "otherReceipts": [
@@ -15640,7 +15661,8 @@
           "current-color-menu",
           "current-notion-default",
           "current-bundled",
-          "installed-search-composition-and-detail-bf68"
+          "installed-search-composition-and-detail-bf68",
+          "installed-current-code-isolated-matrix-c709d381"
         ]
       },
       "installed": {
@@ -15651,7 +15673,8 @@
           "current-color-menu",
           "current-notion-default",
           "current-bundled",
-          "installed-search-composition-and-detail-bf68"
+          "installed-search-composition-and-detail-bf68",
+          "installed-current-code-isolated-matrix-c709d381"
         ]
       },
       "otherReceipts": [
@@ -19303,6 +19326,21 @@
       "appQuit": true,
       "defaultHandlersRestored": true,
       "outerExit": 1
+    },
+    "c709ControlledInstalledVerificationBundle": {
+      "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+      "proof": {
+        "path": ".beads/reports/2026-11-26-raycast-isolated-current-matrix/proof.json",
+        "bytes": 5566,
+        "sha256": "b6e27cb98a38513f5a496a37daa7322e7e8586485e3617ed2641f11df07f77ae"
+      },
+      "scenes": 4,
+      "commands": 15,
+      "normalQuits": 5,
+      "processesRetired": 800,
+      "profilesRemoved": 4,
+      "releaseIdentityExercised": false,
+      "defaultHandlersMatched": true
     }
   },
   "currentSignedSourceVerification": {

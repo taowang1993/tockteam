@@ -1,0 +1,57 @@
+{
+  "phase": "verify-existing-isolated-matrix-package",
+  "configDigest": "5eed800a46e58e2cbedf9133ef91e30ff1e048192f0d6d63282582584e68fb78",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/isolated-signed-matrix.noindex-kL24HP/verify-existing-isolated-matrix-package.mjs",
+  "workerSha256": "c343ec90ddad076fa0ee646167f9307af294b0f8bfb44d5295a099795ef0b82f",
+  "arguments": [],
+  "started": "2026-11-26T06:46:28.846Z",
+  "ended": "2026-11-26T06:47:57.824Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-verify-existing-isolated-matrix-package-isFbk7",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-verify-existing-isolated-matrix-package-isFbk7/tmp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 4,
+  "actors": [
+    {
+      "pid": 69553,
+      "ppid": 69544,
+      "pgid": 69553,
+      "start": "Thu Nov 26 14:46:28 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 69560,
+      "ppid": 69553,
+      "pgid": 69553,
+      "start": "Thu Nov 26 14:46:28 2026",
+      "program": "(codesign)"
+    },
+    {
+      "pid": 69682,
+      "ppid": 69553,
+      "pgid": 69553,
+      "start": "Thu Nov 26 14:46:43 2026",
+      "program": "/bin/sh"
+    },
+    {
+      "pid": 69683,
+      "ppid": 69682,
+      "pgid": 69553,
+      "start": "Thu Nov 26 14:46:43 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-verify-existing-isolated-matrix-package-isFbk7/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-verify-existing-isolated-matrix-package-isFbk7/stderr.log"
+}

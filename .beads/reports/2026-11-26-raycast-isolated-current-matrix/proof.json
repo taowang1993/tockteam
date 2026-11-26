@@ -1,0 +1,147 @@
+{
+  "schema": "tockteam-controlled-installed-matrix-current-code/v1",
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "signedRelease": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/package-result.json",
+    "bytes": 74834,
+    "sha256": "551eddc4acd43ba96e7569d1f3e3982c1dc5289901237d295ab92a95c224f84a"
+  },
+  "verificationPackage": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/isolated-signed-matrix.noindex-kL24HP/verification-package.noindex-f3iS0F/package-result.json",
+    "sha256": "0c8c675b0cc988e15a244f7b52cfa21875f2f34a0980f89284b0f699a79b10ef",
+    "bytes": 5466
+  },
+  "archive": "84e7906b8e277e14784e72ad0be176a0577a0e4bdd08dcce9c838c0531d0bb18",
+  "bundle": "77fd14106c12d9018535b5786ec3fd8cee66dc3cf8043e43154e6f038579bc68",
+  "separatelySignedVerificationBundle": true,
+  "releaseIdentityExercised": false,
+  "bundledCommands": 3,
+  "reviewedCommands": 12,
+  "reviewedBuilds": 9,
+  "caseCount": 15,
+  "installations": 4,
+  "normalQuits": 5,
+  "processesRetired": 800,
+  "profilesRemoved": 4,
+  "testAppRemoved": true,
+  "defaultHandlersMatchedAtRecordedChecks": true,
+  "whileRunningObservations": 5,
+  "clauses": [
+    126,
+    127,
+    129
+  ],
+  "visualReadback": {
+    "verifiedImages": 7,
+    "geometry": [
+      1512,
+      949,
+      2
+    ],
+    "dark": true,
+    "emulated": true
+  },
+  "knownQualifiedResult": {
+    "command": "visual-studio-code-recent-projects/index",
+    "rendered": "Fixture Project",
+    "warning": "Application lookup is no longer current"
+  },
+  "coldAndWarmSystemLinksVerified": false,
+  "liveProviderVerified": false,
+  "physicalKeyboardAndVoiceOverVerified": false,
+  "finalReleaseAcceptance": false,
+  "evidence": {
+    "report.md": {
+      "bytes": 4397,
+      "sha256": "9db2a3ddddd813ae789c5968f38eb9f498f9d126ad9aee08d5e9b69789e5e6f5"
+    },
+    "evidence/verified-matrix.json": {
+      "bytes": 16723,
+      "sha256": "00361d6aa2712133efeb7b4c88b3f32d9055e9a6021576a35eb51f1bf6854c55"
+    },
+    "evidence/installed-sequence.json": {
+      "bytes": 9649,
+      "sha256": "5f7e3afdfbc63d8b1e645545def0067051feb413d0054b8fc94d899bc34a2f14"
+    },
+    "evidence/admission.json": {
+      "bytes": 11742,
+      "sha256": "2d7637504f90513341e3253909c7e4d9a0d3d65f65a68589040987ddcda24073"
+    },
+    "evidence/verification-bundle.json": {
+      "bytes": 5466,
+      "sha256": "0c8c675b0cc988e15a244f7b52cfa21875f2f34a0980f89284b0f699a79b10ef"
+    },
+    "images/packaged-bundled-google-translate.png": {
+      "bytes": 458879,
+      "sha256": "2806844e07da245f36fa5bafa582fae03549fecb6c014a08e8b3e35023474846"
+    },
+    "images/packaged-bundled-kaomoji.png": {
+      "bytes": 460312,
+      "sha256": "8ea566a8a53b59dd0f659ddc7fafaca67bf38ea3ca72d8819d5e822748e3b6f2"
+    },
+    "images/packaged-bundled-can-i-use.png": {
+      "bytes": 706692,
+      "sha256": "4beb26dcc3fa8e20dea2f7d34b9b80e88527f84924cb1366f8937f2dfbc247fe"
+    },
+    "evidence/bundled-result.json": {
+      "bytes": 77073,
+      "sha256": "e0d0ba94cd1351699e4287398b9748357fa7e150178ccf78fb5d00b0a0c45b87"
+    },
+    "evidence/bundled-supervisor.json": {
+      "bytes": 43002,
+      "sha256": "d5e3d7f9d7b196ebda7fd2027aac3f7145c6d2176fffe791543e221b613568a5"
+    },
+    "images/reviewed-google-chrome.png": {
+      "bytes": 440543,
+      "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14"
+    },
+    "images/reviewed-google-translate.png": {
+      "bytes": 478350,
+      "sha256": "b384c4c1a7750ed78bf8db3d64875ed9a4faa7d619f0e440743c0b1d599e1a5b"
+    },
+    "images/reviewed-kill-process.png": {
+      "bytes": 444190,
+      "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f"
+    },
+    "images/reviewed-visual-studio-code-recent-projects.png": {
+      "bytes": 471432,
+      "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5"
+    },
+    "evidence/views-result.json": {
+      "bytes": 58891,
+      "sha256": "9a210b6cd5fedf851beefe8260cdaeb1402cf147a535a1727bbda2c800d854d3"
+    },
+    "evidence/views-supervisor.json": {
+      "bytes": 31388,
+      "sha256": "9cef2f42e1705509f4cff73982f645864532c337379cdba9f4aaf12e173d07d0"
+    },
+    "evidence/guards-result.json": {
+      "bytes": 73030,
+      "sha256": "b6c302f1b1a16f35ed7e9e09d5cea67f741965ace3b024ae29fc94407bcf8617"
+    },
+    "evidence/guards-supervisor.json": {
+      "bytes": 30765,
+      "sha256": "ce8c0a8d213f918116cca1a637e5baea7ee01f42f09af80035f96f358089489a"
+    },
+    "evidence/color-result.json": {
+      "bytes": 33591,
+      "sha256": "b64a1948fa61d51fae90060273d8bbaea668a5d458b04e4e31344091a75a6a41"
+    },
+    "evidence/color-supervisor.json": {
+      "bytes": 28772,
+      "sha256": "7eea0c61517bc58f74f6611ccb9f4590a828787cc07bf14ac0ea5c3a2a25cff6"
+    },
+    "evidence/original-preparation.json": {
+      "bytes": 2777,
+      "sha256": "f75fa587d73c70146513c71f7bf6d7e9c5e72a8dbf937001623fb903176453bb"
+    },
+    "evidence/verified-preparation.json": {
+      "bytes": 2532,
+      "sha256": "b57917e7532ccb5bdeaf08a53a291804d032d40045e81aac5665f46f721287ea"
+    },
+    "evidence/binding-supervisor.json": {
+      "bytes": 3740,
+      "sha256": "29e663cf1ee11a16c8dc4c9ae03870564ab59a35de30d94ffbd6473ee1debfe9"
+    }
+  }
+}

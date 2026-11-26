@@ -1,0 +1,71 @@
+{
+  "phase": "prepare-isolated-current-matrix-package",
+  "configDigest": "28e9cbbd1f0d3a03e69fb79e859de344432abec966e7a003f9b9d2167109445a",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/isolated-signed-matrix.noindex-kL24HP/prepare-isolated-matrix-package.mjs",
+  "workerSha256": "5e362128ce4c8fc59dda114870ab3362023bdaa56565a119878a990b323ea28a",
+  "arguments": [],
+  "started": "2026-11-26T06:39:59.264Z",
+  "ended": "2026-11-26T06:43:18.759Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-prepare-isolated-current-matrix-package-dR0o7L",
+  "homePreserved": true,
+  "privateTmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-prepare-isolated-current-matrix-package-dR0o7L/tmp",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 67706,
+      "ppid": 67697,
+      "pgid": 67706,
+      "start": "Thu Nov 26 14:39:59 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 67710,
+      "ppid": 67706,
+      "pgid": 67706,
+      "start": "Thu Nov 26 14:39:59 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 68222,
+      "ppid": 67706,
+      "pgid": 67706,
+      "start": "Thu Nov 26 14:40:57 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 68659,
+      "ppid": 67706,
+      "pgid": 67706,
+      "start": "Thu Nov 26 14:41:48 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 68785,
+      "ppid": 67706,
+      "pgid": 67706,
+      "start": "Thu Nov 26 14:42:03 2026",
+      "program": "/bin/sh"
+    },
+    {
+      "pid": 68786,
+      "ppid": 68785,
+      "pgid": 67706,
+      "start": "Thu Nov 26 14:42:03 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-prepare-isolated-current-matrix-package-dR0o7L/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-prepare-isolated-current-matrix-package-dR0o7L/stderr.log"
+}
