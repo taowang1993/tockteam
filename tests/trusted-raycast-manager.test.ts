@@ -9,7 +9,7 @@ import { TrustedRaycastManager } from '../src/trusted-raycast-manager.ts'
 import { trackOwnedChild } from '../src/user-raycast-process.ts'
 // @ts-expect-error Build helper is JavaScript.
 import { buildTrustedRaycast } from '../scripts/trusted-raycast-build.mjs'
-import { createTrustedRaycastLineReader, TRUSTED_RAYCAST_INPUT_FRAME_BYTES, isTrustedRaycastViewEvent, KAOMOJI_PREFERENCE_DEFAULTS, parseTrustedRaycastChildMessage, type TrustedRaycastViewMessage } from '../src/trusted-raycast-contract.ts'
+import { createTrustedRaycastLineReader, TRUSTED_RAYCAST_INPUT_FRAME_BYTES, TRUSTED_RAYCAST_PREFERENCE_DEFAULTS, isTrustedRaycastViewEvent, KAOMOJI_PREFERENCE_DEFAULTS, parseTrustedRaycastChildMessage, type TrustedRaycastViewMessage } from '../src/trusted-raycast-contract.ts'
 import { observeTrustedRaycastChildren } from './fixtures/trusted-raycast-child-retirement.ts'
 
 test('child framing admits split and coalesced messages but rejects oversized individual frames', () => {
@@ -126,7 +126,7 @@ test('configured unchanged component translates interactive input and revokes ow
   const manager = new TrustedRaycastManager({ runtimeDir: join(work, 'trusted-raycast'), nodePath: process.execPath, onMessage: (_, message) => messages.push(message), onError: (_, error) => errors.push(error.message) })
   try {
     await buildTrustedRaycast(work, artifact)
-    await manager.start({ webContentsId: 1 }, { extensionId: 'google-translate' as const, sessionId: 'test', generation: '1', command: 'translate', preferences: {} })
+    await manager.start({ webContentsId: 1 }, { extensionId: 'google-translate' as const, sessionId: 'test', generation: '1', command: 'translate', preferences: { ...TRUSTED_RAYCAST_PREFERENCE_DEFAULTS, lang1: 'zh-CN', autoInput: false } })
     assert.equal(messages[0]?.type, 'ready')
     const latest = messages.at(-1)!
     const event = { extensionId: 'google-translate' as const, sessionId: 'test', generation: '1', revision: latest.revision, eventId: latest.root!.props.searchEventId as string, kind: 'searchChanged' as const, value: 'TockTeam compatibility tracer: hello world' }

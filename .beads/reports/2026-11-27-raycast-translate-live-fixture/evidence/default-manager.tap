@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: child framing admits split and coalesced messages but rejects oversized individual frames
+ok 1 - child framing admits split and coalesced messages but rejects oversized individual frames
+  ---
+  duration_ms: 1.05525
+  type: 'test'
+  ...
+# Subtest: manager child admission fails closed before accepting wrong identity, stale or malformed output
+ok 2 - manager child admission fails closed before accepting wrong identity, stale or malformed output
+  ---
+  duration_ms: 0.677667
+  type: 'test'
+  ...
+# Subtest: manager has no default artifact fallback and rejects events without a live owner
+ok 3 - manager has no default artifact fallback and rejects events without a live owner
+  ---
+  duration_ms: 0.583458
+  type: 'test'
+  ...
+# Subtest: one global manager forbids preview while any trusted extension child is active
+ok 4 - one global manager forbids preview while any trusted extension child is active
+  ---
+  duration_ms: 1.015833
+  type: 'test'
+  ...
+# Subtest: install-store runtime resolution fails closed before any child can load
+ok 5 - install-store runtime resolution fails closed before any child can load
+  ---
+  duration_ms: 0.183125
+  type: 'test'
+  ...
+# Subtest: reviewed child accepts maximum escaped search input without closing its session
+ok 6 - reviewed child accepts maximum escaped search input without closing its session
+  ---
+  duration_ms: 214.884084
+  type: 'test'
+  ...
+# Retired trusted command child: 49975
+# Removed owned trusted fixture: /Users/taowang/Documents/Codex/2026-10-31/read/work/translate-live-fixture-repair.noindex-ZoUTjO/corrected-manager-wwHDNc/tmp/raycast-input-bound-Lhlhj8
+# Subtest: configured unchanged component translates interactive input and revokes owner
+ok 7 - configured unchanged component translates interactive input and revokes owner # SKIP set TRUSTED_RAYCAST_ARTIFACT_TAR for real Google integration
+  ---
+  duration_ms: 0.201125
+  type: 'test'
+  ...
+# Subtest: configured isolated preview boots the staged runtime to first readiness and tears down cleanly
+ok 8 - configured isolated preview boots the staged runtime to first readiness and tears down cleanly # SKIP set TRUSTED_RAYCAST_ARTIFACT_TAR for the real preview boot
+  ---
+  duration_ms: 0.072167
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 293.030666

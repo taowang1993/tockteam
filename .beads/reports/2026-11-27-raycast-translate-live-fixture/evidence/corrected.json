@@ -1,0 +1,63 @@
+{
+  "schema": "tockteam-translate-fixture-diagnosis/v1",
+  "role": "configured",
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "originalSha256": "277254eae612704b7a642be7f1bef5e0966a244e7131ca9ecd63cbd9fd0b8b6a",
+  "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+  "inventory": {
+    "count": 786,
+    "treeListingSha256": "eb833837d566db0fc8a650b16ce87f6c5d6d08a9fbe0a15adc7c839d616c9f0b"
+  },
+  "case": "configured unchanged component translates interactive input and revokes owner",
+  "started": "2026-11-26T23:56:29.697Z",
+  "ended": "2026-11-26T23:56:31.479Z",
+  "fixtureSha256": "944b94d9fd364a5c5ef5f04b0b7fc9e6906e0edbb8483b361174b34a79b2b851",
+  "networkPolicy": "(version 1) (allow default) (deny network*)",
+  "deterministicProvider": true,
+  "usedLiveNetwork": false,
+  "usedRealClipboard": false,
+  "openedApps": false,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "outcome": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "ownedGroupRetired": true,
+  "ownedScratchRemoved": true,
+  "retirementError": null,
+  "expectedAssertion": false,
+  "targetLanguage": "zh-CN",
+  "requests": [
+    {
+      "path": "/",
+      "kind": "token"
+    },
+    {
+      "path": "/translate_a/single",
+      "kind": "initial",
+      "from": "auto",
+      "to": "zh-CN"
+    },
+    {
+      "path": "/translate_a/single",
+      "kind": "reverse",
+      "from": "zh-CN",
+      "to": "en"
+    }
+  ],
+  "expectedResultVerified": true,
+  "tap": {
+    "bytes": 348,
+    "sha256": "84aed9aa3b7c18e8a4d8f17d1f123bae222ec35e67f74e91b657e7218a18241c"
+  },
+  "stderrBytes": 0
+}

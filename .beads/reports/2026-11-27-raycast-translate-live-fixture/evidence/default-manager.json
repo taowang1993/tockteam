@@ -1,0 +1,36 @@
+{
+  "schema": "tockteam-translate-fixture-default-suite/v1",
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "input": "tests/trusted-raycast-manager.test.ts",
+  "file": "/Users/taowang/Documents/Codex/2026-10-31/read/work/translate-live-fixture-repair.noindex-ZoUTjO/corrected-manager-wwHDNc/overlay/tests/trusted-raycast-manager.test.ts",
+  "archivedSourceSha256": "277254eae612704b7a642be7f1bef5e0966a244e7131ca9ecd63cbd9fd0b8b6a",
+  "changedFileSha256": "79e243d2534c30cdc3f307a6bf975c77781bd29f46de54d25b93676b07c07942",
+  "inventory": {
+    "count": 786,
+    "treeListingSha256": "b3f2a1e65f6ec0153155578cb7e2fa6cc74bd66d4d7055c46fa4b79edf4aebea"
+  },
+  "scope": "No live provider environment. Six existing manager cases and both opt-in guards.",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "retirementError": null,
+  "ownedGroupRetired": true,
+  "scratchRemoved": true,
+  "exactSkip": true,
+  "counts": {
+    "tests": 8,
+    "pass": 6,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 2,
+    "todo": 0
+  },
+  "tap": {
+    "sha256": "356941a74e26b2e42163099759913c6cb65dacf5352a66dcace83e09b242ed60",
+    "bytes": 2373
+  },
+  "passed": true
+}

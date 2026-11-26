@@ -1,0 +1,81 @@
+{
+  "schema": "tockteam-translate-provider-test-fixture/v1",
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "parent": "c8bbb2c26f7c91766184a7da39c8a0810b9d517d",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "test": "tests/trusted-raycast-manager.test.ts",
+  "case": "configured unchanged component translates interactive input and revokes owner",
+  "original": {
+    "path": "tests/trusted-raycast-manager.test.ts",
+    "sha256": "277254eae612704b7a642be7f1bef5e0966a244e7131ca9ecd63cbd9fd0b8b6a",
+    "bytes": 14012
+  },
+  "corrected": {
+    "path": "tests/trusted-raycast-manager.test.ts",
+    "sha256": "79e243d2534c30cdc3f307a6bf975c77781bd29f46de54d25b93676b07c07942",
+    "bytes": 14123
+  },
+  "originalAssertionLine": 34,
+  "originalAssertionMatched": true,
+  "productionTreeChanges": 0,
+  "changes": {
+    "language": "zh-CN",
+    "autoInput": false
+  },
+  "providerAuthorizationRequired": true,
+  "originalMockOutcome": "failed Chinese-output assertion after an English response",
+  "correctedMockOutcome": "passed",
+  "defaultManagerCounts": {
+    "tests": 8,
+    "pass": 6,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 2,
+    "todo": 0
+  },
+  "liveGoogleVerified": false,
+  "originalSourceCoverage": {
+    "passed": 7654,
+    "skipped": 11,
+    "heldFiles": 3
+  },
+  "sourceCoverage": {
+    "path": ".beads/reports/2026-11-27-raycast-kaomoji-source-proof/proof.json",
+    "sha256": "3e99425ee4233e58d7580352d447b556510431ee47af84b88b04683a58d9dd5a",
+    "bytes": 2928
+  },
+  "finalReleaseAcceptance": false,
+  "wholeGoalComplete": false,
+  "files": {
+    "evidence/original.tap": {
+      "path": ".beads/reports/2026-11-27-raycast-translate-live-fixture/evidence/original.tap",
+      "sha256": "c5fa1a3483422d5a0dccb5d03e90413748dfe4ae45e1251ad6e56ca01eaa235f",
+      "bytes": 988
+    },
+    "evidence/original.json": {
+      "path": ".beads/reports/2026-11-27-raycast-translate-live-fixture/evidence/original.json",
+      "sha256": "2142394b3364a6cf0f0d96c5b3191c6a1322927a2f73c7e476017b0efdc54912",
+      "bytes": 1714
+    },
+    "evidence/corrected.tap": {
+      "path": ".beads/reports/2026-11-27-raycast-translate-live-fixture/evidence/corrected.tap",
+      "sha256": "84aed9aa3b7c18e8a4d8f17d1f123bae222ec35e67f74e91b657e7218a18241c",
+      "bytes": 348
+    },
+    "evidence/corrected.json": {
+      "path": ".beads/reports/2026-11-27-raycast-translate-live-fixture/evidence/corrected.json",
+      "sha256": "2015ea5e8bfa957f05dba317a295e52e1aaf50c57b3bfb011ca33017f1f83880",
+      "bytes": 1724
+    },
+    "evidence/default-manager.tap": {
+      "path": ".beads/reports/2026-11-27-raycast-translate-live-fixture/evidence/default-manager.tap",
+      "sha256": "356941a74e26b2e42163099759913c6cb65dacf5352a66dcace83e09b242ed60",
+      "bytes": 2373
+    },
+    "evidence/default-manager.json": {
+      "path": ".beads/reports/2026-11-27-raycast-translate-live-fixture/evidence/default-manager.json",
+      "sha256": "4ab56e390e96edf59221812cc011cac444fd5efb318f33eeb4ca21d694e65379",
+      "bytes": 1218
+    }
+  }
+}

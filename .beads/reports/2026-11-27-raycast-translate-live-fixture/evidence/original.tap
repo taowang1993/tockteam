@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: configured unchanged component translates interactive input and revokes owner
+not ok 1 - configured unchanged component translates interactive input and revokes owner
+  ---
+  duration_ms: 17315.360375
+  type: 'test'
+  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/translate-live-fixture-repair.noindex-ZoUTjO/original-G46LjL/interactive-case.test.ts:16:1'
+  failureType: 'testCodeFailure'
+  error: '[]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/translate-live-fixture-repair.noindex-ZoUTjO/original-G46LjL/interactive-case.test.ts:34:12)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17397.189417
