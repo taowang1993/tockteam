@@ -1,0 +1,224 @@
+{
+  "schema": "tockteam-current-keyboard-operator-preparation/v1",
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "package": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/package-result.json",
+    "sha256": "551eddc4acd43ba96e7569d1f3e3982c1dc5289901237d295ab92a95c224f84a",
+    "bytes": 74834
+  },
+  "keyboard": {
+    "stage": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/keyboard-stage/verified-stage.json",
+      "bytes": 7061,
+      "sha256": "e7bbdfff7b37af48d087ff0e25617b7d34257b9bc25ed9a1a852625dfe422847"
+    },
+    "manifest": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-YgrfHy/transition.noindex/prepared-keyboard-session.json",
+      "sha256": "a823b119b9ee3299b52f429aa3410e2974e80d8cce25d9e639055066d427843b"
+    },
+    "guide": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-operator-session-current.noindex-bVqK4h/keyboard-and-voiceover-current.md",
+      "sha256": "b0b4cf7af728c7d0c161ac36c5db1c96e2c3a1fb9629ee321b1ec470f6aeeb81",
+      "bytes": 2259
+    },
+    "display": "OpenDisplay — iPad",
+    "config": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-operator-session-current.noindex-bVqK4h/keyboard-live-config-verified-guide.json",
+      "sha256": "d82b75ad5d3daa356511a94e41b20cb47d2ac607b982ae279a37fe864b0288ef",
+      "bytes": 3469
+    },
+    "supervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-operator-session-current.noindex-bVqK4h/supervise-keyboard-with-verified-guide.mjs",
+      "sha256": "6c48f575d3e809733698fa33d66ef8b54ec5e848f6efc37ae4a414a1f5479652",
+      "bytes": 14000
+    },
+    "approval": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-operator-session-current.noindex-bVqK4h/keyboard-operator-approval.mjs",
+      "sha256": "397b079e0df89a6724eae183a2f92916ee3aa8158baf68d0ed438ada5739880b",
+      "bytes": 1733
+    },
+    "probe": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-current-signed-keyboard-guide-file-check-NTomGT/stdout.log",
+      "sha256": "6f7dac82481c4a998e7f1d055fa7637cf98847f81689dc85d667b004bb2a8846",
+      "bytes": 1798,
+      "result": {
+        "phase": "keyboard-current-file-only",
+        "config": "d82b75ad5d3daa356511a94e41b20cb47d2ac607b982ae279a37fe864b0288ef",
+        "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+        "stage": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/keyboard-stage/verified-stage.json",
+          "bytes": 7061,
+          "sha256": "e7bbdfff7b37af48d087ff0e25617b7d34257b9bc25ed9a1a852625dfe422847"
+        },
+        "manifest": {
+          "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-YgrfHy/transition.noindex/prepared-keyboard-session.json",
+          "sha256": "a823b119b9ee3299b52f429aa3410e2974e80d8cce25d9e639055066d427843b"
+        },
+        "guide": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-operator-session-current.noindex-bVqK4h/keyboard-and-voiceover-current.md",
+          "sha256": "b0b4cf7af728c7d0c161ac36c5db1c96e2c3a1fb9629ee321b1ec470f6aeeb81",
+          "bytes": 2259
+        },
+        "originalGuide": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/keyboard-stage/keyboard-and-voiceover-date.md",
+          "bytes": 2204,
+          "sha256": "947293f8afef8c6a10a207261c87ed8dceacfe04b32dd5a6d1d0396b30646dbf"
+        },
+        "guideMatchesStagedFormDate": true,
+        "display": "OpenDisplay — iPad",
+        "originalStageSignatureVerified": true,
+        "protectedFiles": 17846,
+        "fixtureIdentityPreserved": true,
+        "appSpawned": false,
+        "copyClaimed": false,
+        "foregroundApprovalClaimed": false,
+        "physicalKeyboardObserved": false,
+        "spokenVoiceOverObserved": false
+      }
+    },
+    "process": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-current-signed-keyboard-guide-file-check-NTomGT/session.json",
+      "sha256": "2c6a0f48dabe6a6ccdc8cc49732f079bd8e882645143b6ac88b523a045c40feb",
+      "observed": 5,
+      "remaining": 0
+    },
+    "guardTests": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-operator-session-current.noindex-bVqK4h/approval-guard-tests.tap",
+      "sha256": "b19eef61229cc9320b4b7bd21ce3c871461fb716fea5125d74e8b5e03da19f8f",
+      "bytes": 834
+    },
+    "guardRejections": {
+      "missingApproval": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-operator-session-current.noindex-bVqK4h/current-missing-approval.log",
+        "sha256": "20ee6abe960baa872544daf68e5710c11e09f616723e729266867646cdfc58d9",
+        "bytes": 803
+      },
+      "previousConfiguration": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-operator-session-current.noindex-bVqK4h/current-stale-config.log",
+        "sha256": "00116f9107b5af25cd5f97eed21003d1341443e67f2bcc071dbbdb8db4c5667c",
+        "bytes": 1074
+      }
+    },
+    "protectedFiles": 17846,
+    "guideCorrection": {
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/keyboard-stage/keyboard-and-voiceover-date.md",
+        "bytes": 2204,
+        "sha256": "947293f8afef8c6a10a207261c87ed8dceacfe04b32dd5a6d1d0396b30646dbf"
+      },
+      "formerLabel": "When",
+      "stagedLabel": "Form Date",
+      "allDayStepExplicit": true
+    }
+  },
+  "preferences": {
+    "ready": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/preferences-fallback-current-corrected.noindex-kTg4P2/preferences-fallback-prepared-current.json",
+      "sha256": "f6b0ce2ba583c4af3dfd62b13e0e83d2e6a9d32103e47612d6615e6a1c2516fb",
+      "bytes": 6053
+    },
+    "preflight": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/preferences-fallback-current-corrected.noindex-kTg4P2/current-input-file-preflight.json",
+      "sha256": "9a873f840ceccbbbbe02dec630826e54bfe147947557040baf6742174c1e1d83",
+      "bytes": 3552
+    },
+    "guard": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/preferences-fallback-current-corrected.noindex-kTg4P2/case-foreground-requires-interactive-approval.json",
+      "sha256": "11f1605b086133d5c54a35c552177d276ba194eeadf5421f11774b64e3ef959a",
+      "bytes": 182
+    },
+    "guide": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/keyboard-preferences-fallback-current.noindex-FbaLzG/operator-guide.md",
+      "sha256": "3e677a207d06b0fcf68a68e4798041877d193754d210acc8a4d4836ad55717f3",
+      "bytes": 1197
+    },
+    "runner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/preferences-fallback-current-corrected.noindex-kTg4P2/run-preferences-and-fallback-c709.mjs",
+      "sha256": "1c8a6e6d6cafaa80d4a9324c8ea873634c14875e2f33a1023bd418e08a8a98fd",
+      "bytes": 69612
+    },
+    "installation": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/preferences-fallback-current-corrected.noindex-kTg4P2/installation-preferences-fallback.json",
+      "sha256": "1c8554dbf5d2d0544eaf2f928008c49a0fcf13954a7297d74adfe2baef090a3e",
+      "bytes": 467
+    },
+    "process": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-current-signed-preferences-fallback-corrected-nbLqym/session.json",
+      "sha256": "40fd887968a73f52c98d9366a8c45732a65305f3f05dc4f42193ca677bbc906f",
+      "bytes": 3561,
+      "observed": 9,
+      "remaining": 0
+    },
+    "currentArchiveAdapter": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/current-system-command-links.noindex-0McPQk/read-current-signed-command-link-package.mjs",
+      "sha256": "89ab658fb28c5304da6541d7d7916069d593cfbd9ebc354c86168276793483f9",
+      "bytes": 3565
+    },
+    "priorFailedKit": {
+      "process": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-current-signed-preferences-fallback-jO2ejS/session.json",
+        "sha256": "c17a4ff5519cb198e376d0cba39b55471da14896c3ad04f0e29a82a1e8953427"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-current-signed-preferences-fallback-jO2ejS/stderr.log",
+        "sha256": "352326b678e28c9ae2acc4c4fa2ec5614eaaa396448b9ae620ce90f008db574a",
+        "bytes": 471
+      },
+      "reason": "Earlier archived reader rejected c709",
+      "retired": true
+    },
+    "fixtureCount": 6
+  },
+  "coverage": {
+    "keyboard": [
+      {
+        "issue": "8.3.5",
+        "observations": "Select Green with keys and filter Tags. Add Blue and remove Red. Verify the exact callbacks and spoken picker labels."
+      },
+      {
+        "issue": "8.9.31",
+        "observations": "Open Actions, filter and activate Record Search Choice by keyboard. Confirm focus on the invoking action after Cancel."
+      },
+      {
+        "issue": "8.2.15",
+        "observations": "Hear the confirmation, toggle Do Not Show This Message Again, dismiss, and verify the remembered choice."
+      },
+      {
+        "issue": "8.3.6.5",
+        "observations": "Submit a full-day Form date and a timed midnight Action date. Verify the recorded modes and spoken value."
+      },
+      {
+        "issue": "8.3.6.6",
+        "observations": "Use the native calendar and date suggestions with physical keys. Record the spoken dates and focus after Escape or Cancel."
+      }
+    ],
+    "preferences": [
+      {
+        "issue": "8.2.18",
+        "observations": "Hear the preference chooser labels, traverse by keyboard, cancel the file chooser, and verify returning focus and the retained draft."
+      },
+      {
+        "issue": "8.2.20",
+        "observations": "Open both command-initiated preferences dialogs. Verify their initial announcements and focus on dismissal."
+      },
+      {
+        "issue": "8.13.9.1",
+        "observations": "Select the saved fallback by keyboard. Verify its spoken label, precise query and argument, and one command callback."
+      }
+    ],
+    "separate": [
+      {
+        "issue": "8.14.2.1",
+        "observations": "Verify native menu popup, tracking, keyboard behavior, spoken VoiceOver, visual evidence, and complete exit in its dedicated operator check."
+      }
+    ]
+  },
+  "actualPhysicalKeyboardObserved": false,
+  "actualSpokenVoiceOverObserved": false,
+  "appLaunched": false,
+  "approvalUsed": false,
+  "unfinishedLeaves": 15,
+  "unfinishedRecords": 23,
+  "wholeGoalComplete": false
+}
