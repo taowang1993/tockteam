@@ -1,0 +1,1044 @@
+{
+  "startedAt": "2026-11-26T06:08:19.019Z",
+  "sourceRevision": "e1d769e2272787424498f895c0530846eecdad81",
+  "root": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "packageProof": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/package-result.json",
+    "sha256": "551eddc4acd43ba96e7569d1f3e3982c1dc5289901237d295ab92a95c224f84a",
+    "sourceAsar": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "84e7906b8e277e14784e72ad0be176a0577a0e4bdd08dcce9c838c0531d0bb18",
+    "nativePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "9598d5fb65042873a598138683f22677fa1365d8518fef3dac4ef5cab9aac364",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102503858
+    }
+  },
+  "systemUrlPermissionOnly": false,
+  "storageOnly": false,
+  "imageOnly": false,
+  "nativeOnly": false,
+  "iconEditorOnly": false,
+  "artworkOnly": false,
+  "nativeSVGArtworkOnly": false,
+  "nativeOwnerOnly": false,
+  "nativeQuitOnly": false,
+  "ownedFilePickerOnly": false,
+  "keyboardSessionOnly": false,
+  "confirmationCancelOnly": false,
+  "confirmationPrimaryOnly": false,
+  "sessions": [
+    {
+      "index": 1,
+      "rootPid": 64926,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--inspect-brk=127.0.0.1:0",
+        "--lang=en-US",
+        "--no-proxy-server",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=58790",
+        "--user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/user-data",
+        "--tockteam-launcher-packaged-smoke"
+      ],
+      "launchTiming": {
+        "spawnedAt": "2026-11-26T06:08:29.000Z",
+        "focusReadyAfterMs": 19787,
+        "requestedReadyTimeoutMs": 60000
+      },
+      "placementPath": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/placement-1.json",
+      "focus": {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "nativeLoad": {
+        "performed": false,
+        "reason": "Date controls scene"
+      },
+      "rendererListenerOwned": true,
+      "afterDateControls": {
+        "checkpoint": "after-date-controls",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "cleanQuit": true,
+      "output": "\nDebugger listening on ws://127.0.0.1:58829/e7a5ca18-24e1-46b5-b359-845e97d22e1f\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:58829/e7a5ca18-24e1-46b5-b359-845e97d22e1f\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:58790/devtools/browser/05196f0f-0f28-4138-b038-9d698df39ef7\nError occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:112361:13)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:112465:5\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\n",
+      "placement": {
+        "armedBeforeWindows": true,
+        "windows": [
+          {
+            "id": 1,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            },
+            "readyToShow": true,
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "closed": true
+          },
+          {
+            "id": 2,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 381,
+              "y": 222,
+              "width": 750,
+              "height": 475
+            },
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 381,
+                "y": 146,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 381,
+                "y": 146,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "readyToShow": true,
+            "closed": true
+          }
+        ]
+      },
+      "normalExit": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "packaged-date-expression.png",
+      "sha256": "ddc23d3bd60f0aa16cadc92848e9667d29db5822ec28300650abd430f42fc853",
+      "bytes": 477412,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nPackaged Date Proof\n\nWhen\nCalendar\nFri, Nov 27, 2026, 10:00 AM\nAll Day\nResult\n\n{\"calls\":0,\"iso\":\"ready\",\"fullDay\":false}\n\nSubmit Dates⌘ ↵\nPick a Date\nActions⌘ K"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": true
+    },
+    {
+      "file": "packaged-date-calendar.png",
+      "sha256": "8c4fa022cce33ee1d252bbb5a27ea971d115de35f4342bfda591e8a5222eae92",
+      "bytes": 550048,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nPackaged Date Proof\n\nAction Complete\n\nWhen\nCalendar\nPrevious\nNovember 2026\nNext\nSun\tMon\tTue\tWed\tThu\tFri\tSat\n1\t2\t3\t4\t5\t6\t7\n8\t9\t10\t11\t12\t13\t14\n15\t16\t17\t18\t19\t20\t21\n22\t23\t24\t25\t26\t27\t28\n29\t30\t1\t2\t3\t4\t5\n6\t7\t8\t9\t10\t11\t12\n\nArrow keys move by day or week. Page Up and Page Down change month; hold Shift to change year. Enter chooses a date; Escape closes the calendar.\n\nAll Day\nResult\n\n{\"calls\":1,\"iso\":\"2026-11-27T02:00:00.000Z\",\"fullDay\":false}\n\nSubmit Dates⌘ ↵\nPick a Date\nActions⌘ K"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": true
+    },
+    {
+      "file": "packaged-pick-date-suggestions.png",
+      "sha256": "49924697f452335f0734cb44a45dd2976fd99289fae1f27e1961f68978be7d39",
+      "bytes": 468042,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nPackaged Date Proof\n\nWhen\nCalendar\nAll Day\nResult\n\n{\"calls\":3,\"iso\":\"2026-11-26T16:00:00.000Z\",\"fullDay\":true}\n\nSubmit Dates⌘ ↵\nPick a Date\nDate and Time\nCalendar\nNo Date\nNow\nThu, Nov 26, 2026, 2:08 PM\nToday\nThu, Nov 26, 2026\nTomorrow\nFri, Nov 27, 2026\nYesterday\nWed, Nov 25, 2026\nSaturday\nSat, Nov 28, 2026\nSunday\nSun, Nov 29, 2026\nMonday\nMon, Nov 30, 2026\nTuesday\nTue, Dec 1, 2026\nAll Day\nApply Date\nClear Date\nCancel\nActions⌘ K"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": true
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "publication": false,
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-11-26T06:08:19.064Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/proof-phase-0001.json"
+    },
+    {
+      "phase": "launch-1-bundle-validation",
+      "sequence": 2,
+      "recordedAt": "2026-11-26T06:08:19.121Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/proof-phase-0002.json"
+    },
+    {
+      "phase": "launch-1-starting",
+      "sequence": 3,
+      "recordedAt": "2026-11-26T06:08:28.969Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/proof-phase-0003.json"
+    },
+    {
+      "phase": "launch-1-ready",
+      "sequence": 4,
+      "recordedAt": "2026-11-26T06:08:54.189Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/proof-phase-0004.json"
+    },
+    {
+      "phase": "date-controls-launch",
+      "sequence": 5,
+      "recordedAt": "2026-11-26T06:08:54.190Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/proof-phase-0005.json"
+    },
+    {
+      "phase": "date-controls-form-expression",
+      "sequence": 6,
+      "recordedAt": "2026-11-26T06:08:54.400Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/proof-phase-0006.json"
+    },
+    {
+      "phase": "date-controls-form-calendar",
+      "sequence": 7,
+      "recordedAt": "2026-11-26T06:08:55.618Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/proof-phase-0007.json"
+    },
+    {
+      "phase": "date-controls-pick-date",
+      "sequence": 8,
+      "recordedAt": "2026-11-26T06:08:55.937Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/proof-phase-0008.json"
+    },
+    {
+      "phase": "date-controls-back-to-search",
+      "sequence": 9,
+      "recordedAt": "2026-11-26T06:08:56.381Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/proof-phase-0009.json"
+    },
+    {
+      "phase": "launch-1-quitting",
+      "sequence": 10,
+      "recordedAt": "2026-11-26T06:08:56.564Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/proof-phase-0010.json"
+    },
+    {
+      "phase": "launch-1-stopped",
+      "sequence": 11,
+      "recordedAt": "2026-11-26T06:08:56.882Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/proof-phase-0011.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 12,
+      "recordedAt": "2026-11-26T06:08:56.942Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/proof-phase-0012.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 13,
+      "recordedAt": "2026-11-26T06:08:56.942Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/proof-phase-0013.json"
+    },
+    {
+      "phase": "cleanup-source-payload-validation",
+      "sequence": 14,
+      "recordedAt": "2026-11-26T06:08:56.987Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/proof-phase-0014.json"
+    },
+    {
+      "phase": "cleanup-source-bundle-validation",
+      "sequence": 15,
+      "recordedAt": "2026-11-26T06:08:57.002Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/proof-phase-0015.json"
+    },
+    {
+      "phase": "cleanup-protected-files",
+      "sequence": 16,
+      "recordedAt": "2026-11-26T06:09:06.853Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/proof-phase-0016.json"
+    }
+  ],
+  "dateControls": {
+    "fixtures": {
+      "installationId": "legacy",
+      "digest": "459d22e89ae9f0df66cd733f48340ca082305ee15c3a329c6140d8c585a97b6d",
+      "command": "date-controls",
+      "title": "Packaged Date Proof",
+      "extensionTitle": "Packaged Date Proof Fixture",
+      "sourceSeal": {
+        "schemaVersion": 1,
+        "sha256": "688fa0d5d437d6a2f6921cbccd549dbc846b23f9af9765c4af1992bfae7c6695",
+        "files": 2,
+        "directories": 1,
+        "symlinks": 0,
+        "bytes": 1527
+      }
+    },
+    "appearance": {
+      "id": "default-dark",
+      "activeId": null,
+      "fallbackTheme": "dark"
+    },
+    "flow": {
+      "children": [
+        "66263:Thu Nov 26 14:08:54 2026"
+      ],
+      "identity": {
+        "installationId": "legacy",
+        "digest": "459d22e89ae9f0df66cd733f48340ca082305ee15c3a329c6140d8c585a97b6d",
+        "command": "date-controls",
+        "title": "Packaged Date Proof",
+        "extensionTitle": "Packaged Date Proof Fixture",
+        "sourceSeal": {
+          "schemaVersion": 1,
+          "sha256": "688fa0d5d437d6a2f6921cbccd549dbc846b23f9af9765c4af1992bfae7c6695",
+          "files": 2,
+          "directories": 1,
+          "symlinks": 0,
+          "bytes": 1527
+        }
+      },
+      "expectedLocalDays": {
+        "tomorrow": "2026-11-27",
+        "nextDay": "2026-11-28"
+      },
+      "timedDateLocalParts": [
+        2026,
+        11,
+        27,
+        10,
+        0,
+        0,
+        0
+      ],
+      "allDayDateLocalParts": [
+        2026,
+        11,
+        28,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pickDateTomorrowLocalParts": [
+        2026,
+        11,
+        27,
+        0,
+        0,
+        0,
+        0
+      ],
+      "callbacks": {
+        "afterCancel": 2,
+        "afterTomorrow": 3,
+        "afterNoDate": 4
+      },
+      "expressionSuggestionShown": true,
+      "realSubmitFormCallbacks": 2,
+      "calendarGridKeyboardSelection": true,
+      "pickDateTomorrowAndNoDateVerified": true,
+      "noStaleCallbackAfterCancel": true,
+      "oneCommandChildObserved": true,
+      "backToSearchRetiredChild": true,
+      "sourceSealUnchanged": true,
+      "accessibility": {
+        "expression": {
+          "active": "Fri, Nov 27, 2026, 10:00 AM",
+          "selected": false
+        },
+        "closedSelection": {
+          "name": "When Date Expression",
+          "value": "Fri, Nov 27, 2026, 10:00 AM",
+          "escapedValue": "Fri, Nov 27, 2026, 10:00 AM",
+          "firstKeyReplacedSelectionText": true
+        },
+        "calendar": {
+          "active": "Saturday, November 28, 2026",
+          "activeSelected": false,
+          "selected": "Friday, November 27, 2026"
+        },
+        "presets": {
+          "active": [
+            "No Date",
+            "Now Thu, Nov 26, 2026, 2:08 PM",
+            "No Date"
+          ],
+          "selected": "No Date"
+        }
+      },
+      "popupSurfaces": {
+        "packaged-date-expression.png": {
+          "backgroundColor": "rgb(27, 27, 27)",
+          "alpha": 255,
+          "highlight": {
+            "backgroundColor": "color(srgb 0.219294 0.219294 0.219294)",
+            "alpha": 255,
+            "maxChannelDelta": 29
+          },
+          "geometry": {
+            "control": {
+              "expectedAccessibleName": "When Date Expression",
+              "tag": "input",
+              "role": "combobox",
+              "ariaLabel": "When Date Expression",
+              "id": "user-a30befef-3803-4982-87d8-a18d9362242c-field-1-expression",
+              "focused": true,
+              "ariaControls": "user-a30befef-3803-4982-87d8-a18d9362242c-field-1-suggestions",
+              "ariaExpanded": "true",
+              "ariaActiveDescendant": "user-a30befef-3803-4982-87d8-a18d9362242c-field-1-suggestions-4-0",
+              "box": {
+                "x": 30,
+                "y": 148,
+                "width": 1387.296875,
+                "height": 20,
+                "top": 148,
+                "right": 1417.296875,
+                "bottom": 168,
+                "left": 30
+              }
+            },
+            "popup": {
+              "slot": "date-suggestions",
+              "id": null,
+              "role": null,
+              "ariaLabel": null,
+              "box": {
+                "x": 17,
+                "y": 181,
+                "width": 400,
+                "height": 50,
+                "top": 181,
+                "right": 417,
+                "bottom": 231,
+                "left": 17
+              },
+              "item": {
+                "tag": "button",
+                "role": "option",
+                "id": "user-a30befef-3803-4982-87d8-a18d9362242c-field-1-suggestions-4-0",
+                "ariaLabel": null,
+                "box": {
+                  "x": 26,
+                  "y": 190,
+                  "width": 382,
+                  "height": 32,
+                  "top": 190,
+                  "right": 408,
+                  "bottom": 222,
+                  "left": 26
+                }
+              }
+            }
+          }
+        },
+        "packaged-date-calendar.png": {
+          "backgroundColor": "rgb(27, 27, 27)",
+          "alpha": 255,
+          "highlight": {
+            "backgroundColor": "color(srgb 0.219294 0.219294 0.219294)",
+            "alpha": 255,
+            "maxChannelDelta": 29
+          },
+          "cursorOutline": {
+            "color": "rgb(224, 224, 224)",
+            "width": "2px",
+            "style": "solid",
+            "alpha": 255,
+            "maxChannelDelta": 197
+          },
+          "geometry": {
+            "control": {
+              "expectedAccessibleName": "Show Calendar for When",
+              "tag": "button",
+              "role": null,
+              "ariaLabel": "Show Calendar for When",
+              "id": null,
+              "focused": false,
+              "ariaControls": "user-calendar-1",
+              "ariaExpanded": "true",
+              "ariaActiveDescendant": null,
+              "box": {
+                "x": 1425.296875,
+                "y": 169,
+                "width": 56.703125,
+                "height": 18,
+                "top": 169,
+                "right": 1482,
+                "bottom": 187,
+                "left": 1425.296875
+              }
+            },
+            "popup": {
+              "slot": "date-calendar",
+              "id": "user-a30befef-3803-4982-87d8-a18d9362242c-field-1-calendar",
+              "role": null,
+              "ariaLabel": null,
+              "box": {
+                "x": 17,
+                "y": 201,
+                "width": 400,
+                "height": 370,
+                "top": 201,
+                "right": 417,
+                "bottom": 571,
+                "left": 17
+              },
+              "item": {
+                "tag": "button",
+                "role": null,
+                "id": null,
+                "ariaLabel": null,
+                "box": {
+                  "x": 310.1328125,
+                  "y": 362,
+                  "width": 32,
+                  "height": 32,
+                  "top": 362,
+                  "right": 342.1328125,
+                  "bottom": 394,
+                  "left": 310.1328125
+                }
+              }
+            }
+          }
+        },
+        "packaged-pick-date-suggestions.png": {
+          "backgroundColor": "rgb(27, 27, 27)",
+          "alpha": 255,
+          "highlight": {
+            "backgroundColor": "color(srgb 0.219294 0.219294 0.219294)",
+            "alpha": 255,
+            "maxChannelDelta": 29
+          },
+          "geometry": {
+            "control": {
+              "expectedAccessibleName": "Date and Time Date Expression",
+              "tag": "input",
+              "role": "combobox",
+              "ariaLabel": "Date and Time Date Expression",
+              "id": "user-date-3-expression",
+              "focused": true,
+              "ariaControls": "user-date-3-suggestions",
+              "ariaExpanded": "true",
+              "ariaActiveDescendant": "user-date-3-suggestions-2-0",
+              "box": {
+                "x": 43,
+                "y": 370,
+                "width": 1361.296875,
+                "height": 20,
+                "top": 370,
+                "right": 1404.296875,
+                "bottom": 390,
+                "left": 43
+              }
+            },
+            "popup": {
+              "slot": "date-suggestions",
+              "id": null,
+              "role": null,
+              "ariaLabel": null,
+              "box": {
+                "x": 30,
+                "y": 403,
+                "width": 400,
+                "height": 306,
+                "top": 403,
+                "right": 430,
+                "bottom": 709,
+                "left": 30
+              },
+              "item": {
+                "tag": "button",
+                "role": "option",
+                "id": "user-date-3-suggestions-2-0",
+                "ariaLabel": null,
+                "box": {
+                  "x": 39,
+                  "y": 412,
+                  "width": 382,
+                  "height": 32,
+                  "top": 412,
+                  "right": 421,
+                  "bottom": 444,
+                  "left": 39
+                }
+              }
+            }
+          }
+        }
+      },
+      "screenshotsCaptured": [
+        "packaged-date-expression.png",
+        "packaged-date-calendar.png",
+        "packaged-pick-date-suggestions.png"
+      ]
+    },
+    "childWitnesses": [
+      {
+        "pid": 66263,
+        "parent": 64926,
+        "group": 66263,
+        "birth": "Thu Nov 26 14:08:54 2026",
+        "command": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /private/tmp/raycast-packaged-desktop.noindex-VdOTrn/user-data/tmp/tockteam-user-raycast-kRqny4/child.mjs"
+      }
+    ]
+  },
+  "remainingOwned": [],
+  "processTree": [
+    {
+      "pid": 64926,
+      "parent": 64747,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:29 2026",
+      "command": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop --use-mock-keychain --tockteam-launcher-installed-first-use-smoke --inspect-brk=127.0.0.1:0 --lang=en-US --no-proxy-server --remote-debugging-address=127.0.0.1 --remote-debugging-port=58790 --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/user-data --tockteam-launcher-packaged-smoke"
+    },
+    {
+      "pid": 65070,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:48 2026",
+      "command": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=gpu-process --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,4534892161487688876,13480187475687657171,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,5993527859412593793,6949800634161211234,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=37"
+    },
+    {
+      "pid": 65072,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:48 2026",
+      "command": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/user-data --shared-files --field-trial-handle=1718379636,r,4534892161487688876,13480187475687657171,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,5993527859412593793,6949800634161211234,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=39"
+    },
+    {
+      "pid": 65075,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:48 2026",
+      "command": "/usr/bin/tar xf - -C /private/tmp/raycast-packaged-desktop.noindex-VdOTrn/user-data/tmp/tockteam-trusted-raycast-lhaNjF"
+    },
+    {
+      "pid": 65077,
+      "parent": 64926,
+      "group": 65077,
+      "birth": "Thu Nov 26 14:08:49 2026",
+      "command": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --import /private/tmp/raycast-packaged-desktop.noindex-VdOTrn/user-data/tmp/tockteam-trusted-raycast-lhaNjF/resolution.mjs /private/tmp/raycast-packaged-desktop.noindex-VdOTrn/user-data/tmp/tockteam-trusted-raycast-lhaNjF/child.mjs"
+    },
+    {
+      "pid": 65079,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:49 2026",
+      "command": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/user-data --app-path=/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=58790 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789780675601858 --launch-time-ticks=5892653527864 --shared-files --field-trial-handle=1718379636,r,4534892161487688876,13480187475687657171,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,5993527859412593793,6949800634161211234,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=76"
+    },
+    {
+      "pid": 65091,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:49 2026",
+      "command": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/dsh-runtime/lib/bin.js --profile desktop"
+    },
+    {
+      "pid": 65095,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:49 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 65103,
+      "parent": 64926,
+      "group": 65103,
+      "birth": "Thu Nov 26 14:08:49 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 65134,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:51 2026",
+      "command": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/user-data --app-path=/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=58790 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1789780675601858 --launch-time-ticks=5892656220724 --shared-files --field-trial-handle=1718379636,r,4534892161487688876,13480187475687657171,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,5993527859412593793,6949800634161211234,4 --trace-process-track-uuid=3190708990997080739 --seatbelt-client=78"
+    },
+    {
+      "pid": 65406,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/user-data --app-path=/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --enable-blink-features --disable-blink-features --remote-debugging-port=58790 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=8 --time-ticks-at-unix-epoch=-1789780675601858 --launch-time-ticks=5892656706319 --shared-files --field-trial-handle=1718379636,r,4534892161487688876,13480187475687657171,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,5993527859412593793,6949800634161211234,4 --trace-process-track-uuid=3190708993808206286 --tockteam-web-clip-guest --seatbelt-client=88"
+    },
+    {
+      "pid": 65619,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65620,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65621,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65622,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65623,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65624,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65625,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65626,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65693,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65694,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65695,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65696,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65697,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65698,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65699,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65700,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65781,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65782,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65783,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65784,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65785,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65862,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65863,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65864,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65865,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65866,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65867,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 65870,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:53 2026",
+      "command": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-VdOTrn/user-data --app-path=/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=58790 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=9 --time-ticks-at-unix-epoch=-1789780675601858 --launch-time-ticks=5892657779570 --shared-files --field-trial-handle=1718379636,r,4534892161487688876,13480187475687657171,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,5993527859412593793,6949800634161211234,4 --trace-process-track-uuid=3190708994745248135 --seatbelt-client=95"
+    },
+    {
+      "pid": 66127,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 66128,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 66129,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 66130,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 66211,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:54 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 66212,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:54 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 66213,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:54 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 66214,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:54 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 66215,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:54 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 66263,
+      "parent": 64926,
+      "group": 66263,
+      "birth": "Thu Nov 26 14:08:54 2026",
+      "command": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /private/tmp/raycast-packaged-desktop.noindex-VdOTrn/user-data/tmp/tockteam-user-raycast-kRqny4/child.mjs"
+    },
+    {
+      "pid": 66290,
+      "parent": 64926,
+      "group": 64926,
+      "birth": "Thu Nov 26 14:08:56 2026",
+      "command": "(ps)"
+    }
+  ],
+  "unownedGroupMatches": [],
+  "unownedMarkerMatches": [],
+  "asarUnchanged": true,
+  "nativeUnchanged": true,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "sourceBundleMatches": true,
+  "securityAgentAppeared": false,
+  "changedProtectedFiles": [],
+  "endedAt": "2026-11-26T06:09:10.533Z"
+}

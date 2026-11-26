@@ -1,0 +1,90 @@
+{
+  "schema": "tockteam-signed-date-controls-app/v1",
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "package": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/package-result.json",
+    "bytes": 74834,
+    "sha256": "551eddc4acd43ba96e7569d1f3e3982c1dc5289901237d295ab92a95c224f84a"
+  },
+  "sourceVerification": "0e919e26b46338a596b6cee868ed21b5343c03fd",
+  "clauses": [
+    28,
+    29,
+    30,
+    42
+  ],
+  "scope": "Inactive private signed macOS app with first-party fixture and app-scoped input",
+  "closedDateAccessibility": {
+    "name": "When Date Expression",
+    "value": "Fri, Nov 27, 2026, 10:00 AM",
+    "escapedValue": "Fri, Nov 27, 2026, 10:00 AM",
+    "firstKeyReplacedSelectionText": true
+  },
+  "callbacks": 4,
+  "appExit": {
+    "code": 0,
+    "signal": null
+  },
+  "focusedWindowCounts": [
+    0,
+    0
+  ],
+  "outerExit": 1,
+  "defaultHandlerInterruptionObserved": true,
+  "defaultHandlersRestored": true,
+  "profileRemoved": true,
+  "processesRetired": 83,
+  "physicalKeyboardVerified": false,
+  "spokenVoiceOverVerified": false,
+  "nativeDatePopoverVerified": false,
+  "systemLinkDeliveryVerified": false,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "report.md": {
+      "bytes": 1631,
+      "sha256": "15c0fea72ac950ae8bda78b650cef7b30995c00aa345ba87b2a149ff8026e330"
+    },
+    "evidence/observations.json": {
+      "bytes": 5700,
+      "sha256": "b97a313e9bc21276b9fd1bebe16fc4542d46f9e4a4a5e678b59ceb92b27304b7"
+    },
+    "evidence/final-retirement.json": {
+      "bytes": 1610,
+      "sha256": "aee064ef7a18311522f43dced35d6d80d3cb88b26d7d31bdec973080a4ca37a0"
+    },
+    "evidence/app-result.json": {
+      "bytes": 44388,
+      "sha256": "63999e6338053ba8fba9645f2386c5a61288babf004da34ff1983464e28e6430"
+    },
+    "evidence/supervisor.json": {
+      "bytes": 19875,
+      "sha256": "96efe1c650cd534b23b61517e9090efed2f4195fbe3c32c630865a08e565518b"
+    },
+    "evidence/handler-comparison.json": {
+      "bytes": 503,
+      "sha256": "2a11b5edd50b502793eae10b56de8f444bfcd8497cbab5df216082ae03fe1836"
+    },
+    "evidence/registration-cleanup.json": {
+      "bytes": 1514,
+      "sha256": "9a294d20a16cf3c4cf1566cf2e7545af550adba75eb9c5fed155278d7dcdbf10"
+    },
+    "images/packaged-date-expression.png": {
+      "bytes": 477412,
+      "sha256": "ddc23d3bd60f0aa16cadc92848e9667d29db5822ec28300650abd430f42fc853"
+    },
+    "images/packaged-date-calendar.png": {
+      "bytes": 550048,
+      "sha256": "8c4fa022cce33ee1d252bbb5a27ea971d115de35f4342bfda591e8a5222eae92"
+    },
+    "images/packaged-pick-date-suggestions.png": {
+      "bytes": 468042,
+      "sha256": "49924697f452335f0734cb44a45dd2976fd99289fae1f27e1961f68978be7d39"
+    }
+  },
+  "driver": {
+    "scope": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-date-source-tests.noindex-QsFeNd/run-c709-551eddc4acd4-v4/scope.json",
+    "sha256": "49d67eae3c6a20901e162d0ec35d5466832dd5b0b9042b095a1124a4ac5bba80",
+    "wrapper": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-date-source-tests.noindex-QsFeNd/run-current-date-inactive.mjs",
+    "wrapperSha256": "8d45a95605660a5dc8d6d51cb644b68512925348275772bc796339b95899551c"
+  }
+}

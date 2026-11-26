@@ -1,0 +1,44 @@
+{
+  "scope": "Unregister the owned private signed app after its normal quit",
+  "application": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/output/mac-arm64/TockTeam Desktop.app",
+  "applicationInode": 703162465,
+  "inspectedAt": "2026-11-26T06:12:52.753Z",
+  "original": {
+    "tockteam": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    },
+    "tocktutor": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    }
+  },
+  "observedOwned": {
+    "tockteam": {
+      "identityDigest": "36a956daa5a488a574a42038e45d2edae58a2546db090b7f663b9619852d6821",
+      "registered": true
+    },
+    "tocktutor": {
+      "identityDigest": "36a956daa5a488a574a42038e45d2edae58a2546db090b7f663b9619852d6821",
+      "registered": true
+    }
+  },
+  "after": {
+    "tockteam": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    },
+    "tocktutor": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    }
+  },
+  "baselineRestored": true,
+  "termination": {
+    "code": 0,
+    "signal": null,
+    "error": null
+  },
+  "stdoutBytes": 0,
+  "stderrBytes": 0
+}

@@ -1,0 +1,130 @@
+{
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "package": "551eddc4acd43ba96e7569d1f3e3982c1dc5289901237d295ab92a95c224f84a",
+  "fixture": {
+    "installationId": "legacy",
+    "digest": "459d22e89ae9f0df66cd733f48340ca082305ee15c3a329c6140d8c585a97b6d",
+    "command": "date-controls",
+    "title": "Packaged Date Proof",
+    "extensionTitle": "Packaged Date Proof Fixture",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "688fa0d5d437d6a2f6921cbccd549dbc846b23f9af9765c4af1992bfae7c6695",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 1527
+    }
+  },
+  "leafIds": [
+    "8.3.6.5",
+    "8.3.6.6"
+  ],
+  "checks": {
+    "closedValue": {
+      "name": "When Date Expression",
+      "value": "Fri, Nov 27, 2026, 10:00 AM",
+      "escapedValue": "Fri, Nov 27, 2026, 10:00 AM",
+      "firstKeyReplacedSelectionText": true
+    },
+    "callbacks": {
+      "afterCancel": 2,
+      "afterTomorrow": 3,
+      "afterNoDate": 4
+    },
+    "focusedWindowCounts": [
+      0,
+      0
+    ],
+    "appExit": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "originalOuterExit": 1,
+  "outerFailure": "The inactive app became the default handler for both declared link schemes. The wrapper caught the change.",
+  "defaultsRestored": true,
+  "distinctProcessIdentitiesRetired": 83,
+  "sourceUnchanged": true,
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn",
+    "dev": 16777234,
+    "ino": 705949657,
+    "uid": 501,
+    "gid": 0,
+    "mode": 448
+  },
+  "tmp": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-date-source-tests.noindex-QsFeNd/run-c709-551eddc4acd4-v4/tmp",
+    "dev": 16777234,
+    "ino": 705949049,
+    "uid": 501,
+    "gid": 20,
+    "mode": 448
+  },
+  "protectedEntries": [
+    "checks-before-cleanup.json",
+    "first-party-command",
+    "placement-1.json",
+    "proof-phase-0001.json",
+    "proof-phase-0002.json",
+    "proof-phase-0003.json",
+    "proof-phase-0004.json",
+    "proof-phase-0005.json",
+    "proof-phase-0006.json",
+    "proof-phase-0007.json",
+    "proof-phase-0008.json",
+    "proof-phase-0009.json",
+    "proof-phase-0010.json",
+    "proof-phase-0011.json",
+    "proof-phase-0012.json",
+    "proof-phase-0013.json",
+    "proof-phase-0014.json",
+    "proof-phase-0015.json",
+    "proof-phase-0016.json",
+    "protected-files.json",
+    "result.json",
+    "unpublished",
+    "user-data"
+  ],
+  "runnerTmpEntries": [
+    "jiti"
+  ],
+  "copies": {
+    "result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-date-source-tests.noindex-QsFeNd/run-c709-551eddc4acd4-v4/verified-artifacts/result.json",
+      "bytes": 44388,
+      "sha256": "63999e6338053ba8fba9645f2386c5a61288babf004da34ff1983464e28e6430"
+    },
+    "supervisor-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-date-source-tests.noindex-QsFeNd/run-c709-551eddc4acd4-v4/verified-artifacts/supervisor-result.json",
+      "bytes": 19875,
+      "sha256": "96efe1c650cd534b23b61517e9090efed2f4195fbe3c32c630865a08e565518b"
+    },
+    "handler-comparison.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-date-source-tests.noindex-QsFeNd/run-c709-551eddc4acd4-v4/verified-artifacts/handler-comparison.json",
+      "bytes": 503,
+      "sha256": "2a11b5edd50b502793eae10b56de8f444bfcd8497cbab5df216082ae03fe1836"
+    },
+    "registration-cleanup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-date-source-tests.noindex-QsFeNd/run-c709-551eddc4acd4-v4/verified-artifacts/registration-cleanup.json",
+      "bytes": 1514,
+      "sha256": "9a294d20a16cf3c4cf1566cf2e7545af550adba75eb9c5fed155278d7dcdbf10"
+    },
+    "packaged-date-expression.png": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-date-source-tests.noindex-QsFeNd/run-c709-551eddc4acd4-v4/verified-artifacts/packaged-date-expression.png",
+      "bytes": 477412,
+      "sha256": "ddc23d3bd60f0aa16cadc92848e9667d29db5822ec28300650abd430f42fc853"
+    },
+    "packaged-date-calendar.png": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-date-source-tests.noindex-QsFeNd/run-c709-551eddc4acd4-v4/verified-artifacts/packaged-date-calendar.png",
+      "bytes": 550048,
+      "sha256": "8c4fa022cce33ee1d252bbb5a27ea971d115de35f4342bfda591e8a5222eae92"
+    },
+    "packaged-pick-date-suggestions.png": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-date-source-tests.noindex-QsFeNd/run-c709-551eddc4acd4-v4/verified-artifacts/packaged-pick-date-suggestions.png",
+      "bytes": 468042,
+      "sha256": "49924697f452335f0734cb44a45dd2976fd99289fae1f27e1961f68978be7d39"
+    }
+  }
+}

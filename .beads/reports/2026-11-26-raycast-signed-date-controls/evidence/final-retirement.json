@@ -1,0 +1,40 @@
+{
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "removed": [
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-VdOTrn",
+      "dev": 16777234,
+      "ino": 705949657,
+      "uid": 501,
+      "gid": 0,
+      "mode": 448
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-date-source-tests.noindex-QsFeNd/run-c709-551eddc4acd4-v4/tmp",
+      "dev": 16777234,
+      "ino": 705949049,
+      "uid": 501,
+      "gid": 20,
+      "mode": 448
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-date-source-tests.noindex-QsFeNd/run-c709-551eddc4acd4-v3",
+      "dev": 16777234,
+      "ino": 705948718,
+      "uid": 501,
+      "gid": 20,
+      "mode": 448
+    }
+  ],
+  "archive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/signed-date-source-tests.noindex-QsFeNd/run-c709-551eddc4acd4-v4/verified-artifacts/verified-runtime.json",
+    "bytes": 5700,
+    "sha256": "b97a313e9bc21276b9fd1bebe16fc4542d46f9e4a4a5e678b59ceb92b27304b7"
+  },
+  "defaultLinkHandlersRestored": true,
+  "retirementVerifiedFromOriginalRun": true,
+  "appProcessesRetired": 83,
+  "profileRemoved": true,
+  "releaseAppRetained": true,
+  "keyboardCopyStillUnclaimed": true
+}

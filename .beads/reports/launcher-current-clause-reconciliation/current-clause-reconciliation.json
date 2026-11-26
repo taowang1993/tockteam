@@ -6003,6 +6003,24 @@
       },
       "observation": "The signed date build has 7,652 passing eligible source cases and all 250 cited test names pass. All 629 Tinycast links resolve.",
       "limit": "Thirteen skips and three held test files remain. Installed and live acceptance remains open."
+    },
+    "signed-date-desktop-c709d381": {
+      "tier": "signed-macos-app-inactive-first-party",
+      "status": "verified-date-checks-with-registration-recovery",
+      "sourceRevision": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+      "clauses": [
+        28,
+        29,
+        30,
+        42
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-26-raycast-signed-date-controls/proof.json",
+        "bytes": 3607,
+        "sha256": "58db9ba66ce614c2a9b9f0bda200ed348dd8ebdd3b9f87beba68c97cc17b3275"
+      },
+      "observation": "The signed app exposed the selected date in Chromium accessibility, accepted timed and all-day inputs, and returned four callbacks.",
+      "limit": "The outer wrapper detected a temporary default handler change. Unregistering the private app restored both handlers. Physical keyboard and spoken VoiceOver remain open."
     }
   },
   "clauses": [
@@ -7908,7 +7926,8 @@
         "receipts": [
           "earlier-desktop-date-appearances",
           "current-installed-date-controls",
-          "signed-date-popup-placement-on-mac"
+          "signed-date-popup-placement-on-mac",
+          "signed-date-desktop-c709d381"
         ]
       },
       "installed": {
@@ -7983,7 +8002,8 @@
         "receipts": [
           "earlier-desktop-date-appearances",
           "current-installed-date-controls",
-          "signed-date-popup-placement-on-mac"
+          "signed-date-popup-placement-on-mac",
+          "signed-date-desktop-c709d381"
         ]
       },
       "installed": {
@@ -8056,7 +8076,8 @@
         "receipts": [
           "earlier-desktop-date-appearances",
           "current-installed-date-controls",
-          "signed-date-popup-placement-on-mac"
+          "signed-date-popup-placement-on-mac",
+          "signed-date-desktop-c709d381"
         ]
       },
       "installed": {
@@ -8892,7 +8913,8 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "current-installed-date-controls",
-          "signed-date-popup-placement-on-mac"
+          "signed-date-popup-placement-on-mac",
+          "signed-date-desktop-c709d381"
         ]
       },
       "installed": {
@@ -19268,6 +19290,19 @@
       "referenceLinks": 629,
       "citations": 510,
       "namedCurrentPasses": 250
+    },
+    "dateBuildSignedAppDateControls": {
+      "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+      "proof": {
+        "path": ".beads/reports/2026-11-26-raycast-signed-date-controls/proof.json",
+        "bytes": 3607,
+        "sha256": "58db9ba66ce614c2a9b9f0bda200ed348dd8ebdd3b9f87beba68c97cc17b3275"
+      },
+      "callbacks": 4,
+      "processesRetired": 83,
+      "appQuit": true,
+      "defaultHandlersRestored": true,
+      "outerExit": 1
     }
   },
   "currentSignedSourceVerification": {
