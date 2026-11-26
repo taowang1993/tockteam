@@ -1,0 +1,153 @@
+{
+  "schema": "tockteam-current-ipad-menu-operator-preparation/v2",
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "previousProduct": "78aa9a81a82e644946560b46608b9bedd05f32be",
+  "package": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/package-result.json",
+    "bytes": 74834,
+    "sha256": "551eddc4acd43ba96e7569d1f3e3982c1dc5289901237d295ab92a95c224f84a"
+  },
+  "stage": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/native-menu-live-binding-check.noindex-2BkPtj/menu-private-copy.json",
+    "sha256": "2ed31b8648a3f92dd87c2ace95a88ffd50e252055b5ba8c8e8e525f93f69e2bd",
+    "bytes": 2677
+  },
+  "privateCopy": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ryWB9K/transition.noindex/Applications/TockTeam Desktop.app",
+    "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ryWB9K"
+  },
+  "preparedInstallation": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/native-menu-current-signed.noindex-mOamCj/installation-native-menu.json",
+    "sha256": "015a7779e2d26ba427ef807a5063f87e00e7fe1a2a748f805e04a05056b2ded6",
+    "bytes": 469
+  },
+  "runner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/native-menu-current-signed.noindex-mOamCj/supervise-ipad-menu-operator-c709.mjs",
+    "bytes": 33093,
+    "sha256": "b9134a0bc6d41d786ff692001fd7821c7404d18f87222e362ad156a09fbb21e4"
+  },
+  "worker": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/native-menu-current-signed.noindex-mOamCj/run-native-menu-operator-bound-c709.mjs",
+    "sha256": "55c28c2c011c6363671ac4db4918ece98213c30b08e65a8d66fd8d2c31ef90e0",
+    "bytes": 198017
+  },
+  "scene": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/native-menu-current-signed.noindex-mOamCj/menu-operator-scene-c709.mjs",
+    "sha256": "0d1ce71a981d812cb26723f10b601ef6b167d9da04b0335157ce4f40cc4c5e20",
+    "bytes": 17222
+  },
+  "config": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/native-menu-current-signed.noindex-mOamCj/menu-run-config.json",
+    "sha256": "b31603193e605b6ab5a2abd9e3983254613ee1589fe726b062c2cd8838a8c610",
+    "bytes": 23526
+  },
+  "guide": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/operator-native-menu.noindex-jPgBIz/operator-guide.md",
+    "bytes": 1509,
+    "sha256": "a1362d67053cda953b81993a05bbab91bffe42c17ee41d348036a02cd199cbd7"
+  },
+  "fileCheck": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/native-menu-current-signed.noindex-mOamCj/menu-c709-file-scope.json",
+    "sha256": "b859dff213ab7bad8ce72e6ca12d13d694cf5a99dc77d4ec3c4a5deb04b0d163"
+  },
+  "preflight": {
+    "phase": "native-menu-operator-file-check",
+    "inputPins": true,
+    "appLaunched": false,
+    "claimed": false,
+    "popupSelfTest": "selection-tests-passed",
+    "signedProduct": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+    "preparedStateSha256": "c9e37ca256511a8c25123ef90c0e6a26db5c64a54f08b9880457878807e58637",
+    "pinCount": 59,
+    "wrongPreparedDigestRejected": true,
+    "captureWithoutScopeArmed": false,
+    "menuStartupAsarVerified": true,
+    "display": "OpenDisplay — iPad",
+    "bundleSha256": "9598d5fb65042873a598138683f22677fa1365d8518fef3dac4ef5cab9aac364",
+    "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/native-menu-current-signed.noindex-mOamCj/run-native-menu-operator-bound-c709.mjs",
+    "scene": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/native-menu-current-signed.noindex-mOamCj/menu-operator-scene-c709.mjs"
+  },
+  "inputPins": 59,
+  "processes": {
+    "copy": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-current-signed-ipad-menu-copy-I3TcVl/session.json",
+      "sha256": "8c4971a4db63ddf946d7b0f911fb68c95dcd13800d69997725510bde45287eee",
+      "bytes": 3410,
+      "observed": 10,
+      "remaining": 0
+    },
+    "binding": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-current-signed-ipad-menu-binding-check-vB9tGN/session.json",
+      "sha256": "eb6d9eddbbf3ba8e72832937fa8f2b63f70ad2954150a80979e77b6dd225763b",
+      "observed": 1,
+      "remaining": 0
+    },
+    "file": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-current-signed-ipad-menu-file-check-8t8Z5C/session.json",
+      "sha256": "431a330e78b8b0aeaf503fddee0defa929fe4f615b277d13984b59c204129432",
+      "bytes": 3629,
+      "observed": 6,
+      "remaining": 0
+    }
+  },
+  "startupDigest": {
+    "comparison": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/native-menu-live-binding-check.noindex-2BkPtj/menu-payload-comparison.json",
+      "bytes": 2695,
+      "sha256": "50831aaa2e21a34fb81f18d4cbd9dade22160d8b4c25abc6414493a8a7c118f8"
+    },
+    "red": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/native-menu-live-binding-check.noindex-2BkPtj/prior-receipt-red.tap",
+      "bytes": 1636,
+      "sha256": "2bf1385636155b644769a1208c336304735e53b404fae382ea297d9d95ec1893"
+    },
+    "green": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/native-menu-live-binding-check.noindex-2BkPtj/menu-before-entry-current-green.tap",
+      "sha256": "20ec92ada375ed96c193f6d2d50587614c91b0242c5f899616ee813cd934e78e",
+      "bytes": 697
+    },
+    "cases": 3,
+    "buildAsar": "84e7906b8e277e14784e72ad0be176a0577a0e4bdd08dcce9c838c0531d0bb18",
+    "previousSceneWrongAsar": "24da1724e81412da9fb1ad2109c77482c8369794266fd842a8ed0e74f43228f5",
+    "previousBuildAsar": "97f809a868698d740495b9bf8902ba9730cfc6698d348c4540418ef5ac12ab17"
+  },
+  "admission": {
+    "staleConfigDigestRejected": true,
+    "missingApprovalRejected": true,
+    "wrongPreparedReferenceDigestRejected": true,
+    "popupNeedsSeparateApproval": true,
+    "noPopupPixelsCaptured": true
+  },
+  "popup": {
+    "optInTest": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/native-menu-live-binding-check.noindex-2BkPtj/popup-approval-green.tap",
+      "sha256": "6e4a5eff58762b81411c29ac4e8a0a9dc4be2b4e36e609206cf6c39b72c43a10",
+      "bytes": 311
+    },
+    "syntheticSelectorPassed": true,
+    "captureScopeRequired": true,
+    "helperCaptureInvoked": false,
+    "displayCaptureFallback": false
+  },
+  "displayPolicy": {
+    "label": "OpenDisplay — iPad",
+    "requiresExtendedDisplay": true,
+    "hideWorkbench": true,
+    "allowsMainDisplayPlacement": false
+  },
+  "priorInteractions": {
+    "accepted": 6,
+    "decision": "d3140774",
+    "repeatChooserRequired": false
+  },
+  "appLaunched": false,
+  "profileClaimed": false,
+  "approvalUsed": false,
+  "actualMenuPlacementObserved": false,
+  "actualPhysicalInputObserved": false,
+  "actualVoiceOverObserved": false,
+  "actualPopupPixelsObserved": false,
+  "actualNormalQuitObserved": false,
+  "wholeGoalComplete": false
+}
