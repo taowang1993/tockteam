@@ -1,0 +1,23 @@
+{
+  "original": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-signed-date-full-source-suite-iSEWAs/session.json",
+    "sha256": "0b2d53e32b025b8df12584c9b1f7ba7ea671802e941c64e78b6b8c205f032f5c"
+  },
+  "inner": {
+    "path": "/private/var/tmp/tockteam-c709d381-signed-form-suite-jdYo5E/evidence/suite-2026-11-26T05-30-18-947Z.json",
+    "sha256": "4f42fe9a9c5f8fab6a589da765618642dbcd0ff6edbc0fbb0aebc29987d639a7"
+  },
+  "directory": {
+    "path": "/private/var/tmp/tt-root.noindex-LfE2Mz",
+    "device": 16777234,
+    "inode": 704538111,
+    "allocations": 219,
+    "removed": true,
+    "entryListSha256": "7082a7f84022de6e300a8f360f87cc7ec434968cb8092aaeacaf1c32088122da"
+  },
+  "outerTmp": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-signed-date-full-source-suite-iSEWAs/tmp",
+    "removed": true
+  },
+  "originalFilesPreserved": true
+}

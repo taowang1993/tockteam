@@ -5986,6 +5986,23 @@
       },
       "observation": "Chromium exposed closed date values and hid All Day for date-only controls. All 84 related tests passed. Two builds matched 208 outputs, all 150 packaged outputs matched, and the iPad copy passed static verification.",
       "limit": "The current full source and installed matrix gates, physical keyboard, native date controls and spoken VoiceOver are still open."
+    },
+    "current-release-source-c709d381": {
+      "tier": "signed-package-eligible-source-and-reference-reconciliation",
+      "status": "verified-recorded-source-scope",
+      "sourceRevision": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+      "clauses": [
+        128,
+        129,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-26-raycast-signed-source-checks/proof.json",
+        "bytes": 12321,
+        "sha256": "5c5ec2f6cfa485af6589dba1a3e9ccc96b371dc6aff297ccb9c6c3f781e23750"
+      },
+      "observation": "The signed date build has 7,652 passing eligible source cases and all 250 cited test names pass. All 629 Tinycast links resolve.",
+      "limit": "Thirteen skips and three held test files remain. Installed and live acceptance remains open."
     }
   },
   "clauses": [
@@ -15551,7 +15568,8 @@
         "current-release-reference-index-0a3f",
         "current-release-source-78aa9a81",
         "current-release-package-78aa9a81",
-        "signed-date-accessibility-c709d381"
+        "signed-date-accessibility-c709d381",
+        "current-release-source-c709d381"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15625,7 +15643,8 @@
         "current-signed-installed-matrix-runner-inputs",
         "installed-matrix-setup-78aa9a81",
         "installed-current-bundled-78aa",
-        "installed-controlled-matrix-78aa"
+        "installed-controlled-matrix-78aa",
+        "current-release-source-c709d381"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15690,7 +15709,8 @@
         "current-release-reference-index-0a3f",
         "current-release-source-78aa9a81",
         "current-release-package-78aa9a81",
-        "signed-date-accessibility-c709d381"
+        "signed-date-accessibility-c709d381",
+        "current-release-source-c709d381"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -19220,16 +19240,44 @@
       "physicalKeys": false,
       "spokenVoiceOver": false,
       "wholeGoalComplete": false
+    },
+    "dateBuildEligibleSourceSuite": {
+      "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+      "proof": {
+        "path": ".beads/reports/2026-11-26-raycast-signed-source-checks/proof.json",
+        "bytes": 12321,
+        "sha256": "5c5ec2f6cfa485af6589dba1a3e9ccc96b371dc6aff297ccb9c6c3f781e23750"
+      },
+      "passed": 7652,
+      "skips": 13,
+      "held": 3,
+      "referenceLinks": 629,
+      "citations": 510,
+      "namedCurrentPasses": 250
+    },
+    "previousSignedSourceVerification": {
+      "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "proof": {
+        "path": ".beads/reports/2026-11-25-raycast-signed-source-checks/proof.json",
+        "bytes": 2410,
+        "sha256": "103be68786603228b56cf65b6876c759c5280d30e178516b2ec7a660312b4e7c"
+      },
+      "passed": 7650,
+      "skips": 13,
+      "held": 3,
+      "referenceLinks": 629,
+      "citations": 510,
+      "namedCurrentPasses": 250
     }
   },
   "currentSignedSourceVerification": {
-    "product": "78aa9a81a82e644946560b46608b9bedd05f32be",
+    "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
     "proof": {
-      "path": ".beads/reports/2026-11-25-raycast-signed-source-checks/proof.json",
-      "bytes": 2410,
-      "sha256": "103be68786603228b56cf65b6876c759c5280d30e178516b2ec7a660312b4e7c"
+      "path": ".beads/reports/2026-11-26-raycast-signed-source-checks/proof.json",
+      "bytes": 12321,
+      "sha256": "5c5ec2f6cfa485af6589dba1a3e9ccc96b371dc6aff297ccb9c6c3f781e23750"
     },
-    "passed": 7650,
+    "passed": 7652,
     "skips": 13,
     "held": 3,
     "referenceLinks": 629,

@@ -1,0 +1,29 @@
+[
+  {
+    "run": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-prepare-signed-date-source-suite-u0DPYm/session.json",
+    "runSha256": "6e5e58a73e23ec341ad23cafbbce1ff9c0fb1437148dc5ec8c25a1d52c3bf1eb",
+    "archivedOutput": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-prepare-signed-date-source-suite-u0DPYm/stdout.log",
+    "archivedOutputSha256": "4278a8d05b41470f3a87bf07e6b924697c153e63a5102dbffe647c6b1ac258c4",
+    "originalError": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-prepare-signed-date-source-suite-u0DPYm/stderr.log",
+    "root": "/private/var/tmp/tockteam-c709d381-signed-form-suite-p0JkEq",
+    "removed": true
+  },
+  {
+    "run": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-prepare-signed-date-source-suite-AQTWOv/session.json",
+    "runSha256": "5ae2eb57cadf7973fd05d663faa0ce9fd42d091589d7b7a5350fb25a3f3b102f",
+    "archivedOutput": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-prepare-signed-date-source-suite-AQTWOv/stdout.log",
+    "archivedOutputSha256": "f41310a88f956579716e046d72de5411137cda2ac727ea1bd3b411a1338fcae5",
+    "originalError": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-prepare-signed-date-source-suite-AQTWOv/stderr.log",
+    "root": "/private/var/tmp/tockteam-c709d381-signed-form-suite-w7OiQA",
+    "removed": true
+  },
+  {
+    "run": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-prepare-signed-date-source-suite-SM6oZM/session.json",
+    "runSha256": "752af81a2ad0baa13ed0136829663917e8a5b293b975e0b518884256cbad36a0",
+    "archivedOutput": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-prepare-signed-date-source-suite-SM6oZM/stdout.log",
+    "archivedOutputSha256": "c5a0284d7781157a17df60eb66a4e447212b336d1fca1701f9c1e966fdd38aa8",
+    "originalError": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/run-prepare-signed-date-source-suite-SM6oZM/stderr.log",
+    "root": "/private/var/tmp/tockteam-c709d381-signed-form-suite-7fpovv",
+    "removed": true
+  }
+]
