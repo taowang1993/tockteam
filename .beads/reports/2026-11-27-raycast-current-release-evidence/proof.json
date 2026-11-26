@@ -1,0 +1,253 @@
+{
+  "schema": "tockteam-current-signed-release-evidence/v1",
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "evidenceHead": "a4734840729e021d694885ed367e2105e5ede03f",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "pinnedCompatibilityScope": {
+    "groups": 37,
+    "clauses": 131,
+    "indexBase": 0,
+    "exclusions": [
+      "No registration or takeover of raycast:// or com.raycast://; provider sign-ins requiring those claims remain incompatible",
+      "Raycast-only AI/browser/window services, non-PKCE proxy and tool/AI entry points remain unsupported",
+      "Windows/Linux unavailable until separately evidenced; no universal Store guarantee"
+    ],
+    "approvedLauncherControlsPreserved": true
+  },
+  "baselines": {
+    "priorIndex": {
+      "ref": "refs/heads/codex/raycast-ime-search",
+      "reference": ".agents/references/tocklauncher.md",
+      "ledgerPath": ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+      "reportPath": ".beads/reports/launcher-current-clause-reconciliation/report.md",
+      "signedBuild": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "installedMatrix": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "scope": {
+        "groups": 37,
+        "clauses": 131,
+        "indexBase": 0,
+        "exclusions": [
+          "No registration or takeover of raycast:// or com.raycast://; provider sign-ins requiring those claims remain incompatible",
+          "Raycast-only AI/browser/window services, non-PKCE proxy and tool/AI entry points remain unsupported",
+          "Windows/Linux unavailable until separately evidenced; no universal Store guarantee"
+        ],
+        "approvedLauncherControlsPreserved": true
+      },
+      "receipts": 211,
+      "bindings": [
+        {
+          "path": ".beads/reports/2026-11-25-raycast-signed-source-checks/proof.json",
+          "sha256": "103be68786603228b56cf65b6876c759c5280d30e178516b2ec7a660312b4e7c",
+          "bytes": 2410
+        },
+        {
+          "path": ".beads/reports/2026-11-25-raycast-form-notification-signed-package/proof.json",
+          "sha256": "4183e3de6c5054cf2d24d01dbf01a2f69c62dc4b8a1b2b98b85826e7697f5e44",
+          "bytes": 8105
+        },
+        {
+          "path": ".beads/reports/2026-11-25-raycast-current-installed-matrix/proof.json",
+          "sha256": "2c0759f5c0fdd18343155d44b962861834be729c61784f0e48eae194613e3a3e",
+          "bytes": 4329
+        },
+        {
+          "path": ".beads/reports/launcher-current-clause-reconciliation/current-tracker-census.json",
+          "sha256": "cc5be6eba0e03608adb6d45881e8554e3e0ebd543f27d74d5ed677014761b4df",
+          "bytes": 6415
+        }
+      ],
+      "ledger": {
+        "path": ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+        "sha256": "ecafddc5a51362d42402347cb8126118e1641ea6da08bf0140a2614899d0494a",
+        "bytes": 904892
+      },
+      "issue": "tockteam-qwzg.8.4",
+      "commit": "ee174ba8561647dba2565491e5fb0e5388ecc755",
+      "parent": "85f4f0acee2b625a47174b6ac65914161f93a47f",
+      "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+      "previousIndex": "89275a57e2de6f802f7455a2fa4597cb9735235e",
+      "finalReleaseAcceptance": false
+    },
+    "ledger": {
+      "commit": "a4734840729e021d694885ed367e2105e5ede03f",
+      "path": ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+      "bytes": 919272,
+      "sha256": "516a7cdc7382e8f5563bf7320b98c8bddbad08571d341a2069b49b8626162500"
+    }
+  },
+  "source": {
+    "commit": "0e919e26b46338a596b6cee868ed21b5343c03fd",
+    "path": ".beads/reports/2026-11-26-raycast-signed-source-checks/proof.json",
+    "bytes": 12321,
+    "sha256": "5c5ec2f6cfa485af6589dba1a3e9ccc96b371dc6aff297ccb9c6c3f781e23750",
+    "counts": {
+      "passed": 7652,
+      "skipped": 13,
+      "heldFiles": 3,
+      "links": 629,
+      "citations": 510,
+      "files": 217,
+      "namedTestsPassed": 250
+    },
+    "productUnchangedSincePackage": true
+  },
+  "package": {
+    "proof": {
+      "commit": "740622fca477d5afd486c31f24248e82b077ed92",
+      "path": ".beads/reports/2026-11-26-raycast-date-accessibility/proof.json",
+      "bytes": 10615,
+      "sha256": "e12113a0352f754e16517f0f0f1d3e3a57a483fc15cfcca5f7bd7740be4f917e"
+    },
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/runs/run-tQKTdG/package-result.json",
+      "bytes": 74834,
+      "sha256": "551eddc4acd43ba96e7569d1f3e3982c1dc5289901237d295ab92a95c224f84a"
+    },
+    "buildInput": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/receipts-cow/accepted-build-input.json",
+      "sha256": "c9aea7e3c1a78329b1fcf0b5c7aacb673e3c5a1d472fca6819d61454d946ff85"
+    },
+    "buildReceipts": {
+      "build1": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/receipts-cow/build1.json",
+        "sha256": "91efafb9f9ab6f08ac96b918373fec40ef3d917621c9b98bfb7722b55e24ca22"
+      },
+      "build2": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/date-selection-accessibility.noindex-iEDMNF/release/receipts-cow/build2.json",
+        "sha256": "dbb660859d6f5ce5c55ad0b83ededf28177371b0640467a2ee3d1adf08d2ff86"
+      }
+    },
+    "outputsMatched": 208,
+    "assetsVerified": 66,
+    "packedDistFiles": 150,
+    "noticesVerified": true,
+    "adHocSignatureVerified": true,
+    "archiveSHA256": "84e7906b8e277e14784e72ad0be176a0577a0e4bdd08dcce9c838c0531d0bb18",
+    "bundleSHA256": "9598d5fb65042873a598138683f22677fa1365d8518fef3dac4ef5cab9aac364"
+  },
+  "controlledInstalledMatrix": {
+    "commit": "4de5037f24d983c94ea1703e8ce177ddf8ca913e",
+    "path": ".beads/reports/2026-11-26-raycast-isolated-current-matrix/proof.json",
+    "bytes": 5566,
+    "sha256": "b6e27cb98a38513f5a496a37daa7322e7e8586485e3617ed2641f11df07f77ae",
+    "cases": 15,
+    "installations": 4,
+    "normalQuits": 5,
+    "processesRetired": 800,
+    "separateTestIdentity": true,
+    "normalReleaseIdentityExercised": false
+  },
+  "signedInactiveDateControls": {
+    "commit": "d19f7275afe636732f68713e1c62ef290fd45723",
+    "path": ".beads/reports/2026-11-26-raycast-signed-date-controls/proof.json",
+    "bytes": 3607,
+    "sha256": "58db9ba66ce614c2a9b9f0bda200ed348dd8ebdd3b9f87beba68c97cc17b3275",
+    "processesRetired": 83,
+    "handlerChangeObserved": true,
+    "defaultHandlersRestored": true
+  },
+  "menuPreparation": {
+    "commit": "a4734840729e021d694885ed367e2105e5ede03f",
+    "path": ".beads/reports/2026-11-26-raycast-current-mac-menu-preflight/proof.json",
+    "bytes": 9147,
+    "sha256": "7f891574c276a5b8e9c06552be8a85ea2222ae3496c2cef3228ca78e6756ec59",
+    "inputPins": 59,
+    "appLaunched": false,
+    "approvalUsed": false
+  },
+  "tracker": {
+    "snapshot": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/resume-20261127.noindex-L0cex1/beads-all.json",
+      "sha256": "323f815d747eb5339c3e66589fd2449eb53019d9758223c10570fc0ad902b2a1",
+      "bytes": 5749786,
+      "capturedAt": "2026-11-26T23:16:44.009Z"
+    },
+    "compatibilityRecords": 23,
+    "compatibilityLeaves": [
+      "tockteam-qwzg.8.13.10",
+      "tockteam-qwzg.8.13.9.1",
+      "tockteam-qwzg.8.14.2.1",
+      "tockteam-qwzg.8.2.15",
+      "tockteam-qwzg.8.2.18",
+      "tockteam-qwzg.8.2.20",
+      "tockteam-qwzg.8.3.5",
+      "tockteam-qwzg.8.3.6.5",
+      "tockteam-qwzg.8.3.6.6",
+      "tockteam-qwzg.8.33",
+      "tockteam-qwzg.8.34",
+      "tockteam-qwzg.8.35",
+      "tockteam-qwzg.8.4",
+      "tockteam-qwzg.8.5",
+      "tockteam-qwzg.8.9.31"
+    ],
+    "epicRecords": 31,
+    "epicLeaves": [
+      "tockteam-qwzg.10.4.5",
+      "tockteam-qwzg.6.6",
+      "tockteam-qwzg.7",
+      "tockteam-qwzg.8.13.10",
+      "tockteam-qwzg.8.13.9.1",
+      "tockteam-qwzg.8.14.2.1",
+      "tockteam-qwzg.8.2.15",
+      "tockteam-qwzg.8.2.18",
+      "tockteam-qwzg.8.2.20",
+      "tockteam-qwzg.8.3.5",
+      "tockteam-qwzg.8.3.6.5",
+      "tockteam-qwzg.8.3.6.6",
+      "tockteam-qwzg.8.33",
+      "tockteam-qwzg.8.34",
+      "tockteam-qwzg.8.35",
+      "tockteam-qwzg.8.4",
+      "tockteam-qwzg.8.5",
+      "tockteam-qwzg.8.9.31"
+    ]
+  },
+  "finalRequirements": [
+    {
+      "clauseIndex": 127,
+      "requirement": "boot/render/action/effect recorded separately",
+      "accepted": false,
+      "verified": [
+        "Separate boot, render, action, and effect results for 15 controlled installed cases"
+      ],
+      "remaining": [
+        "Actual native and provider outcomes outside the controlled matrix"
+      ]
+    },
+    {
+      "clauseIndex": 128,
+      "requirement": "full source gates and coordinated build/stage",
+      "accepted": false,
+      "verified": [
+        "Eligible source results, repeatable build, signed package and staged inputs"
+      ],
+      "remaining": [
+        "Coordinated final source/build/stage release decision, including the recorded skips and held files"
+      ]
+    },
+    {
+      "clauseIndex": 129,
+      "requirement": "owned final Desktop and one installed smoke",
+      "accepted": false,
+      "verified": [
+        "Signed inactive date controls and separate-identity installed matrix"
+      ],
+      "remaining": [
+        "Owned final Desktop check and final installed smoke with the normal release identity"
+      ]
+    },
+    {
+      "clauseIndex": 130,
+      "requirement": "notices/licensing/reference reconciliation and human acceptance",
+      "accepted": false,
+      "verified": [
+        "Packaged notices and current Tinycast reference and test citations"
+      ],
+      "remaining": [
+        "Human and physical accessibility acceptance and final release sign-off"
+      ]
+    }
+  ],
+  "finalReleaseAcceptance": false,
+  "wholeGoalComplete": false
+}
