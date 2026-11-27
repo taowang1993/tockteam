@@ -1,0 +1,129 @@
+{
+  "schema": "tockteam-current-raycast-release-candidate/v1",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "localPackage": {
+    "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/package-result.json",
+    "sha256": "d8d789ce931f53f58aa3655c978b95aa16d6a6ede8920adb5a152480d7a90905",
+    "bytes": 4344
+  },
+  "app": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/output/mac-arm64/TockTeam Desktop.app",
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "42d045e6260ef296fea2f230124ed8568ad29fdc3e62234bdca3ba778a927415",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102497123
+  },
+  "source": {
+    "passed": 7656,
+    "skipped": 13,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "exactPackagedOpenCallbackVerified": true,
+  "reproducibleBuildOutputs": 208,
+  "verifiedPackageMembers": 150,
+  "verifiedStageEntries": 292383,
+  "files": [
+    {
+      "path": "evidence/accepted-build.json",
+      "sha256": "f0c16a01a5bf68396064e34ed8e4a16a001d645ea41fea6f6959ce2f03eb9aa4",
+      "bytes": 41688
+    },
+    {
+      "path": "evidence/build1-process.json",
+      "sha256": "36f6842b1f567289f45bb2c76c3a7369a2b02f286c1a53ed371aa5c569e5a597",
+      "bytes": 145
+    },
+    {
+      "path": "evidence/build2-process.json",
+      "sha256": "36f6842b1f567289f45bb2c76c3a7369a2b02f286c1a53ed371aa5c569e5a597",
+      "bytes": 145
+    },
+    {
+      "path": "evidence/stage-process.json",
+      "sha256": "36f6842b1f567289f45bb2c76c3a7369a2b02f286c1a53ed371aa5c569e5a597",
+      "bytes": 145
+    },
+    {
+      "path": "evidence/package-staged-package-process.json",
+      "sha256": "36f6842b1f567289f45bb2c76c3a7369a2b02f286c1a53ed371aa5c569e5a597",
+      "bytes": 145
+    },
+    {
+      "path": "evidence/accepted-stage.json",
+      "sha256": "195a1c1255ce6f928f8f20cd42be6017bd6daf0a7f8e99318e225bdc8536adc2",
+      "bytes": 1393
+    },
+    {
+      "path": "evidence/package.json",
+      "sha256": "d8d789ce931f53f58aa3655c978b95aa16d6a6ede8920adb5a152480d7a90905",
+      "bytes": 4344
+    },
+    {
+      "path": "evidence/default-suite.json",
+      "sha256": "6d08a5ce32c978e9095ea7ba9f28b361cf612825e10518d92a27b2a3e3ef2b1b",
+      "bytes": 5590
+    },
+    {
+      "path": "evidence/checkout-rechecks.json",
+      "sha256": "4c4819386acb131fc6146a47fb804f49080a95306b05552b6982d552d68bb6e4",
+      "bytes": 33242
+    },
+    {
+      "path": "evidence/default-suite.tap.gz",
+      "sha256": "86b6381ac7a13c24f557c5553eca5181b237682d4fbd2bbfb17d2135bae4920a",
+      "bytes": 369802
+    },
+    {
+      "path": "evidence/checkout-rechecks.tap.gz",
+      "sha256": "06f3ca83d2ed158423dba93cbfe3dd44d95677bf322e201a7e07fd7a2a4a5946",
+      "bytes": 293
+    },
+    {
+      "path": "evidence/opt-in-core.json",
+      "sha256": "ede7836fbf18e04cea6174713a66778fd38b79d78d274a29085ab0a954c6397c",
+      "bytes": 14662
+    },
+    {
+      "path": "evidence/opt-in-artwork.json",
+      "sha256": "c4af15f267dab440db5773df2c901bc934ff5727c4f366049fb8ffd464b2f990",
+      "bytes": 4980
+    },
+    {
+      "path": "evidence/opt-in-local.json",
+      "sha256": "a61a74c8d632765e8a71f3388a32a7a6131902fe7800d1e2cf0839bdb7b7a578",
+      "bytes": 4651
+    },
+    {
+      "path": "evidence/signed-open.json",
+      "sha256": "eba451a4e5e316d13dc630a0c2be5574bd85d8e0357de23bfe7d19a2ab56f99d",
+      "bytes": 5913
+    },
+    {
+      "path": "evidence/signed-open-first-attempt.json",
+      "sha256": "d629bb0d4f636b0e6498bc75267ea01542d4e1025d319003853c41fac2b5f0ed",
+      "bytes": 7709
+    },
+    {
+      "path": "evidence/scratch-retirement.json",
+      "sha256": "beac9e16228b1a52e0b1c5542be15890c295b7c85e9be0fb6c25776b62c08e34",
+      "bytes": 4539
+    },
+    {
+      "path": "report.md",
+      "sha256": "60effcaaa427c999531ad6549254276e53f01e7d08600ee70cbae9f0fea8b3f9",
+      "bytes": 1506
+    }
+  ],
+  "compatibilityLeaves": 15,
+  "epicLeaves": 18,
+  "installedGatePassed": false,
+  "humanAcceptancePassed": false,
+  "fullCurrentReleaseGate": false,
+  "wholeGoalComplete": false
+}

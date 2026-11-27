@@ -1,0 +1,118 @@
+{
+  "current": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "scratch": [
+    {
+      "path": "/private/var/tmp/tt-root.noindex-xDIyx3",
+      "device": 16777234,
+      "inode": 710565535,
+      "entries": 219,
+      "contentsSha256": "eae2bac2c5edfccfdb4e3ba6bc72579dfc62162245dc4df37401416e011dd6fc",
+      "processReceipt": {
+        "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/suite-evidence/suite-2026-11-27T09-08-01-921Z.json",
+        "bytes": 5590,
+        "sha256": "6d08a5ce32c978e9095ea7ba9f28b361cf612825e10518d92a27b2a3e3ef2b1b"
+      }
+    },
+    {
+      "path": "/private/var/tmp/tt-root.noindex-xvzN8V",
+      "device": 16777234,
+      "inode": 711940391,
+      "entries": 24,
+      "contentsSha256": "900aee6933438a2dc51c0452c438a1053d3171ebcbba69697256ce4a03eb3962",
+      "processReceipt": {
+        "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/run-core-hGSl1D/result.json",
+        "bytes": 14662,
+        "sha256": "ede7836fbf18e04cea6174713a66778fd38b79d78d274a29085ab0a954c6397c"
+      }
+    },
+    {
+      "path": "/private/var/tmp/tt-root.noindex-3a4w2x",
+      "device": 16777234,
+      "inode": 711940390,
+      "entries": 0,
+      "contentsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "processReceipt": {
+        "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/run-artwork-PEB5wy/result.json",
+        "bytes": 4980,
+        "sha256": "c4af15f267dab440db5773df2c901bc934ff5727c4f366049fb8ffd464b2f990"
+      }
+    },
+    {
+      "path": "/private/var/tmp/tt-root.noindex-vWzeyC",
+      "device": 16777234,
+      "inode": 711940397,
+      "entries": 0,
+      "contentsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "processReceipt": {
+        "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/run-local-BE1sRB/result.json",
+        "bytes": 4651,
+        "sha256": "a61a74c8d632765e8a71f3388a32a7a6131902fe7800d1e2cf0839bdb7b7a578"
+      }
+    }
+  ],
+  "redundantPackageDirectories": [
+    {
+      "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package",
+      "processReceipt": {
+        "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package/package-process.json",
+        "bytes": 145,
+        "sha256": "6f1bdb0f7f51e7bc334042f9b24f702a15711c9bd1f914c021575556b0fc6932"
+      },
+      "children": [
+        {
+          "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package/app-input",
+          "device": 16777234,
+          "inode": 710260423
+        },
+        {
+          "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package/output",
+          "device": 16777234,
+          "inode": 710260424
+        },
+        {
+          "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package/tmp",
+          "device": 16777234,
+          "inode": 710260417
+        }
+      ]
+    },
+    {
+      "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-retry",
+      "processReceipt": {
+        "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-retry/package-process.json",
+        "bytes": 145,
+        "sha256": "36f6842b1f567289f45bb2c76c3a7369a2b02f286c1a53ed371aa5c569e5a597"
+      },
+      "children": [
+        {
+          "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-retry/app-input",
+          "device": 16777234,
+          "inode": 710266308
+        },
+        {
+          "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-retry/output",
+          "device": 16777234,
+          "inode": 710266309
+        },
+        {
+          "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-retry/tmp",
+          "device": 16777234,
+          "inode": 710266296
+        },
+        {
+          "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-retry/tool-bin",
+          "device": 16777234,
+          "inode": 710266297
+        }
+      ]
+    }
+  ],
+  "keptApp": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/output/mac-arm64/TockTeam Desktop.app",
+  "preservedFirstBuildEvidence": {
+    "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-vo5lHC",
+    "processRetirementVerified": false
+  },
+  "macDataVolumeFreeBefore": 304610824192,
+  "macDataVolumeFreeAfter": 308840996864,
+  "netFreeSpaceChange": 4230172672
+}

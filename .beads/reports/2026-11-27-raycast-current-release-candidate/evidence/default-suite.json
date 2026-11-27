@@ -1,0 +1,164 @@
+{
+  "schema": "tockteam-current-open-refusal-private-archive-source-suite-result/v1",
+  "target": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "preparation": {
+    "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/suite-preparation.json",
+    "sha256": "bceb08c5868ea87f821db1bcc82f367c75b423d734dc14ca9d1067a96eff17df",
+    "inventory": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/suite-input.json",
+    "inventorySha256": "fe08bef71ca0d009ddc0f817f6495d812a08b7b9b4d8ab5892282b3158ce03a4"
+  },
+  "sourceRoot": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source",
+  "stagedNode": {
+    "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/.stage/node-runtime/bin/node",
+    "realpath": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/.stage/node-runtime/bin/node",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "privateCOWCopy": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/.stage/node-runtime/bin/node"
+  },
+  "startedAt": "2026-11-27T09:08:01.924Z",
+  "endedAt": "2026-11-27T09:15:11.855Z",
+  "elapsedMs": 429931,
+  "selectedFiles": 1084,
+  "testFiles": 1087,
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "command": {
+    "executable": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-concurrency=4",
+      "--test-timeout=90000",
+      "--test-reporter=tap",
+      "<1084 inventory paths>"
+    ],
+    "cwd": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source",
+    "homePreserved": true,
+    "privateTmp": "/private/var/tmp/tt-root.noindex-xDIyx3"
+  },
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "childGroupRetired": true,
+  "tap": {
+    "summaryPresent": true,
+    "counts": {
+      "tests": 7669,
+      "pass": 7618,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "countTotal": 7669,
+    "exitCode": 1,
+    "stderrBytes": 0,
+    "stdout": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/suite-evidence/suite-2026-11-27T09-08-01-921Z.tap",
+    "stdoutSha256": "cdbb9750866a136e84bd7edc1f77ed8ea998b9300844b5eb3c62a10a975571a0",
+    "stderr": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/suite-evidence/suite-2026-11-27T09-08-01-921Z.stderr"
+  },
+  "pointerRegression": {
+    "parentName": "the primary pointer keeps a composing search from replacing its visible action",
+    "parentPassed": true,
+    "subtests": {
+      "ordinary command": true,
+      "saved fallback": true
+    }
+  },
+  "navigationRegression": {
+    "cases": [
+      {
+        "name": "when clearing a search is pending, Escape returns from the original screen",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "when clearing a search is pending, Back returns from the original screen",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "when clearing a search is pending, Escape leaves a replacement screen alone",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "when clearing a search is pending, Back leaves the restored root open",
+        "occurrences": 1,
+        "status": "passed"
+      }
+    ],
+    "passed": true
+  },
+  "datePlacementRegression": {
+    "cases": [
+      {
+        "name": "the full date suggestions leave the field visible when the larger space is below",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "an open date suggestion list returns below the field after its allowed dates narrow",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "the calendar uses the larger space above the field in a short launcher",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "range feedback repositions the keyboard calendar as it grows and shrinks",
+        "occurrences": 1,
+        "status": "passed"
+      }
+    ],
+    "passed": true
+  },
+  "formNotificationRegression": {
+    "name": "Tab from a Form reaches the current notification actions and wraps again after dismissal",
+    "occurrences": 1,
+    "status": "passed"
+  },
+  "dateAccessibilityRegression": [
+    {
+      "name": "the closed date expression exposes its selected value without treating it as a draft",
+      "occurrences": 1,
+      "status": "passed"
+    },
+    {
+      "name": "closing empty date suggestions restores the existing selection",
+      "occurrences": 1,
+      "status": "passed"
+    },
+    {
+      "name": "an empty All Day preference is local until a date is chosen and reset or date-only mode controls its availability",
+      "occurrences": 1,
+      "status": "passed"
+    },
+    {
+      "name": "date action day mode has inclusive day bounds and Enter applies only a valid local draft",
+      "occurrences": 1,
+      "status": "passed"
+    }
+  ],
+  "integrity": {
+    "all1087TestInputsUnchanged": true,
+    "all208DistEntriesUnchanged": true
+  },
+  "temporary": {
+    "directory": "/private/var/tmp/tt-root.noindex-xDIyx3",
+    "device": 16777234,
+    "inode": 710565535,
+    "mode": 448,
+    "initiallyOwned": true,
+    "entriesRemaining": 219,
+    "emptyDirectoryRemoved": false,
+    "cleanupError": null
+  }
+}

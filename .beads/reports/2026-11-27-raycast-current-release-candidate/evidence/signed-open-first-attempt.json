@@ -1,0 +1,179 @@
+{
+  "schema": "tockteam-reviewed-vscode-open-request/v1",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "command": "visual-studio-code/index",
+  "commandDigest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+  "verifiedSources": {
+    "count": 481,
+    "treeListingSha256": "c3b669adfc9e14662527884e41086bd2dc6bcec49b85cec11323d80182f851c5"
+  },
+  "buildsSha": "2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b",
+  "scopeSha": "3c5e47438eb780ef3b8e63cbeec3a0f749c751b077187408d8001997e0d2926c",
+  "pkgSha": "d8d789ce931f53f58aa3655c978b95aa16d6a6ede8920adb5a152480d7a90905",
+  "asarSha": "1fe2816382c3210889dab336332e03fe4cf2d7107d3396692230d6b7adbb2061",
+  "mainSha": "4d344757505641f636cb3dca73b0663ecdf693b00ab43d3a2b7edcc082f187bd",
+  "workerMembers": {
+    "api": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8",
+    "child": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e"
+  },
+  "helperSha": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2",
+  "controllerSha": "773d46c8c34704b3309cb6fe29840386b2c825a94f37e3151c55e2017f1b8dc3",
+  "policy": "(version 1) (allow default) (deny network*) (deny file-read* (subpath \"/Applications\")) (deny file-read* (subpath \"/Users/taowang\")) (deny file-write* (require-not (subpath \"/private/var/tmp/tockteam-vscode-controlled.noindex-n7fT3N\")))",
+  "reactArtifactSha": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+  "candidateWorkerSha": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e",
+  "candidateSourceSha": "e45134f9e7bd3156d4114aaef93eb87ea8061157bcef35f04c14f0e6a25b8c84",
+  "candidateSigned": true,
+  "modes": [
+    {
+      "label": "ordinary-open",
+      "ready": true,
+      "row": false,
+      "actionTitle": false,
+      "warning": false,
+      "opened": [],
+      "outcomes": [],
+      "allCalls": 1,
+      "appRoots": 1,
+      "iconRefusals": 1,
+      "productReads": 1,
+      "storageReads": 1,
+      "unexpectedControlCalls": [],
+      "allControlCalls": 0,
+      "retired": true,
+      "errors": [],
+      "failure": "Open in Code did not reach the app-opening callback",
+      "messageCount": 7,
+      "stderrBytes": 0,
+      "sessionIdentified": true,
+      "projectionSummary": [
+        {
+          "type": "root"
+        },
+        {
+          "type": "raycast-list"
+        },
+        {
+          "type": "raycast-dropdown",
+          "value": "All Types"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "All Types",
+          "value": "All Types"
+        },
+        {
+          "type": "raycast-section"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "Files",
+          "value": "Files"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "Folders",
+          "value": "Folders"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "Remote Folders",
+          "value": "Remote Folders"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "Remote Workspace",
+          "value": "Remote Workspace"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "Workspaces",
+          "value": "Workspaces"
+        },
+        {
+          "type": "raycast-section",
+          "title": "Pinned Projects"
+        },
+        {
+          "type": "raycast-section",
+          "title": "Recent Projects"
+        },
+        {
+          "type": "raycast-list-item",
+          "title": "Fixture Project"
+        },
+        {
+          "type": "raycast-action-panel"
+        },
+        {
+          "type": "raycast-action-section"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Open in Code "
+        },
+        {
+          "type": "raycast-action",
+          "title": "Show in Finder"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Open in Code and Close Other"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Open With"
+        },
+        {
+          "type": "raycast-action-section"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Copy Name"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Copy Path"
+        },
+        {
+          "type": "raycast-action-section"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Remove from Recent Projects"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Remove All Recent Projects"
+        },
+        {
+          "type": "raycast-action-section"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Pin Entry"
+        }
+      ],
+      "statusHighlights": [
+        {
+          "type": "outcome",
+          "message": "Error: Native effect disallowed for this fixture",
+          "succeeded": false
+        },
+        {
+          "type": "toast",
+          "title": "Failed to fetch latest data",
+          "message": "Application lookup was not accepted"
+        }
+      ]
+    }
+  ],
+  "sourceFiles": 10,
+  "scratchRemoved": true,
+  "summaryError": "VS Code controlled proof failed: {\"label\":\"ordinary-open\",\"ready\":true,\"row\":false,\"actionTitle\":false,\"warning\":false,\"opened\":[],\"outcomes\":[],\"allCalls\":1,\"appRoots\":1,\"iconRefusals\":1,\"productReads\":1,\"storageReads\":1,\"unexpectedControlCalls\":[],\"allControlCalls\":0,\"retired\":true,\"errors\":[],\"failure\":\"Open in Code did not reach the app-opening callback\",\"messageCount\":7,\"stderrBytes\":0,\"sessionIdentified\":true,\"projectionSummary\":[{\"type\":\"root\"},{\"type\":\"raycast-list\"},{\"type\":\"raycast-dropdown\",\"value\":\"All Types\"},{\"type\":\"raycast-dropdown-item\",\"title\":\"All Types\",\"value\":\"All Types\"},{\"type\":\"raycast-section\"},{\"type\":\"raycast-dropdown-item\",\"title\":\"Files\",\"value\":\"Files\"},{\"type\":\"raycast-dropdown-item\",\"title\":\"Folders\",\"value\":\"Folders\"},{\"type\":\"raycast-dropdown-item\",\"title\":\"Remote Folders\",\"value\":\"Remote Folders\"},{\"type\":\"raycast-dropdown-item\",\"title\":\"Remote Workspace\",\"value\":\"Remote Workspace\"},{\"type\":\"raycast-dropdown-item\",\"title\":\"Workspaces\",\"value\":\"Workspaces\"},{\"type\":\"raycast-section\",\"title\":\"Pinned Projects\"},{\"type\":\"raycast-section\",\"title\":\"Recent Projects\"},{\"type\":\"raycast-list-item\",\"title\":\"Fixture Project\"},{\"type\":\"raycast-action-panel\"},{\"type\":\"raycast-action-section\"},{\"type\":\"raycast-action\",\"title\":\"Open in Code \"},{\"type\":\"raycast-action\",\"title\":\"Show in Finder\"},{\"type\":\"raycast-action\",\"title\":\"Open in Code and Close Other\"},{\"type\":\"raycast-action\",\"title\":\"Open With\"},{\"type\":\"raycast-action-section\"},{\"type\":\"raycast-action\",\"title\":\"Copy Name\"},{\"type\":\"raycast-action\",\"title\":\"Copy Path\"},{\"type\":\"raycast-action-section\"},{\"type\":\"raycast-action\",\"title\":\"Remove from Recent Projects\"},{\"type\":\"raycast-action\",\"title\":\"Remove All Recent Projects\"},{\"type\":\"raycast-action-section\"},{\"type\":\"raycast-action\",\"title\":\"Pin Entry\"}],\"statusHighlights\":[{\"type\":\"outcome\",\"message\":\"Error: Native effect disallowed for this fixture\",\"succeeded\":false},{\"type\":\"toast\",\"title\":\"Failed to fetch latest data\",\"message\":\"Application lookup was not accepted\"}]}",
+  "usedActualUserProjectHistory": false,
+  "launchedEditor": false,
+  "usedRealClipboard": false,
+  "liveInstalledViewVerified": false,
+  "openCallbackOnly": true,
+  "success": false
+}

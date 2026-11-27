@@ -1,0 +1,10 @@
+{
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "retired": true
+}
