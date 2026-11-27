@@ -6112,6 +6112,22 @@
       },
       "observation": "All 629 source links resolve and all 250 named cases have a current passing receipt.",
       "limit": "The tally includes separately verified matching checkout and opt-in checks. Eleven skips, three held test files, two partial image clauses, and native and human acceptance remain open."
+    },
+    "current-signed-package-6c2a1de1": {
+      "tier": "reproducible-build-stage-signed-package",
+      "status": "verified-at-recorded-package-scope",
+      "sourceRevision": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "clauses": [
+        128,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-27-raycast-current-release-candidate/proof.json",
+        "bytes": 4223,
+        "sha256": "1062848e2e999304dbef32911f7aec8c72958892ef697b1684775cd3ce3fa1c5"
+      },
+      "observation": "Two matching 208-output builds, 292,383 stage entries, 150 packed build members, 66 launcher assets and retained notices were verified.",
+      "limit": "Ad-hoc signing and static package verification leave delivery with the normal release identity and final acceptance open."
     }
   },
   "clauses": [
@@ -18346,59 +18362,61 @@
     "fullAcceptance": false
   },
   "currentVerification": {
-    "recordedOn": "2026-11-25",
+    "recordedOn": "2026-11-28",
     "referenceBaseline": {
       "tinycast": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
       "clauseSourceIndexRevision": "fc9a6af67e9510656537b2b37396ed3c0ebfb2d1",
       "originalSignedProduct": "5ef65a4c28e5888a85da7a2b77ebe5c4d8b63390"
     },
     "sourceAndSignedPackage": {
-      "source": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "source": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
       "version": "0.1.14",
       "platform": "macOS arm64",
       "receipts": [
-        "current-release-source-78aa9a81",
-        "current-release-package-78aa9a81",
-        "installed-controlled-matrix-78aa"
+        "current-signed-source-6c2a1de1",
+        "current-signed-package-6c2a1de1",
+        "installed-current-code-isolated-matrix-6c2a1de1"
       ],
       "controlledInstalledLaunchVerified": true,
       "privateCopyStaged": true,
       "stageEvidence": {
-        "path": ".beads/reports/2026-11-25-raycast-form-notification-signed-package/proof.json",
-        "sha256": "4183e3de6c5054cf2d24d01dbf01a2f69c62dc4b8a1b2b98b85826e7697f5e44",
-        "bytes": 8105
+        "path": ".beads/reports/2026-11-27-raycast-current-release-candidate/proof.json",
+        "bytes": 4223,
+        "sha256": "1062848e2e999304dbef32911f7aec8c72958892ef697b1684775cd3ce3fa1c5"
       },
       "build": {
         "reproducible": true,
-        "matchingOutputs": 208
+        "matchingOutputs": 208,
+        "verifiedStageEntries": 292383
       },
       "package": {
         "signatureVerified": true,
         "signature": "ad hoc",
         "notarized": false,
         "published": false,
-        "archiveSHA256": "97f809a868698d740495b9bf8902ba9730cfc6698d348c4540418ef5ac12ab17",
-        "bundleSHA256": "36dafb4eb140ae3d6b0122fb31de2e6b99d4911757e93b637ba780e7a35daa51",
+        "archiveSHA256": "1fe2816382c3210889dab336332e03fe4cf2d7107d3396692230d6b7adbb2061",
+        "bundleSHA256": "42d045e6260ef296fea2f230124ed8568ad29fdc3e62234bdca3ba778a927415",
         "verifiedDistFiles": 150,
         "requiredAssets": 66,
-        "unchangedNoticeBodies": 47
+        "retainedNoticesVerified": true
       },
       "sourceTests": {
-        "tests": 7663,
-        "pass": 7650,
+        "tests": 7669,
+        "pass": 7658,
         "fail": 0,
-        "skipped": 13,
+        "skipped": 11,
         "heldFiles": 3,
         "rawDefault": {
-          "tests": 7663,
-          "pass": 7611,
-          "fail": 3,
+          "tests": 7669,
+          "pass": 7618,
+          "fail": 2,
           "cancelled": 0,
           "skipped": 49,
           "todo": 0
         },
-        "receipt": "current-release-source-78aa9a81"
-      }
+        "receipt": "current-signed-source-6c2a1de1"
+      },
+      "fullCurrentReleaseGate": false
     },
     "installedCommandMatrix": {
       "source": "78aa9a81a82e644946560b46608b9bedd05f32be",
@@ -18549,15 +18567,17 @@
     "physicalKeyboardAndSpokenVoiceOverComplete": false,
     "fullGoalAccepted": false,
     "latestProductSource": {
-      "source": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "source": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
       "receipts": [
-        "current-release-source-78aa9a81",
-        "current-release-package-78aa9a81",
-        "installed-controlled-matrix-78aa"
+        "current-signed-source-6c2a1de1",
+        "current-signed-package-6c2a1de1",
+        "installed-current-code-isolated-matrix-6c2a1de1"
       ],
-      "signedMacPackageAt": "78aa9a81a82e644946560b46608b9bedd05f32be",
+      "signedMacPackageAt": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
       "installedAtThisSource": true,
-      "installedScope": "controlled-command-matrix"
+      "installedScope": "inactive disposable verification bundle with exact release archive",
+      "normalReleaseIdentityExercised": false,
+      "wholeGoalComplete": false
     },
     "previousSignedVerification": {
       "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
@@ -19482,6 +19502,67 @@
       "actualColdDelivery": false,
       "actualWarmDelivery": false,
       "freshApprovalRequired": true
+    },
+    "earlierReleaseEvidence78AA": {
+      "latestProductSource": {
+        "source": "78aa9a81a82e644946560b46608b9bedd05f32be",
+        "receipts": [
+          "current-release-source-78aa9a81",
+          "current-release-package-78aa9a81",
+          "installed-controlled-matrix-78aa"
+        ],
+        "signedMacPackageAt": "78aa9a81a82e644946560b46608b9bedd05f32be",
+        "installedAtThisSource": true,
+        "installedScope": "controlled-command-matrix"
+      },
+      "sourceAndSignedPackage": {
+        "source": "78aa9a81a82e644946560b46608b9bedd05f32be",
+        "version": "0.1.14",
+        "platform": "macOS arm64",
+        "receipts": [
+          "current-release-source-78aa9a81",
+          "current-release-package-78aa9a81",
+          "installed-controlled-matrix-78aa"
+        ],
+        "controlledInstalledLaunchVerified": true,
+        "privateCopyStaged": true,
+        "stageEvidence": {
+          "path": ".beads/reports/2026-11-25-raycast-form-notification-signed-package/proof.json",
+          "sha256": "4183e3de6c5054cf2d24d01dbf01a2f69c62dc4b8a1b2b98b85826e7697f5e44",
+          "bytes": 8105
+        },
+        "build": {
+          "reproducible": true,
+          "matchingOutputs": 208
+        },
+        "package": {
+          "signatureVerified": true,
+          "signature": "ad hoc",
+          "notarized": false,
+          "published": false,
+          "archiveSHA256": "97f809a868698d740495b9bf8902ba9730cfc6698d348c4540418ef5ac12ab17",
+          "bundleSHA256": "36dafb4eb140ae3d6b0122fb31de2e6b99d4911757e93b637ba780e7a35daa51",
+          "verifiedDistFiles": 150,
+          "requiredAssets": 66,
+          "unchangedNoticeBodies": 47
+        },
+        "sourceTests": {
+          "tests": 7663,
+          "pass": 7650,
+          "fail": 0,
+          "skipped": 13,
+          "heldFiles": 3,
+          "rawDefault": {
+            "tests": 7663,
+            "pass": 7611,
+            "fail": 3,
+            "cancelled": 0,
+            "skipped": 49,
+            "todo": 0
+          },
+          "receipt": "current-release-source-78aa9a81"
+        }
+      }
     }
   },
   "currentSignedSourceVerification": {

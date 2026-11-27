@@ -1,8 +1,18 @@
 # Current Clause Reconciliation
 
+## November 28 Release Checkpoint
+
+The current signed candidate is 6c2a1de1. Its source runs recorded 7,658 passes and 11 skips, with three test files held. All 250 cited cases have passing results on this revision. Two builds matched 208 outputs, and the package passed its signature, asset, notice and packed-file checks. [Current Source](../2026-11-28-raycast-current-source-reconciliation/report.md) · [Signed Candidate](../2026-11-27-raycast-current-release-candidate/report.md)
+
+All 15 controlled installed cases met their expected outcomes. Five sessions quit normally, all 851 observed processes retired, and the four temporary installations and profiles were removed. The separate verification app used the signed candidate's archive and omitted its URL declarations. Normal release identity and final acceptance remain open. [Current Installed Matrix](../2026-11-27-raycast-current-installed-matrix/report.md)
+
+The keyboard, preferences and command-link inputs are ready for further verification. Physical keyboard, VoiceOver, actual macOS delivery and effects, and live provider authorization remain open. The scope still covers 37 Tinycast groups and 131 clauses. [Operator Preparation](../2026-11-28-raycast-current-operator-preparation/report.md) · [Command-Link Preparation](../2026-11-28-raycast-current-command-links/report.md)
+
+## Earlier Checkpoints
+
 The VS Code fixture’s application-list warning is produced by the installed-first-use guard. The exact signed Main route rejected the fixture request before invoking the application reader’s helper. The same route accepted an injected result for an ordinary current owner and refused retired and unrelated owners. Ordinary installed VS Code lookup remains outside this check. [Lookup Scope](../2026-11-25-raycast-current-installed-matrix/evidence/application-lookup-scope.json)
 
-Signed 78aa9a81 completed all fifteen controlled installed checks. All five sessions quit normally and all 864 observed processes stopped. The VS Code fixture displayed its project and the same application lookup warning seen on c0dd8e5f. Native effects, spoken accessibility and live-provider checks remain pending. [Current Installed Matrix](../2026-11-25-raycast-current-installed-matrix/report.md)
+Signed 78aa9a81 completed all fifteen controlled installed checks. All five sessions quit normally and all 864 observed processes stopped. The VS Code fixture displayed its project and the same application lookup warning seen on c0dd8e5f. Native effects, spoken accessibility and live-provider checks remain pending. [Earlier Installed Matrix](../2026-11-25-raycast-current-installed-matrix/report.md)
 
 For 78aa9a81 the source suite, two matching builds, package, notices and installed command checks now share one product revision in clauses 128–130. The source runs recorded 7,650 passes, 13 skips and three held files. The signed package retained all 47 notice bodies, and the current Tinycast checks resolve all 629 links and account for all 250 cited tests. Final release acceptance remains open. [Signed Source Checks](../2026-11-25-raycast-signed-source-checks/report.md) · [Signed Package and Notices](../2026-11-25-raycast-form-notification-signed-package/report.md)
 
