@@ -19456,6 +19456,19 @@
       "referenceLinks": 629,
       "citations": 510,
       "namedCurrentPasses": 250
+    },
+    "keyboardAndPreferences6C2A": {
+      "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "proof": {
+        "path": ".beads/reports/2026-11-28-raycast-current-operator-preparation/proof.json",
+        "bytes": 6407,
+        "sha256": "b84eaa71958a9935c58dc770583e6978e51c3db96dea9d14f5d2fff3643b94d5"
+      },
+      "preparedItems": 8,
+      "keyboardCopyStaged": true,
+      "preferencesInputsVerified": true,
+      "appLaunched": false,
+      "humanAcceptance": false
     }
   },
   "currentSignedSourceVerification": {

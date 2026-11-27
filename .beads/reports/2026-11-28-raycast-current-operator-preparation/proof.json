@@ -1,0 +1,147 @@
+{
+  "schema": "tockteam-current-operator-preparation/v1",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "sourceVerificationCommit": "820380de47ef21962049f6a4eb78b6057618e8c7",
+  "candidatePackage": {
+    "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/package-result.json",
+    "bytes": 4344,
+    "sha256": "d8d789ce931f53f58aa3655c978b95aa16d6a6ede8920adb5a152480d7a90905"
+  },
+  "sharedIsolatedPackage": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/verification-package.noindex-m5Gbks/package-result.json",
+    "bytes": 4225,
+    "sha256": "bb3da70d1d89c1cf7b2d76008aabe14e7da1847e556dba8fe1ec08dbcf649de1"
+  },
+  "bundle": {
+    "id": "dev.tockteam.launcher.matrix.bb2d692211c4",
+    "bundleSha256": "23dce48308f56ec1792ddadb8eef19f810ac06f641fd5e81d3bf1b0d56169ba4",
+    "asarSha256": "1fe2816382c3210889dab336332e03fe4cf2d7107d3396692230d6b7adbb2061",
+    "urlAndDocumentClaimsAbsent": true
+  },
+  "prepared": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/current-operator-preparation.json",
+    "bytes": 11704,
+    "sha256": "33e56323d55615397b52f8c828941150274b98f62694e84feae2ff4dcaaaca7e"
+  },
+  "keyboard": {
+    "display": "OpenDisplay — iPad",
+    "verifiedStage": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/verified-stage.json",
+      "bytes": 6425,
+      "sha256": "adccc6f0e43e53209b219ac1f1a25e7c09599989379dee00d057ea585b01050b"
+    },
+    "preflight": {
+      "process": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/run-preflight-current-keyboard-DNPvLe/session.json",
+        "bytes": 1786,
+        "sha256": "1c55d50fff75623ecfa80f7f33c57acef743e035e4b753e508218e88e9569b6f"
+      },
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/run-preflight-current-keyboard-DNPvLe/stdout.log",
+        "bytes": 1422,
+        "sha256": "dd96b3111f198c0f25a7863cf102db16c44efc5c247200b447f2bcbc22088730"
+      },
+      "actorsRetired": 1
+    },
+    "guide": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/keyboard-and-voiceover-current.md",
+      "bytes": 2259,
+      "sha256": "b0b4cf7af728c7d0c161ac36c5db1c96e2c3a1fb9629ee321b1ec470f6aeeb81"
+    },
+    "protectedFiles": 17846,
+    "copyStaged": true,
+    "copyClaimed": false,
+    "fullAccessibilityVerification": false
+  },
+  "preferences": {
+    "verifiedInputs": {
+      "process": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/run-preflight-current-preferences-XtZ5FL/session.json",
+        "bytes": 2294,
+        "sha256": "e10313bdb45781be5c010d62719f3291fc3a822be3a22a8ede6b28c3214a585a"
+      },
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/run-preflight-current-preferences-XtZ5FL/stdout.log",
+        "bytes": 3358,
+        "sha256": "6351b786ee32d1a21d134b1b491f0bf98412bee814873f28724ec31ca2ccc136"
+      },
+      "actorsRetired": 2
+    },
+    "fixtureCount": 6,
+    "guide": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/keyboard-preferences-fallback-current.noindex-FbaLzG/operator-guide.md",
+      "bytes": 1197,
+      "sha256": "3e677a207d06b0fcf68a68e4798041877d193754d210acc8a4d4836ad55717f3"
+    },
+    "copyStaged": false,
+    "freshCopyAfterApproval": true,
+    "nativeChooserVerified": false
+  },
+  "scope": {
+    "keyboard": [
+      {
+        "issue": "8.3.5",
+        "observations": "Select Green with keys and filter Tags. Add Blue and remove Red. Verify the exact callbacks and spoken picker labels."
+      },
+      {
+        "issue": "8.9.31",
+        "observations": "Open Actions, filter and activate Record Search Choice by keyboard. Confirm focus on the invoking action after Cancel."
+      },
+      {
+        "issue": "8.2.15",
+        "observations": "Hear the confirmation, toggle Do Not Show This Message Again, dismiss, and verify the remembered choice."
+      },
+      {
+        "issue": "8.3.6.5",
+        "observations": "Submit a full-day Form date and a timed midnight Action date. Verify the recorded modes and spoken value."
+      },
+      {
+        "issue": "8.3.6.6",
+        "observations": "Use the native calendar and date suggestions with physical keys. Record the spoken dates and focus after Escape or Cancel."
+      }
+    ],
+    "preferences": [
+      {
+        "issue": "8.2.18",
+        "observations": "Hear the preference chooser labels, traverse by keyboard, cancel the file chooser, and verify returning focus and the retained draft."
+      },
+      {
+        "issue": "8.2.20",
+        "observations": "Open both command-initiated preferences dialogs. Verify their initial announcements and focus on dismissal."
+      },
+      {
+        "issue": "8.13.9.1",
+        "observations": "Select the saved fallback by keyboard. Verify its spoken label, precise query and argument, and one command callback."
+      }
+    ],
+    "separate": [
+      {
+        "issue": "8.14.2.1",
+        "observations": "Verify native menu popup, tracking, keyboard behavior, spoken VoiceOver, visual evidence, and complete exit in its dedicated operator check."
+      }
+    ]
+  },
+  "processesRetired": 17,
+  "approvalGuards": {
+    "keyboard-missing-approval": {
+      "exitCode": 1,
+      "diagnostic": "Run mode requires a fresh scoped approval receipt and digest",
+      "appLaunched": false
+    },
+    "preferences-no-interactive-approval": {
+      "exitCode": 1,
+      "diagnostic": "Fresh operator approval requires a terminal",
+      "appLaunched": false
+    }
+  },
+  "appLaunched": false,
+  "approvalUsed": false,
+  "physicalKeyboardObserved": false,
+  "spokenVoiceOverObserved": false,
+  "fullReleaseAccepted": false,
+  "wholeGoalComplete": false,
+  "report": {
+    "bytes": 883,
+    "sha256": "27636bc12458a60a0b3968f9a367ae2f269a30e93cf835da95e6a92975390d5c"
+  }
+}
