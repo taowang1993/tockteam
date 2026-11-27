@@ -1,0 +1,67 @@
+{
+  "schema": "tockteam-signed-notice-provenance-release-receipt/v1",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "package": {
+    "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/package-result.json",
+    "bytes": 4344,
+    "sha256": "d8d789ce931f53f58aa3655c978b95aa16d6a6ede8920adb5a152480d7a90905"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sha256": "1fe2816382c3210889dab336332e03fe4cf2d7107d3396692230d6b7adbb2061",
+    "bytes": 37353457
+  },
+  "noticeInventory": {
+    "paths": 51,
+    "packed": 2,
+    "unpacked": 49,
+    "upstreamLicenses": 46,
+    "supplementalNotices": 1,
+    "sourceBuildRoot": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source",
+    "rawCurrentMatchesBuild": true,
+    "previousMatchesWithBuildRootSubstitution": true
+  },
+  "artwork": {
+    "rootSourceBytesMatch": true,
+    "entries": 458,
+    "lucideModulesMatched": 277
+  },
+  "codeResources": {
+    "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/output/mac-arm64/TockTeam Desktop.app/Contents/_CodeSignature/CodeResources",
+    "sha256": "437f5ac95649fe69e7087622d052c5c98815e6ce5348c39322feb579ad6860f1",
+    "bytes": 134517693,
+    "hashesMatched": 50
+  },
+  "verificationProcess": {
+    "session": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-acceptance-audit.noindex-hQyoOk/run-current-signed-notices-audit-053A9n/session.json",
+      "bytes": 1765,
+      "sha256": "4b99851a83587f1ce5c48b6578131ae0e23dd98d22d4a613474f808a7b5e8e5b"
+    },
+    "stdout": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-acceptance-audit.noindex-hQyoOk/run-current-signed-notices-audit-053A9n/stdout.log",
+      "bytes": 449,
+      "sha256": "72a24b9ad945d4c40a68b2613c4e19dfe33333f2d743a3d20816b9362c043c84"
+    },
+    "worker": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-acceptance-audit.noindex-hQyoOk/verify-current-signed-notices.mjs",
+      "bytes": 11780,
+      "sha256": "3536e5b4b3603c910134f005be23e99d8b5277eabb32e25796d7f2cd9993de8c"
+    },
+    "observedActorsRetired": 2
+  },
+  "signedPackageNoticeAndProvenanceVerified": true,
+  "nativeHumanAcceptance": false,
+  "fullCurrentReleaseGate": false,
+  "wholeGoalComplete": false,
+  "files": {
+    "report.md": {
+      "bytes": 1249,
+      "sha256": "a4f8200b0ce0fd2f86830b272df0fff559aa1a7a1da271e7016cfda952f6cae7"
+    },
+    "evidence/current-signed-notices-audit.json": {
+      "bytes": 34156,
+      "sha256": "55b35d12cadcf75ee4626ba1bdf8d74e40d7a6af756c39fb2b5c4ebc619ece60"
+    }
+  }
+}

@@ -6128,6 +6128,26 @@
       },
       "observation": "Two matching 208-output builds, 292,383 stage entries, 150 packed build members, 66 launcher assets and retained notices were verified.",
       "limit": "Ad-hoc signing and static package verification leave delivery with the normal release identity and final acceptance open."
+    },
+    "current-signed-notice-provenance-6c2a": {
+      "tier": "release-audit",
+      "status": "verified-for-current-signed-package-readback",
+      "sourceRevision": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "clauses": [
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-28-raycast-current-signed-notices/proof.json",
+        "bytes": 2768,
+        "sha256": "03e2e40a0259e342af698749b5c90ec57ea60197b36bed83d7c74ac6cea40d5a"
+      },
+      "report": {
+        "path": ".beads/reports/2026-11-28-raycast-current-signed-notices/report.md",
+        "bytes": 1249,
+        "sha256": "a4f8200b0ce0fd2f86830b272df0fff559aa1a7a1da271e7016cfda952f6cae7"
+      },
+      "observation": "All 51 notice and provenance paths were checked in the current signed package. Forty-six dependency licenses and one supplemental notice match the expected bytes. The current build inventory, archive resource seal, 458 artwork provenance entries, and 277 Lucide module hashes matched.",
+      "limit": "Static signed-package retention and provenance scope. Final human acceptance and the wider release gate remain open."
     }
   },
   "clauses": [
@@ -15857,7 +15877,8 @@
         "current-release-source-78aa9a81",
         "current-release-package-78aa9a81",
         "signed-date-accessibility-c709d381",
-        "current-release-source-c709d381"
+        "current-release-source-c709d381",
+        "current-signed-notice-provenance-6c2a"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -19586,6 +19607,19 @@
       "finderStageAndFileCheckPassed": true,
       "externalStageAndFileCheckPassed": true,
       "actualNativeEffectsVerified": false
+    },
+    "currentSignedNotices6C2A": {
+      "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "proof": {
+        "path": ".beads/reports/2026-11-28-raycast-current-signed-notices/proof.json",
+        "bytes": 2768,
+        "sha256": "03e2e40a0259e342af698749b5c90ec57ea60197b36bed83d7c74ac6cea40d5a"
+      },
+      "noticeAndProvenancePathsVerified": 51,
+      "upstreamLicensesVerified": 46,
+      "supplementalNoticesVerified": 1,
+      "nativeHumanAcceptance": false,
+      "fullCurrentReleaseGate": false
     }
   },
   "currentSignedSourceVerification": {
