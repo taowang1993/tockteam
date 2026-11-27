@@ -6067,6 +6067,22 @@
       ],
       "observation": "The archived opt-in ran unchanged against the reviewed Kaomoji tar in a disposable trust store and retired all three worker processes.",
       "limit": "Copy and Paste used an injected host. The separate installed and physical acceptance remain open."
+    },
+    "signed-c709-vscode-private-projects-runtime": {
+      "tier": "signed-worker-and-native-catalog-with-simulated-window-and-private-project-history",
+      "signedProduct": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+      "receipt": {
+        "path": ".beads/reports/2026-11-27-raycast-vscode-private-projects/evidence/result.json",
+        "sha256": "482a693db7b888e3d8a515eaa6d3baa07931132eb95010a1af2f936daef5bfd6",
+        "bytes": 8118
+      },
+      "clauses": [
+        82,
+        83,
+        127
+      ],
+      "observation": "The guarded first-use session reproduced the prior warning before native lookup. The ordinary session returned fixture app metadata, projected Fixture Project and acknowledged Copy Path against a mock clipboard.",
+      "limit": "Synthetic VS Code bundle and storage.json, simulated window owner and filter initialization, no normal release app boot or real editor open."
     }
   },
   "clauses": [
@@ -11868,7 +11884,8 @@
         "signed-web-chooser",
         "retained-macos-readonly-application-lookups",
         "native-open-with-two-chooser-deliveries",
-        "signed-c709-vscode-one-app-metadata"
+        "signed-c709-vscode-one-app-metadata",
+        "signed-c709-vscode-private-projects-runtime"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -11943,7 +11960,8 @@
         "signed-owned-app-catalog",
         "signed-application-modes",
         "installed-controlled-matrix-78aa",
-        "signed-c709-vscode-one-app-metadata"
+        "signed-c709-vscode-one-app-metadata",
+        "signed-c709-vscode-private-projects-runtime"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15574,7 +15592,8 @@
         "installed-matrix-setup-78aa9a81",
         "installed-command-outcomes-c0dd",
         "installed-current-bundled-78aa",
-        "installed-controlled-matrix-78aa"
+        "installed-controlled-matrix-78aa",
+        "signed-c709-vscode-private-projects-runtime"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

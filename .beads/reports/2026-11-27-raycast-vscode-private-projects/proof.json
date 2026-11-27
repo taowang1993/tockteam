@@ -1,0 +1,87 @@
+{
+  "schema": "tockteam-vscode-private-projects-verification/v1",
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "parent": "57d05c562253cc5f8c5d695d15f0df4abf7ba30d",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "clauses": [
+    82,
+    83,
+    127
+  ],
+  "reviewedCommandDigest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+  "earlierMatrix": {
+    "path": ".beads/reports/2026-11-26-raycast-isolated-current-matrix/evidence/views-result.json",
+    "sha256": "9a210b6cd5fedf851beefe8260cdaeb1402cf147a535a1727bbda2c800d854d3",
+    "bytes": 58891
+  },
+  "standaloneMetadata": {
+    "path": ".beads/reports/2026-11-27-raycast-isolated-source-and-app-lookup/evidence/vscode-metadata.json",
+    "sha256": "d50029d81f7499cc0ce1e04e7d61bbe02b71c384451e1baf052c7490b8ac7326",
+    "bytes": 1869
+  },
+  "recipe": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/reviewed-vscode-private-projects.noindex-feuAfK/check-vscode-private-projects-filter.mjs",
+    "sha256": "107f5088aeb78008bc1d4037eb0db3c93a26576dc298c8bfb33eccfb2bda5170",
+    "bytes": 19503
+  },
+  "outcomes": {
+    "guardedWarningReproduced": true,
+    "ordinaryMetadataAndProjectVerified": true,
+    "fixtureCopyPathVerified": true,
+    "firstUseNativeCalls": 0,
+    "ordinaryNativeReads": 1,
+    "processesCleaned": true,
+    "normalReleaseAppExercised": false
+  },
+  "ledger": {
+    "path": ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+    "sha256": "6c8a3c5f2819ea860e02e3fffd4c920c27c9ccb9c83ea7653031a9e49f287e2c",
+    "bytes": 924620
+  },
+  "previousLedger": {
+    "path": ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+    "sha256": "399e65acebe8a0c2b2d27c36cef242e25862f9649dc90de5463abd9a564d00ab",
+    "bytes": 923536
+  },
+  "files": {
+    "evidence/result.json": {
+      "path": ".beads/reports/2026-11-27-raycast-vscode-private-projects/evidence/result.json",
+      "sha256": "482a693db7b888e3d8a515eaa6d3baa07931132eb95010a1af2f936daef5bfd6",
+      "bytes": 8118
+    },
+    "evidence/guarded-fixture-reads.jsonl": {
+      "path": ".beads/reports/2026-11-27-raycast-vscode-private-projects/evidence/guarded-fixture-reads.jsonl",
+      "sha256": "c4fd9b123ab1108c299f0b8d3864339b623d309c111137dfb03a79cc0fb4ac6a",
+      "bytes": 67
+    },
+    "evidence/ordinary-fixture-reads.jsonl": {
+      "path": ".beads/reports/2026-11-27-raycast-vscode-private-projects/evidence/ordinary-fixture-reads.jsonl",
+      "sha256": "c4fd9b123ab1108c299f0b8d3864339b623d309c111137dfb03a79cc0fb4ac6a",
+      "bytes": 67
+    },
+    "evidence/first-startup-failure.json": {
+      "path": ".beads/reports/2026-11-27-raycast-vscode-private-projects/evidence/first-startup-failure.json",
+      "sha256": "f9328b7f1e5527db7c35238133cae3561890b91688311b478f90d75294797f7b",
+      "bytes": 3122
+    },
+    "evidence/observed-startup-failure.json": {
+      "path": ".beads/reports/2026-11-27-raycast-vscode-private-projects/evidence/observed-startup-failure.json",
+      "sha256": "41b0d32693f710a6ace3b00bf2c2c2b5b40979fb871011894a3b1134a52d2eb6",
+      "bytes": 3168
+    },
+    "evidence/observed-startup-stderr.log": {
+      "path": ".beads/reports/2026-11-27-raycast-vscode-private-projects/evidence/observed-startup-stderr.log",
+      "sha256": "8be932cbfb099dbcb9e5b6f919ca5b793c1a29d18aa686a788a5bd5b106243ed",
+      "bytes": 945
+    },
+    "evidence/missing-initial-selection.json": {
+      "path": ".beads/reports/2026-11-27-raycast-vscode-private-projects/evidence/missing-initial-selection.json",
+      "sha256": "13f9beca7287f3df7cc69d5b0f6afcffe385453e38ed84da454e2eb99886f832",
+      "bytes": 2848
+    }
+  },
+  "compatibilityLeaves": 15,
+  "epicLeaves": 18,
+  "finalReleaseAcceptance": false,
+  "wholeGoalComplete": false
+}

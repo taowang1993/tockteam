@@ -1,0 +1,63 @@
+{
+  "schema": "tockteam-reviewed-vscode-private-projects/v1",
+  "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "command": "visual-studio-code/index",
+  "commandDigest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+  "verifiedSources": {
+    "count": 481,
+    "treeListingSha256": "ea40d4f9c259def00c5272a0afabf931fe7f85914806613a5f8669b3c030733f"
+  },
+  "buildsSha": "2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b",
+  "scopeSha": "3c5e47438eb780ef3b8e63cbeec3a0f749c751b077187408d8001997e0d2926c",
+  "pkgSha": "551eddc4acd43ba96e7569d1f3e3982c1dc5289901237d295ab92a95c224f84a",
+  "asarSha": "84e7906b8e277e14784e72ad0be176a0577a0e4bdd08dcce9c838c0531d0bb18",
+  "mainSha": "4b42c922d822a99c8199c409b8262557f3dc2d18d8ca22893ce28203baeba274",
+  "workerMembers": {
+    "api": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8",
+    "child": "1e51cf76f81778c464864ebbfb40ac20dec87c1e1a36273458a22a13aeb68718"
+  },
+  "helperSha": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2",
+  "controllerSha": "773d46c8c34704b3309cb6fe29840386b2c825a94f37e3151c55e2017f1b8dc3",
+  "policy": "(version 1) (allow default) (deny network*) (deny file-read* (subpath \"/Applications\")) (deny file-read* (require-all (subpath \"/Users/taowang\") (require-not (subpath \"/Users/taowang/Documents/Codex/2026-10-31/read/work/reviewed-vscode-private-projects.noindex-feuAfK/runtime-proof-Aw1h3g\")))) (deny file-write* (require-not (subpath \"/Users/taowang/Documents/Codex/2026-10-31/read/work/reviewed-vscode-private-projects.noindex-feuAfK/runtime-proof-Aw1h3g\")))",
+  "reactArtifactSha": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+  "modes": [
+    {
+      "label": "guarded",
+      "ready": false,
+      "row": false,
+      "actionTitle": false,
+      "warning": false,
+      "callback": false,
+      "copied": 0,
+      "allCalls": 0,
+      "appRoots": 0,
+      "iconRefusals": 0,
+      "productReads": 0,
+      "storageReads": 0,
+      "unexpectedControlCalls": [],
+      "allControlCalls": 0,
+      "retired": true,
+      "errors": [
+        "Extension exited"
+      ],
+      "failure": "Extension exited",
+      "messageCount": 1,
+      "stderrBytes": 945,
+      "sessionIdentified": false,
+      "statusHighlights": [
+        {
+          "type": "error",
+          "message": "Extension exited"
+        }
+      ]
+    }
+  ],
+  "sourceFiles": 10,
+  "scratchRemoved": true,
+  "summaryError": "VS Code controlled proof failed: {\"label\":\"guarded\",\"ready\":false,\"row\":false,\"actionTitle\":false,\"warning\":false,\"callback\":false,\"copied\":0,\"allCalls\":0,\"appRoots\":0,\"iconRefusals\":0,\"productReads\":0,\"storageReads\":0,\"unexpectedControlCalls\":[],\"allControlCalls\":0,\"retired\":true,\"errors\":[\"Extension exited\"],\"failure\":\"Extension exited\",\"messageCount\":1,\"stderrBytes\":945,\"sessionIdentified\":false,\"statusHighlights\":[{\"type\":\"error\",\"message\":\"Extension exited\"}]}",
+  "usedActualUserProjectHistory": false,
+  "launchedEditor": false,
+  "usedRealClipboard": false,
+  "liveInstalledViewVerified": false,
+  "success": false
+}
