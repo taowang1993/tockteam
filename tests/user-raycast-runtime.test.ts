@@ -8,7 +8,7 @@ import { test } from 'node:test'
 // @ts-expect-error First-party build helper is JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
-import { UserRaycastManager } from '../src/user-raycast-manager.ts'
+import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { hasOwnedChildRetired } from '../src/user-raycast-process.ts'
 import { colorPickerMenu } from '../src/user-raycast-menu.ts'
 import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
@@ -314,5 +314,133 @@ test('a selected local List stays inert until approved and enabled, then runs in
     rmSync(root, { recursive: true })
     assert.equal(existsSync(root), false)
     t.diagnostic(`Removed SDK fixture root: ${basename(root)}`)
+  }
+})
+
+test('a refused unawaited Open reports failure and keeps the extension usable', { timeout: 30000 }, async t => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-user-raycast-open-refusal-'))
+  const folder = join(root, 'source'), runtime = join(root, 'host')
+  const install = new UserRaycastInstall(join(root, 'installed'))
+  const children = observeSpawnedChildren(t)
+  const messages: UserRaycastMessage[] = []
+  const errors: string[] = []
+  const target = '/private/Fixture Project', application = '/private/Fixture Editor.app'
+  const refusal = 'The fixture editor refused the project'
+  let openCount = 0
+  const manager = new UserRaycastManager({
+    install, runtime, nodePath: process.execPath, artifact,
+    onMessage: (_owner, message) => messages.push(message),
+    onError: (_owner, error) => errors.push(error.message),
+    openApplication: (actual, path, selected, current) => {
+      assert.deepEqual(actual, owner)
+      assert.equal(current(), true)
+      assert.equal(path, target)
+      assert.deepEqual(selected, { kind: 'path', value: application })
+      openCount++
+      throw new Error(refusal)
+    },
+  })
+  let child: CapturedChildRetirement | undefined
+  try {
+    await buildUserRaycast(runtime)
+    mkdirSync(folder)
+    writeFileSync(join(folder, 'package.json'), JSON.stringify(manifest))
+    writeFileSync(join(folder, 'browse.js'), `const React = require('react')
+const { Detail, Action, ActionPanel, open } = require('@raycast/api')
+const show = React.createElement
+const launch = () => open('file:///private/Fixture%20Project', { name: 'Fixture Editor', path: ${JSON.stringify(application)} })
+exports.default = function Browse() {
+  const [message, setMessage] = React.useState('Ready')
+  return show(Detail, { markdown: message, actions: show(ActionPanel, null,
+    show(Action, { title: 'Open Project', onAction: () => { void launch() } }),
+    show(Action, { title: 'Handle Refusal', onAction: async () => {
+      try { await launch() } catch (error) { setMessage(error.message) }
+    } })
+  ) })
+}`)
+    const selected = install.prepare(folder, 'browse')
+    install.approve(selected.digest); install.enable()
+    await manager.start(owner)
+    assert.ok(manager.childPid)
+    child = children.capture(manager.childPid)
+    type Node = { props?: { title?: string; actionEventId?: string; markdown?: string }; children?: Array<Node | string> }
+    const walk = (node: Node): Node[] => [node, ...(node.children ?? []).flatMap(child => typeof child === 'string' ? [] : walk(child))]
+    const latest = () => messages.findLast(message => message.root)!
+    const invoke = async (title: string) => {
+      const view = latest()
+      const eventId = walk(view.root as Node).find(node => node.props?.title === title)?.props?.actionEventId
+      assert.ok(eventId)
+      const after = messages.length
+      manager.send(owner, { kind: 'action', sessionId: view.sessionId, revision: view.revision, eventId })
+      const outcome = () => messages.slice(after).find(message => message.type === 'outcome' && message.eventId === eventId)
+      const deadline = Date.now() + 5000
+      while (!outcome() && !errors.length && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 15))
+      assert.ok(outcome(), JSON.stringify(errors))
+      return outcome()!
+    }
+    const unawaited = await invoke('Open Project')
+    assert.equal(unawaited.succeeded, false)
+    assert.match(unawaited.message ?? '', /fixture editor refused the project/)
+    const handled = await invoke('Handle Refusal')
+    assert.equal(handled.succeeded, true)
+    assert.ok(walk(latest().root as Node).some(node => node.props?.markdown === refusal))
+    assert.deepEqual(errors, [])
+    assert.equal(openCount, 2)
+  } finally {
+    await manager.close()
+    child?.assertRetired()
+    rmSync(root, { recursive: true, force: false })
+  }
+})
+
+test('a refused unawaited Open fails a no-view run without ending the worker unexpectedly', { timeout: 30000 }, async t => {
+  for (const scheduled of [false, true]) {
+    await t.test(scheduled ? 'a later caught refusal in a scheduled run preserves an earlier ignored refusal' : 'an editor refusal during a user run', async t => {
+      const root = mkdtempSync(join(tmpdir(), 'tockteam-user-raycast-open-no-view-'))
+      const folder = join(root, 'source'), runtime = join(root, 'host')
+      const install = new UserRaycastInstall(join(root, 'installed'))
+      const children = observeSpawnedChildren(t)
+      const messages: UserRaycastMessage[] = [], errors: string[] = []
+      const url = 'https://example.invalid/open-fixture'
+      const refusal = 'The fixture browser refused the URL'
+      let nativeCalls = 0, child: CapturedChildRetirement | undefined
+      const manager = new UserRaycastManager({
+        install, runtime, nodePath: process.execPath, artifact, backgroundRefresh: scheduled,
+        onMessage: (_owner, message) => messages.push(message),
+        onError: (_owner, error) => errors.push(error.message),
+        onSession: () => { if (manager.childPid) child = children.capture(manager.childPid) },
+        openWebURL: (actual, target) => {
+          assert.deepEqual(actual, owner)
+          assert.equal(target, url)
+          nativeCalls++
+          throw new Error(refusal)
+        },
+      })
+      try {
+        await buildUserRaycast(runtime)
+        mkdirSync(folder)
+        writeFileSync(join(folder, 'package.json'), JSON.stringify({ ...manifest, commands: [{ name: 'browse', mode: 'no-view' }] }))
+        const command = scheduled
+          ? `exports.default = async () => { void open(${JSON.stringify(url)}); try { await open('https://example.invalid/second') } catch {} }`
+          : `exports.default = () => { void open(${JSON.stringify(url)}) }`
+        writeFileSync(join(folder, 'browse.js'), `const { open } = require('@raycast/api'); ${command}`)
+        const selected = install.prepare(folder, 'browse')
+        install.approve(selected.digest); install.enable()
+        await manager.start(owner, { launchType: scheduled ? 'background' : 'userInitiated' })
+        assert.ok(child)
+        const outcome = () => messages.find(message => message.type === 'outcome' && message.eventId === 'run')
+        const deadline = Date.now() + 5000
+        while (!outcome() && !errors.length && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 15))
+        assert.equal(outcome()?.succeeded, false)
+        assert.match(outcome()?.message ?? '', scheduled ? /Automatic refresh cannot perform this action/ : /fixture browser refused the URL/)
+        await manager.close()
+        assert.deepEqual(errors, [])
+        assert.equal(nativeCalls, scheduled ? 0 : 1)
+      } finally {
+        await manager.close()
+        child?.assertRetired()
+        rmSync(root, { recursive: true, force: false })
+      }
+    })
   }
 })

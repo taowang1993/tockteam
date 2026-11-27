@@ -103,14 +103,28 @@ let acknowledgedMenuRevision = -1
 let activeFieldContext: ActionContext | undefined
 let nativeSequence = 0
 const nativePending = new Map<string, { context: ActionContext; completion: Promise<void>; resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>()
-const settleNativeRequests = async (context: ActionContext): Promise<void> => {
+type OpenRefusal = { context: ActionContext; unhandled?: Error }
+const openRefusals = new WeakMap<ActionContext, OpenRefusal>()
+const openRejections = new WeakMap<Error, OpenRefusal>()
+process.on('unhandledRejection', (reason: unknown) => {
+  if (!(reason instanceof Error)) throw reason
+  const refusal = openRejections.get(reason)
+  if (!refusal || !isCurrentAction(refusal.context)) throw reason
+  refusal.unhandled ??= reason
+})
+const settleNativeRequests = async (context: ActionContext): Promise<Error | undefined> => {
   // Settled callback work may finish existing requests, but descendants cannot issue new ones.
   nativeAdmissionClosed.add(context)
   for (;;) {
     const pending = [...nativePending.values()].filter(request => request.context === context)
-    if (!pending.length) return
+    if (!pending.length) break
     await Promise.all(pending.map(request => request.completion))
   }
+  const refusal = openRefusals.get(context)
+  if (!refusal) return undefined
+  // Let the SDK promise and the extension's catch handlers settle before classifying an ignored Open failure.
+  await new Promise<void>(resolve => setImmediate(resolve))
+  return refusal.unhandled
 }
 console.log = (...values: unknown[]) => console.error(...values)
 const send = (value: object): void => {
@@ -599,7 +613,14 @@ api.configureCompatibility({
     const requestId = `native-${++nativeSequence}`
     const completion = Promise.withResolvers<void>()
     const resolveRequest = (): void => { resolve(); completion.resolve() }
-    const rejectRequest = (error: Error): void => { reject(error); completion.resolve() }
+    const rejectRequest = (error: Error): void => {
+      if (app || request.kind === 'openFile' || request.kind === 'openWeb') {
+        const refusal = openRefusals.get(currentAction) ?? { context: currentAction }
+        openRefusals.set(currentAction, refusal)
+        openRejections.set(error, refusal)
+      }
+      reject(error); completion.resolve()
+    }
     const timer = setTimeout(() => { nativePending.delete(requestId); rejectRequest(new Error(`${label} timed out`)) }, 10000)
     nativePending.set(requestId, { context: currentAction, completion: completion.promise, resolve: resolveRequest, reject: rejectRequest, timer })
     send({ type: 'native', extensionId, sessionId, revision: currentAction.revision, eventId: currentAction.eventId, requestId, kind: request.kind, ...(clipboard ? { clipboard: write } : copy ? { text: request.text } : trash ? { paths: request.paths } : app ? { target: request.target, application: request.application } : filesystem ? { path: request.path } : { url: request.url }) })
@@ -666,19 +687,22 @@ const hostConfig: any = {
 }
 const renderer = Reconciler(hostConfig)
 const container = renderer.createContainer(root, 0, null, false, null, '', reportError, reportError, reportError)
+const sendActionOutcome = (context: ActionContext, succeeded: boolean, error?: unknown): void => {
+  send({ type: 'outcome', extensionId, sessionId, ...context, succeeded, message: succeeded ? '' : String(error).slice(0, 512) })
+}
 const runAction = (work: ActionWork): void => {
   const currentAction = work.context
   if (work.toastId) activeToasts.set(currentAction, work.toastId); else activeAction = currentAction
   Promise.resolve().then(() => actionContext.run(currentAction, work.invoke)).then(async () => {
     await settleNavigationReturns(currentAction)
-    await settleNativeRequests(currentAction)
+    const openFailure = await settleNativeRequests(currentAction)
     renderer.flushSyncWork(); await Promise.resolve()
-    send({ type: 'outcome', extensionId, sessionId, ...currentAction, succeeded: true, message: '' })
+    sendActionOutcome(currentAction, openFailure === undefined, openFailure)
   }).catch(async error => {
     try { await settleNavigationReturns(currentAction) } catch { /* This action already failed. */ }
     await settleNativeRequests(currentAction)
     renderer.flushSyncWork(); await Promise.resolve()
-    send({ type: 'outcome', extensionId, sessionId, ...currentAction, succeeded: false, message: String(error).slice(0, 512) })
+    sendActionOutcome(currentAction, false, error)
   }).finally(() => {
     nativeAdmissionClosed.delete(currentAction)
     if (work.toastId) activeToasts.delete(currentAction)
@@ -868,10 +892,10 @@ if (mode === 'view' || mode === 'menu-bar') {
   const currentAction = activeRun = { eventId: 'run', revision: 0 }
   emit()
   Promise.resolve().then(() => actionContext.run(currentAction, () => Command(launchProps))).then(async () => {
-    await settleNativeRequests(currentAction)
-    send({ type: 'outcome', extensionId, sessionId, revision: 0, eventId: 'run', succeeded: true, message: '' })
+    const openFailure = await settleNativeRequests(currentAction)
+    sendActionOutcome(currentAction, openFailure === undefined, openFailure)
   }, async error => {
     await settleNativeRequests(currentAction)
-    send({ type: 'outcome', extensionId, sessionId, revision: 0, eventId: 'run', succeeded: false, message: String(error).slice(0, 512) })
+    sendActionOutcome(currentAction, false, error)
   }).finally(() => { nativeAdmissionClosed.delete(currentAction); activeRun = undefined })
 }
