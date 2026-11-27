@@ -1,0 +1,65 @@
+{
+  "schema": "tockteam-owned-current-source-test/v1",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "test": "tests/trusted-raycast-kaomoji-runtime.test.ts",
+  "selectedCases": [
+    "reviewed Kaomoji default and search projections stay finite in disposable trust"
+  ],
+  "planSha256": "872d1eac49ab5b4a5f936ba6c3ef2bfade35602640a7850691c6d28ff1e996be",
+  "inventory": {
+    "count": 788,
+    "treeListingSha256": "57ce7af4023516bef5401725cf0ab514d5221d8a90aafcd35a716476614396a5"
+  },
+  "started": "2026-11-27T16:12:51.784Z",
+  "ended": "2026-11-27T16:13:03.596Z",
+  "arguments": [
+    "--import",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/guard-absent-tockteam-profile.mjs",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "--test-timeout=120000",
+    "--test-name-pattern=^(?:reviewed Kaomoji default and search projections stay finite in disposable trust)$",
+    "tests/trusted-raycast-kaomoji-runtime.test.ts"
+  ],
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "retirementError": null,
+  "ownedGroupRetired": true,
+  "scratchRemoved": true,
+  "scratchEntries": 0,
+  "securityAtEnd": false,
+  "counts": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "exactPass": true,
+  "passed": true,
+  "skippedTests": [],
+  "usesRealUserProfile": false,
+  "homePreserved": true,
+  "privateProfileAbsentBefore": true,
+  "privateProfileAbsentAfter": true,
+  "scope": "Reviewed bundled extension in private trust and preferences with mocked Copy/Paste effects. The real TockTeam data directory is absent. Foreground, network, and clipboard effects are outside the check.",
+  "artifact": {
+    "path": "plugins/trusted-raycast/vendor/kaomoji-search.tar",
+    "sha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f"
+  },
+  "tap": {
+    "sha256": "8cef93924d791d372fdc02d7571b26eae64fad99569b7590213c2108b8b03345",
+    "bytes": 708
+  },
+  "stderrBytes": 0,
+  "runtime": {
+    "sha256": "ad740d1663e926b465f3762386f1303b1c8fbbbbaaf064a772b276c22696e2d5",
+    "bytes": 2956
+  }
+}

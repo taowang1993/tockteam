@@ -1,0 +1,112 @@
+{
+  "schema": "tockteam-current-signed-source-reconciliation/v1",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "priorProduct": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "tinycast": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+  "source": {
+    "tests": 7669,
+    "passes": 7658,
+    "rawArchiveFailures": [
+      "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+      "accounts for every gallery and supplemental capture without stale links"
+    ],
+    "skips": 11,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "baseReleaseProof": {
+    "revision": "51369dc29668ff0f96fb79d09dac58547a4f179e",
+    "path": ".beads/reports/2026-11-27-raycast-current-release-candidate/proof.json",
+    "sha256": "1062848e2e999304dbef32911f7aec8c72958892ef697b1684775cd3ce3fa1c5"
+  },
+  "citations": {
+    "groups": 37,
+    "clauses": 131,
+    "links": 629,
+    "anchors": 510,
+    "files": 217,
+    "signedInputs": 81,
+    "moved": 15,
+    "namedTestsCurrentlyPassing": 250
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/package-result.json",
+    "sha256": "d8d789ce931f53f58aa3655c978b95aa16d6a6ede8920adb5a152480d7a90905",
+    "bytes": 4344
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sha256": "1fe2816382c3210889dab336332e03fe4cf2d7107d3396692230d6b7adbb2061",
+    "bytes": 37353457
+  },
+  "namedReceiptsByRun": {
+    "default": 237,
+    "opt-in-core": 13
+  },
+  "unresolvedImageClauses": [
+    110,
+    111
+  ],
+  "installedFixtureMatrix": {
+    "path": ".beads/reports/2026-11-27-raycast-current-installed-matrix/proof.json",
+    "bytes": 5175,
+    "sha256": "d6e976e15a7387fee7b10f513feac4cea1307e2d7b960f33dce0059e06e25fca"
+  },
+  "normalReleaseIdentityVerified": false,
+  "humanAcceptanceVerified": false,
+  "fullReleaseAccepted": false,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "evidence/citations.json": {
+      "bytes": 305083,
+      "sha256": "2f650ee31432e7b5d62a8886e6e9f90e8871ea21b5516d8cadcf2aaa6d1a274f"
+    },
+    "evidence/kaomoji-runtime.json": {
+      "bytes": 2956,
+      "sha256": "ad740d1663e926b465f3762386f1303b1c8fbbbbaaf064a772b276c22696e2d5"
+    },
+    "evidence/kaomoji.json": {
+      "bytes": 2205,
+      "sha256": "405124147987ba095e7c1e1df7ea1c70e1c6ddc13c85c838bf044526e9310b64"
+    },
+    "evidence/kaomoji.tap": {
+      "bytes": 708,
+      "sha256": "8cef93924d791d372fdc02d7571b26eae64fad99569b7590213c2108b8b03345"
+    },
+    "evidence/named-tests.json": {
+      "bytes": 82978,
+      "sha256": "1ff11d0c0740c87c1bc5e5416041e8ef23e3431cead480e1556aa767261c4165"
+    },
+    "evidence/opt-in-artwork.tap.gz": {
+      "bytes": 77882,
+      "sha256": "846bba65492d624a5e24adcd60d55476dec1b0bf0bc72837fe498855dbf4dcbd"
+    },
+    "evidence/opt-in-core.tap.gz": {
+      "bytes": 2244,
+      "sha256": "0cdb127ecae1604c52882801013bc21be72785bb64bb82713990bcb60877714a"
+    },
+    "evidence/opt-in-local.tap.gz": {
+      "bytes": 426,
+      "sha256": "9295bb63c1dd23f63e0d73d406a7b8f1aa215d1c35176c96df78a26e6e430598"
+    },
+    "evidence/source-tally.json": {
+      "bytes": 3967,
+      "sha256": "840c48163f4f735dfb621e86ac8f3cdbe22b351895ce67cb433be649f149c000"
+    },
+    "evidence/translate-preview.json": {
+      "bytes": 1744,
+      "sha256": "7aa44cc290f8b02384e8cd612e91c507e4bb9ba4b27bfd88b36374f5a02a073b"
+    },
+    "evidence/translate-preview.tap": {
+      "bytes": 380,
+      "sha256": "7be01b08455967ec488db41a6eff5681e64f7dfaf53caa478ccd0b5dfc180790"
+    },
+    "report.md": {
+      "bytes": 1493,
+      "sha256": "7055c6407f3d8d9a6c66e4e93c272f982b4eb30c9c96f6765675b726cff041cd"
+    }
+  }
+}

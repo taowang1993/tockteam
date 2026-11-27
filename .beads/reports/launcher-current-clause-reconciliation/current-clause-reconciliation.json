@@ -6100,6 +6100,18 @@
       },
       "observation": "All fifteen controlled checks passed on the signed candidate application archive. Both recorded link handlers matched.",
       "limit": "The test app had a separate identifier and omitted the URL declarations. The VS Code fixture displayed an application lookup warning. Native, human, and final release acceptance remain open."
+    },
+    "current-signed-source-6c2a1de1": {
+      "tier": "signed-candidate-source-reconciliation",
+      "status": "verified-at-recorded-source-scope",
+      "sourceRevision": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "receipt": {
+        "path": ".beads/reports/2026-11-28-raycast-current-source-reconciliation/proof.json",
+        "bytes": 3954,
+        "sha256": "d120c0bd4aeb94ae525d8e654d1c5dbc172b709a583b324c6080e984d1b3b579"
+      },
+      "observation": "All 629 source links resolve and all 250 named cases have a current passing receipt.",
+      "limit": "The tally includes separately verified matching checkout and opt-in checks. Eleven skips, three held test files, two partial image clauses, and native and human acceptance remain open."
     }
   },
   "clauses": [
@@ -19430,17 +19442,31 @@
       "profilesRemoved": 4,
       "releaseIdentityExercised": false,
       "defaultHandlersMatched": true
+    },
+    "signedSource6C2A": {
+      "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "proof": {
+        "path": ".beads/reports/2026-11-28-raycast-current-source-reconciliation/proof.json",
+        "bytes": 3954,
+        "sha256": "d120c0bd4aeb94ae525d8e654d1c5dbc172b709a583b324c6080e984d1b3b579"
+      },
+      "passed": 7658,
+      "skips": 11,
+      "held": 3,
+      "referenceLinks": 629,
+      "citations": 510,
+      "namedCurrentPasses": 250
     }
   },
   "currentSignedSourceVerification": {
-    "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+    "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
     "proof": {
-      "path": ".beads/reports/2026-11-26-raycast-signed-source-checks/proof.json",
-      "bytes": 12321,
-      "sha256": "5c5ec2f6cfa485af6589dba1a3e9ccc96b371dc6aff297ccb9c6c3f781e23750"
+      "path": ".beads/reports/2026-11-28-raycast-current-source-reconciliation/proof.json",
+      "bytes": 3954,
+      "sha256": "d120c0bd4aeb94ae525d8e654d1c5dbc172b709a583b324c6080e984d1b3b579"
     },
-    "passed": 7652,
-    "skips": 13,
+    "passed": 7658,
+    "skips": 11,
     "held": 3,
     "referenceLinks": 629,
     "citations": 510,
@@ -19497,5 +19523,19 @@
       "heldFiles": 3
     },
     "fullSourceReleaseAcceptance": false
+  },
+  "priorSignedSourceVerification": {
+    "product": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+    "proof": {
+      "path": ".beads/reports/2026-11-26-raycast-signed-source-checks/proof.json",
+      "bytes": 12321,
+      "sha256": "5c5ec2f6cfa485af6589dba1a3e9ccc96b371dc6aff297ccb9c6c3f781e23750"
+    },
+    "passed": 7652,
+    "skips": 13,
+    "held": 3,
+    "referenceLinks": 629,
+    "citations": 510,
+    "namedCurrentPasses": 250
   }
 }
