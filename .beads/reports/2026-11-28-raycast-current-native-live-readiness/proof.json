@@ -1,0 +1,202 @@
+{
+  "schema": "tockteam-current-native-live-runner-readiness/v1",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "finder": {
+    "stagedCopy": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/finder-staged-copy.json",
+      "bytes": 1974,
+      "sha256": "4c41e205d309d265f27068bb7ecd2d78696f8c8f5d5d9fd7dad717603b20ee7f"
+    },
+    "stageProcess": {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-stage-current-finder-copy-cache-checked-vHoMCB/session.json",
+        "bytes": 2347,
+        "sha256": "5276241ff87639de37abc5c14becf6de816a5fbcd17f4d3f505a959e184a30d1"
+      },
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-stage-current-finder-copy-cache-checked-vHoMCB/stdout.log",
+        "bytes": 832,
+        "sha256": "7f85dd3af071d04b9e6055277c002a4847ef072d3d4d7411d0ef465eb9662ba9"
+      },
+      "observedActorsRetired": 6
+    },
+    "fileOnlyCheck": {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-current-finder-live-runner-K8LRJl/session.json",
+        "bytes": 1906,
+        "sha256": "74b33221d6cd4fd05f510186511c697a19a59a9265d3b70f9db59ea60400a605"
+      },
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-current-finder-live-runner-K8LRJl/stdout.log",
+        "bytes": 372,
+        "sha256": "a1565c1833dbf521e6a6079bad72b27995704a1a6e5027ba06413936f985e22e"
+      },
+      "observedActorsRetired": 3
+    },
+    "readiness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/finder-live-readiness.json",
+      "bytes": 3178,
+      "sha256": "55a60e826245db9b11a47edb006a7bd97cd6225022f60ea5fa6a8297f7e5d7b9"
+    },
+    "referenceUnclaimed": true,
+    "freshApprovalRequired": true,
+    "actualFinderSelection": false,
+    "actualFinderReveal": false,
+    "actualAutomationOutcome": false
+  },
+  "external": {
+    "stagedCopy": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/external-staged-copy.json",
+      "bytes": 1981,
+      "sha256": "5b72d8c2f85f16e6df030c9dd1a0f6f46e2fd928f21c20997240cb94ad63e1a2"
+    },
+    "stageProcess": {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-stage-current-external-copy-cache-checked-jUR4XG/session.json",
+        "bytes": 2357,
+        "sha256": "33dfeeaebfa12c746e26adc1145f4a2fee4d598d305bb855319c6408d8e92d83"
+      },
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-stage-current-external-copy-cache-checked-jUR4XG/stdout.log",
+        "bytes": 841,
+        "sha256": "7468c7339ae6e1b35e22f0b69894eb36f390c1a3b41583370a3b523ac94bd25c"
+      },
+      "observedActorsRetired": 6
+    },
+    "fileOnlyCheck": {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-current-external-live-runner-5U2eEc/session.json",
+        "bytes": 2546,
+        "sha256": "d924e2a5ba2d684d1ea9c9352361b7d292c42ca07b2f3eb0d0bb10e56bfe732d"
+      },
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-current-external-live-runner-5U2eEc/stdout.log",
+        "bytes": 400,
+        "sha256": "8b78e9873947fc59a1351bc842cdfbf2f91b7059b64561f7522ff3c499f972e6"
+      },
+      "observedActorsRetired": 5
+    },
+    "readiness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/external-live-readiness.json",
+      "bytes": 14630,
+      "sha256": "e5f7b7948fbd126bf28d20971ab8d29c609b68616fc07336db1240f4dac0e8aa"
+    },
+    "referenceUnclaimed": true,
+    "freshApprovalRequired": true,
+    "actualSelectedText": false,
+    "actualAccessibilityDenial": false,
+    "actualPaste": false
+  },
+  "earlierRejectedPreparationRuns": [
+    {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-stage-current-finder-copy-3p4aeM/session.json",
+        "bytes": 1656,
+        "sha256": "7942d58adc33531fc00f9972941886d8a72e5ed2cc2b09e505130ce5799be806"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-stage-current-finder-copy-3p4aeM/stderr.log",
+        "bytes": 1027,
+        "sha256": "f5d37eba25a7724a32198fd34d50e09db58f313a16c174fa5cf8c47a58d6b904"
+      },
+      "privateTmpAbsentAtReadback": true
+    },
+    {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-stage-current-external-copy-NWwPCz/session.json",
+        "bytes": 1666,
+        "sha256": "db104568cd6bcd94becde23e054c27cd6b53cfe68f85bbce1dd8fe20acbe6f3c"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-stage-current-external-copy-NWwPCz/stderr.log",
+        "bytes": 1027,
+        "sha256": "f5d37eba25a7724a32198fd34d50e09db58f313a16c174fa5cf8c47a58d6b904"
+      },
+      "privateTmpAbsentAtReadback": true
+    },
+    {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-current-finder-live-preflight-ZeJgBx/session.json",
+        "bytes": 1719,
+        "sha256": "f7943c92f2d81bed5bc7243c3c73eb9d54ad9010173d2f0664876252db08a494"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-current-finder-live-preflight-ZeJgBx/stderr.log",
+        "bytes": 691,
+        "sha256": "dd5c24b0c94c246b02cb31f81a182abef393c50a3a553fb45f43fc2eb25e8711"
+      },
+      "privateTmpAbsentAtReadback": true
+    },
+    {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-current-finder-live-cache-bound-djwo51/session.json",
+        "bytes": 1732,
+        "sha256": "3fc1e2f29ccd55560214ca27ada6538c875786580a80f48eab6447fc85e73fe4"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-current-finder-live-cache-bound-djwo51/stderr.log",
+        "bytes": 847,
+        "sha256": "ecf21adff194a19a2d5246fe8aa61df37613248ce221860aa5e6d4212d5a8853"
+      },
+      "privateTmpAbsentAtReadback": true
+    },
+    {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-current-external-live-runner-Kvl6nO/session.json",
+        "bytes": 1966,
+        "sha256": "f895eb842b678f360fa09fb73d823fef8f3001b956106c919dbb9da115933c13"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-current-external-live-runner-Kvl6nO/stderr.log",
+        "bytes": 2700,
+        "sha256": "52bc6d633c5bb1cd1df7372be19a3f91e4b926b45e8c523e8b269703e89a32a8"
+      },
+      "privateTmpAbsentAtReadback": true
+    },
+    {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-current-external-live-runner-LFUkIp/session.json",
+        "bytes": 2141,
+        "sha256": "4fcbbde9d13354d2dca99e1bf0fb43de36786e85f8d28985a851fbe31b1f1f51"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-current-external-live-runner-LFUkIp/stderr.log",
+        "bytes": 816,
+        "sha256": "5c379bb7899f8fec7cb09c7ddbff6c3565c547f6f976fe2db493dc6bce944a48"
+      },
+      "privateTmpAbsentAtReadback": true
+    },
+    {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-current-external-live-runner-AvnREx/session.json",
+        "bytes": 2284,
+        "sha256": "d45d0e0b0917b58c8c18609fd32904e2ae389ea8190b132e4f2ab8db9c2bc6d8"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-current-external-live-runner-AvnREx/stderr.log",
+        "bytes": 1171,
+        "sha256": "6990cd40ab913f7b4f945d306e752498d96c0df77f25c2e9b46f4edd3b7d5dd2"
+      },
+      "privateTmpAbsentAtReadback": true
+    }
+  ],
+  "applicationLaunched": false,
+  "clipboardAccessed": false,
+  "approvalUsed": false,
+  "fullCurrentReleaseGate": false,
+  "wholeGoalComplete": false,
+  "files": {
+    "report.md": {
+      "bytes": 1134,
+      "sha256": "fc5355e355d7ea74f00ef5ded0af19eeeca94e67fc36125c551a1ff79e89618e"
+    },
+    "evidence/finder-file-check.json": {
+      "bytes": 3178,
+      "sha256": "55a60e826245db9b11a47edb006a7bd97cd6225022f60ea5fa6a8297f7e5d7b9"
+    },
+    "evidence/external-file-check.json": {
+      "bytes": 14630,
+      "sha256": "e5f7b7948fbd126bf28d20971ab8d29c609b68616fc07336db1240f4dac0e8aa"
+    }
+  }
+}

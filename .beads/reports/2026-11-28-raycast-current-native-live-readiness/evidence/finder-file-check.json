@@ -1,0 +1,64 @@
+{
+  "schema": "tockteam-current-finder-live-runner-readiness/v1",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "runner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-owned-finder-check-6c2a-verified.mjs",
+    "bytes": 46202,
+    "sha256": "39b54c94050f340ada79f5480ab0848c6ccc3edec174499195cfde090259d807"
+  },
+  "staged": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/finder-staged-copy.json",
+    "bytes": 1974,
+    "sha256": "4c41e205d309d265f27068bb7ecd2d78696f8c8f5d5d9fd7dad717603b20ee7f"
+  },
+  "installationReference": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/installation-finder.json",
+    "sha256": "9c894a0124d337e8248d730c20588eb6598d0778063fdf317a01fe415ec27277",
+    "bytes": 469
+  },
+  "preflight": {
+    "phase": "finder-preflight-only",
+    "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+    "sourceProof": {
+      "commit": "820380de47ef21962049f6a4eb78b6057618e8c7",
+      "path": ".beads/reports/2026-11-28-raycast-current-source-reconciliation/proof.json",
+      "sha256": "d120c0bd4aeb94ae525d8e654d1c5dbc172b709a583b324c6080e984d1b3b579"
+    },
+    "signedCandidate": {
+      "commit": "51369dc29668ff0f96fb79d09dac58547a4f179e",
+      "path": ".beads/reports/2026-11-27-raycast-current-release-candidate/proof.json",
+      "sha256": "1062848e2e999304dbef32911f7aec8c72958892ef697b1684775cd3ce3fa1c5"
+    },
+    "packageDigest": "d8d789ce931f53f58aa3655c978b95aa16d6a6ede8920adb5a152480d7a90905",
+    "fixtureDigest": "971e563388ece6967685758779c203119e5fb06e2699a5f99a75ea178dbe58b4",
+    "sampleCount": 3,
+    "installationReference": "db50935818fbaa10fc95cb530d1631896bc4cc9af8ae61ba27b36eaebfb15e41",
+    "installationReferenceVerified": true,
+    "installationUnclaimed": true,
+    "approvalAsserted": false,
+    "appLaunched": false,
+    "finderAccessed": false
+  },
+  "liveWithoutInteractiveApprovalRejected": true,
+  "copyUnclaimed": true,
+  "appLaunched": false,
+  "finderAccessed": false,
+  "nativeAcceptance": false,
+  "launchPrerequisite": "Immediate TTY operator approval, with the actual Finder choices and normal quit observed.",
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--experimental-strip-types",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/run-owned-finder-check-6c2a-verified.mjs",
+    "--run-owned-finder-check",
+    "--package-proof",
+    "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/package-result.json",
+    "--package-proof-sha256",
+    "d8d789ce931f53f58aa3655c978b95aa16d6a6ede8920adb5a152480d7a90905",
+    "--source-head",
+    "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+    "--installation-reference-file",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/installation-finder.json",
+    "--installation-reference-file-sha256",
+    "9c894a0124d337e8248d730c20588eb6598d0778063fdf317a01fe415ec27277"
+  ]
+}

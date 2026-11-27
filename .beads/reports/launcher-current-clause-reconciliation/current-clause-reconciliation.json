@@ -19575,6 +19575,17 @@
       "finderInputsVerified": true,
       "externalInputsVerified": true,
       "nativeAcceptanceVerified": false
+    },
+    "nativeLiveReadiness6C2A": {
+      "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "proof": {
+        "path": ".beads/reports/2026-11-28-raycast-current-native-live-readiness/proof.json",
+        "bytes": 9577,
+        "sha256": "22ce2b868e08b91dcb686813c8f2486076f823602d9d7b604856dc1e131fc6e8"
+      },
+      "finderStageAndFileCheckPassed": true,
+      "externalStageAndFileCheckPassed": true,
+      "actualNativeEffectsVerified": false
     }
   },
   "currentSignedSourceVerification": {
