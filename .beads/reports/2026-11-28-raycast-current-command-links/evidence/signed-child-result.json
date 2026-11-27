@@ -1,0 +1,42 @@
+{
+  "schema": "ordinary-cold-url-signed-child-check/v1",
+  "signedProductHead": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "signedPackageSha256": "d8d789ce931f53f58aa3655c978b95aa16d6a6ede8920adb5a152480d7a90905",
+  "signedNodePath": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+  "acceptedHRuntimeMembers": [
+    {
+      "path": "Contents/Resources/node-runtime/bin/node",
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": "Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+    },
+    {
+      "path": "Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+      "sha256": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e"
+    },
+    {
+      "path": "Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    }
+  ],
+  "profile": {
+    "installationId": "legacy",
+    "digest": "4245efc89db27ba31f8b9c9ca7ab0c0baed2da19e99b35286524d905fb82a682",
+    "selectedPrimary": "show",
+    "targetCommand": "target",
+    "request": "canonical cold URL",
+    "requestedLaunchType": "background",
+    "normalizedLaunchType": "userInitiated",
+    "context": "absent",
+    "marker": "exact-match"
+  },
+  "managerChildCount": 1,
+  "exactObservedChildRetired": true,
+  "mainStarted": false,
+  "urlOpened": false,
+  "nativeEffects": false,
+  "errors": [],
+  "checksPassed": true
+}

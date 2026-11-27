@@ -19469,6 +19469,19 @@
       "preferencesInputsVerified": true,
       "appLaunched": false,
       "humanAcceptance": false
+    },
+    "commandLinkPreparation6C2A": {
+      "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "proof": {
+        "path": ".beads/reports/2026-11-28-raycast-current-command-links/proof.json",
+        "sha256": "87be0823318395bb0f9aa60d476fa60fb81c3d5a6c52af57a082cd571711afba",
+        "bytes": 5020
+      },
+      "coldCopyStaged": true,
+      "warmFileCheckComplete": true,
+      "actualColdDelivery": false,
+      "actualWarmDelivery": false,
+      "freshApprovalRequired": true
     }
   },
   "currentSignedSourceVerification": {

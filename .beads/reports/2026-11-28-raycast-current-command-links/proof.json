@@ -1,0 +1,103 @@
+{
+  "schema": "tockteam-current-signed-command-link-preparation/v1",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "normalPackage": {
+    "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/package-result.json",
+    "sha256": "d8d789ce931f53f58aa3655c978b95aa16d6a6ede8920adb5a152480d7a90905"
+  },
+  "preparation": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/current-command-links-ready.json",
+    "sha256": "69382ebb7d2464eb0ff502ace0e15de37ec6d8e043bff55ed7851b946384424d",
+    "bytes": 13856
+  },
+  "cold": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/cold-current/runs/cold-url-lc4RpQ/prepared.json",
+    "sha256": "04ff2e5cf86a1a7c63ede1ac79941687e9702fd567535543dbbf5ea9046d3c7c"
+  },
+  "warm": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/warm-config-current.json",
+    "sha256": "c4a98b6145b41eeb4881479fbbc669ad84038222030ea3edb4c2ccf5af5096a0"
+  },
+  "coldPrerequisite": {
+    "resultPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/cold-current/runs/cold-url-lc4RpQ/delivery-result.json",
+    "prepared": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/cold-current/runs/cold-url-lc4RpQ/prepared.json",
+      "sha256": "04ff2e5cf86a1a7c63ede1ac79941687e9702fd567535543dbbf5ea9046d3c7c"
+    },
+    "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963"
+  },
+  "defaultHandlersRead": 2,
+  "warmPrerequisiteTestsPassed": 8,
+  "guards": {
+    "missingApprovalRefused": true,
+    "olderConfigRefused": true,
+    "coldApprovalGuard": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/cold-missing-approval.json",
+      "sha256": "109e2d53e144b8035b8a39f68cb608301258eda47d76b81a453fda7992452143"
+    }
+  },
+  "processes": {
+    "signedChild": {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/run-current-command-link-child-check-oEo7v0/session.json",
+        "sha256": "e31220261e9c8524a917c5b527fb1616d7e61edc83966aed7e9b6914212ae943"
+      },
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/run-current-command-link-child-check-oEo7v0/stdout.log",
+        "sha256": "1ec78ce992022d1b40d7b92b8a38e55a0a2b6864fe3cf1f13cb3f15b7c6253f5"
+      },
+      "actorCount": 4
+    },
+    "coldPreparation": {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/run-current-command-link-cold-preparation-ggnJUX/session.json",
+        "sha256": "1f403a8cf0cab154f4ae4870342f7c7f616f79e9068a241c332bba725f61dcd3"
+      },
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/run-current-command-link-cold-preparation-ggnJUX/stdout.log",
+        "sha256": "79342538ae69a61f726f828e06c5bbc8f513be5befd61a33bad4745ef7c82cbd"
+      },
+      "actorCount": 18
+    },
+    "warmPreflight": {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/run-current-warm-command-link-preflight-GwzC1W/session.json",
+        "sha256": "477c639776890c31388c525f6d700e975b79b020b6fa776797d6ac8b20d060c4"
+      },
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/run-current-warm-command-link-preflight-GwzC1W/stdout.log",
+        "sha256": "fd2f02574b491778974aa6bdcb80e485ed1ead36c42935326eec37fa012febfd"
+      },
+      "actorCount": 1
+    }
+  },
+  "linkedIssue": "tockteam-qwzg.8.13.10",
+  "appLaunched": false,
+  "approvalUsed": false,
+  "actualColdDelivery": false,
+  "actualWarmDelivery": false,
+  "verifiedHandlerComparisonAcrossLiveRuns": false,
+  "wholeGoalComplete": false,
+  "files": {
+    "evidence/signed-child-result.json": {
+      "sha256": "eaf8595018678bce8baa3a594fa2e7e9c5e12453e36ad50ec097dc41d39e49d9",
+      "bytes": 1671
+    },
+    "evidence/signed-child.tap": {
+      "sha256": "3538894d074289a068f92b3264ae1e91076a3563a31c0e2e7093ae42a2be5153",
+      "bytes": 505
+    },
+    "evidence/paired-file-check.json": {
+      "sha256": "1c6e72b1b1bfcb9fc69bf8642a2b570f6dd45f475ce88c486e171d3f22e4854d",
+      "bytes": 261
+    },
+    "evidence/warm-prerequisite-green.tap": {
+      "sha256": "887519cbdb9230853d2570a006d3d358d3b1a0caa616a5f7495fcdba49e7a1b2",
+      "bytes": 1667
+    },
+    "report.md": {
+      "sha256": "6ddf047a3e7c1729691d048dbf6c04cbb989c88fcdfa32efbcd8e45f5eb2346c",
+      "bytes": 833
+    }
+  }
+}

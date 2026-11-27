@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: 6c2a1de1 Node runs the exact cold URL target through the real Manager child without starting Main
+ok 1 - 6c2a1de1 Node runs the exact cold URL target through the real Manager child without starting Main
+  ---
+  duration_ms: 1912.770625
+  type: 'test'
+  ...
+# Accepted H SDK child completed and its exact observed process group retired; private profile and TMP were removed.
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2286.591917
