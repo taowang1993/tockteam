@@ -1,0 +1,91 @@
+{
+  "schema": "tockteam-raycast-open-refusal/v1",
+  "sourceCommit": "03ac162c4b1917b130607deea11501e34267aa9e",
+  "previousSignedProduct": "c709d3818e9bea1d9885191fc6139d45e374dca2",
+  "source": {
+    "path": "src/user-raycast-child.ts",
+    "bytes": 71055,
+    "sha256": "e45134f9e7bd3156d4114aaef93eb87ea8061157bcef35f04c14f0e6a25b8c84"
+  },
+  "regression": {
+    "path": "tests/user-raycast-runtime.test.ts",
+    "bytes": 27358,
+    "sha256": "d81fb165f4a5e215b56dccf85c88bec15e51a081e0d1dd14fbf85d587365a290"
+  },
+  "worker": {
+    "path": "child.mjs",
+    "bytes": 792349,
+    "sha256": "295e767808d0f1ec8c90df919e7571e35a723a761f7e5b3fc035ab53b3ff71e9"
+  },
+  "sdk": {
+    "path": "api.mjs",
+    "bytes": 204187,
+    "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+  },
+  "signedNativeHelperSha256": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2",
+  "reviewedCommand": "visual-studio-code/index",
+  "reviewedCommandSha256": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+  "files": [
+    {
+      "path": "evidence/baseline-source.json",
+      "bytes": 1110,
+      "sha256": "dcfb4cc495b833900dc4af09d0f9965f79dfbbd51f8859fb108e59bac2992aff"
+    },
+    {
+      "path": "evidence/baseline-source.tap.gz",
+      "bytes": 541,
+      "sha256": "15d14e9bb614c2e5c64697895d08efae7c6abea0c1a410079e99b9089cf5f1e1"
+    },
+    {
+      "path": "evidence/intermediate-source.json",
+      "bytes": 1015,
+      "sha256": "3975ffaa59c76ae329195ed750ee1034181fbfdfa3bd69452a00f4aae51a1791"
+    },
+    {
+      "path": "evidence/intermediate-source.tap.gz",
+      "bytes": 1311,
+      "sha256": "a44273fa108e6ce68826d812b52a4d9a90916ae00f03c57987e495154203f3db"
+    },
+    {
+      "path": "evidence/focused-source.json",
+      "bytes": 1015,
+      "sha256": "f01e9c096d41cb09a53a414f6b7cc2ac2d67e330f20e46f76e636cb808bffa49"
+    },
+    {
+      "path": "evidence/focused-source.tap.gz",
+      "bytes": 924,
+      "sha256": "e0c5c5b34fdc4bcd1892e837158a908292b420db2fef82b30ccf4e376a0c50bf"
+    },
+    {
+      "path": "evidence/neighboring-source.json",
+      "bytes": 1081,
+      "sha256": "1b1cb71858bd7a050d6ff339cb3ea2ea876c88dcc8bb402f45325c3ab323d2b6"
+    },
+    {
+      "path": "evidence/neighboring-source.tap.gz",
+      "bytes": 2145,
+      "sha256": "b111c557c0c9cc054788bd1857abae9391751c1e0c3a29ff5853dc807be492c2"
+    },
+    {
+      "path": "evidence/reviewed-command-baseline.json",
+      "bytes": 8379,
+      "sha256": "5d3eb50840d7425816b3db0ae7aa3346b93870c020488ad3191e5db2dc6b634a"
+    },
+    {
+      "path": "evidence/reviewed-command-fixed.json",
+      "bytes": 5914,
+      "sha256": "6dd2a2b909e40af53ebacfb862b9eb0efd9768260c85c974e9c65c21ec113e94"
+    }
+  ],
+  "focusedTypecheckExit": 0,
+  "sourceChecks": {
+    "focused": 11,
+    "neighboring": 26,
+    "skipped": 0
+  },
+  "openCallbackOnly": true,
+  "signedCurrentProduct": false,
+  "liveInstalledViewVerified": false,
+  "fullCurrentReleaseGate": false,
+  "wholeGoalComplete": false
+}

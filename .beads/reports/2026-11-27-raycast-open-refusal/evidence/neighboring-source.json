@@ -1,0 +1,39 @@
+{
+  "schema": "tockteam-open-refusal-sdk-regression/v1",
+  "role": "neighbors",
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "--test-timeout=45000",
+    "tests/user-raycast-detail-link.test.ts",
+    "tests/user-raycast-clipboard-write-runtime.test.ts"
+  ],
+  "testSha256": "d81fb165f4a5e215b56dccf85c88bec15e51a081e0d1dd14fbf85d587365a290",
+  "childSha": "e45134f9e7bd3156d4114aaef93eb87ea8061157bcef35f04c14f0e6a25b8c84",
+  "sdkSha": "1c2a961d183f720f951f9fb53ed3b5be3cabfecf02854b9048a967b4facc2cc9",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "retirementError": null,
+  "retired": true,
+  "scratchRemoved": true,
+  "meaningfulRed": false,
+  "counts": {
+    "tests": 26,
+    "pass": 26,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "tap": {
+    "sha256": "7737f652426d5d558723024a7e6a26ba4c86a6759d79dc35f84e47a5f55613ad",
+    "bytes": 12127
+  },
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "valid": true
+}

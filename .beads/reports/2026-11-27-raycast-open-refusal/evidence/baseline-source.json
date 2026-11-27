@@ -1,0 +1,39 @@
+{
+  "schema": "tockteam-open-refusal-sdk-regression/v1",
+  "role": "red",
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "--test-timeout=45000",
+    "--test-name-pattern=^a refused unawaited Open reports failure and keeps the extension usable$",
+    "tests/user-raycast-runtime.test.ts"
+  ],
+  "testSha256": "85132d22860883e32a3b328c97f7d80821623a55cab63fa8bb22efde0d657482",
+  "childSha": "8a105382fa130bbbe615a07a5919168f582b22f3da1ff3a1f89bbcf8296c447d",
+  "sdkSha": "1c2a961d183f720f951f9fb53ed3b5be3cabfecf02854b9048a967b4facc2cc9",
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "retirementError": null,
+  "retired": true,
+  "scratchRemoved": true,
+  "meaningfulRed": true,
+  "counts": {
+    "tests": 1,
+    "pass": 0,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "tap": {
+    "sha256": "2867b6e0f2fb2f217b5c3277e74988f5a3f983ee3dd65fb9b3811a11cb3b05a4",
+    "bytes": 1064
+  },
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "valid": true
+}

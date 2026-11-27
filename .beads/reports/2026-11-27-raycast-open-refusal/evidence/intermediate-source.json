@@ -1,0 +1,38 @@
+{
+  "schema": "tockteam-open-refusal-sdk-regression/v1",
+  "role": "nearby",
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "--test-timeout=45000",
+    "tests/user-raycast-runtime.test.ts"
+  ],
+  "testSha256": "d81fb165f4a5e215b56dccf85c88bec15e51a081e0d1dd14fbf85d587365a290",
+  "childSha": "ce88db12d17558f54dc886105b61462e16572734d1a330fc1bc740743cd4e7bd",
+  "sdkSha": "1c2a961d183f720f951f9fb53ed3b5be3cabfecf02854b9048a967b4facc2cc9",
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "retirementError": null,
+  "retired": true,
+  "scratchRemoved": true,
+  "meaningfulRed": false,
+  "counts": {
+    "tests": 11,
+    "pass": 9,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "tap": {
+    "sha256": "1ded58ad535e055e427f468cf9d46e3a529eab913a02e28ef14e769aff2cb444",
+    "bytes": 4370
+  },
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "valid": false
+}
