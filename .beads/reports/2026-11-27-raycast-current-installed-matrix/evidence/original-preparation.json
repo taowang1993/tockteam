@@ -1,0 +1,71 @@
+{
+  "phase": "prepare-isolated-current-matrix",
+  "configDigest": "a774f615c54b3dfa2ff62659703b1bc34cffb21a031f418c7b73ea44c79408ca",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/prepare-isolated-current-package.mjs",
+  "workerSha256": "792b5e442baf205abaf2a97958b5a81c61b5f1eb0181122996124c1fb09cb830",
+  "arguments": [],
+  "started": "2026-11-27T15:05:03.556Z",
+  "ended": "2026-11-27T15:08:15.082Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-prepare-isolated-current-matrix-huWXWC",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-GCXNU7",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 10737,
+      "ppid": 10728,
+      "pgid": 10737,
+      "start": "Fri Nov 27 23:05:03 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 10741,
+      "ppid": 10737,
+      "pgid": 10737,
+      "start": "Fri Nov 27 23:05:03 2026",
+      "program": "(cp)"
+    },
+    {
+      "pid": 11243,
+      "ppid": 10737,
+      "pgid": 10737,
+      "start": "Fri Nov 27 23:06:01 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 11732,
+      "ppid": 10737,
+      "pgid": 10737,
+      "start": "Fri Nov 27 23:06:51 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 11863,
+      "ppid": 10737,
+      "pgid": 10737,
+      "start": "Fri Nov 27 23:07:07 2026",
+      "program": "/bin/sh"
+    },
+    {
+      "pid": 11864,
+      "ppid": 11863,
+      "pgid": 10737,
+      "start": "Fri Nov 27 23:07:07 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-prepare-isolated-current-matrix-huWXWC/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-prepare-isolated-current-matrix-huWXWC/stderr.log"
+}

@@ -1,0 +1,262 @@
+{
+  "schema": "tockteam-isolated-current-installed-sequence/v1",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "topic": "51369dc29668ff0f96fb79d09dac58547a4f179e",
+  "repo": "/Users/taowang/projects/tockteam",
+  "proof": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/verification-package.noindex-SRe4jX/package-result.json",
+    "bytes": 4610,
+    "sha256": "53fbe54ebad573c51578ed1579243b0eee1ee0426eb7c359b9b61128d3f6e496"
+  },
+  "asar": "1fe2816382c3210889dab336332e03fe4cf2d7107d3396692230d6b7adbb2061",
+  "bundle": "c60ad7d1e2c9b18e7d7de220dd1802cb02ec2cb2fa3c8ca1cd21a3fddd9a348b",
+  "verificationBundle": {
+    "bundleId": "dev.tockteam.launcher.matrix.2f68ac9a954b",
+    "originalBundleId": "ai.deepseek.tockteam-desktop",
+    "detachedClaims": [
+      "CFBundleURLTypes"
+    ],
+    "exactArchive": true,
+    "outerSignatureOnly": true,
+    "executablePayloadSha256": "6646c8592c51635c4b47455c4270c2f882ea1c2750adfef51671d2be113278ae",
+    "unchangedEntries": 293013,
+    "changedEntries": [
+      {
+        "path": "Contents/Info.plist",
+        "sourceSha256": "315df0a9445fdd0fab4c4b357af4c5d8573d0a35f03ddf90060eeca2d3086c85",
+        "verificationSha256": "858559beb6ddf7d16d86e9189558042fddb94ac4fc3df7fa1e09c9cf713c3031"
+      },
+      {
+        "path": "Contents/MacOS/TockTeam Desktop",
+        "sourceSha256": "e960a371967cc761d1090116fbc44d80ae21681249c1a1e3d4918c351c80d944",
+        "verificationSha256": "62d71c15b362d5a2c91fcad9d862fb0648267b20c59ca8426bf0f01fac29bb72"
+      }
+    ]
+  },
+  "preparation": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-verify-isolated-current-matrix-QLpws1/session.json",
+    "bytes": 1989,
+    "sha256": "a15448f4aced7a87cd0ae0ecc866a276b5a5b95767f3bd708dd659b54e47f0f1"
+  },
+  "priorAuthority": {
+    "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/test-data-scope.json",
+    "sha256": "3c5e47438eb780ef3b8e63cbeec3a0f749c751b077187408d8001997e0d2926c",
+    "date": "2026-10-29",
+    "exactBuilds": 9,
+    "exactCommands": 12
+  },
+  "appLaunchAllowedOnlyInactive": true,
+  "serial": true,
+  "runner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/driver/scripts/raycast-packaged-desktop-proof.mjs",
+    "bytes": 180580,
+    "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+  },
+  "changes": {
+    "raycast-archived-matrix-package.mjs": {
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/isolated-signed-matrix.noindex-kL24HP/driver/scripts/raycast-archived-matrix-package.mjs",
+        "bytes": 5373,
+        "sha256": "c22d1cff91a1fb24f843ec1310af34fc0e70e05cdfdca8f7efe3b6e36f7be4b6"
+      },
+      "adapted": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/driver/scripts/raycast-archived-matrix-package.mjs",
+        "bytes": 5105,
+        "sha256": "18eda5702c4e80e13d22ec9b769c412ea9f663dc12b994784573f8dd55939b2b"
+      }
+    },
+    "raycast-packaged-desktop-proof.mjs": {
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/isolated-signed-matrix.noindex-kL24HP/driver/scripts/raycast-packaged-desktop-proof.mjs",
+        "bytes": 180580,
+        "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+      },
+      "adapted": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/driver/scripts/raycast-packaged-desktop-proof.mjs",
+        "bytes": 180580,
+        "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+      }
+    },
+    "raycast-bundled-installed-proof-scene.mjs": {
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/isolated-signed-matrix.noindex-kL24HP/driver/scripts/raycast-bundled-installed-proof-scene.mjs",
+        "bytes": 9332,
+        "sha256": "aba723cf60ebd48a09584a30d2fa0b744ca39795bbd16081169be8b490580b3a"
+      },
+      "adapted": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/driver/scripts/raycast-bundled-installed-proof-scene.mjs",
+        "bytes": 9332,
+        "sha256": "aba723cf60ebd48a09584a30d2fa0b744ca39795bbd16081169be8b490580b3a"
+      }
+    },
+    "raycast-reviewed-installed-proof-scene.mjs": {
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/isolated-signed-matrix.noindex-kL24HP/driver/scripts/raycast-reviewed-installed-proof-scene.mjs",
+        "bytes": 30809,
+        "sha256": "df0d946ba2720bb355e91c5d61aa12d6b2a9af44ceb8d8154d50ea95470e05b8"
+      },
+      "adapted": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/driver/scripts/raycast-reviewed-installed-proof-scene.mjs",
+        "bytes": 30993,
+        "sha256": "177c56d850a5f4142e5fdf9febd2881942b32b052165a60b28740336e979b549"
+      }
+    },
+    "trusted-raycast-process.mjs": {
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/canonical-source/scripts/trusted-raycast-process.mjs",
+        "bytes": 14316,
+        "sha256": "97338f7afb0c6371954a08bd9783e617ed1dd26ad0545d059f9147c9e0663bc6"
+      },
+      "adapted": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/driver/scripts/trusted-raycast-process.mjs",
+        "bytes": 14563,
+        "sha256": "96813c5d315009672419c256fda83fb2f7079c3be1673368a19e482b295d14cd"
+      }
+    }
+  },
+  "configs": [
+    {
+      "scene": "bundled",
+      "commands": [
+        {
+          "command": "can-i-use"
+        },
+        {
+          "command": "google-translate"
+        },
+        {
+          "command": "kaomoji-search"
+        }
+      ],
+      "config": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/isolated-current-installed-bundled.json",
+        "bytes": 990,
+        "sha256": "92bc311161c99acf13363eb2663755296f52eae118c377198e2f7aabf3ebeb1d"
+      }
+    },
+    {
+      "scene": "views",
+      "commands": [
+        {
+          "command": "google-chrome/search-tab",
+          "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+          "mode": "view"
+        },
+        {
+          "command": "google-translate/translate",
+          "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+          "mode": "view"
+        },
+        {
+          "command": "kill-process/index",
+          "digest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+          "mode": "view"
+        },
+        {
+          "command": "visual-studio-code-recent-projects/index",
+          "digest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+          "mode": "view"
+        }
+      ],
+      "config": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/isolated-current-installed-views.json",
+        "bytes": 1024,
+        "sha256": "50adab2bd6212381248b3d16e73143a3f7fcd2b494e0c407d9296b4ce6bd0a33"
+      }
+    },
+    {
+      "scene": "guards",
+      "commands": [
+        {
+          "command": "brew/services-menu",
+          "digest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+          "mode": "menu-bar"
+        },
+        {
+          "command": "color-picker/pick-color",
+          "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+          "mode": "no-view"
+        },
+        {
+          "command": "google-chrome/new-window",
+          "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+          "mode": "no-view"
+        },
+        {
+          "command": "google-translate/instant-translate-copy",
+          "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+          "mode": "no-view"
+        },
+        {
+          "command": "notion/search-page",
+          "digest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+          "mode": "view"
+        },
+        {
+          "command": "slack/search",
+          "digest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+          "mode": "view"
+        },
+        {
+          "command": "spotify-player/nowPlayingMenuBar",
+          "digest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+          "mode": "menu-bar"
+        }
+      ],
+      "config": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/isolated-current-installed-guards.json",
+        "bytes": 1032,
+        "sha256": "b68c367ca92c11199ecb2edb7d451c6abd72169f1a6326307639ae4fec816497"
+      }
+    },
+    {
+      "scene": "color",
+      "commands": [
+        {
+          "command": "color-picker/menu-bar",
+          "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+          "mode": "menu-bar"
+        }
+      ],
+      "config": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/isolated-current-installed-color.json",
+        "bytes": 1035,
+        "sha256": "4bcf30abda2a44dcafb2f916b1433c54a73323588ba2e600f5c913208e97d9e4"
+      }
+    }
+  ],
+  "handlers": {
+    "tockteam": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    },
+    "tocktutor": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    }
+  },
+  "observer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/scheme-handler-receipts.noindex-Gpfnox/scheme-handlers",
+    "sha256": "22e63708c39b60612c71d2ac9d7252b9c9fadfc8044f463b4c1ff9ecf6dd45c7"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/supervise-current-matrix.mjs",
+    "bytes": 5778,
+    "sha256": "16550c7d285e13f03a9c3a70d14203b557acc3bcc40abb24d5dc389deb7ce269"
+  },
+  "appLaunched": false,
+  "archivedQA": "772372cd34593ba2b9a736ae088332dd68123dd0",
+  "canonicalFiles": 868,
+  "reviewedMain": {
+    "mainSha256": "4d344757505641f636cb3dca73b0663ecdf693b00ab43d3a2b7edcc082f187bd",
+    "color": {
+      "beforeLine": 109382,
+      "nativeLine": 109385
+    },
+    "notion": {
+      "beforeLine": 25433,
+      "startLine": 33850
+    }
+  }
+}

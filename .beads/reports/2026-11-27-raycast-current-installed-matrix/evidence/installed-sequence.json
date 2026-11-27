@@ -1,0 +1,139 @@
+{
+  "schema": "tockteam-isolated-current-installed-result/v1",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "configDigest": "e0a006fdb28f2180d8a4c754a6df484b5ca18a603952093611a6fbabe0838b92",
+  "attempts": [
+    {
+      "scene": "bundled",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-matrix-QGZTCU/bundled.stdout",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-matrix-QGZTCU/bundled.stderr",
+      "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-installed-bundled-bjQ1oE/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-FKPgvV/transition.noindex/result.json"
+    },
+    {
+      "scene": "views",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-matrix-QGZTCU/views.stdout",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-matrix-QGZTCU/views.stderr",
+      "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-installed-views-kuLdCe/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-LkXlKb/transition.noindex/result.json"
+    },
+    {
+      "scene": "guards",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-matrix-QGZTCU/guards.stdout",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-matrix-QGZTCU/guards.stderr",
+      "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-installed-guards-oHCpwL/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-uGfyOw/transition.noindex/result.json"
+    },
+    {
+      "scene": "color",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-matrix-QGZTCU/color.stdout",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-matrix-QGZTCU/color.stderr",
+      "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-installed-color-YSLj4S/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-fuDRyD/transition.noindex/result.json"
+    }
+  ],
+  "passes": [
+    {
+      "scene": "bundled",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-matrix-QGZTCU/bundled.stdout",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-matrix-QGZTCU/bundled.stderr",
+      "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-installed-bundled-bjQ1oE/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-FKPgvV/transition.noindex/result.json",
+      "observedOwners": 285,
+      "privateTmpRemoved": true,
+      "commands": [
+        "can-i-use",
+        "google-translate",
+        "kaomoji-search"
+      ]
+    },
+    {
+      "scene": "views",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-matrix-QGZTCU/views.stdout",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-matrix-QGZTCU/views.stderr",
+      "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-installed-views-kuLdCe/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-LkXlKb/transition.noindex/result.json",
+      "observedOwners": 181,
+      "privateTmpRemoved": true,
+      "commands": [
+        "google-chrome/search-tab",
+        "google-translate/translate",
+        "kill-process/index",
+        "visual-studio-code-recent-projects/index"
+      ]
+    },
+    {
+      "scene": "guards",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-matrix-QGZTCU/guards.stdout",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-matrix-QGZTCU/guards.stderr",
+      "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-installed-guards-oHCpwL/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-uGfyOw/transition.noindex/result.json",
+      "observedOwners": 197,
+      "privateTmpRemoved": true,
+      "commands": [
+        "brew/services-menu",
+        "color-picker/pick-color",
+        "google-chrome/new-window",
+        "google-translate/instant-translate-copy",
+        "notion/search-page",
+        "slack/search",
+        "spotify-player/nowPlayingMenuBar"
+      ]
+    },
+    {
+      "scene": "color",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-matrix-QGZTCU/color.stdout",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-matrix-QGZTCU/color.stderr",
+      "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-isolated-current-installed-color-YSLj4S/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-fuDRyD/transition.noindex/result.json",
+      "observedOwners": 188,
+      "privateTmpRemoved": true,
+      "commands": [
+        "color-picker/menu-bar"
+      ]
+    }
+  ],
+  "handlerIdentitiesMatched": true,
+  "outcome": true,
+  "failure": null
+}

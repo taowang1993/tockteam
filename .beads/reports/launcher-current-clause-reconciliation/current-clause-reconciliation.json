@@ -6083,6 +6083,23 @@
       ],
       "observation": "The guarded first-use session reproduced the prior warning before native lookup. The ordinary session returned fixture app metadata, projected Fixture Project and acknowledged Copy Path against a mock clipboard.",
       "limit": "Synthetic VS Code bundle and storage.json, simulated window owner and filter initialization, no normal release app boot or real editor open."
+    },
+    "installed-current-code-isolated-matrix-6c2a1de1": {
+      "tier": "disposable-installed-verification-bundle-with-exact-release-code",
+      "status": "verified-at-controlled-fixture-scope",
+      "sourceRevision": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "clauses": [
+        126,
+        127,
+        129
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-27-raycast-current-installed-matrix/proof.json",
+        "bytes": 5175,
+        "sha256": "d6e976e15a7387fee7b10f513feac4cea1307e2d7b960f33dce0059e06e25fca"
+      },
+      "observation": "All fifteen controlled checks passed on the signed candidate application archive. Both recorded link handlers matched.",
+      "limit": "The test app had a separate identifier and omitted the URL declarations. The VS Code fixture displayed an application lookup warning. Native, human, and final release acceptance remain open."
     }
   },
   "clauses": [
@@ -15505,7 +15522,8 @@
           "current-color-menu",
           "current-notion-default",
           "current-bundled",
-          "installed-current-code-isolated-matrix-c709d381"
+          "installed-current-code-isolated-matrix-c709d381",
+          "installed-current-code-isolated-matrix-6c2a1de1"
         ]
       },
       "installed": {
@@ -15516,7 +15534,8 @@
           "current-color-menu",
           "current-notion-default",
           "current-bundled",
-          "installed-current-code-isolated-matrix-c709d381"
+          "installed-current-code-isolated-matrix-c709d381",
+          "installed-current-code-isolated-matrix-6c2a1de1"
         ]
       },
       "otherReceipts": [
@@ -15573,7 +15592,8 @@
           "current-color-menu",
           "current-notion-default",
           "current-bundled",
-          "installed-current-code-isolated-matrix-c709d381"
+          "installed-current-code-isolated-matrix-c709d381",
+          "installed-current-code-isolated-matrix-6c2a1de1"
         ]
       },
       "installed": {
@@ -15584,7 +15604,8 @@
           "current-color-menu",
           "current-notion-default",
           "current-bundled",
-          "installed-current-code-isolated-matrix-c709d381"
+          "installed-current-code-isolated-matrix-c709d381",
+          "installed-current-code-isolated-matrix-6c2a1de1"
         ]
       },
       "otherReceipts": [
@@ -15713,7 +15734,8 @@
           "current-notion-default",
           "current-bundled",
           "installed-search-composition-and-detail-bf68",
-          "installed-current-code-isolated-matrix-c709d381"
+          "installed-current-code-isolated-matrix-c709d381",
+          "installed-current-code-isolated-matrix-6c2a1de1"
         ]
       },
       "installed": {
@@ -15725,7 +15747,8 @@
           "current-notion-default",
           "current-bundled",
           "installed-search-composition-and-detail-bf68",
-          "installed-current-code-isolated-matrix-c709d381"
+          "installed-current-code-isolated-matrix-c709d381",
+          "installed-current-code-isolated-matrix-6c2a1de1"
         ]
       },
       "otherReceipts": [
@@ -19389,6 +19412,21 @@
       "commands": 15,
       "normalQuits": 5,
       "processesRetired": 800,
+      "profilesRemoved": 4,
+      "releaseIdentityExercised": false,
+      "defaultHandlersMatched": true
+    },
+    "sixC2AControlledInstalledVerificationBundle": {
+      "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "proof": {
+        "path": ".beads/reports/2026-11-27-raycast-current-installed-matrix/proof.json",
+        "bytes": 5175,
+        "sha256": "d6e976e15a7387fee7b10f513feac4cea1307e2d7b960f33dce0059e06e25fca"
+      },
+      "scenes": 4,
+      "commands": 15,
+      "normalQuits": 5,
+      "processesRetired": 851,
       "profilesRemoved": 4,
       "releaseIdentityExercised": false,
       "defaultHandlersMatched": true

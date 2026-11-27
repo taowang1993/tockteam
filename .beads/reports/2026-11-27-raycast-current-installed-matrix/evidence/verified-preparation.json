@@ -1,0 +1,57 @@
+{
+  "phase": "verify-isolated-current-matrix",
+  "configDigest": "8feab21d379e09bfefb9322f9cf5122d8b8f46ef8d77dd199e2e47f51097e3e3",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/verify-existing-current-package.mjs",
+  "workerSha256": "cfbd903783221229377c7139c1cd5a97c62a42d3ba74f853c391fee9f024c17a",
+  "arguments": [],
+  "started": "2026-11-27T15:10:37.459Z",
+  "ended": "2026-11-27T15:11:58.579Z",
+  "folder": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-verify-isolated-current-matrix-QLpws1",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-ePne8f",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 4,
+  "actors": [
+    {
+      "pid": 12513,
+      "ppid": 12500,
+      "pgid": 12513,
+      "start": "Fri Nov 27 23:10:37 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 12520,
+      "ppid": 12513,
+      "pgid": 12513,
+      "start": "Fri Nov 27 23:10:37 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 12631,
+      "ppid": 12513,
+      "pgid": 12513,
+      "start": "Fri Nov 27 23:10:50 2026",
+      "program": "/bin/sh"
+    },
+    {
+      "pid": 12632,
+      "ppid": 12631,
+      "pgid": 12513,
+      "start": "Fri Nov 27 23:10:50 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-verify-isolated-current-matrix-QLpws1/stdout.log",
+  "stderr": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-inactive-matrix.noindex-LTohUR/run-verify-isolated-current-matrix-QLpws1/stderr.log"
+}
