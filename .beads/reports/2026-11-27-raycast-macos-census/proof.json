@@ -1,0 +1,53 @@
+{
+  "schema": "tockteam-raycast-macos-census/v1",
+  "parent": "1eb2878fc5686be5c487a7d285d24f0212e8da72",
+  "observedMacProcess": {
+    "executable": "dhcp6d",
+    "reportedUid": "-2"
+  },
+  "publication": [
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "sha256": "96813c5d315009672419c256fda83fb2f7079c3be1673368a19e482b295d14cd",
+      "bytes": 14563
+    },
+    {
+      "path": "tests/fixtures/user-raycast-process-ownership.mjs",
+      "sha256": "d96b97a67ab18c88134b8e0b048433c691a57356704092e9af4a257ae603b5d6",
+      "bytes": 29887
+    },
+    {
+      "path": "tests/user-raycast-process-ownership.test.ts",
+      "sha256": "9f343f759e19fbc4b1ff0743a5ee65391744f661d53e3101c8a965936c95ac75",
+      "bytes": 1310
+    },
+    {
+      "path": ".beads/reports/2026-11-27-raycast-macos-census/baseline.tap.gz",
+      "sha256": "3221f8d2935b4823c3b794947c1e1d631d32ec75544ecb9d458554348534af76",
+      "bytes": 774
+    },
+    {
+      "path": ".beads/reports/2026-11-27-raycast-macos-census/fixed.tap.gz",
+      "sha256": "d1e2c235ae2b6ebdafead8fd5a69b7bb723c8e71ad8ae0377f9b562757ec3ada",
+      "bytes": 1895
+    },
+    {
+      "path": ".beads/reports/2026-11-27-raycast-macos-census/live.json",
+      "sha256": "03b4cfa548a3da1b7c012926ca7e69678242feac382d57512795648007f00932",
+      "bytes": 123
+    }
+  ],
+  "regression": {
+    "baselineFailures": 2,
+    "passingOwnershipCases": 22,
+    "passingIntegrationCases": 6
+  },
+  "liveOwnedNodeGroupRetired": true,
+  "foreignGroupChecksPreserved": true,
+  "firstBuild": {
+    "exit": 1,
+    "ownershipObservationCompleted": false,
+    "failure": "Owned child census is invalid"
+  },
+  "fullCurrentReleaseGate": false
+}

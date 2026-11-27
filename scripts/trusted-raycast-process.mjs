@@ -89,13 +89,16 @@ function parseCensus(output) {
     if (!line.trim()) continue
     const fields = line.trim().split(/\s+/)
     const birth = fields.slice(4, -1).join(' ')
-    if (fields.slice(0, 4).some(value => !/^\d+$/.test(value))
+    const macNobody = process.platform === 'darwin' && fields[3] === '-2'
+    if (fields.slice(0, 3).some(value => !/^\d+$/.test(value))
+      || (!macNobody && !/^\d+$/.test(fields[3]))
       || !(fields.length === 6 && birth === '-' || fields.length === 10 && /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2} \d{2}:\d{2}:\d{2} \d{4}$/.test(birth))
       || !/^[0-9a-f]+$/i.test(fields.at(-1))) throw Error('Owned child census is invalid')
     const [pid, ppid, pgid, uid] = fields.slice(0, 4).map(Number)
     if ([pid, ppid, pgid, uid].some(value => !Number.isSafeInteger(value)) || rows.has(pid) || rows.size >= 32768) throw Error('Owned child census is invalid')
     const token = fields.at(-1).replace(/^0+/, '').toLowerCase()
-    rows.set(pid, { pid, ppid, pgid, uid, birth: birth === '-' ? undefined : birth, session: token || undefined })
+    // macOS prints nobody as -2. Keep the row for group checks without assigning it to this user.
+    rows.set(pid, { pid, ppid, pgid, uid: macNobody ? null : uid, birth: birth === '-' ? undefined : birth, session: token || undefined })
   }
   return rows
 }
