@@ -19563,6 +19563,18 @@
           "receipt": "current-release-source-78aa9a81"
         }
       }
+    },
+    "nativeInputPreparation6C2A": {
+      "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "proof": {
+        "path": ".beads/reports/2026-11-28-raycast-current-native-inputs/proof.json",
+        "bytes": 4009,
+        "sha256": "8ed00a8cda9d7e9614a3c1b3bcf7a7ff6f664c6208928d0720897db75baf90b0"
+      },
+      "menuStaged": true,
+      "finderInputsVerified": true,
+      "externalInputsVerified": true,
+      "nativeAcceptanceVerified": false
     }
   },
   "currentSignedSourceVerification": {

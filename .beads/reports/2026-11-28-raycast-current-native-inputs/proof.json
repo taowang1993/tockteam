@@ -1,0 +1,95 @@
+{
+  "schema": "tockteam-current-native-verification-inputs/v1",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "menu": {
+    "prepared": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/menu-6c2a-file-only-draft.noindex-t3hkYo/reviewed-menu-runtime.noindex-fw36_oty/menu-private-copy-6c2a.json",
+      "bytes": 4432,
+      "sha256": "d627047a10c398e943e42899484832fd595be53a1f777fd4c2702adabf96c99f"
+    },
+    "stage": {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/menu-6c2a-file-only-draft.noindex-t3hkYo/run-prepare-current-ipad-menu-reader-fixed-jm3aDg/session.json",
+        "bytes": 2499,
+        "sha256": "a5e0f2b32818a68c2addd0d25b706ada2055524771641e4d8d65f8ea6e08de8f"
+      },
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/menu-6c2a-file-only-draft.noindex-t3hkYo/run-prepare-current-ipad-menu-reader-fixed-jm3aDg/stdout.log",
+        "bytes": 1108,
+        "sha256": "da795bb38c8c0d7f21baffd76797fccf947c203c14e6f98072b10fb63bb80390"
+      },
+      "retired": 7
+    },
+    "preflight": {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/menu-6c2a-file-only-draft.noindex-t3hkYo/run-current-ipad-menu-verified-inputs-by6wG9/session.json",
+        "bytes": 1943,
+        "sha256": "9c4012e8411de4ba5f1d3f22aed8a08fa85455f6fff636982fd95c393e4a77a3"
+      },
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/menu-6c2a-file-only-draft.noindex-t3hkYo/run-current-ipad-menu-verified-inputs-by6wG9/stdout.log",
+        "bytes": 767,
+        "sha256": "f6544c21e02d4a02ecc316907688508f9e2981b3800929887eaaada68d27162d"
+      },
+      "retired": 3
+    },
+    "display": "OpenDisplay — iPad",
+    "copyStaged": true,
+    "physicalKeyboardObserved": false,
+    "spokenVoiceOverObserved": false,
+    "nativeMenuObserved": false,
+    "freshApprovalRequired": true
+  },
+  "finder": {
+    "runner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/finder-6c2a-preflight.noindex-F60nOo/run-finder-preflight-6c2a.mjs",
+      "bytes": 43583,
+      "sha256": "2978bf9dfbb8b006261bdfba214ee58f47cc80f023fc4cbaa9143ea50b24b19b"
+    },
+    "preflight": {
+      "session": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/finder-6c2a-preflight.noindex-F60nOo/run-current-finder-inputs-fmcGSa/session.json",
+        "bytes": 1419,
+        "sha256": "d657750c48f758b47848727e545b92c64e313d03a07c59a2bf4fcc30f967ce24"
+      },
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/finder-6c2a-preflight.noindex-F60nOo/run-current-finder-inputs-fmcGSa/stdout.log",
+        "bytes": 820,
+        "sha256": "248b1c07fe7fea69a3110be93dd3b88703d06b1817eb176c4dda916851e110fc"
+      },
+      "retired": 1
+    },
+    "sampleCount": 3,
+    "installerStaged": false,
+    "actualFinderSelection": false,
+    "finderRevealObserved": false,
+    "actualAutomationOutcome": false
+  },
+  "external": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/external-effects-6c2a1de1-rebind.ScfWNA/verified-current-external-inputs.json",
+    "bytes": 2934,
+    "sha256": "04c9464140b9fef4558cacdfee3da012f98a6194e9c703cbbbd7e0a5222c83b5"
+  },
+  "appLaunched": false,
+  "approvalUsed": false,
+  "fullCurrentReleaseGate": false,
+  "wholeGoalComplete": false,
+  "files": {
+    "report.md": {
+      "bytes": 902,
+      "sha256": "1ab6df6482a714d211c0f3a3743c5c1fa996a9b0eb9994a950f0af75306dbbad"
+    },
+    "evidence/menu-file-check.json": {
+      "bytes": 767,
+      "sha256": "f6544c21e02d4a02ecc316907688508f9e2981b3800929887eaaada68d27162d"
+    },
+    "evidence/finder-file-check.json": {
+      "bytes": 820,
+      "sha256": "248b1c07fe7fea69a3110be93dd3b88703d06b1817eb176c4dda916851e110fc"
+    },
+    "evidence/external-file-check.json": {
+      "bytes": 2934,
+      "sha256": "04c9464140b9fef4558cacdfee3da012f98a6194e9c703cbbbd7e0a5222c83b5"
+    }
+  }
+}

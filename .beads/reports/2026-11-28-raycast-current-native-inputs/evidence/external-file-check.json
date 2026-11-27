@@ -1,0 +1,65 @@
+{
+  "schema": "tockteam-current-external-inputs-readback/v1",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "preflightPassed": true,
+  "verifiedCases": [
+    "selection",
+    "paste"
+  ],
+  "receivers": {
+    "selection": {
+      "prepared": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/external-effects-6c2a1de1-rebind.ScfWNA/new-receiver-selection.noindex/prepared.json",
+        "sha256": "8ef306b68d53843fb032b28177f8c0b97109d5866d752c007c819f92b91a108c",
+        "bytes": 11009
+      },
+      "bundleId": "com.tockteam.ownedexternal.qrzfkq",
+      "bundleSha256": "a63c376ee531b76d2cec1e123600fc10fcf8e713f15b85d6c6e968053024df5a",
+      "processReceipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/external-effects-6c2a1de1-rebind.ScfWNA/run-prepare-current-selection-receiver-JLNVwg/session.json",
+        "sha256": "f05dd3f77bdbb4e71c2099914f49b14da8d6ddc9c948b36a4327eb8b25d2d4a9",
+        "bytes": 4361
+      },
+      "appLaunched": false
+    },
+    "paste": {
+      "prepared": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/external-effects-6c2a1de1-rebind.ScfWNA/new-receiver-paste.noindex/prepared.json",
+        "sha256": "65efe39ca4c3f48331250ed1e32d39397ba39350a866c9fd5d34476d6e28bc06",
+        "bytes": 11009
+      },
+      "bundleId": "com.tockteam.ownedexternal.wdqlfj",
+      "bundleSha256": "36c726cfe32c73869d5611bf2cad68f675fa4911491532d77194b1e6b0287d0e",
+      "processReceipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/external-effects-6c2a1de1-rebind.ScfWNA/run-prepare-current-paste-receiver-xR4Q3c/session.json",
+        "sha256": "5542da8cc70cf09a7236342e23b0d17314452d78a02c9acba0f9d24aba9bf118",
+        "bytes": 4199
+      },
+      "appLaunched": false
+    }
+  },
+  "runner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/external-effects-6c2a1de1-rebind.ScfWNA/preflight-current-signed-fresh-receivers.mjs",
+    "sha256": "e609b016fc31a5fdb3cec70f5a61df3be4de7fda9f9b55cf4b4eca2378b2dcdb",
+    "bytes": 19074
+  },
+  "preflightProcess": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/external-effects-6c2a1de1-rebind.ScfWNA/run-current-fresh-external-inputs-usRycX/session.json",
+    "sha256": "f16f8ff4c17c6254228bdf61daba9400d02e2dd664d125c63d27de21b6a1f571",
+    "bytes": 1533
+  },
+  "preflightOutput": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/external-effects-6c2a1de1-rebind.ScfWNA/run-current-fresh-external-inputs-usRycX/stdout.log",
+    "sha256": "8a4934cda2b4d0d93b20b237d80c6cb1e57ecfb141ec56ef7f1a3e2fe102d42f",
+    "bytes": 4304
+  },
+  "appLaunched": false,
+  "receiversLaunched": false,
+  "clipboardTouched": false,
+  "approvalUsed": false,
+  "liveRunnerReady": false,
+  "installedCopyStaged": false,
+  "selectedTextObserved": false,
+  "permissionDenialObserved": false,
+  "pasteObserved": false
+}
