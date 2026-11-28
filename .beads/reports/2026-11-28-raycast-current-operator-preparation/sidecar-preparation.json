@@ -1,0 +1,81 @@
+{
+  "schema": "tockteam-keyboard-sidecar-preparation/v1",
+  "recordedAt": "2026-11-28T22:06:22.175516+00:00",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "priorOperatorPreparationCommit": "059733c7",
+  "display": {
+    "name": "Sidecar Display",
+    "displayCount": 2,
+    "mirrored": false,
+    "primary": false
+  },
+  "config": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/keyboard-sidecar.noindex-ovsyujqu/keyboard-live-config-verified-guide.json",
+    "bytes": 2881,
+    "sha256": "737e782a144ea50d02d00b1cff4407b5e339a7756f7bad2387d17eb69e50ef1b"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/keyboard-sidecar.noindex-ovsyujqu/supervise-keyboard-with-verified-guide.mjs",
+    "bytes": 15226,
+    "sha256": "083b337b2bce65cac57c064bd1b02eb0a5787e9c1c820339795294787e3e2dbb"
+  },
+  "originalStagedCopyReference": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/verified-stage.json",
+    "sha256": "adccc6f0e43e53209b219ac1f1a25e7c09599989379dee00d057ea585b01050b",
+    "bytes": 6425
+  },
+  "fixtureManifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-qgFrFq/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "bf60a49e66f8d297432766e0259bd30b1604b3802af1237bdf6211ffed4bf726"
+  },
+  "guide": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/keyboard-and-voiceover-current.md",
+    "sha256": "b0b4cf7af728c7d0c161ac36c5db1c96e2c3a1fb9629ee321b1ec470f6aeeb81",
+    "bytes": 2259
+  },
+  "fileOnlyPreflight": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/keyboard-sidecar.noindex-ovsyujqu/file-only.json",
+    "bytes": 1504,
+    "sha256": "36eb7d691e73efb47d5c8b4df1f0474a924f167c43819532df9f3c98c6c79459"
+  },
+  "protectedFilesVerified": 17846,
+  "displayGuardTestReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/keyboard-sidecar.noindex-ovsyujqu/display-guard-tests.json",
+    "bytes": 225,
+    "sha256": "395d93373f25ed9313c27d63172b638f39ff8b00ab2b18e4f089291aefbee3cd"
+  },
+  "displayGuardCasesPassed": 8,
+  "approvalGuards": [
+    {
+      "case": "missingApproval",
+      "refused": true,
+      "exit": 1
+    },
+    {
+      "case": "priorConfigDigest",
+      "refused": true,
+      "exit": 1
+    }
+  ],
+  "freshForegroundApprovalRequired": true,
+  "foregroundApprovalUsed": false,
+  "approvalAnswer": "Open the iPad Keyboard Check",
+  "launchCommandPrefix": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/keyboard-sidecar.noindex-ovsyujqu/supervise-keyboard-with-verified-guide.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/keyboard-sidecar.noindex-ovsyujqu/keyboard-live-config-verified-guide.json",
+    "737e782a144ea50d02d00b1cff4407b5e339a7756f7bad2387d17eb69e50ef1b",
+    "--run-approved"
+  ],
+  "launchArgumentSuffix": [
+    "fresh scoped approval receipt path",
+    "approval receipt SHA-256"
+  ],
+  "operatorRunsKeyboardAndVoiceOver": true,
+  "stagedCopyReused": true,
+  "appLaunched": false,
+  "copyClaimed": false,
+  "physicalKeyboardObserved": false,
+  "spokenVoiceOverObserved": false,
+  "wholeGoalComplete": false
+}
