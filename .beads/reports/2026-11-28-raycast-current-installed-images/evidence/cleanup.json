@@ -1,0 +1,43 @@
+{
+  "schema": "tockteam-inactive-image-cleanup/v1",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "archive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-installed-image-proof.noindex-p_grdi8z/accepted-inactive-image-run/archive-manifest.json",
+    "bytes": 18163,
+    "sha256": "0996c3217dfafb13641577a756d6b5ab3f051ea664d609c792b58e886f47f0f5"
+  },
+  "originalSession": 85457,
+  "originalTerminalChunk": "32db44",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "observedActorsRetired": 248,
+  "twoNormalQuits": true,
+  "privateInstalledAppRemoved": true,
+  "privateProfileAndEvidenceRootRemoved": true,
+  "isolatedSourceAppRemoved": true,
+  "supervisorTmpRemoved": true,
+  "protectedChanges": [],
+  "handlerBaseline": {
+    "tockteam": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    },
+    "tocktutor": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    }
+  },
+  "handlerAfterCleanup": {
+    "tockteam": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    },
+    "tocktutor": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    }
+  },
+  "handlerIdentitiesMatchedAtReadback": true
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "tockteam-isolated-archived-matrix-mac-package/v1",
+  "target": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "built": true,
+  "homePreserved": true,
+  "launched": false,
+  "installed": false,
+  "published": false,
+  "notarized": false,
+  "keychainAccessRequested": false,
+  "release": {
+    "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/package-result.json",
+    "bytes": 4344,
+    "sha256": "d8d789ce931f53f58aa3655c978b95aa16d6a6ede8920adb5a152480d7a90905"
+  },
+  "producerOriginal": {
+    "receipt": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-installed-image-proof.noindex-p_grdi8z/run-prepare-current-image-package-8rDLld/session.json",
+    "exit": 1,
+    "failedCheck": "Expected CodeResources to change when only Info.plist and the embedded signature changed"
+  },
+  "verificationBundle": {
+    "bundleId": "dev.tockteam.launcher.matrix.6c31c845c979",
+    "originalBundleId": "ai.deepseek.tockteam-desktop",
+    "detachedClaims": [
+      "CFBundleURLTypes"
+    ],
+    "exactArchive": true,
+    "outerSignatureOnly": true,
+    "executablePayloadSha256": "6646c8592c51635c4b47455c4270c2f882ea1c2750adfef51671d2be113278ae",
+    "unchangedEntries": 293013,
+    "changedEntries": [
+      {
+        "path": "Contents/Info.plist",
+        "sourceSha256": "315df0a9445fdd0fab4c4b357af4c5d8573d0a35f03ddf90060eeca2d3086c85",
+        "verificationSha256": "3a963e08f9736e6455a6d3cc8da8c38e26f6fa4153c98411acfb65c11fd5cb96"
+      },
+      {
+        "path": "Contents/MacOS/TockTeam Desktop",
+        "sourceSha256": "e960a371967cc761d1090116fbc44d80ae21681249c1a1e3d4918c351c80d944",
+        "verificationSha256": "6913db6888c2d4cd7eafc5d85ce572147eaf0d3faaa42353379dd2568d0dcbc3"
+      }
+    ]
+  },
+  "package": {
+    "work": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-installed-image-proof.noindex-p_grdi8z/verification-package.noindex-SKc6Iz",
+    "executable": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-installed-image-proof.noindex-p_grdi8z/verification-package.noindex-SKc6Iz/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "privateApp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-installed-image-proof.noindex-p_grdi8z/verification-package.noindex-SKc6Iz/output/mac-arm64/TockTeam Desktop.app",
+    "asarPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-installed-image-proof.noindex-p_grdi8z/verification-package.noindex-SKc6Iz/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "1fe2816382c3210889dab336332e03fe4cf2d7107d3396692230d6b7adbb2061",
+    "inspection": {
+      "appId": "dev.tockteam.launcher.matrix.6c31c845c979",
+      "appPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-installed-image-proof.noindex-p_grdi8z/verification-package.noindex-SKc6Iz/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "version": "0.1.14",
+      "appPathUsesAsar": true,
+      "assetCount": 66,
+      "executable": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+      "electron": {
+        "architecture": "arm64",
+        "version": "42.3.0"
+      },
+      "node": {
+        "executed": false
+      },
+      "productName": "TockTeam Desktop",
+      "assetsVerified": true,
+      "noticesVerified": true,
+      "vendorScan": {
+        "scope": "bounded-no-follow",
+        "maxDepth": 2,
+        "maxEntries": 4096,
+        "checkedEntries": 253,
+        "forbiddenSourceFound": false,
+        "launcherSourceAbsent": true
+      },
+      "extraResources": {
+        "checkedEntries": 253,
+        "roots": [
+          "dsh-runtime",
+          "node-runtime",
+          "tockteam-desktop.png",
+          "lib/tockteam/cli.js",
+          "lib/tockteam/package.json",
+          "bin/tockteam",
+          "bin/tockteam.cmd"
+        ],
+        "vendorScan": {
+          "scope": "bounded-no-follow",
+          "maxDepth": 2,
+          "maxEntries": 4096,
+          "checkedEntries": 253,
+          "forbiddenSourceFound": false
+        }
+      }
+    },
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "80835a2cd12d4575b4b3a4d18369fe3144241c85d1787de0bb5682f290b0edc5",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102496055
+    },
+    "signatureVerified": true,
+    "codesignOutput": "(no output)",
+    "adHoc": true
+  }
+}

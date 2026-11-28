@@ -6148,6 +6148,27 @@
       },
       "observation": "All 51 notice and provenance paths were checked in the current signed package. Forty-six dependency licenses and one supplemental notice match the expected bytes. The current build inventory, archive resource seal, 458 artwork provenance entries, and 277 Lucide module hashes matched.",
       "limit": "Static signed-package retention and provenance scope. Final human acceptance and the wider release gate remain open."
+    },
+    "current-installed-raster-mounted-theme-6c2a": {
+      "tier": "disposable-installed-macos-renderer",
+      "status": "verified-in-listed-scenes",
+      "sourceRevision": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "clauses": [
+        110,
+        111
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-28-raycast-current-installed-images/proof.json",
+        "bytes": 3383,
+        "sha256": "4b61b36ea372329baaae28e71b4075a936cda3717478694d6e1b503663f74846"
+      },
+      "report": {
+        "path": ".beads/reports/2026-11-28-raycast-current-installed-images/report.md",
+        "bytes": 1457,
+        "sha256": "3aa8517398a43cdbb09a4d242fe6abca6a6000f877a0ba7bd7c573879d9cf894"
+      },
+      "observation": "Two installed sessions verified actual decoding and pixels for the fixture image sources. The mounted dropdown kept the same command child and the exact WebP fallback across dark, light, and dark. Ten captures, two normal quits, and 248 retired process identities were recorded.",
+      "limit": "Inactive installed verification bundle. Native menus, physical keyboard, spoken VoiceOver, and final release acceptance remain open."
     }
   },
   "clauses": [
@@ -14391,7 +14412,8 @@
           "current-signed-finder-menu-artwork",
           "current-signed-finder-presentations",
           "current-installed-finder-artwork",
-          "current-installed-wider-action-images-2026-11-22"
+          "current-installed-wider-action-images-2026-11-22",
+          "current-installed-raster-mounted-theme-6c2a"
         ]
       },
       "installed": {
@@ -14400,7 +14422,8 @@
           "current-installed-action-image-variants",
           "current-installed-wider-rasters",
           "current-installed-finder-artwork",
-          "current-installed-wider-action-images-2026-11-22"
+          "current-installed-wider-action-images-2026-11-22",
+          "current-installed-raster-mounted-theme-6c2a"
         ]
       },
       "otherReceipts": [
@@ -14413,7 +14436,8 @@
         "current-detail-tag-theme-78aa9a81",
         "current-shared-image-fallback-78aa9a81",
         "current-shared-image-fallback-chromium-78aa9a81",
-        "current-shared-menu-artwork-appkit-78aa9a81"
+        "current-shared-menu-artwork-appkit-78aa9a81",
+        "current-installed-raster-mounted-theme-6c2a"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14491,7 +14515,8 @@
           "current-signed-finder-menu-artwork",
           "current-signed-finder-presentations",
           "current-installed-finder-artwork",
-          "current-installed-wider-action-images-2026-11-22"
+          "current-installed-wider-action-images-2026-11-22",
+          "current-installed-raster-mounted-theme-6c2a"
         ]
       },
       "installed": {
@@ -14500,7 +14525,8 @@
           "current-installed-action-image-variants",
           "current-installed-wider-rasters",
           "current-installed-finder-artwork",
-          "current-installed-wider-action-images-2026-11-22"
+          "current-installed-wider-action-images-2026-11-22",
+          "current-installed-raster-mounted-theme-6c2a"
         ]
       },
       "otherReceipts": [
@@ -14514,7 +14540,8 @@
         "current-detail-tag-theme-78aa9a81",
         "current-shared-image-fallback-78aa9a81",
         "current-shared-image-fallback-chromium-78aa9a81",
-        "current-shared-menu-artwork-appkit-78aa9a81"
+        "current-shared-menu-artwork-appkit-78aa9a81",
+        "current-installed-raster-mounted-theme-6c2a"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -19620,6 +19647,23 @@
       "supplementalNoticesVerified": 1,
       "nativeHumanAcceptance": false,
       "fullCurrentReleaseGate": false
+    },
+    "currentInactiveImages6C2A": {
+      "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "proof": {
+        "path": ".beads/reports/2026-11-28-raycast-current-installed-images/proof.json",
+        "bytes": 3383,
+        "sha256": "4b61b36ea372329baaae28e71b4075a936cda3717478694d6e1b503663f74846"
+      },
+      "isolatedAppIdentity": true,
+      "captureCount": 10,
+      "mountedPickerThemeSequence": [
+        "dark",
+        "light",
+        "dark"
+      ],
+      "normalQuits": 2,
+      "completeReleaseGate": false
     }
   },
   "currentSignedSourceVerification": {
