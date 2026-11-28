@@ -6160,12 +6160,12 @@
       "receipt": {
         "path": ".beads/reports/2026-11-28-raycast-current-installed-images/proof.json",
         "bytes": 3383,
-        "sha256": "4b61b36ea372329baaae28e71b4075a936cda3717478694d6e1b503663f74846"
+        "sha256": "c228382dbe6c05afd1cf07b3b5121046a5fdb478a83435476293970d9779daf2"
       },
       "report": {
         "path": ".beads/reports/2026-11-28-raycast-current-installed-images/report.md",
-        "bytes": 1457,
-        "sha256": "3aa8517398a43cdbb09a4d242fe6abca6a6000f877a0ba7bd7c573879d9cf894"
+        "bytes": 1467,
+        "sha256": "97d86c2e585484455849152d1ad084e3ca9fce9e05744e6a5b54c03cc1ee4b73"
       },
       "observation": "Two installed sessions verified actual decoding and pixels for the fixture image sources. The mounted dropdown kept the same command child and the exact WebP fallback across dark, light, and dark. Ten captures, two normal quits, and 248 retired process identities were recorded.",
       "limit": "Inactive installed verification bundle. Native menus, physical keyboard, spoken VoiceOver, and final release acceptance remain open."
@@ -19653,7 +19653,7 @@
       "proof": {
         "path": ".beads/reports/2026-11-28-raycast-current-installed-images/proof.json",
         "bytes": 3383,
-        "sha256": "4b61b36ea372329baaae28e71b4075a936cda3717478694d6e1b503663f74846"
+        "sha256": "c228382dbe6c05afd1cf07b3b5121046a5fdb478a83435476293970d9779daf2"
       },
       "isolatedAppIdentity": true,
       "captureCount": 10,
