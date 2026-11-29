@@ -35,3 +35,9 @@ Seven recorder checks passed with archived and synthetic data. The watcher resol
 The signed 6c2a1de1 check opened on Sidecar at 1:46 p.m. Shanghai time with Color focused. The test recorded a Green search and choice. In the next command visit, Green was still selected, Blue remained after Red was removed, and **Record Search Choice** ran once. The same visit recorded both toast actions and one confirmation dismissal. The test profile stored the dismissal for the exact command.
 
 The built-in recorder expected one command visit and rejected the second. The independent snapshots preserved both visits. The run reached its deadline at 2:15 p.m. The repeat confirmation, date callbacks, physical key routing and spoken VoiceOver are still open. All 1,251 observed processes retired. The temporary app, profile and scratch directory were removed, and the default link handlers matched. [Live Sidecar Evidence](sidecar-live-results.json)
+
+## Remaining iPad Checks
+
+The follow-up carries forward the recorded picker, action search, and toast results. The saved dismissal was restored byte for byte in the new private test profile. The guide covers the confirmation replay and two date checks, with room to report VoiceOver announcements and where focus returns.
+
+The test gives the operator 45 minutes from form readiness. Six file-only checks covered the two-visit regression, exclusion of the old dismissal from new results, the restored state, and the timer. The current signed copy passed its file checks and remains unclaimed. [Continuation Readiness](sidecar-continuation.json)
