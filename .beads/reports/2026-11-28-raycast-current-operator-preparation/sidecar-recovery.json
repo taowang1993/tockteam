@@ -1,0 +1,115 @@
+{
+  "schema": "tockteam-keyboard-sidecar-recovery/v1",
+  "recordedAt": "2026-11-29T00:43:56.387809+00:00",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "display": {
+    "name": "Sidecar Display",
+    "displayCount": 2,
+    "mirrored": false,
+    "primary": false
+  },
+  "failedLaunch": {
+    "supervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/keyboard-sidecar.noindex-ovsyujqu/run-operator-keyboard-voiceover-otmY54/session.json",
+      "bytes": 7308,
+      "sha256": "dbad35d23d1edb53c311a8aa2470b829653b2669a769f2c72c03c760ba211788"
+    },
+    "workerResult": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-qgFrFq/transition.noindex/result.json",
+      "bytes": 9817,
+      "sha256": "6cdd1a4199432491013fda37b46c5b02ae3fc8f919d9b443d1f1e3f096a407b1"
+    },
+    "approvalUsed": true,
+    "appProcessStarted": true,
+    "formOpened": false,
+    "observedOwnersRetired": true,
+    "defaultHandlersMatched": true,
+    "originalErrorsAggregated": true,
+    "cleanup": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/failed-copy-cleanup.json",
+      "bytes": 1431,
+      "sha256": "039ed1c5e339af39bd1b1b922b81d76caa6979333cdaaf01afb3a182092905e6"
+    }
+  },
+  "helperComparison": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/keyboard-sidecar.noindex-ovsyujqu/startup-helper-comparison-verified.json",
+    "bytes": 1076,
+    "sha256": "b9a5c4899e42ed073004a579618ef3dd4b88ad2d1cbcf82f6ded81ec1f4859b1"
+  },
+  "correctedImportCheck": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/bound-launch-import-check.json",
+    "bytes": 154,
+    "sha256": "26228ee25cf8e03eb756a99c8c14149d686292bf97e1d874a86de8dacd26b1ea"
+  },
+  "helperBinding": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/bind-macos-process-helper.mjs",
+    "bytes": 1024,
+    "sha256": "3ed3af9f5d98f9d8762a32e0c5658376febad3e71739f92e736976cb57002232"
+  },
+  "config": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/keyboard-live-config-verified-guide.json",
+    "bytes": 3130,
+    "sha256": "a9364743098b69abeee615ad77f365c31fe23c67b5948cc28329764eb06cc62a"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/supervise-keyboard-with-verified-guide.mjs",
+    "bytes": 15514,
+    "sha256": "4f151e5f67e4d023cfb6d53c463822115ea2c65f54caadb595e60753a7797853"
+  },
+  "originalStagedCopyReference": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/verified-stage.json",
+    "bytes": 6417,
+    "sha256": "f64aa1e91503e54b33db202c5a0a6651ead598fe5b619c41a2100838fcb6ed4d"
+  },
+  "signatureAndFixtureVerification": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/verify-replacement-stage-v2.mjs",
+    "bytes": 7738,
+    "sha256": "04eadc1164dc8c9eee21e8ba8c5c1ff62b97b70ea0969b754e3faeb09d3f02c7"
+  },
+  "stageSupervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/run-prepare-corrected-sidecar-keyboard-stage-wit0T4/session.json",
+    "bytes": 3398,
+    "sha256": "24c5ca9dad9b4edbc67f5d91ab51272324380a5490db113d1f8738f1c9c09091"
+  },
+  "fileOnlyPreflight": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/file-only.json",
+    "bytes": 1727,
+    "sha256": "ed8d55a4ee43acd74d1699863c94f1681827c512b747918738a9ff437c4e56c8"
+  },
+  "fixtureManifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-aq6HOi/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "979b17f1cddd55495746bda62db7aee1b9fec76bd62bceeca06b1bf5163e888d"
+  },
+  "guide": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/keyboard-and-voiceover-current.md",
+    "sha256": "b0b4cf7af728c7d0c161ac36c5db1c96e2c3a1fb9629ee321b1ec470f6aeeb81",
+    "bytes": 2259
+  },
+  "launchGuards": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/launch-guard-checks.json",
+    "bytes": 132,
+    "sha256": "aab25500c4314071fe9aa778e46d51f8e001f4245e98317c48fa005882c69d4a"
+  },
+  "protectedFilesVerified": 17846,
+  "freshForegroundApprovalRequired": true,
+  "foregroundApprovalUsed": false,
+  "approvalAnswer": "Open the Corrected iPad Check",
+  "launchCommandPrefix": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--import",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/bind-macos-process-helper.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/supervise-keyboard-with-verified-guide.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/keyboard-live-config-verified-guide.json",
+    "a9364743098b69abeee615ad77f365c31fe23c67b5948cc28329764eb06cc62a",
+    "--run-approved"
+  ],
+  "launchArgumentSuffix": [
+    "fresh scoped approval receipt path",
+    "approval receipt SHA-256"
+  ],
+  "copyClaimed": false,
+  "appLaunched": false,
+  "physicalKeyboardObserved": false,
+  "spokenVoiceOverObserved": false,
+  "wholeGoalComplete": false
+}
