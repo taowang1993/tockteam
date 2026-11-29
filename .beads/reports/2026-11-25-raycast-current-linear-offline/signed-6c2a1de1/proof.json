@@ -1,0 +1,72 @@
+{
+  "schema": "tockteam-current-linear-signed-offline/v2",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "setup": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-signed-current-offline.noindex-fRxIuS/preflight.json",
+    "bytes": 3724,
+    "sha256": "9a037db4c7d883f1240e9481727ac4bbdab7c1ff9b8bd82b75ec1edc9f0605e3"
+  },
+  "tests": [
+    {
+      "name": "current-linear-manager-offline",
+      "test": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-signed-current-offline.noindex-fRxIuS/green-harness.test.mjs",
+        "bytes": 21735,
+        "sha256": "4fa96558e5c20d54253cb98dff00040c0dd89efe673bb42f3bf1c8c87b54d63d"
+      },
+      "passed": 4,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "processGroupRetired": true,
+      "output": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-signed-current-offline.noindex-fRxIuS/current-linear-manager-offline.tap",
+        "bytes": 1305,
+        "sha256": "be2518fa7713ebe25eb43815b01370e3356847a2b34816191f6b004397d5cc75"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-signed-current-offline.noindex-fRxIuS/current-linear-manager-offline.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "current-linear-one-use-page",
+      "test": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-signed-current-offline.noindex-fRxIuS/page-current-owner.test.mjs",
+        "bytes": 2455,
+        "sha256": "204b2a2725f61afde0cc3ec879eb612084632138128e7104d7d263eb59814ed9"
+      },
+      "passed": 3,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "processGroupRetired": true,
+      "output": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-signed-current-offline.noindex-fRxIuS/current-linear-one-use-page.tap",
+        "bytes": 745,
+        "sha256": "8dd6039ebbb02e3d7278a8daceb2754370177ec417e5d86c3e1a2d08c8c5aa74"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-signed-current-offline.noindex-fRxIuS/current-linear-one-use-page.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "testsPassed": 7,
+  "apiMatchedPreviousSignedRuntime": true,
+  "childMatchedPreviousSignedRuntime": false,
+  "dependencyArchiveMatched": true,
+  "allObservedGroupsRetired": true,
+  "testTemporaryDataRemoved": true,
+  "noLiveRunnerExecution": true,
+  "realProviderContact": false,
+  "actualKeychainAccess": false,
+  "appLaunched": false,
+  "runAllowed": false,
+  "originalWarningCauseKnown": false,
+  "liveRevocationConfirmed": false
+}

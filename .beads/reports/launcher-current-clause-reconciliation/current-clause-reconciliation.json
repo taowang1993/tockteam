@@ -6169,6 +6169,23 @@
       },
       "observation": "Two installed sessions verified actual decoding and pixels for the fixture image sources. The mounted dropdown kept the same command child and the exact WebP fallback across dark, light, and dark. Ten captures, two normal quits, and 248 retired process identities were recorded.",
       "limit": "Inactive installed verification bundle. Native menus, physical keyboard, spoken VoiceOver, and final release acceptance remain open."
+    },
+    "current-signed-linear-offline-fixture-6c2a1de1": {
+      "tier": "signed-runtime-with-simulated-provider",
+      "status": "verified-in-listed-cases",
+      "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "clauses": [
+        105,
+        106,
+        108
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-25-raycast-current-linear-offline/signed-6c2a1de1/proof.json",
+        "bytes": 2869,
+        "sha256": "313c8ad35e61fb612254abf49e9cce8665923c0a847419397eb4130fa8e076f7"
+      },
+      "observation": "Seven fake-provider and local-page checks passed with the signed 6c2a1de1 extension worker. The prior API bundle and dependency archive were byte-identical.",
+      "limit": "Original September warning, live revocation, and actual Keychain acceptance remain unverified."
     }
   },
   "clauses": [
@@ -13963,7 +13980,8 @@
       "otherReceipts": [
         "signed-oauth-loopback",
         "historical-linear-pkce-read-2026-09-30",
-        "current-signed-linear-offline-fixture-78aa9a81"
+        "current-signed-linear-offline-fixture-78aa9a81",
+        "current-signed-linear-offline-fixture-6c2a1de1"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14046,7 +14064,8 @@
         "signed-oauth-owner-cancel-cold-recovery-and-removal",
         "signed-current-oauth-state-verifier-and-token-exchange",
         "historical-linear-pkce-read-2026-09-30",
-        "current-signed-linear-offline-fixture-78aa9a81"
+        "current-signed-linear-offline-fixture-78aa9a81",
+        "current-signed-linear-offline-fixture-6c2a1de1"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14239,7 +14258,8 @@
         "signed-current-oauth-cleanup-warning-diagnostics",
         "historical-linear-pkce-read-2026-09-30",
         "historical-linear-pkce-read-and-cleanup-401-2026-10-01",
-        "current-signed-linear-offline-fixture-78aa9a81"
+        "current-signed-linear-offline-fixture-78aa9a81",
+        "current-signed-linear-offline-fixture-6c2a1de1"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -19664,6 +19684,12 @@
       ],
       "normalQuits": 2,
       "completeReleaseGate": false
+    },
+    "currentLinearOffline6C2A": {
+      "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "receipt": "current-signed-linear-offline-fixture-6c2a1de1",
+      "testsPassed": 7,
+      "liveRunnerEnabled": false
     }
   },
   "currentSignedSourceVerification": {
