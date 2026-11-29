@@ -1,0 +1,29 @@
+{
+  "phase": "file-preflight-passed-awaiting-fresh-approval",
+  "recordedAt": "2026-11-29T01:52:53.896238+00:00",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "proof": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-ready.noindex-fvcmo7xh/prepared-keyboard-session-ready.json",
+    "bytes": 4125,
+    "sha256": "cb0553456f5448740638b7d6ac798682bf90448384082213ef3813db26a07f02"
+  },
+  "display": "Sidecar Display",
+  "sidecarPresentAtFileCheck": true,
+  "protectedFiles": 17846,
+  "preparationProcessesRetired": 6,
+  "recorderChecksPassed": 7,
+  "recorderProfilePathInArguments": false,
+  "confirmationSourceCheck": {
+    "admission": "src/launcher-proof-mode.ts:463",
+    "effectGate": "src/main.ts:2661",
+    "onlyAllowsOwnedFixture": true,
+    "rememberedDismissalObservedLive": false
+  },
+  "trackedProof": ".beads/reports/2026-11-28-raycast-current-operator-preparation/sidecar-ready.json",
+  "approvalAnswer": "Open the iPad Keyboard and VoiceOver Check",
+  "approvalUsed": false,
+  "appLaunched": false,
+  "copyClaimed": false,
+  "physicalKeyboardObserved": false,
+  "spokenVoiceOverObserved": false
+}

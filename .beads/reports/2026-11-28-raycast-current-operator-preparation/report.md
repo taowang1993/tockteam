@@ -23,3 +23,9 @@ The replacement copy passed its deep signature and fixture checks. File verifica
 On November 29 the corrected signed app opened Keyboard and VoiceOver Check on the iPad. The command reported Color focused. The Mac reported the full 750 × 475 launcher window on the extended display. The recorder kept all 15 counters at zero until the session timed out. Physical keyboard operation and spoken VoiceOver remain unverified.
 
 The original run retired all 1,299 observed actors and recorded both default link handlers unchanged. The recorder watcher included the private profile path in its process arguments, which held automatic deletion. After the watcher exited, a separate ownership check removed the disposable app, its private profile and its scratch directory. The zero-count recorder, terminal reports and signed source package were preserved. Future watchers can resolve the recorder path inside the process using the preparation manifest. [Operator Run Evidence](sidecar-operator-result.json)
+
+## Fresh Sidecar Copy and Recorder Check
+
+A new one-use Sidecar copy of signed build `6c2a1de1` passed its deep signature, fixture, and 17,846 protected-file checks. The supervisor refused the prior configuration and a launch without fresh approval. All six preparation processes retired. macOS reported Sidecar as the extended display during the file check. The test app is still closed.
+
+Seven recorder checks passed with archived and synthetic data. The watcher resolves the private profile path inside its own process so it can exit without holding automatic cleanup. The signed confirmation guard accepts the fixture's exact request with its remember option. Live keyboard input, the two dismissals, and spoken VoiceOver remain unverified. [Readiness Evidence](sidecar-ready.json)
