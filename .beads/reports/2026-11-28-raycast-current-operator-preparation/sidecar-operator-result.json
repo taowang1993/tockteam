@@ -1,0 +1,100 @@
+{
+  "schema": "tockteam-sidecar-keyboard-operator-result/v1",
+  "signedProduct": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "preparation": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/prepared-sidecar-recovery.json",
+    "bytes": 5615,
+    "sha256": "d16a9d5be8058fd55f6525c53c97c496cc49989e570fc5a26e63286561da0d0f"
+  },
+  "display": {
+    "name": "Sidecar Display",
+    "displayCount": 2,
+    "mirrored": false,
+    "primary": false
+  },
+  "nativeWindowObservation": {
+    "recordedAt": "2026-11-29T00:53:35.382Z",
+    "ownedAppProcesses": 1,
+    "activeDisplays": 2,
+    "launcherBounds": {
+      "width": 750,
+      "height": 475
+    },
+    "launcherOnExtendedDisplay": true,
+    "workbenchOnExtendedDisplay": true
+  },
+  "foregroundApprovalUsed": true,
+  "formReadyAt": "2026-11-29T00:50:30.131Z",
+  "focusedControl": "Color",
+  "terminalAt": "2026-11-29T01:19:34.494Z",
+  "normalQuitObserved": false,
+  "operatorWindowTimedOut": true,
+  "recordedCounts": {
+    "searchChoices": 0,
+    "toastRequests": 0,
+    "toastCallsReturned": 0,
+    "toastPrimary": 0,
+    "toastSecondary": 0,
+    "confirmationRequests": 0,
+    "confirmationResponses": 0,
+    "confirmationConfirmed": 0,
+    "confirmationDismissed": 0,
+    "formDateChanges": 0,
+    "formDateSubmissions": 0,
+    "actionDateChanges": 0,
+    "dropdownSearches": 0,
+    "dropdownChanges": 0,
+    "tagChanges": 0
+  },
+  "recordedFlags": {
+    "formDateKindKnown": false,
+    "formDateFullDay": false,
+    "actionDateKindKnown": false,
+    "actionDateFullDay": false,
+    "dropdownGreenSearchSeen": false,
+    "dropdownSelectionKnown": false,
+    "dropdownGreenSelected": false,
+    "tagSelectionKnown": false,
+    "tagHasRed": false,
+    "tagHasBlue": false
+  },
+  "physicalKeyboardObserved": false,
+  "spokenVoiceOverObserved": false,
+  "runnerSentGlobalKeyboardInput": false,
+  "originalRunnerExit": {
+    "code": 1,
+    "signal": null
+  },
+  "observedActorsRetired": 1299,
+  "allOwnedProcessesRetired": true,
+  "defaultHandlersMatched": true,
+  "protectedFilesChanged": 0,
+  "automaticCleanupHeldForOwnWatcher": true,
+  "manualCleanupVerified": true,
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/run-operator-keyboard-voiceover-dHDGm5/session.json",
+    "bytes": 191281,
+    "sha256": "0bc5d11167d18e8f2658333dc292cbfd0b0904d4b3e3ee1aaaa2b0e42ea44091"
+  },
+  "workerResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-aq6HOi/transition.noindex/result.json",
+    "bytes": 41682,
+    "sha256": "72a88b4d5f7025d1d9dcd93fe1b90c778e392ebe88cfdef17d09f2e21a5fb322"
+  },
+  "finalRecorder": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/run-operator-keyboard-voiceover-dHDGm5/final-keyboard-recorder.json",
+    "sha256": "9ef17726ea2e1865c4cf14e14deaf921297aba3980b3f04adb2d093f1839c98f",
+    "bytes": 705
+  },
+  "readyCheckpoint": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-aq6HOi/transition.noindex/proof-phase-0009.json",
+    "bytes": 251,
+    "sha256": "b4dce1aff07fd6e7cfc8e5e9c9a97664794403b4b9d43dec6279daea3ffb3792"
+  },
+  "cleanup": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-recovery.noindex-iie18f0h/run-operator-keyboard-voiceover-dHDGm5/verified-owned-cleanup.json",
+    "bytes": 2649,
+    "sha256": "c35c13db1e1cbf4c04f25df07325d1452e1b74d2d94c1d1b01b93e43409b78de"
+  },
+  "wholeGoalComplete": false
+}

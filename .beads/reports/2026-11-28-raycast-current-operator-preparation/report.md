@@ -17,3 +17,9 @@ The first approved Sidecar run started the test process and stopped before the f
 The launch runner resolved an older process checker from the main checkout. A real detached test process reproduced both observation and retirement failures when the Mac reported a process owned by `nobody`. The signed source contains the corrected checker. Both launch imports now resolve to it, and the same detached test passed observation and retirement. The original run grouped its errors in one report.
 
 The replacement copy passed its deep signature and fixture checks. File verification matched 17,846 protected files and the Sidecar display. Both approval refusals passed. Physical keyboard and spoken VoiceOver verification await a freshly approved launch. [Recovery Evidence](sidecar-recovery.json)
+
+## Corrected Sidecar Operator Run
+
+On November 29 the corrected signed app opened Keyboard and VoiceOver Check on the iPad. The command reported Color focused. The Mac reported the full 750 × 475 launcher window on the extended display. The recorder kept all 15 counters at zero until the session timed out. Physical keyboard operation and spoken VoiceOver remain unverified.
+
+The original run retired all 1,299 observed actors and recorded both default link handlers unchanged. The recorder watcher included the private profile path in its process arguments, which held automatic deletion. After the watcher exited, a separate ownership check removed the disposable app, its private profile and its scratch directory. The zero-count recorder, terminal reports and signed source package were preserved. Future watchers can resolve the recorder path inside the process using the preparation manifest. [Operator Run Evidence](sidecar-operator-result.json)
