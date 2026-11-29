@@ -1,0 +1,95 @@
+{
+  "schema": "tockteam-current-command-link-macos-process-fix/v1",
+  "recordedAt": "2026-11-29T01:40:55.983382+00:00",
+  "signedProduct": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "coldParser": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/cold-current/app-process-tree-macos-uid.mjs",
+    "bytes": 4313,
+    "sha256": "60a35e73c5291ddfa220a4d2924eb860375d80ec28977c5249aaa7cb409f9e0e"
+  },
+  "coldRunner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/cold-current/run-cold-url-lifecycle-macos-uid.mjs",
+    "bytes": 59224,
+    "sha256": "d35231877e3e8a8499bcd652deba6b9eba71e5290071a2baaddfcfe026571c13"
+  },
+  "coldPlan": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/cold-current/plan-macos-uid.json",
+    "bytes": 3016,
+    "sha256": "c1256d6a647bc88226199f454c3eda9055a3bfc8928a17b12f5cf4238cabd1e3"
+  },
+  "originalPreparedReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/cold-current/runs/cold-url-lc4RpQ/prepared.json",
+    "bytes": 1682,
+    "sha256": "04ff2e5cf86a1a7c63ede1ac79941687e9702fd567535543dbbf5ea9046d3c7c"
+  },
+  "red": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-process-uid-sentinel-draft-01.noindex/red.log",
+    "bytes": 4789,
+    "sha256": "b4454c6877193bc7dd5c43d5bbd7f75264ef861e4100debdcbf81a823fbc4b8d"
+  },
+  "green": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-process-uid-sentinel-draft-01.noindex/green.log",
+    "bytes": 592,
+    "sha256": "978022c5b2e76ca2f60ddec464a88a885a471ce19a9f42c7c77a2bd522d1c8c2"
+  },
+  "boundParserTests": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-command-link-process-correction.noindex-3or46tay/bound-parser-tests.tap",
+    "bytes": 597,
+    "sha256": "f52a9a0bb18a07332fc44f6392e9dce332a55effaa75262156726e307090f16e"
+  },
+  "boundTestsPassed": 6,
+  "realProcessTableComparison": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-command-link-process-correction.noindex-3or46tay/real-ps-comparison.json",
+    "bytes": 110,
+    "sha256": "d3b42f55f6b4f31acf6a60c2868a64cb436b5e9ddb5807a87ef1658878f9e3dc"
+  },
+  "macRowsParsed": 940,
+  "unownedNobodyRows": 1,
+  "coldFileCheck": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-command-link-process-correction.noindex-3or46tay/cold-preflight.json",
+    "bytes": 9078,
+    "sha256": "8ebcd4dfe4271bff1633e3875a76651b6e9776b9c6ce1acee048078324c5c2c0"
+  },
+  "pairFileCheck": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-command-link-process-correction.noindex-3or46tay/pair-file-check.json",
+    "bytes": 261,
+    "sha256": "1c6e72b1b1bfcb9fc69bf8642a2b570f6dd45f475ce88c486e171d3f22e4854d"
+  },
+  "launchRefusals": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-command-link-process-correction.noindex-3or46tay/launch-refusal-checks.json",
+    "bytes": 226,
+    "sha256": "cc4bd178f30ad584bcee8e630c25c1b6a9185e76f8c0ed27ce61eaaef6f97eb9"
+  },
+  "entry": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/run-command-links-sequence-macos-uid.mjs",
+    "bytes": 12841,
+    "sha256": "6fe466ae881a45193980e786e787aecc366dd860260dca56cfd8d8daf22b087b"
+  },
+  "config": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/command-links-sequence-macos-uid.json",
+    "bytes": 2846,
+    "sha256": "a1f202d7eb04a7b95ed1ccba197818f047987b4cbd3c68b6de2249ba3a90ee90"
+  },
+  "exactColdCopyReused": true,
+  "warmPrerequisiteStillExact": true,
+  "handlerRecordsRead": 2,
+  "approvalAnswer": "Run Both Command-Link Checks",
+  "freshApprovalRequired": true,
+  "launchCommandPrefix": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--experimental-strip-types",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/run-command-links-sequence-macos-uid.mjs",
+    "--run-approved",
+    "a1f202d7eb04a7b95ed1ccba197818f047987b4cbd3c68b6de2249ba3a90ee90"
+  ],
+  "launchArgumentSuffix": [
+    "fresh scoped approval receipt path",
+    "approval receipt SHA-256"
+  ],
+  "approvalUsed": false,
+  "appLaunched": false,
+  "coldDelivered": false,
+  "warmDelivered": false,
+  "wholeGoalComplete": false
+}
