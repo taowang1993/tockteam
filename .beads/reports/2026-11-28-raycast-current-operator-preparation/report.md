@@ -41,3 +41,9 @@ The built-in recorder expected one command visit and rejected the second. The in
 The follow-up carries forward the recorded picker, action search, and toast results. The saved dismissal was restored byte for byte in the new private test profile. The guide covers the confirmation replay and two date checks, with room to report VoiceOver announcements and where focus returns.
 
 The test gives the operator 45 minutes from form readiness. Six file-only checks covered the two-visit regression, exclusion of the old dismissal from new results, the restored state, and the timer. The current signed copy passed its file checks and remains unclaimed. [Continuation Readiness](sidecar-continuation.json)
+
+## November 30 Continuation Session
+
+The follow-up opened on Sidecar at 12:37 a.m. Shanghai time and reached its 45-minute deadline at 1:22 a.m. The Mac reported VoiceOver off during the wait and locked before the window closed. The final recorder captured zero callbacks. The restored dismissal matched the prior saved choice, and the earlier picker, action search and toast results remain available.
+
+The app, temporary profile and scratch directory were removed. All 2,454 observed processes retired and both default link handlers matched. Confirmation replay, date interactions and spoken VoiceOver remain open. [Continuation Result](sidecar-continuation-live.json)

@@ -1,0 +1,55 @@
+{
+  "schema": "tockteam-remaining-ipad-live-result/v1",
+  "phase": "terminal-no-operator-actions-cleaned",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "openedAt": "2026-11-29T16:37:51.063000Z",
+  "closedAt": "2026-11-29T17:22:51.095Z",
+  "terminalAt": "2026-11-29T17:24:17.210Z",
+  "firstFocus": "Color",
+  "display": "Sidecar Display",
+  "ready": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-continuation.noindex-vgeqwwuv/run-operator-keyboard-voiceover-5zfRdh/ready-runtime-checkpoint.json",
+    "bytes": 2544,
+    "sha256": "3705bd9ff88b90a881191a67151a4c0e7de4f2077785f0c8bf01491e7aa17cf0"
+  },
+  "operatorWindowMs": 2700000,
+  "operatorWindowExpired": true,
+  "originalTerminal": {
+    "code": 1,
+    "signal": null
+  },
+  "noNewCallbacks": true,
+  "remainingCallbackChecks": {
+    "repeatedConfirmationDismissed": false,
+    "allDayFormDateSubmitted": false,
+    "timedActionDateChosen": false
+  },
+  "voiceOverDuringWait": {
+    "voiceOver": {
+      "voiceOverEnabled": false
+    },
+    "observedAt": "2026-11-29T16:45:41.625770+00:00",
+    "displayLockObserved": true
+  },
+  "priorResult": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-ready.noindex-fvcmo7xh/run-operator-keyboard-voiceover-JY3ugj/verified-operator-result.json",
+    "bytes": 2230,
+    "sha256": "1e1d5c01dda13f356108d270571e47651beedb14223bf5fcb398cc59f44d09fe"
+  },
+  "preservedSavedDismissal": {
+    "bytes": 286,
+    "sha256": "495c60c21bf8993cd75ef87a67c3032cc19515701a26cc95f9940bd1d3095a69",
+    "exactPreviousChoice": true
+  },
+  "finalRecorder": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-continuation.noindex-vgeqwwuv/run-operator-keyboard-voiceover-5zfRdh/verified-final-recorder.json",
+    "bytes": 1920,
+    "sha256": "c17e9dcb06160a0a1d8c9c4fa0bb5e1cc18e8c39e2e8b3cef3a9b4bccb03e5e8"
+  },
+  "cleanup": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-continuation.noindex-vgeqwwuv/run-operator-keyboard-voiceover-5zfRdh/verified-final-cleanup.json",
+    "bytes": 1126,
+    "sha256": "0e0dc406147a1255feaca36c3da69fb52223cd5a430958848ded76f0d98fb42f"
+  },
+  "wholeGoalComplete": false
+}
