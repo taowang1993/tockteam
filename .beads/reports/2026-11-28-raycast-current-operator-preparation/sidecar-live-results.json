@@ -1,0 +1,56 @@
+{
+  "schema": "tockteam-sidecar-keyboard-live-result/v2",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "phase": "terminal-partial-operator-timeout-cleaned",
+  "formReady": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-ready.noindex-fvcmo7xh/run-operator-keyboard-voiceover-JY3ugj/ready-runtime-checkpoint.json",
+    "bytes": 1296,
+    "sha256": "b6db060ccc772b291617f6e0b9083a675fbe1b69cf7a4d1f675ee481c6cdef98"
+  },
+  "openedAt": "2026-11-29T05:46:42.680Z",
+  "deadlineAt": "2026-11-29T06:15:37.290000Z",
+  "endedAt": "2026-11-29T06:17:01.898Z",
+  "display": "Sidecar Display",
+  "focusedControl": "Color",
+  "foregroundApprovalUsed": true,
+  "originalTerminal": {
+    "code": 1,
+    "signal": null
+  },
+  "timedOut": true,
+  "normalQuitVerified": false,
+  "builtInRecorderRejectedSecondVisit": true,
+  "operatorRecordings": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-ready.noindex-fvcmo7xh/run-operator-keyboard-voiceover-JY3ugj/verified-final-recorder.json",
+    "sha256": "bc8304918cea9a0486d76e5379f5ae579eba16ecec09db31956e6318704cc207",
+    "bytes": 2942
+  },
+  "recorderSnapshots": 10,
+  "recorded": {
+    "greenSearchedAndSelected": true,
+    "greenRetainedInSecondVisit": true,
+    "blueRetainedAfterRedRemoved": true,
+    "searchChoiceCallbacks": 1,
+    "toastPresentations": 1,
+    "primaryToastCallbacks": 2,
+    "secondaryToastCallbacks": 3,
+    "confirmationRequests": 1,
+    "confirmationDismissals": 1,
+    "savedDismissalMatchesExactCommand": true,
+    "rememberedRepeatVerified": false,
+    "formDateSubmitted": false,
+    "timedActionDateChosen": false
+  },
+  "runnerSentGlobalKeyboardInput": false,
+  "operatorPhysicalKeyRoutingIndependentlyVerified": false,
+  "spokenVoiceOverObserved": false,
+  "allOwnedProcessesRetired": true,
+  "observedActors": 1251,
+  "cleanup": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-ready.noindex-fvcmo7xh/run-operator-keyboard-voiceover-JY3ugj/verified-final-cleanup.json",
+    "sha256": "4718ea78f69716cb46562b192ff6646395061413079ec9d5be07e0baa9292643",
+    "bytes": 1285
+  },
+  "defaultHandlersMatched": true,
+  "wholeGoalComplete": false
+}

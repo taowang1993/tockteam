@@ -29,3 +29,9 @@ The original run retired all 1,299 observed actors and recorded both default lin
 A new one-use Sidecar copy of signed build `6c2a1de1` passed its deep signature, fixture, and 17,846 protected-file checks. The supervisor refused the prior configuration and a launch without fresh approval. All six preparation processes retired. macOS reported Sidecar as the extended display during the file check. The test app is still closed.
 
 Seven recorder checks passed with archived and synthetic data. The watcher resolves the private profile path inside its own process so it can exit without holding automatic cleanup. The signed confirmation guard accepts the fixture's exact request with its remember option. Live keyboard input, the two dismissals, and spoken VoiceOver remain unverified. [Readiness Evidence](sidecar-ready.json)
+
+## November 29 Live Sidecar Check
+
+The signed 6c2a1de1 check opened on Sidecar at 1:46 p.m. Shanghai time with Color focused. The test recorded a Green search and choice. In the next command visit, Green was still selected, Blue remained after Red was removed, and **Record Search Choice** ran once. The same visit recorded both toast actions and one confirmation dismissal. The test profile stored the dismissal for the exact command.
+
+The built-in recorder expected one command visit and rejected the second. The independent snapshots preserved both visits. The run reached its deadline at 2:15 p.m. The repeat confirmation, date callbacks, physical key routing and spoken VoiceOver are still open. All 1,251 observed processes retired. The temporary app, profile and scratch directory were removed, and the default link handlers matched. [Live Sidecar Evidence](sidecar-live-results.json)
