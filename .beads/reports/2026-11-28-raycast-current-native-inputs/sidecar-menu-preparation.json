@@ -1,0 +1,69 @@
+{
+  "schema": "tockteam-sidecar-native-menu-preparation/v1",
+  "recordedAt": "2026-11-29T01:36:34.712248+00:00",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "display": "Sidecar Display",
+  "recognizedDisplayLabels": [
+    "Sidecar Display",
+    "Sidecar Display (AirPlay)"
+  ],
+  "samePreparedAppReused": true,
+  "prepared": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-native-menu.noindex-r949brg3/menu-private-copy-6c2a.json",
+    "bytes": 4583,
+    "sha256": "09aef274401d6901fe16b21029f3f8d34a641f6a44d2b0a71b6067015daf9c71"
+  },
+  "config": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-native-menu.noindex-r949brg3/menu-run-config.json",
+    "bytes": 22618,
+    "sha256": "7442c6d6a0aeee1abeca953925abda0902bed90fc6c5647a62f448b2961aa3ca"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-native-menu.noindex-r949brg3/supervise-ipad-menu-operator-6c2a.mjs",
+    "bytes": 33313,
+    "sha256": "49c814a727b92812baff956808ac436c57c1f2f857e3854e5fdef6dba3eaec4a"
+  },
+  "helperBinding": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-native-menu.noindex-r949brg3/bind-macos-process-helper.mjs",
+    "bytes": 1412,
+    "sha256": "9fe1066b2bee8619361fe3c3a40bf77f1c5d8b2bfe6f8f60670292523b51e9c8"
+  },
+  "fileOnly": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-native-menu.noindex-r949brg3/file-only-result.json",
+    "bytes": 676,
+    "sha256": "4edb034b4e88db8340d86214501af92e07124c26641feee40f427a7d22470c30"
+  },
+  "placementAndProcessChecks": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-native-menu.noindex-r949brg3/sidecar-menu-guards.json",
+    "bytes": 230,
+    "sha256": "d2de1691ad62c16dce7f55eca45ed5aa62154f69889422d2387b72f1047e4d12"
+  },
+  "launchRefusals": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-native-menu.noindex-r949brg3/live-launch-refusals.json",
+    "bytes": 126,
+    "sha256": "693c44030246c347a06b721c5cf3cd4ae069fd416a827f5f18278e521da46057"
+  },
+  "approvalAnswer": "Run the Sidecar Menu Check",
+  "separatePopupApprovalAnswer": "Run the Sidecar Menu and Popup Check",
+  "launchCommandPrefix": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--import",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-native-menu.noindex-r949brg3/bind-macos-process-helper.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-native-menu.noindex-r949brg3/supervise-ipad-menu-operator-6c2a.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-native-menu.noindex-r949brg3/menu-run-config.json",
+    "7442c6d6a0aeee1abeca953925abda0902bed90fc6c5647a62f448b2961aa3ca",
+    "--run-approved"
+  ],
+  "launchArgumentSuffix": [
+    "fresh scoped approval receipt path",
+    "approval receipt SHA-256"
+  ],
+  "appLaunched": false,
+  "copyClaimed": false,
+  "approvalUsed": false,
+  "popupCaptured": false,
+  "nativePlacementObserved": false,
+  "physicalKeyboardObserved": false,
+  "spokenVoiceOverObserved": false,
+  "wholeGoalComplete": false
+}
