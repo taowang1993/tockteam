@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "product": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "signedAsarSha256": "e2b017cf0cb594b9ede1d28a8b0f8079ad71204664c2d4fb89eb4bc85b1a9417",
+  "runner": {
+    "hostRevision": "e1d769e2272787424498f895c0530846eecdad81",
+    "diagnosticPatchRevision": "618b01452107ba6f57be7079d2908500d03e2b20",
+    "measured": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-startup-probe.noindex-0crsJI/runner-with-aggregate-diagnostics.mjs",
+      "bytes": 178623,
+      "sha256": "fbf3bc54b9141653e95f153d73af8049a63c22a98e98694bb4b24794671cacf7"
+    },
+    "ownershipBinding": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-startup-probe.noindex-0crsJI/signed-ownership-binding.json",
+      "bytes": 568,
+      "sha256": "a307a9b9f0d3d971819cfe18d036043225fe95695df330158094eaec97cc835b"
+    }
+  },
+  "startupProbe": {
+    "menus": 0,
+    "initial": {
+      "checkerSha256": "97338f7afb0c6371954a08bd9783e617ed1dd26ad0545d059f9147c9e0663bc6",
+      "error": "Owned child census is invalid",
+      "rejectedSystemUid": -2,
+      "ready": false,
+      "retirement": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-startup-probe.noindex-0crsJI/original-startup-failure/retirement.json",
+        "bytes": 4291,
+        "sha256": "827668d08a8ef0de836eaf6cf746a28152cf1694e7c98d33dde724fa637f4b3b"
+      }
+    },
+    "corrected": {
+      "checkerFixRevision": "6c2a1de1",
+      "checkerSha256": "96813c5d315009672419c256fda83fb2f7079c3be1673368a19e482b295d14cd",
+      "ready": true,
+      "retirement": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-startup-probe.noindex-0crsJI/corrected-startup-pass/retirement.json",
+        "bytes": 5342,
+        "sha256": "2769d04eae00b90abea776805faf1aeee264e2dcc63c2a30d4f6477de3ac6280"
+      }
+    }
+  },
+  "runtime": {
+    "plan": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-startup-probe.noindex-0crsJI/full-current-timing-gac7ho/corrected-full-timing-plan.json",
+      "bytes": 4172,
+      "sha256": "ca78d991196dfa8480a1853a1d3cbc3e8513f95b8f1ab8203f2da0bfbc446e2d"
+    },
+    "module": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-startup-probe.noindex-0crsJI/full-current-timing-gac7ho/timing-module-preparation.json",
+      "bytes": 35009,
+      "sha256": "b64abea0d0c3cb02015d670b96b1070e38bbf5273dd8e41b12429e50a53e0423"
+    },
+    "interpretation": "One inactive controller observation on the locked Mac with a fresh private profile and filesystem validation before launch.",
+    "requestedObservationWindowMs": 500,
+    "appRestoreEvidence": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-startup-probe.noindex-0crsJI/full-current-timing-gac7ho/current-full-runtime/result.json",
+      "bytes": 52643,
+      "sha256": "5ffc3cafc402f399b8b0ed52759fdefc5c8272a780de57a6e6f36058422dfa44"
+    },
+    "observed": {
+      "restoreWallMs": 1786.5725409999995,
+      "maximumFixedWindowGapMs": 363.165332999999,
+      "firstTickMaxGapMs": 363.165332999999,
+      "validationMs": 228.7691250000007,
+      "publicationMs": 124.09658299999865,
+      "liveWindowMs": 502.985917,
+      "closeLoopMs": 27.078750000000582,
+      "buttons": 64
+    },
+    "normalExit": true
+  },
+  "cleanup": {
+    "runtimeRetirement": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-startup-probe.noindex-0crsJI/full-current-timing-gac7ho/current-full-runtime/retirement.json",
+      "bytes": 6122,
+      "sha256": "abeb34ecee0ec6b14ee1998e0a30e4fc779592d4aa72c31337915006b7883fc7"
+    },
+    "verified": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-startup-probe.noindex-0crsJI/full-current-timing-gac7ho/current-signed-menu-timing-verification.json",
+      "bytes": 7933,
+      "sha256": "d1d8b4b30d8426ec3959be5cabfa7e7f49efd2d85e2545b673a0cc4d1162286e"
+    },
+    "actorsRetired": 55,
+    "signedCopyRemoved": true,
+    "privateProfileRemoved": true,
+    "privateTmpRemoved": true,
+    "rosterFixture": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "5a760724f0dc01180f6462125ef7d0cca98c8a58cdff8780500fe89a6974171e",
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    "defaultHandlerIdentitiesMatched": true
+  },
+  "currentSignedControllerTimingVerified": true,
+  "pairedTimingComparisonPerformed": false,
+  "startupSchedulingVerified": false,
+  "guardedShortcutAcceptance": false,
+  "releaseAcceptance": false
+}
