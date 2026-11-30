@@ -1,0 +1,337 @@
+{
+  "schema": 1,
+  "sourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "productUsedForSignedBaseline": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "clauses": [
+    28,
+    29,
+    30,
+    37,
+    42
+  ],
+  "source": {
+    "path": "src/user-raycast-renderer.ts",
+    "sha256": "98941f091041135180ea8b7ef627d736d59993bfbbc4ad71296dd1ed8e5d15ef"
+  },
+  "builtRenderer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/renderer-with-workspace-deps/launcher.js",
+    "bytes": 1194482,
+    "sha256": "049d7f6f34ce60e0195fd4c4694fb465e20dd85294b3ea868cba67510fc468cb",
+    "builder": "0.25.12",
+    "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/source/src/user-raycast-renderer.ts",
+    "sourceSha256": "98941f091041135180ea8b7ef627d736d59993bfbbc4ad71296dd1ed8e5d15ef"
+  },
+  "signedBaseline": {
+    "reading": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-calendar-key-routing.noindex-D5FZTr/calendar-key-routing.json",
+      "bytes": 6317,
+      "sha256": "30e0aa396d976710972b10839f2ba5c0e33752d7874308674d72b80764e9cd9f"
+    },
+    "focus": {
+      "afterPick": {
+        "name": "BODY",
+        "id": "",
+        "text": null,
+        "inLauncher": false,
+        "closeRequests": 0
+      },
+      "afterEscape": {
+        "name": "BODY",
+        "id": "",
+        "text": null,
+        "inLauncher": false,
+        "closeRequests": 0
+      },
+      "normalEscapeClosed": false,
+      "explicitFocusControlClosed": true,
+      "wireEvents": [
+        {
+          "kind": "fieldChanged",
+          "value": "2028-02-29"
+        },
+        {
+          "kind": "datePicked",
+          "value": "2028-02-29T02:35:15.123Z"
+        }
+      ],
+      "hostPacketOrder": [
+        {
+          "type": "patch",
+          "revision": 1
+        },
+        {
+          "type": "patch",
+          "revision": 2
+        },
+        {
+          "type": "outcome",
+          "revision": 1,
+          "succeeded": true
+        }
+      ]
+    },
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-calendar-key-routing.noindex-D5FZTr/watch-jBSwD7/watch.json",
+      "bytes": 991,
+      "sha256": "8719742cb8e5fdef2e807208372c64729206167aa1b7d45c8f8c9c3b6c6bbdeb"
+    },
+    "stdout": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-calendar-key-routing.noindex-D5FZTr/watch-jBSwD7/stdout.log",
+      "bytes": 986,
+      "sha256": "46d7dcd83adafae1266d0987e8f4f85627143a42632a8db6aeb881228a41a7e7"
+    },
+    "stderr": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-calendar-key-routing.noindex-D5FZTr/watch-jBSwD7/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observedActors": 6
+  },
+  "browserWithSourceFix": {
+    "reading": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/browser-check/calendar-key-routing.json",
+      "bytes": 6886,
+      "sha256": "055ad45c57a2135f50ae8c5497c77d1392ece4cc67e4ae39190cd3fdc8666ec8"
+    },
+    "focus": {
+      "afterPick": {
+        "name": "BUTTON",
+        "id": "",
+        "text": "Pick Proof Date⌘ ↵",
+        "inLauncher": true,
+        "closeRequests": 0
+      },
+      "afterEscape": {
+        "name": "INPUT",
+        "id": "launcher-search",
+        "text": null,
+        "inLauncher": true,
+        "closeRequests": 2
+      },
+      "normalEscapeClosed": true,
+      "wireEvents": [
+        {
+          "kind": "fieldChanged",
+          "value": "2028-02-29"
+        },
+        {
+          "kind": "datePicked",
+          "value": "2028-02-29T02:35:15.123Z"
+        }
+      ],
+      "hostPacketOrder": [
+        {
+          "type": "patch",
+          "revision": 1
+        },
+        {
+          "type": "patch",
+          "revision": 2
+        },
+        {
+          "type": "outcome",
+          "revision": 1,
+          "succeeded": true
+        }
+      ]
+    },
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/browser-check/watch-f79XNJ/watch.json",
+      "bytes": 1012,
+      "sha256": "902d18afa854389ebd9a2bec5a7d7685a7708d11c0ece0a9d9aa09a003aaa639"
+    },
+    "stdout": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/browser-check/watch-f79XNJ/stdout.log",
+      "bytes": 991,
+      "sha256": "23b37e7f6659f97a725437195335455fa28ba103a2c88d65647e1ebefcf31100"
+    },
+    "stderr": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/browser-check/watch-f79XNJ/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observedActors": 6,
+    "exactSignedWorker": true,
+    "sourceBuiltRenderer": true,
+    "simulatedPreloadBridge": true
+  },
+  "composition": [
+    {
+      "where": "Form",
+      "keyCode": 27,
+      "isComposing": true,
+      "defaultPrevented": false,
+      "targetReached": false
+    },
+    {
+      "where": "Form",
+      "keyCode": 229,
+      "isComposing": false,
+      "defaultPrevented": false,
+      "targetReached": false
+    },
+    {
+      "where": "PickDate",
+      "keyCode": 27,
+      "isComposing": true,
+      "defaultPrevented": false,
+      "targetReached": false
+    },
+    {
+      "where": "PickDate",
+      "keyCode": 229,
+      "isComposing": false,
+      "defaultPrevented": false,
+      "targetReached": false
+    }
+  ],
+  "calendarNavigation": [
+    "2028-01-31",
+    "2028-02-29",
+    "2029-02-28",
+    "2028-02-28",
+    "2028-02-29"
+  ],
+  "invalidDateCallbacks": 0,
+  "formResult": {
+    "source": "Form",
+    "iso": "2028-02-28T16:00:00.000Z",
+    "fullDay": true,
+    "local": [
+      2028,
+      2,
+      29,
+      0,
+      0,
+      0,
+      0
+    ],
+    "timeZone": "Asia/Shanghai"
+  },
+  "pickDateResult": {
+    "source": "Action",
+    "iso": "2028-02-29T02:35:15.123Z",
+    "fullDay": false,
+    "local": [
+      2028,
+      2,
+      29,
+      10,
+      35,
+      15,
+      123
+    ],
+    "timeZone": "Asia/Shanghai"
+  },
+  "regressions": {
+    "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-name-pattern 'a Form keeps keyboard focus on the current PickDate action after its callback' tests/user-raycast-calendar-renderer.test.ts",
+    "red": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/red.tap",
+      "bytes": 984,
+      "sha256": "81d0676cd969e4f976670c26f99ee4c873490008319accd5c1f8465db658fca9"
+    },
+    "green": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/green.tap",
+      "bytes": 212,
+      "sha256": "316502731f9a15e480667e0dd0ce5b997d1e0b67508866ebf1112bf0e3ad0d79"
+    },
+    "related": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/related-with-workspace-deps.tap",
+      "bytes": 15069,
+      "sha256": "6f99c62511f7e37d99bffc91162b500f28613d7d716f0994f28b568cc0059fb3"
+    },
+    "relatedPasses": 143,
+    "types": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/typecheck-with-workspace-deps.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "calendarFinal": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/final-calendar.tap",
+      "bytes": 1463,
+      "sha256": "c18eeb2260d7cf0a8ac9ef38f7294c11ce62d02fe99d0653be49964abca3c116"
+    },
+    "calendarFinalPasses": 14,
+    "initialExportChecks": {
+      "related": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/related.tap",
+        "bytes": 16609,
+        "sha256": "db81d1ecc9aab85d81a22ecd5428af06e34c7c9299425fed1dca30f98c9b2763"
+      },
+      "types": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/typecheck.log",
+        "bytes": 3958,
+        "sha256": "df788e46a0124da7229126f2f73f0af13651f205e828663bfb711644edb72541"
+      }
+    }
+  },
+  "earlierAttempts": [
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-calendar-key-routing.noindex-D5FZTr/watch-OE9IrZ/watch.json",
+        "bytes": 991,
+        "sha256": "c133dff6022c300d68313cad3dd3e3a2d198bc2db4fcd81e3cac73c5fa1c525f"
+      },
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-calendar-key-routing.noindex-D5FZTr/watch-OE9IrZ/stdout.log",
+        "bytes": 1276,
+        "sha256": "b91a0c67c3d186129e80ac0cbc4ff7e7b7a14aff51e405437f096394ad2a067c"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-calendar-key-routing.noindex-D5FZTr/watch-OE9IrZ/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observedActors": 6
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-calendar-key-routing.noindex-D5FZTr/watch-qLKCzs/watch.json",
+        "bytes": 991,
+        "sha256": "6880e24c095a675951e2cd4a1bcc270dc22ea6d1b3a42dd526f3aa886ba69478"
+      },
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-calendar-key-routing.noindex-D5FZTr/watch-qLKCzs/stdout.log",
+        "bytes": 1681,
+        "sha256": "198fae6c8461e08ec7021faa788c1d12ef5b4a0e0062edae33355ffca2d471ca"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-calendar-key-routing.noindex-D5FZTr/watch-qLKCzs/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observedActors": 7
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/browser-check/watch-vOc5OG/watch.json",
+        "bytes": 930,
+        "sha256": "d1a0a7a426a4a42b310a700c195bd585068b4fb4780fa0500474ff5f56575685"
+      },
+      "stdout": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/browser-check/watch-vOc5OG/stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/browser-check/watch-vOc5OG/stderr.log",
+        "bytes": 637,
+        "sha256": "b27469a714bda92fac882506c86624a2dc49ec79d54920caa045cd7e9fb9db0e"
+      },
+      "observedActors": 1
+    }
+  ],
+  "cleanup": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/form-pick-date-focus.noindex-e7OGX7/source-retirement.json",
+    "bytes": 611,
+    "sha256": "03ff6d3997b32a646bef5e698f0b1843d88dc1efb32426b6a7de0c43f96995ea"
+  },
+  "independentReviewReferences": [
+    "simplification",
+    "security and hardening",
+    "performance"
+  ],
+  "currentFixSignedAndInstalled": false,
+  "livePhysicalKeyboardAcceptance": false,
+  "wholeGoalComplete": false
+}

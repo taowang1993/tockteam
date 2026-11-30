@@ -16,6 +16,10 @@ Physical key routing and focus, other spoken accessibility checks, native menu i
 
 Signed ca191eed fetched a loopback PNG and fallback SVG for a Form Tag Picker while the dark primary was held and then returned 404. The signed renderer in headless Chromium retained the open picker, focus and selection, painted the fallback, and restored both light image crops exactly. Clauses 110 and 111 link the controlled browser receipt. [Tag Picker Result](../2026-12-01-raycast-tag-picker-remote-artwork/report.md)
 
+## December 1 Form Action Focus
+
+The signed baseline dropped focus after PickDate settled. The corrected renderer restored the active Form action and Escape returned to search. Calendar month and year navigation, a disabled day and both typed SDK callbacks passed through the signed worker. [Form Action Focus](../2026-12-01-raycast-form-pick-date-focus/report.md)
+
 ## Earlier Checkpoints
 
 The VS Code fixture’s application-list warning is produced by the installed-first-use guard. The exact signed Main route rejected the fixture request before invoking the application reader’s helper. The same route accepted an injected result for an ordinary current owner and refused retired and unrelated owners. Ordinary installed VS Code lookup remains outside this check. [Lookup Scope](../2026-11-25-raycast-current-installed-matrix/evidence/application-lookup-scope.json)
