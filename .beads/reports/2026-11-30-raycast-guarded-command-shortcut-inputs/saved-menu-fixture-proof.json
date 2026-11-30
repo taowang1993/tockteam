@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "phase": "full-fixture-verified-retired",
+  "recordedAt": "2026-11-30T15:09:18.500Z",
+  "signedProductTarget": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "sourceBase": "f77c0ae2a101f738fedd1c32b7895b3a3cccf532",
+  "runtime": "Node v24.20.0",
+  "producerInputs": [
+    {
+      "path": "scripts/user-raycast-roster-benchmark.mjs",
+      "sha256": "39ba4b68378efa952be04a8e9e4b33ba9835b19d18d83c65442bab07bf11cffd"
+    },
+    {
+      "path": "scripts/user-raycast-roster-fixture.mjs",
+      "sha256": "f601f235f249b82af45aff75aec62eab5ece560176bf0687127785a6f66dd939"
+    },
+    {
+      "path": "scripts/user-raycast-roster-fixture.d.mts",
+      "sha256": "30729ad95cb5e05d11ff6fad35eac665cf919342bb7cce5f6b4ff5bc43551e94"
+    },
+    {
+      "path": "scripts/user-raycast-roster-saved-state.d.mts",
+      "sha256": "4a0b78e4e56c27e64bea7f639791030672b63760195432b468b21a6d420ed435"
+    },
+    {
+      "path": "tests/user-raycast-roster-benchmark.test.ts",
+      "sha256": "23b19fadc87138dec58d70aa9f24bc1aa7fcd19d6e676fc1cbf79cb88ddc1bdd"
+    }
+  ],
+  "driver": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-extraction.noindex-7lP8lIho/verify-full-roster.mjs",
+    "sha256": "5eb8d0282ffb942bbeddcf8c8861c5b60d02b0260c5d523e5161eeb4dbce5d5e"
+  },
+  "workloadReference": ".beads/reports/launcher-cooperative-bounded-mac-comparison/fixture-setup.json",
+  "originalExecution": {
+    "exitCode": 0,
+    "events": [
+      {
+        "phase": "fixture-start",
+        "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-extraction.noindex-7lP8lIho/tmp/tockteam-user-raycast-roster-b4a3b613-6d26-4bb7-839f-c76f7b4e87cb.noindex",
+        "pid": 54819,
+        "dev": 16777234,
+        "ino": 723645811,
+        "limits": {
+          "minimumAvailableMemory": 4294967296,
+          "minimumFreeMemory": 536870912,
+          "minimumTotalMemory": 8589934592,
+          "minimumKnownProcessLimit": 4294967296,
+          "maximumResidentMemory": 2147483648,
+          "minimumDiskBeforeSetup": 12884901888,
+          "minimumDiskFreeBytes": 4294967296,
+          "setupTimeoutMs": 600000
+        }
+      },
+      {
+        "phase": "seed-progress",
+        "keyedInstallations": 8
+      },
+      {
+        "phase": "seed-progress",
+        "keyedInstallations": 16
+      },
+      {
+        "phase": "seed-progress",
+        "keyedInstallations": 24
+      },
+      {
+        "phase": "seed-progress",
+        "keyedInstallations": 32
+      },
+      {
+        "phase": "seed-progress",
+        "keyedInstallations": 40
+      },
+      {
+        "phase": "seed-progress",
+        "keyedInstallations": 48
+      },
+      {
+        "phase": "seed-progress",
+        "keyedInstallations": 56
+      },
+      {
+        "phase": "seed-progress",
+        "keyedInstallations": 64
+      },
+      {
+        "phase": "fixture-sealed",
+        "totals": {
+          "files": 25415,
+          "directories": 329,
+          "bytes": 3292041188,
+          "symlinks": 0
+        },
+        "metadata": {
+          "subtitleRecords": 8125,
+          "subtitleBytesPerRecord": 510,
+          "preferenceNamespaces": 65,
+          "savedMenuRecords": 64,
+          "valuesVerified": true
+        },
+        "inventorySha256": "526f5feffac7e78c4bdd1f9a9f216d2741a278a2913a932e420d839424541735"
+      },
+      {
+        "phase": "verified-retired",
+        "setup": {
+          "totals": {
+            "files": 25415,
+            "directories": 329,
+            "bytes": 3292041188,
+            "symlinks": 0
+          },
+          "metadata": {
+            "subtitleRecords": 8125,
+            "subtitleBytesPerRecord": 510,
+            "preferenceNamespaces": 65,
+            "savedMenuRecords": 64,
+            "valuesVerified": true
+          },
+          "inventorySha256": "526f5feffac7e78c4bdd1f9a9f216d2741a278a2913a932e420d839424541735"
+        },
+        "cleanup": {
+          "removed": true,
+          "verifiedIdentity": true,
+          "verifiedContents": true,
+          "inventorySha256": "526f5feffac7e78c4bdd1f9a9f216d2741a278a2913a932e420d839424541735",
+          "files": 25415,
+          "directories": 329,
+          "bytes": 3292041188,
+          "symlinks": 0
+        },
+        "partialFixturePreserved": false,
+        "resources": {
+          "samples": 524,
+          "minimum": {
+            "available": 27572862976,
+            "free": 2828107776,
+            "total": 68719476736,
+            "disk": 297335144448
+          },
+          "minimumKnownProcessLimit": null,
+          "maximumResidentMemory": 321716224,
+          "limits": {
+            "minimumAvailableMemory": 4294967296,
+            "minimumFreeMemory": 536870912,
+            "minimumTotalMemory": 8589934592,
+            "minimumKnownProcessLimit": 4294967296,
+            "maximumResidentMemory": 2147483648,
+            "minimumDiskBeforeSetup": 12884901888,
+            "minimumDiskFreeBytes": 4294967296,
+            "setupTimeoutMs": 600000
+          }
+        },
+        "terminalElapsedMs": 284828,
+        "applicationLaunched": false,
+        "restoreTimingCollected": false,
+        "receiptSha256": "f9d87358669525c59a5fcbdd0285a29a4d574ed3c5258553eabc226672ebb6fa"
+      }
+    ],
+    "fixtureParentEmpty": true
+  },
+  "checks": {
+    "beforeImplementationFailed": 2,
+    "expectedFailure": "ERR_MODULE_NOT_FOUND for independent preparation entry point",
+    "focusedPasses": 5,
+    "typecheckExitCode": 0
+  },
+  "scope": {
+    "fileOnly": true,
+    "appLaunched": false,
+    "restoreTimingCollected": false,
+    "automaticPartialSetupRetirementVerified": false,
+    "guardedShortcutsVerified": false,
+    "wholeGoalComplete": false
+  },
+  "producerCommit": "308846be2cc0c1467614f353b38a95116ca4ebef"
+}
