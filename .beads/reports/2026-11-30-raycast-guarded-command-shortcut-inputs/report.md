@@ -5,3 +5,9 @@ The signed ca191eed package passed strict signature verification and eight archi
 An earlier worker attempt reached its readiness deadline. The retry passed with diagnostics attached. The cause of the earlier timeout remains unknown. [Proof](proof.json)
 
 The supplied extended-display tool is unavailable in the current session. Native registration, conflicts, physical input, dialog geometry, notification and fallback, and the 735.324 ms saved-menu restoration gate remain open. [Guarded Check](guarded-shortcut-check.md)
+
+## Saved-Menu Timing
+
+The November 11 signed comparison restored 64 saved menus in four fresh launches. On f25c66a9, the longest gaps were 235.728 ms and 206.847 ms over the 500 ms observation windows. The median paired saving was 62.483 ms and the median Main CPU ratio was 1.002. Both thresholds passed and Beads closed the controller timing item. The 735.324 ms figure came from the earlier standalone Node run with simulated menu ports. [Signed Comparison](../launcher-cooperative-bounded-mac-comparison/report.md) · [Node Baseline](../2026-10-30-raycast-menu-full-io-diagnostic/report.md)
+
+The current signed ca191eed package matches 82 of the 83 earlier restore source inputs. The change adds submenu events. The Main restore function and saved-menu reader sources match. Both signed binary members changed, including SVG drawing changes in the native menu bridge. The current build still needs its own runtime timing measurement. The guarded shortcut check remains open. [Timing Evidence](saved-menu-timing-readback.json)
