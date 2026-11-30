@@ -1,12 +1,16 @@
 # Current Clause Reconciliation
 
-## November 28 Release Checkpoint
+## November 30 Release Checkpoint
 
-The current signed candidate is 6c2a1de1. Its source runs recorded 7,658 passes and 11 skips, with three test files held. All 250 cited cases have passing results on this revision. Two builds matched 208 outputs, and the package passed its signature, asset, notice and packed-file checks. [Current Source](../2026-11-28-raycast-current-source-reconciliation/report.md) · [Signed Candidate](../2026-11-27-raycast-current-release-candidate/report.md)
+The November 30 checkpoint covers 37 Tinycast groups and 131 clauses. Desktop and installed observations each cover 124 clauses. The tracker has 15 unfinished compatibility items and 18 unfinished items overall.
 
-All 15 controlled installed cases met their expected outcomes. Five sessions quit normally, all 851 observed processes retired, and the four temporary installations and profiles were removed. The separate verification app used the signed candidate's archive and omitted its URL declarations. Normal release identity and final acceptance remain open. [Current Installed Matrix](../2026-11-27-raycast-current-installed-matrix/report.md)
+Signed macOS arm64 candidate `ca191eed` recorded 7,659 passing source cases, 11 skips and three held files across the original and targeted runs. All 629 Tinycast links resolve and all 250 cited tests passed. Two builds matched 208 outputs. The ad hoc package passed 150 build-file, 66 asset and 51 notice-path checks. [Current Source](../2026-11-30-raycast-date-cancel-source-review/report.md) · [Signed Candidate](../2026-11-30-raycast-date-cancel-signed-candidate/report.md) · [Notices and Provenance](../2026-11-30-raycast-current-signed-release-index/report.md)
 
-The keyboard, preferences and command-link inputs are ready for further verification. Physical keyboard, VoiceOver, actual macOS delivery and effects, and live provider authorization remain open. The scope still covers 37 Tinycast groups and 131 clauses. [Operator Preparation](../2026-11-28-raycast-current-operator-preparation/report.md) · [Command-Link Preparation](../2026-11-28-raycast-current-command-links/report.md)
+All 15 controlled installed scenarios met their expected outcomes across four disposable installations. Five app sessions quit normally, all 870 observed processes retired, and both default link handlers matched at every recorded check. The separate test bundle used the same application archive and omitted URL declarations. The VS Code fixture retained its application lookup warning. [Installed Results](../2026-11-30-raycast-current-installed-matrix/report.md)
+
+Sidecar recorded one **Date and Time** callback from **Pick Action Date** and cleaned up after normal quit. The user accepted the spoken portion of the earlier iPad VoiceOver check. The keyboard focus check, combined Preferences and Search Fallback check, and command-link checks are prepared. [Timed Date Result](../2026-11-30-raycast-timed-ipad-result/report.md) · [Keyboard Focus Check](../2026-11-30-raycast-date-keyboard-focus-preparation/report.md) · [Preferences and Fallback](../2026-11-28-raycast-current-operator-preparation/preferences-fallback-profile-refresh.json) · [Command-Link Readiness](../2026-11-28-raycast-current-command-links/ca191eed-route-continuity.json)
+
+Physical key routing and focus, other spoken accessibility checks, native menu interaction, system command-link delivery, Finder selection and Reveal, selected-text reads and Paste, live provider authorization, normal signing identity and final release review remain open.
 
 ## Earlier Checkpoints
 

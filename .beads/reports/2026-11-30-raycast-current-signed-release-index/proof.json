@@ -1,0 +1,102 @@
+{
+  "schema": "tockteam-current-signed-release-index/v1",
+  "identity": {
+    "product": "ca191eed16a16ede94571a8e86d8207de3748f96",
+    "platform": "macOS arm64",
+    "electron": "42.3.0",
+    "archive": "e2b017cf0cb594b9ede1d28a8b0f8079ad71204664c2d4fb89eb4bc85b1a9417",
+    "bundle": "f50679255e4893b132491b6ea3be8eac44cbf0e49f118cd524fb00869cb7fd1d",
+    "adHocSignatureVerified": true,
+    "normalReleaseIdentityExercised": false
+  },
+  "source": {
+    "path": ".beads/reports/2026-11-30-raycast-date-cancel-source-review/proof.json",
+    "bytes": 83560,
+    "sha256": "cdcf5d3f5c743ca4667686c9d16134c6bc755891b7f66ef24896b7e571e5a054"
+  },
+  "sourceRuns": {
+    "path": ".beads/reports/2026-11-30-raycast-date-cancel-signed-candidate/evidence/source.json",
+    "bytes": 11592,
+    "sha256": "3311d1c9f0a02c7d703be1dcbfef9c4eb22e2674bf45820e76cc8a492224f42f"
+  },
+  "candidate": {
+    "path": ".beads/reports/2026-11-30-raycast-date-cancel-signed-candidate/proof.json",
+    "bytes": 2910,
+    "sha256": "b9d9e9d8ee4b49664d41f3d992ba95a78698e90cc495f04aa6168c7845d5f57a"
+  },
+  "build": {
+    "path": ".beads/reports/2026-11-30-raycast-date-cancel-signed-candidate/evidence/build.json",
+    "bytes": 41892,
+    "sha256": "c7e3a70504171b8e1e9cd6cc66c80273f416101dd8931714486ecdf426ea483c"
+  },
+  "package": {
+    "path": ".beads/reports/2026-11-30-raycast-date-cancel-signed-candidate/evidence/package.json",
+    "bytes": 34610,
+    "sha256": "7b4fddabee85244b5ec343d47e9bfe43b2f1af872150fa3a42d6d6837c5f01a8"
+  },
+  "matrix": {
+    "path": ".beads/reports/2026-11-30-raycast-current-installed-matrix/proof.json",
+    "bytes": 5412,
+    "sha256": "9cada3d72be5e37c0cb5aeaa12ac6956c514bb76bf5240f77b2e19f41b98aed7"
+  },
+  "operatorTimedDate": {
+    "path": ".beads/reports/2026-11-30-raycast-timed-ipad-result/proof.json",
+    "bytes": 3697,
+    "sha256": "0fb817fe2c75e34a3e4a1043d2356068ad6d5b732c68e12faec902ba699b4f9a"
+  },
+  "previousUserVoiceOverAcceptance": {
+    "path": ".beads/reports/2026-11-28-raycast-current-operator-preparation/sidecar-voiceover-acceptance.json",
+    "bytes": 1145,
+    "sha256": "458196c980583728ce2017a07150bb61e7aad908179ee7da61255c85fe68cb87"
+  },
+  "pendingIpadFocus": {
+    "path": ".beads/reports/2026-11-30-raycast-date-keyboard-focus-preparation/proof.json",
+    "bytes": 5628,
+    "sha256": "387c0b5c5da38667b00da02e2503e5f7f663b1986159865e0abdea9b109b8a75"
+  },
+  "pendingCommandLinks": {
+    "path": ".beads/reports/2026-11-28-raycast-current-command-links/ca191eed-route-continuity.json",
+    "bytes": 3998,
+    "sha256": "097fb15e4169ba168ca1033fc04f72ef477798383d0916ba06aa61db6aa41f9e"
+  },
+  "pendingPreferencesAndFallback": {
+    "path": ".beads/reports/2026-11-28-raycast-current-operator-preparation/preferences-fallback-profile-refresh.json",
+    "bytes": 4559,
+    "sha256": "ab2e926eeb53375f4d93cf1702dfbb3de8585314f5032fa340fd50095b7dea38"
+  },
+  "notices": {
+    "audit": {
+      "path": ".beads/reports/2026-11-30-raycast-current-signed-release-index/notice-audit.json",
+      "bytes": 33930,
+      "sha256": "d7b5e754322eb3f35624ed60d1823130a4e14a2ae69be2859b4f503f1dfbf90d"
+    },
+    "process": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-release-index.noindex-JIPEE6Wr/run-current-ca19-signed-notices-audit-qfP85d/session.json",
+      "bytes": 1781,
+      "sha256": "f5984801ffe657e76194ebee792d65baa900125e141e79da443bcc41273b83d5"
+    },
+    "stdout": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-release-index.noindex-JIPEE6Wr/run-current-ca19-signed-notices-audit-qfP85d/stdout.log",
+      "bytes": 448,
+      "sha256": "ab44e9f6229bf59f3861163825f0fd3c563a2c9471cfc6d1f6b7a18d60c7c920"
+    },
+    "inventory": {
+      "paths": 51,
+      "packed": 2,
+      "unpacked": 49,
+      "upstreamLicenses": 46,
+      "supplementalNotices": 1,
+      "sourceBuildRoot": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/source",
+      "rawCurrentMatchesBuild": true,
+      "previousMatchesWithBuildRootSubstitution": true
+    },
+    "artwork": {
+      "rootSourceBytesMatch": true,
+      "entries": 458,
+      "lucideModulesMatched": 277
+    },
+    "sealedResources": 50
+  },
+  "finalReleaseAcceptance": false,
+  "wholeGoalComplete": false
+}

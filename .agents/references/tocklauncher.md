@@ -2,24 +2,28 @@
 audience: agent
 canonical: .agents/references/tocklauncher.md
 owner: TockTeam
-last_reviewed: 2026-11-28
+last_reviewed: 2026-11-30
 ---
 
 # TockLauncher
 
-_Last reviewed November 28, 2026._
+_Last reviewed November 30, 2026._
 
 TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively ports the reviewed Ueli `v9.29.0` behavior while keeping the Electron lifecycle, renderer, persistence, security boundary, platform effects, and product routing under TockTeam ownership.
 
 ## Raycast Compatibility on macOS
 
-The November 28 checkpoint tracks 37 groups and 131 clauses from the pinned Tinycast documentation. Desktop and installed observations each cover 124 clauses. The tracker has 29 of 39 compatibility families closed and 15 compatibility items open across 23 records. The wider release goal has 18 open items. [Compatibility Ledger](../../.beads/reports/launcher-current-clause-reconciliation/report.md)
+The November 30 checkpoint covers 37 Tinycast groups and 131 clauses. Desktop and installed observations each cover 124 clauses. The tracker has 15 unfinished compatibility items and 18 unfinished items overall. [Compatibility Ledger](../../.beads/reports/launcher-current-clause-reconciliation/report.md)
 
-The signed macOS arm64 candidate `6c2a1de1` has 7,658 passing source cases, 11 skips and three held test files. The tally includes two path-dependent archive failures that passed in the matching checkout and 38 separate opt-in passes. All 629 Tinycast links resolve, 510 anchors match, and all 250 cited tests passed on this revision. [Source and Reference Checks](../../.beads/reports/2026-11-28-raycast-current-source-reconciliation/report.md)
+Signed macOS arm64 candidate `ca191eed` recorded 7,659 passing source cases, 11 skips and three held files across the original and targeted runs. All 629 Tinycast links resolve and all 250 cited tests passed. Two builds matched 208 outputs. The ad hoc package passed 150 build-file, 66 asset and 51 notice-path checks. [Current Source](../../.beads/reports/2026-11-30-raycast-date-cancel-source-review/report.md) · [Signed Candidate](../../.beads/reports/2026-11-30-raycast-date-cancel-signed-candidate/report.md) · [Notices and Provenance](../../.beads/reports/2026-11-30-raycast-current-signed-release-index/report.md)
 
-Two builds matched all 208 outputs. The package passed its ad-hoc signature, 150 packed file checks, 66 asset checks and retained notice verification. All 15 controlled installed scenarios met their expected outcomes in four disposable installations. The verification app used the same application archive and executable payload under a separate bundle identifier with its URL declarations removed. Normal release identity and system link delivery remain open. [Signed Package](../../.beads/reports/2026-11-27-raycast-current-release-candidate/report.md) · [Installed Results](../../.beads/reports/2026-11-27-raycast-current-installed-matrix/report.md)
+All 15 controlled installed scenarios met their expected outcomes across four disposable installations. Five app sessions quit normally, all 870 observed processes retired, and both default link handlers matched at every recorded check. The separate test bundle used the same application archive and omitted URL declarations. The VS Code fixture retained its application lookup warning. [Installed Results](../../.beads/reports/2026-11-30-raycast-current-installed-matrix/report.md)
 
-Remaining acceptance includes physical keyboard and spoken VoiceOver, native menu interaction, command-link delivery, native selection and paste, live provider authorization and final release review. The keyboard and preferences sessions are prepared. `AI`, `BrowserExtension` and `WindowManagement` return documented local errors for Raycast-only services. Raycast-owned callback schemes, non-PKCE proxy sign-in, and tool and AI provider entry points are excluded. The measured scope covers the reviewed Mac behavior. Windows, Linux and Store-wide compatibility remain outside that scope. [Operator Preparation](../../.beads/reports/2026-11-28-raycast-current-operator-preparation/report.md) · [Service Checks](../../.beads/reports/2026-11-24-raycast-installed-public-service-stubs/report.md)
+Sidecar recorded one **Date and Time** callback from **Pick Action Date** and cleaned up after normal quit. The user accepted the spoken portion of the earlier iPad VoiceOver check. The keyboard focus check, combined Preferences and Search Fallback check, and command-link checks are prepared. [Timed Date Result](../../.beads/reports/2026-11-30-raycast-timed-ipad-result/report.md) · [Keyboard Focus Check](../../.beads/reports/2026-11-30-raycast-date-keyboard-focus-preparation/report.md) · [Preferences and Fallback](../../.beads/reports/2026-11-28-raycast-current-operator-preparation/preferences-fallback-profile-refresh.json) · [Command-Link Readiness](../../.beads/reports/2026-11-28-raycast-current-command-links/ca191eed-route-continuity.json)
+
+Physical key routing and focus, other spoken accessibility checks, native menu interaction, system command-link delivery, Finder selection and Reveal, selected-text reads and Paste, live provider authorization, normal signing identity and final release review remain open.
+
+`AI`, `BrowserExtension`, and `WindowManagement` report documented local errors for Raycast-only services. The measured scope covers the reviewed Mac behavior. Raycast-owned callback schemes, non-PKCE proxy sign-in, and tool and AI provider entry points are excluded. Windows, Linux, and Store-wide compatibility are outside the measured scope.
 
 ## Product Boundary
 
@@ -37,9 +41,7 @@ The approved helper returned 0 and 23 through the installed worker. The current 
 
 The installed launcher fetched 25 Kaomoji Search files and matched the displayed revision and digest to the saved source. Building remained disabled pending review. Of 131 clauses, 115 have Mac desktop observations and 110 have installed observations. [Public source check](../../.beads/reports/2026-11-24-raycast-installed-public-source-review/report.md)
 
-The current and legacy Trash actions each moved one test file and acknowledged it in the installed app. The two original destinations are available for Finder Put Back. The three-item batch and recovery are still open. [Native Trash actions](../../.beads/reports/2026-11-24-raycast-finder-trash-actions/report.md)
-
-The Finder recovery test stopped before its first file move. A separate installed search check selected the correct command and a new signed copy is ready for the two Finder restores. [Finder search check](../../.beads/reports/2026-11-24-raycast-finder-search-recovery/report.md)
+The installed current and legacy Trash actions each moved one test file. A subsequent call moved three test files together. All three files returned to their original paths with matching identities and contents. Finder Put Back and Reveal remain unverified. [Three-File Trash and Recovery](../../.beads/reports/2026-11-25-raycast-verified-trash-batch/report.md)
 
 The installed extension imported three Raycast-only service namespaces and displayed the expected errors for seven unsupported calls. Of 131 clauses, 114 have desktop observations and 109 have installed observations. [Installed results](../../.beads/reports/2026-11-24-raycast-installed-public-service-stubs/report.md)
 
