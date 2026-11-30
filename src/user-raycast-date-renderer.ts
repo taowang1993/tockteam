@@ -11,6 +11,7 @@ export type UserRaycastDateControlOptions = {
   disabled(): boolean
   choose(value: string | null): boolean
   changed(): void
+  commitDraftOnLeave?: boolean
 }
 export type UserRaycastDateControl = { control: HTMLInputElement; update(): void; open(): void; reset(): void; commit(): boolean; error(): string | undefined; dispose(): void }
 
@@ -168,7 +169,7 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu
     else if (calendarOpened) { dateCalendar.update(); placeCalendar() }
   }
   const leave = (): void => {
-    commit()
+    if (options.commitDraftOnLeave !== false) commit()
     close(false)
   }
   control.addEventListener('click', open)

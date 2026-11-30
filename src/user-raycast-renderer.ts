@@ -1049,6 +1049,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       value: () => { try { return read() } catch { return null } }, current, disabled: () => actionPending,
       choose: value => { if (!current()) return false; void send(value).catch(failure => { if (!disposed && active?.sessionId === sessionId) setFeedback(failure instanceof Error ? failure.message : String(failure), 'alert') }); return true },
       changed() {},
+      commitDraftOnLeave: false,
     })
     label.htmlFor = dateControl.control.id
     group.addEventListener('keydown', event => {
