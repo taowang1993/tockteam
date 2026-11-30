@@ -6521,6 +6521,43 @@
       },
       "observation": "Links the reproducible current build, source suite including 38 opt-ins, signed archive, notices and 15 isolated installed scenarios.",
       "limit": "The earlier timed iPad receipt is version-bound. Live Mac and iPad, provider, human and release-identity acceptance remain open."
+    },
+    "current-ed10-source-citations": {
+      "tier": "current-signed-source-citation-audit",
+      "status": "all-cited-lines-and-named-results-reconciled",
+      "sourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-ed10-source-citation-audit/proof.json",
+        "bytes": 191269,
+        "sha256": "eeb5de91dc5f4e08889c63b75dbd1079f65ab0f1aa10d6d6e0376873acc8439e"
+      },
+      "observation": "Verified all 629 links, 510 anchors across 217 files, and all 250 cited cases against current source and the recorded passing tests. Seventeen lines moved with their cited text intact.",
+      "limit": "Source evidence only. Native and release acceptance remain pending.",
+      "clauses": [
+        29,
+        30,
+        42,
+        128
+      ]
+    },
+    "current-ed10-ipad-keyboard-focus-preparation": {
+      "tier": "current-signed-operator-preparation",
+      "status": "file-verified-unclaimed",
+      "sourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-ipad-keyboard-focus-preparation/proof.json",
+        "bytes": 7214,
+        "sha256": "9f1fbdd81eb51f671e472dc96fd4c356cbcbb04257013cda8d619d88431fed3b"
+      },
+      "observation": "The staged signed copy passed its signature, file, saved dismissal and launch refusal checks. The recorder passed six headless observations.",
+      "limit": "Physical keyboard focus, native calendar and release acceptance remain open. Fresh permission is required to run the staged copy.",
+      "clauses": [
+        29,
+        30,
+        42,
+        49,
+        130
+      ]
     }
   },
   "clauses": [
@@ -8527,7 +8564,9 @@
         "signed-date-accessibility-c709d381",
         "sidecar-operator-confirmation-and-date-6c2a1de1",
         "current-source-form-pick-date-focus",
-        "signed-form-pick-date-focus-ed10e7fb"
+        "signed-form-pick-date-focus-ed10e7fb",
+        "current-ed10-source-citations",
+        "current-ed10-ipad-keyboard-focus-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8608,7 +8647,9 @@
         "signed-timed-action-date-and-cancel-fix-6c2a1de1",
         "sidecar-operator-timed-action-date-ca191eed",
         "current-source-form-pick-date-focus",
-        "signed-form-pick-date-focus-ed10e7fb"
+        "signed-form-pick-date-focus-ed10e7fb",
+        "current-ed10-source-citations",
+        "current-ed10-ipad-keyboard-focus-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9452,7 +9493,9 @@
         "signed-current-date-cancel-source-review-ca191eed",
         "sidecar-operator-timed-action-date-ca191eed",
         "current-source-form-pick-date-focus",
-        "signed-form-pick-date-focus-ed10e7fb"
+        "signed-form-pick-date-focus-ed10e7fb",
+        "current-ed10-source-citations",
+        "current-ed10-ipad-keyboard-focus-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9930,7 +9973,8 @@
       },
       "otherReceipts": [
         "finder-component-pixels",
-        "sidecar-operator-picker-actions-and-dismissal-6c2a1de1"
+        "sidecar-operator-picker-actions-and-dismissal-6c2a1de1",
+        "current-ed10-ipad-keyboard-focus-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16173,7 +16217,8 @@
         "signed-candidate-release-records-ca191eed",
         "current-ed10-coordinated-build-and-source",
         "current-ed10-source-opt-in-checks",
-        "current-signed-release-records-ed10e7fb"
+        "current-signed-release-records-ed10e7fb",
+        "current-ed10-source-citations"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16343,7 +16388,8 @@
         "signed-current-notice-provenance-ca191eed",
         "current-ed10-coordinated-build-and-source",
         "current-signed-release-records-ed10e7fb",
-        "current-signed-notice-provenance-ed10e7fb"
+        "current-signed-notice-provenance-ed10e7fb",
+        "current-ed10-ipad-keyboard-focus-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18854,80 +18900,86 @@
     "fullAcceptance": false
   },
   "currentVerification": {
-    "recordedOn": "2026-11-30",
+    "recordedOn": "2026-12-01",
     "referenceBaseline": {
       "tinycast": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
       "clauseSourceIndexRevision": "fc9a6af67e9510656537b2b37396ed3c0ebfb2d1",
       "originalSignedProduct": "5ef65a4c28e5888a85da7a2b77ebe5c4d8b63390"
     },
     "sourceAndSignedPackage": {
-      "source": "ca191eed16a16ede94571a8e86d8207de3748f96",
+      "source": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
       "version": "0.1.14",
       "platform": "macOS arm64",
       "receipts": [
-        "signed-candidate-release-records-ca191eed",
-        "signed-current-notice-provenance-ca191eed"
+        "current-ed10-coordinated-build-and-source",
+        "current-ed10-source-opt-in-checks",
+        "current-signed-notice-provenance-ed10e7fb",
+        "current-signed-release-records-ed10e7fb"
       ],
       "controlledInstalledLaunchVerified": true,
       "privateCopyStaged": true,
       "stageEvidence": {
-        "path": ".beads/reports/2026-11-30-raycast-date-cancel-signed-candidate/proof.json",
-        "bytes": 2910,
-        "sha256": "b9d9e9d8ee4b49664d41f3d992ba95a78698e90cc495f04aa6168c7845d5f57a"
+        "path": ".beads/reports/2026-12-01-raycast-ipad-keyboard-focus-preparation/proof.json",
+        "bytes": 7214,
+        "sha256": "9f1fbdd81eb51f671e472dc96fd4c356cbcbb04257013cda8d619d88431fed3b"
       },
       "build": {
         "reproducible": true,
         "matchingOutputs": 208,
-        "verifiedStageEntries": 292383
+        "receipt": {
+          "path": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/accepted-build.json",
+          "bytes": 42575,
+          "sha256": "db6e01c6614a006c105944a032b4d1e59d38b4601d3d0296674e4a1d4cebe9c5"
+        }
       },
       "package": {
         "signatureVerified": true,
         "signature": "ad hoc",
         "notarized": false,
         "published": false,
-        "archiveSHA256": "e2b017cf0cb594b9ede1d28a8b0f8079ad71204664c2d4fb89eb4bc85b1a9417",
-        "bundleSHA256": "f50679255e4893b132491b6ea3be8eac44cbf0e49f118cd524fb00869cb7fd1d",
+        "archiveSHA256": "09ff80d9671d9d49e1a1e6bad37cb6b73787e9877b44b5c885407ba65cfe6fbb",
+        "bundleSHA256": "20ccc4ecafe33b42ca0cb21b6fba6248666646d78bc84393eaa42ed228ad1aab",
         "verifiedDistFiles": 150,
         "requiredAssets": 66,
         "retainedNoticesVerified": true,
         "noticePaths": 51
       },
       "sourceTests": {
-        "tests": 7670,
-        "pass": 7659,
+        "tests": 7677,
+        "pass": 7666,
         "fail": 0,
         "skipped": 11,
         "heldFiles": 3,
         "rawDefault": {
-          "tests": 7670,
-          "pass": 7508,
-          "fail": 113,
+          "tests": 7677,
+          "pass": 7626,
+          "fail": 2,
           "cancelled": 0,
           "skipped": 49,
           "todo": 0
         },
-        "receipt": "signed-current-date-cancel-source-review-ca191eed"
+        "receipt": "current-ed10-source-opt-in-checks"
       },
       "fullCurrentReleaseGate": false
     },
     "installedCommandMatrix": {
-      "source": "ca191eed16a16ede94571a8e86d8207de3748f96",
+      "source": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
       "bundledCommands": 3,
       "reviewedCommands": 12,
       "reviewedBuilds": 9,
       "receipts": [
-        "installed-current-code-isolated-matrix-ca191eed"
+        "signed-ed10-current-installed-matrix"
       ],
       "proof": {
-        "path": ".beads/reports/2026-11-30-raycast-current-installed-matrix/proof.json",
-        "bytes": 5412,
-        "sha256": "9cada3d72be5e37c0cb5aeaa12ac6956c514bb76bf5240f77b2e19f41b98aed7"
+        "path": ".beads/reports/2026-12-01-raycast-ed10-installed-matrix/proof.json",
+        "bytes": 12119,
+        "sha256": "91c952d83fd45848c63125f517fe5b144abefdeaf8800f7dfcd3b760cb6f0a04"
       },
       "controlledChecksPassed": true,
       "controlledMatrixExecuted": true,
       "installations": 4,
       "normalQuits": 5,
-      "observedProcesses": 870,
+      "observedProcesses": 867,
       "commandOutcomeFields": [
         "boot",
         "render",
@@ -18988,11 +19040,13 @@
       "scenes": 4,
       "caseCount": 15,
       "outcomeTable": {
-        "path": ".beads/reports/2026-11-30-raycast-current-installed-matrix/report.md",
-        "bytes": 4120,
-        "sha256": "ed91054522bce5305aa8541aa3fb6439903e761e07f7094faa837ca663f10865"
+        "path": ".beads/reports/2026-12-01-raycast-ed10-installed-matrix/report.md",
+        "bytes": 4382,
+        "sha256": "0e198447dbab6d38bc76fd6dc5ce2aae249a9ded346d1086ea6073fb3fe59da8"
       },
-      "normalReleaseIdentityExercised": false
+      "normalReleaseIdentityExercised": false,
+      "profilesRemoved": 4,
+      "defaultHandlersMatched": true
     },
     "tracker": {
       "census": {
@@ -19065,12 +19119,12 @@
     "physicalKeyboardAndSpokenVoiceOverComplete": false,
     "fullGoalAccepted": false,
     "latestProductSource": {
-      "source": "ca191eed16a16ede94571a8e86d8207de3748f96",
+      "source": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
       "receipts": [
-        "signed-candidate-release-records-ca191eed",
-        "signed-current-notice-provenance-ca191eed"
+        "current-signed-release-records-ed10e7fb",
+        "current-ed10-source-citations"
       ],
-      "signedMacPackageAt": "ca191eed16a16ede94571a8e86d8207de3748f96",
+      "signedMacPackageAt": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
       "installedAtThisSource": true,
       "installedScope": "inactive disposable verification bundle with exact release archive",
       "normalReleaseIdentityExercised": false,
@@ -19101,20 +19155,21 @@
       }
     },
     "currentSourceIndex": {
-      "source": "ca191eed16a16ede94571a8e86d8207de3748f96",
+      "source": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
       "baseline": "fc9a6af67e9510656537b2b37396ed3c0ebfb2d1",
       "tinycast": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
       "proof": {
-        "path": ".beads/reports/2026-11-30-raycast-date-cancel-source-review/proof.json",
-        "bytes": 83560,
-        "sha256": "cdcf5d3f5c743ca4667686c9d16134c6bc755891b7f66ef24896b7e571e5a054"
+        "path": ".beads/reports/2026-12-01-raycast-ed10-source-citation-audit/proof.json",
+        "bytes": 191269,
+        "sha256": "eeb5de91dc5f4e08889c63b75dbd1079f65ab0f1aa10d6d6e0376873acc8439e"
       },
       "clauses": 131,
       "citations": 510,
       "namedPassingCases": 250,
       "links": 629,
       "files": 217,
-      "moved": 11
+      "moved": 17,
+      "coordinateBasis": "ca191eed16a16ede94571a8e86d8207de3748f96"
     },
     "nativeBrowserOpen": {
       "source": "39ccba43d28f6b45ba80b442337dc81c6555726f",
@@ -20174,10 +20229,10 @@
       "defaultHandlersMatched": true
     },
     "priorReleaseIndex": {
-      "commit": "53f93dc8b9079afa8cfaba00d1ee283e38075c7c",
+      "commit": "0574ab859820d7b422493bb403e27366d2d4d9d9",
       "path": ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
-      "bytes": 948879,
-      "sha256": "7924b0a7b78bc28578c68e701e1cefbf523c71aba279f5dcf4d4b272d0b11346"
+      "bytes": 962729,
+      "sha256": "2ea445d4e24596e4e7b5de14a1daadbaca52b9a192c1af14424012881dc9bb01"
     },
     "sidecarTimedDateCA19": {
       "proof": {
@@ -20193,11 +20248,30 @@
         "sha256": "458196c980583728ce2017a07150bb61e7aad908179ee7da61255c85fe68cb87"
       },
       "pendingKeyboardFocus": {
+        "path": ".beads/reports/2026-12-01-raycast-ipad-keyboard-focus-preparation/proof.json",
+        "bytes": 7214,
+        "sha256": "9f1fbdd81eb51f671e472dc96fd4c356cbcbb04257013cda8d619d88431fed3b"
+      },
+      "physicalKeyboardAndSpokenVoiceOverComplete": false,
+      "supersededKeyboardFocus": {
         "path": ".beads/reports/2026-11-30-raycast-date-keyboard-focus-preparation/proof.json",
         "bytes": 5628,
         "sha256": "387c0b5c5da38667b00da02e2503e5f7f663b1986159865e0abdea9b109b8a75"
+      }
+    },
+    "currentIpadKeyboardFocus": {
+      "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "proof": {
+        "path": ".beads/reports/2026-12-01-raycast-ipad-keyboard-focus-preparation/proof.json",
+        "bytes": 7214,
+        "sha256": "9f1fbdd81eb51f671e472dc96fd4c356cbcbb04257013cda8d619d88431fed3b"
       },
-      "physicalKeyboardAndSpokenVoiceOverComplete": false
+      "previousTimedSelectionVerified": true,
+      "spokenVoiceOverBasis": "user-acceptance",
+      "currentCopyStaged": true,
+      "currentCopyLaunched": false,
+      "livePhysicalFocusVerified": false,
+      "freshApprovalRequired": true
     }
   },
   "currentSignedSourceVerification": {
