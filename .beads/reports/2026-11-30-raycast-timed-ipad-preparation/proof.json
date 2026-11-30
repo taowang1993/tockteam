@@ -1,0 +1,139 @@
+{
+  "schema": "tockteam-signed-timed-action-date-sidecar-preparation/v1",
+  "phase": "file-verified-unclaimed",
+  "product": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "guide": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/finish-pick-action-date.md",
+    "bytes": 416,
+    "sha256": "942e4729dd0fd60fca7426473d68d8187864ad76365a9a8f9dbd3bed906b927d"
+  },
+  "config": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/keyboard-live-config-verified-guide.json",
+    "bytes": 4759,
+    "sha256": "c34e4f843ac1fa154a5072141915f0751d55d2a37d74dc83acc08851af3fedae"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/supervise-keyboard-with-verified-guide.mjs",
+    "bytes": 16785,
+    "sha256": "dee8ce13c6fb7ecd1d4597c05e03de6cf60ef66775958326c2291442913f13d1"
+  },
+  "stage": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/verified-stage.json",
+    "bytes": 6344,
+    "sha256": "75b34e2c1132ab4912bd8d7d0000e736eacf7bdd1957c1579bd45f037ae72572"
+  },
+  "manifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tEJbyQ/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "323d2c007aff6840d4d370431c9c780cafd819d4251e36cc90f78b65fae96711"
+  },
+  "packageClone": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/run-prepare-isolated-sidecar-ca19-YboN1U/session.json",
+    "bytes": 2266,
+    "sha256": "defea30e44163574a0439fa8b4ed07ef8f25a8d2190e925b1ab05b63810e4bdd"
+  },
+  "originalCloneTerminal": {
+    "sessionId": 72300,
+    "chunk": "1bccd1",
+    "exitCode": 0,
+    "consumed": true
+  },
+  "failedInitialStage": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/run-prepare-timed-sidecar-keyboard-stage-w3V5Fq/session.json",
+      "bytes": 2896,
+      "sha256": "d27c50318ccc5d6c775d71fe533647a967c14ef0b49c2ebfcd72b690c8a9db23"
+    },
+    "sessionId": 84825,
+    "chunk": "2304a8",
+    "exitCode": 1,
+    "consumed": true,
+    "observation": "Node recursive copying applied the private umask to directory and file permissions.",
+    "resolvedBy": "The existing same-volume metadata-preserving macOS clone method.",
+    "cleanup": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/first-stage-cleanup.json",
+      "bytes": 1254,
+      "sha256": "7b6b69fadc5f0d721b26d0a62b0bf4159b903d969352c586b23636029dfb9c2a"
+    }
+  },
+  "successfulStage": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/run-prepare-timed-sidecar-keyboard-stage-EUpllW/session.json",
+      "bytes": 3493,
+      "sha256": "5e990a0c508296874806e2269243a13a9aab8c2975cdc32eddca2111f1a76ada"
+    },
+    "sessionId": 16216,
+    "chunk": "02560e",
+    "exitCode": 0,
+    "consumed": true,
+    "retiredProcesses": 8,
+    "protectedFiles": 17846,
+    "strictSignatureVerified": true
+  },
+  "fileVerification": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/file-only.json",
+    "bytes": 2103,
+    "sha256": "0e4d17fd22dd147db9dadcd152a21f5c87f28a733258604dec74828cc69c4271"
+  },
+  "launchRefusals": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/launch-refusals.json",
+    "bytes": 345,
+    "sha256": "0038863c2e0725a7cf06a40c75da1cb0b22151c1ee92151853be0a33fee4ff6e"
+  },
+  "savedDismissal": {
+    "bytes": 286,
+    "sha256": "495c60c21bf8993cd75ef87a67c3032cc19515701a26cc95f9940bd1d3095a69",
+    "exactPreviousChoice": true
+  },
+  "carriedForward": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "previousOperatorResult": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-retry.noindex-jnb6wcjz/run-operator-keyboard-voiceover-2dTb4t/verified-operator-result.json",
+    "bytes": 2422,
+    "sha256": "2732146515e2c88cc0a396a0e2c472e7bc365e149a9d7fab8d2e6af62fea79c1"
+  },
+  "voiceOverUserAcceptance": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-retry.noindex-jnb6wcjz/run-operator-keyboard-voiceover-2dTb4t/voiceover-user-acceptance.json",
+    "bytes": 1145,
+    "sha256": "458196c980583728ce2017a07150bb61e7aad908179ee7da61255c85fe68cb87"
+  },
+  "recorder": {
+    "red": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/timed-action-date-red.tap",
+      "bytes": 1038,
+      "sha256": "e10a2704b2949a545d347dad3172bd4bb542074aca9361d5f7ceb9d8c32515db"
+    },
+    "green": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/timed-action-date-green.tap",
+      "bytes": 526,
+      "sha256": "4d14c1441335d7b1ad84be87a489f3259fe1f5bc1e90f3f517da3593616b1291"
+    },
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/timed-action-date.test.mjs",
+      "bytes": 3999,
+      "sha256": "8982cf77f9dd9f0443bb77a8c12e1f16fbecb5e41a92666100e315dc856169a2"
+    },
+    "redChunk": "e8c987",
+    "greenChunk": "18098b",
+    "tests": 5,
+    "passes": 5
+  },
+  "requiredCurrentCallback": "timedActionDateChosen",
+  "launchNeedsFreshApproval": true,
+  "operatorWindowMs": 2700000,
+  "physicallyVerified": false,
+  "appSpawned": false,
+  "claimed": false,
+  "wholeGoalComplete": false
+}
