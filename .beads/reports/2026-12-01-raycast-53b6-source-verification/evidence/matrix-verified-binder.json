@@ -1,0 +1,54 @@
+{
+  "phase": "bind-isolated-current-matrix-verified",
+  "configDigest": "3d28862aef6bd207fff68a875bca1b4be11b148fb59f9828c1f2ff4387bc1e1c",
+  "worker": "/private/var/tmp/tockteam-inactive-53b6.noindex-6usGzG/bind-current-inactive-matrix-verified.mjs",
+  "workerSha256": "19a45f34d56fc7e55de85eeedb5f256e6cb0e2ca8f1bf8e6af9bdf5b96f0c633",
+  "arguments": [
+    "/private/var/tmp/tockteam-inactive-53b6.noindex-6usGzG/run-prepare-isolated-current-matrix-Al14tG/session.json",
+    "2ca77bd4b5491362458d4ce753577662beedaea8230bf6fdcf6c475c21848b83",
+    "3ed512f79b4b1ffaaf636c84a49da722ebd12e68565426a2659b7b5e8d3f9c35"
+  ],
+  "started": "2026-11-30T21:11:30.763Z",
+  "ended": "2026-11-30T21:12:07.014Z",
+  "folder": "/private/var/tmp/tockteam-inactive-53b6.noindex-6usGzG/run-bind-isolated-current-matrix-verified-64Xm3B",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-53b6-phase.noindex-WHQUdd",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 11458,
+      "ppid": 11448,
+      "pgid": 11458,
+      "start": "Tue Dec  1 05:11:30 2026",
+      "program": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 11466,
+      "ppid": 11458,
+      "pgid": 11458,
+      "start": "Tue Dec  1 05:11:30 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 11470,
+      "ppid": 11466,
+      "pgid": 11458,
+      "start": "Tue Dec  1 05:11:30 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-inactive-53b6.noindex-6usGzG/run-bind-isolated-current-matrix-verified-64Xm3B/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-inactive-53b6.noindex-6usGzG/run-bind-isolated-current-matrix-verified-64Xm3B/stderr.log"
+}

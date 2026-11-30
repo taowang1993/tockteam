@@ -6654,6 +6654,22 @@
       },
       "observation": "The exact rebuilt signed SDK kept the 307 response unconfirmed, sent one request and emitted the private error to the product manager.",
       "limit": "Local fake response. Live provider and release acceptance remain open."
+    },
+    "current-53b6-source-build-notices-and-matrix-preparation": {
+      "tier": "verified-source-build-and-package-preparation",
+      "status": "bounded-verification-passed",
+      "sourceRevision": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+      "clauses": [
+        128,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/proof.json",
+        "bytes": 6289,
+        "sha256": "2a9a2a7d9c3a3906a292be40fa7c66455a27511fe1b4d0d4795488d1da2ef7d9"
+      },
+      "observation": "The admitted suite and TypeScript passed across the reconciled runs. Two full builds matched the ad hoc package and 51 notice paths passed readback. A separately signed inactive matrix is prepared.",
+      "limit": "Eleven skipped cases, three held files, the current installed run, human acceptance and normal release signing remain open."
     }
   },
   "clauses": [
@@ -16326,7 +16342,8 @@
         "current-ed10-coordinated-build-and-source",
         "current-ed10-source-opt-in-checks",
         "current-signed-release-records-ed10e7fb",
-        "current-ed10-source-citations"
+        "current-ed10-source-citations",
+        "current-53b6-source-build-notices-and-matrix-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16497,7 +16514,8 @@
         "current-ed10-coordinated-build-and-source",
         "current-signed-release-records-ed10e7fb",
         "current-signed-notice-provenance-ed10e7fb",
-        "current-ed10-ipad-keyboard-focus-preparation"
+        "current-ed10-ipad-keyboard-focus-preparation",
+        "current-53b6-source-build-notices-and-matrix-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20441,6 +20459,30 @@
         "bytes": 6244,
         "sha256": "3011554eed78f6bc16ad30938dfb75b68d508fd73185ad7bb655efea47ba61da"
       }
+    },
+    "currentSourceBuild53B6": {
+      "source": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/proof.json",
+        "bytes": 6289,
+        "sha256": "2a9a2a7d9c3a3906a292be40fa7c66455a27511fe1b4d0d4795488d1da2ef7d9"
+      },
+      "tally": {
+        "total": 7678,
+        "pass": 7667,
+        "skip": 11,
+        "fail": 0,
+        "held": [
+          "tests/tocktutor-graph-validation-contrast.test.ts",
+          "tests/trusted-raycast-native-effects.test.ts",
+          "tests/user-raycast-menu-build.test.ts"
+        ]
+      },
+      "outputs": 208,
+      "noticePaths": 51,
+      "isolatedScenariosPrepared": 15,
+      "installedAtThisSource": false,
+      "wholeGoalComplete": false
     }
   },
   "currentSignedSourceVerification": {

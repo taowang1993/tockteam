@@ -1,0 +1,61 @@
+{
+  "phase": "bind-isolated-current-matrix",
+  "configDigest": "13313a192b899f530853d06d03d0369aac900f83c16fd51a1cd59849683d7768",
+  "worker": "/private/var/tmp/tockteam-inactive-53b6.noindex-6usGzG/bind-current-inactive-matrix.mjs",
+  "workerSha256": "8178d010e43a91b26a9162e8881daf4d06dbb2d52cfe1d6569582d6c943a8abf",
+  "arguments": [
+    "/private/var/tmp/tockteam-inactive-53b6.noindex-6usGzG/run-prepare-isolated-current-matrix-Al14tG/session.json",
+    "2ca77bd4b5491362458d4ce753577662beedaea8230bf6fdcf6c475c21848b83",
+    "3ed512f79b4b1ffaaf636c84a49da722ebd12e68565426a2659b7b5e8d3f9c35"
+  ],
+  "started": "2026-11-30T21:09:50.644Z",
+  "ended": "2026-11-30T21:10:26.920Z",
+  "folder": "/private/var/tmp/tockteam-inactive-53b6.noindex-6usGzG/run-bind-isolated-current-matrix-9Fg9vC",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-53b6-phase.noindex-I66fju",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 4,
+  "actors": [
+    {
+      "pid": 8985,
+      "ppid": 8966,
+      "pgid": 8985,
+      "start": "Tue Dec  1 05:09:50 2026",
+      "program": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 8994,
+      "ppid": 8985,
+      "pgid": 8985,
+      "start": "Tue Dec  1 05:09:50 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 8998,
+      "ppid": 8994,
+      "pgid": 8985,
+      "start": "Tue Dec  1 05:09:50 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 9003,
+      "ppid": 8998,
+      "pgid": 8985,
+      "start": "Tue Dec  1 05:09:50 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-inactive-53b6.noindex-6usGzG/run-bind-isolated-current-matrix-9Fg9vC/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-inactive-53b6.noindex-6usGzG/run-bind-isolated-current-matrix-9Fg9vC/stderr.log"
+}

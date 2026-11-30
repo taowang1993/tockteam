@@ -1,0 +1,154 @@
+{
+  "schema": "tockteam-current-53b6-source-and-build/v1",
+  "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "previousProduct": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "sourceTests": {
+    "tally": {
+      "total": 7678,
+      "pass": 7667,
+      "skip": 11,
+      "fail": 0,
+      "held": [
+        "tests/tocktutor-graph-validation-contrast.test.ts",
+        "tests/trusted-raycast-native-effects.test.ts",
+        "tests/user-raycast-menu-build.test.ts"
+      ]
+    },
+    "rawDefaultCases": {
+      "tests": 7678,
+      "pass": 7627,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "rechecked": 2,
+    "matchingCheckoutInputs": 120
+  },
+  "source": {
+    "reconciliation": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/default-suite-reconciliation.json",
+      "bytes": 3544,
+      "sha256": "b3548a1114f04c2f9d50e5474dcafe12e5de2b5dd55b2cbe23e74a02e24f7584"
+    },
+    "defaultEvidence": {
+      "default.tap": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/default.tap.gz",
+        "bytes": 367413,
+        "sha256": "be839cac85b161aad6d68020f005fc2c80b4b4aa4f73e579b108fe6ca8b6a1d8"
+      },
+      "default-monitor.json": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/default-monitor.json.gz",
+        "bytes": 36567,
+        "sha256": "e575e3c9ac6887fe736f845a97e833b79c28a9d99bac0578fc7b43059dc9e5a4"
+      },
+      "default-summary.json": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/default-summary.json.gz",
+        "bytes": 1967,
+        "sha256": "61fa345b22c473edf453bd0226be99cd2e55660496ae1213b0d8344b5fe65196"
+      },
+      "checkout.tap": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/checkout.tap.gz",
+        "bytes": 292,
+        "sha256": "c67b15d285a3c8181d05c79eccaa4d98cbc07dfaf7e4f5e341fab575ae542208"
+      },
+      "checkout-summary.json": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/checkout-summary.json.gz",
+        "bytes": 8212,
+        "sha256": "70dd11b31b51c390d1e3eb8b9f7b635df189ba6a0342250949fe27c3cc76b407"
+      },
+      "checkout-monitor.json": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/checkout-monitor.json.gz",
+        "bytes": 1020,
+        "sha256": "c28c3bed10efb768dd1909c77766445a861f0f4af8547fca6f4e40cca0edd906"
+      }
+    },
+    "optIns": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/opt-in-proof.json",
+      "bytes": 17559,
+      "sha256": "8077f641227447a6194cf11ba87de7611e22f6a5b1584886aec5b4c45e9f8589"
+    },
+    "retiredOptInActors": 230,
+    "removedOptInRoots": 4
+  },
+  "build": {
+    "outputs": 208,
+    "matches": true,
+    "receipt": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/reproducible-build.json",
+      "bytes": 44526,
+      "sha256": "9c7bba8355d48b494f9c5d070c241fc1333693dac9f8628b67be8d5841d1005a"
+    },
+    "typecheck": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/typescript.json",
+      "bytes": 407,
+      "sha256": "b757ac5a1089a289dda459b836916bd87e7e08deb78e67b533c574df3349ab5e"
+    },
+    "monitor": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/build-supervisor.json",
+      "bytes": 9363,
+      "sha256": "7862182b56b63738b9a9abcf233eb3d2814dd53d574b055c85bce45367df92a0"
+    }
+  },
+  "package": {
+    "sourceCandidate": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/signed-runtime-package.json",
+      "bytes": 5326,
+      "sha256": "7304ea6015377ecd6732821822c7f98fbf11b0ebc90cd0aef4dd0ca4a1e8b848"
+    },
+    "matched": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/build-to-signed-package.json",
+      "bytes": 47485,
+      "sha256": "5012b701aa9bf9405f35406aeddcc94a6a79a155811c23798d76947e5bead804"
+    },
+    "notices": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/notices.json",
+      "bytes": 34004,
+      "sha256": "b4d95731c53c7f32cc7af54910f98aad739bcea101092b577ccb6b6023fc28f2"
+    },
+    "monitor": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/package-supervisor.json",
+      "bytes": 1926,
+      "sha256": "287878ff717f7d50d41a6029f9ee29c9f4694de76eef36883edc99fc5ba1418d"
+    },
+    "verifiedNoticePaths": 51
+  },
+  "matrix": {
+    "candidate": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/matrix-package.json",
+      "bytes": 3046,
+      "sha256": "445f51de00245cef8b69899b4be0a8aaa30180587c01249251db485d8f8e6b89"
+    },
+    "preparationMonitor": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/matrix-prepare-supervisor.json",
+      "bytes": 2154,
+      "sha256": "2ca77bd4b5491362458d4ce753577662beedaea8230bf6fdcf6c475c21848b83"
+    },
+    "firstBinding": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/matrix-refused-binder.json",
+      "bytes": 2124,
+      "sha256": "6b0904457c7e2926075bb8eaa3a55e71cbaf5e3ba6cb5da274c5be0261377751"
+    },
+    "correctedWorkerBinding": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/matrix-worker-rebind.json",
+      "bytes": 2192,
+      "sha256": "9cf441d3f91b520b050429e6011aa981cf31f11f4b74e794db89cc11d6373984"
+    },
+    "correctedMonitor": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/matrix-verified-binder.json",
+      "bytes": 2037,
+      "sha256": "1151b55a20485f3dba4d15e35b02daf077803cd73e2b57b532ea38403990ee73"
+    },
+    "initialPlan": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-source-verification/evidence/matrix-prepared-plan.json",
+      "bytes": 10807,
+      "sha256": "d34be432a457b7ca0b7686ffd2c7a7efec5be86fd2a48f9b9b8f5429b506cc50"
+    },
+    "scenarios": 15,
+    "appLaunched": false
+  },
+  "currentInstalledAcceptance": false,
+  "releaseSigningAccepted": false,
+  "liveProviderVerified": false,
+  "wholeGoalComplete": false
+}

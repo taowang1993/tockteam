@@ -1,0 +1,26 @@
+{
+  "core": {
+    "receipt": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/run-launcher-53b6-opt-in-core-5AgLhd/session.json",
+    "receiptSha": "71ded1371d429efbb5fa2d26eee7f9e3a1418d62df221cc30758bbc987ed8fc7",
+    "originalExit": 0,
+    "actors": 81
+  },
+  "local": {
+    "receipt": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/run-launcher-53b6-opt-in-local-IFhQlX/session.json",
+    "receiptSha": "c25b5fa5fd1c538e9e3b3fb686905a3aa219ea64a7951d6d7083452794cceda8",
+    "originalExit": 0,
+    "actors": 98
+  },
+  "artwork": {
+    "receipt": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/run-launcher-53b6-opt-in-artwork-MjsORa/session.json",
+    "receiptSha": "ce3e5f0d585407d214cfef8b2e116798a5c8eb10190a314e908ddbea145ece3f",
+    "originalExit": 0,
+    "actors": 39
+  },
+  "bundled": {
+    "receipt": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/run-launcher-53b6-opt-in-bundled-u4bGdc/session.json",
+    "receiptSha": "986b06ce7966a55f83245d5cba5f35ede2a0da602c96e9878568ef792e2865dc",
+    "originalExit": 0,
+    "actors": 12
+  }
+}

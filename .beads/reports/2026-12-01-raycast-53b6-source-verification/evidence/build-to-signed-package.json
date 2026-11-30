@@ -1,0 +1,1108 @@
+{
+  "schema": "tockteam-current-build-to-signed-package-readback/v1",
+  "candidate": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "package": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/signed-runtime-package.json",
+    "bytes": 5326,
+    "sha256": "7304ea6015377ecd6732821822c7f98fbf11b0ebc90cd0aef4dd0ca4a1e8b848"
+  },
+  "build": {
+    "path": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/accepted-build.json",
+    "bytes": 44526,
+    "sha256": "9c7bba8355d48b494f9c5d070c241fc1333693dac9f8628b67be8d5841d1005a"
+  },
+  "verifiedDirectBuildBytes": 149,
+  "noticeInventorySourcePathOnly": 1,
+  "extraResourcesVerified": [
+    {
+      "input": "dist/tockteam.js",
+      "installed": "Contents/Resources/lib/tockteam/cli.js",
+      "sha256": "ffb8165d819892896ed2ee5c7e2115538d577f671bccb4731578cb435338f4b7",
+      "bytes": 39590
+    },
+    {
+      "input": "dist/release-package.json",
+      "installed": "Contents/Resources/lib/tockteam/package.json",
+      "sha256": "7e17fd012ccfcbbdcd1f5a6cf69f9db83679bdc52b18a7cd1a21a3d8512f4fac",
+      "bytes": 11121
+    },
+    {
+      "input": "bin/tockteam",
+      "installed": "Contents/Resources/bin/tockteam",
+      "sha256": "34e63b7fabfa11015975d00252af8b87a362b35618f9f4f01d104affd8f9c133",
+      "bytes": 859
+    },
+    {
+      "input": "bin/tockteam.cmd",
+      "installed": "Contents/Resources/bin/tockteam.cmd",
+      "sha256": "c6422edba878b8fe0bea4d55d92ea65b62549a0da7246c67004434ebab4fc961",
+      "bytes": 563
+    }
+  ],
+  "rootNoticesVerified": [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "buildMemberProof": [
+    {
+      "member": "dist/launcher-assets/appearance-switcher-dark.png",
+      "mode": "byte-identical",
+      "build": "0918bc78b8742066d8afbe522e3c47159aadcee50902ce8b39e6b76e94b9bb25",
+      "signed": "0918bc78b8742066d8afbe522e3c47159aadcee50902ce8b39e6b76e94b9bb25",
+      "bytes": 61008
+    },
+    {
+      "member": "dist/launcher-assets/appearance-switcher-light.png",
+      "mode": "byte-identical",
+      "build": "e7642a2d2364376291691734f3b12449c613134e43fbf2de50f525a015376ced",
+      "signed": "e7642a2d2364376291691734f3b12449c613134e43fbf2de50f525a015376ced",
+      "bytes": 91898
+    },
+    {
+      "member": "dist/launcher-assets/application-linux-generic.png",
+      "mode": "byte-identical",
+      "build": "954a84019db2c87f0c3465aa564e4b6ed6167a7b1765ec866cbd4bacafb7e892",
+      "signed": "954a84019db2c87f0c3465aa564e4b6ed6167a7b1765ec866cbd4bacafb7e892",
+      "bytes": 1085
+    },
+    {
+      "member": "dist/launcher-assets/application-linux.png",
+      "mode": "byte-identical",
+      "build": "9571f48a26daa759c4243e28d1a427cfd459564d2a26e576b551d987be50d37f",
+      "signed": "9571f48a26daa759c4243e28d1a427cfd459564d2a26e576b551d987be50d37f",
+      "bytes": 6362
+    },
+    {
+      "member": "dist/launcher-assets/application-macos-generic.png",
+      "mode": "byte-identical",
+      "build": "8eaae03ecc49a1aa393cd5b256bae52a86a0a63ba16c3fa5ac32063bfd320b2b",
+      "signed": "8eaae03ecc49a1aa393cd5b256bae52a86a0a63ba16c3fa5ac32063bfd320b2b",
+      "bytes": 5879
+    },
+    {
+      "member": "dist/launcher-assets/application-macos.png",
+      "mode": "byte-identical",
+      "build": "da0027a559a037e662b38a8ede779b6a2e31bd4ac1bce7fceca0c8ea62a512cb",
+      "signed": "da0027a559a037e662b38a8ede779b6a2e31bd4ac1bce7fceca0c8ea62a512cb",
+      "bytes": 722220
+    },
+    {
+      "member": "dist/launcher-assets/application-windows-dark.png",
+      "mode": "byte-identical",
+      "build": "454a47d635d60ebbab44344ba66450cf52346e823ca76ca31bcbda0997eda5fa",
+      "signed": "454a47d635d60ebbab44344ba66450cf52346e823ca76ca31bcbda0997eda5fa",
+      "bytes": 1141
+    },
+    {
+      "member": "dist/launcher-assets/application-windows-generic.png",
+      "mode": "byte-identical",
+      "build": "000068955c67ab474df5b258a01a60f3bba2919d3c17326cade34a358a4912cc",
+      "signed": "000068955c67ab474df5b258a01a60f3bba2919d3c17326cade34a358a4912cc",
+      "bytes": 1600
+    },
+    {
+      "member": "dist/launcher-assets/application-windows-light.png",
+      "mode": "byte-identical",
+      "build": "ac3070b1ded77ae1dadc4f5aed1714128fab73f9a380a92c41b40329d3b3d4d2",
+      "signed": "ac3070b1ded77ae1dadc4f5aed1714128fab73f9a380a92c41b40329d3b3d4d2",
+      "bytes": 1319
+    },
+    {
+      "member": "dist/launcher-assets/base64-conversion.png",
+      "mode": "byte-identical",
+      "build": "4ec2ab60efec30d53dd04b48038dc5bfc97eee7c9e92c3c0fb6d1d8612a769a8",
+      "signed": "4ec2ab60efec30d53dd04b48038dc5bfc97eee7c9e92c3c0fb6d1d8612a769a8",
+      "bytes": 36549
+    },
+    {
+      "member": "dist/launcher-assets/browser-arc.png",
+      "mode": "byte-identical",
+      "build": "c8e0daa8bab62d9f71c00cf0637ec2ab557862bbab7c8d9859dce04bc095e755",
+      "signed": "c8e0daa8bab62d9f71c00cf0637ec2ab557862bbab7c8d9859dce04bc095e755",
+      "bytes": 279969
+    },
+    {
+      "member": "dist/launcher-assets/browser-bookmarks.png",
+      "mode": "byte-identical",
+      "build": "c2075df1fcf0e4e7e886e46ddd445e3c04b889dda20f5aca2566f7de0863a354",
+      "signed": "c2075df1fcf0e4e7e886e46ddd445e3c04b889dda20f5aca2566f7de0863a354",
+      "bytes": 8245
+    },
+    {
+      "member": "dist/launcher-assets/browser-brave-browser.png",
+      "mode": "byte-identical",
+      "build": "ba9f99c1a35042f3b20e365e477d2cf5da72feed28ff3e735f54940ffd47643c",
+      "signed": "ba9f99c1a35042f3b20e365e477d2cf5da72feed28ff3e735f54940ffd47643c",
+      "bytes": 252588
+    },
+    {
+      "member": "dist/launcher-assets/browser-firefox.png",
+      "mode": "byte-identical",
+      "build": "28651899a25e6665e1bd65ccf7a5302417a2822dc658263c12d57c9a247d51aa",
+      "signed": "28651899a25e6665e1bd65ccf7a5302417a2822dc658263c12d57c9a247d51aa",
+      "bytes": 453633
+    },
+    {
+      "member": "dist/launcher-assets/browser-google-chrome.png",
+      "mode": "byte-identical",
+      "build": "68e998cddd32341a776e2fb5e0c2ad26748594cf44cd3635ccc2974f0d84ba27",
+      "signed": "68e998cddd32341a776e2fb5e0c2ad26748594cf44cd3635ccc2974f0d84ba27",
+      "bytes": 595882
+    },
+    {
+      "member": "dist/launcher-assets/browser-microsoft-edge.png",
+      "mode": "byte-identical",
+      "build": "a94a9d74adf95e9bdab3b19c13de497d525aa5d85743f8a98e885d3934010e94",
+      "signed": "a94a9d74adf95e9bdab3b19c13de497d525aa5d85743f8a98e885d3934010e94",
+      "bytes": 438734
+    },
+    {
+      "member": "dist/launcher-assets/browser-yandex.svg",
+      "mode": "byte-identical",
+      "build": "29afe7aba01ff139dde1c22db8dad0300a5a8b6fea1c26e90bc3b20a3ac888b4",
+      "signed": "29afe7aba01ff139dde1c22db8dad0300a5a8b6fea1c26e90bc3b20a3ac888b4",
+      "bytes": 598
+    },
+    {
+      "member": "dist/launcher-assets/browser-zen.png",
+      "mode": "byte-identical",
+      "build": "e6893025a3f607b3d12b0c5abf8c36b643e453731886d97d0933358fc11fd2c9",
+      "signed": "e6893025a3f607b3d12b0c5abf8c36b643e453731886d97d0933358fc11fd2c9",
+      "bytes": 117385
+    },
+    {
+      "member": "dist/launcher-assets/calculator.png",
+      "mode": "byte-identical",
+      "build": "e0a078797184e5ebc584d305cefd201f83e7c3ea41383fbe1cdf5de668cd9391",
+      "signed": "e0a078797184e5ebc584d305cefd201f83e7c3ea41383fbe1cdf5de668cd9391",
+      "bytes": 20266
+    },
+    {
+      "member": "dist/launcher-assets/color-converter.png",
+      "mode": "byte-identical",
+      "build": "ae6d518c491a2451ff714c3d7329725db258d2d8bec861a9c0adde669e81bfd0",
+      "signed": "ae6d518c491a2451ff714c3d7329725db258d2d8bec861a9c0adde669e81bfd0",
+      "bytes": 2014
+    },
+    {
+      "member": "dist/launcher-assets/control-panel.png",
+      "mode": "byte-identical",
+      "build": "6581a2084b71e7b65efb9665cd70469fe1cc237dc3c41a9d1c960ee2ce14accb",
+      "signed": "6581a2084b71e7b65efb9665cd70469fe1cc237dc3c41a9d1c960ee2ce14accb",
+      "bytes": 6555
+    },
+    {
+      "member": "dist/launcher-assets/currency-conversion.png",
+      "mode": "byte-identical",
+      "build": "6a87b37bf251565739e90a82614cd01838a84038866834cfcc432e2d3c7a3316",
+      "signed": "6a87b37bf251565739e90a82614cd01838a84038866834cfcc432e2d3c7a3316",
+      "bytes": 18669
+    },
+    {
+      "member": "dist/launcher-assets/custom-web-search.svg",
+      "mode": "byte-identical",
+      "build": "b7ce4cc6685aaf4f0b8e6ec3420d2f9d36a48af0acc721181010cdb0c06518e3",
+      "signed": "b7ce4cc6685aaf4f0b8e6ec3420d2f9d36a48af0acc721181010cdb0c06518e3",
+      "bytes": 3429
+    },
+    {
+      "member": "dist/launcher-assets/deepl-translator.svg",
+      "mode": "byte-identical",
+      "build": "b36e136107ca67812c0dc9265afd95951bde1ef9cc4736ff980a8ac0bccf496f",
+      "signed": "b36e136107ca67812c0dc9265afd95951bde1ef9cc4736ff980a8ac0bccf496f",
+      "bytes": 1629
+    },
+    {
+      "member": "dist/launcher-assets/file-search-folder.png",
+      "mode": "byte-identical",
+      "build": "61dbce43d87a5af31a9aba8e9f78079dd171103ac8e2c0110819445b0e090fe3",
+      "signed": "61dbce43d87a5af31a9aba8e9f78079dd171103ac8e2c0110819445b0e090fe3",
+      "bytes": 699984
+    },
+    {
+      "member": "dist/launcher-assets/jetbrains-toolbox.png",
+      "mode": "byte-identical",
+      "build": "4793800c7cd1b793aac93b33e6a38c1a18e0008ebeecaf04c9a8b838f632c1b5",
+      "signed": "4793800c7cd1b793aac93b33e6a38c1a18e0008ebeecaf04c9a8b838f632c1b5",
+      "bytes": 16092
+    },
+    {
+      "member": "dist/launcher-assets/password-generator.png",
+      "mode": "byte-identical",
+      "build": "8d317883865b625a35b50d1e1150afec2a2cf8392584e482aa5d09117f7aa9ca",
+      "signed": "8d317883865b625a35b50d1e1150afec2a2cf8392584e482aa5d09117f7aa9ca",
+      "bytes": 629371
+    },
+    {
+      "member": "dist/launcher-assets/quick-formatter.png",
+      "mode": "byte-identical",
+      "build": "5e1e438c834c0b37afc0106a47b7315d6090f089d5c10d271315c243c2d0c186",
+      "signed": "5e1e438c834c0b37afc0106a47b7315d6090f089d5c10d271315c243c2d0c186",
+      "bytes": 611637
+    },
+    {
+      "member": "dist/launcher-assets/rowland-texteditor.png",
+      "mode": "byte-identical",
+      "build": "cb6bdcd60962680bb35be8db49469162951e1e5091d013b6dc11b149bd10700f",
+      "signed": "cb6bdcd60962680bb35be8db49469162951e1e5091d013b6dc11b149bd10700f",
+      "bytes": 217948
+    },
+    {
+      "member": "dist/launcher-assets/simple-file-search-linux.png",
+      "mode": "byte-identical",
+      "build": "ffd2b70c988295be38a2e507380c9c8328c9aad44870d2e12ff77b76e64200e7",
+      "signed": "ffd2b70c988295be38a2e507380c9c8328c9aad44870d2e12ff77b76e64200e7",
+      "bytes": 564
+    },
+    {
+      "member": "dist/launcher-assets/simple-file-search-macos.png",
+      "mode": "byte-identical",
+      "build": "59f8ff6242b8d79e6e8dba650ab1c7b0c55122472fb3e39ad4b56a21d4c0060a",
+      "signed": "59f8ff6242b8d79e6e8dba650ab1c7b0c55122472fb3e39ad4b56a21d4c0060a",
+      "bytes": 698145
+    },
+    {
+      "member": "dist/launcher-assets/simple-file-search-windows.ico",
+      "mode": "byte-identical",
+      "build": "d9b23fb20914aa0eb49de9df379c1628934bf0d77d274f0ba5391cfd4e596f2b",
+      "signed": "d9b23fb20914aa0eb49de9df379c1628934bf0d77d274f0ba5391cfd4e596f2b",
+      "bytes": 16958
+    },
+    {
+      "member": "dist/launcher-assets/simple-file-search.png",
+      "mode": "byte-identical",
+      "build": "dc608686196c635d1fe0b55adb4e09f54fa5b1b238c839aa180dcb5d89c26f2f",
+      "signed": "dc608686196c635d1fe0b55adb4e09f54fa5b1b238c839aa180dcb5d89c26f2f",
+      "bytes": 1504
+    },
+    {
+      "member": "dist/launcher-assets/system-command-linux.png",
+      "mode": "byte-identical",
+      "build": "39242bd103fa6dc422affb7cb40a7f864a533f6b94ba2e8bb595f867141d2ac9",
+      "signed": "39242bd103fa6dc422affb7cb40a7f864a533f6b94ba2e8bb595f867141d2ac9",
+      "bytes": 2260
+    },
+    {
+      "member": "dist/launcher-assets/system-command-macos-lock-dark.png",
+      "mode": "byte-identical",
+      "build": "efd9efa69b3b1f1e2ae4db45ae1586c983b4681b935b34c283fa5273a2ca4fab",
+      "signed": "efd9efa69b3b1f1e2ae4db45ae1586c983b4681b935b34c283fa5273a2ca4fab",
+      "bytes": 782
+    },
+    {
+      "member": "dist/launcher-assets/system-command-macos-lock-light.png",
+      "mode": "byte-identical",
+      "build": "863b8ecbf73cd9714760d5ad1dd4f66e9997adb329b2c3ce8a37ae583433ef2f",
+      "signed": "863b8ecbf73cd9714760d5ad1dd4f66e9997adb329b2c3ce8a37ae583433ef2f",
+      "bytes": 748
+    },
+    {
+      "member": "dist/launcher-assets/system-command-macos-logout-dark.png",
+      "mode": "byte-identical",
+      "build": "aa9649088899592199b11ce7af7c6b6f8cbacf9e49bd0f9a05acc8e7f66cd1d0",
+      "signed": "aa9649088899592199b11ce7af7c6b6f8cbacf9e49bd0f9a05acc8e7f66cd1d0",
+      "bytes": 802
+    },
+    {
+      "member": "dist/launcher-assets/system-command-macos-logout-light.png",
+      "mode": "byte-identical",
+      "build": "7d0c0edbcfd0f0bb6c57b8975fafa9869b69a9e4e9cf049d70573729593c3413",
+      "signed": "7d0c0edbcfd0f0bb6c57b8975fafa9869b69a9e4e9cf049d70573729593c3413",
+      "bytes": 761
+    },
+    {
+      "member": "dist/launcher-assets/system-command-macos-restart-dark.png",
+      "mode": "byte-identical",
+      "build": "af66662b5c3c691770e78f348071d858f0cc760e1d594ff8851f2fe950d63506",
+      "signed": "af66662b5c3c691770e78f348071d858f0cc760e1d594ff8851f2fe950d63506",
+      "bytes": 718
+    },
+    {
+      "member": "dist/launcher-assets/system-command-macos-restart-light.png",
+      "mode": "byte-identical",
+      "build": "e316a3aa47881d8efc51f13e9fb9a1143e86ac0d9edb2cd18ef6332cdd9cd488",
+      "signed": "e316a3aa47881d8efc51f13e9fb9a1143e86ac0d9edb2cd18ef6332cdd9cd488",
+      "bytes": 697
+    },
+    {
+      "member": "dist/launcher-assets/system-command-macos-shutdown-dark.png",
+      "mode": "byte-identical",
+      "build": "c035bcba9ac55fe61b7b6ec2a9f7a87b64461de596390279ad9e1180c7be07aa",
+      "signed": "c035bcba9ac55fe61b7b6ec2a9f7a87b64461de596390279ad9e1180c7be07aa",
+      "bytes": 730
+    },
+    {
+      "member": "dist/launcher-assets/system-command-macos-shutdown-light.png",
+      "mode": "byte-identical",
+      "build": "0325906ab4d6019f5cb56c8fa08cbcdef514b06c040cbf2e1ae5a11eba32ebe9",
+      "signed": "0325906ab4d6019f5cb56c8fa08cbcdef514b06c040cbf2e1ae5a11eba32ebe9",
+      "bytes": 731
+    },
+    {
+      "member": "dist/launcher-assets/system-command-macos-sleep-dark.png",
+      "mode": "byte-identical",
+      "build": "1fd624e2ab370a896bd9bc21a777a219f1a4c92295157eee65ecf735dbf9c96b",
+      "signed": "1fd624e2ab370a896bd9bc21a777a219f1a4c92295157eee65ecf735dbf9c96b",
+      "bytes": 779
+    },
+    {
+      "member": "dist/launcher-assets/system-command-macos-sleep-light.png",
+      "mode": "byte-identical",
+      "build": "38914903ea6fd4419492c1e840b0eab4a0b4ed83be8e0d5cac2f50d034e6bac9",
+      "signed": "38914903ea6fd4419492c1e840b0eab4a0b4ed83be8e0d5cac2f50d034e6bac9",
+      "bytes": 768
+    },
+    {
+      "member": "dist/launcher-assets/system-command-macos.png",
+      "mode": "byte-identical",
+      "build": "c37f0fc743564b621263fcaf937ed97f5fcc5e9329ad31c49c438e7c8c0219e9",
+      "signed": "c37f0fc743564b621263fcaf937ed97f5fcc5e9329ad31c49c438e7c8c0219e9",
+      "bytes": 604806
+    },
+    {
+      "member": "dist/launcher-assets/system-command-trash.png",
+      "mode": "byte-identical",
+      "build": "e9970c694b14eb163c975f430899500ce863cc4d617294baf7e05ff78447df20",
+      "signed": "e9970c694b14eb163c975f430899500ce863cc4d617294baf7e05ff78447df20",
+      "bytes": 235284
+    },
+    {
+      "member": "dist/launcher-assets/system-command-windows.png",
+      "mode": "byte-identical",
+      "build": "41a80a39d7ea42f606b5cc1de9f133e03147a357360c8bcf8952a1d55d0dbd10",
+      "signed": "41a80a39d7ea42f606b5cc1de9f133e03147a357360c8bcf8952a1d55d0dbd10",
+      "bytes": 11279
+    },
+    {
+      "member": "dist/launcher-assets/system-settings-macos.png",
+      "mode": "byte-identical",
+      "build": "c37f0fc743564b621263fcaf937ed97f5fcc5e9329ad31c49c438e7c8c0219e9",
+      "signed": "c37f0fc743564b621263fcaf937ed97f5fcc5e9329ad31c49c438e7c8c0219e9",
+      "bytes": 604806
+    },
+    {
+      "member": "dist/launcher-assets/system-settings-windows.png",
+      "mode": "byte-identical",
+      "build": "41a80a39d7ea42f606b5cc1de9f133e03147a357360c8bcf8952a1d55d0dbd10",
+      "signed": "41a80a39d7ea42f606b5cc1de9f133e03147a357360c8bcf8952a1d55d0dbd10",
+      "bytes": 11279
+    },
+    {
+      "member": "dist/launcher-assets/terminal-command-prompt.png",
+      "mode": "byte-identical",
+      "build": "9daa6c7d9a1237dd77c267ef9cc54b1ac0513cf5f8b3b1fbd99da402eca7c1e4",
+      "signed": "9daa6c7d9a1237dd77c267ef9cc54b1ac0513cf5f8b3b1fbd99da402eca7c1e4",
+      "bytes": 626
+    },
+    {
+      "member": "dist/launcher-assets/terminal-iterm.png",
+      "mode": "byte-identical",
+      "build": "c7358e53c5756539d9d35379d8733f44e08ebbb598cee730083d2fb0613b0b9a",
+      "signed": "c7358e53c5756539d9d35379d8733f44e08ebbb598cee730083d2fb0613b0b9a",
+      "bytes": 134888
+    },
+    {
+      "member": "dist/launcher-assets/terminal-macos.png",
+      "mode": "byte-identical",
+      "build": "95ee8153a87c68f3a4a432b94c0a24a8a77961905bd049e0b7242f83be67385e",
+      "signed": "95ee8153a87c68f3a4a432b94c0a24a8a77961905bd049e0b7242f83be67385e",
+      "bytes": 72510
+    },
+    {
+      "member": "dist/launcher-assets/terminal-powershell-core.svg",
+      "mode": "byte-identical",
+      "build": "5998c6d08f3076521328a39a856ca381cdc5b5935892dd62c0557fa230e28fa8",
+      "signed": "5998c6d08f3076521328a39a856ca381cdc5b5935892dd62c0557fa230e28fa8",
+      "bytes": 5735
+    },
+    {
+      "member": "dist/launcher-assets/terminal-powershell.png",
+      "mode": "byte-identical",
+      "build": "dac022e145d0c63c53908fd4cd07a6bb1ceba3149c0a9b6aa8761928e1297fe2",
+      "signed": "dac022e145d0c63c53908fd4cd07a6bb1ceba3149c0a9b6aa8761928e1297fe2",
+      "bytes": 1166
+    },
+    {
+      "member": "dist/launcher-assets/terminal-windows.png",
+      "mode": "byte-identical",
+      "build": "d55cfcdce8e000ec4e4490ef487b147d63d2c1ed8d063f8d01e7ffecaaf450ac",
+      "signed": "d55cfcdce8e000ec4e4490ef487b147d63d2c1ed8d063f8d01e7ffecaaf450ac",
+      "bytes": 4842
+    },
+    {
+      "member": "dist/launcher-assets/terminal-wsl.png",
+      "mode": "byte-identical",
+      "build": "8974f977ee2bb8b72917c0361a1eab77e20580e41d072efeff3f2d8a5757e0e0",
+      "signed": "8974f977ee2bb8b72917c0361a1eab77e20580e41d072efeff3f2d8a5757e0e0",
+      "bytes": 20638
+    },
+    {
+      "member": "dist/launcher-assets/tockteam-logo.svg",
+      "mode": "byte-identical",
+      "build": "c593fe5f67b9dfa41bc95370f025e2a7947d19954f2686a2526092f8e6400dfb",
+      "signed": "c593fe5f67b9dfa41bc95370f025e2a7947d19954f2686a2526092f8e6400dfb",
+      "bytes": 2580
+    },
+    {
+      "member": "dist/launcher-assets/ueli-command-dark.png",
+      "mode": "byte-identical",
+      "build": "3c62491065bec9cee765ebc238b6ae1546ebfd6288e0cf3ba642a4964b82979b",
+      "signed": "3c62491065bec9cee765ebc238b6ae1546ebfd6288e0cf3ba642a4964b82979b",
+      "bytes": 419084
+    },
+    {
+      "member": "dist/launcher-assets/ueli-command-light.png",
+      "mode": "byte-identical",
+      "build": "35c0b53a23b9ae22aebbc011b3f1e939be37d2a02c1db404320c41d5ff320aa9",
+      "signed": "35c0b53a23b9ae22aebbc011b3f1e939be37d2a02c1db404320c41d5ff320aa9",
+      "bytes": 398132
+    },
+    {
+      "member": "dist/launcher-assets/uuid-generator.png",
+      "mode": "byte-identical",
+      "build": "2a4b0aef1d383d3927c431031290b7f6cc6c9993aa6ca600e6459b51f4e5de75",
+      "signed": "2a4b0aef1d383d3927c431031290b7f6cc6c9993aa6ca600e6459b51f4e5de75",
+      "bytes": 18674
+    },
+    {
+      "member": "dist/launcher-assets/vscode-file.png",
+      "mode": "byte-identical",
+      "build": "954a84019db2c87f0c3465aa564e4b6ed6167a7b1765ec866cbd4bacafb7e892",
+      "signed": "954a84019db2c87f0c3465aa564e4b6ed6167a7b1765ec866cbd4bacafb7e892",
+      "bytes": 1085
+    },
+    {
+      "member": "dist/launcher-assets/vscode.png",
+      "mode": "byte-identical",
+      "build": "7ac29e00cd66e549acc2ea6a99a813f92cb23a6d165293be6959845670f0c5a4",
+      "signed": "7ac29e00cd66e549acc2ea6a99a813f92cb23a6d165293be6959845670f0c5a4",
+      "bytes": 114937
+    },
+    {
+      "member": "dist/launcher-assets/web-search-duckduckgo.svg",
+      "mode": "byte-identical",
+      "build": "a552810b288ab1511f5ad547957de90d44b4245c364b60a2a90a437532e16f21",
+      "signed": "a552810b288ab1511f5ad547957de90d44b4245c364b60a2a90a437532e16f21",
+      "bytes": 4468
+    },
+    {
+      "member": "dist/launcher-assets/web-search-google.png",
+      "mode": "byte-identical",
+      "build": "e2087f585c3b213ba537a56c8bc8e6134c69d6fa1a5728d306df56d697b4e7ab",
+      "signed": "e2087f585c3b213ba537a56c8bc8e6134c69d6fa1a5728d306df56d697b4e7ab",
+      "bytes": 16590
+    },
+    {
+      "member": "dist/launcher-assets/web-search.png",
+      "mode": "byte-identical",
+      "build": "37667bef690d961232b7d290de1cdac56f8f33e23d4a7a732b95de2a7de3218a",
+      "signed": "37667bef690d961232b7d290de1cdac56f8f33e23d4a7a732b95de2a7de3218a",
+      "bytes": 1126
+    },
+    {
+      "member": "dist/launcher-assets/workflow.png",
+      "mode": "byte-identical",
+      "build": "baaf4c6eb4f9bdf3f921986eedd5f5186582f5788a2685e765a1321bfc6a5507",
+      "signed": "baaf4c6eb4f9bdf3f921986eedd5f5186582f5788a2685e765a1321bfc6a5507",
+      "bytes": 6275
+    },
+    {
+      "member": "dist/launcher-preload.cjs",
+      "mode": "byte-identical",
+      "build": "9e2997a31845790e7a52fe478b610cdbdf7d31e8d45bad954390c4911cde6971",
+      "signed": "9e2997a31845790e7a52fe478b610cdbdf7d31e8d45bad954390c4911cde6971",
+      "bytes": 250180
+    },
+    {
+      "member": "dist/launcher-preload.cjs.map",
+      "mode": "byte-identical",
+      "build": "9aa35a726fbd73c9e55306eda37ee74106d58667f1a6ce90ef6c58acb6c3727a",
+      "signed": "9aa35a726fbd73c9e55306eda37ee74106d58667f1a6ce90ef6c58acb6c3727a",
+      "bytes": 513759
+    },
+    {
+      "member": "dist/launcher.css",
+      "mode": "byte-identical",
+      "build": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+      "signed": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+      "bytes": 1569346
+    },
+    {
+      "member": "dist/launcher.html",
+      "mode": "byte-identical",
+      "build": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+      "signed": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+      "bytes": 4232
+    },
+    {
+      "member": "dist/launcher.js",
+      "mode": "byte-identical",
+      "build": "d442ce63ea7ac60dc8fff155767804d6903e2f69eb07a4744ee54eaea9fa9bdf",
+      "signed": "d442ce63ea7ac60dc8fff155767804d6903e2f69eb07a4744ee54eaea9fa9bdf",
+      "bytes": 1185109
+    },
+    {
+      "member": "dist/launcher.js.map",
+      "mode": "byte-identical",
+      "build": "ac1983f24f770c54a79ed56121ffc73ab7f8e050eb08cc627974ad0065380157",
+      "signed": "ac1983f24f770c54a79ed56121ffc73ab7f8e050eb08cc627974ad0065380157",
+      "bytes": 2264279
+    },
+    {
+      "member": "dist/main.js",
+      "mode": "byte-identical",
+      "build": "4d344757505641f636cb3dca73b0663ecdf693b00ab43d3a2b7edcc082f187bd",
+      "signed": "4d344757505641f636cb3dca73b0663ecdf693b00ab43d3a2b7edcc082f187bd",
+      "bytes": 4540140
+    },
+    {
+      "member": "dist/preload.cjs",
+      "mode": "byte-identical",
+      "build": "89a08da694448b83c70e4bd7e883a69242adfb100d56122e6569a2cff687758a",
+      "signed": "89a08da694448b83c70e4bd7e883a69242adfb100d56122e6569a2cff687758a",
+      "bytes": 169054
+    },
+    {
+      "member": "dist/splash.html",
+      "mode": "byte-identical",
+      "build": "add105dc29bbe2081d5d7f316dd289ed77c9a14c465412de702988b9e4e0341d",
+      "signed": "add105dc29bbe2081d5d7f316dd289ed77c9a14c465412de702988b9e4e0341d",
+      "bytes": 1542616
+    },
+    {
+      "member": "dist/trusted-raycast-can-i-use/artifact.tar",
+      "mode": "byte-identical",
+      "build": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "signed": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "bytes": 5954048
+    },
+    {
+      "member": "dist/trusted-raycast-can-i-use/build.json",
+      "mode": "byte-identical",
+      "build": "a0348aad395b21f2fc2947d172fce352f4c2dcd8ad85d799747e18738bf99f87",
+      "signed": "a0348aad395b21f2fc2947d172fce352f4c2dcd8ad85d799747e18738bf99f87",
+      "bytes": 505
+    },
+    {
+      "member": "dist/trusted-raycast-can-i-use/can-i-use.png",
+      "mode": "byte-identical",
+      "build": "36b1fba0f3484e51162dcbbf633f74b3f1c4f9db8cae011a0f35611ce937a28d",
+      "signed": "36b1fba0f3484e51162dcbbf633f74b3f1c4f9db8cae011a0f35611ce937a28d",
+      "bytes": 280686
+    },
+    {
+      "member": "dist/trusted-raycast-can-i-use/child.mjs",
+      "mode": "byte-identical",
+      "build": "4fea1c5d7c96f95a6b63f2bca997297db478eab565af3faee75dc115d206d46f",
+      "signed": "4fea1c5d7c96f95a6b63f2bca997297db478eab565af3faee75dc115d206d46f",
+      "bytes": 269632
+    },
+    {
+      "member": "dist/trusted-raycast-can-i-use/resolution.mjs",
+      "mode": "byte-identical",
+      "build": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "signed": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "bytes": 662
+    },
+    {
+      "member": "dist/trusted-raycast-kaomoji/artifact.tar",
+      "mode": "byte-identical",
+      "build": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "signed": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "bytes": 5118976
+    },
+    {
+      "member": "dist/trusted-raycast-kaomoji/build.json",
+      "mode": "byte-identical",
+      "build": "796c5c7b0dfcf8214e97079cc45bf4852bdcdac488be74d8b0bd7f14f7c21bc5",
+      "signed": "796c5c7b0dfcf8214e97079cc45bf4852bdcdac488be74d8b0bd7f14f7c21bc5",
+      "bytes": 510
+    },
+    {
+      "member": "dist/trusted-raycast-kaomoji/child.mjs",
+      "mode": "byte-identical",
+      "build": "b75d6dcac1882146b3bdbd7f2b7004ce2c243b945f3e4857aec96325a0fa5fd9",
+      "signed": "b75d6dcac1882146b3bdbd7f2b7004ce2c243b945f3e4857aec96325a0fa5fd9",
+      "bytes": 342276
+    },
+    {
+      "member": "dist/trusted-raycast-kaomoji/kaomoji-search.png",
+      "mode": "byte-identical",
+      "build": "41f2f0414bcc83229765a249cee361391fb5f19c7ed2d941871a440b59694b88",
+      "signed": "41f2f0414bcc83229765a249cee361391fb5f19c7ed2d941871a440b59694b88",
+      "bytes": 11912
+    },
+    {
+      "member": "dist/trusted-raycast-kaomoji/resolution.mjs",
+      "mode": "byte-identical",
+      "build": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "signed": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "bytes": 662
+    },
+    {
+      "member": "dist/trusted-raycast/artifact.tar",
+      "mode": "byte-identical",
+      "build": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "signed": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "bytes": 9031680
+    },
+    {
+      "member": "dist/trusted-raycast/build.json",
+      "mode": "byte-identical",
+      "build": "30895ffbf116d4f212e2b6c2b175decd3afaecf8aaa1fec2cd56c6d1f4a2de35",
+      "signed": "30895ffbf116d4f212e2b6c2b175decd3afaecf8aaa1fec2cd56c6d1f4a2de35",
+      "bytes": 516
+    },
+    {
+      "member": "dist/trusted-raycast/child.mjs",
+      "mode": "byte-identical",
+      "build": "a9ba4868337feebc409c52f86a5b1c163880665071a8fa0c9e452e58058dacb4",
+      "signed": "a9ba4868337feebc409c52f86a5b1c163880665071a8fa0c9e452e58058dacb4",
+      "bytes": 428079
+    },
+    {
+      "member": "dist/trusted-raycast/google-translate.png",
+      "mode": "byte-identical",
+      "build": "47a1286dede63a0e1f5593982ce6f1916ee9f0a350adfbfb9cbc74d2bc41a346",
+      "signed": "47a1286dede63a0e1f5593982ce6f1916ee9f0a350adfbfb9cbc74d2bc41a346",
+      "bytes": 51950
+    },
+    {
+      "member": "dist/trusted-raycast/resolution.mjs",
+      "mode": "byte-identical",
+      "build": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "signed": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "bytes": 662
+    },
+    {
+      "member": "dist/user-raycast-alert-preload.cjs",
+      "mode": "byte-identical",
+      "build": "a490c6e963892431740bdb8a237e3b60cebab37684a8b30a27699dc285bde6fa",
+      "signed": "a490c6e963892431740bdb8a237e3b60cebab37684a8b30a27699dc285bde6fa",
+      "bytes": 18873
+    },
+    {
+      "member": "dist/user-raycast-alert-preload.cjs.map",
+      "mode": "byte-identical",
+      "build": "10f41b0f2fac359f5d985b7866aa6a6b569ecd6b4bc5923553d58a16518618f5",
+      "signed": "10f41b0f2fac359f5d985b7866aa6a6b569ecd6b4bc5923553d58a16518618f5",
+      "bytes": 47863
+    },
+    {
+      "member": "dist/user-raycast/api.mjs",
+      "mode": "byte-identical",
+      "build": "0a408812b7a29a740460fd77b004b7ad8d3b4bf95ddfcdd3d404b90eccbbe6f9",
+      "signed": "0a408812b7a29a740460fd77b004b7ad8d3b4bf95ddfcdd3d404b90eccbbe6f9",
+      "bytes": 204219
+    },
+    {
+      "member": "dist/user-raycast/applications-helper",
+      "mode": "byte-identical",
+      "build": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2",
+      "signed": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2",
+      "bytes": 164944
+    },
+    {
+      "member": "dist/user-raycast/build-recovery-worker.mjs",
+      "mode": "byte-identical",
+      "build": "67dfc1b1986b5695ca4f924b9e6208146396d534801c2f6dd5fb3657d0d22f63",
+      "signed": "67dfc1b1986b5695ca4f924b9e6208146396d534801c2f6dd5fb3657d0d22f63",
+      "bytes": 83345
+    },
+    {
+      "member": "dist/user-raycast/build-storage-worker.mjs",
+      "mode": "byte-identical",
+      "build": "550d77198615786332be677164125c28b5426e1cc3548192a6943a4753282683",
+      "signed": "550d77198615786332be677164125c28b5426e1cc3548192a6943a4753282683",
+      "bytes": 66102
+    },
+    {
+      "member": "dist/user-raycast/child.mjs",
+      "mode": "byte-identical",
+      "build": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e",
+      "signed": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e",
+      "bytes": 785653
+    },
+    {
+      "member": "dist/user-raycast/clipboard-native.node",
+      "mode": "byte-identical",
+      "build": "9af0eea4a71847e0c03a9883e999971ccc6ff45d841f760af7d5ac7e82b104c8",
+      "signed": "9af0eea4a71847e0c03a9883e999971ccc6ff45d841f760af7d5ac7e82b104c8",
+      "bytes": 184952
+    },
+    {
+      "member": "dist/user-raycast/clipboard-preparer.mjs",
+      "mode": "byte-identical",
+      "build": "98dc15e6dd4cbf58766a2d1920dca25fe700473e3512175ca14a1049773b3f74",
+      "signed": "98dc15e6dd4cbf58766a2d1920dca25fe700473e3512175ca14a1049773b3f74",
+      "bytes": 1450
+    },
+    {
+      "member": "dist/user-raycast/file-dialog-native.node",
+      "mode": "byte-identical",
+      "build": "61a8aa5531017ae40398877ca601d8ea89f739808dfda8ccd2c76939acf3bff9",
+      "signed": "61a8aa5531017ae40398877ca601d8ea89f739808dfda8ccd2c76939acf3bff9",
+      "bytes": 108952
+    },
+    {
+      "member": "dist/user-raycast/menu-native.node",
+      "mode": "byte-identical",
+      "build": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+      "signed": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+      "bytes": 1448448
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/_nodable_entities.LICENSE",
+      "mode": "byte-identical",
+      "build": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911",
+      "signed": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911",
+      "bytes": 1381
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/character-entities@2.0.2.LICENSE",
+      "mode": "byte-identical",
+      "build": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "signed": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "bytes": 1099
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/color-convert@2.0.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+      "signed": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+      "bytes": 1087
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/color-name@1.1.4.LICENSE",
+      "mode": "byte-identical",
+      "build": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2",
+      "signed": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2",
+      "bytes": 1085
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/color-string@1.9.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10",
+      "signed": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10",
+      "bytes": 1082
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/color@4.2.3.LICENSE",
+      "mode": "byte-identical",
+      "build": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848",
+      "signed": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848",
+      "bytes": 1059
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/decode-named-character-reference@1.3.0.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/devlop@1.1.0.LICENSE",
+      "mode": "byte-identical",
+      "build": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62",
+      "signed": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62",
+      "bytes": 1099
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/fast-xml-builder.LICENSE",
+      "mode": "byte-identical",
+      "build": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07",
+      "signed": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07",
+      "bytes": 1077
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/fast-xml-parser.LICENSE",
+      "mode": "byte-identical",
+      "build": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745",
+      "signed": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745",
+      "bytes": 1073
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/inventory.json",
+      "mode": "source-path-rebase",
+      "build": "21fefd9ec9a71798f510760accd7c62709ac8dfdf16812215afeddebc14be020",
+      "signed": "00a602d04d1b677a2de689bdf2917db8e047674a7e0f7f799780cc99276e076d",
+      "bytes": 14778
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/is-arrayish@0.3.4.LICENSE",
+      "mode": "byte-identical",
+      "build": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1",
+      "signed": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1",
+      "bytes": 1077
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/longest-streak@3.1.0.LICENSE",
+      "mode": "byte-identical",
+      "build": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10",
+      "signed": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10",
+      "bytes": 1106
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/lucide.LICENSE",
+      "mode": "byte-identical",
+      "build": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+      "signed": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+      "bytes": 880
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/markdown-table@3.0.4.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/mdast-util-from-markdown@2.0.3.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/mdast-util-gfm-table@2.0.0.LICENSE",
+      "mode": "byte-identical",
+      "build": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+      "signed": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+      "bytes": 1099
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/mdast-util-phrasing@4.1.0.LICENSE",
+      "mode": "byte-identical",
+      "build": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7",
+      "signed": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7",
+      "bytes": 1150
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/mdast-util-to-markdown@2.1.2.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/mdast-util-to-string@4.0.0.LICENSE",
+      "mode": "byte-identical",
+      "build": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "signed": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "bytes": 1099
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-core-commonmark@2.0.3.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-extension-gfm-table@2.1.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-factory-destination@2.0.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-factory-label@2.0.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-factory-space@2.0.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-factory-title@2.0.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-factory-whitespace@2.0.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-util-character@2.1.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-util-chunked@2.0.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-util-classify-character@2.0.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-util-combine-extensions@2.0.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-util-decode-numeric-character-reference@2.0.2.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-util-decode-string@2.0.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-util-encode@2.0.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-util-html-tag-name@2.0.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-util-normalize-identifier@2.0.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-util-resolve-all@2.0.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-util-sanitize-uri@2.0.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark-util-subtokenize@2.1.0.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/micromark@4.0.2.LICENSE",
+      "mode": "byte-identical",
+      "build": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "signed": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/path-expression-matcher.LICENSE",
+      "mode": "byte-identical",
+      "build": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44",
+      "signed": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44",
+      "bytes": 1056
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/raycast-builtin-image-provenance.json",
+      "mode": "byte-identical",
+      "build": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+      "signed": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+      "bytes": 153847
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/simple-swizzle@0.2.4.LICENSE",
+      "mode": "byte-identical",
+      "build": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973",
+      "signed": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973",
+      "bytes": 1077
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/strnum.LICENSE",
+      "mode": "byte-identical",
+      "build": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2",
+      "signed": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2",
+      "bytes": 1077
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/unist-util-is@6.0.1.LICENSE",
+      "mode": "byte-identical",
+      "build": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05",
+      "signed": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05",
+      "bytes": 1099
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/unist-util-stringify-position@4.0.0.LICENSE",
+      "mode": "byte-identical",
+      "build": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "signed": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "bytes": 1099
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/unist-util-visit-parents@6.0.2.LICENSE",
+      "mode": "byte-identical",
+      "build": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "signed": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "bytes": 1099
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/unist-util-visit@5.1.0.LICENSE",
+      "mode": "byte-identical",
+      "build": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "signed": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "bytes": 1099
+    },
+    {
+      "member": "dist/user-raycast/third-party-notices/zwitch@2.0.4.LICENSE",
+      "mode": "byte-identical",
+      "build": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "signed": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "bytes": 1099
+    }
+  ],
+  "reusedStage": {
+    "schemaVersion": 1,
+    "sha256": "438ac59c9dc85fd59f5495a217cf0c895e56fa8e32990542947d7c0313e84f9e",
+    "files": 232813,
+    "directories": 40739,
+    "symlinks": 18831,
+    "bytes": 2626611401
+  },
+  "installedThisRun": false,
+  "fullReleaseAccepted": false
+}

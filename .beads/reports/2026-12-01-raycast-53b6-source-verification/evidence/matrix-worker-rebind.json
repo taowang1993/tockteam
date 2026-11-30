@@ -1,0 +1,45 @@
+{
+  "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "previousProduct": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "sourcePackage": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/signed-runtime-package.json",
+    "bytes": 5326,
+    "sha256": "7304ea6015377ecd6732821822c7f98fbf11b0ebc90cd0aef4dd0ca4a1e8b848"
+  },
+  "signedArchive": {
+    "bytes": 37356939,
+    "sha256": "f7d01637375f67c3464afcfa7ef09cfeb5624d7edf02fba7d0ccba8c158606ff"
+  },
+  "rows": [
+    {
+      "id": "google-translate",
+      "filename": "dist/trusted-raycast/child.mjs",
+      "previous": "2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd",
+      "current": "a9ba4868337feebc409c52f86a5b1c163880665071a8fa0c9e452e58058dacb4",
+      "artifact": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "resolution": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "generatedByteDifferenceOnlyRedirectMode": true,
+      "metadataChangesOnlyChildAndAttestation": true
+    },
+    {
+      "id": "kaomoji-search",
+      "filename": "dist/trusted-raycast-kaomoji/child.mjs",
+      "previous": "b2d1b15666bb20ac3a38242dbdcc42e2269a95b93440fa8206a50dce98cf9dc3",
+      "current": "b75d6dcac1882146b3bdbd7f2b7004ce2c243b945f3e4857aec96325a0fa5fd9",
+      "artifact": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "resolution": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "generatedByteDifferenceOnlyRedirectMode": true,
+      "metadataChangesOnlyChildAndAttestation": true
+    },
+    {
+      "id": "can-i-use",
+      "filename": "dist/trusted-raycast-can-i-use/child.mjs",
+      "previous": "8cbf55c5c9b345ce69fc94d41d7422d5846d24a7992d77a46673a9c9318f4110",
+      "current": "4fea1c5d7c96f95a6b63f2bca997297db478eab565af3faee75dc115d206d46f",
+      "artifact": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "resolution": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "generatedByteDifferenceOnlyRedirectMode": true,
+      "metadataChangesOnlyChildAndAttestation": true
+    }
+  ]
+}

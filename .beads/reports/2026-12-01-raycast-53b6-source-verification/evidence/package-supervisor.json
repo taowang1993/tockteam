@@ -1,0 +1,50 @@
+{
+  "phase": "launcher-53b6-current-package-readback",
+  "configDigest": "3e1fa4103d5f606b5e34b899da4a308a3f1ff0ead4127197160b8c0039e8bf9a",
+  "worker": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/run-file-release-checks.mjs",
+  "workerSha256": "655a382763f7a72b50cfdbf7d089a839ff75991376b5f6413558a6ff54290f3a",
+  "arguments": [],
+  "started": "2026-11-30T21:01:43.323Z",
+  "ended": "2026-11-30T21:01:46.114Z",
+  "folder": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/run-launcher-53b6-current-package-readback-VkHOFC",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-53b6-phase.noindex-IjExyQ",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 84615,
+      "ppid": 84605,
+      "pgid": 84615,
+      "start": "Tue Dec  1 05:01:43 2026",
+      "program": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 84632,
+      "ppid": 84615,
+      "pgid": 84615,
+      "start": "Tue Dec  1 05:01:43 2026",
+      "program": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 84650,
+      "ppid": 84632,
+      "pgid": 84615,
+      "start": "Tue Dec  1 05:01:43 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/run-launcher-53b6-current-package-readback-VkHOFC/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/run-launcher-53b6-current-package-readback-VkHOFC/stderr.log"
+}

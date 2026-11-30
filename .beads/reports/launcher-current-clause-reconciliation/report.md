@@ -44,6 +44,8 @@ The source revision 53b6e224 treats Linear revocation redirects as unconfirmed. 
 
 The private ad hoc candidate includes the Linear redirect fix. Its signed worker passed the loopback regression with the product manager. [Signed Test Package](../2026-12-01-raycast-linear-cleanup-redirect/signed-report.md)
 
+Source revision 53b6e224 passed 7,667 cases across the reconciled source runs, with 11 skips and three held files. Two full builds matched across 208 outputs, and the signed candidate retained 51 checked notice paths. Its inactive 15-scenario installed verification copy is prepared. [Current Source and Build](../2026-12-01-raycast-53b6-source-verification/report.md)
+
 ## Earlier Checkpoints
 
 The VS Code fixture’s application-list warning is produced by the installed-first-use guard. The exact signed Main route rejected the fixture request before invoking the application reader’s helper. The same route accepted an injected result for an ordinary current owner and refused retired and unrelated owners. Ordinary installed VS Code lookup remains outside this check. [Lookup Scope](../2026-11-25-raycast-current-installed-matrix/evidence/application-lookup-scope.json)
