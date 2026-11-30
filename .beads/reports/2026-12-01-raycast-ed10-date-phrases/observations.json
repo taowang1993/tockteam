@@ -1,0 +1,231 @@
+{
+  "phase": "signed-date-phrases-and-presets",
+  "workerProduct": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "managerSourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "candidate": {
+    "archivePath": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "member": "dist/launcher.js",
+    "bytes": 1185109,
+    "sha256": "d442ce63ea7ac60dc8fff155767804d6903e2f69eb07a4744ee54eaea9fa9bdf",
+    "unpacked": false
+  },
+  "browserTimeZone": "Asia/Shanghai",
+  "clock": "2028-01-31T02:35:15.123Z",
+  "signedReferenceMembers": [
+    {
+      "member": "dist/launcher.html",
+      "bytes": 4232,
+      "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+      "unpacked": false
+    },
+    {
+      "member": "dist/launcher.css",
+      "bytes": 1569346,
+      "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+      "unpacked": false
+    },
+    {
+      "member": "dist/launcher.js",
+      "bytes": 1185109,
+      "sha256": "d442ce63ea7ac60dc8fff155767804d6903e2f69eb07a4744ee54eaea9fa9bdf",
+      "unpacked": false
+    }
+  ],
+  "signedArchive": {
+    "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37356939,
+    "sha256": "09ff80d9671d9d49e1a1e6bad37cb6b73787e9877b44b5c885407ba65cfe6fbb",
+    "headerSha256": "52bb06e7ecfb8156952f67c3efe8216da281e63123f3cf77bb8d0df33653b4bf"
+  },
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/signed-package.json",
+    "sha256": "999dc461dd878150bfd512e638b8197c76f8c810b48bdb903c2e0d90cba8bcf9"
+  },
+  "workerMembers": [
+    {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+      "sha256": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  ],
+  "source": {
+    "count": 493,
+    "sha256": "3de84843a0167923b00216b400e701f1409e60e542341be9cdc850ef8ad9cb6f"
+  },
+  "fixture": "global.fetch=()=>{throw Error('Network is outside this fixture')}\nconst React=require('react')\nconst {Form,Action,ActionPanel}=require('@raycast/api')\nconst h=React.createElement\nconst first=new Date(2028,0,28),last=new Date(2028,11,31,23,59,59,999)\nexports.default=()=>{\n const [records,setRecords]=React.useState([]),[value,setValue]=React.useState(first)\n const record=(source,date,fullDay)=>setRecords(previous=>[...previous,{source,iso:date===null?null:Date.prototype.toISOString.call(date),fullDay:date===null?null:fullDay,local:date===null?null:[date.getFullYear(),date.getMonth()+1,date.getDate(),date.getHours(),date.getMinutes(),date.getSeconds(),date.getMilliseconds()],timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone}])\n const actions=h(ActionPanel,null,h(Action.PickDate,{title:'Pick Proof Date',min:first,max:last,onChange:date=>record('Action',date,date!==null&&Action.PickDate.isFullDay(date))}))\n return h(Form,{actions},h(Form.DatePicker,{id:'when',title:'Proof Date',type:Form.DatePicker.Type.Date,min:first,max:last,value,\n onChange:date=>{setValue(date);record('Form',date,date!==null&&Form.DatePicker.isFullDay(date))}}),h(Form.Description,{title:'Receipt',text:'Calendar Receipt '+JSON.stringify(records)}))\n}\n",
+  "fixtureSha256": "b37c35511563bf89935efc73c813ee786bdf667aa95ecdd1924585d96dfce5fd",
+  "provisional": [
+    {
+      "phrase": "tomorrow",
+      "labels": [
+        "TomorrowTue, Feb 1, 2028"
+      ]
+    },
+    {
+      "phrase": "in3days",
+      "labels": [
+        "Thu, Feb 3, 2028"
+      ]
+    },
+    {
+      "phrase": "next friday",
+      "labels": [
+        "Fri, Feb 4, 2028"
+      ]
+    },
+    {
+      "phrase": "25dec",
+      "labels": [
+        "Mon, Dec 25, 2028"
+      ]
+    },
+    {
+      "phrase": "in1h and10min",
+      "labels": [
+        "Mon, Jan 31, 2028, 11:45 AM"
+      ]
+    },
+    {
+      "phrase": "8am",
+      "labels": [
+        "Tue, Feb 1, 2028, 8:00 AM"
+      ]
+    },
+    {
+      "phrase": "tomorrow at10am",
+      "labels": [
+        "Tue, Feb 1, 2028, 10:00 AM"
+      ]
+    },
+    {
+      "phrase": "tomorrow at 10am",
+      "labels": [
+        "Tue, Feb 1, 2028, 10:00 AM"
+      ]
+    }
+  ],
+  "noMatches": [
+    {
+      "phrase": "2029-01-01",
+      "suggestions": 0,
+      "callbackAfterEnter": false
+    },
+    {
+      "phrase": "tomorrow at 25:00",
+      "suggestions": 0,
+      "callbackAfterEnter": false
+    },
+    {
+      "phrase": "tomorow at 10am",
+      "suggestions": 0,
+      "callbackAfterEnter": false
+    }
+  ],
+  "formPresets": [
+    "none",
+    "today",
+    "tomorrow",
+    "yesterday",
+    "weekday-2",
+    "weekday-3",
+    "weekday-4",
+    "weekday-5"
+  ],
+  "actionPresets": [
+    "none",
+    "now",
+    "today",
+    "tomorrow",
+    "yesterday",
+    "weekday-2",
+    "weekday-3",
+    "weekday-4",
+    "weekday-5"
+  ],
+  "formResult": {
+    "source": "Form",
+    "iso": "2028-01-31T16:00:00.000Z",
+    "fullDay": true,
+    "local": [
+      2028,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "timeZone": "Asia/Shanghai"
+  },
+  "formClear": {
+    "source": "Form",
+    "iso": null,
+    "fullDay": null,
+    "local": null,
+    "timeZone": "Asia/Shanghai"
+  },
+  "actionResult": {
+    "source": "Action",
+    "iso": "2028-02-01T02:00:00.000Z",
+    "fullDay": false,
+    "local": [
+      2028,
+      2,
+      1,
+      10,
+      0,
+      0,
+      0
+    ],
+    "timeZone": "Asia/Shanghai"
+  },
+  "actionClear": {
+    "source": "Action",
+    "iso": null,
+    "fullDay": null,
+    "local": null,
+    "timeZone": "Asia/Shanghai"
+  },
+  "wire": [
+    {
+      "kind": "fieldChanged",
+      "value": "2028-02-01"
+    },
+    {
+      "kind": "fieldChanged",
+      "value": null
+    },
+    {
+      "kind": "datePicked",
+      "value": "2028-02-01T02:00:00.000Z"
+    },
+    {
+      "kind": "datePicked",
+      "value": null
+    }
+  ],
+  "timedSuggestionSelectedWithReturn": true,
+  "inlineActionFocusRestored": true,
+  "runRemoved": true,
+  "workerRetired": true,
+  "workerWorkspaceRemoved": true,
+  "browserClosed": true,
+  "rootBootstrapObserved": true,
+  "exactSignedRenderer": true,
+  "simulatedPreloadBridge": true,
+  "physicalKeyboardObserved": false,
+  "nativeMacPopoverObserved": false,
+  "spokenVoiceOverObserved": false,
+  "wholeGoalComplete": false
+}

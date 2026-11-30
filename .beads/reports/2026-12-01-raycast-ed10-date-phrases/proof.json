@@ -1,0 +1,76 @@
+{
+  "schema": "tockteam-current-signed-date-phrases/v1",
+  "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/signed-package.json",
+    "sha256": "999dc461dd878150bfd512e638b8197c76f8c810b48bdb903c2e0d90cba8bcf9"
+  },
+  "signedArchive": {
+    "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37356939,
+    "sha256": "09ff80d9671d9d49e1a1e6bad37cb6b73787e9877b44b5c885407ba65cfe6fbb",
+    "headerSha256": "52bb06e7ecfb8156952f67c3efe8216da281e63123f3cf77bb8d0df33653b4bf"
+  },
+  "observations": {
+    "path": ".beads/reports/2026-12-01-raycast-ed10-date-phrases/observations.json",
+    "bytes": 7134,
+    "sha256": "0668e87f03d5887788101b6edd3ce9b54a7d7559592d429cb16174d4cc63ce9f"
+  },
+  "initialReproduction": {
+    "result": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-date-suggestions-ed10.noindex-rOhkOpuE/date-suggestions.json",
+      "bytes": 5839,
+      "sha256": "33f0a22db0f4103bdb340784e9224704fa2b066e35e89a4516d9288de7eacea7"
+    },
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-date-suggestions-ed10.noindex-rOhkOpuE/watch-wsZVgA/watch.json",
+      "bytes": 1013,
+      "sha256": "681718bbbd6ae481e00f53845819db697f8e4e0370d91317e706a8681485697d"
+    },
+    "runner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-date-suggestions-ed10.noindex-rOhkOpuE/check-signed-date-suggestions.mjs",
+      "bytes": 19553,
+      "sha256": "2a4aae88737442cafaa4307275fff64bae5057294d3c35089fd4b7aa8ff6c6e8"
+    },
+    "log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-date-suggestions-ed10.noindex-rOhkOpuE/watch-wsZVgA/stdout.log",
+      "bytes": 634,
+      "sha256": "acabe03534618974d980c9257daafaee467ee9debad145ffe4eebf69c10a76cd"
+    },
+    "observedActors": 7
+  },
+  "expandedRun": {
+    "result": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-date-presets-ed10.noindex-eJizYY8j/date-phrases-and-presets.json",
+      "bytes": 7134,
+      "sha256": "0668e87f03d5887788101b6edd3ce9b54a7d7559592d429cb16174d4cc63ce9f"
+    },
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-date-presets-ed10.noindex-eJizYY8j/watch-lYgfic/watch.json",
+      "bytes": 1001,
+      "sha256": "04ff09d3fdb0d0e167c070a7f9c51c7670c304fa73306faf792d56c42c973566"
+    },
+    "runner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-date-presets-ed10.noindex-eJizYY8j/check-signed-date-suggestions.mjs",
+      "bytes": 21745,
+      "sha256": "39223ac8253dc8d3f9b457168bc291d701d00b46a4cbb04de286188de1060896"
+    },
+    "log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-date-presets-ed10.noindex-eJizYY8j/watch-lYgfic/stdout.log",
+      "bytes": 641,
+      "sha256": "83af742f7ebdf47594ec3fedb72ae57d352c015b6aed843b107cf59ec26c3e3f"
+    },
+    "observedActors": 6
+  },
+  "positivePhrases": 8,
+  "noMatchPhrases": 3,
+  "callbacks": 4,
+  "formNoDate": true,
+  "actionNoDate": true,
+  "exactSignedRenderer": true,
+  "firstPartyPackagedWorker": true,
+  "simulatedPreloadBridge": true,
+  "physicalKeyboardObserved": false,
+  "nativeMacPopoverObserved": false,
+  "wholeGoalComplete": false
+}

@@ -32,6 +32,8 @@ The current release index binds both builds, 7,666 source passes, 51 verified no
 
 All 629 source links resolve on ed10e7fb, and all 250 cited cases have passing results on that revision. All 510 cited lines match, including 17 whose positions changed. The signed iPad keyboard focus copy is prepared and awaits live verification. [Current Source Citations](../2026-12-01-raycast-ed10-source-citation-audit/report.md) · [iPad Keyboard Focus Check](../2026-12-01-raycast-ipad-keyboard-focus-preparation/report.md)
 
+The signed renderer and packaged worker passed eight typed date phrases and the presets in both modes. The corrected 10:00 AM suggestion and both No Date callbacks reached the worker. Physical calendar acceptance remains pending. [Signed Date Phrases and Presets](../2026-12-01-raycast-ed10-date-phrases/report.md)
+
 ## Earlier Checkpoints
 
 The VS Code fixture’s application-list warning is produced by the installed-first-use guard. The exact signed Main route rejected the fixture request before invoking the application reader’s helper. The same route accepted an injected result for an ordinary current owner and refused retired and unrelated owners. Ordinary installed VS Code lookup remains outside this check. [Lookup Scope](../2026-11-25-raycast-current-installed-matrix/evidence/application-lookup-scope.json)

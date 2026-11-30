@@ -6558,6 +6558,24 @@
         49,
         130
       ]
+    },
+    "current-signed-date-phrases-ed10e7fb": {
+      "tier": "signed-renderer-and-packaged-first-party-worker",
+      "status": "verified-for-the-listed-phrases-presets-and-callbacks",
+      "sourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "clauses": [
+        28,
+        29,
+        30,
+        42
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-ed10-date-phrases/proof.json",
+        "bytes": 3419,
+        "sha256": "2e2a183be99aa3ae2827f62c67e475f1b415c80ed1ea139afe32c2083e8fc2ae"
+      },
+      "observation": "Eight expressions and both preset lists passed under a fixed clock. An invalid date, out-of-range date and misspelled phrase produced no callback. The worker verified the full-day, timed and two No Date values.",
+      "limit": "Headless Chromium used the exact signed renderer with a simulated preload connection. Physical keyboard, native macOS popover and release acceptance remain open."
     }
   },
   "clauses": [
@@ -8487,7 +8505,8 @@
         "signed-date-accessibility-c709d381",
         "sidecar-operator-confirmation-and-date-6c2a1de1",
         "current-source-form-pick-date-focus",
-        "signed-form-pick-date-focus-ed10e7fb"
+        "signed-form-pick-date-focus-ed10e7fb",
+        "current-signed-date-phrases-ed10e7fb"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8566,7 +8585,8 @@
         "current-source-form-pick-date-focus",
         "signed-form-pick-date-focus-ed10e7fb",
         "current-ed10-source-citations",
-        "current-ed10-ipad-keyboard-focus-preparation"
+        "current-ed10-ipad-keyboard-focus-preparation",
+        "current-signed-date-phrases-ed10e7fb"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8649,7 +8669,8 @@
         "current-source-form-pick-date-focus",
         "signed-form-pick-date-focus-ed10e7fb",
         "current-ed10-source-citations",
-        "current-ed10-ipad-keyboard-focus-preparation"
+        "current-ed10-ipad-keyboard-focus-preparation",
+        "current-signed-date-phrases-ed10e7fb"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9495,7 +9516,8 @@
         "current-source-form-pick-date-focus",
         "signed-form-pick-date-focus-ed10e7fb",
         "current-ed10-source-citations",
-        "current-ed10-ipad-keyboard-focus-preparation"
+        "current-ed10-ipad-keyboard-focus-preparation",
+        "current-signed-date-phrases-ed10e7fb"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20272,6 +20294,18 @@
       "currentCopyLaunched": false,
       "livePhysicalFocusVerified": false,
       "freshApprovalRequired": true
+    },
+    "signedDatePhrases": {
+      "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-ed10-date-phrases/proof.json",
+        "bytes": 3419,
+        "sha256": "2e2a183be99aa3ae2827f62c67e475f1b415c80ed1ea139afe32c2083e8fc2ae"
+      },
+      "positivePhrases": 8,
+      "noMatchPhrases": 3,
+      "callbacks": 4,
+      "nativePopoverVerified": false
     }
   },
   "currentSignedSourceVerification": {
