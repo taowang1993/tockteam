@@ -6286,6 +6286,22 @@
       },
       "observation": "All 15 controlled checks passed. Both default link handlers matched at each observation.",
       "limit": "The verification bundle used an independent application identifier. VS Code showed the fixture row and a lookup warning. Normal release signing identity and native and human gates remain open."
+    },
+    "signed-current-date-cancel-source-review-ca191eed": {
+      "tier": "signed-candidate-source-citations-and-test-results",
+      "status": "verified-at-source-scope",
+      "sourceRevision": "ca191eed16a16ede94571a8e86d8207de3748f96",
+      "clauses": [
+        42,
+        128
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-30-raycast-date-cancel-source-review/proof.json",
+        "bytes": 83560,
+        "sha256": "cdcf5d3f5c743ca4667686c9d16134c6bc755891b7f66ef24896b7e571e5a054"
+      },
+      "observation": "All 510 citations and 629 links resolve. All 250 cited tests and the new PickDate Cancel regression have passing source records.",
+      "limit": "Live timed Action Date, broader native and human checks and final signing remain open."
     }
   },
   "clauses": [
@@ -9203,7 +9219,8 @@
         "public-date-phrases-without-a-preposition",
         "signed-date-accessibility-c709d381",
         "sidecar-operator-confirmation-and-date-6c2a1de1",
-        "signed-timed-action-date-and-cancel-fix-6c2a1de1"
+        "signed-timed-action-date-and-cancel-fix-6c2a1de1",
+        "signed-current-date-cancel-source-review-ca191eed"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15896,7 +15913,8 @@
         "current-release-package-78aa9a81",
         "signed-date-accessibility-c709d381",
         "current-release-source-c709d381",
-        "signed-c709-kaomoji-isolated-opt-in"
+        "signed-c709-kaomoji-isolated-opt-in",
+        "signed-current-date-cancel-source-review-ca191eed"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
