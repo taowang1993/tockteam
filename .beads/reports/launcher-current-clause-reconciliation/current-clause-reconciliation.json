@@ -6487,6 +6487,40 @@
       },
       "observation": "All 38 admitted opt-in cases passed at ed10e7fb, for 7,666 current passes and 11 remaining skips. Three files remained held. The test groups and private data were retired.",
       "limit": "The remaining live, physical, provider and release-identity checks remain open."
+    },
+    "current-signed-notice-provenance-ed10e7fb": {
+      "tier": "signed-package-notices-and-provenance",
+      "status": "verified-for-the-current-signed-package",
+      "sourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "clauses": [
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-ed10-signed-release-index/notice-audit.json",
+        "bytes": 33988,
+        "sha256": "d897ba89c2aabe577c3dae0b3d85ecf63bf07c18979c5b6f38c2903a95c7e48a"
+      },
+      "observation": "The signed package matched all 51 required notice and provenance paths, 50 signature-resource hashes and 277 Lucide modules.",
+      "limit": "Final live and release-identity acceptance remain open."
+    },
+    "current-signed-release-records-ed10e7fb": {
+      "tier": "current-signed-release-evidence-index",
+      "status": "current-build-source-notices-and-controlled-installations-linked",
+      "sourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "clauses": [
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-ed10-signed-release-index/proof.json",
+        "bytes": 2834,
+        "sha256": "76849c5ecb669949f419abf8b10214462753555ce7e15cfde02ada339afcfc58"
+      },
+      "observation": "Links the reproducible current build, source suite including 38 opt-ins, signed archive, notices and 15 isolated installed scenarios.",
+      "limit": "The earlier timed iPad receipt is version-bound. Live Mac and iPad, provider, human and release-identity acceptance remain open."
     }
   },
   "clauses": [
@@ -15975,7 +16009,8 @@
         "installed-current-bundled-78aa",
         "installed-controlled-matrix-78aa",
         "signed-candidate-release-records-ca191eed",
-        "signed-ed10-current-installed-matrix"
+        "signed-ed10-current-installed-matrix",
+        "current-signed-release-records-ed10e7fb"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16056,7 +16091,8 @@
         "installed-controlled-matrix-78aa",
         "signed-c709-vscode-private-projects-runtime",
         "signed-candidate-release-records-ca191eed",
-        "signed-ed10-current-installed-matrix"
+        "signed-ed10-current-installed-matrix",
+        "current-signed-release-records-ed10e7fb"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16136,7 +16172,8 @@
         "signed-current-date-cancel-source-review-ca191eed",
         "signed-candidate-release-records-ca191eed",
         "current-ed10-coordinated-build-and-source",
-        "current-ed10-source-opt-in-checks"
+        "current-ed10-source-opt-in-checks",
+        "current-signed-release-records-ed10e7fb"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16225,7 +16262,8 @@
         "installed-controlled-matrix-78aa",
         "current-release-source-c709d381",
         "signed-candidate-release-records-ca191eed",
-        "signed-ed10-current-installed-matrix"
+        "signed-ed10-current-installed-matrix",
+        "current-signed-release-records-ed10e7fb"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16303,7 +16341,9 @@
         "sidecar-operator-timed-action-date-ca191eed",
         "signed-candidate-release-records-ca191eed",
         "signed-current-notice-provenance-ca191eed",
-        "current-ed10-coordinated-build-and-source"
+        "current-ed10-coordinated-build-and-source",
+        "current-signed-release-records-ed10e7fb",
+        "current-signed-notice-provenance-ed10e7fb"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

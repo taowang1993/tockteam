@@ -1,0 +1,43 @@
+{
+  "phase": "launcher-ed10-signed-notices",
+  "configDigest": "fee17e7e9cb843c1570b93c8d5d2c2fcb6fb73e6a894c3f58e5f1a60dc839a1f",
+  "worker": "/private/var/tmp/tockteam-optins-ed10.noindex-uiBPdZm3/release-index/verify-current-signed-notices.mjs",
+  "workerSha256": "cacca5b08e244b1cb56b2bc310ef6b2869229ab730718eeb35cd57b6f906c96c",
+  "arguments": [],
+  "started": "2026-11-30T19:14:06.125Z",
+  "ended": "2026-11-30T19:14:08.308Z",
+  "folder": "/private/var/tmp/tockteam-optins-ed10.noindex-uiBPdZm3/run-launcher-ed10-signed-notices-rdz3H2",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-gzkCSG",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 2,
+  "actors": [
+    {
+      "pid": 53560,
+      "ppid": 53551,
+      "pgid": 53560,
+      "start": "Tue Dec  1 03:14:06 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 53572,
+      "ppid": 53560,
+      "pgid": 53560,
+      "start": "Tue Dec  1 03:14:06 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-optins-ed10.noindex-uiBPdZm3/run-launcher-ed10-signed-notices-rdz3H2/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-optins-ed10.noindex-uiBPdZm3/run-launcher-ed10-signed-notices-rdz3H2/stderr.log"
+}
