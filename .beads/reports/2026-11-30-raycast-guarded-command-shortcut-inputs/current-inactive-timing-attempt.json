@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "product": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "previousCommit": "3b1c57fddeae72de53ce30655c5f5a016637e704",
+  "phase": "inactive-launch-stopped-before-restoration",
+  "historicalGateStatus": "closed-for-f25c66a9-signed-controller-only",
+  "attempt": {
+    "supervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-saved-menu-timing.noindex-utffTove/run-current-inactive-saved-menu-timing-UF5AVX/session.json",
+      "bytes": 4777,
+      "sha256": "6e44181a764c7da31a759d50b61581ede6d1be724cfc688b676923691fa6e7b0"
+    },
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-saved-menu-timing.noindex-utffTove/original-runtime-failure/result.json",
+      "bytes": 4976,
+      "sha256": "2dc5a645b86d93266075f10a34daafebf6c8601adbdf5ee2c6833bc0ddbd7f63"
+    },
+    "retirement": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-saved-menu-timing.noindex-utffTove/original-runtime-failure-retirement.json",
+      "bytes": 7250,
+      "sha256": "ba04c549d81d1ab3ef03ea932ac88dac347490bb0cbee647d1b047ae9921c37d"
+    },
+    "actualAppStarted": true,
+    "appReadinessVerified": false,
+    "screenLockedBefore": true,
+    "screenLockedAfter": true,
+    "maximumGapMs": null,
+    "scope": "inactive current signed controller",
+    "firstUnverifiedPhase": "launch-1-ready",
+    "cause": "unresolved",
+    "defaultHandlersMatched": true
+  },
+  "cleanup": {
+    "actors": 22,
+    "allRetired": true,
+    "fixtureBytes": 3292041188,
+    "signedCopyBytes": 3102496095,
+    "profileRemoved": true,
+    "isolatedCopyRemoved": true,
+    "privateTmpRemoved": true,
+    "compiledModuleRemoved": true
+  },
+  "diagnostics": {
+    "previousAggregateDetailsMissing": true,
+    "field": "failureDetails",
+    "legacySummaryPreserved": true,
+    "focusedTests": 11,
+    "typecheckPassed": true,
+    "regressionFailedBeforeChange": true
+  },
+  "savedMenuTimingVerified": false,
+  "wholeGoalComplete": false
+}

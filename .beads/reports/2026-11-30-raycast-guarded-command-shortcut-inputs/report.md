@@ -15,3 +15,9 @@ The current signed ca191eed package matches 82 of the 83 earlier restore source 
 ## Timing Workload
 
 The roster benchmark shares its fixture setup with the timing proof. A file-only verification on Node 24.20.0 produced the original workload with 64 saved menus, 65 preference namespaces, 8,125 saved subtitles and current and previous bundles. The inventory matched all 25,415 files, 329 directories and 3,292,041,188 bytes. The verifier matched the sealed contents before removing the complete fixture. Five focused tests and TypeScript checks passed. The current signed app still needs its runtime timing run. [Fixture Proof](saved-menu-fixture-proof.json)
+
+## Inactive Mac Run
+
+The signed ca191eed copy started while the Mac was locked and stopped before app readiness. The saved-menu measurement never started. The preserved report records a combined startup and cleanup error. Its nested messages are unavailable, so the startup cause remains unresolved. Both default link handlers matched and all 22 observed processes retired. Separate cleanup removed the app copy, private profile, roster, and scratch directories. [Attempt and Cleanup](current-inactive-timing-attempt.json)
+
+The proof runner now keeps both nested errors alongside its original summary. Eleven focused tests and TypeScript passed. The current signed timing and guarded shortcut checks remain open.

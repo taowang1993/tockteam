@@ -11,7 +11,7 @@ import { runInNewContext } from 'node:vm'
 import test from 'node:test'
 import ts from 'typescript'
 // @ts-expect-error Reusable first-party private app proof helper.
-const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, verifyPackagedSymbolJobs, createPrivateMacInstallation, createPackagedProofProgress, supervisePackagedProof, packagedProofFiles, packagedProofScene, observePackagedExtensionChildren, assertOwnedFilePickerMode, assertOwnedPreferencePickersMode, assertOwnedKeyboardSessionMode, assertKeyboardSessionExtendedDisplayMode, assertOwnedApplicationOpenMode, assertOwnedClipboardMode, assertFinderConfirmationCancelMode, assertFinderConfirmationPrimaryMode } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
+const { readPrivateMacProof, packagedProofFailure, recordPackagedMainFaults, installPackagedNativeLoad, verifyPackagedSymbolJobs, createPrivateMacInstallation, createPackagedProofProgress, supervisePackagedProof, packagedProofFiles, packagedProofScene, observePackagedExtensionChildren, assertOwnedFilePickerMode, assertOwnedPreferencePickersMode, assertOwnedKeyboardSessionMode, assertKeyboardSessionExtendedDisplayMode, assertOwnedApplicationOpenMode, assertOwnedClipboardMode, assertFinderConfirmationCancelMode, assertFinderConfirmationPrimaryMode } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
 const { superviseMainDisplayCapture } = await import('../scripts/tocktutor-main-display-proof.mjs')
 // First-party installer with an inert signature-free fixture check.
 const { validateMacBundle } = await import('../scripts/install-mac.mjs')
@@ -26,6 +26,26 @@ const repo=resolve(import.meta.dirname,'..')
 const packageRequire=createRequire(import.meta.url)
 const packageBuilderRequire=createRequire(packageRequire.resolve('electron-builder'))
 const packageAsar=packageBuilderRequire('@electron/asar') as { createPackage(source:string,destination:string):Promise<NodeJS.WritableStream> }
+
+test('packaged proof retains the launch and cleanup errors inside an aggregate failure', async () => {
+  const startup = new Error('Private app never became ready')
+  const teardown = new Error('Owned process shutdown could not be confirmed')
+  await assert.rejects(superviseMainDisplayCapture({
+    capture: async () => { throw startup },
+    inspect: () => {},
+    stop: () => {},
+    cleanup: async () => { throw teardown },
+  }), error => {
+    assert.ok(error instanceof AggregateError)
+    const record = packagedProofFailure(error)
+    assert.equal(record.failure, error.stack)
+    assert.match(record.failureDetails, /Private app never became ready/u)
+    assert.match(record.failureDetails, /Owned process shutdown could not be confirmed/u)
+    return true
+  })
+  assert.deepEqual(packagedProofFailure(startup), { failure: startup.stack })
+})
+
 async function exerciseManualFilePickerWindow(options: { owned?: boolean; rejectUpdate?: boolean; ignoreUpdate?: boolean } = {}) {
   const source=readFileSync(join(repo,'scripts/raycast-packaged-desktop-proof.mjs'),'utf8')
   const begin=source.indexOf('    if(savedMenuRestoreOnly||systemUrlPermissionOnly)')
