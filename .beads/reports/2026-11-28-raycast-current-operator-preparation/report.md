@@ -57,3 +57,7 @@ The fresh signed copy passed its file and signature checks. The launch checks th
 The window was fully on Sidecar with VoiceOver enabled. The app recorded the repeat confirmation and all-day Form Date submission. It recorded the Action Date choice as **All Day**. The app quit normally after four minutes. All 247 observed processes retired. Both default link handlers matched, and the app, profile and scratch folder were removed.
 
 The guide omitted the **All Day** setting for the timed choice. The parser preserves explicit midnight in **Date and Time** mode and returns a calendar date in **All Day** mode. All 49 focused checks passed with the reviewed Mac process checker. The follow-up can use \`tomorrow at 10am\` with **All Day** off and carry forward the two recorded callbacks. The spoken announcements and focus observations are still pending. [Retry Results](sidecar-continuation-retry-live.json)
+
+## iPad VoiceOver Pass by User Acceptance
+
+On November 30 the user accepted the spoken VoiceOver portion of the iPad check as a pass. macOS reported VoiceOver on during the run. The spoken announcements are unavailable. The live timed Action Date and the physical focus observations remain separate acceptance steps. [User Acceptance](sidecar-voiceover-acceptance.json)
