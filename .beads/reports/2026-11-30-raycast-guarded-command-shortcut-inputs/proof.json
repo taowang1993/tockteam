@@ -1,0 +1,244 @@
+{
+  "schema": "tockteam-guarded-command-shortcut-inputs/v1",
+  "product": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "packageReceipt": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/accepted-package.json",
+    "bytes": 34610,
+    "sha256": "7b4fddabee85244b5ec343d47e9bfe43b2f1af872150fa3a42d6d6837c5f01a8"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/package/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37353681,
+    "sha256": "e2b017cf0cb594b9ede1d28a8b0f8079ad71204664c2d4fb89eb4bc85b1a9417"
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "f50679255e4893b132491b6ea3be8eac44cbf0e49f118cd524fb00869cb7fd1d",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102497163
+  },
+  "signedMainPreloadRendererAndWorker": {
+    "dist/main.js": {
+      "bytes": 4540140,
+      "sha256": "4d344757505641f636cb3dca73b0663ecdf693b00ab43d3a2b7edcc082f187bd",
+      "unpacked": false
+    },
+    "dist/launcher-preload.cjs": {
+      "bytes": 250180,
+      "sha256": "9e2997a31845790e7a52fe478b610cdbdf7d31e8d45bad954390c4911cde6971",
+      "unpacked": false
+    },
+    "dist/launcher.html": {
+      "bytes": 4232,
+      "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+      "unpacked": false
+    },
+    "dist/launcher.js": {
+      "bytes": 1183932,
+      "sha256": "3f58d68edf700a5f741b3e2613ed11b3f7d88697b4e4bfaa0cef4f1433b9eb9f",
+      "unpacked": false
+    },
+    "dist/launcher.css": {
+      "bytes": 1569346,
+      "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+      "unpacked": false
+    },
+    "dist/user-raycast/api.mjs": {
+      "bytes": 204187,
+      "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8",
+      "unpacked": true
+    },
+    "dist/user-raycast/child.mjs": {
+      "bytes": 785653,
+      "sha256": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e",
+      "unpacked": true
+    },
+    "dist/trusted-raycast/artifact.tar": {
+      "bytes": 9031680,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "unpacked": true
+    }
+  },
+  "deepStrictSignatureVerified": true,
+  "fixtureFiles": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/shortcut-acceptance-inputs.noindex-sJKDmH8S/fixture/fail.js",
+      "bytes": 54,
+      "sha256": "75515d3641297b52898a0467efc623e3f500640cef8da4d8973a2a258a0fec6c"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/shortcut-acceptance-inputs.noindex-sJKDmH8S/fixture/icon.png",
+      "bytes": 93,
+      "sha256": "864a891dfdf8c0037e8e75e209c2e29047e7ddf5711b6dfd9339e3f08b69e8ec"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/shortcut-acceptance-inputs.noindex-sJKDmH8S/fixture/menu.js",
+      "bytes": 286,
+      "sha256": "8d872ee4354c5ab62cbe98bca671ca8e1140eef7dbeb8b445a302c27bae620fe"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/shortcut-acceptance-inputs.noindex-sJKDmH8S/fixture/no-view.js",
+      "bytes": 77,
+      "sha256": "f41e8cb602eed5a0b7b4e8db9a63027cb3011360d1222cec68eb100a367e8201"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/shortcut-acceptance-inputs.noindex-sJKDmH8S/fixture/package.json",
+      "bytes": 713,
+      "sha256": "1c3ba60f4c58131146468ecbb3e9cae2e3930d0c37897dfea29f1b8b2b40588e"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/shortcut-acceptance-inputs.noindex-sJKDmH8S/fixture/view.js",
+      "bytes": 321,
+      "sha256": "95df548cca374669bf1e0f431275e6d856f9fd05f5d75319f49521ce527bc168"
+    }
+  ],
+  "preparedTargets": [
+    {
+      "name": "view",
+      "mode": "view",
+      "title": "Check Shortcut View",
+      "rowId": "user-raycast:55e41eb5f9561fea443aa124904721faf1023007c4bb7a2bef385edb8a11b0df:view",
+      "approvedDigest": "a12c41257868e9c714b8854c967fab5aad7adff7c00395c7905f9185198873b5",
+      "installationId": "55e41eb5f9561fea443aa124904721faf1023007c4bb7a2bef385edb8a11b0df",
+      "argumentKinds": [
+        "password"
+      ],
+      "savesInputs": false
+    },
+    {
+      "name": "no-view",
+      "mode": "no-view",
+      "title": "Check Shortcut Without a View",
+      "rowId": "user-raycast:55e41eb5f9561fea443aa124904721faf1023007c4bb7a2bef385edb8a11b0df:no-view",
+      "approvedDigest": "a12c41257868e9c714b8854c967fab5aad7adff7c00395c7905f9185198873b5",
+      "installationId": "55e41eb5f9561fea443aa124904721faf1023007c4bb7a2bef385edb8a11b0df",
+      "argumentKinds": [],
+      "savesInputs": false
+    },
+    {
+      "name": "menu",
+      "mode": "menu-bar",
+      "title": "Check Shortcut Menu",
+      "rowId": "user-raycast:55e41eb5f9561fea443aa124904721faf1023007c4bb7a2bef385edb8a11b0df:menu",
+      "approvedDigest": "a12c41257868e9c714b8854c967fab5aad7adff7c00395c7905f9185198873b5",
+      "installationId": "55e41eb5f9561fea443aa124904721faf1023007c4bb7a2bef385edb8a11b0df",
+      "argumentKinds": [],
+      "savesInputs": true
+    },
+    {
+      "name": "fail",
+      "mode": "no-view",
+      "title": "Check Shortcut Failure",
+      "rowId": "user-raycast:55e41eb5f9561fea443aa124904721faf1023007c4bb7a2bef385edb8a11b0df:fail",
+      "approvedDigest": "a12c41257868e9c714b8854c967fab5aad7adff7c00395c7905f9185198873b5",
+      "installationId": "55e41eb5f9561fea443aa124904721faf1023007c4bb7a2bef385edb8a11b0df",
+      "argumentKinds": [],
+      "savesInputs": false
+    }
+  ],
+  "signedWorkerChecks": [
+    {
+      "command": "view",
+      "outcome": "expected-output",
+      "workerAndGroupRetired": true
+    },
+    {
+      "command": "no-view",
+      "outcome": "expected-output",
+      "workerAndGroupRetired": true
+    },
+    {
+      "command": "menu",
+      "outcome": "expected-output",
+      "workerAndGroupRetired": true
+    },
+    {
+      "command": "fail",
+      "outcome": "startup-rejected-before-ready",
+      "workerAndGroupRetired": true
+    }
+  ],
+  "privateCatalogRemoved": true,
+  "guide": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/shortcut-acceptance-inputs.noindex-sJKDmH8S/guarded-shortcut-check.md",
+    "bytes": 2606,
+    "sha256": "0d19d622df2f774c54757532162d856ad7924e5edc5d6eb7c349db5c56eb673f"
+  },
+  "liveRequirements": [
+    "supplied extended_display tool",
+    "owned app and CDP",
+    "fresh explicit foreground permission"
+  ],
+  "constructedShortcutBindingScope": "catalog readback only",
+  "appLaunched": false,
+  "nativeKeysObserved": false,
+  "nativeRegistrationObserved": false,
+  "nativeNotificationObserved": false,
+  "currentSavedMenuRestorationMs": null,
+  "savedMenuRestorationBaselineMs": 735.324,
+  "wholeGoalComplete": false,
+  "fileOnlyPreparation": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/shortcut-acceptance-inputs.noindex-sJKDmH8S/guarded-shortcut-inputs.json",
+    "bytes": 6811,
+    "sha256": "464f866d4f4a93c272ecd1d4712f7c51f0c409674b55685b3472eaff9c431d06"
+  },
+  "verification": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/shortcut-acceptance-inputs.noindex-sJKDmH8S/shortcut-worker-diagnostic.tap",
+    "bytes": 480,
+    "sha256": "80f56847077b703ebb37d4c827874a3d42e65a043c065f4d6ef217aa2867338e"
+  },
+  "earlierWorkerReadinessTimeout": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/shortcut-acceptance-inputs.noindex-sJKDmH8S/final-shortcut-input-verification.tap",
+      "bytes": 1233,
+      "sha256": "caf5d7d6a1e2897f15386a9befe822e9a9f043cac273ee02a92bf0addeaa44a1"
+    },
+    "causeKnown": false
+  },
+  "verifier": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/shortcut-acceptance-inputs.noindex-sJKDmH8S/verify-shortcut-inputs.mjs",
+    "bytes": 12173,
+    "sha256": "80233d0645c6485130cf9a9ddc9ca733def24d571e0ed8c1e228ccd602599ab1"
+  },
+  "sources": [
+    {
+      "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/source/src/user-raycast-catalog.ts",
+      "bytes": 25957,
+      "sha256": "a838b2f5d9e6a9dfe09bcb4204936cf0fe90f11b8a52e60d9db30a01091307cd"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/source/src/user-raycast-launcher-search.ts",
+      "bytes": 18163,
+      "sha256": "4afa402847be70eef6f4261457c36754f1b11c79ef1533cfa5acb9ff83607234"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/source/src/user-raycast-manager.ts",
+      "bytes": 107222,
+      "sha256": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/source/src/user-raycast-command-owner.ts",
+      "bytes": 41525,
+      "sha256": "b8c141dfd3a5e0b6c6fc3223c115712cc2848cd79cd5d6bd0aaa2c43902b95bb"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/source/src/launcher-command-shortcut-intents.ts",
+      "bytes": 14854,
+      "sha256": "c792c5f6c1b2c969072c408fe367ae2c1134f4387ea86ba8b7f62b3c276ab381"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/source/tests/fixtures/user-raycast-child-retirement.ts",
+      "bytes": 3982,
+      "sha256": "f7bf3f1b558f35481565b0e56e7d1e98c2bed427264785bde81853b25ab952f5"
+    }
+  ],
+  "extendedDisplayTool": {
+    "observedAt": "2026-11-30 14:06:15 UTC",
+    "required": "extended_display",
+    "matches": [],
+    "available": false
+  },
+  "liveDriverPrepared": false
+}

@@ -1,0 +1,24 @@
+{
+  "name": "guarded-shortcut-check",
+  "title": "Guarded Shortcut Check",
+  "version": "1.0.0",
+  "description": "First-party test commands for saved TockLauncher shortcuts.",
+  "commands": [
+    {
+      "name": "view",
+      "title": "Check Shortcut View",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "sample",
+          "type": "password",
+          "placeholder": "Test Passphrase",
+          "required": true
+        }
+      ]
+    },
+    { "name": "no-view", "title": "Check Shortcut Without a View", "mode": "no-view" },
+    { "name": "menu", "title": "Check Shortcut Menu", "mode": "menu-bar" },
+    { "name": "fail", "title": "Check Shortcut Failure", "mode": "no-view" }
+  ]
+}
