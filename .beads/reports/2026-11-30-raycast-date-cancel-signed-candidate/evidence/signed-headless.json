@@ -1,0 +1,66 @@
+{
+  "schema": "tockteam-date-cancel-signed-headless-acceptance/v1",
+  "product": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "package": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/accepted-package.json",
+    "bytes": 34610,
+    "sha256": "7b4fddabee85244b5ec343d47e9bfe43b2f1af872150fa3a42d6d6837c5f01a8"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/package/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37353681,
+    "sha256": "e2b017cf0cb594b9ede1d28a8b0f8079ad71204664c2d4fb89eb4bc85b1a9417"
+  },
+  "result": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/candidate-headless/run-yKBcoO/result.json",
+    "bytes": 3404,
+    "sha256": "26763caa27c50c09047c0613344be9e86ca65b0ad546f9ca5cc4bed432bc4103"
+  },
+  "monitor": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/candidate-headless/watch-QUa6pO/watch.json",
+    "bytes": 944,
+    "sha256": "7af4f294e9d1908140afa6dee710738841daa554dd5197bfd8376f81b579035b"
+  },
+  "stdout": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/candidate-headless/watch-QUa6pO/stdout.log",
+    "bytes": 766,
+    "sha256": "8f802b11b61cdfd3e0c1d1f32cb8de91cf8a7e6cfc101b05ececf5cc1352fc6c"
+  },
+  "stderr": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/candidate-headless/watch-QUa6pO/stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "oneExactSignedWorker": true,
+  "canceledWithoutCallback": true,
+  "focusAfterCancel": {
+    "text": "Pick Action Date",
+    "returnedToOption": true,
+    "returnedToSearchWithOptionSelected": false
+  },
+  "timedChoices": [
+    {
+      "phrase": "tomorrow at midnight",
+      "sentIso": "2026-11-30T16:00:00.000Z",
+      "callbackResult": "Date and Time",
+      "totalCallbacks": 1,
+      "allDay": false
+    },
+    {
+      "phrase": "tomorrow at 10am",
+      "sentIso": "2026-12-01T02:00:00.000Z",
+      "callbackResult": "Date and Time",
+      "totalCallbacks": 2,
+      "allDay": false
+    }
+  ],
+  "groupRetired": true,
+  "actorCount": 8,
+  "removedOwnedDirectories": [
+    "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/candidate-headless/run-yKBcoO/profile",
+    "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/candidate-headless/run-yKBcoO/tmp"
+  ],
+  "headless": true,
+  "physicalIpadTimedChoiceVerified": false,
+  "fullReleaseAccepted": false
+}

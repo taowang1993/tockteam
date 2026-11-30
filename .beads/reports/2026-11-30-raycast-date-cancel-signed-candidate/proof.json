@@ -1,0 +1,82 @@
+{
+  "schema": "tockteam-signed-date-picker-candidate-publication/v1",
+  "product": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "priorProduct": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "predecessorPackage": {
+    "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/package-result.json",
+    "sha256": "d8d789ce931f53f58aa3655c978b95aa16d6a6ede8920adb5a152480d7a90905",
+    "bytes": 4344
+  },
+  "testOnlyCommit": "a4e2ceb0f767cbdf0ffc21fa66960e411c5e9d25",
+  "testFile": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/suite/extra/trusted-raycast-kaomoji-runtime.test.ts",
+    "bytes": 30150,
+    "sha256": "b183a16530de1e624d2078f9fef27621ce7a61b8902142b2937a0d17a6e77e18"
+  },
+  "productionChangesInTestCommit": [],
+  "sourceCounts": {
+    "tests": 7670,
+    "pass": 7659,
+    "skip": 11,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "buildOutputs": 208,
+  "packageMembers": 150,
+  "noticeMembers": 51,
+  "archive": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/package/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37353681,
+    "sha256": "e2b017cf0cb594b9ede1d28a8b0f8079ad71204664c2d4fb89eb4bc85b1a9417"
+  },
+  "app": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/package/output/mac-arm64/TockTeam Desktop.app",
+  "signatureVerified": true,
+  "adHoc": true,
+  "cancelTypedDraftPassed": true,
+  "headlessTimedChoices": [
+    {
+      "phrase": "tomorrow at midnight",
+      "sentIso": "2026-11-30T16:00:00.000Z",
+      "callbackResult": "Date and Time",
+      "totalCallbacks": 1,
+      "allDay": false
+    },
+    {
+      "phrase": "tomorrow at 10am",
+      "sentIso": "2026-12-01T02:00:00.000Z",
+      "callbackResult": "Date and Time",
+      "totalCallbacks": 2,
+      "allDay": false
+    }
+  ],
+  "physicalIpadTimedChoiceVerified": false,
+  "currentInstalledVerificationPassed": false,
+  "normalReleaseIdentityVerified": false,
+  "fullReleaseAccepted": false,
+  "wholeGoalComplete": false,
+  "trackedEvidence": {
+    "evidence/build.json": {
+      "bytes": 41892,
+      "sha256": "c7e3a70504171b8e1e9cd6cc66c80273f416101dd8931714486ecdf426ea483c"
+    },
+    "evidence/package.json": {
+      "bytes": 34610,
+      "sha256": "7b4fddabee85244b5ec343d47e9bfe43b2f1af872150fa3a42d6d6837c5f01a8"
+    },
+    "evidence/signed-headless.json": {
+      "bytes": 2526,
+      "sha256": "6a9f3f5d747212d70b34278c7b8a29b719298cac14914f3fc09ce8c12164593b"
+    },
+    "evidence/source.json": {
+      "bytes": 11592,
+      "sha256": "3311d1c9f0a02c7d703be1dcbfef9c4eb22e2674bf45820e76cc8a492224f42f"
+    },
+    "report.md": {
+      "bytes": 1758,
+      "sha256": "462e526ec24ec553e49fb870ce17fe35a4b49089b5840c58ba6d00eac60bdbae"
+    }
+  }
+}
