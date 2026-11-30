@@ -47,3 +47,7 @@ The test gives the operator 45 minutes from form readiness. Six file-only checks
 The follow-up opened on Sidecar at 12:37 a.m. Shanghai time and reached its 45-minute deadline at 1:22 a.m. The Mac reported VoiceOver off during the wait and locked before the window closed. The final recorder captured zero callbacks. The restored dismissal matched the prior saved choice, and the earlier picker, action search and toast results remain available.
 
 The app, temporary profile and scratch directory were removed. All 2,454 observed processes retired and both default link handlers matched. Confirmation replay, date interactions and spoken VoiceOver remain open. [Continuation Result](sidecar-continuation-live.json)
+
+## Next iPad Session
+
+The fresh signed copy passed its file and signature checks. The launch checks that the Mac is unlocked, Sidecar is active and VoiceOver is on before the form opens. The earlier results and saved dismissal are carried forward. The 45-minute window starts at form readiness. [Retry Readiness](sidecar-continuation-retry.json)

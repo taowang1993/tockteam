@@ -1,0 +1,64 @@
+{
+  "schema": "tockteam-ipad-continuation-readiness/v1",
+  "phase": "ready-awaiting-fresh-approval",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "proof": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-retry.noindex-jnb6wcjz/prepared-remaining-ipad-check.json",
+    "bytes": 5033,
+    "sha256": "7150316bf801d0bbb555c3f775b5385074494a6265200f90c992b3bdda53153d"
+  },
+  "priorResult": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-ready.noindex-fvcmo7xh/run-operator-keyboard-voiceover-JY3ugj/verified-operator-result.json",
+    "bytes": 2230,
+    "sha256": "1e1d5c01dda13f356108d270571e47651beedb14223bf5fcb398cc59f44d09fe"
+  },
+  "guide": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-continuation.noindex-vgeqwwuv/keyboard-and-voiceover-remaining.md",
+    "bytes": 1151,
+    "sha256": "ed79cc938c1f92efb8d01c5c372711f19aa333b3b2dffb928e128c1c19cd38dd"
+  },
+  "carriedResults": [
+    "Color",
+    "Tags",
+    "Record Search Choice",
+    "Record Primary",
+    "Record Secondary",
+    "initial saved dismissal"
+  ],
+  "remainingOperatorSteps": [
+    "Open Session Confirmation",
+    "Form Date",
+    "Pick Action Date"
+  ],
+  "restoredDismissal": {
+    "bytes": 286,
+    "sha256": "495c60c21bf8993cd75ef87a67c3032cc19515701a26cc95f9940bd1d3095a69",
+    "exactPreviousChoice": true
+  },
+  "operatorWindowMs": 2700000,
+  "operatorWindowStartsAt": "keyboard-session-continuation-window-started",
+  "focusedTestsPassed": 6,
+  "twoVisitRegressionReproduced": true,
+  "sidecarPresentAtPreflight": true,
+  "approvalAnswer": "Open the Remaining iPad Check",
+  "appLaunched": false,
+  "copyClaimed": false,
+  "approvalUsed": false,
+  "spokenVoiceOverObserved": false,
+  "trackedProof": ".beads/reports/2026-11-28-raycast-current-operator-preparation/sidecar-continuation-retry.json",
+  "hardwareReadiness": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-retry.noindex-jnb6wcjz/remaining-ipad-readiness.py",
+    "bytes": 1487,
+    "sha256": "d3421e4862de71f9841da6874ab93c7f24942c3a5369d8f9d68e0d2a79d5173b"
+  },
+  "continuationOf": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-continuation.noindex-vgeqwwuv/run-operator-keyboard-voiceover-5zfRdh/verified-operator-result.json",
+    "bytes": 2243,
+    "sha256": "fe0363e2cc630f9946d2f1ff772fcb9a982ccaffceb8092b1aef54dc181c1660"
+  },
+  "filePreparation": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-retry.noindex-jnb6wcjz/run-prepare-corrected-sidecar-keyboard-stage-2JkxHa/session.json",
+    "bytes": 3229,
+    "sha256": "3fa2e634c078e1cb15970b3d3e908f9781c93872fd94785dca40f5093d3556db"
+  }
+}
