@@ -6639,6 +6639,21 @@
       },
       "observation": "The first-party client previously accepted a redirected 200. The fix leaves the redirect at the original endpoint and preserves a private http-307 failure and one failed request.",
       "limit": "Fake tokens and loopback. The original warning, real provider and signed fix remain unverified."
+    },
+    "signed-linear-cleanup-redirect-loopback": {
+      "tier": "signed-sdk-worker-loopback",
+      "status": "verified-for-redirect-refusal",
+      "sourceRevision": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+      "clauses": [
+        108
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-linear-cleanup-redirect/signed-proof.json",
+        "bytes": 6244,
+        "sha256": "3011554eed78f6bc16ad30938dfb75b68d508fd73185ad7bb655efea47ba61da"
+      },
+      "observation": "The exact rebuilt signed SDK kept the 307 response unconfirmed, sent one request and emitted the private error to the product manager.",
+      "limit": "Local fake response. Live provider and release acceptance remain open."
     }
   },
   "clauses": [
@@ -14756,7 +14771,8 @@
         "historical-linear-pkce-read-and-cleanup-401-2026-10-01",
         "current-signed-linear-offline-fixture-78aa9a81",
         "current-signed-linear-offline-fixture-6c2a1de1",
-        "linear-cleanup-redirect-source-regression"
+        "linear-cleanup-redirect-source-regression",
+        "signed-linear-cleanup-redirect-loopback"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20419,7 +20435,12 @@
         "bytes": 2872,
         "sha256": "066bb84d481eca4f595c3a54fc93a561704d88526dc5a4d3c95d61ec124a9aa6"
       },
-      "candidatePackagePending": true
+      "candidatePackagePending": false,
+      "signedCandidateReceipt": {
+        "path": ".beads/reports/2026-12-01-raycast-linear-cleanup-redirect/signed-proof.json",
+        "bytes": 6244,
+        "sha256": "3011554eed78f6bc16ad30938dfb75b68d508fd73185ad7bb655efea47ba61da"
+      }
     }
   },
   "currentSignedSourceVerification": {

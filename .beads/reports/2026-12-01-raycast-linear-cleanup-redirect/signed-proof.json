@@ -1,0 +1,169 @@
+{
+  "schema": "tockteam-linear-signed-candidate-proof/v1",
+  "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "baseProduct": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "signedCandidate": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/signed-runtime-package.json",
+    "bytes": 5326,
+    "sha256": "7304ea6015377ecd6732821822c7f98fbf11b0ebc90cd0aef4dd0ca4a1e8b848"
+  },
+  "build": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/runtime-build-readback.json",
+    "bytes": 16466,
+    "sha256": "abab60d3860bbeaf4dac084cf1eff5e8f88e5dc6267b239a73bb9f0201e35cbb"
+  },
+  "signedLoopback": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/signed-loopback-verification.json",
+    "bytes": 957,
+    "sha256": "308940ada79d9a84ed8c76ac87e2887c39510362a74eb061674dde5b364160d4"
+  },
+  "verification": {
+    "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+    "packageSHA256": "7304ea6015377ecd6732821822c7f98fbf11b0ebc90cd0aef4dd0ca4a1e8b848",
+    "launcherLaunched": false,
+    "actualProviderContact": false,
+    "signedAPI": {
+      "bytes": 204219,
+      "sha256": "0a408812b7a29a740460fd77b004b7ad8d3b4bf95ddfcdd3d404b90eccbbe6f9"
+    },
+    "signedChildSHA256": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e",
+    "signedBundledNodeSHA256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "requests": [
+      [
+        "POST",
+        "/revoke"
+      ]
+    ],
+    "warnings": [
+      {
+        "message": "Linear OAuth cleanup could not be confirmed; revoke access in Linear settings",
+        "reasons": [
+          "http-307"
+        ],
+        "counts": {
+          "attempted": 1,
+          "confirmed": 0,
+          "failed": 1
+        }
+      }
+    ],
+    "privateDiagnosticExcludedFromRenderer": true,
+    "workerRetired": true,
+    "scratchRemoved": true
+  },
+  "buildTerminal": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/bundle-iHaoqs/run.json",
+    "bytes": 991,
+    "sha256": "295e9d6bd61f94e7f358d5c4f773a5f64b780be3c90602c491beaf22b9735477"
+  },
+  "runtimeTerminal": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/signed-DObeBk/run.json",
+    "bytes": 1062,
+    "sha256": "a998997695e322770d341b2251b84cd2b3dd002ad793c2742905a231be7c2a80"
+  },
+  "earlierBuild": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/bundle-HEdowN/run.json",
+    "bytes": 991,
+    "sha256": "4178dee887e8e0b2f1e69da51cc95a4bef7b50fa94b72e0dabbdc3f0abb27859"
+  },
+  "earlierRuntime": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/signed-Q4PQrr/run.json",
+    "bytes": 1062,
+    "sha256": "f445fb86dec42e45e480572dace3a9bab238fd255af7f2d9b623aa75370528de"
+  },
+  "scratchRetirement": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/scratch-retirement.json",
+    "bytes": 863,
+    "sha256": "34790a78f0841e496af2dd62f899b9ea88518078ce024b222e69bf10ed06eb76"
+  },
+  "archive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37356939,
+    "sha256": "f7d01637375f67c3464afcfa7ef09cfeb5624d7edf02fba7d0ccba8c158606ff",
+    "headerSha256": "0a3cae386542a59ffe85a41b34ea57c5c4fa390081c2bd11aac48e8c3e6a024a"
+  },
+  "runtimeMembers": [
+    {
+      "name": "dist/trusted-raycast-can-i-use/build.json",
+      "previous": {
+        "bytes": 505,
+        "sha256": "f08424c319b9515500e0a80b20c54f8bbee7341c1f8c45187745e71336c34683"
+      },
+      "current": {
+        "bytes": 505,
+        "sha256": "a0348aad395b21f2fc2947d172fce352f4c2dcd8ad85d799747e18738bf99f87"
+      }
+    },
+    {
+      "name": "dist/trusted-raycast-can-i-use/child.mjs",
+      "previous": {
+        "bytes": 269600,
+        "sha256": "8cbf55c5c9b345ce69fc94d41d7422d5846d24a7992d77a46673a9c9318f4110"
+      },
+      "current": {
+        "bytes": 269632,
+        "sha256": "4fea1c5d7c96f95a6b63f2bca997297db478eab565af3faee75dc115d206d46f"
+      }
+    },
+    {
+      "name": "dist/trusted-raycast-kaomoji/build.json",
+      "previous": {
+        "bytes": 510,
+        "sha256": "f0c72fdc3dc9f974ed070914c3bc68e073132a2ff22862c76604a4cb45d8eed1"
+      },
+      "current": {
+        "bytes": 510,
+        "sha256": "796c5c7b0dfcf8214e97079cc45bf4852bdcdac488be74d8b0bd7f14f7c21bc5"
+      }
+    },
+    {
+      "name": "dist/trusted-raycast-kaomoji/child.mjs",
+      "previous": {
+        "bytes": 342244,
+        "sha256": "b2d1b15666bb20ac3a38242dbdcc42e2269a95b93440fa8206a50dce98cf9dc3"
+      },
+      "current": {
+        "bytes": 342276,
+        "sha256": "b75d6dcac1882146b3bdbd7f2b7004ce2c243b945f3e4857aec96325a0fa5fd9"
+      }
+    },
+    {
+      "name": "dist/trusted-raycast/build.json",
+      "previous": {
+        "bytes": 516,
+        "sha256": "00376eaf97dd0fb4983818934757e7b9dc4e6421b3da2f8e11ab06f6c1907617"
+      },
+      "current": {
+        "bytes": 516,
+        "sha256": "30895ffbf116d4f212e2b6c2b175decd3afaecf8aaa1fec2cd56c6d1f4a2de35"
+      }
+    },
+    {
+      "name": "dist/trusted-raycast/child.mjs",
+      "previous": {
+        "bytes": 428047,
+        "sha256": "2cf9f3f861b0ecfbf1331a17b35569796d454b59800a890ea20dadb3abe6bbcd"
+      },
+      "current": {
+        "bytes": 428079,
+        "sha256": "a9ba4868337feebc409c52f86a5b1c163880665071a8fa0c9e452e58058dacb4"
+      }
+    },
+    {
+      "name": "dist/user-raycast/api.mjs",
+      "previous": {
+        "bytes": 204187,
+        "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+      },
+      "current": {
+        "bytes": 204219,
+        "sha256": "0a408812b7a29a740460fd77b004b7ad8d3b4bf95ddfcdd3d404b90eccbbe6f9"
+      }
+    }
+  ],
+  "ordinaryMacInstallAccepted": false,
+  "officialReleaseSigningAccepted": false,
+  "liveProviderVerified": false,
+  "historicalCauseKnown": false,
+  "wholeGoalComplete": false
+}
