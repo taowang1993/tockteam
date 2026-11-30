@@ -1,8 +1,59 @@
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, mkdirSync, realpathSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
+import { randomUUID } from 'node:crypto'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
+
+import { captureRosterFixture, removeRosterFixture } from '../scripts/user-raycast-roster-saved-state.mjs'
+
+function createOwnedRosterRoot() {
+  const root = join(realpathSync(tmpdir()), `tockteam-user-raycast-roster-${randomUUID()}.noindex`)
+  mkdirSync(root, { mode: 0o700 })
+  return root
+}
+
+test('standalone saved-menu fixture retains current and previous bundles and a sealed inventory', async () => {
+  const { prepareRosterFixture } = await import('../scripts/user-raycast-roster-fixture.mjs')
+  const root = createOwnedRosterRoot()
+  const fixture = await prepareRosterFixture(root, {
+    keyedCount: 2, largeTarget: true, savedMenus: true, existingState: true,
+    ensureCurrent: () => {},
+  })
+  try {
+    assert.deepEqual(fixture.privateMetadata, {
+      subtitleRecords: 375, subtitleBytesPerRecord: 510, preferenceNamespaces: 3,
+      savedMenuRecords: 2, valuesVerified: true,
+    })
+    assert.equal(fixture.seededPrivateStateFolders, 3)
+    assert.deepEqual(fixture.keyed.map(({ extensionId }) => extensionId), ['benchmark-000', 'benchmark-001'])
+    for (const target of fixture.keyed) {
+      assert.equal(target.install.status().hasPrevious, true)
+      assert.equal(target.install.menuRecords()[0]?.button?.title, `Saved ${target.extensionId}`)
+    }
+    assert.deepEqual(captureRosterFixture(root), fixture.fixtureSnapshot)
+  } finally {
+    assert.equal(removeRosterFixture(root, fixture.fixtureSnapshot).removed, true)
+  }
+})
+
+test('standalone saved-menu fixture refuses a nonempty owned root', async () => {
+  const { prepareRosterFixture } = await import('../scripts/user-raycast-roster-fixture.mjs')
+  const root = createOwnedRosterRoot()
+  writeFileSync(join(root, 'existing.txt'), 'Existing fixture evidence', { flag: 'wx', mode: 0o600 })
+  const initial = captureRosterFixture(root)
+  try {
+    await assert.rejects(prepareRosterFixture(root, {
+      keyedCount: 2, largeTarget: false, savedMenus: true, existingState: true,
+      ensureCurrent: () => {},
+    }), /empty roster fixture/u)
+    assert.deepEqual(captureRosterFixture(root), initial)
+  } finally {
+    assert.equal(removeRosterFixture(root, initial).removed, true)
+  }
+})
 
 function runBenchmark(mode: string) {
   const script = fileURLToPath(new URL('../scripts/user-raycast-roster-benchmark.mjs', import.meta.url))

@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict'
 import { createHash, randomUUID } from 'node:crypto'
-import { chmodSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs'
+import { chmodSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { runInNewContext } from 'node:vm'
 import ts from 'typescript'
-import { SAVED_VIEW_COMMAND, savedRosterPreferences, savedRosterCommands, seedSavedRosterState, measureSavedMenuRestore, observeSavedRefreshScheduler, captureRosterFixture, removeRosterFixture } from './user-raycast-roster-saved-state.mjs'
+import { measureSavedMenuRestore, observeSavedRefreshScheduler, removeRosterFixture } from './user-raycast-roster-saved-state.mjs'
+import { MAX_BUNDLE_BYTES, MAX_MANIFEST_BYTES, MAX_SOURCE_FILES, MAX_COMMANDS, prepareRosterFixture } from './user-raycast-roster-fixture.mjs'
 
 const mode = process.argv[2]
 if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existing-state', '--max-capacity-existing-state', '--smoke-saved-menus', '--max-capacity-saved-menus', '--smoke-near-capacity-saved-menus'].includes(mode)) {
@@ -15,8 +16,6 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
   process.exitCode = 2
 } else {
   const repoRoot = realpathSync(fileURLToPath(new URL('..', import.meta.url)))
-  const { UserRaycastInstall } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-install.ts')).href)
-  const { UserRaycastInstallCatalog } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-catalog.ts')).href)
   const { UserRaycastInstallSelection } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-install-selection.ts')).href)
   const { createUserRaycastLauncherSearch } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-launcher-search.ts')).href)
   const { parseUserRaycastDeepLink } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-deep-link.ts')).href)
@@ -26,10 +25,6 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
   const { UserRaycastCommandLaunchError } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-launch.ts')).href)
   const { argumentMainBindings } = await import(pathToFileURL(join(repoRoot, 'scripts/user-raycast-argument-proof.mjs')).href)
 
-  const MAX_BUNDLE_BYTES = 16 * 1024 * 1024 - 4096
-  const MAX_MANIFEST_BYTES = 128 * 1024
-  const MAX_SOURCE_FILES = 127
-  const MAX_COMMANDS = 128
   const createdRoot = join(tmpdir(), `tockteam-user-raycast-roster-${randomUUID()}.noindex`)
   mkdirSync(createdRoot, { mode: 0o700 })
   chmodSync(createdRoot, 0o700)
@@ -82,61 +77,6 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
       clearImmediate(nextTick)
     }
   }
-  const manifestBytes = ({ extensionId, title, owner, commands, version, padToLimit = false, menuProfile = false }) => {
-    const data = { name: extensionId, title, author: owner, version, commands, ...(menuProfile ? { preferences: savedRosterPreferences } : {}), ...(padToLimit ? { padding: '' } : {}) }
-    if (padToLimit) {
-      const empty = Buffer.byteLength(JSON.stringify(data))
-      if (empty > MAX_MANIFEST_BYTES) throw Error(`Manifest metadata exceeds ${MAX_MANIFEST_BYTES} bytes before inert padding`)
-      data.padding = 'x'.repeat(MAX_MANIFEST_BYTES - empty)
-    }
-    const output = Buffer.from(JSON.stringify(data))
-    if (padToLimit) assert.equal(output.length, MAX_MANIFEST_BYTES)
-    return output
-  }
-  const commandList = (count, builtCount = count, longMetadata = false) => Array.from({ length: count }, (_, index) => {
-    const name = `bench${String(index).padStart(3, '0')}`
-    const built = index < builtCount
-    return {
-      name,
-      mode: 'view',
-      ...(longMetadata ? { title: 'T'.repeat(512), subtitle: 'S'.repeat(400) } : {}),
-      ...(built ? {} : { description: 'Declared but intentionally unbuilt' }),
-    }
-  })
-  const jsContents = (totalBytes, count = 126, guarded = false) => {
-    const sentinel = guarded ? Buffer.from("\nthrow Error('Benchmark extension JavaScript must never execute')\n") : Buffer.alloc(0)
-    const minimum = 4 + sentinel.length
-    return Array.from({ length: count }, (_, index) => {
-      const length = index === 0 ? totalBytes - (count - 1) * minimum : minimum
-      return Buffer.concat([Buffer.from('/*'), Buffer.alloc(length - minimum, 0x78), Buffer.from('*/'), sentinel])
-    })
-  }
-  const writeSource = (folder, { extensionId, owner, commandCount = 1, builtCount = commandCount, version = '1', maxBundle = false, menuProfile = false }) => {
-    mkdirSync(folder, { mode: 0o700 })
-    const compiledCount = maxBundle ? menuProfile ? 125 : 126 : builtCount
-    const rawCommands = maxBundle ? commandList(MAX_COMMANDS, compiledCount, true) : commandList(commandCount, builtCount)
-    const commands = menuProfile ? savedRosterCommands(rawCommands) : rawCommands
-    const icon = menuProfile ? readFileSync(join(repoRoot, 'assets/icon.png')) : undefined
-    const title = 'B'.repeat(maxBundle ? 128 : 64)
-    const manifest = manifestBytes({ extensionId, owner, title, commands, version, padToLimit: maxBundle, menuProfile })
-    writeFileSync(join(folder, 'package.json'), manifest, { flag: 'wx', mode: 0o600 })
-    if (icon) writeFileSync(join(folder, 'icon.png'), icon, { flag: 'wx', mode: 0o600 })
-    if (maxBundle) {
-      const contents = jsContents(MAX_BUNDLE_BYTES - manifest.length - (icon?.length ?? 0), compiledCount, menuProfile)
-      contents.forEach((content, index) => writeFileSync(join(folder, `${commands[index].name}.js`), content, { flag: 'wx', mode: 0o600 }))
-      const inputBytes = manifest.length + (icon?.length ?? 0) + contents.reduce((sum, content) => sum + content.length, 0)
-      assert.equal(inputBytes, MAX_BUNDLE_BYTES)
-      assert.equal(contents.length + 1 + (icon ? 1 : 0), MAX_SOURCE_FILES)
-    } else {
-      for (let index = 0; index < builtCount; index++) {
-        const name = commands[index].name
-        writeFileSync(join(folder, `${name}.js`), menuProfile ? "throw Error('Benchmark extension JavaScript must never execute')" : `/* inert benchmark fixture ${extensionId} ${name} */`, { flag: 'wx', mode: 0o600 })
-      }
-    }
-    return Object.freeze({ commands, builtCount: compiledCount, inputBytes: manifest.length + (icon?.length ?? 0) + commands.slice(0, compiledCount).reduce((sum, command) => {
-      try { return sum + readFileSync(join(folder, `${command.name}.js`)).length } catch { return sum }
-    }, 0), manifestBytes: manifest.length, sourceSnapshot: captureRosterFixture(folder) })
-  }
   const scanOwnedTree = root => {
     let bytes = 0, files = 0, directories = 1, entries = 0
     const walk = (directory, depth = 0) => {
@@ -163,86 +103,21 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
       'src/user-raycast-image-constants.ts', 'src/user-raycast-menu-state.ts', 'src/trusted-raycast-artifact-admission.ts',
       'src/user-raycast-owned-directory.ts', 'src/user-raycast-menu-refresh-scheduler.ts', 'src/user-raycast-refresh-policy.ts',
       'src/main.ts', 'scripts/user-raycast-argument-proof.mjs',
-      'scripts/user-raycast-roster-benchmark.mjs', 'scripts/user-raycast-roster-saved-state.mjs', 'assets/icon.png',
+      'scripts/user-raycast-roster-benchmark.mjs', 'scripts/user-raycast-roster-fixture.mjs', 'scripts/user-raycast-roster-saved-state.mjs', 'assets/icon.png',
     ].map(path => [path, sourceHash(path)]))
     const smoke = mode.startsWith('--smoke')
     const savedMenus = mode.endsWith('-saved-menus')
     const existingState = savedMenus || mode === '--smoke-existing-state' || mode === '--max-capacity-existing-state'
     const keyedCount = smoke ? 2 : 64
     const largeTarget = !smoke || mode === '--smoke-near-capacity-saved-menus'
-    const catalogRoot = join(createdRoot, 'catalog')
-    const legacyRoot = join(createdRoot, 'legacy')
-    const catalog = new UserRaycastInstallCatalog({ root: catalogRoot, legacyRoot })
-    const keyed = []
-    for (let index = 0; index < keyedCount; index++) {
-      ensureCurrent()
-      const extensionId = `benchmark-${String(index).padStart(3, '0')}`
-      const owner = `Benchmark Owner ${String(index).padStart(3, '0')}`
-      const folder = join(createdRoot, `source-${String(index).padStart(3, '0')}`)
-      const config = largeTarget
-        ? { extensionId, owner, commandCount: MAX_COMMANDS, builtCount: savedMenus ? 125 : 126, maxBundle: true, menuProfile: savedMenus }
-        : { extensionId, owner, commandCount: index === 0 ? 3 : savedMenus ? 2 : 1, builtCount: index === 0 ? 3 : savedMenus ? 2 : 1, menuProfile: savedMenus }
-      const first = writeSource(folder, { ...config, version: '1' })
-      const candidate = await catalog.prepare(folder, 'bench000')
-      ensureCurrent()
-      const installed = await catalog.approve(candidate.digest)
-      ensureCurrent()
-      installed.install.enable()
-      let finalDigest = candidate.digest
-      if (largeTarget) {
-        // Re-stage the same bounded input with distinct inert bytes to retain a full previous version.
-        removeRosterFixture(folder, first.sourceSnapshot)
-        const version2 = writeSource(folder, { ...config, version: '2' })
-        assert.equal(version2.inputBytes, first.inputBytes)
-        const updated = await catalog.prepare(folder, 'bench000')
-        ensureCurrent()
-        const refreshed = await catalog.approve(updated.digest)
-        ensureCurrent()
-        refreshed.install.enable()
-        assert.equal(refreshed.id, installed.id)
-        assert.equal(refreshed.install.status().hasPrevious, true)
-        finalDigest = updated.digest
-      }
-      keyed.push(Object.freeze({ id: installed.id, install: installed.install, extensionId, owner, command: savedMenus ? SAVED_VIEW_COMMAND : 'bench000', builtCount: first.builtCount, digest: finalDigest }))
-      if ((index + 1) % 8 === 0 || smoke) console.log(JSON.stringify({ event: 'seed-progress', keyedInstallations: index + 1 }))
-    }
-
-    const legacyExtensionId = 'benchmark-legacy'
-    const legacyOwner = 'Benchmark Legacy Owner'
-    const legacySource = join(createdRoot, 'source-legacy')
-    const legacyConfig = largeTarget
-      ? { extensionId: legacyExtensionId, owner: legacyOwner, commandCount: MAX_COMMANDS, builtCount: savedMenus ? 125 : 126, maxBundle: true, menuProfile: savedMenus }
-      : { extensionId: legacyExtensionId, owner: legacyOwner, commandCount: savedMenus ? 2 : 1, builtCount: savedMenus ? 2 : 1, menuProfile: savedMenus }
-    const legacySourceInfo = writeSource(legacySource, legacyConfig)
-    const legacyInstall = new UserRaycastInstall(legacyRoot)
-    ensureCurrent()
-    const legacyCandidate = legacyInstall.prepare(legacySource, 'bench000')
-    legacyInstall.approve(legacyCandidate.digest)
-    legacyInstall.enable()
-    let legacyDigest = legacyCandidate.digest
-    if (largeTarget) {
-      removeRosterFixture(legacySource, legacySourceInfo.sourceSnapshot)
-      writeSource(legacySource, { ...legacyConfig, version: '2' })
-      const updated = legacyInstall.prepare(legacySource, 'bench000')
-      legacyInstall.approve(updated.digest)
-      legacyInstall.enable()
-      assert.equal(legacyInstall.status().hasPrevious, true)
-      legacyDigest = updated.digest
-    }
-
-    let seededPrivateStateFolders = 0, privateMetadata
-    if (savedMenus) {
-      privateMetadata = await seedSavedRosterState([...keyed, { install: legacyInstall, extensionId: legacyExtensionId, digest: legacyDigest, builtCount: legacySourceInfo.builtCount }], keyedCount, ensureCurrent)
-      seededPrivateStateFolders = keyedCount + 1
-    } else if (existingState) {
-      for (const { installation, extensionId } of [...keyed.map(item => ({ installation: item.install, extensionId: item.extensionId })), { installation: legacyInstall, extensionId: legacyExtensionId }]) {
-        installation.statePath(extensionId)
-        assert.equal(installation.mayHaveSavedMenuState(), true)
-        seededPrivateStateFolders++
-      }
-    }
-
-    fixtureSnapshot = captureRosterFixture(createdRoot)
+    const prepared = await prepareRosterFixture(createdRoot, {
+      keyedCount, largeTarget, savedMenus, existingState, ensureCurrent,
+      onSeedProgress: count => {
+        if (count % 8 === 0 || smoke) console.log(JSON.stringify({ event: 'seed-progress', keyedInstallations: count }))
+      },
+    })
+    const { catalog, keyed, privateMetadata, seededPrivateStateFolders } = prepared
+    fixtureSnapshot = prepared.fixtureSnapshot
     const search = createUserRaycastLauncherSearch(() => catalog)
     const fallbackCount = Math.min(32, keyed.length)
     const choices = Object.freeze(keyed.slice(0, fallbackCount).map(target => Object.freeze({ installationId: target.id, command: target.command })))
