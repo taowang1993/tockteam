@@ -1,0 +1,92 @@
+{
+  "schema": "tockteam-signed-timed-date-sidecar-result/v1",
+  "product": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "originalTerminal": {
+    "sessionId": 14414,
+    "chunkId": "777b36",
+    "exitCode": 0,
+    "consumed": true
+  },
+  "verifier": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tEJbyQ/transition.noindex/result.json",
+    "bytes": 32581,
+    "sha256": "75c2f2a45787bf6f5868fdaf126869d79205c7eef08c7407346cc242c3dc46a1"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/run-operator-keyboard-voiceover-hHRYw7/session.json",
+    "bytes": 77228,
+    "sha256": "7687d3041fba40a55fb5f2081605185d5e3646c3f32a755b50364af440003ac3"
+  },
+  "preparation": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-tEJbyQ/transition.noindex/prepared-keyboard-session.json",
+    "bytes": 9429,
+    "sha256": "323d2c007aff6840d4d370431c9c780cafd819d4251e36cc90f78b65fae96711"
+  },
+  "approval": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/user-foreground-approval-direct_timed_date_214aab8e5967a382.json",
+    "bytes": 389,
+    "sha256": "62aecf083d021e04c3ec69c889ee362a264bac4fb1918a757915537b1cd21540"
+  },
+  "preparedSource": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/verification-package.noindex-WnVeG1/package-result.json",
+    "bytes": 3206,
+    "sha256": "1464ac261b35faf42333725539f484eda5d593ba505134c7de9d026f9dd252e8"
+  },
+  "releaseSource": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/accepted-package.json",
+    "bytes": 34610,
+    "sha256": "7b4fddabee85244b5ec343d47e9bfe43b2f1af872150fa3a42d6d6837c5f01a8"
+  },
+  "ready": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/run-operator-keyboard-voiceover-hHRYw7/timed-date-ready.json",
+    "bytes": 400,
+    "sha256": "32df835d3a177e5b1ffda50f928fdc23a7dd405adc6bdd81014eacafe723cc42"
+  },
+  "liveObservation": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/run-operator-keyboard-voiceover-hHRYw7/timed-date-live-observation.json",
+    "bytes": 197,
+    "sha256": "e97d86fd2ec4983c89497e25291477e8216b43a1f5c2acbb3c7c15387e9b89f7"
+  },
+  "openedAt": "2026-11-30T11:22:44.445Z",
+  "deadlineAt": "2026-11-30T12:07:44.445Z",
+  "endedAt": "2026-11-30T11:30:46.798Z",
+  "callback": {
+    "count": 1,
+    "kind": "Date and Time",
+    "exactDateValueRecorded": false,
+    "timedActionDateChosen": true
+  },
+  "carriedForward": {
+    "savedDismissal": {
+      "bytes": 286,
+      "sha256": "495c60c21bf8993cd75ef87a67c3032cc19515701a26cc95f9940bd1d3095a69",
+      "exactPreviousChoice": true
+    },
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "display": {
+    "name": "Sidecar Display",
+    "displayCount": 2,
+    "mirrored": false,
+    "primary": false
+  },
+  "runnerSentGlobalKeyboardInput": false,
+  "physicalKeysMeasured": false,
+  "normalAppQuit": true,
+  "allProcessesRetired": true,
+  "processesObserved": 504,
+  "defaultHandlersMatched": true,
+  "cleanup": {
+    "appRemoved": true,
+    "profileRemoved": true,
+    "profileEntries": 1376,
+    "profileSha256": "2b8938e49f37b5e456644aa4ef668d897b133bc6bc4216d41179972eb702fc4a",
+    "temporariesRemoved": true,
+    "verificationSourceCopyRemoved": true,
+    "originalSignedCandidatePreserved": true,
+    "protectedFilesChanged": 0
+  },
+  "timedDateSelectionPassed": true,
+  "wholeGoalComplete": false
+}
