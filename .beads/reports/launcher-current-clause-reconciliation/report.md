@@ -56,6 +56,8 @@ The current signed pickers passed eight Chromium geometry and accessibility case
 
 The preferences replacement retains focus when the original close event arrives. The corrected source passes the regression and Chromium checks. Signed-app and live Electron verification remain pending. [Preferences Dialog Close Order](../2026-12-01-raycast-preferences-close-order/report.md)
 
+The ad hoc 2a716ecf Mac build now contains the preferences dialog fix. Chromium reproduced the passing result with the exact signed assets. The coordinated installed and live release gates remain open. [Signed Mac Preferences Dialog Fix](../2026-12-01-raycast-2a716ecf-signed-preferences-fix/report.md)
+
 ## Earlier Checkpoints
 
 The VS Code fixture’s application-list warning is produced by the installed-first-use guard. The exact signed Main route rejected the fixture request before invoking the application reader’s helper. The same route accepted an injected result for an ordinary current owner and refused retired and unrelated owners. Ordinary installed VS Code lookup remains outside this check. [Lookup Scope](../2026-11-25-raycast-current-installed-matrix/evidence/application-lookup-scope.json)

@@ -1,0 +1,46 @@
+{
+  "revision": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+  "input": {
+    "path": "src/launcher-user-raycast-preferences.ts",
+    "sha256": "79fc4852f97ce267b61b4fed20f2f4defe5a3523eeb8c45066e81c32fe017457"
+  },
+  "builder": "0.25.12",
+  "exactBaselineReproduced": true,
+  "duplicateCandidateMatched": true,
+  "changedMapSources": [
+    "../src/launcher-user-raycast-preferences.ts"
+  ],
+  "members": [
+    {
+      "name": "dist/launcher.js",
+      "from": {
+        "bytes": 1185109,
+        "sha256": "d442ce63ea7ac60dc8fff155767804d6903e2f69eb07a4744ee54eaea9fa9bdf"
+      },
+      "to": {
+        "bytes": 1185140,
+        "sha256": "d29e2f6b3b1929dd7210ab4ab826065c9e741681790f7248683ad48e6c893e1e"
+      }
+    },
+    {
+      "name": "dist/launcher.js.map",
+      "from": {
+        "bytes": 2264279,
+        "sha256": "ac1983f24f770c54a79ed56121ffc73ab7f8e050eb08cc627974ad0065380157"
+      },
+      "to": {
+        "bytes": 2264418,
+        "sha256": "5b4d13cbc428fbb1c5c50a8c81ac697de3010924735172f8f8b9467887aa875f"
+      }
+    }
+  ],
+  "launcherCss": {
+    "bytes": 1569346,
+    "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611"
+  },
+  "defaultCss": {
+    "bytes": 1751152,
+    "sha256": "51d448d9f1e06ee37c31265c2812c65f4dc635bd6142955083a3afdcbcdc640c"
+  },
+  "stylesheetInputRemoved": true
+}

@@ -1,0 +1,7 @@
+{"phase":"renderer-rebuilt","members":["dist/launcher.js","dist/launcher.js.map"],"changedMapSources":["../src/launcher-user-raycast-preferences.ts"]}
+{"phase":"stylesheets-matched"}
+{"phase":"copying-private-bundle"}
+{"phase":"private-bundle-copied"}
+{"phase":"archive-and-integrity-verified","checkedMembers":3896}
+{"phase":"candidate-ad-hoc-signed"}
+{"phase":"candidate-signature-and-package-verified","app":"/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/TockTeam Desktop.app","receipt":"/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/signed-package.json","bytes":37357109,"sha256":"9a9ebc7a71b96d7fe7e359f70c1b6d52c7af88402a022f67a8bfc9813422a914","physicalChanges":["Contents/Info.plist","Contents/MacOS/TockTeam Desktop","Contents/Resources/app.asar","Contents/_CodeSignature/CodeResources"],"checkedMembers":3896}

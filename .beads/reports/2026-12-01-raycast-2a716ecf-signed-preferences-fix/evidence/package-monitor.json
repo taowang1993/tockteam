@@ -1,0 +1,78 @@
+{
+  "phase": "preferences-private-signed-build",
+  "configDigest": "2f82a959e32f6ed8ecb50776a75d57f8e3dae2b6cd8dcf7fd6b2907fd5bcbcfe",
+  "worker": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/refresh-preferences-v2.mjs",
+  "workerSha256": "c9af45c7bfef3102b800412c94ec5a887d92928cde1c7ef134add50c8fc24904",
+  "arguments": [],
+  "started": "2026-11-30T23:20:47.048Z",
+  "ended": "2026-11-30T23:24:10.324Z",
+  "folder": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/run-preferences-private-signed-build-Yv71q5",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-53b6-phase.noindex-TiUFy2",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 7,
+  "actors": [
+    {
+      "pid": 63364,
+      "ppid": 63355,
+      "pgid": 63364,
+      "start": "Tue Dec  1 07:20:47 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 63380,
+      "ppid": 63364,
+      "pgid": 63364,
+      "start": "Tue Dec  1 07:20:47 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 63673,
+      "ppid": 63364,
+      "pgid": 63364,
+      "start": "Tue Dec  1 07:21:20 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 64069,
+      "ppid": 63364,
+      "pgid": 63364,
+      "start": "Tue Dec  1 07:22:08 2026",
+      "program": "(plutil)"
+    },
+    {
+      "pid": 64073,
+      "ppid": 63364,
+      "pgid": 63364,
+      "start": "Tue Dec  1 07:22:08 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 64577,
+      "ppid": 63364,
+      "pgid": 63364,
+      "start": "Tue Dec  1 07:23:05 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 64804,
+      "ppid": 63364,
+      "pgid": 63364,
+      "start": "Tue Dec  1 07:23:32 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/run-preferences-private-signed-build-Yv71q5/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/run-preferences-private-signed-build-Yv71q5/stderr.log"
+}

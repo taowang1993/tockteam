@@ -1,0 +1,19 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at compareStylesheet (file:///private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/refresh-preferences.mjs:103:10)
+    at async file:///private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/refresh-preferences.mjs:113:20 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.20.0

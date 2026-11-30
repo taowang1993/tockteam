@@ -1,0 +1,43 @@
+{
+  "phase": "preferences-private-signed-build",
+  "configDigest": "f04e5ad1ed410a7b847a287ebe1acabe94a1e6741094bf8b1dd7ca291662a88f",
+  "worker": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/refresh-preferences.mjs",
+  "workerSha256": "5fb0747ec054e3f881493ec39f48324ca3caadd4836a8464110291242e00cbb5",
+  "arguments": [],
+  "started": "2026-11-30T23:19:56.502Z",
+  "ended": "2026-11-30T23:19:57.537Z",
+  "folder": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/run-preferences-private-signed-build-7AyPBO",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-53b6-phase.noindex-MQPhWI",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 2,
+  "actors": [
+    {
+      "pid": 63301,
+      "ppid": 63292,
+      "pgid": 63301,
+      "start": "Tue Dec  1 07:19:56 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 63317,
+      "ppid": 63301,
+      "pgid": 63301,
+      "start": "Tue Dec  1 07:19:56 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/run-preferences-private-signed-build-7AyPBO/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/run-preferences-private-signed-build-7AyPBO/stderr.log"
+}

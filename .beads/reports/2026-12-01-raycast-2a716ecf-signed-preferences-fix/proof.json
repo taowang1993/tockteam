@@ -1,0 +1,41 @@
+{
+  "product": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+  "base": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "package": {
+    "path": ".beads/reports/2026-12-01-raycast-2a716ecf-signed-preferences-fix/evidence/signed-package.json",
+    "bytes": 2914,
+    "sha256": "a7011dd0aa2a73c51f9d75daef917a8bc6eaf427fd27d2ccac56f75fcfa29ddc"
+  },
+  "build": {
+    "path": ".beads/reports/2026-12-01-raycast-2a716ecf-signed-preferences-fix/evidence/build-readback.json",
+    "bytes": 1334,
+    "sha256": "4aa2a3e1dd814b5121a0b9b986169deed6d9282e79a9becc0b3bd277b47c4eb4"
+  },
+  "signedChromium": {
+    "path": ".beads/reports/2026-12-01-raycast-2a716ecf-signed-preferences-fix/evidence/signed-renderer-browser.json",
+    "bytes": 1321,
+    "sha256": "1073dc3238f283138ac85514a53c8cea0cb993dfecfd30de1194afbd9e017351"
+  },
+  "monitors": [
+    {
+      "path": ".beads/reports/2026-12-01-raycast-2a716ecf-signed-preferences-fix/evidence/package-monitor.json",
+      "bytes": 2608,
+      "sha256": "cd4c10abc05afbf50a1db2166a6b9196d2ec9bde76992b4986fb1f729652caf1"
+    },
+    {
+      "path": ".beads/reports/2026-12-01-raycast-2a716ecf-signed-preferences-fix/evidence/browser-monitor.json",
+      "bytes": 911,
+      "sha256": "fcb87bc6913e8370983e39095aef0e5b86471040f5036356a4c870d02892f324"
+    },
+    {
+      "path": ".beads/reports/2026-12-01-raycast-2a716ecf-signed-preferences-fix/evidence/first-attempt-monitor.json",
+      "bytes": 1850,
+      "sha256": "2df0e141bf5cba60991f87c1452aa6661580d0d71c32c44f2724eca0b060f4e9"
+    }
+  ],
+  "packageFilesChecked": 3896,
+  "fullCurrentReleaseGate": false,
+  "actualInstalledFixVerified": false,
+  "actualNativeAcceptance": false,
+  "wholeGoalComplete": false
+}

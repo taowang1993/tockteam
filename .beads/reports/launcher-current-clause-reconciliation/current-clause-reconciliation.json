@@ -6797,6 +6797,20 @@
         "sha256": "f6a3e982bbc567769e7d66bcbe3ad96de73c19c8eed08666755a4f9f6343e99d"
       },
       "limit": "Signed and live Electron acceptance remain open."
+    },
+    "signed-2a716ecf-preferences-dialog-close-order": {
+      "sourceRevision": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+      "tier": "strict-ad-hoc-package-and-headless-chromium",
+      "status": "verified",
+      "clauses": [
+        67
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716ecf-signed-preferences-fix/proof.json",
+        "bytes": 1703,
+        "sha256": "ae61bda51da3ff7bc9bbc219b9847626ded18cc6cba7ff65ebee6f08b80ff396"
+      },
+      "limit": "Integrated Electron ingress, coordinated installed check and live macOS acceptance remain open."
     }
   },
   "clauses": [
@@ -11493,7 +11507,8 @@
         "native-preference-picker-partial-outcomes",
         "packaged-application-preferences-across-command-restarts",
         "browser-preference-chooser-keyboard-focus",
-        "source-preferences-dialog-close-order"
+        "source-preferences-dialog-close-order",
+        "signed-2a716ecf-preferences-dialog-close-order"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20870,7 +20885,18 @@
         "bytes": 2987,
         "sha256": "f6a3e982bbc567769e7d66bcbe3ad96de73c19c8eed08666755a4f9f6343e99d"
       },
-      "candidatePackagePending": true
+      "candidatePackagePending": false
+    },
+    "preferencesDialogCloseOrderSigned": {
+      "product": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+      "priorInstalledRelease": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+      "proof": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716ecf-signed-preferences-fix/proof.json",
+        "bytes": 1703,
+        "sha256": "ae61bda51da3ff7bc9bbc219b9847626ded18cc6cba7ff65ebee6f08b80ff396"
+      },
+      "signedChromiumPassed": true,
+      "fullCurrentReleaseGate": false
     }
   },
   "currentSignedSourceVerification": {
