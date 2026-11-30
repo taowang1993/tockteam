@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "product": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "clauses": [
+    110,
+    111
+  ],
+  "tinycast": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+  "runner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-tag-picker-remote.noindex-IGJn75/run-image-palettes.mjs",
+    "bytes": 24683,
+    "sha256": "c5bf4ccdbbe036771e1f5e649ad92a1c071d12e57c1b28d6d5c34e47f22e60a3"
+  },
+  "watcher": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-tag-picker-remote.noindex-IGJn75/watch-image-palettes.mjs",
+    "bytes": 6746,
+    "sha256": "54e443a73b6344f25762c90440e65dc02cf414e948791a2ab4bfb03827dedbbc"
+  },
+  "successfulRun": {
+    "observations": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-tag-picker-remote.noindex-IGJn75/run-tXswlm/tag-picker-result.json",
+      "bytes": 9796,
+      "sha256": "4325dab85b2f1c5bbf13d0f5265c07b0a274557fd7695b00076db687169bc043"
+    },
+    "terminal": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-tag-picker-remote.noindex-IGJn75/watch-cSFbks/watch.json",
+      "bytes": 982,
+      "sha256": "ddb5063a37e45ae52232a8a1766408fc4b0210c2e41d4064fafb45b1a415e4e5"
+    },
+    "stdout": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-tag-picker-remote.noindex-IGJn75/watch-cSFbks/stdout.log",
+      "bytes": 479,
+      "sha256": "ea837d000e3bb9c00792ff58b25957e2c840c812a2a37b2e1a16ead5e23e184d"
+    },
+    "observedActorsRetired": 7,
+    "remoteRequests": [
+      {
+        "method": "GET",
+        "path": "/light.png"
+      },
+      {
+        "method": "GET",
+        "path": "/fallback.svg"
+      },
+      {
+        "method": "GET",
+        "path": "/dark.png"
+      }
+    ],
+    "mountedPlacements": [
+      "Selected Tag",
+      "Open Picker Option"
+    ],
+    "loadingSlots": 2,
+    "originalAndRestoredLightCropsMatch": true,
+    "ariaLabelsAndFocusVerified": true,
+    "workerRetired": true,
+    "loopbackServerClosed": true,
+    "privateDirectoriesRemoved": true
+  },
+  "firstRun": {
+    "terminal": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-tag-picker-remote.noindex-IGJn75/watch-H3gmGy/watch.json",
+      "bytes": 982,
+      "sha256": "ea4cfd7c2349852bd3529953c97aa4f1ad37e93492ffe88c94f098073fe6f1ed"
+    },
+    "originalRunner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-tag-picker-remote.noindex-IGJn75/watch-H3gmGy/original-runner.mjs",
+      "bytes": 24251,
+      "sha256": "229c4749d0d01f4a5ba20669905b21ba7f47f9fa1790edad786da948c2fe725a"
+    },
+    "stdout": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-tag-picker-remote.noindex-IGJn75/watch-H3gmGy/stdout.log",
+      "bytes": 1404,
+      "sha256": "8d109893806ad2fe3900b052eb1ab9da5941aefa46687b4332edecb028eb6f06"
+    },
+    "result": "The assertion used raw text content and counted the aria-hidden loading ellipsis.",
+    "privateDirectoriesRemoved": true,
+    "observedActorsRetired": 7
+  },
+  "images": [
+    {
+      "path": ".beads/reports/2026-12-01-raycast-tag-picker-remote-artwork/images/light.png",
+      "bytes": 61419,
+      "sha256": "ed03f29e07d77b31fe1b805ff3fd34c838b39acbf82d7e690a00e24726793e20"
+    },
+    {
+      "path": ".beads/reports/2026-12-01-raycast-tag-picker-remote-artwork/images/fallback.png",
+      "bytes": 57546,
+      "sha256": "cb510bfafae97113aeaffc32d5e07e4dfeaa3e2ecd0f4b0e9cf4aafa5f89c718"
+    }
+  ],
+  "basis": "The signed extension worker fetched the images from a first-party loopback server. Headless Chromium rendered its recorded packets with the exact signed renderer and CSS and supplied default palette tokens.",
+  "nativeAcceptance": false,
+  "physicalKeyboardAcceptance": false,
+  "spokenVoiceOverAcceptance": false,
+  "wholeGoalComplete": false
+}
