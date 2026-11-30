@@ -1,0 +1,106 @@
+{
+  "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "captures": [
+    {
+      "file": "packaged-bundled-google-translate.png",
+      "path": ".beads/reports/2026-11-30-raycast-current-installed-matrix/images/packaged-bundled-google-translate.png",
+      "bytes": 458853,
+      "sha256": "c69c5f89daf4e0b47cbaed95e09db2a821138eb14fdd3138183f6852f89d36c4",
+      "cssViewport": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "colorScheme": "dark",
+      "skin": null,
+      "review": "byte-identical to the previously reviewed fixture capture"
+    },
+    {
+      "file": "packaged-bundled-kaomoji.png",
+      "path": ".beads/reports/2026-11-30-raycast-current-installed-matrix/images/packaged-bundled-kaomoji.png",
+      "bytes": 460290,
+      "sha256": "7f765cf7ca54b6c8a2c92c058a8d9788f42fd6e314c654526030f857bb8b8fe7",
+      "cssViewport": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "colorScheme": "dark",
+      "skin": null,
+      "review": "byte-identical to the previously reviewed fixture capture"
+    },
+    {
+      "file": "packaged-bundled-can-i-use.png",
+      "path": ".beads/reports/2026-12-01-raycast-ed10-installed-matrix/images/packaged-bundled-can-i-use.png",
+      "bytes": 706692,
+      "sha256": "4beb26dcc3fa8e20dea2f7d34b9b80e88527f84924cb1366f8937f2dfbc247fe",
+      "cssViewport": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "colorScheme": "dark",
+      "skin": null,
+      "review": "The Node.textContent detail shows 14 of 14 browser rows with version and release-date text."
+    },
+    {
+      "file": "reviewed-google-chrome.png",
+      "path": ".beads/reports/2026-11-30-raycast-current-installed-matrix/images/reviewed-google-chrome.png",
+      "bytes": 440543,
+      "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14",
+      "cssViewport": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "colorScheme": "dark",
+      "skin": null,
+      "review": "byte-identical to the previously reviewed fixture capture"
+    },
+    {
+      "file": "reviewed-google-translate.png",
+      "path": ".beads/reports/2026-12-01-raycast-ed10-installed-matrix/images/reviewed-google-translate.png",
+      "bytes": 478350,
+      "sha256": "b384c4c1a7750ed78bf8db3d64875ed9a4faa7d619f0e440743c0b1d599e1a5b",
+      "cssViewport": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "colorScheme": "dark",
+      "skin": null,
+      "review": "The hello fixture shows 你好 as the forward translation and hello on the reverse row."
+    },
+    {
+      "file": "reviewed-kill-process.png",
+      "path": ".beads/reports/2026-11-30-raycast-current-installed-matrix/images/reviewed-kill-process.png",
+      "bytes": 444190,
+      "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f",
+      "cssViewport": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "colorScheme": "dark",
+      "skin": null,
+      "review": "byte-identical to the previously reviewed fixture capture"
+    },
+    {
+      "file": "reviewed-visual-studio-code-recent-projects.png",
+      "path": ".beads/reports/2026-11-30-raycast-current-installed-matrix/images/reviewed-visual-studio-code-recent-projects.png",
+      "bytes": 471432,
+      "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5",
+      "cssViewport": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "colorScheme": "dark",
+      "skin": null,
+      "review": "byte-identical to the previously reviewed fixture capture"
+    }
+  ],
+  "changedScreenshotsReviewed": 2,
+  "byteIdenticalPreviousCaptures": 5,
+  "knownVisualStudioCodeWarning": true
+}

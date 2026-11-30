@@ -1,0 +1,68 @@
+{
+  "phase": "bind-isolated-current-matrix",
+  "configDigest": "c5a5bb35faf0c9d441e5bac777cf0e7ac646e90d97781508d597600718e15168",
+  "worker": "/private/var/tmp/tockteam-inactive-ed10.noindex-gKF0wXmT/bind-current-inactive-matrix.mjs",
+  "workerSha256": "ae809baec842be693375fc3e5ec3c3433c2c97f07e751a3c25960bf55f10cb98",
+  "arguments": [
+    "/private/var/tmp/tockteam-inactive-ed10.noindex-gKF0wXmT/run-prepare-isolated-current-matrix-pRo9WQ/session.json",
+    "0254fb09adb5ae02c9ffd7a257d3307e719c6dc966ae996f5f3604170304e4bb",
+    "b89a6611df78362cda2ee3b33f9ab35205ac870d493ca1d7cb4efd5c077e8b6f"
+  ],
+  "started": "2026-11-30T18:22:00.830Z",
+  "ended": "2026-11-30T18:22:37.179Z",
+  "folder": "/private/var/tmp/tockteam-inactive-ed10.noindex-gKF0wXmT/run-bind-isolated-current-matrix-k12i1y",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-NS2DB3",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 12115,
+      "ppid": 12106,
+      "pgid": 12115,
+      "start": "Tue Dec  1 02:22:00 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 12120,
+      "ppid": 12115,
+      "pgid": 12115,
+      "start": "Tue Dec  1 02:22:00 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 12122,
+      "ppid": 12120,
+      "pgid": 12115,
+      "start": "Tue Dec  1 02:22:01 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git"
+    },
+    {
+      "pid": 12124,
+      "ppid": 12122,
+      "pgid": 12115,
+      "start": "Tue Dec  1 02:22:01 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 12125,
+      "ppid": 12124,
+      "pgid": 12115,
+      "start": "Tue Dec  1 02:22:01 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-inactive-ed10.noindex-gKF0wXmT/run-bind-isolated-current-matrix-k12i1y/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-inactive-ed10.noindex-gKF0wXmT/run-bind-isolated-current-matrix-k12i1y/stderr.log"
+}

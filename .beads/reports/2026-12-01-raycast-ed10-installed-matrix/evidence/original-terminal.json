@@ -1,0 +1,12 @@
+{
+  "handle": 45816,
+  "firstChunk": "0a232d",
+  "terminalChunk": "6b66f5",
+  "exit": 0,
+  "result": {
+    "path": "/private/var/tmp/tockteam-inactive-ed10.noindex-gKF0wXmT/run-isolated-current-matrix-wXqUz5/suite-result.json",
+    "bytes": 6377,
+    "sha256": "cd8f80d8b20fa80a541eb08595db234a7639c83e9cc41fb34a0656606a9a94ba"
+  },
+  "completedScopes": 4
+}

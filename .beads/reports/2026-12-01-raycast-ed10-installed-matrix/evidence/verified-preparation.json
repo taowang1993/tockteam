@@ -1,0 +1,71 @@
+{
+  "phase": "prepare-isolated-current-matrix",
+  "configDigest": "08310591426094ef6b28a6d1168ebdcbed1d32b04f1d815db479e3fb36064186",
+  "worker": "/private/var/tmp/tockteam-inactive-ed10.noindex-gKF0wXmT/prepare-isolated-current-package.mjs",
+  "workerSha256": "51bb60126f501083f2d5b2678c43e4c9ea3a8032d67b723a5d230e32d5aa424c",
+  "arguments": [],
+  "started": "2026-11-30T18:17:51.820Z",
+  "ended": "2026-11-30T18:21:36.334Z",
+  "folder": "/private/var/tmp/tockteam-inactive-ed10.noindex-gKF0wXmT/run-prepare-isolated-current-matrix-pRo9WQ",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-azUxwV",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 9784,
+      "ppid": 9775,
+      "pgid": 9784,
+      "start": "Tue Dec  1 02:17:51 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 9788,
+      "ppid": 9784,
+      "pgid": 9784,
+      "start": "Tue Dec  1 02:17:51 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 10422,
+      "ppid": 9784,
+      "pgid": 9784,
+      "start": "Tue Dec  1 02:18:49 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 11041,
+      "ppid": 9784,
+      "pgid": 9784,
+      "start": "Tue Dec  1 02:19:51 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 11301,
+      "ppid": 9784,
+      "pgid": 9784,
+      "start": "Tue Dec  1 02:20:18 2026",
+      "program": "/bin/sh"
+    },
+    {
+      "pid": 11302,
+      "ppid": 11301,
+      "pgid": 9784,
+      "start": "Tue Dec  1 02:20:18 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-inactive-ed10.noindex-gKF0wXmT/run-prepare-isolated-current-matrix-pRo9WQ/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-inactive-ed10.noindex-gKF0wXmT/run-prepare-isolated-current-matrix-pRo9WQ/stderr.log"
+}

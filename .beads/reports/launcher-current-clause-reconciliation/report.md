@@ -24,6 +24,8 @@ The ad hoc ed10e7fb package passed strict signature and archive verification. Ch
 
 Two builds at ed10e7fb matched all 208 outputs, including the signed launcher. The admitted default suite and its two checkout rechecks account for 7,628 passes and 49 skips. The final release gates remain open. [Current Mac Build and Source Verification](../2026-12-01-raycast-ed10-current-build-and-source/report.md)
 
+The current ed10e7fb installed matrix passed all 15 controlled scenarios in four inactive private copies. All five sessions quit and the default link handlers matched. The wider live and release acceptance stays open. [Current Installed Compatibility Checks](../2026-12-01-raycast-ed10-installed-matrix/report.md)
+
 ## Earlier Checkpoints
 
 The VS Code fixture’s application-list warning is produced by the installed-first-use guard. The exact signed Main route rejected the fixture request before invoking the application reader’s helper. The same route accepted an injected result for an ordinary current owner and refused retired and unrelated owners. Ordinary installed VS Code lookup remains outside this check. [Lookup Scope](../2026-11-25-raycast-current-installed-matrix/evidence/application-lookup-scope.json)

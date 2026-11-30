@@ -6455,6 +6455,23 @@
       },
       "observation": "Both 208-output current builds matched, TypeScript passed, and 7,628 admitted default cases passed including two checkout rechecks. The signed package matches 149 build files, the normalized notice inventory, four extra resources and both root notices.",
       "limit": "Forty-nine default cases skipped and three files were held. The current installed matrix, physical keyboard, other native evidence and coordinated release acceptance remain open."
+    },
+    "signed-ed10-current-installed-matrix": {
+      "tier": "current-isolated-installed-macos",
+      "status": "verified-for-fifteen-controlled-scenarios",
+      "sourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "clauses": [
+        126,
+        127,
+        129
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-ed10-installed-matrix/proof.json",
+        "bytes": 12119,
+        "sha256": "91c952d83fd45848c63125f517fe5b144abefdeaf8800f7dfcd3b760cb6f0a04"
+      },
+      "observation": "Three bundled extensions and twelve reviewed commands passed in four disposable installations. Five app sessions quit and 867 observed processes retired. The package and default link handler checks passed.",
+      "limit": "The isolated identity does not claim the two production URL schemes. Live behavior, human acceptance and release signing remain open."
     }
   },
   "clauses": [
@@ -15942,7 +15959,8 @@
         "installed-command-outcomes-c0dd",
         "installed-current-bundled-78aa",
         "installed-controlled-matrix-78aa",
-        "signed-candidate-release-records-ca191eed"
+        "signed-candidate-release-records-ca191eed",
+        "signed-ed10-current-installed-matrix"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16022,7 +16040,8 @@
         "installed-current-bundled-78aa",
         "installed-controlled-matrix-78aa",
         "signed-c709-vscode-private-projects-runtime",
-        "signed-candidate-release-records-ca191eed"
+        "signed-candidate-release-records-ca191eed",
+        "signed-ed10-current-installed-matrix"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16189,7 +16208,8 @@
         "installed-current-bundled-78aa",
         "installed-controlled-matrix-78aa",
         "current-release-source-c709d381",
-        "signed-candidate-release-records-ca191eed"
+        "signed-candidate-release-records-ca191eed",
+        "signed-ed10-current-installed-matrix"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
