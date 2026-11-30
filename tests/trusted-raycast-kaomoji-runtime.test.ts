@@ -264,7 +264,17 @@ await test('reviewed Kaomoji default and search projections stay finite in dispo
     await waitFor(() => messages.slice(beforePop).some(message => message.root?.props.navigationDepth === 0 && message.root.props.searchable === true), 'managed preference pop did not restore search')
     assert.ok(latestRoot().revision > preferenceProjection.revision)
     assert.equal(latestRoot().root!.props.preferenceSetup, false)
-    await invoke('Open Extension Preferences', initialTitle)
+    const restoredRevision = latestRoot().revision
+    let reopen = await invoke('Open Extension Preferences', initialTitle)
+    // Back can publish a follow-up List before the next action reaches the worker.
+    if (!reopen.succeeded && reopen.message === 'Translate action is stale or busy' && reopen.revision > restoredRevision) {
+      const current = latestRoot()
+      assert.equal(current.revision, reopen.revision)
+      assert.equal(current.root!.props.navigationDepth, 0)
+      assert.equal(current.root!.props.preferenceSetup, false)
+      reopen = await invoke('Open Extension Preferences', initialTitle)
+    }
+    assert.equal(reopen.succeeded, true, reopen.message)
     await waitFor(() => latestRoot().root!.props.preferenceSetup === true && latestRoot().root!.props.navigationDepth === 1, 'managed preferences did not reopen')
     const fields = currentNodes().filter(node => node.type === 'raycast-form-dropdown')
     assert.deepEqual(fields.map(field => field.props.title), ['Display Mode', 'Primary Action'])
