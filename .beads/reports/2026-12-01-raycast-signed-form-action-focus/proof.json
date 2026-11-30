@@ -1,0 +1,280 @@
+{
+  "schema": "tockteam-signed-form-date-focus-evidence/v1",
+  "sourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "baseline": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "supportedClauses": [
+    28,
+    29,
+    30,
+    37,
+    42
+  ],
+  "package": {
+    "receipt": {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/signed-package.json",
+      "bytes": 3092,
+      "sha256": "999dc461dd878150bfd512e638b8197c76f8c810b48bdb903c2e0d90cba8bcf9"
+    },
+    "value": {
+      "schema": "tockteam-pick-date-focus-signed-refresh/v1",
+      "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "baseProduct": "ca191eed16a16ede94571a8e86d8207de3748f96",
+      "scope": "production launcher renderer and source map on the previously accepted Mac bundle",
+      "baseReceipt": {
+        "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/accepted-package.json",
+        "bytes": 34610,
+        "sha256": "7b4fddabee85244b5ec343d47e9bfe43b2f1af872150fa3a42d6d6837c5f01a8"
+      },
+      "app": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app",
+      "appIdentity": {
+        "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app",
+        "dev": "16777234",
+        "ino": "724439248",
+        "uid": "501",
+        "mode": 493
+      },
+      "bundle": {
+        "schemaVersion": 1,
+        "sha256": "20ccc4ecafe33b42ca0cb21b6fba6248666646d78bc84393eaa42ed228ad1aab",
+        "files": 233158,
+        "directories": 41012,
+        "symlinks": 18845,
+        "bytes": 3102499836
+      },
+      "archive": {
+        "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar",
+        "bytes": 37356939,
+        "sha256": "09ff80d9671d9d49e1a1e6bad37cb6b73787e9877b44b5c885407ba65cfe6fbb",
+        "headerSha256": "52bb06e7ecfb8156952f67c3efe8216da281e63123f3cf77bb8d0df33653b4bf"
+      },
+      "infoPlist": {
+        "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Info.plist",
+        "bytes": 4697,
+        "sha256": "e3d5a2d607459adacb59759032b0ce22ee4c763e095a75ad94e22de9f5fd4a94"
+      },
+      "physicalChanges": [
+        "Contents/Info.plist",
+        "Contents/MacOS/TockTeam Desktop",
+        "Contents/Resources/app.asar",
+        "Contents/_CodeSignature/CodeResources"
+      ],
+      "members": [
+        {
+          "name": "dist/launcher.js",
+          "from": {
+            "bytes": 1183932,
+            "sha256": "3f58d68edf700a5f741b3e2613ed11b3f7d88697b4e4bfaa0cef4f1433b9eb9f"
+          },
+          "to": {
+            "bytes": 1185109,
+            "sha256": "d442ce63ea7ac60dc8fff155767804d6903e2f69eb07a4744ee54eaea9fa9bdf"
+          }
+        },
+        {
+          "name": "dist/launcher.js.map",
+          "from": {
+            "bytes": 2262198,
+            "sha256": "77ca41e972e8739d7f73be8e388b028b3c82d91eb3a96d33a95379c66ec7ade0"
+          },
+          "to": {
+            "bytes": 2264279,
+            "sha256": "ac1983f24f770c54a79ed56121ffc73ab7f8e050eb08cc627974ad0065380157"
+          }
+        }
+      ],
+      "archiveMembersChecked": 3896,
+      "distMembersChecked": 150,
+      "declaredSchemes": [
+        {
+          "name": "TockTutor Link",
+          "schemes": [
+            "tocktutor"
+          ],
+          "role": "Viewer"
+        },
+        {
+          "name": "TockTeam Command Link",
+          "schemes": [
+            "tockteam"
+          ],
+          "role": "Viewer"
+        }
+      ],
+      "electronVersion": "42.3.0",
+      "architectures": [
+        "arm64"
+      ],
+      "byteIdenticalNoticeAndStagePayloads": true,
+      "noticesCount": 51,
+      "assetsCount": 66,
+      "originalBundlePreserved": true,
+      "adHoc": true,
+      "signatureVerified": true,
+      "installed": false,
+      "launched": false,
+      "notarized": false,
+      "published": false,
+      "fullReleaseAccepted": false
+    },
+    "build": {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/build-readback.json",
+      "bytes": 1310,
+      "sha256": "2571b7ea6c8e21c5a721ffae9b2e21bdf65bf1bdbd026f432d0e7aee3167cfb4"
+    },
+    "monitor": {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/run-pick-date-focus-signed-refresh-r2-PuhdA0/session.json",
+      "bytes": 2203,
+      "sha256": "ee0abbbe8b9f5d389ef5c378caf59f0d540830a4a1c2611bf664b47d504085ea"
+    },
+    "processCount": 6,
+    "privateTmpRemoved": true
+  },
+  "browser": {
+    "receipt": {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/browser-r2/calendar-key-routing.json",
+      "bytes": 6707,
+      "sha256": "1c53d07620d501bfdf3b154a099ee25c507e9b127fa5df7d6bc21c7e947a3726"
+    },
+    "watch": {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/browser-r2/watch-Rr5Mr2/watch.json",
+      "bytes": 913,
+      "sha256": "75ae051d9b87ae2ebc81b7c1eca2342481e20f94170a5940aab76b6dea52c87c"
+    },
+    "exactSignedRenderer": true,
+    "simulatedPreloadBridge": true,
+    "firstPartyPackagedWorker": true,
+    "sourceManagerRevision": "ca191eed16a16ede94571a8e86d8207de3748f96",
+    "composition": [
+      {
+        "where": "Form",
+        "keyCode": 27,
+        "isComposing": true,
+        "defaultPrevented": false,
+        "targetReached": false
+      },
+      {
+        "where": "Form",
+        "keyCode": 229,
+        "isComposing": false,
+        "defaultPrevented": false,
+        "targetReached": false
+      },
+      {
+        "where": "PickDate",
+        "keyCode": 27,
+        "isComposing": true,
+        "defaultPrevented": false,
+        "targetReached": false
+      },
+      {
+        "where": "PickDate",
+        "keyCode": 229,
+        "isComposing": false,
+        "defaultPrevented": false,
+        "targetReached": false
+      }
+    ],
+    "calendarNavigation": [
+      "2028-01-31",
+      "2028-02-29",
+      "2029-02-28",
+      "2028-02-28",
+      "2028-02-29"
+    ],
+    "disabledDayCallbackCount": 0,
+    "form": {
+      "source": "Form",
+      "iso": "2028-02-28T16:00:00.000Z",
+      "fullDay": true,
+      "local": [
+        2028,
+        2,
+        29,
+        0,
+        0,
+        0,
+        0
+      ],
+      "timeZone": "Asia/Shanghai"
+    },
+    "action": {
+      "source": "Action",
+      "iso": "2028-02-29T02:35:15.123Z",
+      "fullDay": false,
+      "local": [
+        2028,
+        2,
+        29,
+        10,
+        35,
+        15,
+        123
+      ],
+      "timeZone": "Asia/Shanghai"
+    },
+    "returnedActionFocus": {
+      "name": "BUTTON",
+      "id": "",
+      "text": "Pick Proof Date⌘ ↵",
+      "inLauncher": true,
+      "closeRequests": 0
+    },
+    "ordinaryEscapeReturnedToSearch": true,
+    "processCount": 7,
+    "profileRemoved": true,
+    "workerWorkspaceRemoved": true
+  },
+  "earlierAttempts": {
+    "packaging": {
+      "monitor": {
+        "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/run-pick-date-focus-signed-refresh-capaIv/session.json",
+        "bytes": 1809,
+        "sha256": "cc52bf1069347a76d8e194222a6846b6f6eadd207f68cc38bb35f9caec7c18de"
+      },
+      "stdout": {
+        "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/run-pick-date-focus-signed-refresh-capaIv/stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/run-pick-date-focus-signed-refresh-capaIv/stderr.log",
+        "bytes": 1339,
+        "sha256": "4e9ece19252d369c83e32637a9aa8004a60612e2e287dbc63e99b060db2acde7"
+      },
+      "originalExit": {
+        "code": 1,
+        "signal": null
+      },
+      "actorRetirementNotCertifiedByOriginalMonitor": true,
+      "earlierEmptyTempDirectoryRemoved": true
+    },
+    "browser": {
+      "watch": {
+        "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/browser/watch-mRIamy/watch.json",
+        "bytes": 822,
+        "sha256": "767d3f99c292323d097b1b6afb293795f120f94ae964f1ddcf6135614f540e4e"
+      },
+      "stdout": {
+        "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/browser/watch-mRIamy/stdout.log",
+        "bytes": 977,
+        "sha256": "ac69500b5089ba64498979bfcc9ac188055952c37f63a88d04c6bf7db5a23857"
+      },
+      "stderr": {
+        "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/browser/watch-mRIamy/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "originalExit": {
+        "code": 1,
+        "signal": null
+      },
+      "extensionReadinessTimedOut": true,
+      "cause": "unverified",
+      "originalActorsRetired": true
+    }
+  },
+  "nativeWindowAcceptance": false,
+  "physicalKeyboardAcceptance": false,
+  "coordinatedReleaseAccepted": false,
+  "wholeGoalComplete": false
+}

@@ -6419,6 +6419,26 @@
       },
       "observation": "Real signed worker accepted one full-day Form calendar choice and one timed PickDate. The rebuilt renderer returned focus to the current Form action after the callback, then Escape returned to search.",
       "limit": "The browser verification uses a simulated preload bridge. The fix still needs a new signed package and live macOS verification."
+    },
+    "signed-form-pick-date-focus-ed10e7fb": {
+      "tier": "signed-renderer-and-packaged-worker-headless",
+      "status": "verified-in-the-listed-form-action-focus-scene",
+      "sourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "signedArchiveSha256": "09ff80d9671d9d49e1a1e6bad37cb6b73787e9877b44b5c885407ba65cfe6fbb",
+      "clauses": [
+        28,
+        29,
+        30,
+        37,
+        42
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-signed-form-action-focus/proof.json",
+        "bytes": 8980,
+        "sha256": "6a70b365bc5407fb91587cce8f8b9dd5bd740fa5bb96403fb43b879cd52597f7"
+      },
+      "observation": "The signed renderer returned focus to the current Form action after a timed PickDate. Plain Escape returned to search. The same application archive and packaged worker accepted both date callbacks and refused a disabled calendar day.",
+      "limit": "Chromium used a simulated preload bridge. Native window focus, physical-key and coordinated release acceptance remain open."
     }
   },
   "clauses": [
@@ -8347,7 +8367,8 @@
         "signed-date-popup-placement",
         "signed-date-accessibility-c709d381",
         "sidecar-operator-confirmation-and-date-6c2a1de1",
-        "current-source-form-pick-date-focus"
+        "current-source-form-pick-date-focus",
+        "signed-form-pick-date-focus-ed10e7fb"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8423,7 +8444,8 @@
         "public-date-phrases-without-a-preposition",
         "signed-date-accessibility-c709d381",
         "sidecar-operator-confirmation-and-date-6c2a1de1",
-        "current-source-form-pick-date-focus"
+        "current-source-form-pick-date-focus",
+        "signed-form-pick-date-focus-ed10e7fb"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8503,7 +8525,8 @@
         "sidecar-operator-confirmation-and-date-6c2a1de1",
         "signed-timed-action-date-and-cancel-fix-6c2a1de1",
         "sidecar-operator-timed-action-date-ca191eed",
-        "current-source-form-pick-date-focus"
+        "current-source-form-pick-date-focus",
+        "signed-form-pick-date-focus-ed10e7fb"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8987,7 +9010,8 @@
         ]
       },
       "otherReceipts": [
-        "current-source-form-pick-date-focus"
+        "current-source-form-pick-date-focus",
+        "signed-form-pick-date-focus-ed10e7fb"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9345,7 +9369,8 @@
         "signed-timed-action-date-and-cancel-fix-6c2a1de1",
         "signed-current-date-cancel-source-review-ca191eed",
         "sidecar-operator-timed-action-date-ca191eed",
-        "current-source-form-pick-date-focus"
+        "current-source-form-pick-date-focus",
+        "signed-form-pick-date-focus-ed10e7fb"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
