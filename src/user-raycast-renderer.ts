@@ -376,6 +376,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const forms = new Map<string, { element: HTMLFormElement; group: HTMLElement; actions: HTMLElement; initialFocusPending: boolean }>()
   type FormFocus = { control: HTMLElement; formId: string; sessionId: string }
   let lastFormFocus: FormFocus | undefined
+  let pendingFormActionFocus: { sessionId: string; screen: number; formId: string; actions: HTMLElement; actionId: string } | undefined
   const createButton = (text: string, action: string, onClick: () => void, disabled = false): HTMLButtonElement => {
     const result = document.createElement('button')
     result.type = 'button'; result.textContent = text; result.dataset.userRaycastAction = action
@@ -958,6 +959,15 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const setActionPending = (pending: boolean): void => {
     actionPending = pending
+    if (pending) {
+      const owner = formFocusOwner(document.activeElement), actionId = owner?.control.dataset.userRaycastAction
+      const actions = owner && forms.get(owner.formId)?.actions
+      if (owner && actionId && actions?.contains(owner.control)) {
+        pendingFormActionFocus = { sessionId: owner.sessionId, screen: navigationKey, formId: owner.formId, actions, actionId }
+        // Disabling or rebuilding the action button can otherwise send focus to the page body.
+        element.focus({ preventScroll: true })
+      }
+    }
     actionsMenu?.setBlocked(pending || busy || storageBusy || preferencesBusy || preferences.opened || !active)
     if (pending) actionsMenu?.close(false)
     toasts.setBlocked(storageBusy || !active || preferences.opened)
@@ -970,6 +980,15 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (!pending) {
       for (const field of fields.values()) if (field.searchPending && !field.searchTimer) flushSearch(field)
       seedSearchAccessory()
+      const returning = pendingFormActionFocus
+      pendingFormActionFocus = undefined
+      if (returning && document.activeElement === element && active?.sessionId === returning.sessionId && navigationKey === returning.screen) {
+        const actions = forms.get(returning.formId)?.actions
+        const replacement = actions === returning.actions && Array.from(actions.querySelectorAll<HTMLButtonElement>('button[data-user-raycast-action]'))
+          .find(button => button.dataset.userRaycastAction === returning.actionId)
+        if (replacement && formFocusOwner(replacement)?.formId === returning.formId) replacement.focus({ preventScroll: true })
+        else focus()
+      }
     }
   }
   let closeDatePicker: (() => void) | undefined
@@ -1373,7 +1392,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     toasts.clear()
     completedRun = undefined
     closeDatePicker?.()
-    lastFormFocus = undefined
+    lastFormFocus = pendingFormActionFocus = undefined
     actionRoot = undefined; actionsMenu?.update([], '')
     for (const field of fields.values()) retireField(field)
     selectionInFlight = undefined

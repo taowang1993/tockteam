@@ -152,3 +152,57 @@ test('PickDate Calendar uses the current action once and Escape first closes jus
   assert.equal(f.events.filter(event => event.kind === 'datePicked').at(-1)?.value, '2026-10-22T10:35:15.123Z'); const before = f.events.length; old.click(); await flush(); assert.equal(f.events.length, before)
   group = await activate(); grid = open(f, 'Date and Time'); old = day(grid, '2026-10-22'); f.emit(detail(action('pick', 'Pick a Date', { pickDateType: 'date_time' }))); old.click(); await flush(); assert.equal(f.events.length, before)
 })
+
+
+test('a Form keeps keyboard focus on the current PickDate action after its callback', async t => {
+  zone(t)
+  const content = form('2026-10-20')
+  content.children.push(action('pick-form-date', 'Pick Form Date', { pickDateType: 'date_time' }))
+  const f = await actionPanelFixture(t, content, async () => {}, { dateNow: now })
+  const trigger = () => f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="pick-form-date"]')!
+  const original = trigger()
+  original.click()
+  const grid = open(f, 'Date and Time')
+  day(grid, '2026-10-22').click()
+  await flush()
+  assert.equal(changes(f).length, 1)
+  assert.equal(changes(f)[0]?.kind, 'datePicked')
+
+  f.emit(content)
+  const replacement = trigger()
+  assert.notEqual(replacement, original)
+  f.outcome('pick-form-date')
+  await flush()
+
+  assert.equal(replacement.disabled, false)
+  assert.ok(f.document.activeElement === replacement, 'The current action must regain focus after the picker closes and the callback settles')
+  f.key('Escape')
+  await flush()
+  assert.equal(f.closed(), 1, 'Escape still returns to the launcher from the focused form')
+})
+
+
+
+test('settling a Form date action respects a changed action or newer focus', async t => {
+  for (const scenario of ['action removed', 'focus moved'] as const) {
+    await t.test(scenario, async subtest => {
+      zone(subtest)
+      const content = form('2026-10-20')
+      content.children.push(action('pick-form-date', 'Pick Form Date', { pickDateType: 'date_time' }))
+      const f = await actionPanelFixture(subtest, content, async () => {}, { dateNow: now })
+      f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="pick-form-date"]')!.click()
+      day(open(f, 'Date and Time'), '2026-10-22').click()
+      await flush()
+
+      const back = Array.from(f.document.querySelectorAll<HTMLButtonElement>('button')).find(button => button.textContent === 'Back to Search')!
+      if (scenario === 'focus moved') back.focus()
+      f.emit(scenario === 'action removed' ? form('2026-10-20') : content)
+      f.outcome('pick-form-date')
+      await flush()
+
+      const expected = scenario === 'action removed' ? expression(f) : back
+      assert.ok(f.document.activeElement === expected)
+      assert.equal(changes(f).length, 1)
+    })
+  }
+})
