@@ -61,3 +61,9 @@ The guide omitted the **All Day** setting for the timed choice. The parser prese
 ## iPad VoiceOver Pass by User Acceptance
 
 On November 30 the user accepted the spoken VoiceOver portion of the iPad check as a pass. macOS reported VoiceOver on during the run. The spoken announcements are unavailable. The live timed Action Date and the physical focus observations remain separate acceptance steps. [User Acceptance](sidecar-voiceover-acceptance.json)
+
+## Timed Pick Action Date and Cancel
+
+In headless Playwright, the archived launcher and extension worker from signed build 6c2a1de1 delivered explicit midnight and 10 a.m. selections to the test extension as **Date and Time**. The test matched both exact instants. Moving focus to **Cancel** with a pending typed draft emitted a date selection.
+
+The source fix at ca191eed keeps a PickDate draft unsubmitted while focus moves. In the patched view, Cancel discarded the draft and returned focus to **Pick Action Date**. Both timed choices still reached the signed extension worker. The regression failed before the change, then passed. All 63 focused tests and TypeScript passed. The Cancel fix awaits the next coordinated signed build. [Verification Records](timed-action-date-and-cancel.json)

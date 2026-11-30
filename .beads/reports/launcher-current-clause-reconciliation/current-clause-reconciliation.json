@@ -6252,6 +6252,23 @@
       },
       "observation": "The user accepted the spoken VoiceOver portion of the iPad check as passed. macOS reported VoiceOver on.",
       "limit": "The spoken announcements are unavailable. Physical key routing and wider release acceptance remain open."
+    },
+    "signed-timed-action-date-and-cancel-fix-6c2a1de1": {
+      "tier": "signed-renderer-and-worker-with-source-fix",
+      "status": "verified-bounded-headless",
+      "signedProduct": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "sourceFix": "ca191eed16a16ede94571a8e86d8207de3748f96",
+      "clauses": [
+        30,
+        42
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-28-raycast-current-operator-preparation/timed-action-date-and-cancel.json",
+        "sha256": "ad4ffa75eca039a5bfbab2156cbf85426011c244e4ec05d290953e4a4cff4203",
+        "bytes": 1783
+      },
+      "observation": "The signed renderer and extension worker produced timed midnight and 10 a.m. callbacks. The patched view canceled a typed draft and restored focus.",
+      "limit": "The patched view ran in headless Chromium. A signed build containing the fix and the physical iPad timed selection remain pending."
     }
   },
   "clauses": [
@@ -8331,7 +8348,8 @@
         "date-field-popup-placement",
         "signed-date-popup-placement",
         "signed-date-accessibility-c709d381",
-        "sidecar-operator-confirmation-and-date-6c2a1de1"
+        "sidecar-operator-confirmation-and-date-6c2a1de1",
+        "signed-timed-action-date-and-cancel-fix-6c2a1de1"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9167,7 +9185,8 @@
         "retained-eight-action-finite-acceptances",
         "public-date-phrases-without-a-preposition",
         "signed-date-accessibility-c709d381",
-        "sidecar-operator-confirmation-and-date-6c2a1de1"
+        "sidecar-operator-confirmation-and-date-6c2a1de1",
+        "signed-timed-action-date-and-cancel-fix-6c2a1de1"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -19796,6 +19815,16 @@
         "spokenAnnouncements": "unavailable"
       },
       "broaderReleaseHumanAcceptanceComplete": false
+    },
+    "timedActionDateAndCancel": {
+      "receipt": "signed-timed-action-date-and-cancel-fix-6c2a1de1",
+      "signedProduct": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "sourceFix": "ca191eed16a16ede94571a8e86d8207de3748f96",
+      "signedTimedCallbackVerified": true,
+      "typedDraftCancelSourceVerified": true,
+      "signedBuildContainsCancelFix": false,
+      "physicalIpadTimedChoiceVerified": false,
+      "focusedTestsPassed": 63
     }
   },
   "currentSignedSourceVerification": {

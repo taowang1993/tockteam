@@ -1,0 +1,36 @@
+{
+  "schema": "tockteam-timed-action-date-validation/v1",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "sourceFixCommit": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "signedTimedChoices": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-timed-action-date.noindex-5p8tmsjo/timed-callbacks/run-lpcvcs/verified-timed-action-date.json",
+    "bytes": 1384,
+    "sha256": "daea8ac64806127ff7f2db3dcd9ba08ea61f4bb29b5f0b5b484d5f96ed90659a"
+  },
+  "signedCancelFailure": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-timed-action-date.noindex-5p8tmsjo/run-3E9EQP/result.json",
+    "bytes": 3444,
+    "sha256": "c610a510f0bd842c6233bc473373ce9ea9199b1ffca7338b9c1067ee814ae0a2"
+  },
+  "signedCancelFailureCleanup": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-timed-action-date.noindex-5p8tmsjo/run-3E9EQP/verified-cancel-failure-cleanup.json",
+    "bytes": 334,
+    "sha256": "13d2d8702a64cc271d9dd763e6e54f9a05b3ed6041aca9d2d6085b8f43aefbcb"
+  },
+  "patchedRenderer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-timed-action-date.noindex-5p8tmsjo/fixed-renderer/run-linDtj/verified-cancel-draft-fix.json",
+    "bytes": 3245,
+    "sha256": "4434e6bbcb66d945b233fc2195bc88abe55875b563d70c85e1fcdb051684a564"
+  },
+  "signedRuntime": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-timed-action-date.noindex-5p8tmsjo/runtime-bindings.json",
+    "bytes": 1459,
+    "sha256": "4b0b70390c383aaa47289b0070651d8307a363be69b8d2bafabe29d38ac06d36"
+  },
+  "behaviorVerified": true,
+  "signedBuildContainsCancelFix": false,
+  "physicalIpadTimedChoiceVerified": false,
+  "focusedTestsPassed": 63,
+  "typecheckExit": 0,
+  "wholeGoalComplete": false
+}
