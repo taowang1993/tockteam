@@ -51,3 +51,9 @@ The app, temporary profile and scratch directory were removed. All 2,454 observe
 ## Next iPad Session
 
 The fresh signed copy passed its file and signature checks. The launch checks that the Mac is unlocked, Sidecar is active and VoiceOver is on before the form opens. The earlier results and saved dismissal are carried forward. The 45-minute window starts at form readiness. [Retry Readiness](sidecar-continuation-retry.json)
+
+## November 30 iPad Retry
+
+The window was fully on Sidecar with VoiceOver enabled. The app recorded the repeat confirmation and all-day Form Date submission. It recorded the Action Date choice as **All Day**. The app quit normally after four minutes. All 247 observed processes retired. Both default link handlers matched, and the app, profile and scratch folder were removed.
+
+The guide omitted the **All Day** setting for the timed choice. The parser preserves explicit midnight in **Date and Time** mode and returns a calendar date in **All Day** mode. All 49 focused checks passed with the reviewed Mac process checker. The follow-up can use \`tomorrow at 10am\` with **All Day** off and carry forward the two recorded callbacks. The spoken announcements and focus observations are still pending. [Retry Results](sidecar-continuation-retry-live.json)
